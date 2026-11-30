@@ -63312,6 +63312,12 @@
       "type": "goal",
       "name": "Quant",
       "status": "approved"
+    },
+    {
+      "id": "goal_gate_cs",
+      "type": "goal",
+      "name": "GATE CS",
+      "status": "proposed"
     }
   ],
   "edges": [
@@ -151893,6 +151899,3690 @@
       "from": "goal_quant",
       "type": "needs",
       "to": "vanishing_exploding_gradients",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "acid_properties",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "active_passive_voice",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "activity_selection",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "adders_subtractors",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "addressing_modes",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "adjacency_list",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "adjacency_matrix",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "advanced_vocabulary",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "alu_design",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "amat",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "array_vs_linked_list",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "assembly_basics",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "ast_construction",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "attribute_grammars_sdd",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "available_expressions",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "avl_insert_delete",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "avl_rotations",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "b_trees",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "backup_recovery",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "bankers_algorithm",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "base_conversion",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "basic_blocks_cfg",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "basis_dimension",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "bcnf",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "bellman_ford",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "bfs",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "bfs_unweighted_shortest_path",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "big_o",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "big_omega",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "big_theta",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "binary_arithmetic",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "binary_heap",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "binary_search",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "binary_tree_representation",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "binding_lifetime",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "binomial_distribution",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "binomial_theorem",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "bipartite_matching",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "block_structure_scope",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "bnf_syntax",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "boolean_algebra_laws",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "bst_delete",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "bst_search_insert",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "bubble_sort",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "buses",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "byte_ordering_endianness",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_1d_arrays",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_2d_array_pointer_indexing",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_2d_arrays",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_arithmetic_operators",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_array_of_pointers",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_arrays_in_functions",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_bitwise_operators",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_break_continue",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_data_types",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_enums",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_for_loop",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_formatted_io",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_free_and_leaks",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_function_definition_call",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_if_else",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_malloc_calloc",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_nested_loops",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_operator_precedence",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_pass_by_reference",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_pass_by_value",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_pointer_arithmetic",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_pointer_array_relation",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_pointer_basics",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_program_structure",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_realloc",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_relational_logical_operators",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_scope_lifetime",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_string_char_arrays",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_string_library",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_struct_arrays_nesting",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_struct_basics",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_struct_pointers",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_switch",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_type_conversion",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_unions",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_while_do_while",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "cache_basics",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "cache_mapping",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "cache_memory",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "cache_replacement",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "cache_write_policy",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "carry_lookahead_adder",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "case_analysis",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "cayley_hamilton",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "cdf",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "central_tendency_variability",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "cfg_design",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "cfl_closure_properties",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "chomsky_hierarchy",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "church_turing_thesis",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "circular_linked_list",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "circular_queue",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "classic_sync_problems",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "clr_lalr",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "cnf_gnf",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "combinational_analysis_procedure",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "combinational_design_process",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "comparators",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "comparison_sort_lower_bound",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "compiler_phases",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "computer_registers",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "concurrency_control_locking",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "conditional_probability_bayes",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "connectives_truth_tables",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "context_switching",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "contiguous_allocation",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "continuity_one_var",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "control_hazards_branch_prediction",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "counters",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "counting_sort",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "cpu_performance_power",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "critical_section_problem",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "cyclic_groups",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "data_hazards_forwarding",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "deadlock_conditions",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "deadlock_detection_recovery",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "deadlock_prevention",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "delay_throughput",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "demand_paging",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "deque",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "determinants",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "dfa",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "dfa_minimization",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "dfs",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "diagonalization",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "diagonalization_halting",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "dijkstra",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "directory_structure",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "discrete_expectation_linearity",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "disjoint_set_union",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "disk_scheduling",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "disk_structure",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "distance_vector_routing",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "divide_and_conquer_pattern",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "dma",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "dns",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "doubly_linked_list",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "dp_principles",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "dpda",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "eigenvalues_eigenvectors",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "elementary_row_operations",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "email_protocols",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "encoders_decoders",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "equivalence_relations",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "er_entities_attributes",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "er_relationships_cardinality",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "er_to_relational",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "er_weak_entities_specialization",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "error_detection",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "euler_hamilton_paths",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "expectation_variance",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "extendible_hashing",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "fcfs_sjf_srtf",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "file_allocation_methods",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "file_operations_access",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "first_follow_sets",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "floating_point_ieee754",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "floyd_warshall",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "fractional_knapsack",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "frame_allocation_thrashing",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "free_space_management",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "fsm_design",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "fsm_state_reduction",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "functional_dependencies",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "functions_discrete",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "generating_functions",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "grammar_transformations",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "grammars_derivations",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "graph_isomorphism",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "graph_terminology",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "graph_types",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "greedy_choice_property",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "groups",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "growth_rate_ordering",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "handshaking_degree",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "hardwired_control",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "hash_functions",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "hdlc_framing",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "heap_sort",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "http",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "huffman_encoding",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "icmp",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "incidence_matrix",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "inclusion_exclusion",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "inorder_traversal",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "insertion_sort",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "instruction_codes_formats",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "instruction_cycle",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "integrity_constraints",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "interrupts",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "io_subsystem_design",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "ip_forwarding_datagram",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "ipc",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "ipv4_subnetting_cidr",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "kmap_minimization",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "knapsack_01",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "kruskal_mst",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "lan_ethernet_switching",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "latches_flipflops",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "level_order_traversal",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "lexer_conflict_resolution",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "lexer_from_automata",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "limit_epsilon_delta",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "linear_homogeneous_recurrences",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "linear_search",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "linear_systems",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "link_state_routing",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "linked_queue",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "liveness_analysis",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "ll1_parsing",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "local_optimizations",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "logic_gates",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "logical_equivalence",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "logical_physical_addresses",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "longest_common_subsequence",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "lr0_slr",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "mac_protocols",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "mapping_reductions",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "master_theorem",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "matrix_chain_multiplication",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "matrix_inverse",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "matrix_operations",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "matrix_rank",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "maximum_subarray",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "memoization_vs_tabulation",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "memory_hierarchy",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "merge_sort",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "microprogrammed_control",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "modelling_with_recurrences",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "monitors_condition_variables",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "moore_mealy",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "multi_cycle_datapath",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "multilevel_queue_scheduling",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "multiplexing_ports",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "mutex_semaphores",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "mux_demux",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "nat_dhcp",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "nested_quantifiers",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "network_edge_core",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "nfa_to_dfa",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "normal_distribution",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "normal_forms_1nf_3nf",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "open_addressing",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "osi_tcpip_layers",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "page_replacement",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "page_table_structures",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "paging",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "parameter_passing_modes",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "parse_trees_ambiguity",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "parser_conflicts",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "partial_orders",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "pda",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "pda_cfg_equivalence",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "performance_metrics",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "permutations_combinations",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "peterson_hardware_sync",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "pigeonhole_principle",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "pipeline_basics",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "planar_graphs",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "pmf_pdf",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "poisson_distribution",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "post_correspondence_problem",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "postorder_traversal",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "preorder_traversal",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "prim_mst",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "priority_queue_adt",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "priority_round_robin",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "probability_axioms",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "process_concept",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "process_creation",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "programmed_io",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "pumping_lemma_cfl",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "pumping_lemma_regular",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "quantifiers",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "queue_operations",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "quick_sort",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "radix_sort",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "ram_rom_types",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "rank_nullity",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "reaching_definitions",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "reading_comprehension",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "recognizable_decidable",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "recurrence_from_code",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "recursion_base_and_recursive_case",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "recursion_call_stack",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "recursion_tracing",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "recursion_tree_method",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "recursion_vs_iteration",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "recursion_with_explicit_stack",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "recursive_descent",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "regex_automata_equivalence",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "registers_shift_registers",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "regular_closure_properties",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "regular_expressions",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "regular_grammars",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "relation_closures",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "relation_properties",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "relational_algebra",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "relational_calculus",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "relations_keys",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "reliable_data_transfer",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "rice_theorem",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "riemann_integral",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "risc_vs_cisc",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "rules_of_inference",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "runtime_environment",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "scheduling_criteria",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "segmentation",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "selection_sort",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "semigroups_monoids",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sentence_construction_agreement",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "separate_chaining",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sequential_intro_ee",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "serializability",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "set_operations",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "shift_reduce",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "signed_number_representation",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "single_cycle_datapath",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "singly_linked_list",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "socket_programming",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sop_pos_forms",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sort_properties",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "space_complexity",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "span_linear_independence",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "special_matrices",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sql_aggregation",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sql_ddl",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sql_dml",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sql_indexing",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sql_joins",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sql_select_where",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sql_subqueries",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "stack_applications",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "stack_implementations",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "stack_operations",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "static_dynamic_scoping",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "step_counting",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "strassen_matrix_multiplication",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "strings_languages",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "structural_hazards",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "substitution_method",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sum_product_rules",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "symbol_tables",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "system_calls_dual_mode",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "tcp_congestion_control",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "tcp_connection_management",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "tcp_flow_control",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "tenses",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "thread_synchronization",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "threads_vs_processes",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "three_address_code",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "tlb",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "tm_enumerators",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "tm_variants",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "tokens_lexemes_patterns",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "topological_sort",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "translation_schemes",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "tree_from_traversals",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "tree_terminology",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "trees_properties",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "turing_machine_basics",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "type_checking",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "udp",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "uniform_exponential",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "universal_tm",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "unrestricted_grammars",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "vertex_colouring",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "vertex_edge_connectivity",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "von_neumann_components",
+      "w": 1.0
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "adt_interface_vs_implementation",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "algorithm_specification",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "amortized_analysis",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "assembly_line_scheduling",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "bcd_adder_multiplier",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "brute_force",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "bucket_sort",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_compile_errors",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_error_handling",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_runtime_debugging",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_string_io",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "chromatic_polynomial",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "closest_pair_of_points",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "codes_bcd_gray_parity",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "colouring_applications",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "compiler_vs_interpreter",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "countability",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "critical_points_hessian_test",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "csg",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "cyk_parsing",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "data_communication_basics",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "dataflow_framework",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "db_architecture",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "dbms_vs_files",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "direct_contrapositive_proof",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "divisibility_gcd",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "dominators_loops",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "ds_classification",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "edge_colouring",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "entailment_model_checking",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "fermat_euler",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "fol_inference",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "fol_representation",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "geometric_negative_binomial",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "graph_colouring",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "hamming_code",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "hidden_terminal_rts_cts",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "instruction_selection",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "kuratowski_wagner",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "lattices_fixpoints",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "linear_bounded_automata",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "linear_map_definition",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "linear_time_selection",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "loop_invariant_code_motion",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "loop_invariants",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "m_way_search_trees",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "mathematical_induction",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "matrix_of_linear_map",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "menger_theorem",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "mips_arithmetic_memory",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "mips_branches_procedures",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "mips_instruction_formats",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "modular_arithmetic_ops",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "modular_inverse_crt",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "os_objectives",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "os_types",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "parallel_performance_metrics",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "paths_components",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "pl_memory_management",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "primitive_recursive_functions",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "probability_inequalities",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "programmable_logic_devices",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "proof_by_contradiction",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "protection_mechanisms",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "pthreads",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "query_optimization",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "quine_mccluskey",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "randomized_quicksort",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "range_null_space",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "register_allocation",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "resolution_propositional",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "schema_design_practice",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sequential_timing",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sql_views",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "ssa_form",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "static_dynamic_typing",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "structural_induction_recursion",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "subset_sum_recursive",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "unification",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "values_types",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "vector_space_axioms",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "very_busy_expressions",
+      "w": 0.7
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "access_control_lists_capabilities",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "bfs_search_ai",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "bgp",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "branch_and_bound",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_file_binary_io",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_file_open_close",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "c_file_text_io",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "class_np",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "class_p",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "client_server_p2p",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "clique_problem",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "collision_free_protocols",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "database_models",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "dcf_pcf",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "denormalization",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "dfs_iterative_deepening",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "finite_automaton_matching",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "flow_networks",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "flynn_taxonomy",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "ford_fulkerson_edmonds_karp",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "forward_backward_chaining",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "gate_delay_simulation",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "gram_schmidt_qr",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "hamiltonian_cycle",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "hoare_logic",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "hungarian_algorithm",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "imperative_paradigm",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "interprocedural_analysis",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "ipv6",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "kmp",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "lazy_evaluation",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "leaky_token_bucket",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "least_squares",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "lex_flex",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "limits_two_var",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "line_coding_pcm",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "max_flow_min_cut",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "message_passing_dc",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "multicast_routing",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "multiple_integrals",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "multivariable_chain_rule",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "n_queens",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "naive_string_matching",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "network_routing_fault_tolerance",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "network_topologies",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "np_complete",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "np_hard",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "orthogonal_subspaces_projection",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "p2p_applications",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "partial_derivatives",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "point_estimation_unbiased",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "polynomial_reductions",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "population_vs_sample",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "prior_likelihood_posterior",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "procedural_data_abstraction",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "programming_paradigms_overview",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "protection_access_matrix",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "pspace_tqbf",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "push_relabel",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "rabin_karp",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "raid",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "red_black_trees",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "retargetable_codegen",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "rpc",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "rsa_details",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sampling_distributions",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "smt_solvers",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sparc_arm",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "splay_trees",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "stable_matching",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "state_space_tree",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "summarisation_precis",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "superpipelining",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "superscalar",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "taylor_two_var",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "time_space_complexity_tm",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "transmission_media",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "travelling_salesman",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "uniform_cost_search",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "unix_filesystem_basics",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "vertex_cover",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "vliw",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "web_architecture",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "yacc_bison",
+      "w": 0.4
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "abstract_interpretation",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "abstraction_approximation",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "anova",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "approximation_ratio",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "area_volume_applications",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "async_sequential_circuits",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "beta_gamma",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "bloom_filter",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "change_order_integration",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "change_variables_integration",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "cheeger_inequality",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "chi_square_tests",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "complex_networks",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "confidence_intervals",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "cool_language",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "db_security_users",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "denotational_axiomatic_intro",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "diffie_hellman",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "digital_vs_analog",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "distributed_caching",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "distributed_file_systems",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "entropy_information",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "espresso_heuristic",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "graph_eigenvalues",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "graph_embedding_surfaces",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "graph_minors_wqo",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "hash_security_properties",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "hashes_macs_signatures",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "higher_order_functions",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "hypervisors_vm_management",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "hypotheses_errors",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "immutability_purity",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "intserv_diffserv",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "jacobians",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "karger_min_cut",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "lagrange_multipliers",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "lambda_calculus",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "laplacian_properties",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "las_vegas_monte_carlo",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "load_balancing",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "markov_chains_basics",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "maximum_likelihood",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "merkle_trees",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "metric_tsp_approx",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "min_cost_perfect_matching",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "mpls",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "multilevel_logic_factoring",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "needleman_wunsch",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "nfv",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "nonmalicious_program_errors",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "object_lifecycle_memory",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "oop_multithreading",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "operational_semantics",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "pattern_matching_adts",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "pl_concurrency",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "pointer_alias_analysis",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "primality_testing",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "program_dependence_graph",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "program_slicing",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "public_key_basics",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "qos_service_classes",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "run_length_lzw",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sctp",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sdn",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "shell_commands_utilities",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "smith_waterman",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "sql_functions_procedures",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "static_vs_dynamic_analysis",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "symmetric_crypto_basics",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "tangent_plane_normal",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "test_normal_mean",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "vertex_cover_2_approx",
+      "w": 0.2
+    },
+    {
+      "from": "goal_gate_cs",
+      "type": "needs",
+      "to": "vlans",
       "w": 0.2
     }
   ]
