@@ -58,23 +58,7 @@ export default function TopBar({ screen }: { screen: string }) {
     if (proto) setTray(true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  /* NAV-06: the keys are shown once, on the first visit. */
-  const [keysHint, setKeysHint] = useState(() => {
-    if (!mvp) return false
-    try {
-      return !localStorage.getItem('plux-keys-seen')
-    } catch {
-      return false
-    }
-  })
-  function seenKeys() {
-    setKeysHint(false)
-    try {
-      localStorage.setItem('plux-keys-seen', '1')
-    } catch {
-      /* It shows again next visit. */
-    }
-  }
+
   // Window listeners read these between renders.
   const live = useRef({ open, draft, listening })
   live.current = { open, draft, listening }
@@ -184,7 +168,7 @@ export default function TopBar({ screen }: { screen: string }) {
     /* NAV-02: the dock reads the page. Whatever the student last touched (a card, a note, a result) is what's selected. */
     const touch = (e: PointerEvent) => {
       const t = e.target as Element
-      if (!mvp || t.closest('.navp, .mascot, .mv-reply, .fa-tray, .fa-rail, [data-dock-keep]')) return
+      if (!mvp || t.closest('.navp, .mascot, .mv-reply, .fa-tray, .mv-topnav, [data-dock-keep]')) return
       dock.subject = subjectOf(t)
     }
     const onKey = (e: KeyboardEvent) => {
@@ -262,17 +246,6 @@ export default function TopBar({ screen }: { screen: string }) {
           </span>
         </div>
       </header>
-
-      {mvp && keysHint && (
-        <aside className="fa-keys" aria-label="Keyboard">
-          <p>
-            <kbd>1</kbd>–<kbd>6</kbd> for places, <kbd>/</kbd> to ask
-          </p>
-          <button type="button" className="pill small ghosted" onClick={seenKeys}>
-            Got it
-          </button>
-        </aside>
-      )}
 
       <button className={cx('mascot', { centre: home })} aria-label="Ask Plux" onClick={toggle}>
         <Guide ref={guide} size={132} tone="Moon" wakeGlyph={home ? 5.5 : 8.5} />

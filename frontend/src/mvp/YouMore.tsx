@@ -14,6 +14,7 @@ import { TEST_OUT } from './checks'
 import { provenBy, record } from './log'
 import { EFFORTS, SURE_MIN, SOLO_MIN, beliefs, bySection, editRow, forget, forgetEverything, keepRow, listedModels, memory, reads, settings, soloReady, sureReady, type Belief, type PickUps } from './you'
 import VoicePick from './VoicePick'
+import { arena } from './arena'
 import './screens-a.css'
 
 /** Where each row on "What I know about you" came from, and how sure Funda is of it (YOU-01). */
@@ -211,13 +212,13 @@ function BeliefCard({ b, i }: { b: Belief; i: number }) {
   return (
     <li className="fa-bel" data-word={b.word} style={{ '--i': i } as CSSProperties} data-dock-subject={JSON.stringify({ kind: 'card', label: b.skill.t, id: b.skill.id })}>
       <div className="fa-bel-top">
-        <b>{b.skill.t}</b>
+        <b title={b.skill.t}>{b.skill.t}</b>
         <span className="fa-word" data-word={b.word}>
           {b.word}
         </span>
       </div>
       <p className="fa-bel-line">{b.line}</p>
-      <small className="fa-bel-why">{b.why}</small>
+      {b.why && <small className="fa-bel-why">{b.why}</small>}
       <div className="fa-bel-acts">
         {said ? (
           <small className="mv-said" role="status">
@@ -256,6 +257,7 @@ function BeliefCard({ b, i }: { b: Belief; i: number }) {
 
 /** R-033 and R-127: two small reads, each a ring, each shown only once there's enough data to mean something. */
 export function Reads() {
+  useTrack(arena)
   const r = reads()
   const sure = sureReady(r)
   const solo = soloReady(r)

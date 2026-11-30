@@ -1,51 +1,6 @@
 /* Fork A's screens on /mvp: the rail, the dock at rest, the changes tray, the dock's reply states, You and the Board's
    additions. Built on base.css tokens only; class names start with fa- so the shared sheets stay untouched. */
 
-/* ── The rail (NAV-01): six places down the left edge, the same pill sliding between them ── */
-.tabbar.fa-rail { position: fixed; inset: auto; left: 20px; top: 50%; translate: 0 -50%; z-index: 32; padding: 6px; border-radius: 34px; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-near); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
-.tabbar.fa-rail ul { flex-direction: column; justify-content: flex-start; gap: 2px; }
-.tabbar.fa-rail ul::before { width: 72px; height: 64px; border-radius: 26px; transform: translateY(calc(var(--at) * 66px)); }
-/* The ascii look's pill stretches to the next place instead of sliding; the rail does the same, top to bottom. */
-@property --fa-pt { syntax: '<length>'; inherits: false; initial-value: 0px; }
-@property --fa-pb { syntax: '<length>'; inherits: false; initial-value: 0px; }
-[data-look='ascii'] .tabbar.fa-rail ul::before {
-  --s: 66px;
-  width: 72px; height: calc(var(--n, 6) * var(--s) - 2px); border-radius: 26px; transform: none;
-  --fa-pt: calc(var(--at) * var(--s));
-  --fa-pb: calc((var(--n, 6) - 1 - var(--at)) * var(--s));
-  clip-path: inset(var(--fa-pt) 0 var(--fa-pb) 0 round 26px);
-  transition: opacity 160ms, --fa-pb 200ms var(--ease-settle), --fa-pt 260ms var(--ease-settle) 30ms;
-}
-[data-look='ascii'] .tabbar.fa-rail ul[data-dir='l']::before { transition: opacity 160ms, --fa-pt 200ms var(--ease-settle), --fa-pb 260ms var(--ease-settle) 30ms; }
-.tabbar.fa-rail li { width: 72px; opacity: 1; translate: none; scale: 1; filter: none; }
-.tabbar.fa-rail a { height: 64px; border-radius: 26px; gap: 3px; }
-.tabbar.fa-rail a span { font-size: 11.5px; }
-.tabbar.fa-rail a:active { transform: scale(0.96); }
-.tabbar.fa-rail a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-/* The icon answers the pointer: a small lift, never on the current place. */
-@media (hover: hover) and (pointer: fine) {
-  .tabbar.fa-rail a:not(.on):hover svg { transform: translateY(-1.5px) scale(1.06); }
-}
-/* A narrow window folds the rail to icons; the label shows beside the icon on hover or focus. */
-@media (max-width: 1180px) {
-  .tabbar.fa-rail { left: 12px; }
-  .tabbar.fa-rail ul::before { width: 52px; height: 52px; border-radius: 20px; transform: translateY(calc(var(--at) * 54px)); }
-  [data-look='ascii'] .tabbar.fa-rail ul::before { --s: 54px; width: 52px; clip-path: inset(var(--fa-pt) 0 var(--fa-pb) 0 round 20px); }
-  .tabbar.fa-rail li { width: 52px; }
-  .tabbar.fa-rail a { height: 52px; border-radius: 20px; }
-  .tabbar.fa-rail a span { position: absolute; left: calc(100% + 12px); top: 50%; translate: -4px -50%; padding: 6px 10px; border-radius: 10px; background: var(--ink); color: var(--text); font-size: 13px; line-height: 16px; white-space: nowrap; box-shadow: var(--drop); opacity: 0; pointer-events: none; transition: opacity 150ms ease, translate 150ms var(--ease-settle); }
-  .tabbar.fa-rail a:focus-visible span { opacity: 1; translate: 0 -50%; }
-  @media (hover: hover) and (pointer: fine) { .tabbar.fa-rail a:hover span { opacity: 1; translate: 0 -50%; } }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tabbar.fa-rail ul::before, .tabbar.fa-rail svg, .tabbar.fa-rail a span { transition: opacity 150ms ease; }
-  .tabbar.fa-rail a:not(.on):hover svg { transform: none; }
-  [data-look='ascii'] .tabbar.fa-rail ul::before, [data-look='ascii'] .tabbar.fa-rail ul[data-dir='l']::before { transition: opacity 160ms; }
-}
-
-/* The places keep clear of the rail when the window is too narrow for both. */
-@media (max-width: 1360px) { html[data-edition='mvp'] body:has(.fa-rail) { padding-left: 76px; } }
-
 /* ── The dock at rest: the tray on the left, the ask in the middle (NAV-02, NAV-03) ── */
 .fa-dock-rest { position: absolute; inset: 4px; z-index: 1; display: flex; align-items: center; gap: 4px; transition: opacity 240ms ease 80ms, filter 240ms ease 80ms, scale var(--morph) var(--ease-settle); }
 .navp-bar.open .fa-dock-rest { opacity: 0; filter: blur(4px); scale: 0.96; pointer-events: none; transition: opacity 150ms ease, filter 150ms ease, scale var(--morph) var(--ease-settle); }
@@ -60,10 +15,6 @@
   .fa-tray-btn:hover { color: var(--icon-on); background: var(--glass-on); }
   .fa-ask:hover { color: var(--text); background: var(--glass-on); }
 }
-
-/* The keys, shown once (NAV-06). It sits under the rail so it points at what it explains. */
-.fa-keys { position: fixed; left: 20px; top: calc(50% + 218px); z-index: 32; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-near); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); font-size: 13.5px; color: var(--soft); animation: fa-rise 240ms var(--ease-settle) 600ms both; }
-.fa-keys kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 6px; font: inherit; font-size: 12px; font-weight: 700; color: var(--text); box-shadow: inset 0 0 0 1px var(--glass-line); }
 
 /* What's selected, at the start of the dock's chips (NAV-02). */
 .fa-subject { display: inline-flex; align-items: center; gap: 6px; height: 34px; max-width: 280px; padding: 0 6px 0 13px; border-radius: 80px; background: var(--glass-on); border: 1px solid var(--glass-line); color: var(--text); font-size: 13.5px; font-weight: 700; overflow: hidden; opacity: 0; translate: 0 8px; transition: opacity 120ms ease, translate 160ms ease; }
@@ -116,7 +67,7 @@
 @keyframes fa-rise { from { opacity: 0; transform: translateY(6px); } }
 @keyframes fa-fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .fa-tray--sheet, .fa-tray--ledger, .fa-tray--sheet .fa-tray-item, .fa-keys { animation-name: fa-fade; }
+  .fa-tray--sheet, .fa-tray--ledger, .fa-tray--sheet .fa-tray-item { animation-name: fa-fade; }
 }
 
 /* ── The dock's reply states (R-042, R-011, R-012, R-271) ── */
@@ -178,9 +129,9 @@
 
 /* What Plux thinks you know: each card is an object, its proof word the one coloured thing on it. */
 .fa-bel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
-.fa-bel { display: grid; grid-template-rows: auto auto 1fr auto; gap: 4px; padding: 14px 16px 12px; border-radius: 22px; background: var(--row); border: 0.5px solid var(--row-line); animation: fa-rise 240ms var(--ease-settle) both; animation-delay: calc(min(var(--i), 8) * 30ms); }
+.fa-bel { display: grid; grid-template-rows: auto auto 1fr auto; gap: 4px; padding: 14px 16px 12px; border-radius: 22px; background: var(--row); border: 0.5px solid var(--row-line); }
 .fa-bel-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.fa-bel-top b { font-size: 16px; line-height: 21px; font-weight: 700; overflow-wrap: anywhere; }
+.fa-bel-top b { font-size: 16px; line-height: 21px; font-weight: 700; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .fa-word { flex: none; padding: 2px 9px; border-radius: 80px; font-size: 12.5px; line-height: 18px; font-weight: 700; background: rgb(255 255 255 / 0.06); color: var(--soft); }
 .fa-word[data-word='Proven'] { background: color-mix(in srgb, var(--good) 22%, transparent); color: var(--text); }
 .fa-word[data-word='Shaky'] { background: color-mix(in srgb, var(--warm) 22%, transparent); color: var(--text); }
@@ -188,11 +139,8 @@
 .fa-bel-line { font-size: 14.5px; line-height: 20px; color: var(--text); text-wrap: pretty; }
 .fa-bel-why { font-size: 12.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
 .fa-bel-acts { margin-top: 6px; min-height: 34px; display: flex; align-items: center; }
-/* One main action per view: the dispute waits for the pointer or focus; a claim's offer is always there. */
-.fa-bel-acts .pill.ghosted { opacity: 0; transition: opacity 150ms ease; }
-.fa-bel:focus-within .fa-bel-acts .pill.ghosted { opacity: 1; }
-@media (hover: hover) and (pointer: fine) { .fa-bel:hover .fa-bel-acts .pill.ghosted { opacity: 1; } }
-@media (hover: none) { .fa-bel-acts .pill.ghosted { opacity: 1; } }
+/* Every row has That's wrong (YOU-10), kept quiet so the cards stay the main thing. */
+.fa-bel-acts .pill.ghosted { color: var(--soft); box-shadow: none; }
 
 /* The two reads: rings, and a quiet dotted ring until there's enough data. */
 .fa-reads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 4px 0 14px; }
@@ -200,7 +148,7 @@
 .fa-ring svg { grid-row: 1; width: 64px; height: 64px; rotate: -90deg; }
 .fa-ring-track { fill: none; stroke: rgb(255 255 255 / 0.08); stroke-width: 6; }
 .fa-ring.is-waiting .fa-ring-track { stroke-dasharray: 2 5; stroke-linecap: round; }
-.fa-ring-fill { fill: none; stroke: var(--primary); stroke-width: 6; stroke-linecap: round; stroke-dasharray: var(--v) 1; animation: fa-ring 700ms var(--ease-settle) 120ms both; }
+.fa-ring-fill { fill: none; stroke: var(--primary); stroke-width: 6; stroke-linecap: round; stroke-dasharray: var(--v) 1; animation: fa-ring 300ms var(--ease-settle) 80ms both; }
 @keyframes fa-ring { from { stroke-dasharray: 0 1; } }
 .fa-ring-num { position: absolute; left: 16px; width: 64px; text-align: center; font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
 
@@ -250,6 +198,10 @@
 .fa-model select { height: 34px; padding: 0 10px; border-radius: 10px; background: var(--row); color: var(--text); border: 1px solid var(--row-line); font: inherit; }
 .fa-settings .mv-voice { margin-top: 18px; }
 @media (prefers-reduced-motion: reduce) {
-  .fa-bel { animation-name: fa-fade; }
   .fa-ring-fill { animation: none; }
 }
+
+/* Dev-only test-data switch (break-ui): plain chrome at the top centre, out of the screen's way. */
+.fa-data-toggle { position: fixed; bottom: 84px; left: 24px; z-index: 2147483646; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: #e9e9e9; font: 12px/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; box-shadow: 0 2px 8px rgb(0 0 0 / 0.2); }
+.fa-data-toggle button { height: 24px; padding: 0 10px; border-radius: 999px; color: #555; }
+.fa-data-toggle button[aria-pressed='true'] { background: #fff; color: #111; box-shadow: 0 1px 2px rgb(0 0 0 / 0.15); }

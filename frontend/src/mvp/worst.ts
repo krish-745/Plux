@@ -22,3 +22,19 @@ export const WORST_TRAY: TrayItem[] = [
   { id: 'w6', kind: 'plan', title: 'Recursion review moved to tonight', why: '2 of 4 right since August.', state: 'settled', said: 'You approved' },
   ...Array.from({ length: 9 }, (_, i): TrayItem => ({ id: `wx${i}`, kind: 'plan', title: `Review ${['Graphs', 'Heaps', 'Hashing', 'Tries', 'DP', 'Greedy', 'Sorting', 'Joins', 'Indexes'][i]} tonight`, why: `${i + 1} of ${i + 3} right since October.`, state: 'done' }))
 ]
+
+/** You's worst case: long course names, Hindi, a claim, a missing evidence line, and huge counts. */
+export const WORST_SKILLS = [
+  { id: 'w-prob', t: 'Introduction to Probability, Statistics and Stochastic Processes for Engineers', proof: 'proven', ev: '12 of 12 without hints. Strong evidence.' },
+  { id: 'w-hi', t: 'डेटा संरचनाएँ और एल्गोरिदम', proof: 'fading', ev: 'अगस्त में सिद्ध, तब से 4 में से 2 सही' },
+  { id: 'w-claim', t: 'Recursion', proof: 'claimed', ev: '' },
+  { id: 'w-1', t: 'Go', proof: 'practising', ev: '1 of 1 right, 0 with a hint' },
+  { id: 'w-new', t: 'Distributed systems: consensus, replication and the CAP theorem in practice', proof: 'new', ev: '' },
+  { id: 'w-big', t: 'Arrays', proof: 'proven', ev: '1,284 of 1,301 without hints. Strong evidence.' }
+] as const
+export const WORST_MEMORY = [
+  { id: 'wm1', section: 'Goals', fact: 'Quant researcher at a proprietary trading firm in Mumbai, Singapore or London, by the end of the 2027 placement season', from: 'You told me on 3 Nov, in a chat about placements and what the first rounds look like', state: 'kept' },
+  { id: 'wm2', section: 'Coming up', fact: 'बहन की शादी, 18 से 20 दिसंबर', from: 'You said it in the dock on 28 Nov', state: 'proposed' },
+  { id: 'wm3', section: 'About you', fact: 'J', from: 'From 1 session', state: 'kept' },
+  { id: 'wm4', section: 'This semester', fact: 'CS201/CS204/MA202/HS101-SupplementaryExaminationWindow', from: 'From the institute calendar', state: 'kept' }
+] as const
