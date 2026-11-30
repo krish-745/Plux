@@ -40,13 +40,13 @@ function read<T extends string>(key: string, ok: readonly T[], fallback: T): T {
 }
 
 const browser = typeof window !== 'undefined'
-/* 2026-11-30: Kubai two-tone became the default set (taste.md > Icons); the old default 'mx' never animates.
-   Every visit saved 'mx' before, so forget that saved choice once; a set picked after this is kept. */
+/* 2026-11-30 (later): our own Plux set is the default (product lead; taste.md > Icons). Kubai stays as an A/B option.
+   Earlier visits saved 'mx' or 'kubai', so forget that saved choice once; a set picked after this is kept. */
 if (browser) {
   try {
-    if (localStorage.getItem('plux-icons-v') !== '2') {
+    if (localStorage.getItem('plux-icons-v') !== '3') {
       localStorage.removeItem('plux-icons')
-      localStorage.setItem('plux-icons-v', '2')
+      localStorage.setItem('plux-icons-v', '3')
     }
   } catch {
     /* No storage: the default holds. */
@@ -56,7 +56,7 @@ export const look = proxy({
   /* The look is never remembered. The product is glass with its glow from below, now set in ASCII ('ascii', the default);
      ?look=glass shows it as before and ?look=desk the shelved Night desk, so a test can never leave someone stuck in one. */
   look: browser ? (({ desk: 'desk', glass: 'glass' } as Record<string, Look>)[new URLSearchParams(location.search).get('look') ?? ''] ?? 'ascii') : ('ascii' as Look),
-  icons: browser ? read<IconSet>('icons', ['mx', 'plux', 'kubai'], 'kubai') : ('kubai' as IconSet),
+  icons: browser ? read<IconSet>('icons', ['mx', 'plux', 'kubai'], 'plux') : ('plux' as IconSet),
   ground: browser ? read<Ground>('ground', ['toner', 'field', 'lens'], 'lens') : ('lens' as Ground)
 })
 
