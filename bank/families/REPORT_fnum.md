@@ -45,3 +45,20 @@ answers and rounding, deterministic output bytes, skill spread, formats and
 score spread.
 
 Commit: `bank: round founder numbers cases (tech-1)`.
+
+## Founder judgement MCQs
+
+The family has 48 hand-authored items: 12 on customer interviews, 12 on
+choosing a beachhead, 12 on prioritisation, and 12 on problem framing. The
+prioritisation set includes six RICE comparisons and six mandatory-constraint
+decisions. RICE keys are computed from the inputs and independently checked
+using integer cross-products; cases with a disagreement are omitted.
+
+There are 16 items in each difficulty band. Raw score counts are 4: 5, 5: 3,
+6: 5, 7: 3, 8: 5, 9: 3, 10: 5, 11: 3, 12: 5, 13: 4, 14: 4,
+15: 3. Keys A, B, C and D each occur 12 times. Every tested founder skill has
+at least two items per band; sources are attributed and anchors are paraphrases.
+
+`kb\.venv\Scripts\python.exe -m pytest -q bank -p no:cacheprovider`:
+`44 passed in 0.81s`. The required 10% human sample review has not yet been
+performed. Source pages were not accessed during this offline task.
