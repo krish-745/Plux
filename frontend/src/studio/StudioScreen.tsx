@@ -1,8 +1,8 @@
 'use client'
 /**
  * The Studio: where design gets reviewed and tried, apart from the product's own screens.
- * #studio is the index, #studio/plan the views PRD v2 still needs, #studio/lab the experiments,
- * #studio/cards the card art. The avatar lab stays its own route (/lab).
+ * #studio is the index, #studio/system the design system, #studio/lab the experiments, #studio/cards the card art,
+ * #studio/plan the views PRD v2 still needs. The avatar lab stays its own route (/lab).
  */
 import { useEffect, useState } from 'react'
 import Face from '@/base/Face'
@@ -11,32 +11,35 @@ import { MOODS, type MoodId } from '@/base/moods'
 import { LOGO_VARIANTS, type LogoVariant } from '@/base/logoStore'
 import { cx } from '@/base/cx'
 import CardsReview from '@/mvp/CardsReview'
+import SkillCard from '@/base/SkillCard'
+import { persona, type Proof, type Skill } from '@/base/journey'
+import HoloCard from '@/mvp/holo/HoloCard'
+import { holoOf, openSkill } from '@/mvp/holo/skill'
+import { openPack } from '@/mvp/holo/Pack'
 import { PLACES } from './plan'
+import { STUDIO_SUBS } from './subs'
+import SystemLab from './SystemLab'
+import DirectionLab from './DirectionLab'
 
 const LABS = [
+  { href: '#studio/system', title: 'Design system', note: 'Tokens and ui-sdk parts in our look, with live tweaks' },
   { href: '#studio/plan', title: 'Design plan', note: 'Every view PRD v2 needs, with what each is missing' },
-  { href: '#studio/lab', title: 'Experiments', note: 'Logo variants, avatar moods, the holo card' },
+  { href: '#studio/lab', title: 'Experiments', note: 'The holo card and pack, logo variants, avatar moods' },
   { href: '#studio/cards', title: 'Cards', note: 'Every card face and back, all 29 drawings' },
   { href: '/lab', title: 'Avatar lab', note: 'The engine: shapes, faces, tones, frozen frames' },
   { href: '#lessons', title: 'Lessons', note: 'The Board’s stock scenes and the player' },
   { href: '?dev#today', title: 'Dials', note: 'DialKit on any screen: add ?dev to the URL' }
 ]
 
-const SUBS = [
-  { id: '', label: 'Labs' },
-  { id: 'plan', label: 'Design plan' },
-  { id: 'lab', label: 'Experiments' },
-  { id: 'cards', label: 'Cards' }
-]
 
 export default function StudioScreen() {
   const sub = location.hash.split('/')[1] ?? ''
   return (
-    <main className={cx('studio', { wide: sub === 'cards' })}>
+    <main className={cx('studio', { wide: sub === 'cards' || sub === 'system' || sub === 'direction' })}>
       <header className="st-head">
         <Logo variant="full" height={30} />
         <nav className="st-tabs" aria-label="Studio">
-          {SUBS.map((s) => (
+          {STUDIO_SUBS.map((s) => (
             <a key={s.id} href={`#studio${s.id ? `/${s.id}` : ''}`} className={cx({ on: sub === s.id })} aria-current={sub === s.id ? 'page' : undefined}>
               {s.label}
             </a>
@@ -45,6 +48,8 @@ export default function StudioScreen() {
       </header>
       {sub === '' && <Labs />}
       {sub === 'plan' && <Plan />}
+      {sub === 'system' && <SystemLab />}
+      {sub === 'direction' && <DirectionLab />}
       {sub === 'lab' && <Experiments />}
       {sub === 'cards' && <CardsReview />}
     </main>
@@ -115,6 +120,7 @@ function Experiments() {
   return (
     <>
       <h1>Experiments</h1>
+      <Holo />
 
       <section className="st-exp">
         <h2>Logo variants</h2>
@@ -155,12 +161,51 @@ function Experiments() {
         </div>
       </section>
 
-      <section className="st-exp">
-        <h2>Holo card and pack</h2>
-        <p className="st-note">
-          Built on <code>wbs/1.3-holo-card</code> (foil, depth on hover, the pack you tear open), not merged into this prototype yet. It lands here once it is.
-        </p>
-      </section>
     </>
+  )
+}
+
+const PROOFS: Proof[] = ['proven', 'practising', 'fading', 'new']
+const PROOF_NAME: Record<Proof, string> = { proven: 'Proven', practising: 'Practising', fading: 'Fading', new: 'New', claimed: 'Claimed' }
+
+/** one real card per proof state, so every foil can be judged side by side */
+function cardsByProof() {
+  const all = persona().branches.flatMap((b) => b.skills)
+  return PROOFS.map((p) => all.find((s) => s.proof === p)).filter((s): s is Skill => !!s)
+}
+
+function Holo() {
+  const cards = cardsByProof()
+  const proven = cards.find((c) => c.proof === 'proven') ?? cards[0]
+  return (
+    <section className="st-exp">
+      <h2>Holo card and pack</h2>
+      <p className="st-note">Move the pointer over a card to turn it in the light. Open one to see it fly out and turn over; the pack is the moment a card turns Proven.</p>
+      <div className="st-holo">
+        {cards.map((s) => (
+          <figure key={s.id}>
+            <HoloCard className="st-holo-card" active {...holoOf(s)}>
+              <SkillCard skill={s} />
+            </HoloCard>
+            <figcaption>
+              {PROOF_NAME[s.proof]} · {s.t}
+            </figcaption>
+            <button className="pill small" onClick={(e) => openSkill(e.currentTarget.closest('figure')!.querySelector('.st-holo-card')!, s)}>
+              Open
+            </button>
+          </figure>
+        ))}
+      </div>
+      {proven && (
+        <div className="st-live-ctl st-holo-ctl">
+          <button className="pill accent" onClick={(e) => openPack(proven, { home: e.currentTarget })}>
+            Prove {proven.t}: open a pack
+          </button>
+          <a className="pill small" href="#dev/holo">
+            Bare holo page
+          </a>
+        </div>
+      )}
+    </section>
   )
 }

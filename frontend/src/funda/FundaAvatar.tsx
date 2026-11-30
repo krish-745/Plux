@@ -137,8 +137,16 @@ export default function FundaAvatar({ state, size = 320, expression = 'neutre', 
       L.engine.setLook({ ...look, yaw: nx * YAW_MAX, spin: 0 }, L.clock)
       L.aiming = true
     }
+    /* Offscreen or in a background tab nothing is seen, so the loop idles instead of drawing. */
+    let shown = true
+    const io = typeof IntersectionObserver !== 'undefined' && canvas.current ? new IntersectionObserver(([e]) => (shown = !!e?.isIntersecting)) : null
+    if (io && canvas.current) io.observe(canvas.current)
     const tick = (ms: number) => {
       raf = requestAnimationFrame(tick)
+      if (!shown || document.hidden) {
+        last = 0
+        return
+      }
       L.clock += last ? Math.min((ms - last) / 1000, 0.064) : 0
       last = ms
       const p = props.current
@@ -165,6 +173,7 @@ export default function FundaAvatar({ state, size = 320, expression = 'neutre', 
     else raf = requestAnimationFrame(tick)
     return () => {
       cancelAnimationFrame(raf)
+      io?.disconnect()
       window.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerleave', onLeave)
     }

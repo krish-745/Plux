@@ -24,6 +24,8 @@ Style: 2 spaces, single quotes, no semicolons.
 | `src/base/*.css` | All styling: `base.css`, `transitions.css`, `bencho.css`, and `dialkit.css` (vendored, see below) |
 | `src/funda/` | Funda's avatar: `FundaAvatar.tsx` draws the engine on a canvas, `register.ts` swaps in Funda's head and face, `FundaLab.tsx` is the lab |
 | `src/mvp/` | What `/mvp` adds, behind `useMvp()`: the change log (`log.ts`), the next-step rule (`next.ts`), the institute calendar, the dock's sample replies (`professor.ts`), the Fork and Admin screens |
+| `src/studio/` | Dev only (`?dev` on `/mvp`): the switcher (bottom left), the Studio (`#studio`: design system, experiments, cards, design plan) and the briefs for views PRD v2 still needs (`#todo/<id>`, from `plan.ts`) |
+| `src/base/ui.css` | ui-sdk parts in Plux's look. ui-sdk (`@ui-sdk/react`, pinned) ships behaviour only; style its parts here by `data-slot` and state attributes, from base.css tokens |
 | `src/scenes/` | The Board's generated lessons: the scene contract (`types.ts`), eight components that compute their own answers, the validator, stock scenes and the player. Framework-free except the `.tsx` files |
 | `src/bot/` | The avatar engine from bloub (MIT, `LICENSE`). Framework-free |
 | `src/i18n/`, `src/ui/` | bloub's translation layer, gaze and storage helpers, still used by the engine and the lab |

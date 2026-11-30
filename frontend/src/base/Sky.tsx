@@ -2,18 +2,56 @@
 import { useEffect, useRef } from 'react'
 import { skyDials } from './skyDials'
 import { skyTones } from './theme'
+import { look } from './look'
+
+/** Light to dense, set in Allo: the ramp the ASCII glow picks from (look 'ascii'). */
+const RAMP = ' .·:-=+*#%'
+const TILE_W = 24
+const TILE_H = 36
+function glyphAtlas() {
+  const c = document.createElement('canvas')
+  c.width = TILE_W * RAMP.length
+  c.height = TILE_H
+  const g = c.getContext('2d')!
+  g.fillStyle = '#fff'
+  g.textAlign = 'center'
+  g.textBaseline = 'middle'
+  g.font = '640 26px Allo, ui-sans-serif, sans-serif'
+  for (let i = 0; i < RAMP.length; i++) g.fillText(RAMP[i]!, i * TILE_W + TILE_W / 2, TILE_H / 2 + 1)
+  return c
+}
 
 const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'
 const FS = `precision highp float;
 uniform vec2 R;uniform float T,S,W,G,B;uniform vec2 D;uniform vec3 C0,C1,C2,C3;
+uniform float AS;uniform sampler2D A;uniform float N;uniform vec2 CELL;uniform vec2 P;uniform float E;uniform float TH;uniform float RT;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.52,s=0.;mat2 m=mat2(.8,.6,-.6,.8);for(int i=0;i<4;i++){s+=a*n(p);p=m*p*1.92+11.;a*=.47;}return s*1.08;}
-void main(){vec2 uv=gl_FragCoord.xy/R.y;float y=gl_FragCoord.y/R.y;
+float field(vec2 fc){vec2 uv=fc/R.y;float y=fc.y/R.y;
 vec2 p=uv*mix(.9,4.2,S)+D*T;
 vec2 q=vec2(fbm(p+.09*T),fbm(p+vec2(5.2,1.3)-.07*T));
-float f=fbm(p+W*2.4*q);f+=(y-.55)*.2;
-vec3 c=mix(C0,C1,smoothstep(.16,.42,f));c=mix(c,C2,smoothstep(.38,.62,f));c=mix(c,C3,smoothstep(.56,.86,f)*B);
+float f=fbm(p+W*2.4*q);return f+(y-.55)*.2;}
+vec3 tone(float f){vec3 c=mix(C0,C1,smoothstep(.16,.42,f));c=mix(c,C2,smoothstep(.38,.62,f));return mix(c,C3,smoothstep(.56,.86,f)*B);}
+void main(){
+float f=field(gl_FragCoord.xy);vec3 c=tone(f);
+if(AS>0.){
+  /* The glow, set in type: the same sky read once per cell, its brightness picking an Allo glyph, lit in the sky's own colour.
+     The smooth sky stays underneath, dimmed, so the glow still glows and the type carries its bright parts. */
+  vec2 id=floor(gl_FragCoord.xy/CELL);vec2 uv=fract(gl_FragCoord.xy/CELL);
+  float fc=field((id+.5)*CELL);
+  float pd=length((id+.5)*CELL-P);
+  float d=smoothstep(TH,.92,fc);
+  d+=E*.6*exp(-pd/130.)*(.55+.45*sin(pd*.08-RT*6.));   /* the pointer stirs the type near it */
+  d=clamp(d,0.,.999);
+  /* Twinkle: now and then a cell steps one glyph up or down the ramp, so the glow reads as live type, not a texture. */
+  float tw=h(id+floor(RT*2.5+h(id)*7.));
+  float g=clamp(floor(d*N+(tw-.5)*1.4*step(.04,d)),0.,N-1.);
+  float a=texture2D(A,vec2((g+uv.x)/N,1.-uv.y)).a;
+  vec3 lit=tone(fc)*1.9+vec3(.06,.045,.03);
+  c=mix(c,c*(.92-.2*d),AS);
+  c=mix(c,lit,a*AS*d*(.4+.6*d));
+}
 c+=(h(gl_FragCoord.xy)-.5)*G;gl_FragColor=vec4(c,1.);}`
 
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as [number, number, number]
@@ -54,7 +92,33 @@ export default function Sky({ tones, still }: { tones?: string[]; still?: boolea
     g.enableVertexAttribArray(0)
     g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0)
     const u = (name: string) => g.getUniformLocation(pr, name)
-    const U = { R: u('R'), T: u('T'), S: u('S'), W: u('W'), G: u('G'), B: u('B'), D: u('D'), C: [u('C0'), u('C1'), u('C2'), u('C3')] }
+    const U = { R: u('R'), T: u('T'), S: u('S'), W: u('W'), G: u('G'), B: u('B'), D: u('D'), C: [u('C0'), u('C1'), u('C2'), u('C3')], AS: u('AS'), A: u('A'), N: u('N'), CELL: u('CELL'), P: u('P'), E: u('E'), TH: u('TH'), RT: u('RT') }
+    /* The pointer, in canvas pixels (bottom-left origin), and how much it moved lately. */
+    const ptr = { x: -9999, y: -9999, e: 0 }
+    const onMove = (e: PointerEvent) => {
+      const b = c.getBoundingClientRect()
+      const nx = e.clientX - b.left
+      const ny = b.height - (e.clientY - b.top)
+      ptr.e = Math.min(1, ptr.e + Math.min(60, Math.hypot(nx - ptr.x, ny - ptr.y)) / 260)
+      ptr.x = nx
+      ptr.y = ny
+    }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) addEventListener('pointermove', onMove, { passive: true })
+    const tex = g.createTexture()
+    const upload = () => {
+      g.bindTexture(g.TEXTURE_2D, tex)
+      g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, glyphAtlas())
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR)
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR)
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE)
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE)
+      g.uniform1i(U.A, 0)
+      c.dataset.drawn = ''
+    }
+    upload()
+    document.fonts?.ready.then(upload)
+    g.uniform1f(U.N, RAMP.length)
+    g.uniform2f(U.CELL, 10, 15)
     colours = target().map(rgb)
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
     let t = 40
@@ -65,8 +129,13 @@ export default function Sky({ tones, still }: { tones?: string[]; still?: boolea
       const dt = last ? Math.min((ms - last) / 1000, 0.05) : 0
       last = ms
       const box = c.getBoundingClientRect()
-      const w = Math.max(2, Math.round(box.width / 2))
-      const h = Math.max(2, Math.round(box.height / 2))
+      /* Hidden (the desk look) or settled under reduced motion: nothing changes on screen, so skip the draw. */
+      if (box.width === 0 || box.height === 0) return
+      /* Half resolution is enough for a soft sky; the ASCII glow needs whole pixels so its glyphs stay crisp. */
+      const ascii = look.look === 'ascii'
+      const k = ascii ? 1 : 0.5
+      const w = Math.max(2, Math.round(box.width * k))
+      const h = Math.max(2, Math.round(box.height * k))
       if (c.width !== w || c.height !== h) {
         c.width = w
         c.height = h
@@ -74,6 +143,10 @@ export default function Sky({ tones, still }: { tones?: string[]; still?: boolea
       }
       if (!reduced && !live_.current.still) t += dt * skyDials.speed
       const goal = target().map(rgb)
+      const moving = (!reduced && !live_.current.still) || ptr.e > 0.01
+      const off = colours.some((v, i) => v.some((x, k) => Math.abs(goal[i]![k]! - x) > 0.002))
+      if (!moving && !off && c.dataset.drawn === `${w}x${h}${ascii}`) return
+      c.dataset.drawn = `${w}x${h}${ascii}`
       colours = colours.map((v, i) => v.map((x, k) => x + (goal[i]![k]! - x) * Math.min(1, dt * 7)) as [number, number, number])
       g.uniform2f(U.R, w, h)
       g.uniform1f(U.T, t)
@@ -81,6 +154,13 @@ export default function Sky({ tones, still }: { tones?: string[]; still?: boolea
       g.uniform1f(U.W, skyDials.warp)
       g.uniform1f(U.G, skyDials.noise)
       g.uniform1f(U.B, skyDials.crest)
+      g.uniform1f(U.AS, ascii ? 1 : 0)
+      ptr.e *= Math.pow(0.2, dt)
+      g.uniform2f(U.P, ptr.x, ptr.y)
+      g.uniform1f(U.RT, reduced ? 0 : ms / 1000)
+      g.uniform1f(U.E, ptr.e)
+      /* Today stays calm (the type only in the brightest clouds); elsewhere the glow carries more type. */
+      g.uniform1f(U.TH, document.documentElement.dataset.screen === 'today' ? 0.46 : 0.34)
       const d = DIR[skyDials.direction] ?? DIR.Left!
       g.uniform2f(U.D, d[0] * skyDials.wind, d[1] * skyDials.wind)
       colours.forEach((v, i) => g.uniform3f(U.C[i]!, v[0], v[1], v[2]))
@@ -90,7 +170,8 @@ export default function Sky({ tones, still }: { tones?: string[]; still?: boolea
 
     return () => {
       cancelAnimationFrame(raf)
-      gl?.getExtension('WEBGL_lose_context')?.loseContext()
+      removeEventListener('pointermove', onMove)
+      /* No loseContext(): a hot reload re-runs this effect on the same canvas and would get a dead context back. */
     }
   }, [])
 

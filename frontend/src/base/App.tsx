@@ -14,6 +14,13 @@ import './dialkit.css'
 import './transitions.css'
 import './bencho.css'
 import './base.css'
+import './ui.css'
+import './look-desk.css'
+import './look-ascii.css'
+import { look } from './look'
+import DeskGround from './DeskGround'
+import AsciiField from './AsciiField'
+import { useTrack } from './store'
 import '@/mvp/mvp.css'
 import '@/mvp/holo/holo.css'
 import '@/mvp/holo/pack.css'
@@ -29,6 +36,7 @@ import Sky from './Sky'
 import TopBar from './TopBar'
 import YouScreen from './YouScreen'
 import { Transition } from './Transition'
+import { cx } from './cx'
 import { useDials } from './dials'
 import AdminScreen from '@/mvp/AdminScreen'
 import ForkScreen from '@/mvp/ForkScreen'
@@ -43,7 +51,7 @@ import '@/scenes/scenes.css'
 import '@/studio/studio.css'
 import StudioScreen from '@/studio/StudioScreen'
 import TodoScreen from '@/studio/TodoScreen'
-import ReviewStrip from '@/studio/ReviewStrip'
+import Switcher from '@/studio/Switcher'
 
 const SCREENS = [
   { id: 'landing', label: 'Landing', c: LandingScreen },
@@ -88,14 +96,18 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
   useEffect(() => (mvp ? startPersist() : undefined), [mvp])
   const Current = list.find((s) => s.id === screen)!.c
   const inApp = ['today', 'map', 'you', 'fork'].includes(screen)
+  useEffect(() => {
+    document.documentElement.dataset.screen = screen
+  }, [screen])
   /* G1: on /mvp the screen strip and the dials are dev tools, shown only with ?dev in the URL. Every screen still opens by its hash. */
+  useTrack(look)
   const [dev] = useState(() => !mvp || new URLSearchParams(location.search).has('dev'))
 
   return (
     <Mvp.Provider value={mvp}>
       {inApp && (
         <div className="app-stage">
-          <Sky />
+          {look.look !== 'desk' ? <Sky /> : look.ground === 'toner' ? <DeskGround /> : <AsciiField />}
         </div>
       )}
       {inApp && <TopBar screen={screen} />}
@@ -105,7 +117,16 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
       {/* /mvp: the open card flies over every screen, so it sits outside the page transition's transformed box */}
       {mvp && <PackLayer />}
       {mvp && <OpenCardLayer />}
-      {dev && <ReviewStrip key={hash} screen={screen} screens={list.filter((s) => !['studio', 'todo', 'dev', 'lessons'].includes(s.id))} mvp={mvp} />}
+      {dev && mvp && <Switcher key={hash} screen={screen} screens={list} />}
+      {dev && !mvp && (
+        <nav className="proto" aria-label="Prototype screens">
+          {list.map((s) => (
+            <a key={s.id} href={`#${s.id}`} className={cx({ on: screen === s.id })}>
+              {s.label}
+            </a>
+          ))}
+        </nav>
+      )}
       {dev && <DialRoot position="bottom-right" theme="dark" defaultOpen={false} />}
     </Mvp.Provider>
   )

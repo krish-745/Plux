@@ -338,7 +338,7 @@
   [data-edition='mvp'] .home.mv-solo .h-centre { padding-top: 176px; }
   [data-edition='mvp'] .home.mv-solo { padding-bottom: 96px; }
   /* On a phone the big centred professor would take a third of the screen; it stays the hero at a smaller size. */
-  [data-edition='mvp'] .mascot.centre { top: 28px; left: calc(50vw - 66px); transform: scale(1); }
+  [data-edition='mvp'] .mascot.centre { --my: 28px; --mx: calc(50vw - 66px); transform: scale(1); }
   [data-edition='mvp'] .home.mv-solo .h-say h1 { font-size: 30px; }
   [data-edition='mvp'] .home.mv-solo .h-centre .pill.go { margin-top: 12px; height: 54px; }
   [data-edition='mvp'] .home.mv-sub { padding-top: 84px; }
@@ -460,7 +460,7 @@
 @media (hover: none) { .mv-askbar kbd { display: none; } }
 /* Room for the tiles and the ask bar without scrolling at 1440x900: the professor sits a little higher. */
 @media (min-width: 901px) {
-  [data-edition='mvp'] .mascot.centre { top: clamp(18px, 2.4vh, 64px); }
+  [data-edition='mvp'] .mascot.centre { --my: clamp(18px, 2.4vh, 64px); }
   /* HF2: at 1440x900 the tiles end 16px above the ask bar, so nothing sits under it at rest */
   [data-edition='mvp'] .home.mv-solo .h-centre { padding-top: clamp(184px, 22vh, 248px); }
   [data-edition='mvp'] .home.mv-solo .mv-peek { margin-top: 4px; }
