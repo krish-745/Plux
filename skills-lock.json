@@ -1,0 +1,110 @@
+{
+  "version": 2,
+  "skills": {
+    "animate": {
+      "source": "emilkowalski/skills",
+      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "sourceType": "github",
+      "skillPath": "skills/animate/SKILL.md",
+      "computedHash": "c622e29fa956aea703dc4e2b8726d9a017d438beb284a60bc3fdb2540c602102"
+    },
+    "animation-performance": {
+      "source": "emilkowalski/skills",
+      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "sourceType": "github",
+      "skillPath": "skills/animation-performance/SKILL.md",
+      "computedHash": "1ff92f577fc2b7781ed622fd4eb5e514c252cf5cb95c3661743cd127ee01290a"
+    },
+    "choreograph": {
+      "source": "emilkowalski/skills",
+      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "sourceType": "github",
+      "skillPath": "skills/choreograph/SKILL.md",
+      "computedHash": "a33a7cf57eacff502f833778eed62244fb5a890bb25124dacde73bcf8716218c"
+    },
+    "draw-icons": {
+      "source": "ronykax/skills",
+      "commit": "6a18c328c0573cd8eeb5a36eff7f2b869a107ddf",
+      "sourceType": "github",
+      "skillPath": "skills/draw-icons/SKILL.md",
+      "computedHash": "16914be7cb8aab76ea0438724f2b1dced791c387831c7b433b3515062528e762"
+    },
+    "emil-design-eng": {
+      "source": "emilkowalski/skills",
+      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "sourceType": "github",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
+      "computedHash": "e1b377ccde1d32743d1d3f7d8626629deb8055c9114d180c184697928cc66cc6"
+    },
+    "impeccable": {
+      "source": "pbakaus/impeccable",
+      "commit": "89dd7ea1627fa5a68fc528212293fa9e46ee8972",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "computedHash": "f67882e6c8a0707b0451dcf5e39ad8c592e04099987d5fc0fdbfca7e31752ae4"
+    },
+    "learn-taste": {
+      "source": "emilkowalski/skills",
+      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "sourceType": "github",
+      "skillPath": "skills/learn-taste/SKILL.md",
+      "computedHash": "edaec540d02abdad48727b7d769574d0ee42e79304826c899a7aba90ef0197c1"
+    },
+    "make-interfaces-feel-better": {
+      "source": "jakubkrehel/make-interfaces-feel-better",
+      "commit": "6d9f2f1df10e8ce2ae1708598a73b0506fb98794",
+      "sourceType": "github",
+      "skillPath": "skills/make-interfaces-feel-better/SKILL.md",
+      "computedHash": "076aa566b86b44e1691a4167ea88a85d6853c5f2eb00c39cc719ce5fa21d0731"
+    },
+    "migrate-design-system": {
+      "source": "design.how",
+      "sourceUrl": "https://design.how",
+      "sourceType": "well-known",
+      "computedHash": "815ea708f8b62ea41d018eef4900553b08c5e0d6f79bd4bd84641d411df132e8",
+      "wellKnownDigest": "sha256:2185dec3b203ef88b226d3f81c9bb79a4780506cbd76a2bcccdf75837906c61c"
+    },
+    "prototype": {
+      "source": "emilkowalski/skills",
+      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "sourceType": "github",
+      "skillPath": "skills/prototype/SKILL.md",
+      "computedHash": "00fb13a91dbb746e2be91ae4dd67c4cc1f9907351f2d404a0cc6c849be1ebd95"
+    },
+    "review-animations": {
+      "source": "emilkowalski/skills",
+      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "sourceType": "github",
+      "skillPath": "skills/review-animations/SKILL.md",
+      "computedHash": "50f1de2394b88bb3433eca1e30da6866a4e310963d872a66af20ca77fd77f07d"
+    },
+    "sharpen": {
+      "source": "cursor/plugins",
+      "commit": "4d5593ed7f5d978ab643800443aad3d8c131d289",
+      "sourceType": "github",
+      "skillPath": "harness/pstack/claude-code/skills/sharpen/SKILL.md",
+      "computedHash": "27a8957e6dbd9c1f50228592b1aa1ef5598aef14d4c2047213a740ecdbfc217f"
+    },
+    "token-mapping": {
+      "source": "design.how",
+      "sourceUrl": "https://design.how",
+      "sourceType": "well-known",
+      "computedHash": "2c999510b20fe188dd9e18f00907d5b392ff6584a11abdbfdf8a2557db63da53",
+      "wellKnownDigest": "sha256:9ccc2a7f31def44bfa4f84dd763b9671520dc6ab482ae47a368bd540a2eca8df"
+    },
+    "ui-review": {
+      "source": "design.how",
+      "sourceUrl": "https://design.how",
+      "sourceType": "well-known",
+      "computedHash": "3e1f2dbb302131c1df3d3c79a7e05060323a460d9e8eae456bc2b2804331b3c3",
+      "wellKnownDigest": "sha256:9b33e6d03a9433bd24c906461fd614bbc67f9c2a6ba6fa809e6d773bcd908eac"
+    },
+    "ui-sdk": {
+      "source": "vercel-labs/ui",
+      "commit": "a3bc191b4d96a4d6626f3408e4d48de27154b3ef",
+      "sourceType": "github",
+      "skillPath": "packages/core/skills/ui-sdk/SKILL.md",
+      "computedHash": "780dfb7ccc0917df009a10faee5dc13118d67b168d90b5befba9b86340688587"
+    }
+  }
+}

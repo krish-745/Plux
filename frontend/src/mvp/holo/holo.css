@@ -78,8 +78,8 @@
   inset: 0;
   pointer-events: auto;
   background: radial-gradient(60% 46% at 50% 46%, rgb(232 154 60 / 0.16), #0000 70%), radial-gradient(120% 90% at 50% 40%, rgb(var(--ground-rgb) / 0.9), rgb(var(--ground-rgb) / 0.97));
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: var(--scrim-blur);
+  backdrop-filter: var(--scrim-blur);
   opacity: 0;
   transition: opacity 300ms var(--ease-settle);
 }

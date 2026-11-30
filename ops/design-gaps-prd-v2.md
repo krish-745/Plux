@@ -1,0 +1,146 @@
+# Design gaps against PRD v2 (temporary note, 2026-11-30)
+
+**Temporary.** This note gets folded into the PRD parts (`03`, `05b`) and `ops/design-todo.md` after the product lead's feedback, then deleted. Not committed.
+
+**Read against:** PRD v2 on **main** (2.1-draft plus the 29 Nov endterm pass, 26 files). The `prd-v2` branch is the 19 Nov copy and is out of date. **Compared with:** the design prototype `/mvp` (`wbs/1.1-ui-prototype`, 7a945c1), the holo card and pack (`wbs/1.3-holo-card`, 345a14e), and MVP 1.1's `prototype/web` (`wbs/2.5-prototype-1-1`) where it has a screen the design prototype lacks.
+
+**Status words:** **Exists** = the screen is there and matches the PRD. **Partial** = the screen is there but misses PRD states or rules. **Missing** = no screen in any branch. **Elsewhere** = MVP 1.1 has it working but not in the Board look.
+
+**Priority:** **D0** = a P0 row cannot pass without this design. **D1** = P1 row in S2 or S3 with high judge visibility. **D2** = P1 or P2 that can wait or be cut. The P0 freeze is 2 Dec; S4 (3 to 6 Dec) takes no new features.
+
+## 1. Five gaps under everything
+
+These cut across every place. Fix them first, or every screen below needs reworking twice.
+
+| # | Gap | Today | PRD v2 says | Rows | Pri |
+| --- | --- | --- | --- | --- | --- |
+| G1 | **Which frontend is judged** | Two apps: the design prototype (Board, holo, avatar) and MVP 1.1 (real API, mock, admin) | Q-FRONT: MVP 1.1 as the base, design components ported in. Still listed as open in `10` §10.3 | All S2 rows | D0 |
+| G2 | **Navigation** | Floating tab bar with 4 places (Today, Plan, Board, You), prompt bar on top | A left rail of 6 places (adds Arena, Notebook), dock under every place, changes tray, one badge, keys `1` to `6` and `/` | NAV-01 to NAV-07; R-187, R-188, R-189 | D1 (structural) |
+| G3 | **Proof language** | Five words, including "You said so" and "Practising" (`journey.ts` `PROOF_WORD`; `ops/design-todo.md` still asks for 5 states) | Four words (Not started, In progress, Shaky, Proven) with a code-filled evidence line, plus a level (Beginner, Intermediate, Advanced), "Goal asks for Advanced", "not checkable yet" and "Read only" | MOD-01 to MOD-08, DAT-02; R-023, R-024, R-190, R-229 | **D0** |
+| G4 | **Who Plux is on screen** | **Settled (product lead, 2026-11-30):** no woman persona; Plux keeps its current face, the ink face in a cap that matches the brand mascot. PRD `03b` §5 updated; R-124 withdrawn | 03b §5, MOOD-01 to MOOD-04; R-198 | Done |
+| G5 | **States** | Mostly the happy path on sample data | Every model surface has a code-led fallback (PRN-12); loading names its step; offline, failed save, model down, over daily cap, no key | R-011, R-012, R-260, R-271, R-273, R-374 | **D0** |
+
+## 2. The map, by place
+
+### Onboarding
+
+| View | Status | Rows | What's lacking | Pri |
+| --- | --- | --- | --- | --- |
+| Hello, AI disclosure | Partial | PLX-01, R-041 | "Meet your professor" exists; no fixed "Plux is an AI" line; still says professor | D0 |
+| Teach-a-junior opener and test-out | Missing | LOOP-23, R-021 | The first screen after hello. 3-question test-out on the named topic, first proof under 3 min. Needs a "claim nothing" path to a micro-lesson | **D0** |
+| Rapid fire | Partial | LOOP-20, LOOP-21, R-020 | `check` step has 2 questions. Needs 3 to 8, early stop, no score shown, voice or text, a "found one gap" moment | **D0** |
+| Goal pick, "Not sure yet" | Partial | YAP-01 | Goal tiles exist. "Not sure yet" must open Just talk and end in 2 or 3 trial journeys | D1 |
+| Interest vs evidence, fit band | Missing | IVE-01, R-022, R-340 | Side-by-side per goal, no fit score; "how much your courses cover" | D1 |
+| When-then moment, week target | Missing | WHEN-01, ECO-04, R-160 | Moment chips ("after dinner"), 2 to 7 proof-days a week | D2 |
+| First screen is a question | Missing | LOOP-28, R-197 | Every later open starts on one loaded question, with "Not now" | D1 |
+
+### Today
+
+| View | Status | Rows | What's lacking | Pri |
+| --- | --- | --- | --- | --- |
+| Today layout | Partial | NAV-07, R-227 | Today has hand cards, Coming up, change cards, readiness. PRD wants one question, one next step, one "Also waiting" line with counts, and one number (proofs this week) plus the weekly ring. Today has more than that and needs cutting down | D1 |
+| Daily Deck (swipe) | Missing | DLY-01 to DLY-07, R-032, R-031 | Swipe cards: recall, teach-back, chocolate problem, outside check-in, insider, quest. Confidence tap. Finished-deck state. Exam-week quiet | **D0** |
+| Proactive to-dos | Partial | TODO-01 to TODO-04, R-038, R-125 | Coming up rows exist. Needs the to-do card (kind, why, place, time, how it's checked), Accept / Skip this with a reason, "Why this?", and the return check | **D0** |
+| Comeback | Missing | CMB-01 to CMB-04, R-048, R-195 | "Glad you're back" pose, warm-up question, optional "what got in the way?", smaller Today. Never a missed-day count | **D0** |
+| Streak, weekly ring, stop line | Partial | ECO-04, ECO-06, R-035, R-156, R-196 | Points and streak in the top bar. Needs the weekly ring with a 4-day target, the stop line with "Keep going", exam-day freeze | D1 |
+| Packs | Elsewhere (holo branch) | PACK-01 to PACK-09, R-150 | Holo pack opening is built. Needs charging and charged states, long-press contents, bronze, silver and gold looks, exam-week quiet | D1 |
+| Exam countdown | Partial | EXM-02, R-192 | A hard-coded mid-sem line. Needs real dates only, "When's your DS mid-sem?" ask, the after-exam "Which topics came up?" | D1 |
+| Continuity lines | Missing | KNW-20 to KNW-29, R-313, R-314 | Session-start line, promise-due chips, exam-passed chips, life-event line. One line, once, by code | D1 |
+| Weekly reckoning | Missing | OUT-13, KNW-25, PLX-10 | Monday: planned, proven, changed, one pattern, "anything outside?" | D2 |
+| Campus weather | Missing | OUT-12, R-143 | "This week is mad" link, 5-minute dose, what slips | D2 |
+| Class recap, .ics, booking | Missing | CLS-01, REM-01, REM-02, R-161, R-162, R-220 | Recap card after a class; end-of-session "Next: {moment}?" with a download | D2 |
+
+### Plan
+
+| View | Status | Rows | What's lacking | Pri |
+| --- | --- | --- | --- | --- |
+| The trail (top to bottom, cup) | Missing | TRL-01 to TRL-07, R-037 | Today's Journey is a left-to-right tree of tiles. Needs a vertical trail: stops, "you are here", the cup filling with readiness, head start. Q-TRAIL: does it replace Plan's main view or sit as a tab? | **D0** |
+| Trail extras | Missing | TRL-03 to TRL-06, TRL-08, R-157, R-207, R-225 | Cup facts, the peek past the cup, the 404, letter to future you, skip list | D2 |
+| Plan nodes and cards with levels | Partial | MOD-01 to MOD-08, R-023, R-024, R-190, R-229 | See G3. Also "Counts for {n} goals", "Opens {n} cards", "In {n} of our {m} past papers", the honest radar tag | **D0** |
+| Change cards | Partial | R-014, R-254 | Exist. Need plain words always, before and after, the factor that moved, Undo | **D0** |
+| Degree, Skills, Fork | Exists | PLAN-01, v0.2 §5 | Fork and Degree exist. Fit band, interest vs evidence and override (R-340 to R-343) are new | D1 |
+| Deep-goal maps | Missing | 03g §4, KG-04 | Quant, Designer, Founder, UPSC and higher-studies maps. Today only the software journey is drawn in full | D1 |
+| CPI runway | Missing | OUT-14, R-142 | SPI needed per term, or "not reachable" | D2 |
+| Exam view: what this paper asks | Missing | EXM-03, R-199 | Topics by count with the student's proof word, "Mock this paper" | D1 |
+
+### Board
+
+| View | Status | Rows | What's lacking | Pri |
+| --- | --- | --- | --- | --- |
+| Lesson player and stock scenes | Exists | BRD-10 to BRD-14, R-043 | 8 components, 10 stock scenes, side question, Save to notes | — |
+| Pointer and focus tags | Missing | BRD-22, BT-01 to BT-13, R-044 | Pencil points at the element before the word | **D0** |
+| Check first, then the lesson | Missing | LOOP-29 | Opening check; a pass proves the card and skips the lesson; a miss starts at the right step | D1 |
+| Generated lesson states | Missing | BRD-20, R-045, R-139 | "Drawing it out" thinking pose past 600 ms, fallback to stock without a seam, cached replay | D1 |
+| New components | Missing | BRD-21, R-140 | Timeline, source quote, argument map, case card, flowchart, chart, code runner, in the Board look | D1 |
+| Level-up moment, stamps | Missing | ECO-09, ECO-11 | "+{points}" and stamp after a pass; level-up moment | D1 |
+| Plux gets quieter, Catch it | Missing | BRD-24, BRD-25, R-223, R-224 | P2 | D2 |
+
+### Arena (new place)
+
+| View | Status | Rows | What's lacking | Pri |
+| --- | --- | --- | --- | --- |
+| Arena home | Missing | 03 §3.14, MOD-10, MOD-11, R-106 | What's offered for this goal, past results with feedback. The place itself doesn't exist | D1 |
+| Timed mock | Elsewhere (MVP 1.1 `/s/[sid]/mock`) | MOCK-01, R-028 | Works with a server lock in a plain kit. Needs the Board look, the results screen, Save on flagged and wrong (R-181), the sprint card on a weak mock | **D0** |
+| Practice, hints | Elsewhere (MVP 1.1 `/practise`) | R-034, R-130, R-165 | Hints free on goal cards (nudge, worked step, "just show me"), source labels "past paper, {year}" | **D0** |
+| Voice mock interview | Missing | M5, R-105 | Interview mode, step-out line, per-criterion report with quotes, text mode with no mic | D1 |
+| Role play, viva, answer writing, teach-back | Missing | M6 to M9, R-107 to R-110, R-371 | Scenario card, 12-turn cap, rubric report | D1 |
+| Studio: Canvas, Pad, Sheet, Talk, Game | Missing | STU-01 to STU-05, M12 to M23, R-355 to R-368 | Five workspaces, the report card, "Practised" never "Proven" before the gate. Build order: Game (quant), Canvas (designer), Sheet (founder) | D1 (Game), D2 (rest) |
+| Timed set, ghost run, chocolate problem | Missing | M3, M10, R-151, R-159 | "Your best", spoiler-free copyable result | D2 |
+
+### Notebook (new place)
+
+| View | Status | Rows | What's lacking | Pri |
+| --- | --- | --- | --- | --- |
+| Course notebook (slice A) | Partial (mock) | NB-01 to NB-04, NB-06, R-178 to R-181, R-185 | Only an in-memory "Words and notes" drawer. Needs the page, blocks drawn by code, live scenes, empty state, pane closed during checks | D1 |
+| Plux's edits as a diff | Missing | NB-05, R-182 | Proposal, diff, Accept, Decline, Edit, version history | D2 |
+| Make me notes, cheat sheet | Missing | NB-08, NB-09, R-184, R-186 | One-page download, drafts with citations | D2 |
+
+### You
+
+| View | Status | Rows | What's lacking | Pri |
+| --- | --- | --- | --- | --- |
+| What Plux thinks you know | Partial | YOU-10, R-221 | "What I know about you" and "Correct this" exist. Needs the four proof words, why ("2 passes, last 18 days ago"), "That's wrong" starting a 60-second check | D1 |
+| What Plux knows (memory) | Partial | KNW-33, KNW-34, YOU-12, R-305 | "What I've noticed" exists. Needs sections, source line per row, Edit, Forget, Keep, Pick-ups and Memory switches, Forget everything with its one confirmation, the empty state | D1 |
+| Stamp book, chalk tiers, shop | Missing | ECO-02, ECO-11, ECO-12, R-194 | Stamps, tiers, wallet, shop with limits | D2 |
+| Sure and right, solo rate | Missing | DLY-06, AIR-05, R-033, R-127 | Two small reads after enough data | **D0** (R-033) |
+| Settings | Partial | PLX-09, MDL-01 to MDL-04, R-046 | Tone exists (VoicePick). Needs Quick, Balanced, Deep with a speed hint; model menu only when more than one model; language | **D0** (R-046) |
+
+### Dock and Just talk
+
+| View | Status | Rows | What's lacking | Pri |
+| --- | --- | --- | --- | --- |
+| Dock | Partial | NAV-02, R-042, R-188 | Prompt bar with talk, photo and file, sample replies. Needs streaming with a tool-made card, answers about what's selected, quick capture, `/btw` | **D0** (R-042) |
+| Dock fallbacks | Missing | R-011, R-012, R-260, R-271, R-374 | Blocked request names the rule and offers the nearest option; slow or no model gets a code-led reply; "Out of words for today" | **D0** |
+| Changes tray | Missing | NAV-03, NAV-04, R-189 | Everything Plux changed today, Accept or Undo, the one badge | D1 |
+| Just talk (full screen) | Missing | YAP-01 to YAP-05, R-120, R-122 | Talk mode, trial journeys, switch rehearsal with carry-over and hours | D1 |
+| Voice states | Partial | VOX-01 to VOX-05, R-101 to R-104 | Talk button and listening state exist. Needs reflex line, thinking, speaking, barge-in, voice failed so text takes over, spoken "yes" leaves the card proposed | D1 (if the spike passed) |
+| Off the record, Keep this, abuse and distress lines | Missing | KNW-32, KNW-35, PLX-02, PLX-06, R-303, R-306 | Toggle and chip states; Steady pose | D1 |
+
+### Admin and eval lab
+
+| View | Status | Rows | What's lacking | Pri |
+| --- | --- | --- | --- | --- |
+| Admin console | Elsewhere (MVP 1.1, 10 pages) | R-007, R-025 to R-027, R-036, R-039, R-053, R-246 | Works in a plain kit. Judges see it, so it needs one pass on hierarchy and the judge presets' before and after diff, not the Board look | D1 |
+| Eval lab | Missing | EVL-01 to EVL-06 | Model grid, bars, held-out, review queue. Readable tables are enough | D2 |
+
+## 3. What I'd do in the next two days
+
+The P0 freeze is 2 Dec. In order, smallest change first:
+
+1. **Settle G1 and G4 with the leads** (half an hour). Every other line depends on which app we port into and which face Plux has.
+2. **G3, proof language on cards and Plan nodes** (D0). The four words, the evidence line, the level chip, "not checkable yet" and "Read only". This also fixes the stale rule in `ops/design-todo.md`.
+3. **Onboarding: teach-a-junior, test-out, rapid fire** (D0). It's the first 3 minutes a judge sees.
+4. **Today: Daily Deck and the to-do card** (D0), with Today cut down to one question, one next step and "Also waiting".
+5. **The trail with the cup** (D0). Answer Q-TRAIL first.
+6. **G5, the fallback and error states** for the dock and the model (D0). Cheap, and they stop a demo from breaking.
+7. **Arena shell with the mock in the Board look** (D0 for the mock), then the rail (G2) so Arena and Notebook have a home.
+
+Everything marked D2 stays out until after the freeze, or goes on the cut list (`08` §8.3).
+
+## 4. Questions for the product lead
+
+- **Q-FRONT:** is it settled that MVP 1.1 is the base and the design prototype's pieces get ported in? Design work goes into whichever app is judged.
+- ~~**Plux's face**~~ settled 2026-11-30: the current face stays, no woman persona.
+- **Q-TRAIL:** does the trail replace Plan's main view, or sit as a tab?
+- **Rail:** six places in a left rail means the floating tab bar goes. OK to replace it, keeping the prompt bar's look for the dock?
+- **Admin look:** fine to leave admin in MVP 1.1's plain kit with one readability pass?

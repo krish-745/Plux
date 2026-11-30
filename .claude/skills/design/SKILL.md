@@ -11,8 +11,10 @@ UX is 15% of the score, and it's how judges see personalisation, adaptation and 
 
 - The brief and the rubric: `docs/PS.md`.
 - Reading list and patterns: `docs/reading/design.md`.
-- Inspiration and reference products: `references/inspiration.md`.
-- The product itself: whatever the team has agreed so far. There's no spec yet, so ask before assuming a screen or feature exists.
+- The product lead's taste rules: `references/taste.md`. Read it before building or restyling any screen.
+- Inspiration and reference products: `references/inspiration.md` (the reference learning app's core tabs, AI video call and newer features first).
+- Copy: the `copy-voice` skill and `scripts/copy-lint.py`.
+- The product itself: whatever the team has agreed so far (`docs/product.md`; PRD v2 in `docs/prd_v2/` is a draft until the product lead agrees it, D008). Ask before assuming a screen or feature exists.
 
 ## Checklist for every screen
 
@@ -27,6 +29,8 @@ UX is 15% of the score, and it's how judges see personalisation, adaptation and 
 - **No guilt, no traps.** No streak nag, no "wait, don't go".
 - **Bundled, not fetched.** Fonts, icons and scripts ship with the app (PS section 5).
 - **Show it to a judge in 30 seconds,** or simplify.
+- **One framework across tabs.** Every core tab shares the header, type and spacing system before any tab gets its own polish.
+- **Sessions have a shape.** A voice check, mock or Just talk has an opener, free turns and a close that code triggers. Mistakes cost nothing mid-session; feedback comes after. Waits get a thinking pose, not a spinner.
 
 ## Craft rules
 
