@@ -1,0 +1,202 @@
+{
+ "g_mental_maths_sprint_0214": {
+  "nudge": "Find one tenth of 500 first, then scale it up by six.",
+  "step": "One tenth of 500 is 50. Multiply that by 6 to finish."
+ },
+ "g_mental_maths_sprint_0215": {
+  "nudge": "Find one tenth of 560 first, then scale it up by seven.",
+  "step": "One tenth of 560 is 56. Multiply that by 7 to finish."
+ },
+ "g_mental_maths_sprint_0216": {
+  "nudge": "Find one tenth of 630 first, then scale it up by two.",
+  "step": "One tenth of 630 is 63. Double that value to finish."
+ },
+ "g_mental_maths_sprint_0217": {
+  "nudge": "Find one tenth of 740 first, then scale it up by two.",
+  "step": "One tenth of 740 is 74. Double that value to finish."
+ },
+ "g_mental_maths_sprint_0218": {
+  "nudge": "Find one tenth of 760 first, then scale it up by eight.",
+  "step": "One tenth of 760 is 76. Multiply that by 8 to finish."
+ },
+ "g_mental_maths_sprint_0219": {
+  "nudge": "Find one tenth of 780 first, then scale it up by two.",
+  "step": "One tenth of 780 is 78. Double that value to finish."
+ },
+ "g_mental_maths_sprint_0220": {
+  "nudge": "Subtracting a whole number changes only the units part.",
+  "step": "Take 1 from the units digit 2. Keep the decimal part .5 unchanged."
+ },
+ "g_mental_maths_sprint_0221": {
+  "nudge": "Pad 2.8 with a zero so the hundredths line up before you subtract.",
+  "step": "Write 2.8 as 2.80. Start in the hundredths column and borrow a tenth if you need to."
+ },
+ "g_mental_maths_sprint_0222": {
+  "nudge": "Subtracting a whole number changes only the units part.",
+  "step": "Take 1 from the units digit 3. The decimal part stays as zero."
+ },
+ "g_mental_maths_sprint_0223": {
+  "nudge": "Pad 4.1 to two decimal places before subtracting 1.75.",
+  "step": "Write 4.1 as 4.10 and start the subtraction in the hundredths column."
+ },
+ "g_mental_maths_sprint_0224": {
+  "nudge": "Subtracting a whole number changes only the units part.",
+  "step": "Take 1 from the units digit 4. The tenths digit 4 stays unchanged."
+ },
+ "g_mental_maths_sprint_0225": {
+  "nudge": "Subtracting a whole number changes only the units part.",
+  "step": "Take 1 from the units digit 4. Keep the decimal part .9 unchanged."
+ },
+ "g_mental_maths_sprint_0226": {
+  "nudge": "Pad 5.7 so the hundredths line up before you subtract.",
+  "step": "Write 5.7 as 5.70. Subtract the hundredths first, then the tenths, then the units."
+ },
+ "g_mental_maths_sprint_0227": {
+  "nudge": "Pad 6.1 so the hundredths line up before you subtract.",
+  "step": "Write 6.1 as 6.10. Start in the hundredths column and borrow a tenth if you need to."
+ },
+ "g_mental_maths_sprint_0228": {
+  "nudge": "Subtracting a whole number changes only the units part.",
+  "step": "Subtract 2 from the units digit 6. Keep the decimal part .5 unchanged."
+ },
+ "g_mental_maths_sprint_0229": {
+  "nudge": "Write 7.0 with two decimal places so the hundredths column is there.",
+  "step": "Write 7.0 as 7.00. Subtract the hundredths first, borrowing across the zeros."
+ },
+ "g_mental_maths_sprint_0230": {
+  "nudge": "Write 1.50 as 1.5 so the tenths line up with 7.3.",
+  "step": "Write 1.50 as 1.5. Subtract the units first, then the tenths."
+ },
+ "g_mental_maths_sprint_0231": {
+  "nudge": "Subtracting a whole number changes only the units part.",
+  "step": "Take 1 from the units digit 7. Keep the decimal part .6 unchanged."
+ },
+ "g_mental_maths_sprint_0232": {
+  "nudge": "Pad 7.9 to two decimal places before subtracting 2.25.",
+  "step": "Write 7.9 as 7.90. Subtract the hundredths first, then the tenths, then the units."
+ },
+ "g_mental_maths_sprint_0233": {
+  "nudge": "40% is four tenths. Add the bracket before you take the percentage.",
+  "step": "Add 26 and 4 first. Then find one tenth of that total and multiply by 4."
+ },
+ "g_mental_maths_sprint_0234": {
+  "nudge": "50% is half, so add the bracket and then halve it.",
+  "step": "Add 29 and 5 first. Then halve the total."
+ },
+ "g_mental_maths_sprint_0235": {
+  "nudge": "30% is three tenths. Add the bracket before you take the percentage.",
+  "step": "Add 30 and 3 first. Then find one tenth of that total and multiply by 3."
+ },
+ "g_mental_maths_sprint_0236": {
+  "nudge": "40% is four tenths. Add the bracket before you take the percentage.",
+  "step": "Add 34 and 4 first. Then find one tenth of that total and multiply by 4."
+ },
+ "g_mental_maths_sprint_0237": {
+  "nudge": "70% is seven tenths. Add the bracket before you take the percentage.",
+  "step": "Add 40 and 7 to get the total. Find one tenth of that total and multiply by 7."
+ },
+ "g_mental_maths_sprint_0238": {
+  "nudge": "80% is eight tenths. Add the bracket before you take the percentage.",
+  "step": "Add 44 and 8 first. Then find one tenth of that total and multiply by 8."
+ },
+ "g_mental_maths_sprint_0239": {
+  "nudge": "20% is one fifth, so think about dividing by 5 once you know the total.",
+  "step": "Add 46 and 2 first. Then divide that total by 5."
+ },
+ "g_mental_maths_sprint_0240": {
+  "nudge": "30% is three tenths. Add the bracket before you take the percentage.",
+  "step": "Add 48 and 3 to get the total. Find one tenth of that total and multiply by 3."
+ },
+ "g_options_kelly_0001": {
+  "nudge": "Think about what a long call pays at expiry, then take off what you paid for it.",
+  "step": "At expiry the call pays the stock price minus the strike when that is positive, here $53 - 50$. Subtract the premium paid to get the profit per share."
+ },
+ "g_options_kelly_0002": {
+  "nudge": "Put-call parity links the call, put, stock and the present value of the strike. Rearrange it to isolate the call.",
+  "step": "Parity says $C + PV(K) = S + P$. Option A is a squared-off guess, but option C leaves out the stock price entirely, so rule it out. Build $C = S + P - PV(K)$ from the given stock and put prices."
+ },
+ "g_options_kelly_0003": {
+  "nudge": "The Kelly fraction balances your edge against the odds. Write the win chance p and the loss chance q.",
+  "step": "With net odds b, the Kelly fraction is $f = (bp - q)/b$, where $q = 1 - p$. Put in $b = 1$ and $p = 3/5$, so $q = 2/5$, and work out the numerator first."
+ },
+ "g_options_kelly_0004": {
+  "nudge": "A short seller collects the premium but owes the buyer whatever the call pays.",
+  "step": "A short call owes $\\max(S-K, 0)$ at expiry, and the seller keeps the premium. Option D is positive, yet a short call cannot gain when the stock finishes above the strike. Work out what the call owes at $S = 55$ and $K = 51$, then add the premium."
+ },
+ "g_options_kelly_0005": {
+  "nudge": "Put-call parity links the call, put, stock and the present value of the strike. Rearrange it to isolate the call.",
+  "step": "Parity says $C + PV(K) = S + P$. Move $PV(K)$ across to get $C = S + P - PV(K)$, then plug in the stock price and the put price."
+ },
+ "g_options_kelly_0006": {
+  "nudge": "Same Kelly idea: how far does your win chance sit above the loss chance, with even odds?",
+  "step": "With $b = 1$, the Kelly fraction is $f = p - q$, where $q = 1 - p$. Write $q$ for $p = 13/20$ over a denominator of 20, then take the difference."
+ },
+ "g_options_kelly_0007": {
+  "nudge": "A long put pays when the stock finishes below the strike.",
+  "step": "The put pays $K - S$ at expiry when that is positive, here $52 - 47$. Subtract the premium paid to get the profit. Option C adds the premium instead of subtracting it, so it is wrong."
+ },
+ "g_options_kelly_0008": {
+  "nudge": "Put-call parity links the call, put, stock and the present value of the strike. Rearrange it to isolate the call.",
+  "step": "Start from $C = S + P - PV(K)$. Option D leaves out the stock price, so it cannot be right. Add the stock and put prices, then subtract the present value of the strike."
+ },
+ "g_options_kelly_0009": {
+  "nudge": "With even odds, the Kelly fraction is the win chance minus the loss chance.",
+  "step": "With $b = 1$, $f = p - q$ where $q = 1 - p = 3/10$. Subtract $q$ from $p$ and reduce the fraction."
+ },
+ "g_options_kelly_0010": {
+  "nudge": "A short put keeps the premium but owes the buyer when the stock finishes below the strike.",
+  "step": "At expiry the short put owes $K - S$ when that is positive, here $53 - 47$. Net that amount against the premium collected. Option A is positive, but a short put cannot profit when the stock falls below the strike."
+ },
+ "g_options_kelly_0011": {
+  "nudge": "Put-call parity links the call, put, stock and the present value of the strike. Rearrange it to isolate the call.",
+  "step": "Use $C = S + P - PV(K)$. Option B leaves out the stock price, so it is wrong. Add the stock and put prices, then subtract the present value of the strike."
+ },
+ "g_options_kelly_0012": {
+  "nudge": "With even odds, the Kelly fraction is the win chance minus the loss chance.",
+  "step": "Write $q = 1 - p$ for $p = 3/4$, so $q = 1/4$. Take $p - q$ to get the fraction and reduce it."
+ },
+ "g_options_kelly_0013": {
+  "nudge": "A long call pays the stock price above the strike, minus the premium you paid.",
+  "step": "Work out $S - K$ at expiry, here $61 - 54$, then subtract the premium paid."
+ },
+ "g_options_kelly_0014": {
+  "nudge": "Put-call parity links the call, put, stock and the present value of the strike. Rearrange it to isolate the call.",
+  "step": "Start from $C = S + P - PV(K)$. Option D leaves out the stock price, so rule it out. Add the stock and put prices, then subtract the present value of the strike."
+ },
+ "g_options_kelly_0015": {
+  "nudge": "With even odds, the Kelly fraction is the win chance minus the loss chance.",
+  "step": "Write $q = 1 - p$ for $p = 4/5$. Then take $p - q$ and reduce the fraction."
+ },
+ "g_options_kelly_0016": {
+  "nudge": "A short call loses when the stock finishes above the strike, and the premium offsets part of that loss.",
+  "step": "The short call owes $S - K$ when that is positive, here $63 - 55$. Net that loss against the premium collected. Option B is positive, but a short call cannot gain when the stock finishes above the strike."
+ },
+ "g_options_kelly_0017": {
+  "nudge": "Put-call parity links the call, put, stock and the present value of the strike. Rearrange it to isolate the call.",
+  "step": "Use $C = S + P - PV(K)$. Add the stock price and put price, then subtract the present value of the strike."
+ },
+ "g_options_kelly_0018": {
+  "nudge": "With even odds, the Kelly fraction is the win chance minus the loss chance.",
+  "step": "Write $q = 1 - p$ for $p = 17/20$, so $q = 3/20$. Take $p - q$ over the common denominator of 20 and reduce."
+ },
+ "g_options_kelly_0019": {
+  "nudge": "A long put pays when the stock finishes below the strike.",
+  "step": "The put pays $K - S$ at expiry, here $56 - 47$. Subtract the premium paid. Option C adds the premium instead of subtracting it, so rule it out."
+ },
+ "g_options_kelly_0020": {
+  "nudge": "Put-call parity links the call, put, stock and the present value of the strike. Rearrange it to isolate the call.",
+  "step": "Use $C = S + P - PV(K)$. Option D leaves out the stock price, so rule it out. Add the stock and put prices, then subtract the present value of the strike."
+ },
+ "g_options_kelly_0021": {
+  "nudge": "With even odds, the Kelly fraction is the win chance minus the loss chance.",
+  "step": "Write $q = 1 - p$ for $p = 9/10$, so $q = 1/10$. Take $p - q$ and reduce the fraction."
+ },
+ "g_options_kelly_0022": {
+  "nudge": "A straddle pays from both legs, but you pay two premiums up front.",
+  "step": "At $S = 53$ only one leg pays: the call pays $S - K$ and the put expires worthless. Subtract the total premium for both options."
+ },
+ "g_options_kelly_0023": {
+  "nudge": "Parity uses the present value of the strike, not the strike itself.",
+  "step": "The present value is half of 150. Then use $C = S + P - PV(K)$ with the stock and put prices. Option A leaves out the stock price, so rule it out."
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "n_csx06_36ffa4_69534691_d1": {
+  "nudge": "Build the LCS table with one row for each letter of X.",
+  "step": "Fill the table, adding one on a match and otherwise taking the larger neighbour. Read the answer from the bottom-right cell."
+ },
+ "n_csx06_36ffa4_6c55236c_d1": {
+  "nudge": "Think about what removing a positive-weight cycle does to the total weight of the path.",
+  "step": "Cutting the cycle out leaves a path whose weight is the original weight minus the cycle's weight. Ask whether that smaller path makes p a non-shortest path. Rule out C: it reverses the sign of the cycle's weight."
+ },
+ "n_csx06_36ffa4_6d4ab16a_d1": {
+  "nudge": "A vertex cover must touch every edge, so check each edge in turn.",
+  "step": "For each set, check that every edge has an endpoint in it. Rule out D: vertex 4 alone misses the first two edges."
+ },
+ "n_csx06_36ffa4_6dfb6541_d1": {
+  "nudge": "Relax only changes d[v] when the route through u is cheaper.",
+  "step": "Add the edge weight to d[u] and compare the sum with d[v]. If the sum is smaller, d[v] takes the sum."
+ },
+ "n_csx06_36ffa4_712bfc68_d1": {
+  "nudge": "Check each pair of queens for a shared row, column or diagonal.",
+  "step": "Each row holds one queen, so check the columns, then the diagonals, by comparing row and column differences for each pair. Rule out A: every queen sits in its own row."
+ },
+ "n_csx06_36ffa4_71744e8e_d1": {
+  "nudge": "A greedy algorithm needs two properties to be safe.",
+  "step": "One property lets you commit to a locally best choice. The other says what remains is a smaller copy of the same problem. Rule out B: overlapping subproblems and recurrences are what dynamic programming needs."
+ },
+ "n_csx06_36ffa4_7176d2ae_d1": {
+  "nudge": "Find-Set tells you whether the two ends are already connected.",
+  "step": "If both ends have the same representative, adding the edge would close a loop. Rule out A: the check compares sets, not weights."
+ },
+ "n_csx06_36ffa4_71ad07a2_d1": {
+  "nudge": "Think about which composite numbers can pass the Fermat test without being caught.",
+  "step": "Special composites can fool the Fermat test because they have no Fermat witnesses. Miller-Rabin adds a check for non-trivial square roots of 1. Rule out B: a composite is not prime, so B misstates the problem."
+ },
+ "n_csx06_36ffa4_7598af65_d1": {
+  "nudge": "A path is limited by its weakest arc.",
+  "step": "Compare the three capacities and find the smallest. Rule out B: adding the capacities does not give a limit on a path."
+ },
+ "n_csx06_36ffa4_75ebdd15_d1": {
+  "nudge": "Count the shifts the matcher makes, then count the comparisons each shift costs.",
+  "step": "The number of shifts is the text length minus the pattern length, plus one. For each shift, see how many characters match before the first mismatch. Add up the comparisons over all shifts."
+ },
+ "n_csx06_36ffa4_770589c7_d1": {
+  "nudge": "Check each subset's sum against the target.",
+  "step": "Add the numbers in each option, and mark the subsets whose sum is exactly the target. More than one option can qualify."
+ },
+ "n_csx06_36ffa4_781ee66e_d1": {
+  "nudge": "A decision problem only answers yes or no. A search problem must also produce an answer.",
+  "step": "Compare what each version must output. Rule out D: both versions use three colours."
+ },
+ "n_csx06_36ffa4_79a5d8ff_d1": {
+  "nudge": "Look for a common subsequence first, then check whether a longer one is possible.",
+  "step": "Find a shared sequence of letters that appears in the same order in both words. Then test whether five shared letters can line up in one order. Rule out D: the two words share only five distinct letters, so six is impossible."
+ },
+ "n_csx06_36ffa4_7c48e1af_d1": {
+  "nudge": "Ask what would happen if a shorter route existed between the two middle vertices.",
+  "step": "Swap the shorter route into the path. That makes the whole path shorter, which contradicts the first choice. Rule out B: fewer edges does not mean lower weight."
+ },
+ "n_csx06_36ffa4_7cea265e_d1": {
+  "nudge": "Kruskal adds the lightest edges that do not close a loop.",
+  "step": "Sort the edges by weight, then add each one that joins two separate parts. Add up the weights of the edges you keep."
+ },
+ "n_csx06_36ffa4_7e5ff9aa_d1": {
+  "nudge": "Think about what happens each time you go round a negative cycle.",
+  "step": "Each lap lowers the path weight, so once the cycle is reachable the weight has no lowest value. Rule out A: zero would need the cycle to be absent."
+ },
+ "n_csx06_36ffa4_7e73a53a_d1": {
+  "nudge": "Think about how backtracking recovers when a column has no safe row.",
+  "step": "Undo the last placement and try the next row for that earlier queen. Rule out C: stopping at the first dead end is wrong, since other placements may still succeed."
+ },
+ "n_csx06_36ffa4_801b0862_d1": {
+  "nudge": "Kruskal only needs to know whether the two ends are already in one group.",
+  "step": "Use the group lookup for both endpoints and compare the results. Rule out D: the last added edge says nothing about cycles."
+ },
+ "n_csx06_36ffa4_821fb8b0_d1": {
+  "nudge": "Membership in NP needs a short proof for each yes answer that can be checked quickly.",
+  "step": "Define the certificate, design a polynomial-time verifier, and prove it accepts exactly the yes instances. Rule out C: a reduction from a known hard problem shows hardness, not membership."
+ },
+ "n_csx06_36ffa4_82265942_d1": {
+  "nudge": "A path can carry only as much as its weakest arc.",
+  "step": "Find the smallest capacity among the arcs of the path. Rule out D: a path's limit is its weakest arc, not the sum of its capacities."
+ },
+ "n_csx06_36ffa4_83752bb2_d1": {
+  "nudge": "The transitive closure adds pairs joined by a path, not only by a single edge.",
+  "step": "Trace which vertices can be reached from each other by following the edges forwards. Rule out D: vertex 3 has no outgoing edge, so nothing is reachable from it."
+ },
+ "n_csx06_36ffa4_843fd9b4_d1": {
+  "nudge": "Look for the best combination of items whose weights fit in the knapsack. Remember that items cannot be split.",
+  "step": "Try combinations of whole items that fit within the weight limit, and compare their total values. Rule out C: a total of $270 needs part of an item, which this problem does not allow."
+ },
+ "n_csx06_36ffa4_84f88d31_d1": {
+  "nudge": "Think about which kind of arrow in the table adds a letter to the answer.",
+  "step": "A diagonal arrow marks a matching letter. Check when the routine prints, relative to its recursive call. Rule out D: printing at every call would give all of X, not the common subsequence."
+ },
+ "n_csx06_36ffa4_84f90527_d1": {
+  "nudge": "Think about what each augmentation adds or subtracts.",
+  "step": "Each change is a sum or difference with the bottleneck. Ask whether the bottleneck is always an integer. Rule out A: nothing is rounded in the process."
+ },
+ "n_csx06_36ffa4_850c3d71_d1": {
+  "nudge": "Use Horner's rule and reduce modulo 13 after each digit.",
+  "step": "Start with the first digit, then multiply by 10 and add the next digit at each step, reducing modulo 13 each time."
+ },
+ "n_csx06_36ffa4_85abfb71_d1": {
+  "nudge": "Compare the total cost of staying on line 1 with the total of transferring from line 2.",
+  "step": "Add up the costs for each route, using the table values and the transfer time, and keep the smaller total. Rule out D: a transfer from line 1 to line 2 does not reach line 1 at station 4."
+ },
+ "n_csx06_36ffa4_870aa12e_d1": {
+  "nudge": "Follow the nearest-neighbour rule step by step and add up the distances.",
+  "step": "From each city, choose the closest unvisited city. Add the leg lengths, including the return to the start."
+ },
+ "n_csx06_36ffa4_88a007dd_d1": {
+  "nudge": "Think about what Union does to the sets, and what Find-Set returns afterwards.",
+  "step": "Union merges two sets into one. Check which option describes that merge. Rule out D: every vertex must stay in the tree, so none is removed."
+ },
+ "n_csx06_36ffa4_88a3d211_d1": {
+  "nudge": "A prime never has a witness, so think about which kind of mistake is still possible.",
+  "step": "A prime is never declared composite. Work out which kind of error remains possible when no witness is found. Rule out A: a prime has no witness, so the test never calls it composite."
+ },
+ "n_csx06_36ffa4_89ac8a32_d1": {
+  "nudge": "Use Markov's inequality on the Las Vegas running time.",
+  "step": "A wrong output needs the run to exceed four times the expected time. Apply the Markov bound with the constant four to get the probability."
+ },
+ "n_csx06_36ffa4_89fa1793_d1": {
+  "nudge": "A node should be processed only once, even if it is pushed again.",
+  "step": "When a popped node was already processed, decide whether to visit it again or ignore it. Rule out C: pushing it back would process it again later."
+ },
+ "n_csx06_36ffa4_8cd752a0_d1": {
+  "nudge": "Check each statement against Dijkstra's greedy step with nonnegative weights.",
+  "step": "Decide for each statement whether an extracted vertex's distance is final, and whether its edges are relaxed once. Check the statements about negative weights and about cycles separately."
+ },
+ "n_csx06_36ffa4_8dc1119b_d1": {
+  "nudge": "Count the distinct characters first. Each merge removes one tree.",
+  "step": "Count the distinct characters, including the space, then subtract the number of merges from that count."
+ },
+ "n_csx06_36ffa4_90f5ae7f_d1": {
+  "nudge": "Add up the capacities of the arcs that leave the source side.",
+  "step": "Identify which arcs go from S to T, and add their capacities. Ignore arcs that stay inside S or stay inside T."
+ },
+ "n_csx06_36ffa4_92020b24_d1": {
+  "nudge": "Find the longest suffix of the new string that is also a prefix of P.",
+  "step": "Form the new string from Q4 plus the letter a. Check its suffixes against the prefixes of P, starting from the longest. Rule out B: Q0 is the empty state, which is shorter than the match available."
+ },
+ "n_csx06_36ffa4_92f2868d_d1": {
+  "nudge": "Look at what each table entry needs before it can be computed.",
+  "step": "A cell uses the costs of its sub-chains, which must be finished first. Rule out D: the outer loop does not change a sum into a minimum."
+ },
+ "n_csx06_36ffa4_949b2a33_d1": {
+  "nudge": "The fastest finish at station j on line 1 comes from one of two previous states.",
+  "step": "Stay on line 1 from station j minus 1, or transfer from line 2 at that station. Take the smaller of the two totals. Rule out D: adding both finish times is never needed."
+ },
+ "n_csx06_36ffa4_958621e3_d1": {
+  "nudge": "Associativity keeps the product, but the cost can depend on the grouping.",
+  "step": "Check whether changing the grouping alters the matrix product, and separately whether it alters the scalar multiplication count. Rule out C: non-commutativity means the order cannot be swapped."
+ },
+ "n_csx06_36ffa4_975e2193_d1": {
+  "nudge": "One kind of cycle visits every vertex once; the other uses every edge once.",
+  "step": "Compare each definition with what the cycle must satisfy. Rule out D: Hamiltonian cycles exist in directed graphs as well as undirected ones."
+ },
+ "n_csx06_36ffa4_99bf4bbf_d1": {
+  "nudge": "Relax from a to b once a is extracted, and compare with the current estimate of b.",
+  "step": "Add the weight of a's edge to a's estimate. Compare that total with the current estimate of b and keep the smaller."
+ },
+ "n_csx06_36ffa4_9a02e019_d1": {
+  "nudge": "Verification checks a proposed answer; it does not find one from scratch.",
+  "step": "A verifier takes the input and a certificate, runs in polynomial time, and outputs yes or no. Rule out A: that describes solving, not verifying."
+ },
+ "n_csx06_36ffa4_9ae4610e_d1": {
+  "nudge": "Compare the direct edge with the route through y.",
+  "step": "Add the two weights along the route through y, then compare the total with the direct edge. Keep the smaller."
+ },
+ "n_csx06_36ffa4_9b0e5f88_d1": {
+  "nudge": "Huffman's algorithm builds a chain here, so code lengths follow the frequency ranks.",
+  "step": "Give the largest frequency the shortest code. Multiply each frequency by its code length, then add all the products."
+ },
+ "n_csx06_36ffa4_9b9fed67_d1": {
+  "nudge": "Each merge removes one tree from the count.",
+  "step": "Subtract the final number of trees from the starting number of trees."
+ },
+ "n_csx06_36ffa4_9bc832c8_d1": {
+  "nudge": "Count the passes and the number of edges relaxed in each pass.",
+  "step": "Multiply the number of passes, which is one fewer than the number of vertices, by the number of edges. The final check does not count."
+ },
+ "n_csx06_36ffa4_9bcb7b45_d1": {
+  "nudge": "NP-completeness needs two parts: membership in NP and hardness.",
+  "step": "Check membership in NP, then reduce a known NP-complete problem to X. Rule out D: reducing X to 3-SAT shows X is no harder than 3-SAT, not that X is hard."
+ },
+ "n_csx06_36ffa4_9e0275de_d1": {
+  "nudge": "Find the cheapest way to group the last three matrices first, then try each split of the whole chain.",
+  "step": "For each split point, add the costs of the two sides and the cost of the outer multiply. Keep the smallest total. Rule out A: 3500 is the cost of the sub-chain alone, not of the full chain."
+ },
+ "n_csx06_36ffa4_a25b1f52_d1": {
+  "nudge": "Follow the stack after each visit.",
+  "step": "Track what is pushed and popped step by step, and remember that nodes already on the stack are not pushed again. Then count what remains on the stack."
+ },
+ "n_csx06_36ffa4_a2be049b_d1": {
+  "nudge": "Think about the slowly growing function from the analysis of the union-find structure.",
+  "step": "The function grows so slowly that it is effectively constant for any input size you will meet. Rule out B: the logarithm grows much faster."
+ },
+ "n_csx06_36ffa4_a3d202d6_d1": {
+  "nudge": "Follow the queue, adding new neighbours to the back as each node is processed.",
+  "step": "Write the queue after each step and note the order of processing. Rule out D: no edge leads into node 0, so it is never reached."
+ }
+}

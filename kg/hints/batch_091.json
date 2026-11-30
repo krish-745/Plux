@@ -53,7 +53,7 @@
   },
   "g_design_mcq_0030": {
     "nudge": "Check whether the minimum square fits within the target.",
-    "step": "Compare the target?s width and height separately with the stated minimum."
+    "step": "Compare the target's width and height separately with the stated minimum."
   },
   "g_design_mcq_0031": {
     "nudge": "A research method should serve a particular uncertainty.",
@@ -88,7 +88,7 @@
     "step": "Some users rely on assistive technology. Consider whether the study includes their actual tools and needs."
   },
   "g_design_mcq_0039": {
-    "nudge": "Compare the sample?s location with the service?s reach.",
+    "nudge": "Compare the sample's location with the service's reach.",
     "step": "A single office may share circumstances that differ from other regions. Consider what experiences might be missing."
   },
   "g_design_mcq_0040": {
@@ -125,10 +125,10 @@
   },
   "g_design_mcq_0048": {
     "nudge": "Avoid embedding an evaluation in the question.",
-    "step": "The original wording suggests the button was easy to find. Consider an open question about the participant?s process."
+    "step": "The original wording suggests the button was easy to find. Consider an open question about the participant's process."
   },
   "g_design_mcq_0049": {
-    "nudge": "Invite the participant?s reasoning without supplying a direction.",
+    "nudge": "Invite the participant's reasoning without supplying a direction.",
     "step": "The pause is observable, but its cause is unknown. Consider a neutral prompt about what is happening for them."
   },
   "g_design_mcq_0050": {
@@ -185,7 +185,7 @@
   },
   "g_design_mcq_0063": {
     "nudge": "The two images have different purposes.",
-    "step": "The photo is the link?s only content; the flourish is decorative. Consider what each contributes to understanding or action."
+    "step": "The photo is the link's only content; the flourish is decorative. Consider what each contributes to understanding or action."
   },
   "g_design_mcq_0064": {
     "nudge": "Consider both operating the choices and leaving the menu.",
@@ -193,7 +193,7 @@
   },
   "g_design_mcq_0065": {
     "nudge": "The plan needs coverage of both audiences and a neutral goal.",
-    "step": "Compare who is recruited with the study?s two groups, then inspect whether the task gives away a route."
+    "step": "Compare who is recruited with the study's two groups, then inspect whether the task gives away a route."
   },
   "g_design_mcq_0066": {
     "nudge": "Treat recording and later reuse as separate consent questions.",

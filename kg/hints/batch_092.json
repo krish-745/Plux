@@ -81,7 +81,7 @@
   },
   "g_design_mcq_0087": {
     "nudge": "Distinguish an active upload from a completed one.",
-    "step": "Nothing currently acknowledges the action. Consider how the interface could show the operation?s current state."
+    "step": "Nothing currently acknowledges the action. Consider how the interface could show the operation's current state."
   },
   "g_design_mcq_0088": {
     "nudge": "The warehouse category is an internal concept.",
@@ -113,7 +113,7 @@
   },
   "g_design_mcq_0095": {
     "nudge": "Recovery must remain reachable when the user needs it.",
-    "step": "The action can still be reversed after navigation, but its control is gone. Trace the user?s path during that recovery window."
+    "step": "The action can still be reversed after navigation, but its control is gone. Trace the user's path during that recovery window."
   },
   "g_design_mcq_0096": {
     "nudge": "Compare the consequences of the two actions.",

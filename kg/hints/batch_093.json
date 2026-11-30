@@ -24,7 +24,7 @@
     "step": "A short label can tell readers what the chart is about. Consider where the detailed patterns and values could be presented accessibly."
   },
   "g_design_mcq_0123": {
-    "nudge": "Distinguish the symbol?s appearance from the information it represents.",
+    "nudge": "Distinguish the symbol's appearance from the information it represents.",
     "step": "A colour and shape describe what is drawn, but do not explain the compliance state. Look for a way to communicate that state in words."
   },
   "g_design_mcq_0124": {
@@ -129,11 +129,11 @@
   },
   "g_design_mcq_0149": {
     "nudge": "Look for words that prescribe feelings, actions, or evaluations.",
-    "step": "A task can state a goal without naming the control to use. Examine the rest of the wording for assumptions about the participant?s reaction."
+    "step": "A task can state a goal without naming the control to use. Examine the rest of the wording for assumptions about the participant's reaction."
   },
   "g_design_mcq_0150": {
     "nudge": "Consider the power dynamic after a participant criticises a design.",
-    "step": "The designer responds with a justification. Ask how that might affect the participant?s willingness to raise another concern."
+    "step": "The designer responds with a justification. Ask how that might affect the participant's willingness to raise another concern."
   },
   "g_design_mcq_0151": {
     "nudge": "Separate what participants did from what they said afterwards.",

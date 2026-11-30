@@ -1,0 +1,202 @@
+{
+  "n_csx02_e3d848_db5000c6_d1": {
+    "nudge": "Consider what the function receives when an array name is passed.",
+    "step": "The parameter refers to the original array elements. Trace one assignment through that reference, then apply the same reasoning to the rest."
+  },
+  "n_csx02_e3d848_e63f11c7_d1": {
+    "nudge": "An initial minimum should be a value that actually belongs to the input.",
+    "step": "Imagine every input exceeds 99999. Compare what happens with the fixed initial value and with the first array element."
+  },
+  "n_csx03_0667db_0c10e399_d1": {
+    "nudge": "Maintain tentative distances and relax outgoing edges from the closest unfinished vertex.",
+    "step": "Start with A at distance 0: its outgoing edges give tentative distances 10 for B and 3 for C. Finalise the smaller and continue."
+  },
+  "n_csx03_0667db_29666acc_d1": {
+    "nudge": "Compare the proposed route through E with the final distance already known for D.",
+    "step": "The route through E costs 3 + 2. Compare that candidate with D's finalised distance."
+  },
+  "n_csx03_0667db_3a41659f_d1": {
+    "nudge": "Relaxation retains the smaller of the current and candidate distances.",
+    "step": "The candidate via E is 3 + 6. Compare it with G's current label before deciding whether to update."
+  },
+  "n_csx03_0667db_3f2a1f99_d1": {
+    "nudge": "Add the distance to D to the weight of the outgoing edge.",
+    "step": "The relaxation candidate is $dist[D]+w(D,G)$, and G initially has infinite distance. Substitute the given values and compare."
+  },
+  "n_csx03_0667db_51270da2_d1": {
+    "nudge": "Consider whether a later edge could improve a vertex that was already finalised.",
+    "step": "Dijkstra assumes extending a path cannot reduce its cost. A negative edge breaks that assumption; consider the consequence for a finalised label."
+  },
+  "n_csx03_0667db_7acab0c2_d1": {
+    "nudge": "Compare paths by adding edge weights, and use the smallest tentative distance at each step.",
+    "step": "From A, D has tentative distance 1 and B has 2. Finalise D next and relax its outgoing edges before continuing."
+  },
+  "n_csx03_0667db_8d12f532_d1": {
+    "nudge": "After each finalisation, update outgoing neighbours before choosing the next smallest label.",
+    "step": "A starts at 0. Relaxing its edges gives B distance 10 and C distance 3; select the smaller and continue."
+  },
+  "n_csx03_0667db_93379d92_d1": {
+    "nudge": "Compute the candidate route through G and compare it with F's current label.",
+    "step": "Use $dist[G]+w(G,F)$ as the candidate and retain the smaller of that and 8."
+  },
+  "n_csx03_0667db_94b94933_d1": {
+    "nudge": "Relax the edge from B to D and compare it with the earlier candidates.",
+    "step": "Before B is processed, the route through C gives D a candidate of 3 + 8. Now calculate the route through B and take the smaller."
+  },
+  "n_csx03_0667db_9d934001_d1": {
+    "nudge": "Dijkstra relaxes outgoing edges of the vertex it finalises.",
+    "step": "List the outgoing edges of F. Use that list to determine which other labels can be examined in this step."
+  },
+  "n_csx03_0667db_a1322502_d1": {
+    "nudge": "Count the number of minimum searches and the work per search.",
+    "step": "There are V selections, each scanning up to V entries. Add the work for processing edges and compare the resulting terms."
+  },
+  "n_csx03_0667db_b6e4b66b_d1": {
+    "nudge": "Relax each outgoing edge separately, keeping the smaller label.",
+    "step": "The candidate for D is 2 + 3; compare it to D's existing label. Apply the same rule to E using its edge weight."
+  },
+  "n_csx03_0667db_baadef0c_d1": {
+    "nudge": "Think about the smallest unvisited label and what non-negative edges can do to a path.",
+    "step": "Any later route must pass through an unvisited vertex whose current distance is at least the chosen label. Consider whether adding non-negative weights can undercut it."
+  },
+  "n_csx03_0667db_c2c6e046_d1": {
+    "nudge": "Dijkstra chooses the smallest tentative distance among unfinalised vertices.",
+    "step": "Compare the three remaining labels 3, 8 and 5, ignoring vertices already finalised."
+  },
+  "n_csx03_0667db_c8d278af_d1": {
+    "nudge": "Relax the source edges, then pick the smallest tentative label.",
+    "step": "Starting at distance 0, the edges from A give candidates 2 for B and 1 for D. Compare them to determine the next selection."
+  },
+  "n_csx03_0667db_cef71a2a_d1": {
+    "nudge": "Add the edge weight to C's distance and compare with F's label.",
+    "step": "The candidate via C is 3 + 5. Compare it to the existing distance 9 and keep the smaller."
+  },
+  "n_csx03_0667db_eb06965e_d1": {
+    "nudge": "A relaxation compares the current label with a route through u.",
+    "step": "The proposed route to v costs $dist[u]+w(u,v)$. Compare that expression with $dist[v]$ to decide when to replace it."
+  },
+  "n_csx03_0667db_eef406ea_d1": {
+    "nudge": "Relax C's outgoing edges before selecting the next vertex.",
+    "step": "C gives candidate distances 3 + 4 to B, 3 + 8 to D and 3 + 2 to E. Compare these with existing labels, then select the smallest."
+  },
+  "n_csx03_077c14_24bbcc44_d1": {
+    "nudge": "Repeatedly divide by two and read remainders in reverse order.",
+    "step": "Divide 13 by 2: the quotient is 6 and the remainder is 1. Push that remainder and repeat with the quotient."
+  },
+  "n_csx03_077c14_3e6094f4_d1": {
+    "nudge": "Track opening brackets on a stack and match each closing bracket to its top.",
+    "step": "For each choice, push an opening bracket; when a closing bracket appears, check it against the most recent unmatched opener. Also check the stack at the end."
+  },
+  "n_csx03_077c14_5a33fa77_d1": {
+    "nudge": "Compare the stack's capacity with the number of successful pushes.",
+    "step": "A size-five array has indices 0 through 4. After five pushes, check the usual full-stack condition before attempting another write."
+  },
+  "n_csx03_077c14_6add86a7_d1": {
+    "nudge": "The most recently pushed value is removed first.",
+    "step": "After the three pushes, 30 is on top. Pop it, then read the remaining stack from its new top downward."
+  },
+  "n_csx03_077c14_b37fed0b_d1": {
+    "nudge": "Peek reads the current top without removing it.",
+    "step": "The last push puts 25 on top. Remove that node with pop, then inspect the new top."
+  },
+  "n_csx03_077c14_b4353947_d1": {
+    "nudge": "Each operation works at the top of the linked list.",
+    "step": "Push adds a head node, while pop and peek access the head. Ask whether any operation must traverse the remaining nodes."
+  },
+  "n_csx03_077c14_cf0d1225_d1": {
+    "nudge": "Display reads the stack; consider whether it changes the top.",
+    "step": "The final push puts 25 on top. After display, use the last-in-first-out rule to identify what pop removes."
+  },
+  "n_csx03_077c14_df43da7e_d1": {
+    "nudge": "Compare fixed array capacity with allocation of linked nodes.",
+    "step": "A linked stack allocates a node as needed. Consider which resource limits growth and whether pushing requires a traversal."
+  },
+  "n_csx03_077c14_e330f444_d1": {
+    "nudge": "A palindrome must match its reverse at every position.",
+    "step": "The first popped character matches the first input character. Compare the next popped character with the second input character."
+  },
+  "n_csx03_077c14_f24afa77_d1": {
+    "nudge": "Write down the stack after each operation, with the top on the right.",
+    "step": "After the three pushes the stack is [1, 2, 3]. Record the first pop, then process the remaining operations in order."
+  },
+  "n_csx03_09eb9e_04e281a4_d1": {
+    "nudge": "Look at the link from the last node.",
+    "step": "A circular list does not terminate in the usual way. Follow the last node's next pointer to see how traversal continues."
+  },
+  "n_csx03_09eb9e_0609dbfd_d1": {
+    "nudge": "Check the loop condition before printing each node.",
+    "step": "At the first node, NEXT is not the header, so print 10 and advance. Continue checking NEXT before each print."
+  },
+  "n_csx03_09eb9e_08bfb3eb_d1": {
+    "nudge": "Starting on the first node requires no move.",
+    "step": "One move takes ptr from node 1 to node 2. Count the links traversed to reach the final node."
+  },
+  "n_csx03_09eb9e_0c7cec80_d1": {
+    "nudge": "Distinguish the node being removed from its predecessor.",
+    "step": "The predecessor remains in the list and has its link changed to the header. Identify the pointer on the node that is removed."
+  },
+  "n_csx03_09eb9e_17951a32_d1": {
+    "nudge": "Closing the circle requires updating the old last node.",
+    "step": "With only a header pointer, locate the old last node before changing its link. Determine how many nodes that search may visit."
+  },
+  "n_csx03_09eb9e_28d6e394_d1": {
+    "nudge": "Count the loop prints and include the print after the loop.",
+    "step": "The loop stops when ptr is on the last node, before printing that node inside the loop. Account for the separate print afterwards."
+  },
+  "n_csx03_09eb9e_28dd4b11_d1": {
+    "nudge": "After insertion, the last link must close the circle at the new header.",
+    "step": "The new node points to the old first node. Identify which node the old last node must point to in order to reach the new first node."
+  },
+  "n_csx03_09eb9e_2c98d41e_d1": {
+    "nudge": "Think about where a forward walk goes after reaching the last node.",
+    "step": "The last link returns to the start instead of ending at NULL. Consider what this means for a traversal starting at an arbitrary node."
+  },
+  "n_csx03_09eb9e_349e2f1a_d1": {
+    "nudge": "The predecessor must be relinked when the final node is removed.",
+    "step": "ptr locates the last node. Consider which node must have its NEXT changed to the header, and how preptr helps find it."
+  },
+  "n_csx03_09eb9e_3627f5ff_d1": {
+    "nudge": "Identify which node leaves the list when the front is deleted.",
+    "step": "The header initially identifies the old first node. The last link is redirected to the next node; decide which node can then be freed."
+  },
+  "n_csx03_09eb9e_46cde6c6_d1": {
+    "nudge": "Count only NEXT fields, excluding the header pointer.",
+    "step": "The last node must link to the new first node. Check whether any other surviving node needs its NEXT changed."
+  },
+  "n_csx03_09eb9e_5b9eb2d8_d1": {
+    "nudge": "The last node is recognised by where its NEXT points.",
+    "step": "While the next node is not the header, ptr can move forward. Compare this condition with the choices and check where it stops."
+  },
+  "n_csx03_09eb9e_61eddd17_d1": {
+    "nudge": "The final node must close the circle.",
+    "step": "The assignment happens before the new node is linked, and later steps leave that field alone. Identify the node named by the header."
+  },
+  "n_csx03_09eb9e_782d5b4a_d1": {
+    "nudge": "Deleting the front makes the old second node the new front.",
+    "step": "Follow the old first node's NEXT once to locate the node that remains at the front."
+  },
+  "n_csx03_09eb9e_856872c5_d1": {
+    "nudge": "Look for positions where the header or the closing link must change.",
+    "step": "A middle insertion modifies adjacent links. Compare that with what must happen when the new node becomes first or last."
+  },
+  "n_csx03_09eb9e_8a51bc30_d1": {
+    "nudge": "preptr stays exactly one node behind ptr.",
+    "step": "At the stopping point ptr is on the final node. Find the immediately preceding node in the given sequence."
+  },
+  "n_csx03_09eb9e_9347937c_d1": {
+    "nudge": "The last node initially points to the node being removed.",
+    "step": "To maintain the circle, its NEXT must bypass the old first node. Consider why the algorithm needs a pointer to that last node."
+  },
+  "n_csx03_09eb9e_97cc5e1d_d1": {
+    "nudge": "Follow NEXT indices, not the numeric order of array positions.",
+    "step": "Start at index 1 and record H. Its NEXT is 4, so record the data there and continue for the remaining visits."
+  },
+  "n_csx03_09eb9e_98f71239_d1": {
+    "nudge": "The new last node must close the circle.",
+    "step": "After linking the old last node to 9, the new node is last. Its NEXT must point back to the header."
+  },
+  "n_csx03_09eb9e_da787df0_d1": {
+    "nudge": "The question states that the new link is set to the header.",
+    "step": "Identify the node named by the header, then apply the stated assignment to the NEXT field of node 6."
+  }
+}

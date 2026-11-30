@@ -1,0 +1,202 @@
+{
+  "g_design_cases_0032": {
+    "nudge": "Consider the meaning usually associated with the chosen colour.",
+    "step": "The text reports an error, while the brand accent is green. Compare the message with the expectation that colour creates."
+  },
+  "g_design_cases_0033": {
+    "nudge": "Check contrast and how the warning is communicated independently.",
+    "step": "Compare the light yellow foreground with white against the normal-text threshold, then consider whether colour is the only cue."
+  },
+  "g_design_cases_0034": {
+    "nudge": "Consider both horizontal tracking and separation between lines.",
+    "step": "At roughly 100 characters per line the eye travels a long way; examine the line height as a separate factor."
+  },
+  "g_design_cases_0035": {
+    "nudge": "Check both alignment and divisibility by the spacing grid.",
+    "step": "Divide the 20px margin by 8 and compare the left edges of the image, title, price, and button."
+  },
+  "g_design_cases_0036": {
+    "nudge": "Spacing affects which elements are perceived as a group.",
+    "step": "All six gaps are equal despite two distinct categories. Consider how within-group and between-group distances might differ."
+  },
+  "g_design_cases_0037": {
+    "nudge": "Compare the visual weight of the icons and labels.",
+    "step": "The icon is 12px while the label is 14px and bold. Consider which element needs more presence."
+  },
+  "g_design_cases_0038": {
+    "nudge": "Trace the reading order from the top of the page.",
+    "step": "Users meet fine print and pricing cards before the page heading. Consider which information establishes the page's purpose."
+  },
+  "g_design_cases_0039": {
+    "nudge": "Compare the given ratio with the threshold without rounding.",
+    "step": "The measured ratio is 4.48:1 and the required minimum is 4.5:1. Examine which proposed colour adjustment increases contrast."
+  },
+  "g_design_cases_0040": {
+    "nudge": "Separate a design recommendation from a conformance threshold.",
+    "step": "Both headings are regular and under 24px. Determine which contrast threshold applies before comparing the given ratio."
+  },
+  "g_design_cases_0041": {
+    "nudge": "Consider which issue most affects the ability to distinguish content levels.",
+    "step": "The heading and body share size and weight. Separately, divide each spacing value by 8 to identify grid deviations."
+  },
+  "g_design_cases_0042": {
+    "nudge": "Test each proposed ratio against the stated minimum.",
+    "step": "One proposed ratio is 4.48:1, slightly below 4.5:1. Compare the other choices, including the effect of darkening the background."
+  },
+  "g_design_cases_0043": {
+    "nudge": "Consider grouping, labels, and the stated grid independently.",
+    "step": "All tasks have equal spacing. First identify the two groups, then check whether padding values are multiples of 8."
+  },
+  "g_design_cases_0044": {
+    "nudge": "Classify the headings by the stated large-text rule.",
+    "step": "Each heading is at least 24px. Compare the given contrast ratio to the relevant threshold, then separately assess visual hierarchy."
+  },
+  "g_design_cases_0045": {
+    "nudge": "Check each label's contrast and the information conveyed beyond colour.",
+    "step": "All labels are normal text. Compare the amber pair with the required contrast and inspect the words alongside each status colour."
+  },
+  "g_design_cases_0046": {
+    "nudge": "Identify the AA contrast requirement before comparing other design concerns.",
+    "step": "The body is normal text and its stated ratio is below 4.5:1. Consider the line length and alignment separately."
+  },
+  "g_design_cases_0047": {
+    "nudge": "Trace the order in which users encounter the page's main elements.",
+    "step": "The page heading is below both the KPI cards and chart. Consider how that affects orientation before assessing grouping."
+  },
+  "g_design_cases_0048": {
+    "nudge": "Work through contrast, spacing, and scale as separate checks.",
+    "step": "Normalise the grey channel to 138/255 for luminance, divide each spacing value by 8, and compare adjacent type-size ratios."
+  },
+  "g_design_cases_0049": {
+    "nudge": "Consider what may have caused a participant's difficulty in the prototype.",
+    "step": "Several participants reported faint labels. Ask whether that legibility issue could affect their performance on the intended interaction task."
+  },
+  "g_design_cases_0050": {
+    "nudge": "Check text contrast, spacing, and hierarchy independently.",
+    "step": "Both text sizes are regular and below the stated large-text size. Compare their shared contrast to 4.5:1, then divide spacing by 8."
+  },
+  "g_design_cases_0051": {
+    "nudge": "Examine legibility and the visual structure of the table separately.",
+    "step": "The section heading and feature names have the same typography. Check their contrast and the distinction between symbols before ranking concerns."
+  },
+  "g_design_cases_0052": {
+    "nudge": "Compare the computed contrast with the normal-text threshold.",
+    "step": "The link is 14px regular text. Consider how changing its blue value affects contrast against white."
+  },
+  "g_design_cases_0053": {
+    "nudge": "Compare the button's edge with the input edges and the grid.",
+    "step": "The fields begin at 16px; the button begins at 22px. Check each position against multiples of 8."
+  },
+  "g_design_cases_0054": {
+    "nudge": "Look for a consistent reading edge and space around content.",
+    "step": "The paragraph and list use different alignment, and the content touches the border. Consider each issue independently."
+  },
+  "g_design_cases_0055": {
+    "nudge": "Distinguish heading hierarchy from paragraph readability.",
+    "step": "The heading and body share size and weight. Separately, inspect the paragraph's line length and line height."
+  },
+  "g_design_cases_0056": {
+    "nudge": "Check the paragraph and the radio-label relationships separately.",
+    "step": "Compare each radio label's distance to its own control and to the neighbouring control. Then examine line length and leading."
+  },
+  "g_design_cases_0057": {
+    "nudge": "Divide the larger heading size by the smaller.",
+    "step": "Compute 18/16 and compare it with the stated 1.2 recommendation; also consider that both weights are the same."
+  },
+  "g_design_cases_0058": {
+    "nudge": "Consider both reading order and the size difference between heading levels.",
+    "step": "The action appears before the title. Separately, compute the H1-to-H2 ratio from 17px and 16px."
+  },
+  "g_design_cases_0059": {
+    "nudge": "Compare the message's meaning with the colour's usual association.",
+    "step": "The text describes a successful update. Consider what the red styling may lead a user to expect."
+  },
+  "g_design_cases_0060": {
+    "nudge": "Can each status be distinguished without seeing its colour?",
+    "step": "The circles have the same shape and no persistent labels. Consider how someone would identify a state without colour perception."
+  },
+  "g_design_cases_0061": {
+    "nudge": "Look at both spacing and visual similarity in the header.",
+    "step": "The action has the same styling and gap as the navigation links. Consider how those cues affect whether it stands apart."
+  },
+  "g_design_cases_0062": {
+    "nudge": "Examine reading comfort and the number of alignment axes.",
+    "step": "The paragraph is long and tightly spaced. Compare the left edges of the label, input, and helper text as a separate issue."
+  },
+  "g_design_cases_0063": {
+    "nudge": "Check the caption's contrast and the heading scale independently.",
+    "step": "The caption is normal-sized text. Compare its foreground against white, then calculate 22/20 for the heading sizes."
+  },
+  "g_design_cases_0064": {
+    "nudge": "Trace the page order, section spacing, and grid values.",
+    "step": "The title comes after the table. Separately, check the gaps between sections and whether 14px is divisible by 8."
+  },
+  "g_design_cases_0065": {
+    "nudge": "Separate the contrast calculation from readability and alignment.",
+    "step": "Compare the given text colour's ratio to 4.5:1; then inspect the paragraph's line dimensions and the varying left edges."
+  },
+  "g_design_mcq_0001": {
+    "nudge": "The error must be understandable without relying on colour.",
+    "step": "The red border identifies a location visually. Consider how to explain the problem in words."
+  },
+  "g_design_mcq_0002": {
+    "nudge": "Identify which field failed and what went wrong.",
+    "step": "The failure concerns a postal code. Compare feedback that names it with a generic rejection."
+  },
+  "g_design_mcq_0003": {
+    "nudge": "A useful error names the missing information.",
+    "step": "The system knows the name is absent. Look for feedback that communicates that specific problem."
+  },
+  "g_design_mcq_0004": {
+    "nudge": "Consider a user who cannot perceive a visual mark.",
+    "step": "The validation knows both the field and its problem. Think about communicating those details in text."
+  },
+  "g_design_mcq_0005": {
+    "nudge": "Each detected error needs an identifiable explanation.",
+    "step": "There are two invalid fields. Consider whether one generic message helps the user locate and correct both."
+  },
+  "g_design_mcq_0006": {
+    "nudge": "The image also serves as the link's accessible content.",
+    "step": "A user needs to understand where the link leads. Consider the image's function in that context."
+  },
+  "g_design_mcq_0007": {
+    "nudge": "Does the flourish add information or perform an action?",
+    "step": "It is purely decorative. Consider whether announcing a description would add useful content."
+  },
+  "g_design_mcq_0008": {
+    "nudge": "The alternative should convey the chart's information.",
+    "step": "The sales trend is not described elsewhere. Consider what a reader who cannot see the chart needs to learn."
+  },
+  "g_design_mcq_0009": {
+    "nudge": "Name what activating the button does.",
+    "step": "There is no text alongside the icon. Consider the action the button performs."
+  },
+  "g_design_mcq_0010": {
+    "nudge": "Focus on the image's contribution to the story.",
+    "step": "The photo depicts a relevant event. Consider which information from that event a reader needs."
+  },
+  "g_design_mcq_0011": {
+    "nudge": "The field's purpose must remain available during entry.",
+    "step": "The placeholder disappears when typing begins. Consider where a lasting label could be associated with the input."
+  },
+  "g_design_mcq_0012": {
+    "nudge": "Identify both the field's purpose and the required input pattern.",
+    "step": "A date can be entered in several orders. Consider what guidance should remain visible alongside the field."
+  },
+  "g_design_mcq_0013": {
+    "nudge": "The two inputs collect different parts of a name.",
+    "step": "Identical labels do not distinguish the inputs. Consider what each one requests."
+  },
+  "g_design_mcq_0014": {
+    "nudge": "A symbol is useful only if its meaning is clear.",
+    "step": "The mark indicates a mandatory field, but users have not been told that. Consider how to convey the requirement."
+  },
+  "g_design_mcq_0015": {
+    "nudge": "An amount needs a unit to be interpreted correctly.",
+    "step": "The input requests a currency amount. Consider what context should accompany the field."
+  },
+  "g_design_mcq_0016": {
+    "nudge": "Trace the menu interaction without using a pointer.",
+    "step": "A user must be able to reach the trigger and operate the menu using the keyboard."
+  }
+}

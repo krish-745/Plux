@@ -1,0 +1,202 @@
+{
+ "g_probability_0120": {
+  "nudge": "Count assignments with no letter matched, then subtract from all assignments.",
+  "step": "Use inclusion-exclusion over the sets of letters that match, starting from all $8!$ assignments."
+ },
+ "g_probability_0121": {
+  "nudge": "A person who uses both tools is counted once in each group, so count them once in the total.",
+  "step": "Add the two group sizes, then subtract the people who were counted in both. Option D counts the shared person twice."
+ },
+ "g_probability_0122": {
+  "nudge": "A person who uses both tools is counted once in each group, so count them once in the total.",
+  "step": "Add the two group sizes, then subtract the people who were counted in both."
+ },
+ "g_probability_0123": {
+  "nudge": "A person who uses both tools is counted once in each group, so count them once in the total.",
+  "step": "Add the two group sizes, then subtract the people who were counted in both. Option D counts the shared person twice."
+ },
+ "g_probability_0124": {
+  "nudge": "A person who uses both tools is counted once in each group, so count them once in the total.",
+  "step": "Add the two group sizes, then subtract the people who were counted in both."
+ },
+ "g_probability_0125": {
+  "nudge": "A person who uses both tools is counted once in each group, so count them once in the total.",
+  "step": "Add the two group sizes, then subtract the shared people once. Option D subtracts the shared person twice."
+ },
+ "g_probability_0126": {
+  "nudge": "Find how many use at least one tool first, then subtract from the total.",
+  "step": "Add the two groups, remove the shared people once, and compare the result with the 14 people."
+ },
+ "g_probability_0127": {
+  "nudge": "Find how many use at least one tool first, then subtract from the total. Option B counts people who use at least one tool, not neither.",
+  "step": "Add the two groups, remove the shared people once, and subtract that from 16."
+ },
+ "g_probability_0128": {
+  "nudge": "Find how many use at least one tool first, then subtract from the total.",
+  "step": "Add the two groups, remove the shared people once, and subtract that from 18."
+ },
+ "g_probability_0129": {
+  "nudge": "Find how many use at least one tool first, then subtract from the total. Option C counts people who use at least one tool.",
+  "step": "Add the two groups, remove the shared people once, and subtract that from 20."
+ },
+ "g_probability_0130": {
+  "nudge": "Find how many use at least one tool first, then subtract from the total.",
+  "step": "Add the two groups, remove the shared people once, and subtract that from 22."
+ },
+ "g_probability_0131": {
+  "nudge": "Adding the three groups counts people more than once, so fix the overlaps in steps.",
+  "step": "Add the three group sizes, subtract the three pairwise overlaps, then add back the triple overlap. Option C adds the groups and skips the overlaps."
+ },
+ "g_probability_0132": {
+  "nudge": "Adding the three groups counts people more than once, so fix the overlaps in steps.",
+  "step": "Add the three group sizes, subtract the three pairwise overlaps, then add back the triple overlap."
+ },
+ "g_probability_0133": {
+  "nudge": "Adding the three groups counts people more than once, so fix the overlaps in steps.",
+  "step": "Add the three group sizes, subtract the three pairwise overlaps, then add back the triple overlap."
+ },
+ "g_probability_0134": {
+  "nudge": "Adding the three groups counts people more than once, so fix the overlaps in steps.",
+  "step": "Add the three group sizes, subtract the three pairwise overlaps, then add back the triple overlap."
+ },
+ "g_probability_0135": {
+  "nudge": "Adding the three groups counts people more than once, so fix the overlaps in steps. Option D adds the groups and skips the overlaps.",
+  "step": "Add the three group sizes, subtract the three pairwise overlaps, then add back the triple overlap."
+ },
+ "g_probability_0136": {
+  "nudge": "For the first head on toss $k$, the first $k-1$ tosses must be tails and toss $k$ must be heads.",
+  "step": "Multiply the chance of each tail by the chance of a head on toss 2."
+ },
+ "g_probability_0137": {
+  "nudge": "For the first head on toss $k$, the first $k-1$ tosses must be tails and toss $k$ must be heads. Option D is the chance of a head within three tosses.",
+  "step": "Multiply the chance of each tail by the chance of a head on toss 3."
+ },
+ "g_probability_0138": {
+  "nudge": "For the first head on toss $k$, the first $k-1$ tosses must be tails and toss $k$ must be heads.",
+  "step": "Multiply the chance of each tail by the chance of a head on toss 4."
+ },
+ "g_probability_0139": {
+  "nudge": "For the first head on toss $k$, the first $k-1$ tosses must be tails and toss $k$ must be heads. Option B is the answer for toss four.",
+  "step": "Multiply the chance of each tail by the chance of a head on toss 5."
+ },
+ "g_probability_0140": {
+  "nudge": "For the first head on toss $k$, the first $k-1$ tosses must be tails and toss $k$ must be heads.",
+  "step": "Multiply the chance of each tail by the chance of a head on toss 6."
+ },
+ "g_probability_0141": {
+  "nudge": "For the first head on toss $k$, the first $k-1$ tosses must be tails and toss $k$ must be heads. Option A is the answer for toss six.",
+  "step": "Multiply the chance of each tail by the chance of a head on toss 7."
+ },
+ "g_probability_0142": {
+  "nudge": "For the first head on toss $k$, the first $k-1$ tosses must be tails and toss $k$ must be heads.",
+  "step": "Multiply the chance of each tail by the chance of a head on toss 8."
+ },
+ "g_probability_0143": {
+  "nudge": "For the first head on toss $k$, the first $k-1$ tosses must be tails and toss $k$ must be heads. Option A is the answer for toss eight.",
+  "step": "Multiply the chance of each tail by the chance of a head on toss 9."
+ },
+ "g_probability_0144": {
+  "nudge": "For the first head on toss $k$, the first $k-1$ tosses must be tails and toss $k$ must be heads.",
+  "step": "Multiply the chance of each tail by the chance of a head on toss 10."
+ },
+ "g_probability_0145": {
+  "nudge": "For the first head on toss $k$, the first $k-1$ tosses must be tails and toss $k$ must be heads. Option B is the answer for toss ten.",
+  "step": "Multiply the chance of each tail by the chance of a head on toss 11."
+ },
+ "g_probability_0146": {
+  "nudge": "Past tails do not change the next tosses. Ask only about the next three tosses.",
+  "step": "Find the chance that all of the next three tosses are tails, then take that away from one."
+ },
+ "g_probability_0147": {
+  "nudge": "Past tails do not change the next tosses. Ask only about the next four tosses. Option C is the chance of four tails, the opposite event.",
+  "step": "Find the chance that all of the next four tosses are tails, then take that away from one."
+ },
+ "g_probability_0148": {
+  "nudge": "Past tails do not change the next tosses. Ask only about the next five tosses.",
+  "step": "Find the chance that all of the next five tosses are tails, then take that away from one."
+ },
+ "g_probability_0149": {
+  "nudge": "Past tails do not change the next tosses. Ask only about the next six tosses. Option A is the chance of six tails, the opposite event.",
+  "step": "Find the chance that all of the next six tosses are tails, then take that away from one."
+ },
+ "g_probability_0150": {
+  "nudge": "Past tails do not change the next tosses. Ask only about the next seven tosses.",
+  "step": "Find the chance that all of the next seven tosses are tails, then take that away from one."
+ },
+ "g_sequences_0001": {
+  "nudge": "Find the constant step between neighbouring terms.",
+  "step": "Subtract each term from the one after it and check the step stays the same. Then add that step to the last shown term."
+ },
+ "g_sequences_0002": {
+  "nudge": "Find the constant step between neighbouring terms. Option C flips the sign of the next term, which is not the rule here.",
+  "step": "The step is the same between every pair of shown terms. Add that step to the last term."
+ },
+ "g_sequences_0003": {
+  "nudge": "Find the constant step between neighbouring terms. Option D adds two steps, not one.",
+  "step": "The step is the same between every pair of shown terms. Add that step to the last term."
+ },
+ "g_sequences_0004": {
+  "nudge": "Find the constant step between neighbouring terms. Option D flips the sign of the last term.",
+  "step": "The step is the same between every pair of shown terms. Add that step to the last term."
+ },
+ "g_sequences_0005": {
+  "nudge": "Find the constant step between neighbouring terms.",
+  "step": "Subtract each term from the one after it and check the step stays the same. Then add that step to the last shown term."
+ },
+ "g_sequences_0006": {
+  "nudge": "Find the constant step between neighbouring terms. Option D adds two steps, not one.",
+  "step": "The step is the same between every pair of shown terms. Add that step to the last term."
+ },
+ "g_sequences_0007": {
+  "nudge": "Find the constant step between neighbouring terms. Option A repeats the last term with its sign flipped.",
+  "step": "The step is the same between every pair of shown terms. Add that step to the last term."
+ },
+ "g_sequences_0008": {
+  "nudge": "Find the constant step between neighbouring terms.",
+  "step": "The step is the same between every pair of shown terms. Add that step to the last term. Option B has the wrong sign for a rising sequence."
+ },
+ "g_sequences_0009": {
+  "nudge": "Find the constant step between neighbouring terms.",
+  "step": "Subtract each term from the one after it and check the step stays the same. Then add that step to the last shown term."
+ },
+ "g_sequences_0010": {
+  "nudge": "Find the constant step between neighbouring terms. Option C adds two steps, not one.",
+  "step": "The step is the same between every pair of shown terms. Add that step to the last term."
+ },
+ "g_sequences_0011": {
+  "nudge": "This is a geometric sequence, so look for a constant multiplier, not a constant difference. Option A adds instead of multiplying.",
+  "step": "Divide each term by the one before it to find the ratio. Then multiply the last term by that ratio."
+ },
+ "g_sequences_0012": {
+  "nudge": "Look for a constant multiplier between terms. Option C adds the last step rather than multiplying.",
+  "step": "Divide each term by the one before it to find the ratio. Then multiply the last term by that ratio."
+ },
+ "g_sequences_0013": {
+  "nudge": "Look for a constant multiplier between terms.",
+  "step": "Divide each term by the one before it to find the ratio. Then multiply the last term by that ratio."
+ },
+ "g_sequences_0014": {
+  "nudge": "Look for a constant multiplier between terms. Option C adds 64 instead of doubling.",
+  "step": "Divide each term by the one before it to find the ratio. Then multiply the last term by that ratio."
+ },
+ "g_sequences_0015": {
+  "nudge": "Look for a constant multiplier between terms. Option C is not 3 times the last term.",
+  "step": "Divide each term by the one before it to find the ratio. Then multiply the last term by that ratio."
+ },
+ "g_sequences_0016": {
+  "nudge": "Look for a constant multiplier between terms.",
+  "step": "Divide each term by the one before it to find the ratio. Then multiply the last term by that ratio."
+ },
+ "g_sequences_0017": {
+  "nudge": "Look for a constant multiplier between terms.",
+  "step": "Divide each term by the one before it to find the ratio. Then multiply the last term by that ratio."
+ },
+ "g_sequences_0018": {
+  "nudge": "Look for a constant multiplier between terms. Option C adds half the last term, not doubling it.",
+  "step": "Divide each term by the one before it to find the ratio. Then multiply the last term by that ratio."
+ },
+ "g_sequences_0019": {
+  "nudge": "Look for a constant multiplier between terms. Option D is not 3 times the last term.",
+  "step": "Divide each term by the one before it to find the ratio. Then multiply the last term by that ratio."
+ }
+}

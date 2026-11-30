@@ -1,0 +1,202 @@
+{
+  "g_founder_mcq_0004": {
+    "nudge": "Look for a question about an actual incident.",
+    "step": "A recent missed notice can reveal what happened and how the parent responded. Compare that evidence with opinions about a proposed product."
+  },
+  "g_founder_mcq_0005": {
+    "nudge": "Move from a general claim to a specific example.",
+    "step": "Ask about an actual supply order and investigate the parts of the process that took time."
+  },
+  "g_founder_mcq_0006": {
+    "nudge": "Shift attention from the proposal to the interviewee experience.",
+    "step": "The product has already been described. Consider how a question about a recent incident could recover evidence about existing behaviour."
+  },
+  "g_founder_mcq_0007": {
+    "nudge": "Frequency and recent actions help distinguish a pattern from an isolated event.",
+    "step": "Ask for a concrete period and what the freelancer did during it, rather than relying on the word usually."
+  },
+  "g_founder_mcq_0008": {
+    "nudge": "Praise for a prototype does not establish a real need.",
+    "step": "Consider asking about an occasion when the participant faced the underlying situation without that prototype."
+  },
+  "g_founder_mcq_0009": {
+    "nudge": "Investigate both the event and its consequences.",
+    "step": "Start with a specific missed deadline, then explore actions taken and the resources affected."
+  },
+  "g_founder_mcq_0010": {
+    "nudge": "Look for evidence of what the team already does.",
+    "step": "Budget constraints explain one decision. A recent occurrence can reveal existing alternatives and their costs."
+  },
+  "g_founder_mcq_0011": {
+    "nudge": "Examine the current workaround and its burden.",
+    "step": "The spreadsheet is an existing response. Consider asking about its most recent use and the effort required to maintain it."
+  },
+  "g_founder_mcq_0012": {
+    "nudge": "Move from a feature request to the task behind it.",
+    "step": "A report supports a decision. Ask about a specific recent decision and the information used for it."
+  },
+  "g_founder_mcq_0013": {
+    "nudge": "Compare evidence of pain and access to prospective customers.",
+    "step": "One group has observed missed-call costs; the other has unknown needs. Consider which can be investigated promptly."
+  },
+  "g_founder_mcq_0014": {
+    "nudge": "A useful first segment has a specific group, context, and problem.",
+    "step": "Compare broad labels with a description that identifies people in a particular situation facing a recurring difficulty."
+  },
+  "g_founder_mcq_0015": {
+    "nudge": "Consider both access and evidence of a shared problem.",
+    "step": "The clinics can be reached and report scheduling costs. Compare that evidence with what is known about the other segment."
+  },
+  "g_founder_mcq_0016": {
+    "nudge": "A beachhead should be specific enough to investigate.",
+    "step": "Compare the scope of each proposed group: does it identify a common situation and need?"
+  },
+  "g_founder_mcq_0017": {
+    "nudge": "Assess the evidence and ability to reach each segment.",
+    "step": "The cafes have reported a concrete issue and their owners are accessible. Consider what is known about the chains."
+  },
+  "g_founder_mcq_0018": {
+    "nudge": "Market size alone does not establish an urgent need.",
+    "step": "Compare the observed pain and current spending in each segment before choosing an initial test."
+  },
+  "g_founder_mcq_0019": {
+    "nudge": "Consider problem severity, current spending, and access together.",
+    "step": "Both groups report late payments. Examine which group has evidence of a workaround and a practical interview channel."
+  },
+  "g_founder_mcq_0020": {
+    "nudge": "A first validation needs a feasible path to prospective users.",
+    "step": "Both segments report stock problems, but access takes different amounts of time. Compare those timelines."
+  },
+  "g_founder_mcq_0021": {
+    "nudge": "Compare observed needs and access as well as market size.",
+    "step": "One segment has weekly errors and paid workarounds; the other is larger but its pain is unknown. Consider what can be tested first."
+  },
+  "g_founder_mcq_0022": {
+    "nudge": "Look for evidence that buyers act on the problem.",
+    "step": "Both segments are reachable and similar in size. Compare their existing spending, and consider whether it addresses this problem."
+  },
+  "g_founder_mcq_0023": {
+    "nudge": "Match the choice to the pilot timeline and evidence.",
+    "step": "One group has documented losses and can be reached; another requires a long approval. Compare both with the four-week constraint."
+  },
+  "g_founder_mcq_0024": {
+    "nudge": "Consider a specific observed problem and access to its buyers.",
+    "step": "The candidate groups differ in evidence of costly errors and access. Identify what still needs checking about purchasing authority."
+  },
+  "g_founder_mcq_0025": {
+    "nudge": "Separate mandatory work from optional demand.",
+    "step": "The deadline has a required fix. Check which task is necessary to satisfy that constraint."
+  },
+  "g_founder_mcq_0026": {
+    "nudge": "Identify the capability the pilot cannot proceed without.",
+    "step": "Only one task fits the available capacity. Compare each with the stated offline requirement."
+  },
+  "g_founder_mcq_0027": {
+    "nudge": "Start with the review requirement and the time available.",
+    "step": "The keyboard fix takes three days and the review is in five. Compare the requirements and duration of the chart."
+  },
+  "g_founder_mcq_0028": {
+    "nudge": "Check the pilot requirement against the available capacity.",
+    "step": "Export is stated as required and takes two days. Consider how that fits the three-day window."
+  },
+  "g_founder_mcq_0029": {
+    "nudge": "Treat encryption as a constraint on the pilot.",
+    "step": "Compare what each option provides with the storage requirement, then check whether the required work fits the available days."
+  },
+  "g_founder_mcq_0030": {
+    "nudge": "A mandatory launch condition takes priority over popularity alone.",
+    "step": "The review workflow takes four of the five remaining days. Check whether the optional request satisfies the launch condition."
+  },
+  "g_founder_mcq_0031": {
+    "nudge": "A discovery problem statement identifies a user and a difficulty.",
+    "step": "Look for a specific group performing a task and experiencing a concrete problem, without prescribing the product."
+  },
+  "g_founder_mcq_0032": {
+    "nudge": "Distinguish a situation users experience from a proposed solution.",
+    "step": "Look for a statement describing a customer difficulty rather than naming a product to build."
+  },
+  "g_founder_mcq_0033": {
+    "nudge": "A mobile app is a proposed solution.",
+    "step": "Before choosing a format, identify the people, their task, and the circumstances in which they struggle."
+  },
+  "g_founder_mcq_0034": {
+    "nudge": "A testable problem identifies who experiences what, and when.",
+    "step": "Compare the options for a concrete group and observable activity that can be discussed with users."
+  },
+  "g_founder_mcq_0035": {
+    "nudge": "Describe the underlying work without assuming a dashboard is needed.",
+    "step": "Consider what teachers currently do with attendance records and where the difficulty occurs."
+  },
+  "g_founder_mcq_0036": {
+    "nudge": "Look for a named user, a situation, and an observable consequence.",
+    "step": "A testable claim should identify who encounters the issue and what happens in the relevant context."
+  },
+  "g_founder_mcq_0037": {
+    "nudge": "Separate the user activity from any proposed tool.",
+    "step": "Compare descriptions of an existing workflow with statements that already prescribe a solution."
+  },
+  "g_founder_mcq_0038": {
+    "nudge": "Replace a universal claim with a specific group and task.",
+    "step": "The draft assumes a marketplace is the answer. Consider the actual difficulty a particular group encounters."
+  },
+  "g_founder_mcq_0039": {
+    "nudge": "Keep the observed handoff problem separate from the proposed remedy.",
+    "step": "The evidence concerns missing information between shifts. Consider describing that situation without naming an app."
+  },
+  "g_founder_mcq_0040": {
+    "nudge": "State what was observed and keep the cause open.",
+    "step": "Late invoices were reported, but the reason is not yet established. Consider what further investigation should address."
+  },
+  "g_founder_mcq_0041": {
+    "nudge": "Match the claim to the observations rather than generalising.",
+    "step": "The study saw some owners counting stock manually. Check whether it established a financial loss or a universal pattern."
+  },
+  "g_founder_mcq_0042": {
+    "nudge": "Describe the task and its context before selecting a solution.",
+    "step": "The observed work involves finding discharge information across systems. Consider how to state the difficulty at handoff."
+  },
+  "g_founder_mcq_0043": {
+    "nudge": "Calculate a RICE score for each initiative.",
+    "step": "Convert confidence to decimals and apply reach times impact times confidence divided by effort. Compare the three results."
+  },
+  "g_founder_mcq_0044": {
+    "nudge": "Use the same formula for all three initiatives.",
+    "step": "Multiply reach by impact and confidence, then divide by effort for each. Compare the resulting scores."
+  },
+  "g_founder_mcq_0045": {
+    "nudge": "Confidence changes the numerator of each RICE calculation.",
+    "step": "Convert each percentage to a decimal, calculate reach times impact times confidence, and divide by effort."
+  },
+  "g_founder_mcq_0046": {
+    "nudge": "Account for both confidence and effort when comparing scores.",
+    "step": "For each initiative use reach times impact times the confidence fraction divided by effort, then compare."
+  },
+  "g_founder_mcq_0047": {
+    "nudge": "All four RICE inputs matter in this comparison.",
+    "step": "Convert confidence percentages to decimals and calculate each numerator before dividing by its effort."
+  },
+  "g_founder_mcq_0048": {
+    "nudge": "Calculate each score before ranking the options.",
+    "step": "Substitute the four inputs for each initiative into the given formula and compare the results."
+  },
+  "g_numbers_cases_0001": {
+    "nudge": "Acquisition cost is total acquisition spend per customer.",
+    "step": "Divide the amount spent by the number of customers acquired."
+  },
+  "g_numbers_cases_0002": {
+    "nudge": "Use the specified contribution-based LTV formula.",
+    "step": "Multiply monthly revenue by the margin fraction, then divide by monthly churn as a decimal."
+  },
+  "g_numbers_cases_0003": {
+    "nudge": "At break-even, unit contribution covers fixed costs.",
+    "step": "Subtract variable cost from unit price, then divide fixed costs by that contribution."
+  },
+  "g_numbers_cases_0004": {
+    "nudge": "Compare total contribution at the original and discounted prices.",
+    "step": "Calculate the new price using $110(1-0.20)$, subtract unit cost, and multiply by volume in each scenario."
+  },
+  "g_numbers_cases_0005": {
+    "nudge": "Net burn compares monthly spending and revenue.",
+    "step": "Subtract monthly revenue from monthly spending; the cash balance is not needed for this calculation."
+  }
+}

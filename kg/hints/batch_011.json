@@ -1,0 +1,202 @@
+{
+ "g_options_kelly_0024": {
+  "nudge": "Write the win chance p and the loss chance q first. Then use the Kelly formula with the net odds b.",
+  "step": "The loss chance is 2/5, so the win chance is 3/5. Net odds are $b = 3/2$. Compute the numerator $bp - q$, then divide it by $b$."
+ },
+ "g_options_kelly_0025": {
+  "nudge": "A straddle needs two premiums recovered, and only one leg pays when the stock sits far from the strike.",
+  "step": "At $S = 55$ the call pays $S - K$ and the put expires worthless. Work out the call's payoff, then subtract the total premium for both options."
+ },
+ "g_options_kelly_0026": {
+  "nudge": "Put-call parity uses the present value of the strike, not the strike itself. Halve 152 first to get it.",
+  "step": "Use $C = S + P - PV(K)$ with the stock price and put price given. Option D is $S + P$ with nothing taken off, so it ignores the present value."
+ },
+ "g_options_kelly_0027": {
+  "nudge": "Write the win and loss chances as fractions of the same total. Then apply the Kelly formula with the odds.",
+  "step": "The win chance is $13/20$ and the loss chance is $7/20$. Option A says do not bet, but this bet has a positive edge. Compute $bp - q$ with $b = 3/2$, then divide by $b$."
+ },
+ "g_options_kelly_0028": {
+  "nudge": "Two premiums are paid, but only one leg pays at this price.",
+  "step": "At $S = 57$ the call pays $S - K$, and the put expires worthless. Subtract the combined premium of both options. Option B is the call payoff before any premium is taken off."
+ },
+ "g_options_kelly_0029": {
+  "nudge": "Halve the strike to get the present value of the strike, which is not the strike itself.",
+  "step": "Use $C = S + P - PV(K)$ with that present value. Add the stock and put prices, then subtract the present value."
+ },
+ "g_options_kelly_0030": {
+  "nudge": "Write the win and loss chances as fractions of the same total, then apply the Kelly formula with the odds.",
+  "step": "The win chance is $7/10$ and the loss chance is $3/10$. Option C is the win chance alone, not a fraction of the bankroll. Compute $bp - q$ with $b = 3/2$, then divide by $b$."
+ },
+ "g_options_kelly_0031": {
+  "nudge": "A straddle pays from only one leg at this price, but both premiums must be recovered.",
+  "step": "At $S = 59$ the call pays $S - K$ and the put expires worthless. Subtract the total premium for both options from the call payoff. Option A is the call payoff before any premium."
+ },
+ "g_options_kelly_0032": {
+  "nudge": "Put-call parity uses the present value of the strike. Halve 156 first.",
+  "step": "Use $C = S + P - PV(K)$ with that present value. Option C leaves out the stock price, so rule it out."
+ },
+ "g_options_kelly_0033": {
+  "nudge": "Write the win and loss chances as fractions of the same total. Then apply the Kelly formula with the odds.",
+  "step": "The win chance is $3/4$ and the loss chance is $1/4$. Compute $bp - q$ with $b = 3/2$ over a common denominator, then divide by $b$."
+ },
+ "g_options_kelly_0034": {
+  "nudge": "Only the call pays at this price, but you must recover the premium for both options.",
+  "step": "At $S = 61$ the call pays $S - K$ and the put expires worthless. Subtract the combined premium. Option B would be the payoff after taking off only one premium."
+ },
+ "g_options_kelly_0035": {
+  "nudge": "Put-call parity uses the present value of the strike. Halve 158 first.",
+  "step": "Use $C = S + P - PV(K)$ with that present value. Option A adds the stock and put and ignores the present value of the strike."
+ },
+ "g_options_kelly_0036": {
+  "nudge": "Write the win and loss chances as fractions of the same total, then apply the Kelly formula with the odds.",
+  "step": "The win chance is $4/5$ and the loss chance is $1/5$. Compute $bp - q$ with $b = 3/2$, then divide the result by $b$. Option B is just the win chance, so skip it."
+ },
+ "g_options_kelly_0037": {
+  "nudge": "Only one leg pays at this price, but both premiums must be recovered.",
+  "step": "At $S = 63$ only the call pays, and it pays $S - K$. Subtract the combined premium for both options."
+ },
+ "g_options_kelly_0038": {
+  "nudge": "Put-call parity uses the present value of the strike. Halve 160 first.",
+  "step": "Use $C = S + P - PV(K)$ with that present value. Option B leaves out the stock price, so it cannot be right."
+ },
+ "g_options_kelly_0039": {
+  "nudge": "Write the win and loss chances as fractions of the same total, then apply the Kelly formula with the odds.",
+  "step": "The win chance is $17/20$ and the loss chance is $3/20$. Option C is the win chance alone. Compute $bp - q$ with $b = 3/2$, then divide by $b$."
+ },
+ "g_options_kelly_0040": {
+  "nudge": "Only the call pays at this price, but both premiums must be recovered.",
+  "step": "At $S = 65$ the call pays $S - K$ and the put expires worthless. Subtract the combined premium. Option C would be the result of taking off only one premium."
+ },
+ "g_options_kelly_0041": {
+  "nudge": "Put-call parity uses the present value of the strike. Halve 162 first.",
+  "step": "Use $C = S + P - PV(K)$ with that present value. Add the stock and put prices, then subtract the present value."
+ },
+ "g_options_kelly_0042": {
+  "nudge": "Write the win and loss chances as fractions of the same total, then apply the Kelly formula with the odds.",
+  "step": "The win chance is $9/10$ and the loss chance is $1/10$. Option B is the win chance alone. Compute $bp - q$ with $b = 3/2$, then divide by $b$."
+ },
+ "g_options_kelly_0043": {
+  "nudge": "A spread has two premiums: the one you pay and the one you receive.",
+  "step": "The net premium is the long call's premium minus the short call's premium. At $S = 53$ only the long call at 50 pays, since the short call at 55 is out of the money."
+ },
+ "g_options_kelly_0044": {
+  "nudge": "Compare the market call price with the price that put-call parity implies.",
+  "step": "Work out the parity call price from the stock price, put price and present value of the strike. The gap between that price and the market price is the mispricing you can lock in."
+ },
+ "g_options_kelly_0045": {
+  "nudge": "Work out the chance that at least one of the two trials succeeds before you size the bet.",
+  "step": "The loss chance is the chance that both trials fail, which is $(9/10)^2$. Compute $bp - q$ with $b = 5/2$. If that number is negative, the Kelly fraction is zero under the nonnegative constraint."
+ },
+ "g_options_kelly_0046": {
+  "nudge": "A spread has two premiums: the one you pay and the one you receive.",
+  "step": "The net premium is the long call's premium minus the short call's premium. At $S = 55$, work out what the long call pays. The short call at 56 expires worthless, so subtract the net premium from that payoff."
+ },
+ "g_options_kelly_0047": {
+  "nudge": "Compare the market call price with the price that put-call parity implies.",
+  "step": "Work out the parity call price from the stock price, put price and present value of the strike. The gap between that price and the market price is the mispricing you can lock in. Option D is the market price itself, not the profit."
+ },
+ "g_options_kelly_0048": {
+  "nudge": "The loss chance is the chance that both trials fail. Work that out first.",
+  "step": "The loss chance is $(17/20)^2$. Compute $bp - q$ with $b = 5/2$. If that number is negative, the Kelly fraction is zero under the nonnegative constraint."
+ },
+ "g_options_kelly_0049": {
+  "nudge": "A spread has two premiums: the one you pay and the one you receive.",
+  "step": "The net premium is the long call's premium minus the short call's premium. At $S = 57$ the long call pays $S - K$, while the short call expires exactly at the money and pays nothing."
+ },
+ "g_options_kelly_0050": {
+  "nudge": "Compare the market call price with the price that put-call parity implies.",
+  "step": "Work out the parity call price from the stock price, put price and present value of the strike. Then find the gap between that price and the market price."
+ },
+ "g_options_kelly_0051": {
+  "nudge": "Work out the chance that at least one of the two trials succeeds before you size the bet.",
+  "step": "The win chance is $1-(4/5)^2$, and the loss chance is $(4/5)^2$. Compute $bp - q$ with $b = 5/2$, then divide by $b$. Option D is the win chance alone."
+ },
+ "g_options_kelly_0052": {
+  "nudge": "A spread has two premiums: the one you pay and the one you receive.",
+  "step": "At $S = 59$ the long call pays $S - K$ and the short call owes its payoff above 58. Net the two payoffs, then subtract the net premium. Option A is the long call's premium, not the profit."
+ },
+ "g_options_kelly_0053": {
+  "nudge": "Compare the market call price with the price that put-call parity implies.",
+  "step": "Work out the parity call price from the stock price, put price and present value of the strike. The gap between that price and the market price is the mispricing."
+ },
+ "g_options_kelly_0054": {
+  "nudge": "Work out the chance that at least one of the two trials succeeds before you size the bet.",
+  "step": "The win chance is $1-(3/4)^2$, and the loss chance is $(3/4)^2$. Compute $bp - q$ with $b = 5/2$, then divide by $b$. Option D is the win chance alone."
+ },
+ "g_options_kelly_0055": {
+  "nudge": "A spread has two premiums: the one you pay and the one you receive.",
+  "step": "The net premium is 6 minus 1. At $S = 61$, work out what the long call pays and what the short call owes, then net them against the premium."
+ },
+ "g_options_kelly_0056": {
+  "nudge": "Compare the market call price with the price that put-call parity implies.",
+  "step": "Work out the parity call price from the stock price, put price and present value of the strike. Then find the gap between that price and the market price."
+ },
+ "g_options_kelly_0057": {
+  "nudge": "Work out the chance that at least one of the two trials succeeds before you size the bet.",
+  "step": "The win chance is $1-(7/10)^2$, and the loss chance is $(7/10)^2$. Compute $bp - q$ with $b = 5/2$, then divide by $b$."
+ },
+ "g_options_kelly_0058": {
+  "nudge": "A spread has two premiums: the one you pay and the one you receive.",
+  "step": "The net premium is 7 minus 1. At $S = 63$ the long call pays $S - K$, and the short call owes its payoff above 60. Net the two payoffs, then subtract the net premium. Option B is the net payoff before premium."
+ },
+ "g_options_kelly_0059": {
+  "nudge": "Compare the market call price with the price that put-call parity implies.",
+  "step": "Work out the parity call price from the stock price, put price and present value of the strike. Then find the gap between that price and the market price."
+ },
+ "g_options_kelly_0060": {
+  "nudge": "Work out the chance that at least one of the two trials succeeds before you size the bet.",
+  "step": "The win chance is $1-(13/20)^2$, and the loss chance is $(13/20)^2$. Compute $bp - q$ with $b = 5/2$, then divide by $b$. Option C is the win chance alone."
+ },
+ "g_options_kelly_0061": {
+  "nudge": "A spread has two premiums: the one you pay and the one you receive.",
+  "step": "The net premium is 8 minus 1. At $S = 65$ the long call pays $S - K$ and the short call owes its payoff above 61. Net these payoffs and subtract the net premium."
+ },
+ "g_options_kelly_0062": {
+  "nudge": "Compare the market call price with the price that put-call parity implies.",
+  "step": "Work out the parity call price from the stock price, put price and present value of the strike. Then find the gap between that price and the market price."
+ },
+ "g_options_kelly_0063": {
+  "nudge": "Work out the chance that at least one of the two trials succeeds before you size the bet.",
+  "step": "The win chance is $1-(3/5)^2$, and the loss chance is $(3/5)^2$. Compute $bp - q$ with $b = 5/2$, then divide by $b$. Option B is the win chance alone."
+ },
+ "g_options_kelly_0064": {
+  "nudge": "Net cost is the share price minus the premium you collect. Then see what the position is worth at expiry.",
+  "step": "The net cost is the share price minus the premium received. At expiry the call is exercised, so the position is worth the strike, not the market price. Subtract the net cost from that value."
+ },
+ "g_options_kelly_0065": {
+  "nudge": "Net cost is the share price plus the premium you pay for the put.",
+  "step": "Work out the cost of the share plus the put premium. The put expires worthless because the stock is above its strike, so the position is worth the stock price at expiry."
+ },
+ "g_options_kelly_0066": {
+  "nudge": "A collar has a put bought and a call sold, so premiums go both ways.",
+  "step": "Net cost is the share price plus the put premium minus the call premium received. At the stock price given, the put expires worthless and the call is below its strike, so the position is worth the stock price."
+ },
+ "g_options_kelly_0067": {
+  "nudge": "A butterfly nets out to a small premium, then the payoff sits in the middle strike.",
+  "step": "The net premium is the two outer calls' premiums minus twice the middle premium. At $S = 108$ the lower call pays, the middle calls owe their payoff twice, and the top call expires worthless."
+ },
+ "g_options_kelly_0068": {
+  "nudge": "In a credit spread, you receive a net premium up front.",
+  "step": "The net premium is the put you sell minus the put you buy. At $S = 108$ both puts sit above their strikes and expire worthless, so you keep the net credit."
+ },
+ "g_options_kelly_0069": {
+  "nudge": "In a debit spread, you pay a net premium up front.",
+  "step": "The net premium is the put you buy minus the put you sell. At $S = 108$ both puts expire worthless, so the trade loses the net debit."
+ },
+ "g_options_kelly_0070": {
+  "nudge": "A strangle is two options bought at different strikes, so both premiums are paid.",
+  "step": "Add both premiums to get the total cost. At $S = 108$ the price sits between the two strikes, so neither option pays."
+ },
+ "g_options_kelly_0071": {
+  "nudge": "A risk reversal sells one option and buys another, so the premiums go both ways.",
+  "step": "Net premium is the put premium received minus the call premium paid. At $S = 108$ neither option is exercised, so compare the two premiums."
+ },
+ "g_options_kelly_0072": {
+  "nudge": "Net cost is the share price minus the premium received. Then look at how the position grows above the strike.",
+  "step": "Net cost is the share price minus the premium. Above the strike the position's value stops growing, so check its value at the strike and compare it with the net cost."
+ },
+ "g_options_kelly_0073": {
+  "nudge": "The worst case is the share price falling as far as it can go.",
+  "step": "Work out what the share is worth if its price falls to zero. Compare that with the net cost, remembering the premium you kept."
+ }
+}
