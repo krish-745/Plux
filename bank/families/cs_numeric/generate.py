@@ -287,7 +287,7 @@ def t_cache_basics(level, variant, rng):
         miss = rng.randint(1, acc - 1)
         value = F(acc - miss, acc)
         check = 1 - F(miss, acc)
-        stem = rf"A program makes ${acc}$ accesses to a cache, and ${miss}$ of them miss. What is the hit ratio? Give an exact fraction."
+        stem = rf"A program makes ${acc}$ accesses to a cache, and ${miss}$ of them miss. What is the hit ratio?"
         mistakes = [(F(miss, acc), "gave the miss ratio"), (F(acc - miss, miss), "divided hits by misses"),
                     (F(miss, acc - miss), "divided misses by hits")]
         return dict(stem=stem, value=value, check=check, solution="Hits are accesses minus misses; the hit ratio is hits over accesses.",

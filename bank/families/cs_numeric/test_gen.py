@@ -1,6 +1,7 @@
 import json
 import math
 import random
+import re
 from fractions import Fraction as F
 from pathlib import Path
 
@@ -68,3 +69,14 @@ def test_known_values_by_hand():
     p = g.problem("backpropagation", 0, 0, 0)
     assert F(p["value"]) == F(p["check"])
     assert g.fmt(F(14, 7)) == "2" and g.fmt(F(-3, 9)) == "-1/3"
+
+
+def test_no_stem_repeats_a_sentence():
+    for it in g.generate(0):
+        sentences = [s.strip() for s in re.split(r"(?<=[.?!])\s+", it["question_text"]) if s.strip()]
+        assert len(sentences) == len(set(sentences)), it["id"]
+
+
+def test_answer_form_stated_once():
+    for it in g.generate(0):
+        assert it["question_text"].count("Give an exact fraction") <= 1, it["id"]
