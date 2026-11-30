@@ -24,5 +24,11 @@ def test_bad_items_are_caught():
     assert check_item(dict(BASE, format="mcq", options=["a", "a", "b", "c"], answer="A"))
 
 
+def test_skills_come_from_the_family_graph():
+    founder = dict(BASE, id="g_numbers_cases_0001", family="numbers_cases", tests=[{"skill": "fnd_burn_rate_and_runway", "w": 1}])
+    assert check_item(founder) == []
+    assert check_item(dict(BASE, tests=[{"skill": "fnd_burn_rate_and_runway", "w": 1}]))  # a founder skill in a cs family
+
+
 def test_spread_needs_two_per_band():
     assert check_spread([BASE])  # one easy item, no medium or hard

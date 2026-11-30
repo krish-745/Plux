@@ -75,13 +75,14 @@ BANK = HERE.parent / "bank" / "out"
 
 
 def bank_items():
-    """Generated questions (bank/SPEC.md: code writes the stem and computes the key) for the cs graph, where the Quant
-    goal lives. Each is checked again against the bank contract; one bad item stops the load."""
-    if GRAPH != "cs" or not BANK.is_dir():
+    """Generated questions (bank/SPEC.md: code writes the stem and computes the key) of the families that belong to the
+    active graph (bank.common.FAMILY_GRAPH). Each is checked again against the bank contract; one bad item stops the load."""
+    if not BANK.is_dir():
         return []
     sys.path.insert(0, str(HERE.parent))
-    from bank.common import check_item
-    items = [json.loads(line) for p in sorted(BANK.glob("*.jsonl")) for line in p.read_text(encoding="utf-8").splitlines() if line]
+    from bank.common import check_item, graph_of
+    items = [json.loads(line) for p in sorted(BANK.glob("*.jsonl")) if graph_of(p.stem) == GRAPH
+             for line in p.read_text(encoding="utf-8").splitlines() if line]
     errors = [f"{it.get('id')}: {e}" for it in items for e in check_item(it)]
     if errors:
         raise SystemExit(f"bank/out: {len(errors)} problems, first: {errors[:5]}")

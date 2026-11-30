@@ -11,10 +11,18 @@ REQUIRED = ("id", "family", "format", "question_text", "answer", "solution", "te
             "checked_by")
 
 
+# Each family's questions load into one graph (D016: founder and design stand alone; Quant lives in cs, on common).
+FAMILY_GRAPH = {"numbers_cases": "founder", "design_mcq": "design"}  # any other family is cs
+
+
+def graph_of(family: str) -> str:
+    return FAMILY_GRAPH.get(family, "cs")
+
+
 @cache
-def leaf_skills() -> frozenset:
+def leaf_skills(graph: str = "cs") -> frozenset:
     ids = set()
-    for g in ("cs", "common"):
+    for g in (("cs", "common") if graph == "cs" else (graph,)):
         rows = json.loads((ROOT / "seed_data" / "kg" / g / "kg_skills.json").read_text(encoding="utf-8"))
         ids |= {s["id"] for s in rows}
     return frozenset(ids)
@@ -55,7 +63,7 @@ def check_item(it: dict) -> list[str]:
     tests = it.get("tests") or []
     if not 1 <= len(tests) <= 4 or sum(t.get("w", 0) for t in tests) > 1 + 1e-9:
         e.append("tests: 1 to 4 skills, weights summing to at most 1")
-    e += [f"unknown skill {t.get('skill')}" for t in tests if t.get("skill") not in leaf_skills()]
+    e += [f"unknown skill {t.get('skill')}" for t in tests if t.get("skill") not in leaf_skills(graph_of(it.get("family")))]
     parts = it.get("difficulty_parts") or {}
     if set(parts) != set(PARTS) or any(not 1 <= parts[k] <= 4 for k in parts) or sum(parts.values()) != it.get("difficulty_raw"):
         e.append("difficulty_parts: the four criteria, each 1 to 4, summing to difficulty_raw")
