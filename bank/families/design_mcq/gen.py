@@ -178,6 +178,54 @@ research('A participant wants to stop a research session halfway through. What s
 ]
 
 
+# Multi-criterion scenarios score each principle and decision explicitly.
+HARDER = [
+    item('A form has a missing email and an impossible date. It marks both in red and gives one generic error. Which revision addresses both detected errors?',
+         'Identify each field and describe its error in text',
+         [('Keep the generic summary but give each field a red border', 'The affected fields and errors are not identified in text.'),
+          ('Explain the email error in text but leave the date marked only in red', 'The detected date error is still not described in text.'),
+          ('List both field names but do not describe either error', 'The descriptions of the errors are missing.')],
+         'des_error_identification', 'error-identification', 'Error Identification',
+         'Detected input errors must identify the affected item and describe the error in text.', 2, 3, 3),
+    item('A form has a date field requiring day, month and year. The placeholder gives an example but vanishes on typing. Which revision is best?',
+         'Keep a visible date label and format instruction outside the field',
+         [('Keep the example only in the placeholder and add an accessible name', 'The visible format instruction still disappears.'),
+          ('Add a visible date label but leave the format only in the placeholder', 'The format instruction disappears while typing.'),
+          ('Show a format instruction only after an invalid submission', 'The instruction is unavailable before entry.')],
+         'des_wcag_guidelines', 'labels-or-instructions', 'Labels or Instructions',
+         'Labels or instructions are provided when content requires user input.', 2, 2, 3),
+    item('A product photo is the only content of a product link. A separate decorative flourish follows it. Which alternatives suit both images?',
+         'Name the linked product for the photo and leave the flourish alternative empty',
+         [('Name the linked product and describe the flourish in detail', 'A decorative image should be ignorable rather than add redundant content.'),
+          ('Leave both alternatives empty', 'The image-only link needs a purpose.'),
+          ('Describe the photo colours and leave the flourish alternative empty', 'The link purpose remains unclear.')],
+         'des_alt_text', 'non-text-content', 'Non-text Content',
+         'Alternatives identify the purpose of image controls, while pure decoration can be ignored.', 2, 3, 3),
+    item('A menu trigger is keyboard accessible, but arrowing through its choices stops at the last item and focus cannot leave. Which fix addresses the whole problem?',
+         'Make all choices keyboard operable and provide a keyboard way to leave',
+         [('Enable all choices but provide no keyboard way to leave', 'The keyboard trap remains.'),
+          ('Allow focus to leave but leave choices pointer-only', 'The choices remain inoperable by keyboard.'),
+          ('Keep only the trigger keyboard operable', 'The choices and exit remain inaccessible.')],
+         'des_keyboard_navigation', 'no-keyboard-trap', 'No Keyboard Trap',
+         'Keyboard users must be able to move focus away from a component; functionality must also be keyboard operable.', 2, 3, 3),
+    research('A study tests whether first-time and returning users can find a renewal form. Which plan avoids both a recruitment gap and a leading task?',
+             'Recruit both groups and ask participants to show how they would renew',
+             [('Recruit both groups and tell them which renewal link to click', 'The task reveals the control being tested.'),
+              ('Recruit only returning users and ask how they would renew', 'The study omits first-time users.'),
+              ('Recruit only first-time users and tell them which link to click', 'The sample omits returning users and the task leads participants.')],
+             'des_research_planning', 'recruiting-user-research-participants', 'Recruiting user research participants',
+             'Recruit participants reflecting the range of users and use tasks that do not lead them to a desired answer.', 2, 3, 3),
+    research('A participant agrees to notes but declines recording. A colleague wants to use the session in a separate study. Which plan respects both constraints?',
+             'Take agreed notes, and check the consent and purpose before any reuse',
+             [('Take agreed notes and reuse them for any study without checking', 'Permission to take notes does not automatically cover other purposes.'),
+              ('Record the session but check consent before later reuse', 'The participant declined recording.'),
+              ('Record the session and reuse it because participation was agreed', 'Participation does not imply recording or reuse consent.')],
+             'des_research_ops', 'using-personal-data-in-user-research', 'Using personal data in user research',
+             'Explain collection and use of participant data and respect the purposes and choices agreed.', 2, 3, 3),
+]
+ITEMS.extend(HARDER)
+
+
 def generate(seed=0):
     rng = random.Random(seed)
     rows = []
