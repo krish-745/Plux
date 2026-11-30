@@ -12,7 +12,7 @@ import { proxy } from 'valtio/vanilla'
 import { activeSkills, type Skill } from '@/base/journey'
 import { PROOF4 } from './proof4'
 import { evidenceFor } from './evidence'
-import { devData } from './worst'
+import { WORST_MEMORY, WORST_SKILLS, devData } from './worst'
 import { solo } from './arena'
 
 /* ---------- YOU-10: what Plux thinks you know ---------- */
@@ -41,7 +41,12 @@ export function beliefOf(s: Skill, today = 0): Belief {
   const why = ev.length ? `${plural(passes, 'pass', 'passes')} of ${plural(ev.length, 'answer')} here, the last one ${DAY_WORD(today - ev[0]!.day)}` : claim ? 'Your word only, so far' : ''
   return { skill: s, word, line, why, claim }
 }
-export const beliefs = () => activeSkills().map(beliefOf)
+export const beliefs = () => {
+  const d = devData()
+  if (d === 'empty') return []
+  if (d === 'worst') return WORST_SKILLS.map((x) => beliefOf({ ...activeSkills()[0]!, ...x } as Skill))
+  return d === 'one' ? activeSkills().slice(0, 1).map((x) => beliefOf(x)) : activeSkills().map((x) => beliefOf(x))
+}
 
 /* ---------- R-033 and R-127: the two reads, only after enough data ---------- */
 
@@ -86,8 +91,12 @@ const KEPT: Kept[] = [
   { id: 'k8', section: 'Changed', fact: 'Was: data science. Now: backend', from: 'You changed it on 3 Nov', state: 'kept' }
 ]
 export type PickUps = 'On' | 'Fewer' | 'Off'
+const seedRows = (): Kept[] => {
+  const d = devData()
+  return d === 'empty' ? [] : d === 'worst' ? WORST_MEMORY.map((k) => ({ ...k })) : d === 'one' ? KEPT.slice(0, 1).map((k) => ({ ...k })) : KEPT.map((k) => ({ ...k }))
+}
 export const memory = proxy({
-  rows: KEPT.map((k) => ({ ...k })),
+  rows: seedRows(),
   pickUps: 'On' as PickUps,
   paused: false,
   /** The last thing forgotten, for the one-line confirmation. */

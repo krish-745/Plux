@@ -12,6 +12,7 @@ import { useTrack } from './store'
 import { COLOURS, setAccent, theme } from './theme'
 import { useMvp } from '@/mvp/edition'
 import { PROOF4 } from '@/mvp/proof4'
+import DataToggle from '@/mvp/DataToggle'
 import { Heatmap, Memory, Reads, Settings, SOURCES, ThinksYouKnow } from '@/mvp/YouMore'
 
 type Know = { k: string; v: string; i: string; c: string }
@@ -182,6 +183,7 @@ export default function YouScreen() {
         </>
         )}
         {mvp && part === 'settings' && <Settings />}
+        {mvp && <DataToggle />}
       </section>
     </main>
   )

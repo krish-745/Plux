@@ -212,7 +212,7 @@ function BeliefCard({ b, i }: { b: Belief; i: number }) {
   return (
     <li className="fa-bel" data-word={b.word} style={{ '--i': i } as CSSProperties} data-dock-subject={JSON.stringify({ kind: 'card', label: b.skill.t, id: b.skill.id })}>
       <div className="fa-bel-top">
-        <b>{b.skill.t}</b>
+        <b title={b.skill.t}>{b.skill.t}</b>
         <span className="fa-word" data-word={b.word}>
           {b.word}
         </span>
