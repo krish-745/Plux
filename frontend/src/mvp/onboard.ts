@@ -120,7 +120,8 @@ export const gapOf = (answers: Answer[]) => answers.find((a) => !isRight(a))?.q.
 
 /* ── coming back part-way (ONB resume): the step and the answers survive a reload ── */
 const KEY = 'funda-onb-v1'
-export interface Saved { at: number; name?: string; goal?: PersonaId | ''; topic?: string; started?: number }
+/** `spent` is time on task so far, so the first-evidence clock never counts the time a student was away. */
+export interface Saved { at: number; name?: string; goal?: PersonaId | ''; topic?: string; spent?: number; tests?: Answer[]; rapid?: Answer[]; firstAt?: number }
 export function loadOnb(): Saved | null {
   try {
     const raw = window.localStorage.getItem(KEY)

@@ -270,6 +270,7 @@ export function award(id: string, ev: string, moves = true) {
   if (!s) return 0
   const got = earns(s)
   journey.points += got
+  if (moves && s.proof !== NEXT[s.proof]) s.tally = undefined
   if (moves) s.proof = NEXT[s.proof]
   s.ev = ev
   return got
@@ -278,6 +279,8 @@ export function award(id: string, ev: string, moves = true) {
 export function setProof(id: string, proof: Proof, ev: string) {
   const s = findSkill(id)
   if (!s) return
+  /* the tally described the old state; the new line comes from `ev` until code counts again (MOD-08) */
+  if (s.proof !== proof) s.tally = undefined
   s.proof = proof
   s.ev = ev
 }

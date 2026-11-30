@@ -88,3 +88,15 @@ describe('card tags', () => {
     for (const s of all()) expect(tagsFor(s).length).toBeLessThanOrEqual(3)
   })
 })
+
+describe('the evidence line follows the state (MOD-08)', () => {
+  it('a state change drops the old tally, so the line never lies', async () => {
+    const { setProof } = await import('@/base/journey')
+    const s = card('recursion')
+    setProof('recursion', 'proven', '3 of 3 on the test-out')
+    expect(evidenceLine(s)).toBe('3 of 3 on the test-out.')
+    expect(evidenceLine(s)).not.toMatch(/2 of 4/)
+    s.proof = 'fading'
+    s.tally = { right: 2, total: 4, month: 'August' }
+  })
+})

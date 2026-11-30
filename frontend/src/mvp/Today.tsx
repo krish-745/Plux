@@ -15,7 +15,7 @@ import { cx } from '@/base/cx'
 import { activeSkills, journey } from '@/base/journey'
 import { useTrack } from '@/base/store'
 import { feel, rest } from '@/base/theme'
-import { KIND_WORD, SKIP_WHY, GOT_IN_WAY, WEEK_TARGET, acceptTodo, answer, buildDeck, checkTodo, comeback, deckState, examWeek, gotInWay, keepCard, left, openTodos, pass, proofDays, skip, skipTodo, teachBack, todos, warmUp, week, type DeckCard, type Todo } from './deck'
+import { KIND_WORD, SKIP_WHY, GOT_IN_WAY, WEEK_TARGET, acceptTodo, answer, buildDeck, checkTodo, comeback, deckState, finish, examWeek, gotInWay, keepCard, left, openTodos, pass, proofDays, skip, skipTodo, teachBack, todos, warmUp, week, type DeckCard, type Todo } from './deck'
 import { log, openChanges } from './log'
 import { ProtoPicker, useVariant } from './ProtoPicker'
 import './screens-b.css'
@@ -214,19 +214,20 @@ function Swipe({ card }: { card: DeckCard }) {
   const start = useRef<{ x: number; id: number } | null>(null)
   const [dx, setDx] = useState(0)
   const [gone, setGone] = useState<'l' | 'r' | null>(null)
-  const [open, setOpen] = useState(false)
+  /* null: the face. true or false: open on the question, with the student's own say-so (the confidence tap, DLY-06) */
+  const [open, setOpen] = useState<boolean | null>(null)
   const yes = () => {
-    if (card.kind === 'insider') return fly('r', () => keepCard(card))
-    if (card.kind === 'quest') return fly('r', () => keepCard(card))
+    if (card.kind === 'insider' || card.kind === 'quest' || card.kind === 'checkin') return fly('r', () => keepCard(card))
     setOpen(true)
   }
-  const no = () => fly('l', () => skip(card))
+  /* "Not sure" on a recall still asks, marked unsure; everywhere else a left swipe is "not now" */
+  const no = () => (card.kind === 'recall' ? setOpen(false) : fly('l', () => skip(card)))
   function fly(dir: 'l' | 'r', then: () => void) {
     setGone(dir)
     window.setTimeout(then, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220)
   }
   const down = (e: RPointerEvent) => {
-    if (open || (e.target as HTMLElement).closest('button, a, textarea')) return
+    if (open !== null || (e.target as HTMLElement).closest('button, a, textarea')) return
     start.current = { x: e.clientX, id: e.pointerId }
     el.current?.setPointerCapture(e.pointerId)
   }
@@ -242,14 +243,14 @@ function Swipe({ card }: { card: DeckCard }) {
   return (
     <div
       ref={el}
-      className={cx('b-card b-top', `k-${card.kind}`, { dragging: dx !== 0, open, [`gone-${gone}`]: gone })}
+      className={cx('b-card b-top', `k-${card.kind}`, { dragging: dx !== 0, open: open !== null, [`gone-${gone}`]: gone })}
       style={style}
       onPointerDown={down}
       onPointerMove={move}
       onPointerUp={up}
       onPointerCancel={up}
     >
-      {open ? <Play card={card} flat /> : <Face card={card} onYes={yes} onNo={no} />}
+      {open !== null ? <Play card={card} flat sure={open} /> : <Face card={card} onYes={yes} onNo={no} />}
       <span className="b-hint r" style={{ opacity: Math.max(0, Math.min(1, dx / THROW)) }} aria-hidden="true">{card.kind === 'quest' ? 'Accept' : card.kind === 'insider' ? 'Keep' : 'Got it'}</span>
       <span className="b-hint l" style={{ opacity: Math.max(0, Math.min(1, -dx / THROW)) }} aria-hidden="true">{card.kind === 'insider' ? 'Meh' : 'Not now'}</span>
     </div>
@@ -284,15 +285,13 @@ function Face({ card, onYes, onNo }: { card: DeckCard; onYes: () => void; onNo: 
 }
 
 /** The card's play: one question (recall, chocolate), or two lines to teach back. */
-function Play({ card, flat = false }: { card: DeckCard; flat?: boolean }) {
-  const [sure, setSure] = useState<boolean | null>(card.kind === 'recall' ? null : true)
+function Play({ card, flat = false, sure: said }: { card: DeckCard; flat?: boolean; sure?: boolean }) {
+  /* Spread has no face, so it asks first; Stack's face already asked */
+  const [sure, setSure] = useState<boolean | null>(said ?? (card.kind === 'recall' ? null : true))
   const [picked, setPicked] = useState<number | null>(null)
   const [text, setText] = useState('')
   const [taught, setTaught] = useState<boolean | null>(null)
-  const next = () => {
-    if (card.kind === 'teach') return
-    if (!deckState.done[card.id]) skip(card)
-  }
+  const next = () => finish(card)
   if (card.kind === 'insider' || card.kind === 'quest' || card.kind === 'checkin')
     return flat ? null : <Face card={card} onYes={() => keepCard(card)} onNo={() => skip(card)} />
   if (card.kind === 'teach')
@@ -327,7 +326,7 @@ function Play({ card, flat = false }: { card: DeckCard; flat?: boolean }) {
                   Try again
                 </button>
               )}
-              <button className="pill small accent" onClick={() => taught || skip(card)}>
+              <button className="pill small accent" onClick={next}>
                 Next card
               </button>
             </div>

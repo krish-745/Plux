@@ -93,3 +93,16 @@ describe('the comeback pays no points (CMB-02)', () => {
     expect(journey.points).toBe(before)
   })
 })
+
+describe('feedback stays until the student moves on', () => {
+  it('an answered card stays in the deck until Next card', async () => {
+    const { finish, left } = await import('./deck')
+    const d = buildDeck(0)
+    const r = d[0]!
+    answer(r, r.q!.right, true)
+    expect(left(d).some((c) => c.id === r.id)).toBe(true)
+    finish(r)
+    expect(left(d).some((c) => c.id === r.id)).toBe(false)
+    expect(deckState.done[r.id]).toBe('pass')
+  })
+})

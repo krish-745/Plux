@@ -93,7 +93,9 @@ export function buildDeck(day = log.today, cards: Skill[] = activeSkills(), who:
 }
 
 /* ── playing a card ───────────────────────────────────── */
-export const deckState = proxy({ done: {} as Record<string, 'pass' | 'miss' | 'skip' | 'kept' | 'declined'>, sure: { right: 0, total: 0 } })
+export const deckState = proxy({ done: {} as Record<string, 'pass' | 'miss' | 'skip' | 'kept' | 'declined'>, result: {} as Record<string, 'pass' | 'miss'>, sure: { right: 0, total: 0 } })
+/** The card leaves the deck when the student moves on, so the answer's feedback stays on screen until then. */
+export const finish = (card: DeckCard) => (deckState.done[card.id] = deckState.result[card.id] ?? 'skip')
 /**
  * A swipe alone never moves proof (PRN-01). Only `answer()` with a right answer counts: it holds a due review
  * (Shaky to Proven), adds evidence to a card in progress, and is one proof for the week.
@@ -103,7 +105,7 @@ export function answer(card: DeckCard, pick: number, sure: boolean) {
   const right = pick === card.q.right
   deckState.sure.total += sure ? 1 : 0
   deckState.sure.right += sure && right ? 1 : 0
-  deckState.done[card.id] = right ? 'pass' : 'miss'
+  deckState.result[card.id] = right ? 'pass' : 'miss'
   if (!right) return false
   const s = activeSkills().find((x) => x.id === card.skill)
   if (s?.proof === 'fading') setProof(s.id, 'proven', `Review held on ${dayLabel(log.today)}`)
@@ -117,7 +119,7 @@ export function teachBack(card: DeckCard, text: string) {
   const words = SAY_BACK[card.skill ?? ''] ?? []
   const hits = words.filter((w) => text.toLowerCase().includes(w)).length
   const ok = text.trim().split(/\s+/).length >= 8 && (words.length === 0 || hits >= 2)
-  deckState.done[card.id] = ok ? 'pass' : 'miss'
+  deckState.result[card.id] = ok ? 'pass' : 'miss'
   if (ok && card.skill) {
     const s = activeSkills().find((x) => x.id === card.skill)
     if (s && (s.proof === 'new' || s.proof === 'claimed')) setProof(s.id, 'practising', 'Taught it back in two lines')
@@ -149,7 +151,7 @@ export interface Todo {
 }
 export const SKIP_WHY = ['Not this week', 'Not my goal', 'Already done', 'Something else']
 const TODOS = (): Todo[] => [
-  { id: 'td-lec', persona: 'sde', kind: 'Learn', t: 'Watch MIT 6.006 lecture 5, 12:30 to 24:10', path: ['Backend engineer', 'Data structures', 'Search trees'], source: 'MIT OpenCourseWare, free', where: 'Anywhere, 12 min', when: 'Before Thursday', check: 'A 2-minute check on Search trees', skill: 'bst', state: 'open' },
+  { id: 'td-lec', persona: 'sde', kind: 'Learn', t: 'Read section 6.2 of Open Data Structures, on search trees', path: ['Backend engineer', 'Data structures', 'Search trees'], source: 'Open Data Structures, free', where: 'Anywhere, 20 min', when: 'Before Thursday', check: 'A 2-minute check on Search trees', skill: 'bst', state: 'open' },
   { id: 'td-prac', persona: 'sde', kind: 'Practise', t: 'Do 3 medium graph problems on a practice site', path: ['Backend engineer', 'Data structures', 'Graphs'], source: 'Practice sites list', where: 'Your laptop, 45 min', when: 'This weekend', check: 'A 2-minute check on Graphs', skill: 'graphs', state: 'open' },
   { id: 'td-club', persona: 'sde', kind: 'Join', t: 'The coding club’s mock round is on Friday', path: ['Backend engineer', 'Interviews', 'Mock rounds'], source: 'Coding club notice board', where: 'LHC 104, 6 pm', when: 'Friday', check: 'Two lines on what they asked', state: 'open' },
   { id: 'td-users', persona: 'pm', kind: 'Practise', t: 'Sit in on one user interview at the incubator', path: ['Product founder', 'Customers', 'Customer interviews'], source: 'Incubator calendar', where: 'Incubator, any slot', when: 'This week', check: 'A 2-minute check on Customer interviews', skill: 'interviews', state: 'open' },
@@ -197,6 +199,7 @@ export function resetToday() {
   week.days = [-3, -1]
   week.proofs = 5
   deckState.done = {}
+  deckState.result = {}
   deckState.sure = { right: 0, total: 0 }
   todos.list = TODOS()
   comeback.on = false

@@ -117,11 +117,11 @@ export default function OnboardingScreen() {
 
   /* ── /mvp day 0: teach-a-junior, its test-out (or a micro-lesson), and rapid fire ── */
   const [topic, setTopic] = useState(saved?.topic ?? '')
-  const [started] = useState(() => saved?.started ?? Date.now())
-  const [tests, setTests] = useState<Answer[]>([])
-  const [firstAt, setFirstAt] = useState(0)
+  const [started] = useState(() => Date.now() - (saved?.spent ?? 0))
+  const [tests, setTests] = useState<Answer[]>(saved?.tests ?? [])
+  const [firstAt, setFirstAt] = useState(() => (saved?.firstAt ? started + saved.firstAt : 0))
   const [beat, setBeat] = useState(0)
-  const [rapid, setRapid] = useState<Answer[]>([])
+  const [rapid, setRapid] = useState<Answer[]>(saved?.rapid ?? [])
   const micro = topic === 'none'
   const taughtId = micro ? MICRO.skill : topic
   const testQs: MQ[] = micro ? [MICRO.check] : (TESTOUT[topic] ?? [])
@@ -141,6 +141,9 @@ export default function OnboardingScreen() {
     setSure('')
     if (all.length >= testQs.length) {
       setFirstAt(Date.now())
+      /* the first proof is real at once, not at the end of onboarding: a student who leaves here keeps it */
+      const proof = micro ? (isRight(all[0]!) ? 'practising' : 'new') : testoutProof(all)
+      if (proof !== 'new') setProof(taughtId, proof, micro ? 'After a 3-minute lesson' : testoutLine(all))
       guide.current?.feel(all.filter(isRight).length >= 2 ? 'proven' : 'almost')
     }
   }
@@ -155,8 +158,8 @@ export default function OnboardingScreen() {
   useEffect(() => {
     if (!mvp) return
     if (step === 'reveal') return
-    saveOnb({ at, name, goal, topic, started })
-  }, [mvp, at, name, goal, topic, started, step])
+    saveOnb({ at, name, goal, topic, spent: Date.now() - started, tests, rapid, firstAt: firstAt ? firstAt - started : 0 })
+  }, [mvp, at, name, goal, topic, started, step, tests, rapid, firstAt])
 
   const examples = EXAMPLES_OF[goal || 'sde']
   const claimable = CLAIMS_OF[goal || 'sde'].map(skillOf)

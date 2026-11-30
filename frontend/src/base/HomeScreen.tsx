@@ -122,7 +122,7 @@ export default function HomeScreen() {
         {view === 'all' && <h2>Coming up</h2>}
         {view === 'coming' && mvp && <TodoList />}
         {view === 'coming' && <OutsideStep />}
-        {view !== 'changes' && later.map((r) => (
+        {view !== 'changes' && !(mvp && view === 'coming') && later.map((r) => (
           <a key={r.id} className="row-card" href={`#${r.href}`} onPointerEnter={(e) => touch(r.say, r.mood, e)} onPointerLeave={untouch} onFocus={(e) => touch(r.say, r.mood, e)} onBlur={untouch}>
             <span className="row-face">
               <Face mood={r.mood} size={44} />
