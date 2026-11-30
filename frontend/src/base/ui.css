@@ -1,5 +1,41 @@
 /* ui-sdk parts in Plux's look. ui-sdk ships behaviour only; every part is styled here from base.css tokens,
    targeted by data-slot and state attributes. Shared by the dev switcher, the Studio and (as screens move over) the app. */
+
+/*
+ * ---------- Type and space: one ramp each (measured 2026-11-30; docs/design-system.md › Type and space) ----------
+ * Today used 11 font sizes (12–15.5 in half steps) and 20 spacing values. The ramp keeps the sizes the screens lean on
+ * and drops the half steps; the space scale is 4-based with 2 and 6 kept for hairline gaps inside small parts.
+ * Defined on :root so any screen can adopt them; nothing on / reads them yet, so the prototype is unchanged.
+ */
+:root {
+  --t-micro: 11px;     /* badges, kbd, the uppercase menu label */
+  --t-caption: 12.5px; /* hints, errors, meta, captions */
+  --t-small: 14px;     /* labels, menus, status, controls */
+  --t-body: 15px;      /* body copy, inputs, tabs */
+  --t-lead: 17px;      /* a lede, a big field */
+  --t-title: 20px;     /* section and dialog titles */
+  --t-h2: 24px;
+  --t-h1: 30px;
+  --t-display: 40px;   /* page titles */
+
+  --sp-2: 2px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-40: 40px;
+  --sp-56: 56px;
+
+  --r-xs: 6px;   /* kbd, tiny marks */
+  --r-sm: 10px;  /* menu items, selects */
+  --r-md: 14px;  /* fields */
+  --r-lg: 18px;  /* menus, toasts, tiles */
+  --r-pill: 80px;
+}
 @layer ui-sdk;
 @layer ui-sdk {
   :where([data-slot][hidden]:not([hidden='until-found'])) { display: none !important; }

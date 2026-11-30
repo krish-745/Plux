@@ -289,6 +289,32 @@
 }
 
 
+/*
+ * ---------- Plux motion tokens (ours, not vendored). Parts in ui.css and look-ascii.css read these ----------
+ *   --m-hover   150 ms  colour, rim and shadow on hover; opacity-only where it is frequent
+ *   --m-press   140 ms  press in (scale 0.97, shadow tucks); release is --m-release, a touch slower so it settles
+ *   --m-pop     220 ms  small things arriving: a tick, a thumb, a tooltip
+ *   --m-lead / --m-trail  a stretching indicator: the leading edge goes first, the trailing edge follows
+ *   --m-spring  one overshoot and settle, as a linear() curve (stiffness ~420, damping ~26): toggles and the indicator
+ *   --m-out     ease-out for anything entering; --m-in for anything leaving for good
+ * Speed is one multiplier (--m-speed, 1 by default) so the Studio can slow every part at once.
+ */
+:root {
+  --m-speed: 1;
+  --m-hover: calc(150ms * var(--m-speed));
+  --m-press: calc(140ms * var(--m-speed));
+  --m-release: calc(220ms * var(--m-speed));
+  --m-pop: calc(220ms * var(--m-speed));
+  --m-lead: calc(200ms * var(--m-speed));
+  --m-trail: calc(280ms * var(--m-speed));
+  --m-lag: calc(30ms * var(--m-speed));
+  --m-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --m-spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  --m-spring-soft: linear(0, 0.012, 0.047 2.6%, 0.184 5.3%, 0.394 8.6%, 0.689 13.4%, 0.876 17.7%, 0.99 22.1%, 1.046 26.4%, 1.064 30.6%, 1.06 35.4%, 1.026 45.6%, 1.003 58.2%, 0.998 71%, 1);
+}
+
 /* ---- number-pop-in ---- */
 @keyframes t-digit-pop-in {
   0%   {
