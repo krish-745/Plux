@@ -27,7 +27,7 @@ import { componentOf, reveal as revealLabels } from '@/scenes/components'
 import SceneView, { anchorOf } from '@/scenes/SceneView'
 import { LEAD_MS, WORD_MS, parseFocus, plain } from '@/scenes/focus'
 import { missStart } from '@/scenes/arc'
-import { loadScene, type Loaded } from '@/scenes/source'
+import { loadScene, type Generate, type Loaded } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
 import { gradeSayBack } from '@/scenes/validate'
 import { useTrack } from './store'
@@ -51,6 +51,8 @@ function createBoard(mvp = false) {
     saved: new Set<string>(),
     guessed: '',
     loadingAt: 0,
+    /** BRD-20, 03b Thinking: a lesson being written for over 600 ms shows the "Drawing it out" pose. */
+    drawingOut: false,
     loadingSteps: [] as string[],
     introAt: 0,
     stage: 'none' as Stage,
@@ -358,6 +360,26 @@ function createBoard(mvp = false) {
       }
       S.phase = 'idle'
       if (X.pending) void startScene(X.pending)
+    }
+  }
+
+  /** A lesson is being written now (BRD-20). The board names the step at once, and past 600 ms Plux takes the Thinking
+   *  pose with "Drawing it out." If writing fails, startScene opens the stock scene with no error in between. */
+  function drafting() {
+    if (S.phase === 'intro') return () => {}
+    S.phase = 'loading'
+    S.scene = true
+    S.loadingSteps = ['Finding where you left off', 'Writing this lesson for you', 'Setting up the board']
+    S.loadingAt = 1
+    S.drawingOut = false
+    const t = setTimeout(() => {
+      S.drawingOut = true
+      face.current?.settle('thinking')
+    }, 600)
+    return () => {
+      clearTimeout(t)
+      S.drawingOut = false
+      face.current?.settle(null)
     }
   }
 
@@ -1108,6 +1130,7 @@ function createBoard(mvp = false) {
   }
 
   return {
+    drafting,
     S, face, stageEl, guideEl, inputEl, treeEl, setPage, flush, unmount,
     INTRO, BEATS, LEAVE, jumpLimit, browse, backToLesson, pickChapter, onTouchStart, onTouchMove, letGo,
     nextIntro, startLesson, snapToStart, guess, teach, answer, chooseLadder, jump, save, why, endLesson, tapExit,
@@ -1115,6 +1138,14 @@ function createBoard(mvp = false) {
     phone, guideSize, guideTransform, mood, micRight, bubble, placeholder,
     X, sc, comp, sData, sAsk, sWalkLines, startScene, answerScene, stepScene
   }
+}
+
+function devGenerator(): Generate | undefined {
+  const q = new URLSearchParams(typeof location === 'undefined' ? '' : location.search)
+  const g = q.has('dev') ? q.get('gen') : null
+  if (g !== 'slow' && g !== 'fail' && g !== 'live') return undefined
+  const ms = g === 'live' ? 300 : g === 'slow' ? 4000 : 1400
+  return (card) => new Promise((ok, no) => setTimeout(() => (g === 'fail' ? no(new Error('The writer timed out')) : ok(stockFor(card))), ms))
 }
 
 /** The Board. With `card` (from #board/<card>) it opens that card's lesson, a scene played through the same loop. */
@@ -1125,7 +1156,12 @@ export default function LearnBoard({ card }: { card?: string }) {
   useEffect(() => {
     if (!card) return
     let live = true
-    loadScene(card, { goal: journey.personas[journey.personaId].goal, level: 'practising', mistakes: [] }).then((l) => {
+    /* Dev only (?dev&gen=slow|fail|live): stands in for the backend's scene writer, so the waiting and fallback states
+       can be seen. No network; the frontend never calls a model. */
+    const gen = devGenerator()
+    const done = gen ? b.drafting() : () => {}
+    loadScene(card, { goal: journey.personas[journey.personaId].goal, level: 'practising', mistakes: [] }, gen).then((l) => {
+      done()
       if (live && l) void b.startScene(l)
     })
     return () => {
@@ -1471,6 +1507,11 @@ export default function LearnBoard({ card }: { card?: string }) {
                   </li>
                 ))}
               </ul>
+              {S.drawingOut && (
+                <p className="drawing-out" role="status">
+                  Drawing it out.
+                </p>
+              )}
               {S.loadingAt >= 1 && (
                 <div className="cover pop-in">
                   <Dim name={(S.scene && ART[b.X.loaded?.scene.kind ?? 'tree']) || 'tree'} size={92} />

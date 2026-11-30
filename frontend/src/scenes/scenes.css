@@ -99,3 +99,8 @@ text.sb-text { fill: var(--soft); }
 @media (prefers-reduced-motion: reduce) {
   .sb-board .pencil { transition: none; }
 }
+
+/* BRD-20, 03b Thinking: past 600 ms of writing, one quiet line under the named steps. It fades in, never spins. */
+.loading .drawing-out { margin-top: 14px; font-family: var(--board-word, inherit); font-size: 22px; color: var(--soft); animation: fade-in-draw 240ms var(--ease-settle) both; }
+@keyframes fade-in-draw { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .loading .drawing-out { animation-name: fade-in-draw-o; } @keyframes fade-in-draw-o { from { opacity: 0; } } }
