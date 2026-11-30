@@ -1489,6 +1489,1375 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "des_r_7d7586ecea39",
+   "title": "Layout",
+   "role": "teach",
+   "ord": 175,
+   "url": "https://design-system.service.gov.uk/styles/layout/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "ce28a3fba0e6dac388f74bfba2712821f5e2005dde1bbc64886ebbe8a1697822",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_layout_and_spacing_alignment",
+     "w": 0.5
+    },
+    {
+     "skill": "des_responsive_layouts",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_6774747762fe",
+   "title": "Spacing",
+   "role": "teach",
+   "ord": 176,
+   "url": "https://design-system.service.gov.uk/styles/spacing/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "c118ee280ae8e70ee18ffc60bf9fbf74e4b686b6277959e3e3e01b3a9c9abb2c",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_layout_and_spacing_whitespace",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_9c958381b929",
+   "title": "Section break",
+   "role": "teach",
+   "ord": 177,
+   "url": "https://design-system.service.gov.uk/styles/section-break/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "50460575905012112fe3afc59a4293e953550f392bca646a2ef11d556ebdd0c8",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_layout_and_spacing_whitespace",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_45c9bf9d1671",
+   "title": "Headings",
+   "role": "teach",
+   "ord": 178,
+   "url": "https://design-system.service.gov.uk/styles/headings/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "5aa8f313a145cb047fb1e31ad86107d2fc6d1fc002c52bd1da8daf73f2e7e165",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_hierarchy_with_type",
+     "w": 0.5
+    },
+    {
+     "skill": "des_type_scale",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_5261cfca80b0",
+   "title": "Type scale",
+   "role": "teach",
+   "ord": 179,
+   "url": "https://design-system.service.gov.uk/styles/type-scale/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "04cfaf5bef7bd5a7df6050102c54a75896d40e8494e086705d07ba21226303ae",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_hierarchy_with_type",
+     "w": 0.5
+    },
+    {
+     "skill": "des_type_scale",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_145b3cdb9d63",
+   "title": "Paragraphs",
+   "role": "teach",
+   "ord": 180,
+   "url": "https://design-system.service.gov.uk/styles/paragraphs/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "bcef120d0aa3c806fcca73ecf98b7eb2b3ff647bc555204833867adab00334a2",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_typography_readability",
+     "w": 0.5
+    },
+    {
+     "skill": "des_line_height_and_line_length",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_408bc63b9bd5",
+   "title": "Lists",
+   "role": "teach",
+   "ord": 181,
+   "url": "https://design-system.service.gov.uk/styles/lists/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "5364cf9d758afe6c294d64bafb34206a8662a6962b7a776a2efceb26e6a5c7de",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_typography_readability",
+     "w": 0.5
+    },
+    {
+     "skill": "des_line_height_and_line_length",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_67feb9c191bf",
+   "title": "Links",
+   "role": "teach",
+   "ord": 182,
+   "url": "https://design-system.service.gov.uk/styles/links/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "233c02aaa55216891ce9483c3d0bf0788c7200de73d2e150c4b5d31debf1a29c",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_focus_order",
+     "w": 0.5
+    },
+    {
+     "skill": "des_keyboard_navigation",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_ea2d81bd9f7f",
+   "title": "Skip link",
+   "role": "teach",
+   "ord": 183,
+   "url": "https://design-system.service.gov.uk/components/skip-link/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "f2bf8a6ef3015ec3b1e400db697946441075fdbf89b9567ee0dc68fd1b9e6edc",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_focus_order",
+     "w": 0.5
+    },
+    {
+     "skill": "des_keyboard_navigation",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_41babc17a8e7",
+   "title": "Page template",
+   "role": "teach",
+   "ord": 184,
+   "url": "https://design-system.service.gov.uk/styles/page-template/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "9966facf948715249620883ac45c0fc73c71d95f69a03b87cdf88e08bc750db7",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_information_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "des_responsive_layouts",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_b4437d782cce",
+   "title": "Accordion",
+   "role": "teach",
+   "ord": 185,
+   "url": "https://design-system.service.gov.uk/components/accordion/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "c9034258ad698e443ae1c06dea470749f9978d11a038dea26d9b39e7fea8a678",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_component_libraries",
+     "w": 0.5
+    },
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_4ebdbf5facf7",
+   "title": "Details",
+   "role": "teach",
+   "ord": 186,
+   "url": "https://design-system.service.gov.uk/components/details/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "927decc85d9271b49e98295871c7468c5a87e503ba62d3c742e312ecb5131237",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_component_libraries",
+     "w": 0.5
+    },
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_55d6c624ab74",
+   "title": "Table",
+   "role": "teach",
+   "ord": 187,
+   "url": "https://design-system.service.gov.uk/components/table/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "bd4eae8d8eb1f580ee3e0b2d288478437f301b39b9772408b7924391cd72d4fe",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_component_libraries",
+     "w": 0.5
+    },
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_0a2a18f09c4f",
+   "title": "Tabs",
+   "role": "teach",
+   "ord": 188,
+   "url": "https://design-system.service.gov.uk/components/tabs/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "899bed6234197ae8c7e69914677736f2c643ff9a665ce24e23807e081b189cbc",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_component_libraries",
+     "w": 0.5
+    },
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_4a1d576d7244",
+   "title": "Tag",
+   "role": "teach",
+   "ord": 189,
+   "url": "https://design-system.service.gov.uk/components/tag/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "f03c11d067f404e716a77c16dee8dde0c2a121bc0ede4806debbf308412cece5",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_component_libraries",
+     "w": 0.5
+    },
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_be51dc6dd918",
+   "title": "Panel",
+   "role": "teach",
+   "ord": 190,
+   "url": "https://design-system.service.gov.uk/components/panel/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "a21d5250a766cd847f388164961c7db4de46109edac64c7e5a63b0c22b700a74",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_component_libraries",
+     "w": 0.5
+    },
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_554878e2378a",
+   "title": "Summary list",
+   "role": "teach",
+   "ord": 191,
+   "url": "https://design-system.service.gov.uk/components/summary-list/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "7c30fa286bae836e8e3741b477907b2a6e01f005ccd69d0f857478ba4e555ced",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_component_libraries",
+     "w": 0.5
+    },
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_a24f267e8693",
+   "title": "Inset text",
+   "role": "teach",
+   "ord": 192,
+   "url": "https://design-system.service.gov.uk/components/inset-text/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "6db0e125959dc1573090a65cb6db794310a3ea739342e8793e3d2d5b8439a102",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_component_libraries",
+     "w": 0.5
+    },
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_ac575bcd0b43",
+   "title": "Notification banner",
+   "role": "teach",
+   "ord": 193,
+   "url": "https://design-system.service.gov.uk/components/notification-banner/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "2035193afe857a6616115672435096a3d24878fc8b389d862d671c5aa010cda2",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_component_libraries",
+     "w": 0.5
+    },
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_6814abf5e4c4",
+   "title": "Warning text",
+   "role": "teach",
+   "ord": 194,
+   "url": "https://design-system.service.gov.uk/components/warning-text/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "93bdcab16ac2e169692349154d6af121d7a11a1d3631443529ca19789ec07d21",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_component_libraries",
+     "w": 0.5
+    },
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_7b999ac5511a",
+   "title": "Button",
+   "role": "teach",
+   "ord": 195,
+   "url": "https://design-system.service.gov.uk/components/button/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "0779abe41b321d81d9768c3928ee115e51d45e626ad94f31efa3e0be75af265f",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_components_and_variants",
+     "w": 0.5
+    },
+    {
+     "skill": "des_component_libraries",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_c8b8459ebfdf",
+   "title": "Checkboxes",
+   "role": "teach",
+   "ord": 196,
+   "url": "https://design-system.service.gov.uk/components/checkboxes/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "38383cb48383dc8e2cc19321c336fa9a014d599fc173294f9c3fe368dbe8a79e",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_components_and_variants",
+     "w": 0.5
+    },
+    {
+     "skill": "des_component_libraries",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_b9e8f45088a3",
+   "title": "Radios",
+   "role": "teach",
+   "ord": 197,
+   "url": "https://design-system.service.gov.uk/components/radios/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "78a9054023b8ab884eb32dfb3a871900cd6ee435dec96d6ca5981de7c3f26465",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_components_and_variants",
+     "w": 0.5
+    },
+    {
+     "skill": "des_component_libraries",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_195aaca81649",
+   "title": "Select",
+   "role": "teach",
+   "ord": 198,
+   "url": "https://design-system.service.gov.uk/components/select/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "d9d75577a6bfba4d06ad4c142187e89fbf7034b222e9447ee082f7fb05da24e2",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_components_and_variants",
+     "w": 0.5
+    },
+    {
+     "skill": "des_component_libraries",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_1b727a8129e5",
+   "title": "Date input",
+   "role": "teach",
+   "ord": 199,
+   "url": "https://design-system.service.gov.uk/components/date-input/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "770774f6f46a011e604577116b98f3d7c3ce637502a2902a7f5d5a8eb1d0956b",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_components_and_variants",
+     "w": 0.5
+    },
+    {
+     "skill": "des_component_libraries",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_3aae60b59eea",
+   "title": "Character count",
+   "role": "teach",
+   "ord": 200,
+   "url": "https://design-system.service.gov.uk/components/character-count/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "496f524f72f9a1bb8e4be26d51c0539376fa97a76f791b1a6c6e1cd7b099c3ff",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.5
+    },
+    {
+     "skill": "des_components_and_variants",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_5d0bbb6c6033",
+   "title": "Fieldset",
+   "role": "teach",
+   "ord": 201,
+   "url": "https://design-system.service.gov.uk/components/fieldset/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "a108ebd2f3c264162b11146ab2956e2eebd3f0a4380d119a4e060b3d9d231db7",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.5
+    },
+    {
+     "skill": "des_components_and_variants",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_6d91fcae8311",
+   "title": "File upload",
+   "role": "teach",
+   "ord": 202,
+   "url": "https://design-system.service.gov.uk/components/file-upload/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "5bd99d9c6198da18a269d5b1858f76a0d7cb31535509d84397d828736293e3dd",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.5
+    },
+    {
+     "skill": "des_components_and_variants",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_069e96b65dd5",
+   "title": "Password input",
+   "role": "teach",
+   "ord": 203,
+   "url": "https://design-system.service.gov.uk/components/password-input/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "9892a2ea0dab2b7b140d259e121801bc9c8c6630a90b83d8d40e2f7bf3c3440b",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.5
+    },
+    {
+     "skill": "des_components_and_variants",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_cb5ea0d7a10e",
+   "title": "Text input",
+   "role": "teach",
+   "ord": 204,
+   "url": "https://design-system.service.gov.uk/components/text-input/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "24a35ac72993ed110007a0c2faa3e0b33606f5a48dda2ffd6f4f2dd85ceb8db8",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.5
+    },
+    {
+     "skill": "des_components_and_variants",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_4db8876df570",
+   "title": "Textarea",
+   "role": "teach",
+   "ord": 205,
+   "url": "https://design-system.service.gov.uk/components/textarea/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "c3490c90dd183e2a61dd53d67c401f270e38b2af1d8f4cf3cbcc50a7f4f06504",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.5
+    },
+    {
+     "skill": "des_components_and_variants",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_4c16af439890",
+   "title": "Back link",
+   "role": "teach",
+   "ord": 206,
+   "url": "https://design-system.service.gov.uk/components/back-link/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "8a01971f91d7691dcbbcb5b36d9e1e3f1201168ab8fb8b68aa6824ba4600dec2",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_user_flows",
+     "w": 0.5
+    },
+    {
+     "skill": "des_information_architecture",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_da8e13a68f17",
+   "title": "Breadcrumbs",
+   "role": "teach",
+   "ord": 207,
+   "url": "https://design-system.service.gov.uk/components/breadcrumbs/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "3195346a77a5c4a6e937438705a8cc059c5b9d53d16cdf1996b65ff0026280d3",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_user_flows",
+     "w": 0.5
+    },
+    {
+     "skill": "des_information_architecture",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_aa999df14aeb",
+   "title": "Pagination",
+   "role": "teach",
+   "ord": 208,
+   "url": "https://design-system.service.gov.uk/components/pagination/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "1b95be1f17982b06ca1b98d43a8318722bdb18582e782a989d815ab5e9367cbf",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_user_flows",
+     "w": 0.5
+    },
+    {
+     "skill": "des_information_architecture",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_5096de23f45d",
+   "title": "Task list",
+   "role": "teach",
+   "ord": 209,
+   "url": "https://design-system.service.gov.uk/components/task-list/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "80ec5ef8b99b8a5fbf280ef819b97abc233d3591439e138730cbd99aff483c17",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_user_flows",
+     "w": 0.5
+    },
+    {
+     "skill": "des_information_architecture",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_6063d60f0b30",
+   "title": "Help users to Complete multiple tasks",
+   "role": "teach",
+   "ord": 210,
+   "url": "https://design-system.service.gov.uk/patterns/complete-multiple-tasks/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "17495fe3209b907999325460c7f67a000e56b4b8a6462e42f0ff2e46d153286c",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_user_flows",
+     "w": 0.5
+    },
+    {
+     "skill": "des_information_architecture",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_305c22aed8c5",
+   "title": "Help users to Navigate a service",
+   "role": "teach",
+   "ord": 211,
+   "url": "https://design-system.service.gov.uk/patterns/navigate-a-service/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "dbe66e51ff71c734f4a82144661f44a0be44129016953b78f963b40934bc0afc",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_user_flows",
+     "w": 0.5
+    },
+    {
+     "skill": "des_information_architecture",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_18bcc2d01118",
+   "title": "Step by step navigation",
+   "role": "teach",
+   "ord": 212,
+   "url": "https://design-system.service.gov.uk/patterns/step-by-step-navigation/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "b168fd72e30de3ecac85763d6f0ed3699ea8b28c31785263301ce56cfd550fa9",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_user_flows",
+     "w": 0.5
+    },
+    {
+     "skill": "des_information_architecture",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_47373b64b87c",
+   "title": "Error message",
+   "role": "teach",
+   "ord": 213,
+   "url": "https://design-system.service.gov.uk/components/error-message/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "207a83bc50e72653b6d16db7a55a587a9e46572c3112ca3ad24f0faac97bb2b5",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_error_identification",
+     "w": 0.5
+    },
+    {
+     "skill": "des_focus_order",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_4af8cc43a262",
+   "title": "Error summary",
+   "role": "teach",
+   "ord": 214,
+   "url": "https://design-system.service.gov.uk/components/error-summary/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "c88fc7c697c1e17a3909f2863bc6335090fa667faff5b72afe9b34007d94a7db",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_error_identification",
+     "w": 0.5
+    },
+    {
+     "skill": "des_focus_order",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_09bb6b0a5f47",
+   "title": "Help users to Recover from validation errors",
+   "role": "teach",
+   "ord": 215,
+   "url": "https://design-system.service.gov.uk/patterns/validation/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "add6004c7ce440a49cb1da2d82936d5275565234bf2ab5703007d2be2b3f5306",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_error_identification",
+     "w": 0.5
+    },
+    {
+     "skill": "des_focus_order",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_b279bdb995b0",
+   "title": "Help users to Check a service is suitable",
+   "role": "teach",
+   "ord": 216,
+   "url": "https://design-system.service.gov.uk/patterns/check-a-service-is-suitable/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "fea81700f430b4c20481569d686f90ce157276ed5d23173012c9f18f526ea7ff",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_user_flows",
+     "w": 0.5
+    },
+    {
+     "skill": "des_content_first_design",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_c83e44d79811",
+   "title": "Help users to Create accounts",
+   "role": "teach",
+   "ord": 217,
+   "url": "https://design-system.service.gov.uk/patterns/create-accounts/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "a645b4bf507d6fcb4652b90a82e5362a5b85404c7df9a4c0a8e64af50949ceb7",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_user_flows",
+     "w": 0.5
+    },
+    {
+     "skill": "des_content_first_design",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_345c3f7edff1",
+   "title": "Question pages",
+   "role": "teach",
+   "ord": 218,
+   "url": "https://design-system.service.gov.uk/patterns/question-pages/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "ffd3c826d87ea10807ef8abf575fdfbec19a18c3d0992c760cb09b690efb743f",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_user_flows",
+     "w": 0.5
+    },
+    {
+     "skill": "des_content_first_design",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_ed22efeebe9e",
+   "title": "Help users to Start using a service",
+   "role": "teach",
+   "ord": 219,
+   "url": "https://design-system.service.gov.uk/patterns/start-using-a-service/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "2f942893f39e7d6eda4becb2e31e0e0ba9e3cc29a752487c456827525f6e4f17",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_user_flows",
+     "w": 0.5
+    },
+    {
+     "skill": "des_content_first_design",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_b94fdcab54d5",
+   "title": "Help users to Check answers",
+   "role": "teach",
+   "ord": 220,
+   "url": "https://design-system.service.gov.uk/patterns/check-answers/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "8d1637b3a59c9053bf1f1afea37c5fb6c61791e972f049cf3191209d6c07de9d",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_confirm_and_undo",
+     "w": 0.5
+    },
+    {
+     "skill": "des_user_flows",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_b4def05bc1f7",
+   "title": "Confirmation pages",
+   "role": "teach",
+   "ord": 221,
+   "url": "https://design-system.service.gov.uk/patterns/confirmation-pages/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "fa34b681f0436c9dc3b30589e20ac0430717b00bc408b1a8ee304cf121b15660",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_confirm_and_undo",
+     "w": 0.5
+    },
+    {
+     "skill": "des_user_flows",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_087e5020e7d6",
+   "title": "Interruption pages",
+   "role": "teach",
+   "ord": 222,
+   "url": "https://design-system.service.gov.uk/patterns/interruption-pages/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "41eaedf18485ef6064f774d4f4ba418e5781f9a6c2b03dcf73b5d0e1209971f6",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_confirm_and_undo",
+     "w": 0.5
+    },
+    {
+     "skill": "des_user_flows",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_285097db204c",
+   "title": "Page not found pages",
+   "role": "teach",
+   "ord": 223,
+   "url": "https://design-system.service.gov.uk/patterns/page-not-found-pages/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "77557702ceeca59b4024b129d4e7475021808a4a56ce3cf4fd265b162f628916",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_failure_and_hand_off",
+     "w": 0.5
+    },
+    {
+     "skill": "des_content_first_design",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_b0f6788be03f",
+   "title": "There is a problem with the service pages",
+   "role": "teach",
+   "ord": 224,
+   "url": "https://design-system.service.gov.uk/patterns/problem-with-the-service-pages/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "3e06db2c2b3dbb876aa72f2c1b2e75bff12843c27c487b147296fbfebdc314cd",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_failure_and_hand_off",
+     "w": 0.5
+    },
+    {
+     "skill": "des_content_first_design",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_b169199e3bf3",
+   "title": "Service unavailable pages",
+   "role": "teach",
+   "ord": 225,
+   "url": "https://design-system.service.gov.uk/patterns/service-unavailable-pages/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "2ce1e4d714ed95d246c72682fbb8e18d9bd6470645641ded6ff84bccdabbbea6",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "des_failure_and_hand_off",
+     "w": 0.5
+    },
+    {
+     "skill": "des_content_first_design",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
   }
  ]
 }

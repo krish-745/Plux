@@ -1,0 +1,37 @@
+{
+ "course": {
+  "id": "des_x_deep_goals_uicrit",
+  "name": "UICrit",
+  "url": null,
+  "licence": "CC BY 4.0 (README; no LICENSE file)"
+ },
+ "resources": [
+  {
+   "id": "des_r_b4a5ae4005de",
+   "title": "UICrit dataset overview",
+   "role": "practice",
+   "ord": 1,
+   "url": "https://github.com/google-research-datasets/uicrit",
+   "from_source": null,
+   "licence": "CC BY 4.0 (README; no LICENSE file)",
+   "nc": false,
+   "sha256": "148646535e0dc5c89a6bac44e050a60e209a258f638e90f4578724f77882d8ce",
+   "as_of": "2024-11-19",
+   "source_key": "uicrit",
+   "covers": [
+    {
+     "skill": "des_giving_and_receiving_feedback",
+     "w": 0.5
+    },
+    {
+     "skill": "des_defending_decisions",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  }
+ ]
+}
