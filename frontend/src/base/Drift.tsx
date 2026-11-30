@@ -8,8 +8,10 @@
  * always-on loop (the top-left mark) costs nothing while you look elsewhere. Reduced motion never mounts a video: the
  * poster stands in, a frame of the same loop.
  */
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type SyntheticEvent } from 'react'
 import { cx } from './cx'
+import { look } from './look'
+import { useTrack } from './store'
 
 const BASE = '/assets/ascii/'
 /** Alpha from brightness, a little over 1 so mid-grey trail pixels stay visible, minus a floor so codec noise in the
@@ -25,20 +27,31 @@ function ensureFilter() {
 
 const still = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export default function Drift({ id, loop = true, on = true, className, style }: {
+/** Marks a drift as drawn (`data-ready`), so CSS can hide what it replaces (the vector mark) only once it is really there.
+ *  A data attribute, not a class: React rewrites className when `on` flips, and would drop it. */
+const ready = (e: SyntheticEvent<HTMLElement>) => {
+  e.currentTarget.dataset.ready = ''
+}
+
+export default function Drift({ id, loop = true, on = true, anyLook, className, style }: {
   /** the recipe id in tools/ascii-assets/recipes.json */
   id: string
   /** false for a still recipe (1x and 2x WebP); true for a loop (MP4 and its poster) */
   loop?: boolean
   /** a loop that is mounted but should hold still (a card that is not hovered, a logo variant without the mascot) */
   on?: boolean
+  /** the Studio shows every asset whatever the look; everywhere else a drift exists only in the ASCII look, so the
+   *  other looks never fetch it */
+  anyLook?: boolean
   className?: string
   style?: CSSProperties
 }) {
+  useTrack(look)
   const [reduce] = useState(still)
   useState(ensureFilter)
-  if (!loop) return <img className={cx('drift', className)} style={style} src={`${BASE}${id}.webp`} srcSet={`${BASE}${id}.webp 1x, ${BASE}${id}@2x.webp 2x`} alt="" aria-hidden="true" decoding="async" draggable={false} />
-  if (reduce) return <img className={cx('drift', 'drift-black', className)} style={style} src={`${BASE}${id}-poster.webp`} alt="" aria-hidden="true" decoding="async" draggable={false} />
+  if (!anyLook && look.look !== 'ascii') return null
+  if (!loop) return <img className={cx('drift', className)} style={style} src={`${BASE}${id}.webp`} srcSet={`${BASE}${id}.webp 1x, ${BASE}${id}@2x.webp 2x`} alt="" aria-hidden="true" decoding="async" draggable={false} onLoad={ready} />
+  if (reduce) return <img className={cx('drift', 'drift-black', className)} style={style} src={`${BASE}${id}-poster.webp`} alt="" aria-hidden="true" decoding="async" draggable={false} onLoad={ready} />
   return <Loop id={id} on={on} className={className} style={style} />
 }
 
@@ -88,6 +101,7 @@ function Loop({ id, on, className, style }: { id: string; on: boolean; className
       disablePictureInPicture
       aria-hidden="true"
       tabIndex={-1}
+      onLoadedData={ready}
     />
   )
 }
@@ -97,13 +111,16 @@ function Loop({ id, on, className, style }: { id: string; on: boolean; className
  * the swap never shifts). The video mounts on the first hover only, so a grid of card backs loads one small image each;
  * only the card under the pointer plays. Reduced motion keeps the poster.
  */
-export function BackDrift({ loop = 'card-back-drift-loop', className }: { loop?: string; className?: string }) {
+export function BackDrift({ loop = 'card-back-drift-loop', anyLook, className }: { loop?: string; anyLook?: boolean; className?: string }) {
+  useTrack(look)
   const box = useRef<HTMLSpanElement>(null)
   const [hot, setHot] = useState(false)
   const [woke, setWoke] = useState(false)
   useState(ensureFilter)
+  const shown = anyLook || look.look === 'ascii'
   useEffect(() => {
-    const host = box.current?.parentElement
+    /* the card it belongs to: the nearest [data-drift-host], else its parent */
+    const host = box.current?.closest('[data-drift-host]') ?? box.current?.parentElement
     if (!host) return
     const on = () => {
       setWoke(true)
@@ -120,11 +137,12 @@ export function BackDrift({ loop = 'card-back-drift-loop', className }: { loop?:
       host.removeEventListener('focusin', on)
       host.removeEventListener('focusout', off)
     }
-  }, [])
+  }, [shown])
+  if (!shown) return null
   return (
     <span ref={box} className={cx('back-drift', className)} data-hot={hot || undefined} aria-hidden="true">
       <img className="drift drift-black bd-still" src={`${BASE}${loop}-poster.webp`} alt="" loading="lazy" decoding="async" draggable={false} />
-      {woke && !still() && <Drift id={loop} on={hot} className="bd-loop" />}
+      {woke && !still() && <Drift id={loop} on={hot} anyLook className="bd-loop" />}
     </span>
   )
 }

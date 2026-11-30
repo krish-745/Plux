@@ -21,8 +21,7 @@ const WHERE: Record<string, string> = {
   'pack-drift': 'The pack: the glow behind it',
   'today-drift-wordmark': 'Onboarding: behind the card',
   'empty-drift-route': 'Changes, when nothing has moved',
-  'empty-drift-spark': 'You: What I’ve noticed, when empty',
-  'empty-drift-clock': 'Today: nothing else fits the minutes'
+  'empty-drift-spark': 'You: What I’ve noticed, when empty'
 }
 
 const kb = (n: number) => `${(n / 1024).toFixed(n < 10240 ? 1 : 0)} KB`
@@ -88,9 +87,9 @@ function Tile({ a }: { a: Asset }) {
   const main = a.sizes[`${a.id}.mp4`] ?? a.sizes[`${a.id}.webp`] ?? 0
   const back = a.id === 'card-back-drift-loop'
   return (
-    <figure className={cx('al-tile', { draft: a.draft, back })} tabIndex={back ? 0 : undefined}>
+    <figure className={cx('al-tile', { draft: a.draft, back })} tabIndex={back ? 0 : undefined} data-drift-host={back ? '' : undefined}>
       <div className="al-well">
-        {back ? <BackDrift className="al-back" /> : <Drift id={a.id} loop={a.kind === 'loop'} className="al-art" />}
+        {back ? <BackDrift anyLook className="al-back" /> : <Drift id={a.id} loop={a.kind === 'loop'} anyLook className="al-art" />}
         {a.draft && <span className="al-badge">Provisional icon</span>}
       </div>
       <figcaption>

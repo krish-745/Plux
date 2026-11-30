@@ -45,9 +45,12 @@ async function marks() {
 
 /** Icons from a folder: every *.svg is one icon. currentColor becomes beige; a two-tone set keeps its second tone. */
 async function iconsFromDir(dir) {
+  // Only the icons a recipe uses: a set has dozens, and every input is a devault export someone makes by hand.
+  const book = JSON.parse(await readFile(join(here, 'recipes.json'), 'utf8'))
+  const wanted = new Set(book.recipes.map((r) => r.input).filter((i) => i.startsWith('icon-')).map((i) => i.slice(5, -4)))
   const list = []
   for (const f of (await readdir(dir)).sort()) {
-    if (!f.endsWith('.svg')) continue
+    if (!f.endsWith('.svg') || !wanted.has(basename(f, '.svg'))) continue
     const svg = (await readFile(join(dir, f), 'utf8'))
       .replaceAll('currentColor', BEIGE)
       .replace('<svg', `<svg color="${BEIGE}"`)

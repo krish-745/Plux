@@ -5,7 +5,6 @@
  *   pnpm assets:ascii prep [--icons <dir>]  inputs/*.png from our marks and icons (beige on black); any SVG folder
  *   pnpm assets:ascii todo                  which recipes need a fresh devault export (missing, or older than input)
  *   pnpm assets:ascii all [--icons <dir>]   prep, then build everything that has an export: the one-command rerun
- *   pnpm assets:ascii b64 <input>           base64 of one input, to hand to devault-helper.js
  *   pnpm assets:ascii collect <id>          move the newest devault export from ~/Downloads to exports/<id>.*
  *   pnpm assets:ascii build [ids…] [--concurrency 4]
  *                                           exports/* → public/assets/ascii/: 1x and 2x WebP for stills,

@@ -10,7 +10,8 @@
 /* ---------- The top-left mark: the mascot is the live loop, the vector stays for the other looks ---------- */
 /* The loop's frame, measured on its body (cli crop 440×270, body 7–332 × 11–260), mapped onto the vector mascot's box in
    the logo's own units (x 2–553, y 3–453 of 478), so switching between them never shifts the mark. */
-.logo.live .lg-mascot > g { opacity: 0; }
+/* The vector steps aside only once the loop has drawn a frame, so a slow or missing file never leaves the bar blank. */
+.logo.live:has(.lg-drift[data-ready]) .lg-mascot > g { opacity: 0; }
 .logo .lg-drift {
   position: absolute;
   left: calc(var(--logo-h) * -9.8 / 478);
@@ -31,7 +32,7 @@
 
 /* The braced word, the mark nearly always (an avatar is on screen). Body 9–390 × 8–147 of the 440×155 crop, mapped onto
    the braced word's box (x 0–1231, y 11–448 of 478). The vector word hides only while this variant shows. */
-.logo[data-drift='braced'] .lg-word { opacity: 0; transition: none; }
+.logo[data-drift='braced']:has(.lg-drift-word[data-ready]) .lg-word { opacity: 0; transition: none; }
 .logo .lg-drift-word {
   position: absolute;
   left: calc(var(--logo-h) * -29.1 / 478);
