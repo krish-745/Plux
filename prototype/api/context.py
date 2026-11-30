@@ -41,7 +41,7 @@ MSG_OVERHEAD = 4  # tokens per message for role and framing
 
 # Section caps in estimated tokens (§2.5). H and passages come from settings.
 CAPS = {"S0": 1200, "S1": 250, "S2": 350, "S3_index": 600, "S3_notes": 200, "S4": 2000, "gap": 200,
-        "V_plan": 500, "V_page": 150, "V_focus": 250, "V_memory": 400, "V_message": 400}
+        "V_plan": 1100, "V_page": 150, "V_focus": 250, "V_memory": 400, "V_message": 400}
 NEVER_CUT = ("S0", "S1", "S2", "V_plan", "V_page", "V_message")
 PASSAGE_FLOOR = 600
 SUMMARY_SHRUNK = 250
@@ -590,6 +590,23 @@ def focus_of(w, sid: str, page: dict | None, thread: dict | None = None) -> dict
     return out
 
 
+def path_ahead(w, sid: str, plan: dict) -> list[dict]:
+    """6.4 (2026-12-01): the long-term plan, so the Professor can talk past this week: every semester from the
+    current one to the last, each course as "CODE Name". Compact on purpose (V_plan's cap); fit_json drops the
+    last semesters first if it must."""
+    from prototype.api import kg_read
+
+    names = kg_read.course_names()
+    cur = int(w.profile(sid).current_semester)
+
+    def named(c: str) -> str:
+        course = w.kg.courses.get(c)
+        return f"{c} {(names.get(c) or {}).get('name') or (course.title if course else '')}".strip()
+
+    return [{"semester": int(s), "courses": [named(c) for c in cs]}
+            for s, cs in sorted(plan.get("semesters", {}).items(), key=lambda x: int(x[0])) if int(s) >= cur]
+
+
 def plan_of(w, sid: str) -> dict:
     from prototype.api import views
 
@@ -599,6 +616,9 @@ def plan_of(w, sid: str) -> dict:
     evs = w.store.events(sid)[-3:]
     return {"plan_version": v, "this_semester_courses": plan["semesters"].get(sem, []),
             "this_week_topics": [b["micro"] for b in plan.get("week", {}).get("blocks", [])][:12],
+            "path_ahead": path_ahead(w, sid, plan),
+            "goal_coverage": (plan.get("coverage") or {}).get("level"),
+            "completed_courses": len(w.profile(sid).completed_courses),
             "readiness": {k: r.get(k) for k in ("goal", "proven", "practising", "topics", "has_topic_map")},
             "recent_evidence": [{"topic": e.node_id, "score": round(float(e.raw_score), 2),
                                  "day": round(float(e.timestamp_days), 1)} for e in reversed(evs)]}
