@@ -1,0 +1,126 @@
+"""A bank release (PRD v2 04f §5): `build.py --release` writes kg/releases/bank_vN.json from seed_data/kg.
+
+The manifest holds the version, the sha of the bank files, item counts per graph, source, format and trust tier, the gate
+report (counts passing and failing each gate that has run; gates not built yet say so), the quality sample's state, the
+27 Nov go/no-go share per deep goal, and each item's difficulty band. Same seed files, same manifest, byte for byte.
+A release whose bank sha equals the latest one is not written again.
+
+Tiers (04f §5 trust ladder), as far as the gates built so far can grant them:
+- machine-checked: G1 passes and the key was computed by code (a generated family's own check: G4), or two blind solves
+  agreed (G3, the keys provenance files kg/<graph>/keys.json).
+- proposed: everything else, including hand-anchored generated items until a person sample (G8) passes.
+- person-checked and calibrated: none yet (G8 has not run; no student answers).
+"""
+import hashlib
+import json
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+SEED = ROOT / "seed_data" / "kg"
+OUT = HERE / "releases"
+BANK_FILES = ("kg_questions", "kg_answers", "kg_answer_grading")
+OBJECTIVE = ("mcq", "msq", "numeric")
+NOT_BUILT = ["G2", "G5", "G6", "G7", "G8", "G9"]
+
+sys.path.insert(0, str(HERE / "gates"))
+from g1_shape import check as g1  # noqa: E402
+
+
+def read(graph, name):
+    p = SEED / graph / f"{name}.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+
+
+def bank_sha(graphs):
+    h = hashlib.sha256()
+    for g in graphs:
+        for name in BANK_FILES:
+            p = SEED / g / f"{name}.json"
+            if p.exists():
+                h.update(f"{g}/{name}\n".encode())
+                h.update(p.read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()
+
+
+def g3_keys(graph):
+    p = HERE / graph / "keys.json"
+    return set(json.loads(p.read_text(encoding="utf-8"))) if p.exists() else set()
+
+
+def manifest(version):
+    graphs = sorted(p.name for p in SEED.iterdir() if p.is_dir())
+    counts, gates, bands = {}, defaultdict(Counter), {}
+    machine = set()
+    goals = []
+    for g in graphs:
+        qs, by_q = read(g, "kg_questions"), {a["question_id"]: a for a in read(g, "kg_answers")}
+        grading = {r["question_id"]: r for r in read(g, "kg_answer_grading")}
+        stems = {q["id"]: q for q in qs}
+        agreed = g3_keys(g)
+        c = Counter()
+        for q in sorted(qs, key=lambda x: x["id"]):
+            if q["kind"] != "question":
+                continue
+            fails = g1(q, by_q.get(q["id"]), stems.get(q.get("stem_id")))
+            gates["G1"]["pass" if not fails else "fail"] += 1
+            code_key = q["source"] == "generated" and grading.get(q["id"], {}).get("checked_by") not in (None, "anchor")
+            if q["source"] == "generated":
+                gates["G4"]["pass" if code_key else "not run (hand-anchored key)"] += 1
+            if q["id"] in agreed:
+                gates["G3"]["pass"] += 1
+            tier = "machine-checked" if not fails and q["format"] in OBJECTIVE and (code_key or q["id"] in agreed) else "proposed"
+            if tier == "machine-checked":
+                machine.add(q["id"])
+            c[(q["source"], q["format"] or "none", tier)] += 1
+            if q.get("difficulty") is not None:
+                bands[q["id"]] = q["difficulty"]
+        counts[g] = [{"source": s, "format": f, "tier": t, "items": n} for (s, f, t), n in sorted(c.items())]
+        edges = read(g, "kg_edges")
+        tests = defaultdict(set)
+        for e in edges:
+            if e["type"] == "tests" and e["src"] in machine:
+                tests[e["dst"]].add(e["src"])
+        for goal in sorted(r["id"] for r in read(g, "kg_goals")):
+            units = sorted({e["dst"] for e in edges if e["type"] == "needs" and e["src"] == goal})
+            ready = sum(len(tests[u]) >= 3 for u in units)
+            goals.append({"goal": goal, "units": len(units), "units_with_3_machine_checked": ready,
+                          "share": round(ready / len(units), 4) if units else 0.0})
+    return {
+        "version": f"bank v{version}",
+        "bank_sha": bank_sha(graphs),
+        "tiers": dict(sorted(sum((Counter({r["tier"]: r["items"]}) for g in counts.values() for r in g), Counter()).items())),
+        "counts": counts,
+        "gates": {k: dict(sorted(v.items())) for k, v in sorted(gates.items())} | {k: "not built" for k in NOT_BUILT},
+        "quality_sample": {"sheet": "kg/audit/sheet.csv", "report": "kg/audit/REPORT.md",
+                           "note": "the 04f §4 quality table comes from a person's verdicts on this sample (R-047, KG-19)"},
+        "go_no_go": {"rule": "share of deep-goal units with 3 or more machine-checked items; 60% or more switches (04e §1)",
+                     "goals": goals},
+        "bands": dict(sorted(bands.items())),
+    }
+
+
+def latest():
+    vs = sorted((int(p.stem.split("_v")[1]), p) for p in OUT.glob("bank_v*.json"))
+    return vs[-1] if vs else (0, None)
+
+
+def write():
+    n, last = latest()
+    m = manifest(n + 1)
+    if last and json.loads(last.read_text(encoding="utf-8"))["bank_sha"] == m["bank_sha"]:
+        print(f"bank unchanged since {last.name}: no new release")
+        return 0
+    OUT.mkdir(exist_ok=True)
+    p = OUT / f"bank_v{n + 1}.json"
+    p.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    print(f"{p.relative_to(ROOT)}: {m['tiers']}, gates {json.dumps({k: v for k, v in m['gates'].items() if isinstance(v, dict)})}")
+    for gl in m["go_no_go"]["goals"]:
+        print(f"  {gl['goal']}: {gl['units_with_3_machine_checked']}/{gl['units']} units ready ({gl['share']:.0%})")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(write())

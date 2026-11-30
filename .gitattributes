@@ -7,3 +7,4 @@ kg/cs/gate_ratings.jsonl text eol=lf
 bank/games/*/scenarios.json text eol=lf
 bank/**/*.json text eol=lf
 kg/gates/*.json text eol=lf
+kg/releases/*.json text eol=lf

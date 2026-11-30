@@ -573,6 +573,9 @@ def db_conn():
 
 def main(argv):
     global ROOT
+    if "--release" in argv:  # a frozen bank version from seed_data/kg (kg/release.py, PRD v2 04f §5)
+        from release import write
+        return write()
     if "--load-seed" in argv:  # no JSON, work/ or pipeline needed: seed_data/kg/ holds every graph as plain JSON
         only = [argv[argv.index("--graph") + 1]] if "--graph" in argv else None  # --graph g: that graph only
         if only:
