@@ -1,0 +1,202 @@
+{
+ "q_csx17_other_1dda4d_3": {
+  "nudge": "Count the face cards in the deck, then divide by the total number of cards.",
+  "step": "A standard deck has four suits with three face cards each. Count them carefully, and rule out the choice that counts the face cards of one suit only."
+ },
+ "q_csx17_other_1dda4d_4": {
+  "nudge": "List the ways three flips can give exactly two heads.",
+  "step": "Count the arrangements of two heads among three flips, then divide by the eight equally likely sequences. Rule out the choice that counts only the all-heads and all-tails cases."
+ },
+ "q_csx17_other_1dda4d_5": {
+  "nudge": "Blue marbles over the total number of marbles.",
+  "step": "Add the three colours to get the total, then count only the blue ones for the top. Rule out the choice that uses the number of red marbles on top."
+ },
+ "q_csx17_other_1dda4d_6": {
+  "nudge": "Think about what the word means when people prepare messy data.",
+  "step": "Munging refers to fixing raw data before analysis. Rule out the choices about visualising or predicting, since those come after the preparation."
+ },
+ "q_csx17_other_1dda4d_7": {
+  "nudge": "Find the step that is not part of getting data into shape.",
+  "step": "The other choices are preparation steps. Rule out the choices naming imputation and normalisation, which are cleaning steps."
+ },
+ "q_csx17_other_1dda4d_8": {
+  "nudge": "Think about what happens to a gap in a column.",
+  "step": "Imputation is one way of handling gaps. Rule out the choice about removing outliers, which is a different cleaning task."
+ },
+ "q_csx17_other_1dda4d_9": {
+  "nudge": "Consider which of the four is a presentation activity rather than data preparation.",
+  "step": "Transformation, integration and validation are preparation steps. Rule out the choices naming those three."
+ },
+ "q_mex04_tutorial_2970f1_1_a": {
+  "nudge": "Check the members and joints against the rule for building a simple truss.",
+  "step": "A simple truss starts from a triangle and adds two members and one joint at a time. Check the stated build-up against that rule, step by step."
+ },
+ "q_mex04_tutorial_2970f1_1_b": {
+  "nudge": "Look for joints with no external load where the members line up or only two unloaded members meet.",
+  "step": "At a joint with no load, check which members are collinear or which two unloaded members meet. Work joint by joint to find the members that carry no force."
+ },
+ "q_mex04_tutorial_2970f1_1_c": {
+  "nudge": "Moving the load changes which joints carry an external load.",
+  "step": "Recheck each joint with the load now at B, starting at joint B and its collinear members, then decide which members still carry no force."
+ },
+ "q_mex04_tutorial_2970f1_1_d": {
+  "nudge": "Add the new vertical load at one joint at a time and check the members there.",
+  "step": "For each joint, see whether the member in question still has zero force after the new load. Track the effect on the neighbouring members."
+ },
+ "q_mex04_tutorial_45057f_1": {
+  "nudge": "Draw a free-body diagram at point C with the three forces, then resolve them.",
+  "step": "Show the weight of the 200 kg load as a downward force, then the tensions along AC and BC. Use the equilibrium equations in x and y to find the tensions."
+ },
+ "q_mex04_tutorial_45057f_2": {
+  "nudge": "Resolve each force into components before adding them.",
+  "step": "Write each force in x and y components using its angle, then sum the components separately to get the resultant."
+ },
+ "q_mex04_tutorial_4bae0f_1_b": {
+  "nudge": "Use the triangle rule: place the tail of each force at the tip of the previous one.",
+  "step": "Draw the 1600 N force, then the second force at its angle from the line. Use the law of cosines or sines on the triangle to find the third side."
+ },
+ "q_mex04_tutorial_4bae0f_2_b": {
+  "nudge": "Treat the rope tension as the same on both sides of the pulley, then resolve vertically.",
+  "step": "Resolve the weight of the chair and sailor into components along the cable directions. Set the sum of the vertical components to balance the load."
+ },
+ "q_mex04_tutorial_6bf497_2_d": {
+  "nudge": "A perpendicular distance is the magnitude of a cross product divided by the length of the line.",
+  "step": "Form the vector from a point on the cable to O, then take its cross product with the cable's unit vector. The unit vector has length one, so the magnitude is the distance."
+ },
+ "q_mex04_tutorial_922f4f_2_b": {
+  "nudge": "Find the unit vector along the cable first, then multiply by the tension.",
+  "step": "Write the vector from the anchor to the end point, divide by its length to get the unit vector, then multiply by the given tension."
+ },
+ "q_mex04_tutorial_a2644e_1": {
+  "nudge": "Resolve each force into its x and y components using the angle from the axis.",
+  "step": "Write each force with its angle from the x axis, then find the x and y components of each. Sum the components separately."
+ },
+ "q_mex04_tutorial_cfeb2b_1": {
+  "nudge": "Check the joints one at a time for members that carry no force.",
+  "step": "At each unloaded joint, check whether the members are collinear or whether only two unloaded members meet. Work across the truss to list the zero-force members."
+ },
+ "q_mex04_tutorial_cfeb2b_2": {
+  "nudge": "The load position has changed, so recheck the joints next to it.",
+  "step": "Start at the joint that now has the load and check its members, then move to the neighbouring joints the change affects."
+ },
+ "q_mex04_tutorial_cfeb2b_3": {
+  "nudge": "Consider each joint where the extra vertical load might act, one at a time.",
+  "step": "For each joint, recheck whether the member in question still has zero force. Track the effect on the neighbouring members."
+ },
+ "q_mex04_tutorial_cfeb2b_4": {
+  "nudge": "Use the method of sections: cut through the members of interest.",
+  "step": "Find the support reactions from equilibrium of the whole truss. Then cut through members EH and GI and apply moment or force balance to one side of the cut."
+ },
+ "q_mex04_tutorial_cfeb2b_5": {
+  "nudge": "Split the frame and draw each member's free-body diagram.",
+  "step": "Draw the free body of the whole frame to find the support forces. Then cut at the connection and apply the equilibrium equations to member ABD."
+ },
+ "q_mex13_other_9c3c7b_1": {
+  "nudge": "Use the momentum integral relation with the given velocity profile.",
+  "step": "Insert the velocity profile into the momentum integral. Evaluate the integral of u over U times one minus u over U, then solve for the boundary-layer thickness."
+ },
+ "q_mex13_tutorial_1579d3_1_c": {
+  "nudge": "Find the force on the plate from its centroid depth, then the centre of pressure.",
+  "step": "Find the depth of the centroid below the surface, then multiply by the plate area and the specific weight of the oil. Use the second moment of area to locate the centre of pressure."
+ },
+ "q_mex13_tutorial_1579d3_3": {
+  "nudge": "Resolve the force on the inclined circular gate into its components.",
+  "step": "Find the depth of the gate's centroid, then the force on the projected area. Use the second moment of area about the centroid to find the centre of pressure."
+ },
+ "q_mex13_tutorial_1579d3_4": {
+  "nudge": "Find the centroid depth of the gate, then take moments about the hinge.",
+  "step": "Compute the centroid depth and the force from area times depth. Find the centre of pressure with the moment of inertia, then take moments about one end to find F."
+ },
+ "q_mex13_tutorial_1579d3_5": {
+  "nudge": "Balance the force on the gate with the air pressure on the other side.",
+  "step": "Find the pressure force on the gate from its area, then add the gate weight over its area. Equate the air pressure with the total required to keep the gate closed."
+ },
+ "q_mex13_tutorial_1579d3_6": {
+  "nudge": "For a curved surface, find the horizontal and vertical components separately.",
+  "step": "Find the horizontal force from the projected vertical area and the vertical force from the weight of fluid above the curve. Take moments about the hinge."
+ },
+ "q_mex13_tutorial_1579d3_7": {
+  "nudge": "Compute the horizontal and vertical force on the cylinder from the water pressure.",
+  "step": "The horizontal force equals the force on the vertical projection. The vertical force equals the weight of the fluid above the curved surface. Use these for the weight and the wall force."
+ },
+ "q_mex13_tutorial_1579d3_8": {
+  "nudge": "Find the horizontal force from the projected area and the vertical force from the fluid above the quarter circle.",
+  "step": "Projected vertical area times depth gives the horizontal component. The vertical component is the weight of the fluid above the curved face."
+ },
+ "q_mex13_tutorial_200409_1": {
+  "nudge": "Apply the hydrostatic relation from point A down through each fluid layer.",
+  "step": "Add the pressure change of each fluid layer, using its specific weight and height, from A down to B. Then use the given absolute pressure at A."
+ },
+ "q_mex13_tutorial_200409_2": {
+  "nudge": "Balance the pressures across the manometer using the oil and water heights.",
+  "step": "Write the pressure at the bottom in terms of the atmospheric pressure and the oil height, then solve for the specific gravity."
+ },
+ "q_mex13_tutorial_200409_3_b": {
+  "nudge": "Start at point B and step through the manometer, adding each height times its specific weight.",
+  "step": "Use the given pressure at B, add or subtract each manometer column with the oil's specific gravity, and convert the result to metres of water at A."
+ },
+ "q_mex13_tutorial_200409_4": {
+  "nudge": "Sum the pressure changes along the path between the two tanks.",
+  "step": "Go from tank A down through each fluid height to tank B, adding height times specific weight with the correct sign for each fluid."
+ },
+ "q_mex13_tutorial_200409_5": {
+  "nudge": "Apply the manometer rule at each interface.",
+  "step": "List the fluid heights along the tube and their specific weights. Sum the pressure changes from A to B."
+ },
+ "q_mex13_tutorial_200409_6": {
+  "nudge": "Use the hydrostatic relation through the water and the cleaning fluid layers.",
+  "step": "Write P_B and P_C in terms of the water height and the cleaning fluid height with its specific gravity. Equate the differences to solve for h."
+ },
+ "q_mex13_tutorial_200409_7": {
+  "nudge": "Use the lever ratio for the forces and the piston area ratio for the pressure.",
+  "step": "Find the force at B from the lever arm ratio. Transmit it through the piston by the area ratio, and include the water column height change between C and D."
+ },
+ "q_mex13_tutorial_ce8fd1_1": {
+  "nudge": "Use the ideal gas law with the given volume, pressure and temperature.",
+  "step": "Find the mass from the initial state. Then use the final pressure and volume with the same mass to find the final temperature. Density is mass over the final volume."
+ },
+ "q_mex13_tutorial_ce8fd1_2": {
+  "nudge": "Use the ideal gas law with the gas constant for oxygen.",
+  "step": "Find the density from the pressure and temperature with the gas constant. Multiply by gravity for specific weight, then apply the constant-volume pressure relation for the cooled gas."
+ },
+ "q_mex13_tutorial_ce8fd1_3": {
+  "nudge": "Balance the component of weight along the slope against the viscous shear force.",
+  "step": "Find the slope component of the weight, which equals the shear force from the oil film. Use the film thickness and area to relate the velocity to the shear stress."
+ },
+ "q_mex13_tutorial_ce8fd1_4": {
+  "nudge": "Use the shear stress definition and the velocity gradient across the gap.",
+  "step": "Compute the shear stress as viscosity times velocity over gap. Then find the Reynolds number from density, velocity, gap and viscosity."
+ },
+ "q_mex13_tutorial_ce8fd1_5": {
+  "nudge": "Use the torque from the viscous shear on the disk face.",
+  "step": "Write the shear stress over the disk face using the velocity gradient, then integrate the moment of that stress over the radius."
+ },
+ "q_mex13_tutorial_ce8fd1_8": {
+  "nudge": "Correct the height reading by the capillary rise for the tube diameter.",
+  "step": "Find the capillary rise from the surface tension, which depends on the tube diameter and temperature. Subtract it from the measured height difference."
+ },
+ "q_mex17_other_319fae_12_1": {
+  "nudge": "Use the velocity ratio: multiply the tooth ratios of the driver and driven gears.",
+  "step": "Write the ratio as the product of driver teeth over the product of driven teeth, cancelling gears that appear on both sides. Multiply by the input speed."
+ },
+ "q_mex17_other_319fae_12_10": {
+  "nudge": "Set the overall velocity ratio equal to the product of the mesh ratios.",
+  "step": "Write omega 5 over omega 2 as the product of the tooth ratios. Choose tooth numbers so the product is the required ratio, with no gear below fifteen teeth and the pitches as close as possible."
+ },
+ "q_mex17_other_319fae_12_11": {
+  "nudge": "Repeat the approach with the new velocity ratio.",
+  "step": "Write the required reduction ratio, then factor it into two mesh ratios with tooth numbers that keep the pitches close together."
+ },
+ "q_mex17_other_319fae_12_12": {
+  "nudge": "Use the same method with the new speed multiple.",
+  "step": "Write the required reduction ratio from the speed multiple, then split it into two mesh ratios with tooth numbers of at least fifteen."
+ },
+ "q_mex17_other_319fae_12_13": {
+  "nudge": "Use the rotation directions through the gear train to decide the hob's hand.",
+  "step": "Track the direction of each mesh from gear 2 to gear 10. Each external mesh reverses direction, so count the meshes to find the direction of the hob."
+ },
+ "q_mex17_other_319fae_12_14": {
+  "nudge": "Use the transmission ratio and the limit on each mesh ratio to set the number of meshes.",
+  "step": "Find the overall ratio from the input and output speeds. Work out how many meshes are needed so that each mesh ratio is at most three, then choose tooth numbers within the allowed range."
+ }
+}
