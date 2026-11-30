@@ -34,21 +34,21 @@ interface Curve {
 export function useDials() {
   const v = useDialKit('Funda', {
     Theme: {
-      Palette: { type: 'select', options: PALETTES.map((p) => p.id), default: PALETTES[0]!.id },
-      'Button style': { type: 'select', options: BUTTON_STYLES, default: BUTTON_STYLES[0]! }
+      Palette: { type: 'select', options: PALETTES.map((p) => p.id), default: 'Chalkboard' },
+      'Button style': { type: 'select', options: BUTTON_STYLES, default: 'Top light' }
     },
     Sky: {
-      Scale: [0.42, 0, 1, 0.01],
-      Warp: [0.5, 0, 1.4, 0.01],
-      Wind: [0.4, 0, 1, 0.01],
-      Speed: [0.22, 0, 1, 0.01],
-      Direction: { type: 'select', options: ['Left', 'Right', 'Up', 'Down'], default: 'Left' },
-      Noise: [0.012, 0, 0.14, 0.002],
+      Scale: [0.67, 0, 1, 0.01],
+      Warp: [0.55, 0, 1.4, 0.01],
+      Wind: [0.48, 0, 1, 0.01],
+      Speed: [0.36, 0, 1, 0.01],
+      Direction: { type: 'select', options: ['Left', 'Right', 'Up', 'Down'], default: 'Up' },
+      Noise: [0.022, 0, 0.14, 0.002],
       Soften: [0, 0, 40, 1],
       Crest: [0.72, 0, 1, 0.01],
       'Home strength': [1, 0, 1, 0.01],
       'Onboarding hint': [0.9, 0, 1, 0.01],
-      'Use my colours': false,
+      'Use my colours': true,
       Deep: { type: 'color', default: '#0a1020' },
       Mid: { type: 'color', default: '#14305f' },
       Bright: { type: 'color', default: '#2f66b8' },

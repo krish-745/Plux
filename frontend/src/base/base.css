@@ -984,7 +984,9 @@ kbd { font: inherit; font-size: 12px; font-weight: 700; padding: 1px 7px; border
 .veil-pool, .veil-tint, .veil-rise { --mask: radial-gradient(ellipse 62% 100% at 50% 100%, #000 30%, transparent 100%); position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: 0; height: 0; -webkit-mask-image: var(--mask); mask-image: var(--mask); transition: width calc(var(--bloom) * 0.6) var(--ease-settle), height calc(var(--bloom) * 0.6) var(--ease-settle), opacity calc(var(--bloom) * 0.6) ease; }
 .veil.open :is(.veil-pool, .veil-tint, .veil-rise) { width: 500vw; height: 400vh; transition: width var(--bloom) var(--ease-bloom) 90ms, height var(--bloom) var(--ease-bloom) 90ms, opacity var(--bloom) ease 90ms; }
 .veil-pool { -webkit-backdrop-filter: blur(var(--bloom-blur)); backdrop-filter: blur(var(--bloom-blur)); background: rgb(var(--veil-rgb) / calc(var(--bloom-amt) * 0.32)); }
-.veil-tint { opacity: 0; background: linear-gradient(100deg, var(--sky-1), var(--sky-2), var(--sky-3), var(--accent), var(--sky-2), var(--sky-1)); background-size: 300% 100%; animation: veil-drift 14s linear infinite; }
+.veil-tint { opacity: 0; background: linear-gradient(100deg, var(--sky-1), var(--sky-2), var(--sky-3), var(--accent), var(--sky-2), var(--sky-1)); background-size: 300% 100%; animation: veil-drift 14s linear infinite; animation-play-state: paused; }
+/* The drift only runs while the veil is open: closed, it sat at opacity 0 and looped on every screen. */
+.veil.open :is(.veil-tint, .veil-page) { animation-play-state: running; }
 .veil.open .veil-tint { opacity: calc(var(--bloom-amt) * 0.2); }
 @keyframes veil-drift { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
 .veil-rise { overflow: hidden; }
@@ -993,7 +995,7 @@ kbd { font: inherit; font-size: 12px; font-weight: 700; padding: 1px 7px; border
 .veil-dust { position: absolute; inset-inline: 0; bottom: 30%; height: 40vh; opacity: 0; background-image: radial-gradient(3px 3px at 44% 70%, var(--paper), transparent 60%), radial-gradient(2px 2px at 47% 40%, var(--sky-3), transparent 60%), radial-gradient(2.5px 2.5px at 49% 80%, var(--accent), transparent 60%), radial-gradient(2px 2px at 51% 30%, var(--paper), transparent 60%), radial-gradient(3px 3px at 53% 65%, var(--sky-3), transparent 60%), radial-gradient(2px 2px at 55% 45%, var(--paper), transparent 60%), radial-gradient(2.5px 2.5px at 57% 75%, var(--accent), transparent 60%); }
 .veil.open .veil-dust { animation: veil-dust calc(var(--bloom) * 1.5) ease-out 90ms both; }
 @keyframes veil-dust { 0% { transform: translateY(24px); opacity: 0; } 25% { opacity: calc(var(--bloom-amt) * 1.5); } 100% { transform: translateY(-90px); opacity: 0; } }
-.veil-page { position: absolute; inset: 0; opacity: 0; background: linear-gradient(100deg, var(--sky-2), var(--sky-3), var(--accent), var(--sky-2)); background-size: 300% 100%; mix-blend-mode: screen; animation: veil-drift 18s linear infinite; transition: opacity calc(var(--bloom) * 0.6) ease; }
+.veil-page { position: absolute; inset: 0; opacity: 0; background: linear-gradient(100deg, var(--sky-2), var(--sky-3), var(--accent), var(--sky-2)); background-size: 300% 100%; mix-blend-mode: screen; animation: veil-drift 18s linear infinite; transition: opacity calc(var(--bloom) * 0.6) ease; animation-play-state: paused; }
 .veil.open .veil-page { opacity: calc(var(--bloom-amt) * 0.14); transition: opacity var(--bloom) ease 340ms; }
 
 /* Talking. The mic's own fill takes the whole pill, says one word, and a tap anywhere stops it. */

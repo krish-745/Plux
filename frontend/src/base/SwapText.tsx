@@ -6,6 +6,8 @@ export default function SwapText({ text }: { text: string }) {
   const el = useRef<HTMLSpanElement>(null)
   const timer = useRef(0)
   const entering = useRef(false)
+  const current = useRef(text)
+  current.current = shown
 
   useEffect(() => {
     if (text === shown && !timer.current) return
@@ -20,6 +22,9 @@ export default function SwapText({ text }: { text: string }) {
     timer.current = window.setTimeout(() => {
       timer.current = 0
       e.classList.remove('is-exit')
+      // Back to the text already shown (A, B, A inside one swap): React skips the render, so the
+      // layout effect below never runs. Bring the same words back in place instead of from below.
+      if (text === current.current) return
       e.classList.add('is-enter-start')
       entering.current = true
       setShown(text)
