@@ -81,9 +81,9 @@
 /* The focus ring locks on: it arrives from 8 px out and closes to 3 px, once, in the pop time. Outline, so it
    survives the paper cards' box-shadow rules and shows on paper too. */
 @keyframes ui-ring-lock { from { outline-offset: 8px; outline-color: transparent; } }
-:is(.ui-seg-item, .ui-tab, .ui-switch, .ui-check, .ui-slider-thumb, .ds-select):focus-visible {
-  outline: 2px solid var(--ring); outline-offset: 3px; animation: ui-ring-lock var(--m-pop) var(--m-out);
-}
+:is(.ui-seg-item, .ui-tab, .ui-switch, .ui-check, .ui-slider-thumb, .ds-select):focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+/* On / the ring still locks on. On /mvp it is there at once: focus moves by key, many times a session. */
+:root:not([data-edition='mvp']) :is(.ui-seg-item, .ui-tab, .ui-switch, .ui-check, .ui-slider-thumb, .ds-select):focus-visible { animation: ui-ring-lock var(--m-pop) var(--m-out); }
 
 /* ---------- Popups: menus, selects and tooltips grow from their trigger, leave faster than they came ---------- */
 .ui-menu, .ui-pop, .ui-tip {

@@ -73,7 +73,8 @@ const TIMES = [
   ['--m-enter', '300 ms', 'Arriving: a page, a state, a dealt card'],
   ['--m-exit', '150 ms', 'Leaving: always faster than arriving'],
   ['--m-step', '40 ms', 'Stagger step (30–80, a group under 300)'],
-  ['--m-out', '.23, 1, .32, 1', 'The one curve on /mvp. No ease-in.']
+  ['--m-out', '.23, 1, .32, 1', 'The ease-out on /mvp, for entering and leaving; --m-in is the same curve there'],
+  ['--tile', '44 px', 'Header tiles: places, streak, points (--tile-r 12 px)']
 ] as const
 const PLACES = ['Today', 'Plan', 'Board', 'Arena', 'Notebook', 'You']
 
@@ -196,7 +197,7 @@ export default function LustreLab() {
             ))}
           </span>
           <figcaption>
-            Inks on paper: <code>--paper-ink</code>, <code>-2</code>, <code>-3</code>, <code>--paper-warn</code>; and <code>--danger</code>.
+            Inks on paper: <code>--paper-ink</code>, <code>-2</code>, <code>-3</code>, <code>--paper-warn</code>; <code>--danger</code>; the header's <code>--tile-hover</code> and <code>--tile-on</code> (over <code>--header-fade</code>).
           </figcaption>
         </figure>
       </div>
@@ -293,7 +294,7 @@ export default function LustreLab() {
             Add 13
           </button>
           <figcaption>
-            Number changes: <code>&lt;Count&gt;</code> rolls the digits that moved; <code>.lu-num</code> for a plain number. 300 ms, no overshoot.
+            Number changes: <code>&lt;Count&gt;</code> rolls every digit, the last two a beat later; <code>.lu-num</code> for a plain number. 300 ms, no overshoot.
           </figcaption>
         </figure>
       </div>

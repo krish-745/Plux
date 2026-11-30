@@ -693,10 +693,13 @@
  */
 
 /* Page change between places: the new place rises 6 px out of a 2 px blur; the old one only fades, fast.
-   Ends at none (no transform or filter left behind), so fixed children of the page aren't trapped.
    A place opened from the keyboard (1–6, NAV-06) is a 100-times-a-day action: set html[data-nav='key'] and it cuts. */
-html[data-edition='mvp'] .page-enter-active { transition: opacity var(--m-enter) var(--m-out), translate var(--m-enter) var(--m-out), filter var(--m-enter) var(--m-out); }
-html[data-edition='mvp'] .page-enter-from { opacity: 0; translate: 0 var(--m-rise); filter: blur(var(--m-blur)); }
+/* The page itself only fades: a transform or filter on it would re-anchor its own position: fixed layers (the Plan's
+   ::after veil, a scrim) for 300 ms. Its children rise and unblur instead, so nothing fixed ever jumps. */
+html[data-edition='mvp'] .page-enter-active { transition: opacity var(--m-enter) var(--m-out); }
+html[data-edition='mvp'] .page-enter-active > :not(.mv-scrim, .mv-open) { transition: translate var(--m-enter) var(--m-out), filter var(--m-enter) var(--m-out); }
+html[data-edition='mvp'] .page-enter-from { opacity: 0; }
+html[data-edition='mvp'] .page-enter-from > :not(.mv-scrim, .mv-open) { translate: 0 var(--m-rise); filter: blur(var(--m-blur)); }
 html[data-edition='mvp'] .page-leave-active { transition: opacity var(--m-exit) var(--m-out); }
 html[data-edition='mvp'] .page-leave-to { opacity: 0; }
 html[data-edition='mvp'][data-nav='key'] :is(.page-enter-active, .page-leave-active) { transition: none; }
@@ -751,15 +754,15 @@ html[data-edition='mvp'][data-nav='key'] :is(.page-enter-active, .page-leave-act
 }
 .lu-rail[data-axis='x'][data-dir='left']::before { transition: --rail-l var(--m-lead) var(--m-out), --rail-e var(--m-trail) var(--m-out) var(--m-lag); }
 
-/* Number changes on /mvp: a digit that moved rolls 6 px and settles on the ease-out, 300 ms, no overshoot (it's feedback,
-   and springs wobble). The digits that didn't change stay still. */
+/* Number changes on /mvp (<Count>): every digit rolls 6 px and settles on the ease-out, 300 ms, no overshoot (it's
+   feedback, and springs wobble); the last two land a beat later, so the change reads from the right. */
 html[data-edition='mvp'] { --digit-dur: var(--m-enter); --digit-ease: var(--m-out); --digit-distance: 6px; }
 /* A plain number tick for anything without <Count>: key the element on its value and give it .lu-num. */
 @keyframes lu-num { from { opacity: 0; translate: 0 calc(var(--m-rise) * -1); filter: blur(var(--m-blur)); } }
 .lu-num { display: inline-block; font-variant-numeric: tabular-nums; animation: lu-num var(--m-enter) var(--m-out) both; }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-edition='mvp'] .page-enter-from { translate: none; filter: none; }
+  html[data-edition='mvp'] .page-enter-from > * { translate: none; filter: none; }
   .lu-deal > * { animation-name: lu-fade-in; animation-delay: 0s !important; }
   .lu-reveal > * { transition-property: opacity; }
   .lu-reveal:not([data-state='ready']) > :not(.lu-skel) { translate: none; filter: none; }
