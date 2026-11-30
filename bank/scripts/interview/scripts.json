@@ -1,0 +1,332 @@
+[
+  {
+    "id": "iscript_01",
+    "level": "easy",
+    "context": "Pebble Pantry is an invented startup studying how households plan meals. The team wants to understand recent experiences of planning a week of meals.",
+    "questions": [
+      "Tell me about the last time you were planning a week of meals.",
+      "What prompted you to start planning a week of meals that time?",
+      "Was it really frustrating when you were planning a week of meals?",
+      "What did you try first while planning a week of meals?",
+      "Would you use help the next time you are planning a week of meals?",
+      "We are building a service for households plan meals; how much would you like it?",
+      "What did you do next when you were planning a week of meals?",
+      "What did you spend on planning a week of meals, and who helped you?",
+      "Did you use a tool while planning a week of meals?",
+      "How did the experience of planning a week of meals end?"
+    ],
+    "planted": [
+      {
+        "index": 2,
+        "kind": "leading",
+        "why": "It assumes a particular experience and nudges the answer.",
+        "better": "What stood out to you when you were last planning a week of meals?"
+      },
+      {
+        "index": 4,
+        "kind": "hypothetical",
+        "why": "It asks for a prediction rather than an observed action.",
+        "better": "What did you do the last time you were planning a week of meals?"
+      },
+      {
+        "index": 5,
+        "kind": "pitching",
+        "why": "It introduces the proposed solution and invites approval.",
+        "better": "How did you handle planning a week of meals the last time?"
+      },
+      {
+        "index": 7,
+        "kind": "compound",
+        "why": "It combines two questions, making the answer hard to interpret.",
+        "better": "What did you spend the last time you were planning a week of meals?"
+      },
+      {
+        "index": 8,
+        "kind": "closed",
+        "why": "A yes or no gives little detail about the experience.",
+        "better": "What tools, if any, did you use while planning a week of meals last time?"
+      }
+    ],
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "sources": [
+      {
+        "title": "The Mom Test",
+        "url": "https://www.momtestbook.com/",
+        "licence": "cited, not quoted"
+      },
+      {
+        "title": "The Four Steps to the Epiphany: Successful Strategies for Products that Win",
+        "url": "https://steveblank.com/books-for-startups/",
+        "licence": "cited, not quoted"
+      }
+    ]
+  },
+  {
+    "id": "iscript_02",
+    "level": "easy",
+    "context": "Lantern Ledger is an invented startup studying how market sellers track stock. The team wants to understand recent experiences of checking stock before a market day.",
+    "questions": [
+      "Tell me about the last time you were checking stock before a market day.",
+      "What prompted you to start checking stock before a market day that time?",
+      "Was it really frustrating when you were checking stock before a market day?",
+      "What did you try first while checking stock before a market day?",
+      "Would you use help the next time you are checking stock before a market day?",
+      "We are building a service for market sellers track stock; how much would you like it?",
+      "What did you do next when you were checking stock before a market day?",
+      "What did you spend on checking stock before a market day, and who helped you?",
+      "Did you use a tool while checking stock before a market day?",
+      "How did the experience of checking stock before a market day end?"
+    ],
+    "planted": [
+      {
+        "index": 2,
+        "kind": "leading",
+        "why": "It assumes a particular experience and nudges the answer.",
+        "better": "What stood out to you when you were last checking stock before a market day?"
+      },
+      {
+        "index": 4,
+        "kind": "hypothetical",
+        "why": "It asks for a prediction rather than an observed action.",
+        "better": "What did you do the last time you were checking stock before a market day?"
+      },
+      {
+        "index": 5,
+        "kind": "pitching",
+        "why": "It introduces the proposed solution and invites approval.",
+        "better": "How did you handle checking stock before a market day the last time?"
+      },
+      {
+        "index": 7,
+        "kind": "compound",
+        "why": "It combines two questions, making the answer hard to interpret.",
+        "better": "What did you spend the last time you were checking stock before a market day?"
+      },
+      {
+        "index": 8,
+        "kind": "closed",
+        "why": "A yes or no gives little detail about the experience.",
+        "better": "What tools, if any, did you use while checking stock before a market day last time?"
+      }
+    ],
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "sources": [
+      {
+        "title": "The Mom Test",
+        "url": "https://www.momtestbook.com/",
+        "licence": "cited, not quoted"
+      },
+      {
+        "title": "The Four Steps to the Epiphany: Successful Strategies for Products that Win",
+        "url": "https://steveblank.com/books-for-startups/",
+        "licence": "cited, not quoted"
+      }
+    ]
+  },
+  {
+    "id": "iscript_03",
+    "level": "easy",
+    "context": "Moss Route is an invented startup studying how cyclists choose routes. The team wants to understand recent experiences of choosing a recent cycling route.",
+    "questions": [
+      "Tell me about the last time you were choosing a recent cycling route.",
+      "What prompted you to start choosing a recent cycling route that time?",
+      "Was it really frustrating when you were choosing a recent cycling route?",
+      "What did you try first while choosing a recent cycling route?",
+      "Would you use help the next time you are choosing a recent cycling route?",
+      "We are building a service for cyclists choose routes; how much would you like it?",
+      "What did you do next when you were choosing a recent cycling route?",
+      "What did you spend on choosing a recent cycling route, and who helped you?",
+      "Did you use a tool while choosing a recent cycling route?",
+      "How did the experience of choosing a recent cycling route end?"
+    ],
+    "planted": [
+      {
+        "index": 2,
+        "kind": "leading",
+        "why": "It assumes a particular experience and nudges the answer.",
+        "better": "What stood out to you when you were last choosing a recent cycling route?"
+      },
+      {
+        "index": 4,
+        "kind": "hypothetical",
+        "why": "It asks for a prediction rather than an observed action.",
+        "better": "What did you do the last time you were choosing a recent cycling route?"
+      },
+      {
+        "index": 5,
+        "kind": "pitching",
+        "why": "It introduces the proposed solution and invites approval.",
+        "better": "How did you handle choosing a recent cycling route the last time?"
+      },
+      {
+        "index": 7,
+        "kind": "compound",
+        "why": "It combines two questions, making the answer hard to interpret.",
+        "better": "What did you spend the last time you were choosing a recent cycling route?"
+      },
+      {
+        "index": 8,
+        "kind": "closed",
+        "why": "A yes or no gives little detail about the experience.",
+        "better": "What tools, if any, did you use while choosing a recent cycling route last time?"
+      }
+    ],
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "sources": [
+      {
+        "title": "The Mom Test",
+        "url": "https://www.momtestbook.com/",
+        "licence": "cited, not quoted"
+      },
+      {
+        "title": "The Four Steps to the Epiphany: Successful Strategies for Products that Win",
+        "url": "https://steveblank.com/books-for-startups/",
+        "licence": "cited, not quoted"
+      }
+    ]
+  },
+  {
+    "id": "iscript_04",
+    "level": "easy",
+    "context": "Copper Crate is an invented startup studying how small shops handle deliveries. The team wants to understand recent experiences of receiving a shop delivery.",
+    "questions": [
+      "Tell me about the last time you were receiving a shop delivery.",
+      "What prompted you to start receiving a shop delivery that time?",
+      "Was it really frustrating when you were receiving a shop delivery?",
+      "What did you try first while receiving a shop delivery?",
+      "Would you use help the next time you are receiving a shop delivery?",
+      "We are building a service for small shops handle deliveries; how much would you like it?",
+      "What did you do next when you were receiving a shop delivery?",
+      "What did you spend on receiving a shop delivery, and who helped you?",
+      "Did you use a tool while receiving a shop delivery?",
+      "How did the experience of receiving a shop delivery end?"
+    ],
+    "planted": [
+      {
+        "index": 2,
+        "kind": "leading",
+        "why": "It assumes a particular experience and nudges the answer.",
+        "better": "What stood out to you when you were last receiving a shop delivery?"
+      },
+      {
+        "index": 4,
+        "kind": "hypothetical",
+        "why": "It asks for a prediction rather than an observed action.",
+        "better": "What did you do the last time you were receiving a shop delivery?"
+      },
+      {
+        "index": 5,
+        "kind": "pitching",
+        "why": "It introduces the proposed solution and invites approval.",
+        "better": "How did you handle receiving a shop delivery the last time?"
+      },
+      {
+        "index": 7,
+        "kind": "compound",
+        "why": "It combines two questions, making the answer hard to interpret.",
+        "better": "What did you spend the last time you were receiving a shop delivery?"
+      },
+      {
+        "index": 8,
+        "kind": "closed",
+        "why": "A yes or no gives little detail about the experience.",
+        "better": "What tools, if any, did you use while receiving a shop delivery last time?"
+      }
+    ],
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "sources": [
+      {
+        "title": "The Mom Test",
+        "url": "https://www.momtestbook.com/",
+        "licence": "cited, not quoted"
+      },
+      {
+        "title": "The Four Steps to the Epiphany: Successful Strategies for Products that Win",
+        "url": "https://steveblank.com/books-for-startups/",
+        "licence": "cited, not quoted"
+      }
+    ]
+  },
+  {
+    "id": "iscript_05",
+    "level": "easy",
+    "context": "Cloud Loom is an invented startup studying how craft groups schedule sessions. The team wants to understand recent experiences of arranging a craft session.",
+    "questions": [
+      "Tell me about the last time you were arranging a craft session.",
+      "What prompted you to start arranging a craft session that time?",
+      "Was it really frustrating when you were arranging a craft session?",
+      "What did you try first while arranging a craft session?",
+      "Would you use help the next time you are arranging a craft session?",
+      "We are building a service for craft groups schedule sessions; how much would you like it?",
+      "What did you do next when you were arranging a craft session?",
+      "What did you spend on arranging a craft session, and who helped you?",
+      "Did you use a tool while arranging a craft session?",
+      "How did the experience of arranging a craft session end?"
+    ],
+    "planted": [
+      {
+        "index": 2,
+        "kind": "leading",
+        "why": "It assumes a particular experience and nudges the answer.",
+        "better": "What stood out to you when you were last arranging a craft session?"
+      },
+      {
+        "index": 4,
+        "kind": "hypothetical",
+        "why": "It asks for a prediction rather than an observed action.",
+        "better": "What did you do the last time you were arranging a craft session?"
+      },
+      {
+        "index": 5,
+        "kind": "pitching",
+        "why": "It introduces the proposed solution and invites approval.",
+        "better": "How did you handle arranging a craft session the last time?"
+      },
+      {
+        "index": 7,
+        "kind": "compound",
+        "why": "It combines two questions, making the answer hard to interpret.",
+        "better": "What did you spend the last time you were arranging a craft session?"
+      },
+      {
+        "index": 8,
+        "kind": "closed",
+        "why": "A yes or no gives little detail about the experience.",
+        "better": "What tools, if any, did you use while arranging a craft session last time?"
+      }
+    ],
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "sources": [
+      {
+        "title": "The Mom Test",
+        "url": "https://www.momtestbook.com/",
+        "licence": "cited, not quoted"
+      },
+      {
+        "title": "The Four Steps to the Epiphany: Successful Strategies for Products that Win",
+        "url": "https://steveblank.com/books-for-startups/",
+        "licence": "cited, not quoted"
+      }
+    ]
+  }
+]
