@@ -24,6 +24,8 @@
 .an-steps.lu-state li { align-items: start; line-height: 1.4; }
 .an-steps.lu-state li > svg, .an-steps.lu-state li > span:first-child { margin-top: 2px; }
 .an-steps.lu-state ol { max-height: 240px; overflow-y: auto; scrollbar-width: thin; }
+/* A long list scrolls; its last visible line fades out instead of being cut through the middle. */
+.an-steps.lu-state ol:has(li:nth-child(7)) { padding-bottom: var(--sp-16); mask-image: linear-gradient(180deg, #000 calc(100% - 32px), transparent); }
 .lu-step { min-width: 0; }
 
 /* ---------- The step loader: the step on now is lit, done steps settle, the tick lands ---------- */

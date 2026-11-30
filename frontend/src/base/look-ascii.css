@@ -313,7 +313,7 @@
  * glow from below lands; leaving wipes it back. steps() so it reads as typed, not faded. clip-path and opacity only.
  */
 :where(html[data-edition='mvp'][data-look='ascii']) .pill:not(.small, .go.seq, :disabled, [data-disabled], [data-pending])::before {
-  content: '· : + · * · : · + · : · * · : + · : · * · : · + · : ·';
+  content: '· : + · * · : · + · : · * · : + · : · * · : · + · : ·' / '';
   position: absolute; inset: auto 16px 4px; height: 10px; overflow: hidden; pointer-events: none;
   display: flex; justify-content: center; align-items: center;
   font: 700 9px/10px var(--ui); letter-spacing: 1.5px; white-space: nowrap;
