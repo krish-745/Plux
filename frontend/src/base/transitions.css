@@ -683,3 +683,75 @@
 @media (prefers-reduced-motion: reduce) {
   .t-stack-banner { transition: none !important; transform: none !important; filter: none !important; }
 }
+
+/*
+ * ---------- Lustre motion primitives (/mvp, Fork C 2026-11-30) ----------
+ * One curve (--m-out, the strong ease-out), arriving slower than leaving (--m-enter 300 ms, --m-exit 150 ms), staggers
+ * of --m-step (40 ms) capped so a whole group lands inside 300 ms. Only transform-family properties, opacity and filter
+ * move. Every primitive has a reduced-motion version that keeps the fade and drops the travel.
+ * Opt-in by class or attribute; the hooks a screen needs are listed in the class comments.
+ */
+
+/* Page change between places: the new place rises 6 px out of a 2 px blur; the old one only fades, fast.
+   Ends at none (no transform or filter left behind), so fixed children of the page aren't trapped.
+   A place opened from the keyboard (1–6, NAV-06) is a 100-times-a-day action: set html[data-nav='key'] and it cuts. */
+html[data-edition='mvp'] .page-enter-active { transition: opacity var(--m-enter) var(--m-out), translate var(--m-enter) var(--m-out), filter var(--m-enter) var(--m-out); }
+html[data-edition='mvp'] .page-enter-from { opacity: 0; translate: 0 var(--m-rise); filter: blur(var(--m-blur)); }
+html[data-edition='mvp'] .page-leave-active { transition: opacity var(--m-exit) var(--m-out); }
+html[data-edition='mvp'] .page-leave-to { opacity: 0; }
+html[data-edition='mvp'][data-nav='key'] :is(.page-enter-active, .page-leave-active) { transition: none; }
+
+/* Cards entering a hand (.lu-deal on the hand): each card is dealt 40 ms after the one before, from 96% and 10 px
+   low, never from nothing. Six cards land inside 500 ms; the seventh on comes with the sixth. First load only: put the
+   class on when the hand is dealt, not on every render. */
+@keyframes lu-deal { from { opacity: 0; translate: 0 10px; scale: 0.96; filter: blur(var(--m-blur)); } }
+.lu-deal > * { animation: lu-deal var(--m-enter) var(--m-out) both; }
+.lu-deal > :nth-child(2) { animation-delay: var(--m-step); }
+.lu-deal > :nth-child(3) { animation-delay: calc(var(--m-step) * 2); }
+.lu-deal > :nth-child(4) { animation-delay: calc(var(--m-step) * 3); }
+.lu-deal > :nth-child(5) { animation-delay: calc(var(--m-step) * 4); }
+.lu-deal > :nth-child(n + 6) { animation-delay: calc(var(--m-step) * 5); }
+
+/* Skeleton to content (.lu-reveal[data-state='loading' | 'ready'], the skeleton marked .lu-skel): both share one cell,
+   the skeleton fades out fast and the content rises in over it, so the swap never jumps or reflows. Transitions, not
+   keyframes, so a ready that flips back to loading reverses from where it is. */
+.lu-reveal { display: grid; }
+.lu-reveal > * { grid-area: 1 / 1; transition: opacity var(--m-enter) var(--m-out), translate var(--m-enter) var(--m-out), filter var(--m-enter) var(--m-out); }
+.lu-reveal:not([data-state='ready']) > :not(.lu-skel) { opacity: 0; translate: 0 4px; filter: blur(var(--m-blur)); pointer-events: none; }
+.lu-reveal[data-state='ready'] > .lu-skel { opacity: 0; transition-duration: var(--m-exit); pointer-events: none; }
+
+/* A rail indicator (.lu-rail on the list, --at and --n set on it, data-dir='up' when moving up): a paper slab revealed
+   by clip-path between two registered edges. The edge on the side it moves toward leads; the other follows a beat later,
+   so it stretches along the rail and settles. Same contract as the tab bar's (--at, --n, data-dir), turned on its side. */
+@property --rail-t { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --rail-b { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.lu-rail { position: relative; --rail-row: 48px; --rail-r: var(--r-md, 14px); }
+.lu-rail::before {
+  content: ''; position: absolute; inset: 0 0 auto; z-index: 0; height: calc(var(--n, 6) * var(--rail-row)); pointer-events: none;
+  border-radius: var(--rail-r); background: var(--paper);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.12), var(--shadow-crisp);
+  --rail-t: calc(var(--at, 0) * var(--rail-row));
+  --rail-b: calc((var(--n, 6) - 1 - var(--at, 0)) * var(--rail-row));
+  clip-path: inset(var(--rail-t) 0 var(--rail-b) 0 round var(--rail-r));
+  transition: --rail-b var(--m-lead) var(--m-out), --rail-t var(--m-trail) var(--m-out) var(--m-lag);
+}
+.lu-rail[data-dir='up']::before { transition: --rail-t var(--m-lead) var(--m-out), --rail-b var(--m-trail) var(--m-out) var(--m-lag); }
+.lu-rail > * { position: relative; z-index: 1; }
+
+/* Number changes on /mvp: a digit that moved rolls 6 px and settles on the ease-out, 300 ms, no overshoot (it's feedback,
+   and springs wobble). The digits that didn't change stay still. */
+html[data-edition='mvp'] { --digit-dur: var(--m-enter); --digit-ease: var(--m-out); --digit-distance: 6px; }
+/* A plain number tick for anything without <Count>: key the element on its value and give it .lu-num. */
+@keyframes lu-num { from { opacity: 0; translate: 0 calc(var(--m-rise) * -1); filter: blur(var(--m-blur)); } }
+.lu-num { display: inline-block; font-variant-numeric: tabular-nums; animation: lu-num var(--m-enter) var(--m-out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-edition='mvp'] .page-enter-from { translate: none; filter: none; }
+  .lu-deal > * { animation-name: lu-fade-in; animation-delay: 0s !important; }
+  .lu-reveal > * { transition-property: opacity; }
+  .lu-reveal:not([data-state='ready']) > :not(.lu-skel) { translate: none; filter: none; }
+  .lu-rail::before { transition: none; }
+  .lu-num { animation-name: lu-fade-in; }
+  html[data-edition='mvp'] .t-digit-group.is-animating .t-digit { animation: lu-fade-in var(--m-enter) linear both !important; }
+}
+@keyframes lu-fade-in { from { opacity: 0; } }

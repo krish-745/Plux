@@ -126,7 +126,7 @@
   --key-gloss-hi: linear-gradient(180deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.04) 55%, rgb(0 0 0 / 0.03));
   --key: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -2px 0 rgb(0 0 0 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.42), 0 1px 1px rgb(0 0 0 / 0.3), 0 12px 24px -12px rgb(0 0 0 / 0.8);
   --key-press: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 1px 3px rgb(0 0 0 / 0.14), 0 0 0 1px rgb(0 0 0 / 0.42), 0 1px 2px rgb(0 0 0 / 0.4);
-  --danger-ink: #f0a08c;
+  --danger-ink: var(--danger);
 }
 :where([data-look='ascii']) .pill {
   border: 1px solid transparent;
@@ -333,4 +333,60 @@
 :where(html[data-edition='mvp'][data-look='ascii']) .pill:not(.small):active::before { opacity: 0.4; }
 @media (prefers-reduced-motion: reduce) {
   :where(html[data-edition='mvp'][data-look='ascii']) .pill::before { transition: opacity var(--m-hover) linear; clip-path: none; }
+}
+
+/*
+ * ---------- Tactile pass (/mvp, Fork C 2026-11-30): one press per kind, hover is colour only, one ring, 44 px ----------
+ * Press amounts are tokens (tokens.css): --press-btn .97 for buttons, pills and tabs; --press-card .99 for cards and rows;
+ * --press-icon .94 for round icon buttons. Each part keeps the property it already animates (transform or scale), so
+ * the two never compound. Disabled never presses.
+ */
+html[data-edition='mvp'][data-look='ascii'] :is(a, button).row-card:active { transform: none; scale: var(--press-card); }
+html[data-edition='mvp'][data-look='ascii'] :is(.ch-card, .course.opens, .board-new, .mv-reply-step, .mv-askbar):not(:disabled):active { transform: none; scale: var(--press-card); }
+html[data-edition='mvp'] :is(.ch-card, .course.opens, .board-new, .mv-reply-step, .mv-askbar) { transition-property: transform, scale, background-color, border-color, color, box-shadow, opacity; }
+html[data-edition='mvp'] :is(.ghost, .tool, .round, .h-tool, .corner, .mv-x, .swatch):not(:disabled):active { transform: scale(var(--press-icon)); }
+html[data-edition='mvp'] .spl-arrow:not(:disabled):active { scale: var(--press-icon); }
+html[data-edition='mvp'] :is(.glass-btn, .t-tab, .chip, .pick, .tabbar a, .ask-chips button, .any button, .why, .mv-time-chip, .mv-voice-opt, .mv-also-opt, .mv-opt, .mv-else-opt, .mv-else-btn):not(:disabled):active { transform: scale(var(--press-btn)); }
+html[data-edition='mvp'][data-look='ascii'] :is(.pill, .pill.small, .go.seq):active:not(:disabled, [data-disabled]) { transform: none; scale: var(--press-btn); }
+html[data-edition='mvp'] :is(.mv-else-btn, .mv-else-opt, .mv-opt, .mv-x, .mv-link, .mv-time-chip) { transition: color var(--m-hover) var(--m-out), background-color var(--m-hover) var(--m-out), box-shadow var(--m-hover) var(--m-out), transform var(--m-release) var(--m-out); }
+html[data-edition='mvp'] :is(.mv-else-btn, .mv-else-opt, .mv-opt, .mv-x, .mv-link, .mv-time-chip):active { transition-duration: var(--m-press); }
+
+/* Hover is colour and light only: nothing lifts or leans on /mvp. The arrows still lean on focus and press, where
+   the person has committed. */
+html[data-edition='mvp'] :is(.mv-else-opt, .mv-opt):hover:not(:active) { transform: none; }
+html[data-edition='mvp'][data-look='ascii'] .row-card:hover > svg:last-child { translate: none; }
+html[data-edition='mvp'][data-look='ascii'] .pill:is(.accent, .light, .paper):hover > svg:last-child:not(:first-child) { translate: none; }
+html[data-edition='mvp'][data-look='ascii'] :is(.row-card:focus-visible > svg:last-child, .pill:is(.accent, .light, .paper):is(:focus-visible, :active) > svg:last-child:not(:first-child)) { translate: 2px 0; }
+
+/* One focus ring, on anything focusable, including what the screen forks add. Zero specificity, so a part that draws
+   its own ring (the fields' well light) keeps it; it locks on from 8 px out, once. */
+:where(html[data-edition='mvp']) :where(a[href], button, [role='button'], [role='tab'], [role='radio'], [role='switch'], [role='checkbox'], [role='menuitem'], [role='option'], summary, [tabindex]:not([tabindex='-1'])):focus-visible {
+  outline: var(--ring-w) solid var(--ring, var(--brand-amber)); outline-offset: var(--ring-gap);
+  animation: ui-ring-lock var(--m-pop) var(--m-out);
+}
+:where(html[data-edition='mvp']) :is(.pill, .row-card, .sw-trigger, .mv-time-chip, .tabbar a, .ui-seg-item, .ui-tab, .ui-switch, .ui-check, .ds-select):focus-visible { outline-width: var(--ring-w); outline-offset: var(--ring-gap); }
+@media (prefers-reduced-motion: reduce) {
+  :where(html[data-edition='mvp']) :where(a[href], button, [role], summary, [tabindex]):focus-visible { animation: none; }
+}
+
+/* 44 px targets for the small text buttons: an invisible band 44 px tall over the word, so the hit area grows and the
+   drawing doesn't move. Only on parts that draw nothing with ::after. */
+html[data-edition='mvp'] :is(.mv-else-btn, .mv-see, .mv-link) { position: relative; }
+html[data-edition='mvp'] :is(.mv-else-btn, .mv-see, .mv-link)::after { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: var(--target); translate: 0 -50%; }
+
+/* Ungated hovers from mvp.css, made pointer-only. Touch keeps the press and never sticks on a hover. */
+@media (hover: none) {
+  html[data-edition='mvp'] .mv-tick:not(:disabled):hover { box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.5); }
+  html[data-edition='mvp'] :is(.mv-else-opt, .mv-opt):hover { background: var(--row); }
+  html[data-edition='mvp'] .mv-x:hover { background: none; color: var(--icon); }
+  html[data-edition='mvp'] .mv-link:hover { color: var(--soft); }
+}
+
+/* Small crisp shadows: on the dark ground a raised thing is a step lighter with a hairline edge. */
+:where(html[data-edition='mvp'][data-look='ascii']) .lu-crisp { background: var(--stock-up); box-shadow: var(--edge-hair), var(--shadow-crisp); }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-edition='mvp'] :is(a, button).row-card:active,
+  html[data-edition='mvp'] :is(.ch-card, .course.opens, .board-new, .mv-reply-step, .mv-askbar, .spl-arrow, .pill, .go.seq):active { scale: 1; }
+  html[data-edition='mvp'] :is(.ghost, .tool, .round, .h-tool, .corner, .mv-x, .swatch, .glass-btn, .t-tab, .chip, .pick, .tabbar a, .ask-chips button, .any button, .why, .mv-time-chip, .mv-voice-opt, .mv-also-opt, .mv-opt, .mv-else-opt, .mv-else-btn):active { transform: none; }
 }
