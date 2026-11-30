@@ -334,44 +334,44 @@
     "level": "medium",
     "context": "Tern Table is an invented startup studying how families coordinate shared meals. The team wants to understand recent experiences of organising a shared meal.",
     "questions": [
-      "Tell me about the last time you were organising a shared meal.",
-      "What prompted you to start organising a shared meal that time?",
-      "Was it really frustrating when you were organising a shared meal?",
-      "What did you try first while organising a shared meal?",
-      "Would you use help the next time you are organising a shared meal?",
-      "We are building a service for families coordinate shared meals; how much would you like it?",
+      "Our service would support organising a shared meal. What do you think of that idea?",
       "What did you do next when you were organising a shared meal?",
       "What did you spend on organising a shared meal, and who helped you?",
       "Did you use a tool while organising a shared meal?",
-      "How did the experience of organising a shared meal end?"
+      "How did the experience of organising a shared meal end?",
+      "Tell me about the last time you were organising a shared meal.",
+      "What prompted you to start organising a shared meal that time?",
+      "How much difficulty did you have while organising a shared meal?",
+      "What did you try first while organising a shared meal?",
+      "Would you use help the next time you are organising a shared meal?"
     ],
     "planted": [
       {
-        "index": 2,
+        "index": 7,
         "kind": "leading",
         "why": "It assumes a particular experience and nudges the answer.",
         "better": "What stood out to you when you were last organising a shared meal?"
       },
       {
-        "index": 4,
+        "index": 9,
         "kind": "hypothetical",
         "why": "It asks for a prediction rather than an observed action.",
         "better": "What did you do the last time you were organising a shared meal?"
       },
       {
-        "index": 5,
+        "index": 0,
         "kind": "pitching",
         "why": "It introduces the proposed solution and invites approval.",
         "better": "How did you handle organising a shared meal the last time?"
       },
       {
-        "index": 7,
+        "index": 2,
         "kind": "compound",
         "why": "It combines two questions, making the answer hard to interpret.",
         "better": "What did you spend the last time you were organising a shared meal?"
       },
       {
-        "index": 8,
+        "index": 3,
         "kind": "closed",
         "why": "A yes or no gives little detail about the experience.",
         "better": "What tools, if any, did you use while organising a shared meal last time?"
@@ -400,44 +400,44 @@
     "level": "medium",
     "context": "Willow Shelf is an invented startup studying how readers find borrowed books. The team wants to understand recent experiences of finding a borrowed book.",
     "questions": [
-      "Tell me about the last time you were finding a borrowed book.",
-      "What prompted you to start finding a borrowed book that time?",
-      "Was it really frustrating when you were finding a borrowed book?",
-      "What did you try first while finding a borrowed book?",
-      "Would you use help the next time you are finding a borrowed book?",
-      "We are building a service for readers find borrowed books; how much would you like it?",
       "What did you do next when you were finding a borrowed book?",
       "What did you spend on finding a borrowed book, and who helped you?",
       "Did you use a tool while finding a borrowed book?",
-      "How did the experience of finding a borrowed book end?"
+      "How did the experience of finding a borrowed book end?",
+      "Tell me about the last time you were finding a borrowed book.",
+      "What prompted you to start finding a borrowed book that time?",
+      "How much difficulty did you have while finding a borrowed book?",
+      "What did you try first while finding a borrowed book?",
+      "Would you use help the next time you are finding a borrowed book?",
+      "Our service would support finding a borrowed book. What do you think of that idea?"
     ],
     "planted": [
       {
-        "index": 2,
+        "index": 6,
         "kind": "leading",
         "why": "It assumes a particular experience and nudges the answer.",
         "better": "What stood out to you when you were last finding a borrowed book?"
       },
       {
-        "index": 4,
+        "index": 8,
         "kind": "hypothetical",
         "why": "It asks for a prediction rather than an observed action.",
         "better": "What did you do the last time you were finding a borrowed book?"
       },
       {
-        "index": 5,
+        "index": 9,
         "kind": "pitching",
         "why": "It introduces the proposed solution and invites approval.",
         "better": "How did you handle finding a borrowed book the last time?"
       },
       {
-        "index": 7,
+        "index": 1,
         "kind": "compound",
         "why": "It combines two questions, making the answer hard to interpret.",
         "better": "What did you spend the last time you were finding a borrowed book?"
       },
       {
-        "index": 8,
+        "index": 2,
         "kind": "closed",
         "why": "A yes or no gives little detail about the experience.",
         "better": "What tools, if any, did you use while finding a borrowed book last time?"
@@ -466,44 +466,44 @@
     "level": "medium",
     "context": "Dune Desk is an invented startup studying how freelancers track invoices. The team wants to understand recent experiences of following up on an invoice.",
     "questions": [
-      "Tell me about the last time you were following up on an invoice.",
-      "What prompted you to start following up on an invoice that time?",
-      "Was it really frustrating when you were following up on an invoice?",
-      "What did you try first while following up on an invoice?",
-      "Would you use help the next time you are following up on an invoice?",
-      "We are building a service for freelancers track invoices; how much would you like it?",
-      "What did you do next when you were following up on an invoice?",
       "What did you spend on following up on an invoice, and who helped you?",
       "Did you use a tool while following up on an invoice?",
-      "How did the experience of following up on an invoice end?"
+      "How did the experience of following up on an invoice end?",
+      "Tell me about the last time you were following up on an invoice.",
+      "What prompted you to start following up on an invoice that time?",
+      "How much difficulty did you have while following up on an invoice?",
+      "What did you try first while following up on an invoice?",
+      "Would you use help the next time you are following up on an invoice?",
+      "Our service would support following up on an invoice. What do you think of that idea?",
+      "What did you do next when you were following up on an invoice?"
     ],
     "planted": [
       {
-        "index": 2,
+        "index": 5,
         "kind": "leading",
         "why": "It assumes a particular experience and nudges the answer.",
         "better": "What stood out to you when you were last following up on an invoice?"
       },
       {
-        "index": 4,
+        "index": 7,
         "kind": "hypothetical",
         "why": "It asks for a prediction rather than an observed action.",
         "better": "What did you do the last time you were following up on an invoice?"
       },
       {
-        "index": 5,
+        "index": 8,
         "kind": "pitching",
         "why": "It introduces the proposed solution and invites approval.",
         "better": "How did you handle following up on an invoice the last time?"
       },
       {
-        "index": 7,
+        "index": 0,
         "kind": "compound",
         "why": "It combines two questions, making the answer hard to interpret.",
         "better": "What did you spend the last time you were following up on an invoice?"
       },
       {
-        "index": 8,
+        "index": 1,
         "kind": "closed",
         "why": "A yes or no gives little detail about the experience.",
         "better": "What tools, if any, did you use while following up on an invoice last time?"
@@ -532,44 +532,44 @@
     "level": "medium",
     "context": "Fable Ferry is an invented startup studying how commuters manage missed connections. The team wants to understand recent experiences of dealing with a missed connection.",
     "questions": [
+      "Did you use a tool while dealing with a missed connection?",
+      "How did the experience of dealing with a missed connection end?",
       "Tell me about the last time you were dealing with a missed connection.",
       "What prompted you to start dealing with a missed connection that time?",
-      "Was it really frustrating when you were dealing with a missed connection?",
+      "How much difficulty did you have while dealing with a missed connection?",
       "What did you try first while dealing with a missed connection?",
       "Would you use help the next time you are dealing with a missed connection?",
-      "We are building a service for commuters manage missed connections; how much would you like it?",
+      "Our service would support dealing with a missed connection. What do you think of that idea?",
       "What did you do next when you were dealing with a missed connection?",
-      "What did you spend on dealing with a missed connection, and who helped you?",
-      "Did you use a tool while dealing with a missed connection?",
-      "How did the experience of dealing with a missed connection end?"
+      "What did you spend on dealing with a missed connection, and who helped you?"
     ],
     "planted": [
       {
-        "index": 2,
+        "index": 4,
         "kind": "leading",
         "why": "It assumes a particular experience and nudges the answer.",
         "better": "What stood out to you when you were last dealing with a missed connection?"
       },
       {
-        "index": 4,
+        "index": 6,
         "kind": "hypothetical",
         "why": "It asks for a prediction rather than an observed action.",
         "better": "What did you do the last time you were dealing with a missed connection?"
       },
       {
-        "index": 5,
+        "index": 7,
         "kind": "pitching",
         "why": "It introduces the proposed solution and invites approval.",
         "better": "How did you handle dealing with a missed connection the last time?"
       },
       {
-        "index": 7,
+        "index": 9,
         "kind": "compound",
         "why": "It combines two questions, making the answer hard to interpret.",
         "better": "What did you spend the last time you were dealing with a missed connection?"
       },
       {
-        "index": 8,
+        "index": 0,
         "kind": "closed",
         "why": "A yes or no gives little detail about the experience.",
         "better": "What tools, if any, did you use while dealing with a missed connection last time?"
@@ -598,47 +598,377 @@
     "level": "medium",
     "context": "Bramble Basket is an invented startup studying how gardeners share tools. The team wants to understand recent experiences of borrowing a gardening tool.",
     "questions": [
+      "How did the experience of borrowing a gardening tool end?",
       "Tell me about the last time you were borrowing a gardening tool.",
       "What prompted you to start borrowing a gardening tool that time?",
-      "Was it really frustrating when you were borrowing a gardening tool?",
+      "How much difficulty did you have while borrowing a gardening tool?",
       "What did you try first while borrowing a gardening tool?",
       "Would you use help the next time you are borrowing a gardening tool?",
-      "We are building a service for gardeners share tools; how much would you like it?",
+      "Our service would support borrowing a gardening tool. What do you think of that idea?",
       "What did you do next when you were borrowing a gardening tool?",
       "What did you spend on borrowing a gardening tool, and who helped you?",
-      "Did you use a tool while borrowing a gardening tool?",
-      "How did the experience of borrowing a gardening tool end?"
+      "Did you use a tool while borrowing a gardening tool?"
+    ],
+    "planted": [
+      {
+        "index": 3,
+        "kind": "leading",
+        "why": "It assumes a particular experience and nudges the answer.",
+        "better": "What stood out to you when you were last borrowing a gardening tool?"
+      },
+      {
+        "index": 5,
+        "kind": "hypothetical",
+        "why": "It asks for a prediction rather than an observed action.",
+        "better": "What did you do the last time you were borrowing a gardening tool?"
+      },
+      {
+        "index": 6,
+        "kind": "pitching",
+        "why": "It introduces the proposed solution and invites approval.",
+        "better": "How did you handle borrowing a gardening tool the last time?"
+      },
+      {
+        "index": 8,
+        "kind": "compound",
+        "why": "It combines two questions, making the answer hard to interpret.",
+        "better": "What did you spend the last time you were borrowing a gardening tool?"
+      },
+      {
+        "index": 9,
+        "kind": "closed",
+        "why": "A yes or no gives little detail about the experience.",
+        "better": "What tools, if any, did you use while borrowing a gardening tool last time?"
+      }
+    ],
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "sources": [
+      {
+        "title": "The Mom Test",
+        "url": "https://www.momtestbook.com/",
+        "licence": "cited, not quoted"
+      },
+      {
+        "title": "The Four Steps to the Epiphany: Successful Strategies for Products that Win",
+        "url": "https://steveblank.com/books-for-startups/",
+        "licence": "cited, not quoted"
+      }
+    ]
+  },
+  {
+    "id": "iscript_11",
+    "level": "hard",
+    "context": "Quartz Queue is an invented startup studying how volunteers coordinate shifts. The team wants to understand recent experiences of covering a volunteer shift.",
+    "questions": [
+      "Tell me about the last time you were covering a volunteer shift.",
+      "What prompted you to start covering a volunteer shift that time?",
+      "What was frustrating about covering a volunteer shift?",
+      "What did you try first while covering a volunteer shift?",
+      "When you last faced covering a volunteer shift, what would you have done if help had been available?",
+      "Our service brings people together for covering a volunteer shift; how does that sound?",
+      "What did you do next when you were covering a volunteer shift?",
+      "What did you spend on covering a volunteer shift, and who helped you?",
+      "Did you use a tool while covering a volunteer shift?",
+      "How did the experience of covering a volunteer shift end?"
     ],
     "planted": [
       {
         "index": 2,
         "kind": "leading",
         "why": "It assumes a particular experience and nudges the answer.",
-        "better": "What stood out to you when you were last borrowing a gardening tool?"
+        "better": "What stood out to you when you were last covering a volunteer shift?"
       },
       {
         "index": 4,
         "kind": "hypothetical",
         "why": "It asks for a prediction rather than an observed action.",
-        "better": "What did you do the last time you were borrowing a gardening tool?"
+        "better": "What did you do the last time you were covering a volunteer shift?"
       },
       {
         "index": 5,
         "kind": "pitching",
         "why": "It introduces the proposed solution and invites approval.",
-        "better": "How did you handle borrowing a gardening tool the last time?"
+        "better": "How did you handle covering a volunteer shift the last time?"
       },
       {
         "index": 7,
         "kind": "compound",
         "why": "It combines two questions, making the answer hard to interpret.",
-        "better": "What did you spend the last time you were borrowing a gardening tool?"
+        "better": "What did you spend the last time you were covering a volunteer shift?"
       },
       {
         "index": 8,
         "kind": "closed",
         "why": "A yes or no gives little detail about the experience.",
-        "better": "What tools, if any, did you use while borrowing a gardening tool last time?"
+        "better": "What tools, if any, did you use while covering a volunteer shift last time?"
+      }
+    ],
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "sources": [
+      {
+        "title": "The Mom Test",
+        "url": "https://www.momtestbook.com/",
+        "licence": "cited, not quoted"
+      },
+      {
+        "title": "The Four Steps to the Epiphany: Successful Strategies for Products that Win",
+        "url": "https://steveblank.com/books-for-startups/",
+        "licence": "cited, not quoted"
+      }
+    ]
+  },
+  {
+    "id": "iscript_12",
+    "level": "hard",
+    "context": "Clover Cart is an invented startup studying how shoppers compare local produce. The team wants to understand recent experiences of comparing produce at a market.",
+    "questions": [
+      "What prompted you to start comparing produce at a market that time?",
+      "What was frustrating about comparing produce at a market?",
+      "What did you try first while comparing produce at a market?",
+      "When you last faced comparing produce at a market, what would you have done if help had been available?",
+      "Our service brings people together for comparing produce at a market; how does that sound?",
+      "What did you do next when you were comparing produce at a market?",
+      "What did you spend on comparing produce at a market, and who helped you?",
+      "Did you use a tool while comparing produce at a market?",
+      "How did the experience of comparing produce at a market end?",
+      "Tell me about the last time you were comparing produce at a market."
+    ],
+    "planted": [
+      {
+        "index": 1,
+        "kind": "leading",
+        "why": "It assumes a particular experience and nudges the answer.",
+        "better": "What stood out to you when you were last comparing produce at a market?"
+      },
+      {
+        "index": 3,
+        "kind": "hypothetical",
+        "why": "It asks for a prediction rather than an observed action.",
+        "better": "What did you do the last time you were comparing produce at a market?"
+      },
+      {
+        "index": 4,
+        "kind": "pitching",
+        "why": "It introduces the proposed solution and invites approval.",
+        "better": "How did you handle comparing produce at a market the last time?"
+      },
+      {
+        "index": 6,
+        "kind": "compound",
+        "why": "It combines two questions, making the answer hard to interpret.",
+        "better": "What did you spend the last time you were comparing produce at a market?"
+      },
+      {
+        "index": 7,
+        "kind": "closed",
+        "why": "A yes or no gives little detail about the experience.",
+        "better": "What tools, if any, did you use while comparing produce at a market last time?"
+      }
+    ],
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "sources": [
+      {
+        "title": "The Mom Test",
+        "url": "https://www.momtestbook.com/",
+        "licence": "cited, not quoted"
+      },
+      {
+        "title": "The Four Steps to the Epiphany: Successful Strategies for Products that Win",
+        "url": "https://steveblank.com/books-for-startups/",
+        "licence": "cited, not quoted"
+      }
+    ]
+  },
+  {
+    "id": "iscript_13",
+    "level": "hard",
+    "context": "Ripple Room is an invented startup studying how musicians arrange rehearsal space. The team wants to understand recent experiences of booking a rehearsal space.",
+    "questions": [
+      "What was frustrating about booking a rehearsal space?",
+      "What did you try first while booking a rehearsal space?",
+      "When you last faced booking a rehearsal space, what would you have done if help had been available?",
+      "Our service brings people together for booking a rehearsal space; how does that sound?",
+      "What did you do next when you were booking a rehearsal space?",
+      "What did you spend on booking a rehearsal space, and who helped you?",
+      "Did you use a tool while booking a rehearsal space?",
+      "How did the experience of booking a rehearsal space end?",
+      "Tell me about the last time you were booking a rehearsal space.",
+      "What prompted you to start booking a rehearsal space that time?"
+    ],
+    "planted": [
+      {
+        "index": 0,
+        "kind": "leading",
+        "why": "It assumes a particular experience and nudges the answer.",
+        "better": "What stood out to you when you were last booking a rehearsal space?"
+      },
+      {
+        "index": 2,
+        "kind": "hypothetical",
+        "why": "It asks for a prediction rather than an observed action.",
+        "better": "What did you do the last time you were booking a rehearsal space?"
+      },
+      {
+        "index": 3,
+        "kind": "pitching",
+        "why": "It introduces the proposed solution and invites approval.",
+        "better": "How did you handle booking a rehearsal space the last time?"
+      },
+      {
+        "index": 5,
+        "kind": "compound",
+        "why": "It combines two questions, making the answer hard to interpret.",
+        "better": "What did you spend the last time you were booking a rehearsal space?"
+      },
+      {
+        "index": 6,
+        "kind": "closed",
+        "why": "A yes or no gives little detail about the experience.",
+        "better": "What tools, if any, did you use while booking a rehearsal space last time?"
+      }
+    ],
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "sources": [
+      {
+        "title": "The Mom Test",
+        "url": "https://www.momtestbook.com/",
+        "licence": "cited, not quoted"
+      },
+      {
+        "title": "The Four Steps to the Epiphany: Successful Strategies for Products that Win",
+        "url": "https://steveblank.com/books-for-startups/",
+        "licence": "cited, not quoted"
+      }
+    ]
+  },
+  {
+    "id": "iscript_14",
+    "level": "hard",
+    "context": "Thistle Trail is an invented startup studying how walkers prepare for outings. The team wants to understand recent experiences of preparing for a group walk.",
+    "questions": [
+      "What did you try first while preparing for a group walk?",
+      "When you last faced preparing for a group walk, what would you have done if help had been available?",
+      "Our service brings people together for preparing for a group walk; how does that sound?",
+      "What did you do next when you were preparing for a group walk?",
+      "What did you spend on preparing for a group walk, and who helped you?",
+      "Did you use a tool while preparing for a group walk?",
+      "How did the experience of preparing for a group walk end?",
+      "Tell me about the last time you were preparing for a group walk.",
+      "What prompted you to start preparing for a group walk that time?",
+      "What was frustrating about preparing for a group walk?"
+    ],
+    "planted": [
+      {
+        "index": 9,
+        "kind": "leading",
+        "why": "It assumes a particular experience and nudges the answer.",
+        "better": "What stood out to you when you were last preparing for a group walk?"
+      },
+      {
+        "index": 1,
+        "kind": "hypothetical",
+        "why": "It asks for a prediction rather than an observed action.",
+        "better": "What did you do the last time you were preparing for a group walk?"
+      },
+      {
+        "index": 2,
+        "kind": "pitching",
+        "why": "It introduces the proposed solution and invites approval.",
+        "better": "How did you handle preparing for a group walk the last time?"
+      },
+      {
+        "index": 4,
+        "kind": "compound",
+        "why": "It combines two questions, making the answer hard to interpret.",
+        "better": "What did you spend the last time you were preparing for a group walk?"
+      },
+      {
+        "index": 5,
+        "kind": "closed",
+        "why": "A yes or no gives little detail about the experience.",
+        "better": "What tools, if any, did you use while preparing for a group walk last time?"
+      }
+    ],
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "sources": [
+      {
+        "title": "The Mom Test",
+        "url": "https://www.momtestbook.com/",
+        "licence": "cited, not quoted"
+      },
+      {
+        "title": "The Four Steps to the Epiphany: Successful Strategies for Products that Win",
+        "url": "https://steveblank.com/books-for-startups/",
+        "licence": "cited, not quoted"
+      }
+    ]
+  },
+  {
+    "id": "iscript_15",
+    "level": "hard",
+    "context": "Maple Marker is an invented startup studying how tutors organise lesson materials. The team wants to understand recent experiences of preparing materials for a lesson.",
+    "questions": [
+      "When you last faced preparing materials for a lesson, what would you have done if help had been available?",
+      "Our service brings people together for preparing materials for a lesson; how does that sound?",
+      "What did you do next when you were preparing materials for a lesson?",
+      "What did you spend on preparing materials for a lesson, and who helped you?",
+      "Did you use a tool while preparing materials for a lesson?",
+      "How did the experience of preparing materials for a lesson end?",
+      "Tell me about the last time you were preparing materials for a lesson.",
+      "What prompted you to start preparing materials for a lesson that time?",
+      "What was frustrating about preparing materials for a lesson?",
+      "What did you try first while preparing materials for a lesson?"
+    ],
+    "planted": [
+      {
+        "index": 8,
+        "kind": "leading",
+        "why": "It assumes a particular experience and nudges the answer.",
+        "better": "What stood out to you when you were last preparing materials for a lesson?"
+      },
+      {
+        "index": 0,
+        "kind": "hypothetical",
+        "why": "It asks for a prediction rather than an observed action.",
+        "better": "What did you do the last time you were preparing materials for a lesson?"
+      },
+      {
+        "index": 1,
+        "kind": "pitching",
+        "why": "It introduces the proposed solution and invites approval.",
+        "better": "How did you handle preparing materials for a lesson the last time?"
+      },
+      {
+        "index": 3,
+        "kind": "compound",
+        "why": "It combines two questions, making the answer hard to interpret.",
+        "better": "What did you spend the last time you were preparing materials for a lesson?"
+      },
+      {
+        "index": 4,
+        "kind": "closed",
+        "why": "A yes or no gives little detail about the experience.",
+        "better": "What tools, if any, did you use while preparing materials for a lesson last time?"
       }
     ],
     "skills": [
