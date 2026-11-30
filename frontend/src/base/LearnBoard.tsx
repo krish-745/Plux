@@ -527,7 +527,7 @@ function createBoard(mvp = false) {
           keepEv({ what: 'Checked first', strength: 'strong', right: true })
           S.lit = true
           face.current?.feel('firstTry')
-          await say('First try, no hints. Skipping the lesson. One unseen one to make it proof.', id)
+          await say('First try, no hints. Lesson skipped. One new one, on your own, makes it proof.', id)
           return await sceneVariant(id)
         }
         keepEv({ what: 'Checked first', strength: 'weak', right: false })

@@ -71,7 +71,7 @@ describe('a lesson runs on the original Board', () => {
     await run(30000)
     await click('Right of 6')
     await run(12000)
-    expect(screen.getByText(/Skipping the lesson/)).toBeTruthy()
+    expect(screen.getByText(/Lesson skipped/)).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Right of 25' })).toBeTruthy()
   }, 20000)
 
