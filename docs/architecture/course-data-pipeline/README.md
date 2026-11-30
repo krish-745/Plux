@@ -49,7 +49,8 @@ change set ──► checks (code) ──► preview (dry run) ──► apply �
      the admin-edit reason
 4. **Revert.** This undoes the newest change in a graph, follow-ups included.
 5. **Replay.** After `build.py --load --reset`, this applies every logged change again, oldest first, and skips the
-   ones already present. Runtime changes survive a reload.
+   ones already present, so runtime changes survive a reload. Material reuses its `documents` row, which a reload
+   keeps.
 6. **Export.** This writes the log as change-set files, so the graph owner can fold them into the course JSON. The JSON
    stays the reviewed source of truth; replay is the stop-gap until then.
 
@@ -113,6 +114,24 @@ Adminer bypasses the checks and the log. **Prefer change sets.**
 | `prototype/api/course_change_examples/*.json` | Example change sets |
 | `prototype/api/tests/test_course_changes.py` | Contract tests (need the compose `db`, like the others) |
 | `prototype/api/db.py`, `admin.py` | Two lines: the table's schema, and the router mounted under `/api/admin` |
+
+## What was tested, and what wasn't
+
+- **Tested** (`test_course_changes.py`, 19 tests, plus the 15 `test_c1_edits.py` tests still pass):
+  - every check
+  - preview writes nothing
+  - a new course reaches the tables, word search and the planner
+  - credits and rename changes re-plan students and revert cleanly
+  - material is cleaned, cut, tagged to the course's own skills and indexed
+  - revert order, replay, and export
+- **Replay was tested against a simulated reload** (deleting the created nodes), **not against a real
+  `build.py --load-seed --reset`.** Run that once before relying on it.
+- **`kg_reembed` only ran as a no-op.** Tests have no `EMBEDDING_MODEL`. The job calls `retrieve.embed_on_start()`,
+  the same code the server runs at start, but no change has been re-embedded with a real model yet.
+- **Planner reload measured at about 9 s** on the test database (168 courses).
+- **Careful with `--export-seed`.** On a database with applied changes, `build.py --export-seed` writes them, and
+  their `admin_change` documents, into `seed_data/`. Revert them or export from a clean database, until the fold
+  into the JSON exists.
 
 ## What this prototype does not do yet
 
