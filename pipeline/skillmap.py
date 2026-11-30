@@ -26,7 +26,15 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "kg"))
 from paths import GRAPH, KG, WORK, kg_glob  # noqa: E402
 
-XLSX = REPO / "External Scrapped Data" / "Skill Map.xlsx"
+def _xlsx_path():
+    p = REPO / "External Scrapped Data" / "Skill Map.xlsx"
+    if not p.exists() and (REPO / ".git").is_file():
+        gitdir = Path((REPO / ".git").read_text(encoding="utf-8").split("gitdir:", 1)[1].strip())
+        p = gitdir.parent.parent.parent / "External Scrapped Data" / "Skill Map.xlsx"
+    return p
+
+
+XLSX = _xlsx_path()
 SHEETS = {"cs": {"SDE Skills": ("sde", "goal_software_engineer"), "AI-ML Engineering": ("ai", "goal_ai_engineer")},
           "founder": {"Product-Founder": ("fnd", "goal_founder")},
           "design": {"Designer": ("des", "goal_designer")}}
@@ -46,11 +54,21 @@ CARD_W = {"founder": {"Framing a problem": 1.0, "Customer interviews": 1.0, "Pic
 # Rows the sheet lacks, from the deep-goal cards (T034 B.7 to B.9; docs/sources/deep-goals/source-map.yaml: q_mental_arithmetic,
 # q_estimation, q_market_making, q_options_and_betting, f_market_sizing, d_ux_research, d_accessibility, d_agent_experience).
 # Kept here, not in the gitignored sheet. An (L1, L2) the sheet already has gets these L3s appended; a name already in the
-# graph (TAM/SAM/SOM) becomes a ref, not a copy. cs rows here belong to goal_quant (the Quant goal lives in cs, 2026-11-30).
+# graph (TAM/SAM/SOM) becomes a ref, not a copy. cs rows accept an optional 4th goal field (default goal_quant).
 EXTRA = {"cs": [("Quant", "Mental Arithmetic", ["Speed arithmetic", "Fractions and percentages", "Number sequence patterns"]),
                 ("Quant", "Estimation", ["Fermi estimation", "Estimation sanity checks"]),
                 ("Quant", "Market Making", ["Two-sided quotes", "Inventory skew", "Updating quotes on order flow"]),
-                ("Quant", "Options and Betting", ["Option payoffs and profit", "Put-call parity", "Kelly sizing"])],
+                ("Quant", "Options and Betting", ["Option payoffs and profit", "Put-call parity", "Kelly sizing"]),
+                ("GATE General Aptitude", "Verbal Aptitude",
+                 ["Grammatically correct sentences and subject-verb agreement", "Tenses", "Active and passive voice",
+                  "Advanced vocabulary", "Reading comprehension, interpretation and critical analysis", "Verbal reasoning"],
+                 "goal_gate_cs"),
+                ("GATE General Aptitude", "Quantitative Aptitude",
+                 ["Fractions and percentages", "Number sequence patterns", "Numerical aptitude", "Data interpretation"],
+                 "goal_gate_cs"),
+                ("GATE General Aptitude", "Analytical and Spatial Aptitude",
+                 ["Analytical reasoning", "Spatial reasoning"],
+                 "goal_gate_cs")],
          "founder": [("Business", "Market sizing", ["Top-down sizing", "Bottom-up sizing", "Sanity-checking an estimate",
                                                     "TAM/SAM/SOM"])],
          "design": [("People", "UX research", ["Research planning", "Recruiting and sampling", "Synthesis across methods",
@@ -115,9 +133,11 @@ def read_sheets():
         for r in list(wb[title].iter_rows(values_only=True))[1:]:
             if r and r[0]:
                 rows.append((tag, goal, r[0].strip(), r[1].replace("(shared with Product)", "").strip(), split_l3(r[2])))
-    for l1, l2, items in EXTRA.get(GRAPH, []):
+    for row in EXTRA.get(GRAPH, []):
+        l1, l2, items, *rest = row
+        goal = rest[0] if rest else "goal_quant"
         if GRAPH == "cs":
-            rows.append(("quant", "goal_quant", l1, l2, items))
+            rows.append((goal.removeprefix("goal_"), goal, l1, l2, items))
             continue
         row = next((r for r in rows if r[2] == l1 and r[3].replace(" (Deeper)", "") == l2), None)
         if row:
@@ -171,7 +191,7 @@ def tree(rows):
         deeper = "(Deeper)" in l2
         l2 = l2.replace(" (Deeper)", "")
         w0 = OPTIONAL_W if "optional" in l1.lower() else CARD_W.get(l2, DEEPER_W if deeper else DEFAULT_W)
-        if goal == "goal_quant":
+        if goal in ("goal_quant", "goal_gate_cs"):
             w0 = 1.0
         key = (cid, l2)
         if key in l2s and l2s[key][1] != items:  # same L2 name, other L3s: keep both
@@ -288,7 +308,7 @@ def apply(files, l3):
         for t in f["topics"]:
             for c in t["children"]:
                 if "id" in c:
-                    rq = {m.get(r) if r in m else r for o in to[c["id"]] for r in old_req.get(o, [])} - {None, c["id"]}
+                    rq = {m.get(r) if r in m else r for o in [c["id"]] + to[c["id"]] for r in old_req.get(o, [])} - {None, c["id"]}
                     keep = []
                     for r in sorted(rq):  # folding can close a loop (HTML semantics <-> DOM): first edge wins
                         if reaches(r, c["id"]):
@@ -322,7 +342,7 @@ def apply(files, l3):
     gpath = KG / "goals.json"
     goals = json.loads(gpath.read_text(encoding="utf-8")) if gpath.exists() else []
     names = {"goal_software_engineer": "Software engineer", "goal_ai_engineer": "AI engineer", "goal_founder": "Founder",
-             "goal_designer": "Designer", "goal_quant": "Quant"}
+             "goal_designer": "Designer", "goal_quant": "Quant", "goal_gate_cs": "GATE CS"}
     for gid in {g for v in l3.values() for g in v["goals"]} - {g["id"] for g in goals}:
         goals.append({"id": gid, "name": names[gid], "skills": [], "review": {"status": "proposed", "tagged_by": "skill-map"}})
     for g in goals:
@@ -333,6 +353,11 @@ def apply(files, l3):
                 if t:
                     old_w[t] = max(old_w[t], s["w"])
         kept = {s["skill"]: s["w"] for s in g["skills"] if s["skill"] not in old}
+        sheet_goals = {g2 for _, g2 in SHEETS.get(GRAPH, {}).values()}
+        if g["id"] not in sheet_goals:
+            for sid, w_old in old_w.items():
+                if sid in l3:
+                    kept[sid] = max(kept.get(sid, 0), w_old)
         for sid, v in l3.items():
             w0 = v["goals"].get(g["id"])
             if w0:
