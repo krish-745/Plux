@@ -1,4 +1,4 @@
-import json
+﻿import json
 from collections import Counter
 from pathlib import Path
 
@@ -24,7 +24,7 @@ def independent_ratio(a, b):
 
 def test_items_and_sources():
     rows = generate(0)
-    assert len(rows) == len(ITEMS) == 184
+    assert len(rows) == len(ITEMS) == 209
     assert len({r['question_text'] for r in rows}) == len(rows)
     for row in rows:
         assert not check_item(row), (row['id'], check_item(row))
@@ -83,3 +83,4 @@ def test_seed_is_deterministic_and_matches_written_bytes():
     assert encode() == encode()
     out_path = Path(__file__).parents[2] / 'out' / 'design_mcq.jsonl'
     assert encoded(generate(0)) == out_path.read_bytes()
+
