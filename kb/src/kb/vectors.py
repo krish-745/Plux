@@ -3,7 +3,7 @@
 - Every model call goes through LiteLLM, configured only by env vars: EMBEDDING_MODEL (e.g.
   openrouter/openai/text-embedding-3-large), optional EMBEDDING_DIMENSIONS (cuts the vector, e.g. 1024), and the
   provider key LLM_API_KEY / LLM_API_BASE. No model names in code.
-- The vectors are made at build time and written to kg/seed/vectors.<model>.gz as 2-byte numbers, apart from the graph
+- The vectors are made at build time and written as plain JSON to seed_data/vectors/<model>/, apart from the graph
   seed, so a graph edit doesn't rewrite megabytes of vectors. At runtime only the student's question is embedded.
 - ensure() runs at start-up: it loads the vectors seed for the current model if there is one, then embeds whatever is
   still missing or stale (its row text changed), in batches committed one at a time, keyed by (model, item, text hash),
@@ -16,27 +16,30 @@ write the vectors seed.
 
 from __future__ import annotations
 
-import base64
-import gzip
 import hashlib
+import json
 import logging
 import os
 import re
-import struct
 from collections.abc import Callable
 from functools import lru_cache
 from pathlib import Path
 
 log = logging.getLogger("kb.vectors")
-SEED_DIR = Path(__file__).resolve().parents[3] / "kg" / "seed"
+SEED_DIR = Path(__file__).resolve().parents[3] / "seed_data" / "vectors"
 MAX_CHARS = 24_000  # about 6k tokens: under text-embedding-3's 8k input (the longest note is about 11k characters)
 Embed = Callable[[list[str]], list[list[float]]]
 
 
 def model_key(model: str | None = None, dims: int | None = None) -> str:
-    """The name stored in kg_vectors.model: the model and its size, e.g. openrouter/openai/text-embedding-3-large@1024."""
+    """The name stored in kg_vectors.model: the model without its provider route, and its size, e.g.
+    text-embedding-3-large@768 for openrouter/openai/text-embedding-3-large or openai/text-embedding-3-large. The same
+    model gives the same vectors by any route, so a judge on OpenAI directly finds the seed we made through OpenRouter.
+    shortcut: assumes the last path segment names the model; a provider that renames it (an Azure deployment) misses
+    the seed and embeds at start."""
     model = model if model is not None else os.environ.get("EMBEDDING_MODEL", "")
     dims = dims if dims is not None else int(os.environ.get("EMBEDDING_DIMENSIONS") or 0)
+    model = model.rsplit("/", 1)[-1]
     return f"{model}@{dims}" if model and dims else model
 
 
@@ -106,37 +109,46 @@ def embed_missing(conn, model: str, embed: Embed, batch: int = 64, stop: Callabl
     return done
 
 
-# --- the vectors seed: gzip of lines "item_id \t text_sha \t base64 of float16s", after a "# model" header ---
+# --- the vectors seed, plain JSON (PS section 6): seed_data/vectors/<model>/meta.json names the model and how it was
+# made; part-NNN.json files hold rows {"item_id", "text_sha", "embedding": [numbers]}, one row per line, PART rows a file
+# (each file stays far under GitHub's 100 MB). Numbers are written to 5 significant digits, enough to give back the
+# same 2-byte halfvec on load.
+PART = 4000
+
 
 def seed_path(model: str) -> Path:
-    return SEED_DIR / f"vectors.{re.sub(r'[^A-Za-z0-9.@-]+', '_', model)}.gz"
+    return SEED_DIR / re.sub(r"[^A-Za-z0-9.@-]+", "_", model)
 
 
 def export(conn, model: str, path: Path | None = None) -> int:
     path = path or seed_path(model)
     rows = conn.execute("SELECT item_id, text_sha, embedding::text FROM kg_vectors WHERE model = %s ORDER BY item_id",
                         (model,)).fetchall()
-    with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=9, mtime=0) as out:
-        out.write(f"# {model}\n".encode())
-        for item, s, emb in rows:
-            v = [float(x) for x in emb.strip("[]").split(",")]
-            out.write(f"{item}\t{s}\t{base64.b64encode(struct.pack(f'<{len(v)}e', *v)).decode()}\n".encode())
+    path.mkdir(parents=True, exist_ok=True)
+    for old in path.glob("part-*.json"):  # a smaller export leaves no stale part behind
+        old.unlink()
+    for n, i in enumerate(range(0, len(rows), PART)):
+        lines = [f'{{"item_id":{json.dumps(item)},"text_sha":"{s}","embedding":['
+                 + ",".join(f"{float(x):.5g}" for x in emb.strip("[]").split(",")) + "]}"
+                 for item, s, emb in rows[i:i + PART]]
+        (path / f"part-{n:03d}.json").write_bytes(("[\n" + ",\n".join(lines) + "\n]\n").encode("utf-8"))
+    dims = len(rows[0][2].split(",")) if rows else 0
+    meta = {"model": model, "dimensions": dims, "rows": len(rows),
+            "made_by": "uv run --project kb python -m kb.vectors --export (kb/src/kb/vectors.py), EMBEDDING_MODEL and"
+                       " EMBEDDING_DIMENSIONS set, through LiteLLM"}
+    (path / "meta.json").write_bytes((json.dumps(meta, indent=1) + "\n").encode("utf-8"))
     return len(rows)
 
 
 def load(conn, model: str, path: Path | None = None) -> int:
-    """Load the vectors seed for `model` (only items still in the graph). Returns rows loaded; 0 if there is no file."""
+    """Load the vectors seed for `model` (only items still in the graph). Returns rows loaded; 0 if there is none."""
     path = path or seed_path(model)
-    if not path.exists():
+    if not (path / "meta.json").exists():
         return 0
-    rows = []
-    with gzip.open(path, "rt", encoding="utf-8") as f:
-        if f.readline().strip() != f"# {model}":
-            raise ValueError(f"{path} is not for {model}")
-        for line in f:
-            item, s, b = line.rstrip("\n").split("\t")
-            raw = base64.b64decode(b)
-            rows.append((model, item, s, to_halfvec(struct.unpack(f"<{len(raw) // 2}e", raw))))
+    if json.loads((path / "meta.json").read_text(encoding="utf-8"))["model"] != model:
+        raise ValueError(f"{path} is not for {model}")
+    rows = [(model, r["item_id"], r["text_sha"], to_halfvec(r["embedding"]))
+            for p in sorted(path.glob("part-*.json")) for r in json.loads(p.read_text(encoding="utf-8"))]
     with conn.cursor() as cur:
         cur.execute("CREATE TEMP TABLE _vec (model text, item_id text, text_sha text, embedding text) ON COMMIT DROP")
         with cur.copy("COPY _vec FROM STDIN") as cp:
