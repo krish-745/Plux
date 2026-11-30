@@ -12,3 +12,47 @@
 .mv-cb .b-ev, .mv-cb .b-tags { color: inherit; opacity: 0.78; }
 .mv-cb .b-tags { justify-content: flex-start; }
 .mv-cb .b-tags li { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent); }
+
+/* ---------- Onboarding on /mvp: hello, teach-a-junior, the test-out, rapid fire (PLX-01, LOOP-20, LOOP-23) ---------- */
+.b-ai { margin: 22px auto 0; max-width: 320px; font-size: 14px; line-height: 1.4; color: var(--soft); text-wrap: pretty; }
+.b-resume { margin: 10px auto 0; font-size: 13px; color: var(--faint); }
+.ob-card.is-teach { --open-h: 400px; }
+.ob-card.is-testout { --open-h: 420px; }
+.ob-card.is-rapid { --open-h: 400px; }
+.b-teach { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.b-teach .pick { min-height: 132px; padding: 16px 10px; }
+.b-teach .pick b { font-size: 16px; line-height: 20px; text-wrap: balance; }
+.b-teach .pick small { font-size: 13px; line-height: 17px; text-wrap: balance; }
+.b-none { margin: 14px auto 0; display: inline-flex; min-height: 40px; align-items: center; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--soft); text-decoration: underline; text-decoration-color: rgb(var(--paper-rgb) / 0.3); text-underline-offset: 0.25em; transition: color 150ms ease-out, transform 150ms var(--ease-settle); }
+@media (hover: hover) { .b-none:hover { color: var(--paper); text-decoration-color: currentColor; } }
+.b-none:active { transform: scale(0.97); }
+.b-none.on { color: var(--ground); background: var(--paper); text-decoration: none; }
+.b-kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; color: var(--faint); margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+
+/* The micro-lesson: a row of boxes with their numbers underneath, the Board's own drawing in small. */
+.b-micro { display: grid; justify-items: center; }
+.b-boxes { display: flex; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
+.b-boxes li { display: grid; justify-items: center; gap: 6px; animation: b-rise 320ms var(--ease-settle) both; animation-delay: calc(var(--i) * 60ms); }
+.b-boxes b { display: grid; place-items: center; min-width: 64px; height: 64px; padding: 0 10px; border-radius: 14px; background: var(--paper); color: var(--ground); font: 700 22px/1 var(--ui); font-variant-numeric: tabular-nums; }
+.b-boxes small { font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
+
+/* The first proof: the card, the line, the clock. */
+.b-proof, .b-gap { display: grid; justify-items: center; gap: 6px; }
+.b-proof-card { width: 132px; margin-bottom: 14px; animation: deal 620ms var(--ease-spring, var(--ease-settle)) both; }
+.b-clock { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--soft); box-shadow: inset 0 0 0 1px var(--line); font-variant-numeric: tabular-nums; }
+
+/* Rapid fire: the question, a row of dots that fill but never say right or wrong, the answers. */
+.b-rapid-q { animation: b-rise 260ms var(--ease-settle) both; }
+.b-dots { display: flex; justify-content: center; gap: 6px; margin: 18px 0 0; padding: 0; list-style: none; }
+.b-dots li { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.35); transition: background-color 150ms ease-out, transform 150ms ease-out; }
+.b-dots li[data-on] { background: rgb(var(--paper-rgb) / 0.7); box-shadow: none; }
+.b-dots li[data-now] { transform: scale(1.25); box-shadow: inset 0 0 0 1.5px var(--paper); }
+.ob-card.is-rapid .tiles .pick { animation: b-rise 220ms var(--ease-settle) both; animation-delay: calc(var(--i) * 30ms); }
+
+@keyframes b-rise { from { opacity: 0; transform: translateY(6px); filter: blur(2px); } }
+@media (prefers-reduced-motion: reduce) {
+  .b-boxes li, .b-rapid-q, .ob-card.is-rapid .tiles .pick, .b-proof-card { animation: b-fade 160ms ease-out both; animation-delay: 0ms; }
+}
+@keyframes b-fade { from { opacity: 0; } }
+/* While rapid fire is live, a tap is the answer: the footer button would only be a dimmed distraction. */
+.ob-card.b-live .float-foot { visibility: hidden; }

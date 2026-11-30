@@ -14,9 +14,14 @@ import { reveal } from './reveal'
 import { useTrack } from './store'
 import { useMvp } from '@/mvp/edition'
 import { JOURNEYS, prefs, type JourneyId, type Voice } from '@/mvp/prefs'
+import { evidenceLine, proofLabel } from './journey'
+import { DONT as DONT_MVP, MICRO, TEACH, TESTOUT, clearOnb, clock, gapOf, isRight, loadOnb, rapidDone, rapidFor, saveOnb, testoutLine, testoutProof, type Answer, type Q as MQ } from '@/mvp/onboard'
+import '@/mvp/screens-b.css'
 
-const STEPS = ['meet', 'who', 'goal', 'sharpen', 'background', 'claim', 'check', 'time', 'voice', 'reveal'] as const
-const SECTION_ENDS = [3, 7, 10]
+const STEPS_ROOT = ['meet', 'who', 'goal', 'sharpen', 'background', 'claim', 'check', 'time', 'voice', 'reveal'] as const
+/* /mvp (LOOP-21, `03c` §3.1): proof before the goal. Teach-a-junior and its test-out come first, rapid fire after the goal. */
+const STEPS_MVP = ['meet', 'who', 'teach', 'testout', 'goal', 'sharpen', 'background', 'rapid', 'time', 'voice', 'reveal'] as const
+type StepId = (typeof STEPS_ROOT)[number] | (typeof STEPS_MVP)[number]
 const GOALS: { id: PersonaId; art: string; t: string; s: string; prev: string[] }[] = [
   { id: 'sde', art: 'code', t: 'Software engineer', s: 'Placements, backend, product companies', prev: ['Search trees', 'Databases', 'Mock rounds'] },
   { id: 'pm', art: 'sprout', t: 'Product or founder', s: 'Build something people actually want', prev: ['Customer interviews', 'Metrics', 'Pitching'] }
@@ -70,10 +75,10 @@ const TIMES = [
   { id: 'A proper sit-down', line: 'An hour or more', art: 'lamp', mood: 'proven' as MoodId }
 ]
 /** These steps drop the card: big tiles straight on the sky, Continue right under them. */
-const OPEN = ['goal', 'background', 'claim', 'time', 'check']
+const OPEN = ['goal', 'background', 'claim', 'time', 'check', 'teach', 'testout', 'rapid']
 /** What it looks like while each step is up. */
-const STEP_MOOD: Partial<Record<(typeof STEPS)[number], MoodId>> = { who: 'listening', goal: 'asking', sharpen: 'asking', background: 'listening', claim: 'asking', check: 'asking' }
-const MISSING: Record<string, string> = { who: 'Tick both to carry on', goal: 'Pick one', background: 'Pick your branch and year', voice: 'Pick how I should sound', time: 'Pick a time and your electives', check: 'Pick an answer. “Don’t know” counts', sharpen: 'Answer the last one first', reveal: 'Nearly there' }
+const STEP_MOOD: Partial<Record<StepId, MoodId>> = { who: 'listening', goal: 'asking', sharpen: 'asking', background: 'listening', claim: 'asking', check: 'asking', teach: 'asking', testout: 'asking', rapid: 'listening' }
+const MISSING: Record<string, string> = { teach: 'Pick one, or “Nothing yet”', testout: 'Pick an answer. “Don’t know” counts', rapid: 'Tap an answer. “Don’t know” is fine', who: 'Tick both to carry on', goal: 'Pick one', background: 'Pick your branch and year', voice: 'Pick how I should sound', time: 'Pick a time and your electives', check: 'Pick an answer. “Don’t know” counts', sharpen: 'Answer the last one first', reveal: 'Nearly there' }
 const VOICE_MOOD: Record<string, MoodId> = { Warm: 'right', Crisp: 'listening', Strict: 'strict' }
 const MEET = ['Stuck on a problem? Show me.', "I'll explain it another way until it clicks.", 'And you can just talk to me, any time.']
 /* Small flat objects drifting round the card. */
@@ -85,15 +90,19 @@ const FLOATS = [
 export default function OnboardingScreen() {
   useTrack(journey, prefs)
   const mvp = useMvp()
-  const [at, setAt] = useState(0)
+  const STEPS: readonly StepId[] = mvp ? STEPS_MVP : STEPS_ROOT
+  const SECTION_ENDS = mvp ? [4, 8, 11] : [3, 7, 10]
+  /* ONB resume on /mvp: a student who left part-way comes back to the step they left. */
+  const [saved] = useState(() => (mvp ? loadOnb() : null))
+  const [at, setAt] = useState(() => Math.min(saved?.at ?? 0, STEPS.length - 1))
   const step = STEPS[at]!
   const [dir, setDir] = useState(1)
 
   const guide = useRef<GuideHandle>(null)
   const [adult, setAdult] = useState(false)
   const [consent, setConsent] = useState(false)
-  const [name, setName] = useState('')
-  const [goal, setGoal] = useState<PersonaId | ''>('')
+  const [name, setName] = useState(saved?.name ?? '')
+  const [goal, setGoal] = useState<PersonaId | ''>(saved?.goal ?? '')
   const [voice, setVoice] = useState('')
   const [voiceOn, setVoiceOn] = useState(true)
   const [toggled, setToggled] = useState(false)
@@ -105,6 +114,49 @@ export default function OnboardingScreen() {
   const [answer, setAnswer] = useState('')
   const [sure, setSure] = useState('')
   const [shown, setShown] = useState(0)
+
+  /* ── /mvp day 0: teach-a-junior, its test-out (or a micro-lesson), and rapid fire ── */
+  const [topic, setTopic] = useState(saved?.topic ?? '')
+  const [started] = useState(() => saved?.started ?? Date.now())
+  const [tests, setTests] = useState<Answer[]>([])
+  const [firstAt, setFirstAt] = useState(0)
+  const [beat, setBeat] = useState(0)
+  const [rapid, setRapid] = useState<Answer[]>([])
+  const micro = topic === 'none'
+  const taughtId = micro ? MICRO.skill : topic
+  const testQs: MQ[] = micro ? [MICRO.check] : (TESTOUT[topic] ?? [])
+  const testDone = testQs.length > 0 && tests.length >= testQs.length
+  const testQ = testQs[tests.length]
+  const inBeats = micro && beat < MICRO.beats.length
+  const testProof = micro ? (tests[0] && isRight(tests[0]) ? 'practising' : 'new') : testoutProof(tests)
+  const queue = rapidFor((goal || 'sde') as PersonaId, topic)
+  const rapidOver = rapidDone(rapid, queue)
+  const gap = gapOf(rapid)
+  function answerTest() {
+    if (!testQ) return
+    const a = { q: testQ, pick: answer, sure: answer !== DONT_MVP && sure !== 'Guessing' }
+    const all = [...tests, a]
+    setTests(all)
+    setAnswer('')
+    setSure('')
+    if (all.length >= testQs.length) {
+      setFirstAt(Date.now())
+      guide.current?.feel(all.filter(isRight).length >= 2 ? 'proven' : 'almost')
+    }
+  }
+  function answerRapid(o: string, e: React.MouseEvent) {
+    const q = queue[rapid.length]
+    if (!q || rapidOver) return
+    guide.current?.lookAt(e.currentTarget)
+    const all = [...rapid, { q, pick: o, sure: true }]
+    setRapid(all)
+    if (rapidDone(all, queue)) guide.current?.feel(gapOf(all) ? 'notYet' : 'proven')
+  }
+  useEffect(() => {
+    if (!mvp) return
+    if (step === 'reveal') return
+    saveOnb({ at, name, goal, topic, started })
+  }, [mvp, at, name, goal, topic, started, step])
 
   const examples = EXAMPLES_OF[goal || 'sde']
   const claimable = CLAIMS_OF[goal || 'sde'].map(skillOf)
@@ -138,6 +190,15 @@ export default function OnboardingScreen() {
     }
     return out.slice(0, 3)
   })()
+  /* /mvp: the cards day 0 actually earned: the taught topic, the gap rapid fire found, one more to start on. */
+  const dealtMvp = (() => {
+    if (!mvp) return []
+    const out: { skill: Skill; proof: Proof; note: string }[] = []
+    if (taughtId && tests.length) out.push({ skill: skillOf(taughtId), proof: testProof, note: micro ? 'After a 3-minute lesson' : testoutLine(tests) })
+    if (gap && !out.some((d) => d.skill.id === gap)) out.push({ skill: skillOf(gap), proof: 'new', note: 'The gap rapid fire found' })
+    for (const a of rapid) if (out.length < 3 && isRight(a) && !out.some((d) => d.skill.id === a.q.skill)) out.push({ skill: skillOf(a.q.skill), proof: 'practising', note: 'Right on rapid fire' })
+    return out.slice(0, 3)
+  })()
   const verdict = (() => {
     const r = results.find((x) => claims.includes(x.q.skill))
     if (!r) return 'Anything you only tell me stays an outline until a test backs it up.'
@@ -164,6 +225,9 @@ export default function OnboardingScreen() {
       case 'voice': return !!voice
       case 'time': return !!time && !!electives
       case 'check': return !!answer && (answer === DONT || !!sure)
+      case 'teach': return !!topic
+      case 'testout': return testDone || (inBeats ? true : !!answer && (answer === DONT_MVP || !!sure))
+      case 'rapid': return rapidOver
       case 'reveal': return revealAt >= REVEAL_STEPS.length
       default: return true
     }
@@ -181,7 +245,7 @@ export default function OnboardingScreen() {
       return v
     })
   })()
-  const cta = step === 'meet' ? 'Sounds good' : step === 'reveal' ? 'Open my plan' : step === 'check' && !results.length ? 'Next question' : 'Continue'
+  const cta = step === 'testout' && inBeats ? 'Got it' : step === 'testout' && !testDone ? (tests.length === testQs.length - 1 ? 'Check it' : 'Next question') : step === 'meet' ? 'Sounds good' : step === 'reveal' ? 'Open my plan' : step === 'check' && !results.length ? 'Next question' : 'Continue'
   const skippable = ['sharpen', 'claim'].includes(step)
   const [missing, setMissing] = useState('')
   const wrap = useRef<HTMLElement>(null)
@@ -198,7 +262,16 @@ export default function OnboardingScreen() {
       complain()
       return
     }
-    if (step === 'reveal') {
+    if (step === 'testout' && inBeats) {
+      setBeat((b) => b + 1)
+      return
+    }
+    if (step === 'testout' && !testDone) return answerTest()
+    if (step === 'reveal' && mvp) {
+      dealtMvp.forEach((d) => d.note !== 'The gap rapid fire found' && setProof(d.skill.id, d.proof, d.note))
+      clearOnb()
+      location.hash = 'today'
+    } else if (step === 'reveal') {
       dealt.forEach((d) => d.note !== 'Not tested yet' && setProof(d.skill.id, d.proof, d.note))
       location.hash = 'today'
     } else if (step === 'check' && !results.length) recordAnswer()
@@ -343,7 +416,7 @@ export default function OnboardingScreen() {
         ))}
       </div>
 
-      <section className={cx('ob-card', open && 'open', `is-${step}`)}>
+      <section className={cx('ob-card', open && 'open', `is-${step}`, { 'b-live': step === 'rapid' && !rapidOver })}>
         <button className="corner back" style={{ visibility: at > 0 ? 'visible' : 'hidden' }} aria-label="Back" onClick={() => go(-1)}>
           <Icon name="arrow" size={18} style={{ transform: 'rotate(180deg)' }} />
         </button>
@@ -361,11 +434,163 @@ export default function OnboardingScreen() {
             <main key={step} className={cx('float-body', `at-${step}`)}>
               {step === 'meet' ? (
                 <>
-                  <h1>Meet your professor.</h1>
+                  <h1>{mvp ? 'Meet Plux.' : 'Meet your professor.'}</h1>
                   <p className="meet-line">
                     <Stream text={line} />
                   </p>
+                  {/* PLX-01: a fixed line, never generated, never skippable */}
+                  {mvp && <p className="b-ai" data-req="PLX-01">Plux is an AI. It can be wrong, so it always shows you why.</p>}
+                  {mvp && saved && saved.at > 0 && <p className="b-resume">Picking up where you left off.</p>}
                 </>
+              ) : step === 'teach' ? (
+                <>
+                  <div ref={reveal} className="t-stagger">
+                    <h1 className="t-stagger-line t-stagger-line--1">What could you teach a junior right now?</h1>
+                    <p className="sub t-stagger-line t-stagger-line--2">Pick one. Three quick questions could make it your first proven card.</p>
+                  </div>
+                  <div className="tiles b-teach">
+                    {TEACH.map((t, i) => (
+                      <button
+                        key={t.id}
+                        className={cx('pick', { on: topic === t.id })}
+                        aria-pressed={topic === t.id}
+                        style={{ '--i': i } as CSSProperties}
+                        onClick={(e) => {
+                          setTopic(t.id)
+                          setTests([])
+                          setBeat(0)
+                          tap(e, 'hop')
+                        }}
+                      >
+                        <Dim name={t.art} size={44} />
+                        <b>{t.t}</b>
+                        <small>{t.s}</small>
+                      </button>
+                    ))}
+                  </div>
+                  {/* LOOP-23: claiming nothing is a real answer, and it leads to a 3-minute lesson, not a dead end */}
+                  <button
+                    className={cx('b-none', { on: micro })}
+                    aria-pressed={micro}
+                    onClick={(e) => {
+                      setTopic('none')
+                      setTests([])
+                      setBeat(0)
+                      tap(e, 'nod')
+                    }}
+                  >
+                    Nothing yet. Teach me something small first.
+                  </button>
+                </>
+              ) : step === 'testout' ? (
+                inBeats ? (
+                  <div key={`beat${beat}`} className="b-micro">
+                    <p className="b-kicker">A 3-minute lesson · {beat + 1} of {MICRO.beats.length + 1}</p>
+                    <h1>{MICRO.beats[beat]!.say}</h1>
+                    <ol className="b-boxes" aria-label="An array of four boxes">
+                      {MICRO.beats[beat]!.show.map((x, i) => (
+                        <li key={x} style={{ '--i': i } as CSSProperties}>
+                          <b>{x}</b>
+                          <small>{i}</small>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ) : testDone ? (
+                  <div className="b-proof">
+                    <span className="sc-slot b-proof-card">
+                      <SkillCard skill={skillOf(taughtId)} proof={testProof} />
+                    </span>
+                    <div ref={reveal} className="t-stagger">
+                      <h1 className="t-stagger-line t-stagger-line--1">
+                        {testProof === 'proven' ? `${skillOf(taughtId).t}: proven.` : testProof === 'practising' ? `${skillOf(taughtId).t}: in progress.` : `${skillOf(taughtId).t}: we start here.`}
+                      </h1>
+                      <p className="sub t-stagger-line t-stagger-line--2">
+                        {micro ? (tests[0] && isRight(tests[0]) ? 'Right after one lesson. That’s Beginner.' : 'Not yet. We’ll go over it again in your first lesson.') : `${testoutLine(tests)}. ${proofLabel(skillOf(taughtId), testProof)}.`}
+                      </p>
+                    </div>
+                    {/* LOOP-21's first clock, measured from sign-up to this card */}
+                    <p className="b-clock">
+                      <Icon name="clock" size={15} /> First evidence in {clock(firstAt - started)}
+                    </p>
+                  </div>
+                ) : testQ ? (
+                  <>
+                    <div key={testQ.ask} ref={reveal} className="t-stagger">
+                      <h1 className="t-stagger-line t-stagger-line--1">{testQ.ask}</h1>
+                      <p className="sub t-stagger-line t-stagger-line--2">{micro ? 'Your check.' : `${skillOf(topic).t} · ${tests.length + 1} of ${testQs.length}`}</p>
+                    </div>
+                    <div key={`t${tests.length}`} className="check">
+                      {testQ.code && (
+                        <pre>
+                          <code>{testQ.code}</code>
+                        </pre>
+                      )}
+                      <div className={cx('tiles', testQ.options.join('').length > 30 ? 'two' : 'four')}>
+                        {testQ.options.map((o, i) => (
+                          <button key={o} className={cx('pick short', { on: answer === o })} style={{ '--i': i } as CSSProperties} onClick={(e) => pickAnswer(o, e)}>
+                            <b>{o}</b>
+                          </button>
+                        ))}
+                      </div>
+                      <Transition name="pop">
+                        {answer && answer !== DONT_MVP && (
+                          <div key="sure" className="sure">
+                            <small>How sure are you?</small>
+                            <div className="chips-row">
+                              {['Sure', 'Think so', 'Guessing'].map((x) => (
+                                <button key={x} className={cx('chip', { on: sure === x })} onClick={() => setSure(x)}>
+                                  {x}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </Transition>
+                    </div>
+                  </>
+                ) : null
+              ) : step === 'rapid' ? (
+                rapidOver ? (
+                  <div className="b-gap">
+                    {gap ? (
+                      <>
+                        <span className="sc-slot b-proof-card">
+                          <SkillCard skill={skillOf(gap)} proof="new" note="Found it" />
+                        </span>
+                        <div ref={reveal} className="t-stagger">
+                          <h1 className="t-stagger-line t-stagger-line--1">Found one: {skillOf(gap).t}.</h1>
+                          <p className="sub t-stagger-line t-stagger-line--2">Week one starts there. {evidenceLine(skillOf(gap), 'new')}</p>
+                        </div>
+                      </>
+                    ) : (
+                      <div ref={reveal} className="t-stagger">
+                        <h1 className="t-stagger-line t-stagger-line--1">No gap in these {rapid.length}.</h1>
+                        <p className="sub t-stagger-line t-stagger-line--2">Week one starts a level up.</p>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <>
+                    <div key={queue[rapid.length]?.ask} className="b-rapid-q">
+                      <p className="b-kicker">Rapid fire · no score, just where to start</p>
+                      <h1>{queue[rapid.length]?.ask}</h1>
+                    </div>
+                    {/* progress without a score (LOOP-20): the dots fill, but never say right or wrong */}
+                    <ol className="b-dots" aria-label={`Question ${rapid.length + 1}, up to ${queue.length}`}>
+                      {queue.map((q, i) => (
+                        <li key={q.skill} data-on={i < rapid.length || undefined} data-now={i === rapid.length || undefined} />
+                      ))}
+                    </ol>
+                    <div key={`r${rapid.length}`} className={cx('tiles', (queue[rapid.length]?.options.join('').length ?? 0) > 30 ? 'two' : 'four')}>
+                      {queue[rapid.length]?.options.map((o, i) => (
+                        <button key={o} className="pick short" style={{ '--i': i } as CSSProperties} onClick={(e) => answerRapid(o, e)}>
+                          <b>{o}</b>
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )
               ) : step === 'who' ? (
                 <>
                   <div ref={reveal} className="t-stagger">
@@ -489,7 +714,7 @@ export default function OnboardingScreen() {
                       <button key={v.id} className={cx('voice', { on: voice === v.id })} aria-pressed={voice === v.id} onClick={(e) => pickVoice(v.id, e)}>
                         <span className="voice-head">
                           <b>{v.id}</b>
-                          <small>{v.line}</small>
+                          <small>{mvp && v.id === 'Strict' ? 'The teacher you remember' : v.line}</small>
                         </span>
                         <span className="voice-says">{LINES[goal || 'sde'][v.id]!(called)}</span>
                       </button>
@@ -684,13 +909,13 @@ export default function OnboardingScreen() {
                     <p className="sub t-stagger-line t-stagger-line--2">Your first cards.</p>
                   </div>
                   <div className="ob-deal">
-                    {dealt.map((d, i) => (
+                    {(mvp ? dealtMvp : dealt).map((d, i) => (
                       <span key={d.skill.id} className="sc-slot" style={{ '--i': i } as CSSProperties}>
                         <SkillCard skill={d.skill} proof={d.proof} note={d.note} />
                       </span>
                     ))}
                   </div>
-                  <p className="ob-verdict">{verdict}</p>
+                  {!mvp && <p className="ob-verdict">{verdict}</p>}
                   <div className="row-card ob-first">
                     <span className="row-copy">
                       <b>First up: {p.steps[1]!.title}</b>

@@ -75,7 +75,7 @@ export function asksFor(s: Skill, proof: Proof = s.proof): string | null {
 export function proofLabel(s: Skill, proof: Proof = s.proof) {
   if (s.readOnly) return 'Read only'
   const lv = levelOf(s, proof)
-  return lv && proof !== 'practising' ? `${PROOF_WORD[proof]} · ${lv}` : PROOF_WORD[proof]
+  return lv ? `${PROOF_WORD[proof]} · ${lv}` : PROOF_WORD[proof]
 }
 /** MOD-08's evidence line, filled by code from the tally; the stored sentence is the fallback. */
 export function evidenceLine(s: Skill, proof: Proof = s.proof): string {

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { PERSONAS, PROOF_WORD, asksFor, evidenceLine, journey, levelOf, proofLabel, readiness, testable, type Skill } from '@/base/journey'
 import { readinessOf } from './readiness'
 import { tagsFor } from './tags'
+import { actionLabel } from './cardAction'
 
 const all = () => Object.values(PERSONAS).flatMap((p) => p.branches).flatMap((b) => [...b.skills, b.more])
 const card = (id: string) => all().find((s) => s.id === id)!
@@ -25,6 +26,7 @@ describe('four proof words (MOD-08, R-190)', () => {
   it('a claim reads Not started, and the claim lives in the evidence line', () => {
     expect(PROOF_WORD.claimed).toBe('Not started')
     expect(evidenceLine({ ...base, proof: 'claimed' })).toBe('You said you know it. Not tested yet.')
+    expect(actionLabel(base, 'claimed')).toBe('Test it out')
   })
   it('fills the evidence line from the tally', () => {
     expect(evidenceLine(card('recursion'))).toBe('Proven in August. 2 of 4 since.')
@@ -38,6 +40,7 @@ describe('levels (MOD-01, MOD-03)', () => {
     expect(proofLabel(card('arrays'))).toBe('Proven · Intermediate')
     expect(proofLabel({ ...base, proof: 'proven', advanced: true })).toBe('Proven · Advanced')
     expect(proofLabel(card('graphs'))).toBe('Not started')
+    expect(proofLabel(card('bst'))).toBe('In progress · Beginner')
   })
   it('In progress is Beginner, Proven is Intermediate, a claim has no level', () => {
     expect(levelOf(base, 'practising')).toBe('Beginner')
