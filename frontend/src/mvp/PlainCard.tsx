@@ -10,25 +10,27 @@
  * Both are in the ASCII look only (SkillCard picks); the old faces (CardFront, CardBack) stay for the other looks and
  * for the Studio's side-by-side. The proof word is always in the label, so state is never colour alone.
  */
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { PROOF_WORD, WEIGHT_WORD, earns, persona, skillsOf, type Proof, type Skill } from '@/base/journey'
 import { ProofGlyph } from '@/base/SkillCard'
 import { cx } from '@/base/cx'
 import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
-import { artUrl, stageOf, tintOf, type Stage, type Tint } from './cardArt'
+import { artShift, artUrl, cardArtOf, stageOf, tintOf, type Stage, type Tint } from './cardArt'
 import { actionLabel, barFor, cardAction } from './cardAction'
 import { evidence, evidenceFor } from './evidence'
 import './plaincard.css'
 
 /**
  * The inks a card's art is drawn in. Each is one SVG filter: alpha from the loop's brightness (so devault's black drops
- * out), colour flooded to the ink. Literal colours, because a filter can't read CSS variables: they are base.css's
- * --c-*-ink and --c-mar (the strong hue on a tint), and the tints themselves (the art on a claimed card's dark field).
+ * out), a small opening (erode then dilate) that clears the stray specks of the drift, and the colour flooded in. The
+ * flood reads the palette's own CSS variables (an inline SVG inherits them from the page), so the art follows the
+ * palette the student picked: the strong ink on a tint, or the tint itself on a claimed card's dark field.
  */
+const PAPER_INK = 'color-mix(in srgb, var(--c-mar) 58%, #000)'
 const INKS: Record<string, string> = {
-  'hue-pis': '#254b3a', 'hue-blue': '#10264a', 'hue-lav': '#40242b', 'hue-paper': '#c9742a',
-  'tint-pis': '#bed599', 'tint-blue': '#96c5f9', 'tint-lav': '#c8b3d3', 'tint-paper': '#ead6c1'
+  'hue-pis': 'var(--c-pis-ink)', 'hue-blue': 'var(--c-blue-ink)', 'hue-lav': 'var(--c-lav-ink)', 'hue-paper': PAPER_INK,
+  'tint-pis': 'var(--c-pis)', 'tint-blue': 'var(--c-blue)', 'tint-lav': 'var(--c-lav)', 'tint-paper': 'var(--note)'
 }
 function ensureInks() {
   if (typeof document === 'undefined' || document.getElementById('pc-inks')) return
@@ -37,7 +39,7 @@ function ensureInks() {
   box.setAttribute('aria-hidden', 'true')
   box.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden')
   box.innerHTML = Object.entries(INKS)
-    .map(([k, c]) => [1, 2].map((r) => `<filter id="pc-${k}${r === 2 ? '-lg' : ''}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.6 1.6 1.6 0 -0.3" result="a"/><feMorphology in="a" operator="erode" radius="${r * 0.6}" result="e"/><feMorphology in="e" operator="dilate" radius="${r * 0.6}" result="o"/><feFlood flood-color="${c}"/><feComposite in2="o" operator="in"/></filter>`).join(''))
+    .map(([k, c]) => [1, 2].map((r) => `<filter id="pc-${k}${r === 2 ? '-lg' : ''}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.6 1.6 1.6 0 -0.3" result="a"/><feMorphology in="a" operator="erode" radius="${r * 0.6}" result="e"/><feMorphology in="e" operator="dilate" radius="${r * 0.6}" result="o"/><feFlood style="flood-color: ${c}"/><feComposite in2="o" operator="in"/></filter>`).join(''))
     .join('')
   document.body.appendChild(box)
 }
@@ -56,6 +58,7 @@ export function CardLoop({ art, ink, play = 'hover', className }: { art: string;
   const [reduce] = useState(still)
   useState(ensureInks)
   const u = artUrl(art)
+  const [dx, dy] = artShift(art)
   useEffect(() => {
     if (play !== 'hover') return
     const host = box.current?.closest('.sc-slot, .stk-face, button, a, [data-drift-host]') ?? box.current?.parentElement
@@ -83,7 +86,7 @@ export function CardLoop({ art, ink, play = 'hover', className }: { art: string;
     else v.pause()
   }, [hot, woke])
   return (
-    <span ref={box} className={cx('pc-loop', className)} data-hot={hot || undefined} style={{ filter: `url(#pc-${ink}${play === 'always' ? '-lg' : ''})` }} aria-hidden="true">
+    <span ref={box} className={cx('pc-loop', className)} data-hot={hot || undefined} style={{ filter: `url(#pc-${ink}${play === 'always' ? '-lg' : ''})`, '--art-dx': `${dx}%`, '--art-dy': `${dy}%` } as CSSProperties} aria-hidden="true">
       <img className="pc-loop-still" src={u.poster} alt="" decoding="async" draggable={false} />
       {woke && !reduce && <video ref={vid} className="pc-loop-vid" src={u.mp4} muted loop playsInline preload="auto" disablePictureInPicture tabIndex={-1} />}
     </span>
@@ -119,7 +122,7 @@ export function DeckFace({ skill, proof = skill.proof, onOpen, className, as = '
       onClick={onOpen}
     >
       <span className="pc-field">
-        <CardLoop art={skill.art} ink={inkOf(tint, stage)} />
+        <CardLoop art={cardArtOf(skill)} ink={inkOf(tint, stage)} />
       </span>
       {note && <span className="pc-note">{note}</span>}
     </Tag>
@@ -166,7 +169,7 @@ export function OpenFace({ skill, proof = skill.proof }: { skill: Skill; proof?:
         <span aria-hidden="true"> →</span>
       </a>
       <span className="pc-band" aria-hidden="true">
-        <CardLoop art={skill.art} ink={inkOf(tint, stage)} play="always" className="pc-band-art" />
+        <CardLoop art={cardArtOf(skill)} ink={inkOf(tint, stage)} play="always" className="pc-band-art" />
       </span>
     </div>
   )

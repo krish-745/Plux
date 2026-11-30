@@ -8,6 +8,7 @@ import CardFront from './CardFront'
 import CardBack from './CardBack'
 import ProvenReveal from './ProvenReveal'
 import { DeckFace, OpenFace } from './PlainCard'
+import { ART } from './cardArt'
 
 const STATES: Proof[] = ['new', 'claimed', 'practising', 'proven', 'fading']
 
@@ -53,6 +54,38 @@ export default function CardsReview() {
           </figure>
         ))}
       </div>
+
+      <h2>Every art, plain, in every state</h2>
+      <p>All {ART.length} devault loops on each tint, so a badly placed or noisy one shows. Hover a card to play its loop.</p>
+      <table className="mv-rv-grid pc-sheet">
+        <thead>
+          <tr>
+            <td />
+            {STATES.map((p) => (
+              <th key={p} scope="col">{PROOF_WORD[p]}</th>
+            ))}
+            <th scope="col">Locked</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ART.map((a) => {
+            const s = { ...tree, id: `art-${a}`, art: a, price: undefined }
+            return (
+              <tr key={a}>
+                <th scope="row">{a}</th>
+                {STATES.map((p) => (
+                  <td key={p}>
+                    <DeckFace skill={s} proof={p} />
+                  </td>
+                ))}
+                <td>
+                  <DeckFace skill={{ ...s, price: 120 }} proof="new" />
+                </td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
 
       <h2>One card: rest, hover, focus, press</h2>
       <div className="mv-rv-row">

@@ -6,6 +6,8 @@
 import { useEffect, useState } from 'react'
 import { journey, type Skill } from '@/base/journey'
 import CardFront from './CardFront'
+import { useCardStyle } from '@/base/SkillCard'
+import { DeckFace } from './PlainCard'
 import { openPack } from './holo/Pack'
 
 const findSkill = (id: string): Skill | undefined =>
@@ -26,6 +28,7 @@ export async function celebrate(card: string | Skill, home?: Element | null): Pr
 export default function ProvenReveal({ card, title, line }: { card: string; title: string; line: string }) {
   const [n, setN] = useState(0)
   const [ready, setReady] = useState(false)
+  const plain = useCardStyle() === 'plain'
   useEffect(() => {
     let live = true
     void celebrate(card).then(() => live && setReady(true))
@@ -38,7 +41,7 @@ export default function ProvenReveal({ card, title, line }: { card: string; titl
   return (
     <div className="mv-reveal" key={n}>
       <div className="mv-reveal-card" id={`reveal-${skill.id}`}>
-        <CardFront skill={skill} proof="proven" as="div" draw />
+        {plain ? <DeckFace skill={skill} proof="proven" as="div" /> : <CardFront skill={skill} proof="proven" as="div" draw />}
       </div>
       <div className="mv-reveal-copy">
         <small>Proven</small>

@@ -288,6 +288,105 @@
       "use": "Skill card art for 'chai': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
       "crf": 30,
       "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-database",
+      "input": "icon-database.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'database': the deck face's loop (inked on its tint) and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-graph",
+      "input": "icon-graph.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'graph': the deck face's loop (inked on its tint) and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-pie",
+      "input": "icon-pie.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'pie': the deck face's loop (inked on its tint) and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-flag",
+      "input": "icon-flag.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'flag': the deck face's loop (inked on its tint) and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-rocket",
+      "input": "icon-rocket.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'rocket': the deck face's loop (inked on its tint) and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-calculator",
+      "input": "icon-calculator.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'calculator': the deck face's loop (inked on its tint) and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-megaphone",
+      "input": "icon-megaphone.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'megaphone': the deck face's loop (inked on its tint) and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-briefcase",
+      "input": "icon-briefcase.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'briefcase': the deck face's loop (inked on its tint) and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-servers",
+      "input": "icon-servers.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'servers': the deck face's loop (inked on its tint) and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-ticket",
+      "input": "icon-ticket.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'ticket': the deck face's loop (inked on its tint) and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-tag",
+      "input": "icon-tag.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'tag': the deck face's loop (inked on its tint) and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
     }
   ]
 }
