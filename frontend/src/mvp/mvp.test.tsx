@@ -55,17 +55,18 @@ describe('the change log', () => {
 })
 
 describe('/mvp screens', () => {
-  it('Today’s first screen is the step alone; the rest are one tap away', () => {
+  it('Today opens on one question, then the step alone with one number and “Also waiting” (LOOP-28, NAV-07)', () => {
+    sessionStorage.clear()
     location.hash = 'today'
     const first = mvp(<HomeScreen />)
-    // Review H1: three peek tiles, each showing its one item. The change waiting on you is decided in place.
-    expect(screen.queryByText('I moved Databases up to Sem 5')).toBeNull()
-    expect(screen.getByText('Start an OS sprint on Monday')).toBeTruthy()
-    expect(screen.getByRole('link', { name: '2 more changes' })).toBeTruthy()
-    expect(screen.getByText('Watch MIT 6.006, lecture 5')).toBeTruthy()
-    expect(screen.getByText(/Backend engineer, \d+%/)).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: /Approve/ }))
+    // LOOP-28: the first screen is one loaded question with "Not now", and no score.
+    expect(screen.getByText(/one question to start/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Not now' }))
+    // NAV-07: the step, one number with the weekly ring, and one line of counts. No peek tiles, no change cards.
     expect(screen.queryByText('Start an OS sprint on Monday')).toBeNull()
+    expect(screen.getByText(/proofs? this week/)).toBeTruthy()
+    expect(screen.getByText('Also waiting')).toBeTruthy()
+    expect(screen.getByRole('link', { name: /changes?$/ })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Something else' }))
     expect(screen.getByText('Keep your Recursion card')).toBeTruthy()
     first.unmount()
@@ -91,8 +92,11 @@ describe('/mvp screens', () => {
   it('Plan reads near to far, with History apart, and a forecast', async () => {
     mvp(<MapScreen />)
     expect(screen.getByRole('img', { name: /Likely \d+ to \d+% by/ })).toBeTruthy()
-    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(expect.arrayContaining(['Today', 'This week', 'Journey', 'Degree']))
-    fireEvent.click(screen.getByRole('button', { name: 'Which courses feed these?' }))
+    // The trail is Plan's first view (product lead, 2026-11-30); the card grid is its second tab.
+    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(expect.arrayContaining(['Trail', 'Cards', 'Today', 'This week', 'Degree']))
+    expect(await screen.findByText('You are here')).toBeTruthy()
+    fireEvent.click(screen.getByRole('tab', { name: 'Cards' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Which courses feed these?' }))
     fireEvent.click(await screen.findByRole('button', { name: 'Open the Data Structures skills' }))
     expect(await screen.findByRole('navigation', { name: 'Where you are' })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /History/ }))

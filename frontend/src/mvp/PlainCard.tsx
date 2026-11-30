@@ -11,14 +11,16 @@
  * for the Studio's side-by-side. The proof word is always in the label, so state is never colour alone.
  */
 import { useEffect, useRef, useState } from 'react'
-import { PROOF_WORD, WEIGHT_WORD, earns, persona, skillsOf, type Proof, type Skill } from '@/base/journey'
+import { PROOF_WORD, WEIGHT_WORD, earns, evidenceLine as proofEvidence, persona, proofLabel, skillsOf, type Proof, type Skill } from '@/base/journey'
 import { ProofGlyph } from '@/base/SkillCard'
 import { cx } from '@/base/cx'
 import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
+import { tagsFor } from './tags'
+import './screens-b.css'
 import { artUrl, stageOf, tintOf, type Stage, type Tint } from './cardArt'
 import { actionLabel, barFor, cardAction } from './cardAction'
-import { evidence, evidenceFor } from './evidence'
+import { evidence } from './evidence'
 import './plaincard.css'
 
 /**
@@ -126,12 +128,6 @@ export function DeckFace({ skill, proof = skill.proof, onOpen, className, as = '
   )
 }
 
-/** "Proven in Sept, 1 of 3": when, and how much of the record there is */
-function evidenceLine(skill: Skill, proof: Proof) {
-  const all = evidenceFor(skill.id)
-  if (!all.length) return proof === 'new' ? 'Not started' : skill.ev
-  return `${all.length} ${all.length === 1 ? 'piece' : 'pieces'} of evidence`
-}
 
 export function OpenFace({ skill, proof = skill.proof }: { skill: Skill; proof?: Proof }) {
   useTrack(evidence)
@@ -140,7 +136,7 @@ export function OpenFace({ skill, proof = skill.proof }: { skill: Skill; proof?:
   const branch = branchOf(skill)
   const act = cardAction(skill, proof)
   return (
-    <div className={cx('pc-open', `t-${tint}`, stage, proof)} aria-label={`${skill.t}, ${stage === 'locked' ? 'locked' : PROOF_WORD[proof]}`}>
+    <div className={cx('pc-open', `t-${tint}`, stage, proof)} aria-label={`${skill.t}, ${stage === 'locked' ? 'locked' : proofLabel(skill, proof)}`}>
       <header className="pc-top">
         <span className="pc-eyebrow">{branch?.t ?? WEIGHT_WORD[skill.weight]}</span>
         <svg className="pc-mark" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
@@ -152,15 +148,17 @@ export function OpenFace({ skill, proof = skill.proof }: { skill: Skill; proof?:
       <p className="pc-meta">
         <span className="pc-proof">
           <ProofGlyph proof={proof} />
-          {stage === 'locked' ? 'Locked' : PROOF_WORD[proof]}
+          {stage === 'locked' ? 'Locked' : proofLabel(skill, proof)}
         </span>
         {skill.weight !== 'core' && <span>{WEIGHT_WORD[skill.weight]}</span>}
         <span className="pc-bolts">
           <Icon name="bolt" bold size={11} />
           {earns(skill)}
         </span>
-        <span className="pc-ev">{evidenceLine(skill, proof)}</span>
       </p>
+      {/* MOD-08: the evidence line under the word, filled by code */}
+      <p className="pc-ev b-ev">{stage === 'locked' ? 'A deeper chapter. Points open it.' : proofEvidence(skill, proof)}</p>
+      <CardTags skill={skill} proof={proof} />
       <a href="#board" className={cx('pc-go', { due: act.due })}>
         {actionLabel(skill, proof)}
         <span aria-hidden="true"> →</span>
@@ -169,5 +167,20 @@ export function OpenFace({ skill, proof = skill.proof }: { skill: Skill; proof?:
         <CardLoop art={skill.art} ink={inkOf(tint, stage)} play="always" className="pc-band-art" />
       </span>
     </div>
+  )
+}
+
+/** The card's tags (MOD-08, R-229): at most three, counted by code. Quiet text, never coloured chips. */
+export function CardTags({ skill, proof = skill.proof, className }: { skill: Skill; proof?: Proof; className?: string }) {
+  const tags = tagsFor(skill, proof)
+  if (!tags.length) return null
+  return (
+    <ul className={cx('b-tags', className)} aria-label="About this card">
+      {tags.map((t) => (
+        <li key={t.kind} data-kind={t.kind}>
+          {t.text}
+        </li>
+      ))}
+    </ul>
   )
 }

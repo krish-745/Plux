@@ -27,7 +27,7 @@ export function cardAction(skill: Pick<Skill, 'id' | 'weight' | 'price'>, proof:
     case 'proven':
       return { verb: 'Keep fresh', cost: '1 min', due: false, needs: false }
     case 'claimed':
-      return { verb: 'Prove it', cost: '4 min', due: false, needs: false }
+      return { verb: 'Test out', cost: '3 questions', due: false, needs: false }
     default:
       return { verb: 'Start', cost: `${START_MIN[skill.weight]} min`, due: false, needs: false }
   }
@@ -36,7 +36,7 @@ export function cardAction(skill: Pick<Skill, 'id' | 'weight' | 'price'>, proof:
 /** The open card's one button: the chip's verb with its object, so it reads as an action (R3). */
 export function actionLabel(skill: Pick<Skill, 'id' | 'weight' | 'price'>, proof: Proof) {
   if (skill.price && proof === 'new') return 'Unlock it'
-  return { fading: 'Review it', practising: 'Practise it', proven: 'Keep it fresh', claimed: 'Prove it', new: 'Start it' }[proof]
+  return { fading: 'Review it', practising: 'Practise it', proven: 'Keep it fresh', claimed: 'Test it out', new: 'Start it' }[proof]
 }
 
 /**

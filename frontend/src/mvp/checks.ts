@@ -5,6 +5,11 @@
 export interface Question { q: string; options: string[]; right: number; level: 'Easy' | 'Medium' | 'Hard' }
 
 export const TEST_OUT: Record<string, Question[]> = {
+  arrays: [
+    { level: 'Easy', q: 'a = [4, 9, 1, 7]. What is a[2]?', options: ['9', '1', '7'], right: 1 },
+    { level: 'Medium', q: 'Reversing an array of n items in place takes how many swaps?', options: ['n', 'n / 2', 'n²'], right: 1 },
+    { level: 'Hard', q: 'Two sorted arrays of n items each merge into one sorted array in…', options: ['n log n steps', '2n steps', 'n² steps'], right: 1 }
+  ],
   recursion: [
     { level: 'Easy', q: 'What stops a recursive function from calling itself forever?', options: ['A base case', 'A global counter', 'The compiler'], right: 0 },
     { level: 'Medium', q: 'f(n) = n + f(n − 1), with f(0) = 0. What is f(4)?', options: ['4', '10', '24'], right: 1 },

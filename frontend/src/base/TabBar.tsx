@@ -1,6 +1,5 @@
-/** The places. In the prototype they're the tabs inside the floating bar: bold icon over a small bold label, one soft
- *  pill that slides. On /mvp they're bare icon tiles centred in the header (`top`). Keys 1 to 6 jump to them (NAV-06). */
-import { useLayoutEffect, useRef, type CSSProperties } from 'react'
+/** The tabs inside the floating bar: bold icon over a small bold label, one soft pill that slides. The bar around them belongs to TopBar, because it turns into the prompt. */
+import { useRef, type CSSProperties } from 'react'
 import Icon from './Icon'
 import { useMvp } from '@/mvp/edition'
 
@@ -10,13 +9,14 @@ const TABS = [
   { id: 'board', label: 'Board', icon: 'board' },
   { id: 'you', label: 'You', icon: 'user' }
 ]
-/* /mvp adds PRD v2's two new places, in the header's order: Today, Plan, Board, Arena, Notebook, You (§3.14). */
+/* /mvp adds PRD v2's two new places, in the rail's order: Today, Plan, Board, Arena, Notebook, You (§3.14). */
 export const MVP_TABS = [...TABS.slice(0, 3), { id: 'arena', label: 'Arena', icon: 'flag' }, { id: 'notebook', label: 'Notebook', icon: 'notes' }, TABS[3]!]
 
 export default function TabBar({ screen, inert, top }: { screen: string; inert?: boolean; top?: boolean }) {
   /* On /mvp, #lessons is an old alias of the Board. */
   const mvp = useMvp()
   const tabs = mvp ? MVP_TABS : TABS
+  const href = (id: string) => id
   const on = (id: string) => screen === id || (mvp && id === 'board' && screen === 'lessons')
   const at = Math.max(0, tabs.findIndex((t) => on(t.id)))
   /* Which way the pill last moved: its leading edge goes first and the trailing edge catches up, so it stretches. */
@@ -27,29 +27,16 @@ export default function TabBar({ screen, inert, top }: { screen: string; inert?:
     prev.current = at
   }
   /* /mvp's top nav: bare icon tiles centred in the header, the page you're on on a soft square. Pointing at (or tabbing
-     to) a tile widens it to show its name. The bar centres on its folded width (`--rest`, measured here), so a name only
-     ever grows to the right and the icon under the cursor never moves. The name stays in the DOM when folded, so it is
-     still the link's accessible name. */
-  const bar = useRef<HTMLUListElement>(null)
-  useLayoutEffect(() => {
-    if (!top) return
-    const ul = bar.current
-    if (!ul) return
-    const measure = () => {
-      const clips = [...ul.querySelectorAll<HTMLElement>('.mv-tn-label > span')]
-      ul.parentElement!.style.setProperty('--rest', `${ul.offsetWidth - clips.reduce((w, c) => w + c.offsetWidth, 0)}px`)
-      ul.parentElement!.dataset.ready = ''
-    }
-    measure()
-    document.fonts?.ready.then(measure)
-  }, [top, at])
+     to) a tile widens it to show its name. The bar stays centred on its live width (mvp.css: translate -50%), so as a
+     name grows the tiles on both sides move outward by the same amount; nothing here measures. The name stays in the
+     DOM when folded, so it is still the link's accessible name. */
   if (top)
     return (
       <nav className="mv-topnav" aria-label="Sections">
-        <ul ref={bar}>
-          {tabs.map((t, i) => (
+        <ul>
+          {tabs.map((t) => (
             <li key={t.id}>
-              <a href={`#${t.id}`} className={on(t.id) ? 'on' : undefined} aria-current={on(t.id) ? 'page' : undefined} aria-keyshortcuts={String(i + 1)}>
+              <a href={`#${href(t.id)}`} className={on(t.id) ? 'on' : undefined} aria-current={on(t.id) ? 'page' : undefined}>
                 <Icon name={t.icon} bold size={20} />
                 <span className="mv-tn-label">
                   <span>
@@ -67,7 +54,7 @@ export default function TabBar({ screen, inert, top }: { screen: string; inert?:
       <ul data-dir={dir.current} style={{ '--at': at, '--n': tabs.length } as CSSProperties}>
         {tabs.map((t, i) => (
           <li key={t.id} style={{ '--d': i - (tabs.length - 1) / 2 } as CSSProperties}>
-            <a href={`#${t.id}`} className={on(t.id) ? 'on' : undefined} aria-current={on(t.id) ? 'page' : undefined}>
+            <a href={`#${href(t.id)}`} className={on(t.id) ? 'on' : undefined} aria-current={on(t.id) ? 'page' : undefined}>
               <Icon name={t.icon} bold size={26} />
               <span>{t.label}</span>
             </a>
