@@ -25,6 +25,7 @@ import { candidates, exploring, rank } from '@/mvp/next'
 import { ARC, asRecords, type Evidence as LessonEvidence, type Strength } from '@/scenes/arc'
 import { componentOf, reveal as revealLabels } from '@/scenes/components'
 import SceneView, { anchorOf } from '@/scenes/SceneView'
+import { LEAD_MS, parseFocus, plain, pointPlan } from '@/scenes/focus'
 import { loadScene, type Loaded } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
 import { gradeSayBack } from '@/scenes/validate'
@@ -407,8 +408,11 @@ function createBoard(mvp = false) {
         const bt = beats[i]!
         beat(Math.min(i, 3))
         S.sMark = bt.mark ?? []
+        /* BRD-22: focus tags come off the line before it's spoken; the pencil goes to each tagged part and arrives
+           before the word that names it (04b §A.4). */
+        const { text: line, tags } = parseFocus(bt.say)
         if (bt.draw?.length) {
-          const talking = say(bt.say, id, null)
+          const talking = say(line, id, null)
           talking.catch(() => {})
           /* B3: the pencil draws each part in, in the order the line names them, as on the original Board. A long
              list (a table's cells) goes quicker so the line and the drawing finish together. */
@@ -425,7 +429,34 @@ function createBoard(mvp = false) {
           }
           S.pencil = null
           await talking
-        } else await say(bt.say, id)
+        } else {
+          /* A line with no tags but a mark still points: at the first marked part, before the first word. */
+          const plan = tags.length ? pointPlan(tags) : bt.mark?.length ? [{ ref: bt.mark[0]!, do: 'point' as const, at: 0 }] : []
+          if (!plan.length) await say(line, id)
+          else {
+            const all = comp().parts(sData() as never)
+            const go = (ref: string) => {
+              const p = all.find((x) => x.id === ref)
+              if (!p) return
+              S.pencil = anchorOf(p)
+              S.sMark = [...new Set([...(bt.mark ?? []), ref])]
+            }
+            /* Anything due at the first word goes now, and the line waits one lead so the pencil lands first. */
+            const first = plan.filter((x) => x.at === 0)
+            first.forEach((x) => go(x.ref))
+            if (first.length) await wait(LEAD_MS, id)
+            const talking = say(line, id)
+            talking.catch(() => {})
+            let t = 0
+            for (const x of plan.filter((y) => y.at > 0)) {
+              await wait(x.at - t, id)
+              t = x.at
+              go(x.ref)
+            }
+            await talking
+            S.pencil = null
+          }
+        }
         if (i >= 2) S.showRule = true
       }
       S.sMark = []
@@ -516,7 +547,7 @@ function createBoard(mvp = false) {
     scrollTop()
     await wait(200, id)
     revealAll()
-    await say(sc().variant.say, id)
+    await say(plain(sc().variant.say), id)
     S.stage = 'ask'
     S.showSlots = true
     askScroll()

@@ -2,6 +2,7 @@
  * Every scene passes here before anything is drawn (BRD-11, BRD-12). Schema first, then the facts, in code:
  * the component checks its data, works out each answer, and a scene whose stated answer disagrees is rejected.
  */
+import { lintFocus } from './focus'
 import { componentOf } from './components'
 import { KINDS, type Ask, type Kind, type Scene } from './types'
 
@@ -43,7 +44,9 @@ export function validateScene(raw: unknown): Checked {
 
   const dataErrs = c.check(raw.data)
   if (dataErrs.length) return { ok: false, errors: [...errors, ...dataErrs] }
-  const ids = new Set(c.parts(raw.data as never).map((p) => p.id))
+  const all = c.parts(raw.data as never)
+  const ids = new Set(all.map((p) => p.id))
+  const secret = new Set(all.filter((p) => p.secret).map((p) => p.id))
 
   const beats = raw.beats
   if (!Array.isArray(beats) || beats.length < 3 || beats.length > 12) errors.push('A scene needs 3 to 12 beats')
@@ -51,6 +54,8 @@ export function validateScene(raw: unknown): Checked {
     let asks = 0
     beats.forEach((b, i) => {
       if (!isObj(b) || !str(b.say, 240)) return errors.push(`Beat ${i + 1}: needs one line to say, under 240 characters`)
+      /* BRD-22: focus tags point at parts that exist, sparingly, and never at an answer (04b §A.4, L2, L4, L6). */
+      errors.push(...lintFocus(String(b.say), ids, secret).map((e) => `Beat ${i + 1}: ${e}`))
       for (const key of ['draw', 'mark'] as const) {
         const list = b[key]
         if (list === undefined) continue
