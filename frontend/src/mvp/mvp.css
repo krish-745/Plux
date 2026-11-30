@@ -819,3 +819,12 @@
 .you.mv .proof-item { row-gap: 0; }
 .you.mv .proof-item .mv-contest:not(:has(form)) { max-height: 0; overflow: hidden; transition: max-height 200ms var(--ease-settle); }
 .you.mv .proof-item:is(:hover, :focus-within) .mv-contest { max-height: 40px; }
+/* Riya's card: the raised material with its lit rim, not the page's own ground, so it reads as an object;
+   the goal line in near-paper ink (was --soft on --ground, under 4.5:1 on the glow). The stats sit on the same stock. */
+.you.mv .me { background: linear-gradient(180deg, var(--stock-up, #33302d), var(--stock, #2a2826)) padding-box, var(--rim, transparent) border-box; border: 1px solid transparent; box-shadow: var(--raised); }
+.you.mv .me small { color: rgb(var(--paper-rgb) / 0.82); font-size: 15px; line-height: 1.35; }
+.you.mv .me h4 { color: var(--paper); }
+.you.mv .mv-stat { background: var(--stock, #2a2826); }
+.you.mv .mv-stats { box-shadow: var(--raised); }
+.you.mv .mv-stat small { color: rgb(var(--paper-rgb) / 0.72); }
+.you.mv .mv-stat dt { color: rgb(var(--paper-rgb) / 0.56); }
