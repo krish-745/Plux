@@ -93,7 +93,7 @@ Each has our recommendation. Ranked by how much later work depends on it.
 
 | ID | Question | Recommendation | Why |
 | --- | --- | --- | --- |
-| Q-FRONT | Which frontend is the judged app: MVP 1.1's `prototype/web` or the design prototype's? (with the tech lead) | One Next.js app: MVP 1.1's routes and API as the base, the design prototype's Board, holo pack, avatar and trail ported in. Decide by 21 Nov | Every S2 row depends on it; the two frontends aren't supersets of each other (`09` §9.1) |
+| Q-FRONT | Which frontend is the judged app? | **Settled 2026-11-30 (product lead)**: `frontend/` (the /mvp app) is the product. MVP 1.1's `prototype/web` is not carried forward | Screens missing there are built fresh in `frontend/` from this PRD |
 | Q-ENGINE | Build v2 on prototype 2's engine (research branch)? (tech lead) | Yes | Calibration, exact replay, one ability per skill (`research/03`) |
 | Q-GOAL | **Settled 2026-11-29** (§10.1c): see `02` §2.3. Old question: which goals, at what depth? | (Old recommendation, superseded: Deep for Software, AI and the switcher; Supported for Founder and Designer; Supported-light for higher studies and UPSC; Quant as P2) | `02` §2.3, §2.7. Of 30: quant or finance 8, higher studies 7, UPSC 2, design 0 |
 | Q-UNIT | Prove on practice units (neighbouring micro-skills with 5 or more questions) instead of each micro-skill? (with tech-1 and the tech lead) | Yes, as an interim until the bank grows; micro-skills stay visible | 67% of CSE leaves can't be proven today; changes D018 point 6 |
