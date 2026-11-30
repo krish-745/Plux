@@ -13,9 +13,9 @@
    *   sunk    — tracks and fields pressed into the surface: darker, an inner shadow at the top, a light lip at the bottom.
    */
   --ink-on-paper: #1a1612;
-  --stock: #2a2826;
-  --stock-up: #33302d;
-  --stock-sunk: #1e1c1b;
+  --stock: var(--p-stock, #2a2826);
+  --stock-up: var(--p-stock-up, #33302d);
+  --stock-sunk: var(--p-stock-sunk, #1e1c1b);
   --rim: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04) 42%, rgb(255 255 255 / 0.02));
   --raised: 0 0 0 1px rgb(0 0 0 / 0.42), 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 28px -12px rgb(0 0 0 / 0.7);
   --raised-hi: 0 0 0 1px rgb(0 0 0 / 0.42), 0 2px 4px rgb(0 0 0 / 0.3), 0 18px 36px -14px rgb(0 0 0 / 0.75);
@@ -37,7 +37,8 @@
 }
 
 /* Today is the calm screen: a dark room, the glow low, so the cards and the one button lead. */
-[data-look='ascii'][data-screen='today'] .app-stage .sky { opacity: calc(var(--sky-home, 1) * 0.45); }
+/* One sky strength on every page (Sky › Strength), so the room never changes between tabs. 'Calm Today' dims it on Today only. */
+[data-look='ascii'][data-calm-today][data-screen='today'] .app-stage .sky { opacity: calc(var(--sky-home, 1) * 0.6); }
 
 /* ---------- Raised: cards and badges. The rim is a gradient border, so it is bright on top and gone by the bottom ---------- */
 [data-look='ascii'] :is(.row-card, .mv-peek-empty, .meters) {

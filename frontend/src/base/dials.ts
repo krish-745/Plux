@@ -26,6 +26,14 @@ const UI_FONTS: Record<string, string> = {
   Geist: "'Geist Variable', system-ui, sans-serif"
 }
 
+/** `?palette=Dusk` opens on a scheme (for screenshots and links); otherwise the saved pick, else Slate and sky. */
+const urlPalette = () => {
+  if (typeof location === 'undefined') return null
+  const q = new URLSearchParams(location.search).get('palette')
+  return PALETTES.find((p) => p.id.toLowerCase() === q?.toLowerCase())?.id ?? null
+}
+const urlFlag = (k: string) => typeof location !== 'undefined' && new URLSearchParams(location.search).has(k)
+
 interface Curve {
   type: string
   duration?: number
@@ -37,8 +45,15 @@ export function useDials(defaultCollapsed = false) {
     'Funda',
     {
     Theme: {
-      Palette: { type: 'select', options: PALETTES.map((p) => p.id), default: 'Chalkboard' },
-      'Button style': { type: 'select', options: BUTTON_STYLES, default: 'Top light' }
+      Palette: { type: 'select', options: PALETTES.map((p) => p.id), default: urlPalette() ?? 'Slate and sky' },
+      'Button style': { type: 'select', options: BUTTON_STYLES, default: 'Top light' },
+      'Calm Today': false
+    },
+    /* Lo-fi wireframe of any page: grey blocks on a dark ground, real text and real motion kept (wire.css). `?wire` turns it on. */
+    Wireframe: {
+      On: urlFlag('wire'),
+      'Show boxes': true,
+      '8px grid': false
     },
     Sky: {
       Scale: [0.67, 0, 1, 0.01],
@@ -49,9 +64,9 @@ export function useDials(defaultCollapsed = false) {
       Noise: [0.022, 0, 0.14, 0.002],
       Soften: [0, 0, 40, 1],
       Crest: [0.72, 0, 1, 0.01],
-      'Home strength': [1, 0, 1, 0.01],
+      Strength: [0.7, 0, 1, 0.01],
       'Onboarding hint': [0.9, 0, 1, 0.01],
-      'Use my colours': true,
+      'Use my colours': false,
       Deep: { type: 'color', default: '#0a1020' },
       Mid: { type: 'color', default: '#14305f' },
       Bright: { type: 'color', default: '#2f66b8' },
@@ -98,7 +113,7 @@ export function useDials(defaultCollapsed = false) {
       'Letter gap': [0, -0.06, 0.06, 0.002],
       'Line wobble': [1, 0, 2.4, 0.1]
     }
-  }, { defaultCollapsed })
+  }, { defaultCollapsed, persist: true })
 
   useEffect(() => {
     const s = document.documentElement.style
@@ -108,7 +123,13 @@ export function useDials(defaultCollapsed = false) {
     const k = d.Sky
     Object.assign(skyDials, { scale: k.Scale, warp: k.Warp, wind: k.Wind, speed: k.Speed, direction: k.Direction, noise: k.Noise, crest: k.Crest, custom: k['Use my colours'], colors: [k.Deep, k.Mid, k.Bright, k.Cloud] })
     s.setProperty('--sky-soften', `${k.Soften}px`)
-    s.setProperty('--sky-home', String(k['Home strength']))
+    s.setProperty('--sky-home', String(k.Strength))
+    const root = document.documentElement
+    const flag = (name: string, on: boolean) => (on ? root.setAttribute(name, '') : root.removeAttribute(name))
+    flag('data-calm-today', d.Theme['Calm Today'] as boolean)
+    flag('data-wire', d.Wireframe.On as boolean)
+    flag('data-wire-boxes', d.Wireframe['Show boxes'] as boolean)
+    flag('data-wire-space', d.Wireframe['8px grid'] as boolean)
     s.setProperty('--sky-hint', String(k['Onboarding hint']))
     const curve = (name: string, c: Curve) => {
       if (c.type !== 'easing' || !c.ease) return

@@ -18,8 +18,8 @@ const over = (top: RGB, alpha: number, under: RGB) => top.map((v, i) => v * alph
 describe.each(PALETTES.map((p) => [p.id, p] as const))('%s', (_, p) => {
   it('keeps text readable', () => {
     expect(contrast(rgbOf(p.accentInk), rgbOf(p.accent))).toBeGreaterThanOrEqual(4.5)
-    expect(contrast(rgbOf(p.paper), rgbOf(p.row))).toBeGreaterThanOrEqual(7)
-    expect(contrast(over(rgbOf(p.paper), 0.72, rgbOf(p.row)), rgbOf(p.row))).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(rgbOf(p.paper), rgbOf(p.stock))).toBeGreaterThanOrEqual(7)
+    expect(contrast(over(rgbOf(p.paper), 0.72, rgbOf(p.stock)), rgbOf(p.stock))).toBeGreaterThanOrEqual(4.5)
   })
   it('keeps card titles readable', () => {
     for (const [fill, ink] of Object.values(p.cards)) expect(contrast(rgbOf(ink), rgbOf(fill))).toBeGreaterThanOrEqual(3)

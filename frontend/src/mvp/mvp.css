@@ -1085,7 +1085,7 @@ html:has(.mv-intro[data-step='0']) .bar button[title='Voice']::after { content: 
 
 /* Plan fixes after the first look: the sky dims like Today's so words on the ground read; branch heads sit above
    their cards so five cards fit in a row; the rail's Next stays inside the rail. */
-[data-look='ascii'][data-edition='mvp'][data-screen='map'] .app-stage .sky, [data-look='ascii'][data-screen='map'] [data-edition='mvp'] .sky { opacity: 0.4; }
+
 .mv-plan .jt-branch { grid-template-columns: minmax(0, 1fr); row-gap: 14px; padding: 24px 0; }
 .mv-plan .jt-head { grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; column-gap: 12px; justify-items: start; }
 .mv-plan .jt-head h2 { font-size: 20px; }

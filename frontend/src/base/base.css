@@ -564,7 +564,7 @@ h1, h2, h3 { font-variation-settings: 'ROND' var(--rond-title); }
 /* ---------- The board: Caddy's pane, glass controls, flat rows ---------- */
 .learn { position: relative; height: 100dvh; padding: 18px; overflow: hidden; background: var(--ink); }
 .learn-sky { position: absolute; inset: 0; }
-.learn-sky .sky { opacity: 0.95; }
+.learn-sky .sky { opacity: var(--sky-home, 1); }
 
 .stage { position: relative; z-index: 1; height: 100%; margin-left: 0; transition: margin-left var(--shell) var(--ease-settle), box-shadow var(--shell) ease; overflow: hidden; border-radius: 32px; border: 1px solid var(--pane-line); }
 .stage::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--pane); -webkit-backdrop-filter: var(--pane-blur); backdrop-filter: var(--pane-blur); }

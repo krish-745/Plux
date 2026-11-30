@@ -270,4 +270,4 @@
 @keyframes mv-fade { from { opacity: 0; } }
 
 /* Arena and Notebook are reading places: the glow stays low, as on Today, so text on the ground stays legible. */
-[data-look='ascii'][data-screen='arena'] .app-stage .sky, [data-look='ascii'][data-screen='notebook'] .app-stage .sky { opacity: 0.45; }
+

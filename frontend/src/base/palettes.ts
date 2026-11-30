@@ -1,11 +1,19 @@
-/** The colour presets DialKit offers. Each one is a whole scheme: the four sky tones matter most, and everything else is chosen to sit on them. */
+/**
+ * The colour schemes DialKit offers. Each one is a room and a light:
+ *   the room  — ground, the three card-stock surfaces (stock, stockUp, stockSunk) and the deepest sky tone share one hue at low chroma,
+ *               so every page reads as the same room whatever the sky does;
+ *   the light — the sky's brighter tones are the glow rising from below; the accent is the one thing that is now.
+ * Made in OKLCH (generator: room L .195 / .225 / .285 / .32, the glow and accent by hand), then checked by palettes.test.ts.
+ */
 export interface Palette {
   id: string
   /** Deepest to brightest. */
   sky: [string, string, string, string]
   ground: string
-  row: string
-  rowUp: string
+  /** Card stock: raised cards, the hovered or lifted card, and sunk tracks and wells. */
+  stock: string
+  stockUp: string
+  stockSunk: string
   paper: string
   accent: string
   accentInk: string
@@ -18,53 +26,44 @@ export interface Palette {
 
 export const PALETTES: Palette[] = [
   {
-    id: 'Walnut and beige',
-    sky: ['#120e0a', '#2e241a', '#6a5540', '#e6d8c0'],
-    ground: '#181410', row: '#25201a', rowUp: '#302a23', paper: '#f6f0e4',
-    accent: '#e6d6bb', accentInk: '#2a2016', good: '#c2cf9a', note: '#f3e3b0', warm: '#d8a25e',
-    cards: { blue: ['#aebdb8', '#1e2c28'], lav: ['#d0bda6', '#33261a'], mar: ['#a86a3c', '#fdf2e3'], pis: ['#c2cf9a', '#2c3820'] }
+    /* A walnut desk under a lamp: warm brown room, a parchment glow from below, sea-glass accent so the room is not beige on beige. */
+    id: 'Walnut',
+    sky: ['#0b0604', '#2f1d11', '#754e2e', '#ddc7a7'],
+    ground: '#1a130f', stock: '#2f2924', stockUp: '#38312d', stockSunk: '#211a15', paper: '#f6f1e7',
+    accent: '#8eccc1', accentInk: '#042e28', good: '#bad697', note: '#eedea1', warm: '#dd9b5f',
+    cards: { blue: ['#9acde2', '#0a2c3e'], lav: ['#cdbbe4', '#2f223d'], mar: ['#e3966a', '#321709'], pis: ['#bbd59d', '#1b2f17'] }
   },
   {
-    id: 'Blue cloud',
-    sky: ['#0a1020', '#14305f', '#2f66b8', '#a9cdf7'],
-    ground: '#1e1e1e', row: '#2b2b2a', rowUp: '#333333', paper: '#f4f1ec',
-    accent: '#96c5f9', accentInk: '#10264a', good: '#bed599', note: '#f9f2ae', warm: '#e89a3c',
-    cards: { blue: ['#96c5f9', '#10264a'], lav: ['#c8b3d3', '#40242b'], mar: ['#c9742a', '#fff6ec'], pis: ['#bed599', '#254b3a'] }
-  },
-  {
-    id: 'Mocha',
-    sky: ['#17100c', '#3a281e', '#7d5a43', '#d8b899'],
-    ground: '#1f1815', row: '#2c2420', rowUp: '#372d28', paper: '#f4ece2',
-    accent: '#d8b08c', accentInk: '#2e1c10', good: '#b9c98a', note: '#f0dfae', warm: '#d98f52',
-    cards: { blue: ['#a9b8c4', '#1d2a35'], lav: ['#c9aeb0', '#38222a'], mar: ['#a9643e', '#fff3e6'], pis: ['#b9c98a', '#2e3a1c'] }
-  },
-  {
+    /* A slate-green board: green-black room, a chalk-mint glow, chalk-yellow accent. */
     id: 'Chalkboard',
-    sky: ['#08130f', '#143128', '#2e6b55', '#aad9bd'],
-    ground: '#18201c', row: '#232c27', rowUp: '#2d3731', paper: '#f1f4ea',
-    accent: '#a6dcb6', accentInk: '#0f3024', good: '#d6e39a', note: '#f4eeb0', warm: '#e3a64f',
-    cards: { blue: ['#9fd0d6', '#0e2f36'], lav: ['#c5bfe0', '#262040'], mar: ['#d98b55', '#2c1405'], pis: ['#b9dc96', '#20391f'] }
+    sky: ['#030906', '#0d2a20', '#2d644e', '#acdac0'],
+    ground: '#0d1813', stock: '#232d28', stockUp: '#2b3631', stockSunk: '#141e1a', paper: '#f2f5ec',
+    accent: '#efdf91', accentInk: '#2e2600', good: '#9bdda8', note: '#aae3ed', warm: '#e79f5c',
+    cards: { blue: ['#9acde2', '#0a2c3e'], lav: ['#cdbbe4', '#2f223d'], mar: ['#e3966a', '#321709'], pis: ['#bbd59d', '#1b2f17'] }
   },
   {
+    /* Blue-grey slate under a blue sky glow, mint accent. The tidy version of Chalkboard with its own blue sky. */
+    id: 'Slate and sky',
+    sky: ['#020713', '#0a254d', '#2863ab', '#a8d3f9'],
+    ground: '#0e161b', stock: '#242b31', stockUp: '#2c343a', stockSunk: '#151d23', paper: '#f5f3ee',
+    accent: '#9ae4bf', accentInk: '#002f1d', good: '#bede97', note: '#f2e7a0', warm: '#e99e5e',
+    cards: { blue: ['#9acde2', '#0a2c3e'], lav: ['#cdbbe4', '#2f223d'], mar: ['#e3966a', '#321709'], pis: ['#bbd59d', '#1b2f17'] }
+  },
+  {
+    /* An indigo room with a lavender glow and accent. */
     id: 'Night study',
-    sky: ['#0b0a1c', '#26225a', '#5a52ad', '#c9c0f5'],
-    ground: '#1b1a24', row: '#272631', rowUp: '#32313d', paper: '#f2f0f8',
-    accent: '#c2b8f7', accentInk: '#1f1850', good: '#b4dcb0', note: '#f6e7a6', warm: '#f0a56b',
-    cards: { blue: ['#a3c4f5', '#132a55'], lav: ['#d2b9ea', '#2f1b49'], mar: ['#e0906b', '#33150a'], pis: ['#b4dcb0', '#1e3a25'] }
+    sky: ['#060514', '#241e4b', '#5c509d', '#d7c9f3'],
+    ground: '#14141e', stock: '#292933', stockUp: '#32323c', stockSunk: '#1b1b25', paper: '#f4f2f9',
+    accent: '#d8c7f9', accentInk: '#2a213b', good: '#ace0b6', note: '#f5e5a8', warm: '#eea471',
+    cards: { blue: ['#9acde2', '#0a2c3e'], lav: ['#cdbbe4', '#2f223d'], mar: ['#e3966a', '#321709'], pis: ['#bbd59d', '#1b2f17'] }
   },
   {
-    id: 'Exam dawn',
-    sky: ['#0e1a26', '#254b63', '#c58260', '#f5d0a9'],
-    ground: '#1b1d22', row: '#272a2f', rowUp: '#32353b', paper: '#f7f1e8',
-    accent: '#f3c39b', accentInk: '#3a1e0c', good: '#b9d8a8', note: '#fbe7a8', warm: '#ee9a58',
-    cards: { blue: ['#9cc6d8', '#10303e'], lav: ['#d4b8c8', '#3a2230'], mar: ['#e08a58', '#351406'], pis: ['#b9d8a8', '#223b22'] }
-  },
-  {
-    id: 'Library',
-    sky: ['#140a0d', '#3a1720', '#80393f', '#e6b9a4'],
-    ground: '#1f1719', row: '#2c2224', rowUp: '#372c2e', paper: '#f6eee8',
-    accent: '#eab9a3', accentInk: '#3b1518', good: '#bcd09a', note: '#f3e2a8', warm: '#dc9455',
-    cards: { blue: ['#a8bccd', '#1a2a3a'], lav: ['#d0b0c0', '#38202e'], mar: ['#b0603f', '#fff1e8'], pis: ['#bcd09a', '#27361c'] }
+    /* A cool navy room lit warm from below, peach accent. The glow rising from below, literally. */
+    id: 'Dusk',
+    sky: ['#030915', '#132946', '#b76849', '#facea9'],
+    ground: '#10151b', stock: '#252b30', stockUp: '#2e3339', stockSunk: '#171c22', paper: '#f8f2eb',
+    accent: '#f4bd99', accentInk: '#3b1e08', good: '#afdda5', note: '#f2e6a8', warm: '#e99169',
+    cards: { blue: ['#9acde2', '#0a2c3e'], lav: ['#cdbbe4', '#2f223d'], mar: ['#e3966a', '#321709'], pis: ['#bbd59d', '#1b2f17'] }
   }
 ]
 

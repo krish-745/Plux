@@ -1,0 +1,58 @@
+/*
+ * Wireframe mode (DialKit › Wireframe, or ?wire): a lo-fi read of any page for fixing layout, spacing and motion.
+ * It swaps the colour tokens for greys instead of hiding anything, so every surface keeps its real size, radius,
+ * padding, type and animation. The sky goes, pictures turn to grey blocks, and the real text stays as labels.
+ * !important is needed because theme.ts writes the tokens inline on <html>.
+ */
+html[data-wire] {
+  --ground: #121212 !important;
+  --ground-rgb: 18 18 18 !important;
+  --veil-rgb: 18 18 18 !important;
+  --p-stock: #222 !important;
+  --p-stock-up: #2a2a2a !important;
+  --p-stock-sunk: #181818 !important;
+  --row: #222 !important;
+  --row-up: #2a2a2a !important;
+  --paper: #d6d6d6 !important;
+  --paper-rgb: 214 214 214 !important;
+  --paper-c: 214, 214, 214 !important;
+  --accent: #9a9a9a !important;
+  --accent-ink: #111 !important;
+  --good: #8a8a8a !important;
+  --note: #b0b0b0 !important;
+  --warm: #7a7a7a !important;
+  --brand-amber: #8f8f8f !important;
+  --danger: #a0a0a0 !important;
+  --c-blue: #5a5a5a !important; --c-blue-ink: #eee !important;
+  --c-lav: #5a5a5a !important; --c-lav-ink: #eee !important;
+  --c-mar: #5a5a5a !important; --c-mar-ink: #eee !important;
+  --c-pis: #5a5a5a !important; --c-pis-ink: #eee !important;
+  --sky-0: #121212 !important; --sky-1: #1a1a1a !important; --sky-2: #2a2a2a !important; --sky-3: #555 !important;
+  --rim: linear-gradient(#333, #333) !important;
+  --paper-gloss: linear-gradient(transparent, transparent) !important;
+  --glow: #444 !important;
+}
+html[data-wire] body { background: #121212; }
+
+/* No sky, no live glyph field, no glow behind the page */
+html[data-wire] :is(.sky, .stg-glow, .ascii-field, canvas) { visibility: hidden !important; }
+html[data-wire] :is(.app-stage, .learn, .learn-sky, .stg, .land-sky) { background: #121212 !important; }
+html[data-wire] :is(.app-stage, .land-sky)::after { display: none !important; }
+
+/* Pictures and illustrations read as grey blocks; icons stay as grey line marks */
+html[data-wire] :is(img, video, picture) { filter: grayscale(1) brightness(0.45) contrast(0.4) !important; }
+html[data-wire] svg { filter: grayscale(1) !important; }
+html[data-wire] * { text-shadow: none !important; }
+
+/* Show boxes: every container gets a faint dashed edge, so gaps, alignment and padding are visible */
+html[data-wire][data-wire-boxes] :is(div, section, article, aside, header, footer, nav, main, ul, ol, li, button, a, form, figure, label, input, textarea, dialog) {
+  outline: 1px dashed rgb(255 255 255 / 0.12) !important;
+  outline-offset: -1px;
+}
+
+/* 8 px grid behind the page, to check that edges and gaps land on the spacing scale (--sp-*) */
+html[data-wire][data-wire-space] body::before {
+  content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+  background-image: linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
