@@ -55,17 +55,18 @@ describe('the change log', () => {
 })
 
 describe('/mvp screens', () => {
-  it('Today’s first screen is the step alone; the rest are one tap away', () => {
+  it('Today opens on one question, then the step alone with one number and “Also waiting” (LOOP-28, NAV-07)', () => {
+    sessionStorage.clear()
     location.hash = 'today'
     const first = mvp(<HomeScreen />)
-    // Review H1: three peek tiles, each showing its one item. The change waiting on you is decided in place.
-    expect(screen.queryByText('I moved Databases up to Sem 5')).toBeNull()
-    expect(screen.getByText('Start an OS sprint on Monday')).toBeTruthy()
-    expect(screen.getByRole('link', { name: '2 more changes' })).toBeTruthy()
-    expect(screen.getByText('Watch MIT 6.006, lecture 5')).toBeTruthy()
-    expect(screen.getByText(/Backend engineer, \d+%/)).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: /Approve/ }))
+    // LOOP-28: the first screen is one loaded question with "Not now", and no score.
+    expect(screen.getByText(/one question to start/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Not now' }))
+    // NAV-07: the step, one number with the weekly ring, and one line of counts. No peek tiles, no change cards.
     expect(screen.queryByText('Start an OS sprint on Monday')).toBeNull()
+    expect(screen.getByText(/proofs? this week/)).toBeTruthy()
+    expect(screen.getByText('Also waiting')).toBeTruthy()
+    expect(screen.getByRole('link', { name: /changes?$/ })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Something else' }))
     expect(screen.getByText('Keep your Recursion card')).toBeTruthy()
     first.unmount()

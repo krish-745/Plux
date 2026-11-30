@@ -21,13 +21,14 @@ import { askProfessor, feel, rest } from './theme'
 import CalendarStep from '@/mvp/CalendarStep'
 import ChangeCards from '@/mvp/ChangeCards'
 import OutsideStep from '@/mvp/OutsideStep'
-import PeekTiles from '@/mvp/PeekTiles'
 import CardsCollection from '@/mvp/CardsCollection'
 import { PHASE_WORD, SEM_END, phaseOn } from '@/mvp/calendar'
 import { useMvp } from '@/mvp/edition'
 import { log } from '@/mvp/log'
 import { NEXT_GAP, RULE_WORD, addOn, candidates, exploring, rank, wordsFor } from '@/mvp/next'
 import TimeChips from '@/mvp/TimeChips'
+import { Comeback, DailyDeck, FirstQuestion, TodoList, WeekBar, doorAsked } from '@/mvp/Today'
+import { buildDeck, comeback } from '@/mvp/deck'
 import { JOURNEY_NAME, readinessOf } from '@/mvp/readiness'
 import { stockFor } from '@/scenes/stock'
 
@@ -38,8 +39,16 @@ const MOOD_OF = { sprint: 'deadline', review: 'notYet', unblocks: 'almost', shar
 const ORDER: Record<Skill['proof'], number> = { fading: 0, practising: 1, proven: 2, claimed: 3, new: 4 }
 
 export default function HomeScreen() {
-  useTrack(journey, log)
+  useTrack(journey, log, comeback)
   const mvp = useMvp()
+  /* LOOP-28: every open starts on one loaded question, the deck's first recall, with "Not now". */
+  const [door, setDoor] = useState(() => mvp && !doorAsked())
+  const doorCard = mvp ? buildDeck().find((c) => c.kind === 'recall' && c.q) : undefined
+  /* CMB: a dev switch (?comeback) stands in for the lapse line until real dates drive it. */
+  useState(() => {
+    if (mvp && /[?&]comeback\b/.test(location.search)) comeback.on = true
+  })
+  const back = mvp && comeback.on && comeback.stage !== 'done'
   const [picked, setPicked] = useState('bus')
   /* H-T: on /mvp the slot is minutes, starting on the next gap in the day */
   const [minutes, setMinutes] = useState<number>(NEXT_GAP.minutes)
@@ -61,7 +70,7 @@ export default function HomeScreen() {
   const options = p.steps.map(({ id, label }) => ({ id, label }))
   /* On /mvp the first screen is only the next step, like the Board: one thing on stage. Everything else is a subpage
      one tap away (#today/changes, #today/coming, #today/cards). */
-  const subOf = () => (location.hash.split('/')[1] ?? '') as '' | 'changes' | 'coming' | 'cards'
+  const subOf = () => (location.hash.split('/')[1] ?? '') as '' | 'changes' | 'coming' | 'cards' | 'deck' | 'todos'
   const [sub, setSub] = useState(subOf)
   useEffect(() => {
     const sync = () => setSub(subOf())
@@ -69,7 +78,7 @@ export default function HomeScreen() {
     return () => window.removeEventListener('hashchange', sync)
   }, [])
   const view = mvp ? sub : 'all'
-  const SUB_TITLE = { changes: 'What I changed', coming: 'Coming up', cards: 'Your cards' } as const
+  const SUB_TITLE = { changes: 'What I changed', coming: 'Coming up', cards: 'Your cards', deck: 'Daily deck', todos: 'To-dos' } as const
   const [aside, setAside] = useState('')
   const said = aside || now.why
   const deck = [...activeSkills()].sort((a, b) => ORDER[a.proof] - ORDER[b.proof]).slice(0, 5)
@@ -111,6 +120,7 @@ export default function HomeScreen() {
       <section className="h-side h-later" aria-label={view === 'changes' ? 'What I changed' : 'Coming up'}>
         {view === 'changes' && <ChangeCards titled={false} />}
         {view === 'all' && <h2>Coming up</h2>}
+        {view === 'coming' && mvp && <TodoList />}
         {view === 'coming' && <OutsideStep />}
         {view !== 'changes' && later.map((r) => (
           <a key={r.id} className="row-card" href={`#${r.href}`} onPointerEnter={(e) => touch(r.say, r.mood, e)} onPointerLeave={untouch} onFocus={(e) => touch(r.say, r.mood, e)} onBlur={untouch}>
@@ -139,9 +149,15 @@ export default function HomeScreen() {
       </section>
       )}
 
+      {mvp && view === 'deck' && <DailyDeck />}
+      {mvp && view === 'todos' && <TodoList />}
       {(view === 'all' || view === '') && (
       <section className="h-centre">
-        {calendarSlot ? (
+        {back ? (
+          <Comeback />
+        ) : door && doorCard ? (
+          <FirstQuestion card={doorCard} onDone={() => setDoor(false)} />
+        ) : calendarSlot ? (
           <CalendarStep phase={phase} />
         ) : (
         <>
@@ -218,7 +234,7 @@ export default function HomeScreen() {
         </>
         )}
 
-        {view === '' && <PeekTiles coming={later.length + 2} next={later[0]} />}
+        {view === '' && !back && !(door && doorCard) && <WeekBar small={comeback.on} />}
 
         {!mvp && (
         <div className="h-ask">
