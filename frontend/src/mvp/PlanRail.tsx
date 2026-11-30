@@ -71,7 +71,6 @@ export default function PlanRail({ onBranch, onJourney }: { onBranch: (id: strin
       {next && words && (
         <a className="pill accent block mv-rail-go" href={stockFor(next.id) ? `#board/${next.id}` : '#board'}>
           <span>
-            <small>Next</small>
             {words.title}
           </span>
           <Icon name="arrow" size={18} />

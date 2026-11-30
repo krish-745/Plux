@@ -158,7 +158,7 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
             ) : null
           case 'text':
             return on ? (
-              <text key={p.id} className={cx(cls, 'write-in')} x={p.x} y={p.y} style={{ ...delay(p.id), fontSize: p.size ?? 20, textAnchor: p.anchor ?? 'middle' }}>
+              <text key={p.id} className={cx(cls, 'write-in', { mono: p.mono })} x={p.x} y={p.y} style={{ ...delay(p.id), fontSize: p.size ?? 20, textAnchor: p.anchor ?? 'middle' }}>
                 {label}
               </text>
             ) : null

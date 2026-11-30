@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { journey } from '@/base/journey'
-import { evidenceFor, meetsBar, proofOf, record } from './evidence'
+import { LEVEL_UP, evidenceFor, levelUpFor, meetsBar, proofOf, record } from './evidence'
 import { resetAll } from './log'
 
 afterEach(() => resetAll())
@@ -40,4 +40,17 @@ describe('points follow strength (PTS-02..05)', () => {
     expect(again).toBe(0)
     expect(journey.points).toBe(before + full + half)
   })
+})
+
+describe('ECO-09: the level-up pays once', () => {
+  it('pays the Beginner bonus the first time a card reaches proven, and never again', () => {
+    const start = journey.points
+    const a = record({ card: 'sql', what: 'Your turn', strength: 'strong', item: 'turn', right: true })
+    const b = record({ card: 'sql', what: 'On your own', strength: 'strong', item: 'variant', right: true, unseenAlone: true })
+    const c = record({ card: 'sql', what: 'On your own', strength: 'strong', item: 'variant2', right: true, unseenAlone: true })
+    expect(b - a).toBe(LEVEL_UP.beginner)
+    expect(c).toBe(a)
+    expect(journey.points).toBe(start + a + b + c)
+  })
+  it('Advanced pays more', () => expect(levelUpFor({ advanced: true })).toBe(120))
 })

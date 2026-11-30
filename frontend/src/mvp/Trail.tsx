@@ -16,6 +16,8 @@ import { feel } from '@/base/theme'
 import { openSkill } from './holo/skill'
 import { ProtoPicker, useVariant, worstCase } from './ProtoPicker'
 import { goalsFor } from './tags'
+import { CupLetter, TrailPast } from './PlanMore'
+import { addedBack, trailNotes } from './planRules'
 import './screens-b.css'
 
 const VARIANTS = ['Path', 'Spine'] as const
@@ -52,13 +54,18 @@ function worst(stretches: Stretch[]): Stretch[] {
 }
 
 export default function Trail() {
-  useTrack(journey)
+  useTrack(journey, trailNotes)
   const [variant, setVariant] = useVariant(VARIANTS)
   const [round, setRound] = useState(0)
   const [facts, setFacts] = useState(false)
   const branches = activeBranches()
   let n = 0
   let stretches: Stretch[] = branches.map((b, bi) => ({ id: b.id, t: b.t, milestone: bi === branches.length - 1 && !!b.needs?.length, stops: skillsOf(b).map((s) => ({ s, i: n++ })) }))
+  /* TRL-08: a topic added back from the skip list joins the first stretch as a new stop */
+  const back = addedBack()
+  if (back.length && stretches[0]) {
+    stretches[0] = { ...stretches[0], stops: [...stretches[0].stops, ...back.map((x) => ({ s: { id: `skip-${x.id}`, t: x.t, art: 'tree', weight: 'stretch' as const, proof: 'new' as const, ev: 'Not tested yet', courses: [] }, i: n++ }))] }
+  }
   if (worstCase()) stretches = worst(stretches)
   const all = stretches.flatMap((x) => x.stops)
   const here = all.find((x) => x.s.proof !== 'proven')?.s.id
@@ -99,7 +106,7 @@ export default function Trail() {
                           aria-label={`${s.t}: ${proofLabel(s)}. ${evidenceLine(s)}${s.id === here ? ' You are here.' : ''}`}
                           onClick={(e) => {
                             feel(s.proof === 'proven' ? 'proven' : s.proof === 'fading' ? 'notYet' : 'listening', e.currentTarget)
-                            if (!s.id.startsWith('w-')) openSkill(e.currentTarget, s)
+                            if (!s.id.startsWith('w-') && !s.id.startsWith('skip-')) openSkill(e.currentTarget, s)
                           }}
                         >
                           <i aria-hidden="true" />
@@ -153,7 +160,9 @@ export default function Trail() {
             ))}
           </ul>
         )}
+        <CupLetter />
       </figure>
+      {all.length > 0 && <TrailPast />}
       <ProtoPicker names={VARIANTS} value={variant} onChange={(v: Variant) => setVariant(v)} onReplay={() => setRound((r) => r + 1)} />
     </div>
   )

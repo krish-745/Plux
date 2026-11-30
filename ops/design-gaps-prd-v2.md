@@ -26,54 +26,54 @@ These cut across every place. Fix them first, or every screen below needs rework
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Hello, AI disclosure | Partial | PLX-01, R-041 | "Meet your professor" exists; no fixed "Plux is an AI" line; still says professor | D0 |
-| Teach-a-junior opener and test-out | Missing | LOOP-23, R-021 | The first screen after hello. 3-question test-out on the named topic, first proof under 3 min. Needs a "claim nothing" path to a micro-lesson | **D0** |
-| Rapid fire | Partial | LOOP-20, LOOP-21, R-020 | `check` step has 2 questions. Needs 3 to 8, early stop, no score shown, voice or text, a "found one gap" moment | **D0** |
-| Goal pick, "Not sure yet" | Partial | YAP-01 | Goal tiles exist. "Not sure yet" must open Just talk and end in 2 or 3 trial journeys | D1 |
-| Interest vs evidence, fit band | Missing | IVE-01, R-022, R-340 | Side-by-side per goal, no fit score; "how much your courses cover" | D1 |
-| When-then moment, week target | Missing | WHEN-01, ECO-04, R-160 | Moment chips ("after dinner"), 2 to 7 proof-days a week | D2 |
-| First screen is a question | Missing | LOOP-28, R-197 | Every later open starts on one loaded question, with "Not now" | D1 |
+| Hello, AI disclosure | Exists | PLX-01, R-041 | "Meet Plux." with the fixed line "Plux is an AI. It can be wrong…" on /mvp; "professor" stays only on the frozen `/` | — |
+| Teach-a-junior opener and test-out | Exists | LOOP-23, R-021 | Built on wbs/1.10 (`mvp/onboard.ts`): teach tiles, a 3-question test-out with the first-evidence clock, and "Nothing yet" into a 3-minute micro-lesson | — |
+| Rapid fire | Exists | LOOP-20, LOOP-21, R-020 | 3 to 8 questions, early stop on the first gap, dots with no score, "Found one" with its card. Answers are taps; voice answers are deferred (handoff) | — |
+| Goal pick, "Not sure yet" | Exists | YAP-01 | "I'm not sure yet" opens a three-question talk (enjoy, tried, afraid) that ends in two or three trial journeys, worked out by code (`trialsFrom`) | — |
+| Interest vs evidence, fit band | Exists | IVE-01, R-022, R-340 | In Plan's Goals view (built with Plan). Day 0 has no evidence yet, so onboarding doesn't repeat it | — |
+| When-then moment, week target | Exists | WHEN-01, ECO-04, R-160 | Its own step after time: moment chips or a typed one, and 2 to 7 proof-days. The deck is labelled for the moment, and the ring and lapse line use the target | — |
+| First screen is a question | Exists | LOOP-28, R-197 | Built on wbs/1.10: the door question on Today (`doorAsked`), once a session, with "Not now" | — |
 
 ### Today
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Today layout | Partial | NAV-07, R-227 | Today has hand cards, Coming up, change cards, readiness. PRD wants one question, one next step, one "Also waiting" line with counts, and one number (proofs this week) plus the weekly ring. Today has more than that and needs cutting down | D1 |
-| Daily Deck (swipe) | Missing | DLY-01 to DLY-07, R-032, R-031 | Swipe cards: recall, teach-back, chocolate problem, outside check-in, insider, quest. Confidence tap. Finished-deck state. Exam-week quiet | **D0** |
-| Proactive to-dos | Partial | TODO-01 to TODO-04, R-038, R-125 | Coming up rows exist. Needs the to-do card (kind, why, place, time, how it's checked), Accept / Skip this with a reason, "Why this?", and the return check | **D0** |
-| Comeback | Missing | CMB-01 to CMB-04, R-048, R-195 | "Glad you're back" pose, warm-up question, optional "what got in the way?", smaller Today. Never a missed-day count | **D0** |
-| Streak, weekly ring, stop line | Partial | ECO-04, ECO-06, R-035, R-156, R-196 | Points and streak in the top bar. Needs the weekly ring with a 4-day target, the stop line with "Keep going", exam-day freeze | D1 |
-| Packs | Elsewhere (holo branch) | PACK-01 to PACK-09, R-150 | Holo pack opening is built. Needs charging and charged states, long-press contents, bronze, silver and gold looks, exam-week quiet | D1 |
-| Exam countdown | Partial | EXM-02, R-192 | A hard-coded mid-sem line. Needs real dates only, "When's your DS mid-sem?" ask, the after-exam "Which topics came up?" | D1 |
-| Continuity lines | Missing | KNW-20 to KNW-29, R-313, R-314 | Session-start line, promise-due chips, exam-passed chips, life-event line. One line, once, by code | D1 |
-| Weekly reckoning | Missing | OUT-13, KNW-25, PLX-10 | Monday: planned, proven, changed, one pattern, "anything outside?" | D2 |
-| Campus weather | Missing | OUT-12, R-143 | "This week is mad" link, 5-minute dose, what slips | D2 |
-| Class recap, .ics, booking | Missing | CLS-01, REM-01, REM-02, R-161, R-162, R-220 | Recap card after a class; end-of-session "Next: {moment}?" with a download | D2 |
+| Today layout | Exists | NAV-07, R-227 | Built: one question, one next step, one "Also waiting" line with counts (deck, to-dos, changes, packs), proofs this week with the ring. See ops/handoffs/2026-12-01-prd-v2-build.md | D1 |
+| Daily Deck (swipe) | Exists | DLY-01 to DLY-07, R-032, R-031 | Built (Today.tsx DailyDeck), plus the class recap card | **D0** |
+| Proactive to-dos | Exists | TODO-01 to TODO-04, R-038, R-125 | Built (Today.tsx TodoList): card, Accept / Skip with a reason, "Why this?", return check | **D0** |
+| Comeback | Exists | CMB-01 to CMB-04, R-048, R-195 | Built, now triggered by the CMB-01 lapse line (rhythm.ts) | **D0** |
+| Streak, weekly ring, stop line | Exists | ECO-04, ECO-06, R-035, R-156, R-196 | Ring with the week target; stop line with "Keep going" (points halve, ECO-10); exam and weather days excused from the gap | D1 |
+| Packs | Exists | PACK-01 to PACK-09, R-150 | Shelf (#today/packs): charging and charged, long-press contents, bronze, silver, gold, exam-week quiet; opens with the holo pack | D1 |
+| Exam countdown | Exists | EXM-02, R-192 | Header tile from real dates only, "When's your DS mid-sem?" ask, after-exam pick-up (R-313). Exam mode reordering the plan is deferred (handoff) | D1 |
+| Continuity lines | Exists | KNW-20 to KNW-29, R-313, R-314 | Exam, promise and life-event lines, one a day, by code (rhythm.ts) | D1 |
+| Weekly reckoning | Exists | OUT-13, KNW-25, PLX-10 | #today/week: day tiles, kept of planned, one pattern (3+ instances), "anything outside?" | D2 |
+| Campus weather | Exists | OUT-12, R-143 | "Slammed this week": 5-minute dose, what slips, Undo | D2 |
+| Class recap, .ics, booking | Exists | CLS-01, REM-01, REM-02, R-161, R-162, R-220 | Recap cards after a timetabled class; "Book the next one" downloads an .ics made in the browser | D2 |
 
 ### Plan
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| The trail (top to bottom, cup) | Missing | TRL-01 to TRL-07, R-037 | Today's Journey is a left-to-right tree of tiles. Needs a vertical trail: stops, "you are here", the cup filling with readiness, head start. Q-TRAIL: does it replace Plan's main view or sit as a tab? | **D0** |
-| Trail extras | Missing | TRL-03 to TRL-06, TRL-08, R-157, R-207, R-225 | Cup facts, the peek past the cup, the 404, letter to future you, skip list | D2 |
-| Plan nodes and cards with levels | Partial | MOD-01 to MOD-08, R-023, R-024, R-190, R-229 | See G3. Also "Counts for {n} goals", "Opens {n} cards", "In {n} of our {m} past papers", the honest radar tag | **D0** |
-| Change cards | Partial | R-014, R-254 | Exist. Need plain words always, before and after, the factor that moved, Undo | **D0** |
-| Degree, Skills, Fork | Exists | PLAN-01, v0.2 §5 | Fork and Degree exist. Fit band, interest vs evidence and override (R-340 to R-343) are new | D1 |
-| Deep-goal maps | Missing | 03g §4, KG-04 | Quant, Designer, Founder, UPSC and higher-studies maps. Today only the software journey is drawn in full | D1 |
-| CPI runway | Missing | OUT-14, R-142 | SPI needed per term, or "not reachable" | D2 |
-| Exam view: what this paper asks | Missing | EXM-03, R-199 | Topics by count with the student's proof word, "Mock this paper" | D1 |
+| The trail (top to bottom, cup) | Exists | TRL-01 to TRL-07, R-037 | Built (Trail.tsx), Plan's first view on /mvp; Q-TRAIL answered by the product lead 2026-11-30 | **D0** |
+| Trail extras | Exists | TRL-03 to TRL-06, TRL-08, R-157, R-207, R-225 | Sourced cup facts, the letter at the cup, the skip list with Add it back, the peek past the cup (scroll resists), the 404 with the next goal. Cup-full maintenance view deferred (handoff) | D2 |
+| Plan nodes and cards with levels | Exists | MOD-01 to MOD-08, R-023, R-024, R-190, R-229 | Levels and the four words; "Counts for", "Opens", "In n of our m past papers" (now gated per EXM-01); the honest radar tag on every card | **D0** |
+| Change cards | Exists | R-014, R-254 | ChangeCards: plain words, before and after, the factor, Undo; the Degree move toast on Plan | **D0** |
+| Degree, Skills, Fork | Exists | PLAN-01, v0.2 §5 | Plus the Goals view: interest and evidence side by side, the fit band, the override line, "Which do you want to test first?" (R-340, R-342 copy, R-343) | D1 |
+| Deep-goal maps | Exists | 03g §4, KG-04 | Quant, Designer, Founder, UPSC and higher studies, drawn in Goals with stops, how each is proven, and the goal mock. Not full personas yet (handoff) | D1 |
+| CPI runway | Exists | OUT-14, R-142 | Under Degree: CPI, credits, target; SPI per term or "Not reachable" with the best reachable target | D2 |
+| Exam view: what this paper asks | Exists | EXM-03, R-199 | #map/exam, from the exam tile: topics by count, the student's proof word, years on hover, gated; "Mock this paper" opens a 25-minute mock in its format | D1 |
 
 ### Board
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Lesson player and stock scenes | Exists | BRD-10 to BRD-14, R-043 | 8 components, 10 stock scenes, side question, Save to notes | — |
-| Pointer and focus tags | Missing | BRD-22, BT-01 to BT-13, R-044 | Pencil points at the element before the word | **D0** |
-| Check first, then the lesson | Missing | LOOP-29 | Opening check; a pass proves the card and skips the lesson; a miss starts at the right step | D1 |
-| Generated lesson states | Missing | BRD-20, R-045, R-139 | "Drawing it out" thinking pose past 600 ms, fallback to stock without a seam, cached replay | D1 |
-| New components | Missing | BRD-21, R-140 | Timeline, source quote, argument map, case card, flowchart, chart, code runner, in the Board look | D1 |
-| Level-up moment, stamps | Missing | ECO-09, ECO-11 | "+{points}" and stamp after a pass; level-up moment | D1 |
-| Plux gets quieter, Catch it | Missing | BRD-24, BRD-25, R-223, R-224 | P2 | D2 |
+| Lesson player and stock scenes | Exists | BRD-10 to BRD-14, R-043 | 15 components, 17 stock scenes, side question, Save to notes | — |
+| Pointer and focus tags | Exists | BRD-22, BT-01 to BT-13, R-044 | Built on wbs/1.10: focus tags in `scenes/focus.ts`, linted by the validator; the pencil arrives before the word | — |
+| Check first, then the lesson | Exists | LOOP-29 | Built on wbs/1.10: `openCheck` and `missStart` in `scenes/arc.ts`, tested in `checkfirst.test.ts` | — |
+| Generated lesson states | Exists | BRD-20, R-045, R-139 | Thinking pose past 600 ms, stock fallback, and now a per-card cached replay that opens in one step, with the next two cards written ahead. R-045's 20-lesson run needs the backend writer (handoff) | — |
+| New components | Partial | BRD-21, R-140 | BRD-21's seven are built with stock scenes (`scenes/wide.ts`). R-140's audit kinds (graph traversal, sorting trace, probability tree, confusion matrix) are deferred, see the handoff | D1 |
+| Level-up moment, stamps | Exists | ECO-09, ECO-11 | The proven reveal, +points with the level-up bonus paid once (25 or 120), and the First try, Called it and Level up stamps. Other ECO-11 stamps belong to the stamp book on You | — |
+| Plux gets quieter, Catch it | Missing | BRD-24, BRD-25, R-223, R-224 | P2, outside every slice (`10` line 191). Deferred with its cost in the handoff | D2 |
 
 ### Arena (new place)
 

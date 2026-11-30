@@ -4,6 +4,7 @@
  * All of it is code. No model picks a question, grades an answer or decides when to stop.
  */
 import type { PersonaId, Proof } from '@/base/journey'
+import type { JourneyId } from './prefs'
 
 export interface Q { skill: string; ask: string; code?: string; options: string[]; right: string }
 export const DONT = 'Don’t know'
@@ -143,4 +144,53 @@ export function clearOnb() {
   } catch {
     /* nothing saved */
   }
+}
+
+/* ── YAP-01: the front door for the undecided ──
+ * "Not sure yet" opens a short talk: what you enjoy, what you've tried, what you're afraid of. Code turns the answers
+ * into two or three trial journeys, never a commitment. The fear doesn't steer the trials; Plux answers it. */
+
+export interface UnsureQ { id: 'enjoy' | 'tried' | 'afraid'; ask: string; options: { t: string; leans: JourneyId[] }[] }
+export const UNSURE: UnsureQ[] = [
+  { id: 'enjoy', ask: 'What do you lose track of time doing?', options: [
+    { t: 'Building something that works', leans: ['sde', 'ai'] },
+    { t: 'Making things look right', leans: ['design'] },
+    { t: 'Working out what people need', leans: ['pm', 'design'] },
+    { t: 'Poking at data', leans: ['ai'] }
+  ] },
+  { id: 'tried', ask: 'What have you tried, even once?', options: [
+    { t: 'A coding contest', leans: ['sde'] },
+    { t: 'Running a club event', leans: ['pm'] },
+    { t: 'A poster or a fest design', leans: ['design'] },
+    { t: 'An ML course', leans: ['ai'] },
+    { t: 'Nothing yet', leans: [] }
+  ] },
+  { id: 'afraid', ask: 'And what worries you most about picking?', options: [
+    { t: 'Wasting a year on the wrong thing', leans: [] },
+    { t: 'AI taking the job', leans: [] },
+    { t: 'Not being good enough', leans: [] },
+    { t: 'Falling behind friends', leans: [] }
+  ] }
+]
+/** What Plux says back to the fear, in one line. It never promises an outcome. */
+export const FEAR_LINE: Record<string, string> = {
+  'Wasting a year on the wrong thing': 'That’s why these are trials. Two weeks each, and your checks say which one fits.',
+  'AI taking the job': 'Every card says whether AI makes it easier or leans on a human edge, so you’ll see it per skill, not as a rumour.',
+  'Not being good enough': 'Good enough is a bar you can see here. Each card says what proves it.',
+  'Falling behind friends': 'Your plan only compares you with your own last week.'
+}
+const ORDER: JourneyId[] = ['sde', 'pm', 'ai', 'design']
+/** Two or three trial journeys from the answers: every journey an answer leans to, most-leaned first, ties in the
+ *  catalogue's order. Fewer than two leans are topped up from the journeys with plans, so the student always has two. */
+export function trialsFrom(picks: string[]): JourneyId[] {
+  const score = new Map<JourneyId, number>()
+  for (const q of UNSURE) for (const o of q.options) if (picks.includes(o.t)) for (const j of o.leans) score.set(j, (score.get(j) ?? 0) + 1)
+  const ranked = ORDER.filter((j) => score.has(j)).sort((a, b) => score.get(b)! - score.get(a)! || ORDER.indexOf(a) - ORDER.indexOf(b))
+  for (const j of ['sde', 'pm'] as JourneyId[]) if (ranked.length < 2 && !ranked.includes(j)) ranked.push(j)
+  return ranked.slice(0, 3)
+}
+/** Why each trial is there, from the answers that led to it. */
+export function trialWhy(j: JourneyId, picks: string[]) {
+  const from = UNSURE.flatMap((q) => q.options).filter((o) => picks.includes(o.t) && o.leans.includes(j)).map((o) => o.t.charAt(0).toLowerCase() + o.t.slice(1))
+  return from.length ? `You said: ${from.join('; ')}.` : 'A second door, so you’re comparing two.'
 }

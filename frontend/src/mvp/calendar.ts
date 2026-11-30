@@ -31,3 +31,8 @@ export const PHASE_WORD: Record<Phase, string> = {
   registration: 'Registration week',
   results: 'Results are out'
 }
+
+/** The timetable (CLS-01, from `seed/timeslot.csv` once it lands): which class runs on which weekday (0 is Sunday). */
+export const CLASSES = [{ course: 'CS310', t: 'Operating Systems', card: 'sched', days: [1, 3, 4], at: '10:00' }]
+/** The class that ran on `day`, if any. Day 0 is a Thursday. */
+export const classOn = (day: number) => CLASSES.find((c) => c.days.includes((((4 + day) % 7) + 7) % 7)) ?? null

@@ -17,13 +17,14 @@ import { reveal } from './reveal'
 import { useTrack } from './store'
 import { useMvp } from '@/mvp/edition'
 import { JOURNEYS, prefs, type JourneyId, type Voice } from '@/mvp/prefs'
+import { UnsureTalk, WhenThen } from '@/mvp/Unsure'
 import { PROOF_WORD, evidenceLine, proofLabel } from './journey'
 import { DONT as DONT_MVP, MICRO, TEACH, TESTOUT, clearOnb, clock, gapOf, isRight, loadOnb, rapidDone, rapidFor, saveOnb, testoutLine, testoutProof, type Answer, type Q as MQ } from '@/mvp/onboard'
 import '@/mvp/screens-b.css'
 
 const STEPS_ROOT = ['meet', 'who', 'goal', 'sharpen', 'background', 'claim', 'check', 'time', 'voice', 'reveal'] as const
 /* /mvp (LOOP-21, `03c` §3.1): proof before the goal. Teach-a-junior and its test-out come first, rapid fire after the goal. */
-const STEPS_MVP = ['meet', 'who', 'teach', 'testout', 'goal', 'sharpen', 'background', 'rapid', 'time', 'voice', 'reveal'] as const
+const STEPS_MVP = ['meet', 'who', 'teach', 'testout', 'goal', 'sharpen', 'background', 'rapid', 'time', 'when', 'voice', 'reveal'] as const
 type StepId = (typeof STEPS_ROOT)[number] | (typeof STEPS_MVP)[number]
 const GOALS: { id: PersonaId; art: string; t: string; s: string; prev: string[] }[] = [
   { id: 'sde', art: 'code', t: 'Software engineer', s: 'Placements, backend, product companies', prev: ['Search trees', 'Databases', 'Mock rounds'] },
@@ -78,9 +79,9 @@ const TIMES = [
   { id: 'A proper sit-down', line: 'An hour or more', art: 'lamp', mood: 'proven' as MoodId }
 ]
 /** These steps drop the card: big tiles straight on the sky, Continue right under them. */
-const OPEN = ['goal', 'background', 'claim', 'time', 'check', 'teach', 'testout', 'rapid']
+const OPEN = ['goal', 'background', 'claim', 'time', 'when', 'check', 'teach', 'testout', 'rapid']
 /** What it looks like while each step is up. */
-const STEP_MOOD: Partial<Record<StepId, MoodId>> = { who: 'listening', goal: 'asking', sharpen: 'asking', background: 'listening', claim: 'asking', check: 'asking', teach: 'asking', testout: 'asking', rapid: 'listening' }
+const STEP_MOOD: Partial<Record<StepId, MoodId>> = { who: 'listening', goal: 'asking', sharpen: 'asking', background: 'listening', claim: 'asking', check: 'asking', teach: 'asking', testout: 'asking', rapid: 'listening', when: 'asking' }
 const MISSING: Record<string, string> = { teach: 'Pick one, or “Nothing yet”', testout: 'Pick an answer. “Don’t know” counts', rapid: 'Tap an answer. “Don’t know” is fine', who: 'Tick both to carry on', goal: 'Pick one', background: 'Pick your branch and year', voice: 'Pick how I should sound', time: 'Pick a time and your electives', check: 'Pick an answer. “Don’t know” counts', sharpen: 'Answer the last one first', reveal: 'Nearly there' }
 const VOICE_MOOD: Record<string, MoodId> = { Warm: 'right', Crisp: 'listening', Strict: 'strict' }
 const MEET = ['Stuck on a problem? Show me.', "I'll explain it another way until it clicks.", 'And you can just talk to me, any time.']
@@ -94,7 +95,7 @@ export default function OnboardingScreen() {
   useTrack(journey, prefs)
   const mvp = useMvp()
   const STEPS: readonly StepId[] = mvp ? STEPS_MVP : STEPS_ROOT
-  const SECTION_ENDS = mvp ? [4, 8, 11] : [3, 7, 10]
+  const SECTION_ENDS = mvp ? [4, 8, 12] : [3, 7, 10]
   /* ONB resume on /mvp: a student who left part-way comes back to the step they left. */
   const [saved] = useState(() => (mvp ? loadOnb() : null))
   const [at, setAt] = useState(() => Math.min(saved?.at ?? 0, STEPS.length - 1))
@@ -317,6 +318,21 @@ export default function OnboardingScreen() {
   }
   /* a radio picked by click or arrow key: the guide looks at the one now checked */
   const picked = (group: string, id: string) => document.querySelector(`[data-pick='${group}'] [data-value='${CSS.escape(id)}']`) ?? document.body
+  /* YAP-01: "I'm not sure yet" opens a short talk that ends in two or three trials. The first trial with a plan leads,
+     the others ride along as "also exploring"; nothing is a commitment. */
+  const [unsure, setUnsure] = useState(false)
+  function endUnsure(trials: JourneyId[]) {
+    const lead = (trials.find((j) => j === 'sde' || j === 'pm') ?? 'sde') as PersonaId
+    setClaims([])
+    setResults([])
+    setFits([])
+    setGoal(lead)
+    journey.personaId = lead
+    prefs.also = trials.filter((j) => j !== lead).slice(0, 2)
+    prefs.notSure = true
+    setUnsure(false)
+    guide.current?.react('cheer')
+  }
   /* ONB-04 on /mvp: up to three journeys in all, the picked tile leading. "Not sure" is an answer too. */
   function toggleAlso(id: JourneyId) {
     prefs.notSure = false
@@ -493,8 +509,8 @@ export default function OnboardingScreen() {
               ) : step === 'testout' ? (
                 inBeats ? (
                   <div key={`beat${beat}`} className="b-micro">
-                    <p className="b-kicker">A 3-minute lesson · {beat + 1} of {MICRO.beats.length + 1}</p>
                     <h1>{MICRO.beats[beat]!.say}</h1>
+                    <p className="sub">A 3-minute lesson, {beat + 1} of {MICRO.beats.length + 1}.</p>
                     <ol className="b-boxes" aria-label="An array of four boxes">
                       {MICRO.beats[beat]!.show.map((x, i) => (
                         <li key={x} style={{ '--i': i } as CSSProperties}>
@@ -581,8 +597,8 @@ export default function OnboardingScreen() {
                 ) : (
                   <>
                     <div key={queue[rapid.length]?.ask} className="b-rapid-q">
-                      <p className="b-kicker">Rapid fire · no score, just where to start</p>
                       <h1>{queue[rapid.length]?.ask}</h1>
+                      <p className="sub">No score. Just where to start.</p>
                     </div>
                     {/* progress without a score (LOOP-20): the dots fill, but never say right or wrong */}
                     <ol className="b-dots" aria-label={`Question ${rapid.length + 1}, up to ${queue.length}`}>
@@ -630,6 +646,8 @@ export default function OnboardingScreen() {
                     </Checkbox>
                   </div>
                 </>
+              ) : step === 'goal' && mvp && unsure ? (
+                <UnsureTalk onDone={endUnsure} />
               ) : step === 'goal' ? (
                 <>
                   <div ref={reveal} className="t-stagger">
@@ -650,6 +668,11 @@ export default function OnboardingScreen() {
                       </Radio>
                     ))}
                   </RadioGroup>
+                  {mvp && !goal && (
+                    <button type="button" className="b-quiet ob-notsure" data-req="YAP-01" onClick={() => setUnsure(true)}>
+                      I’m not sure yet
+                    </button>
+                  )}
                   {mvp && goal && (
                     <div className="mv-also" data-req="ONB-04">
                       <p id="mv-also-h">
@@ -814,6 +837,15 @@ export default function OnboardingScreen() {
                       )}
                     </Transition>
                   </div>
+                </>
+              ) : step === 'when' ? (
+                <>
+                  {/* WHEN-01: after the first proof, one question. The deck and the booking follow the moment. */}
+                  <div ref={reveal} className="t-stagger">
+                    <h1 className="t-stagger-line t-stagger-line--1">When’s your deck?</h1>
+                    <p className="sub t-stagger-line t-stagger-line--2">Pick a moment, not a time. Moments survive a changed timetable.</p>
+                  </div>
+                  <WhenThen />
                 </>
               ) : step === 'time' ? (
                 <>

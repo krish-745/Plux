@@ -149,7 +149,7 @@ export default function ForkScreen() {
           <p className="muted">Three ways to settle that. I’d pick the one marked, but it’s your call.</p>
           <ul className="mv-paths">
             {PATHS.map((p) => (
-              <li key={p.id} className={cx({ pick: p.pick })}>
+              <li key={p.id} className={cx({ 'is-pick': p.pick })}>
                 <b>{p.t}</b>
                 <small>{p.s}</small>
                 <small className="mv-f">{p.f}</small>

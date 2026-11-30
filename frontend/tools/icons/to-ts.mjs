@@ -5,7 +5,7 @@ const dir = new URL('../../src/base/icons/', import.meta.url)
 const out = {}
 /* Whimsy: each icon has one alive part, which does the one thing it means when its control is hovered (icons-motion.css).
    The lint allows only geometry on elements, so the part is marked here, by element order, after the build. */
-const ALIVE = { sunrise: [1, 2, 3, 4], clock: [1], lock: [1], sound: [1, 2], trash: [0], user: [0], exit: [1, 2], route: [2], list: [0, 1, 2], keyboard: [1, 2, 3] }
+const ALIVE = { sunrise: [1, 2, 3, 4], clock: [1], lock: [1], sound: [1, 2], trash: [0], user: [0], exit: [1, 2], route: [2], list: [0, 1, 2], keyboard: [1, 2, 3], storm: [1], pack: [1], calendar: [2, 3] }
 const mark = (name, body) => {
   const idx = ALIVE[name]
   if (!idx) return body

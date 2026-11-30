@@ -28,6 +28,8 @@
 .sb-part.lit rect { fill: color-mix(in srgb, var(--good) 18%, transparent); stroke: var(--good); }
 .sb-part.mark rect { fill: color-mix(in srgb, var(--accent) 14%, transparent); }
 .sb-text { font-family: var(--ui); }
+/* BRD-21 code runner: code reads in a fixed-width face, with spaces kept so the indent shows. */
+.sb-text.mono { font-family: var(--mono, ui-monospace, 'SF Mono', Menlo, monospace); white-space: pre; }
 text.sb-text { fill: var(--soft); }
 .sb-text.lit { fill: var(--good); }
 .sb-landed .ink { stroke: var(--good); }

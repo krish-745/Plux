@@ -1,6 +1,6 @@
 /**
- * What PRD v2 still needs from design, view by view. Generated from `ops/design-gaps-prd-v2.md` (section 2) on
- * 2026-11-30; regenerate when that note changes, don't edit rows here. The review strip and the Studio read it.
+ * What PRD v2 still needs from design, view by view. Generated from `ops/design-gaps-prd-v2.md` (section 2) by
+ * `node tools/gen-plan.mjs`; regenerate when that note changes, don't edit rows here. The review strip and the Studio read it.
  */
 export interface PlannedView {
   id: string
@@ -29,58 +29,58 @@ export const PLACES: Place[] = [
       {
         "id": "onboarding-hello-ai-disclosure",
         "name": "Hello, AI disclosure",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "PLX-01, R-041",
-        "lacking": "\"Meet your professor\" exists; no fixed \"Plux is an AI\" line; still says professor",
-        "pri": "D0"
+        "lacking": "\"Meet Plux.\" with the fixed line \"Plux is an AI. It can be wrong…\" on /mvp; \"professor\" stays only on the frozen /",
+        "pri": "—"
       },
       {
         "id": "onboarding-teach-a-junior-opener-and-test-out",
         "name": "Teach-a-junior opener and test-out",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "LOOP-23, R-021",
-        "lacking": "The first screen after hello. 3-question test-out on the named topic, first proof under 3 min. Needs a \"claim nothing\" path to a micro-lesson",
-        "pri": "D0"
+        "lacking": "Built on wbs/1.10 (mvp/onboard.ts): teach tiles, a 3-question test-out with the first-evidence clock, and \"Nothing yet\" into a 3-minute micro-lesson",
+        "pri": "—"
       },
       {
         "id": "onboarding-rapid-fire",
         "name": "Rapid fire",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "LOOP-20, LOOP-21, R-020",
-        "lacking": "check step has 2 questions. Needs 3 to 8, early stop, no score shown, voice or text, a \"found one gap\" moment",
-        "pri": "D0"
+        "lacking": "3 to 8 questions, early stop on the first gap, dots with no score, \"Found one\" with its card. Answers are taps; voice answers are deferred (handoff)",
+        "pri": "—"
       },
       {
         "id": "onboarding-goal-pick-not-sure-yet",
         "name": "Goal pick, \"Not sure yet\"",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "YAP-01",
-        "lacking": "Goal tiles exist. \"Not sure yet\" must open Just talk and end in 2 or 3 trial journeys",
-        "pri": "D1"
+        "lacking": "\"I'm not sure yet\" opens a three-question talk (enjoy, tried, afraid) that ends in two or three trial journeys, worked out by code (trialsFrom)",
+        "pri": "—"
       },
       {
         "id": "onboarding-interest-vs-evidence-fit-band",
         "name": "Interest vs evidence, fit band",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "IVE-01, R-022, R-340",
-        "lacking": "Side-by-side per goal, no fit score; \"how much your courses cover\"",
-        "pri": "D1"
+        "lacking": "In Plan's Goals view (built with Plan). Day 0 has no evidence yet, so onboarding doesn't repeat it",
+        "pri": "—"
       },
       {
         "id": "onboarding-when-then-moment-week-target",
         "name": "When-then moment, week target",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "WHEN-01, ECO-04, R-160",
-        "lacking": "Moment chips (\"after dinner\"), 2 to 7 proof-days a week",
-        "pri": "D2"
+        "lacking": "Its own step after time: moment chips or a typed one, and 2 to 7 proof-days. The deck is labelled for the moment, and the ring and lapse line use the target",
+        "pri": "—"
       },
       {
         "id": "onboarding-first-screen-is-a-question",
         "name": "First screen is a question",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "LOOP-28, R-197",
-        "lacking": "Every later open starts on one loaded question, with \"Not now\"",
-        "pri": "D1"
+        "lacking": "Built on wbs/1.10: the door question on Today (doorAsked), once a session, with \"Not now\"",
+        "pri": "—"
       }
     ]
   },
@@ -93,89 +93,89 @@ export const PLACES: Place[] = [
       {
         "id": "today-today-layout",
         "name": "Today layout",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "NAV-07, R-227",
-        "lacking": "Today has hand cards, Coming up, change cards, readiness. PRD wants one question, one next step, one \"Also waiting\" line with counts, and one number (proofs this week) plus the weekly ring. Today has more than that and needs cutting down",
+        "lacking": "Built: one question, one next step, one \"Also waiting\" line with counts (deck, to-dos, changes, packs), proofs this week with the ring. See ops/handoffs/2026-12-01-prd-v2-build.md",
         "pri": "D1"
       },
       {
         "id": "today-daily-deck-swipe",
         "name": "Daily Deck (swipe)",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "DLY-01 to DLY-07, R-032, R-031",
-        "lacking": "Swipe cards: recall, teach-back, chocolate problem, outside check-in, insider, quest. Confidence tap. Finished-deck state. Exam-week quiet",
+        "lacking": "Built (Today.tsx DailyDeck), plus the class recap card",
         "pri": "D0"
       },
       {
         "id": "today-proactive-to-dos",
         "name": "Proactive to-dos",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "TODO-01 to TODO-04, R-038, R-125",
-        "lacking": "Coming up rows exist. Needs the to-do card (kind, why, place, time, how it's checked), Accept / Skip this with a reason, \"Why this?\", and the return check",
+        "lacking": "Built (Today.tsx TodoList): card, Accept / Skip with a reason, \"Why this?\", return check",
         "pri": "D0"
       },
       {
         "id": "today-comeback",
         "name": "Comeback",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "CMB-01 to CMB-04, R-048, R-195",
-        "lacking": "\"Glad you're back\" pose, warm-up question, optional \"what got in the way?\", smaller Today. Never a missed-day count",
+        "lacking": "Built, now triggered by the CMB-01 lapse line (rhythm.ts)",
         "pri": "D0"
       },
       {
         "id": "today-streak-weekly-ring-stop-line",
         "name": "Streak, weekly ring, stop line",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "ECO-04, ECO-06, R-035, R-156, R-196",
-        "lacking": "Points and streak in the top bar. Needs the weekly ring with a 4-day target, the stop line with \"Keep going\", exam-day freeze",
+        "lacking": "Ring with the week target; stop line with \"Keep going\" (points halve, ECO-10); exam and weather days excused from the gap",
         "pri": "D1"
       },
       {
         "id": "today-packs",
         "name": "Packs",
-        "status": "Elsewhere (holo branch)",
+        "status": "Exists",
         "rows": "PACK-01 to PACK-09, R-150",
-        "lacking": "Holo pack opening is built. Needs charging and charged states, long-press contents, bronze, silver and gold looks, exam-week quiet",
+        "lacking": "Shelf (#today/packs): charging and charged, long-press contents, bronze, silver, gold, exam-week quiet; opens with the holo pack",
         "pri": "D1"
       },
       {
         "id": "today-exam-countdown",
         "name": "Exam countdown",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "EXM-02, R-192",
-        "lacking": "A hard-coded mid-sem line. Needs real dates only, \"When's your DS mid-sem?\" ask, the after-exam \"Which topics came up?\"",
+        "lacking": "Header tile from real dates only, \"When's your DS mid-sem?\" ask, after-exam pick-up (R-313). Exam mode reordering the plan is deferred (handoff)",
         "pri": "D1"
       },
       {
         "id": "today-continuity-lines",
         "name": "Continuity lines",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "KNW-20 to KNW-29, R-313, R-314",
-        "lacking": "Session-start line, promise-due chips, exam-passed chips, life-event line. One line, once, by code",
+        "lacking": "Exam, promise and life-event lines, one a day, by code (rhythm.ts)",
         "pri": "D1"
       },
       {
         "id": "today-weekly-reckoning",
         "name": "Weekly reckoning",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "OUT-13, KNW-25, PLX-10",
-        "lacking": "Monday: planned, proven, changed, one pattern, \"anything outside?\"",
+        "lacking": "#today/week: day tiles, kept of planned, one pattern (3+ instances), \"anything outside?\"",
         "pri": "D2"
       },
       {
         "id": "today-campus-weather",
         "name": "Campus weather",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "OUT-12, R-143",
-        "lacking": "\"This week is mad\" link, 5-minute dose, what slips",
+        "lacking": "\"Slammed this week\": 5-minute dose, what slips, Undo",
         "pri": "D2"
       },
       {
         "id": "today-class-recap-ics-booking",
         "name": "Class recap, .ics, booking",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "CLS-01, REM-01, REM-02, R-161, R-162, R-220",
-        "lacking": "Recap card after a class; end-of-session \"Next: {moment}?\" with a download",
+        "lacking": "Recap cards after a timetabled class; \"Book the next one\" downloads an .ics made in the browser",
         "pri": "D2"
       }
     ]
@@ -189,33 +189,33 @@ export const PLACES: Place[] = [
       {
         "id": "plan-the-trail-top-to-bottom-cup",
         "name": "The trail (top to bottom, cup)",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "TRL-01 to TRL-07, R-037",
-        "lacking": "Today's Journey is a left-to-right tree of tiles. Needs a vertical trail: stops, \"you are here\", the cup filling with readiness, head start. Q-TRAIL: does it replace Plan's main view or sit as a tab?",
+        "lacking": "Built (Trail.tsx), Plan's first view on /mvp; Q-TRAIL answered by the product lead 2026-11-30",
         "pri": "D0"
       },
       {
         "id": "plan-trail-extras",
         "name": "Trail extras",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "TRL-03 to TRL-06, TRL-08, R-157, R-207, R-225",
-        "lacking": "Cup facts, the peek past the cup, the 404, letter to future you, skip list",
+        "lacking": "Sourced cup facts, the letter at the cup, the skip list with Add it back, the peek past the cup (scroll resists), the 404 with the next goal. Cup-full maintenance view deferred (handoff)",
         "pri": "D2"
       },
       {
         "id": "plan-plan-nodes-and-cards-with-levels",
         "name": "Plan nodes and cards with levels",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "MOD-01 to MOD-08, R-023, R-024, R-190, R-229",
-        "lacking": "See G3. Also \"Counts for {n} goals\", \"Opens {n} cards\", \"In {n} of our {m} past papers\", the honest radar tag",
+        "lacking": "Levels and the four words; \"Counts for\", \"Opens\", \"In n of our m past papers\" (now gated per EXM-01); the honest radar tag on every card",
         "pri": "D0"
       },
       {
         "id": "plan-change-cards",
         "name": "Change cards",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "R-014, R-254",
-        "lacking": "Exist. Need plain words always, before and after, the factor that moved, Undo",
+        "lacking": "ChangeCards: plain words, before and after, the factor, Undo; the Degree move toast on Plan",
         "pri": "D0"
       },
       {
@@ -223,31 +223,31 @@ export const PLACES: Place[] = [
         "name": "Degree, Skills, Fork",
         "status": "Exists",
         "rows": "PLAN-01, v0.2 §5",
-        "lacking": "Fork and Degree exist. Fit band, interest vs evidence and override (R-340 to R-343) are new",
+        "lacking": "Plus the Goals view: interest and evidence side by side, the fit band, the override line, \"Which do you want to test first?\" (R-340, R-342 copy, R-343)",
         "pri": "D1"
       },
       {
         "id": "plan-deep-goal-maps",
         "name": "Deep-goal maps",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "03g §4, KG-04",
-        "lacking": "Quant, Designer, Founder, UPSC and higher-studies maps. Today only the software journey is drawn in full",
+        "lacking": "Quant, Designer, Founder, UPSC and higher studies, drawn in Goals with stops, how each is proven, and the goal mock. Not full personas yet (handoff)",
         "pri": "D1"
       },
       {
         "id": "plan-cpi-runway",
         "name": "CPI runway",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "OUT-14, R-142",
-        "lacking": "SPI needed per term, or \"not reachable\"",
+        "lacking": "Under Degree: CPI, credits, target; SPI per term or \"Not reachable\" with the best reachable target",
         "pri": "D2"
       },
       {
         "id": "plan-exam-view-what-this-paper-asks",
         "name": "Exam view: what this paper asks",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "EXM-03, R-199",
-        "lacking": "Topics by count with the student's proof word, \"Mock this paper\"",
+        "lacking": "#map/exam, from the exam tile: topics by count, the student's proof word, years on hover, gated; \"Mock this paper\" opens a 25-minute mock in its format",
         "pri": "D1"
       }
     ]
@@ -263,55 +263,55 @@ export const PLACES: Place[] = [
         "name": "Lesson player and stock scenes",
         "status": "Exists",
         "rows": "BRD-10 to BRD-14, R-043",
-        "lacking": "8 components, 10 stock scenes, side question, Save to notes",
+        "lacking": "15 components, 17 stock scenes, side question, Save to notes",
         "pri": "—"
       },
       {
         "id": "board-pointer-and-focus-tags",
         "name": "Pointer and focus tags",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "BRD-22, BT-01 to BT-13, R-044",
-        "lacking": "Pencil points at the element before the word",
-        "pri": "D0"
+        "lacking": "Built on wbs/1.10: focus tags in scenes/focus.ts, linted by the validator; the pencil arrives before the word",
+        "pri": "—"
       },
       {
         "id": "board-check-first-then-the-lesson",
         "name": "Check first, then the lesson",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "LOOP-29",
-        "lacking": "Opening check; a pass proves the card and skips the lesson; a miss starts at the right step",
-        "pri": "D1"
+        "lacking": "Built on wbs/1.10: openCheck and missStart in scenes/arc.ts, tested in checkfirst.test.ts",
+        "pri": "—"
       },
       {
         "id": "board-generated-lesson-states",
         "name": "Generated lesson states",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "BRD-20, R-045, R-139",
-        "lacking": "\"Drawing it out\" thinking pose past 600 ms, fallback to stock without a seam, cached replay",
-        "pri": "D1"
+        "lacking": "Thinking pose past 600 ms, stock fallback, and now a per-card cached replay that opens in one step, with the next two cards written ahead. R-045's 20-lesson run needs the backend writer (handoff)",
+        "pri": "—"
       },
       {
         "id": "board-new-components",
         "name": "New components",
-        "status": "Missing",
+        "status": "Partial",
         "rows": "BRD-21, R-140",
-        "lacking": "Timeline, source quote, argument map, case card, flowchart, chart, code runner, in the Board look",
+        "lacking": "BRD-21's seven are built with stock scenes (scenes/wide.ts). R-140's audit kinds (graph traversal, sorting trace, probability tree, confusion matrix) are deferred, see the handoff",
         "pri": "D1"
       },
       {
         "id": "board-level-up-moment-stamps",
         "name": "Level-up moment, stamps",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "ECO-09, ECO-11",
-        "lacking": "\"+{points}\" and stamp after a pass; level-up moment",
-        "pri": "D1"
+        "lacking": "The proven reveal, +points with the level-up bonus paid once (25 or 120), and the First try, Called it and Level up stamps. Other ECO-11 stamps belong to the stamp book on You",
+        "pri": "—"
       },
       {
         "id": "board-plux-gets-quieter-catch-it",
         "name": "Plux gets quieter, Catch it",
         "status": "Missing",
         "rows": "BRD-24, BRD-25, R-223, R-224",
-        "lacking": "P2",
+        "lacking": "P2, outside every slice (10 line 191). Deferred with its cost in the handoff",
         "pri": "D2"
       }
     ]
@@ -320,7 +320,7 @@ export const PLACES: Place[] = [
     "id": "arena",
     "label": "Arena",
     "isNew": true,
-    "screen": null,
+    "screen": "arena",
     "views": [
       {
         "id": "arena-arena-home",
@@ -384,7 +384,7 @@ export const PLACES: Place[] = [
     "id": "notebook",
     "label": "Notebook",
     "isNew": true,
-    "screen": null,
+    "screen": "notebook",
     "views": [
       {
         "id": "notebook-course-notebook-slice-a",
@@ -507,7 +507,7 @@ export const PLACES: Place[] = [
         "pri": "D1 (if the spike passed)"
       },
       {
-        "id": "dock-off-the-record-keep-this-abuse-and-distr",
+        "id": "dock-off-the-record-keep-this-abuse-and-distress-lines",
         "name": "Off the record, Keep this, abuse and distress lines",
         "status": "Missing",
         "rows": "KNW-32, KNW-35, PLX-02, PLX-06, R-303, R-306",

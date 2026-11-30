@@ -15,8 +15,9 @@ import { cx } from '@/base/cx'
 import { activeSkills, journey } from '@/base/journey'
 import { useTrack } from '@/base/store'
 import { feel, rest } from '@/base/theme'
-import { KIND_WORD, SKIP_WHY, GOT_IN_WAY, WEEK_TARGET, acceptTodo, answer, todaysDeck, checkTodo, comeback, deckState, finish, examWeek, gotInWay, keepCard, left, openTodos, pass, proofDays, skip, skipTodo, teachBack, todos, warmUp, week, type DeckCard, type Todo } from './deck'
+import { KIND_WORD, SKIP_WHY, GOT_IN_WAY, acceptTodo, answer, todaysDeck, checkTodo, comeback, deckState, finish, examWeek, gotInWay, keepCard, left, openTodos, pass, proofDays, skip, skipTodo, teachBack, todos, warmUp, week, type DeckCard, type Todo } from './deck'
 import { log, openChanges } from './log'
+import { packsQuiet, rhythm, spend, unopened, packs } from './rhythm'
 import { ProtoPicker, useVariant } from './ProtoPicker'
 import './screens-b.css'
 
@@ -26,10 +27,10 @@ export function WeekRing({ size = 44 }: { size?: number }) {
   const n = proofDays()
   return (
     <svg className="b-ring" viewBox="0 0 44 44" width={size} height={size} aria-hidden="true">
-      {Array.from({ length: WEEK_TARGET }, (_, i) => {
+      {Array.from({ length: week.target }, (_, i) => {
         const gap = 0.05
-        const a0 = (i / WEEK_TARGET + gap / 2) * Math.PI * 2 - Math.PI / 2
-        const a1 = ((i + 1) / WEEK_TARGET - gap / 2) * Math.PI * 2 - Math.PI / 2
+        const a0 = (i / week.target + gap / 2) * Math.PI * 2 - Math.PI / 2
+        const a1 = ((i + 1) / week.target - gap / 2) * Math.PI * 2 - Math.PI / 2
         const r = 18
         const d = `M${22 + r * Math.cos(a0)} ${22 + r * Math.sin(a0)}A${r} ${r} 0 0 1 ${22 + r * Math.cos(a1)} ${22 + r * Math.sin(a1)}`
         return <path key={i} d={d} data-on={i < n || undefined} />
@@ -40,19 +41,21 @@ export function WeekRing({ size = 44 }: { size?: number }) {
 
 /** One object: the ring with proofs this week, then "Also waiting" with counts, each opening its own page. */
 export function WeekBar({ small = false }: { small?: boolean }) {
-  useTrack(week, log, deckState, todos, journey)
+  useTrack(week, log, deckState, todos, journey, packs)
   const deck = left(todaysDeck())
   const changes = openChanges().length
   const tds = openTodos().filter((t) => t.state === 'open').length
   const waiting = [
     { href: '#today/deck', n: small ? Math.min(deck.length, 2) : deck.length, one: 'card in the deck', many: 'cards in the deck' },
     { href: '#today/coming', n: small ? 0 : tds, one: 'to-do', many: 'to-dos' },
-    { href: '#today/changes', n: changes, one: 'change', many: 'changes' }
+    { href: '#today/changes', n: changes, one: 'change', many: 'changes' },
+    /* PACK-09: in exam weeks packs charge quietly and don't ask for attention here */
+    { href: '#today/packs', n: small || packsQuiet() ? 0 : unopened().length, one: 'pack', many: 'packs' }
   ].filter((w) => w.n > 0)
   const days = proofDays()
   return (
     <div className="b-week" data-req="NAV-07 ECO-04">
-      <a className="b-week-n" href="#you" aria-label={`${week.proofs} proofs this week, ${days} of ${WEEK_TARGET} days`}>
+      <a className="b-week-n" href="#today/week" aria-label={`${week.proofs} proofs this week, ${days} of ${week.target} days`}>
         <WeekRing />
         <span>
           <b>{week.proofs}</b>
@@ -100,7 +103,7 @@ export function FirstQuestion({ card, onDone, warm }: { card: DeckCard; onDone: 
   }
   return (
     <section className="b-door" aria-label={warm ? 'Warm-up question' : 'Today’s first question'} data-req={warm ? 'CMB-03' : 'LOOP-28'}>
-      <p className="b-kicker">{warm ? 'Back. One question to warm up?' : `${card.title} · one question to start`}</p>
+      <p className="b-say">{warm ? 'Back. One question to warm up?' : `${card.title} first, one question to start.`}</p>
       <h1>{q.q}</h1>
       <div className="b-door-opts">
         {q.options.map((o, i) => (
@@ -114,6 +117,7 @@ export function FirstQuestion({ card, onDone, warm }: { card: DeckCard; onDone: 
               if (warm) {
                 if (i === q.right) pass()
               } else answer(card, i, true)
+              spend(1.5, i === q.right, i === q.right ? 10 : 0)
               feel(i === q.right ? 'right' : 'notYet', e.currentTarget)
             }}
           >
@@ -143,7 +147,7 @@ type Variant = (typeof VARIANTS)[number]
 const THROW = 110
 
 export function DailyDeck() {
-  useTrack(deckState, journey, week)
+  useTrack(deckState, journey, week, rhythm)
   const [variant, setVariant] = useVariant(VARIANTS)
   const [round, setRound] = useState(0)
   const all = todaysDeck()
@@ -154,7 +158,8 @@ export function DailyDeck() {
   return (
     <section className={cx('b-deck', `v-${variant.toLowerCase()}`)} aria-label="Daily deck" data-req="DLY-01 DLY-02 DLY-03 DLY-04 DLY-05 DLY-07">
       <p className="b-deck-head">
-        {quiet ? 'Exam week: a short deck, no quests.' : `${all.length} cards, about ${all.length + 1} minutes.`}
+        {/* WHEN-01: the deck is labelled for the student's own moment. */}
+        {quiet ? 'Exam week: a short deck, no quests.' : `Your ${rhythm.moment} deck: ${all.length} cards, about ${all.length + 1} minutes.`}
         {rest.length > 0 && <span className="b-count">{all.length - rest.length + 1} of {all.length}</span>}
       </p>
       {all.length === 0 ? (
@@ -187,7 +192,7 @@ export function DailyDeck() {
           <WeekRing size={72} />
           <h2>Deck done.</h2>
           <p>
-            {passed} {passed === 1 ? 'proof' : 'proofs'} from it. {proofDays()} of {WEEK_TARGET} days this week.
+            {passed} {passed === 1 ? 'proof' : 'proofs'} from it. {proofDays()} of {week.target} days this week.
           </p>
           <a className="pill accent" href="#today">
             Back to today
@@ -257,8 +262,8 @@ function Swipe({ card }: { card: DeckCard }) {
   )
 }
 
-const YES: Record<DeckCard['kind'], string> = { recall: 'Got it', teach: 'Teach it', chocolate: 'Open it', checkin: 'Did it', insider: 'Keep', quest: 'Accept' }
-const NO: Record<DeckCard['kind'], string> = { recall: 'Not sure', teach: 'Not now', chocolate: 'Skip', checkin: 'Not yet', insider: 'Meh', quest: 'Not this week' }
+const YES: Record<DeckCard['kind'], string> = { recap: 'Open it', recall: 'Got it', teach: 'Teach it', chocolate: 'Open it', checkin: 'Did it', insider: 'Keep', quest: 'Accept' }
+const NO: Record<DeckCard['kind'], string> = { recap: 'Not now', recall: 'Not sure', teach: 'Not now', chocolate: 'Skip', checkin: 'Not yet', insider: 'Meh', quest: 'Not this week' }
 
 /** The face of a card: what it is, why it's here, and the two answers. "Got it" is the confidence tap (DLY-06). */
 function Face({ card, onYes, onNo }: { card: DeckCard; onYes: () => void; onNo: () => void }) {
@@ -363,6 +368,7 @@ function Play({ card, flat = false, sure: said }: { card: DeckCard; flat?: boole
                 onClick={(e) => {
                   setPicked(i)
                   answer(card, i, !!sure)
+                  spend(1.5, i === q.right, i === q.right ? (card.kind === 'chocolate' ? 20 : 10) : 0)
                   feel(i === q.right ? 'right' : 'notYet', e.currentTarget)
                 }}
               >
@@ -482,7 +488,6 @@ export function Comeback() {
       <span className="b-stamp" aria-hidden="true">
         <Icon name="sunrise" size={28} />
       </span>
-      <p className="b-kicker">Comeback stamp</p>
       <h1>Glad you’re back.</h1>
       {note ? (
         <p className="b-note">{note}</p>

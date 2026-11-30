@@ -28,7 +28,7 @@ import { componentOf, reveal as revealLabels } from '@/scenes/components'
 import SceneView, { anchorOf } from '@/scenes/SceneView'
 import { LEAD_MS, WORD_MS, parseFocus, plain } from '@/scenes/focus'
 import { missStart, stampFor, type Stamp } from '@/scenes/arc'
-import { loadScene, type Generate, type Loaded } from '@/scenes/source'
+import { isCached, loadScene, prewarm, type Generate, type Loaded } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
 import { gradeSayBack } from '@/scenes/validate'
 import { useTrack } from './store'
@@ -413,9 +413,16 @@ function createBoard(mvp = false) {
     S.earned = 0
     const id = run
     S.phase = 'loading'
-    S.loadingSteps = ['Finding where you left off', l.origin === 'stock' ? 'Opening a lesson checked ahead of time' : 'Writing this lesson for you', 'Setting up the board']
+    /* BRD-20, R-139: a cached lesson opens in under 300 ms, with one step named and no wait. */
+    S.loadingSteps = l.cached ? ['Opening the lesson written for you'] : ['Finding where you left off', l.origin === 'stock' ? 'Opening a lesson checked ahead of time' : 'Writing this lesson for you', 'Setting up the board']
     S.loadingAt = 0
     try {
+      if (l.cached) {
+        S.loadingAt = 1
+        await wait(150, id)
+        void openCheck()
+        return
+      }
       for (let i = 0; i < S.loadingSteps.length; i++) {
         S.loadingAt = i
         await wait(700, id)
@@ -621,12 +628,13 @@ function createBoard(mvp = false) {
     S.stage = 'none'
     S.typing = false
     /* Read before the evidence lands, which may move the card off its claim. */
-    const claimed = activeSkills().find((x) => x.id === sc().card)?.proof === 'claimed'
+    const was = activeSkills().find((x) => x.id === sc().card)?.proof
+    const claimed = was === 'claimed'
     let got = 0
     for (const r of asRecords(sc().card, S.sEvidence)) got += recordEvidence(r, log.today)
     const proven = meetsBar(evidenceFor(sc().card))
     if (proven) add({ tier: 1, title: `${sc().title}: proven on the Board`, why: `Two strong passes, one an unseen one done alone.${got ? ` +${got} points.` : ''}`, source: 'The Board', state: 'applied' })
-    S.sResult = { proof: proven ? 'proven' : S.sEvidence.some((e) => e.right && e.strength !== 'weak') ? 'practising' : 'unchanged', paid: got, stamp: stampFor(S.sEvidence, proven, claimed) }
+    S.sResult = { proof: proven ? 'proven' : S.sEvidence.some((e) => e.right && e.strength !== 'weak') ? 'practising' : 'unchanged', paid: got, stamp: stampFor(S.sEvidence, proven, claimed, proven && was !== 'proven' && was !== 'fading') }
     S.earned = got
     if (got) {
       S.gain = `+${got}`
@@ -1167,10 +1175,14 @@ export default function LearnBoard({ card }: { card?: string }) {
     /* Dev only (?dev&gen=slow|fail|live): stands in for the backend's scene writer, so the waiting and fallback states
        can be seen. No network; the frontend never calls a model. */
     const gen = devGenerator()
-    const done = gen ? b.drafting() : () => {}
-    loadScene(card, { goal: journey.personas[journey.personaId].goal, level: 'practising', mistakes: [] }, gen).then((l) => {
+    const student = { goal: journey.personas[journey.personaId].goal, level: 'practising' as const, mistakes: [] }
+    /* BRD-20: a cached scene opens at once, so there is nothing to draw out. */
+    const done = gen && !isCached(card, student) ? b.drafting() : () => {}
+    loadScene(card, student, gen).then((l) => {
       done()
       if (live && l) void b.startScene(l)
+      /* R-139: write the next two cards ahead while this one is played. */
+      if (live) void prewarm(rank(candidates(), 30, exploring()).map((p) => p.id).filter((id) => id !== card), student, gen)
     })
     return () => {
       live = false

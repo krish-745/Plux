@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { PERSONAS, journey } from '@/base/journey'
 import { MIDSEM } from './calendar'
-import { GOT_IN_WAY, WEEK_TARGET, answer, buildDeck, deckState, examWeek, gotInWay, openTodos, resetToday, skip, skipTodo, teachBack, warmUp, week } from './deck'
+import { GOT_IN_WAY, WEEK_TARGET, answer, buildDeck, deckState, examWeek, gotInWay, openTodos, resetToday, setTarget, skip, skipTodo, teachBack, warmUp, week } from './deck'
 import { resetAll } from './log'
 
 const card = (id: string) => Object.values(PERSONAS).flatMap((p) => p.branches).flatMap((b) => b.skills).find((s) => s.id === id)!
@@ -61,7 +61,13 @@ describe('the Daily Deck (DLY-01 to DLY-07)', () => {
 })
 
 describe('the week and to-dos', () => {
-  it('the week target is four proof-days (ECO-04)', () => expect(WEEK_TARGET).toBe(4))
+  it('the week target is four proof-days by default, 2 to 7 when set (ECO-04)', () => {
+    expect(week.target).toBe(WEEK_TARGET)
+    expect(setTarget(9)).toBe(7)
+    expect(setTarget(1)).toBe(2)
+    resetToday()
+    expect(week.target).toBe(4)
+  })
   it('shows at most three open to-dos (TODO-01)', () => {
     expect(openTodos().length).toBeLessThanOrEqual(3)
   })

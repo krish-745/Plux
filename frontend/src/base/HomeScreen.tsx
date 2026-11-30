@@ -29,6 +29,8 @@ import { NEXT_GAP, RULE_WORD, addOn, candidates, exploring, rank, wordsFor } fro
 import TimeChips from '@/mvp/TimeChips'
 import { Comeback, DailyDeck, FirstQuestion, TodoList, WeekBar, doorAsked } from '@/mvp/Today'
 import { comeback, todaysDeck } from '@/mvp/deck'
+import { Continuity, PackShelf, Reckoning, StopDay, Weather } from '@/mvp/TodayMore'
+import { chargePacks, dayDone, isComeback, rhythm, weather } from '@/mvp/rhythm'
 import { JOURNEY_NAME, readinessOf } from '@/mvp/readiness'
 import { stockFor } from '@/scenes/stock'
 
@@ -39,14 +41,22 @@ const MOOD_OF = { sprint: 'deadline', review: 'notYet', unblocks: 'almost', shar
 const ORDER: Record<Skill['proof'], number> = { fading: 0, practising: 1, proven: 2, claimed: 3, new: 4 }
 
 export default function HomeScreen() {
-  useTrack(journey, log, comeback)
+  useTrack(journey, log, comeback, rhythm, weather)
   const mvp = useMvp()
   /* LOOP-28: every open starts on one loaded question, the deck's first recall, with "Not now". */
   const [door, setDoor] = useState(() => mvp && !doorAsked())
   const doorCard = mvp ? todaysDeck().find((c) => c.kind === 'recall' && c.q) : undefined
   /* CMB: a dev switch (?comeback) stands in for the lapse line until real dates drive it. */
+  /* CMB-01: a real comeback is a gap at or over the student's own lapse line (rhythm.ts); ?comeback forces one. */
   useState(() => {
-    if (mvp && /[?&]comeback\b/.test(location.search)) comeback.on = true
+    if (!mvp) return
+    if (/[?&]comeback\b/.test(location.search) || (!comeback.on && comeback.stage !== 'done' && isComeback())) {
+      comeback.on = true
+      rhythm.lastComeback = log.today
+    }
+    /* PACK-07: charging never pauses; every open of Today charges what's due. ?stop spends the day (ECO-06). */
+    chargePacks()
+    if (/[?&]stop\b/.test(location.search)) rhythm.spent = 999
   })
   const back = mvp && comeback.on && comeback.stage !== 'done'
   const [picked, setPicked] = useState('bus')
@@ -70,7 +80,7 @@ export default function HomeScreen() {
   const options = p.steps.map(({ id, label }) => ({ id, label }))
   /* On /mvp the first screen is only the next step, like the Board: one thing on stage. Everything else is a subpage
      one tap away (#today/changes, #today/coming, #today/cards). */
-  const subOf = () => (location.hash.split('/')[1] ?? '') as '' | 'changes' | 'coming' | 'cards' | 'deck' | 'todos'
+  const subOf = () => (location.hash.split('/')[1] ?? '') as '' | 'changes' | 'coming' | 'cards' | 'deck' | 'todos' | 'packs' | 'week'
   const [sub, setSub] = useState(subOf)
   useEffect(() => {
     const sync = () => setSub(subOf())
@@ -78,7 +88,7 @@ export default function HomeScreen() {
     return () => window.removeEventListener('hashchange', sync)
   }, [])
   const view = mvp ? sub : 'all'
-  const SUB_TITLE = { changes: 'What I changed', coming: 'Coming up', cards: 'Your cards', deck: 'Daily deck', todos: 'To-dos' } as const
+  const SUB_TITLE = { changes: 'What I changed', coming: 'Coming up', cards: 'Your cards', deck: 'Daily deck', todos: 'To-dos', packs: 'Packs', week: 'Last week' } as const
   const [aside, setAside] = useState('')
   const said = aside || now.why
   const deck = [...activeSkills()].sort((a, b) => ORDER[a.proof] - ORDER[b.proof]).slice(0, 5)
@@ -151,16 +161,21 @@ export default function HomeScreen() {
 
       {mvp && view === 'deck' && <DailyDeck />}
       {mvp && view === 'todos' && <TodoList />}
+      {mvp && view === 'packs' && <PackShelf />}
+      {mvp && view === 'week' && <Reckoning />}
       {(view === 'all' || view === '') && (
       <section className="h-centre">
         {back ? (
           <Comeback />
         ) : door && doorCard ? (
           <FirstQuestion card={doorCard} onDone={() => setDoor(false)} />
+        ) : mvp && dayDone(minutes) ? (
+          <StopDay minutes={minutes} />
         ) : calendarSlot ? (
           <CalendarStep phase={phase} />
         ) : (
         <>
+        {mvp && view === '' && <Continuity comeback={comeback.on} />}
         <div key={now.id} ref={reveal} className={cx('h-say t-stagger', { 'mv-swap': mvp })}>
           <Develop id={`today-${now.id}`}>
             <h1 className="t-stagger-line t-stagger-line--1">{now.title}</h1>
@@ -222,8 +237,10 @@ export default function HomeScreen() {
               <button className="mv-else-btn" onClick={() => setOffering(true)}>
                 {other === null ? 'Something else' : 'Show me other options'}
               </button>
+              {!weather.on && <Weather minutes={minutes} setMinutes={setMinutes} />}
               </>
             )}
+            {weather.on && <Weather minutes={minutes} setMinutes={setMinutes} />}
             {other !== null && !offering && (
               <button className="mv-else-btn" onClick={() => setOther(null)}>
                 Back to my step
@@ -234,7 +251,7 @@ export default function HomeScreen() {
         </>
         )}
 
-        {view === '' && !back && !(door && doorCard) && <WeekBar small={comeback.on} />}
+        {view === '' && !back && !(door && doorCard) && !dayDone(minutes) && <WeekBar small={comeback.on} />}
 
         {!mvp && (
         <div className="h-ask">

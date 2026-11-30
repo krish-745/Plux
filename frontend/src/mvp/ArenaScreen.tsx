@@ -20,7 +20,7 @@ import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { VoiceOrb } from '@/agent/VoiceRoom'
 import { mvpDials } from './mvpDialState'
-import { GOAL, GRADING_STEPS, HINT_RUNGS, MOCK, OA, PRACTICE, REFLEX, ROOMS, addResult, arena, mark, roomById, saveable, sessionOf, sprintFor, type Answers } from './arena'
+import { GOAL, GRADING_STEPS, HINT_RUNGS, MOCK, OA, mockSet, PRACTICE, REFLEX, ROOMS, addResult, arena, mark, roomById, saveable, sessionOf, sprintFor, type Answers } from './arena'
 import { isSaved, notebook, saveMistake } from './notebook'
 import './places.css'
 
@@ -38,7 +38,7 @@ function useSub() {
 
 export default function ArenaScreen() {
   const [kind, id] = useSub()
-  if (kind === 'mock') return <MockRoom key="mock" />
+  if (kind === 'mock') return <MockRoom key={`mock-${id ?? ''}`} paper={id} />
   if (kind === 'room' && id && roomById(id)) return <TalkRoom key={id} id={id} />
   if (kind === 'practice') return <PracticeRoom key={id ?? 'trees'} />
   return <ArenaHome />
@@ -57,7 +57,6 @@ function ArenaHome() {
   return (
     <main className="scene mv-place mv-arena">
       <header className="mv-place-head">
-        <p className="an-eyebrow">Arena · {GOAL}</p>
         <h1>Prove it under pressure</h1>
         <p>Mocks and interviews picked for your goal. Ask for any other.</p>
       </header>
@@ -65,14 +64,14 @@ function ArenaHome() {
       {/* MOCK-01: the plan places the mock before the real date, and makes the first one short. */}
       <section className="mv-next an-raised" aria-label="Up next">
         <div className="mv-next-copy">
-          <p className="an-eyebrow">
-            Up next · {OA.daysTo} days before your OA window, {OA.window}
-          </p>
           <h2>{OA.title}</h2>
           <p>
             {OA.questions} questions, {OA.mins} minutes, marked by code. Your notebook stays closed until you submit.
           </p>
           <div className="mv-next-chips">
+            <span className="an-chip is-when">
+              <Icon name="clock" size={14} /> {OA.daysTo} days before your OA, {OA.window}
+            </span>
             <span className="an-chip">
               <Lock /> Notebook closed
             </span>
@@ -128,7 +127,7 @@ function RoomBar({ children, leave = 'Leave' }: { children?: React.ReactNode; le
   return (
     <header className="mv-room-bar">
       <a className="pill small ghosted" href="#arena">
-        <span aria-hidden="true">←</span> {leave}
+        <Icon name="arrow" size={14} style={{ rotate: '180deg' }} /> {leave}
       </a>
       <div className="mv-room-bar-mid">{children}</div>
     </header>
@@ -151,14 +150,16 @@ function useCountdown(total: number, on: boolean) {
    Timed mock (M4): brief → live → results
    ===================================================================================== */
 
-function MockRoom() {
+function MockRoom({ paper }: { paper?: string }) {
   useTrack(notebook)
+  const set = mockSet(paper)
+  const MOCK = set.qs
   const [phase, setPhase] = useState<'ready' | 'live' | 'results'>('ready')
   const [at, setAt] = useState(0)
   const [answers, setAnswers] = useState<Answers>({})
   const [flagged, setFlagged] = useState<string[]>([])
   const [added, setAdded] = useState(false)
-  const left = useCountdown(OA.mins * 60, phase === 'live')
+  const left = useCountdown(set.mins * 60, phase === 'live')
   useEffect(() => {
     if (phase === 'live' && left === 0) submit()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -168,7 +169,7 @@ function MockRoom() {
 
   function submit() {
     const m = mark(MOCK, answers)
-    addResult({ room: 'oa', title: 'OA mock: trees and hashing', state: 'done', agreed: `${m.right} of ${m.of} right`, level: Math.max(1, Math.round((m.right / m.of) * 4)) })
+    addResult({ room: 'oa', title: set.result, state: 'done', agreed: `${m.right} of ${m.of} right`, level: Math.max(1, Math.round((m.right / m.of) * 4)) })
     setPhase('results')
     window.scrollTo(0, 0)
   }
@@ -178,14 +179,13 @@ function MockRoom() {
       <main className="mv-room mv-mock">
         <RoomBar />
         <section className="mv-brief an-raised" aria-label="Before you start">
-          <p className="an-eyebrow">Timed mock · {GOAL}</p>
-          <h1>{OA.title}</h1>
+          <h1>{set.title}</h1>
           <ul className="mv-rules">
             <li>
-              <b>{OA.questions}</b> questions
+              <b>{MOCK.length}</b> questions
             </li>
             <li>
-              <b>{OA.mins}</b> minutes
+              <b>{set.mins}</b> minutes
             </li>
             <li>
               <b>
@@ -201,10 +201,10 @@ function MockRoom() {
             </li>
           </ul>
           <p className="mv-brief-plux">
-            <MascotIcon size={22} className="an-plux" /> Short on purpose. The real one is in {OA.daysTo} days.
+            <MascotIcon size={22} className="an-plux" /> Short on purpose. The real one is in {set.daysTo} days.
           </p>
           <button type="button" className="pill go accent" onClick={() => setPhase('live')}>
-            Start · {OA.mins} min <span aria-hidden="true">→</span>
+            Start · {set.mins} min <span aria-hidden="true">→</span>
           </button>
         </section>
       </main>
@@ -219,7 +219,7 @@ function MockRoom() {
           <span className="an-chip">
             <Lock /> Notebook closed
           </span>
-          <Timer left={left} total={OA.mins * 60} />
+          <Timer left={left} total={set.mins * 60} />
         </RoomBar>
         <section className="mv-q-wrap">
           <nav className="mv-q-nav" aria-label="Questions">
@@ -282,8 +282,7 @@ function MockRoom() {
           <span>of {m.of}</span>
         </div>
         <div className="mv-score-copy">
-          <p className="an-eyebrow">OA mock · marked by code</p>
-          <h1>{m.right === m.of ? 'All five. First try.' : m.right >= 3 ? `${m.of - m.right} to fix before ${OA.window}` : `${MOCK.find((x) => x.id === m.wrong[0])?.skill} needs a sprint`}</h1>
+          <h1>{m.right === m.of ? `All ${m.of}. First try.` : m.right >= 3 ? `${m.of - m.right} to fix before ${set.window}` : `${MOCK.find((x) => x.id === m.wrong[0])?.skill} needs a sprint`}</h1>
           <div className="mv-score-strip" aria-label="Each question">
             {MOCK.map((x, i) => {
               const ok = answers[x.id] === x.right
@@ -303,7 +302,7 @@ function MockRoom() {
               <b>
                 {sprint.skill} sprint, {sprint.days} days
               </b>
-              <span>Before your OA. Your plan moves only if you say yes.</span>
+              <span>Before your {set.short}. Your plan moves only if you say yes.</span>
             </p>
             {added ? (
               <span className="ui-status" data-state="done" role="status">
@@ -329,7 +328,7 @@ function MockRoom() {
             return (
               <div key={x.id} className="mv-save">
                 <div className="mv-save-tags">
-                  <span className="an-eyebrow">{x.skill}</span>
+                  <span className="an-chip">{x.skill}</span>
                   {flagged.includes(x.id) && <span className="an-chip">Flagged</span>}
                   {ok ? <span className="an-chip">Right</span> : <span className="an-chip is-warn">You said {answers[x.id] == null ? 'nothing' : lower(x.options[answers[x.id]!]!)}</span>}
                 </div>
@@ -656,7 +655,6 @@ function PracticeRoom() {
       <main className="mv-room mv-practice">
         <RoomBar leave="Arena" />
         <section className="mv-brief an-raised" aria-label="Practice done">
-          <p className="an-eyebrow">Practice · trees</p>
           <h1>
             {log.filter((l) => l.ok).length} of {log.length} right, {clean} with no hints
           </h1>
@@ -701,7 +699,7 @@ function PracticeRoom() {
       <section className="mv-prac">
         <article key={q.id} className="mv-q an-raised" aria-labelledby={`p-${q.id}`}>
           <div className="mv-q-top">
-            <span className="an-eyebrow">{q.skill}</span>
+            <span className="mv-q-skill">{q.skill}</span>
             <span className="an-chip">{q.source}</span>
           </div>
           <h2 id={`p-${q.id}`}>{q.q}</h2>
@@ -743,7 +741,7 @@ function PracticeRoom() {
 
         {/* The hint ladder: each rung is one tap, costs nothing, and is said out loud on the result. */}
         <aside className="mv-hints" aria-label="Hints">
-          <p className="an-eyebrow">Stuck?</p>
+          <h3 className="mv-hints-h">Stuck?</h3>
           <ol>
             {HINT_RUNGS.map((h, i) => {
               const open = rung > i

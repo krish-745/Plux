@@ -135,6 +135,12 @@
 .fa-bel-acts { margin-top: 6px; min-height: 34px; display: flex; align-items: center; }
 /* Every row has That's wrong (YOU-10), kept quiet so the cards stay the main thing. */
 .fa-bel-acts .pill.ghosted { color: var(--soft); box-shadow: none; }
+/* Ten cards, ten identical "That's wrong" buttons read as a template. On a pointer, the dispute shows on the card you're on;
+   the accent "prove it" offer and any reply stay visible. Keyboard focus reveals it too. */
+@media (hover: hover) and (pointer: fine) {
+  .fa-bel-acts .pill.ghosted { opacity: 0; transition: opacity var(--m-hover, 150ms) var(--m-out, ease-out); }
+  .fa-bel:is(:hover, :focus-within) .fa-bel-acts .pill.ghosted { opacity: 1; }
+}
 
 /* The two reads: rings, and a quiet dotted ring until there's enough data. */
 .fa-reads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 4px 0 14px; }

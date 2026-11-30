@@ -782,6 +782,7 @@ kbd { font: inherit; font-size: 12px; font-weight: 700; padding: 1px 7px; border
 .ob-card.open .ob-stage { flex: 0 0 var(--open-h, 300px); margin-top: 8px; transition: flex-basis 400ms var(--ease-settle); }
 .ob-card.is-goal { --open-h: 416px; }
 .ob-card.is-time { --open-h: 270px; }
+.ob-card.is-when { --open-h: 300px; }
 .ob-card.is-yours { --open-h: 230px; }
 .ob-card.is-check { --open-h: 400px; }
 .ob-card.open .float-body { text-align: center; padding-bottom: 0; overflow: visible; }
