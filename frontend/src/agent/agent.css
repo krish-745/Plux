@@ -1,0 +1,147 @@
+/*
+ * The agent sidebar and the surface that makes room for it (/mvp). Built on the Board's night sidebar: the shell is
+ * flat night, the sidebar sits flush on it, and the sky lives only in the frame on the right. Same timing as the
+ * Board (--shell, --ease-settle, the -36px slide). Matte card stock, no blur. Lustre's tokens are used with fallbacks
+ * until that branch merges.
+ */
+:root {
+  --ag-side: clamp(340px, 29vw, 420px);
+  --ag-gap: 18px;
+  --ag-left: calc(var(--ag-side) + var(--ag-gap) + 12px);
+  --ag-r: 28px;
+  --ag-t: var(--shell, 460ms);
+  --ag-ease: var(--ease-settle, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+/* ---------- The surface: no box at rest ---------- */
+.ag-surface, .ag-scroll { display: contents; }
+
+html[data-agent] .ag-surface {
+  display: block; position: fixed; inset: 0; z-index: 1; overflow: hidden; transform: translateZ(0);
+  transition: inset var(--ag-t) var(--ag-ease), border-radius var(--ag-t) var(--ag-ease), transform var(--ag-t) var(--ag-ease), box-shadow var(--ag-t) ease;
+}
+html[data-agent] .ag-scroll { display: block; position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; }
+html[data-agent] .ag-scroll::-webkit-scrollbar { display: none; }
+/* The dock's own pieces step aside: the conversation and its field live in the sidebar now. */
+html[data-agent] .ag-surface :is(.navp, .veil, .fa-keys) { opacity: 0; visibility: hidden; transition: opacity 150ms ease, visibility 0s linear 150ms; }
+
+/* The sky: clipped to the frame, as on the Board. */
+html[data-edition='mvp'] .app-stage { clip-path: inset(0 round 0); transition: clip-path var(--ag-t) var(--ag-ease); }
+html[data-agent='open'] .app-stage { clip-path: inset(var(--ag-gap) var(--ag-gap) var(--ag-gap) var(--ag-left) round var(--ag-r)); }
+
+/* Frame (picked): the place reflows into the frame at full size. */
+html[data-agent='open'][data-agent-look='frame'] .ag-surface {
+  inset: var(--ag-gap) var(--ag-gap) var(--ag-gap) var(--ag-left); border-radius: var(--ag-r);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), -14px 0 36px rgb(0 0 0 / 0.22);
+}
+/* Card: the whole place scales into the same frame, desktop layout intact. */
+html[data-agent='open'][data-agent-look='card'] .ag-surface {
+  transform-origin: 0 0; transform: translate(var(--ag-left), var(--ag-y, 40px)) scale(var(--ag-scale, 0.66));
+  border-radius: calc(var(--ag-r) / var(--ag-scale, 0.66)); box-shadow: 0 0 0 2px rgb(255 255 255 / 0.06);
+}
+html[data-agent='open'][data-agent-look='card'] .app-stage { clip-path: inset(var(--ag-y, 40px) var(--ag-gap) var(--ag-y, 40px) var(--ag-left) round var(--ag-r)); }
+/* Push: the place slides right at full size, its right edge running off screen. */
+html[data-agent='open'][data-agent-look='push'] .ag-surface { transform: translateX(calc(var(--ag-left) - var(--ag-gap))); box-shadow: -14px 0 36px rgb(0 0 0 / 0.22); }
+html[data-agent='open'][data-agent-look='push'] .app-stage { clip-path: inset(0 0 0 calc(var(--ag-left) - var(--ag-gap)) round var(--ag-r) 0 0 var(--ag-r)); }
+
+/* The wave rides over the frame and never takes a click. */
+.ag-sweep-frame { position: fixed; inset: var(--ag-gap) var(--ag-gap) var(--ag-gap) var(--ag-left); z-index: 33; pointer-events: none; border-radius: var(--ag-r); overflow: hidden; visibility: hidden; }
+html[data-agent='open'] .ag-sweep-frame { visibility: visible; }
+.ag-sweep, .ag-sweep-blank { width: 100%; height: 100%; border-radius: var(--ag-r); }
+.ag-sweep-blank { background: transparent; }
+
+/* ---------- The sidebar ---------- */
+.ag-side {
+  position: fixed; left: var(--ag-gap); top: var(--ag-gap); bottom: var(--ag-gap); z-index: 34; width: var(--ag-side);
+  display: flex; flex-direction: column; gap: 10px; color: var(--text);
+  opacity: 0; visibility: hidden; transform: translateX(-36px);
+  transition: transform var(--ag-t) var(--ag-ease), opacity 180ms ease, visibility 0s linear var(--ag-t);
+}
+.ag-side.open { opacity: 1; visibility: visible; transform: none; transition: transform var(--ag-t) var(--ag-ease), opacity 260ms ease 60ms, visibility 0s; }
+
+.ag-head { display: flex; align-items: center; gap: 4px; padding: 6px 2px 0 8px; }
+.ag-who { display: flex; align-items: center; gap: 10px; margin-right: auto; min-width: 0; }
+.ag-who b { font: 700 17px/24px var(--ui); }
+.ag-face { color: var(--paper, #f3ede2); flex: none; }
+.ag-state { color: var(--faint); font-size: 13px; font-weight: 600; min-width: 0; }
+.ag-icon {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; color: var(--icon, var(--soft));
+  opacity: 0; scale: 0.9; filter: blur(2px);
+  transition: color 150ms ease, background-color 150ms ease, transform 150ms ease, opacity 150ms ease, scale 150ms ease, filter 150ms ease;
+}
+.ag-side.open .ag-icon { opacity: 1; scale: 1; filter: none; transition: opacity 200ms ease calc(120ms + var(--i, 0) * 40ms), scale 300ms var(--ease-spring, ease) calc(120ms + var(--i, 0) * 40ms), filter 200ms ease 120ms, color 150ms ease, background-color 150ms ease, transform 150ms ease; }
+.ag-icon:active:not(:disabled) { transform: scale(var(--press-icon, 0.94)); }
+.ag-icon:disabled { opacity: 0.35 !important; }
+.ag-icon:focus-visible { outline: var(--ring-w, 2px) solid var(--accent); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) {
+  .ag-icon:hover:not(:disabled) { color: var(--text); background: var(--glass-on); }
+}
+
+/* The conversation */
+.ag-log { flex: 1; min-height: 0; margin: 0; padding: 8px 6px 12px 8px; list-style: none; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 22px;
+  mask-image: linear-gradient(180deg, transparent, #000 18px, #000 calc(100% - 12px), transparent); }
+.ag-log::-webkit-scrollbar { display: none; }
+.ag-empty { margin: auto 0 0; padding: 0 6px; color: var(--soft); font-size: 15px; line-height: 22px; text-wrap: pretty; }
+.ag-empty p { margin: 0; max-width: 30ch; }
+
+.ag-turn { display: flex; flex-direction: column; gap: 12px; transition: opacity 200ms ease; }
+.ag-turn.undone .ag-a-body > :not(.ag-tool) { opacity: 0.5; }
+.ag-q {
+  align-self: flex-end; max-width: 86%; margin: 0; padding: 10px 14px; border-radius: 20px 20px 6px 20px;
+  background: var(--stock-up, var(--glass-on)); box-shadow: var(--glass-near); font-size: 15px; line-height: 21px; overflow-wrap: anywhere; text-wrap: pretty;
+}
+.ag-about { display: block; margin-top: 4px; color: var(--faint); font-size: 12.5px; line-height: 16px; font-weight: 600; }
+.ag-a { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+.ag-a-face { margin-top: 2px; color: var(--paper, #f3ede2); }
+.ag-a-body { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+/* The dock's reply parts, without the dock's frame. */
+.ag-body.fa-reply { position: static; inset: auto; width: auto; max-height: none; margin: 0; padding: 0; background: none; box-shadow: none; border: 0; animation: none; transform: none; opacity: 1; overflow: visible; }
+.ag-body .mv-reply-text { font-size: 15px; line-height: 22px; }
+
+/* What Plux did on the surface */
+.ag-tool {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 10px 10px 12px; border-radius: 16px;
+  background: var(--stock, var(--glass)); box-shadow: var(--glass-near); font-size: 14px; line-height: 20px;
+}
+.ag-tool-mark { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--stock-sunk, rgb(0 0 0 / 0.2)); color: var(--brand-amber, #d8a25e); }
+.ag-tool-text { flex: 1 1 140px; min-width: 0; font-weight: 600; text-wrap: pretty; }
+.ag-tool.is-doing .ag-tool-text { color: var(--soft); }
+.ag-tool.undone .ag-tool-text { color: var(--faint); }
+.ag-tool-acts { display: flex; gap: 6px; margin-left: auto; }
+.ag-tool.is-done .ag-tool-mark { animation: ag-land 300ms var(--ag-ease) both; }
+@keyframes ag-land { from { scale: 0.9; opacity: 0.4; } }
+
+/* The field */
+.ag-compose { display: flex; flex-direction: column; gap: 8px; padding: 0 2px 2px; }
+.ag-subject { align-self: flex-start; max-width: 100%; }
+.ag-field-beam { border-radius: 24px; }
+.ag-field {
+  display: flex; align-items: flex-end; gap: 4px; padding: 8px 8px 8px 16px; border-radius: 24px;
+  background: var(--stock, var(--glass)); box-shadow: var(--glass-far);
+}
+.ag-field textarea {
+  flex: 1; min-width: 0; min-height: 40px; max-height: 160px; padding: 9px 0; resize: none; border: 0; outline: 0; background: none; color: var(--text);
+  font: 500 15px/22px var(--ui); field-sizing: content;
+}
+.ag-field textarea::placeholder { color: var(--faint); }
+.ag-field:has(textarea:focus-visible) { box-shadow: var(--glass-far), 0 0 0 var(--ring-w, 2px) color-mix(in srgb, var(--accent) 55%, transparent); }
+.ag-side .ag-talk { opacity: 1; scale: 1; filter: none; }
+.ag-send { width: 40px; height: 40px; transition: opacity 150ms ease, transform 150ms ease; }
+.ag-send.off { opacity: 0.35; }
+.ag-send:active:not(:disabled) { transform: scale(var(--press-btn, 0.97)); }
+
+/* ---------- The spotlight on what Plux changed ---------- */
+.ag-spot { position: fixed; left: 0; top: 0; z-index: 32; pointer-events: none; }
+.ag-spot-beam, .ag-spot-box { width: 100%; height: 100%; border-radius: inherit; }
+
+/* Reduced motion: a still ring, no slide */
+.ag-beam-still { position: relative; border-radius: inherit; }
+.ag-beam-still[data-on]::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-amber, #d8a25e) 70%, transparent), 0 0 18px color-mix(in srgb, var(--brand-amber, #d8a25e) 35%, transparent); }
+.ag-voice-still { position: relative; }
+.ag-voice-still[data-on]::after { content: ''; position: absolute; left: 20%; right: 20%; bottom: -2px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #f0b36a, #96c5f9); opacity: 0.8; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-agent] .ag-surface, .ag-side, .ag-side.open, .app-stage { transition-property: opacity, visibility; transition-duration: 200ms; }
+  .ag-side { transform: none; }
+  .ag-tool.is-done .ag-tool-mark { animation: none; }
+}

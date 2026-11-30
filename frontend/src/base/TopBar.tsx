@@ -10,10 +10,10 @@ import { journey, multiplier, nextMultiplier, persona } from './journey'
 import type { MoodId } from './moods'
 import { useTrack } from './store'
 import { theme } from './theme'
-import DockReply from '@/mvp/DockReply'
 import ChangesTray, { TrayPicker, type TrayLook } from '@/mvp/ChangesTray'
 import { useMvp } from '@/mvp/edition'
-import { SUBJECT_WORD, aboutSubject, dock, readDevFlags, subjectOf, subjectOfText, turn, type Subject, type Turn } from '@/mvp/dock'
+import { SUBJECT_WORD, dock, readDevFlags, subjectOf, subjectOfText } from '@/mvp/dock'
+import { agent, ask, launchedFrom } from '@/agent/agent'
 import { waiting } from '@/mvp/tray'
 import { log } from '@/mvp/log'
 import { notebook } from '@/mvp/notebook'
@@ -38,8 +38,7 @@ export default function TopBar({ screen }: { screen: string }) {
     return () => window.removeEventListener('hashchange', sync)
   }, [])
   const home = screen === 'today' && !(mvp && sub)
-  /* On /mvp the dock answers in place (PROF-03). The prototype sends every question to the Board. */
-  const [said, setSaid] = useState<{ q: string; t: Turn; about: Subject | null } | null>(null)
+  /* On /mvp the dock's answer moves into the agent sidebar (src/agent/). The prototype sends every question to the Board. */
   /* NAV-03: the changes tray opens from the dock. Two directions sit behind the dev picker (?dev&proto=tray). */
   const [tray, setTray] = useState(false)
   const [trayN, setTrayN] = useState(0)
@@ -142,9 +141,11 @@ export default function TopBar({ screen }: { screen: string }) {
   function go() {
     if (!draft.trim()) return
     if (mvp) {
-      const about = dock.subject && aboutSubject(draft, dock.subject) ? { ...dock.subject } : null
-      setSaid({ q: draft.trim(), t: turn(draft), about })
+      /* The prompt moves into the agent sidebar: the conversation goes on there while the product makes room. */
+      launchedFrom(input.current?.closest('form')?.getBoundingClientRect() ?? null)
+      ask(draft)
       setDraft('')
+      conceal()
       guide.current?.feel('listening', 1200)
       return
     }
@@ -176,7 +177,7 @@ export default function TopBar({ screen }: { screen: string }) {
       const l = live.current
       if (!l.open || l.draft.trim() || l.listening) return
       const t = e.target as Element
-      if (!t.closest('.navp, .mascot, .mv-reply')) conceal()
+      if (!t.closest('.navp, .mascot, .mv-reply, .ag-side')) conceal()
     }
     /* NAV-02: the dock reads the page. Whatever the student last touched (a card, a note, a result) is what's selected. */
     const touch = (e: PointerEvent) => {
@@ -194,6 +195,7 @@ export default function TopBar({ screen }: { screen: string }) {
       }
       if (e.key === '/' && !field) {
         e.preventDefault()
+        if (mvp && agent.open) return document.getElementById('ag-input')?.focus()
         reveal()
       } else if (e.key === 'v' && !field) {
         reveal()
@@ -286,7 +288,6 @@ export default function TopBar({ screen }: { screen: string }) {
       </div>
 
       <div className={cx('navp', { open, listening })}>
-        {mvp && open && said && <DockReply key={said.q + said.t.kind} q={said.q} t={said.t} about={said.about} onClose={() => setSaid(null)} onAsk={(x) => (setDraft(x), input.current?.focus())} />}
         {mvp && tray && !open && <ChangesTray key={trayN} look={trayLook} onClose={() => setTray(false)} />}
         {mvp && proto && <TrayPicker v={trayV} setV={pickTray} onReplay={() => (setTray(true), setTrayN((n) => n + 1))} />}
         <div className="navp-chips" inert={!open}>

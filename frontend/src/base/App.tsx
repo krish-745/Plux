@@ -55,6 +55,9 @@ import TodoScreen from '@/studio/TodoScreen'
 import ArenaScreen from '@/mvp/ArenaScreen'
 import NotebookScreen from '@/mvp/NotebookScreen'
 import Switcher from '@/studio/Switcher'
+import AgentLayer from '@/agent/AgentLayer'
+import Surface, { surfaceLook, type SurfaceLook } from '@/agent/Surface'
+import { closeAgent } from '@/agent/agent'
 
 const SCREENS = [
   { id: 'landing', label: 'Landing', c: LandingScreen },
@@ -107,6 +110,17 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
   /* G1: on /mvp the screen strip and the dials are dev tools, shown only with ?dev in the URL. Every screen still opens by its hash. */
   useTrack(look)
   const [dev] = useState(() => !mvp || new URLSearchParams(location.search).has('dev'))
+  /* /mvp: the agent sidebar. Rooms are focused sessions, so it hands the space back when one starts. */
+  const [agentLook, setAgentLook] = useState<SurfaceLook>(surfaceLook)
+  useEffect(() => {
+    if (room) closeAgent()
+  }, [room])
+  const top = inApp && !room ? <TopBar screen={screen} /> : null
+  const page = (
+    <Transition name="page" mode="out-in">
+      <Current key={screen === 'studio' || screen === 'todo' ? hash : screen} />
+    </Transition>
+  )
 
   return (
     <Mvp.Provider value={mvp}>
@@ -115,10 +129,17 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
           {look.look !== 'desk' ? <Sky /> : look.ground === 'toner' ? <DeskGround /> : <AsciiField />}
         </div>
       )}
-      {inApp && !room && <TopBar screen={screen} />}
-      <Transition name="page" mode="out-in">
-        <Current key={screen === 'studio' || screen === 'todo' ? hash : screen} />
-      </Transition>
+      {mvp ? (
+        <Surface top={top} look={agentLook}>
+          {page}
+        </Surface>
+      ) : (
+        <>
+          {top}
+          {page}
+        </>
+      )}
+      {mvp && <AgentLayer look={agentLook} setLook={setAgentLook} />}
       {/* /mvp: the open card flies over every screen, so it sits outside the page transition's transformed box */}
       {mvp && <PackLayer />}
       {mvp && <OpenCardLayer />}
