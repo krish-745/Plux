@@ -6,7 +6,7 @@
 import type { ReactNode } from 'react'
 import { MascotIcon } from '@/base/Icon'
 import { cx } from '@/base/cx'
-import { Flag, Keys, Mic, MicOff, Stop } from './glyphs'
+import { Flag, Keys, Mic, MicOff, Stop, usePageHidden } from './glyphs'
 import './arena-notebook.css'
 
 /* ---------- Scenario card ---------- */
@@ -51,7 +51,7 @@ export function ScenarioCard({ role, brief, chips, state = 'offered', onStart }:
           </>
         ) : (
           <>
-            <span className="an-meta">{state === 'text-only' ? 'You type, it reads' : 'Voice, or type any time'}</span>
+            <span className="an-meta">{state === 'text-only' ? 'You type, Plux reads' : 'Voice, or type any time'}</span>
             <button type="button" className="pill small accent" onClick={onStart}>
               Start
             </button>
@@ -102,14 +102,14 @@ export function Timer({ left, total, look = 'digits', paused = false }: { left: 
           </svg>
           <b>{clock(left)}</b>
         </span>
-        <span className="an-timer-say">{say}</span>
+        <span className="an-timer-say" aria-live="polite">{say}</span>
       </div>
     )
   }
   if (look === 'bar') {
     return (
       <div className="an an-timer is-bar" data-zone={zone} role="timer" aria-label={label}>
-        <span className="an-timer-say">{say}</span>
+        <span className="an-timer-say" aria-live="polite">{say}</span>
         <span className="an-timer-face">{clock(left)}</span>
         <span className="an-bar an-sunk" aria-hidden="true">
           <i style={{ scale: `${share} 1` }} />
@@ -120,7 +120,7 @@ export function Timer({ left, total, look = 'digits', paused = false }: { left: 
   return (
     <div className="an an-timer is-digits" data-zone={zone} role="timer" aria-label={label}>
       <span className="an-timer-face an-sunk">{clock(left)}</span>
-      <span className="an-timer-say">{say}</span>
+      <span className="an-timer-say" aria-live="polite">{say}</span>
     </div>
   )
 }
@@ -148,16 +148,18 @@ const TALK: Record<TalkState, { b: string; s: (m: TalkMode) => ReactNode }> = {
   idle: { b: 'Hold to talk', s: (m) => (m === 'push' ? <>Or hold <kbd className="ui-kbd">Space</kbd></> : 'Hands-free is off') },
   listening: { b: 'Listening', s: (m) => (m === 'push' ? 'Let go when you’re done' : 'Pause to hand over') },
   thinking: { b: 'Thinking', s: () => 'About your answer' },
-  speaking: { b: 'Interviewer', s: (m) => (m === 'free' ? 'Talk over it to cut in' : 'Hold to cut in') },
-  interrupted: { b: 'You cut in', s: () => 'It stopped talking. Your turn' },
+  speaking: { b: 'Interviewer', s: (m) => (m === 'free' ? 'Start talking to cut in' : 'Hold to cut in') },
+  interrupted: { b: 'You cut in', s: () => 'Your turn' },
   failed: { b: 'Mic is off', s: () => 'Type your answer instead' }
 }
 
 export function TalkControl({ mode = 'push', state = 'idle', still, onPress }: { mode?: TalkMode; state?: TalkState; still?: boolean; onPress?: (down: boolean) => void }) {
   const t = TALK[state]
   const live = state === 'listening' || state === 'speaking'
+  /* The level is the part's one loop: it holds still while the tab is hidden (and under reduced motion, in CSS). */
+  const hidden = usePageHidden()
   return (
-    <div className="an an-talk an-raised" data-state={state} data-mode={mode} data-still={still || undefined}>
+    <div className="an an-talk an-raised" data-state={state} data-mode={mode} data-still={still || undefined} data-hidden={hidden || undefined}>
       {state === 'failed' ? (
         <>
           <span className="an-talk-key" aria-hidden="true">
@@ -180,6 +182,16 @@ export function TalkControl({ mode = 'push', state = 'idle', still, onPress }: {
             onPointerDown={() => onPress?.(true)}
             onPointerUp={() => onPress?.(false)}
             onPointerLeave={() => state === 'listening' && onPress?.(false)}
+            onKeyDown={(e) => {
+              if (e.key !== ' ' || e.repeat) return
+              e.preventDefault()
+              onPress?.(true)
+            }}
+            onKeyUp={(e) => {
+              if (e.key !== ' ') return
+              e.preventDefault()
+              onPress?.(false)
+            }}
           >
             {state === 'listening' || state === 'interrupted' ? <Stop /> : state === 'speaking' || state === 'thinking' ? <MascotIcon size={22} /> : <Mic />}
           </button>
@@ -392,5 +404,24 @@ export function MockFlag({ flagged, onToggle }: { flagged: boolean; onToggle?: (
       <Flag />
       {flagged ? 'Flagged' : 'Flag'}
     </button>
+  )
+}
+
+/* ---------- Save on the results screen (NB-04): only flagged and wrong answers, only after the mock ---------- */
+
+export function SaveMistake({ q, saved, onSave }: { q: string; saved: boolean; onSave?: () => void }) {
+  return (
+    <div className="an an-save an-quiet">
+      <p>{q}</p>
+      {saved ? (
+        <span className="ui-status" data-state="done" role="status">
+          Saved to notes
+        </span>
+      ) : (
+        <button type="button" className="pill small" onClick={onSave}>
+          Save
+        </button>
+      )}
+    </div>
   )
 }

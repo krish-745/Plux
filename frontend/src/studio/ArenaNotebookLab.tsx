@@ -7,7 +7,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack } from '@ui-sdk/react/slider'
-import { Character, MockFlag, PastResults, RubricReport, ScenarioCard, TalkControl, Timer, Transcript, TurnCount, clock, type Criterion, type Role, type TalkState, type TimerStyle } from '@/base/ds/Arena'
+import { Character, MockFlag, PastResults, SaveMistake, RubricReport, ScenarioCard, TalkControl, Timer, Transcript, TurnCount, clock, type Criterion, type Role, type TalkState, type TimerStyle } from '@/base/ds/Arena'
 import { CheatSheet, Cite, CiteCard, Claim, DiffProposal, NotebookEmpty, NotebookPage, VersionHistory, type DiffView, type Piece, type Section, type Source } from '@/base/ds/Notebook'
 import { FailedSave, ModelDown, Offline, StepLoader } from '@/base/ds/States'
 import { usePageHidden } from '@/base/ds/glyphs'
@@ -194,7 +194,7 @@ function TimerExperiment() {
 }
 
 function DiffExperiment() {
-  const [view, setView] = useState<DiffView>('inline')
+  const [view, setView] = useState<DiffView>('margin')
   const [state, setState] = useState<'proposed' | 'accepted' | 'declined' | 'editing'>('proposed')
   return (
     <section className="ds-sec anl-sec">
@@ -255,6 +255,7 @@ function DiffExperiment() {
 export default function ArenaNotebookLab() {
   const hidden = usePageHidden()
   const [flag, setFlag] = useState(false)
+  const [saved, setSaved] = useState(false)
   const [talk, setTalk] = useState<TalkState>('idle')
   const talks: [TalkState, 'push' | 'free', string][] = [
     ['idle', 'push', 'Push to talk · idle'],
@@ -273,10 +274,10 @@ export default function ArenaNotebookLab() {
 
       <Block title="Arena · Scenario card" note="What’s offered for this goal (MOD-11), with the one Start. Evidence is always marked as capped.">
         <Spec label="Offered">
-          <ScenarioCard role={TECH} brief="Five questions on backend design. It asks follow-ups and won’t help you." chips={['5 questions', '15 min']} />
+          <ScenarioCard role={TECH} brief="Five questions on backend design. Follow-ups, and no hints." chips={['5 questions', '15 min']} />
         </Spec>
         <Spec label="Text only" note="No mic, or a judge without one">
-          <ScenarioCard role={PROF} brief="Ask for a summer project. It wants to know what you’ve built." chips={['12 turns', '15 min']} state="text-only" />
+          <ScenarioCard role={PROF} brief="Ask for a summer project. Bring what you’ve built." chips={['12 turns', '15 min']} state="text-only" />
         </Spec>
         <Spec label="Not offered by default" note="Quiet; you can still ask (MOD-12)">
           <ScenarioCard role={INVESTOR} brief="Two minutes to pitch, then questions on the numbers." chips={['12 turns', '10 min']} state="not-offered" />
@@ -295,7 +296,7 @@ export default function ArenaNotebookLab() {
         </Spec>
       </Block>
 
-      <Block title="Arena · Talk control" note="Push to talk by default, hands-free with cut-in in interviews (VOX-03). The level is the one loop on the page; it holds still when the tab is hidden or motion is reduced.">
+      <Block title="Arena · Talk control" note="Push to talk by default, hands-free with cut-in in interviews (VOX-03). The level loops only while someone talks, and holds still when the tab is hidden or motion is reduced.">
         {talks.map(([s, m, label]) => (
           <Spec key={label} label={label}>
             <TalkControl state={s} mode={m} />
@@ -324,6 +325,18 @@ export default function ArenaNotebookLab() {
         </Spec>
         <Spec label="Grading in progress" note="The one action waits until all three gradings land" wide>
           <RubricReport title="Technical round · rate limiter" criteria={CRIT_PENDING} />
+        </Spec>
+      </Block>
+
+      <Block title="Arena · Save after a mock" note="Nothing saves during a timed mock; the results screen offers Save on flagged and wrong answers (NB-04, R-181).">
+        <Spec label="Wrong answer, not saved">
+          <SaveMistake q="Q7 · Which traversal of a BST gives sorted order? You said pre-order." saved={false} onSave={() => setSaved(true)} />
+        </Spec>
+        <Spec label="Saved">
+          <SaveMistake q="Q7 · Which traversal of a BST gives sorted order? You said pre-order." saved />
+        </Spec>
+        <Spec label="Live">
+          <SaveMistake q="Q11 · Flagged: the heap build question." saved={saved} onSave={() => setSaved(true)} />
         </Spec>
       </Block>
 

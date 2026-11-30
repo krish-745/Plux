@@ -54,7 +54,7 @@ All of them are ui-sdk behaviour with our classes on top.
     - `Transcript`: partial, cut off, or reflex.
     - `Character`: steps out, in character, or back.
     - `RubricReport` and `CriterionCard`: graded 3 times, agreed or split, and capped.
-    - `PastResults` and `MockFlag`.
+    - `PastResults`, `MockFlag` and `SaveMistake` (Save after a mock, NB-04).
   - **Notebook** (`Notebook.tsx`):
     - `NotebookPage`, with blocks for text, own words, scene, question and citation, and a Loose section.
     - `MasteryDot`, which shows the engine's state.

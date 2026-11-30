@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { agreement, clock, zoneOf, Timer, TalkControl, ScenarioCard, RubricReport, PastResults, Character, type TalkState, type TimerStyle } from './Arena'
+import { agreement, clock, zoneOf, SaveMistake, Timer, TalkControl, ScenarioCard, RubricReport, PastResults, Character, type TalkState, type TimerStyle } from './Arena'
 import { DiffProposal, NotebookEmpty, NotebookPage, CheatSheet, VersionHistory, type DiffView, type DiffState } from './Notebook'
 import { StepLoader, Offline, FailedSave, ModelDown } from './States'
 import ArenaNotebookLab from '@/studio/ArenaNotebookLab'
@@ -59,6 +59,11 @@ describe('every part renders every state', () => {
     expect(html(<StepLoader steps={[{ label: 'Grading 1 of 3' }]} at={0} />)).toContain('Grading 1 of 3')
     expect(html(<StepLoader steps={[{ label: 'a', secs: 2 }]} at={1} state="done" />)).toContain('Done in 2 s')
     expect(html(<Offline />) + html(<FailedSave />) + html(<ModelDown reply="r" />)).toMatch(/Offline[\s\S]*Try again[\s\S]*Plain mode/)
+  })
+  it('the timer speaks only through its zone word; Save appears only after a mock', () => {
+    expect(html(<Timer left={30} total={900} />)).toMatch(/aria-live="polite"[^>]*>Last minute/)
+    expect(html(<SaveMistake q="q" saved={false} />)).toContain('Save')
+    expect(html(<SaveMistake q="q" saved />)).toContain('Saved to notes')
   })
   it('the lab renders whole', () => {
     expect(html(<ArenaNotebookLab />)).toContain('Arena &amp; Notebook')

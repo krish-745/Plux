@@ -25,11 +25,12 @@ Temporary. These are the parts Arena and Notebook will be built from. The pages 
 | --- | --- | --- | --- |
 | **Scenario card**: who you'll face, the brief, the rules, one Start | offered · not offered by default (the student can still ask, MOD-12) · voice or text-only (no mic) · capped (weak or medium evidence) | M5 to M9, MOD-11, MOD-12, R-105, R-107 | Built |
 | **Timer** | calm · last minute · last 10 s · paused · over (handed to grading) · turn cap (12 turns or 15 min) | M3, M4, R-255 | Built, with 3 options in the lab |
-| **Talk control** | push to talk: idle, held (listening) · hands-free: listening, Plux thinking, Plux speaking · interrupted (barge-in: audio stops, only what was heard is kept) · mic blocked or voice failed, so text takes over | VOX-03, VOX-05 | Built |
+| **Talk control** | push to talk: idle, held (listening; pointer or Space) · hands-free: listening, Plux thinking, Plux speaking · interrupted ("You cut in") · mic blocked or voice failed, so text takes over (`ui-input`) | VOX-03, VOX-05 | Built |
 | **Live transcript** | your turn (partial, still landing) · its turn · cut off where you interrupted · reflex line (true whatever the answer) · text mode | VOX-03, §3.4 reflex lane | Built |
 | **Plux in character** | the step-out line before the start · in character (a role badge; the face goes neutral, no coaching) · back to Plux at the end | `03b` line 98 | Built |
-| **Rubric report** | per criterion: score, quoted answer, 3 gradings · grading 1 of 3, 2 of 3 · all agree (counts) · disagree (shown, doesn't count) · capped, never proof alone · Save on flagged or wrong (NB-04) | R-105, R-109, `04` line 22, NB-04 | Built |
-| **Past results** | a result with its feedback · in grading · gradings disagreed · empty (none yet) | §3.14 | Built |
+| **Rubric report** | per criterion: score, quoted answer, 3 gradings · grading 1 of 3, 2 of 3 · all agree (counts) · disagree (shown as "No score", doesn't count) · capped, never proof alone · the one action names the weakest agreed criterion | R-105, R-109, `04` line 22 | Built |
+| **Past results** | a result with its feedback · in grading (`ui-status` working) · gradings disagreed · empty (none yet) | §3.14 | Built |
+| **Save after a mock** | wrong or flagged answer with Save · saved | NB-04, R-181 | Built (`SaveMistake`) |
 | **Mock flag** | flag quietly during a timed mock, no Save (NB-04) · flagged | NB-04, R-181 | Built |
 
 ### Notebook
@@ -112,13 +113,13 @@ These were tried in Chrome at 1402×840 on `/mvp?dev#studio/system`: scrubbed to
   - `--stock`, `--stock-up` and `--stock-sunk`; `--rim`, `--raised`, `--raised-hi` and `--sunk`; `--quiet-line` and `--quiet-fill`.
   - `--paper`, `--text`, `--soft` and `--faint`; `--ease-settle` and `--r-card`. The page and the report use 24 px.
   - Each is read through an `--an-*` alias with a fallback, so the parts still draw outside the ascii look.
-- **Gaps.** No token's job covers these. They are defined locally on `.an`, and the parent should promote them:
+- **Gaps.** No token's job covers these. They are defined locally on `body` (beside `--stock`, so portaled popovers get them too), and the parent should promote them:
 
 | Local token | Value | Job |
 | --- | --- | --- |
 | `--an-rec`, `--an-rec-rgb` | `#e2735c` (4.8:1 on stock) | Recording and listening; also the strike on cut words. Never alone: it comes with a word and a stop shape |
 | `--an-on-rec` | `#fff` (3.1:1 on rec, a glyph only) | The stop glyph on the recording key |
-| `--an-hot` | `#d8873f` (5.2:1 on stock) | The last minute. `--c-mar` itself is 4.2:1 on stock, too low for 12.5 px text |
+| `--an-hot` | `#d8873f` (5.2:1 on stock). Compare `--danger-ink` `#f0a08c` from the parent: that is for destructive words, not for time running out | The last minute. `--c-mar` itself is 4.2:1 on stock, too low for 12.5 px text |
 | `--an-ins`, `--an-ins-line` | pistachio at 16% and 55% | Words Plux adds |
 | `--an-del`, `--an-del-ink` | rec at 12%, paper at 55% | Words Plux cuts |
 | `--an-on-paper-mark` | `#9a5a1c` (4.8:1 on paper) | Emphasis on the paper cheat sheet |
@@ -131,16 +132,31 @@ These were tried in Chrome at 1402×840 on `/mvp?dev#studio/system`: scrubbed to
 
 Coverage: `arena-notebook.css` (all rules) and `an-lab.css` (all rules) were scanned. The TSX inline styles were not scanned: two, the chip's tick colour and `justifySelf`.
 
-## Buttons and the CTA ladder
+## Buttons, fields and the core parts
 
-- **Every button here is `.an-btn`.** The variants are `.is-key` (paper, one per part), plain (secondary), `.is-quiet` and `.is-danger`, plus `.is-sm`.
-- **When the parent's ladder lands in `look-ascii.css`,** the switch is a rename in `arena-notebook.css` and the four components. Nothing else styles them.
-- **Press** is `scale .97` over 160 ms on `--ease-settle`, as the task says. That beats ui-craft's `.96` and `--press` 150 ms.
+- **Merged:** the parent's ladder and core parts (`claude/ui-prototype-6359fb` at f29f1a8).
+- **Buttons:** every one is a `.pill.small`.
+  - `accent` is the key, used once per part: Start, I'm ready, Accept or Save mine, Send, and "Practise trade-offs".
+  - Plain is secondary: Try it anyway, Save, Restore, Try again, Download page.
+  - `ghosted` is quiet: Edit, Decline, Cancel, Undo, Put back, Try again on a block, Open the notes.
+- **No danger button.** None of these parts deletes anything.
+- **Press:** `.pill.small:active` in the ascii look is `scale .97` with `--sunk`. That was checked in `look-ascii.css`, so it holds outside the lab too.
+- **Kept as their own controls, with the reason:**
+  - The round talk key is the voice control itself, and it takes `--key` and `--key-gloss` for its paper.
+  - The mock flag is a toggle chip, not an action.
+- **Fields and status:**
+  - The typed answer is `ui-input`, and Edit is `ui-textarea`. Both are labelled by `aria-label`, because each sits inside a control whose label is visible.
+  - The shortcut is `ui-kbd`.
+  - "Grading, 2 of 3", the step loader's shape and "Saved to notes" use `ui-status`, so the loader's spinner is now the core's.
+- **Hand-rolled where a core part exists, and why:**
+  - **Rubric pips, not `ui-meter`.** The rubric is a discrete four-level scale, Missing to Strong. Four pips say "3 of 4 levels"; a continuous meter would suggest a percentage. Worth showing the parent, who drew rubric meters in the lab.
+  - **The timer's bar and ring.** They are kept only as the experiment's options B and C. The recommended timer is digits, so no `ui-progress` is needed.
+  - **The turn count.** It is twelve discrete turns, not a fill.
 
 ## Checks (2026-11-30)
 
 - **typecheck:** clean.
-- **Tests:** 290 of 290 pass. That is 281 from before plus 9 new in `src/base/ds/ds.test.tsx`: zone and agreement rules, every part in every state, the lab rendering whole, and no links or raw HTML in blocks.
+- **Tests:** 291 of 291 pass. That is 281 from before plus 10 new in `src/base/ds/ds.test.tsx`: zone and agreement rules, every part in every state, the timer's live word, Save after a mock, the lab rendering whole, and no links or raw HTML in blocks.
 - **Build:** passes.
 - **Chrome:** checked at 1402×840 on port 5191.
   - Clicked through the citation popover, the margin's "Put back", and Accept, Undo, Edit and Cancel on the diff.
@@ -155,10 +171,19 @@ Coverage: `arena-notebook.css` (all rules) and `an-lab.css` (all rules) were sca
   - Citation chips carry a glyph and "Lec 15", and the open card has "Open the notes".
   - Put-back text reads as plain text, and the cut count updates.
 - **Merged with the parent's CTA ladder and core parts** (`claude/ui-prototype-6359fb` at f29f1a8). Every button is now `.pill` (`accent`, plain, `ghosted`). Inputs are `ui-input` and `ui-textarea`, the kbd is `ui-kbd`, and "Grading" uses `ui-status`. The local `.an-btn` is gone.
+- **After the advisor's pass:**
+  - The tokens move to `body`. The portaled citation popover resolves `--an-surface` to `#2a2826`, checked in Chrome.
+  - `TalkControl` pauses its own loop. With `visibilityState` overridden to hidden, `animation-play-state` read `paused`, then `running` again when visible.
+  - Space holds to talk: keydown went to listening, keyup to thinking.
+  - The timer's zone word is the polite live region.
+  - The diff's default is the margin.
+  - Copy no longer calls Plux "it".
+  - The fold into the done line settles over 220 ms, or fades over 160 ms under reduced motion.
+- **The viewport.** Chrome kept the window at 1470×881 CSS px, and the resize to 1402×840 didn't take. Screenshots come out at 1402×840, scaled from that.
 - **Not checked:**
-  - Reduced motion was not toggled in a browser. It is handled in CSS and covered by no test.
+  - Reduced motion was not toggled in a browser. It is handled in CSS.
   - Keyboard order through the whole lab was not walked.
-  - Hidden-tab pausing of the voice loop is wired (`data-hidden`) but was not watched while hidden.
+- **Not scored by the blind reviewer,** because their stills were missing or from before the fixes: the empty and closed Notebook states, the lock on "your own words", the diff's edit state, and all motion.
 
 ## For the product lead to decide
 

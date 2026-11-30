@@ -9,8 +9,8 @@
  * The one loop is the voice level, and it stops when the page is hidden ([data-hidden]) or motion is reduced.
  */
 
-/* ---------- Local tokens (to promote) ---------- */
-.an {
+/* ---------- Local tokens (to promote). On body, beside --stock, so a part reaches them wherever it renders (popovers are portaled) ---------- */
+body {
   --an-rec: #e2735c;            /* recording: a warm red, never the only signal (a word and a shape go with it) */
   --an-rec-rgb: 226 115 92;
   --an-on-rec: #fff;
@@ -29,9 +29,8 @@
   --an-quiet-line: var(--quiet-line, rgb(255 255 255 / 0.06));
   --an-quiet-fill: var(--quiet-fill, rgb(255 255 255 / 0.025));
   --an-paper-key: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -1px 0 rgb(0 0 0 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.35), 0 10px 22px -12px rgb(0 0 0 / 0.75);
-  color: var(--text);
-  font-family: var(--ui);
 }
+.an { color: var(--text); font-family: var(--ui); }
 
 /* ---------- Surfaces ---------- */
 .an-raised { border: 1px solid transparent; background: linear-gradient(var(--an-surface), var(--an-surface)) padding-box, var(--an-rim) border-box; box-shadow: var(--an-raised); }
@@ -144,7 +143,7 @@
   .an-talk:is([data-state='listening'], [data-state='speaking']) .an-level i:nth-child(even) { scale: 1 0.35; }
 }
 /* Hidden page or a static specimen: the loop holds still */
-:is([data-hidden], [data-still]) .an-level i, :is([data-hidden], [data-still]) .an-dots i { animation-play-state: paused; }
+.an-talk:is([data-hidden], [data-still]) :is(.an-level, .an-dots) i, :is([data-hidden], [data-still]) .an-talk :is(.an-level, .an-dots) i { animation-play-state: paused; }
 @keyframes an-level { from { scale: 1 0.16; } to { scale: 1 var(--a, 0.7); } }
 @keyframes an-dot { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
 .an-dots { display: inline-flex; gap: 4px; }
@@ -372,7 +371,6 @@
 .an-steps li.is-done { color: var(--soft); }
 .an-steps li.is-now { color: var(--text); }
 .an-steps li svg { width: 14px; height: 14px; }
-.an-spin { display: inline-grid; place-items: center; width: 16px; height: 16px; font: 700 14px/1 var(--ui); color: var(--brand-amber); }
 .an-steps-slow { margin: 0; padding: 0 6px 2px 28px; color: var(--soft); font-size: 13px; }
 
 /* Banners: in place, quiet, one action */
@@ -392,5 +390,19 @@
   .an-timer :is(.an-ring-fill, .an-bar i) { transition: none; }
 }
 
+/* The diff folds to its result line in place: a short settle, not a jump (opacity, scale and a 2px blur; 220 ms) */
+@media (prefers-reduced-motion: no-preference) {
+  .an-diff.is-done { animation: an-fold 220ms var(--ease-settle) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .an-diff.is-done { animation: an-fade 160ms ease both; }
+}
+@keyframes an-fold { from { opacity: 0; scale: 0.97; filter: blur(2px); } }
+@keyframes an-fade { from { opacity: 0; } }
+
+/* Save on the results screen */
+.an-save { display: flex; align-items: center; gap: 12px; max-width: 420px; padding: 10px 10px 10px 14px; border-radius: 14px; }
+.an-save p { margin: 0; flex: 1; color: var(--soft); font-size: 14px; line-height: 1.4; }
+
 /* Glyph sizes where a part holds one */
-.an-diff-own svg, .an-spin svg { width: 16px; height: 16px; flex: none; }
+.an-diff-own svg { width: 16px; height: 16px; flex: none; }

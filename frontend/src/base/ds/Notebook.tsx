@@ -45,10 +45,7 @@ export function Cite({ src, open }: { src: Source | null; open?: boolean }) {
 export function CiteCard({ src, standalone }: { src: Source; standalone?: boolean }) {
   return (
     <div className={cx('an', standalone ? 'an-cite-card an-raised' : 'an-cite-card')} style={standalone ? undefined : { width: 'auto', padding: 0 }}>
-      <span className="an-meta">
-        <span>{src.title}</span>
-        <span>{src.label}</span>
-      </span>
+      <span className="an-meta">{src.title}</span>
       <blockquote>{src.line}</blockquote>
       <button type="button" className="pill small ghosted" style={{ justifySelf: 'start' }}>
         Open the notes
@@ -223,7 +220,7 @@ export type DiffView = 'inline' | 'split' | 'margin'
 export type DiffState = 'proposed' | 'accepted' | 'declined' | 'editing'
 export type Piece = { t: string; op?: 'add' | 'cut' }
 
-export function DiffProposal({ title, pieces, view = 'inline', state = 'proposed', ownBlock, when = 'Just now', version = 7, onAccept, onDecline, onEdit, onCancel, onUndo }: {
+export function DiffProposal({ title, pieces, view = 'margin', state = 'proposed', ownBlock, when = 'Just now', version = 7, onAccept, onDecline, onEdit, onCancel, onUndo }: {
   title: string
   pieces: Piece[]
   view?: DiffView
