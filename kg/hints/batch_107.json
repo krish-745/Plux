@@ -1,0 +1,202 @@
+{
+ "q_hsx42_assignment2023_5e2382_3_3": {
+  "nudge": "Use the symmetry between the two countries, so the foreign equations mirror the home ones.",
+  "step": "Write the home output and net exports with the foreign terms swapped, then solve the symmetric pair. Keep the expressions in terms of G*, Y and the exchange rate."
+ },
+ "q_hsx42_assignment2023_5e2382_3_4": {
+  "nudge": "Solve the two symmetric output equations together.",
+  "step": "Write Y in terms of G and Y*, and Y* in terms of G* and Y. Substitute one into the other and solve the two-equation system for both outputs."
+ },
+ "q_hsx42_assignment2023_949baf_1_1": {
+  "nudge": "Write uncovered interest parity, then express the exchange rate from the two interest rates.",
+  "step": "Solve the parity condition for the current exchange rate, using the expected future rate. Then write the real exchange rate as the nominal rate times the price ratio."
+ },
+ "q_hsx42_assignment2023_949baf_1_2": {
+  "nudge": "Substitute the consumption, investment and net export terms into the goods market equation.",
+  "step": "Write output equal to demand, substitute the real exchange rate from the parity result, and collect the terms in Y. Solve for Y as a function of the interest rate."
+ },
+ "q_hsx42_assignment2023_949baf_1_3": {
+  "nudge": "Write net exports as exports minus imports over the exchange rate, then substitute the output expression.",
+  "step": "Use the real exchange rate from parity and the output from the goods market. Simplify to get net exports as a function of the domestic interest rate and the foreign output."
+ },
+ "q_hsx42_assignment2023_949baf_1_4": {
+  "nudge": "Compare net exports before and after the foreign rate falls, holding output fixed first.",
+  "step": "Work out how the real exchange rate changes when the foreign rate falls, then find the change in net exports from the change in the exchange rate."
+ },
+ "q_hsx42_assignment2023_949baf_1_5": {
+  "nudge": "Use the same output expression, and compare it before and after the foreign rate falls.",
+  "step": "Compute the change in the real exchange rate term, then substitute into the output expression and take the difference."
+ },
+ "q_hsx42_assignment2023_949baf_1_6": {
+  "nudge": "Keep the exchange rate fixed by lowering the domestic rate by the same amount.",
+  "step": "Check how the parity condition holds when both rates fall together. Then write the new exchange rate and compare it with the old one."
+ },
+ "q_hsx42_assignment2023_949baf_2_1": {
+  "nudge": "Use the fixed exchange rate in the real exchange rate and the export and import expressions.",
+  "step": "Write the real exchange rate as the fixed nominal rate times the price ratio. Substitute into exports and imports, and express both in terms of the fixed rate."
+ },
+ "q_hsx42_assignment2023_949baf_2_2": {
+  "nudge": "Set the uncovered interest parity condition with the new rates equal to the old one.",
+  "step": "Write the parity condition before and after the change, then solve for the domestic rate change that keeps the exchange rate fixed."
+ },
+ "q_hsx42_assignment2023_949baf_2_3": {
+  "nudge": "Use the output multiplier for a change in foreign output, then compare with the fiscal multiplier.",
+  "step": "Write the change in output from the export channel, then the government spending needed to offset it. Note the direction."
+ },
+ "q_hsx42_assignment2023_949baf_3_1": {
+  "nudge": "Use the three curves: IS, LM and UIP, and track each one's shift.",
+  "step": "Describe the initial equilibrium, then which curve shifts when confidence falls. Sketch the change in output, the interest rate and the exchange rate."
+ },
+ "q_hsx42_assignment2023_949baf_3_2": {
+  "nudge": "Trace the effects of the lower interest rate through investment and through the exchange rate.",
+  "step": "Work out how the interest cut affects investment, the exchange rate and exports, and how the output gain feeds into consumption."
+ },
+ "q_hsx42_assignment2023_949baf_3_3": {
+  "nudge": "Think about whether a lower rate is still available to the central bank, and what fixed output requires.",
+  "step": "Consider what the interest rate can achieve after the shock, and whether the output target can be reached with the policy tool."
+ },
+ "q_hsx42_assignment2023_949baf_3_4": {
+  "nudge": "Think about what the central bank can change when the exchange rate is fixed.",
+  "step": "List the tools left when the rate is not free: fiscal policy and changes in the peg. Explain the trade-off."
+ },
+ "q_hsx42_assignment2023_be2b6a_1_1": {
+  "nudge": "Express the output gap through the unemployment gap using the production function.",
+  "step": "Write output as employment times the labour force, take the difference from the natural level, and rewrite the Phillips curve in output gap terms."
+ },
+ "q_hsx42_assignment2023_be2b6a_1_2": {
+  "nudge": "Solve the goods market for output, then substitute the natural output.",
+  "step": "Write the IS equation with the real rate and the shock term, collect Y, and then write the natural output in terms of the exogenous variables."
+ },
+ "q_hsx42_assignment2023_be2b6a_1_3": {
+  "nudge": "Use the Phillips curve in output gap form, and differentiate with respect to the shock.",
+  "step": "Substitute the output expression into the Phillips curve, then differentiate inflation with respect to the shock term and check the sign."
+ },
+ "q_hsx42_assignment2023_be7ab2_2_1": {
+  "nudge": "Write the stream of earnings as an annuity starting in the second year, and discount it.",
+  "step": "Discount each year's earnings to the present, sum the first payment and the growing or level annuity, and simplify with the interest rate."
+ },
+ "q_hsx42_assignment2023_be7ab2_2_5": {
+  "nudge": "Compare how the present value of the earnings changes as the interest rate rises.",
+  "step": "Consider the effect on the number of projects worth their cost, then link that to the slope of the investment demand and the IS curve."
+ },
+ "q_hsx42_assignment2023_be7ab2_3_1_a": {
+  "nudge": "Find the present value of the lifetime income, then the sustainable flat consumption.",
+  "step": "Discount each period's income to the start of life, sum them. Then split the total into equal consumption in each period using the discount factors."
+ },
+ "q_hsx42_assignment2023_be7ab2_3_1_b": {
+  "nudge": "Find each age group's saving as income minus the consumption level.",
+  "step": "For each age, subtract the consumption from the income, keeping the sign to show saving or borrowing."
+ },
+ "q_hsx42_assignment2023_be7ab2_3_2_a": {
+  "nudge": "Consumers cannot borrow, so each one consumes at most what they have on hand.",
+  "step": "Use the no-borrowing constraint: youth consume their income, and older groups add their carried saving to income. Compute consumption in each period."
+ },
+ "q_hsx42_assignment2023_be7ab2_3_2_b": {
+  "nudge": "Add the saving across the age groups, with the number of people in each group.",
+  "step": "Sum the saving of each age group, multiply by the number of consumers in a cohort, and compare with the earlier total."
+ },
+ "q_hsx42_assignment2023_be7ab2_3_2_d": {
+  "nudge": "Think about what borrowing allows and what it does to saving.",
+  "step": "Consider the effect of allowing borrowing on consumption when future income is high, and on the saving that supports investment."
+ },
+ "q_hsx42_assignment2023_cfac40_1_1": {
+  "nudge": "Download the series, plot it, then read the values at the dates and the peak to trough drop.",
+  "step": "Find the value at the requested quarter, then the peak before each recession and the lowest point after it. Compute each fall as a percentage of the peak."
+ },
+ "q_hsx42_assignment2023_cfac40_1_2": {
+  "nudge": "Compare the unemployment rate at the two dates and the change between the two periods.",
+  "step": "Read the rate at each quarter, compute the change over each episode, and compare the two changes."
+ },
+ "q_hsx42_assignment2023_cfac40_1_3": {
+  "nudge": "Compute the growth and change series from the data, then plot one against the other.",
+  "step": "Use the growth formula for output and the first difference for unemployment. Plot the pairs and describe the slope and the outliers."
+ },
+ "q_hsx42_assignment2023_cfac40_1_4": {
+  "nudge": "Compute the non-employment ratio as one minus the employment ratio, then compare the two periods.",
+  "step": "Convert each quarter's employment ratio to the non-employment ratio, then compare the changes across the two episodes."
+ },
+ "q_hsx42_assignment2023_cfac40_1_5": {
+  "nudge": "Write the two ratios as functions of employment, unemployment and population.",
+  "step": "Write the unemployment rate and the non-employment ratio, then say which term reacts to people leaving the labour force."
+ },
+ "q_hsx42_assignment2023_cfac40_2_1": {
+  "nudge": "Multiply each good's price by its quantity for each year, then add the three goods.",
+  "step": "Set up each year's sum of price times quantity over the three goods, and compute the total for each year."
+ },
+ "q_hsx42_assignment2023_cfac40_2_2": {
+  "nudge": "Use the base year prices for all years, then the same sums as before.",
+  "step": "Value each year's quantities at the base year prices, add across goods, and compare the totals."
+ },
+ "q_hsx42_assignment2023_cfac40_2_4": {
+  "nudge": "Average the two growth rates that use each year as the base.",
+  "step": "Compute the growth rate for each base year, then average the pair for each interval and compare with the single-base rate."
+ },
+ "q_hsx42_assignment2023_cfac40_3_1": {
+  "nudge": "Think about what each parameter means in the consumption function.",
+  "step": "Consider consumption when disposable income is zero for c0, and how much consumption rises with each dollar of income for c1."
+ },
+ "q_hsx42_assignment2023_cfac40_3_2": {
+  "nudge": "Think about what must hold for the goods market to clear.",
+  "step": "Name the condition that output must equal demand, and explain why that pins down output in the simple model."
+ },
+ "q_hsx42_assignment2023_cfac40_3_3": {
+  "nudge": "Draw demand against output with the 45 degree line, and locate where they cross.",
+  "step": "Sketch demand with intercept given by autonomous spending and slope c1. Add the 45 degree line for output, then mark the crossing and label the axes."
+ },
+ "q_hsx42_assignment2023_cfac40_3_4": {
+  "nudge": "Substitute demand into the equilibrium condition and solve for Y.",
+  "step": "Write demand with consumption as a function of disposable income, set output equal to demand, and collect the Y terms to solve."
+ },
+ "q_hsx42_assignment2023_cfac40_3_5": {
+  "nudge": "Use the output expression from the previous part and differentiate with respect to c0.",
+  "step": "Take the derivative of output with respect to autonomous consumption, and simplify to get the multiplier."
+ },
+ "q_hsx42_assignment2023_cfac40_3_6": {
+  "nudge": "Substitute the goods market identity into the saving definition.",
+  "step": "Write saving as output minus taxes minus consumption, replace output with total demand, and cancel the consumption terms."
+ },
+ "q_hsx42_assignment2023_cfac40_3_7": {
+  "nudge": "Use the expression for saving and the IS relation to find how saving responds to government spending.",
+  "step": "Differentiate saving with respect to G, using the expression from the previous part, and use the fixed I and T."
+ },
+ "q_hsx42_assignment2023_e05636_1_1": {
+  "nudge": "Think about how the wage-setting equation responds to the price level, unemployment and benefits.",
+  "step": "Consider what workers care about, namely the real wage, and how higher prices or higher unemployment change their bargaining. Explain the sign of each effect."
+ },
+ "q_hsx42_assignment2023_e05636_1_2": {
+  "nudge": "Think about what a firm's price depends on in the price-setting equation.",
+  "step": "Consider the unit cost of output and the markup a firm adds. Explain how each of the two terms moves the price."
+ },
+ "q_hsx42_assignment2023_e05636_1_3": {
+  "nudge": "Equate the real wage from the two equations and solve for the unemployment rate.",
+  "step": "Write the real wage from wage setting and from price setting, set them equal, and solve for the natural unemployment rate."
+ },
+ "q_hsx42_assignment2023_e05636_2_1": {
+  "nudge": "Compare the two wage series with the price index, and describe the periods where they differ.",
+  "step": "Plot the year-on-year changes, then describe when wage inflation is above or below price inflation, and link the gaps to the business cycle."
+ },
+ "q_hsx42_assignment2023_e05636_2_2": {
+  "nudge": "Substitute the wage expression into the price equation.",
+  "step": "Replace the wage with the expected price times the function of unemployment, then write the price in terms of expected price, unemployment and the parameters."
+ },
+ "q_hsx42_assignment2023_e05636_2_3": {
+  "nudge": "Divide by the lagged price level and take the growth form.",
+  "step": "Write the price ratio as one plus inflation, use the expected inflation term, and simplify to get the expression in inflation."
+ },
+ "q_hsx42_assignment2023_e05636_3_a_1": {
+  "nudge": "Express the gap in output as the gap in employment, using the production function.",
+  "step": "Write output as employment times labour, take the difference from the natural level, and rewrite the Phillips curve in terms of output."
+ },
+ "q_hsx42_assignment2023_e05636_3_a_2": {
+  "nudge": "Solve the goods market for output, given the real rate.",
+  "step": "Write the IS equation with the real interest rate, collect Y, then express it in terms of the exogenous variables."
+ },
+ "q_hsx42_assignment2023_e05636_3_a_3": {
+  "nudge": "Use the natural output and the IS relation to find the natural rate of interest.",
+  "step": "Set output equal to natural output in the IS equation, solve for the real rate, and express it in terms of the exogenous variables."
+ },
+ "q_hsx42_assignment2023_e05636_3_b_1": {
+  "nudge": "Work out how the output and unemployment natural levels change when the markup rises.",
+  "step": "Check how the markup enters the natural unemployment rate, then how natural output moves, and what that does to inflation."
+ }
+}

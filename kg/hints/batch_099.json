@@ -1,0 +1,202 @@
+{
+ "g_cs_numeric_0513": {
+  "nudge": "Tag bits are the address bits left once the index and offset bits are removed.",
+  "step": "Find the offset bits from the block size and the index bits from the number of sets. Subtract both from the address width."
+ },
+ "g_cs_numeric_0521": {
+  "nudge": "Tag bits are the address bits left once the index and offset bits are removed.",
+  "step": "Find the offset bits from the block size and the index bits from the number of sets. Subtract both from the address width."
+ },
+ "g_cs_numeric_0522": {
+  "nudge": "Tag bits are the address bits left once the index and offset bits are removed.",
+  "step": "Find the offset bits from the block size and the index bits from the number of sets. Subtract both from the address width."
+ },
+ "g_cs_numeric_0523": {
+  "nudge": "Tag bits are the address bits left once the index and offset bits are removed.",
+  "step": "Find the offset bits from the block size and the index bits from the number of sets. Subtract both from the address width."
+ },
+ "g_cs_numeric_0601": {
+  "nudge": "Write the base cases first, then build the values or the call count one step at a time.",
+  "step": "Compute the base cases, then apply the recursive rule for each new argument in order, keeping the values or counts you need for the next step."
+ },
+ "g_cs_numeric_0602": {
+  "nudge": "Write the base cases first, then build the values or the call count one step at a time.",
+  "step": "Compute the base cases, then apply the recursive rule for each new argument in order, keeping the values or counts you need for the next step."
+ },
+ "g_cs_numeric_0603": {
+  "nudge": "Write the base cases first, then build the values or the call count one step at a time.",
+  "step": "Compute the base cases, then apply the recursive rule for each new argument in order, keeping the values or counts you need for the next step."
+ },
+ "g_cs_numeric_0611": {
+  "nudge": "Write the base cases first, then build the values or the call count one step at a time.",
+  "step": "Compute the base cases, then apply the recursive rule for each new argument in order, keeping the values or counts you need for the next step."
+ },
+ "g_cs_numeric_0612": {
+  "nudge": "Write the base cases first, then build the values or the call count one step at a time.",
+  "step": "Compute the base cases, then apply the recursive rule for each new argument in order, keeping the values or counts you need for the next step."
+ },
+ "g_cs_numeric_0613": {
+  "nudge": "Write the base cases first, then build the values or the call count one step at a time.",
+  "step": "Compute the base cases, then apply the recursive rule for each new argument in order, keeping the values or counts you need for the next step."
+ },
+ "g_cs_numeric_0621": {
+  "nudge": "Write the base cases first, then build the values or the call count one step at a time.",
+  "step": "Compute the base cases, then apply the recursive rule for each new argument in order, keeping the values or counts you need for the next step."
+ },
+ "g_cs_numeric_0622": {
+  "nudge": "Write the base cases first, then build the values or the call count one step at a time.",
+  "step": "Compute the base cases, then apply the recursive rule for each new argument in order, keeping the values or counts you need for the next step."
+ },
+ "g_cs_numeric_0623": {
+  "nudge": "Write the base cases first, then build the values or the call count one step at a time.",
+  "step": "Compute the base cases, then apply the recursive rule for each new argument in order, keeping the values or counts you need for the next step."
+ },
+ "g_cs_numeric_0701": {
+  "nudge": "Each point joins its nearer centre, and then each centre moves to the mean of its points.",
+  "step": "Compute each point's distance to both centres and note the nearer one. Group the points by centre, then average the group that the question asks about."
+ },
+ "g_cs_numeric_0702": {
+  "nudge": "Each point joins its nearer centre, and then each centre moves to the mean of its points.",
+  "step": "Compute each point's distance to both centres and note the nearer one. Group the points by centre, then average the group that the question asks about."
+ },
+ "g_cs_numeric_0703": {
+  "nudge": "Each point joins its nearer centre, and then each centre moves to the mean of its points.",
+  "step": "Compute each point's distance to both centres and note the nearer one. Group the points by centre, then average the group that the question asks about."
+ },
+ "g_cs_numeric_0711": {
+  "nudge": "Each point joins its nearer centre, and then each centre moves to the mean of its points.",
+  "step": "Compute each point's distance to both centres and note the nearer one. Group the points by centre, then average the group that the question asks about."
+ },
+ "g_cs_numeric_0712": {
+  "nudge": "Each point joins its nearer centre, and then each centre moves to the mean of its points.",
+  "step": "Compute each point's distance to both centres and note the nearer one. Group the points by centre, then average the group that the question asks about."
+ },
+ "g_cs_numeric_0713": {
+  "nudge": "Each point joins its nearer centre, and then each centre moves to the mean of its points.",
+  "step": "Compute each point's distance to both centres and note the nearer one. Group the points by centre, then average the group that the question asks about."
+ },
+ "g_cs_numeric_0721": {
+  "nudge": "After the update, each centre is the mean of its cluster, so find the cluster means first.",
+  "step": "Assign each point to its nearest centre, then take each cluster's mean. Work out each point's squared distance to its new mean and add them."
+ },
+ "g_cs_numeric_0722": {
+  "nudge": "After the update, each centre is the mean of its cluster, so find the cluster means first.",
+  "step": "Assign each point to its nearest centre, then take each cluster's mean. Work out each point's squared distance to its new mean and add them."
+ },
+ "g_cs_numeric_0723": {
+  "nudge": "After the update, each centre is the mean of its cluster, so find the cluster means first.",
+  "step": "Assign each point to its nearest centre, then take each cluster's mean. Work out each point's squared distance to its new mean and add them."
+ },
+ "g_cs_numeric_0801": {
+  "nudge": "Split the interval into equal widths and sample the function at the point the rule specifies in each one.",
+  "step": "Find the width h, then list the sample points for each subinterval. Evaluate the function at each point, add the values and multiply the total by h."
+ },
+ "g_cs_numeric_0802": {
+  "nudge": "Split the interval into equal widths and sample the function at the point the rule specifies in each one.",
+  "step": "Find the width h, then list the sample points for each subinterval. Evaluate the function at each point, add the values and multiply the total by h."
+ },
+ "g_cs_numeric_0803": {
+  "nudge": "Split the interval into equal widths and sample the function at the point the rule specifies in each one.",
+  "step": "Find the width h, then list the sample points for each subinterval. Evaluate the function at each point, add the values and multiply the total by h."
+ },
+ "g_cs_numeric_0811": {
+  "nudge": "Evaluate the function at the centre of each subinterval, not at its ends.",
+  "step": "Find the width h and the midpoints of the four subintervals. Evaluate the function at each midpoint, add the values, then multiply by h."
+ },
+ "g_cs_numeric_0812": {
+  "nudge": "Evaluate the function at the centre of each subinterval, not at its ends.",
+  "step": "Find the width h and the midpoints of the four subintervals. Evaluate the function at each midpoint, add the values, then multiply by h."
+ },
+ "g_cs_numeric_0813": {
+  "nudge": "Evaluate the function at the centre of each subinterval, not at its ends.",
+  "step": "Find the width h and the midpoints of the four subintervals. Evaluate the function at each midpoint, add the values, then multiply by h."
+ },
+ "g_cs_numeric_0821": {
+  "nudge": "Split the interval into equal widths and sample the function at the point the rule specifies in each one.",
+  "step": "Find the width h, then list the sample points for each subinterval. Evaluate the function at each point, add the values and multiply the total by h."
+ },
+ "g_cs_numeric_0822": {
+  "nudge": "Split the interval into equal widths and sample the function at the point the rule specifies in each one.",
+  "step": "Find the width h, then list the sample points for each subinterval. Evaluate the function at each point, add the values and multiply the total by h."
+ },
+ "g_cs_numeric_0823": {
+  "nudge": "Split the interval into equal widths and sample the function at the point the rule specifies in each one.",
+  "step": "Find the width h, then list the sample points for each subinterval. Evaluate the function at each point, add the values and multiply the total by h."
+ },
+ "g_cs_numeric_0901": {
+  "nudge": "Track the value of the loop variable on each pass, and stop when the loop condition fails.",
+  "step": "List the values the loop variable takes, applying the update after each pass, and check each value against the condition. Keep the running total or count."
+ },
+ "g_cs_numeric_0902": {
+  "nudge": "Track the value of the loop variable on each pass, and stop when the loop condition fails.",
+  "step": "List the values the loop variable takes, applying the update after each pass, and check each value against the condition. Keep the running total or count."
+ },
+ "g_cs_numeric_0903": {
+  "nudge": "Track the value of the loop variable on each pass, and stop when the loop condition fails.",
+  "step": "List the values the loop variable takes, applying the update after each pass, and check each value against the condition. Keep the running total or count."
+ },
+ "g_cs_numeric_0911": {
+  "nudge": "Track the value of the loop variable on each pass, and stop when the loop condition fails.",
+  "step": "List the values the loop variable takes, applying the update after each pass, and check each value against the condition. Keep the running total or count."
+ },
+ "g_cs_numeric_0912": {
+  "nudge": "Track the value of the loop variable on each pass, and stop when the loop condition fails.",
+  "step": "List the values the loop variable takes, applying the update after each pass, and check each value against the condition. Keep the running total or count."
+ },
+ "g_cs_numeric_0913": {
+  "nudge": "Track the value of the loop variable on each pass, and stop when the loop condition fails.",
+  "step": "List the values the loop variable takes, applying the update after each pass, and check each value against the condition. Keep the running total or count."
+ },
+ "g_cs_numeric_0921": {
+  "nudge": "Track how i changes on each pass, and stop once the loop condition is false.",
+  "step": "Start with the first value of i. Halve it with integer division on each pass, counting passes while it stays positive."
+ },
+ "g_cs_numeric_0922": {
+  "nudge": "Track how i changes on each pass, and stop once the loop condition is false.",
+  "step": "Start with the first value of i. Halve it with integer division on each pass, counting passes while it stays positive."
+ },
+ "g_cs_numeric_0923": {
+  "nudge": "Track how i changes on each pass, and stop once the loop condition is false.",
+  "step": "Start with the first value of i. Halve it with integer division on each pass, counting passes while it stays positive."
+ },
+ "g_cs_numeric_1001": {
+  "nudge": "The inner loop runs fully for each value of the outer loop, so count the outer values first.",
+  "step": "Work out how many times the inner loop runs for each outer value, then add those counts across all outer values."
+ },
+ "g_cs_numeric_1002": {
+  "nudge": "The inner loop runs fully for each value of the outer loop, so count the outer values first.",
+  "step": "Work out how many times the inner loop runs for each outer value, then add those counts across all outer values."
+ },
+ "g_cs_numeric_1003": {
+  "nudge": "The inner loop runs fully for each value of the outer loop, so count the outer values first.",
+  "step": "Work out how many times the inner loop runs for each outer value, then add those counts across all outer values."
+ },
+ "g_cs_numeric_1011": {
+  "nudge": "The inner loop runs fully for each value of the outer loop, so count the outer values first.",
+  "step": "Work out how many times the inner loop runs for each outer value, then add those counts across all outer values."
+ },
+ "g_cs_numeric_1012": {
+  "nudge": "The inner loop runs fully for each value of the outer loop, so count the outer values first.",
+  "step": "Work out how many times the inner loop runs for each outer value, then add those counts across all outer values."
+ },
+ "g_cs_numeric_1013": {
+  "nudge": "The inner loop runs fully for each value of the outer loop, so count the outer values first.",
+  "step": "Work out how many times the inner loop runs for each outer value, then add those counts across all outer values."
+ },
+ "g_cs_numeric_1021": {
+  "nudge": "The inner loop runs i times, and i doubles on each outer pass.",
+  "step": "List the outer values of i, which are powers of two up to the bound. Add those values, since the inner loop runs i times for each one."
+ },
+ "g_cs_numeric_1022": {
+  "nudge": "The inner loop runs i times, and i doubles on each outer pass.",
+  "step": "List the outer values of i, which are powers of two up to the bound. Add those values, since the inner loop runs i times for each one."
+ },
+ "g_cs_numeric_1023": {
+  "nudge": "The inner loop runs i times, and i doubles on each outer pass.",
+  "step": "List the outer values of i, which are powers of two up to the bound. Add those values, since the inner loop runs i times for each one."
+ },
+ "g_cs_numeric_1101": {
+  "nudge": "Apply the chain rule: loss derivative times the output derivative, times the derivative of the output with respect to the weight.",
+  "step": "Compute the hidden and output values from the inputs and weights. Take the output minus the target, then multiply by the weight and input that the question asks about."
+ }
+}
