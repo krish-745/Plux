@@ -3,6 +3,7 @@ import Count from './Count'
 import Guide, { type GuideHandle } from './Guide'
 import Icon from './Icon'
 import Logo from './Logo'
+import { logo } from './logoStore'
 import TabBar from './TabBar'
 import { cx } from './cx'
 import { journey, multiplier, nextMultiplier, persona } from './journey'
@@ -16,7 +17,7 @@ import { reply as answer, type Reply } from '@/mvp/professor'
 const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
 
 export default function TopBar({ screen }: { screen: string }) {
-  useTrack(journey, theme)
+  useTrack(journey, theme, logo)
   const chips = persona().chips
   const guide = useRef<GuideHandle>(null)
   const input = useRef<HTMLInputElement>(null)
@@ -163,7 +164,9 @@ export default function TopBar({ screen }: { screen: string }) {
     <>
       <header className={cx('top', { 'no-m': home })}>
         <a href="#today" className="mark" aria-label="Funda home">
-          <Logo live />
+          {/* /mvp: the vector mark, no drift. On Today the big professor is the mascot, so the mark is the braced word;
+              everywhere else the mascot slides in beside the word. A DialKit override still wins. */}
+          {mvp ? <Logo variant={logo.override === 'auto' ? (home ? 'braced' : 'lockup') : undefined} /> : <Logo live />}
         </a>
         {mvp && <TabBar screen={screen} top />}
         <div className="meters">

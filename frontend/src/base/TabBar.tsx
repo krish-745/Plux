@@ -26,10 +26,10 @@ export default function TabBar({ screen, inert, top }: { screen: string; inert?:
     dir.current = at > prev.current ? 'r' : 'l'
     prev.current = at
   }
-  /* /mvp's top nav: icons only, centred in the header. The page you're on shows its name; any other grows its name while
-     you point at it or tab to it. The bar centres on its resting width (`--rest`, measured here), so a name growing on
-     hover only pushes to the right and the icon under the cursor never moves. The name stays in the DOM when folded, so
-     it is still the link's accessible name. */
+  /* /mvp's top nav: bare icon tiles centred in the header, the page you're on on a soft square. Pointing at (or tabbing
+     to) a tile widens it to show its name. The bar centres on its folded width (`--rest`, measured here), so a name only
+     ever grows to the right and the icon under the cursor never moves. The name stays in the DOM when folded, so it is
+     still the link's accessible name. */
   const bar = useRef<HTMLUListElement>(null)
   useLayoutEffect(() => {
     if (!top) return
@@ -37,9 +37,7 @@ export default function TabBar({ screen, inert, top }: { screen: string; inert?:
     if (!ul) return
     const measure = () => {
       const clips = [...ul.querySelectorAll<HTMLElement>('.mv-tn-label > span')]
-      const folded = ul.offsetWidth - clips.reduce((w, c) => w + c.offsetWidth, 0)
-      const name = ul.querySelector<HTMLElement>('a.on .mv-tn-label > span > span')
-      ul.parentElement!.style.setProperty('--rest', `${folded + (name?.offsetWidth ?? 0)}px`)
+      ul.parentElement!.style.setProperty('--rest', `${ul.offsetWidth - clips.reduce((w, c) => w + c.offsetWidth, 0)}px`)
       ul.parentElement!.dataset.ready = ''
     }
     measure()
