@@ -71,6 +71,23 @@ def _json(p):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
+BANK = HERE.parent / "bank" / "out"
+
+
+def bank_items():
+    """Generated questions (bank/SPEC.md: code writes the stem and computes the key) for the cs graph, where the Quant
+    goal lives. Each is checked again against the bank contract; one bad item stops the load."""
+    if GRAPH != "cs" or not BANK.is_dir():
+        return []
+    sys.path.insert(0, str(HERE.parent))
+    from bank.common import check_item
+    items = [json.loads(line) for p in sorted(BANK.glob("*.jsonl")) for line in p.read_text(encoding="utf-8").splitlines() if line]
+    errors = [f"{it.get('id')}: {e}" for it in items for e in check_item(it)]
+    if errors:
+        raise SystemExit(f"bank/out: {len(errors)} problems, first: {errors[:5]}")
+    return items
+
+
 def ratings():
     # kg/common items are rated once, on the cs side (tech-1, 2026-11-16); the graph's own ratings win
     shared = _json(WORK.parent / "cs" / "10_difficulty" / "ratings.json") if GRAPH in ("me", "econ") else {}
@@ -120,7 +137,9 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
             for c in codes:
                 progs[c].add(p["program_id"])
     qtext, ntext, answers = _text("questions"), _text("notes"), _text("answers")
-    diff = difficulty_ranks(ratings())
+    bank = bank_items()
+    # generated items carry their raw score on the same 4-part rubric as the model ratings, so they rank on one scale
+    diff = difficulty_ranks({**ratings(), **{it["id"]: it["difficulty_raw"] for it in bank}})
     aliases = skill_aliases()
 
     # origin (D016): internal or external on every node except skills and goals (None)
@@ -160,6 +179,13 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
             a = answers.get(q["id"])
             if a and a.get("answer") is not None:
                 answers_r.append((q["id"], a.get("options"), a["answer"], a.get("solution")))
+    grading_r = []
+    for it in bank:
+        nodes.append((it["id"], "question", "internal"))
+        questions_r.append((it["id"], "question", "generated", it["format"], it["question_text"], diff.get(it["id"]), None))
+        answers_r.append((it["id"], it.get("options"), it["answer"], it["solution"]))
+        grading_r.append((it["id"], it.get("tolerance"), it.get("log_tolerance"), it.get("distractor_reasons"),
+                          it["checked_by"], json.dumps(it["source"]) if it.get("source") else None))
     for notes in nfiles.values():
         for n in notes:
             nodes.append((n["id"], "note", "internal"))
@@ -177,6 +203,9 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
                 edges[(q["id"], t["skill"], "tests")] = t["w"]
             if q.get("derived_from"):
                 edges[(q["id"], q["derived_from"], "derived_from")] = None
+    for it in bank:
+        for t in it["tests"]:
+            edges[(it["id"], t["skill"], "tests")] = t["w"]
     for notes in nfiles.values():
         for n in notes:
             for c in n["covers"]:
@@ -219,7 +248,7 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
 
     docs_r = [(s["sha256"], s.get("label"), s.get("kind"), s.get("course_id"), s.get("pages")) for s in sources + xsources]
     return {"nodes": nodes, "courses": courses_r, "topics": topics_r, "skills": skills_r, "goals": goals_r,
-            "questions": questions_r, "qsources": qsources_r, "answers": answers_r, "notes": notes_r,
+            "questions": questions_r, "qsources": qsources_r, "answers": answers_r, "grading": grading_r, "notes": notes_r,
             "resources": resources_r, "edges": edges_r, "documents": docs_r, "slots": slots_r}
 
 
@@ -278,6 +307,8 @@ def load(conn, data, sources, reset=False):
     copy("kg_question_sources", ("question_id", "document_id", "exam", "year", "number", "marks", "paper_marks"),
          [(r[0], doc_of[r[1]], *r[2:]) for r in data["qsources"]])
     copy("kg_answers", ("question_id", "options", "answer", "solution"), data["answers"])
+    copy("kg_answer_grading", ("question_id", "tolerance", "log_tolerance", "distractor_reasons", "checked_by", "source"),
+         data.get("grading", []))
     copy("kg_notes", ("id", "name", "document_id", "pages", "note_text"), [(r[0], r[1], doc_of[r[2]], *r[3:]) for r in data["notes"]])
     by_sha = {s["sha256"]: doc[s["sha256"]] for s in sources}
     copy("kg_resources", ("id", "name", "role", "ord", "url", "licence", "document_id", "solution_sha256", "summary", "duration_s"),
@@ -324,6 +355,9 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
      "question_id, sha256, exam, year, number, marks, paper_marks"),
     ("kg_answers", "SELECT question_id, options, answer, solution FROM kg_answers WHERE question_id IN {own} ORDER BY 1",
      "question_id, options, answer, solution"),
+    ("kg_answer_grading", "SELECT question_id, tolerance, log_tolerance, distractor_reasons, checked_by, source"
+                          " FROM kg_answer_grading WHERE question_id IN {own} ORDER BY 1",
+     "question_id, tolerance, log_tolerance, distractor_reasons, checked_by, source"),
     ("kg_notes", "SELECT n.id, n.name, d.sha256, n.pages, n.note_text FROM kg_notes n"
                  " JOIN documents d ON d.id = n.document_id WHERE n.id IN {own} ORDER BY 1", "id, name, sha256, pages, note_text"),
     ("kg_note_parts", "SELECT note_id, ord, pages, part_text FROM kg_note_parts WHERE note_id IN {own} ORDER BY 1, 2",
@@ -360,7 +394,8 @@ def read_seed(path=SEED):
         if (path / g).is_dir():
             graphs[g] = []
             for table, _, cols in SEED_TABLES:
-                text = (path / g / f"{table}.json").read_text(encoding="utf-8")
+                f = path / g / f"{table}.json"
+                text = f.read_text(encoding="utf-8") if f.exists() else "[]"  # a seed made before the table existed
                 graphs[g].append((table, cols.split(", "), text, len(json.loads(text))))
     return graphs
 
