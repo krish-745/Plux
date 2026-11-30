@@ -1,6 +1,6 @@
 # Generated item families (T034 B.7, Q-FAMILY)
 
-Code writes these questions and code computes every key. PRD v2: `03g` §1 (STU-01, STU-02) and §4, `03` MOD-02 and MOD-07,
+Code writes these questions and code computes every key, with one exception: `design_mcq` items are written by hand and each key is anchored to a cited source sentence (`source.anchor`), as the source map's `gen.design_mcq` check says, and a person checks a 10% sample. Any design_mcq key that rests on a number (a contrast ratio, a target size) is still computed in code. PRD v2: `03g` §1 (STU-01, STU-02) and §4, `03` MOD-02 and MOD-07,
 `docs/sources/deep-goals/source-map.yaml` (`gen:`). No model API calls. No text copied from books, course files or past
 papers: every stem is our own wording. A source may suggest the *kind* of problem only.
 
@@ -36,6 +36,7 @@ papers: every stem is our own wording. A source may suggest the *kind* of proble
 | `difficulty_raw` | int | the sum, 4 to 16 |
 | `checked_by` | str | how the key was cross-checked, e.g. `fractions+enumeration` |
 | `source` | object | estimation only: `{dataset, indicator, country, year, value, licence, attribution, url}` |
+| `source` (design_mcq) | object | `{title, url, licence, quote, anchor, attribution}`: `quote` true only for a verbatim sentence from an open source (W3C, GOV.UK, 18F) |
 
 ## Difficulty spread
 
