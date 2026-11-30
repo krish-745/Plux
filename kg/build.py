@@ -331,6 +331,10 @@ def load_items():
     sources.sort(key=lambda s: s["id"])
     qfiles = {k: json.loads(p.read_text(encoding="utf-8")) for k, p in graph_files("*/questions/*.json").items()}
     nfiles = {k: json.loads(p.read_text(encoding="utf-8")) for k, p in graph_files("*/notes/*.json").items()}
+    from load_pg import bank_notes  # our own notes (bank/notes/), each its own source document
+    bsrc, bfiles, _ = bank_notes()
+    sources = sorted(sources + bsrc, key=lambda s: s["id"])
+    nfiles.update(bfiles)
     return sources, qfiles, nfiles
 
 

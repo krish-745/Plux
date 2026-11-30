@@ -89,6 +89,42 @@ def bank_items():
     return items
 
 
+NOTES = HERE.parent / "bank" / "notes"
+HINTS = HERE / "hints"
+
+
+def bank_notes():
+    """Our own notes (bank/notes/<card>/*.md: front matter id, title, graph, covers, sources) of the active graph, as
+    (sources, {path: [note]}, {id: text}). Each note is its own source document (sha256 of the file, LF), so it loads
+    and seeds like any other note."""
+    import hashlib
+    import yaml
+    srcs, files, texts = [], {}, {}
+    for p in sorted(NOTES.glob("*/*.md")):
+        raw = p.read_text(encoding="utf-8").replace("\r\n", "\n")
+        _, front, body = raw.split("---\n", 2)
+        meta = yaml.safe_load(front)
+        if meta.get("graph") != GRAPH:
+            continue
+        sha = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+        sid = f"bsrc_{sha[:12]}"
+        srcs.append({"id": sid, "sha256": sha, "kind": "note", "course_id": None, "label": meta["title"], "pages": None})
+        files[p.relative_to(HERE.parent).as_posix()] = [{
+            "id": meta["id"], "course_id": None, "from_source": sid, "title": meta["title"], "pages": [],
+            "covers": meta["covers"], "review": {"status": "proposed", "tagged_by": "bank"}}]
+        texts[meta["id"]] = body.strip()
+    return srcs, files, texts
+
+
+def hints():
+    """{question id: (nudge, step)} from kg/hints/batch_*.json (rungs 1 and 2 of R-034; rung 3 is the solution)."""
+    out = {}
+    for p in sorted(HINTS.glob("batch_*.json")):
+        for qid, h in json.loads(p.read_text(encoding="utf-8")).items():
+            out[qid] = (h["nudge"], h["step"])
+    return out
+
+
 def ratings():
     # kg/common items are rated once, on the cs side (tech-1, 2026-11-16); the graph's own ratings win
     shared = _json(WORK.parent / "cs" / "10_difficulty" / "ratings.json") if GRAPH in ("me", "econ") else {}
@@ -138,7 +174,9 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
             for c in codes:
                 progs[c].add(p["program_id"])
     qtext, ntext, answers = _text("questions"), _text("notes"), _text("answers")
+    ntext.update(bank_notes()[2])
     bank = bank_items()
+    hint = hints()
     # generated items carry their raw score on the same 4-part rubric as the model ratings, so they rank on one scale
     diff = difficulty_ranks({**ratings(), **{it["id"]: it["difficulty_raw"] for it in bank}})
     aliases = skill_aliases()
@@ -249,7 +287,8 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
 
     docs_r = [(s["sha256"], s.get("label"), s.get("kind"), s.get("course_id"), s.get("pages")) for s in sources + xsources]
     return {"nodes": nodes, "courses": courses_r, "topics": topics_r, "skills": skills_r, "goals": goals_r,
-            "questions": questions_r, "qsources": qsources_r, "answers": answers_r, "grading": grading_r, "notes": notes_r,
+            "questions": questions_r, "qsources": qsources_r, "answers": answers_r, "grading": grading_r,
+            "hints": [(q[0], *h) for q in questions_r if q[1] == "question" and (h := hint.get(q[0]))], "notes": notes_r,
             "resources": resources_r, "edges": edges_r, "documents": docs_r, "slots": slots_r}
 
 
@@ -310,6 +349,7 @@ def load(conn, data, sources, reset=False):
     copy("kg_answers", ("question_id", "options", "answer", "solution"), data["answers"])
     copy("kg_answer_grading", ("question_id", "tolerance", "log_tolerance", "distractor_reasons", "checked_by", "source"),
          data.get("grading", []))
+    copy("kg_hints", ("question_id", "nudge", "step"), data.get("hints", []))
     copy("kg_notes", ("id", "name", "document_id", "pages", "note_text"), [(r[0], r[1], doc_of[r[2]], *r[3:]) for r in data["notes"]])
     by_sha = {s["sha256"]: doc[s["sha256"]] for s in sources}
     copy("kg_resources", ("id", "name", "role", "ord", "url", "licence", "document_id", "solution_sha256", "summary", "duration_s"),
@@ -360,6 +400,8 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
     ("kg_answer_grading", "SELECT question_id, tolerance, log_tolerance, distractor_reasons, checked_by, source"
                           " FROM kg_answer_grading WHERE question_id IN {own} ORDER BY 1",
      "question_id, tolerance, log_tolerance, distractor_reasons, checked_by, source"),
+    ("kg_hints", "SELECT question_id, nudge, step FROM kg_hints WHERE question_id IN {own} ORDER BY 1",
+     "question_id, nudge, step"),
     ("kg_notes", "SELECT n.id, n.name, d.sha256, n.pages, n.note_text FROM kg_notes n"
                  " JOIN documents d ON d.id = n.document_id WHERE n.id IN {own} ORDER BY 1", "id, name, sha256, pages, note_text"),
     ("kg_note_parts", "SELECT note_id, ord, pages, part_text FROM kg_note_parts WHERE note_id IN {own} ORDER BY 1, 2",
