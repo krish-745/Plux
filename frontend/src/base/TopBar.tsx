@@ -10,6 +10,7 @@ import type { MoodId } from './moods'
 import { useTrack } from './store'
 import { theme } from './theme'
 import DockReply from '@/mvp/DockReply'
+import ChangesTray from '@/mvp/ChangesTray'
 import { useMvp } from '@/mvp/edition'
 import { reply as answer, type Reply } from '@/mvp/professor'
 
@@ -165,6 +166,7 @@ export default function TopBar({ screen }: { screen: string }) {
         <a href="#today" className="mark" aria-label="Funda home">
           <Logo live />
         </a>
+        {mvp && <ChangesTray />}
         <div className="meters">
           <span className="m-flame" tabIndex={0} onPointerEnter={() => feel_('proven')}>
             <Icon name="flame" bold size={18} />

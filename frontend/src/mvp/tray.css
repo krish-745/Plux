@@ -1,0 +1,52 @@
+/*
+ * The changes tray (ChangesTray.tsx). The button sits beside the meters on the same card stock; the panel grows from
+ * it (transform-origin at the trigger). The badge is eliakuratli's tab-bar count in the lead's Marked library: a small
+ * paper disc that pops once when the count changes.
+ */
+.top .tray { position: relative; margin-left: auto; margin-right: 10px; }
+.tray-btn { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--paper); border: 1px solid transparent; background: linear-gradient(var(--stock, var(--glass)), var(--stock, var(--glass))) padding-box, var(--rim, linear-gradient(transparent, transparent)) border-box; box-shadow: var(--glass-near); transition: scale 150ms var(--ease-settle), box-shadow 150ms ease; }
+.tray-btn:active { scale: 0.94; }
+.tray-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tray-glyph { width: 22px; height: 22px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tray-back { stroke: rgb(var(--paper-rgb) / 0.45); stroke-width: 1.6; }
+.tray-front rect { fill: var(--stock, var(--ground)); stroke: var(--paper); stroke-width: 1.7; }
+.tray-front path { stroke: var(--paper); stroke-width: 1.6; }
+.tray-front { transform-origin: 14.5px 13.5px; transition: rotate 220ms var(--ease-settle), translate 220ms var(--ease-settle); }
+/* The front card turns a little on hover and on open: the icon acts out "a card that moved". */
+@media (hover: hover) and (pointer: fine) { .tray-btn:hover .tray-front { rotate: 8deg; translate: 0.5px -0.5px; } }
+.tray-btn.on .tray-front { rotate: 8deg; translate: 0.5px -0.5px; }
+.tray-badge { position: absolute; top: -3px; right: -3px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; display: grid; place-items: center; background: var(--paper); color: var(--ink-on-paper, var(--ground)); font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--ground), 0 2px 6px rgb(0 0 0 / 0.4); animation: tray-pop 320ms var(--ease-pop) both; }
+
+.tray-panel {
+  position: absolute; top: calc(100% + 10px); right: -6px; width: 380px; max-height: min(70dvh, 560px); overflow-y: auto; overscroll-behavior: contain;
+  display: grid; gap: 12px; padding: 16px; border-radius: 24px; text-align: left; outline: none;
+  border: 1px solid transparent; background: linear-gradient(var(--stock, var(--ink)), var(--stock, var(--ink))) padding-box, var(--rim, linear-gradient(transparent, transparent)) border-box;
+  box-shadow: var(--raised-hi, var(--drop)), 0 30px 60px -20px rgb(0 0 0 / 0.6);
+  transform-origin: calc(100% - 28px) -10px;
+  opacity: 0; scale: 0.96; translate: 0 -4px; filter: blur(4px); visibility: hidden;
+  transition: opacity 150ms ease, scale 150ms ease, translate 150ms ease, filter 150ms ease, visibility 0s 150ms;
+}
+.tray-panel.open { opacity: 1; scale: 1; translate: 0 0; filter: none; visibility: visible; transition: opacity 220ms var(--ease-settle), scale 240ms var(--ease-settle), translate 240ms var(--ease-settle), filter 200ms ease, visibility 0s; }
+.tray-panel header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.tray-panel header b { font-size: 16px; letter-spacing: -0.01em; }
+.tray-panel header small { font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.tray-empty { margin: 0; font-size: 14px; line-height: 1.45; color: var(--soft); }
+.tray-cards { display: grid; gap: 8px; }
+.tray-done { display: grid; gap: 2px; margin: 0; padding: 4px; border-radius: 18px; background: var(--stock-sunk, rgb(0 0 0 / 0.2)); box-shadow: var(--sunk, none); }
+.tray-done li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; }
+.tray-done b { display: block; font-size: 14px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tray-done small { font-size: 12.5px; color: var(--faint); }
+.tray-state { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--faint); }
+.tray-state.approved, .tray-state.applied { background: var(--paper); box-shadow: none; }
+.tray-act { min-height: 32px; padding: 0 12px; border-radius: 99px; font-size: 13px; font-weight: 700; color: var(--text); background: rgb(255 255 255 / 0.05); transition: background-color 150ms ease, scale 150ms var(--ease-settle); }
+.tray-act:active { scale: 0.96; }
+@media (hover: hover) and (pointer: fine) { .tray-act:hover { background: rgb(255 255 255 / 0.1); } }
+.tray-act:focus-visible, .tray-all:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tray-all { justify-self: start; font-size: 13.5px; font-weight: 700; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(var(--paper-rgb) / 0.3); }
+
+@keyframes tray-pop { from { scale: 0.4; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tray-panel, .tray-panel.open { scale: 1; translate: none; filter: none; transition: opacity 150ms ease, visibility 0s; }
+  .tray-badge { animation: none; }
+  .tray-front { transition: none; }
+}

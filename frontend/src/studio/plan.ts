@@ -485,7 +485,7 @@ export const PLACES: Place[] = [
       {
         "id": "dock-changes-tray",
         "name": "Changes tray",
-        "status": "Partial (on Today as a subpage; no badge)",
+        "status": "Exists",
         "rows": "NAV-03, NAV-04, R-189",
         "lacking": "Everything Plux changed today, Accept or Undo, the one badge",
         "pri": "D1"
