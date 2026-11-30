@@ -9,7 +9,8 @@ import { evidence } from './evidence'
 import { log } from './log'
 import { prefs } from './prefs'
 
-const KEY = 'funda-mvp-v1'
+/* v2: G3 added tallies, levels and read-only flags to the seed; a v1 save would overwrite them with stale cards. */
+const KEY = 'funda-mvp-v2'
 
 function read(): Record<string, unknown> | null {
   try {

@@ -28,7 +28,7 @@ export default function OutsideStep() {
 
   const sub =
     stage === 'todo' ? `${step.where} · due ${dayLabel(log.today + step.due)}`
-    : stage === 'ticked' ? (step.skill ? 'Ticked. That counts as “you said so” until a 2-minute check.' : 'Ticked. What did you learn?')
+    : stage === 'ticked' ? (step.skill ? 'Ticked. Not tested yet: a 2-minute check makes it count.' : 'Ticked. What did you learn?')
     : stage === 'proven' ? `Checked. ${step.card} counts as proven now.`
     : 'Kept as a memory. Thanks.'
 

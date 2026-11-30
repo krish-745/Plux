@@ -3,7 +3,7 @@
  * name and the proof state (glyph and word, never colour alone) at the bottom. Hover or focus answers "what happens if
  * I click, and is it worth it now?" with a chip at the top left: a verb and a cost.
  */
-import { PROOF_WORD, WEIGHT_WORD, type Proof, type Skill } from '@/base/journey'
+import { WEIGHT_WORD, proofLabel, type Proof, type Skill } from '@/base/journey'
 import { ProofGlyph } from '@/base/SkillCard'
 import { cx } from '@/base/cx'
 import Icon from '@/base/Icon'
@@ -32,7 +32,7 @@ export default function CardFront({ skill, proof = skill.proof, onOpen, force, c
       type={as === 'button' ? 'button' : undefined}
       className={cx('mv-cf', proof, skill.weight, className, { locked, [`is-${force}`]: force })}
       data-needs={act.needs || undefined}
-      aria-label={as === 'div' ? undefined : `${skill.t}, ${locked ? 'locked' : PROOF_WORD[proof]}. ${act.verb}, ${act.cost}`}
+      aria-label={as === 'div' ? undefined : `${skill.t}, ${locked ? 'locked' : proofLabel(skill, proof)}. ${act.verb}, ${act.cost}`}
       onClick={onOpen}
     >
       <span className={cx('mv-cf-chip', { due: act.due })} aria-hidden="true">
@@ -44,7 +44,7 @@ export default function CardFront({ skill, proof = skill.proof, onOpen, force, c
         <b>{skill.t}</b>
         <small>
           <ProofGlyph proof={proof} />
-          {note ?? (locked ? 'Locked' : PROOF_WORD[proof])}
+          {note ?? (locked ? 'Locked' : proofLabel(skill, proof))}
         </small>
       </span>
     </Tag>
