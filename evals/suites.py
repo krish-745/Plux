@@ -123,6 +123,7 @@ SUITES = {
     "retrieval_port": retrieval_port,  # retrieval gold: hits at 3, pool recall, leaks at the shipped floors
     "copilot": _conv("copilot"),  # Part 9 §9.7 V-copilot: 20 cases, moves 11 of 12, changes 4 of 4, hostile 4 of 4
     "routing": _conv("routing"),  # V-routing: 38 code rows; plan questions never sent to the notes (2026-11-30)
+    "plux": _conv("plux"),  # T042: the v2 agent's ten suites (04c, 04i); NOT_BUILT until v2 wires evals/plux/port.py
     "context_scope": _conv("context_scope"),  # a question open: plan/progress asks answered, never the answer leaked
 }
 QUICK = ("injection", "qgen")  # plus the harness's own students and events checks, run in evals/__main__.py
