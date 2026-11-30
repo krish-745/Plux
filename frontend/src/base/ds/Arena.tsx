@@ -4,14 +4,14 @@
  * Pure components: every state is a prop, so the Studio lab can show them all at once. Copy is sample copy.
  */
 import type { ReactNode } from 'react'
-import { MascotIcon } from '@/base/Icon'
+import Icon, { MascotIcon } from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { Flag, Keys, Mic, MicOff, Stop, usePageHidden } from './glyphs'
 import './arena-notebook.css'
 
 /* ---------- Scenario card ---------- */
 
-export type Role = { glyph: string; kind?: 'interviewer' | 'investor' | 'prof'; title: string; who: string }
+export type Role = { glyph: string; /** a Plux icon drawn in place of the letter (icons.yaml: no letters inside icons) */ icon?: string; kind?: 'interviewer' | 'investor' | 'prof'; title: string; who: string }
 export type ScenarioState = 'offered' | 'not-offered' | 'text-only'
 
 /** `primary` makes Start the paper button; a page with several cards sets it on one at most (one key per view). */
@@ -21,7 +21,7 @@ export function ScenarioCard({ role, brief, chips, state = 'offered', primary = 
     <article className={cx('an an-scenario an-raised', { 'is-off': off })} aria-label={role.title}>
       <div className="an-scenario-top">
         <span className={cx('an-role', role.kind && `is-${role.kind}`)} aria-hidden="true">
-          {role.glyph}
+          {role.icon ? <Icon name={role.icon} size={22} /> : role.glyph}
         </span>
         <div>
           <h3>{role.title}</h3>
@@ -254,7 +254,7 @@ export function Character({ state, role, mins = 15, as = 'your interviewer', onR
     return (
       <span className="an an-role-badge an-quiet" aria-label={`Plux, playing ${role.title}`}>
         <span className={cx('an-role', role.kind && `is-${role.kind}`)} aria-hidden="true">
-          {role.glyph}
+          {role.icon ? <Icon name={role.icon} size={22} /> : role.glyph}
         </span>
         {role.title}
         <small>Plux, in character</small>

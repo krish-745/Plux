@@ -32,6 +32,8 @@
 .mv-next-copy h2 { margin: 0; font-size: 30px; line-height: 1.12; font-weight: 720; letter-spacing: -0.012em; }
 .mv-next-copy > p:not(.an-eyebrow) { margin: 0; max-width: 34em; color: var(--soft); font-size: 16px; line-height: 1.45; text-wrap: pretty; }
 .mv-next-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.mv-next-chips .an-chip.is-when { color: var(--text); border-color: color-mix(in srgb, var(--brand-amber) 45%, transparent); background: color-mix(in srgb, var(--brand-amber) 10%, transparent); }
+.mv-next-chips .an-chip.is-when svg { color: var(--brand-amber); }
 .mv-next .pill.go { min-width: 240px; }
 .mv-next .pill.go span { transition: transform 160ms var(--ease-settle); }
 @media (hover: hover) and (pointer: fine) { .mv-next .pill.go:hover span { transform: translateX(2px); } }
@@ -91,6 +93,7 @@
 
 .mv-q { display: grid; gap: 18px; padding: 26px 28px 28px; border-radius: 26px; animation: mv-swap 220ms var(--ease-settle) both; }
 .mv-q-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mv-q-skill { color: var(--soft); font-size: 14px; font-weight: 650; }
 .mv-q h2 { margin: 0; font-size: 24px; line-height: 1.3; font-weight: 680; letter-spacing: -0.008em; text-wrap: pretty; }
 .mv-opts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .mv-opt { display: flex; align-items: center; justify-content: flex-start; gap: 12px; min-height: 60px; padding: 10px 16px 10px 10px; border-radius: 18px; background: var(--an-well); box-shadow: var(--an-sunk); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; text-align: left; transition: background-color 150ms ease, box-shadow 150ms ease, transform 160ms var(--ease-settle); }
@@ -189,6 +192,7 @@
 .mv-verdict.is-wrong { background: rgb(var(--an-rec-rgb) / 0.08); }
 
 .mv-hints { display: grid; gap: 10px; }
+.mv-hints-h { margin: 0; color: var(--text); font-size: 16px; font-weight: 700; }
 .mv-hints ol { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .mv-hint { border-radius: 18px; animation: mv-rise 220ms var(--ease-settle) both; }
 .mv-hint button { display: grid; gap: 2px; width: 100%; padding: 13px 16px; border-radius: inherit; color: var(--text); font: inherit; text-align: left; transition: opacity 150ms ease; }
@@ -214,6 +218,7 @@
 .mv-nb-main { min-width: 0; }
 .mv-nb-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
 .mv-nb-head > div:first-child { display: grid; gap: 6px; }
+.mv-nb-of { margin: 0; color: var(--soft); font-size: 15px; }
 
 /* The shelf: notebooks as spines, a coloured edge per kind (a shape cue, the label carries the meaning). */
 .mv-shelf { position: sticky; top: 104px; display: grid; align-content: start; gap: 6px; height: max-content; }

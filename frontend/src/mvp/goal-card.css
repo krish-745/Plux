@@ -7,7 +7,7 @@
 
 .mv-goal-ready { display: grid; gap: 12px; padding: 4px 0 2px; }
 .mv-goal-now { display: flex; align-items: baseline; gap: 10px; margin: 0; }
-.mv-goal-now b { font-size: 56px; line-height: 0.85; letter-spacing: -0.045em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mv-goal-now b { font-size: 56px; line-height: 0.85; letter-spacing: -0.03em; font-weight: 700; font-variant-numeric: tabular-nums; }
 .mv-goal-now b span { font-size: 26px; letter-spacing: 0; margin-left: 2px; color: rgb(var(--paper-rgb) / 0.55); }
 .mv-goal-now > span { font-size: 14px; font-weight: 600; color: rgb(var(--paper-rgb) / 0.62); }
 

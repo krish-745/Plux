@@ -79,7 +79,6 @@ export default function NotebookScreen() {
   return (
     <main className="scene mv-place mv-nb">
       <nav className="mv-shelf" aria-label="Notebooks">
-        <p className="an-eyebrow">Notebooks</p>
         {NOTEBOOKS.map((n) => (
           <a key={n.id} href={`#notebook/${n.id}`} className={cx('mv-spine', `is-${n.kind}`, { on: n.id === nb.id })} aria-current={n.id === nb.id ? 'page' : undefined}>
             <i aria-hidden="true" />
@@ -97,10 +96,8 @@ export default function NotebookScreen() {
       <div className="mv-nb-main">
         <header className="mv-place-head mv-nb-head">
           <div>
-            <p className="an-eyebrow">
-              {nb.kind === 'goal' ? 'Goal notebook' : nb.kind === 'mix' ? 'Mix' : 'Course notebook'} · {nb.title}
-            </p>
             <h1>{empty ? nb.title : nb.kind === 'goal' ? 'In your route’s order' : nb.sub}</h1>
+            {!empty && <p className="mv-nb-of">{nb.title}, {nb.kind === 'goal' ? 'your goal notebook' : nb.kind === 'mix' ? 'a mix' : 'course notebook'}</p>}
           </div>
           {!empty && (
             <div className="mv-views" role="tablist" aria-label="View">
