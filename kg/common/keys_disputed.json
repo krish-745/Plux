@@ -1,4 +1,12 @@
 {
+ "n_cex01_b7b3b1_f3e41672_d1": {
+  "stored": "B",
+  "both_solvers": "C",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "why": "both blind solves agree against the stored key; not yet read by a person",
+  "action": "not machine-checked; a person rewrites the stem, fixes the key or retires the item (QB-05)"
+ },
  "q_csx03_quiz2011_434010_a2": {
   "stored": "{B,C,D}",
   "both_solvers": "ACD",
