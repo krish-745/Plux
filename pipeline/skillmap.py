@@ -43,10 +43,12 @@ CARD_W = {"founder": {"Framing a problem": 1.0, "Customer interviews": 1.0, "Pic
                      "Wireframing": 1.0, "Prototyping": 1.0, "Working in a design tool": 0.7, "A case study": 1.0,
                      "Design critique round": 1.0, "UX research": 0.7, "Accessibility": 0.7,
                      "Agent experience": 1.0}}.get(GRAPH, {})
-# Rows the sheet lacks, from the deep-goal cards (T034 B.8, B.9; docs/sources/deep-goals/source-map.yaml: f_market_sizing,
-# d_ux_research, d_accessibility, d_agent_experience). Kept here, not in the gitignored sheet. An (L1, L2) the sheet already
-# has gets these L3s appended; a name already in the graph (TAM/SAM/SOM) becomes a ref, not a copy.
-EXTRA = {"founder": [("Business", "Market sizing", ["Top-down sizing", "Bottom-up sizing", "Sanity-checking an estimate",
+# Keep deep-goal additions here so they are reproducible without changing the gitignored spreadsheet.
+EXTRA = {"cs": [("Quant", "Mental Arithmetic", ["Speed arithmetic", "Fractions and percentages", "Number sequence patterns"]),
+                ("Quant", "Estimation", ["Fermi estimation", "Estimation sanity checks"]),
+                ("Quant", "Market Making", ["Two-sided quotes", "Inventory skew", "Updating quotes on order flow"]),
+                ("Quant", "Options and Betting", ["Option payoffs and profit", "Put-call parity", "Kelly sizing"])],
+         "founder": [("Business", "Market sizing", ["Top-down sizing", "Bottom-up sizing", "Sanity-checking an estimate",
                                                     "TAM/SAM/SOM"])],
          "design": [("People", "UX research", ["Research planning", "Recruiting and sampling", "Synthesis across methods",
                                                "Research ops"]),
@@ -111,6 +113,9 @@ def read_sheets():
             if r and r[0]:
                 rows.append((tag, goal, r[0].strip(), r[1].replace("(shared with Product)", "").strip(), split_l3(r[2])))
     for l1, l2, items in EXTRA.get(GRAPH, []):
+        if GRAPH == "cs":
+            rows.append(("quant", "goal_quant", l1, l2, items))
+            continue
         row = next((r for r in rows if r[2] == l1 and r[3].replace(" (Deeper)", "") == l2), None)
         if row:
             row[4].extend(i for i in items if i not in row[4])
@@ -163,6 +168,8 @@ def tree(rows):
         deeper = "(Deeper)" in l2
         l2 = l2.replace(" (Deeper)", "")
         w0 = OPTIONAL_W if "optional" in l1.lower() else CARD_W.get(l2, DEEPER_W if deeper else DEFAULT_W)
+        if goal == "goal_quant":
+            w0 = 1.0
         key = (cid, l2)
         if key in l2s and l2s[key][1] != items:  # same L2 name, other L3s: keep both
             key = (cid, f"{l2} ({tag})")
@@ -176,7 +183,7 @@ def tree(rows):
             f["topics"].append(topic)
         for i in items:
             sid = l3_id(i, p, inner, byname, l2)
-            if new:
+            if new and all((c.get("id") or c["ref"]) != sid for c in topic["children"]):
                 topic["children"].append({"ref": sid} if sid in l3 or sid in inner.values() else {"id": sid, "name": i})
             l3.setdefault(sid, {"name": i, "goals": {}, "internal": sid in inner.values(),
                                 "home": None if sid in inner.values() else l2s[key][0]})
@@ -312,7 +319,7 @@ def apply(files, l3):
     gpath = KG / "goals.json"
     goals = json.loads(gpath.read_text(encoding="utf-8")) if gpath.exists() else []
     names = {"goal_software_engineer": "Software engineer", "goal_ai_engineer": "AI engineer", "goal_founder": "Founder",
-             "goal_designer": "Designer"}
+             "goal_designer": "Designer", "goal_quant": "Quant"}
     for gid in {g for v in l3.values() for g in v["goals"]} - {g["id"] for g in goals}:
         goals.append({"id": gid, "name": names[gid], "skills": [], "review": {"status": "proposed", "tagged_by": "skill-map"}})
     for g in goals:

@@ -11045,5 +11045,975 @@
    "x_l2_cloud_ml_platforms": 1,
    "x_l2_ml_system_design_design_problems": 2
   }
+ },
+ {
+  "id": "goal_quant",
+  "name": "Quant",
+  "skills": [
+   {
+    "skill": "acf_pacf",
+    "w": 1.0
+   },
+   {
+    "skill": "binomial_distribution",
+    "w": 1.0
+   },
+   {
+    "skill": "binomial_theorem",
+    "w": 1.0
+   },
+   {
+    "skill": "bootstrap_subsampling",
+    "w": 1.0
+   },
+   {
+    "skill": "cdf",
+    "w": 1.0
+   },
+   {
+    "skill": "central_limit_theorem",
+    "w": 1.0
+   },
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 1.0
+   },
+   {
+    "skill": "confidence_intervals",
+    "w": 1.0
+   },
+   {
+    "skill": "constrained_optimization_kkt",
+    "w": 1.0
+   },
+   {
+    "skill": "convex_functions",
+    "w": 1.0
+   },
+   {
+    "skill": "correlation_covariance",
+    "w": 1.0
+   },
+   {
+    "skill": "da_regression_diagnostics",
+    "w": 1.0
+   },
+   {
+    "skill": "da_simple_multiple_regression",
+    "w": 1.0
+   },
+   {
+    "skill": "dav_simple_regression",
+    "w": 1.0
+   },
+   {
+    "skill": "descriptive_statistics",
+    "w": 1.0
+   },
+   {
+    "skill": "discrete_expectation_linearity",
+    "w": 1.0
+   },
+   {
+    "skill": "distributions_outliers",
+    "w": 1.0
+   },
+   {
+    "skill": "eigenvalues_eigenvectors",
+    "w": 1.0
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 1.0
+   },
+   {
+    "skill": "exploratory_data_analysis",
+    "w": 1.0
+   },
+   {
+    "skill": "geometric_negative_binomial",
+    "w": 1.0
+   },
+   {
+    "skill": "inclusion_exclusion",
+    "w": 1.0
+   },
+   {
+    "skill": "linear_regression_intro",
+    "w": 1.0
+   },
+   {
+    "skill": "markov_chains_basics",
+    "w": 1.0
+   },
+   {
+    "skill": "matrix_operations",
+    "w": 1.0
+   },
+   {
+    "skill": "maximum_likelihood",
+    "w": 1.0
+   },
+   {
+    "skill": "mvn_joint_marginal_conditional",
+    "w": 1.0
+   },
+   {
+    "skill": "normal_distribution",
+    "w": 1.0
+   },
+   {
+    "skill": "overfitting_underfitting",
+    "w": 1.0
+   },
+   {
+    "skill": "permutations_combinations",
+    "w": 1.0
+   },
+   {
+    "skill": "pmf_pdf",
+    "w": 1.0
+   },
+   {
+    "skill": "point_estimation_unbiased",
+    "w": 1.0
+   },
+   {
+    "skill": "poisson_distribution",
+    "w": 1.0
+   },
+   {
+    "skill": "probability_axioms",
+    "w": 1.0
+   },
+   {
+    "skill": "random_vectors_covariance",
+    "w": 1.0
+   },
+   {
+    "skill": "sampling_distributions",
+    "w": 1.0
+   },
+   {
+    "skill": "simulating_distributions",
+    "w": 1.0
+   },
+   {
+    "skill": "sum_product_rules",
+    "w": 1.0
+   },
+   {
+    "skill": "test_normal_mean",
+    "w": 1.0
+   },
+   {
+    "skill": "uniform_exponential",
+    "w": 1.0
+   },
+   {
+    "skill": "x_confidence_intervals",
+    "w": 1.0
+   },
+   {
+    "skill": "x_distributions_normal_bernoulli_poisson",
+    "w": 1.0
+   },
+   {
+    "skill": "x_eigenvalues_eigenvectors",
+    "w": 1.0
+   },
+   {
+    "skill": "x_estimation_sanity_checks",
+    "w": 1.0
+   },
+   {
+    "skill": "x_fermi_estimation",
+    "w": 1.0
+   },
+   {
+    "skill": "x_fractions_and_percentages",
+    "w": 1.0
+   },
+   {
+    "skill": "x_hypothesis_testing",
+    "w": 1.0
+   },
+   {
+    "skill": "x_inventory_skew",
+    "w": 1.0
+   },
+   {
+    "skill": "x_kelly_sizing",
+    "w": 1.0
+   },
+   {
+    "skill": "x_linear_algebra_svd",
+    "w": 1.0
+   },
+   {
+    "skill": "x_matrix_multiplication",
+    "w": 1.0
+   },
+   {
+    "skill": "x_number_sequence_patterns",
+    "w": 1.0
+   },
+   {
+    "skill": "x_option_payoffs_and_profit",
+    "w": 1.0
+   },
+   {
+    "skill": "x_p_values",
+    "w": 1.0
+   },
+   {
+    "skill": "x_put_call_parity",
+    "w": 1.0
+   },
+   {
+    "skill": "x_random_variables",
+    "w": 1.0
+   },
+   {
+    "skill": "x_speed_arithmetic",
+    "w": 1.0
+   },
+   {
+    "skill": "x_statistics_questions",
+    "w": 1.0
+   },
+   {
+    "skill": "x_two_sided_quotes",
+    "w": 1.0
+   },
+   {
+    "skill": "x_updating_quotes_on_order_flow",
+    "w": 1.0
+   },
+   {
+    "skill": "x_vectors_and_matrices",
+    "w": 1.0
+   },
+   {
+    "skill": "amortized_analysis",
+    "w": 0.7
+   },
+   {
+    "skill": "anova",
+    "w": 0.7
+   },
+   {
+    "skill": "bayes_decision_theory",
+    "w": 0.7
+   },
+   {
+    "skill": "bayes_minimax_estimators",
+    "w": 0.7
+   },
+   {
+    "skill": "bayesian_case_studies",
+    "w": 0.7
+   },
+   {
+    "skill": "bayesian_vs_frequentist",
+    "w": 0.7
+   },
+   {
+    "skill": "beta_binomial_model",
+    "w": 0.7
+   },
+   {
+    "skill": "beta_gamma",
+    "w": 0.7
+   },
+   {
+    "skill": "bias_variance_decomposition",
+    "w": 0.7
+   },
+   {
+    "skill": "big_o",
+    "w": 0.7
+   },
+   {
+    "skill": "binary_heap",
+    "w": 0.7
+   },
+   {
+    "skill": "binary_search",
+    "w": 0.7
+   },
+   {
+    "skill": "box_jenkins",
+    "w": 0.7
+   },
+   {
+    "skill": "change_variables_integration",
+    "w": 0.7
+   },
+   {
+    "skill": "chi_square_tests",
+    "w": 0.7
+   },
+   {
+    "skill": "co_game_theory",
+    "w": 0.7
+   },
+   {
+    "skill": "conjugate_functions",
+    "w": 0.7
+   },
+   {
+    "skill": "convex_sets_geometry",
+    "w": 0.7
+   },
+   {
+    "skill": "correlation_sampling",
+    "w": 0.7
+   },
+   {
+    "skill": "covariance_tests",
+    "w": 0.7
+   },
+   {
+    "skill": "critical_points_hessian_test",
+    "w": 0.7
+   },
+   {
+    "skill": "da_acf_pacf",
+    "w": 0.7
+   },
+   {
+    "skill": "data_reduction_sampling",
+    "w": 0.7
+   },
+   {
+    "skill": "dav_multiple_regression",
+    "w": 0.7
+   },
+   {
+    "skill": "diagonalization",
+    "w": 0.7
+   },
+   {
+    "skill": "ds_linear_regression",
+    "w": 0.7
+   },
+   {
+    "skill": "feature_extraction_projection",
+    "w": 0.7
+   },
+   {
+    "skill": "game_as_lp",
+    "w": 0.7
+   },
+   {
+    "skill": "generating_functions",
+    "w": 0.7
+   },
+   {
+    "skill": "gibbs_sampling",
+    "w": 0.7
+   },
+   {
+    "skill": "gradient_descent",
+    "w": 0.7
+   },
+   {
+    "skill": "gradient_divergence_curl",
+    "w": 0.7
+   },
+   {
+    "skill": "gram_schmidt_qr",
+    "w": 0.7
+   },
+   {
+    "skill": "grid_approximation",
+    "w": 0.7
+   },
+   {
+    "skill": "hamiltonian_monte_carlo",
+    "w": 0.7
+   },
+   {
+    "skill": "hidden_markov_models",
+    "w": 0.7
+   },
+   {
+    "skill": "kernel_density_estimation",
+    "w": 0.7
+   },
+   {
+    "skill": "lagrange_multipliers",
+    "w": 0.7
+   },
+   {
+    "skill": "lagrangian_duality",
+    "w": 0.7
+   },
+   {
+    "skill": "las_vegas_monte_carlo",
+    "w": 0.7
+   },
+   {
+    "skill": "linear_homogeneous_recurrences",
+    "w": 0.7
+   },
+   {
+    "skill": "matrix_inverse",
+    "w": 0.7
+   },
+   {
+    "skill": "matrix_rank",
+    "w": 0.7
+   },
+   {
+    "skill": "mean_vector_sampling",
+    "w": 0.7
+   },
+   {
+    "skill": "memoization_vs_tabulation",
+    "w": 0.7
+   },
+   {
+    "skill": "minimax",
+    "w": 0.7
+   },
+   {
+    "skill": "modelling_with_recurrences",
+    "w": 0.7
+   },
+   {
+    "skill": "momentum_nag",
+    "w": 0.7
+   },
+   {
+    "skill": "multiple_integrals",
+    "w": 0.7
+   },
+   {
+    "skill": "multivariate_regression",
+    "w": 0.7
+   },
+   {
+    "skill": "mv_mle",
+    "w": 0.7
+   },
+   {
+    "skill": "mv_probability_inequalities",
+    "w": 0.7
+   },
+   {
+    "skill": "mvn_linear_functions",
+    "w": 0.7
+   },
+   {
+    "skill": "nonconvex_optimization",
+    "w": 0.7
+   },
+   {
+    "skill": "nonlinear_regression",
+    "w": 0.7
+   },
+   {
+    "skill": "nonparametric_density_estimation",
+    "w": 0.7
+   },
+   {
+    "skill": "nonparametric_regression",
+    "w": 0.7
+   },
+   {
+    "skill": "normal_unknown_mean_variance",
+    "w": 0.7
+   },
+   {
+    "skill": "orthogonal_subspaces_projection",
+    "w": 0.7
+   },
+   {
+    "skill": "partial_derivatives",
+    "w": 0.7
+   },
+   {
+    "skill": "pigeonhole_principle",
+    "w": 0.7
+   },
+   {
+    "skill": "posterior_predictive",
+    "w": 0.7
+   },
+   {
+    "skill": "probabilistic_data_models",
+    "w": 0.7
+   },
+   {
+    "skill": "probability_inequalities",
+    "w": 0.7
+   },
+   {
+    "skill": "risk_loss_decision",
+    "w": 0.7
+   },
+   {
+    "skill": "second_order_taylor_view",
+    "w": 0.7
+   },
+   {
+    "skill": "simple_partial_multiple_correlation",
+    "w": 0.7
+   },
+   {
+    "skill": "sn_data_bias",
+    "w": 0.7
+   },
+   {
+    "skill": "span_linear_independence",
+    "w": 0.7
+   },
+   {
+    "skill": "special_matrices",
+    "w": 0.7
+   },
+   {
+    "skill": "statistical_outliers",
+    "w": 0.7
+   },
+   {
+    "skill": "step_counting",
+    "w": 0.7
+   },
+   {
+    "skill": "stochastic_gradient_descent",
+    "w": 0.7
+   },
+   {
+    "skill": "taylor_two_var",
+    "w": 0.7
+   },
+   {
+    "skill": "ts_imputation",
+    "w": 0.7
+   },
+   {
+    "skill": "ts_outliers_anomalies",
+    "w": 0.7
+   },
+   {
+    "skill": "var_models",
+    "w": 0.7
+   },
+   {
+    "skill": "x_bias_variance_trade_off",
+    "w": 0.7
+   },
+   {
+    "skill": "x_calculus_derivatives",
+    "w": 0.7
+   },
+   {
+    "skill": "x_calculus_gradients",
+    "w": 0.7
+   },
+   {
+    "skill": "x_frequency_counting",
+    "w": 0.7
+   },
+   {
+    "skill": "x_gradient_descent",
+    "w": 0.7
+   },
+   {
+    "skill": "x_partial_derivatives",
+    "w": 0.7
+   },
+   {
+    "skill": "x_recursion_and_backtracking_permutations",
+    "w": 0.7
+   },
+   {
+    "skill": "x_sliding_window",
+    "w": 0.7
+   },
+   {
+    "skill": "adjacency_matrix",
+    "w": 0.4
+   },
+   {
+    "skill": "area_volume_applications",
+    "w": 0.4
+   },
+   {
+    "skill": "bagging",
+    "w": 0.4
+   },
+   {
+    "skill": "bayes_classifier",
+    "w": 0.4
+   },
+   {
+    "skill": "bayesian_vs_nonbayesian_ml",
+    "w": 0.4
+   },
+   {
+    "skill": "bfs",
+    "w": 0.4
+   },
+   {
+    "skill": "bigdata_time_series_text",
+    "w": 0.4
+   },
+   {
+    "skill": "boosting",
+    "w": 0.4
+   },
+   {
+    "skill": "centrality_measures",
+    "w": 0.4
+   },
+   {
+    "skill": "classification_metrics",
+    "w": 0.4
+   },
+   {
+    "skill": "combinatorial_problem_modelling",
+    "w": 0.4
+   },
+   {
+    "skill": "complex_vector_spaces",
+    "w": 0.4
+   },
+   {
+    "skill": "counting_sort",
+    "w": 0.4
+   },
+   {
+    "skill": "da_logistic_classification",
+    "w": 0.4
+   },
+   {
+    "skill": "dav_logistic_regression",
+    "w": 0.4
+   },
+   {
+    "skill": "dav_naive_bayes",
+    "w": 0.4
+   },
+   {
+    "skill": "determinants",
+    "w": 0.4
+   },
+   {
+    "skill": "dfs",
+    "w": 0.4
+   },
+   {
+    "skill": "dijkstra",
+    "w": 0.4
+   },
+   {
+    "skill": "divisibility_gcd",
+    "w": 0.4
+   },
+   {
+    "skill": "ds_gmm",
+    "w": 0.4
+   },
+   {
+    "skill": "ds_naive_bayes",
+    "w": 0.4
+   },
+   {
+    "skill": "gmm_em",
+    "w": 0.4
+   },
+   {
+    "skill": "graph_eigenvalues",
+    "w": 0.4
+   },
+   {
+    "skill": "graph_laplacian",
+    "w": 0.4
+   },
+   {
+    "skill": "greedy_choice_property",
+    "w": 0.4
+   },
+   {
+    "skill": "hotelling_t2",
+    "w": 0.4
+   },
+   {
+    "skill": "incidence_matrix",
+    "w": 0.4
+   },
+   {
+    "skill": "knapsack_01",
+    "w": 0.4
+   },
+   {
+    "skill": "laplacian_properties",
+    "w": 0.4
+   },
+   {
+    "skill": "lda_qda_gaussian",
+    "w": 0.4
+   },
+   {
+    "skill": "limits_two_var",
+    "w": 0.4
+   },
+   {
+    "skill": "linear_map_definition",
+    "w": 0.4
+   },
+   {
+    "skill": "linear_regression_gradient_descent",
+    "w": 0.4
+   },
+   {
+    "skill": "logistic_regression_intro",
+    "w": 0.4
+   },
+   {
+    "skill": "longest_common_subsequence",
+    "w": 0.4
+   },
+   {
+    "skill": "manova",
+    "w": 0.4
+   },
+   {
+    "skill": "matrix_chain_multiplication",
+    "w": 0.4
+   },
+   {
+    "skill": "matrix_of_linear_map",
+    "w": 0.4
+   },
+   {
+    "skill": "misclassification_cost",
+    "w": 0.4
+   },
+   {
+    "skill": "modular_arithmetic_ops",
+    "w": 0.4
+   },
+   {
+    "skill": "mvn_quadratic_forms",
+    "w": 0.4
+   },
+   {
+    "skill": "naive_bayes_ai",
+    "w": 0.4
+   },
+   {
+    "skill": "nonparametric_bayes",
+    "w": 0.4
+   },
+   {
+    "skill": "parametric_density_estimation",
+    "w": 0.4
+   },
+   {
+    "skill": "power_series_method",
+    "w": 0.4
+   },
+   {
+    "skill": "probabilistic_graphical_models",
+    "w": 0.4
+   },
+   {
+    "skill": "rank_nullity",
+    "w": 0.4
+   },
+   {
+    "skill": "recurrence_from_code",
+    "w": 0.4
+   },
+   {
+    "skill": "recursion_tree_method",
+    "w": 0.4
+   },
+   {
+    "skill": "riemann_integral",
+    "w": 0.4
+   },
+   {
+    "skill": "sigmoid_log_loss",
+    "w": 0.4
+   },
+   {
+    "skill": "softmax_multiclass",
+    "w": 0.4
+   },
+   {
+    "skill": "strassen_matrix_multiplication",
+    "w": 0.4
+   },
+   {
+    "skill": "substitution_method",
+    "w": 0.4
+   },
+   {
+    "skill": "total_unimodularity",
+    "w": 0.4
+   },
+   {
+    "skill": "ts_neural_models",
+    "w": 0.4
+   },
+   {
+    "skill": "vector_space_axioms",
+    "w": 0.4
+   },
+   {
+    "skill": "wishart_distribution",
+    "w": 0.4
+   },
+   {
+    "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+    "w": 0.4
+   },
+   {
+    "skill": "x_two_pointers",
+    "w": 0.4
+   },
+   {
+    "skill": "agent_types",
+    "w": 0.2
+   },
+   {
+    "skill": "amplitude_estimation",
+    "w": 0.2
+   },
+   {
+    "skill": "bayes_in_r",
+    "w": 0.2
+   },
+   {
+    "skill": "bigdata_applications",
+    "w": 0.2
+   },
+   {
+    "skill": "cascades_threshold_models",
+    "w": 0.2
+   },
+   {
+    "skill": "cosine_similarity_ranking",
+    "w": 0.2
+   },
+   {
+    "skill": "ddpm_training_sampling",
+    "w": 0.2
+   },
+   {
+    "skill": "degree_correlations",
+    "w": 0.2
+   },
+   {
+    "skill": "degree_distributions",
+    "w": 0.2
+   },
+   {
+    "skill": "dsge_simulated_moments",
+    "w": 0.2
+   },
+   {
+    "skill": "groups",
+    "w": 0.2
+   },
+   {
+    "skill": "limit_epsilon_delta",
+    "w": 0.2
+   },
+   {
+    "skill": "list_ranking",
+    "w": 0.2
+   },
+   {
+    "skill": "ml_definition_tasks",
+    "w": 0.2
+   },
+   {
+    "skill": "nia_motivation",
+    "w": 0.2
+   },
+   {
+    "skill": "nia_pso",
+    "w": 0.2
+   },
+   {
+    "skill": "orthonormal_states",
+    "w": 0.2
+   },
+   {
+    "skill": "quantum_phase_estimation",
+    "w": 0.2
+   },
+   {
+    "skill": "reparameterization_trick",
+    "w": 0.2
+   },
+   {
+    "skill": "selection_operators",
+    "w": 0.2
+   },
+   {
+    "skill": "spark_mllib",
+    "w": 0.2
+   },
+   {
+    "skill": "stochastic_block_model",
+    "w": 0.2
+   },
+   {
+    "skill": "tensors_vectorization",
+    "w": 0.2
+   },
+   {
+    "skill": "tsp_as_lp",
+    "w": 0.2
+   },
+   {
+    "skill": "vae_variants",
+    "w": 0.2
+   },
+   {
+    "skill": "vanishing_exploding_gradients",
+    "w": 0.2
+   },
+   {
+    "skill": "x_cost_optimization",
+    "w": 0.2
+   },
+   {
+    "skill": "x_differential_privacy",
+    "w": 0.2
+   },
+   {
+    "skill": "x_implement_ml_from_scratch_linear_regression_k_means_attention",
+    "w": 0.2
+   },
+   {
+    "skill": "x_policy_gradients",
+    "w": 0.2
+   },
+   {
+    "skill": "x_query_optimization",
+    "w": 0.2
+   },
+   {
+    "skill": "x_rate_limiter",
+    "w": 0.2
+   },
+   {
+    "skill": "x_vanishing_gradients",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "approved",
+   "by": "tech-1"
+  }
  }
 ]
