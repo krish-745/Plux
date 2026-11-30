@@ -8,7 +8,7 @@
 :is(.pc, .pc-open).t-paper { --pc-tint: color-mix(in srgb, var(--paper) 78%, var(--c-mar)); --pc-hue: var(--c-mar); --pc-acc: var(--c-blue-ink); }
 
 /* ---------- The deck face: frame, field, and the skill's own devault loop. Nothing else. ---------- */
-.mv-cf.pc { display: block; padding: 4.5cqw; background: var(--pc-frame); color: var(--ground); }
+.mv-cf.pc { display: block; padding: calc(var(--cf-w, 120px) * 0.045); background: var(--pc-frame); color: var(--ground); }
 .mv-cf-fill > .mv-cf.pc { padding: 4.5cqw; }
 .pc-field { position: relative; display: grid; place-items: center; width: 100%; height: 100%; border-radius: max(6px, 7cqw); background: var(--pc-tint); overflow: hidden; }
 .pc-field .pc-loop { width: 116%; translate: -4% 0; }
@@ -91,3 +91,12 @@
 .pc-meta { justify-content: center; }
 .pc-go { align-self: center; }
 [data-look='ascii'] .jt-cap { text-align: center; justify-items: center; }
+
+/* Today's pile: three small plain cards fanned. The top one plays its loop while the tile is hovered. */
+.pc-pile i { background: none; box-shadow: none; container-type: inline-size; }
+.pc-pile .mv-cf.pc { --cf-w: 58px; width: 100%; height: 100%; padding: 3px; border-radius: 9px; }
+.pc-pile .pc-field { border-radius: 6px; }
+
+/* Studio Cards lab: a new face and the current one side by side */
+.mv-rv-pair > span { display: flex; gap: 10px; align-items: end; }
+.mv-rv-pair .mv-rv-open { width: 280px; overflow: hidden; }

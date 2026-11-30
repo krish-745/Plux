@@ -7,6 +7,7 @@ import ChalkArt from './ChalkArt'
 import CardFront from './CardFront'
 import CardBack from './CardBack'
 import ProvenReveal from './ProvenReveal'
+import { DeckFace, OpenFace } from './PlainCard'
 
 const STATES: Proof[] = ['new', 'claimed', 'practising', 'proven', 'fading']
 
@@ -19,6 +20,39 @@ export default function CardsReview() {
     <main className="mv-review">
       <h1>Card art</h1>
       <p>Each card is drawn the way the Board draws its idea. The proof state changes the drawing: dashed until started, half drawn while practising, one piece filled once proven, faded when a review is due.</p>
+
+      <h2>New: plain cards next to the current ones</h2>
+      <p>The lead's direction (2026-11-30): the card in a slot is its tint, a paper frame and its own devault loop (hover a new card to play it). The open card is centred words above the same loop. Each pair is new on the left, current on the right. The new faces are what the ASCII look shows across the app.</p>
+      <div className="mv-rv-row">
+        {[...STATES.map((p) => ({ s: tree, p, label: PROOF_WORD[p] })), { s: locked, p: 'new' as Proof, label: 'Locked' }].map(({ s, p, label }) => (
+          <figure key={label} className="mv-rv-pair">
+            <span>
+              <DeckFace skill={s} proof={p} />
+              <CardFront skill={s} proof={p} />
+            </span>
+            <figcaption>{label}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="mv-rv-row">
+        {[
+          { s: skills('sde').find((x) => x.id === 'arrays')!, p: 'proven' as Proof },
+          { s: tree, p: 'practising' as Proof },
+          { s: locked, p: 'new' as Proof }
+        ].map(({ s, p }) => (
+          <figure key={s.id} className="mv-rv-pair">
+            <span>
+              <div className="mv-rv-open">
+                <OpenFace skill={s} proof={p} />
+              </div>
+              <div className="mv-rv-open">
+                <CardBack skill={s} proof={p} />
+              </div>
+            </span>
+            <figcaption>Opened · {s.price ? 'Locked' : PROOF_WORD[p]}</figcaption>
+          </figure>
+        ))}
+      </div>
 
       <h2>One card: rest, hover, focus, press</h2>
       <div className="mv-rv-row">
