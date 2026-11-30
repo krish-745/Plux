@@ -671,6 +671,7 @@ function PracticeRoom() {
   function check() {
     setChecked(true)
     setLog((l) => [...l, { ok: pick === q!.right && !shown, hints: rung }])
+    arena.tries.push({ ok: pick === q!.right && !shown, hints: rung })
   }
   function next() {
     setAt((a) => a + 1)

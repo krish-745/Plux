@@ -34,7 +34,7 @@ describe('focus tags (BRD-22, 04b §A.4)', () => {
     for (const s of Object.values(STOCK)) {
       const parts = componentOf<unknown>(s.kind).parts(s.data as never)
       const ids = new Set(parts.map((p) => p.id))
-      const secret = new Set(parts.filter((p) => p.secret).map((p) => p.id))
+      const secret = new Set(parts.filter((p) => p.secret || p.t === 'slot').map((p) => p.id))
       for (const b of s.beats) expect(lintFocus(b.say, ids, secret), `${s.card}: ${b.say}`).toEqual([])
     }
   })

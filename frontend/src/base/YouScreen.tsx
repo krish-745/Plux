@@ -11,7 +11,7 @@ import { reveal } from './reveal'
 import { useTrack } from './store'
 import { COLOURS, setAccent, theme } from './theme'
 import { useMvp } from '@/mvp/edition'
-import { PROOF4 } from '@/mvp/dock'
+import { PROOF4 } from '@/mvp/proof4'
 import { Heatmap, Memory, Reads, Settings, SOURCES, ThinksYouKnow } from '@/mvp/YouMore'
 
 type Know = { k: string; v: string; i: string; c: string }

@@ -10,8 +10,10 @@
  */
 import { proxy } from 'valtio/vanilla'
 import { activeSkills, type Skill } from '@/base/journey'
-import { PROOF4 } from './dock'
+import { PROOF4 } from './proof4'
+import { evidenceFor } from './evidence'
 import { devData } from './worst'
+import { solo } from './arena'
 
 /* ---------- YOU-10: what Plux thinks you know ---------- */
 
@@ -25,24 +27,19 @@ export interface Belief {
   /** A claim with no test yet (YOU-11): offer 60 seconds to prove it. */
   claim: boolean
 }
-/** Sample evidence counts, fixed per card so the page reads the same every time. */
-function sampleOf(id: string) {
-  const h = [...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 997, 7)
-  return { passes: 2 + (h % 3), days: 3 + (h % 26), right: 2 + (h % 4), hinted: h % 2 }
-}
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
+const DAY_WORD = (d: number) => (d === 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`)
 
-export function beliefOf(s: Skill): Belief {
-  const x = sampleOf(s.id)
+/** The line is always the card's own evidence line, so You, Today, the dock and Plan say the same numbers. The why
+ *  adds what this session recorded (`evidence.ts`), and nothing when it recorded nothing: no invented counts. */
+export function beliefOf(s: Skill, today = 0): Belief {
   const word = PROOF4[s.proof]
-  if (s.proof === 'claimed') return { skill: s, word, line: 'You said you know it. Not tested yet.', why: 'Your word only, from onboarding', claim: true }
-  if (s.proof === 'new') return { skill: s, word, line: 'Not tested yet.', why: 'No checks on it yet', claim: false }
-  if (s.proof === 'practising') {
-    const total = x.right + 1 + x.hinted
-    return { skill: s, word, line: `${x.right} of ${total} right, ${x.hinted} with a hint.`, why: `${plural(total, 'answer')}, the last one ${plural(x.days, 'day')} ago`, claim: false }
-  }
-  /* Shaky and Proven keep the card's own evidence line, which already says it in MOD-08's words. */
-  return { skill: s, word, line: s.ev.replace(/\.?$/, '.'), why: `${plural(x.passes, 'pass', 'passes')}, the last one ${plural(x.days, 'day')} ago`, claim: false }
+  const claim = s.proof === 'claimed'
+  const line = claim ? 'You said you know it. Not tested yet.' : s.proof === 'new' ? 'Not tested yet.' : s.ev.replace(/\.?$/, '.')
+  const ev = evidenceFor(s.id)
+  const passes = ev.filter((e) => e.right).length
+  const why = ev.length ? `${plural(passes, 'pass', 'passes')} of ${plural(ev.length, 'answer')} here, the last one ${DAY_WORD(today - ev[0]!.day)}` : claim ? 'Your word only, so far' : ''
+  return { skill: s, word, line, why, claim }
 }
 export const beliefs = () => activeSkills().map(beliefOf)
 
@@ -59,7 +56,8 @@ export interface Reads {
 export function reads(): Reads {
   if (devData() === 'empty') return { sure: { right: 3, total: 4 }, solo: { alone: 1, tried: 2 } }
   if (devData() === 'one') return { sure: { right: 1, total: SURE_MIN }, solo: { alone: 1, tried: SOLO_MIN } }
-  return { sure: { right: 17, total: 22 }, solo: { alone: 14, tried: 19 } }
+  if (devData() === 'worst') return { sure: { right: 1284, total: 1301 }, solo: { alone: 0, tried: 1 } }
+  return { sure: { right: 17, total: 22 }, solo: solo() }
 }
 export const sureReady = (r: Reads) => r.sure.total >= SURE_MIN
 export const soloReady = (r: Reads) => r.solo.tried >= SOLO_MIN

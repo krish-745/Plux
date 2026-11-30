@@ -188,11 +188,8 @@
 .fa-bel-line { font-size: 14.5px; line-height: 20px; color: var(--text); text-wrap: pretty; }
 .fa-bel-why { font-size: 12.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
 .fa-bel-acts { margin-top: 6px; min-height: 34px; display: flex; align-items: center; }
-/* One main action per view: the dispute waits for the pointer or focus; a claim's offer is always there. */
-.fa-bel-acts .pill.ghosted { opacity: 0; transition: opacity 150ms ease; }
-.fa-bel:focus-within .fa-bel-acts .pill.ghosted { opacity: 1; }
-@media (hover: hover) and (pointer: fine) { .fa-bel:hover .fa-bel-acts .pill.ghosted { opacity: 1; } }
-@media (hover: none) { .fa-bel-acts .pill.ghosted { opacity: 1; } }
+/* Every row has That's wrong (YOU-10), kept quiet so the cards stay the main thing. */
+.fa-bel-acts .pill.ghosted { color: var(--soft); box-shadow: none; }
 
 /* The two reads: rings, and a quiet dotted ring until there's enough data. */
 .fa-reads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 4px 0 14px; }

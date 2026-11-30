@@ -93,3 +93,9 @@ text.sb-text { fill: var(--soft); }
   .mv-scene .pencil { display: none; }
   .mv-scene .ink, .mv-scene .write-in, .mv-scene .sb-part.on { animation: sb-fade 200ms ease-out both !important; clip-path: none; }
 }
+
+/* BRD-22, 04b §A.6: with reduced motion the pencil doesn't travel; it appears where it points, and the part it
+   points at lights up (the mark), so the cue is still there without movement. */
+@media (prefers-reduced-motion: reduce) {
+  .sb-board .pencil { transition: none; }
+}

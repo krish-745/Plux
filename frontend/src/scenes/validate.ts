@@ -46,7 +46,8 @@ export function validateScene(raw: unknown): Checked {
   if (dataErrs.length) return { ok: false, errors: [...errors, ...dataErrs] }
   const all = c.parts(raw.data as never)
   const ids = new Set(all.map((p) => p.id))
-  const secret = new Set(all.filter((p) => p.secret).map((p) => p.id))
+  /* L6: an answer spot (a slot) gives the answer away as surely as a secret part. */
+  const secret = new Set(all.filter((p) => p.secret || p.t === 'slot').map((p) => p.id))
 
   const beats = raw.beats
   if (!Array.isArray(beats) || beats.length < 3 || beats.length > 12) errors.push('A scene needs 3 to 12 beats')

@@ -25,7 +25,7 @@ import { candidates, exploring, rank } from '@/mvp/next'
 import { ARC, asRecords, type Evidence as LessonEvidence, type Strength } from '@/scenes/arc'
 import { componentOf, reveal as revealLabels } from '@/scenes/components'
 import SceneView, { anchorOf } from '@/scenes/SceneView'
-import { LEAD_MS, parseFocus, plain, pointPlan } from '@/scenes/focus'
+import { LEAD_MS, WORD_MS, parseFocus, plain } from '@/scenes/focus'
 import { loadScene, type Loaded } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
 import { gradeSayBack } from '@/scenes/validate'
@@ -259,11 +259,16 @@ function createBoard(mvp = false) {
   }
 
   /** Speaks word by word. `span` is the stretch of the bar these words fill; null leaves the bar to something else. */
-  async function say(text: string, id: number, span: [number, number] | null = [0, 1]) {
+  async function say(text: string, id: number, span: [number, number] | null = [0, 1], cues: { word: number; fn: () => void }[] = []) {
     S.transcript.push(text)
     S.lineKey += 1
     const words = text.split(' ')
+    /* BRD-22: a cue fires a lead (150 ms) ahead of its word, so the pencil lands before the word shows (04b §A.4).
+       Words land about every 80 ms (52 ms on a 40 ms wait tick), so the lead is two words, and never past the last cue. */
+    const ahead = Math.max(1, Math.round(LEAD_MS / (WORD_MS * 1.5)))
+    const left = [...cues]
     for (let i = 1; i <= words.length; i++) {
+      while (left.length && left[0]!.word - ahead <= i - 1) left.shift()!.fn()
       S.line = words.slice(0, i).join(' ')
       if (span) S.beatFill = span[0] + ((span[1] - span[0]) * i) / words.length
       face.current?.bob()
@@ -431,7 +436,7 @@ function createBoard(mvp = false) {
           await talking
         } else {
           /* A line with no tags but a mark still points: at the first marked part, before the first word. */
-          const plan = tags.length ? pointPlan(tags) : bt.mark?.length ? [{ ref: bt.mark[0]!, do: 'point' as const, at: 0 }] : []
+          const plan = tags.length ? tags : bt.mark?.length ? [{ ref: bt.mark[0]!, word: 0 }] : []
           if (!plan.length) await say(line, id)
           else {
             const all = comp().parts(sData() as never)
@@ -442,18 +447,10 @@ function createBoard(mvp = false) {
               S.sMark = [...new Set([...(bt.mark ?? []), ref])]
             }
             /* Anything due at the first word goes now, and the line waits one lead so the pencil lands first. */
-            const first = plan.filter((x) => x.at === 0)
+            const first = plan.filter((x) => x.word === 0)
             first.forEach((x) => go(x.ref))
             if (first.length) await wait(LEAD_MS, id)
-            const talking = say(line, id)
-            talking.catch(() => {})
-            let t = 0
-            for (const x of plan.filter((y) => y.at > 0)) {
-              await wait(x.at - t, id)
-              t = x.at
-              go(x.ref)
-            }
-            await talking
+            await say(line, id, [0, 1], plan.filter((x) => x.word > 0).map((x) => ({ word: x.word, fn: () => go(x.ref) })))
             S.pencil = null
           }
         }
