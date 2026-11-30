@@ -1,0 +1,64 @@
+/*
+ * The shared states in the Lustre look (Fork C, 2026-11-30). arena-notebook.css draws their base; this adds the light
+ * model, the motion and the worst-case fixes. Every value is a token: tokens.css (press, enter/exit, ring, target),
+ * transitions.css (--m-*), ui.css (type ramp, space, radii).
+ *
+ * Motion, by the frequency rule: a state arrives rarely, so it rises in (300 ms, 6 px, 2 px blur) and never bounces;
+ * a step moving on rolls its label (keyed in React, so each step plays once); a finished step's tick settles in from
+ * 0.6, never from nothing. Nothing loops but the ASCII spinner. Reduced motion keeps the fades and drops the travel.
+ */
+
+/* ---------- Arrival: every state rises into place once ---------- */
+@keyframes lu-rise { from { opacity: 0; translate: 0 var(--m-rise); filter: blur(var(--m-blur)); } }
+@keyframes lu-roll { from { opacity: 0; translate: 0 4px; filter: blur(var(--m-blur)); } }
+@keyframes lu-tick { from { opacity: 0; scale: 0.6; } }
+.lu-state { animation: lu-rise var(--m-enter) var(--m-out) both; }
+.lu-roll { animation: lu-roll var(--m-pop) var(--m-out) both; }
+
+/* ---------- Text that doesn't fit: long step names, other scripts, a narrow parent ---------- */
+.lu-state { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.lu-state p { text-wrap: pretty; }
+.an-steps.lu-state { width: min(100%, 360px); }
+.an-steps.lu-state .an-steps-top b { flex: 1 1 auto; min-width: 0; line-height: 1.35; }
+.an-steps.lu-state .an-steps-top .an-meta { flex: none; margin-left: 0; }
+.an-steps.lu-state li { align-items: start; line-height: 1.4; }
+.an-steps.lu-state li > svg, .an-steps.lu-state li > span:first-child { margin-top: 2px; }
+.an-steps.lu-state ol { max-height: 240px; overflow-y: auto; scrollbar-width: thin; }
+.lu-step { min-width: 0; }
+
+/* ---------- The step loader: the step on now is lit, done steps settle, the tick lands ---------- */
+.an-steps.lu-state li { transition: color var(--m-hover) var(--m-out); }
+.an-steps.lu-state li.is-now { color: var(--text); font-weight: 650; }
+.an-steps.lu-state li.is-now > span:first-child { width: 6px; height: 6px; margin: 6px 4px 0; border-radius: 50%; background: var(--glow, var(--paper)); box-shadow: 0 0 8px color-mix(in srgb, var(--glow, var(--paper)) 60%, transparent); }
+.lu-tick { color: var(--c-pis); animation: lu-tick var(--m-pop) var(--m-out) both; }
+.an-steps.lu-state[data-state='slow'] .an-steps-top b { color: var(--text); }
+
+/* ---------- Banners: offline is quiet, a failed save is raised and holds the retry ---------- */
+.an-banner.lu-state { border-radius: var(--r-lg); }
+.an-banner.lu-state > svg { margin-top: 1px; align-self: start; }
+.an-banner.lu-state.is-fail > svg { color: var(--danger); }
+.an-banner.lu-state .pill.small { flex: none; }
+
+/* ---------- Replies: Plain mode, out of words, no notes, not possible ---------- */
+.an-reply.lu-state { border-radius: var(--r-lg); }
+.lu-reply-foot { display: flex; flex-wrap: wrap; gap: var(--sp-8); }
+.lu-nope-option { display: grid; gap: var(--sp-2); padding: var(--sp-12) var(--sp-16); border-radius: var(--r-md); }
+.lu-nope-option b { font-size: var(--t-body); line-height: 1.35; }
+
+/* ---------- Over the cap, version "strip": a quiet line with an empty gauge ---------- */
+.lu-cap-strip { flex-wrap: wrap; }
+.lu-cap-gauge { flex: none; position: relative; width: 22px; height: 8px; border-radius: 4px; background: var(--well, var(--stock-sunk)); box-shadow: var(--well-shadow, var(--sunk)); overflow: hidden; }
+.lu-cap-gauge i { position: absolute; inset: 0; border-radius: inherit; background: var(--faint); clip-path: inset(0 92% 0 0 round 4px); }
+
+/* ---------- Over the cap, version "rest": Plux resting, one key ---------- */
+.lu-cap-rest { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-16); max-width: 460px; padding: var(--sp-16) var(--sp-16) var(--sp-16) var(--sp-20); border-radius: var(--r-lg); }
+.lu-cap-rest b { display: block; font-size: var(--t-body); }
+.lu-cap-rest p { margin: var(--sp-2) 0 0; color: var(--soft); font-size: var(--t-small); }
+.lu-cap-face { rotate: -6deg; opacity: 0.9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lu-state, .lu-roll { animation-name: lu-fade; }
+  .lu-tick { animation: lu-fade var(--m-pop) linear both; }
+  .an-steps.lu-state li { transition: none; }
+}
+@keyframes lu-fade { from { opacity: 0; } }
