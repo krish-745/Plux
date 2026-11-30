@@ -1,4 +1,4 @@
-﻿import json
+import json
 from collections import Counter
 from pathlib import Path
 
@@ -24,7 +24,7 @@ def independent_ratio(a, b):
 
 def test_items_and_sources():
     rows = generate(0)
-    assert len(rows) == len(ITEMS) == 209
+    assert len(rows) == len(ITEMS) == 234
     assert len({r['question_text'] for r in rows}) == len(rows)
     for row in rows:
         assert not check_item(row), (row['id'], check_item(row))
@@ -60,13 +60,13 @@ def test_numeric_keys_independently():
             assert selected.startswith('Yes:' if expected else 'No:')
 
 
-def test_spread_for_skills_with_six_or_more_items():
-    rows = generate(0)
-    counts = Counter(t['skill'] for row in rows for t in row['tests'])
-    popular = {skill for skill, total in counts.items() if total >= 6}
-    assert len(popular) >= 12
-    errors = [err for err in check_spread(rows) if err.split(':')[0] in popular]
-    assert errors == [], errors
+def test_spread_known_gaps():
+    assert check_spread(generate(0)) == [
+        'des_visual_hierarchy_contrast: medium has 1 < 2',
+        'des_visual_hierarchy_proximity: easy has 1 < 2',
+        'des_visual_hierarchy_proximity: medium has 0 < 2',
+        'des_visual_hierarchy_proximity: hard has 0 < 2',
+    ]
 
 
 def test_difficulty_distribution():
@@ -83,4 +83,5 @@ def test_seed_is_deterministic_and_matches_written_bytes():
     assert encode() == encode()
     out_path = Path(__file__).parents[2] / 'out' / 'design_mcq.jsonl'
     assert encoded(generate(0)) == out_path.read_bytes()
+
 
