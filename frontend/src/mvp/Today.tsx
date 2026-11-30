@@ -15,9 +15,9 @@ import { cx } from '@/base/cx'
 import { activeSkills, journey } from '@/base/journey'
 import { useTrack } from '@/base/store'
 import { feel, rest } from '@/base/theme'
-import { KIND_WORD, SKIP_WHY, GOT_IN_WAY, WEEK_TARGET, acceptTodo, answer, todaysDeck, checkTodo, comeback, deckState, finish, examWeek, gotInWay, keepCard, left, openTodos, pass, proofDays, skip, skipTodo, teachBack, todos, warmUp, week, type DeckCard, type Todo } from './deck'
+import { KIND_WORD, SKIP_WHY, GOT_IN_WAY, acceptTodo, answer, todaysDeck, checkTodo, comeback, deckState, finish, examWeek, gotInWay, keepCard, left, openTodos, pass, proofDays, skip, skipTodo, teachBack, todos, warmUp, week, type DeckCard, type Todo } from './deck'
 import { log, openChanges } from './log'
-import { packsQuiet, spend, unopened, packs } from './rhythm'
+import { packsQuiet, rhythm, spend, unopened, packs } from './rhythm'
 import { ProtoPicker, useVariant } from './ProtoPicker'
 import './screens-b.css'
 
@@ -27,10 +27,10 @@ export function WeekRing({ size = 44 }: { size?: number }) {
   const n = proofDays()
   return (
     <svg className="b-ring" viewBox="0 0 44 44" width={size} height={size} aria-hidden="true">
-      {Array.from({ length: WEEK_TARGET }, (_, i) => {
+      {Array.from({ length: week.target }, (_, i) => {
         const gap = 0.05
-        const a0 = (i / WEEK_TARGET + gap / 2) * Math.PI * 2 - Math.PI / 2
-        const a1 = ((i + 1) / WEEK_TARGET - gap / 2) * Math.PI * 2 - Math.PI / 2
+        const a0 = (i / week.target + gap / 2) * Math.PI * 2 - Math.PI / 2
+        const a1 = ((i + 1) / week.target - gap / 2) * Math.PI * 2 - Math.PI / 2
         const r = 18
         const d = `M${22 + r * Math.cos(a0)} ${22 + r * Math.sin(a0)}A${r} ${r} 0 0 1 ${22 + r * Math.cos(a1)} ${22 + r * Math.sin(a1)}`
         return <path key={i} d={d} data-on={i < n || undefined} />
@@ -55,7 +55,7 @@ export function WeekBar({ small = false }: { small?: boolean }) {
   const days = proofDays()
   return (
     <div className="b-week" data-req="NAV-07 ECO-04">
-      <a className="b-week-n" href="#today/week" aria-label={`${week.proofs} proofs this week, ${days} of ${WEEK_TARGET} days`}>
+      <a className="b-week-n" href="#today/week" aria-label={`${week.proofs} proofs this week, ${days} of ${week.target} days`}>
         <WeekRing />
         <span>
           <b>{week.proofs}</b>
@@ -147,7 +147,7 @@ type Variant = (typeof VARIANTS)[number]
 const THROW = 110
 
 export function DailyDeck() {
-  useTrack(deckState, journey, week)
+  useTrack(deckState, journey, week, rhythm)
   const [variant, setVariant] = useVariant(VARIANTS)
   const [round, setRound] = useState(0)
   const all = todaysDeck()
@@ -158,7 +158,8 @@ export function DailyDeck() {
   return (
     <section className={cx('b-deck', `v-${variant.toLowerCase()}`)} aria-label="Daily deck" data-req="DLY-01 DLY-02 DLY-03 DLY-04 DLY-05 DLY-07">
       <p className="b-deck-head">
-        {quiet ? 'Exam week: a short deck, no quests.' : `${all.length} cards, about ${all.length + 1} minutes.`}
+        {/* WHEN-01: the deck is labelled for the student's own moment. */}
+        {quiet ? 'Exam week: a short deck, no quests.' : `Your ${rhythm.moment} deck: ${all.length} cards, about ${all.length + 1} minutes.`}
         {rest.length > 0 && <span className="b-count">{all.length - rest.length + 1} of {all.length}</span>}
       </p>
       {all.length === 0 ? (
@@ -191,7 +192,7 @@ export function DailyDeck() {
           <WeekRing size={72} />
           <h2>Deck done.</h2>
           <p>
-            {passed} {passed === 1 ? 'proof' : 'proofs'} from it. {proofDays()} of {WEEK_TARGET} days this week.
+            {passed} {passed === 1 ? 'proof' : 'proofs'} from it. {proofDays()} of {week.target} days this week.
           </p>
           <a className="pill accent" href="#today">
             Back to today

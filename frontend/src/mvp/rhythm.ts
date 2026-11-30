@@ -13,7 +13,7 @@
 import { proxy } from 'valtio/vanilla'
 import { activeSkills, journey, type PersonaId, type Skill } from '@/base/journey'
 import { MIDSEM, phaseOn } from './calendar'
-import { WEEK_TARGET, week } from './deck'
+import { week } from './deck'
 import { dayLabel, log } from './log'
 import { devData } from './worst'
 
@@ -37,7 +37,7 @@ export const allProofDays = () => [...new Set([...history.days, ...week.days])].
  * their last 10 proof-days; with fewer than 5 gaps it's (7 ÷ week target, rounded up). The +2, 3 and 10 are admin levers.
  */
 export const LAPSE = { plus: 2, min: 3, max: 10 }
-export function lapseLine(days: number[], target = WEEK_TARGET) {
+export function lapseLine(days: number[], target = week.target) {
   const last = [...new Set(days)].sort((a, b) => a - b).slice(-10)
   const gaps = last.slice(1).map((d, i) => d - last[i]!)
   if (gaps.length < 5) return clamp(Math.ceil(7 / target) + LAPSE.plus, LAPSE.min, LAPSE.max)
@@ -77,7 +77,7 @@ export const rhythm = proxy({
   lineAnswer: null as string | null
 })
 export const MOMENTS = ['after dinner', 'on the bus', 'before bed', 'between classes', 'after lunch'] as const
-export type Moment = (typeof MOMENTS)[number]
+export type Moment = (typeof MOMENTS)[number] | (string & {})
 /** One finished deck card or check is about a minute and a half; a lesson is its own minutes. */
 export function spend(minutes: number, proved = false, points = 0) {
   rhythm.spent += minutes
@@ -293,7 +293,7 @@ export function reckoning(today = log.today, days = allProofDays()) {
   return {
     from: dayLabel(start),
     to: dayLabel(end),
-    planned: WEEK_TARGET,
+    planned: week.target,
     kept: proofDaysIn(start, end, days),
     changed: proven.length,
     pattern: weekPattern(today, days)
@@ -316,12 +316,13 @@ export function calmAgain(today = log.today) {
 export const slips = (cards: Skill[] = activeSkills()) => cards.filter((s) => s.proof === 'new' || s.proof === 'practising').slice(0, 2).map((s) => s.t)
 
 /* ── the calendar file (REM-01, REM-02) ───────────────── */
-const MOMENT_AT: Record<Moment, number> = { 'after dinner': 21 * 60 + 30, 'on the bus': 8 * 60 + 30, 'before bed': 22 * 60 + 30, 'between classes': 11 * 60 + 30, 'after lunch': 14 * 60 }
+/** A typed moment ("after the gym") has no clock; its booking defaults to the evening, 19:00. */
+const MOMENT_AT: Record<string, number> = { 'after dinner': 21 * 60 + 30, 'on the bus': 8 * 60 + 30, 'before bed': 22 * 60 + 30, 'between classes': 11 * 60 + 30, 'after lunch': 14 * 60 }
 const ymd = (day: number) => new Date(Date.UTC(2026, 10, 12) + day * 86400000).toISOString().slice(0, 10).replace(/-/g, '')
 const hm = (m: number) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}${String(m % 60).padStart(2, '0')}00`
 /** One event on `day` at the student's moment, linking back to the next question. A new booking replaces the old (same UID). */
 export function icsFor(day: number, moment: Moment, minutes: number, link: string) {
-  const at = MOMENT_AT[moment]
+  const at = MOMENT_AT[moment] ?? 19 * 60
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Plux//Next session//EN', 'BEGIN:VEVENT', 'UID:plux-next-session', `DTSTAMP:${ymd(day - 1)}T120000`, `DTSTART:${ymd(day)}T${hm(at)}`, `DTEND:${ymd(day)}T${hm(at + minutes)}`, `SUMMARY:Plux: ${minutes} minutes`, `DESCRIPTION:Your next question is waiting. ${link}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')
 }
 export function downloadIcs(text: string) {

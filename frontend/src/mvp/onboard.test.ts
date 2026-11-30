@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DONT, RAPID_MAX, RAPID_MIN, TEACH, TESTOUT, clock, gapOf, rapidDone, rapidFor, testoutLine, testoutProof, type Answer, type Q } from './onboard'
+import { DONT, FEAR_LINE, UNSURE, trialWhy, trialsFrom, RAPID_MAX, RAPID_MIN, TEACH, TESTOUT, clock, gapOf, rapidDone, rapidFor, testoutLine, testoutProof, type Answer, type Q } from './onboard'
 
 const ans = (q: Q, right: boolean, sure = true): Answer => ({ q, pick: right ? q.right : DONT, sure })
 
@@ -45,5 +45,23 @@ describe('rapid fire (LOOP-20)', () => {
     const queue = rapidFor('pm')
     expect(gapOf([ans(queue[0]!, true), ans(queue[1]!, false), ans(queue[2]!, false)])).toBe(queue[1]!.skill)
     expect(gapOf(queue.map((q) => ans(q, true)))).toBeNull()
+  })
+})
+
+describe('YAP-01: the undecided get two or three trials', () => {
+  it('ranks the journeys the answers lean to', () => {
+    expect(trialsFrom(['Building something that works', 'An ML course', 'Wasting a year on the wrong thing'])).toEqual(['ai', 'sde'])
+    expect(trialsFrom(['Working out what people need', 'A poster or a fest design'])).toEqual(['design', 'pm'])
+  })
+  it('always offers at least two, topped up from the planned journeys', () => {
+    expect(trialsFrom(['Poking at data', 'Nothing yet'])).toEqual(['ai', 'sde'])
+    expect(trialsFrom([])).toEqual(['sde', 'pm'])
+  })
+  it('never more than three', () => {
+    expect(trialsFrom(['Building something that works', 'Running a club event', 'A poster or a fest design']).length).toBe(3)
+  })
+  it('says why each trial is there', () => {
+    expect(trialWhy('ai', ['Poking at data'])).toBe('You said: poking at data.')
+    expect(Object.keys(FEAR_LINE)).toEqual(UNSURE[2]!.options.map((o) => o.t))
   })
 })

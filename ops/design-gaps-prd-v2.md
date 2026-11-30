@@ -26,13 +26,13 @@ These cut across every place. Fix them first, or every screen below needs rework
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Hello, AI disclosure | Partial | PLX-01, R-041 | "Meet your professor" exists; no fixed "Plux is an AI" line; still says professor | D0 |
-| Teach-a-junior opener and test-out | Missing | LOOP-23, R-021 | The first screen after hello. 3-question test-out on the named topic, first proof under 3 min. Needs a "claim nothing" path to a micro-lesson | **D0** |
-| Rapid fire | Partial | LOOP-20, LOOP-21, R-020 | `check` step has 2 questions. Needs 3 to 8, early stop, no score shown, voice or text, a "found one gap" moment | **D0** |
-| Goal pick, "Not sure yet" | Partial | YAP-01 | Goal tiles exist. "Not sure yet" must open Just talk and end in 2 or 3 trial journeys | D1 |
-| Interest vs evidence, fit band | Missing | IVE-01, R-022, R-340 | Side-by-side per goal, no fit score; "how much your courses cover" | D1 |
-| When-then moment, week target | Missing | WHEN-01, ECO-04, R-160 | Moment chips ("after dinner"), 2 to 7 proof-days a week | D2 |
-| First screen is a question | Missing | LOOP-28, R-197 | Every later open starts on one loaded question, with "Not now" | D1 |
+| Hello, AI disclosure | Exists | PLX-01, R-041 | "Meet Plux." with the fixed line "Plux is an AI. It can be wrong…" on /mvp; "professor" stays only on the frozen `/` | — |
+| Teach-a-junior opener and test-out | Exists | LOOP-23, R-021 | Built on wbs/1.10 (`mvp/onboard.ts`): teach tiles, a 3-question test-out with the first-evidence clock, and "Nothing yet" into a 3-minute micro-lesson | — |
+| Rapid fire | Exists | LOOP-20, LOOP-21, R-020 | 3 to 8 questions, early stop on the first gap, dots with no score, "Found one" with its card. Answers are taps; voice answers are deferred (handoff) | — |
+| Goal pick, "Not sure yet" | Exists | YAP-01 | "I'm not sure yet" opens a three-question talk (enjoy, tried, afraid) that ends in two or three trial journeys, worked out by code (`trialsFrom`) | — |
+| Interest vs evidence, fit band | Exists | IVE-01, R-022, R-340 | In Plan's Goals view (built with Plan). Day 0 has no evidence yet, so onboarding doesn't repeat it | — |
+| When-then moment, week target | Exists | WHEN-01, ECO-04, R-160 | Its own step after time: moment chips or a typed one, and 2 to 7 proof-days. The deck is labelled for the moment, and the ring and lapse line use the target | — |
+| First screen is a question | Exists | LOOP-28, R-197 | Built on wbs/1.10: the door question on Today (`doorAsked`), once a session, with "Not now" | — |
 
 ### Today
 

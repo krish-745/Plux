@@ -29,58 +29,58 @@ export const PLACES: Place[] = [
       {
         "id": "onboarding-hello-ai-disclosure",
         "name": "Hello, AI disclosure",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "PLX-01, R-041",
-        "lacking": "\"Meet your professor\" exists; no fixed \"Plux is an AI\" line; still says professor",
-        "pri": "D0"
+        "lacking": "\"Meet Plux.\" with the fixed line \"Plux is an AI. It can be wrong…\" on /mvp; \"professor\" stays only on the frozen /",
+        "pri": "—"
       },
       {
         "id": "onboarding-teach-a-junior-opener-and-test-out",
         "name": "Teach-a-junior opener and test-out",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "LOOP-23, R-021",
-        "lacking": "The first screen after hello. 3-question test-out on the named topic, first proof under 3 min. Needs a \"claim nothing\" path to a micro-lesson",
-        "pri": "D0"
+        "lacking": "Built on wbs/1.10 (mvp/onboard.ts): teach tiles, a 3-question test-out with the first-evidence clock, and \"Nothing yet\" into a 3-minute micro-lesson",
+        "pri": "—"
       },
       {
         "id": "onboarding-rapid-fire",
         "name": "Rapid fire",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "LOOP-20, LOOP-21, R-020",
-        "lacking": "check step has 2 questions. Needs 3 to 8, early stop, no score shown, voice or text, a \"found one gap\" moment",
-        "pri": "D0"
+        "lacking": "3 to 8 questions, early stop on the first gap, dots with no score, \"Found one\" with its card. Answers are taps; voice answers are deferred (handoff)",
+        "pri": "—"
       },
       {
         "id": "onboarding-goal-pick-not-sure-yet",
         "name": "Goal pick, \"Not sure yet\"",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "YAP-01",
-        "lacking": "Goal tiles exist. \"Not sure yet\" must open Just talk and end in 2 or 3 trial journeys",
-        "pri": "D1"
+        "lacking": "\"I'm not sure yet\" opens a three-question talk (enjoy, tried, afraid) that ends in two or three trial journeys, worked out by code (trialsFrom)",
+        "pri": "—"
       },
       {
         "id": "onboarding-interest-vs-evidence-fit-band",
         "name": "Interest vs evidence, fit band",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "IVE-01, R-022, R-340",
-        "lacking": "Side-by-side per goal, no fit score; \"how much your courses cover\"",
-        "pri": "D1"
+        "lacking": "In Plan's Goals view (built with Plan). Day 0 has no evidence yet, so onboarding doesn't repeat it",
+        "pri": "—"
       },
       {
         "id": "onboarding-when-then-moment-week-target",
         "name": "When-then moment, week target",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "WHEN-01, ECO-04, R-160",
-        "lacking": "Moment chips (\"after dinner\"), 2 to 7 proof-days a week",
-        "pri": "D2"
+        "lacking": "Its own step after time: moment chips or a typed one, and 2 to 7 proof-days. The deck is labelled for the moment, and the ring and lapse line use the target",
+        "pri": "—"
       },
       {
         "id": "onboarding-first-screen-is-a-question",
         "name": "First screen is a question",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "LOOP-28, R-197",
-        "lacking": "Every later open starts on one loaded question, with \"Not now\"",
-        "pri": "D1"
+        "lacking": "Built on wbs/1.10: the door question on Today (doorAsked), once a session, with \"Not now\"",
+        "pri": "—"
       }
     ]
   },

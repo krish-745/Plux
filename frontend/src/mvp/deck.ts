@@ -15,8 +15,12 @@ import { dayLabel, log } from './log'
 
 /* ── the week ─────────────────────────────────────────── */
 export const WEEK_TARGET = 4
+/** ECO-04: the week target is the student's, 2 to 7 proof-days, set in onboarding (WHEN-01) or on You. */
+export const TARGET_MIN = 2
+export const TARGET_MAX = 7
 /** Sample history: two proof-days and five proofs so far this week. `pass()` adds to it. */
-export const week = proxy({ days: [-3, -1] as number[], proofs: 5 })
+export const week = proxy({ days: [-3, -1] as number[], proofs: 5, target: WEEK_TARGET })
+export const setTarget = (n: number) => (week.target = Math.min(TARGET_MAX, Math.max(TARGET_MIN, Math.round(n))))
 export const proofDays = () => new Set(week.days).size
 export function pass() {
   week.proofs += 1
@@ -210,6 +214,7 @@ export const goalLine = () => `${goalName()}: ${persona().aim}`
 export function resetToday() {
   week.days = [-3, -1]
   week.proofs = 5
+  week.target = WEEK_TARGET
   deckState.done = {}
   deckState.result = {}
   dealt.clear()

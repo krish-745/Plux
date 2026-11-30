@@ -15,7 +15,7 @@ import { cx } from '@/base/cx'
 import { activeSkills, journey } from '@/base/journey'
 import { useTrack } from '@/base/store'
 import { feel } from '@/base/theme'
-import { WEEK_TARGET, week } from './deck'
+import { week } from './deck'
 import { dayLabel, log } from './log'
 import { ProtoPicker, useVariant } from './ProtoPicker'
 import { openPack } from './holo/Pack'
@@ -89,7 +89,7 @@ export function StopDay({ minutes }: { minutes: number }) {
       {v === 'Close' && <WeekRing size={88} />}
       <h1>{stopLine()}</h1>
       <p className="r-stop-sub">
-        {allProofDays().filter((d) => d >= weekStart(log.today)).length} of {WEEK_TARGET} days this week.
+        {allProofDays().filter((d) => d >= weekStart(log.today)).length} of {week.target} days this week.
       </p>
       <BookNext minutes={minutes} />
       <button className="b-quiet r-keep" onClick={keep}>
