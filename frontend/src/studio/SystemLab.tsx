@@ -16,6 +16,7 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs'
 import { Toast, ToastDescription, ToastRegion, ToastTitle, toast } from '@ui-sdk/react/toast'
 import { Toggle } from '@ui-sdk/react/toggle'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@ui-sdk/react/tooltip'
+import ArenaNotebookLab from './ArenaNotebookLab'
 
 const EASES = {
   settle: 'var(--ease-settle)',
@@ -312,6 +313,8 @@ export default function SystemLab() {
               </tbody>
             </table>
           </section>
+
+          <ArenaNotebookLab />
         </div>
       </div>
 
