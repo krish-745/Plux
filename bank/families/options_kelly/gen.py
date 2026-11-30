@@ -1,8 +1,8 @@
 """Exact expiry profits, parity and Kelly sizing.
 
-Difficulty rule: a single payoff or direct formula scores 4, a two-leg
-position or discounted parity scores 8, and an arbitrage or a Kelly problem
-with probability derived from two independent events scores 12.
+Difficulty rule: a single payoff or direct formula scores 4; a two-leg payoff
+or discounted parity scores 8; a three-leg position, arbitrage, or a Kelly
+problem with probability derived from two independent events scores 12.
 """
 from fractions import Fraction as F
 from math import log
@@ -83,6 +83,8 @@ def generate(seed=0):
     items = []
     key_offset, mcq_count = rng.randrange(4), 0
     for skill, level, question, value, errors in cases():
+        if "spread profit" in question:
+            level = 2
         n = len(items)
         part = {k: level for k in ("concepts", "length", "insight", "calculation")}
         item = {"id": f"g_options_kelly_{n+1:04d}", "family": "options_kelly", "question_text": question,
@@ -106,6 +108,21 @@ def generate(seed=0):
         else:
             item.update(format="numeric", answer=str(value), answer_value=float(value), tolerance=0)
         items.append(item)
+    for name, shares, legs in position_cases():
+        spot, entry = 108, 100
+        cost = shares * entry + sum(sign * premium for sign, kind, strike, premium in legs)
+        expiry = shares * spot + sum(sign * max(spot-strike if kind == "call" else strike-spot, 0) for sign, kind, strike, premium in legs)
+        profit = expiry - cost
+        description = ", ".join(f"{'buy' if sign > 0 else 'sell'} {abs(sign)} {kind} option(s) at strike {strike} for premium {premium} each" for sign, kind, strike, premium in legs)
+        stock = f"Buy {shares} share at {entry}; " if shares else ""
+        level = 3 if shares + len(legs) >= 3 else 2
+        part = {k: level for k in ("concepts", "length", "insight", "calculation")}
+        items.append({"id": f"g_options_kelly_{len(items)+1:04d}", "family": "options_kelly", "format": "numeric",
+                      "question_text": f"For a {name}: {stock}{description}. At expiry the stock is {spot}. Find total profit.",
+                      "answer": str(profit), "answer_value": float(profit), "tolerance": 0,
+                      "solution": f"Expiry position value is {expiry}; initial cost is {cost}; profit is {expiry} - {cost} = {profit}.",
+                      "tests": [{"skill": "x_option_payoffs_and_profit", "w": 1}], "difficulty_parts": part,
+                      "difficulty_raw": sum(part.values()), "checked_by": "independent piecewise payoff evaluation"})
     # Expected log growth is irrational; retain a six-decimal numeric key.
     growth = (log(5/4) + log(3/4)) / 2
     part = {k: 2 for k in ("concepts", "length", "insight", "calculation")}
@@ -115,7 +132,43 @@ def generate(seed=0):
                   "solution": "A win multiplies wealth by 5/4 and a loss by 3/4, each with probability 1/2. The answer is ln(15/16)/2.",
                   "tests": [{"skill": "x_kelly_sizing", "w": 1}], "difficulty_parts": part, "difficulty_raw": 8,
                   "checked_by": "log product identity"})
+    # Positive-return outcomes have net returns 1 and 2; a loss loses the stake.
+    lo, hi = 0.0, 0.999999
+    for _ in range(80):
+        f = (lo + hi) / 2
+        derivative = -0.3/(1-f) + 0.4/(1+f) + 0.6/(1+2*f)
+        if derivative > 0:
+            lo = f
+        else:
+            hi = f
+    for question, result, solution in [
+        ("A bet has net returns -1, +1 and +2 on the stake with probabilities 0.3, 0.4 and 0.3. What bankroll fraction between 0 and 1 maximises expected natural-log growth? Give six decimals.",
+         (lo+hi)/2, "Set -0.3/(1-f) + 0.4/(1+f) + 0.6/(1+2f) to zero and solve on [0,1)."),
+        ("A bet wins with probability 0.6 at even net odds and otherwise loses its stake. What is expected natural-log growth at half the full Kelly fraction? Give six decimals.",
+         0.6*log(1.1)+0.4*log(0.9), "Full Kelly is 0.2, so half Kelly is 0.1; average the log wealth multipliers."),
+        ("A bet wins with probability 0.6 at even net odds and otherwise loses its stake. What is expected natural-log growth at twice the full Kelly fraction? Give six decimals.",
+         0.6*log(1.4)+0.4*log(0.6), "Full Kelly is 0.2, so twice Kelly is 0.4; average the log wealth multipliers.")]:
+        part = {k: 3 for k in ("concepts", "length", "insight", "calculation")}
+        rounded = f"{result:.6f}"
+        items.append({"id": f"g_options_kelly_{len(items)+1:04d}", "family": "options_kelly", "format": "numeric",
+                      "question_text": question, "answer": rounded, "answer_value": float(rounded), "tolerance": 0.0000005,
+                      "solution": solution, "tests": [{"skill": "x_kelly_sizing", "w": 1}],
+                      "difficulty_parts": part, "difficulty_raw": 12, "checked_by": "derivative and independent grid"})
     return items
+
+
+def position_cases():
+    # (side, kind, strike, premium); positive side means buy.
+    return [
+        ("covered call", 1, [(-1, "call", 105, 4)]),
+        ("protective put", 1, [(1, "put", 95, 3)]),
+        ("collar", 1, [(1, "put", 95, 3), (-1, "call", 110, 2)]),
+        ("call butterfly", 0, [(1, "call", 95, 8), (-2, "call", 105, 3), (1, "call", 115, 1)]),
+        ("bull put spread", 0, [(-1, "put", 105, 7), (1, "put", 95, 2)]),
+        ("bear put spread", 0, [(1, "put", 105, 7), (-1, "put", 95, 2)]),
+        ("long strangle", 0, [(1, "put", 95, 3), (1, "call", 110, 2)]),
+        ("risk reversal", 0, [(-1, "put", 95, 3), (1, "call", 110, 2)]),
+    ]
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ from fractions import Fraction as F
 import numpy as np
 
 from bank.common import check_item, check_spread
-from bank.families.options_kelly.gen import generate
+from bank.families.options_kelly.gen import generate, position_cases
 
 
 def test_items():
@@ -20,7 +20,23 @@ def test_items():
         t = item["question_text"]
         value = F(item["options"]["ABCD".index(item["answer"])] if item["format"] == "mcq" else item["answer"])
         nums = [int(x) for x in re.findall(r"\d+", t)]
-        if "natural-log growth" in t:
+        if "net returns -1" in t:
+            grid = np.linspace(0, 0.999, 100001)
+            growth = .3*np.log1p(-grid) + .4*np.log1p(grid) + .3*np.log1p(2*grid)
+            assert abs(float(value) - grid[int(np.argmax(growth))]) < .00002
+        elif "half the full Kelly" in t:
+            assert abs(float(value) - math.log(1.1**.6 * .9**.4)) < .0000005
+        elif "twice the full Kelly" in t:
+            assert abs(float(value) - math.log(1.4**.6 * .6**.4)) < .0000005
+        elif t.startswith("For a "):
+            name = t.split(":")[0][6:]
+            _, shares, legs = next(case for case in position_cases() if case[0] == name)
+            independent = shares * 8
+            for sign, kind, strike, premium in legs:
+                intrinsic = max(108-strike, 0) if kind == "call" else max(strike-108, 0)
+                independent += sign * (intrinsic-premium)
+            assert value == independent
+        elif "natural-log growth" in t:
             assert abs(float(value) - math.log(15/16)/2) < 0.0000005
         elif "A long call" in t or "A short call" in t or "A long put" in t or "A short put" in t:
             k, premium, s = nums

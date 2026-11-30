@@ -1,8 +1,8 @@
 """Sequences with a single continuation among the stated catalogue.
 
-Difficulty rule: arithmetic and geometric score 4, quadratic and alternating
-score 8, and interleaved and Fibonacci-like rules score 12. The four rubric
-parts receive the same level, reflecting the number of steps and relationships.
+Difficulty rule: arithmetic and geometric score 4, quadratic, alternating and
+Fibonacci-like rules score 8, and two interleaved arithmetic rules score 12.
+The four parts receive the same level, reflecting the relationships involved.
 """
 from fractions import Fraction
 from random import Random
@@ -38,7 +38,7 @@ def generate(seed=0):
     items, seen = [], set()
     key_offset, mcq_count = rng.randrange(4), 0
     rules = [("arithmetic", 1), ("geometric", 1), ("second differences", 2),
-             ("alternating sign", 2), ("interleaved arithmetic", 3), ("Fibonacci-like", 3)]
+             ("alternating sign", 2), ("interleaved arithmetic", 3), ("Fibonacci-like", 2)]
     for rule, level in rules:
         accepted = 0
         while accepted < 10:

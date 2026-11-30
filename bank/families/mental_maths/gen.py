@@ -10,6 +10,21 @@ from random import Random
 from bank.common import write_items
 
 
+def sprint(value):
+    """Render terminating decimal results without introducing float rounding."""
+    if value.denominator == 1:
+        return str(value.numerator)
+    scaled = value
+    places = 0
+    while scaled.denominator != 1:
+        scaled *= 10
+        places += 1
+        if places > 10:
+            return str(value)
+    digits = str(abs(scaled.numerator)).zfill(places + 1)
+    return ("-" if value < 0 else "") + digits[:-places] + "." + digits[-places:]
+
+
 def cases(seed):
     rng = Random(seed)
     for skill in ("x_speed_arithmetic", "x_fractions_and_percentages"):
@@ -46,26 +61,29 @@ def generate(seed=0):
         n = len(items)
         part = {k: level for k in ("concepts", "length", "insight", "calculation")}
         item = {"id": f"g_mental_maths_{n + 1:04d}", "family": "mental_maths",
-                "question_text": f"Calculate {expression}.", "solution": f"Evaluating the expression gives {answer}.",
+                "question_text": f"Calculate {expression}.", "solution": f"Evaluating the expression gives {sprint(answer)}.",
                 "tests": [{"skill": skill, "w": 1}], "difficulty_parts": part,
                 "difficulty_raw": sum(part.values()), "checked_by": "fractions+independent expression evaluation"}
         if n % 5:
-            choices = [(answer, ""), (answer * 10, "Moves the decimal point one place too far right."),
-                       (answer / 10, "Moves the decimal point one place too far left."),
-                       (-answer, "Reverses the sign of the result.")]
-            if len({v for v, _ in choices}) != 4:
-                choices = [(answer, ""), (answer + 1, "Adds one extra unit."),
-                           (answer - 1, "Subtracts one extra unit."), (answer + 2, "Adds two extra units.")]
+            choices = [(answer, "")]
+            for candidate in [(answer * 10, "Moves the decimal point one place too far right."),
+                              (answer / 10, "Moves the decimal point one place too far left."),
+                              (answer + 10, "Makes a carry or borrow error worth one ten."),
+                              (answer + 100, "Makes a carry or borrow error worth one hundred.")]:
+                if candidate[0] not in [v for v, _ in choices]:
+                    choices.append(candidate)
+                if len(choices) == 4:
+                    break
             wrong = choices[1:]
             rng.shuffle(wrong)
             choices = wrong
             choices.insert((key_offset + mcq_count) % 4, (answer, ""))
             mcq_count += 1
-            item.update(format="mcq", options=[str(v) for v, _ in choices],
+            item.update(format="mcq", options=[sprint(v) for v, _ in choices],
                         answer="ABCD"[[v for v, _ in choices].index(answer)],
                         distractor_reasons=[reason for _, reason in choices])
         else:
-            item.update(format="numeric", answer=str(answer), answer_value=float(answer), tolerance=0)
+            item.update(format="numeric", answer=sprint(answer), answer_value=float(answer), tolerance=0)
         items.append(item)
     return items
 

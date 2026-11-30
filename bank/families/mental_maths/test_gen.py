@@ -24,6 +24,12 @@ def test_items():
         value = item["options"]["ABCD".index(item["answer"])] if item["format"] == "mcq" else item["answer"]
         assert abs(float(Fraction(value)) - independent) < 1e-9
         assert Fraction(value) == expected
+        if item["format"] == "mcq":
+            assert all("/" not in option for option in item["options"])
+            if Fraction(value) > 0:
+                assert all(Fraction(option) >= 0 for option in item["options"])
+        else:
+            assert "/" not in item["answer"]
 
 
 def test_written_bytes_and_key_distribution():
