@@ -277,7 +277,7 @@ export const PLACES: Place[] = [
       {
         "id": "board-check-first-then-the-lesson",
         "name": "Check first, then the lesson",
-        "status": "Missing",
+        "status": "Partial (stock lessons only, one fixed question)",
         "rows": "LOOP-29",
         "lacking": "Opening check; a pass proves the card and skips the lesson; a miss starts at the right step",
         "pri": "D1"
@@ -285,7 +285,7 @@ export const PLACES: Place[] = [
       {
         "id": "board-generated-lesson-states",
         "name": "Generated lesson states",
-        "status": "Missing",
+        "status": "Partial (loading steps; no thinking pose, no generator wired)",
         "rows": "BRD-20, R-045, R-139",
         "lacking": "\"Drawing it out\" thinking pose past 600 ms, fallback to stock without a seam, cached replay",
         "pri": "D1"
@@ -301,7 +301,7 @@ export const PLACES: Place[] = [
       {
         "id": "board-level-up-moment-stamps",
         "name": "Level-up moment, stamps",
-        "status": "Missing",
+        "status": "Partial (+points float; no stamp, no level-up)",
         "rows": "ECO-09, ECO-11",
         "lacking": "\"+{points}\" and stamp after a pass; level-up moment",
         "pri": "D1"
@@ -325,7 +325,7 @@ export const PLACES: Place[] = [
       {
         "id": "arena-arena-home",
         "name": "Arena home",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "03 §3.14, MOD-10, MOD-11, R-106",
         "lacking": "What's offered for this goal, past results with feedback. The place itself doesn't exist",
         "pri": "D1"
@@ -333,7 +333,7 @@ export const PLACES: Place[] = [
       {
         "id": "arena-timed-mock",
         "name": "Timed mock",
-        "status": "Elsewhere (MVP 1.1 /s/[sid]/mock)",
+        "status": "Exists",
         "rows": "MOCK-01, R-028",
         "lacking": "Works with a server lock in a plain kit. Needs the Board look, the results screen, Save on flagged and wrong (R-181), the sprint card on a weak mock",
         "pri": "D0"
@@ -341,7 +341,7 @@ export const PLACES: Place[] = [
       {
         "id": "arena-practice-hints",
         "name": "Practice, hints",
-        "status": "Elsewhere (MVP 1.1 /practise)",
+        "status": "Exists",
         "rows": "R-034, R-130, R-165",
         "lacking": "Hints free on goal cards (nudge, worked step, \"just show me\"), source labels \"past paper, {year}\"",
         "pri": "D0"
@@ -349,7 +349,7 @@ export const PLACES: Place[] = [
       {
         "id": "arena-voice-mock-interview",
         "name": "Voice mock interview",
-        "status": "Missing",
+        "status": "Partial (scripted answers, no mic)",
         "rows": "M5, R-105",
         "lacking": "Interview mode, step-out line, per-criterion report with quotes, text mode with no mic",
         "pri": "D1"
@@ -357,7 +357,7 @@ export const PLACES: Place[] = [
       {
         "id": "arena-role-play-viva-answer-writing-teach-back",
         "name": "Role play, viva, answer writing, teach-back",
-        "status": "Missing",
+        "status": "Partial (viva and two role plays; no teach-back, no answer writing)",
         "rows": "M6 to M9, R-107 to R-110, R-371",
         "lacking": "Scenario card, 12-turn cap, rubric report",
         "pri": "D1"
@@ -389,7 +389,7 @@ export const PLACES: Place[] = [
       {
         "id": "notebook-course-notebook-slice-a",
         "name": "Course notebook (slice A)",
-        "status": "Partial (mock)",
+        "status": "Partial (closed-during-checks state not wired)",
         "rows": "NB-01 to NB-04, NB-06, R-178 to R-181, R-185",
         "lacking": "Only an in-memory \"Words and notes\" drawer. Needs the page, blocks drawn by code, live scenes, empty state, pane closed during checks",
         "pri": "D1"
@@ -397,7 +397,7 @@ export const PLACES: Place[] = [
       {
         "id": "notebook-plux-s-edits-as-a-diff",
         "name": "Plux's edits as a diff",
-        "status": "Missing",
+        "status": "Partial (older versions can't be restored)",
         "rows": "NB-05, R-182",
         "lacking": "Proposal, diff, Accept, Decline, Edit, version history",
         "pri": "D2"
@@ -405,7 +405,7 @@ export const PLACES: Place[] = [
       {
         "id": "notebook-make-me-notes-cheat-sheet",
         "name": "Make me notes, cheat sheet",
-        "status": "Missing",
+        "status": "Partial (download from blocks; on-screen sheet is fixed text)",
         "rows": "NB-08, NB-09, R-184, R-186",
         "lacking": "One-page download, drafts with citations",
         "pri": "D2"
@@ -469,7 +469,7 @@ export const PLACES: Place[] = [
       {
         "id": "dock-dock",
         "name": "Dock",
-        "status": "Partial",
+        "status": "Partial (no streaming, no tool step)",
         "rows": "NAV-02, R-042, R-188",
         "lacking": "Prompt bar with talk, photo and file, sample replies. Needs streaming with a tool-made card, answers about what's selected, quick capture, /btw",
         "pri": "D0 (R-042)"
@@ -477,7 +477,7 @@ export const PLACES: Place[] = [
       {
         "id": "dock-dock-fallbacks",
         "name": "Dock fallbacks",
-        "status": "Missing",
+        "status": "Partial (blocked requests name the rule; no slow-model or out-of-words reply)",
         "rows": "R-011, R-012, R-260, R-271, R-374",
         "lacking": "Blocked request names the rule and offers the nearest option; slow or no model gets a code-led reply; \"Out of words for today\"",
         "pri": "D0"
@@ -485,7 +485,7 @@ export const PLACES: Place[] = [
       {
         "id": "dock-changes-tray",
         "name": "Changes tray",
-        "status": "Missing",
+        "status": "Partial (on Today as a subpage; no badge)",
         "rows": "NAV-03, NAV-04, R-189",
         "lacking": "Everything Plux changed today, Accept or Undo, the one badge",
         "pri": "D1"
@@ -501,7 +501,7 @@ export const PLACES: Place[] = [
       {
         "id": "dock-voice-states",
         "name": "Voice states",
-        "status": "Partial",
+        "status": "Partial (listening only)",
         "rows": "VOX-01 to VOX-05, R-101 to R-104",
         "lacking": "Talk button and listening state exist. Needs reflex line, thinking, speaking, barge-in, voice failed so text takes over, spoken \"yes\" leaves the card proposed",
         "pri": "D1 (if the spike passed)"

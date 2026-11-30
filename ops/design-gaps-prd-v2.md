@@ -69,21 +69,21 @@ These cut across every place. Fix them first, or every screen below needs rework
 | --- | --- | --- | --- | --- |
 | Lesson player and stock scenes | Exists | BRD-10 to BRD-14, R-043 | 8 components, 10 stock scenes, side question, Save to notes | — |
 | Pointer and focus tags | Missing | BRD-22, BT-01 to BT-13, R-044 | Pencil points at the element before the word | **D0** |
-| Check first, then the lesson | Missing | LOOP-29 | Opening check; a pass proves the card and skips the lesson; a miss starts at the right step | D1 |
-| Generated lesson states | Missing | BRD-20, R-045, R-139 | "Drawing it out" thinking pose past 600 ms, fallback to stock without a seam, cached replay | D1 |
+| Check first, then the lesson | Partial (stock lessons only, one fixed question) | LOOP-29 | Opening check; a pass proves the card and skips the lesson; a miss starts at the right step | D1 |
+| Generated lesson states | Partial (loading steps; no thinking pose, no generator wired) | BRD-20, R-045, R-139 | "Drawing it out" thinking pose past 600 ms, fallback to stock without a seam, cached replay | D1 |
 | New components | Missing | BRD-21, R-140 | Timeline, source quote, argument map, case card, flowchart, chart, code runner, in the Board look | D1 |
-| Level-up moment, stamps | Missing | ECO-09, ECO-11 | "+{points}" and stamp after a pass; level-up moment | D1 |
+| Level-up moment, stamps | Partial (+points float; no stamp, no level-up) | ECO-09, ECO-11 | "+{points}" and stamp after a pass; level-up moment | D1 |
 | Plux gets quieter, Catch it | Missing | BRD-24, BRD-25, R-223, R-224 | P2 | D2 |
 
 ### Arena (new place)
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Arena home | Missing | 03 §3.14, MOD-10, MOD-11, R-106 | What's offered for this goal, past results with feedback. The place itself doesn't exist | D1 |
-| Timed mock | Elsewhere (MVP 1.1 `/s/[sid]/mock`) | MOCK-01, R-028 | Works with a server lock in a plain kit. Needs the Board look, the results screen, Save on flagged and wrong (R-181), the sprint card on a weak mock | **D0** |
-| Practice, hints | Elsewhere (MVP 1.1 `/practise`) | R-034, R-130, R-165 | Hints free on goal cards (nudge, worked step, "just show me"), source labels "past paper, {year}" | **D0** |
-| Voice mock interview | Missing | M5, R-105 | Interview mode, step-out line, per-criterion report with quotes, text mode with no mic | D1 |
-| Role play, viva, answer writing, teach-back | Missing | M6 to M9, R-107 to R-110, R-371 | Scenario card, 12-turn cap, rubric report | D1 |
+| Arena home | Exists | 03 §3.14, MOD-10, MOD-11, R-106 | What's offered for this goal, past results with feedback. The place itself doesn't exist | D1 |
+| Timed mock | Exists | MOCK-01, R-028 | Works with a server lock in a plain kit. Needs the Board look, the results screen, Save on flagged and wrong (R-181), the sprint card on a weak mock | **D0** |
+| Practice, hints | Exists | R-034, R-130, R-165 | Hints free on goal cards (nudge, worked step, "just show me"), source labels "past paper, {year}" | **D0** |
+| Voice mock interview | Partial (scripted answers, no mic) | M5, R-105 | Interview mode, step-out line, per-criterion report with quotes, text mode with no mic | D1 |
+| Role play, viva, answer writing, teach-back | Partial (viva and two role plays; no teach-back, no answer writing) | M6 to M9, R-107 to R-110, R-371 | Scenario card, 12-turn cap, rubric report | D1 |
 | Studio: Canvas, Pad, Sheet, Talk, Game | Missing | STU-01 to STU-05, M12 to M23, R-355 to R-368 | Five workspaces, the report card, "Practised" never "Proven" before the gate. Build order: Game (quant), Canvas (designer), Sheet (founder) | D1 (Game), D2 (rest) |
 | Timed set, ghost run, chocolate problem | Missing | M3, M10, R-151, R-159 | "Your best", spoiler-free copyable result | D2 |
 
@@ -91,9 +91,9 @@ These cut across every place. Fix them first, or every screen below needs rework
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Course notebook (slice A) | Partial (mock) | NB-01 to NB-04, NB-06, R-178 to R-181, R-185 | Only an in-memory "Words and notes" drawer. Needs the page, blocks drawn by code, live scenes, empty state, pane closed during checks | D1 |
-| Plux's edits as a diff | Missing | NB-05, R-182 | Proposal, diff, Accept, Decline, Edit, version history | D2 |
-| Make me notes, cheat sheet | Missing | NB-08, NB-09, R-184, R-186 | One-page download, drafts with citations | D2 |
+| Course notebook (slice A) | Partial (closed-during-checks state not wired) | NB-01 to NB-04, NB-06, R-178 to R-181, R-185 | Only an in-memory "Words and notes" drawer. Needs the page, blocks drawn by code, live scenes, empty state, pane closed during checks | D1 |
+| Plux's edits as a diff | Partial (older versions can't be restored) | NB-05, R-182 | Proposal, diff, Accept, Decline, Edit, version history | D2 |
+| Make me notes, cheat sheet | Partial (download from blocks; on-screen sheet is fixed text) | NB-08, NB-09, R-184, R-186 | One-page download, drafts with citations | D2 |
 
 ### You
 
@@ -109,11 +109,11 @@ These cut across every place. Fix them first, or every screen below needs rework
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Dock | Partial | NAV-02, R-042, R-188 | Prompt bar with talk, photo and file, sample replies. Needs streaming with a tool-made card, answers about what's selected, quick capture, `/btw` | **D0** (R-042) |
-| Dock fallbacks | Missing | R-011, R-012, R-260, R-271, R-374 | Blocked request names the rule and offers the nearest option; slow or no model gets a code-led reply; "Out of words for today" | **D0** |
-| Changes tray | Missing | NAV-03, NAV-04, R-189 | Everything Plux changed today, Accept or Undo, the one badge | D1 |
+| Dock | Partial (no streaming, no tool step) | NAV-02, R-042, R-188 | Prompt bar with talk, photo and file, sample replies. Needs streaming with a tool-made card, answers about what's selected, quick capture, `/btw` | **D0** (R-042) |
+| Dock fallbacks | Partial (blocked requests name the rule; no slow-model or out-of-words reply) | R-011, R-012, R-260, R-271, R-374 | Blocked request names the rule and offers the nearest option; slow or no model gets a code-led reply; "Out of words for today" | **D0** |
+| Changes tray | Partial (on Today as a subpage; no badge) | NAV-03, NAV-04, R-189 | Everything Plux changed today, Accept or Undo, the one badge | D1 |
 | Just talk (full screen) | Missing | YAP-01 to YAP-05, R-120, R-122 | Talk mode, trial journeys, switch rehearsal with carry-over and hours | D1 |
-| Voice states | Partial | VOX-01 to VOX-05, R-101 to R-104 | Talk button and listening state exist. Needs reflex line, thinking, speaking, barge-in, voice failed so text takes over, spoken "yes" leaves the card proposed | D1 (if the spike passed) |
+| Voice states | Partial (listening only) | VOX-01 to VOX-05, R-101 to R-104 | Talk button and listening state exist. Needs reflex line, thinking, speaking, barge-in, voice failed so text takes over, spoken "yes" leaves the card proposed | D1 (if the spike passed) |
 | Off the record, Keep this, abuse and distress lines | Missing | KNW-32, KNW-35, PLX-02, PLX-06, R-303, R-306 | Toggle and chip states; Steady pose | D1 |
 
 ### Admin and eval lab
