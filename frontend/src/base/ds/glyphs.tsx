@@ -62,6 +62,11 @@ export const Keys = () => (
     <path d="M7 10.5h.1M10.5 10.5h.1M14 10.5h.1M17 10.5h.1M8 14h8" />
   </G>
 )
+export const Book = () => (
+  <G>
+    <path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H18v14H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H18v-3" />
+  </G>
+)
 export const Undo = () => (
   <G>
     <path d="M8.5 8.5H15a4.5 4.5 0 0 1 0 9H9M8.5 8.5l3-3M8.5 8.5l3 3" />

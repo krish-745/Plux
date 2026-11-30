@@ -122,7 +122,7 @@ These were tried in Chrome at 1402×840 on `/mvp?dev#studio/system`: scrubbed to
 | `--an-ins`, `--an-ins-line` | pistachio at 16% and 55% | Words Plux adds |
 | `--an-del`, `--an-del-ink` | rec at 12%, paper at 55% | Words Plux cuts |
 | `--an-on-paper-mark` | `#9a5a1c` (4.8:1 on paper) | Emphasis on the paper cheat sheet |
-| `--an-paper-key` | the same shadow as `.pill.go` in `look-ascii.css` | The paper key's lit edge and shadow. Worth one shared token: two places now copy it |
+| `--an-paper-key` | (now only a fallback) | Promoted by the parent as `--key`. The talk key uses `var(--key, var(--an-paper-key))` |
 | (inline) `0 0 0 1px rgb(0 0 0 / .4), 0 2px 6px -2px rgb(0 0 0 / .6)` | the same as `.mv-time-chip.on` | A small raised control. A third copy would make it a token (`--raised-sm`) |
 
 - **Radii.** There is no radius scale beyond `--r-card`. The parts use 80 px for pills, and 22, 20, 18, 16, 14 and 12 px for nested surfaces stepping down. A scale of `--r-1` to `--r-4` would replace 9 raw values. That's a call for the person who owns `base.css`.
@@ -136,6 +136,29 @@ Coverage: `arena-notebook.css` (all rules) and `an-lab.css` (all rules) were sca
 - **Every button here is `.an-btn`.** The variants are `.is-key` (paper, one per part), plain (secondary), `.is-quiet` and `.is-danger`, plus `.is-sm`.
 - **When the parent's ladder lands in `look-ascii.css`,** the switch is a rename in `arena-notebook.css` and the four components. Nothing else styles them.
 - **Press** is `scale .97` over 160 ms on `--ease-settle`, as the task says. That beats ui-craft's `.96` and `--press` 150 ms.
+
+## Checks (2026-11-30)
+
+- **typecheck:** clean.
+- **Tests:** 290 of 290 pass. That is 281 from before plus 9 new in `src/base/ds/ds.test.tsx`: zone and agreement rules, every part in every state, the lab rendering whole, and no links or raw HTML in blocks.
+- **Build:** passes.
+- **Chrome:** checked at 1402×840 on port 5191.
+  - Clicked through the citation popover, the margin's "Put back", and Accept, Undo, Edit and Cancel on the diff.
+  - Ran the timer live from 0:15 to 0:00.
+- **Blind review:** one `fresh-eyes` pass on the screenshots against 8 refs. The parts scored 5.2 to 8.2 per category; the refs scored 7 to 8.7. All 8 of its fixes are in:
+  - The report's key names its target ("Practise trade-offs"), and "Practice score" replaces model language.
+  - A split result is quiet text, not an amber pill.
+  - Cut words are faint with a thin strike and no fill. Insert marks no longer cover the spaces around them.
+  - "You cut in" has its own stop glyph. An idle control has no level bars.
+  - The cheat sheet's button is resting, not a second paper. Its preview is 1.4× larger, so the text is legible.
+  - Every Plux version in the history carries Plux's mark. Only "now" is filled.
+  - Citation chips carry a glyph and "Lec 15", and the open card has "Open the notes".
+  - Put-back text reads as plain text, and the cut count updates.
+- **Merged with the parent's CTA ladder and core parts** (`claude/ui-prototype-6359fb` at f29f1a8). Every button is now `.pill` (`accent`, plain, `ghosted`). Inputs are `ui-input` and `ui-textarea`, the kbd is `ui-kbd`, and "Grading" uses `ui-status`. The local `.an-btn` is gone.
+- **Not checked:**
+  - Reduced motion was not toggled in a browser. It is handled in CSS and covered by no test.
+  - Keyboard order through the whole lab was not walked.
+  - Hidden-tab pausing of the voice loop is wired (`data-hidden`) but was not watched while hidden.
 
 ## For the product lead to decide
 

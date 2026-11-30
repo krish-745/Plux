@@ -6,7 +6,7 @@
 import type { ReactNode } from 'react'
 import { MascotIcon } from '@/base/Icon'
 import { cx } from '@/base/cx'
-import { Alert, Flag, Keys, Mic, MicOff, Stop } from './glyphs'
+import { Flag, Keys, Mic, MicOff, Stop } from './glyphs'
 import './arena-notebook.css'
 
 /* ---------- Scenario card ---------- */
@@ -149,7 +149,7 @@ const TALK: Record<TalkState, { b: string; s: (m: TalkMode) => ReactNode }> = {
   listening: { b: 'Listening', s: (m) => (m === 'push' ? 'Let go when you’re done' : 'Pause to hand over') },
   thinking: { b: 'Thinking', s: () => 'About your answer' },
   speaking: { b: 'Interviewer', s: (m) => (m === 'free' ? 'Talk over it to cut in' : 'Hold to cut in') },
-  interrupted: { b: 'Stopped', s: () => 'Kept what you heard' },
+  interrupted: { b: 'You cut in', s: () => 'It stopped talking. Your turn' },
   failed: { b: 'Mic is off', s: () => 'Type your answer instead' }
 }
 
@@ -181,7 +181,7 @@ export function TalkControl({ mode = 'push', state = 'idle', still, onPress }: {
             onPointerUp={() => onPress?.(false)}
             onPointerLeave={() => state === 'listening' && onPress?.(false)}
           >
-            {state === 'listening' ? <Stop /> : state === 'speaking' || state === 'thinking' ? <MascotIcon size={22} /> : <Mic />}
+            {state === 'listening' || state === 'interrupted' ? <Stop /> : state === 'speaking' || state === 'thinking' ? <MascotIcon size={22} /> : <Mic />}
           </button>
           <div className="an-talk-body" aria-live="polite">
             <b>{t.b}</b>
@@ -193,13 +193,13 @@ export function TalkControl({ mode = 'push', state = 'idle', still, onPress }: {
               <i />
               <i />
             </span>
-          ) : (
-            <span className="an-level" aria-hidden="true" data-live={live || undefined}>
+          ) : live ? (
+            <span className="an-level" aria-hidden="true">
               {Array.from({ length: 7 }, (_, i) => (
                 <i key={i} />
               ))}
             </span>
-          )}
+          ) : null}
         </>
       )}
     </div>
@@ -301,7 +301,7 @@ export function CriterionCard({ c }: { c: Criterion }) {
           ))}
         </span>
         {a === 'pending' && `Graded ${done.length} of 3`}
-        {a === 'agree' && 'Graded 3 times, agree'}
+        {a === 'agree' && 'Graded 3 times, agreed'}
         {a === 'split' && 'Gradings split, not counted'}
       </div>
     </article>
@@ -312,15 +312,17 @@ export function RubricReport({ title, criteria, onPractise }: { title: string; c
   const states = criteria.map((c) => agreement(c.grades))
   const pending = states.filter((s) => s === 'pending').length
   const agreed = states.filter((s) => s === 'agree').length
+  /* The one action names its target: the lowest agreed score (a split criterion has no score to practise against). */
+  const weakest = criteria.filter((c) => agreement(c.grades) === 'agree').sort((x, y) => median(x.grades as number[]) - median(y.grades as number[]))[0]
   return (
     <section className="an an-report an-raised" aria-label={title}>
       <header className="an-report-head">
         <div>
           <p className="an-eyebrow">Report</p>
           <h3>{title}</h3>
-          <p>{pending ? `Grading ${criteria.length - pending} of ${criteria.length} criteria, 3 times each` : `${agreed} of ${criteria.length} criteria agreed across 3 gradings`}</p>
+          <p>{pending ? `Grading ${criteria.length - pending} of ${criteria.length} criteria, 3 times each` : `${agreed} of ${criteria.length} scored, each graded 3 times`}</p>
         </div>
-        <span className="an-chip is-cap">Capped, never proof alone</span>
+        <span className="an-chip is-cap">Practice score</span>
       </header>
       <div className="an-crit-grid">
         {criteria.map((c) => (
@@ -328,9 +330,9 @@ export function RubricReport({ title, criteria, onPractise }: { title: string; c
         ))}
       </div>
       <footer className="an-report-foot">
-        <span className="an-meta">Counts as practice on your cards, up to the cap</span>
+        <span className="an-meta">Counts as practice, capped, never proof alone</span>
         <button type="button" className="pill small accent" disabled={pending > 0} onClick={onPractise}>
-          Practise the weak one
+          {weakest ? `Practise ${weakest.name.toLowerCase()}` : 'Practise again'}
         </button>
       </footer>
     </section>
@@ -373,9 +375,7 @@ export function PastResults({ results, onOpen }: { results: Result[]; onOpen?: (
               </span>
             )}
             {r.state === 'split' && (
-              <span className="an-chip is-warn">
-                <Alert /> Split, not counted
-              </span>
+              <span className="an-meta">Split, not counted</span>
             )}
           </span>
         </button>

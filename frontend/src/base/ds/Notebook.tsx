@@ -7,7 +7,7 @@ import { useState, type ReactNode } from 'react'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
 import { MascotIcon } from '@/base/Icon'
 import { cx } from '@/base/cx'
-import { Down, Lock, Undo } from './glyphs'
+import { Book, Down, Lock, Undo } from './glyphs'
 import './arena-notebook.css'
 
 /* ---------- Mastery dot: the engine's, never the notebook's (NB-06) ---------- */
@@ -31,6 +31,7 @@ export function Cite({ src, open }: { src: Source | null; open?: boolean }) {
   return (
     <Popover defaultOpen={open}>
       <PopoverTrigger className="an-cite" aria-label={`Source: ${src.title}`}>
+        <Book />
         {src.label}
       </PopoverTrigger>
       <PopoverContent className="ui-pop an-cite-pop" sideOffset={8}>
@@ -49,6 +50,9 @@ export function CiteCard({ src, standalone }: { src: Source; standalone?: boolea
         <span>{src.label}</span>
       </span>
       <blockquote>{src.line}</blockquote>
+      <button type="button" className="pill small ghosted" style={{ justifySelf: 'start' }}>
+        Open the notes
+      </button>
     </div>
   )
 }
@@ -201,6 +205,20 @@ export function NotebookPage({ course, unit, sections, loose }: { course: string
 
 /* ---------- Plux's edit as a diff (NB-05, R-182) ---------- */
 
+/** A mark covers the words only: the spaces around a change sit outside its highlight. */
+function Edge({ t, as: Tag }: { t: string; as: 'ins' | 'del' }) {
+  const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(t)
+  return (
+    <>
+      {m?.[1]}
+      <Tag>{m?.[2]}</Tag>
+      {m?.[3]}
+    </>
+  )
+}
+const Ins = ({ t }: { t: string }) => <Edge t={t} as="ins" />
+const Del = ({ t }: { t: string }) => <Edge t={t} as="del" />
+
 export type DiffView = 'inline' | 'split' | 'margin'
 export type DiffState = 'proposed' | 'accepted' | 'declined' | 'editing'
 export type Piece = { t: string; op?: 'add' | 'cut' }
@@ -236,7 +254,7 @@ export function DiffProposal({ title, pieces, view = 'inline', state = 'proposed
   const after = pieces.filter((p) => p.op !== 'cut').map((p) => p.t).join('')
   const before = pieces.filter((p) => p.op !== 'add').map((p) => p.t).join('')
   const adds = pieces.filter((p) => p.op === 'add').length
-  const cuts = pieces.filter((p) => p.op === 'cut').length
+  const cuts = pieces.filter((p, i) => p.op === 'cut' && !parked.includes(i)).length
   return (
     <section className="an an-diff an-raised" aria-label={`Proposal: ${title}`}>
       <header className="an-diff-head">
@@ -258,20 +276,20 @@ export function DiffProposal({ title, pieces, view = 'inline', state = 'proposed
           <div className="an-sunk">
             <span className="an-eyebrow">Now</span>
             <p className="an-diff-text">
-              {pieces.map((p, i) => (p.op === 'add' ? null : p.op === 'cut' ? <del key={i}>{p.t}</del> : <span key={i}>{p.t}</span>))}
+              {pieces.map((p, i) => (p.op === 'add' ? null : p.op === 'cut' ? <Del key={i} t={p.t} /> : <span key={i}>{p.t}</span>))}
             </p>
           </div>
           <div className="an-sunk">
             <span className="an-eyebrow">Plux’s version</span>
             <p className="an-diff-text">
-              {pieces.map((p, i) => (p.op === 'cut' ? null : p.op === 'add' ? <ins key={i}>{p.t}</ins> : <span key={i}>{p.t}</span>))}
+              {pieces.map((p, i) => (p.op === 'cut' ? null : p.op === 'add' ? <Ins key={i} t={p.t} /> : <span key={i}>{p.t}</span>))}
             </p>
           </div>
         </div>
       ) : view === 'margin' ? (
         <div className="an-diff-margin">
           <p className="an-diff-text">
-            {pieces.map((p, i) => (p.op === 'cut' ? (parked.includes(i) ? <ins key={i}>{p.t}</ins> : null) : p.op === 'add' ? <ins key={i}>{p.t}</ins> : <span key={i}>{p.t}</span>))}
+            {pieces.map((p, i) => (p.op === 'cut' ? (parked.includes(i) ? <span key={i}>{p.t}</span> : null) : p.op === 'add' ? <Ins key={i} t={p.t} /> : <span key={i}>{p.t}</span>))}
           </p>
           <aside aria-label="Cut, waiting in the margin">
             <span className="an-eyebrow">Cut</span>
@@ -289,7 +307,7 @@ export function DiffProposal({ title, pieces, view = 'inline', state = 'proposed
         </div>
       ) : (
         <p className="an-diff-text">
-          {pieces.map((p, i) => (p.op === 'add' ? <ins key={i}>{p.t}</ins> : p.op === 'cut' ? <del key={i}>{p.t}</del> : <span key={i}>{p.t}</span>))}
+          {pieces.map((p, i) => (p.op === 'add' ? <Ins key={i} t={p.t} /> : p.op === 'cut' ? <Del key={i} t={p.t} /> : <span key={i}>{p.t}</span>))}
         </p>
       )}
       <footer className="an-diff-foot">
@@ -320,8 +338,8 @@ export function VersionHistory({ versions, picked }: { versions: Version[]; pick
   return (
     <ol className="an an-history" aria-label="Version history">
       {versions.map((v, i) => (
-        <li key={v.n} className={cx('an-ver', { 'is-now': i === 0, 'is-plux': v.who === 'plux' && i !== 0, 'is-picked': picked === v.n })}>
-          <i aria-hidden="true" />
+        <li key={v.n} className={cx('an-ver', { 'is-now': i === 0, 'is-plux': v.who === 'plux', 'is-picked': picked === v.n })}>
+          <i aria-hidden="true">{v.who === 'plux' && <MascotIcon size={12} />}</i>
           <div>
             <b>{v.what}</b>
             <small>
@@ -393,7 +411,7 @@ export function CheatSheet({ course, exam, onDownload }: { course: string; exam:
       </div>
       <div className="an-sheet-side">
         <p>One page from your own notes and past papers. It downloads to this computer and goes nowhere else.</p>
-        <button type="button" className="pill small accent" onClick={onDownload} style={{ justifySelf: 'start' }}>
+        <button type="button" className="pill small" onClick={onDownload} style={{ justifySelf: 'start' }}>
           <Down /> Download page
         </button>
       </div>

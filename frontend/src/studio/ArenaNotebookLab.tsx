@@ -38,8 +38,8 @@ const TURNS_TEXT = [
   { who: 'them' as const, text: 'What happens to a burst of 500 requests in one second?', at: '0:53' }
 ]
 
-const L14: Source = { id: 'cn-ds-14', label: 'L14', title: 'Class notes · Lecture 14, AVL trees', line: 'After an insert, walk up from the new node; the first node whose balance is ±2 is where you rotate.' }
-const L15: Source = { id: 'cn-ds-15', label: 'L15', title: 'Class notes · Lecture 15, heaps', line: 'Building a heap bottom-up costs O(n): most nodes sit near the leaves and barely move.' }
+const L14: Source = { id: 'cn-ds-14', label: 'Lec 14', title: 'Class notes · Lecture 14, AVL trees', line: 'After an insert, walk up from the new node; the first node whose balance is ±2 is where you rotate.' }
+const L15: Source = { id: 'cn-ds-15', label: 'Lec 15', title: 'Class notes · Lecture 15, heaps', line: 'Building a heap bottom-up costs O(n): most nodes sit near the leaves and barely move.' }
 
 const SECTIONS: Section[] = [
   {
