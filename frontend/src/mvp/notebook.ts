@@ -143,9 +143,22 @@ export function undo() {
 export function decline() {
   notebook.proposal.state = 'declined'
 }
-/** Restore an earlier version: in the prototype it rolls back the AVL summary if the accept came after it. */
+/**
+ * Restore an earlier version. It never deletes history: restoring adds a new version on top that says which one it
+ * brought back. In the prototype only the AVL summary has an older text to return to, so that's the content that rolls back.
+ */
 export function restore(n: number) {
-  if (notebook.versions[0] && notebook.versions[0].n > n && notebook.undo) undo()
+  const now = notebook.versions[0]
+  if (!now || now.n === n || !notebook.versions.some((v) => v.n === n)) return
+  const p = notebook.proposal
+  const b = notebook.blocks.find((x) => x.id === p.target)
+  if (b && notebook.undo && n < now.n) {
+    b.text = notebook.undo.text
+    b.by = notebook.undo.by
+    notebook.undo = null
+    p.state = 'proposed'
+  }
+  notebook.versions.unshift({ n: nextVersion(), what: `Restored v${n}`, who: 'you', when: 'Just now' })
 }
 
 /* ---------- Saving (NB-01, NB-04) ---------- */

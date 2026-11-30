@@ -125,9 +125,18 @@ export default function NotebookScreen() {
           </div>
         ) : view === 'history' ? (
           <section className="mv-nb-history" aria-label="Version history">
-            <VersionHistory versions={notebook.versions} />
+            {/* VersionHistory (base/ds) has no onRestore yet, so its Restore buttons are read here by their row. */}
+            <div
+              onClick={(e) => {
+                const li = (e.target as Element).closest('button')?.closest('li')
+                if (!li?.parentElement) return
+                const v = notebook.versions[[...li.parentElement.children].indexOf(li)]
+                if (v) restore(v.n)
+              }}
+            >
+              <VersionHistory versions={notebook.versions} />
+            </div>
             <p className="an-meta">Every change is kept. Restoring makes a new version; nothing is lost.</p>
-            <HistoryRestore />
           </section>
         ) : view === 'sheet' ? (
           <section className="mv-nb-sheet" aria-label="One page">
@@ -191,17 +200,6 @@ function FiledBlock({ b, pending }: { b: NbBlock; pending?: ReactNode }) {
       {/* While the proposal is open, the diff is this block: showing both would say it twice. */}
       {!(pending && (notebook.proposal.state === 'proposed' || notebook.proposal.state === 'editing')) && <BlockView b={toBlock(b)} className={cx({ 'is-fresh': b.fresh, 'is-target': !!pending && notebook.proposal.state === 'proposed' })} tag={b.fresh ? <span className="mv-new">New</span> : undefined} />}
     </>
-  )
-}
-
-function HistoryRestore() {
-  useTrack(notebook)
-  const v = notebook.versions
-  if (!notebook.undo || !v[1]) return null
-  return (
-    <button type="button" className="pill small" onClick={() => restore(v[1]!.n)}>
-      Go back to v{v[1]!.n}
-    </button>
   )
 }
 

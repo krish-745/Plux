@@ -92,7 +92,7 @@ These cut across every place. Fix them first, or every screen below needs rework
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
 | Course notebook (slice A) | Partial (closed-during-checks state not wired) | NB-01 to NB-04, NB-06, R-178 to R-181, R-185 | Only an in-memory "Words and notes" drawer. Needs the page, blocks drawn by code, live scenes, empty state, pane closed during checks | D1 |
-| Plux's edits as a diff | Partial (older versions can't be restored) | NB-05, R-182 | Proposal, diff, Accept, Decline, Edit, version history | D2 |
+| Plux's edits as a diff | Exists | NB-05, R-182 | Proposal, diff, Accept, Decline, Edit, version history | D2 |
 | Make me notes, cheat sheet | Partial (download from blocks; on-screen sheet is fixed text) | NB-08, NB-09, R-184, R-186 | One-page download, drafts with citations | D2 |
 
 ### You

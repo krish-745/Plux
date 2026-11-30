@@ -397,7 +397,7 @@ export const PLACES: Place[] = [
       {
         "id": "notebook-plux-s-edits-as-a-diff",
         "name": "Plux's edits as a diff",
-        "status": "Partial (older versions can't be restored)",
+        "status": "Exists",
         "rows": "NB-05, R-182",
         "lacking": "Proposal, diff, Accept, Decline, Edit, version history",
         "pri": "D2"
