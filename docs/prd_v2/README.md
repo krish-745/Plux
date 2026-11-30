@@ -45,6 +45,7 @@ Markers used everywhere:
 | `04e-engine-and-learning-math.md` | You build or tune belief, evidence weights, proof, levels, practice units, reviews, item selection, triggers or plan order | (ENG mechanisms) |
 | `04f-question-bank-pipeline.md` | You add, generate, check, release or calibrate questions, or write an item family | (QB mechanisms) |
 | `04h-contracts.md` | You code against a tool schema, a result shape, a new table or a file path named in `04c` to `04g` | (contracts) |
+| `04i-endterm-agent-memory-context.md` | You build the turn's guard, validator or fallbacks, the prompt and its size, memory and sessions, or the marking of open answers (endterm decisions, 30 Nov) | (agent, context, memory) |
 | `04g-runtime-budgets-and-egress.md` | You add a model call, set a budget or timeout, add a service, or check what happens when something is down | (LLM mechanisms) |
 | `05-requirements.md` | You pick work: the P0 register, ranked, with an acceptance check a judge could run | R |
 | `05b-requirements-p1-p2.md` | The P1 and P2 register | R |

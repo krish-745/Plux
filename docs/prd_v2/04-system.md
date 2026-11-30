@@ -19,7 +19,7 @@ The PS asks us to justify the split (§5). v2 keeps v0.2's rule, **the agent pro
 | Next step, change cards and their numbers | All | Writes the one-line reason, checked for numbers not in the facts [built] | Explanations must not invent |
 | Fit band, CPI runway, readiness, oracle ceiling | All | None | Deterministic and explainable |
 | Grading objective items | All [built] | None | "Answers are worked out by code" (v0.2 BRD-12) |
-| Grading open answers (interviews, role plays, answer writing, vivas, say-back) | Rubric, 3 gradings, agreement rule | Grades against the rubric | No code rule exists; repeated grading makes it consistent |
+| Grading open answers (interviews, role plays, answer writing, vivas, say-back) | All: required points, structure checks, closeness of meaning to model answers, timed sub-questions with fixed answers, a fixed formula (`04i` §6) | Plays the interviewer or character; gives feedback after the score is set | Adobe's Q&A rules out LLM grading; the same answer must get the same mark (decided 2026-11-30, `04i`) |
 | Writing Board scenes | Validator, component answers, cache, stock fallback | Writes the scene JSON | Variety needs a model; correctness needs code |
 | Generating questions | Gates (§4.3) | Drafts items and distractors | The bank must grow; keys must be right |
 | Conversation, Just talk, role plays, voice | Guard, lanes, tool permissions, validators, ledger (LLM_v2 §2) | Talks, picks tools | Character lives here |
