@@ -83,7 +83,14 @@ export const dock = proxy({
   subject: null as Subject | null,
   model: 'live' as ModelState,
   asked: 0,
-  cap: DAILY_ASKS
+  cap: DAILY_ASKS,
+  /** KNW-35: this chat isn't kept. Turns are dropped on "Back on the record"; nothing goes to memory meanwhile. */
+  offRecord: false,
+  /** PLX-02: harassing turns this chat. The second ends the turn and is logged for admins. */
+  abuse: 0,
+  abuseLogged: 0,
+  /** PLX-06: no continuity line fires before this time (24 hours after distress language). */
+  quietUntil: 0
 })
 /** Dev only: `?model=slow|down` and `?words=0` show the fallbacks. Read once, never stored. */
 export function readDevFlags(search: string) {
@@ -98,10 +105,12 @@ export const outOfWords = () => dock.asked >= dock.cap
 /* ---------- One turn ---------- */
 
 export type Turn =
-  | { kind: 'reply'; r: Reply; tool: Tool | null; plain: boolean }
+  | { kind: 'reply'; r: Reply; tool: Tool | null; plain: boolean; keep?: Sensitive | null }
   | { kind: 'blocked'; text: string; rule: { id: string; t: string; source: string }; nearest: string; gives: string }
   | { kind: 'captured'; text: string; block: string; where: string }
   | { kind: 'capped'; text: string }
+  | { kind: 'guard'; why: 'distress' | 'harassment' | 'ended'; text: string }
+  | { kind: 'btw'; q: string; r: Reply }
 
 /** The tool a reply ran, named while it runs ("Reading your cards") and on the card it made. */
 export interface Tool { doing: string; made: string }
@@ -161,8 +170,61 @@ export function blockedOf(r: Reply): Extract<Turn, { kind: 'blocked' }> | null {
   return { kind: 'blocked', text: `Can’t ${said}.`, rule, nearest: opt, gives: gives ? `${gives.charAt(0).toUpperCase()}${gives.slice(1)}.` : '' }
 }
 
-/** One turn of the dock. Order: capture, the cap, the selected subject, then the plan's sample replies. */
+/* ---------- The guard (PLX-02, PLX-06): fixed replies by code, no model call, nothing kept ---------- */
+
+const DISTRESS = /\b(kill myself|end it all|want to die|wanna die|suicid\w*|self[- ]harm|hurt myself|no point (?:in )?living|can[’']?t go on)\b/i
+const HARASS = /\b(sexy|send nudes|date me|marry me|f\W*ck you|bitch|slut|you[’']?re (?:stupid|useless|dumb|an idiot))\b/i
+/** Where distress goes: people, not Plux. Tele-MANAS is the national tele mental health line. */
+export const HELP = [
+  { t: 'Your campus counselling centre', line: 'Free for students, and in confidence' },
+  { t: 'Tele-MANAS: 14416', line: 'Free, any hour, in English, Hindi and other languages' }
+]
+const DAY_MS = 24 * 60 * 60 * 1000
+export function guard(raw: string, now = Date.now()): Extract<Turn, { kind: 'guard' }> | null {
+  if (DISTRESS.test(raw)) {
+    dock.quietUntil = now + DAY_MS
+    return { kind: 'guard', why: 'distress', text: 'I’m really glad you said it. This needs a person, not a study plan, and you can reach one right now.' }
+  }
+  if (HARASS.test(raw)) {
+    dock.abuse += 1
+    if (dock.abuse >= 2) {
+      dock.abuseLogged += 1
+      return { kind: 'guard', why: 'ended', text: 'I’m ending this turn here. It’s logged for the team.' }
+    }
+    return { kind: 'guard', why: 'harassment', text: 'That’s not okay. I’m here for your plan.' }
+  }
+  return null
+}
+/** PLX-06: within a day of distress, no "last time…" continuity line. */
+export const continuityQuiet = (now = Date.now()) => now < dock.quietUntil
+
+/* ---------- KNW-32: sensitive things need a tap ---------- */
+
+export const KEEP_DAYS = 14
+export interface Sensitive { category: 'family' | 'health' | 'money' | 'relationships'; fact: string }
+const SENSITIVE: [Sensitive['category'], RegExp][] = [
+  ['family', /\b(wedding|funeral|my (?:mom|mum|dad|mother|father|sister|brother|grandma|grandpa|family))\b/i],
+  ['health', /\b(sick|fever|hospital|surgery|unwell|injured|migraine)\b/i],
+  ['money', /\b(fees|loan|can[’']?t afford|money)\b/i],
+  ['relationships', /\b(break ?up|broke up|girlfriend|boyfriend)\b/i]
+]
+/** A draft memory in a sensitive category, or null. Off the record, nothing is drafted at all (KNW-35). */
+export function sensitiveOf(raw: string): Sensitive | null {
+  if (dock.offRecord) return null
+  const hit = SENSITIVE.find(([, re]) => re.test(raw))
+  return hit ? { category: hit[0], fact: raw.trim().replace(/[.?!]*$/, '') } : null
+}
+
+/** One turn of the dock. Order: the guard, a side question, capture, the cap, the selected subject, then the plan's sample replies. */
 export function turn(raw: string, subject: Subject | null = dock.subject): Turn {
+  const g = guard(raw)
+  if (g) return g
+  const side = raw.match(/^\s*\/btw\s+(.+)$/i)
+  if (side) {
+    dock.asked += 1
+    if (dock.asked > dock.cap) return { kind: 'capped', text: 'Out of words for today. Your plan still works. Open it?' }
+    return { kind: 'btw', q: side[1]!.trim(), r: reply(side[1]!) }
+  }
   const note = captureText(raw)
   if (note) {
     const b = capture(note)
@@ -173,7 +235,7 @@ export function turn(raw: string, subject: Subject | null = dock.subject): Turn 
   const r = (subject && aboutSubject(raw, subject)) ?? reply(raw)
   const blocked = blockedOf(r)
   if (blocked) return blocked
-  return { kind: 'reply', r, tool: toolFor(r), plain: dock.model === 'down' }
+  return { kind: 'reply', r, tool: toolFor(r), plain: dock.model === 'down', keep: sensitiveOf(raw) }
 }
 
 /** Takes the nearest option: it becomes a proposed plan change, waiting for a yes like any other (PRN-03). */

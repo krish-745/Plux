@@ -109,12 +109,12 @@ These cut across every place. Fix them first, or every screen below needs rework
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Dock | Partial | NAV-02, R-042, R-188 | Prompt bar with talk, photo and file, sample replies. Needs streaming with a tool-made card, answers about what's selected, quick capture, `/btw` | **D0** (R-042) |
-| Dock fallbacks | Missing | R-011, R-012, R-260, R-271, R-374 | Blocked request names the rule and offers the nearest option; slow or no model gets a code-led reply; "Out of words for today" | **D0** |
-| Changes tray | Missing | NAV-03, NAV-04, R-189 | Everything Plux changed today, Accept or Undo, the one badge | D1 |
-| Just talk (full screen) | Missing | YAP-01 to YAP-05, R-120, R-122 | Talk mode, trial journeys, switch rehearsal with carry-over and hours | D1 |
-| Voice states | Partial | VOX-01 to VOX-05, R-101 to R-104 | Talk button and listening state exist. Needs reflex line, thinking, speaking, barge-in, voice failed so text takes over, spoken "yes" leaves the card proposed | D1 (if the spike passed) |
-| Off the record, Keep this, abuse and distress lines | Missing | KNW-32, KNW-35, PLX-02, PLX-06, R-303, R-306 | Toggle and chip states; Steady pose | D1 |
+| Dock | Exists | NAV-02, R-042, R-188 | In the left agent sidebar: streaming sentence by sentence with the tool's card, answers about what's selected, quick capture with Undo, `/btw` side questions kept out of the thread with Keep as a note, talk | — |
+| Dock fallbacks | Exists | R-011, R-012, R-260, R-271, R-374 | Blocked names the rule and offers the nearest option; slow and down models get a code-led reply that says so; "Out of words for today" past the cap (dev flags `?dev&model=`, `?dev&words=0`) | — |
+| Changes tray | Exists | NAV-03, NAV-04, R-189 | Today's changes from the dock, Accept or Undo on each, one badge | — |
+| Just talk (full screen) | Exists | YAP-01 to YAP-05, R-120, R-122 | Talk opens full screen from the dock: "Why is this here?" and a switch rehearsal with carry-over and hours, never changing the plan itself. Trial journeys are in onboarding's "I'm not sure yet" | — |
+| Voice states | Exists | VOX-01 to VOX-05, R-101 to R-104 | Ready, Listening, Thinking with the reflex line, Speaking, Cut off (barge-in), No voice with typing taking over; a spoken yes never approves a change. Speech to text is the backend's | — |
+| Off the record, Keep this, abuse and distress lines | Exists | KNW-32, KNW-35, PLX-02, PLX-06, R-303, R-306 | The sidebar's Off the record switch and line (back on the record drops those turns; nothing drafted); Keep this · Not now on a sensitive thing, kept 14 days; harassment gets the fixed line and a repeat ends the turn, logged; distress goes to the counselling centre and Tele-MANAS, keeps nothing and quiets the continuity line for 24 hours | — |
 
 ### Admin and eval lab
 

@@ -469,50 +469,50 @@ export const PLACES: Place[] = [
       {
         "id": "dock-dock",
         "name": "Dock",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "NAV-02, R-042, R-188",
-        "lacking": "Prompt bar with talk, photo and file, sample replies. Needs streaming with a tool-made card, answers about what's selected, quick capture, /btw",
-        "pri": "D0 (R-042)"
+        "lacking": "In the left agent sidebar: streaming sentence by sentence with the tool's card, answers about what's selected, quick capture with Undo, /btw side questions kept out of the thread with Keep as a note, talk",
+        "pri": "—"
       },
       {
         "id": "dock-dock-fallbacks",
         "name": "Dock fallbacks",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "R-011, R-012, R-260, R-271, R-374",
-        "lacking": "Blocked request names the rule and offers the nearest option; slow or no model gets a code-led reply; \"Out of words for today\"",
-        "pri": "D0"
+        "lacking": "Blocked names the rule and offers the nearest option; slow and down models get a code-led reply that says so; \"Out of words for today\" past the cap (dev flags ?dev&model=, ?dev&words=0)",
+        "pri": "—"
       },
       {
         "id": "dock-changes-tray",
         "name": "Changes tray",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "NAV-03, NAV-04, R-189",
-        "lacking": "Everything Plux changed today, Accept or Undo, the one badge",
-        "pri": "D1"
+        "lacking": "Today's changes from the dock, Accept or Undo on each, one badge",
+        "pri": "—"
       },
       {
         "id": "dock-just-talk-full-screen",
         "name": "Just talk (full screen)",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "YAP-01 to YAP-05, R-120, R-122",
-        "lacking": "Talk mode, trial journeys, switch rehearsal with carry-over and hours",
-        "pri": "D1"
+        "lacking": "Talk opens full screen from the dock: \"Why is this here?\" and a switch rehearsal with carry-over and hours, never changing the plan itself. Trial journeys are in onboarding's \"I'm not sure yet\"",
+        "pri": "—"
       },
       {
         "id": "dock-voice-states",
         "name": "Voice states",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "VOX-01 to VOX-05, R-101 to R-104",
-        "lacking": "Talk button and listening state exist. Needs reflex line, thinking, speaking, barge-in, voice failed so text takes over, spoken \"yes\" leaves the card proposed",
-        "pri": "D1 (if the spike passed)"
+        "lacking": "Ready, Listening, Thinking with the reflex line, Speaking, Cut off (barge-in), No voice with typing taking over; a spoken yes never approves a change. Speech to text is the backend's",
+        "pri": "—"
       },
       {
         "id": "dock-off-the-record-keep-this-abuse-and-distress-lines",
         "name": "Off the record, Keep this, abuse and distress lines",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "KNW-32, KNW-35, PLX-02, PLX-06, R-303, R-306",
-        "lacking": "Toggle and chip states; Steady pose",
-        "pri": "D1"
+        "lacking": "The sidebar's Off the record switch and line (back on the record drops those turns; nothing drafted); Keep this · Not now on a sensitive thing, kept 14 days; harassment gets the fixed line and a repeat ends the turn, logged; distress goes to the counselling centre and Tele-MANAS, keeps nothing and quiets the continuity line for 24 hours",
+        "pri": "—"
       }
     ]
   },

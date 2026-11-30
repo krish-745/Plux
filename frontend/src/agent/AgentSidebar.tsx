@@ -10,7 +10,8 @@ import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { TurnBody } from '@/mvp/DockReply'
 import { SUBJECT_WORD, dock } from '@/mvp/dock'
-import { agent, ask, clearAgent, closeAgent, launchedFrom, perform, point, undoTurn, type AgentTurn } from './agent'
+import { agent, ask, clearAgent, closeAgent, dropOffRecord, launchedFrom, perform, point, undoTurn, type AgentTurn } from './agent'
+import { OffRecord } from '@/mvp/DockMore'
 import { Beam, useReducedMotion } from './fx'
 import { findOnSurface } from './spot'
 
@@ -66,6 +67,9 @@ export default function AgentSidebar() {
             {busy ? 'On it' : ''}
           </small>
         </span>
+        <button type="button" className={cx('ag-icon', { on: dock.offRecord })} style={{ '--i': 0 } as CSSProperties} aria-label={dock.offRecord ? 'Off the record' : 'Go off the record'} aria-pressed={dock.offRecord} data-tip={dock.offRecord ? 'Off the record' : 'Go off the record'} onClick={() => (dock.offRecord ? ((dock.offRecord = false), dropOffRecord()) : (dock.offRecord = true))}>
+          <Icon name="lock" bold size={20} />
+        </button>
         <button type="button" className="ag-icon" style={{ '--i': 0 } as CSSProperties} aria-label="New chat" data-tip="New chat" onClick={clearAgent} disabled={!n}>
           <Icon name="plus" bold size={20} />
         </button>
@@ -74,6 +78,7 @@ export default function AgentSidebar() {
         </button>
       </header>
 
+      <OffRecord onBack={dropOffRecord} />
       <ol className="ag-log" ref={log} aria-live="polite">
         {n === 0 && (
           <li className="ag-empty">

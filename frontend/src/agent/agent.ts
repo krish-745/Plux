@@ -36,6 +36,8 @@ export interface AgentTurn {
   undone: boolean
   /** Streamed once; reopening the sidebar shows it whole. */
   seen: boolean
+  /** Said off the record (KNW-35): dropped when the student goes back on the record. */
+  off?: boolean
 }
 
 export const agent = proxy({
@@ -94,11 +96,16 @@ export function ask(raw: string, subject: Subject | null = dock.subject): AgentT
   const about = subject && aboutSubject(q, subject) ? { ...subject } : null
   const t = turn(q, subject)
   const act = actOf(t)
-  const at: AgentTurn = { id: `at-${++ids}`, q, t: ref(t), about, act, undone: false, seen: false }
+  const at: AgentTurn = { id: `at-${++ids}`, q, t: ref(t), about, act, undone: false, seen: false, off: dock.offRecord }
   agent.turns.push(at)
   agent.open = true
   agent.working = !!act || t.kind === 'reply'
   return at
+}
+
+/** KNW-35: back on the record deletes what was said off it. */
+export function dropOffRecord() {
+  agent.turns = agent.turns.filter((t) => !t.off)
 }
 
 /** Moves the surface for a turn's act. Called by the sidebar once the tool line has had its moment. */
