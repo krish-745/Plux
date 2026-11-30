@@ -31,6 +31,7 @@ import TimeChips from '@/mvp/TimeChips'
 import { JOURNEY_NAME, readinessOf } from '@/mvp/readiness'
 import { stockFor } from '@/scenes/stock'
 import AlsoWaiting from '@/mvp/today/AlsoWaiting'
+import DailyDeck from '@/mvp/today/DailyDeck'
 import TodayQuestion from '@/mvp/today/TodayQuestion'
 import WeekRing from '@/mvp/today/WeekRing'
 import { firstQuestion } from '@/mvp/today/rules'
@@ -67,7 +68,7 @@ export default function HomeScreen() {
   const options = p.steps.map(({ id, label }) => ({ id, label }))
   /* On /mvp the first screen is only the next step, like the Board: one thing on stage. Everything else is a subpage
      one tap away (#today/changes, #today/coming, #today/cards). */
-  const subOf = () => (location.hash.split('/')[1] ?? '') as '' | 'changes' | 'coming' | 'cards'
+  const subOf = () => (location.hash.split('/')[1] ?? '') as '' | 'changes' | 'coming' | 'cards' | 'deck'
   const [sub, setSub] = useState(subOf)
   useEffect(() => {
     const sync = () => setSub(subOf())
@@ -83,7 +84,7 @@ export default function HomeScreen() {
   /* A/B for the lead, from the URL only, never saved: ?today=b keeps the step on stage under the question */
   const [variant] = useState(() => new URLSearchParams(location.search).get('today') ?? 'a')
   const asking = solo && !!q0 && !settled
-  const SUB_TITLE = { changes: 'What I changed', coming: 'Coming up', cards: 'Your cards' } as const
+  const SUB_TITLE = { changes: 'What I changed', coming: 'Coming up', cards: 'Your cards', deck: 'Daily deck' } as const
   const [aside, setAside] = useState('')
   const said = aside || now.why
   const deck = [...activeSkills()].sort((a, b) => ORDER[a.proof] - ORDER[b.proof]).slice(0, 5)
@@ -121,6 +122,7 @@ export default function HomeScreen() {
           <h1>{SUB_TITLE[view as keyof typeof SUB_TITLE]}</h1>
         </header>
       )}
+      {view === 'deck' && <DailyDeck />}
       {(view === 'all' || view === 'changes' || view === 'coming') && (
       <section className="h-side h-later" aria-label={view === 'changes' ? 'What I changed' : 'Coming up'}>
         {view === 'changes' && <ChangeCards titled={false} />}

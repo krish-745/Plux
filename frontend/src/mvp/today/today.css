@@ -10,7 +10,7 @@
 [data-edition='mvp'][data-screen='today'] .top .meters { visibility: hidden; }
 
 /* ---------- The surfaces: raised card stock with a lit rim, as the rest of the app ---------- */
-.tq, .dk-card, .td-todo, .wr-pop, .cb-stamp, .sl {
+.tq, .dd-card, .td-todo, .wr-pop, .cb-stamp, .sl {
   border: 1px solid transparent;
   background: linear-gradient(var(--stock, var(--row)), var(--stock, var(--row))) padding-box, var(--rim, none) border-box;
   box-shadow: var(--raised, var(--glass-near));
@@ -98,4 +98,106 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tq, .tq-said, .tq-next, .wr-pop, .h-centre:not(.td-asking) > .h-say { animation-name: td-fade; }
+}
+
+/* =========================================================================
+   The Daily Deck (#today/deck; DLY)
+   ========================================================================= */
+.dd { display: grid; justify-items: center; gap: var(--sp-4); width: 100%; }
+.dd-head { display: flex; align-items: center; justify-content: space-between; width: min(440px, 100%); }
+.dd-count { margin: 0; color: var(--em-3); font-size: var(--fs-meta); font-weight: 700; font-variant-numeric: tabular-nums; }
+.dd-count span { color: var(--em-2); }
+.dd-pips { display: flex; gap: 5px; }
+.dd-pips i { width: 18px; height: 5px; border-radius: 5px; background: rgb(var(--paper-rgb) / 0.12); transition: background-color var(--dur-swap) ease; }
+.dd-pips i[data-on] { background: var(--paper); }
+.dd-pips i[data-now] { background: rgb(var(--paper-rgb) / 0.35); }
+
+.dd-stage { position: relative; display: grid; width: min(440px, 100%); height: 360px; margin-top: var(--sp-2); }
+.dd-stage > * { grid-area: 1 / 1; }
+/* the cards under the top one: edges only, a step down and a step smaller each */
+.dd-under { border-radius: 26px; background: var(--stock-up, var(--row-up)); box-shadow: var(--raised, var(--glass-near)); transform: translateY(calc(var(--d) * 9px)) scale(calc(1 - var(--d) * 0.04)); opacity: calc(1 - var(--d) * 0.3); transition: transform var(--dur-swap) var(--ease-out-strong), opacity var(--dur-swap) ease; }
+.dd-under:nth-of-type(1) { z-index: 2; }
+.dd-under:nth-of-type(2) { z-index: 1; }
+.dd-card { position: relative; z-index: 3; display: flex; flex-direction: column; padding: 22px 24px 18px; border-radius: 26px; touch-action: pan-y; user-select: none; cursor: grab; transition: transform 320ms var(--ease-out-strong); animation: dd-up var(--dur-enter) var(--ease-out-strong) both; }
+.dd-card.dragging { cursor: grabbing; transition: none; }
+.dd-card.turned { cursor: default; user-select: auto; }
+/* the card that was under rises into place */
+@keyframes dd-up { from { transform: translateY(9px) scale(0.96); } }
+
+.dd-front, .dd-back { display: flex; flex: 1; flex-direction: column; gap: var(--sp-3); min-height: 0; }
+.dd-kind { display: flex; align-items: center; gap: var(--sp-2); margin: 0; color: var(--em-3); font-size: var(--fs-meta); font-weight: 700; }
+.dd-kind i { font-style: normal; color: var(--em-3); font-weight: 600; }
+.dd-art { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--stock-sunk, var(--deep)); box-shadow: var(--sunk, none); color: var(--em-2); }
+.dd-art .dim { --dim-a: var(--accent); --cut: var(--stock-sunk); }
+.dd-title { margin: var(--sp-3) 0 0; color: var(--em-1); font-size: 28px; line-height: 1.16; font-weight: 740; letter-spacing: -0.012em; text-wrap: balance; }
+.k-recall .dd-title { font-size: 34px; }
+.dd-body { margin: 0; color: var(--em-2); font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+.dd-due { margin: 0; color: var(--signal); font-size: 14px; font-weight: 750; }
+.dd-src { margin: auto 0 0; padding-top: var(--sp-3); color: var(--em-3); font-size: var(--fs-micro); line-height: 1.35; border-top: 1px dashed rgb(var(--paper-rgb) / 0.1); }
+
+.dd-acts { display: flex; justify-content: space-between; gap: var(--sp-3); margin-top: var(--sp-4); }
+.dd-later, .dd-yes { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: var(--r-chip); font-weight: 750; transition: scale var(--dur-tap) var(--ease-out-strong), background-color var(--dur-tap) ease, color var(--dur-tap) ease, opacity var(--dur-tap) ease; }
+.dd-later { color: var(--em-2); }
+.dd-yes { background: var(--paper); color: var(--ink-on-paper, var(--ground)); box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.12), 0 6px 16px -8px rgb(0 0 0 / 0.6); }
+.dd-yes:disabled { opacity: 0.4; cursor: default; }
+:is(.dd-later, .dd-yes):active:not(:disabled) { scale: 0.96; }
+@media (hover: hover) and (pointer: fine) {
+  .dd-later:hover { color: var(--em-1); background: rgb(var(--paper-rgb) / 0.05); }
+  .dd-yes:not(:disabled):hover svg { translate: 2px 0; }
+}
+.dd-yes svg { transition: translate var(--dur-tap) var(--ease-out-strong); }
+
+/* While dragging, the side it would land on names itself: one word, fading in with the lean */
+.dd-lean { position: absolute; top: 20px; padding: 5px 10px; border-radius: 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.02em; opacity: 0; transition: opacity var(--dur-tap) ease; pointer-events: none; }
+.dd-lean.yes { right: 20px; background: var(--paper); color: var(--ground); }
+.dd-lean.later { left: 20px; box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.4); color: var(--em-1); }
+.dd-card[data-lean='yes'] .dd-lean.yes, .dd-card[data-lean='later'] .dd-lean.later { opacity: 1; }
+.dd-card[data-lean] .dd-kind { transition: opacity var(--dur-tap) ease; }
+.dd-card[data-lean='yes'] .dd-kind, .dd-card[data-lean='later'] .dd-kind { opacity: 0; }
+
+/* The turned side: the card turns a quarter, and the question comes up on its back */
+.dd-card.turned { perspective: 900px; }
+.dd-back { animation: dd-turn 300ms var(--ease-out-strong) both; transform-origin: 50% 50%; }
+@keyframes dd-turn { from { opacity: 0; transform: rotateY(-70deg) scale(0.97); } }
+.dd-ask { margin: var(--sp-1) 0 0; color: var(--em-1); font-size: 22px; line-height: 1.22; font-weight: 720; text-wrap: balance; }
+.dd-opts { display: grid; gap: 6px; }
+.dd-opt { min-height: 46px; padding: 10px 16px; border-radius: 14px; text-align: left; color: var(--em-2); font-weight: 700; background: var(--stock-sunk, var(--deep)); box-shadow: var(--sunk, none); transition: color var(--dur-tap) ease, background-color var(--dur-tap) ease, opacity var(--dur-swap) ease, scale var(--dur-tap) var(--ease-out-strong); }
+.dd-opt:active:not(:disabled) { scale: 0.98; }
+.dd-opt.on { color: var(--ground); background: var(--paper); box-shadow: none; }
+.dd-opt.right { color: var(--ground); background: var(--c-pis); }
+.dd-opt.off { opacity: 0.4; }
+.dd-opt:disabled { cursor: default; }
+@media (hover: hover) and (pointer: fine) { .dd-opt:not(:disabled):not(.on):hover { color: var(--em-1); } }
+.dd-sure { min-height: 48px; margin-top: auto; }
+.dd-sure-row { display: flex; align-items: center; gap: 6px; animation: td-in var(--dur-swap) var(--ease-out-strong) both; }
+.dd-sure-row span { margin-right: 4px; color: var(--em-2); font-size: 14px; font-weight: 700; }
+.dd-chip { height: 36px; padding: 0 13px; border-radius: var(--r-chip); color: var(--em-1); font-size: 14px; font-weight: 700; box-shadow: inset 0 0 0 1px rgb(var(--paper-rgb) / 0.16); transition: background-color var(--dur-tap) ease, scale var(--dur-tap) var(--ease-out-strong); }
+.dd-chip:active { scale: 0.95; }
+@media (hover: hover) and (pointer: fine) { .dd-chip:hover { background: rgb(var(--paper-rgb) / 0.07); } }
+.dd-said { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); animation: td-in var(--dur-swap) var(--ease-out-strong) both; }
+.dd-said p { margin: 0; color: var(--em-1); font-size: 14.5px; font-weight: 650; line-height: 1.35; text-wrap: pretty; }
+.dd-said .dd-yes { flex: none; }
+.dd-text { width: 100%; min-height: 96px; padding: 12px 14px; border: 0; border-radius: 14px; resize: none; background: var(--stock-sunk, var(--deep)); box-shadow: var(--sunk, none); color: var(--em-1); font: 16px/1.45 var(--ui); }
+.dd-text:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+.dd-back-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-top: auto; }
+.dd-back-foot small { color: var(--em-3); font-size: var(--fs-micro); }
+.dd-hint { margin: 0; color: var(--em-4); font-size: var(--fs-micro); font-weight: 600; }
+:is(.dd-later, .dd-yes, .dd-opt, .dd-chip, .dd-home):focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; }
+
+/* Finished: an empty deck box, the day's facts, the way back */
+.dd-done { display: grid; justify-items: center; gap: var(--sp-3); margin-top: var(--sp-6); text-align: center; animation: td-in var(--dur-enter) var(--ease-out-strong) both; }
+.dd-done h2 { margin: var(--sp-3) 0 0; font-size: 32px; font-weight: 750; letter-spacing: -0.015em; }
+.dd-done p { margin: 0; color: var(--em-2); font-size: 16px; }
+.dd-home { margin-top: var(--sp-3); }
+.dd-box { position: relative; display: block; width: 120px; height: 96px; }
+.dd-box i { position: absolute; left: 50%; bottom: 0; width: 76px; height: 98px; border-radius: 12px; background: var(--stock-up, var(--row-up)); box-shadow: var(--raised, var(--glass-near)); translate: -50% 0; }
+.dd-box i:nth-child(1) { rotate: -9deg; translate: -64% 2px; animation: dd-fan 420ms var(--ease-out-strong) 60ms both; }
+.dd-box i:nth-child(2) { rotate: 7deg; translate: -36% 2px; animation: dd-fan 420ms var(--ease-out-strong) 120ms both; }
+.dd-box i:nth-child(3) { background: var(--paper); animation: dd-fan 420ms var(--ease-out-strong) 180ms both; }
+.dd-box i:nth-child(3)::after { content: '✓'; position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-on-paper, var(--ground)); font-size: 32px; font-weight: 800; }
+@keyframes dd-fan { from { opacity: 0; rotate: 0deg; translate: -50% 12px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-card, .dd-back, .dd-sure-row, .dd-said, .dd-done, .dd-box i { animation-name: td-fade; }
+  .dd-card { transition: opacity 200ms ease; }
 }
