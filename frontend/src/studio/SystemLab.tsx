@@ -7,6 +7,8 @@ import { useState, type CSSProperties } from 'react'
 import { Button } from '@ui-sdk/react/button'
 import { Checkbox, CheckboxIndicator } from '@ui-sdk/react/checkbox'
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@ui-sdk/react/dialog'
+import { Field, FieldControl, FieldDescription, FieldError, FieldLabel } from '@ui-sdk/react/field'
+import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from '@ui-sdk/react/progress'
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@ui-sdk/react/menu'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@ui-sdk/react/select'
@@ -147,16 +149,36 @@ export default function SystemLab() {
 
           <section className="ds-sec">
             <h2>Buttons</h2>
+            <p className="ds-note">A ladder of four. The key is spent once per view; everything else steps down.</p>
+            {(
+              [
+                ['Key', 'pill accent', 'Start · 10 min'],
+                ['Secondary', 'pill', 'Something else'],
+                ['Quiet', 'pill ghosted', 'Not now'],
+                ['Danger', 'pill danger', 'Drop this goal'],
+              ] as const
+            ).map(([rung, cls, label]) => (
+              <div className="ds-row" key={rung}>
+                <span className="ds-rung">{rung}</span>
+                <Button className={cls}>
+                  {label}
+                  {rung === 'Key' && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  )}
+                </Button>
+                <Button className={`${cls} small`}>Small</Button>
+                <Button className={cls} onClick={() => new Promise((r) => setTimeout(r, 1400 * speed))}>
+                  Pending on press
+                </Button>
+                <Button className={cls} disabled>
+                  Disabled
+                </Button>
+              </div>
+            ))}
             <div className="ds-row">
-              <Button className="pill accent">Start · 10 min</Button>
-              <Button className="pill">Something else</Button>
-              <Button className="pill small">Small</Button>
-              <Button className="pill" onClick={() => new Promise((r) => setTimeout(r, 1400 * speed))}>
-                Pending on press
-              </Button>
-              <Button className="pill" disabled>
-                Disabled
-              </Button>
+              <span className="ds-rung">Toggle</span>
               <Toggle className="pill small" defaultPressed>
                 Toggle
               </Toggle>
@@ -199,6 +221,69 @@ export default function SystemLab() {
               <TabsPanel value="week" className="ui-tabs-panel">Four sessions, 2 h 10 min.</TabsPanel>
               <TabsPanel value="all" className="ui-tabs-panel">29 cards, 2 proven.</TabsPanel>
             </Tabs>
+          </section>
+
+          <section className="ds-sec">
+            <h2>Fields, progress, status</h2>
+            <p className="ds-note">Wells are sunk into the stock like the time chips. Status is a shape and a word, never colour alone.</p>
+            <div className="ds-grid2">
+              <Field className="ui-field">
+                <FieldLabel className="ui-label">Your answer</FieldLabel>
+                <FieldControl className="ui-input" placeholder="Say it in your own words" />
+                <FieldDescription className="ui-hint">Plux grades it against the rubric, three times.</FieldDescription>
+              </Field>
+              <Field className="ui-field" invalid>
+                <FieldLabel className="ui-label">Course code</FieldLabel>
+                <FieldControl className="ui-input" defaultValue="CS 21O" aria-invalid="true" />
+                <FieldError className="ui-error" match>That has a letter O. Codes are like CS 210.</FieldError>
+              </Field>
+              <Field className="ui-field" style={{ gridColumn: '1 / -1' }}>
+                <FieldLabel className="ui-label">Note</FieldLabel>
+                <FieldControl className="ui-textarea" render={<textarea />} placeholder="Write what you want to remember" />
+              </Field>
+            </div>
+            <div className="ds-grid2" style={{ marginTop: 18 }}>
+              <Progress className="ui-progress" value={62}>
+                <ProgressLabel className="ui-progress-label">Making your lesson</ProgressLabel>
+                <ProgressValue className="ui-progress-value" />
+                <ProgressTrack className="ui-progress-track">
+                  <ProgressIndicator className="ui-progress-ind" />
+                </ProgressTrack>
+              </Progress>
+              <Progress className="ui-progress" value={null}>
+                <ProgressLabel className="ui-progress-label">Reading your syllabus</ProgressLabel>
+                <span className="ui-progress-value">step 2 of 4</span>
+                <ProgressTrack className="ui-progress-track">
+                  <ProgressIndicator className="ui-progress-ind" />
+                </ProgressTrack>
+              </Progress>
+            </div>
+            <div className="ds-grid2" style={{ marginTop: 18 }}>
+              <Progress className="ui-progress ui-meter" data-tone="good" value={80}>
+                <ProgressLabel className="ui-progress-label">Explains the trade-off</ProgressLabel>
+                <ProgressValue className="ui-progress-value" />
+                <ProgressTrack className="ui-progress-track">
+                  <ProgressIndicator className="ui-progress-ind" />
+                </ProgressTrack>
+              </Progress>
+              <Progress className="ui-progress ui-meter" data-tone="warn" value={40}>
+                <ProgressLabel className="ui-progress-label">Uses numbers from the case</ProgressLabel>
+                <ProgressValue className="ui-progress-value" />
+                <ProgressTrack className="ui-progress-track">
+                  <ProgressIndicator className="ui-progress-ind" />
+                </ProgressTrack>
+              </Progress>
+            </div>
+            <div className="ds-row" style={{ marginTop: 18 }}>
+              <span className="ui-status" data-state="idle">Not started</span>
+              <span className="ui-status" data-state="working">Grading</span>
+              <span className="ui-status" data-state="needs">Needs you</span>
+              <span className="ui-status" data-state="done">Proven</span>
+              <span className="ui-status" data-state="failed">Didn’t save</span>
+              <span style={{ marginLeft: 'auto', color: 'var(--faint)', fontSize: 13 }}>
+                Ask anything <kbd className="ui-kbd">/</kbd> · places <kbd className="ui-kbd">1</kbd>–<kbd className="ui-kbd">6</kbd>
+              </span>
+            </div>
           </section>
 
           <section className="ds-sec">
