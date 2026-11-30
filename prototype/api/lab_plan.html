@@ -37,6 +37,14 @@
   .row { display:flex; gap:8px; align-items:center; padding:2px 0; }
   .bar { height:8px; background:var(--accent); border-radius:4px; display:inline-block; }
   .muted { color:var(--mute); }
+  details.cases { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 12px; margin-bottom:14px; }
+  details.cases summary { cursor:pointer; font-weight:600; }
+  .case { border-top:1px solid var(--line); padding:8px 0; }
+  .case input { width:70px; font:inherit; }
+  .case select { max-width:330px; }
+  .res { font-size:13px; margin-top:4px; }
+  .res h4 { margin:4px 0; font-size:13px; }
+  .ok { color:var(--okink); } .bad { color:#a23; }
 </style>
 </head>
 <body>
@@ -51,6 +59,7 @@
   <span id="status" class="muted"></span>
   <a href="/lab" style="margin-left:auto">← back to the chat lab</a>
 </header>
+<div style="padding:12px 20px 0;max-width:1300px"><details class="cases" open><summary>Adobe test cases: run one on this student and see what moved</summary><div id="cases"></div></details></div>
 <main id="main"><p class="muted">Loading…</p></main>
 <script>
 const $ = s => document.querySelector(s);
@@ -82,6 +91,7 @@ async function load(version) {
   const old = version && version !== latest;
   $("#main").innerHTML = (old ? oldHtml(lab.plan) : liveHtml(sem, wk));
   document.querySelectorAll(".course[data-code]").forEach(el => el.onclick = () => topics(el));
+  if (!old) await fillCases(sem, wk);
   $("#status").textContent = "";
 }
 
@@ -145,6 +155,96 @@ $("#semgo").onclick = async () => {
   $("#status").textContent = `Moved to semester ${to}; plan rebuilt.`;
 };
 
+
+// ---- Adobe's 8 evaluation cases (6.4, 1 Dec): run one on the selected student, see what moved ----
+const S = () => encodeURIComponent($("#sid").value);
+async function call(method, path, body) {
+  const r = await fetch(path, {method, headers: {"content-type": "application/json"}, body: body ? JSON.stringify(body) : undefined});
+  const out = await r.json().catch(() => ({}));
+  return {ok: r.ok, status: r.status, out};
+}
+function why(res) {
+  const d = res.out.detail;
+  if (d && d.errors?.length) return `${d.message} ${d.errors.length} reason(s): ` + d.errors.slice(0, 3).map(e => e.message).join(" | ") + (d.errors.length > 3 ? " …" : "");
+  return typeof d === "string" ? d : d?.message || d?.blocked_by || JSON.stringify(res.out).slice(0, 400);
+}
+function diffBlock(d) {
+  const sems = (d.semesters || []).filter(s => s.added.length || s.removed.length), w = d.week || {};
+  return `<div><b>v${esc(d.a?.version)} → v${esc(d.b?.version)}</b>${d.goal_changed ? ` · goal ${esc(d.a.goal)} → ${esc(d.b.goal)}` : ""}
+    <div>This week: ${esc(w.minutes?.[0])} → <b>${esc(w.minutes?.[1])}</b> min planned${w.budget_minutes && w.budget_minutes[0] !== w.budget_minutes[1] ? ` · budget ${esc(w.budget_minutes[0])} → <b>${esc(w.budget_minutes[1])}</b>` : ""}</div>
+    ${(w.added || []).map(b => `<div class="ok">+ ${esc(b.name)} (${esc(b.minutes)} min)</div>`).join("")}
+    ${(w.removed || []).map(b => `<div class="bad">− ${esc(b.name)} (${esc(b.minutes)} min)</div>`).join("")}
+    ${(w.resized || []).map(b => `<div class="muted">~ ${esc(b.name)}: ${esc(b.from)} → ${esc(b.to)} min</div>`).join("")}
+    ${sems.map(s => `<div>Semester ${esc(s.semester)}: ${s.added.map(c => `<span class="ok">+${esc(c.code)} ${esc(c.name)}</span>`).join(" ")} ${s.removed.map(c => `<span class="bad">−${esc(c.code)} ${esc(c.name)}</span>`).join(" ")}</div>`).join("") || '<div class="muted">No course moved in any semester.</div>'}</div>`;
+}
+async function withDiff(n, run) {
+  const box = $(`#res${n}`); box.innerHTML = "running…";
+  const v0 = (await api(`/api/admin/lab/plan?student_id=${S()}`)).plan?.version;
+  const sem0 = await api(`/api/students/${S()}/plan/semester`);
+  let res;
+  try { res = await run(); } catch (e) { box.innerHTML = `<span class="bad">${esc(e.message)}</span>`; return; }
+  const v1 = (await api(`/api/admin/lab/plan?student_id=${S()}`)).plan?.version;
+  const sem1 = await api(`/api/students/${S()}/plan/semester`);
+  let h = (res.ok ? `<div class="ok">Accepted (${res.status}).</div>` : `<div class="bad">Refused (${res.status}): ${esc(why(res))}</div>`) + (res.extraHtml || "");
+  if (JSON.stringify(sem0.standing) !== JSON.stringify(sem1.standing))
+    h += `<div>Standing: CPI ${esc(sem0.standing?.cpi)} (${esc(sem0.standing?.level)}) → <b>${esc(sem1.standing?.cpi)} (${esc(sem1.standing?.level)})</b>, line ${esc(sem1.standing?.line)}</div>`;
+  h += v0 !== v1 && v1 != null ? diffBlock(await api(`/api/admin/lab/plan-diff?student_id=${S()}&a=${v0}&b=${v1}`))
+       : `<div class="muted">The plan did not move (still v${esc(v1)}).</div>`;
+  box.innerHTML = h;
+  await load();
+}
+const CASES = [
+  [1, "Reduce weekly study time", `hours a week <input id="c1h" type="number" min="1" max="40" step="0.5" value="3">`,
+   () => call("POST", `/api/students/${S()}/profile`, {hours_per_week: +$("#c1h").value})],
+  [2, "Reduce remaining credits or elective slots", `credit headroom <input id="c2c" type="number" min="0" max="40" value="10"> elective slots left <input id="c2e" type="number" min="0" max="10" value="0">`,
+   async () => { const a = await call("POST", `/api/students/${S()}/profile`, {credit_headroom: +$("#c2c").value});
+                 if (!a.ok) return a; return call("PATCH", `/api/admin/edit/student/${S()}`, {remaining_open_electives: +$("#c2e").value}); }],
+  [3, "Change the CGPA across the eligibility line (5.0; 'watch' under 5.5)", `CGPA <input id="c3" type="number" min="0" max="10" step="0.01" value="4.8">`,
+   () => call("POST", `/api/students/${S()}/profile`, {cgpa: +$("#c3").value})],
+  [4, "Change the offering semester of a recommended course (catalogue edit, every student taking it is replanned; a course in the current semester is already registered and stays)", `course <select id="c4c"></select> to semester <select id="c4s">${[1,2,3,4,5,6,7,8].map(n => `<option>${n}</option>`).join("")}</select>`,
+   async () => { const code = $("#c4c").value; const g = (await api(`/api/admin/lab/course-topics?code=${encodeURIComponent(code)}`)).graph;
+                 return call("POST", "/api/admin/course-changes/apply", {graph: g, title: `lab: ${code} offered in semester ${$("#c4s").value}`, author: "tech-lead lab",
+                   ops: [{op: "set_course", id: code, semester: +$("#c4s").value}]}); }],
+  [5, "Enter a low assessment score for a skill (real student)", `topic <select class="wk" id="c5t"></select> score % <input id="c5" type="number" min="0" max="100" value="10">`,
+   async () => { const r = await call("POST", "/api/admin/lab/assess", {student_id: $("#sid").value, topic: $("#c5t").value, score: +$("#c5").value, apply: true});
+                 if (r.ok) r.extraHtml = skillLine(r.out.before.skill, r.out.score.skill, r.out.score.triggers); return r; }],
+  [7, "Update the student's goal", `goal <select id="c7"></select>`,
+   () => call("POST", `/api/students/${S()}/goal`, {goal_id: $("#c7").value})],
+  [8, "Infeasible request (no valid plan exists): it must be refused and leave the plan as it was", `<select id="c8k"><option value="cap">no credits allowed next semester (credit headroom 0)</option><option value="drop">drop this course:</option></select> <select id="c8"></select>`,
+   () => $("#c8k").value === "cap" ? call("POST", `/api/students/${S()}/profile`, {credit_headroom: 0})
+         : call("POST", `/api/students/${S()}/reject-course`, {code: $("#c8").value})],
+];
+function skillLine(a, b, trig) {
+  return `<div>Skill: ${esc(a?.state)} (belief ${esc(a?.belief)}, ${esc(a?.checks)} checks) → <b>${esc(b?.state)} (belief ${esc(b?.belief)}, ${esc(b?.checks)} checks)</b>${trig?.length ? " · triggers " + esc(trig.join(", ")) : ""}</div>`;
+}
+async function case6() {
+  const box = $("#res6"); box.innerHTML = "running two copies from the same snapshot…";
+  const r = await call("POST", "/api/admin/lab/assess", {student_id: $("#sid").value, topic: $("#c6t").value,
+    score: +$("#c6a").value, better: +$("#c6b").value, apply: false});
+  if (!r.ok) { box.innerHTML = `<div class="bad">Refused (${r.status}): ${esc(why(r))}</div>`; return; }
+  const o = r.out;
+  box.innerHTML = `<div class="muted">Both start from v${esc(o.before.plan_version)}, skill ${esc(o.before.skill?.state)} (belief ${esc(o.before.skill?.belief)}). The real student is not changed.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div><h4>Weak: ${esc(o.score.score)}%</h4>${skillLine(o.before.skill, o.score.skill, o.score.triggers)}${diffBlock(o.score.diff)}</div>
+      <div><h4>Stronger: ${esc(o.better.score)}%</h4>${skillLine(o.before.skill, o.better.skill, o.better.triggers)}${diffBlock(o.better.diff)}</div></div>`;
+}
+async function fillCases(sem, wk) {
+  const ahead = sem.semesters.flatMap(s => s.courses.map(c => ({...c, semester: s.semester})));
+  $("#c4c").innerHTML = ahead.map(c => `<option value="${esc(c.code)}">${esc(c.code)} ${esc(c.name)} (now sem ${c.semester})</option>`).join("");
+  $("#c8").innerHTML = ahead.map(c => `<option value="${esc(c.code)}">${esc(c.code)} ${esc(c.name)}${c.compulsory ? " (compulsory)" : ""}</option>`).join("");
+  const topics = wk.blocks.filter(b => b.assessed > 0).map(b => `<option value="${esc(b.topic)}">${esc(b.topic_name)} (${b.assessed} checks)</option>`).join("");
+  document.querySelectorAll("select.wk").forEach(s => s.innerHTML = topics || "<option value=''>no assessed topic this week</option>");
+  if (!$("#c7").options.length)
+    $("#c7").innerHTML = (await api("/api/admin/lab/goals")).map(g => `<option value="${esc(g.id)}">${esc(g.name)}${g.has_topic_map ? "" : " (no topic map)"}</option>`).join("");
+}
+function drawCases() {
+  const rows = CASES.map(([n, title, inputs]) => `<div class="case"><b>${n}. ${esc(title)}</b><div>${inputs} <button type="button" data-n="${n}">Run</button></div><div class="res" id="res${n}"></div></div>`);
+  rows.splice(5, 0, `<div class="case"><b>6. Stronger evidence from the same starting snapshot (two copies, real student untouched)</b><div>topic <select class="wk" id="c6t"></select> weak % <input id="c6a" type="number" value="10"> stronger % <input id="c6b" type="number" value="100"> <button type="button" id="c6go">Run</button></div><div class="res" id="res6"></div></div>`);
+  $("#cases").innerHTML = rows.join("");
+  document.querySelectorAll("#cases button[data-n]").forEach(b => b.onclick = () => withDiff(+b.dataset.n, CASES.find(c => c[0] === +b.dataset.n)[3]));
+  $("#c6go").onclick = () => case6();
+}
+drawCases();
 init().catch(e => $("#status").textContent = e.message);
 </script>
 </body>

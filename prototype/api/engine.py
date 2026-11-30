@@ -11,6 +11,7 @@ in explain.py, through the LiteLLM wrapper.
 from __future__ import annotations
 
 import random
+import re
 import threading
 from contextlib import ExitStack
 from pathlib import Path
@@ -176,6 +177,32 @@ def index_resources(kg) -> None:
         return list(cache["idx"].get(micro, ()))
 
     kg.resources_for = resources_for
+
+
+def infeasible_groups(e: BaseException) -> list[str]:
+    """The rule groups in the planner's "rules alone are infeasible: [...]" error (Adobe case 8: no plan exists).
+    Empty for any other error."""
+    m = re.search(r"rules alone are infeasible: \[(.*)\]", str(e))
+    return re.findall(r"'([^']+)'", m.group(1)) if m else []
+
+
+def infeasible_words(e: BaseException) -> str:
+    """The same, in words for the student: which institute rules can't all hold together."""
+    gs = infeasible_groups(e)
+    if not gs:
+        return ""
+    words = []
+    for g in gs:
+        if m := re.fullmatch(r"CREDIT_CAP_S(\d+)", g):
+            words.append(f"the credit limit for semester {m.group(1)}")
+        elif m := re.fullmatch(r"PROGRAMME_CORE_([A-Z0-9]+)", g):
+            words.append(f"compulsory course {m.group(1)}")
+        elif m := re.fullmatch(r"PREREQ_([A-Z0-9]+)", g):
+            words.append(f"the prerequisites of {m.group(1)}")
+        else:
+            words.append(g.replace("_", " ").lower())
+    return ("No valid plan exists with that: it can't fit " + ", ".join(words)
+            + ". Nothing was changed.")
 
 
 class World:
@@ -525,9 +552,11 @@ class World:
                     out = self.buddy._replan_macro(sid, triggers.T5, f"weekly hours changed from {old:g} to {h:g}")
                 else:
                     raise KeyError(f"unknown change {kind}")
-            except (PlanInvalid, ValueError, KeyError) as e:
+            except (PlanInvalid, ValueError, KeyError, RuntimeError) as e:
+                if type(e) is RuntimeError and not infeasible_groups(e):
+                    raise  # an unexpected engine error, not a refusal
                 self.store.update_profile(before)  # a refused change leaves no trace on the profile
-                msg = e.args[0] if e.args else type(e).__name__
+                msg = infeasible_words(e) or (e.args[0] if e.args else type(e).__name__)
                 return {"valid": False, "blocked_by": str(msg), "changed": False}
             return {**_plain(out), "valid": True}
 

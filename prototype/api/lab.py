@@ -11,7 +11,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, HTTPException, Query
+from pydantic import BaseModel, Field
 from fastapi.responses import HTMLResponse
 
 from prototype.api import db
@@ -39,7 +40,11 @@ def course_topics(code: str) -> dict:
 
     course = world().kg.courses.get(code)
     tids = list((course.teaches if course else {}).keys())
-    return {"code": code, "topics": [{"id": t, "name": topic_name(t)} for t in tids]}
+    with db.cursor() as cur:  # the graph it lives in: a course-data change (case 4) is sent to that graph
+        cur.execute("SELECT graph FROM kg_nodes WHERE id = %s AND kind = 'course'", (code,))
+        row = cur.fetchone()
+    return {"code": code, "graph": row["graph"] if row else None,
+            "topics": [{"id": t, "name": topic_name(t)} for t in tids]}
 
 
 @router.get("/api/admin/lab/last-call")
@@ -141,7 +146,11 @@ def plan_diff(student_id: str, a: int, b: int) -> dict:
     rows = {r["version"]: r for r in _plan_rows(student_id)}
     if a not in rows or b not in rows:
         return {"error": "no such version"}
-    pa, pb = (_readable(student_id, v, rows[v]["trigger"], json.loads(rows[v]["plan_json"])) for v in (a, b))
+    return diff_readable(*(_readable(student_id, v, rows[v]["trigger"], json.loads(rows[v]["plan_json"]))
+                           for v in (a, b)))
+
+
+def diff_readable(pa: dict, pb: dict) -> dict:
     sems = sorted({s["semester"] for s in pa["semesters"]} | {s["semester"] for s in pb["semesters"]})
     by = lambda p, s: {c["code"]: c["name"] for x in p["semesters"] if x["semester"] == s for c in x["courses"]}  # noqa: E731
     sem_diff = []
@@ -158,6 +167,82 @@ def plan_diff(student_id: str, a: int, b: int) -> dict:
                                  for t in wb if t in wa and wa[t]["minutes"] != wb[t]["minutes"]],
                      "minutes": [pa["week"]["minutes"], pb["week"]["minutes"]],
                      "budget_minutes": [pa["week"]["budget_minutes"], pb["week"]["budget_minutes"]]}}
+
+
+@router.get("/api/admin/lab/goals")
+def goals() -> list[dict]:
+    from prototype.api.engine import world
+
+    return [{"id": g.id, "name": g.name, "has_topic_map": bool(g.targets)} for g in world().kg.goals.values()]
+
+
+class AssessIn(BaseModel):
+    student_id: str
+    topic: str  # a topic in this week's plan (its assessed items are answered)
+    score: float = Field(ge=0, le=100)  # the share of its items answered right
+    better: float | None = Field(None, ge=0, le=100)  # case 6: a second, stronger result from the same snapshot
+    apply: bool = False  # True: case 5 on the real student; False: throwaway copies only
+
+
+def _answers(w, sid: str, topic: str, score: float) -> list[dict]:
+    """The topic's assessed items in this week's plan, answered right in the given share (first ones first)."""
+    from experiments.prototype_1_3.real_run import ACTIVITY_SIGNAL
+
+    plan = w.latest(sid)[1]
+    items = [it for b in plan["week"]["blocks"] if b["micro"] == topic for it in b["items"]
+             if it["activity"] in ACTIVITY_SIGNAL]
+    if not items:
+        raise HTTPException(422, f"{topic} has no assessed items in this week's plan: pick a topic from the week")
+    right = round(len(items) * score / 100)
+    return [{"item": it, "correct": k < right, "attempts": 1, "minutes": float(it["minutes"])}
+            for k, it in enumerate(items)]
+
+
+def _state(w, sid: str, topic: str) -> dict | None:
+    from prototype.api import views
+
+    row = next((r for r in views.model(w, sid)["topics"] if r["topic"] == topic), None)
+    return {"state": row["state"], "belief": row["progress"]["belief"], "checks": row["progress"]["checks"]} if row else None
+
+
+def _now(w, sid: str) -> dict:
+    v, p = w.latest(sid)
+    return _readable(sid, v, None, p)
+
+
+@router.post("/api/admin/lab/assess")
+def assess(body: AssessIn) -> dict:
+    """Adobe cases 5 and 6. A score for one topic, answered on throwaway copies made from the same snapshot (the
+    student as they are now), so a weak and a stronger result can be compared from one starting point. With
+    apply=True the first score is entered for the real student instead (a new plan version if it moves)."""
+    from prototype.api.engine import world
+
+    w = world()
+    sid = body.student_id
+    if sid not in w.student_ids:
+        raise HTTPException(404, f"unknown student {sid}")
+    base = _now(w, sid)
+    out: dict[str, Any] = {"topic": body.topic, "before": {"plan_version": base["version"],
+                                                            "skill": _state(w, sid, body.topic)}}
+    runs = [("score", body.score)] + ([("better", body.better)] if body.better is not None else [])
+    if body.apply:
+        r = w.submit_block(sid, body.topic, _answers(w, sid, body.topic, body.score))
+        after = _now(w, sid)
+        out["score"] = {"score": body.score, "triggers": r.get("triggers"), "invalid": r.get("invalid"),
+                        "plan_version": after["version"], "skill": _state(w, sid, body.topic),
+                        "diff": diff_readable(base, after)}
+        return out
+    for name, score in runs:
+        cid = w.copy(sid, f"lab{name}")
+        try:
+            start = _now(w, cid)
+            r = w.submit_block(cid, body.topic, _answers(w, cid, body.topic, score))
+            after = _now(w, cid)
+            out[name] = {"score": score, "triggers": r.get("triggers"), "invalid": r.get("invalid"),
+                         "skill": _state(w, cid, body.topic), "diff": diff_readable(start, after)}
+        finally:
+            w.drop(cid)
+    return out
 
 
 @router.get("/api/admin/lab/students")

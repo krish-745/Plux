@@ -731,6 +731,7 @@ def profile_update(w: World, sid: str, body: ProfileUpdate) -> dict:
     with w.lock:
         w._at(sid)
         p = w.profile(sid)
+        before = p.model_copy(deep=True)  # 6.4: put back if no plan exists with the new limits (Adobe case 8)
         bad = sorted(c for c in body.grades if c not in p.completed_courses)
         if bad:
             raise HTTPException(422, f"grades only for courses you've passed: {', '.join(bad)}")
@@ -754,7 +755,15 @@ def profile_update(w: World, sid: str, body: ProfileUpdate) -> dict:
             p.weekly_hours_available = body.hours_per_week
         w.store.update_profile(p)
         w.store.replay(sid)
-        out = w.buddy._replan_macro(sid, triggers.T5, "you added your grades and limits")
+        try:
+            out = w.buddy._replan_macro(sid, triggers.T5, "you added your grades and limits")
+        except RuntimeError as e:  # PlanInvalid, or the planner's "rules alone are infeasible"
+            from prototype.api.engine import infeasible_words
+
+            w.store.update_profile(before)
+            w.store.replay(sid)
+            raise HTTPException(422, infeasible_words(e) or f"That can't be planned ({str(e)[:160]}). Nothing was "
+                                "changed.") from None
         return {**out, "delta": out["delta"].model_dump() if hasattr(out.get("delta"), "model_dump") else out.get("delta")}
 
 

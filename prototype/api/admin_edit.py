@@ -172,6 +172,7 @@ class ProfileEdit(BaseModel):
     weekly_hours_available: float | None = None
     year: int | None = None
     current_semester: int | None = None  # 6.4: move straight to a semester; passed semesters' courses count as done
+    remaining_open_electives: int | None = None  # 6.4: Adobe case 2, fewer elective slots left
     self_declared_skills: dict[str, float] | None = None
 
 
@@ -197,6 +198,8 @@ def edit_student(sid: str, body: ProfileEdit) -> dict:
             _refuse(f"Year must be between 1 and {(w.profile(sid).last_semester + 1) // 2}.")
         if "current_semester" in changes and not 1 <= changes["current_semester"] <= w.profile(sid).last_semester:
             _refuse(f"Semester must be between 1 and {w.profile(sid).last_semester}.")
+        if "remaining_open_electives" in changes and not 0 <= changes["remaining_open_electives"] <= 10:
+            _refuse("Elective slots left must be between 0 and 10.")
         if "current_semester" in changes and "year" in changes:
             _refuse("Send a semester or a year, not both.")
         goals = w.buddy.kg.goals
