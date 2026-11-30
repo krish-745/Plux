@@ -4,7 +4,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from bank.common import check_item, check_spread
-from bank.families.estimation.gen import generate
+from bank.families.estimation.gen import generate, rounded
 
 
 def test_estimates():
@@ -18,6 +18,7 @@ def test_estimates():
     assert {i["format"] for i in items} == {"mcq", "numeric"}
     keys = Counter(i["answer"] for i in items if i["format"] == "mcq")
     assert all(.15 <= keys[key] / sum(keys.values()) <= .35 for key in "ABCD")
+    assert sum(i["format"] == "mcq" and i["difficulty_raw"] >= 12 for i in items) >= 2
     for item in items:
         assert not check_item(item)
         first, second = item["figures_used"]
@@ -29,9 +30,20 @@ def test_estimates():
         expected = (a*b/(1000*scale), a*b/scale, scale*a/b,
                     scale*a/(100-b), a*b/(100*scale))[kind]
         answer = item["options"]["ABCD".index(item["answer"])] if item["format"] == "mcq" else item["answer"]
-        assert abs(float(Fraction(answer))-expected) < 1e-7 * max(1, abs(expected))
+        precision = .05 if item["format"] == "mcq" else .005
+        assert abs(float(Fraction(answer.replace(",", "")))-expected) <= precision * abs(expected)
         if item["format"] == "numeric":
             assert item["log_tolerance"] == 0.3
+            assert "/" not in answer and "e" not in answer.lower()
+        else:
+            assert len(set(item["options"])) == 4
+
+
+def test_display_rounding():
+    assert rounded(Fraction("8.8"), 3) == "8.80"
+    assert rounded(Fraction(2051), 3) == "2050"
+    assert rounded(Fraction(2012), 2, grouping=True) == "2,000"
+    assert rounded(Fraction("0.001234"), 2) == "0.0012"
 
 
 def test_written_bytes():

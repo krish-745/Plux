@@ -28,6 +28,10 @@ def test_items():
             assert all("/" not in option for option in item["options"])
             if Fraction(value) > 0:
                 assert all(Fraction(option) >= 0 for option in item["options"])
+            if "." not in expression and "%" not in expression:
+                assert not any("decimal point" in reason for reason in item["distractor_reasons"])
+                assert all(Fraction(option) not in (expected * 10, expected / 10)
+                           for option in item["options"] if Fraction(option) != expected)
         else:
             assert "/" not in item["answer"]
 

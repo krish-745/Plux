@@ -5,7 +5,7 @@
 | sequences | 60 | 45 / 15 | 20 / 30 / 10 |
 | mental_maths | 120 | 96 / 24 | 40 / 40 / 40 |
 | options_kelly | 104 | 37 / 67 | 21 / 36 / 47 |
-| estimation | 40 | 10 / 30 | 15 / 15 / 10 |
+| estimation | 40 | 15 / 25 | 15 / 15 / 10 |
 
 The estimation set uses two reference figures per item. Each of the following
 indicators appears in exactly eight items:
@@ -33,6 +33,11 @@ The urban female estimate explicitly assumes the same urban share as the whole
 population; the lifetime GDP question explicitly assumes constant GDP per
 person and does not claim it is personal income.
 
+Numeric estimates are displayed to three significant figures; MCQ options use
+two significant figures and grouped thousands. Five estimation MCQs are hard.
+Sprint distractors use factor-of-ten slips only with decimals or percentages;
+sequence distractors exclude all displayed terms.
+
 The options set includes at least 44 structurally distinct shapes: 24 maximum
 profit, maximum loss and lowest-breakeven questions across eight different
 positions; four interest and parity trade questions; eight expiry-position
@@ -51,9 +56,11 @@ Verification:
 
 ```text
 kb\.venv\Scripts\python.exe -m pytest -q bank -p no:cacheprovider
-.............                                                            [100%]
-13 passed in 0.24s
+..............                                                           [100%]
+14 passed in 0.41s
 ```
+
+Item validation also passed for seeds 0 through 9 in all three changed families.
 
 The commit containing this report records the work; a commit cannot contain
 its own hash. The repository Brain brief was unavailable because its plugin

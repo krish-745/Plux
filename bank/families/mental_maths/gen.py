@@ -66,11 +66,16 @@ def generate(seed=0):
                 "difficulty_raw": sum(part.values()), "checked_by": "fractions+independent expression evaluation"}
         if n % 5:
             choices = [(answer, "")]
-            for candidate in [(answer * 10, "Moves the decimal point one place too far right."),
-                              (answer / 10, "Moves the decimal point one place too far left."),
-                              (answer + 10, "Makes a carry or borrow error worth one ten."),
-                              (answer + 100, "Makes a carry or borrow error worth one hundred.")]:
-                if candidate[0] not in [v for v, _ in choices]:
+            candidates = []
+            if "." in expression or "%" in expression:
+                candidates += [(answer * 10, "Moves the decimal point one place too far right."),
+                               (answer / 10, "Moves the decimal point one place too far left.")]
+            candidates += [(answer + 10, "Adds an extra ten in a carry or borrow."),
+                           (answer - 10, "Misses a ten in a carry or borrow."),
+                           (answer + 1, "Adds an extra unit in the calculation."),
+                           (answer + 100, "Adds an extra hundred in the calculation.")]
+            for candidate in candidates:
+                if candidate[0] >= 0 and candidate[0] not in [v for v, _ in choices]:
                     choices.append(candidate)
                 if len(choices) == 4:
                     break

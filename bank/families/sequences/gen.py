@@ -71,19 +71,21 @@ def generate(seed=0):
                     "difficulty_parts": part, "difficulty_raw": sum(part.values()),
                     "checked_by": "catalogue rule fitting"}
             if n % 4:
-                # The wrong terms represent stopping early, repeating the last
-                # step, and reversing the sign; discard coincidences.
-                candidates = [(shown[-1], "Stops at the last displayed term."),
-                              (answer + (shown[-1] - shown[-2]), "Applies one extra copy of the last displayed change."),
+                candidates = [(answer + (shown[-1] - shown[-2]), "Applies one extra copy of the last displayed change."),
+                              (answer - (shown[-1] - shown[-2]), "Subtracts the last displayed change from the next term."),
+                              (answer + (shown[-2] - shown[-3]), "Adds the preceding change once too often."),
+                              (answer - (shown[-2] - shown[-3]), "Subtracts the preceding change once too often."),
                               (-answer, "Reverses the sign of the next term."),
-                              (-shown[-1], "Changes only the sign of the last displayed term."),
-                              (shown[-2], "Stops two positions before the missing term.")]
+                              (-shown[-1], "Changes only the sign of the last displayed term.")]
                 choices = [(answer, "")]
                 for candidate in candidates:
-                    if candidate[0] not in [v for v, _ in choices]:
+                    if candidate[0] not in shown and candidate[0] not in [v for v, _ in choices]:
                         choices.append(candidate)
                     if len(choices) == 4:
                         break
+                if len(choices) < 4:
+                    seen.remove(tuple(shown))
+                    continue
                 wrong = choices[1:]
                 rng.shuffle(wrong)
                 choices = wrong

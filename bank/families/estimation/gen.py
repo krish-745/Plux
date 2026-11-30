@@ -5,6 +5,7 @@ combines two figures with two conversions or an explicit population assumption.
 Ratings are provisional until calibrated with learner responses.
 """
 import json
+from decimal import Decimal, localcontext
 from fractions import Fraction as F
 from pathlib import Path
 from random import Random
@@ -16,12 +17,22 @@ PAIRS = (("SP.POP.TOTL", "SP.DYN.CBRT.IN"), ("NY.GDP.PCAP.CD", "SP.DYN.LE00.IN")
          ("SP.URB.TOTL.IN.ZS", "SP.POP.TOTL.FE.IN"))
 
 
+def rounded(value, significant, grouping=False):
+    """Render a positive rational number to the requested significant figures."""
+    with localcontext() as context:
+        context.prec = 50
+        number = Decimal(value.numerator) / Decimal(value.denominator)
+        quantum = Decimal(1).scaleb(number.adjusted() - significant + 1)
+        return format(number.quantize(quantum), ",f" if grouping else "f")
+
+
 def generate(seed=0):
     data = json.loads(Path(__file__).with_name("figures.json").read_text(encoding="utf-8"))["figures"]
     countries = sorted({x["country_code"] for x in data})
     rng = Random(seed)
     offset = rng.randrange(4)
     items = []
+    mcq_count = 0
     for kind, (a, b) in enumerate(PAIRS):
         for i, country in enumerate(countries):
             rows = [x for x in data if x["country_code"] == country and x["code"] in (a, b)]
@@ -62,22 +73,24 @@ def generate(seed=0):
             n = len(items)
             part = {key: level for key in ("concepts", "length", "insight", "calculation")}
             item = {"id": f"g_estimation_{n+1:04d}", "family": "estimation", "question_text": question,
-                    "solution": f"{expression} ≈ {float(answer):.6g}. References: {x['indicator']} and {y['indicator']}, {place}, {year}; see bank/families/estimation/figures.json.",
+                    "solution": f"{expression} ≈ {rounded(answer, 3)}. References: {x['indicator']} and {y['indicator']}, {place}, {year}; see bank/families/estimation/figures.json.",
                     "tests": [{"skill": "x_fermi_estimation" if n % 2 else "x_estimation_sanity_checks", "w": 1}],
                     "difficulty_parts": part, "difficulty_raw": sum(part.values()), "checked_by": "fractions and independent float evaluation",
                     "source": x, "figures_used": [x, y], "calculation": {"kind": kind, "scale": divisor if kind in (0, 1, 4) else factor}}
-            if n % 4 == 0:
+            if n % 4 == 0 or (level == 3 and i == 2):
                 choices = [(answer, ""), (answer/3, "Uses a baseline three times too small."),
                            (answer*3, "Uses a baseline three times too large."),
                            (answer*9, "Uses a baseline nine times too large.")]
                 wrong = choices[1:]
                 rng.shuffle(wrong)
                 choices = wrong
-                choices.insert((offset + n//4) % 4, (answer, ""))
-                item.update(format="mcq", options=[f"{float(v):.8g}" for v, _ in choices],
+                choices.insert((offset + mcq_count) % 4, (answer, ""))
+                mcq_count += 1
+                item.update(format="mcq", options=[rounded(v, 2, grouping=True) for v, _ in choices],
                             answer="ABCD"[[v for v, _ in choices].index(answer)], distractor_reasons=[r for _, r in choices])
             else:
-                item.update(format="numeric", answer=str(answer), answer_value=float(answer), log_tolerance=0.3)
+                display = rounded(answer, 3)
+                item.update(format="numeric", answer=display, answer_value=float(display), log_tolerance=0.3)
             items.append(item)
     return items
 

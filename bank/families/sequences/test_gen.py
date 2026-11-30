@@ -14,6 +14,9 @@ def test_sequences():
         assert not check_item(item)
         shown = [int(x) for x in item["question_text"].split(": ")[1].split(", ")[:-1]]
         value = int(item["options"]["ABCD".index(item["answer"])] if item["format"] == "mcq" else item["answer"])
+        if item["format"] == "mcq":
+            assert all(int(option) not in shown for i, option in enumerate(item["options"])
+                       if i != "ABCD".index(item["answer"]))
         assert set(predictions(shown).values()) == {value}
         question = item["question_text"]
         if "arithmetic sequence" in question and "interleaved" not in question:
