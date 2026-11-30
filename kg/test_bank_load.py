@@ -7,10 +7,11 @@ import pytest
 
 @pytest.mark.parametrize("graph", ["cs", "design"])
 def test_bank_notes_parse_for_their_graph(graph, monkeypatch):
-    monkeypatch.setenv("FUNDA_GRAPH", graph)
     import load_pg
-    lp = importlib.reload(load_pg)
-    srcs, files, texts = lp.bank_notes()
+    with monkeypatch.context() as m:
+        m.setenv("FUNDA_GRAPH", graph)
+        srcs, files, texts = importlib.reload(load_pg).bank_notes()
+    importlib.reload(load_pg)  # later tests import load_pg for the default graph
     notes = [n for ns in files.values() for n in ns]
     assert notes and len(srcs) == len(notes) == len(texts)
     for n in notes:

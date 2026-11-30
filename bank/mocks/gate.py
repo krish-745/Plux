@@ -68,8 +68,9 @@ FORM_QUOTAS = [
 GA_QUOTAS = {
     "mental_maths": (1, 1),
     "sequences": (1, 1),
-    "statistics": (2, 1),
+    "statistics": (1, 0),
     "gre_algebra": (1, 2),
+    "gate_verbal": (1, 1),
 }
 
 
@@ -92,6 +93,8 @@ def _load_technical_pool():
     for qid in sorted(qs):
         q = qs[qid]
         if q.get("kind") == "stem" or q.get("format") not in ("mcq", "msq", "numeric"):
+            continue
+        if any(qid.startswith(f"g_{fam}_") for fam in GA_QUOTAS):  # GA items, drawn from bank/out instead
             continue
         a = ans.get(qid)
         if not a or a.get("answer") in (None, ""):
@@ -188,7 +191,6 @@ def build_forms(seed: int = 0) -> list[dict]:
         assert total_marks == 100
 
         gaps = [
-            "Verbal Aptitude: no generated verbal items in bank yet; GA slots filled from numerical/quantitative families.",
             "Compiler Design: 0 objective (mcq/msq/numeric) questions in seed_data/kg/cs (only 7 short-answer items exist); 0 slots allocated.",
         ]
         if sec_counts["Theory of Computation"] < 3:
