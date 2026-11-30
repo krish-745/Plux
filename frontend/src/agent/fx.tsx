@@ -59,7 +59,7 @@ export function hasWebGL2() {
 
 /* ---------- Beam ---------- */
 
-export function Beam({ active, children, size = 'md', strength = 0.85, className }: { active: boolean; children: ReactNode; size?: BorderBeamProps['size']; strength?: number; className?: string }) {
+export function Beam({ active, children, size = 'md', strength = 0.85, bright = 1.3, className }: { active: boolean; children: ReactNode; size?: BorderBeamProps['size']; strength?: number; bright?: number; className?: string }) {
   const reduced = useReducedMotion()
   const hidden = useHidden()
   /* Reduced motion: a still ring of the same light, carried by CSS (agent.css). */
@@ -70,7 +70,7 @@ export function Beam({ active, children, size = 'md', strength = 0.85, className
       </div>
     )
   return (
-    <BorderBeam className={className} size={size} colorVariant="sunset" theme="dark" hueRange={40} saturation={1.05} strength={strength} active={active && !hidden}>
+    <BorderBeam className={className} size={size} colorVariant="sunset" theme="dark" hueRange={40} saturation={1.15} brightness={bright} glowSize={bright > 1.3 ? 1.3 : 1} strength={strength} active={active && !hidden}>
       {children}
     </BorderBeam>
   )

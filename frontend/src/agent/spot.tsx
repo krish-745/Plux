@@ -24,6 +24,12 @@ export function findOnSurface(needle: string, root: ParentNode | null = typeof d
       area = a
     }
   }
+  /* Prefer the whole card the words sit on (a note's row, a change's card) when it isn't much bigger. */
+  const card = best?.parentElement?.closest('li, article')
+  if (best && card && root.contains(card)) {
+    const r = card.getBoundingClientRect()
+    if (r.width * r.height < area * 4) return card
+  }
   return best
 }
 
@@ -64,7 +70,7 @@ export default function Spotlight() {
   if (!el) return null
   return (
     <div ref={box} className="ag-spot" aria-hidden="true">
-      <Beam active={on} size="md" strength={1} className="ag-spot-beam">
+      <Beam active={on} size="md" strength={1} bright={1.8} className="ag-spot-beam">
         <div className="ag-spot-box" />
       </Beam>
     </div>
