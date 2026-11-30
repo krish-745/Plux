@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import '@/funda/register'
 import TabBar from '@/base/TabBar'
 import ArenaScreen from './ArenaScreen'
+import NotebookScreen from './NotebookScreen'
 import { MOCK, ROOMS, mark, saveable, sprintFor } from './arena'
 import { Mvp } from './edition'
 import { accept, after, decline, file, notebook, resetNotebook, saveMistake, undo } from './notebook'
@@ -81,7 +82,7 @@ describe('the pages', () => {
     expect([...container.querySelectorAll('a span')].map((s) => s.textContent)).toEqual(['Today', 'Plan', 'Board', 'You'])
     unmount()
     const m = mvp(<TabBar screen="arena" />)
-    expect([...m.container.querySelectorAll('a span')].map((s) => s.textContent)).toEqual(['Today', 'Plan', 'Board', 'Arena', 'You'])
+    expect([...m.container.querySelectorAll('a span')].map((s) => s.textContent)).toEqual(['Today', 'Plan', 'Board', 'Arena', 'Notebook', 'You'])
     expect(m.container.querySelector('a.on')?.textContent).toBe('Arena')
   })
   it('Arena home has one paper button, and it starts the scheduled mock', () => {
@@ -108,5 +109,18 @@ describe('the pages', () => {
     expect(screen.getByText(/I’m your interviewer/)).toBeTruthy()
     expect(container.querySelector('.pill.accent')?.textContent).toContain('I’m ready')
     expect(keys(container)).toBe(1)
+  })
+  it('Notebook shows the page filed by skill, with Plux’s proposal as its one key', () => {
+    go('notebook/ds')
+    const { container } = mvp(<NotebookScreen />)
+    expect([...container.querySelectorAll('.an-skill')].map((h) => h.firstChild?.textContent?.trim())).toEqual(['BST delete', 'Traversals', 'AVL rotations', 'Heaps'])
+    expect(keys(container)).toBe(1)
+    fireEvent.click(screen.getByRole('button', { name: 'Accept' }))
+    expect(screen.getByText(/Accepted. Saved as version 7/)).toBeTruthy()
+  })
+  it('an empty notebook says what to save and where', () => {
+    go('notebook/algo')
+    mvp(<NotebookScreen />)
+    expect(screen.getByText('Nothing saved yet')).toBeTruthy()
   })
 })

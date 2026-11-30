@@ -9,8 +9,8 @@ const TABS = [
   { id: 'board', label: 'Board', icon: 'board' },
   { id: 'you', label: 'You', icon: 'user' }
 ]
-/* /mvp adds PRD v2's two new places, in the rail's order: Today, Plan, Board, Arena, … You (§3.14). */
-const MVP_TABS = [...TABS.slice(0, 3), { id: 'arena', label: 'Arena', icon: 'flag' }, TABS[3]!]
+/* /mvp adds PRD v2's two new places, in the rail's order: Today, Plan, Board, Arena, Notebook, You (§3.14). */
+const MVP_TABS = [...TABS.slice(0, 3), { id: 'arena', label: 'Arena', icon: 'flag' }, { id: 'notebook', label: 'Notebook', icon: 'notes' }, TABS[3]!]
 
 export default function TabBar({ screen, inert }: { screen: string; inert?: boolean }) {
   /* On /mvp, #lessons is an old alias of the Board. */

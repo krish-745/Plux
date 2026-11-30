@@ -8,7 +8,7 @@
 .mv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* /mvp has six places in the dock (§3.14): the capsule widens to hold them. */
-[data-edition='mvp'] .navp-bar.dock:not(.open) { width: calc(5 * 86.5px + 10px); }
+[data-edition='mvp'] .navp-bar.dock:not(.open) { width: calc(6 * 86.5px + 10px); }
 
 /* ---------- One frame for both places: one left edge, one header ---------- */
 .mv-place { max-width: 1120px; margin: 0 auto; padding-top: 104px; color: var(--text); }
@@ -207,10 +207,68 @@
 .mv-done-dots .is-hinted { box-shadow: inset 0 0 0 2px var(--c-pis); }
 .mv-done-dots .is-miss { box-shadow: inset 0 0 0 2px rgb(var(--paper-rgb) / 0.3); }
 
+/* =====================================================================================
+   NOTEBOOK
+   ===================================================================================== */
+
+.mv-nb { display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 40px; max-width: 1180px; }
+.mv-nb-main { min-width: 0; }
+.mv-nb-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.mv-nb-head > div:first-child { display: grid; gap: 6px; }
+
+/* The shelf: notebooks as spines, a coloured edge per kind (a shape cue, the label carries the meaning). */
+.mv-shelf { position: sticky; top: 104px; display: grid; align-content: start; gap: 6px; height: max-content; }
+.mv-shelf .an-eyebrow { margin: 6px 0 6px 2px; }
+.mv-spine { position: relative; display: grid; grid-template-columns: 14px 1fr; align-items: center; gap: 12px; padding: 11px 12px 11px 10px; border-radius: 16px; border: 1px solid transparent; color: var(--soft); transition: background-color 150ms ease, color 150ms ease; }
+.mv-spine i { width: 14px; height: 34px; border-radius: 4px 6px 6px 4px; background: var(--c-blue); box-shadow: inset -3px 0 0 rgb(0 0 0 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.35); }
+.mv-spine.is-goal i { background: var(--c-pis); }
+.mv-spine.is-mix i { background: linear-gradient(180deg, var(--c-blue) 50%, var(--c-lav) 50%); }
+.mv-spine span { display: grid; min-width: 0; }
+.mv-spine b { overflow: hidden; color: var(--text); font-size: 15px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.mv-spine small { color: var(--faint); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) { .mv-spine:not(.on):hover { background: var(--an-quiet-fill); border-color: var(--an-quiet-line); } }
+.mv-spine.on { border: 1px solid transparent; background: linear-gradient(var(--an-surface), var(--an-surface)) padding-box, var(--an-rim) border-box; box-shadow: var(--an-raised); }
+.mv-spine:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+.mv-shelf-tip { margin: 18px 2px 0; color: var(--faint); font-size: 13px; line-height: 1.45; }
+.mv-shelf-tip q { color: var(--soft); }
+
+/* View switch: a sunk track with a raised thumb (the look's segmented control) */
+.mv-views { display: inline-flex; gap: 2px; padding: 4px; border-radius: 80px; background: var(--an-well); box-shadow: var(--an-sunk); }
+.mv-view { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 80px; color: var(--soft); font-size: 14px; font-weight: 700; transition: color 150ms ease, background-color 150ms ease; }
+.mv-view.on { background: var(--an-surface-up); box-shadow: var(--an-raised), inset 0 1px 0 rgb(255 255 255 / 0.06); color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .mv-view:not(.on):hover { color: var(--text); } }
+.mv-view:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+
+.mv-nb-cols { display: grid; grid-template-columns: minmax(0, 760px); gap: 24px; align-items: start; }
+
+/* The document */
+.mv-doc { display: grid; gap: 26px; padding: 30px 32px 32px; border-radius: 26px; }
+.mv-doc-sec { display: grid; gap: 14px; }
+.mv-doc .an-skill { margin: 0; font-size: 18px; }
+.mv-doc .an-block-body > p { font-size: 16px; }
+.mv-fresh { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 14px; border-radius: 14px; color: var(--soft); font: inherit; font-size: 14.5px; text-align: left; }
+.mv-waiting { width: 100%; transition: border-color 150ms ease; }
+.mv-waiting span { margin-left: auto; color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(var(--paper-rgb) / 0.3); }
+@media (hover: hover) and (pointer: fine) { .mv-waiting:hover { border-color: rgb(var(--paper-rgb) / 0.16); } }
+.mv-waiting:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+.mv-doc > .mv-fresh + .mv-fresh { margin-top: -18px; }
+
+.mv-pending { list-style: none; margin: 2px 0 4px; animation: mv-rise 240ms var(--ease-settle) both; }
+.mv-pending .an-diff { max-width: none; }
+/* The block it would change is marked by a hairline, not a stripe. */
+.an-block.is-target .an-block-body > p { color: var(--faint); }
+.an-block.is-fresh { padding: 10px 12px 12px; margin: 0 -12px; border-radius: 16px; background: color-mix(in srgb, var(--brand-amber) 6%, transparent); animation: mv-rise 260ms var(--ease-settle) both; }
+.mv-new { position: absolute; top: 10px; right: 12px; color: var(--brand-amber); font-size: 12px; font-weight: 750; letter-spacing: 0.02em; }
+
+.mv-nb-history { display: grid; justify-items: start; gap: 14px; max-width: 520px; padding: 22px 24px; border-radius: 24px; border: 1px solid var(--an-quiet-line); background: var(--an-quiet-fill); }
+.mv-nb-history .an-history { max-width: none; }
+.mv-nb-sheet { max-width: 900px; }
+.mv-nb-empty { display: grid; place-items: start; padding-top: 12px; }
+
 @media (prefers-reduced-motion: reduce) {
   .mv-rooms .an-scenario, .mv-brief, .mv-q, .mv-score, .mv-save, .mv-ready, .mv-stage .an-turn, .mv-report, .mv-verdict, .mv-hint, .mv-pending, .an-block.is-fresh { animation-name: mv-fade; }
 }
 @keyframes mv-fade { from { opacity: 0; } }
 
 /* Arena and Notebook are reading places: the glow stays low, as on Today, so text on the ground stays legible. */
-[data-look='ascii'][data-screen='arena'] .app-stage .sky { opacity: 0.45; }
+[data-look='ascii'][data-screen='arena'] .app-stage .sky, [data-look='ascii'][data-screen='notebook'] .app-stage .sky { opacity: 0.45; }

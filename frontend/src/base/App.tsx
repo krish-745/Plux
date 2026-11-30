@@ -53,6 +53,7 @@ import '@/studio/studio.css'
 import StudioScreen from '@/studio/StudioScreen'
 import TodoScreen from '@/studio/TodoScreen'
 import ArenaScreen from '@/mvp/ArenaScreen'
+import NotebookScreen from '@/mvp/NotebookScreen'
 import Switcher from '@/studio/Switcher'
 
 const SCREENS = [
@@ -65,7 +66,7 @@ const SCREENS = [
 ]
 /* Only on /mvp: the generated lessons, the checkpoint screen and the admin page. */
 /* On /mvp the Board takes a card (#board/<card>) and plays its lesson; #lessons/<card> is kept as an alias. */
-const MVP_SCREENS = [...SCREENS.map((s) => (s.id === 'board' ? { ...s, c: LessonsScreen } : s)), { id: 'arena', label: 'Arena', c: ArenaScreen }, { id: 'lessons', label: 'Lessons', c: LessonsScreen }, { id: 'fork', label: 'Fork', c: ForkScreen }, { id: 'admin', label: 'Admin', c: AdminScreen }, { id: 'dev', label: 'Card art', c: DevScreen }, { id: 'studio', label: 'Studio', c: StudioScreen }, { id: 'todo', label: 'To design', c: TodoScreen }]
+const MVP_SCREENS = [...SCREENS.map((s) => (s.id === 'board' ? { ...s, c: LessonsScreen } : s)), { id: 'arena', label: 'Arena', c: ArenaScreen }, { id: 'notebook', label: 'Notebook', c: NotebookScreen }, { id: 'lessons', label: 'Lessons', c: LessonsScreen }, { id: 'fork', label: 'Fork', c: ForkScreen }, { id: 'admin', label: 'Admin', c: AdminScreen }, { id: 'dev', label: 'Card art', c: DevScreen }, { id: 'studio', label: 'Studio', c: StudioScreen }, { id: 'todo', label: 'To design', c: TodoScreen }]
 /** The hash names the screen; anything after a slash is for the screen itself (`#board/bst`). */
 const read = (list: typeof SCREENS) => {
   const id = location.hash.slice(1).split('/')[0]
@@ -99,7 +100,7 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
   const Current = list.find((s) => s.id === screen)!.c
   /* Arena's rooms (#arena/mock, #arena/room/…) are sessions: the sky stays, the top bar and tabs go, as on the Board. */
   const room = screen === 'arena' && !!hash.split('/')[1]
-  const inApp = ['today', 'map', 'you', 'fork', 'arena'].includes(screen)
+  const inApp = ['today', 'map', 'you', 'fork', 'arena', 'notebook'].includes(screen)
   useEffect(() => {
     document.documentElement.dataset.screen = screen
   }, [screen])
