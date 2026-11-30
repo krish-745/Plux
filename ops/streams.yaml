@@ -60,6 +60,7 @@ paths:
   # 4 graph and retrieval
   - {glob: "kg/*", stream: 4}
   - {glob: "seed_data/*", stream: 4}
+  - {glob: "bank/*", stream: 4}
   - {glob: "kb/src/kb/retrieval.py", stream: 4}
   - {glob: "kb/src/kb/load.py", stream: 4}
   - {glob: "kb/migrations/003_retrieval.sql", stream: 4}
