@@ -71,8 +71,11 @@ def passages(ids: str) -> list[dict]:
     """The text of retrieved notes or resources (the reply's cites), first 1,200 characters each."""
     want = [i for i in ids.split(",") if i][:20]
     with db.cursor() as cur:
-        cur.execute("""SELECT n.id, n.kind, n.graph, coalesce(k.name, n.id) AS name, left(k.note_text, 1200) AS text
-                       FROM kg_nodes n LEFT JOIN kg_notes k ON k.id = n.id WHERE n.id = ANY(%s)""", (want,))
+        cur.execute("""SELECT n.id, n.kind, n.graph, coalesce(k.name, s.name, t.name, n.id) AS name,
+                              left(k.note_text, 1200) AS text, s.course_id
+                       FROM kg_nodes n LEFT JOIN kg_notes k ON k.id = n.id
+                       LEFT JOIN kg_skills s ON s.id = n.id LEFT JOIN kg_topics t ON t.id = n.id
+                       WHERE n.id = ANY(%s)""", (want,))
         rows = {r["id"]: dict(r) for r in cur.fetchall()}
     return [rows.get(i, {"id": i, "kind": "?", "text": None}) for i in want]
 

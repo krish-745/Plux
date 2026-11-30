@@ -245,7 +245,12 @@ function render() {
       : '<div class="empty">The model returned no thinking for this turn (rules or template reply, or the provider did not send reasoning).</div>';
   } else if (tab === "retrieved") {
     const src = (r.sources || []).map(s => `<div class="card"><h3>${esc(s.label)}</h3><div class="kv"><div>Kind</div><div>${esc(s.kind)}</div><div>Graph</div><div>${esc(s.graph)}</div><div>Pages</div><div>${esc((s.pages || []).join(", "))}</div></div></div>`).join("");
-    body = (t.passages || []).map(p => `<div class="card"><h3>${esc(p.name || p.id)} <span class="tag">${esc(p.kind)} · ${esc(p.graph)}</span></h3><pre>${esc(p.text || "(no text)")}</pre></div>`).join("") +
+    const notes = (t.passages || []).filter(p => p.kind === "note" || p.kind === "resource");
+    const topics = (t.passages || []).filter(p => !(p.kind === "note" || p.kind === "resource"));
+    body = (notes.length ? `<h3 style="font-size:13px">Notes retrieved by search (${esc(r.context?.retrieval_mode || "search")})</h3>` : "") +
+      notes.map(p => `<div class="card"><h3>${esc(p.name || p.id)} <span class="tag">${esc(p.kind)} · ${esc(p.graph)}</span></h3><pre>${esc(p.text || "(no text)")}</pre></div>`).join("") +
+      (topics.length ? `<div class="flag warn">${notes.length ? "" : "No notes were searched for this turn. "}These are topics from the student's plan that the reply named, not retrieved notes.</div>` +
+        `<div class="card">${topics.map(p => `<div class="row"><b>${esc(p.name)}</b> <span class="tag">${esc(p.kind)} · ${esc(p.graph)}${p.course_id ? " · " + esc(p.course_id) : ""}</span> <span style="color:var(--mute)">${esc(p.id)}</span></div>`).join("")}</div>` : "") +
       (src ? `<h3 style="font-size:13px">Sources shown to the student</h3>` + src : "") || '<div class="empty">Nothing was retrieved for this turn.</div>';
   } else if (tab === "prompts") {
     body = calls.map(c => `<div class="card"><h3>${esc(c.call_type)} · ${esc(c.model)} ${c.ok ? '<span class="tag ok">ok</span>' : '<span class="tag bad">failed</span>'}
