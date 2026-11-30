@@ -37,11 +37,22 @@ DEFAULT_W, OPTIONAL_W, DEEPER_W = 0.4, 0.2, 0.4
 # their cards). "Framing a problem" is core for a founder and support for a designer.
 CARD_W = {"founder": {"Framing a problem": 1.0, "Customer interviews": 1.0, "Picking a segment": 0.7, "Metrics": 1.0,
                       "Prioritising": 0.7, "Prototyping": 1.0, "Unit economics": 1.0, "Getting users": 0.7, "Pitching": 1.0,
-                      "A first version": 1.0, "Mock investor round": 1.0},
+                      "A first version": 1.0, "Mock investor round": 1.0, "Market sizing": 0.7},
           "design": {"Visual hierarchy": 1.0, "Layout and spacing": 1.0, "Colour and contrast": 1.0,
                      "Customer interviews": 1.0, "Framing a problem": 0.7, "Laws of UX": 1.0, "Usability testing": 0.7,
                      "Wireframing": 1.0, "Prototyping": 1.0, "Working in a design tool": 0.7, "A case study": 1.0,
-                     "Design critique round": 1.0}}.get(GRAPH, {})
+                     "Design critique round": 1.0, "UX research": 0.7, "Accessibility": 0.7,
+                     "Agent experience": 1.0}}.get(GRAPH, {})
+# Rows the sheet lacks, from the deep-goal cards (T034 B.8, B.9; docs/sources/deep-goals/source-map.yaml: f_market_sizing,
+# d_ux_research, d_accessibility, d_agent_experience). Kept here, not in the gitignored sheet. An (L1, L2) the sheet already
+# has gets these L3s appended; a name already in the graph (TAM/SAM/SOM) becomes a ref, not a copy.
+EXTRA = {"founder": [("Business", "Market sizing", ["Top-down sizing", "Bottom-up sizing", "Sanity-checking an estimate",
+                                                    "TAM/SAM/SOM"])],
+         "design": [("People", "UX research", ["Research planning", "Recruiting and sampling", "Synthesis across methods",
+                                               "Research ops"]),
+                    ("People", "Accessibility", ["Target size", "Focus order", "Error identification"]),
+                    ("Making", "Agent experience", ["Tool and capability descriptions", "Confirm and undo",
+                                                    "Failure and hand-off", "Showing uncertainty", "Conversation design"])]}
 # Alternatives: (group id, n, L3 names). A goal needs n of the listed L3s, not all; L3s outside a group stay compulsory.
 # A group named by an L1 lists no names: its L2s are the options, and n counts L2s (learn every L3 of n of them).
 _SDE = [("x_l1_languages", 1, None),  # one language in depth
@@ -99,6 +110,13 @@ def read_sheets():
         for r in list(wb[title].iter_rows(values_only=True))[1:]:
             if r and r[0]:
                 rows.append((tag, goal, r[0].strip(), r[1].replace("(shared with Product)", "").strip(), split_l3(r[2])))
+    for l1, l2, items in EXTRA.get(GRAPH, []):
+        row = next((r for r in rows if r[2] == l1 and r[3].replace(" (Deeper)", "") == l2), None)
+        if row:
+            row[4].extend(i for i in items if i not in row[4])
+        else:
+            tag, goal = next(iter(SHEETS[GRAPH].values()))
+            rows.append((tag, goal, l1, l2, items))
     return rows
 
 

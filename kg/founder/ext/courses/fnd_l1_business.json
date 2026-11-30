@@ -118,6 +118,27 @@
      "name": "Vesting"
     }
    ]
+  },
+  {
+   "id": "fnd_l2_market_sizing",
+   "name": "Market sizing",
+   "children": [
+    {
+     "id": "fnd_top_down_sizing",
+     "name": "Top-down sizing"
+    },
+    {
+     "id": "fnd_bottom_up_sizing",
+     "name": "Bottom-up sizing"
+    },
+    {
+     "id": "fnd_sanity_checking_an_estimate",
+     "name": "Sanity-checking an estimate"
+    },
+    {
+     "ref": "fnd_tam_sam_som"
+    }
+   ]
   }
  ]
 }
