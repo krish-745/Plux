@@ -11,24 +11,34 @@
 .mv-cf.pc { display: block; padding: calc(var(--cf-w, 120px) * 0.045); background: var(--pc-frame); color: var(--ground); }
 .mv-cf-fill > .mv-cf.pc { padding: 4.5cqw; }
 .pc-field { position: relative; display: grid; place-items: center; width: 100%; height: 100%; border-radius: max(6px, 7cqw); background: var(--pc-tint); overflow: hidden; }
-.pc-field .pc-loop { width: 116%; translate: -4% 0; }
+.pc-field .pc-loop { width: 96%; }
 
 /* The loop: its poster at rest, the video over it once it plays (same frame, so the swap never shifts). The ink is a
    filter on the box (PlainCard.tsx), so poster and video take it together. */
 .pc-loop { position: relative; display: block; aspect-ratio: 400 / 310; pointer-events: none; }
 .pc-loop > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* the loops' crop sits the icon 12.5% right and 2% low (its drift streak trails in from the left): centre the icon
+   itself, and let the streak run off the field's edge */
+.pc-loop > * { translate: -12.5% -2%; }
 .pc-loop-vid { opacity: 0; transition: opacity 160ms ease-out; }
 .pc-loop[data-hot] .pc-loop-vid { opacity: 1; }
 
-/* Proof by fill, never colour alone (the word is in the label, and on Plan under the card):
-   practising the lower half solid, the upper faint; new faint; fading washed out; claimed and locked have no field. */
-.pc.practising .pc-loop, .pc-open.practising .pc-band-art { -webkit-mask-image: linear-gradient(to top, #000 50%, rgb(0 0 0 / 0.32) 50%); mask-image: linear-gradient(to top, #000 50%, rgb(0 0 0 / 0.32) 50%); }
-.pc.new .pc-loop { opacity: 0.42; }
-.pc.fading .pc-field, .pc-open.fading .pc-band { filter: saturate(0.25) brightness(0.94); }
-.pc.fading .pc-loop { opacity: 0.7; }
-.mv-cf.pc:is(.claimed, .locked) { background: transparent; }
-.pc:is(.claimed, .locked) .pc-field { background: rgb(var(--paper-rgb) / 0.04); }
-.pc.claimed .pc-loop { opacity: 0.7; }
+/* Proof by fill, never colour alone (the word is in the label, and on Plan under the card). The art stays whole and
+   crisp in every state; the field says how far it is proven:
+   proven   the tint, full;  practising  the tint fills the lower half, the upper half is paler (a glass half full);
+   new      a pale tint, the art quieter;  fading  the tint greyed;  claimed/locked  no tint: a dark field, the art in
+   the tint's colour, outlined (dashed when locked). */
+.pc.practising .pc-field { background: linear-gradient(to top, var(--pc-tint) 50%, color-mix(in srgb, var(--pc-tint) 42%, var(--paper)) 50%); }
+.pc.new .pc-field { background: color-mix(in srgb, var(--pc-tint) 38%, var(--paper)); }
+.pc.new .pc-loop { opacity: 0.5; }
+.pc.fading .pc-field { background: color-mix(in srgb, var(--pc-tint) 30%, #9a9a94); }
+.pc.fading .pc-loop { opacity: 0.75; }
+.pc-open.fading .pc-band { filter: saturate(0.25) brightness(0.94); }
+.pc-open.practising .pc-band { background: linear-gradient(to top, var(--pc-tint) 50%, color-mix(in srgb, var(--pc-tint) 42%, var(--paper)) 50%); }
+.mv-cf.pc:is(.claimed, .locked) { background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--pc-tint) 55%, transparent); }
+.mv-cf.pc.locked { box-shadow: none; outline: 1.5px dashed rgb(var(--paper-rgb) / 0.22); outline-offset: -1.5px; }
+.pc:is(.claimed, .locked) .pc-field { background: rgb(var(--paper-rgb) / 0.035); }
+.pc.claimed .pc-loop { opacity: 0.85; }
 .pc.locked .pc-loop { opacity: 0.35; }
 .pc-open.claimed, .pc-open.locked { --pc-tint: var(--ground); }
 
@@ -52,7 +62,7 @@
 .pc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .pc-eyebrow { font-size: max(11px, 3.6cqw); font-weight: 700; letter-spacing: 0.01em; color: rgb(var(--ground-rgb) / 0.62); }
 .pc-mark { color: var(--ground); width: max(16px, 5.6cqw); height: auto; }
-.pc-title { margin: 9cqw 0 0; font: 400 max(30px, 15cqw) / 0.98 'Instrument Serif', Georgia, serif; letter-spacing: -0.01em; text-wrap: balance; }
+.pc-title { margin: 8cqw 0 0; font: 800 max(26px, 11cqw) / 1 var(--ui); letter-spacing: -0.03em; text-wrap: balance; }
 .pc-why { margin: 3.5cqw 0 0; font-size: max(13px, 4.3cqw); line-height: 1.35; color: rgb(var(--ground-rgb) / 0.66); text-wrap: pretty; }
 .pc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 1.1em; margin: 4.5cqw 0 0; font-size: max(11px, 3.6cqw); font-weight: 700; color: rgb(var(--ground-rgb) / 0.72); font-variant-numeric: tabular-nums; }
 .pc-meta > span { display: inline-flex; align-items: center; gap: 0.35em; }
@@ -66,7 +76,7 @@
 /* The band: the same loop on its tint, playing, larger than the band and cropped by it, so it bleeds off the sides.
    It ties the open card to the face it had in the deck. */
 .pc-band { position: relative; flex: none; margin: auto -7.5cqw 0; height: 34%; background: var(--pc-tint); overflow: hidden; }
-.pc-band-art { position: absolute; left: 50%; top: 50%; width: 64%; translate: -54% -50%; }
+.pc-band-art { position: absolute; left: 50%; top: 50%; width: 64%; translate: -50% -50%; }
 
 /* ---------- Plan: the card's name under it, since the card itself is wordless ---------- */
 .jt-cap { display: none; }
@@ -96,7 +106,20 @@
 .pc-pile i { background: none; box-shadow: none; container-type: inline-size; }
 .pc-pile .mv-cf.pc { --cf-w: 58px; width: 100%; height: 100%; padding: 3px; border-radius: 9px; }
 .pc-pile .pc-field { border-radius: 6px; }
+.pc-pile .pc-field .pc-loop { width: 86%; }
 
 /* Studio Cards lab: a new face and the current one side by side */
 .mv-rv-pair > span { display: flex; gap: 10px; align-items: end; }
 .mv-rv-pair .mv-rv-open { width: 280px; overflow: hidden; }
+
+/* ---------- Opening a plain card: the page steps back with the card's move, not after it ----------
+   No backdrop-filter in this look: the page itself blurs and dims (the elements before the card layer), on the same
+   timing as the card's travel; the top bar only dims. */
+.hc-layer[data-calm] .hc-backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(var(--ground-rgb) / 0.42); transition-duration: 380ms; transition-timing-function: var(--ease-settle); }
+[data-look='ascii'] :is(div:has(> main), header.top, .navp):has(~ .hc-layer[data-calm]) { transition: filter 380ms var(--ease-settle), opacity 380ms var(--ease-settle); }
+[data-look='ascii'] div:has(> main):has(~ .hc-layer[data-calm][data-state='open']) { filter: blur(6px); opacity: 0.55; }
+[data-look='ascii'] :is(header.top, .navp):has(~ .hc-layer[data-calm][data-state='open']) { opacity: 0.35; }
+[data-look='ascii'] :is(div:has(> main), header.top, .navp):has(~ .hc-layer[data-calm][data-state='closing']) { transition-duration: 240ms; }
+@media (prefers-reduced-motion: reduce) {
+  [data-look='ascii'] div:has(> main):has(~ .hc-layer[data-calm][data-state='open']) { filter: none; }
+}

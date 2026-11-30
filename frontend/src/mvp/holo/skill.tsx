@@ -7,6 +7,7 @@ import SkillCard from '@/base/SkillCard'
 import { PROOF_WORD, type Proof, type Skill } from '@/base/journey'
 import { FOIL } from './foil'
 import { openCard } from './OpenCard'
+import { look } from '@/base/look'
 
 const EDGE: Record<Proof, string> = {
   proven: 'color-mix(in srgb, var(--c-pis) 55%, #000)',
@@ -17,7 +18,7 @@ const EDGE: Record<Proof, string> = {
 }
 
 /** the props a HoloCard needs to show a skill card as itself */
-export const holoOf = (s: Skill) => ({ foil: FOIL[s.proof], edge: EDGE[s.proof] })
+export const holoOf = (s: Skill) => (look.look === 'ascii' ? { foil: 'none' as const, edge: 'var(--paper)', calm: true } : { foil: FOIL[s.proof], edge: EDGE[s.proof] })
 
 /** the open card's two sides for a skill: the face it has where it sits, and its back */
 export const sidesOf = (skill: Skill) => ({ front: <SkillCard skill={skill} />, back: <SkillCard skill={skill} big />, label: `${skill.t}, ${PROOF_WORD[skill.proof]}` })

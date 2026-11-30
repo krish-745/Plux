@@ -40,6 +40,11 @@ export interface OpenSpec {
   bare?: boolean
   /** called once it has been put away */
   onClose?: () => void
+  /**
+   * The plain card (ASCII look): one calm move. It travels to the middle without a kick or a bounce and turns over on the
+   * way, not after landing; it does not tilt or shine once there; the page behind dims and blurs in step (plaincard.css).
+   */
+  calm?: boolean
 }
 type Opened = OpenSpec & { from: Element; n: number }
 
@@ -64,6 +69,8 @@ export function closeCard() {
 
 /** the springs of the flight: (response, bounce). Out is the demo's card spring; home is quicker and does not bounce. */
 const OUT: [number, number] = [0.55, 0.22]
+/** the calm move: about 380ms to settle, no bounce */
+const CALM: [number, number] = [0.38, 0]
 const HOME: [number, number] = [0.32, 0]
 /** the card is kicked up as it leaves, as the demo's cards are fired out of the pack, so it arcs rather than slides */
 const KICK = -620
@@ -108,10 +115,10 @@ function Flight({ card, closing }: { card: Opened; closing: boolean }) {
 
   function makeSprings() {
     const a = startOf(card.from, size.w)
-    const p = pose({ x: a.x, y: a.y, s: a.s, rz: card.rot ?? 0 }, ...OUT)
+    const p = pose({ x: a.x, y: a.y, s: a.s, rz: card.rot ?? 0 }, ...(card.calm ? CALM : OUT))
     p.x.to = p.y.to = p.rz.to = 0
     p.s.to = 1
-    p.y.v = card.kick ?? KICK
+    p.y.v = card.kick ?? (card.calm ? 0 : KICK)
     return p
   }
 
@@ -123,7 +130,11 @@ function Flight({ card, closing }: { card: Opened; closing: boolean }) {
       springs.current = makeSprings()
       draw()
     }
-    const raf = requestAnimationFrame(() => setState('open'))
+    const raf = requestAnimationFrame(() => {
+      setState('open')
+      /* the calm card turns over on its way to the middle, so the trip is one move */
+      if (card.calm && card.back) setFlipped(true)
+    })
     fly.current?.focus({ preventScroll: true })
     return () => {
       cancelAnimationFrame(raf)
@@ -137,7 +148,7 @@ function Flight({ card, closing }: { card: Opened; closing: boolean }) {
     const el = fly.current
     if (!p || !el) return
     el.style.transform = `translate3d(${p.x.x.toFixed(2)}px, ${p.y.x.toFixed(2)}px, 0) rotate(${p.rz.x.toFixed(2)}deg) scale(${p.s.x.toFixed(4)})`
-    if (holo.current) holo.current.lean = lean(p.x.v, p.y.v)
+    if (holo.current && !card.calm) holo.current.lean = lean(p.x.v, p.y.v)
     /* still inside a pack: cut off below its mouth, in the card's own pixels */
     if (card.mouth) {
       const bottom = innerHeight * 0.46 + p.y.x + (size.h / 2) * p.s.x
@@ -251,7 +262,7 @@ function Flight({ card, closing }: { card: Opened; closing: boolean }) {
   const turn = () => card.back && landed && setFlipped((f) => !f)
 
   return (
-    <div ref={layer} className="hc-layer" data-state={state} data-still={reduce ? '' : undefined} data-bare={card.bare ? '' : undefined} data-fade={fade ? '' : undefined}>
+    <div ref={layer} className="hc-layer" data-calm={card.calm ? '' : undefined} data-state={state} data-still={reduce ? '' : undefined} data-bare={card.bare ? '' : undefined} data-fade={fade ? '' : undefined}>
       {/* only a press that starts on the backdrop closes: the press that opened the card may end over it */}
       <div
         className="hc-backdrop"
@@ -282,7 +293,7 @@ function Flight({ card, closing }: { card: Opened; closing: boolean }) {
           }
         }}
       >
-        <HoloCard ref={holo} back={card.back} flipped={flipped} foil={card.foil} edge={card.edge} active={landed}>
+        <HoloCard ref={holo} back={card.back} flipped={flipped} foil={card.foil} edge={card.edge} active={landed && !card.calm}>
           {card.front}
         </HoloCard>
       </div>

@@ -2,8 +2,8 @@
  * The plain card (the lead's direction, 2026-11-30): a colourful object on the dark page, minimal on both sides.
  *
  *   DeckFace  what a card shows where it sits (a slot, a pile, the pack): its tint, a thin paper frame, and its own
- *             mirrored pixel pattern (cardArt.ts). No words on it; shape and fill say how far it is proven.
- *   OpenFace  what an open card shows: the branch as an eyebrow, the mark, the skill's name large in Instrument Serif,
+ *             devault loop, centred (cardArt.ts). No words on it; shape and fill say how far it is proven.
+ *   OpenFace  what an open card shows: the branch as an eyebrow, the mark, the skill's name large in Allo,
  *             one line on what it takes, one meta row (proof, weight, bolts, evidence), and the pattern as a band at
  *             its foot, bleeding off the frame.
  *
@@ -37,7 +37,7 @@ function ensureInks() {
   box.setAttribute('aria-hidden', 'true')
   box.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden')
   box.innerHTML = Object.entries(INKS)
-    .map(([k, c]) => `<filter id="pc-${k}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.25 1.25 1.25 0 -0.08" result="a"/><feFlood flood-color="${c}"/><feComposite in2="a" operator="in"/></filter>`)
+    .map(([k, c]) => [1, 2].map((r) => `<filter id="pc-${k}${r === 2 ? '-lg' : ''}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.6 1.6 1.6 0 -0.3" result="a"/><feMorphology in="a" operator="erode" radius="${r * 0.6}" result="e"/><feMorphology in="e" operator="dilate" radius="${r * 0.6}" result="o"/><feFlood flood-color="${c}"/><feComposite in2="o" operator="in"/></filter>`).join(''))
     .join('')
   document.body.appendChild(box)
 }
@@ -83,7 +83,7 @@ export function CardLoop({ art, ink, play = 'hover', className }: { art: string;
     else v.pause()
   }, [hot, woke])
   return (
-    <span ref={box} className={cx('pc-loop', className)} data-hot={hot || undefined} style={{ filter: `url(#pc-${ink})` }} aria-hidden="true">
+    <span ref={box} className={cx('pc-loop', className)} data-hot={hot || undefined} style={{ filter: `url(#pc-${ink}${play === 'always' ? '-lg' : ''})` }} aria-hidden="true">
       <img className="pc-loop-still" src={u.poster} alt="" decoding="async" draggable={false} />
       {woke && !reduce && <video ref={vid} className="pc-loop-vid" src={u.mp4} muted loop playsInline preload="auto" disablePictureInPicture tabIndex={-1} />}
     </span>
