@@ -20,6 +20,7 @@ import { PLACES } from './plan'
 import { STUDIO_SUBS } from './subs'
 import SystemLab from './SystemLab'
 import DirectionLab from './DirectionLab'
+import AssetsLab from './AssetsLab'
 
 const LABS = [
   { href: '#studio/system', title: 'Design system', note: 'Tokens and ui-sdk parts in our look, with live tweaks' },
@@ -35,7 +36,7 @@ const LABS = [
 export default function StudioScreen() {
   const sub = location.hash.split('/')[1] ?? ''
   return (
-    <main className={cx('studio', { wide: sub === 'cards' || sub === 'system' || sub === 'direction' })}>
+    <main className={cx('studio', { wide: sub === 'cards' || sub === 'system' || sub === 'direction' || sub === 'assets' })}>
       <header className="st-head">
         <Logo variant="full" height={30} />
         <nav className="st-tabs" aria-label="Studio">
@@ -52,6 +53,7 @@ export default function StudioScreen() {
       {sub === 'direction' && <DirectionLab />}
       {sub === 'lab' && <Experiments />}
       {sub === 'cards' && <CardsReview />}
+      {sub === 'assets' && <AssetsLab />}
     </main>
   )
 }
