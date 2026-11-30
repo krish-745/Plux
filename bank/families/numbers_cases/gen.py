@@ -103,7 +103,7 @@ def definitions(k):
     yield s, f"estimates {buyers} potential buyers, each spending {price} rupees per year. Its reachable segment is 20% of buyers. What is annual bottom-up TAM in rupees?", [('TAM', F(tam))], buyers*price, [(tam*share, 'Reports the reachable segment rather than the total market.'), (F(buyers), 'Reports buyers rather than annual revenue.'), (F(price), 'Reports one buyer’s annual spending.')], (1, 1, 1)
     total, segment, attainable = 100000+10000*k, F(1, 2), F(1, 5)
     sam = total*segment
-    yield s, f"estimates annual TAM at {total} rupees; 50% is serviceable, and it expects to capture 20% of that serviceable market. What is annual SAM in rupees?", [('SAM', sam)], F(total, 2), [(total*segment*attainable, 'Reports SOM rather than SAM.'), (F(total), 'Reports all of TAM.'), (total*attainable, 'Applies the capture share directly to TAM.')], (2, 2, 2)
+    yield s, f"estimates {1000+100*k} potential buyers spending 100 rupees each per year; 50% are serviceable, and it expects to capture 20% of that serviceable market. What is annual SAM in rupees?", [('SAM', sam)], F(total, 2), [(total*segment*attainable, 'Reports SOM rather than SAM.'), (F(total), 'Reports all of TAM.'), (total*attainable, 'Applies the capture share directly to TAM.')], (2, 2, 2)
     total, segment, capture = 100000+10000*k, F(1, 2), F(1, 5)
     sam, som = total*segment, total*segment*capture
     yield s, f"estimates annual TAM at {total} rupees; 50% is serviceable, and it can capture 20% of that serviceable market. What is annual SOM in rupees?", [('SAM', sam), ('SOM', som)], F(total, 10), [(total*capture, 'Applies capture to all TAM instead of SAM.'), (sam, 'Reports SAM instead of SOM.'), (total*(segment+capture), 'Adds the two percentages.')], (3, 3, 2)
@@ -130,7 +130,7 @@ def definitions(k):
     independent_values = [F(gain1, 2)-cost, F(gain2, 4)-cost, F(3*gain3, 4)-cost]
     slips = [(n, 'This initiative has a lower expected net return.') for n in (1, 2, 3) if n != best]
     slips.append((0, 'There is a unique highest expected return.'))
-    yield 'fnd_impact_vs_effort', f"compares initiatives 1, 2 and 3. Their success probabilities are 50%, 25% and 75%; success gains are {gain1}, {gain2} and {gain3} thousand rupees, respectively. Each costs {cost} thousand rupees regardless of outcome; failure yields no gain. Which initiative has the highest expected net return? Answer 1, 2, or 3, or 0 if tied.", [('option 1 EV', values[0]), ('option 2 EV', values[1]), ('option 3 EV', values[2]), ('best initiative', best)], independent_values.index(max(independent_values))+1, slips, (3, 3, 3)
+    yield 'fnd_impact_vs_effort', f"compares initiatives 1, 2 and 3. Their success probabilities are 50%, 25% and 75%; success gains are {gain1}, {gain2} and {gain3} thousand rupees, respectively. Each costs {cost} thousand rupees regardless of outcome; failure yields no gain. Which initiative number has the highest expected net return? A tie is represented by 0.", [('option 1 EV', values[0]), ('option 2 EV', values[1]), ('option 3 EV', values[2]), ('best initiative', best)], independent_values.index(max(independent_values))+1, slips, (3, 3, 3)
     reach, impact, confidence, effort, cost = 100+20*k, 4, F(3, 4), 10, 2
     base = reach*impact*confidence/effort
     improved = reach*impact*confidence/(effort-cost)
@@ -189,6 +189,26 @@ def definitions(k):
     yield 'fnd_ltv_cac_ratio', f"earns {contribution} rupees monthly contribution per customer, has monthly churn of 10%, and CAC of {cac} rupees. Using LTV = monthly contribution / churn, what is LTV divided by CAC?", [('LTV', ltv), ('ratio', ratio)], F(contribution*10, cac), [(contribution/cac, 'Uses one month of contribution as LTV.'), (cac/ltv, 'Inverts the ratio.'), (ltv, 'Reports LTV without dividing by CAC.')], (2, 2, 2)
 
 
+def decimal(value, places):
+    """Round exact values half away from zero and preserve the requested places."""
+    value = F(value)
+    scale = 10 ** places
+    whole, remainder = divmod(abs(value.numerator) * scale, value.denominator)
+    whole += 2 * remainder >= value.denominator
+    sign = '-' if value < 0 and whole else ''
+    if places:
+        return f'{sign}{whole // scale}.{whole % scale:0{places}d}'
+    return f'{sign}{whole}'
+
+
+def rounding(index):
+    if index in (0, 1, 3, 10, 15, 16, 17, 18, 19, 25, 27, 28, 29, 30):
+        return 0, 'the nearest rupee'
+    if index in (9, 13, 14, 22):
+        return 0, 'the nearest whole number'
+    return 1, '1 decimal place'
+
+
 def generate(seed=0):
     rng = Random(seed)
     items = []
@@ -208,15 +228,20 @@ def generate(seed=0):
             parts = {'concepts': concepts, 'length': min(4, len(cells)),
                      'insight': insight, 'calculation': min(4, arithmetic + large)}
             number = len(items)
+            places, rounding_description = rounding(index)
+            extra = ('fnd_metrics_activation' if index in (12, 13, 14) else
+                     'fnd_bottom_up_sizing' if index in (16, 17, 19) else None)
+            skills = [skill, extra] if extra else [skill]
             item = {'id': f'g_numbers_cases_{number+1:04d}', 'family': 'numbers_cases',
-                    'question_text': f"{names[k-1]} {prompt} Give the exact value; a fraction is acceptable.",
-                    'solution': '; '.join(f'{name} = {v}' for name, v in cells) + '.',
-                    'tests': [{'skill': skill, 'w': 1.0}], 'difficulty_parts': parts,
+                    'solution': ('Intermediate values are shown to 4 decimal places; calculations use unrounded values. '
+                                 + '; '.join(f'{name} = {decimal(v, places if n == len(cells)-1 else 4)}'
+                                             for n, (name, v) in enumerate(cells)) + '.'),
+                    'tests': [{'skill': s, 'w': 1 / len(skills)} for s in skills], 'difficulty_parts': parts,
                     'difficulty_raw': sum(parts.values()),
                     'checked_by': 'exact sheet and independent formula or cash-flow simulation'}
-            options = [(value, '')]
+            options = [(decimal(value, places), '')]
             for wrong, reason in slips:
-                wrong = F(wrong)
+                wrong = decimal(wrong, places)
                 if wrong not in [v for v, _ in options]:
                     options.append((wrong, reason))
             if number % 2 and len(options) >= 4:
@@ -224,11 +249,14 @@ def generate(seed=0):
                 rng.shuffle(wrong)
                 key = (key_offset + mcq_number) % 4
                 wrong.insert(key, options[0])
-                item.update(format='mcq', options=[str(v) for v, _ in wrong],
+                item.update(format='mcq', question_text=f'{names[k-1]} {prompt} Choices are rounded to {rounding_description}.',
+                            options=[v for v, _ in wrong],
                             answer='ABCD'[key], distractor_reasons=[reason for _, reason in wrong])
                 mcq_number += 1
             else:
-                item.update(format='numeric', answer=str(value), answer_value=float(value), tolerance=0)
+                answer = decimal(value, places)
+                item.update(format='numeric', question_text=f'{names[k-1]} {prompt} Round your answer to {rounding_description}.',
+                            answer=answer, answer_value=float(answer), tolerance=0.5 * 10 ** -places)
             items.append(item)
     return items
 
