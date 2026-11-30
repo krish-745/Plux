@@ -1,0 +1,78 @@
+{
+ "q_hsx42_assignment2023_e05636_3_b_2": {
+  "nudge": "Use the Phillips curve to see what the output gap does to inflation when expectations are fixed.",
+  "step": "Write inflation change as a function of the output gap, then find the output gap after the change in the markup. Explain what that implies for inflation over time."
+ },
+ "q_hsx42_assignment2023_f316ee_1_a_1": {
+  "nudge": "Write the goods market equation with taxes that depend on output.",
+  "step": "Substitute the tax function into consumption, then collect the Y terms. Solve for Y with the factor that multiplies the autonomous spending."
+ },
+ "q_hsx42_assignment2023_f316ee_1_a_2": {
+  "nudge": "Differentiate the output expression with respect to government spending.",
+  "step": "Use the solved output for the derivative, then compare the denominator with the one from the case with exogenous taxes."
+ },
+ "q_hsx42_assignment2023_f316ee_1_a_3": {
+  "nudge": "Write public saving as taxes minus government spending, and substitute the solved output.",
+  "step": "Replace taxes with their output-dependent form, substitute output, and collect the terms in G. Differentiate with respect to G."
+ },
+ "q_hsx42_assignment2023_f316ee_1_b_1": {
+  "nudge": "Ask which variables the model takes as given and which it solves for.",
+  "step": "Decide which variables are set by the policy and the structure, and which the goods market determines. Name the one that is fixed here."
+ },
+ "q_hsx42_assignment2023_f316ee_1_b_2": {
+  "nudge": "Solve consumption in terms of output, using the consumption function and the goods market.",
+  "step": "Write consumption as a function of output, substitute into the output equation, and solve for Y."
+ },
+ "q_hsx42_assignment2023_f316ee_1_b_3": {
+  "nudge": "Use the balanced budget condition to replace taxes with government spending, then solve for output.",
+  "step": "Substitute taxes equal to G into the goods market equation, then collect the Y terms and solve."
+ },
+ "q_hsx42_assignment2023_f316ee_1_b_4": {
+  "nudge": "Differentiate the balanced budget output with respect to G, and compare with the other cases.",
+  "step": "Compute the derivative of output with respect to G, then compare its size with the exogenous-tax and endogenous-tax multipliers."
+ },
+ "q_hsx42_assignment2023_f316ee_1_b_5": {
+  "nudge": "Use the saving definition and the goods market to see what happens to private saving.",
+  "step": "Write private saving as output minus taxes minus consumption, substitute the goods market identity, and see which terms depend on G."
+ },
+ "q_hsx42_assignment2023_f316ee_2_a_1": {
+  "nudge": "Think about what holding money costs and gains compared with holding bonds.",
+  "step": "Consider the transaction benefit of money and the interest a bond pays. Explain how the interest rate changes the opportunity cost of holding money."
+ },
+ "q_hsx42_assignment2023_f316ee_2_b_1": {
+  "nudge": "Set money supply equal to money demand and solve for the interest rate.",
+  "step": "Write money demand with nominal GDP and the interest rate, equate it to the supply, and solve for i. Use the given values in the expression."
+ },
+ "q_hsx42_assignment2023_f316ee_2_b_2": {
+  "nudge": "Use the money demand at the new interest rate to find the required money supply.",
+  "step": "Substitute the given nominal GDP and the target interest rate into money demand, and multiply out to find the money supply."
+ },
+ "q_hsx42_assignment2023_f316ee_2_c_1": {
+  "nudge": "Solve the equilibrium condition for the interest rate when money supply is fixed at the new level.",
+  "step": "Set money supply equal to demand, rearrange for the interest rate, and substitute the new values."
+ },
+ "q_hsx42_assignment2023_f316ee_2_c_2": {
+  "nudge": "Keep the same money supply, and solve for the interest rate with the higher nominal GDP.",
+  "step": "Substitute the new nominal GDP into money demand, set it equal to the fixed supply, and solve for i."
+ },
+ "q_hsx42_assignment2023_f316ee_2_d_1": {
+  "nudge": "Set the interest rate target in money demand, and solve for the money supply that meets it.",
+  "step": "Substitute the target rate and the higher nominal GDP into money demand to get the money supply needed."
+ },
+ "q_hsx42_assignment2023_f316ee_2_d_2": {
+  "nudge": "Compare the money supplies needed for the two target interest rates.",
+  "step": "Use the earlier money supply for one rate and this part's money supply for the other, then take the difference."
+ },
+ "q_hsx42_assignment2023_f316ee_2_d_3": {
+  "nudge": "Think about what the interest rate does when money is in excess and the rate is zero.",
+  "step": "Consider whether people are indifferent between money and bonds at zero interest, and what that means for the rate when more money is supplied."
+ },
+ "q_hsx42_assignment2023_f316ee_3_2": {
+  "nudge": "Write demand with consumption, investment and government spending, then set output equal to demand.",
+  "step": "Substitute each term, collect the Y terms, and solve for output as a function of the interest rate."
+ },
+ "q_hsx42_assignment2023_f316ee_3_3": {
+  "nudge": "Differentiate output with respect to government spending in the IS-LM setting with interest-sensitive investment.",
+  "step": "Use the solved output expression to get the derivative, then compare its denominator with the one for exogenous investment."
+ }
+}
