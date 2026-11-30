@@ -1,18 +1,24 @@
-# Estimation notes
+# Fermi notes
 
-All reference figures mentioned below are in [figures.json](figures.json),
-identified by country and 2023. These are prompts for estimation, not substitutes
-for checking the data.
+Each referenced value and its organisation, year and source URL are in
+[figures.json](figures.json). The generated solutions identify the country,
+year and both indicators used.
 
-1. For India, start with total population and use a rough female share; check
-   whether the result is in hundreds of millions. (India)
-2. For Brazil, separate the population scale from the female share; rounding
-   both inputs is often enough for an order-of-magnitude answer. (Brazil)
-3. For Japan, compare with a country whose population scale you remember before
-   applying a rough share. (Japan)
-4. For Kenya, write units at every step so millions are not confused with
-   thousands. (Kenya)
-5. For Canada, test whether the estimate can plausibly be below the country's
-   total population. (Canada)
-6. For Indonesia, use a range for the population and share, then multiply the
-   endpoints to see how uncertain the estimate is. (Indonesia)
+1. Estimate births from total population and the crude birth rate; turn a
+   yearly estimate into a daily average only after applying the rate.
+   (SP.POP.TOTL, SP.DYN.CBRT.IN)
+2. For a hypothetical constant annual GDP per person, multiply by the years
+   under consideration; this is not personal income. (NY.GDP.PCAP.CD,
+   SP.DYN.LE00.IN)
+3. Compare electricity and internet access counts using their population
+   percentages; this comparison does not imply the same people have both.
+   (EG.ELC.ACCS.ZS, IT.NET.USER.ZS)
+4. Mobile subscriptions can exceed people. Divide subscriptions by the number
+   of residents aged 15 and older without assuming who owns subscriptions.
+   (IT.CEL.SETS.P2, SP.POP.0014.TO.ZS)
+5. An urban female population estimate from a female total and an overall urban
+   share assumes the female share is equally urban; name that assumption.
+   (SP.URB.TOTL.IN.ZS, SP.POP.TOTL.FE.IN)
+6. Check that the units in the final estimate match the question: converting
+   people to millions means dividing, not multiplying. (SP.URB.TOTL.IN.ZS,
+   SP.POP.TOTL.FE.IN)

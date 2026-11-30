@@ -1,48 +1,60 @@
-# qnum fix round — incomplete
+# qnum family report
 
 | Family | Items | MCQ / numeric | Easy / medium / hard |
 | --- | ---: | ---: | ---: |
 | sequences | 60 | 45 / 15 | 20 / 30 / 10 |
 | mental_maths | 120 | 96 / 24 | 40 / 40 / 40 |
-| options_kelly | 75 | 36 / 39 | 21 / 35 / 19 |
-| estimation | 40 | 0 / 40 | 14 / 13 / 13 |
+| options_kelly | 104 | 37 / 67 | 21 / 36 / 47 |
+| estimation | 40 | 10 / 30 | 15 / 15 / 10 |
 
-Mental maths now renders terminating results as decimals and replaces the
-implausible negative distractors. Fibonacci-like sequences are medium, while
-the hard sequence questions interleave two rules. The options family adds
-covered calls, protective puts, collars, call butterflies, bull and bear put
-spreads, strangles, risk reversals, three-outcome Kelly and half- and twice-Kelly
-growth. Single spread payoffs are now medium. Tests independently evaluate the
-new positions and check the three-outcome optimum against a numerical grid.
+The estimation set uses two reference figures per item. Each of the following
+indicators appears in exactly eight items:
 
-**Still required:**
+| WDI indicator | Items |
+| --- | ---: |
+| SP.POP.TOTL — total population | 8 |
+| SP.DYN.CBRT.IN — crude birth rate | 8 |
+| NY.GDP.PCAP.CD — GDP per capita | 8 |
+| SP.DYN.LE00.IN — life expectancy | 8 |
+| EG.ELC.ACCS.ZS — electricity access | 8 |
+| IT.NET.USER.ZS — internet use | 8 |
+| IT.CEL.SETS.P2 — mobile subscriptions | 8 |
+| SP.POP.0014.TO.ZS — population aged 0–14 | 8 |
+| SP.URB.TOTL.IN.ZS — urban population share | 8 |
+| SP.POP.TOTL.FE.IN — female population | 8 |
 
-- The estimation items are unchanged. They still ask for a single female
-  population figure, use no MCQs, and do not meet the requested Fermi, indicator
-  diversity or hard-difficulty requirements. The only indicator is
-  SP.POP.TOTL.FE.IN, used in all 40 items. No additional World Bank fetch was
-  made. A suitable one-fetch way to collect both data and metadata for the
-  required indicators has not been established; their licensing must be
-  checked before adding them.
-- Options has approximately 24 distinct shapes, not the requested 40.
-  Explicit breakeven, maximum profit/loss and interest-rate parity questions,
-  as well as an explicit comparison of full versus half Kelly growth, remain.
-- Some sprint distractors describe a carry or borrow error by its resulting
-  difference rather than demonstrating the particular mistaken calculation.
-  Their diagnostic quality needs review.
+The snapshot stores the full API metadata, including source notes and source
+organisations, alongside country/year values and source URLs. The WDI terms
+were checked by tech-1 on 2026-11-30; the API metadata contains no explicit
+third-party licence terms for these indicators. Some source organisations are
+third parties, including ITU and OECD, and are named in the snapshot. No
+indicator was skipped. No network access is used by the generator or tests.
+The urban female estimate explicitly assumes the same urban share as the whole
+population; the lifetime GDP question explicitly assumes constant GDP per
+person and does not claim it is personal income.
 
-Do not treat these families as satisfying the fix-round task until these gaps
-are resolved. The saved estimation output in particular remains the earlier
-draft and should not be used as the requested Fermi set.
+The options set includes at least 44 structurally distinct shapes: 24 maximum
+profit, maximum loss and lowest-breakeven questions across eight different
+positions; four interest and parity trade questions; eight expiry-position
+questions; and at least eight distinct basic payoff and Kelly questions.
+Positions include covered calls, protective puts, collars, butterflies, bull
+and bear call and put spreads, iron condors, strangles and risk reversals.
+Kelly includes non-even odds, three outcomes, and full-, half- and twice-Kelly
+growth. Numeric tests independently evaluate position payoffs and extrema,
+discounted parity, and a grid search for the three-outcome optimum.
+
+Sequences use a finite rule catalogue, not all possible mathematical rules.
+Difficulty ratings remain provisional. Sprint distractors with a carry or
+borrow slip state its resulting difference rather than the full mistaken work.
 
 Verification:
 
 ```text
 kb\.venv\Scripts\python.exe -m pytest -q bank -p no:cacheprovider
-............                                                             [100%]
-12 passed in 0.27s
+.............                                                            [100%]
+13 passed in 0.24s
 ```
 
-The Brain brief was unavailable because its plugin is not installed. The
-commit containing this report records the work; a commit cannot contain its
-own hash.
+The commit containing this report records the work; a commit cannot contain
+its own hash. The repository Brain brief was unavailable because its plugin
+is not installed.

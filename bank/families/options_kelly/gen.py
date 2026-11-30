@@ -123,6 +123,54 @@ def generate(seed=0):
                       "solution": f"Expiry position value is {expiry}; initial cost is {cost}; profit is {expiry} - {cost} = {profit}.",
                       "tests": [{"skill": "x_option_payoffs_and_profit", "w": 1}], "difficulty_parts": part,
                       "difficulty_raw": sum(part.values()), "checked_by": "independent piecewise payoff evaluation"})
+    for name, shares, legs in risk_cases():
+        boundaries = sorted({0, 200, *(strike for _, _, strike, _ in legs)})
+        def profit_at(spot):
+            return shares * (spot - 100) + sum(sign * (max(spot-strike if kind == "call" else strike-spot, 0) - premium) for sign, kind, strike, premium in legs)
+        profits = [profit_at(F(spot)) for spot in boundaries]
+        roots = []
+        for left, right, pl, pr in zip(boundaries, boundaries[1:], profits, profits[1:]):
+            if pl == 0:
+                roots.append(F(left))
+            elif pl * pr < 0 or pr == 0:
+                roots.append(F(left) - pl * F(right-left) / (pr-pl))
+        description = ", ".join(f"{'buy' if sign > 0 else 'sell'} {abs(sign)} {kind} option(s) at strike {strike} for premium {premium} each" for sign, kind, strike, premium in legs)
+        stock = "Buy one share for 100; " if shares else ""
+        for metric, value in (("maximum profit", max(profits)), ("maximum loss", -min(profits)), ("lowest breakeven stock price", min(roots))):
+            part = {k: 3 for k in ("concepts", "length", "insight", "calculation")}
+            items.append({"id": f"g_options_kelly_{len(items)+1:04d}", "family": "options_kelly", "format": "numeric",
+                          "question_text": f"For a {name}: {stock}{description}. With nonnegative expiry prices and no fees, find the {metric}.",
+                          "answer": str(value), "answer_value": float(value), "tolerance": 0,
+                          "solution": f"Subtract initial cost from the piecewise expiry value and examine every strike and tail. The {metric} is {value}.",
+                          "tests": [{"skill": "x_option_payoffs_and_profit", "w": 1}], "difficulty_parts": part, "difficulty_raw": 12,
+                          "checked_by": "piecewise extrema and independent price-grid evaluation", "risk_shape": {"name": name, "metric": metric}})
+    for metric, question, answer, explanation in [
+        ("discounted_strike", "The strike is 110 due in one year; the risk-free effective annual rate is 10%. What is its present value?", F(100), "110 / 1.10 = 100."),
+        ("interest_call", "A stock is 105, a European put is 4, the strike is 110 due in one year, and the risk-free effective annual rate is 10%. No dividends. What call price satisfies parity?", F(9), "C = S + P − PV(K) = 105 + 4 − 100 = 9."),
+        ("interest_arbitrage", "A stock is 105, a European put is 4, the call is 7, the strike is 110 due in one year, and the risk-free effective annual rate is 10%. No dividends. Buy call plus discounted strike and sell stock plus put. What is the initial risk-free profit?", F(2), "The two sides cost 107 and 109, so the initial profit is 2.")]:
+        level = 2 if metric == "discounted_strike" else 3
+        part = {k: level for k in ("concepts", "length", "insight", "calculation")}
+        items.append({"id": f"g_options_kelly_{len(items)+1:04d}", "family": "options_kelly", "format": "numeric",
+                      "question_text": question, "answer": str(answer), "answer_value": float(answer), "tolerance": 0,
+                      "solution": explanation, "tests": [{"skill": "x_put_call_parity", "w": 1}],
+                      "difficulty_parts": part, "difficulty_raw": 4*level, "checked_by": "discounted cashflow and parity",
+                      "risk_shape": {"name": metric, "metric": "interest"}})
+    part = {k: 3 for k in ("concepts", "length", "insight", "calculation")}
+    options = ["Buy call and discounted strike; sell stock and put", "Sell call and discounted strike; buy stock and put",
+               "Buy call and stock; sell put and discounted strike", "Buy put and discounted strike; sell call and stock"]
+    correct = options.pop(0)
+    rng.shuffle(options)
+    key = (key_offset + mcq_count) % 4
+    options.insert(key, correct)
+    reasons = {correct: "", "Sell call and discounted strike; buy stock and put": "Buys the more expensive parity side.",
+               "Buy call and stock; sell put and discounted strike": "These legs do not have matching expiry payoffs.",
+               "Buy put and discounted strike; sell call and stock": "These legs do not have matching expiry payoffs."}
+    items.append({"id": f"g_options_kelly_{len(items)+1:04d}", "family": "options_kelly", "format": "mcq",
+                  "question_text": "A non-dividend stock costs 105, its European put costs 4, its call costs 7, and the strike is 110 in one year. The effective risk-free annual rate is 10%. Which trade locks in a positive initial gain?",
+                  "options": options, "answer": "ABCD"[key], "distractor_reasons": [reasons[x] for x in options],
+                  "solution": "Call plus the discounted strike costs 107; stock plus put costs 109. Their expiry payoffs match, so buy the cheaper side and sell the dearer.",
+                  "tests": [{"skill": "x_put_call_parity", "w": 1}], "difficulty_parts": part, "difficulty_raw": 12,
+                  "checked_by": "expiry payoffs and discounted cashflow", "risk_shape": {"name": "which_side", "metric": "side"}})
     # Expected log growth is irrational; retain a six-decimal numeric key.
     growth = (log(5/4) + log(3/4)) / 2
     part = {k: 2 for k in ("concepts", "length", "insight", "calculation")}
@@ -147,7 +195,9 @@ def generate(seed=0):
         ("A bet wins with probability 0.6 at even net odds and otherwise loses its stake. What is expected natural-log growth at half the full Kelly fraction? Give six decimals.",
          0.6*log(1.1)+0.4*log(0.9), "Full Kelly is 0.2, so half Kelly is 0.1; average the log wealth multipliers."),
         ("A bet wins with probability 0.6 at even net odds and otherwise loses its stake. What is expected natural-log growth at twice the full Kelly fraction? Give six decimals.",
-         0.6*log(1.4)+0.4*log(0.6), "Full Kelly is 0.2, so twice Kelly is 0.4; average the log wealth multipliers.")]:
+         0.6*log(1.4)+0.4*log(0.6), "Full Kelly is 0.2, so twice Kelly is 0.4; average the log wealth multipliers."),
+        ("A bet wins with probability 0.6 at even net odds and otherwise loses its stake. By how much does full Kelly expected natural-log growth exceed half Kelly growth? Give six decimals.",
+         0.6*log(1.2)+0.4*log(0.8)-0.6*log(1.1)-0.4*log(0.9), "Full Kelly stakes 0.2 and half Kelly stakes 0.1. Subtract their expected logarithmic growth rates.")]:
         part = {k: 3 for k in ("concepts", "length", "insight", "calculation")}
         rounded = f"{result:.6f}"
         items.append({"id": f"g_options_kelly_{len(items)+1:04d}", "family": "options_kelly", "format": "numeric",
@@ -168,6 +218,15 @@ def position_cases():
         ("bear put spread", 0, [(1, "put", 105, 7), (-1, "put", 95, 2)]),
         ("long strangle", 0, [(1, "put", 95, 3), (1, "call", 110, 2)]),
         ("risk reversal", 0, [(-1, "put", 95, 3), (1, "call", 110, 2)]),
+    ]
+
+
+def risk_cases():
+    positions = {name: (name, shares, legs) for name, shares, legs in position_cases()}
+    return [positions[name] for name in ("covered call", "collar", "call butterfly", "bull put spread", "bear put spread")] + [
+        ("bull call spread", 0, [(1, "call", 95, 8), (-1, "call", 105, 3)]),
+        ("bear call spread", 0, [(-1, "call", 95, 8), (1, "call", 105, 3)]),
+        ("iron condor", 0, [(1, "put", 90, 1), (-1, "put", 95, 3), (-1, "call", 105, 3), (1, "call", 110, 1)]),
     ]
 
 

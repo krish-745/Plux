@@ -8,7 +8,7 @@ from fractions import Fraction as F
 import numpy as np
 
 from bank.common import check_item, check_spread
-from bank.families.options_kelly.gen import generate, position_cases
+from bank.families.options_kelly.gen import generate, position_cases, risk_cases
 
 
 def test_items():
@@ -18,12 +18,37 @@ def test_items():
     for item in items:
         assert not check_item(item)
         t = item["question_text"]
-        value = F(item["options"]["ABCD".index(item["answer"])] if item["format"] == "mcq" else item["answer"])
+        selected = item["options"]["ABCD".index(item["answer"])] if item["format"] == "mcq" else item["answer"]
+        value = None if item.get("risk_shape", {}).get("metric") == "side" else F(selected)
         nums = [int(x) for x in re.findall(r"\d+", t)]
-        if "net returns -1" in t:
+        if "risk_shape" in item:
+            shape = item["risk_shape"]
+            if shape["metric"] == "side":
+                assert selected == "Buy call and discounted strike; sell stock and put"
+                assert 7 + 110/1.1 < 105 + 4
+                for spot in (0, 105, 110, 200):
+                    assert max(spot-110, 0) + 110 == spot + max(110-spot, 0)
+            elif shape["metric"] == "interest":
+                expected = {"discounted_strike": 110/1.1, "interest_call": 105+4-110/1.1,
+                            "interest_arbitrage": 105+4-7-110/1.1}[shape["name"]]
+                assert abs(float(value)-expected) < 1e-9
+            else:
+                _, shares, legs = next(case for case in risk_cases() if case[0] == shape["name"])
+                def independent(s):
+                    return shares*(s-100) + sum(sign*((max(s-k, 0) if kind == "call" else max(k-s, 0))-premium) for sign, kind, k, premium in legs)
+                if shape["metric"] == "maximum profit":
+                    assert value == max(independent(s) for s in range(201))
+                elif shape["metric"] == "maximum loss":
+                    assert value == -min(independent(s) for s in range(201))
+                else:
+                    assert independent(value) == 0
+                    assert not any(independent(F(i, 2)) == 0 for i in range(int(value*2)))
+        elif "net returns -1" in t:
             grid = np.linspace(0, 0.999, 100001)
             growth = .3*np.log1p(-grid) + .4*np.log1p(grid) + .3*np.log1p(2*grid)
             assert abs(float(value) - grid[int(np.argmax(growth))]) < .00002
+        elif "exceed half Kelly" in t:
+            assert abs(float(value) - (math.log(1.2**.6*.8**.4)-math.log(1.1**.6*.9**.4))) < .0000005
         elif "half the full Kelly" in t:
             assert abs(float(value) - math.log(1.1**.6 * .9**.4)) < .0000005
         elif "twice the full Kelly" in t:
@@ -77,6 +102,18 @@ def test_written_bytes_and_key_distribution():
     expected = (Path(__file__).parents[2] / "out" / "options_kelly.jsonl").read_bytes()
     assert encoded(items) == expected
     assert encoded(generate(0)) == expected
+
+
+def test_distinct_structural_shapes():
+    items = generate(0)
+    risk = {(x["risk_shape"]["name"], x["risk_shape"]["metric"]) for x in items if "risk_shape" in x}
+    assert len(risk) == 28  # eight positions times three questions, plus four parity questions
+    assert len(position_cases()) == 8
+    texts = [x["question_text"] for x in items]
+    core = ["long call", "short call", "long put", "short put", "straddle profit", "spread profit",
+            "Two independent trials", "net returns -1"]
+    assert all(any(marker in text for text in texts) for marker in core)
+    assert len(risk) + len(position_cases()) + len(core) >= 40
 
 
 def encoded(items):
