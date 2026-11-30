@@ -49,3 +49,70 @@ kb\.venv\Scripts\python.exe -m pytest -q bank -p no:cacheprovider
 ```
 
 No network calls or model API calls were used.
+
+
+---
+
+# Harder `design_mcq` update
+
+After merging `wbs/4.1-knowledge-graphs`, `design_mcq` was expanded from `106` items (`72` easy, `20` medium, `14` hard) to **159** deterministic MCQ items (`72` easy, `45` medium, `42` hard; `149` `anchor`, `10` `anchor+code`; answer keys `A: 35, B: 40, C: 34, D: 50`; `bank/out/design_mcq.jsonl` = `236,157` bytes).
+
+## Changes applied
+
+- **Concentrated broader skills (`0.7` main / `0.3` broader skill of the same card):** added `des_wcag_guidelines` (`0.3`) on WCAG items, `des_research_planning` (`0.3`) on `des_recruiting_and_sampling` and `des_research_ops` items, `des_avoiding_leading_questions` (`0.3`) on `des_test_scripts` and `des_think_aloud` items, `des_synthesising_findings` (`0.3`) on `des_synthesis_and_affinity_mapping` and `des_synthesis_across_methods` items, and `des_gestalt_principles` (`0.3`) on the proximity item in `items_laws.py`.
+- **Added 53 new medium and hard items** in `bank/families/design_mcq/items_harder.py` (`25` medium, `28` hard), including `6` multi-pair WCAG 2.2 AA contrast items (`contrast_multi`, checking 2–3 colour pairs per item in code and verified independently in `test_gen.py`) and multi-criterion / trade-off scenarios across the 12 core skills.
+- **Re-scored difficulty from parts:** adjusted mis-defaulted easy items in `gen.py` from `(1,1,2)` (`5`) to `(2,1,2)` (`6`) or `(2,2,2)` (`7`) where two principles or decisions were tested, and scored `calculation` as `3–4` for multi-pair contrast checks.
+  - **Raw scores (`score: count`):** `4: 12, 5: 35, 6: 13, 7: 12, 8: 15, 9: 10, 10: 19, 11: 1, 12: 22, 13: 17, 14: 1, 15: 1, 16: 1`.
+  - Every band has at least `4` distinct raw values (`4` in Easy, `4` in Medium, `5` in Hard), and the largest single raw value (`5`, `35/159 = 22.0%`) is well below `40%`.
+
+## Covered core skills (6+ items, `check_spread` empty)
+
+| Skill | Total | Easy | Medium | Hard |
+| --- | ---: | ---: | ---: | ---: |
+| `des_alt_text` | 10 | 5 | 3 | 2 |
+| `des_avoiding_leading_questions` | 11 | 5 | 3 | 3 |
+| `des_error_identification` | 12 | 5 | 3 | 4 |
+| `des_focus_order` | 9 | 5 | 2 | 2 |
+| `des_keyboard_navigation` | 11 | 5 | 3 | 3 |
+| `des_recruiting_and_sampling` | 13 | 7 | 3 | 3 |
+| `des_research_ops` | 10 | 5 | 3 | 2 |
+| `des_research_planning` | 49 | 20 | 15 | 14 |
+| `des_synthesising_findings` | 11 | 5 | 3 | 3 |
+| `des_user_flows` | 7 | 2 | 2 | 3 |
+| `des_wcag_contrast_ratios` | 9 | 3 | 3 | 3 |
+| `des_wcag_guidelines` | 57 | 30 | 16 | 11 |
+
+## Known gaps (long-tail skills with < 6 items)
+
+`bank/families/design_mcq/test_gen.py` asserts `check_spread` is empty for all skills with `6+` items (`12` skills above). The remaining `20` long-tail skills still need the following items to reach `2` per band:
+
+| Skill | Total | E / M / H | Still needed |
+| --- | ---: | --- | --- |
+| `des_aesthetic_usability_effect` | 2 | 1 / 1 / 0 | 4 (`E+1, M+1, H+2`) |
+| `des_component_libraries` | 1 | 0 / 0 / 1 | 5 (`E+2, M+2, H+1`) |
+| `des_confirm_and_undo` | 3 | 0 / 1 / 2 | 3 (`E+2, M+1, H+0`) |
+| `des_content_first_design` | 3 | 0 / 2 / 1 | 3 (`E+2, M+0, H+1`) |
+| `des_design_systems_documentation` | 1 | 0 / 0 / 1 | 5 (`E+2, M+2, H+1`) |
+| `des_doherty_threshold` | 2 | 2 / 0 / 0 | 4 (`E+0, M+2, H+2`) |
+| `des_fitts_s_law` | 2 | 1 / 1 / 0 | 4 (`E+1, M+1, H+2`) |
+| `des_gestalt_principles` | 3 | 2 / 1 / 0 | 3 (`E+0, M+1, H+2`) |
+| `des_hick_s_law` | 2 | 1 / 1 / 0 | 4 (`E+1, M+1, H+2`) |
+| `des_information_architecture` | 2 | 0 / 1 / 1 | 4 (`E+2, M+1, H+1`) |
+| `des_jakob_s_law` | 2 | 1 / 1 / 0 | 4 (`E+1, M+1, H+2`) |
+| `des_micro_interactions` | 3 | 0 / 1 / 2 | 3 (`E+2, M+1, H+0`) |
+| `des_miller_s_law` | 2 | 1 / 1 / 0 | 4 (`E+1, M+1, H+2`) |
+| `des_synthesis_across_methods` | 1 | 1 / 0 / 0 | 5 (`E+1, M+2, H+2`) |
+| `des_synthesis_and_affinity_mapping` | 2 | 2 / 0 / 0 | 4 (`E+0, M+2, H+2`) |
+| `des_target_size` | 2 | 2 / 0 / 0 | 4 (`E+0, M+2, H+2`) |
+| `des_test_scripts` | 2 | 2 / 0 / 0 | 4 (`E+0, M+2, H+2`) |
+| `des_think_aloud` | 1 | 1 / 0 / 0 | 5 (`E+1, M+2, H+2`) |
+| `des_visual_hierarchy_contrast` | 2 | 1 / 0 / 1 | 4 (`E+1, M+2, H+1`) |
+| `des_visual_hierarchy_proximity` | 1 | 1 / 0 / 0 | 5 (`E+1, M+2, H+2`) |
+
+## Verification (`design_mcq` + full bank suite)
+
+```text
+kb\.venv\Scripts\python.exe -m pytest -q bank -p no:cacheprovider
+.........................................................                [100%]
+57 passed in 1.41s
+```
