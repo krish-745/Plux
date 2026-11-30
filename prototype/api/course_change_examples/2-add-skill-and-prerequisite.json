@@ -1,0 +1,10 @@
+{
+  "graph": "cs",
+  "title": "Add a skill to Sorting in linear time (CSX06) with a prerequisite",
+  "author": "tech-lead",
+  "ops": [
+    {"op": "add_skill", "topic_id": "linear_time_sorting", "id": "sorting_stability", "name": "Stable and unstable sorting",
+     "aliases": ["stable sort"], "requires": []},
+    {"op": "add_requires", "skill": "sorting_stability", "requires": "big_o"}
+  ]
+}

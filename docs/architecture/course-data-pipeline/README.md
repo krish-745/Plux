@@ -1,0 +1,140 @@
+# Course-data change pipeline (prototype)
+
+Branch `wbs/6.5-course-change-pipeline`, by the tech lead (stream 6), 2026-11-30. **This is a prototype to show the
+idea and start the discussion, not a decided design.** It runs, and it has tests. The open questions are at the end.
+
+## The problem
+
+Today a new course, new course material or a change to course data can get in two ways. Neither is enough on its own:
+
+| Way | What it does well | What it misses |
+|---|---|---|
+| **Offline**: edit `kg/<folder>/courses/*.json`, then `kg/build.py --load --reset --export-seed` | Reviewed in git; it is the seed that ships | Slow. `--reset` **throws away every admin edit** made in the running system. |
+| **Runtime admin edit** (`admin_edit.py`) | Takes effect at once and re-plans students | Covers 4 kinds only: course name and credits, question text and key. It can't add a course, topic, skill, prerequisite or material, and nothing re-embeds the search vectors until a restart. |
+
+## The idea: change sets
+
+A **change set** is a small JSON file for one graph: a title and a list of **ops**, applied in order.
+
+```
+change set ──► checks (code) ──► preview (dry run) ──► apply ──► follow-ups: caches, notes index,
+                                                          │        re-embed job, planner reload, re-plans
+                                                          ▼
+                                  p1_course_changes (the log) ──► revert · replay after a reload · export
+```
+
+1. **Checks.** Every op is checked by code against the database, including the earlier ops of the same set. If one op
+   fails, **nothing** is written. The checks:
+   - id format: an alias course id such as `CSX42`; topics and skills in `snake_case`
+   - ids are never reused
+   - graph isolation (a `cs` change can't touch `me`)
+   - semesters 1 to 8, and credits above 0 and at most 12
+   - programmes the graph actually has
+   - no real-looking course codes in names
+   - a prerequisite is taught in the **same or an earlier semester**, and there are **no loops**
+2. **Preview.** The same code runs inside a transaction that is rolled back, so the preview shows exactly what apply
+   would do:
+   - what gets created
+   - which search rows change, which is also how many vectors go stale
+   - whether the planner reloads, and which students get re-planned
+   - how material was cut and tagged
+   - warnings, for example "a skill with no questions can never be proven"
+3. **Apply.** One transaction, then one row in `p1_course_changes` that holds the ops and an undo list. Then the
+   follow-ups run, so the change **takes effect at once**:
+   - retrieval and admin caches are cleared
+   - the notes word index (`p1_note_fts`) is synced
+   - a `kg_reembed` job re-embeds the new and changed search rows (it uses `kb.vectors`, which until now only ran at
+     start-up)
+   - the planner rebuilds its catalogue from Postgres, and every student who plans a touched course is re-planned with
+     the admin-edit reason
+4. **Revert.** This undoes the newest change in a graph, follow-ups included.
+5. **Replay.** After `build.py --load --reset`, this applies every logged change again, oldest first, and skips the
+   ones already present. Runtime changes survive a reload.
+6. **Export.** This writes the log as change-set files, so the graph owner can fold them into the course JSON. The JSON
+   stays the reviewed source of truth; replay is the stop-gap until then.
+
+`p1_course_changes` is not in `db.P1_TABLES`. A lab reset wipes student data, not the catalogue's change log.
+
+## The ops
+
+| Op | Fields | Notes |
+|---|---|---|
+| `add_course` | `id`, `name`, `semester`, `credits`, `course_type` (Core, DE, IDE), `programmes`, `ltpc`, `topics` (each with `skills`) | `programmes` empty means every programme of the graph. A DE or IDE course also needs an elective slot (warned). |
+| `add_topic` | `course_id`, `id`, `name`, `skills` | An L2 under a course |
+| `add_skill` | `topic_id`, `id`, `name`, `aliases`, `requires` | An L3 leaf. Topic weights are re-balanced so they still sum to 1. |
+| `rename` | `id`, `name` | A course, topic or skill |
+| `set_course` | `id`, any of `credits`, `semester`, `course_type`, `programmes` | A new semester re-checks every prerequisite of the course |
+| `add_requires` / `remove_requires` | `skill`, `requires` | `requires` may be a skill or a topic (a topic means all its skills) |
+| `add_material` | `course_id`, `title`, `text` | Cleaned (emails and roll numbers), cut at headings into chunks of up to 600 words, then tagged to **that course's** skills by code: does the chunk name the skill or one of its aliases? Each chunk becomes a `kg_notes` row with `covers` edges. |
+
+Worked examples, which the lab loads: [`prototype/api/course_change_examples/`](../../../prototype/api/course_change_examples/).
+Example 5 shows a refusal.
+
+## How to make a change
+
+**1. The lab page** (easiest). Start the stack (`cd prototype && docker compose up --build`) and open
+`http://localhost:8001/api/admin/course-changes/lab`. Pick an example, edit it, **Preview**, then **Apply**. The log
+below it has Revert, Replay and Export.
+
+**2. The API** (scripts, the admin console later):
+
+```
+POST /api/admin/course-changes/preview      body: a change set   → what it would do (nothing written)
+POST /api/admin/course-changes/apply        body: a change set   → applied, logged, follow-ups run
+GET  /api/admin/course-changes              ?graph=cs            → the log, newest first
+POST /api/admin/course-changes/{id}/revert                       → undo the newest change in its graph
+POST /api/admin/course-changes/replay       ?graph=cs            → re-apply after a graph reload
+GET  /api/admin/course-changes/export       ?graph=cs            → the log as change sets, for the graph owner
+GET  /api/admin/course-changes/examples                          → the example change sets
+```
+
+A refusal is HTTP 422 with `{"detail": {"message": "Nothing was changed.", "errors": [{"op": 0, "message": "..."}]}}`.
+
+**3. The command line** (offline, or for a batch kept in git):
+
+```
+python -m prototype.api.course_changes preview prototype/api/course_change_examples/1-new-course.json
+python -m prototype.api.course_changes apply   my-change.json
+python -m prototype.api.course_changes replay  --graph cs
+python -m prototype.api.course_changes export  --graph cs --out kg/cs/changes
+```
+
+From the command line, follow-ups don't run. The running server picks up the change on restart.
+
+**4. Adminer** still works for the four kinds `admin_edit.py` covers (its triggers queue them). Anything else edited in
+Adminer bypasses the checks and the log. **Prefer change sets.**
+
+## Files
+
+| File | What |
+|---|---|
+| `prototype/api/course_changes.py` | Ops, checks, preview, apply, revert, replay, export, follow-ups, `kg_reembed` job, API, command line |
+| `prototype/api/course_changes_lab.html` | The lab page |
+| `prototype/api/course_change_examples/*.json` | Example change sets |
+| `prototype/api/tests/test_course_changes.py` | Contract tests (need the compose `db`, like the others) |
+| `prototype/api/db.py`, `admin.py` | Two lines: the table's schema, and the router mounted under `/api/admin` |
+
+## What this prototype does not do yet
+
+- **Fold into the JSON.** Export writes change sets. A script that edits `kg/<folder>/courses/*.json` from them (and
+  runs `build.py` to check) is next. Until then, a `--reset` needs a **replay** straight after.
+- **Delete** a course, topic or skill. Revert undoes a whole set; retiring a node is a product question (what happens
+  to evidence on it?).
+- **PDFs and scans.** `add_material` takes text or Markdown. Reading PDFs and OCR is the shared stage S3 of the notes
+  pipeline plan, behind one reader interface. Course material at build time keeps the D002/D007 route.
+- **Elective slots, goal links (`needs`), questions, aliases on existing skills, `same_as`.** These are ops to add
+  once we agree the shape.
+- **Model help.** Tagging is code-only. A model could *propose* tags or skills for material that matched nothing,
+  shown for approval, never applied on its own.
+- **Several admins at once.** A module lock serialises changes; that is enough for the demo.
+- **Planner reload** builds the planner's world again (a few seconds). Fine for admin edits, not for a hot path.
+
+## Open questions for the team
+
+1. **Is the change set the one way to change course data at runtime,** with Adminer for viewing and the four existing
+   edits? (Graph owner, engine owner, tech-pm.)
+2. **Who folds exported changes into the JSON, and how often?** Is it before every seed export? (Graph owner.)
+3. **Should material added at runtime be marked `proposed`** until a person approves its tags? D004 has review status;
+   the tables dropped it (kg/SCHEMA.md "Review and trust labels").
+4. **Which ops are next:** elective slots, question add/edit (through the question bank gates, QB-02), goal links?
+5. **Do admin changes need a person's name in the log** (`author`)? Handles only, never names.

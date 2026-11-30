@@ -129,6 +129,8 @@ def migrate() -> None:
         if conn.execute("SELECT to_regclass('kg_notes')").fetchone()[0]:  # the graph seed may load later
             rag.sync_index(conn.cursor())  # p1.1: the notes' full-text index is built at startup, not on first use
         conn.execute(retrieve.SCHEMA)  # A3: S3's foreign-key indexes (IF NOT EXISTS), for tech-1 to lift
+        from prototype.api import course_changes  # 6.5: the course-data change log (kept on lab reset)
+        conn.execute(course_changes.SCHEMA)
         for mod in (behaviour, feedback, flags, admin_edit, progress):  # C2: p1_events, p1_sessions; B3: S5 and S6; C1: audit log, queue, trigger
             conn.execute(mod.SCHEMA)
         from prototype.api import context, jobs, threads  # Part 2 (context registers the job handlers)

@@ -1,0 +1,13 @@
+{
+  "graph": "cs",
+  "title": "Material for Algorithm (CSX06): a note on sorting",
+  "author": "tech-lead",
+  "ops": [
+    {
+      "op": "add_material",
+      "course_id": "CSX06",
+      "title": "Handout: sorting in practice",
+      "text": "# Comparison sorting\n\nMerge sort and heap sort take Big-O(n log n) time in the worst case. A comparison sort cannot beat n log n comparisons, which is why sorting in linear time needs extra assumptions about the keys.\n\n# Sorting in linear time\n\nCounting sort and radix sort run in linear time when keys are small integers. Radix sort relies on a stable sort for each digit."
+    }
+  ]
+}
