@@ -342,8 +342,8 @@
  * the two never compound. Disabled never presses.
  */
 html[data-edition='mvp'][data-look='ascii'] :is(a, button).row-card:active { transform: none; scale: var(--press-card); }
-html[data-edition='mvp'][data-look='ascii'] :is(.ch-card, .course.opens, .board-new, .mv-reply-step, .mv-askbar):not(:disabled):active { transform: none; scale: var(--press-card); }
-html[data-edition='mvp'] :is(.ch-card, .course.opens, .board-new, .mv-reply-step, .mv-askbar) { transition-property: transform, scale, background-color, border-color, color, box-shadow, opacity; }
+html[data-edition='mvp'][data-look='ascii'] :is(.ch-card, .course.opens, .board-new, .mv-reply-step):not(:disabled):active { transform: none; scale: var(--press-card); }
+html[data-edition='mvp'] :is(.ch-card, .course.opens, .board-new, .mv-reply-step) { transition-property: transform, scale, background-color, border-color, color, box-shadow, opacity; }
 html[data-edition='mvp'] :is(.ghost, .tool, .round, .h-tool, .corner, .mv-x, .swatch):not(:disabled):active { transform: scale(var(--press-icon)); }
 html[data-edition='mvp'] .spl-arrow:not(:disabled):active { scale: var(--press-icon); }
 html[data-edition='mvp'] :is(.glass-btn, .t-tab, .chip, .pick, .tabbar a, .ask-chips button, .any button, .why, .mv-time-chip, .mv-voice-opt, .mv-also-opt, .mv-opt, .mv-else-opt, .mv-else-btn):not(:disabled):active { transform: scale(var(--press-btn)); }

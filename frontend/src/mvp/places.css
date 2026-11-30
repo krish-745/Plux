@@ -7,8 +7,7 @@
 
 .mv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* /mvp has six places in the dock (§3.14): the capsule widens to hold them. */
-[data-edition='mvp'] .navp-bar.dock:not(.open) { width: calc(6 * 86.5px + 10px); }
+/* /mvp's six places (§3.14) live in the top nav (TabBar `top`, styled in mvp.css); the dock is the ask bar. */
 
 /* ---------- One frame for both places: one left edge, one header ---------- */
 .mv-place { max-width: 1120px; margin: 0 auto; padding-top: 104px; color: var(--text); }
