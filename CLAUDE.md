@@ -19,11 +19,12 @@ The PS beats everything else, and a dated decision beats an older doc line until
 
 ## How to work
 
-- **Start** with the `team-ops` standup (it fetches main, where `ops/` lives, and knows who you are from `git config funda.handle`) (under 10 lines). The first block of every session is real work; coordination stays at the edges.
+- **Start**: if the person hasn't run `/team-ops` (it fetches main, where `ops/` lives, and knows who you are from `git config funda.handle`), suggest it in one line. The first block of every session is real work; coordination stays at the edges.
 - **Send reading to Haiku.** Web research, paper and page extraction, and broad searches of the codebase or docs go to subagents with `model: haiku` (Explore for the repo, general-purpose for the web). Run several at once, and have each return its conclusions with sources, not raw dumps. Judgement, writing and edits stay in the main session. Interview recordings and transcripts never go to any agent in a repo session.
 - **Recall, then read.** Ask the brain first (`entire brain recall "<question>" --json`, free and local), then open only the file you need. `scripts/context-budget.sh` keeps every doc loadable.
 - **Stay in your stream** (D007). Each path has one owning stream (`ops/streams.yaml`). Work on a `wbs/<stream>.<package>-<slug>` branch, link it to your stream's trail (`entire trail link`), and run `scripts/overlap-check.sh` before opening one. To change another stream's paths, file a task to its owner.
 - **Two checks on your work.** Run `/advisor opus` once per session: it reviews the whole session before you commit to an approach and again before you call something done. It never gives the score. Scores come from evals (`evals/`, tech-pm's trail findings) and, for taste, the blind `fresh-eyes` reviewer.
+- **UI work loads the design floor on its own.** Before any edit to `frontend/` screens or styles, read the `design` skill and `.claude/skills/impeccable/reference/craft-floor.md` without being asked (the one exception to "skills run by name only"). `scripts/slop-hook.sh` checks every UI edit after the fact. Never run impeccable's launcher.
 - **Take a task** from `ops/tasks/`. It says when it's done. Find or write the check first (a test or eval), then build in small steps until it passes.
 - **Link, don't copy.** Skills, tasks and notes point to the doc that holds a fact. Never restate it.
 - **No inherited spec.** The product is the team's to define. Don't assume a feature or concept exists until the team agrees it. The PS leads run `scripts/bias-check.sh` to keep an earlier private draft from leaking in.
@@ -32,10 +33,10 @@ The PS beats everything else, and a dated decision beats an older doc line until
 - **Write for the team.** Replies to people use short sentences and everyday words. Lead with what changed and what they need to do. Put hashes, paths and IDs at the end, not in the middle of a sentence.
 - **Do, then report** inside the person's own stream. Ask first when work touches another stream, an agreed principle, or can't be undone.
 - **Never cut a feature the product lead asked for.** List the cut you'd propose, with its cost and saving, and let them decide.
-- **Judge-facing words** (pitch, deck, report, README, demo script, in-product copy) get a `/humanizer` pass.
+- **Judge-facing words** (pitch, deck, report, README, demo script, in-product copy) get a `/humanizer` pass (suggest it; skills run by name only).
 - **Escalate early.** Product, design, frontend, survey and team systems: the product lead. Architecture, backend, models, data and evals: the tech lead. Scope or rubric trade-offs: both.
 
-Skills: `team-ops` (start, end, tasks), `pulse` (a lead's check-in), `product` (ideas, research, thinking), `engineering` (code, LLM calls, evals, learning and memory logic), `design` (screens and copy). Background reading: `docs/reading/`.
+Skills run by name only (`/name`); to use one mid-task, read its `SKILL.md`. `/team-ops` (start, end, tasks), `/pulse` (a lead's check-in), `/product` (ideas, research, thinking), `/engineering` (code, LLM calls, evals, learning and memory logic), `/design` (screens and copy). Background reading: `docs/reading/`.
 
 ## Never
 
@@ -51,5 +52,4 @@ Skills: `team-ops` (start, end, tasks), `pulse` (a lead's check-in), `product` (
 
 <!-- entire-agent:begin -->
 Read .entire/agent-guide.md for this repository's workflow, source inspection, and verification guidance.
-@.entire/agent-guide.md
 <!-- entire-agent:end -->

@@ -25,6 +25,16 @@
           }
         ],
         "matcher": "Skill"
+      },
+      {
+        "hooks": [
+          {
+            "command": "sh -c 'exec \"$(git rev-parse --show-toplevel)/scripts/slop-hook.sh\"'",
+            "timeout": 10,
+            "type": "command"
+          }
+        ],
+        "matcher": "Edit|Write|MultiEdit"
       }
     ],
     "PreToolUse": [

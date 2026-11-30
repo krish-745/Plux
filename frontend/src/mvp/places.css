@@ -10,7 +10,7 @@
 /* /mvp's six places (§3.14) live in the top nav (TabBar `top`, styled in mvp.css); the dock is the ask bar. */
 
 /* ---------- One frame for both places: one left edge, one header ---------- */
-.mv-place { max-width: 1120px; margin: 0 auto; padding-top: 104px; color: var(--text); }
+.mv-place { max-width: 1120px; margin: 0 auto; padding-top: 104px; padding-bottom: 164px; color: var(--text); }
 .mv-place-head { display: grid; gap: 6px; margin-bottom: 28px; }
 .mv-place-head h1 { margin: 0; font-size: clamp(36px, 3.2vw, 46px); line-height: 1.08; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
 .mv-place-head > p:not(.an-eyebrow) { margin: 0; max-width: 40em; color: var(--soft); font-size: 16px; line-height: 1.45; }
