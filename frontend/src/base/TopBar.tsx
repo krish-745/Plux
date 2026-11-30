@@ -165,6 +165,7 @@ export default function TopBar({ screen }: { screen: string }) {
         <a href="#today" className="mark" aria-label="Funda home">
           <Logo live />
         </a>
+        {mvp && <TabBar screen={screen} top />}
         <div className="meters">
           <span className="m-flame" tabIndex={0} onPointerEnter={() => feel_('proven')}>
             <Icon name="flame" bold size={18} />
@@ -212,12 +213,6 @@ export default function TopBar({ screen }: { screen: string }) {
 
       <div className={cx('navp', { open, listening })}>
         {mvp && open && said && <DockReply q={said.q} r={said.r} onClose={() => setSaid(null)} />}
-        {/* H6: on Today at rest, the dock says it's there: one line that opens it. */}
-        {mvp && home && !open && (
-          <button type="button" className="mv-askbar" onClick={reveal}>
-            <Icon name="mic" size={16} /> Ask me anything <kbd>/</kbd>
-          </button>
-        )}
         <div className="navp-chips" inert={!open}>
           {chips.map((c, i) => (
             <button key={c} type="button" style={{ '--i': i } as CSSProperties} onClick={() => chip(c)}>
@@ -235,7 +230,16 @@ export default function TopBar({ screen }: { screen: string }) {
             go()
           }}
         >
-          <TabBar screen={screen} inert={open} />
+          {/* On /mvp the tabs live in the header, so at rest the capsule is the ask bar itself and opens in place. */}
+          {mvp ? (
+            <button type="button" className="mv-dock-rest" onClick={reveal} tabIndex={open ? -1 : 0} aria-hidden={open || undefined}>
+              <Icon name="mic" size={16} />
+              <span>Ask me anything</span>
+              <kbd>/</kbd>
+            </button>
+          ) : (
+            <TabBar screen={screen} inert={open} />
+          )}
           <div className="field" inert={!open}>
             <input ref={input} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="What do you need help with?" aria-label="Your question" />
           </div>

@@ -451,13 +451,55 @@
   .mv-peek-tile { scroll-snap-align: start; }
 }
 
-/* H6: the dock's collapsed bar on Today, one line above the tab bar. */
-.mv-askbar { display: inline-flex; align-items: center; gap: 8px; width: 356px; max-width: calc(100vw - 32px); height: 44px; margin-bottom: 8px; padding: 0 16px; border-radius: 80px; background: var(--glass); border: 1px solid var(--glass-line); color: var(--soft); font-size: 15px; font-weight: 600; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); transition: color 150ms ease, background-color 150ms ease, transform 150ms var(--ease-settle); }
-.mv-askbar kbd { margin-left: auto; padding: 1px 7px; border-radius: 6px; font: inherit; font-size: 12.5px; color: var(--faint); box-shadow: inset 0 0 0 1px var(--glass-line); }
-@media (hover: hover) { .mv-askbar:hover { color: var(--text); background: var(--glass-on); } }
-.mv-askbar:active { transform: scale(0.98); }
-.mv-askbar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (hover: none) { .mv-askbar kbd { display: none; } }
+/* ── The top nav: icons in one capsule centred in the header, on the header's quiet material. The page you're on shows
+      its name on the paper pill; any other tab grows its name while you point at it or tab to it. It centres on its
+      resting width (--rest, measured in TabBar), so a growing name only pushes right, never the icon under the cursor;
+      changing page re-centres it with one short glide. ── */
+.mv-topnav { --rest: 300px; position: absolute; left: 50%; top: 50%; translate: calc(var(--rest) / -2) -50%; }
+.mv-topnav[data-ready] { transition: translate 260ms var(--ease-settle); }
+.mv-topnav ul { display: flex; align-items: center; gap: 2px; height: 48px; margin: 0; padding: 3px; list-style: none; border-radius: 80px; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-near); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+[data-look='ascii'] .mv-topnav ul { border-color: var(--quiet-line); background: var(--quiet-fill); box-shadow: none; }
+.mv-topnav a { display: inline-flex; align-items: center; height: 40px; padding: 0 10px; border-radius: 80px; color: var(--icon); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: color 150ms ease, background-color 150ms ease, box-shadow 150ms ease, scale 150ms var(--ease-settle); }
+.mv-topnav a svg { flex: none; transition: scale 240ms var(--ease-spring); }
+/* The name folds to nothing with a grid track, so the capsule's width follows it with no measuring. */
+.mv-tn-label { display: grid; grid-template-columns: 0fr; transition: grid-template-columns 150ms var(--ease-settle); }
+.mv-tn-label > span { min-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; filter: blur(2px); translate: -4px 0; transition: opacity 100ms ease, filter 100ms ease, translate 150ms var(--ease-settle); }
+/* The name's own box keeps its gap whether folded or not, so its width can be measured at rest. */
+.mv-tn-label > span > span { display: block; width: max-content; padding: 0 2px 0 8px; font-size: 14px; font-weight: 700; letter-spacing: 0.1px; }
+/* Open: arriving is a touch slower than leaving, and the words land just after the room opens for them. */
+.mv-topnav a.on .mv-tn-label, .mv-topnav a:focus-visible .mv-tn-label { grid-template-columns: 1fr; transition-duration: 220ms; }
+.mv-topnav a.on .mv-tn-label > span, .mv-topnav a:focus-visible .mv-tn-label > span { opacity: 1; filter: none; translate: 0 0; transition: opacity 180ms ease 40ms, filter 180ms ease 40ms, translate 220ms var(--ease-settle); }
+@media (hover: hover) and (pointer: fine) {
+  .mv-topnav a:hover .mv-tn-label { grid-template-columns: 1fr; transition-duration: 220ms; }
+  .mv-topnav a:hover .mv-tn-label > span { opacity: 1; filter: none; translate: 0 0; transition: opacity 180ms ease 40ms, filter 180ms ease 40ms, translate 220ms var(--ease-settle); }
+  .mv-topnav a:not(.on):hover { color: var(--icon-on); background: var(--glass-on); }
+  /* The icon answers the pointer first, a small lift before the name arrives. */
+  .mv-topnav a:not(.on):hover svg { scale: 1.08; }
+}
+.mv-topnav a:active { scale: 0.96; }
+/* Where you are: a paper pill, the one bright thing in the header. It lands with a small settle when you arrive. */
+.mv-topnav a.on { color: var(--text); background: var(--glass-on); }
+[data-look='ascii'] .mv-topnav a.on { color: var(--ink-on-paper); background: var(--paper); box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.12), 0 6px 16px -8px rgb(0 0 0 / 0.6); }
+.mv-topnav a.on { animation: mv-tn-land 260ms var(--ease-settle); }
+@keyframes mv-tn-land { from { scale: 0.94; } }
+.mv-topnav a:focus-visible { outline: 2px solid var(--ring, var(--accent)); outline-offset: 2px; }
+
+/* The dock at rest on /mvp: the ask bar itself, one capsule that opens into the prompt in place. */
+[data-edition='mvp'] .navp-bar.dock { transition: width var(--morph) var(--ease-settle), height var(--morph) var(--ease-settle), background var(--morph) ease, border-color var(--morph) ease; }
+[data-edition='mvp'] .navp-bar.dock:not(.open) { width: 356px; height: 52px; }
+.mv-dock-rest { position: absolute; inset: 3px; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 0 10px 0 16px; border-radius: 80px; color: var(--soft); font-size: 15px; font-weight: 600; transition: opacity 240ms ease 80ms, filter 240ms ease 80ms, color 150ms ease, background-color 150ms ease, scale 150ms var(--ease-settle); }
+.mv-dock-rest kbd { margin-left: auto; padding: 1px 7px; border-radius: 6px; font: inherit; font-size: 12.5px; color: var(--faint); box-shadow: inset 0 0 0 1px var(--glass-line); }
+@media (hover: hover) and (pointer: fine) { .mv-dock-rest:hover { color: var(--text); background: var(--glass-on); } }
+.mv-dock-rest:active { scale: 0.98; }
+.mv-dock-rest:focus-visible { outline: 2px solid var(--ring, var(--accent)); outline-offset: 2px; }
+.navp-bar.open .mv-dock-rest { opacity: 0; filter: blur(4px); pointer-events: none; transition: opacity 150ms ease, filter 150ms ease; }
+@media (hover: none) { .mv-dock-rest kbd { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mv-topnav, .mv-topnav a, .mv-topnav a svg, .mv-tn-label, .mv-tn-label > span, .mv-dock-rest { transition-property: opacity, color, background-color; }
+  .mv-topnav a.on { animation: none; }
+  .mv-tn-label > span { filter: none; translate: 0 0; }
+}
 /* Room for the tiles and the ask bar without scrolling at 1440x900: the professor sits a little higher. */
 @media (min-width: 901px) {
   [data-edition='mvp'] .mascot.centre { --my: clamp(18px, 2.4vh, 64px); }
@@ -1058,3 +1100,10 @@ html:has(.mv-intro[data-step='0']) .bar button[title='Voice']::after { content: 
 /* History: a fixed date column so every title starts on one edge; the History toggle reads as on */
 .mv-plan .mv-h-row { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; }
 .mv-plan .mv-hist.on { background: var(--key-gloss, none), var(--primary, var(--paper)); color: var(--ground); opacity: 1; }
+
+/* The top nav holds the header's centre, so on Today the professor (and the page under it) sits one header lower.
+   The dock is now just the ask bar, 66px shorter, which gives the page that room back at the bottom. */
+@media (min-width: 901px) {
+  [data-edition='mvp'] .mascot.centre { --my: 80px; }
+  [data-edition='mvp'] .home.mv-solo .h-centre { padding-top: calc(clamp(184px, 22vh, 248px) + 62px); }
+}
