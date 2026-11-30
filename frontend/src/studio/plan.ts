@@ -1,6 +1,6 @@
 /**
- * What PRD v2 still needs from design, view by view. Generated from `ops/design-gaps-prd-v2.md` (section 2) on
- * 2026-11-30; regenerate when that note changes, don't edit rows here. The review strip and the Studio read it.
+ * What PRD v2 still needs from design, view by view. Generated from `ops/design-gaps-prd-v2.md` (section 2) by
+ * `node tools/gen-plan.mjs`; regenerate when that note changes, don't edit rows here. The review strip and the Studio read it.
  */
 export interface PlannedView {
   id: string
@@ -93,89 +93,89 @@ export const PLACES: Place[] = [
       {
         "id": "today-today-layout",
         "name": "Today layout",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "NAV-07, R-227",
-        "lacking": "Today has hand cards, Coming up, change cards, readiness. PRD wants one question, one next step, one \"Also waiting\" line with counts, and one number (proofs this week) plus the weekly ring. Today has more than that and needs cutting down",
+        "lacking": "Built: one question, one next step, one \"Also waiting\" line with counts (deck, to-dos, changes, packs), proofs this week with the ring. See ops/handoffs/2026-12-01-prd-v2-build.md",
         "pri": "D1"
       },
       {
         "id": "today-daily-deck-swipe",
         "name": "Daily Deck (swipe)",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "DLY-01 to DLY-07, R-032, R-031",
-        "lacking": "Swipe cards: recall, teach-back, chocolate problem, outside check-in, insider, quest. Confidence tap. Finished-deck state. Exam-week quiet",
+        "lacking": "Built (Today.tsx DailyDeck), plus the class recap card",
         "pri": "D0"
       },
       {
         "id": "today-proactive-to-dos",
         "name": "Proactive to-dos",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "TODO-01 to TODO-04, R-038, R-125",
-        "lacking": "Coming up rows exist. Needs the to-do card (kind, why, place, time, how it's checked), Accept / Skip this with a reason, \"Why this?\", and the return check",
+        "lacking": "Built (Today.tsx TodoList): card, Accept / Skip with a reason, \"Why this?\", return check",
         "pri": "D0"
       },
       {
         "id": "today-comeback",
         "name": "Comeback",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "CMB-01 to CMB-04, R-048, R-195",
-        "lacking": "\"Glad you're back\" pose, warm-up question, optional \"what got in the way?\", smaller Today. Never a missed-day count",
+        "lacking": "Built, now triggered by the CMB-01 lapse line (rhythm.ts)",
         "pri": "D0"
       },
       {
         "id": "today-streak-weekly-ring-stop-line",
         "name": "Streak, weekly ring, stop line",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "ECO-04, ECO-06, R-035, R-156, R-196",
-        "lacking": "Points and streak in the top bar. Needs the weekly ring with a 4-day target, the stop line with \"Keep going\", exam-day freeze",
+        "lacking": "Ring with the week target; stop line with \"Keep going\" (points halve, ECO-10); exam and weather days excused from the gap",
         "pri": "D1"
       },
       {
         "id": "today-packs",
         "name": "Packs",
-        "status": "Elsewhere (holo branch)",
+        "status": "Exists",
         "rows": "PACK-01 to PACK-09, R-150",
-        "lacking": "Holo pack opening is built. Needs charging and charged states, long-press contents, bronze, silver and gold looks, exam-week quiet",
+        "lacking": "Shelf (#today/packs): charging and charged, long-press contents, bronze, silver, gold, exam-week quiet; opens with the holo pack",
         "pri": "D1"
       },
       {
         "id": "today-exam-countdown",
         "name": "Exam countdown",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "EXM-02, R-192",
-        "lacking": "A hard-coded mid-sem line. Needs real dates only, \"When's your DS mid-sem?\" ask, the after-exam \"Which topics came up?\"",
+        "lacking": "Header tile from real dates only, \"When's your DS mid-sem?\" ask, after-exam pick-up (R-313). Exam mode reordering the plan is deferred (handoff)",
         "pri": "D1"
       },
       {
         "id": "today-continuity-lines",
         "name": "Continuity lines",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "KNW-20 to KNW-29, R-313, R-314",
-        "lacking": "Session-start line, promise-due chips, exam-passed chips, life-event line. One line, once, by code",
+        "lacking": "Exam, promise and life-event lines, one a day, by code (rhythm.ts)",
         "pri": "D1"
       },
       {
         "id": "today-weekly-reckoning",
         "name": "Weekly reckoning",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "OUT-13, KNW-25, PLX-10",
-        "lacking": "Monday: planned, proven, changed, one pattern, \"anything outside?\"",
+        "lacking": "#today/week: day tiles, kept of planned, one pattern (3+ instances), \"anything outside?\"",
         "pri": "D2"
       },
       {
         "id": "today-campus-weather",
         "name": "Campus weather",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "OUT-12, R-143",
-        "lacking": "\"This week is mad\" link, 5-minute dose, what slips",
+        "lacking": "\"Slammed this week\": 5-minute dose, what slips, Undo",
         "pri": "D2"
       },
       {
         "id": "today-class-recap-ics-booking",
         "name": "Class recap, .ics, booking",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "CLS-01, REM-01, REM-02, R-161, R-162, R-220",
-        "lacking": "Recap card after a class; end-of-session \"Next: {moment}?\" with a download",
+        "lacking": "Recap cards after a timetabled class; \"Book the next one\" downloads an .ics made in the browser",
         "pri": "D2"
       }
     ]
@@ -320,7 +320,7 @@ export const PLACES: Place[] = [
     "id": "arena",
     "label": "Arena",
     "isNew": true,
-    "screen": null,
+    "screen": "arena",
     "views": [
       {
         "id": "arena-arena-home",
@@ -384,7 +384,7 @@ export const PLACES: Place[] = [
     "id": "notebook",
     "label": "Notebook",
     "isNew": true,
-    "screen": null,
+    "screen": "notebook",
     "views": [
       {
         "id": "notebook-course-notebook-slice-a",
@@ -507,7 +507,7 @@ export const PLACES: Place[] = [
         "pri": "D1 (if the spike passed)"
       },
       {
-        "id": "dock-off-the-record-keep-this-abuse-and-distr",
+        "id": "dock-off-the-record-keep-this-abuse-and-distress-lines",
         "name": "Off the record, Keep this, abuse and distress lines",
         "status": "Missing",
         "rows": "KNW-32, KNW-35, PLX-02, PLX-06, R-303, R-306",

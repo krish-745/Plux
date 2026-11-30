@@ -38,17 +38,17 @@ These cut across every place. Fix them first, or every screen below needs rework
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Today layout | Partial | NAV-07, R-227 | Today has hand cards, Coming up, change cards, readiness. PRD wants one question, one next step, one "Also waiting" line with counts, and one number (proofs this week) plus the weekly ring. Today has more than that and needs cutting down | D1 |
-| Daily Deck (swipe) | Missing | DLY-01 to DLY-07, R-032, R-031 | Swipe cards: recall, teach-back, chocolate problem, outside check-in, insider, quest. Confidence tap. Finished-deck state. Exam-week quiet | **D0** |
-| Proactive to-dos | Partial | TODO-01 to TODO-04, R-038, R-125 | Coming up rows exist. Needs the to-do card (kind, why, place, time, how it's checked), Accept / Skip this with a reason, "Why this?", and the return check | **D0** |
-| Comeback | Missing | CMB-01 to CMB-04, R-048, R-195 | "Glad you're back" pose, warm-up question, optional "what got in the way?", smaller Today. Never a missed-day count | **D0** |
-| Streak, weekly ring, stop line | Partial | ECO-04, ECO-06, R-035, R-156, R-196 | Points and streak in the top bar. Needs the weekly ring with a 4-day target, the stop line with "Keep going", exam-day freeze | D1 |
-| Packs | Elsewhere (holo branch) | PACK-01 to PACK-09, R-150 | Holo pack opening is built. Needs charging and charged states, long-press contents, bronze, silver and gold looks, exam-week quiet | D1 |
-| Exam countdown | Partial | EXM-02, R-192 | A hard-coded mid-sem line. Needs real dates only, "When's your DS mid-sem?" ask, the after-exam "Which topics came up?" | D1 |
-| Continuity lines | Missing | KNW-20 to KNW-29, R-313, R-314 | Session-start line, promise-due chips, exam-passed chips, life-event line. One line, once, by code | D1 |
-| Weekly reckoning | Missing | OUT-13, KNW-25, PLX-10 | Monday: planned, proven, changed, one pattern, "anything outside?" | D2 |
-| Campus weather | Missing | OUT-12, R-143 | "This week is mad" link, 5-minute dose, what slips | D2 |
-| Class recap, .ics, booking | Missing | CLS-01, REM-01, REM-02, R-161, R-162, R-220 | Recap card after a class; end-of-session "Next: {moment}?" with a download | D2 |
+| Today layout | Exists | NAV-07, R-227 | Built: one question, one next step, one "Also waiting" line with counts (deck, to-dos, changes, packs), proofs this week with the ring. See ops/handoffs/2026-12-01-prd-v2-build.md | D1 |
+| Daily Deck (swipe) | Exists | DLY-01 to DLY-07, R-032, R-031 | Built (Today.tsx DailyDeck), plus the class recap card | **D0** |
+| Proactive to-dos | Exists | TODO-01 to TODO-04, R-038, R-125 | Built (Today.tsx TodoList): card, Accept / Skip with a reason, "Why this?", return check | **D0** |
+| Comeback | Exists | CMB-01 to CMB-04, R-048, R-195 | Built, now triggered by the CMB-01 lapse line (rhythm.ts) | **D0** |
+| Streak, weekly ring, stop line | Exists | ECO-04, ECO-06, R-035, R-156, R-196 | Ring with the week target; stop line with "Keep going" (points halve, ECO-10); exam and weather days excused from the gap | D1 |
+| Packs | Exists | PACK-01 to PACK-09, R-150 | Shelf (#today/packs): charging and charged, long-press contents, bronze, silver, gold, exam-week quiet; opens with the holo pack | D1 |
+| Exam countdown | Exists | EXM-02, R-192 | Header tile from real dates only, "When's your DS mid-sem?" ask, after-exam pick-up (R-313). Exam mode reordering the plan is deferred (handoff) | D1 |
+| Continuity lines | Exists | KNW-20 to KNW-29, R-313, R-314 | Exam, promise and life-event lines, one a day, by code (rhythm.ts) | D1 |
+| Weekly reckoning | Exists | OUT-13, KNW-25, PLX-10 | #today/week: day tiles, kept of planned, one pattern (3+ instances), "anything outside?" | D2 |
+| Campus weather | Exists | OUT-12, R-143 | "Slammed this week": 5-minute dose, what slips, Undo | D2 |
+| Class recap, .ics, booking | Exists | CLS-01, REM-01, REM-02, R-161, R-162, R-220 | Recap cards after a timetabled class; "Book the next one" downloads an .ics made in the browser | D2 |
 
 ### Plan
 

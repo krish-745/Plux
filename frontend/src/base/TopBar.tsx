@@ -1,3 +1,4 @@
+import { ExamTile } from '@/mvp/TodayMore'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Count from './Count'
 import Guide, { type GuideHandle } from './Guide'
@@ -218,6 +219,7 @@ export default function TopBar({ screen }: { screen: string }) {
         </a>
         {mvp && <TabBar screen={screen} top />}
         <div className="meters">
+          {mvp && <ExamTile />}
           <span className="m-flame" tabIndex={0} onPointerEnter={() => feel_('proven')}>
             <Icon name="flame" bold size={18} />
             <Count value={journey.streak} />

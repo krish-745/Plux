@@ -8,7 +8,7 @@
  */
 import { proxy } from 'valtio/vanilla'
 import { activeSkills, goalName, journey, persona, setProof, testable, type PersonaId, type Skill } from '@/base/journey'
-import { phaseOn, MIDSEM } from './calendar'
+import { classOn, phaseOn, MIDSEM } from './calendar'
 import { TEST_OUT, type Question } from './checks'
 import { record } from './evidence'
 import { dayLabel, log } from './log'
@@ -24,7 +24,7 @@ export function pass() {
 }
 
 /* ── the deck ─────────────────────────────────────────── */
-export type Kind = 'recall' | 'teach' | 'chocolate' | 'checkin' | 'insider' | 'quest'
+export type Kind = 'recall' | 'teach' | 'chocolate' | 'checkin' | 'insider' | 'quest' | 'recap'
 export interface DeckCard {
   id: string
   kind: Kind
@@ -38,7 +38,7 @@ export interface DeckCard {
   due?: string
   optional?: boolean
 }
-export const KIND_WORD: Record<Kind, string> = { recall: 'Recall', teach: 'Teach it back', chocolate: 'Chocolate problem', checkin: 'Outside check-in', insider: 'Insider', quest: 'Quest' }
+export const KIND_WORD: Record<Kind, string> = { recall: 'Recall', teach: 'Teach it back', chocolate: 'Chocolate problem', checkin: 'Outside check-in', insider: 'Insider', quest: 'Quest', recap: 'Class recap' }
 
 const INSIDER: Record<PersonaId, { title: string; line: string; source: string }[]> = {
   sde: [
@@ -74,6 +74,10 @@ export function buildDeck(day = log.today, cards: Skill[] = activeSkills(), who:
   }
   /* an uncheckable card in the plan gets the teach-back even if it isn't due, so the deck grows the bank (DLY-07) */
   if (blank && !out.some((c) => c.skill === blank.id)) out.push({ id: `teach-${blank.id}`, kind: 'teach', skill: blank.id, title: blank.t, line: 'No question for this yet. Explain it in two lines, as if to a junior.' })
+  /* CLS-01 class recap: after a timetabled class, two quick questions on that lecture's topic, so the degree course gets evidence */
+  const cls = who === 'sde' ? classOn(day) : null
+  const recapQs = cls ? TEST_OUT[cls.card] ?? [] : []
+  recapQs.slice(0, 2).forEach((q, i) => out.push({ id: `recap-${day}-${i}`, kind: 'recap', skill: cls!.card, title: `After today’s ${cls!.t} class`, line: i === 0 ? 'Two quick ones on the lecture. This is the first.' : 'And the second one.', q }))
   /* DLY-02 chocolate problem, optional: a harder question on a proven card */
   const proven = cards.filter((s) => s.proof === 'proven' && TEST_OUT[s.id])
   const choc = proven[seed(`c${day}`) % Math.max(1, proven.length)]

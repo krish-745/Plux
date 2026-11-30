@@ -17,6 +17,7 @@ import { useTrack } from '@/base/store'
 import { feel, rest } from '@/base/theme'
 import { KIND_WORD, SKIP_WHY, GOT_IN_WAY, WEEK_TARGET, acceptTodo, answer, todaysDeck, checkTodo, comeback, deckState, finish, examWeek, gotInWay, keepCard, left, openTodos, pass, proofDays, skip, skipTodo, teachBack, todos, warmUp, week, type DeckCard, type Todo } from './deck'
 import { log, openChanges } from './log'
+import { packsQuiet, spend, unopened, packs } from './rhythm'
 import { ProtoPicker, useVariant } from './ProtoPicker'
 import './screens-b.css'
 
@@ -40,19 +41,21 @@ export function WeekRing({ size = 44 }: { size?: number }) {
 
 /** One object: the ring with proofs this week, then "Also waiting" with counts, each opening its own page. */
 export function WeekBar({ small = false }: { small?: boolean }) {
-  useTrack(week, log, deckState, todos, journey)
+  useTrack(week, log, deckState, todos, journey, packs)
   const deck = left(todaysDeck())
   const changes = openChanges().length
   const tds = openTodos().filter((t) => t.state === 'open').length
   const waiting = [
     { href: '#today/deck', n: small ? Math.min(deck.length, 2) : deck.length, one: 'card in the deck', many: 'cards in the deck' },
     { href: '#today/coming', n: small ? 0 : tds, one: 'to-do', many: 'to-dos' },
-    { href: '#today/changes', n: changes, one: 'change', many: 'changes' }
+    { href: '#today/changes', n: changes, one: 'change', many: 'changes' },
+    /* PACK-09: in exam weeks packs charge quietly and don't ask for attention here */
+    { href: '#today/packs', n: small || packsQuiet() ? 0 : unopened().length, one: 'pack', many: 'packs' }
   ].filter((w) => w.n > 0)
   const days = proofDays()
   return (
     <div className="b-week" data-req="NAV-07 ECO-04">
-      <a className="b-week-n" href="#you" aria-label={`${week.proofs} proofs this week, ${days} of ${WEEK_TARGET} days`}>
+      <a className="b-week-n" href="#today/week" aria-label={`${week.proofs} proofs this week, ${days} of ${WEEK_TARGET} days`}>
         <WeekRing />
         <span>
           <b>{week.proofs}</b>
@@ -100,7 +103,7 @@ export function FirstQuestion({ card, onDone, warm }: { card: DeckCard; onDone: 
   }
   return (
     <section className="b-door" aria-label={warm ? 'Warm-up question' : 'Today’s first question'} data-req={warm ? 'CMB-03' : 'LOOP-28'}>
-      <p className="b-kicker">{warm ? 'Back. One question to warm up?' : `${card.title} · one question to start`}</p>
+      <p className="b-say">{warm ? 'Back. One question to warm up?' : `${card.title} first, one question to start.`}</p>
       <h1>{q.q}</h1>
       <div className="b-door-opts">
         {q.options.map((o, i) => (
@@ -114,6 +117,7 @@ export function FirstQuestion({ card, onDone, warm }: { card: DeckCard; onDone: 
               if (warm) {
                 if (i === q.right) pass()
               } else answer(card, i, true)
+              spend(1.5, i === q.right, i === q.right ? 10 : 0)
               feel(i === q.right ? 'right' : 'notYet', e.currentTarget)
             }}
           >
@@ -257,8 +261,8 @@ function Swipe({ card }: { card: DeckCard }) {
   )
 }
 
-const YES: Record<DeckCard['kind'], string> = { recall: 'Got it', teach: 'Teach it', chocolate: 'Open it', checkin: 'Did it', insider: 'Keep', quest: 'Accept' }
-const NO: Record<DeckCard['kind'], string> = { recall: 'Not sure', teach: 'Not now', chocolate: 'Skip', checkin: 'Not yet', insider: 'Meh', quest: 'Not this week' }
+const YES: Record<DeckCard['kind'], string> = { recap: 'Open it', recall: 'Got it', teach: 'Teach it', chocolate: 'Open it', checkin: 'Did it', insider: 'Keep', quest: 'Accept' }
+const NO: Record<DeckCard['kind'], string> = { recap: 'Not now', recall: 'Not sure', teach: 'Not now', chocolate: 'Skip', checkin: 'Not yet', insider: 'Meh', quest: 'Not this week' }
 
 /** The face of a card: what it is, why it's here, and the two answers. "Got it" is the confidence tap (DLY-06). */
 function Face({ card, onYes, onNo }: { card: DeckCard; onYes: () => void; onNo: () => void }) {
@@ -363,6 +367,7 @@ function Play({ card, flat = false, sure: said }: { card: DeckCard; flat?: boole
                 onClick={(e) => {
                   setPicked(i)
                   answer(card, i, !!sure)
+                  spend(1.5, i === q.right, i === q.right ? (card.kind === 'chocolate' ? 20 : 10) : 0)
                   feel(i === q.right ? 'right' : 'notYet', e.currentTarget)
                 }}
               >
@@ -482,7 +487,6 @@ export function Comeback() {
       <span className="b-stamp" aria-hidden="true">
         <Icon name="sunrise" size={28} />
       </span>
-      <p className="b-kicker">Comeback stamp</p>
       <h1>Glad you’re back.</h1>
       {note ? (
         <p className="b-note">{note}</p>
