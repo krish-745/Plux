@@ -45,3 +45,21 @@
 .logo .lg-drift-word.off { opacity: 0; }
 /* The drift trails a few pixels past the closing brace: let it, or the wind stops at a wall. */
 .logo[data-drift='braced'] { overflow: visible; }
+
+/* ---------- Card backs: the braced mark, still at rest, drifting while its card is hovered or focused ---------- */
+/* ASCII look only; the other looks keep their own slots. The crop (420×180) has the mark at the right and its trail at the
+   left, so the box is offset left by the trail's share to keep the mark itself centred. */
+.back-drift { display: none; }
+[data-look='ascii'] .back-drift { display: block; position: absolute; pointer-events: none; aspect-ratio: 420 / 180; }
+.back-drift .drift { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 180ms ease-out; }
+.back-drift .bd-loop { opacity: 0; }
+.back-drift[data-hot] .bd-loop { opacity: 1; }
+.back-drift[data-hot] .bd-loop + .bd-still, .back-drift[data-hot]:has(.bd-loop) .bd-still { opacity: 0; }
+
+/* The unlock slot on Plan: a card not yet in hand shows its back. Quiet emphasis stays (outline only); the mark is light
+   on the page, a little dimmer than the words so the name and price still lead. */
+[data-look='ascii'] .jt-grow { position: relative; isolation: isolate; align-content: end; padding-bottom: 14px; }
+[data-look='ascii'] .jt-grow-back { left: -6%; width: 112%; top: 12%; z-index: -1; opacity: 0.62; transition: opacity 180ms ease-out; }
+[data-look='ascii'] .jt-grow:is(:hover, :focus-visible) .jt-grow-back { opacity: 0.95; }
+/* The back says "a card to get" and the price says what it costs; the plus would sit on the mascot's chin. */
+[data-look='ascii'] .jt-grow > svg:first-of-type { display: none; }

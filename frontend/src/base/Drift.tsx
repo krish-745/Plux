@@ -91,3 +91,40 @@ function Loop({ id, on, className, style }: { id: string; on: boolean; className
     />
   )
 }
+
+/**
+ * A card back: the loop's own poster at rest, the loop while the card it sits in is hovered or focused (same frame, so
+ * the swap never shifts). The video mounts on the first hover only, so a grid of card backs loads one small image each;
+ * only the card under the pointer plays. Reduced motion keeps the poster.
+ */
+export function BackDrift({ loop = 'card-back-drift-loop', className }: { loop?: string; className?: string }) {
+  const box = useRef<HTMLSpanElement>(null)
+  const [hot, setHot] = useState(false)
+  const [woke, setWoke] = useState(false)
+  useState(ensureFilter)
+  useEffect(() => {
+    const host = box.current?.parentElement
+    if (!host) return
+    const on = () => {
+      setWoke(true)
+      setHot(true)
+    }
+    const off = () => setHot(false)
+    host.addEventListener('pointerenter', on)
+    host.addEventListener('pointerleave', off)
+    host.addEventListener('focusin', on)
+    host.addEventListener('focusout', off)
+    return () => {
+      host.removeEventListener('pointerenter', on)
+      host.removeEventListener('pointerleave', off)
+      host.removeEventListener('focusin', on)
+      host.removeEventListener('focusout', off)
+    }
+  }, [])
+  return (
+    <span ref={box} className={cx('back-drift', className)} data-hot={hot || undefined} aria-hidden="true">
+      <img className="drift drift-black bd-still" src={`${BASE}${loop}-poster.webp`} alt="" loading="lazy" decoding="async" draggable={false} />
+      {woke && !still() && <Drift id={loop} on={hot} className="bd-loop" />}
+    </span>
+  )
+}
