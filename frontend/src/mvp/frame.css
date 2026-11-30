@@ -1,0 +1,36 @@
+/*
+ * One page frame for every /mvp place (design: "one framework across tabs"). Before this, Plan was 1280 wide,
+ * Notebook 1180, Arena 1120 and You 1040, with three rail widths, three gaps and two header tops, so the page
+ * edges and the title moved every time you switched tabs.
+ *   --page-max   the outer width (40 px padding each side, so content is 1120)
+ *   --page-top   where every page's header starts, under the top nav
+ *   --mv-rail-w  Plan's rail and You's card; --mv-rail-gap the gap after any rail (Notebook's shelf too)
+ * Desktop only: the phone layouts in mvp.css stay as they are. Imported last in App.tsx so it wins on order.
+ */
+:root {
+  --page-max: 1200px;
+  --page-top: 96px;
+}
+
+@media (min-width: 901px) {
+  [data-edition='mvp'] .scene.plan.mv-plan,
+  [data-edition='mvp'] .scene.mv-place,
+  [data-edition='mvp'] .scene.you.mv {
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-top: var(--page-top);
+  }
+  [data-edition='mvp'] .scene.plan.mv-plan { grid-template-columns: var(--mv-rail-w, 272px) minmax(0, 1fr); column-gap: var(--mv-rail-gap, 40px); }
+  [data-edition='mvp'] .mv-rail, [data-edition='mvp'] .mv-shelf { top: var(--page-top); }
+
+  /* You: the same rail and gap as Plan, so the title lands on the same x on both pages */
+  [data-edition='mvp'] .scene.you.mv { grid-template-columns: var(--mv-rail-w, 272px) minmax(0, 1fr); gap: var(--mv-rail-gap, 40px); }
+  [data-edition='mvp'] .you.mv .you-left { top: var(--page-top); }
+  [data-edition='mvp'] .you.mv .me-disc { width: 180px; height: 180px; }
+
+  /* Notebook: the shelf stays a narrow list, but the gap after it matches the other rails */
+  [data-edition='mvp'] .mv-nb { max-width: none; gap: var(--mv-rail-gap, 40px); }
+}
+
+/* Plan: the first trail group had 20 px under the header, tighter than the 28 px every place head leaves */
+[data-edition='mvp'] .mv-plan .jt { margin-top: 28px; }

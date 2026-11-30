@@ -37,8 +37,8 @@ export function MvpDials() {
         'Arena orb (px)': [96, 64, 140, 4]
       },
       Sidebars: {
-        'Plan rail (px)': [276, 220, 340, 4],
-        'Plan gap (px)': [34, 16, 60, 2],
+        'Plan rail (px)': [272, 220, 340, 4],
+        'Plan gap (px)': [40, 16, 60, 2],
         'Notebook shelf (px)': [200, 150, 260, 4],
         'Board drawer (px)': [252, 180, 300, 4]
       },

@@ -61,6 +61,7 @@ import AgentLayer from '@/agent/AgentLayer'
 import Surface from '@/agent/Surface'
 import { agent, closeAgent } from '@/agent/agent'
 import { MvpDials, mvpDials } from '@/mvp/mvpDials'
+import '@/mvp/frame.css'
 
 const SCREENS = [
   { id: 'landing', label: 'Landing', c: LandingScreen },

@@ -392,3 +392,8 @@ html:has(.ag-fs) .ag-prompt-scrim { transition: none; opacity: 0; visibility: hi
   .vo-bloom, .vo-sky { transition: opacity 160ms ease; }
   .ag-prompt-scrim, .ag-prompt-hint, .ag-prompt-wave-frame { transition-duration: 100ms; }
 }
+
+/* In the narrow sidebar a next-step card stacks: the title gets the full width, the action sits under it (it was
+   squeezed to three lines beside "Open the lesson"). */
+.ag-side .mv-reply-step { flex-direction: column; align-items: flex-start; gap: 6px; }
+.ag-side .mv-reply-step b { text-wrap: pretty; }

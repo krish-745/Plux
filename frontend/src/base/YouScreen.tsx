@@ -74,7 +74,8 @@ export default function YouScreen() {
   return (
     <main className={cx('scene you', { mv: mvp })}>
       <aside className="you-left">
-        <TiltCard width={320} height={400} corner={28}>
+        {/* On /mvp the card is the shared rail width (frame.css), so the title lines up with Plan; / keeps 320 */}
+        <TiltCard width={mvp ? 272 : 320} height={mvp ? 340 : 400} corner={28}>
           <div className="me">
             {mvp ? (
               <h4>Riya</h4>
