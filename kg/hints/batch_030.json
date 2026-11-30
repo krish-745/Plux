@@ -1,0 +1,202 @@
+{
+ "n_csx07_46eb6c_dd8bae24_d1": {
+  "nudge": "The R-format fields are op, rs, rt, rd, shamt and funct, packed in that order.",
+  "step": "Fill each field with its value: the register numbers, zero for op and shamt, and add's function code. Then read the 32-bit word in hex. Rule out C: funct 34 is sub, not add."
+ },
+ "n_csx07_46eb6c_ded45a52_d1": {
+  "nudge": "Think about what a counter does with its states, compared with a register holding data.",
+  "step": "Check which option describes a fixed sequence of states driven by pulses. Rule out C: counters are clocked."
+ },
+ "n_csx07_46eb6c_ded7adbd_d1": {
+  "nudge": "The actual CPI adds stall cycles from each kind of miss to the ideal CPI.",
+  "step": "Work out the stalls from instruction misses, then the stalls from data misses, which apply only to loads and stores. Add both to the base CPI."
+ },
+ "n_csx07_46eb6c_deff148f_d1": {
+  "nudge": "Track each access against the cache slot its index selects.",
+  "step": "Compute each address's slot, then note whether the slot holds that address after each access. Count the misses at the end."
+ },
+ "n_csx07_46eb6c_df5ffa32_d1": {
+  "nudge": "Adding zero copies a value.",
+  "step": "Find the form of add that uses the zero register as one operand. Rule out D: a shift left by one doubles the value."
+ },
+ "n_csx07_46eb6c_df61f78d_d1": {
+  "nudge": "A negative two's complement number has a 1 in its top bit.",
+  "step": "Take the complement of the bits, add one, and read the magnitude. Rule out D: it ignores the sign bit."
+ },
+ "n_csx07_46eb6c_e0488fd4_d1": {
+  "nudge": "The ISA sits between hardware and software.",
+  "step": "Check which option describes the set of instructions a computer provides. Rule out C: clock speed is a property of the implementation."
+ },
+ "n_csx07_46eb6c_e095e605_d1": {
+  "nudge": "Each row where F is 1 gives one minterm.",
+  "step": "Write the binary value of each row where F is 1, then convert each to its minterm number. Rule out D: row 111 gives F equal to 0."
+ },
+ "n_csx07_46eb6c_e0d3b749_d1": {
+  "nudge": "Pipelining is easier when every instruction has the same length and layout.",
+  "step": "Think about how fetch and decode work with fixed-size instructions. Rule out A: variable lengths make fetch and decode harder."
+ },
+ "n_csx07_46eb6c_e10ca2ac_d1": {
+  "nudge": "A multiplexer chooses its input by the select line.",
+  "step": "Work out Y separately for S equal to 0 and for S equal to 1. Rule out D: it gives 0 when S is 1, not B."
+ },
+ "n_csx07_46eb6c_e10d2797_d1": {
+  "nudge": "After sign extension, the top bit of the 16-bit field sets the sign of the value.",
+  "step": "Invert the bits of the field, add one to get the magnitude, and apply the sign."
+ },
+ "n_csx07_46eb6c_e637fe16_d1": {
+  "nudge": "In a synchronous circuit, state changes happen only at clock pulses.",
+  "step": "Check which option ties state changes to clock edges. Rule out D: a sequential circuit always has storage."
+ },
+ "n_csx07_46eb6c_e66fe123_d1": {
+  "nudge": "Don't-care cells can be used to enlarge a group.",
+  "step": "Group the 1-cells together with the don't-care cells to find the simplest term. Rule out D: AC' misses minterm 5."
+ },
+ "n_csx07_46eb6c_e6dcc8ab_d1": {
+  "nudge": "A clear wired to each flip-flop's reset input acts without a clock edge.",
+  "step": "Consider whether an asynchronous reset has to wait for the clock. Rule out D: all four flip-flops reset together."
+ },
+ "n_csx07_46eb6c_e7384bf3_d1": {
+  "nudge": "The pipeline needs an instruction fetch and a data access in the same cycle.",
+  "step": "Think about what separate caches allow to happen at the same time. Rule out D: the data cache holds data, not only instructions."
+ },
+ "n_csx07_46eb6c_e7d5531f_d1": {
+  "nudge": "Power at low load is high compared with peak power, and that is the problem the data point to.",
+  "step": "Check which design goal would make power drop as load drops. Rule out D: the data show these machines spend most of their time at low load, so idle power matters."
+ },
+ "n_csx07_46eb6c_e964dd8f_d1": {
+  "nudge": "One method guarantees the minimum and the other trades that guarantee for speed.",
+  "step": "Check which method is a heuristic that gives near-optimal results quickly. Rule out D: the chart belongs to the exact method, not this one."
+ },
+ "n_csx07_46eb6c_ea74bc56_d1": {
+  "nudge": "An active-low asynchronous reset acts without waiting for the clock.",
+  "step": "Check what the reset input does as soon as it goes low. Rule out D: the output is defined by the table."
+ },
+ "n_csx07_46eb6c_ee7c8036_d1": {
+  "nudge": "Count the combinations for which A XOR x XOR y is 1.",
+  "step": "Split the work by the value of A, then count the input pairs that give the needed XOR."
+ },
+ "n_csx07_46eb6c_f127f13a_d1": {
+  "nudge": "A left shift moves each bit one place toward the top, and the serial input enters at the bottom.",
+  "step": "Apply one left shift to 1010, drop the top bit, and bring the serial 1 in at the bottom. Read the result in decimal."
+ },
+ "n_csx07_46eb6c_f1857ef1_d1": {
+  "nudge": "The register is signed, so think about what the bit pattern 1111 means in the comparison.",
+  "step": "Compare the signed value of s with 1 and see which branch of the conditional runs. Rule out C: x would need an undriven input."
+ },
+ "n_csx07_46eb6c_f18889ea_d1": {
+  "nudge": "A branch on equal depends on whether the two operands match.",
+  "step": "Subtract the operands and check the output that shows a zero result. Rule out D: the sign bit does not show equality."
+ },
+ "n_csx07_46eb6c_f18e7552_d1": {
+  "nudge": "A primitive not gate lists its output first, then its single input.",
+  "step": "Check what I1 receives when the input is S. Rule out D: S XOR B uses another signal the gate does not have."
+ },
+ "n_csx07_46eb6c_f2337153_d1": {
+  "nudge": "The control unit reads different instruction fields for different instruction types.",
+  "step": "Check which field the ALU control reads for R-type instructions. Rule out D: R-type instructions do not use an immediate."
+ },
+ "n_csx07_46eb6c_f29d6ae3_d1": {
+  "nudge": "The branch target is measured from the next instruction's address, with the offset scaled by four.",
+  "step": "Multiply the offset by four and add it to the address of the next instruction."
+ },
+ "n_csx07_46eb6c_f30d07a7_d1": {
+  "nudge": "Each decade counter needs one flip-flop for each bit of its BCD code.",
+  "step": "Multiply the number of decades by the number of bits in each decade's code."
+ },
+ "n_csx07_46eb6c_f30dfa27_d1": {
+  "nudge": "Subtraction uses two's complement, which needs a complement and an extra one.",
+  "step": "Check how one control line can flip each bit of B and set the carry-in. Rule out D: AND gives a bitwise result, not a subtraction."
+ },
+ "n_csx07_46eb6c_f6b85fca_d1": {
+  "nudge": "A clock period must give the slowest path time to settle.",
+  "step": "Compare the delays of the three paths and choose the one that sets the limit."
+ },
+ "n_csx07_46eb6c_f995e52e_d1": {
+  "nudge": "The largest value of one BCD digit is nine.",
+  "step": "Add two nines and the input carry."
+ },
+ "n_csx07_46eb6c_f9fd7f49_d1": {
+  "nudge": "The PC source selects the branch target only when the branch is actually taken.",
+  "step": "Check which two signals must both be true to choose the target. Rule out B: RegWrite does not decide the PC."
+ },
+ "n_csx07_46eb6c_ff46bf0a_d1": {
+  "nudge": "A rising-edge register copies its input at the instant of the rising edge.",
+  "step": "Check the value of D at that edge. Rule out C: a rising-edge register does not wait for a falling edge."
+ },
+ "n_csx07_46eb6c_ffa028e4_d1": {
+  "nudge": "Each input can be 0 or 1, so the table has a power of two rows.",
+  "step": "Work out two raised to the number of inputs. Rule out B: eight is two raised to the number of outputs."
+ },
+ "n_csx07_5f082b_10e3413a_d1": {
+  "nudge": "Check the minterms each term covers against the list for f.",
+  "step": "Work out which minterms C' covers, then add the minterms of the other two terms, and compare the union with f. Rule out D: AD' covers minterm 10, which is not in f."
+ },
+ "n_csx07_5f082b_14eb0a0c_d1": {
+  "nudge": "Each input doubles the number of combinations.",
+  "step": "Raise two to the number of inputs."
+ },
+ "n_csx07_5f082b_1a3f0ed5_d1": {
+  "nudge": "Group binary digits in threes from the right, and read each group as an octal digit.",
+  "step": "Split the nine-bit number into groups of three from the right, then read each group. Rule out D: nine bits give three octal digits, not four."
+ },
+ "n_csx07_5f082b_1f114543_d1": {
+  "nudge": "Find the smallest number of bits whose powers of two cover thirty-six codes.",
+  "step": "Check the powers of two near thirty-six and pick the first one that is large enough."
+ },
+ "n_csx07_5f082b_229247a8_d1": {
+  "nudge": "Don't-care cells can be set to either value when simplifying.",
+  "step": "Work out the simplest expression for each setting of the don't-cares. Rule out C: A'B' covers minterm 1, which is neither on nor don't-care."
+ },
+ "n_csx07_5f082b_2df72c7f_d1": {
+  "nudge": "In Code-B, a 9's complement flips one bit of the code.",
+  "step": "Find which code differs from 1110 in one bit and matches digit 6. Rule out D: 1101 is not a Code-B word."
+ },
+ "n_csx07_5f082b_35b4bf3b_d1": {
+  "nudge": "Coding changes information so it suits its purpose.",
+  "step": "Check which option names the purposes that coding serves. Rule out D: decoding reverses a known scheme, so it needs the scheme."
+ },
+ "n_csx07_5f082b_383ff28e_d1": {
+  "nudge": "Octal digits are only 0 to 7.",
+  "step": "Check each option for digits outside that range or for letters. Rule out A: 1098 contains 8 and 9."
+ },
+ "n_csx07_5f082b_3abff8da_d1": {
+  "nudge": "Excess-3 output bit w is 1 for the BCD digits from five to nine.",
+  "step": "Check each option against the five BCD digits from five to nine. Rule out A: it misses 0101 and 0111."
+ },
+ "n_csx07_5f082b_48740bbe_d1": {
+  "nudge": "Convert Gray code to binary by XORing each bit with the binary bit above it.",
+  "step": "Work out each binary bit from the top down, then read the three bits as a number."
+ },
+ "n_csx07_5f082b_4f1a2a76_d1": {
+  "nudge": "Convert the Gray code to binary one bit at a time from the top.",
+  "step": "Work out each binary bit as the XOR of the binary bit above it and the Gray bit, then read the six bits as a number."
+ },
+ "n_csx07_5f082b_527ee53c_d1": {
+  "nudge": "Think about what the input side must receive and what the output side must produce.",
+  "step": "Check which option has input lines carrying code A and output lines producing code B. Rule out C: both lines carrying code A converts nothing."
+ },
+ "n_csx07_5f082b_58dc174b_d1": {
+  "nudge": "The first design step fixes what the circuit receives and what it produces.",
+  "step": "Identify which step comes before the truth table and the logic. Rule out D: the truth table comes after the inputs and outputs are fixed."
+ },
+ "n_csx07_5f082b_7461effd_d1": {
+  "nudge": "Multiply each bit by its place value and add up the bits that are 1.",
+  "step": "Find the place values from 128 down to 1, then add those that match a 1 bit."
+ },
+ "n_csx07_5f082b_7b7fcfe8_d1": {
+  "nudge": "Two's complement means complementing every bit and then adding one in the last place.",
+  "step": "Complement each bit of 010011.0101, then add one in the last place. Rule out C: that is the original number, not its negation."
+ },
+ "n_csx07_5f082b_7d7d909e_d1": {
+  "nudge": "Read the bits with the most significant bit first, then convert the binary number to decimal.",
+  "step": "Write the three bits from the inside track to the outside track as a binary number, then add the place values."
+ },
+ "n_csx07_5f082b_7fac9fc8_d1": {
+  "nudge": "For a linear code, the distance between two code words is the weight of their XOR.",
+  "step": "Find the smallest weight among the nonzero code words."
+ },
+ "n_csx07_5f082b_9393b965_d1": {
+  "nudge": "Each digit's place value is a power of five.",
+  "step": "Multiply each digit by the matching power of five, then add the results."
+ }
+}
