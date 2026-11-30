@@ -283,9 +283,24 @@ def route_context(t: Turn) -> dict:
     return {"screen": t.screen, "on_topic": t.topic, "spoken": t.modality == "speech", "recent_turns": recent}
 
 
+TYPED_YES = re.compile(r"^\s*(yes|yeah|yep|yup|ok(ay)?|sure|go ahead|do it|accept( it)?|approve( it)?|confirm|"
+                     r"sounds good|let'?s do it|haan?|ha|theek hai)(,? (please|go ahead|do it|accept it|thanks?))*"
+                     r"\s*[.!]*\s*$", re.I)
+TYPED_NO = re.compile(r"^\s*(no|nope|nah|don'?t|do not|cancel|reject( it)?|decline( it)?|leave it|not now|nahi)"
+                     r"(,? (thanks?|please|don'?t do it))*\s*[.!]*\s*$", re.I)
+# a reply that says a change is done; only code may say that, after the change is applied (6.4, 1 Dec lab session:
+# "go ahead" got "you've approved the change to 40 weekly hours" while nothing was applied)
+CLAIMS_DONE = re.compile(r"\b(you['’]?ve|you have) (just )?(approved|accepted|confirmed)\b|\b(i['’]?ve|i have|i) (just )?"
+                         r"(applied|changed|updated|set|switched|dropped|made the change|lowered|raised)\b|"
+                         r"\b(the |this |that )?change (is|was|has been) (made|applied|done)\b", re.I)
+
+
 def route(t: Turn) -> None:
     """Precise rules, then (for a short typed message) a broad rule, then the model, then a broad rule as its
     fallback, else `unclear`: a guess never turns into an action (2026-11-30, the "Memory hierarchy" jump)."""
+    if (TYPED_YES.search(t.text) or TYPED_NO.search(t.text)) and t.mode == "main" and t.modality != "speech":
+        t.intent, t.route_source = ("approve_change" if TYPED_YES.search(t.text) else "decline_change"), "rules"
+        return  # 6.4: a typed yes / no answers the open change card; handle() checks one is open
     for name, pat in RULES:
         if pat.search(t.text):
             t.intent, t.route_source = name, "rules"
@@ -421,6 +436,8 @@ def handle(w: World, t: Turn) -> dict:
             actions = [{"type": "open", "label": "See all semesters", "target": "plan?tab=semester"}]
         t.facts = facts
         return words(t, facts, tmpl, actions)
+    if i in ("approve_change", "decline_change"):
+        return answer_change(w, t)
     if i == "off_topic":  # 6.4: the router's off_topic gets the guard's steer back, never a model reply about it
         return reply("decline", "That's outside what I can help with here. I'm best at your plan, your courses and "
                      "your practice. Want to see your next step?", intent=i,
@@ -636,6 +653,49 @@ def voice_card(w: World, t: Turn, out: dict) -> dict:
     return r
 
 
+def answer_change(w: World, t: Turn) -> dict:
+    """6.4: a typed "go ahead" / "no" answers the newest open change card, through the same code as its buttons.
+    With no open card, a "yes" is small talk, never an action."""
+    from prototype.api import memory_store, proposals
+
+    yes = t.intent == "approve_change"
+    open_ = proposals.open_for(w, t.sid)
+    if not open_:
+        t.intent = "smalltalk"
+        return handle(w, t) if yes else reply("words", "Okay. Nothing is waiting for your answer right now.",
+                                              intent="decline_change")
+    c = open_[-1]
+    if not yes:
+        proposals.decline(w, t.sid, c["id"])
+        _decided_via(c["id"])
+        return reply("words", f"Okay, I won't {c['reason']}. Your plan stays as it is.", intent=t.intent)
+    out = proposals.approve(w, t.sid, c["id"])
+    _decided_via(c["id"])
+    if out.get("status") == "applied":
+        row = proposals.get(c["id"])
+        if out.get("changed") and row and row["kind"] == "change_goal":
+            memory_store.goal_changed(t.sid)
+        v = out.get("version")
+        r = reply("change", f"Done: {c['reason']}. Your plan is now version {v}." if out.get("changed") else
+                  f"Done: {c['reason']}. Your plan didn't need to move.", intent=t.intent,
+                  actions=[{"type": "open", "label": "See what changed", "target": "plan?tab=history"},
+                           {"type": "open", "label": "See this week", "target": "plan?tab=week"}])
+        r["applied"] = {"proposal": c["id"], "version": v, "change": out.get("change")}
+        return r
+    if out.get("stale"):  # the plan moved since the card: a fresh card with a fresh preview
+        return reply("words", "Your plan changed since I showed that, so here is the change again with a fresh "
+                     "preview. Nothing changes until you accept.", intent=t.intent,
+                     actions=[{"type": "approve_proposal", "label": "Accept", "payload": {"id": str(out.get("id"))}},
+                              {"type": "decline_proposal", "label": "Reject", "payload": {"id": str(out.get("id"))}}])
+    return reply("words", f"I couldn't make that change: {', '.join(out.get('blocked_by') or [out.get('status')])}. "
+                 "Your plan stays as it is.", intent="not_possible")
+
+
+def _decided_via(pid: int) -> None:
+    with db.cursor() as cur:
+        cur.execute("UPDATE p1_proposals SET decided_via='chat' WHERE id=%s AND decided_via IS NULL", (pid,))
+
+
 def _asked_topic(w: World, t: Turn) -> str | None:
     """The topic a why-question is about: named in the message, named by the router, or, for "that / it / this",
     the topic of the student's recent messages. None when the message names none (then: the next step)."""
@@ -814,6 +874,8 @@ def _instr(t: Turn, base: str) -> str:
 
 def _bad(sentence: str, facts: dict, item_id: str | None) -> list[str]:
     bad = N.check(re.sub(r"(\d),(\d{3})\b", r"\1\2", sentence), facts)
+    if not bad and CLAIMS_DONE.search(sentence):  # 6.4: only code says a change is done
+        bad = ["claims a change was made"]
     if not bad and item_id:
         bad = leak(sentence, item_id)
     return bad

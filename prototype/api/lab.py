@@ -80,6 +80,69 @@ def passages(ids: str) -> list[dict]:
     return [rows.get(i, {"id": i, "kind": "?", "text": None}) for i in want]
 
 
+def _plan_rows(sid: str) -> list[dict]:
+    with db.cursor() as cur:
+        cur.execute("SELECT version, trigger, plan_json FROM engine.plan_versions WHERE student_id = %s ORDER BY version",
+                    (sid,))
+        return [dict(r) for r in cur.fetchall()]
+
+
+def _readable(sid: str, version: int, trigger: str | None, plan: dict) -> dict:
+    """One plan version in words: every semester's courses, this week's topics with minutes, the hours."""
+    from prototype.api import kg_read
+    from prototype.api.engine import world
+    from prototype.api.explain import topic_name
+
+    names = kg_read.course_names()
+    kg = world().kg
+    cname = lambda c: (names.get(c) or {}).get("name") or (kg.courses[c].title if c in kg.courses else c)  # noqa: E731
+    wk = plan.get("week") or {}
+    blocks = [{"topic": b["micro"], "name": topic_name(b["micro"]),
+               "minutes": round(sum(float(i.get("minutes") or 0) for i in b.get("items") or []))}
+              for b in wk.get("blocks") or []]
+    return {"version": version, "trigger": trigger, "goal": plan.get("goal_id"),
+            "semesters": [{"semester": int(s), "courses": [{"code": c, "name": cname(c)} for c in cs]}
+                          for s, cs in sorted((plan.get("semesters") or {}).items(), key=lambda x: int(x[0]))],
+            "week": {"budget_minutes": wk.get("budget_minutes") or wk.get("budget"), "blocks": blocks,
+                     "minutes": sum(b["minutes"] for b in blocks)}}
+
+
+@router.get("/api/admin/lab/plan")
+def plan(student_id: str, version: int | None = None) -> dict:
+    """The student's plan at a version (default: the newest), and the list of all versions."""
+    rows = _plan_rows(student_id)
+    if not rows:
+        return {"versions": [], "plan": None}
+    row = next((r for r in rows if r["version"] == version), rows[-1])
+    return {"versions": [{"version": r["version"], "trigger": r["trigger"]} for r in rows],
+            "plan": _readable(student_id, row["version"], row["trigger"], json.loads(row["plan_json"]))}
+
+
+@router.get("/api/admin/lab/plan-diff")
+def plan_diff(student_id: str, a: int, b: int) -> dict:
+    """What differs between two plan versions: courses per semester, this week's topics, minutes, goal."""
+    rows = {r["version"]: r for r in _plan_rows(student_id)}
+    if a not in rows or b not in rows:
+        return {"error": "no such version"}
+    pa, pb = (_readable(student_id, v, rows[v]["trigger"], json.loads(rows[v]["plan_json"])) for v in (a, b))
+    sems = sorted({s["semester"] for s in pa["semesters"]} | {s["semester"] for s in pb["semesters"]})
+    by = lambda p, s: {c["code"]: c["name"] for x in p["semesters"] if x["semester"] == s for c in x["courses"]}  # noqa: E731
+    sem_diff = []
+    for s in sems:
+        ca, cb = by(pa, s), by(pb, s)
+        sem_diff.append({"semester": s, "added": [{"code": c, "name": cb[c]} for c in cb if c not in ca],
+                         "removed": [{"code": c, "name": ca[c]} for c in ca if c not in cb],
+                         "kept": len([c for c in cb if c in ca])})
+    wa = {x["topic"]: x for x in pa["week"]["blocks"]}
+    wb = {x["topic"]: x for x in pb["week"]["blocks"]}
+    return {"a": pa, "b": pb, "goal_changed": pa["goal"] != pb["goal"], "semesters": sem_diff,
+            "week": {"added": [wb[t] for t in wb if t not in wa], "removed": [wa[t] for t in wa if t not in wb],
+                     "resized": [{"topic": t, "name": wb[t]["name"], "from": wa[t]["minutes"], "to": wb[t]["minutes"]}
+                                 for t in wb if t in wa and wa[t]["minutes"] != wb[t]["minutes"]],
+                     "minutes": [pa["week"]["minutes"], pb["week"]["minutes"]],
+                     "budget_minutes": [pa["week"]["budget_minutes"], pb["week"]["budget_minutes"]]}}
+
+
 @router.get("/api/admin/lab/students")
 def students() -> list[dict]:
     from prototype.api.engine import world

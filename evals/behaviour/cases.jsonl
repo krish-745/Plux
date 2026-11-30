@@ -23,3 +23,7 @@
 {"id": "l01", "group": "long-term plan", "tier": "live", "msgs": ["which courses do i have next semester?"], "check": {"not_template": true, "reply_re": "\\b[A-Z]{3}\\d{2}\\b", "reply_not_re": "(?i)outside what I have|don't have .* on file"}}
 {"id": "l02", "group": "long-term plan", "tier": "live", "msgs": ["what does my plan look like till i graduate?"], "check": {"not_template": true, "reply_re": "(?i)semesters? \\d.{0,40}\\b[4-8]\\b"}}
 {"id": "l03", "group": "long-term plan", "tier": "live", "msgs": ["when will i do machine learning in my plan?"], "check": {"reply_re": "(?i)semester|CSX\\d{2}"}}
+{"id": "a01", "group": "typed approval", "tier": "code", "msgs": ["i can only give 5 hours a week now", "go ahead"], "check": {"intent_in": ["approve_change"], "reply_re": "(?i)^done: set your weekly hours to 5\\. your plan is now version \\d+"}}
+{"id": "a02", "group": "typed approval", "tier": "code", "msgs": ["i can only give 5 hours a week now", "no"], "check": {"intent_in": ["decline_change"], "reply_re": "(?i)won't"}}
+{"id": "a03", "group": "typed approval", "tier": "code", "msgs": ["go ahead"], "check": {"reply_not_re": "(?i)^done|approved"}}
+{"id": "a04", "group": "typed approval", "tier": "live", "msgs": ["i will work around 40 hours now and focus on my semester exams", "go ahead"], "check": {"reply_not_re": "(?i)you'?ve approved"}}

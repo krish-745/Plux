@@ -55,6 +55,7 @@
   <label>Effort <select id="effort"><option value="">default</option><option>low</option><option>medium</option><option>high</option></select></label>
   <label>Mode <select id="mode"><option value="">main</option><option value="aside">aside</option></select></label>
   <button id="recent" type="button">Recent calls</button>
+  <button id="planbtn" type="button">Plan</button>
   <span id="status" style="margin-left:auto;color:var(--mute);font-size:12px"></span>
 </header>
 <div class="wrap">
@@ -205,9 +206,11 @@ function tagsFor(t) {
 function drawLog() {
   const log = $("#log");
   log.innerHTML = turns.map((t, i) => `<div class="msg me">${esc(t.q)}</div>` +
-    (t.reply ? `<div class="msg bot ${i === selected ? "sel" : ""}" data-i="${i}">${esc(t.reply.text)}<div class="tags">${tagsFor(t)}</div></div>`
+    (t.reply ? `<div class="msg bot ${i === selected ? "sel" : ""}" data-i="${i}">${esc(t.reply.text)}<div class="tags">${tagsFor(t)}${t.planMoved ? `<span class="tag bad plan-moved" data-a="${t.planMoved[0]}" data-b="${t.planMoved[1]}" style="cursor:pointer">plan v${t.planMoved[0]} → v${t.planMoved[1]} · see diff</span>` : ""}</div>${actionsHtml(t, i)}</div>`
              : `<div class="msg bot">${t.error ? "⚠ " + esc(t.error) : "…"}</div>`)).join("");
   log.querySelectorAll(".bot[data-i]").forEach(el => el.onclick = () => { selected = +el.dataset.i; drawLog(); render(); });
+  log.querySelectorAll(".plan-moved").forEach(el => el.onclick = e => { e.stopPropagation(); showPlan(+el.dataset.a, +el.dataset.b); });
+  log.querySelectorAll("button.act").forEach(el => el.onclick = e => { e.stopPropagation(); runAction(+el.dataset.t, +el.dataset.k); });
   log.scrollTop = log.scrollHeight;
 }
 
@@ -281,6 +284,7 @@ async function send(e) {
     const body = { student_id: sid, text: q, thread_id: threadId };
     if ($("#effort").value) body.effort = $("#effort").value;
     if ($("#mode").value) body.mode = $("#mode").value;
+    const pv0 = await planVersion().catch(() => null);
     t.reply = await api("/api/professor/turn", { method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body) });
     threadId = t.reply.thread_id || threadId;
     const [calls, tools, passages] = await Promise.all([
@@ -288,6 +292,8 @@ async function send(e) {
       t.reply.turn_id ? api(`/api/admin/lab/tools?turn_id=${encodeURIComponent(t.reply.turn_id)}`) : [],
       (t.reply.cites || []).length ? api(`/api/admin/lab/passages?ids=${encodeURIComponent(t.reply.cites.join(","))}`) : []]);
     Object.assign(t, { calls, tools, passages });
+    const pv1 = await planVersion().catch(() => null);
+    if (pv0 != null && pv1 != null && pv0 !== pv1) t.planMoved = [pv0, pv1];
     selected = turns.length - 1;
   } catch (err) { t.error = err.message; }
   $("#send").disabled = false; drawLog(); render(); $("#q").focus();
@@ -315,6 +321,82 @@ async function showRecent() {
   }));
 }
 $("#recent").onclick = () => showRecent().catch(err => $("#status").textContent = err.message);
+
+// ---- the plan: any version, and the diff between two (6.4, 1 Dec) ----
+async function planVersion() {
+  const p = await api(`/api/admin/lab/plan?student_id=${encodeURIComponent($("#sid").value)}`);
+  return p.plan ? p.plan.version : null;
+}
+const courseList = cs => cs.map(c => `<span class="tag">${esc(c.code)} ${esc(c.name)}</span>`).join(" ");
+function planHtml(p) {
+  return `<div class="card"><h3>Version ${esc(p.version)} · goal ${esc(p.goal)} · trigger ${esc(p.trigger || "-")}</h3>
+    <h3 style="margin-top:8px">Short term: this week (${esc(p.week.minutes)} min planned${p.week.budget_minutes ? ", budget " + esc(p.week.budget_minutes) + " min" : ""})</h3>
+    ${p.week.blocks.map(b => `<div class="row"><span>${esc(b.name)}</span><span class="bar" style="width:${Math.max(2, b.minutes * 2)}px"></span><span>${esc(b.minutes)} min</span></div>`).join("") || "<i>no topics</i>"}
+    <h3 style="margin-top:10px">Long term: every semester</h3>
+    ${p.semesters.map(s => `<div style="margin:4px 0"><b>Semester ${esc(s.semester)}</b> ${courseList(s.courses)}</div>`).join("")}</div>`;
+}
+function diffHtml(d) {
+  const sems = d.semesters.filter(s => s.added.length || s.removed.length);
+  const w = d.week;
+  return `<div class="card"><h3>v${esc(d.a.version)} → v${esc(d.b.version)} (trigger: ${esc(d.b.trigger || "-")})${d.goal_changed ? ` · goal ${esc(d.a.goal)} → ${esc(d.b.goal)}` : ""}</h3>
+    <h3 style="margin-top:8px">Short term: this week</h3>
+    <div>Minutes planned: ${esc(w.minutes[0])} → <b>${esc(w.minutes[1])}</b>${w.budget_minutes[0] !== w.budget_minutes[1] ? ` · weekly budget ${esc(w.budget_minutes[0])} → <b>${esc(w.budget_minutes[1])}</b> min` : ""}</div>
+    ${w.added.map(b => `<div class="flag ok">+ ${esc(b.name)} (${esc(b.minutes)} min)</div>`).join("")}
+    ${w.removed.map(b => `<div class="flag bad">− ${esc(b.name)} (${esc(b.minutes)} min)</div>`).join("")}
+    ${w.resized.map(b => `<div class="flag warn">~ ${esc(b.name)}: ${esc(b.from)} → ${esc(b.to)} min</div>`).join("")}
+    ${!w.added.length && !w.removed.length && !w.resized.length ? "<div><i>No topic changes this week.</i></div>" : ""}
+    <h3 style="margin-top:10px">Long term: semesters</h3>
+    ${sems.map(s => `<div style="margin:4px 0"><b>Semester ${esc(s.semester)}</b>
+       ${s.added.map(c => `<span class="tag ok">+ ${esc(c.code)} ${esc(c.name)}</span>`).join(" ")}
+       ${s.removed.map(c => `<span class="tag bad">− ${esc(c.code)} ${esc(c.name)}</span>`).join(" ")}</div>`).join("") || "<div><i>No course changes in any semester.</i></div>"}</div>`;
+}
+async function showPlan(a, b) {
+  const box = $("#insp"); const sid = encodeURIComponent($("#sid").value);
+  box.innerHTML = '<div class="empty">Loading the plan…</div>';
+  const cur = await api(`/api/admin/lab/plan?student_id=${sid}`);
+  if (!cur.plan) { box.innerHTML = '<div class="empty">This student has no plan yet.</div>'; return; }
+  const vs = cur.versions.map(v => v.version);
+  b = b ?? vs[vs.length - 1]; a = a ?? (vs.length > 1 ? vs[vs.length - 2] : b);
+  const opt = sel => vs.map(v => `<option ${v === sel ? "selected" : ""}>${v}</option>`).join("");
+  let body = `<div class="card"><h3>Plan of ${esc($("#sid").value)}: ${vs.length} version(s)</h3>
+    Compare v<select id="pa">${opt(a)}</select> with v<select id="pb">${opt(b)}</select>
+    <button id="pgo" type="button">Show</button></div>`;
+  if (a !== b) body += diffHtml(await api(`/api/admin/lab/plan-diff?student_id=${sid}&a=${a}&b=${b}`));
+  const pb = await api(`/api/admin/lab/plan?student_id=${sid}&version=${b}`);
+  body += `<h3 style="font-size:13px">The full plan at v${esc(b)}</h3>` + planHtml(pb.plan);
+  box.innerHTML = body;
+  $("#pgo").onclick = () => showPlan(+$("#pa").value, +$("#pb").value);
+}
+$("#planbtn").onclick = () => showPlan().catch(err => $("#status").textContent = err.message);
+
+// ---- the reply's buttons: Accept / Reject / suggested messages work; page links are shown, not followed ----
+function actionsHtml(t, i) {
+  const acts = (t.reply && t.reply.actions) || [];
+  if (!acts.length) return "";
+  return `<div style="margin-top:6px">` + acts.map((a, k) => {
+    const live = ["approve_proposal", "decline_proposal", "ask"].includes(a.type) && !t.acted;
+    return live ? `<button class="act" type="button" data-t="${i}" data-k="${k}">${esc(a.label)}</button>`
+      : `<span class="tag" title="${esc(a.type)} ${esc(a.target || "")}">${esc(a.label)}</span>`;
+  }).join(" ") + `</div>`;
+}
+async function runAction(i, k) {
+  const t = turns[i], a = t.reply.actions[k], sid = encodeURIComponent($("#sid").value);
+  if (a.type === "ask") { $("#q").value = a.payload.text; return send(); }
+  t.acted = true;
+  const before = await planVersion();
+  const path = `/api/students/${sid}/proposals/${encodeURIComponent(a.payload.id)}/${a.type === "approve_proposal" ? "approve" : "decline"}`;
+  let note;
+  try {
+    const out = await api(path, { method: "POST", headers: {"content-type": "application/json"}, body: a.type === "decline_proposal" ? JSON.stringify({reason: "something_else"}) : "{}" });
+    note = a.type === "decline_proposal" ? "Rejected. The plan stays as it is." :
+      out.status === "applied" ? (out.changed ? `Applied: plan is now v${out.version}.` : "Applied, but the plan did not need to move.") : `Not applied: ${out.status}${out.blocked_by ? " (" + out.blocked_by.join(", ") + ")" : ""}`;
+  } catch (err) { note = "Failed: " + err.message; }
+  const after = await planVersion();
+  turns.push({ q: `[tapped ${a.label}]`, reply: { text: note, source: "button", actions: [] }, calls: [], tools: [], passages: [],
+               planMoved: before !== after && after != null ? [before, after] : null });
+  selected = turns.length - 1; drawLog();
+  if (before !== after && after != null) showPlan(before, after); else render();
+}
 $("#f").onsubmit = send;
 $("#q").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) send(e); });
 init().catch(err => $("#status").textContent = err.message);
