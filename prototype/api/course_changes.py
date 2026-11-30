@@ -483,11 +483,16 @@ class _Run:
             return self.err(f"Material is at most {MAX_TEXT:,} characters; split it.")
         text = clean(op.text)
         sha = hashlib.sha256(text.encode()).hexdigest()
-        if self.one("SELECT 1 FROM documents WHERE sha256 = %s", (sha,)):
+        old = self.one("""SELECT d.id, d.bucket, EXISTS (SELECT 1 FROM kg_notes k WHERE k.document_id = d.id) AS used
+                          FROM documents d WHERE d.sha256 = %s""", (sha,))
+        if old and (old["used"] or old["bucket"] != "admin_change"):
             return self.err(f"This material is already in the graph (same text): {title!r}.")
-        doc = self.one("""INSERT INTO documents (sha256, title, doc_type, bucket, course_code, page_count)
-                          VALUES (%s, %s, 'admin_material', 'admin_change', %s, NULL) RETURNING id""",
-                       (sha, title, c["course_code"]))["id"]
+        if old:  # a graph reload (build.py --reset) emptied kg_* but kept documents: replay reuses the row
+            doc = old["id"]
+        else:
+            doc = self.one("""INSERT INTO documents (sha256, title, doc_type, bucket, course_code, page_count)
+                              VALUES (%s, %s, 'admin_material', 'admin_change', %s, NULL) RETURNING id""",
+                           (sha, title, c["course_code"]))["id"]
         self.undo.append(["delete_document", str(doc)])
         skills = course_skills(self.c, op.course_id)
         for k, chunk in enumerate(split_chunks(text), 1):
@@ -703,8 +708,20 @@ def apply(cs: ChangeSet, follow_up: bool = True) -> dict:
         sids = _students(_run(cs, commit=False)["planner"]["courses_changed"])  # who plans these courses, before
         out = _run(cs, commit=True)
         if follow_up:
-            out["follow_up"] = after_change(cs.graph, out["planner"]["reload"], sids, f"the catalogue changed: {cs.title}")
+            out["follow_up"] = _safe_after(cs.graph, out["planner"]["reload"], sids, f"the catalogue changed: {cs.title}")
         return out
+
+
+def _safe_after(*args) -> dict:
+    """The change is committed and logged by now: a failing follow-up is reported with it, never as a 500."""
+    try:
+        return after_change(*args)
+    except Exception as e:  # noqa: BLE001
+        import logging
+
+        logging.getLogger(__name__).exception("course change follow-up failed")
+        return {"error": f"The change is saved, but a follow-up failed: {str(e).splitlines()[0]}. "
+                         "Restart the server, or run the follow-ups again with POST /replay."}
 
 
 def revert(change_id: int) -> dict:
@@ -743,7 +760,7 @@ def revert(change_id: int) -> dict:
         conn.commit()
     sids = _students(courses)
     return {"id": change_id, "status": "reverted",
-            "follow_up": after_change(row["graph"], True, sids, f"a catalogue change was undone: {row['title']}")}
+            "follow_up": _safe_after(row["graph"], True, sids, f"a catalogue change was undone: {row['title']}")}
 
 
 def replay(graph: str | None = None, follow_up: bool = True) -> dict:
@@ -774,7 +791,7 @@ def replay(graph: str | None = None, follow_up: bool = True) -> dict:
                 failed.append({"id": r["id"], "title": r["title"], "errors": e.errors})
         out = {"replayed": done, "already_present": skipped, "failed": failed}
         if follow_up and done:
-            out["follow_up"] = [after_change(g, True, [], "the catalogue was reloaded and its changes replayed")
+            out["follow_up"] = [_safe_after(g, True, [], "the catalogue was reloaded and its changes replayed")
                                 for g in sorted(graphs)]
         return out
 

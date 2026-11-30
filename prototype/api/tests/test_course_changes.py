@@ -188,6 +188,20 @@ def test_replay_after_a_reload_and_revert_order(client):
     assert _one("SELECT 1 AS x FROM kg_nodes WHERE id IN ('t_replay_skill', 'sorting_stability')") is None
 
 
+def test_material_replays_after_a_reload(client):
+    """A reload empties kg_* but keeps documents: replay reuses the material's document row instead of refusing it."""
+    out = client.post(API + "/apply", json=_examples(client)["4-add-material"]).json()
+    try:
+        with db.cursor() as cur:
+            cur.execute("DELETE FROM kg_nodes WHERE id = ANY(%s)", (out["created"],))
+        r = client.post(API + "/replay?graph=cs").json()
+        assert out["id"] in r["replayed"], r
+        assert _one("SELECT count(*) AS n FROM kg_edges WHERE src = ANY(%s) AND type = 'covers'", (out["created"],))["n"] >= 2
+    finally:
+        _revert(client, out["id"])
+    assert _one("SELECT 1 AS x FROM documents WHERE bucket = 'admin_change'") is None
+
+
 def test_lab_reset_keeps_the_change_log(client):
     from prototype.api import db as d
 
