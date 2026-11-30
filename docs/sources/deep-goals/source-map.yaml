@@ -32,9 +32,9 @@ sources:
     url: https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/
     licence: CC BY-NC-SA 4.0
     status: ship_nc
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML + PDF problem sets, exams
-    items: "problem sets and exams, each with solutions (not counted)"
+    items: "53"   # real count at collection
     answers: yes
     available: yes
     method: A
@@ -47,9 +47,9 @@ sources:
     url: https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/
     licence: CC BY-NC-SA 4.0
     status: ship_nc
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML + PDF, recitation and tutorial problems with solutions
-    items: "~25 problem sets and recitations with solutions (not counted)"
+    items: "219"   # real count at collection
     answers: yes
     available: yes
     method: A
@@ -61,11 +61,11 @@ sources:
     url: https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/
     licence: CC BY-NC-SA 4.0
     status: ship_nc
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML + PDF lectures, optional problem sets with solutions, exams
-    items: "syllabus covers forwards, futures and options valuation; problem sets and exams with solutions"
+    items: "4"   # real count at collection
     answers: yes
-    available: yes
+    available: partial
     method: A
     effort_h: 2
     risk: low
@@ -164,7 +164,7 @@ sources:
     publisher: Bell System Technical Journal; IEEE DOI 10.1109/TIT.1956.1056803
     url: https://doi.org/10.1109/TIT.1956.1056803
     licence: "publisher copyright"
-    status: link
+    status: not_usable   # share check failed: check 3: paywalled publisher
     verified_by: search
     format: PDF via DOI
     items: 1 paper
@@ -210,9 +210,9 @@ sources:
     url: https://www.w3.org/TR/WCAG22/
     licence: W3C Document License
     status: ship
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML
-    items: "86 success criteria, incl. 1.4.3 contrast and 2.5.8 target size"
+    items: "4 SC (1.4.3,1.4.6,1.4.11,2.5.8)"   # real count at collection
     answers: n/a
     available: yes
     method: D
@@ -254,9 +254,9 @@ sources:
     url: https://design-system.service.gov.uk/
     licence: Open Government Licence v3.0
     status: ship
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML
-    items: "~35 components and ~30 patterns, each with when-to-use and research notes"
+    items: "51"   # real count at collection
     answers: n/a
     available: yes
     method: D
@@ -269,9 +269,9 @@ sources:
     url: https://www.gov.uk/service-manual/user-research
     licence: Open Government Licence v3.0
     status: ship
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML
-    items: "~25 guides (planning, recruiting, running sessions, analysis)"
+    items: "32"   # real count at collection
     answers: n/a
     available: yes
     method: D
@@ -401,11 +401,11 @@ sources:
     url: https://github.com/google-research-datasets/uicrit
     licence: CC BY 4.0 (repo)
     status: ship
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: JSON + screenshots
-    items: "11,344 critiques on ~1,000 mobile screens"
+    items: "11430"   # real count at collection
     answers: "partial (critiques as labels)"
-    available: "yes (repo archived, read-only since Jan 2026)"
+    available: yes
     method: B
     effort_h: 1
     risk: med
@@ -493,9 +493,9 @@ sources:
     url: https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/
     licence: CC BY-NC-SA 4.0
     status: ship_nc
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML assignments
-    items: "12 assignments, no solutions"
+    items: "12 assignments, 19 lecture PDFs, 10 forms"   # real count at collection
     answers: no
     available: yes
     method: A
@@ -745,11 +745,11 @@ sources:
     url: https://prsindia.org/
     licence: CC BY 4.0
     status: ship
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML, PDF
-    items: "thousands of bill and policy summaries"
+    items: "26"   # real count at collection
     answers: n/a
-    available: yes
+    available: partial
     method: D
     effort_h: 4
     risk: med
@@ -866,7 +866,7 @@ sources:
     publisher: community site
     url: https://gateoverflow.in/
     licence: unclear (403)
-    status: link
+    status: not_usable   # share check failed: check 1: community site, not the rights holder
     verified_by: none
     format: HTML
     items: n/a
@@ -883,11 +883,11 @@ sources:
     url: https://hefferon.net/linearalgebra/
     licence: "GNU FDL or CC BY-SA 3.0 US, user's choice (hefferon.net/source.html)"
     status: ship
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: PDF + LaTeX source; worked answers to every exercise in a separate answer book
-    items: "several hundred exercises (not counted)"
+    items: "901"   # real count at collection
     answers: yes
-    available: yes
+    available: partial
     method: C
     effort_h: 1.5
     risk: low
@@ -898,9 +898,9 @@ sources:
     url: https://discrete.openmathbooks.org/
     licence: CC BY-NC-SA 4.0
     status: ship_nc
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML + PDF (PreTeXt)
-    items: "750+ exercises, many with solutions and hints"
+    items: "750+ exercises (row figure, not counted)"   # real count at collection
     answers: partial
     available: yes
     method: C
@@ -913,11 +913,11 @@ sources:
     url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/
     licence: CC BY-NC-SA 4.0
     status: ship_nc
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: PDF text, problem sets, exams
-    items: "text + problem sets (solutions not confirmed)"
+    items: "37"   # real count at collection
     answers: partial
-    available: yes
+    available: partial
     method: A
     effort_h: 2
     risk: low
@@ -928,9 +928,9 @@ sources:
     url: https://jeffe.cs.illinois.edu/teaching/algorithms/
     licence: "CC BY 4.0 (textbook); lecture notes CC BY-NC-SA 4.0"
     status: ship
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: PDF
-    items: "exercises per chapter, no official solutions"
+    items: "26"   # real count at collection
     answers: no
     available: yes
     method: C
@@ -943,9 +943,9 @@ sources:
     url: https://opendatastructures.org/
     licence: CC BY 2.5 CA
     status: ship
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML + PDF, with code
-    items: "exercises per chapter (answers not confirmed)"
+    items: "~172 exercises"   # real count at collection
     answers: unknown
     available: yes
     method: C
@@ -958,9 +958,9 @@ sources:
     url: https://onlinestatbook.com/
     licence: public domain (stated on the page)
     status: ship
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML + PDF
-    items: "exercises per chapter (answers not confirmed)"
+    items: "19 exercise sections (692-page PDF)"   # real count at collection
     answers: unknown
     available: yes
     method: C
@@ -1031,7 +1031,7 @@ sources:
     url: null
     locator: "<institute-host>/… (private manifest)"
     licence: public pages; anonymised on load
-    status: link
+    status: not_usable   # share check failed: personal data of staff, no public URL
     verified_by: none
     format: HTML
     items: "research areas, open positions, courses taught"
@@ -1203,7 +1203,7 @@ fit_before_6_dec: >-
 
 totals:
   sources: 68
-  by_status: {ship: 12, ship_nc: 7, verify: 14, link: 32, not_usable: 3}
+  by_status: {ship: 12, ship_nc: 7, verify: 14, link: 29, not_usable: 6}
   gen_items: "1,397 fixed items, plus 30 notes we write, the mental-maths generator, the market-making engine, 3 quant forms and 3 GATE forms"
   needs_a_person: "312 labels or checks; 0 permission asks"
   missing: "0 cards without a learn source and a prove source or spec. 14 sources are verify (not downloadable until a person reads the licence). 10 card entries have only viva or rubric proof by design (they count as Practised): designer design_tool, case_study, framing_a_problem; founder framing_a_problem, pitching, first_version, mock_investor_round; upsc u_mains_writing, u_interview; higher_studies h_research_and_sop"
