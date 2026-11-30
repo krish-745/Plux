@@ -181,8 +181,13 @@ export const arena = proxy({
     { id: 'r1', room: 'tech', title: 'Technical round: URL shortener', when: 'Last Tuesday', state: 'done', agreed: 'Solid on 3 of 4', level: 3 },
     { id: 'r2', room: 'oa', title: 'OA mock: arrays', when: '9 days ago', state: 'done', agreed: '4 of 5 right', level: 3 },
     { id: 'r3', room: 'viva', title: 'Project viva', when: '2 weeks ago', state: 'split', agreed: 'Split' }
-  ] as ArenaResult[]
+  ] as ArenaResult[],
+  /** Every practice answer, with how many hints it took (R-127: You's solo rate reads this log, nothing else). The
+   *  first 19 are sample history; the practice room appends to it. */
+  tries: Array.from({ length: 19 }, (_, i) => ({ ok: i % 4 !== 3, hints: i % 5 === 1 || i % 7 === 2 ? 1 : 0 })) as { ok: boolean; hints: number }[]
 })
+/** R-127 and AIR-05: solved alone over attempted, from the log. */
+export const solo = (tries = arena.tries) => ({ alone: tries.filter((t) => t.ok && !t.hints).length, tried: tries.length })
 
 export function addResult(r: Omit<ArenaResult, 'id' | 'when'>) {
   arena.results.unshift({ ...r, id: `r${Date.now()}`, when: 'Just now' })

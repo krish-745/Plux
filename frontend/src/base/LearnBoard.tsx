@@ -14,7 +14,7 @@ import Sky from './Sky'
 import StepPlayer from './StepPlayer'
 import { Transition } from './Transition'
 import { cx } from './cx'
-import { award as prove, journey } from './journey'
+import { activeSkills, award as prove, journey } from './journey'
 import { CHAPTERS, EDGES, LADDER, NEW_EDGE, NEW_NODE, NODES, PATH_TO_NEW, SLOTS, type Slot, edgePath, wobble } from './lesson'
 import type { MoodId } from './moods'
 import { useMvp } from '@/mvp/edition'
@@ -25,7 +25,9 @@ import { candidates, exploring, rank } from '@/mvp/next'
 import { ARC, asRecords, type Evidence as LessonEvidence, type Strength } from '@/scenes/arc'
 import { componentOf, reveal as revealLabels } from '@/scenes/components'
 import SceneView, { anchorOf } from '@/scenes/SceneView'
-import { loadScene, type Loaded } from '@/scenes/source'
+import { LEAD_MS, WORD_MS, parseFocus, plain } from '@/scenes/focus'
+import { missStart, stampFor, type Stamp } from '@/scenes/arc'
+import { loadScene, type Generate, type Loaded } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
 import { gradeSayBack } from '@/scenes/validate'
 import { useTrack } from './store'
@@ -49,6 +51,8 @@ function createBoard(mvp = false) {
     saved: new Set<string>(),
     guessed: '',
     loadingAt: 0,
+    /** BRD-20, 03b Thinking: a lesson being written for over 600 ms shows the "Drawing it out" pose. */
+    drawingOut: false,
     loadingSteps: [] as string[],
     introAt: 0,
     stage: 'none' as Stage,
@@ -101,12 +105,14 @@ function createBoard(mvp = false) {
     /* Scene mode: the Board plays a generated or stock scene (src/scenes) through the same loop. */
     scene: false,
     sVar: false,
+    /** LOOP-29: the lesson opens on its own question; a pass skips the teaching. */
+    sCheck: false,
     sAnswered: false,
     sTries: 0,
     sWalk: -1,
     sMark: [] as string[],
     sEvidence: [] as LessonEvidence[],
-    sResult: null as null | { proof: 'proven' | 'practising' | 'unchanged'; paid: number }
+    sResult: null as null | { proof: 'proven' | 'practising' | 'unchanged'; paid: number; stamp: Stamp | null }
   })
   /* The scene itself stays out of the store: it's data the loop reads, not state the page tracks. */
   const X = { loaded: null as Loaded | null, pending: null as Loaded | null }
@@ -258,11 +264,16 @@ function createBoard(mvp = false) {
   }
 
   /** Speaks word by word. `span` is the stretch of the bar these words fill; null leaves the bar to something else. */
-  async function say(text: string, id: number, span: [number, number] | null = [0, 1]) {
+  async function say(text: string, id: number, span: [number, number] | null = [0, 1], cues: { word: number; fn: () => void }[] = []) {
     S.transcript.push(text)
     S.lineKey += 1
     const words = text.split(' ')
+    /* BRD-22: a cue fires a lead (150 ms) ahead of its word, so the pencil lands before the word shows (04b §A.4).
+       Words land about every 80 ms (52 ms on a 40 ms wait tick), so the lead is two words, and never past the last cue. */
+    const ahead = Math.max(1, Math.round(LEAD_MS / (WORD_MS * 1.5)))
+    const left = [...cues]
     for (let i = 1; i <= words.length; i++) {
+      while (left.length && left[0]!.word - ahead <= i - 1) left.shift()!.fn()
       S.line = words.slice(0, i).join(' ')
       if (span) S.beatFill = span[0] + ((span[1] - span[0]) * i) / words.length
       face.current?.bob()
@@ -332,7 +343,7 @@ function createBoard(mvp = false) {
     S.typing = false
     S.draft = ''
     S.browsing = false
-    S.sVar = S.sAnswered = false
+    S.sVar = S.sAnswered = S.sCheck = false
     S.sTries = 0
     S.sWalk = -1
     S.sMark = []
@@ -349,6 +360,26 @@ function createBoard(mvp = false) {
       }
       S.phase = 'idle'
       if (X.pending) void startScene(X.pending)
+    }
+  }
+
+  /** A lesson is being written now (BRD-20). The board names the step at once, and past 600 ms Plux takes the Thinking
+   *  pose with "Drawing it out." If writing fails, startScene opens the stock scene with no error in between. */
+  function drafting() {
+    if (S.phase === 'intro') return () => {}
+    S.phase = 'loading'
+    S.scene = true
+    S.loadingSteps = ['Finding where you left off', 'Writing this lesson for you', 'Setting up the board']
+    S.loadingAt = 1
+    S.drawingOut = false
+    const t = setTimeout(() => {
+      S.drawingOut = true
+      face.current?.settle('thinking')
+    }, 600)
+    return () => {
+      clearTimeout(t)
+      S.drawingOut = false
+      face.current?.settle(null)
     }
   }
 
@@ -391,24 +422,47 @@ function createBoard(mvp = false) {
       S.loadingAt = S.loadingSteps.length
       face.current?.react('cheer')
       await wait(400, id)
-      void teachScene()
+      void openCheck()
     } catch (e) {
       if (e !== stale) throw e
     }
   }
-  async function teachScene() {
+  /** LOOP-29: every lesson opens with its own short check, on the whole drawing, before any teaching. No help on it:
+   *  it asks what the student already knows. */
+  async function openCheck() {
+    const id = ++run
+    S.phase = 'lesson'
+    try {
+      await wait(300, id)
+      S.showFocus = true
+      S.sCheck = true
+      S.drawerOpen = false
+      revealAll()
+      await say('Before I teach it, one question. Get it and we skip ahead.', id, [0, 0.15])
+      S.stage = 'ask'
+      S.showSlots = true
+      askScroll()
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+
+  async function teachScene(from = 0) {
     const id = ++run
     S.phase = 'lesson'
     try {
       await wait(400, id)
       S.showFocus = true
       const beats = sc().beats
-      for (let i = 0; i < beats.length; i++) {
+      for (let i = from; i < beats.length; i++) {
         const bt = beats[i]!
         beat(Math.min(i, 3))
         S.sMark = bt.mark ?? []
+        /* BRD-22: focus tags come off the line before it's spoken; the pencil goes to each tagged part and arrives
+           before the word that names it (04b §A.4). */
+        const { text: line, tags } = parseFocus(bt.say)
         if (bt.draw?.length) {
-          const talking = say(bt.say, id, null)
+          const talking = say(line, id, null)
           talking.catch(() => {})
           /* B3: the pencil draws each part in, in the order the line names them, as on the original Board. A long
              list (a table's cells) goes quicker so the line and the drawing finish together. */
@@ -425,7 +479,26 @@ function createBoard(mvp = false) {
           }
           S.pencil = null
           await talking
-        } else await say(bt.say, id)
+        } else {
+          /* A line with no tags but a mark still points: at the first marked part, before the first word. */
+          const plan = tags.length ? tags : bt.mark?.length ? [{ ref: bt.mark[0]!, word: 0 }] : []
+          if (!plan.length) await say(line, id)
+          else {
+            const all = comp().parts(sData() as never)
+            const go = (ref: string) => {
+              const p = all.find((x) => x.id === ref)
+              if (!p) return
+              S.pencil = anchorOf(p)
+              S.sMark = [...new Set([...(bt.mark ?? []), ref])]
+            }
+            /* Anything due at the first word goes now, and the line waits one lead so the pencil lands first. */
+            const first = plan.filter((x) => x.word === 0)
+            first.forEach((x) => go(x.ref))
+            if (first.length) await wait(LEAD_MS, id)
+            await say(line, id, [0, 1], plan.filter((x) => x.word > 0).map((x) => ({ word: x.word, fn: () => go(x.ref) })))
+            S.pencil = null
+          }
+        }
         if (i >= 2) S.showRule = true
       }
       S.sMark = []
@@ -447,6 +520,24 @@ function createBoard(mvp = false) {
     S.stage = 'none'
     S.showSlots = false
     try {
+      if (S.sCheck) {
+        S.sCheck = false
+        if (ok) {
+          /* A pass is strong evidence; the unseen variant, done alone, makes the second. Lesson skipped. */
+          keepEv({ what: 'Checked first', strength: 'strong', right: true })
+          S.lit = true
+          face.current?.feel('firstTry')
+          await say('First try, no hints. Lesson skipped. One new one, on your own, makes it proof.', id)
+          return await sceneVariant(id)
+        }
+        keepEv({ what: 'Checked first', strength: 'weak', right: false })
+        face.current?.feel('notYet')
+        record('memories', `Missed the opening check: ${sc().title}`, c.why(d, a, pick))
+        await say(`Not yet. ${c.why(d, a, pick)} Let’s build it.`, id, [0, 0.2])
+        S.lit = false
+        S.drawn = new Set()
+        return void teachScene(missStart(sc()))
+      }
       if (S.sVar) {
         keepEv({ what: 'On your own', strength: ok ? 'strong' : 'medium', right: ok })
         S.sAnswered = true
@@ -508,6 +599,8 @@ function createBoard(mvp = false) {
     await wait(700, id)
     S.sVar = true
     S.sAnswered = false
+    /* NB-04, NAV-05: the notes pane closes for a check done alone. */
+    S.drawerOpen = false
     S.lit = false
     S.showScaffold = false
     S.showRule = false
@@ -516,7 +609,7 @@ function createBoard(mvp = false) {
     scrollTop()
     await wait(200, id)
     revealAll()
-    await say(sc().variant.say, id)
+    await say(plain(sc().variant.say), id)
     S.stage = 'ask'
     S.showSlots = true
     askScroll()
@@ -526,11 +619,13 @@ function createBoard(mvp = false) {
     keepEv({ what: 'Say it back', strength: 'medium', right: g.met === g.of })
     S.stage = 'none'
     S.typing = false
+    /* Read before the evidence lands, which may move the card off its claim. */
+    const claimed = activeSkills().find((x) => x.id === sc().card)?.proof === 'claimed'
     let got = 0
     for (const r of asRecords(sc().card, S.sEvidence)) got += recordEvidence(r, log.today)
     const proven = meetsBar(evidenceFor(sc().card))
     if (proven) add({ tier: 1, title: `${sc().title}: proven on the Board`, why: `Two strong passes, one an unseen one done alone.${got ? ` +${got} points.` : ''}`, source: 'The Board', state: 'applied' })
-    S.sResult = { proof: proven ? 'proven' : S.sEvidence.some((e) => e.right && e.strength !== 'weak') ? 'practising' : 'unchanged', paid: got }
+    S.sResult = { proof: proven ? 'proven' : S.sEvidence.some((e) => e.right && e.strength !== 'weak') ? 'practising' : 'unchanged', paid: got, stamp: stampFor(S.sEvidence, proven, claimed) }
     S.earned = got
     if (got) {
       S.gain = `+${got}`
@@ -1040,6 +1135,7 @@ function createBoard(mvp = false) {
   }
 
   return {
+    drafting,
     S, face, stageEl, guideEl, inputEl, treeEl, setPage, flush, unmount,
     INTRO, BEATS, LEAVE, jumpLimit, browse, backToLesson, pickChapter, onTouchStart, onTouchMove, letGo,
     nextIntro, startLesson, snapToStart, guess, teach, answer, chooseLadder, jump, save, why, endLesson, tapExit,
@@ -1049,15 +1145,30 @@ function createBoard(mvp = false) {
   }
 }
 
+function devGenerator(): Generate | undefined {
+  const q = new URLSearchParams(typeof location === 'undefined' ? '' : location.search)
+  const g = q.has('dev') ? q.get('gen') : null
+  if (g !== 'slow' && g !== 'fail' && g !== 'live') return undefined
+  const ms = g === 'live' ? 300 : g === 'slow' ? 4000 : 1400
+  return (card) => new Promise((ok, no) => setTimeout(() => (g === 'fail' ? no(new Error('The writer timed out')) : ok(stockFor(card))), ms))
+}
+
 /** The Board. With `card` (from #board/<card>) it opens that card's lesson, a scene played through the same loop. */
 export default function LearnBoard({ card }: { card?: string }) {
   const mvp = useMvp()
   const [b] = useState(() => createBoard(mvp))
   const S = b.S
+  /* NB-04, NAV-05: the notes pane stays shut while a check is answered alone (the opening check, the unseen one). */
+  const closedForCheck = S.stage === 'ask' && (S.sCheck || S.sVar)
   useEffect(() => {
     if (!card) return
     let live = true
-    loadScene(card, { goal: journey.personas[journey.personaId].goal, level: 'practising', mistakes: [] }).then((l) => {
+    /* Dev only (?dev&gen=slow|fail|live): stands in for the backend's scene writer, so the waiting and fallback states
+       can be seen. No network; the frontend never calls a model. */
+    const gen = devGenerator()
+    const done = gen ? b.drafting() : () => {}
+    loadScene(card, { goal: journey.personas[journey.personaId].goal, level: 'practising', mistakes: [] }, gen).then((l) => {
+      done()
       if (live && l) void b.startScene(l)
     })
     return () => {
@@ -1225,7 +1336,7 @@ export default function LearnBoard({ card }: { card?: string }) {
               <button className="ghost" aria-label="What's left to cover" title="What's left" onClick={() => (S.topicsOpen = true)}>
                 <Icon name="list" />
               </button>
-              <button className="ghost" aria-label="Words and notes" title="Words and notes" onClick={() => (S.drawerOpen = !S.drawerOpen)}>
+              <button className="ghost" aria-label="Words and notes" title={closedForCheck ? 'Closed during the check' : 'Words and notes'} disabled={closedForCheck} onClick={() => (S.drawerOpen = !S.drawerOpen)}>
                 <Icon name="notes" />
               </button>
             </div>
@@ -1403,6 +1514,11 @@ export default function LearnBoard({ card }: { card?: string }) {
                   </li>
                 ))}
               </ul>
+              {S.drawingOut && (
+                <p className="drawing-out" role="status">
+                  Drawing it out.
+                </p>
+              )}
               {S.loadingAt >= 1 && (
                 <div className="cover pop-in">
                   <Dim name={(S.scene && ART[b.X.loaded?.scene.kind ?? 'tree']) || 'tree'} size={92} />
@@ -2011,7 +2127,7 @@ function ScenePage({ b }: { b: Board }) {
           )}
         </div>
       )}
-      {(S.stage === 'ask' || S.stage === 'ladder') && (
+      {(S.stage === 'ask' || S.stage === 'ladder') && !S.sCheck && (
         <div className={cx('mv-help fade-up', { shut: !S.helpOpen })} data-req="BRD-15" role="group" aria-label="Help">
           <button className="pill small mv-stuck" aria-expanded={S.helpOpen} onClick={b.toggleHelp}>
             Stuck?
@@ -2071,7 +2187,7 @@ function SceneEnd({ b }: { b: Board }) {
             <Dim name="shield" size={60} />
           </span>
           <div>
-            <small>{r.proof === 'proven' ? 'Proven' : r.proof === 'practising' ? 'Practising' : 'Not yet'}</small>
+            <small>{r.proof === 'proven' ? 'Proven' : r.proof === 'practising' ? 'In progress' : 'Not yet'}</small>
             <h2>{b.sc().title}</h2>
           </div>
         </div>
@@ -2096,8 +2212,13 @@ function SceneEnd({ b }: { b: Board }) {
         </p>
         )}
         <div className="tally">
-          <span>
+          <span className="tally-points">
             <Dim name="bolt" size={22} /> +{r.paid} points
+            {r.stamp && (
+              <span className="stamp" data-stamp={r.stamp}>
+                {r.stamp}
+              </span>
+            )}
           </span>
           <span>
             <Dim name="flame" size={22} /> Day {journey.streak} kept

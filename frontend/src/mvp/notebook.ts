@@ -169,6 +169,20 @@ export function saveMistake(q: MockQ, yours: number | undefined) {
 }
 export const isSaved = (id: string) => notebook.blocks.some((b) => b.src === id)
 
+/** Quick capture from the dock (NAV-02, NB-01): the student's own words, filed by code under the skill they name, or
+ *  Loose when they name none. Never proof (NB-06). */
+let captured = 0
+export function capture(text: string) {
+  const t = text.toLowerCase()
+  const skill = SYLLABUS.find((s) => t.includes(s.toLowerCase())) ?? SYLLABUS.find((s) => s.split(' ').some((w) => w.length > 4 && t.includes(w.toLowerCase().replace(/s$/, '')))) ?? null
+  const b: NbBlock = { id: `cap-${++captured}`, kind: 'own', src: `dock-${captured}`, skill, by: 'you', text: text.trim(), from: 'You · in the dock, just now', fresh: true }
+  notebook.blocks.push(b)
+  return b
+}
+export function uncapture(id: string) {
+  notebook.blocks = notebook.blocks.filter((b) => b.id !== id)
+}
+
 export function resetNotebook() {
   notebook.blocks = START.map((b) => ({ ...b }))
   notebook.proposal = { ...PROPOSAL, pieces: PROPOSAL.pieces.map((p) => ({ ...p })) }

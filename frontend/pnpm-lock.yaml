@@ -38,9 +38,15 @@ importers:
       '@ui-sdk/react':
         specifier: 0.1.0-beta.19
         version: 0.1.0-beta.19(@types/react@19.3.0)(@ui-sdk/core@0.1.0-beta.19)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      border-beam:
+        specifier: 1.4.1
+        version: 1.4.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       dialkit:
         specifier: 2.2.0
         version: 2.2.0(motion@14.10.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      distortion-waves:
+        specifier: 0.1.0
+        version: 0.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       kubai-icons:
         specifier: 0.17.0
         version: 0.17.0
@@ -62,6 +68,9 @@ importers:
       valtio:
         specifier: 2.3.2
         version: 2.3.2(@types/react@19.3.0)(react@19.3.1)
+      voice-glow:
+        specifier: 0.5.0
+        version: 0.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@testing-library/dom':
         specifier: 10.4.2
@@ -604,6 +613,12 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
+  border-beam@1.4.1:
+    resolution: {integrity: sha512-YyugmKjrhkg1PBC1ZKX7JvFo/zYzha6NXOq24VWrnvBYmDRvGCgFS9oxZoKJ+oS9Kn436l1etYGlAdGiWK+3ag==}
+    peerDependencies:
+      react: '>=18.0.0'
+      react-dom: '>=18.0.0'
+
   buffer-image-size@0.6.4:
     resolution: {integrity: sha512-nEh+kZOPY1w+gcCMobZ6ETUp9WfibndnosbpwB1iJk/8Gt5ZF2bhS6+B6bPYz424KtwsR6Rflc3tCz1/ghX2dQ==}
     engines: {node: '>=4.0'}
@@ -657,6 +672,12 @@ packages:
         optional: true
       vue:
         optional: true
+
+  distortion-waves@0.1.0:
+    resolution: {integrity: sha512-Y+UgvTq+KtvPOp26piB940ikKKWIf3MOMA8PoaFrSwOskbCDjNSwWW8vo0x6UvB2a9IjNGLBgu+f9+ORm0/sYg==}
+    peerDependencies:
+      react: '>=18.0.0'
+      react-dom: '>=18.0.0'
 
   dom-accessibility-api@0.5.16:
     resolution: {integrity: sha512-X7BJ2yElsnOJ30pZF4uIIDfBEVgF4XEBxL9Bxhy6dnrm5hkzqmsWHGTiHqRiITNhMyFLyAiWndIJP7Z1NTteDg==}
@@ -1056,6 +1077,12 @@ packages:
       jsdom:
         optional: true
 
+  voice-glow@0.5.0:
+    resolution: {integrity: sha512-ADmrdAhsBUDJKSo8+ng0F9zo3OzjDOS7+oEajjG26X/SYzYMLAw2lprVIeaUXFIHSvkkn9ehEF3VDVnRKTCPOw==}
+    peerDependencies:
+      react: '>=18.0.0'
+      react-dom: '>=18.0.0'
+
   whatwg-mimetype@3.0.0:
     resolution: {integrity: sha512-nt+N2dzIutVRxARx1nghPKGv1xHikU7HKdfafKkLNLindmPU/ch3U31NOCGGA/dmPcmb1VlofO0vnKAcsm0o/Q==}
     engines: {node: '>=12'}
@@ -1423,6 +1450,11 @@ snapshots:
 
   baseline-browser-mapping@2.11.35: {}
 
+  border-beam@1.4.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+    dependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+
   buffer-image-size@0.6.4:
     dependencies:
       '@types/node': 26.2.0
@@ -1444,6 +1476,11 @@ snapshots:
   dialkit@2.2.0(motion@14.10.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     optionalDependencies:
       motion: 14.10.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+
+  distortion-waves@0.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+    dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
@@ -1765,6 +1802,11 @@ snapshots:
       happy-dom: 20.11.2
     transitivePeerDependencies:
       - msw
+
+  voice-glow@0.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+    dependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   whatwg-mimetype@3.0.0: {}
 

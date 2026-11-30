@@ -14,7 +14,7 @@ export const STOCK: Scene[] = [
     beats: [
       { say: 'Backend interviews ask this in round one, and it’s the one you missed twice yesterday.' },
       { say: 'Five keys, added one at a time. Each one finds its spot by comparing on the way down.', draw: ['n8', 'e3', 'n3', 'e10', 'n10', 'e1', 'n1', 'e6', 'n6'] },
-      { say: 'The whole rule: smaller goes left, bigger goes right. At every node, not just the top.', mark: ['n8'] },
+      { say: 'The whole rule: smaller goes <f ref="n3">left</f>, bigger goes <f ref="n10">right</f>. At every node, not just the top.', mark: ['n8'] },
       { say: 'Now 7 arrives. Where does it land?', ask: { q: 'place', prompt: 'Tap where 7 goes.', claimed: 's6R' } }
     ],
     rule: 'Smaller goes *left*. Bigger goes *right*.',
@@ -31,7 +31,7 @@ export const STOCK: Scene[] = [
     beats: [
       { say: 'You keep reaching for signups. Founders who fix the wrong step burn a month, so let’s find the right one.' },
       { say: 'Here’s a week of a study app. Each bar is how many people reached that step.', draw: ['b0', 'b1', 'b2', 'b3'] },
-      { say: 'The rule: compare the share each step keeps, not the raw drop. Big numbers shrink the most just by being big.' },
+      { say: 'The rule: compare the share each step keeps, not the raw drop. <f ref="b0">Big numbers</f> shrink the most just by being big.' },
       { say: 'Which step leaks worst?', ask: { q: 'leak', prompt: 'Tap the step that loses the biggest share.', claimed: 't2' } }
     ],
     rule: 'Fix the step with the *smallest share* first.',
@@ -48,7 +48,7 @@ export const STOCK: Scene[] = [
     beats: [
       { say: 'Recursion is fading for you, and the base case is where it goes wrong. Ten minutes fixes it.' },
       { say: 'Each call waits on the one below it. Here’s the stack, top to bottom.', draw: ['f0', 'f1', 'f2', 'f3'] },
-      { say: 'The rule: go down until the base case answers, then multiply your way back up.', mark: ['f3'] },
+      { say: 'The rule: go down until the <f ref="f3">base case</f> answers, then multiply your way <f ref="f0">back up</f>.', mark: ['f3'] },
       { say: 'So what does the top call return?', ask: { q: 'value', prompt: 'What does factorial(4) return?', claimed: 'v:24' } }
     ],
     rule: 'Down to the *base case*, then back *up*.',

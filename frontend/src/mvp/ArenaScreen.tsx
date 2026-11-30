@@ -10,12 +10,16 @@
  */
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Exchange } from './arena'
+import { add } from './log'
+import Icon from '@/base/Icon'
 import { Character, MockFlag, PastResults, RubricReport, SaveMistake, ScenarioCard, TalkControl, Timer, Transcript, TurnCount, clock, type TalkState, type Turn } from '@/base/ds/Arena'
 import { StepLoader } from '@/base/ds/States'
 import { Keys, Lock, Mic, Tick } from '@/base/ds/glyphs'
 import { MascotIcon } from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
+import { VoiceOrb } from '@/agent/VoiceRoom'
+import { mvpDials } from './mvpDialState'
 import { GOAL, GRADING_STEPS, HINT_RUNGS, MOCK, OA, PRACTICE, REFLEX, ROOMS, addResult, arena, mark, roomById, saveable, sessionOf, sprintFor, type Answers } from './arena'
 import { isSaved, notebook, saveMistake } from './notebook'
 import './places.css'
@@ -191,7 +195,7 @@ function MockRoom() {
             </li>
             <li>
               <b>
-                <FlagGlyph />
+                <Icon name="flag" size={16} />
               </b>
               Flag now, save after
             </li>
@@ -303,10 +307,10 @@ function MockRoom() {
             </p>
             {added ? (
               <span className="ui-status" data-state="done" role="status">
-                Added to your plan
+                Proposed. It waits on Today for your yes.
               </span>
             ) : (
-              <button type="button" className="pill small accent" onClick={() => setAdded(true)}>
+              <button type="button" className="pill small accent" onClick={() => (proposeSprint(sprint.skill, sprint.days), setAdded(true))}>
                 Add to plan
               </button>
             )}
@@ -327,7 +331,7 @@ function MockRoom() {
                 <div className="mv-save-tags">
                   <span className="an-eyebrow">{x.skill}</span>
                   {flagged.includes(x.id) && <span className="an-chip">Flagged</span>}
-                  {ok ? <span className="an-chip">Right</span> : <span className="an-chip is-warn">You said {answers[x.id] == null ? 'nothing' : x.options[answers[x.id]!]}</span>}
+                  {ok ? <span className="an-chip">Right</span> : <span className="an-chip is-warn">You said {answers[x.id] == null ? 'nothing' : lower(x.options[answers[x.id]!]!)}</span>}
                 </div>
                 <SaveMistake q={x.q} saved={isSaved(x.id)} onSave={() => saveMistake(x, answers[x.id])} />
                 <p className="mv-save-why">
@@ -348,11 +352,13 @@ function MockRoom() {
   )
 }
 
-const FlagGlyph = () => (
-  <svg viewBox="0 0 16 16" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-    <path d="M4 14V2.5M4 3h7.5l-1.6 2.5L11.5 8H4" />
-  </svg>
-)
+/** "The key length only" reads mid-sentence as "the key length only"; an acronym or O(n) keeps its case. */
+const lower = (s: string) => (/^[A-Z][a-z]/.test(s) ? s[0]!.toLowerCase() + s.slice(1) : s)
+/** The sprint after a weak mock is a proposed change, so it waits for a yes on Today like any other (PRN-03). */
+function proposeSprint(skill: string, days: number) {
+  add({ tier: 2, title: `${skill} sprint, ${days} days`, why: `Your OA mock missed ${skill}. A short sprint before ${OA.window} fixes it.`, source: 'Your OA mock, marked by code', state: 'proposed', href: '#arena' })
+}
+
 
 /* =====================================================================================
    Interview or role play (M5, M6): step-out → live → grading → report
@@ -361,6 +367,7 @@ const FlagGlyph = () => (
 const wordsOf = (s: string) => s.split(' ')
 
 function TalkRoom({ id }: { id: string }) {
+  useTrack(mvpDials)
   const room = roomById(id)!
   const { script: SCRIPT, criteria, topic } = sessionOf(id)
   const sub = location.hash.split('/')[3]
@@ -577,7 +584,9 @@ function TalkRoom({ id }: { id: string }) {
       <div className="mv-stage" ref={tail}>
         <Transcript turns={turns} them={room.role.title} />
       </div>
-      <footer className="mv-talkbar">
+      {/* Plux's voice orb (src/agent/VoiceRoom): the same four moods as Talk, its face kept Focused in a room (MOOD-05). */}
+      <footer className="mv-talkbar" data-voiceroom-slot>
+        {mode === 'voice' && <VoiceOrb size={mvpDials.arenaOrbSize} look={mvpDials.orbLook} mood={talk === 'idle' ? (used > 0 && turns[turns.length - 1]?.cut ? 'interrupted' : 'ready') : talk === 'failed' ? 'failed' : talk === 'interrupted' ? 'interrupted' : talk} />}
         {mode === 'voice' ? (
           <TalkControl mode="push" them={room.as?.[1]} state={talk === 'idle' && used > 0 && turns[turns.length - 1]?.cut ? 'interrupted' : talk} onPress={press} />
         ) : (
@@ -671,6 +680,7 @@ function PracticeRoom() {
   function check() {
     setChecked(true)
     setLog((l) => [...l, { ok: pick === q!.right && !shown, hints: rung }])
+    arena.tries.push({ ok: pick === q!.right && !shown, hints: rung })
   }
   function next() {
     setAt((a) => a + 1)

@@ -241,6 +241,7 @@ body {
 .an-mastery i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--soft); }
 .an-mastery.is-practised i { background: linear-gradient(90deg, var(--soft) 50%, transparent 50%); }
 .an-mastery.is-proven i { background: var(--c-pis); box-shadow: none; }
+.an-mastery.is-shaky i { background: linear-gradient(90deg, var(--warm) 50%, transparent 50%); }
 .an-blocks { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 /* A block: the content, and a small author mark in the gutter (no left stripe, R6) */
 .an-block { position: relative; display: grid; grid-template-columns: 22px 1fr; gap: 10px; }

@@ -93,3 +93,21 @@ text.sb-text { fill: var(--soft); }
   .mv-scene .pencil { display: none; }
   .mv-scene .ink, .mv-scene .write-in, .mv-scene .sb-part.on { animation: sb-fade 200ms ease-out both !important; clip-path: none; }
 }
+
+/* BRD-22, 04b §A.6: with reduced motion the pencil doesn't travel; it appears where it points, and the part it
+   points at lights up (the mark), so the cue is still there without movement. */
+@media (prefers-reduced-motion: reduce) {
+  .sb-board .pencil { transition: none; }
+}
+
+/* BRD-20, 03b Thinking: past 600 ms of writing, one quiet line under the named steps. It fades in, never spins. */
+.loading .drawing-out { margin-top: 14px; font-family: var(--board-word, inherit); font-size: 22px; color: var(--soft); animation: fade-in-draw 240ms var(--ease-settle) both; }
+@keyframes fade-in-draw { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .loading .drawing-out { animation-name: fade-in-draw-o; } @keyframes fade-in-draw-o { from { opacity: 0; } } }
+
+/* ECO-11: the stamp sits beside "+{points}", inked onto the end card. It lands once, slightly turned, like a rubber
+   stamp; it never loops. */
+.tally-points { display: inline-flex; align-items: center; gap: 10px; }
+.tally .stamp { display: inline-block; padding: 3px 10px; border-radius: 8px; border: 2px solid currentColor; color: var(--c-pis-ink, var(--good)); font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; rotate: -4deg; animation: stamp-in 320ms var(--ease-pop, var(--ease-settle)) 380ms both; }
+@keyframes stamp-in { from { opacity: 0; scale: 1.25; } }
+@media (prefers-reduced-motion: reduce) { .tally .stamp { animation: stamp-fade 200ms ease 200ms both; } @keyframes stamp-fade { from { opacity: 0; } } }

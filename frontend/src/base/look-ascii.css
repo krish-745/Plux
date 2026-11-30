@@ -94,7 +94,7 @@
 [data-look='ascii'] .boards { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 [data-look='ascii'] .learn .stage { border-color: rgb(var(--paper-rgb) / 0.1); }
 @media (min-width: 761px) {
-  [data-look='ascii'] .learn.boards-on .learn-sky { clip-path: inset(18px 18px 18px 282px round 32px); }
+  [data-look='ascii'] .learn.boards-on .learn-sky { clip-path: inset(18px 18px 18px calc(var(--boards-w, 252px) + 30px) round 32px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
