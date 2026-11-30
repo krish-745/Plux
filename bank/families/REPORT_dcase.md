@@ -116,3 +116,32 @@ kb\.venv\Scripts\python.exe -m pytest -q bank -p no:cacheprovider
 .........................................................                [100%]
 57 passed in 1.41s
 ```
+
+
+---
+
+# Hand-written learning notes (`bank/notes/`)
+
+After merging `wbs/4.1-knowledge-graphs`, **9** self-contained learning notes (`400`–`900` words each, with plain-English sections, one worked example, a 3-line "Check yourself" section with answers below, and cited sources) were added under `bank/notes/`, validated by `bank/notes/test_notes.py`.
+
+## Notes, word counts, and covered skills
+
+| Note ID | Graph | Words | Covers (`skill: weight`) |
+| --- | --- | ---: | --- |
+| `note_gate_aptitude_verbal_mechanics` | `cs` | 732 | `sentence_construction_agreement` (`0.25`), `tenses` (`0.25`), `active_passive_voice` (`0.25`), `advanced_vocabulary` (`0.25`) |
+| `note_gate_aptitude_reading_and_reasoning` | `cs` | 646 | `reading_comprehension` (`0.50`), `x_verbal_reasoning` (`0.50`) |
+| `note_gate_aptitude_numerical_and_data` | `cs` | 691 | `x_fractions_and_percentages` (`0.35`), `x_numerical_aptitude` (`0.35`), `x_data_interpretation` (`0.30`) |
+| `note_gate_aptitude_analytical_and_spatial` | `cs` | 865 | `x_analytical_reasoning` (`0.40`), `x_spatial_reasoning` (`0.40`), `x_number_sequence_patterns` (`0.20`) |
+| `note_agent_experience_tools_and_capabilities` | `design` | 577 | `des_tool_and_capability_descriptions` (`0.70`), `des_showing_uncertainty` (`0.30`) |
+| `note_agent_experience_confirm_and_undo` | `design` | 531 | `des_confirm_and_undo` (`0.70`), `des_failure_and_hand_off` (`0.30`) |
+| `note_agent_experience_failure_and_handoff` | `design` | 544 | `des_failure_and_hand_off` (`0.70`), `des_error_identification` (`0.30`) |
+| `note_agent_experience_showing_uncertainty` | `design` | 495 | `des_showing_uncertainty` (`0.70`), `des_tool_and_capability_descriptions` (`0.30`) |
+| `note_agent_experience_conversation_design` | `design` | 501 | `des_conversation_design` (`0.70`), `des_tool_and_capability_descriptions` (`0.30`) |
+
+## Verification (`bank/notes` + full bank suite)
+
+```text
+kb\.venv\Scripts\python.exe -m pytest -q bank -p no:cacheprovider
+..................................................................       [100%]
+66 passed in 1.19s
+```
