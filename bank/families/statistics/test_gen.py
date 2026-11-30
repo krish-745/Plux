@@ -50,7 +50,25 @@ def test_mcq_key_distribution():
 def test_multiple_seeds_have_unique_questions_and_numerical_options():
     for seed in range(20):
         items = generate(seed)
+        assert not check_spread(items)
         assert len({item['question_text'] for item in items}) == len(items)
         for item in items:
             if item['format'] == 'mcq':
                 assert len({float(option) for option in item['options']}) == 4
+
+def test_difficulty_distribution():
+    from collections import Counter
+    from bank.common import band
+    items = generate(0)
+    counts = Counter(item['difficulty_raw'] for item in items)
+    assert all(count <= len(items) * 0.4 for count in counts.values())
+    assert all(len({raw for raw in counts if band(raw) == group}) >= 3
+               for group in ('easy', 'medium', 'hard'))
+
+
+def test_difficulty_tracks_sample_workload():
+    from bank.families.statistics.gen import difficulty
+    short = difficulty('variance', 0, 'Sample [1, 2, 3, 4]')
+    longer = difficulty('variance', 1, 'Sample [1, 2, 3, 4, 5, 6, 7, 8, 9]')
+    assert short['concepts'] == longer['concepts']
+    assert short['calculation'] < longer['calculation']
