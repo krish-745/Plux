@@ -40,9 +40,9 @@ The product lead's corrections, turned into rules. Each rule comes from somethin
 
 ## Icons
 
-- **Draw each icon for the idea it stands for. Don't restyle the old one.** The set is two-tone, based on Kubai icons and finished with `draw-icons`. Give the set even visual weight, so icons look the same size to the eye, not just in pixels.
-  Why: they said it directly.
-  <!-- 2026-11-29: "you just improved what was there... you should rethink what the icon could like like FOR the concept" ; "Let's use Kubai icons (and use draw icons on top of that) two tone" -->
+- **Use the Plux icon set (ours) everywhere. Draw each icon for the idea it stands for, and don't restyle the old one.** Always render through `<Icon name=…>` (`src/base/Icon.tsx`). A missing icon gets drawn into the Plux set with `draw-icons` against `frontend/icons.yaml`: never a Kubai, mx or inline SVG stand-in. Give the set even visual weight, so icons look the same size to the eye, not just in pixels.
+  Why: they said it directly. Kubai was the default for a day; the Plux set replaced it on 2026-11-30.
+  <!-- 2026-11-29: "you should rethink what the icon could like like FOR the concept" ; 2026-11-30: "we're using the plux icon set" -->
 
 ## Plux
 
