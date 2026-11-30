@@ -1,0 +1,86 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import LearnBoard from '@/base/LearnBoard'
+import { journey } from '@/base/journey'
+import { Mvp } from '@/mvp/edition'
+import { resetAll } from '@/mvp/log'
+import { strengthOf, verdict } from './arc'
+
+beforeEach(() => {
+  sessionStorage.setItem('funda-board-intro', '1')
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame'] })
+  globalThis.ResizeObserver ??= class {
+    observe() {}
+    disconnect() {}
+    unobserve() {}
+  } as unknown as typeof ResizeObserver
+})
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+  resetAll()
+})
+const skill = (id: string) => Object.values(journey.personas).flatMap((p) => p.branches).flatMap((b) => b.skills).find((s) => s.id === id)!
+const run = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms))
+const click = async (name: RegExp | string) => {
+  await act(async () => void fireEvent.click(screen.getAllByRole('button', { name })[0]!))
+  await run(400)
+}
+
+describe('a lesson runs on the original Board', () => {
+  it('teaches the scene in the Board’s loop, marks in code, and holds proof to the bar', async () => {
+    render(
+      <Mvp.Provider value>
+        <LearnBoard card="bst" />
+      </Mvp.Provider>
+    )
+    await run(30000)
+    expect(screen.getByText('Checked lesson · Search tree', { exact: false })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Right of 6' })).toBeTruthy()
+    // The answers are the dashed spots on the drawing, not a row of text buttons (review B1).
+    expect(screen.queryByRole('group', { name: 'Your answer' })).toBeNull()
+    await click('Right of 1')
+    await run(8000)
+    expect(screen.getByText(/Not yet. Walk it with me/)).toBeTruthy()
+    for (let i = 0; i < 6 && screen.queryByRole('button', { name: /Next step|Try it now/ }); i++) await click(/Next step|Try it now/)
+    await click('Right of 6')
+    await run(20000)
+    await click('Right of 25')
+    await run(12000)
+    const field = screen.getByRole('textbox') as HTMLInputElement
+    await act(async () => void fireEvent.change(field, { target: { value: 'compare at each node, smaller left, until an empty spot' } }))
+    await click('Check my answer')
+    await run(2000)
+    // A wrong first try makes the right answer medium: one strong pass (the unseen one) isn't the bar yet (CARD-09).
+    expect(screen.getByText('Practising')).toBeTruthy()
+    expect(skill('bst').proof).toBe('practising')
+  }, 20000)
+
+  it('takes a typed answer from the Board’s typing bar, and lists the lessons in its drawer', async () => {
+    render(
+      <Mvp.Provider value>
+        <LearnBoard card="bst" />
+      </Mvp.Provider>
+    )
+    await run(30000)
+    const rows = screen.getAllByRole('link').filter((l) => l.classList.contains('board-row'))
+    expect(rows.map((r) => r.getAttribute('href'))).toContain('#board/sql')
+    expect(rows.find((r) => r.getAttribute('aria-current') === 'page')?.getAttribute('href')).toBe('#board/bst')
+    const field = screen.getByRole('textbox', { name: 'Your message' }) as HTMLInputElement
+    await act(async () => void fireEvent.change(field, { target: { value: 'right of 6' } }))
+    await act(async () => void fireEvent.submit(field.form!))
+    await run(4000)
+    expect(screen.getByText(/First try, no hints/)).toBeTruthy()
+  }, 20000)
+})
+
+describe('evidence', () => {
+  it('help lowers it, showing makes it weak, and only the bar proves', () => {
+    expect(strengthOf(true, 0, false)).toBe('strong')
+    expect(strengthOf(false, 0, false)).toBe('medium')
+    expect(strengthOf(true, 0, true)).toBe('weak')
+    expect(verdict([{ what: 'On your own', strength: 'strong', right: true }])).toBe('practising')
+    expect(verdict([{ what: 'Your turn', strength: 'strong', right: true }, { what: 'On your own', strength: 'strong', right: true }])).toBe('proven')
+  })
+})

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="world reach graphs getting-users" data-waive-heavy="a globe needs its rim, meridian and equator to read as one">
+  <circle cx="12" cy="12" r="9.75"/>
+  <ellipse cx="12" cy="12" rx="4" ry="9.75"/>
+  <path d="M2.25 12H21.75"/>
+</svg>

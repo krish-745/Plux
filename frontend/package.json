@@ -1,0 +1,50 @@
+{
+  "name": "funda-frontend",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Funda's UI prototype: Next.js App Router, with the bot engine from bloub (MIT, see LICENSE).",
+  "license": "MIT",
+  "packageManager": "pnpm@11.17.0",
+  "scripts": {
+    "dev": "NEXT_TELEMETRY_DISABLED=1 next dev -p 5190",
+    "build": "NEXT_TELEMETRY_DISABLED=1 next build",
+    "start": "NEXT_TELEMETRY_DISABLED=1 next start -p 5190",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "assets:ascii": "node tools/ascii-assets/cli.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/gabarito": "5.3.0",
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/onest": "5.3.1",
+    "@fontsource-variable/shantell-sans": "5.3.0",
+    "@fontsource/gaegu": "5.3.0",
+    "@fontsource/instrument-serif": "5.3.0",
+    "@fontsource/patrick-hand": "5.3.0",
+    "@ui-sdk/core": "0.1.0-beta.19",
+    "@ui-sdk/react": "0.1.0-beta.19",
+    "dialkit": "2.2.0",
+    "kubai-icons": "0.17.0",
+    "kubai-icons-react": "0.17.0",
+    "motion": "14.10.1",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "valtio": "2.3.2"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "26.2.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "agentation": "3.1.2",
+    "happy-dom": "20.11.2",
+    "typescript": "5.9.3",
+    "vite": "8.2.1",
+    "vitest": "4.1.10"
+  }
+}

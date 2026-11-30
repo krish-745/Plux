@@ -1,0 +1,266 @@
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import Count from './Count'
+import Guide, { type GuideHandle } from './Guide'
+import Icon from './Icon'
+import Logo from './Logo'
+import TabBar from './TabBar'
+import { cx } from './cx'
+import { journey, multiplier, nextMultiplier, persona } from './journey'
+import type { MoodId } from './moods'
+import { useTrack } from './store'
+import { theme } from './theme'
+import DockReply from '@/mvp/DockReply'
+import { useMvp } from '@/mvp/edition'
+import { reply as answer, type Reply } from '@/mvp/professor'
+
+const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
+
+export default function TopBar({ screen }: { screen: string }) {
+  useTrack(journey, theme)
+  const chips = persona().chips
+  const guide = useRef<GuideHandle>(null)
+  const input = useRef<HTMLInputElement>(null)
+  const [open, setOpen] = useState(false)
+  const [listening, setListening] = useState(false)
+  const [draft, setDraft] = useState('')
+  const mvp = useMvp()
+  /* Today's subpages (#today/changes…) are their own pages: the professor leaves the centre there (review H2). */
+  const subOf = () => (typeof location === 'undefined' ? '' : (location.hash.split('/')[1] ?? ''))
+  const [sub, setSub] = useState(subOf)
+  useEffect(() => {
+    const sync = () => setSub(subOf())
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+  const home = screen === 'today' && !(mvp && sub)
+  /* On /mvp the dock answers in place (PROF-03). The prototype sends every question to the Board. */
+  const [said, setSaid] = useState<{ q: string; r: Reply } | null>(null)
+  // Window listeners read these between renders.
+  const live = useRef({ open, draft, listening })
+  live.current = { open, draft, listening }
+  /* Left alone for a while it nods off, and any movement wakes it. */
+  const doze = useRef({ screenMood: null as MoodId | null, asleep: false, timer: 0 })
+
+  // Watch the cue: the one mascot reacts to whatever any screen asked of it.
+  const cue = theme.cue
+  const lastCue = useRef(cue.n)
+  useEffect(() => {
+    if (cue.n === lastCue.current) return
+    lastCue.current = cue.n
+    const g = guide.current
+    if (cue.look) g?.lookAt(cue.look, 1.2)
+    if (cue.beat) g?.react(cue.beat as 'hop')
+    if (cue.mood) g?.feel(cue.mood)
+    if (cue.rest !== undefined) {
+      doze.current.screenMood = cue.rest
+      if (!doze.current.asleep) g?.settle(cue.rest)
+    }
+  }, [cue])
+
+  // Focus and glance at the field once it is open.
+  const [focusN, setFocusN] = useState(0)
+  useEffect(() => {
+    if (!focusN) return
+    guide.current?.lookAt(input.current, 1.6)
+    input.current?.focus()
+  }, [focusN])
+
+  function reveal() {
+    if (!live.current.open) guide.current?.feel('listening', 2400)
+    setOpen(true)
+    setFocusN((n) => n + 1)
+  }
+  function conceal() {
+    input.current?.blur()
+    setListening(false)
+    setOpen(false)
+  }
+  function toggle() {
+    if (live.current.open) conceal()
+    else reveal()
+  }
+
+  const asked = theme.asked
+  const lastAsked = useRef(asked.n)
+  useEffect(() => {
+    if (asked.n === lastAsked.current) return
+    lastAsked.current = asked.n
+    reveal()
+    if (asked.draft) setDraft(asked.draft)
+    setListening(!!asked.talk)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [asked])
+
+  const feel_ = (m: MoodId) => guide.current?.feel(m)
+
+  function go() {
+    if (!draft.trim()) return
+    if (mvp) {
+      setSaid({ q: draft.trim(), r: answer(draft) })
+      setDraft('')
+      guide.current?.feel('listening', 1200)
+      return
+    }
+    location.hash = 'board'
+  }
+  function chip(c: string) {
+    guide.current?.react('nod')
+    setDraft(c)
+    input.current?.focus()
+  }
+
+  useEffect(() => {
+    const d = doze.current
+    const awake = () => {
+      if (d.asleep) {
+        d.asleep = false
+        guide.current?.settle(d.screenMood)
+        guide.current?.react('perk')
+      }
+      clearTimeout(d.timer)
+      d.timer = window.setTimeout(() => {
+        if (live.current.open) return
+        d.asleep = true
+        guide.current?.settle('dozing')
+      }, 45000)
+    }
+    /* A click anywhere else closes it, unless something is half typed. */
+    const away = (e: PointerEvent) => {
+      const l = live.current
+      if (!l.open || l.draft.trim() || l.listening) return
+      const t = e.target as Element
+      if (!t.closest('.navp, .mascot, .mv-reply')) conceal()
+    }
+    const onKey = (e: KeyboardEvent) => {
+      const field = ['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName)
+      if (e.key === '/' && !field) {
+        e.preventDefault()
+        reveal()
+      } else if (e.key === 'v' && !field) {
+        reveal()
+        setListening((v) => !v)
+      } else if (e.key === 'Escape') {
+        conceal()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('pointerdown', away)
+    window.addEventListener('pointermove', awake, { passive: true })
+    window.addEventListener('keydown', awake)
+    awake()
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('pointerdown', away)
+      window.removeEventListener('pointermove', awake)
+      window.removeEventListener('keydown', awake)
+      clearTimeout(d.timer)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const next = nextMultiplier()
+  return (
+    <>
+      <header className={cx('top', { 'no-m': home })}>
+        <a href="#today" className="mark" aria-label="Funda home">
+          <Logo live />
+        </a>
+        <div className="meters">
+          <span className="m-flame" tabIndex={0} onPointerEnter={() => feel_('proven')}>
+            <Icon name="flame" bold size={18} />
+            <Count value={journey.streak} />
+            <span className="m-pop">
+              <b>{journey.streak} days in a row</b>
+              <small className="m-x">
+                Every check counts ×{multiplier()}
+                {next && (
+                  <>
+                    , ×{next.x} at {next.days} days
+                  </>
+                )}
+              </small>
+              <span className="m-week">
+                {WEEK.map((d, i) => (
+                  <i key={i} className={i < journey.streak ? 'on' : undefined} style={{ '--i': i } as CSSProperties}>
+                    {d}
+                  </i>
+                ))}
+              </span>
+            </span>
+          </span>
+          <span title="Points to spend on deeper chapters" onPointerEnter={() => feel_('right')}>
+            <Icon name="bolt" bold size={18} />
+            <Count value={String(journey.points)} />
+          </span>
+        </div>
+      </header>
+
+      <button className={cx('mascot', { centre: home })} aria-label="Ask your professor" onClick={toggle}>
+        <Guide ref={guide} size={132} tone="Moon" wakeGlyph={home ? 5.5 : 8.5} />
+      </button>
+
+      {/* After Nexus Loop's veil: a bloom anchored at the bottom centre that rises over the whole page, a band of the palette riding its edge, a little chalk dust going up with it. */}
+      <div className={cx('veil', { open })} aria-hidden="true">
+        <i className="veil-pool" />
+        <i className="veil-tint" />
+        <div className="veil-rise">
+          <i className="veil-crest" />
+          <i className="veil-dust" />
+        </div>
+        <i className="veil-page" />
+      </div>
+
+      <div className={cx('navp', { open, listening })}>
+        {mvp && open && said && <DockReply q={said.q} r={said.r} onClose={() => setSaid(null)} />}
+        {/* H6: on Today at rest, the dock says it's there: one line that opens it. */}
+        {mvp && home && !open && (
+          <button type="button" className="mv-askbar" onClick={reveal}>
+            <Icon name="mic" size={16} /> Ask me anything <kbd>/</kbd>
+          </button>
+        )}
+        <div className="navp-chips" inert={!open}>
+          {chips.map((c, i) => (
+            <button key={c} type="button" style={{ '--i': i } as CSSProperties} onClick={() => chip(c)}>
+              {c}
+            </button>
+          ))}
+        </div>
+        {/* One capsule the whole way: the tabs spread and blur out as it widens, and the prompt resolves in the same shape. */}
+        <form
+          className={cx('dock navp-bar', { open })}
+          style={{ '--mic-r': `${draft ? 77 : 29}px` } as CSSProperties}
+          aria-label="Ask your professor"
+          onSubmit={(e) => {
+            e.preventDefault()
+            go()
+          }}
+        >
+          <TabBar screen={screen} inert={open} />
+          <div className="field" inert={!open}>
+            <input ref={input} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="What do you need help with?" aria-label="Your question" />
+          </div>
+          <button type="button" className="tool" style={{ '--i': 0 } as CSSProperties} aria-label="Add a file" data-tip="Add a file" tabIndex={open ? 0 : -1}>
+            <Icon name="plus" bold size={26} />
+          </button>
+          <button type="button" className="tool" style={{ '--i': 1 } as CSSProperties} aria-label="Add a photo" data-tip="Photo" tabIndex={open ? 0 : -1}>
+            <Icon name="snap" bold size={26} />
+          </button>
+          <button type="button" className="tool" style={{ '--i': 2 } as CSSProperties} aria-label="Close" data-tip="Close" tabIndex={open ? 0 : -1} onClick={conceal}>
+            <Icon name="close" bold size={26} />
+          </button>
+          <button type="button" className="tool" style={{ '--i': 3 } as CSSProperties} aria-label="Talk" data-tip="Talk" tabIndex={open ? 0 : -1} onClick={() => setListening(!listening)}>
+            <Icon name="mic" bold size={26} />
+          </button>
+          <span className={cx('end', { on: open && !!draft })}>
+            <button className={cx('round send', { off: !draft })} aria-label="Send" tabIndex={open && draft ? 0 : -1}>
+              <Icon name="send" size={20} />
+            </button>
+          </span>
+          <button type="button" className={cx('listen', { on: listening })} aria-label="Stop listening" tabIndex={listening ? 0 : -1} onClick={() => setListening(false)}>
+            <span>Listening</span>
+          </button>
+        </form>
+      </div>
+    </>
+  )
+}

@@ -1,0 +1,293 @@
+{
+  "$comment": "One row per asset. `input` is a file in inputs/ (made by prep). `style` and `set` are devault's own control names and values, set by hand; a recipe without them takes `house`, and a recipe `set` replaces the whole house set. `kind`: still exports a transparent WebP (background Clear); loop exports an MP4 on black, whose black the app drops with an SVG alpha filter (src/base/Drift.tsx). `w` is the CSS width it is drawn at, so build makes 1x and 2x. `crop` (ffmpeg w:h:x:y in devault's 720 frame) keeps only the part a small surface needs. `from` reuses another recipe's devault export at a new size. Optional `crf` trades loop quality for size. An input named icon-* is drawn from the icon set, provisional until it is final; prep renders only the icons recipes name.",
+  "house": {
+    "$why": "One wind. Every asset drifts the same way at the same strength, taken from the Today wordmark loop the product lead picked: pixels trail left (180 degrees), so the mark reads as moving forward in reading direction. Short and slow. Never downward (reads as melting) and never a different direction per asset (reads as random).",
+    "style": "Drift",
+    "set": {
+      "Detail (columns)": 110,
+      "Amount": 40,
+      "Distance": 45,
+      "Direction": 180,
+      "Shimmer": 40
+    }
+  },
+  "recipes": [
+    {
+      "id": "today-drift-wordmark",
+      "input": "wordmark_paper.png",
+      "kind": "loop",
+      "w": 720,
+      "use": "Onboarding background, large and faint behind the card (the braced word, never the mascot: Plux is already in the card). The reference loop the house style was taken from"
+    },
+    {
+      "id": "mark-drift",
+      "input": "mascot.png",
+      "kind": "loop",
+      "w": 66,
+      "crop": "440:270:190:225",
+      "crf": 28,
+      "set": {
+        "Detail (columns)": 48,
+        "Amount": 40,
+        "Distance": 45,
+        "Direction": 0,
+        "Shimmer": 40
+      },
+      "use": "The Plux mark at the top left, always on. The one asset that drifts RIGHT (pixels trail to 0 degrees): it leads the page the way you read. Coarse detail so the face still reads at 28 px"
+    },
+    {
+      "id": "mark-word-drift",
+      "input": "wordmark_paper.png",
+      "kind": "loop",
+      "w": 78,
+      "crop": "440:155:150:285",
+      "crf": 28,
+      "set": {
+        "Detail (columns)": 90,
+        "Amount": 40,
+        "Distance": 45,
+        "Direction": 0,
+        "Shimmer": 40
+      },
+      "use": "The top-left mark when an avatar is on screen (the braced word, the brand rule), so in practice always. Drifts RIGHT like mark-drift"
+    },
+    {
+      "id": "card-back-drift",
+      "input": "braced_mark.png",
+      "kind": "still",
+      "w": 320,
+      "use": "Card back still, at rest (spare: Plan's unlock slot uses the loop's own poster so the swap never shifts)"
+    },
+    {
+      "id": "card-back-drift-loop",
+      "input": "braced_mark.png",
+      "kind": "loop",
+      "w": 320,
+      "crop": "420:180:100:270",
+      "use": "Plan: the unlock slot's card back; its poster at rest, the loop on hover or focus. Only one card plays at a time"
+    },
+    {
+      "id": "pack-drift",
+      "input": "mascot.png",
+      "kind": "loop",
+      "w": 360,
+      "use": "The pack: Plux large and faint behind it, the room's glow"
+    },
+    {
+      "id": "onboarding-drift",
+      "from": "pack-drift",
+      "input": "mascot.png",
+      "kind": "loop",
+      "w": 960,
+      "crf": 32,
+      "use": "Spare: Plux drifting at onboarding size"
+    },
+    {
+      "id": "card-field-drift",
+      "input": "mascot.png",
+      "kind": "still",
+      "w": 320,
+      "use": "Spare: Plux as a still card field"
+    },
+    {
+      "id": "onboarding-drift-still",
+      "from": "card-field-drift",
+      "input": "mascot.png",
+      "kind": "still",
+      "w": 960,
+      "use": "Spare: Plux still at onboarding size"
+    },
+    {
+      "id": "empty-drift-route",
+      "input": "icon-route.png",
+      "kind": "still",
+      "w": 120,
+      "use": "Empty state, Changes: nothing in your plan has moved. Plux icon set (provisional): rerun with prep --icons when the set changes"
+    },
+    {
+      "id": "empty-drift-spark",
+      "input": "icon-spark.png",
+      "kind": "still",
+      "w": 120,
+      "use": "Empty state, You: no pattern noticed yet. Plux icon set (provisional)"
+    },
+    {
+      "id": "empty-drift-clock",
+      "input": "icon-clock.png",
+      "kind": "still",
+      "w": 120,
+      "use": "Empty state, Today: nothing else fits the time you picked. Plux icon set (provisional)"
+    },
+    {
+      "id": "card-art-bolt",
+      "input": "icon-bolt.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'bolt': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-bell",
+      "input": "icon-bell.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'bell': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-book",
+      "input": "icon-book.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'book': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-bus",
+      "input": "icon-bus.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'bus': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-pencil",
+      "input": "icon-pen.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'pencil': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-schedule",
+      "input": "icon-clock.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'schedule': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-stack",
+      "input": "icon-cells.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'stack': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-sprout",
+      "input": "icon-sprout.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'sprout': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-loop",
+      "input": "icon-cycle.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'loop': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-globe",
+      "input": "icon-globe.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'globe': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-exam",
+      "input": "icon-checked-doc.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'exam': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-chart",
+      "input": "icon-bar-chart.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'chart': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-cards",
+      "input": "icon-card-pair.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'cards': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-tree",
+      "input": "icon-node-tree.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'tree': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-shield",
+      "input": "icon-scale.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'shield': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-query",
+      "input": "icon-magnifier.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'query': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-lamp",
+      "input": "icon-bulb.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'lamp': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-code",
+      "input": "icon-code.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'code': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-chai",
+      "input": "icon-cup.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'chai': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    }
+  ]
+}

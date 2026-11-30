@@ -1,0 +1,45 @@
+/** transitions.dev text swap: the old text leaves up, the new text arrives from below. */
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+
+export default function SwapText({ text }: { text: string }) {
+  const [shown, setShown] = useState(text)
+  const el = useRef<HTMLSpanElement>(null)
+  const timer = useRef(0)
+  const entering = useRef(false)
+
+  useEffect(() => {
+    if (text === shown && !timer.current) return
+    const e = el.current
+    if (!e) {
+      setShown(text)
+      return
+    }
+    clearTimeout(timer.current)
+    e.classList.add('is-exit')
+    const dur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--text-swap-dur')) || 150
+    timer.current = window.setTimeout(() => {
+      timer.current = 0
+      e.classList.remove('is-exit')
+      e.classList.add('is-enter-start')
+      entering.current = true
+      setShown(text)
+    }, dur)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [text])
+
+  // After the new text is in the DOM: drop the start class so it slides in.
+  useLayoutEffect(() => {
+    const e = el.current
+    if (!e || !entering.current) return
+    entering.current = false
+    void e.offsetWidth
+    e.classList.remove('is-enter-start')
+  }, [shown])
+
+  useEffect(() => () => clearTimeout(timer.current), [])
+  return (
+    <span ref={el} className="t-text-swap">
+      {shown}
+    </span>
+  )
+}

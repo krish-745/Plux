@@ -1,0 +1,63 @@
+/**
+ * Gap 4 (ONB-11, PROF-07): on /mvp what the student entered survives a reload, so they never repeat themselves.
+ * Sample-data stand-in for the backend's memory: the change log, preferences, evidence and the journey are kept in
+ * this browser's storage. Every read and write is guarded; with storage blocked the app runs as before, in memory.
+ */
+import { subscribe } from 'valtio/vanilla'
+import { journey } from '@/base/journey'
+import { evidence } from './evidence'
+import { log } from './log'
+import { prefs } from './prefs'
+
+const KEY = 'funda-mvp-v1'
+
+function read(): Record<string, unknown> | null {
+  try {
+    const raw = window.localStorage.getItem(KEY)
+    return raw ? JSON.parse(raw) : null
+  } catch {
+    return null
+  }
+}
+function write() {
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify({ log, prefs, evidence, journey: { personaId: journey.personaId, personas: journey.personas, points: journey.points, streak: journey.streak, shelves: journey.shelves, added: journey.added } }))
+  } catch {
+    /* storage blocked or full: keep going in memory */
+  }
+}
+export function forget() {
+  try {
+    window.localStorage.removeItem(KEY)
+  } catch {
+    /* nothing to forget */
+  }
+}
+
+let started = false
+/** Loads what was saved, then saves on every change. Returns a stop function. */
+export function startPersist() {
+  if (started) return () => {}
+  started = true
+  const saved = read()
+  if (saved) {
+    Object.assign(log, saved.log ?? {})
+    Object.assign(prefs, saved.prefs ?? {})
+    Object.assign(evidence, saved.evidence ?? {})
+    const j = (saved.journey ?? {}) as Partial<typeof journey>
+    if (j.personas) Object.assign(journey.personas, j.personas)
+    for (const k of ['personaId', 'points', 'streak'] as const) if (j[k] !== undefined) (journey as Record<string, unknown>)[k] = j[k]
+    if (j.shelves) Object.assign(journey.shelves, j.shelves)
+    if (j.added) Object.assign(journey.added, j.added)
+  }
+  let t = 0
+  const later = () => {
+    clearTimeout(t)
+    t = window.setTimeout(write, 250)
+  }
+  const stops = [subscribe(log, later), subscribe(prefs, later), subscribe(evidence, later), subscribe(journey, later)]
+  return () => {
+    stops.forEach((s) => s())
+    started = false
+  }
+}

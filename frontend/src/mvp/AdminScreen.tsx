@@ -1,0 +1,293 @@
+/**
+ * Admin (ADM-01…06): plain, and correct. Catalogue edits with an impact preview, the students, a time machine that
+ * injects events so adaptation can be shown without months of use, what students flagged, and a reset to the seed.
+ * Every event lands in the same change log the student sees on Home and in Plan's history.
+ */
+import { SEM_END } from './calendar'
+import { useState } from 'react'
+import Icon from '@/base/Icon'
+import { cx } from '@/base/cx'
+import { NAMES, PERSONAS, journey, readiness, setProof, type PersonaId } from '@/base/journey'
+import { useTrack } from '@/base/store'
+import { add, dayLabel, history, log, resetAll } from './log'
+
+interface Row { code: string; t: string; credits: number; sem: number; feeds: string }
+const CATALOGUE: Row[] = [
+  { code: 'CS201', t: 'Data Structures', credits: 4, sem: 5, feeds: 'Arrays, Recursion, Search trees' },
+  { code: 'CS204', t: 'Algorithms', credits: 4, sem: 5, feeds: 'Graphs, Timed sets' },
+  { code: 'CS310', t: 'Operating Systems', credits: 4, sem: 5, feeds: 'Scheduling' },
+  { code: 'CS340', t: 'Database Systems', credits: 4, sem: 6, feeds: 'Databases, System design' },
+  { code: 'CS330', t: 'Computer Networks', credits: 3, sem: 6, feeds: 'Networks, Distributed basics' },
+  { code: 'MG305', t: 'Product Management', credits: 3, sem: 6, feeds: 'Metrics, Prioritising, Picking a segment' },
+  { code: 'DS210', t: 'Design Thinking', credits: 3, sem: 5, feeds: 'Framing a problem, Prototyping' }
+]
+/** ADM-02, from the sample data: the plans whose cards are taught by this course. Only the sample plans exist here;
+ *  the 60 seed students arrive with stream 3's data. */
+export const plansUsing = (code: string) => (Object.keys(PERSONAS) as PersonaId[]).filter((id) => PERSONAS[id].branches.some((b) => [...b.skills, b.more].some((s) => s.courses.some((c) => c.code === code))))
+const CAP = 24
+/** The one rule this page can check in code today: a semester's catalogue credits stay within the cap. */
+export function recheck(rows: Row[], sem: number) {
+  const total = rows.filter((r) => r.sem === sem).reduce((a, r) => a + r.credits, 0)
+  return { sem, total, ok: total <= CAP }
+}
+
+const STUDENTS: { id: PersonaId; name: string }[] = [
+  { id: 'sde', name: 'Riya' },
+  { id: 'pm', name: 'Founder sample' }
+]
+
+type Event = { id: string; t: string; run: () => void }
+const EVENTS = (): Event[] => {
+  const sde = journey.personaId === 'sde'
+  return [
+    { id: 'weak', t: 'A weak quiz', run: () => {
+      setProof(sde ? 'bst' : 'interviews', 'practising', '1 of 4 on a quiz')
+      add({ tier: 1, title: sde ? 'Two more Search trees sessions this week' : 'One more interview drill this week', why: `1 of 4 on ${dayLabel(log.today)}’s quiz. I’ll teach it a different way, starting from the step that slipped.`, source: 'From a quiz', state: 'applied' })
+    } },
+    { id: 'strong', t: 'A strong quiz', run: () => {
+      setProof(sde ? 'graphs' : 'segments', 'proven', '4 of 4 on a quiz')
+      add({ tier: 1, title: sde ? 'Graphs is proven, so I took its lessons out' : 'Picking a segment is proven, so I took its lessons out', why: '4 of 4 on the quiz. No point teaching what you know.', source: 'From a quiz', state: 'applied' })
+    } },
+    { id: 'grades', t: 'Grades entered', run: () => add({ tier: 2, title: sde ? 'Your Data Structures grade is in' : 'Your Design Thinking grade is in', why: 'An A−. I raised the evidence on the cards it feeds and kept the rest of the plan.', source: 'From your grades', state: 'applied' }) },
+    { id: 'goal', t: 'A goal change', run: () => add({ tier: 3, title: sde ? 'Change your goal to ML engineer?' : 'Change your goal to product manager?', why: sde ? 'You said you’re leaning to ML. This adds a Maths branch and keeps 7 of your cards.' : 'You said you’d rather join a startup first. This keeps all your customer cards.', source: 'You said so in chat', state: 'proposed', alt: { title: 'Try ML as a second journey for three weeks', why: 'A trial hand first. Your SDE plan keeps its hours.' } }) },
+    { id: 'hours', t: 'Fewer hours', run: () => add({ tier: 2, title: 'Your week is lighter: 4 hours instead of 6', why: 'Exams are on. I moved the stretch cards to January and kept every review.', source: 'You changed your hours', state: 'applied' }) },
+    { id: 'moved', t: 'A moved course', run: () => add({ tier: 2, title: 'OS lab moved to Thursday', why: 'The institute moved the slot, so your Thursday session would clash. I’d move it to Friday.', source: 'Institute calendar', state: 'proposed', alt: { title: 'Fold Thursday’s session into Wednesday', why: 'One longer session instead of two short ones.' } }) }
+  ]
+}
+
+export default function AdminScreen() {
+  useTrack(journey, log)
+  const [rows, setRows] = useState(CATALOGUE)
+  const [edit, setEdit] = useState<Row | null>(null)
+  const [saved, setSaved] = useState('')
+  const [fired, setFired] = useState('')
+  const [sure, setSure] = useState(false)
+
+  function save() {
+    if (!edit) return
+    const before = rows.find((r) => r.code === edit.code)!
+    setRows((rs) => rs.map((r) => (r.code === edit.code ? edit : r)))
+    const next = rows.map((r) => (r.code === edit.code ? edit : r))
+    const plans = plansUsing(edit.code)
+    const check = recheck(next, edit.sem)
+    const verdict = check.ok ? `Sem ${check.sem} is at ${check.total} of ${CAP} credits, within the cap.` : `Sem ${check.sem} is now at ${check.total} credits, over the ${CAP}-credit cap.`
+    if (plans.includes(journey.personaId))
+      add({ tier: check.ok ? 1 : 2, title: `${edit.t} changed in the catalogue`, why: `${edit.credits !== before.credits ? `Now ${edit.credits} credits.` : ''}${edit.sem !== before.sem ? ` Now offered in Sem ${edit.sem}.` : ''} ${verdict}`.trim(), source: 'Admin catalogue edit', state: check.ok ? 'applied' : 'proposed' })
+    setSaved(`Saved. ${plans.length ? `${plans.length} of ${Object.keys(PERSONAS).length} sample plans use ${edit.code}; checked: ${verdict}${plans.includes(journey.personaId) ? ' The selected student has a change card.' : ''}` : `No sample plan uses ${edit.code}, so no plan changed.`}`)
+    setEdit(null)
+  }
+  function fire(e: Event) {
+    e.run()
+    setFired(`${e.t} injected on ${dayLabel(log.today)}. ${STUDENTS.find((s) => s.id === journey.personaId)!.name} has a new change card.`)
+  }
+  const flagged = [...log.flags, ...log.objections, ...log.corrections, ...log.memories].sort((a, b) => b.day - a.day)
+
+  return (
+    <main className="mv-admin" data-req="ADM">
+      <header className="mv-a-head">
+        <div>
+          <small>Admin · sample data</small>
+          <h1>Funda admin</h1>
+        </div>
+        <a className="pill small" href="#today">
+          Open the student view
+        </a>
+      </header>
+
+      <section data-req="ADM-03">
+        <h2>Students</h2>
+        <table className="mv-table plain">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Goal</th>
+              <th>Readiness</th>
+              <th>Plan changes</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            {STUDENTS.map((s) => (
+              <tr key={s.id} className={cx({ on: journey.personaId === s.id })}>
+                <td>{s.name}</td>
+                <td>{NAMES[s.id]}</td>
+                <td>{journey.personaId === s.id ? `${readiness()}%` : '—'}</td>
+                <td>{log.changes.filter((c) => c.persona === s.id).length}</td>
+                <td>
+                  {journey.personaId === s.id ? (
+                    <span className="mv-tag">Selected</span>
+                  ) : (
+                    <button className="pill small" onClick={() => (journey.personaId = s.id)}>
+                      Select
+                    </button>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <details className="mv-ev">
+          <summary>Plan history for {STUDENTS.find((s) => s.id === journey.personaId)!.name}, with reasons</summary>
+          <ul>
+            {history().map((c) => (
+              <li key={c.id}>
+                <b>{dayLabel(c.day)}</b> {c.title}. <small>{c.why} ({c.source}, {c.state})</small>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </section>
+
+      <section data-req="ADM-04">
+        <h2>Time machine</h2>
+        <p className="muted">
+          It is {dayLabel(log.today)} for the selected student{log.today ? `, ${log.today} days ahead of the real date` : ''}. Move forward, then inject what happened.
+        </p>
+        <div className="mv-row">
+          <button className="pill small" onClick={() => (log.today += 1)}>
+            +1 day
+          </button>
+          <button className="pill small" onClick={() => (log.today += 7)}>
+            +1 week
+          </button>
+          <button
+            className="pill small"
+            onClick={() => {
+              log.today = Math.max(log.today, SEM_END)
+              add({ tier: 3, title: 'Checkpoint: end of Sem 5', why: 'Time to look at both journeys side by side and choose how they share your week.', source: 'Institute calendar', state: 'proposed', href: '#fork' })
+              setFired('Jumped to the end of Sem 5. The checkpoint is on Home.')
+            }}
+          >
+            Jump to semester end
+          </button>
+        </div>
+        <div className="mv-row">
+          {EVENTS().map((e) => (
+            <button key={e.id} className="pill small" onClick={() => fire(e)}>
+              <Icon name="bolt" size={14} /> {e.t}
+            </button>
+          ))}
+        </div>
+        {fired && (
+          <p className="mv-ok" role="status">
+            {fired}
+          </p>
+        )}
+      </section>
+
+      <section data-req="ADM-01 ADM-02">
+        <h2>Catalogue: courses</h2>
+        <table className="mv-table plain">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Course</th>
+              <th>Credits</th>
+              <th>Offered</th>
+              <th>Feeds these cards</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) =>
+              edit?.code === r.code ? (
+                <tr key={r.code} className="on">
+                  <td>{r.code}</td>
+                  <td>{r.t}</td>
+                  <td>
+                    <input type="number" min={1} max={6} value={edit.credits} aria-label="Credits" onChange={(e) => setEdit({ ...edit, credits: Number(e.target.value) || 1 })} />
+                  </td>
+                  <td>
+                    <select value={edit.sem} aria-label="Semester" onChange={(e) => setEdit({ ...edit, sem: Number(e.target.value) })}>
+                      {[4, 5, 6, 7, 8].map((s) => (
+                        <option key={s} value={s}>
+                          Sem {s}
+                        </option>
+                      ))}
+                    </select>
+                  </td>
+                  <td>{r.feeds}</td>
+                  <td />
+                </tr>
+              ) : (
+                <tr key={r.code}>
+                  <td>{r.code}</td>
+                  <td>{r.t}</td>
+                  <td>{r.credits}</td>
+                  <td>Sem {r.sem}</td>
+                  <td>{r.feeds}</td>
+                  <td>
+                    <button className="pill small" disabled={!!edit} onClick={() => (setEdit({ ...r }), setSaved(''))}>
+                      <Icon name="pen" size={13} /> Edit
+                    </button>
+                  </td>
+                </tr>
+              )
+            )}
+          </tbody>
+        </table>
+        {edit && (
+          <div className="mv-impact" role="status" data-req="ADM-02">
+            <Icon name="spark" size={18} />
+            <span>
+              <b>
+                {plansUsing(edit.code).length} of {Object.keys(PERSONAS).length} sample plans use {edit.code}.
+              </b>{' '}
+              Saving checks the credit cap for Sem {edit.sem} ({recheck(rows.map((r) => (r.code === edit.code ? edit : r)), edit.sem).total} of {CAP} credits) and gives an affected student a change card. Other rules are checked once the planner is connected.
+            </span>
+            <button className="pill small accent" onClick={save}>
+              Save
+            </button>
+            <button className="pill small" onClick={() => setEdit(null)}>
+              Cancel
+            </button>
+          </div>
+        )}
+        {saved && <p className="mv-ok">{saved}</p>}
+      </section>
+
+      <section>
+        <h2>Flagged and contested</h2>
+        {flagged.length === 0 ? (
+          <p className="muted">Nothing yet. Flags from the Board and objections from You land here.</p>
+        ) : (
+          <ul className="mv-flags">
+            {flagged.map((f) => (
+              <li key={f.id}>
+                <b>{f.what}</b> <small>{f.detail ? `${f.detail} · ` : ''}{NAMES[f.persona]} · {dayLabel(f.day)}</small>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section data-req="ADM-05">
+        <h2>Reset</h2>
+        <p className="muted">Puts every student, card, point and change back to the seed. Use it before a demo.</p>
+        {sure ? (
+          <div className="mv-row">
+            <button
+              className="pill small accent"
+              onClick={() => {
+                resetAll()
+                setRows(CATALOGUE)
+                setSure(false)
+                setFired('')
+                setSaved('Everything is back to the seed.')
+              }}
+            >
+              Yes, reset everything
+            </button>
+            <button className="pill small" onClick={() => setSure(false)}>
+              Cancel
+            </button>
+          </div>
+        ) : (
+          <button className="pill small" onClick={() => setSure(true)}>
+            Reset to seed
+          </button>
+        )}
+      </section>
+    </main>
+  )
+}

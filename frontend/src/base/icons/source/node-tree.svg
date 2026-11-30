@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="tree search-trees hierarchy">
+  <circle cx="12" cy="5" r="2.75"/>
+  <path d="M12 7.75V12"/>
+  <path d="M6 15.75C6 13.982 6 13.098 6.549 12.549C7.098 12 7.982 12 9.75 12L14.25 12C16.018 12 16.902 12 17.451 12.549C18 13.098 18 13.982 18 15.75"/>
+  <circle cx="6" cy="18.5" r="2.75"/>
+  <circle cx="18" cy="18.5" r="2.75"/>
+</svg>

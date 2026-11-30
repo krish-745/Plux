@@ -1,0 +1,60 @@
+/*
+ * Whimsy for our icon set, as one rule: every icon has one alive part, and when its control is hovered or focused
+ * that part does the one thing it means. The sun rises, the clock hand moves on, the lock's shackle lifts, the bell rings.
+ * Parts are marked `.m-a` (tools/icons/to-ts.mjs); whole-icon moves key off data-ic. Hover only, never on load,
+ * 180-320 ms on the settle curve, back at once on leave. Nothing moves under reduced motion.
+ */
+svg[data-ic] .m-a, svg[data-ic], svg[data-ic] .m-tassel, svg[data-ic] path { transition: transform 260ms var(--ease-settle, cubic-bezier(0.2, 0.8, 0.2, 1)), opacity 200ms ease; transform-box: fill-box; transform-origin: center; }
+svg[data-ic] { transform-box: view-box; overflow: visible; }
+
+:is(a, button, [role='tab'], [data-icon-trigger], [data-kubai-trigger]):is(:hover, :focus-visible) {
+  & svg[data-ic='sunrise'] .m-a { transform: translateY(-1.6px); }
+  & svg[data-ic='clock'] .m-a { transform-origin: 0% 0%; transform: rotate(90deg); }
+  & svg[data-ic='lock'] .m-a { transform: translateY(-1.8px); }
+  & svg[data-ic='trash'] .m-a { transform-origin: 0% 100%; transform: translateY(-1px) rotate(-12deg); }
+  & svg[data-ic='user'] .m-a { transform: translateY(-1px); }
+  & svg[data-ic='exit'] .m-a { transform: translateX(2px); }
+  & svg[data-ic='route'] .m-a { transform: scale(1.3); }
+  & svg[data-ic='list'] .m-a, & svg[data-ic='keyboard'] .m-a { transform: scale(1.6); }
+  & svg[data-ic='sound'] .m-a { animation: ic-pulse 700ms ease-out; }
+  & svg[data-ic='bell'] { animation: ic-ring 520ms var(--ease-settle, ease-out); }
+  & svg[data-ic='flame'], & svg[data-ic='flame-filled'] { animation: ic-flicker 600ms ease-out; transform-origin: 50% 100%; }
+  & svg[data-ic='bolt'], & svg[data-ic='bolt-filled'] { transform: scale(1.1) rotate(-6deg); }
+  & svg[data-ic='send'] { transform: translateY(-2px); }
+  & svg[data-ic='arrow'], & svg[data-ic='chev'], & svg[data-ic='play'] { transform: translateX(1.5px); }
+  & svg[data-ic='plus'] { transform: rotate(90deg); }
+  & svg[data-ic='undo'] { transform: rotate(-24deg); }
+  & svg[data-ic='pen'] { transform: rotate(-10deg) translateY(-1px); }
+  & svg[data-ic='flag'] { animation: ic-wave 600ms ease-out; transform-origin: 20% 100%; }
+  & svg[data-ic='mic'], & svg[data-ic='mic-filled'] { transform: translateY(-1.5px); }
+  & svg[data-ic='scan'] { transform: scale(0.9); }
+  & svg[data-ic='check'] { transform: scale(1.12); }
+  & svg[data-ic='mascot'] { transform: translateY(-1.5px) rotate(-6deg); }
+  & svg[data-ic='mascot'] .m-tassel { transform-origin: 50% 0%; animation: ic-tassel 700ms var(--ease-settle, ease-out); }
+  & svg[data-ic='board'] path:nth-of-type(2) { stroke-dasharray: 16 16; animation: ic-draw 420ms var(--ease-settle, ease-out); }
+  & svg[data-ic='book'] path:nth-of-type(1) { transform-origin: 50% 100%; animation: ic-riffle 520ms var(--ease-settle, ease-out); }
+  & svg[data-ic='notes'] path:nth-of-type(n+2) { transform: translateX(1px); }
+  & svg[data-ic='notes'] path:nth-of-type(4) { transform: translateX(3px); }
+  & svg[data-ic='panel'] path:nth-of-type(3) { transform: translateX(-1.5px); }
+  & svg[data-ic='chevron'] { transform: translateY(1.5px); }
+  & svg[data-ic='close'] { transform: rotate(90deg); }
+  & svg[data-ic='camera'] { animation: ic-shutter 360ms var(--ease-settle, ease-out); }
+  & svg[data-ic='pause'] { transform: scale(0.9); }
+  & svg[data-ic='mute'] { animation: ic-shake 420ms ease-out; }
+  & svg[data-ic='bus'] { transform: translateX(1.5px); }
+  & svg[data-ic='quotes'] { transform: translateY(-1.5px) rotate(-4deg); }
+}
+
+@keyframes ic-ring { 0% { transform: rotate(0); } 25% { transform: rotate(14deg); } 50% { transform: rotate(-10deg); } 75% { transform: rotate(5deg); } 100% { transform: rotate(0); } }
+@keyframes ic-flicker { 0% { transform: scale(1, 1); } 35% { transform: scale(0.94, 1.1); } 70% { transform: scale(1.03, 0.97); } 100% { transform: scale(1, 1); } }
+@keyframes ic-wave { 0% { transform: skewY(0); } 40% { transform: skewY(-8deg); } 100% { transform: skewY(0); } }
+@keyframes ic-pulse { 0% { opacity: 1; } 40% { opacity: 0.25; } 100% { opacity: 1; } }
+@keyframes ic-draw { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
+@keyframes ic-riffle { 0% { transform: scaleY(1); } 40% { transform: scaleY(0.86); } 100% { transform: scaleY(1); } }
+@keyframes ic-shutter { 0% { transform: scale(1); } 40% { transform: scale(0.88); } 100% { transform: scale(1); } }
+@keyframes ic-shake { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-1.5px); } 60% { transform: translateX(1.5px); } }
+@keyframes ic-tassel { 0% { transform: rotate(0); } 30% { transform: rotate(18deg); } 65% { transform: rotate(-8deg); } 100% { transform: rotate(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  svg[data-ic], svg[data-ic] * { transition: none !important; animation: none !important; transform: none !important; }
+}
