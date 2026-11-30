@@ -3,20 +3,24 @@ import Count from './Count'
 import Guide, { type GuideHandle } from './Guide'
 import Icon from './Icon'
 import Logo from './Logo'
-import TabBar from './TabBar'
+import TabBar, { MVP_TABS } from './TabBar'
 import { cx } from './cx'
 import { journey, multiplier, nextMultiplier, persona } from './journey'
 import type { MoodId } from './moods'
 import { useTrack } from './store'
 import { theme } from './theme'
 import DockReply from '@/mvp/DockReply'
+import ChangesTray, { TrayPicker, type TrayLook } from '@/mvp/ChangesTray'
 import { useMvp } from '@/mvp/edition'
-import { reply as answer, type Reply } from '@/mvp/professor'
+import { SUBJECT_WORD, aboutSubject, dock, readDevFlags, subjectOf, subjectOfText, turn, type Subject, type Turn } from '@/mvp/dock'
+import { waiting } from '@/mvp/tray'
+import { log } from '@/mvp/log'
+import { notebook } from '@/mvp/notebook'
 
 const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
 
 export default function TopBar({ screen }: { screen: string }) {
-  useTrack(journey, theme)
+  useTrack(journey, theme, dock, log, notebook)
   const chips = persona().chips
   const guide = useRef<GuideHandle>(null)
   const input = useRef<HTMLInputElement>(null)
@@ -34,7 +38,43 @@ export default function TopBar({ screen }: { screen: string }) {
   }, [])
   const home = screen === 'today' && !(mvp && sub)
   /* On /mvp the dock answers in place (PROF-03). The prototype sends every question to the Board. */
-  const [said, setSaid] = useState<{ q: string; r: Reply } | null>(null)
+  const [said, setSaid] = useState<{ q: string; t: Turn; about: Subject | null } | null>(null)
+  /* NAV-03: the changes tray opens from the dock. Two directions sit behind the dev picker (?dev&proto=tray). */
+  const [tray, setTray] = useState(false)
+  const [trayN, setTrayN] = useState(0)
+  const proto = typeof location !== 'undefined' && new URLSearchParams(location.search).has('dev') && new URLSearchParams(location.search).get('proto') === 'tray'
+  const [trayV, setTrayV] = useState(() => (typeof location !== 'undefined' && new URLSearchParams(location.search).get('v') === '2' ? 1 : 0))
+  const trayLook: TrayLook = trayV === 1 ? 'ledger' : 'sheet'
+  function pickTray(v: number) {
+    setTrayV(v)
+    setTray(true)
+    setTrayN((n) => n + 1)
+    const u = new URL(location.href)
+    u.searchParams.set('v', String(v + 1))
+    history.replaceState(null, '', u)
+  }
+  useEffect(() => {
+    if (mvp) readDevFlags(location.search)
+    if (proto) setTray(true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  /* NAV-06: the keys are shown once, on the first visit. */
+  const [keysHint, setKeysHint] = useState(() => {
+    if (!mvp) return false
+    try {
+      return !localStorage.getItem('plux-keys-seen')
+    } catch {
+      return false
+    }
+  })
+  function seenKeys() {
+    setKeysHint(false)
+    try {
+      localStorage.setItem('plux-keys-seen', '1')
+    } catch {
+      /* It shows again next visit. */
+    }
+  }
   // Window listeners read these between renders.
   const live = useRef({ open, draft, listening })
   live.current = { open, draft, listening }
@@ -67,6 +107,11 @@ export default function TopBar({ screen }: { screen: string }) {
 
   function reveal() {
     if (!live.current.open) guide.current?.feel('listening', 2400)
+    /* NAV-02: highlighted text is what's selected, if there is any. */
+    const sel = typeof getSelection === 'function' ? (getSelection()?.toString() ?? '') : ''
+    const fromText = sel && subjectOfText(sel)
+    if (fromText) dock.subject = fromText
+    setTray(false)
     setOpen(true)
     setFocusN((n) => n + 1)
   }
@@ -96,7 +141,8 @@ export default function TopBar({ screen }: { screen: string }) {
   function go() {
     if (!draft.trim()) return
     if (mvp) {
-      setSaid({ q: draft.trim(), r: answer(draft) })
+      const about = dock.subject && aboutSubject(draft, dock.subject) ? { ...dock.subject } : null
+      setSaid({ q: draft.trim(), t: turn(draft), about })
       setDraft('')
       guide.current?.feel('listening', 1200)
       return
@@ -131,8 +177,20 @@ export default function TopBar({ screen }: { screen: string }) {
       const t = e.target as Element
       if (!t.closest('.navp, .mascot, .mv-reply')) conceal()
     }
+    /* NAV-02: the dock reads the page. Whatever the student last touched (a card, a note, a result) is what's selected. */
+    const touch = (e: PointerEvent) => {
+      const t = e.target as Element
+      if (!mvp || t.closest('.navp, .mascot, .mv-reply, .fa-tray, .fa-rail, [data-dock-keep]')) return
+      dock.subject = subjectOf(t)
+    }
     const onKey = (e: KeyboardEvent) => {
       const field = ['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName)
+      const typing = field || (e.target as HTMLElement).isContentEditable
+      /* NAV-06: 1 to 6 jump between places. Never with a modifier (Cmd+1 switches browser tabs), never while typing. */
+      if (mvp && !typing && !e.metaKey && !e.ctrlKey && !e.altKey && /^[1-6]$/.test(e.key)) {
+        location.hash = MVP_TABS[Number(e.key) - 1]!.id
+        return
+      }
       if (e.key === '/' && !field) {
         e.preventDefault()
         reveal()
@@ -145,12 +203,14 @@ export default function TopBar({ screen }: { screen: string }) {
     }
     window.addEventListener('keydown', onKey)
     window.addEventListener('pointerdown', away)
+    window.addEventListener('pointerdown', touch, { capture: true })
     window.addEventListener('pointermove', awake, { passive: true })
     window.addEventListener('keydown', awake)
     awake()
     return () => {
       window.removeEventListener('keydown', onKey)
       window.removeEventListener('pointerdown', away)
+      window.removeEventListener('pointerdown', touch, { capture: true })
       window.removeEventListener('pointermove', awake)
       window.removeEventListener('keydown', awake)
       clearTimeout(d.timer)
@@ -195,7 +255,19 @@ export default function TopBar({ screen }: { screen: string }) {
         </div>
       </header>
 
-      <button className={cx('mascot', { centre: home })} aria-label="Ask your professor" onClick={toggle}>
+      {mvp && <TabBar screen={screen} rail />}
+      {mvp && keysHint && (
+        <aside className="fa-keys" aria-label="Keyboard">
+          <p>
+            <kbd>1</kbd>–<kbd>6</kbd> for places, <kbd>/</kbd> to ask
+          </p>
+          <button type="button" className="pill small ghosted" onClick={seenKeys}>
+            Got it
+          </button>
+        </aside>
+      )}
+
+      <button className={cx('mascot', { centre: home })} aria-label="Ask Plux" onClick={toggle}>
         <Guide ref={guide} size={132} tone="Moon" wakeGlyph={home ? 5.5 : 8.5} />
       </button>
 
@@ -211,14 +283,18 @@ export default function TopBar({ screen }: { screen: string }) {
       </div>
 
       <div className={cx('navp', { open, listening })}>
-        {mvp && open && said && <DockReply q={said.q} r={said.r} onClose={() => setSaid(null)} />}
-        {/* H6: on Today at rest, the dock says it's there: one line that opens it. */}
-        {mvp && home && !open && (
-          <button type="button" className="mv-askbar" onClick={reveal}>
-            <Icon name="mic" size={16} /> Ask me anything <kbd>/</kbd>
-          </button>
-        )}
+        {mvp && open && said && <DockReply key={said.q + said.t.kind} q={said.q} t={said.t} about={said.about} onClose={() => setSaid(null)} onAsk={(x) => (setDraft(x), input.current?.focus())} />}
+        {mvp && tray && !open && <ChangesTray key={trayN} look={trayLook} onClose={() => setTray(false)} />}
+        {mvp && proto && <TrayPicker v={trayV} setV={pickTray} onReplay={() => (setTray(true), setTrayN((n) => n + 1))} />}
         <div className="navp-chips" inert={!open}>
+          {mvp && dock.subject && (
+            <span className="fa-subject" style={{ '--i': 0 } as CSSProperties}>
+              <small>{SUBJECT_WORD[dock.subject.kind]}</small> {dock.subject.label}
+              <button type="button" aria-label="Clear what’s selected" onClick={() => (dock.subject = null)}>
+                <Icon name="close" size={12} />
+              </button>
+            </span>
+          )}
           {chips.map((c, i) => (
             <button key={c} type="button" style={{ '--i': i } as CSSProperties} onClick={() => chip(c)}>
               {c}
@@ -229,13 +305,26 @@ export default function TopBar({ screen }: { screen: string }) {
         <form
           className={cx('dock navp-bar', { open })}
           style={{ '--mic-r': `${draft ? 77 : 29}px` } as CSSProperties}
-          aria-label="Ask your professor"
+          aria-label="Ask Plux"
           onSubmit={(e) => {
             e.preventDefault()
             go()
           }}
         >
-          <TabBar screen={screen} inert={open} />
+          {mvp ? (
+            /* On /mvp the places live in the rail, so the dock at rest is the dock: the tray on its left, the ask in the middle. */
+            <div className="fa-dock-rest" inert={open}>
+              <button type="button" className={cx('fa-tray-btn', { on: tray })} aria-label={`Today’s changes${waiting() ? `, ${waiting()} waiting for you` : ''}`} aria-expanded={tray} onClick={() => setTray((x) => !x)}>
+                <Icon name="list" bold size={22} />
+                {waiting() > 0 && <span className="fa-badge">{waiting()}</span>}
+              </button>
+              <button type="button" className="fa-ask" onClick={reveal}>
+                Ask me anything <kbd>/</kbd>
+              </button>
+            </div>
+          ) : (
+            <TabBar screen={screen} inert={open} />
+          )}
           <div className="field" inert={!open}>
             <input ref={input} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="What do you need help with?" aria-label="Your question" />
           </div>
