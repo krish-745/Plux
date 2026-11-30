@@ -41,7 +41,7 @@ def test_notes_exist_and_counts():
 
 def test_all_notes_valid():
     paths = sorted(NOTES_DIR.glob('*/*.md'))
-    assert len(paths) == 9
+    assert len(paths) >= 9  # every note folder is checked; new cards add notes
     seen_ids: set[str] = set()
     skill_cache = {'cs': _load_skills('cs'), 'design': _load_skills('design')}
 

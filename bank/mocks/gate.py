@@ -6,7 +6,7 @@ from random import Random
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 SEED_CS = ROOT / "seed_data" / "kg" / "cs"
-RATINGS_PATH = ROOT / "work" / "gate" / "ratings.jsonl"
+RATINGS_PATH = ROOT / "kg" / "cs" / "gate_ratings.jsonl"  # goal_gate_cs ratings with GATE sections (tracked; work/ is not)
 BANK_OUT = ROOT / "bank" / "out"
 MOCKS_OUT = Path(__file__).resolve().parent / "out"
 

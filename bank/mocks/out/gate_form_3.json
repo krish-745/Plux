@@ -27,61 +27,61 @@
       "items": [
         {
           "format": "numeric",
-          "id": "g_gre_algebra_0037",
+          "id": "g_gre_algebra_0016",
           "marks": 1,
           "negative": 0
         },
         {
           "format": "numeric",
-          "id": "g_mental_maths_0026",
+          "id": "g_mental_maths_0086",
           "marks": 1,
           "negative": 0
         },
         {
           "format": "numeric",
-          "id": "g_sequences_0001",
+          "id": "g_sequences_0017",
           "marks": 1,
           "negative": 0
         },
         {
           "format": "mcq",
-          "id": "g_statistics_0037",
+          "id": "g_statistics_0005",
           "marks": 1,
           "negative": 0.3333
         },
         {
           "format": "numeric",
-          "id": "g_statistics_0084",
+          "id": "g_statistics_0024",
           "marks": 1,
           "negative": 0
         },
         {
           "format": "numeric",
-          "id": "g_gre_algebra_0006",
+          "id": "g_gre_algebra_0015",
           "marks": 2,
           "negative": 0
         },
         {
           "format": "mcq",
-          "id": "g_gre_algebra_0064",
+          "id": "g_gre_algebra_0063",
           "marks": 2,
           "negative": 0.6667
         },
         {
           "format": "numeric",
-          "id": "g_mental_maths_0101",
+          "id": "g_mental_maths_0051",
           "marks": 2,
           "negative": 0
         },
         {
           "format": "numeric",
-          "id": "g_sequences_0021",
+          "id": "g_sequences_0029",
           "marks": 2,
           "negative": 0
         },
         {
           "format": "numeric",
-          "id": "g_statistics_0058",
+          "id": "g_statistics_0026",
           "marks": 2,
           "negative": 0
         }
@@ -92,44 +92,30 @@
       "items": [
         {
           "format": "numeric",
-          "id": "n_csx09_eb4f8f_bf4cdf95_d1",
+          "id": "g_statistics_0004",
           "marks": 1,
           "negative": 0,
           "section": "Engineering Mathematics"
         },
         {
           "format": "mcq",
-          "id": "q_csx09_ese2025_855cec_3",
+          "id": "g_probability_0113",
           "marks": 1,
           "negative": 0.3333,
           "section": "Engineering Mathematics"
         },
         {
           "format": "numeric",
-          "id": "g_probability_0106",
+          "id": "g_probability_0034",
           "marks": 1,
           "negative": 0,
           "section": "Engineering Mathematics"
         },
         {
           "format": "mcq",
-          "id": "g_probability_0083",
+          "id": "g_gre_algebra_0060",
           "marks": 1,
           "negative": 0.3333,
-          "section": "Engineering Mathematics"
-        },
-        {
-          "format": "numeric",
-          "id": "q_csx09_mse2015_90551b_6_e",
-          "marks": 2,
-          "negative": 0,
-          "section": "Engineering Mathematics"
-        },
-        {
-          "format": "mcq",
-          "id": "g_probability_0147",
-          "marks": 2,
-          "negative": 0.6667,
           "section": "Engineering Mathematics"
         },
         {
@@ -141,51 +127,51 @@
         },
         {
           "format": "mcq",
-          "id": "g_probability_0011",
+          "id": "g_probability_0041",
           "marks": 2,
           "negative": 0.6667,
           "section": "Engineering Mathematics"
         },
         {
           "format": "numeric",
-          "id": "q_csx09_mse2013_d80f30_2_b",
+          "id": "q_csx09_mse2013_d80f30_4",
           "marks": 2,
           "negative": 0,
           "section": "Engineering Mathematics"
         },
         {
           "format": "mcq",
-          "id": "n_csx07_5f082b_96cbbdc7_d1",
-          "marks": 1,
-          "negative": 0.3333,
-          "section": "Digital Logic"
-        },
-        {
-          "format": "numeric",
-          "id": "n_csx07_46eb6c_f127f13a_d1",
-          "marks": 1,
-          "negative": 0,
-          "section": "Digital Logic"
-        },
-        {
-          "format": "mcq",
-          "id": "n_csx07_46eb6c_0236470b_d1",
-          "marks": 1,
-          "negative": 0.3333,
-          "section": "Digital Logic"
-        },
-        {
-          "format": "numeric",
-          "id": "n_csx07_de11ed_647eb1d4_d1",
-          "marks": 2,
-          "negative": 0,
-          "section": "Digital Logic"
-        },
-        {
-          "format": "mcq",
-          "id": "n_csx07_46eb6c_cb08e7e3_d1",
+          "id": "g_probability_0103",
           "marks": 2,
           "negative": 0.6667,
+          "section": "Engineering Mathematics"
+        },
+        {
+          "format": "numeric",
+          "id": "g_gre_algebra_0026",
+          "marks": 2,
+          "negative": 0,
+          "section": "Engineering Mathematics"
+        },
+        {
+          "format": "mcq",
+          "id": "n_csx07_46eb6c_cd3b52db_d1",
+          "marks": 1,
+          "negative": 0.3333,
+          "section": "Digital Logic"
+        },
+        {
+          "format": "numeric",
+          "id": "n_csx07_46eb6c_f995e52e_d1",
+          "marks": 1,
+          "negative": 0,
+          "section": "Digital Logic"
+        },
+        {
+          "format": "mcq",
+          "id": "n_csx07_46eb6c_c9ee09be_d1",
+          "marks": 1,
+          "negative": 0.3333,
           "section": "Digital Logic"
         },
         {
@@ -196,67 +182,53 @@
           "section": "Digital Logic"
         },
         {
+          "format": "mcq",
+          "id": "n_csx07_46eb6c_f1857ef1_d1",
+          "marks": 2,
+          "negative": 0.6667,
+          "section": "Digital Logic"
+        },
+        {
           "format": "numeric",
-          "id": "n_csx07_46eb6c_5b8984ac_d1",
+          "id": "n_csx07_46eb6c_73a0ef46_d1",
+          "marks": 2,
+          "negative": 0,
+          "section": "Digital Logic"
+        },
+        {
+          "format": "numeric",
+          "id": "q_csx07_mse2011_594b30_12",
           "marks": 1,
           "negative": 0,
           "section": "Computer Organization and Architecture"
         },
         {
           "format": "mcq",
-          "id": "n_csx07_46eb6c_68c3544c_d1",
+          "id": "n_csx07_46eb6c_e7d5531f_d1",
           "marks": 1,
           "negative": 0.3333,
           "section": "Computer Organization and Architecture"
         },
         {
           "format": "numeric",
-          "id": "n_csx07_46eb6c_d6fd66c7_d1",
+          "id": "n_csx07_46eb6c_3b6cc15d_d1",
           "marks": 2,
           "negative": 0,
           "section": "Computer Organization and Architecture"
         },
         {
           "format": "numeric",
-          "id": "n_csx07_46eb6c_97be5258_d1",
+          "id": "n_csx07_46eb6c_ded7adbd_d1",
           "marks": 2,
           "negative": 0,
           "section": "Computer Organization and Architecture"
         },
         {
           "format": "numeric",
-          "id": "n_csx07_46eb6c_d2b91c0f_d1",
+          "id": "n_csx07_46eb6c_5859e663_d1",
           "marks": 2,
           "negative": 0,
           "section": "Computer Organization and Architecture"
-        },
-        {
-          "format": "numeric",
-          "id": "n_csx06_e5ba27_13f1c8b9_d1",
-          "marks": 1,
-          "negative": 0,
-          "section": "Programming and Data Structures"
-        },
-        {
-          "format": "mcq",
-          "id": "n_csx06_f0c467_8401d024_d1",
-          "marks": 1,
-          "negative": 0.3333,
-          "section": "Programming and Data Structures"
-        },
-        {
-          "format": "numeric",
-          "id": "n_csx06_f0c467_eb5fbfa7_d1",
-          "marks": 1,
-          "negative": 0,
-          "section": "Programming and Data Structures"
-        },
-        {
-          "format": "mcq",
-          "id": "n_csx06_e5ba27_7da0cefc_d1",
-          "marks": 1,
-          "negative": 0.3333,
-          "section": "Programming and Data Structures"
         },
         {
           "format": "numeric",
@@ -267,7 +239,35 @@
         },
         {
           "format": "mcq",
-          "id": "n_csx06_a379d0_cadfb51c_d1",
+          "id": "n_csx06_a379d0_d1babece_d1",
+          "marks": 1,
+          "negative": 0.3333,
+          "section": "Programming and Data Structures"
+        },
+        {
+          "format": "numeric",
+          "id": "n_csx09_eb4f8f_6796eb25_d1",
+          "marks": 1,
+          "negative": 0,
+          "section": "Programming and Data Structures"
+        },
+        {
+          "format": "mcq",
+          "id": "n_csx06_06cb0d_e38f20a1_d1",
+          "marks": 1,
+          "negative": 0.3333,
+          "section": "Programming and Data Structures"
+        },
+        {
+          "format": "numeric",
+          "id": "n_csx06_36ffa4_fba2a4ff_d1",
+          "marks": 1,
+          "negative": 0,
+          "section": "Programming and Data Structures"
+        },
+        {
+          "format": "mcq",
+          "id": "n_csx06_a379d0_33a7f512_d1",
           "marks": 2,
           "negative": 0.6667,
           "section": "Programming and Data Structures"
@@ -281,21 +281,49 @@
         },
         {
           "format": "numeric",
-          "id": "n_csx06_36ffa4_6dfb6541_d1",
+          "id": "n_csx06_36ffa4_42f0f34b_d1",
           "marks": 1,
           "negative": 0,
           "section": "Algorithms"
         },
         {
           "format": "mcq",
-          "id": "n_csx06_36ffa4_ee0e18ef_d1",
+          "id": "q_csx06_quiz2025_dff399_16",
           "marks": 1,
           "negative": 0.3333,
           "section": "Algorithms"
         },
         {
           "format": "mcq",
-          "id": "q_csx06_quiz2025_dff399_24",
+          "id": "n_csx06_36ffa4_b08ba654_d1",
+          "marks": 2,
+          "negative": 0.6667,
+          "section": "Algorithms"
+        },
+        {
+          "format": "numeric",
+          "id": "n_csx06_36ffa4_c0292f4e_d1",
+          "marks": 2,
+          "negative": 0,
+          "section": "Algorithms"
+        },
+        {
+          "format": "mcq",
+          "id": "n_csx06_36ffa4_ea935b77_d1",
+          "marks": 2,
+          "negative": 0.6667,
+          "section": "Algorithms"
+        },
+        {
+          "format": "numeric",
+          "id": "n_csx06_36ffa4_589b90a1_d1",
+          "marks": 2,
+          "negative": 0,
+          "section": "Algorithms"
+        },
+        {
+          "format": "mcq",
+          "id": "q_csx06_ese_e6af58_8",
           "marks": 2,
           "negative": 0.6667,
           "section": "Algorithms"
@@ -309,41 +337,6 @@
         },
         {
           "format": "mcq",
-          "id": "n_csx06_f0c467_761f001f_d1",
-          "marks": 2,
-          "negative": 0.6667,
-          "section": "Algorithms"
-        },
-        {
-          "format": "numeric",
-          "id": "n_csx06_3030cc_a22e4bf4_d1",
-          "marks": 2,
-          "negative": 0,
-          "section": "Algorithms"
-        },
-        {
-          "format": "mcq",
-          "id": "n_csx06_36ffa4_9e0275de_d1",
-          "marks": 2,
-          "negative": 0.6667,
-          "section": "Algorithms"
-        },
-        {
-          "format": "numeric",
-          "id": "n_csx06_36ffa4_d922d350_d1",
-          "marks": 2,
-          "negative": 0,
-          "section": "Algorithms"
-        },
-        {
-          "format": "mcq",
-          "id": "q_csx11_mse_950b79_a12",
-          "marks": 1,
-          "negative": 0.3333,
-          "section": "Theory of Computation"
-        },
-        {
-          "format": "mcq",
           "id": "q_csx11_mse_950b79_a6",
           "marks": 1,
           "negative": 0.3333,
@@ -351,14 +344,21 @@
         },
         {
           "format": "mcq",
-          "id": "q_csx11_mse_950b79_a11",
+          "id": "q_csx11_mse_950b79_a5",
+          "marks": 1,
+          "negative": 0.3333,
+          "section": "Theory of Computation"
+        },
+        {
+          "format": "mcq",
+          "id": "q_csx11_mse_950b79_a8",
           "marks": 2,
           "negative": 0.6667,
           "section": "Theory of Computation"
         },
         {
           "format": "mcq",
-          "id": "q_csx11_mse_950b79_a9",
+          "id": "q_csx11_mse_950b79_a11",
           "marks": 2,
           "negative": 0.6667,
           "section": "Theory of Computation"
@@ -372,14 +372,21 @@
         },
         {
           "format": "numeric",
-          "id": "q_csx19_ese_fe54b6_9_b",
+          "id": "q_csx19_ese_fc7618_4",
           "marks": 1,
           "negative": 0,
           "section": "Operating System"
         },
         {
           "format": "numeric",
-          "id": "q_csx19_ese_fe54b6_6",
+          "id": "q_csx19_mse_6e1e59_3_b",
+          "marks": 2,
+          "negative": 0,
+          "section": "Operating System"
+        },
+        {
+          "format": "numeric",
+          "id": "q_csx19_ese_fc7618_7",
           "marks": 2,
           "negative": 0,
           "section": "Operating System"
@@ -392,64 +399,57 @@
           "section": "Operating System"
         },
         {
-          "format": "numeric",
-          "id": "q_csx19_ese_fc7618_14",
-          "marks": 2,
-          "negative": 0,
-          "section": "Operating System"
-        },
-        {
           "format": "mcq",
-          "id": "n_csx12_1212f8_094874a3_d1",
+          "id": "q_csx06_quiz2025_dff399_23",
           "marks": 1,
           "negative": 0.3333,
           "section": "Databases"
         },
         {
           "format": "numeric",
-          "id": "n_csx06_a379d0_d64fb038_d1",
+          "id": "q_csx12_ese2025_354119_23_ii",
           "marks": 1,
           "negative": 0,
           "section": "Databases"
         },
         {
           "format": "mcq",
-          "id": "q_csx12_ese2025_354119_12",
+          "id": "q_csx12_ese2025_354119_4",
           "marks": 2,
           "negative": 0.6667,
           "section": "Databases"
         },
         {
           "format": "mcq",
-          "id": "q_csx12_ese2025_354119_11",
+          "id": "q_csx12_ese2025_354119_10",
           "marks": 2,
           "negative": 0.6667,
           "section": "Databases"
         },
         {
           "format": "mcq",
-          "id": "q_csx12_ese2025_354119_14",
+          "id": "q_csx12_ese2025_354119_16",
           "marks": 2,
           "negative": 0.6667,
           "section": "Databases"
         },
         {
           "format": "numeric",
-          "id": "q_csx20_mse2016_bfb8cc_1_b",
+          "id": "q_csx20_ese2013_19d33e_6_b",
           "marks": 1,
           "negative": 0,
           "section": "Computer Networks"
         },
         {
           "format": "mcq",
-          "id": "q_csx20_other_3eb3fa_8",
+          "id": "q_csx20_other_3eb3fa_1_c",
           "marks": 1,
           "negative": 0.3333,
           "section": "Computer Networks"
         },
         {
           "format": "numeric",
-          "id": "q_csx20_ese2013_19d33e_7_a",
+          "id": "q_csx20_mse2016_1244c4_3",
           "marks": 2,
           "negative": 0,
           "section": "Computer Networks"
@@ -463,14 +463,14 @@
         },
         {
           "format": "numeric",
-          "id": "q_csx20_other_3eb3fa_5",
+          "id": "q_csx38_ese2014_d78467_2_c",
           "marks": 2,
           "negative": 0,
           "section": "Computer Networks"
         },
         {
           "format": "numeric",
-          "id": "n_csx07_46eb6c_be9eb276_d1",
+          "id": "q_csx20_mse2016_1244c4_5",
           "marks": 2,
           "negative": 0,
           "section": "Computer Networks"
