@@ -767,11 +767,11 @@
    Left: the player. The card, then the three numbers they play for, then their colour.
    Right: what Plux knows, as ONE list on one surface (R1: no slab stack), each fact a line with where it came from. */
 .you.mv { grid-template-columns: 300px minmax(0, 1fr); gap: 64px; max-width: 1040px; padding-bottom: 160px; }
-.you.mv .you-left { top: 88px; display: grid; gap: 16px; }
-.you.mv .you-left .swatches { margin-top: 4px; }
+.you.mv .you-left { top: 80px; display: grid; gap: 12px; }
+.you.mv .you-left .swatches { margin-top: 2px; }
 .you.mv .me h4 { font-size: 44px; }
 .mv-stats { display: grid; gap: 1px; margin: 0; border-radius: 20px; overflow: hidden; background: rgb(var(--paper-rgb) / 0.06); box-shadow: inset 0 0 0 0.5px var(--row-line); }
-.mv-stat { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 14px 16px; background: var(--ground); }
+.mv-stat { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 11px 16px; background: var(--ground); }
 .mv-stat dt { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); }
 .mv-stat dd { margin: 0; display: grid; gap: 6px; }
 .mv-stat b { display: inline-flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
