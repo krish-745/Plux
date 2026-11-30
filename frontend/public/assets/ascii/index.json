@@ -167,6 +167,272 @@
         "empty-drift-clock@2x.webp": 12800
       },
       "over": []
+    },
+    {
+      "id": "card-art-bolt",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'bolt': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-bolt.png",
+      "draft": true,
+      "sizes": {
+        "card-art-bolt.mp4": 86379,
+        "card-art-bolt-poster.webp": 3600
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-bell",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'bell': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-bell.png",
+      "draft": true,
+      "sizes": {
+        "card-art-bell.mp4": 91451,
+        "card-art-bell-poster.webp": 3860
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-book",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'book': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-book.png",
+      "draft": true,
+      "sizes": {
+        "card-art-book.mp4": 120173,
+        "card-art-book-poster.webp": 5040
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-bus",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'bus': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-bus.png",
+      "draft": true,
+      "sizes": {
+        "card-art-bus.mp4": 124696,
+        "card-art-bus-poster.webp": 5874
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-pencil",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'pencil': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-pen.png",
+      "draft": true,
+      "sizes": {
+        "card-art-pencil.mp4": 82952,
+        "card-art-pencil-poster.webp": 3356
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-schedule",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'schedule': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-clock.png",
+      "draft": true,
+      "sizes": {
+        "card-art-schedule.mp4": 130111,
+        "card-art-schedule-poster.webp": 6146
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-stack",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'stack': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-cells.png",
+      "draft": true,
+      "sizes": {
+        "card-art-stack.mp4": 85581,
+        "card-art-stack-poster.webp": 4184
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-sprout",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'sprout': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-sprout.png",
+      "draft": true,
+      "sizes": {
+        "card-art-sprout.mp4": 81156,
+        "card-art-sprout-poster.webp": 3364
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-loop",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'loop': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-cycle.png",
+      "draft": true,
+      "sizes": {
+        "card-art-loop.mp4": 96387,
+        "card-art-loop-poster.webp": 4076
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-globe",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'globe': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-globe.png",
+      "draft": true,
+      "sizes": {
+        "card-art-globe.mp4": 157617,
+        "card-art-globe-poster.webp": 7524
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-exam",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'exam': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-checked-doc.png",
+      "draft": true,
+      "sizes": {
+        "card-art-exam.mp4": 122584,
+        "card-art-exam-poster.webp": 5776
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-chart",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'chart': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-bar-chart.png",
+      "draft": true,
+      "sizes": {
+        "card-art-chart.mp4": 80222,
+        "card-art-chart-poster.webp": 2726
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-cards",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'cards': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-card-pair.png",
+      "draft": true,
+      "sizes": {
+        "card-art-cards.mp4": 121730,
+        "card-art-cards-poster.webp": 5464
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-tree",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'tree': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-node-tree.png",
+      "draft": true,
+      "sizes": {
+        "card-art-tree.mp4": 115104,
+        "card-art-tree-poster.webp": 4934
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-shield",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'shield': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-scale.png",
+      "draft": true,
+      "sizes": {
+        "card-art-shield.mp4": 116623,
+        "card-art-shield-poster.webp": 4824
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-query",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'query': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-magnifier.png",
+      "draft": true,
+      "sizes": {
+        "card-art-query.mp4": 99482,
+        "card-art-query-poster.webp": 4516
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-lamp",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'lamp': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-bulb.png",
+      "draft": true,
+      "sizes": {
+        "card-art-lamp.mp4": 88548,
+        "card-art-lamp-poster.webp": 3868
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-code",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'code': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-code.png",
+      "draft": true,
+      "sizes": {
+        "card-art-code.mp4": 70778,
+        "card-art-code-poster.webp": 3410
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-chai",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'chai': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "style": "Drift",
+      "input": "icon-cup.png",
+      "draft": true,
+      "sizes": {
+        "card-art-chai.mp4": 102706,
+        "card-art-chai-poster.webp": 4352
+      },
+      "over": []
     }
   ]
 }

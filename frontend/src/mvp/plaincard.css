@@ -1,38 +1,36 @@
 /*
  * The plain card (PlainCard.tsx): a colourful object on the dark page. Sizes in cqw so a pile card and an open card are
- * the same card. Inks: --pc-tint the field, --pc-hue the strong colour, --ground near-black, --pc-acc the accent.
+ * the same card. --pc-tint is the field; the art's ink is an SVG filter (PlainCard.tsx INKS).
  */
 .pc, .pc-open { --pc-tint: var(--c-pis); --pc-hue: var(--c-pis-ink); --pc-acc: var(--c-mar); --pc-frame: var(--paper); }
 :is(.pc, .pc-open).t-blue { --pc-tint: var(--c-blue); --pc-hue: var(--c-blue-ink); }
 :is(.pc, .pc-open).t-lav { --pc-tint: var(--c-lav); --pc-hue: var(--c-lav-ink); }
 :is(.pc, .pc-open).t-paper { --pc-tint: color-mix(in srgb, var(--paper) 78%, var(--c-mar)); --pc-hue: var(--c-mar); --pc-acc: var(--c-blue-ink); }
 
-/* ---------- The deck face: frame, field, pattern. Nothing else. ---------- */
+/* ---------- The deck face: frame, field, and the skill's own devault loop. Nothing else. ---------- */
 .mv-cf.pc { display: block; padding: 4.5cqw; background: var(--pc-frame); color: var(--ground); }
 .mv-cf-fill > .mv-cf.pc { padding: 4.5cqw; }
 .pc-field { position: relative; display: grid; place-items: center; width: 100%; height: 100%; border-radius: max(6px, 7cqw); background: var(--pc-tint); overflow: hidden; }
-.pc-field .pc-art { width: 84%; height: 86%; }
+.pc-field .pc-loop { width: 116%; translate: -4% 0; }
 
-.pc-art path { stroke: none; }
-.pc-art .i1 { fill: var(--pc-hue); }
-.pc-art .i2 { fill: var(--ground); }
-.pc-art .i3 { fill: var(--pc-acc); }
-.pc-art .outline { fill: none; stroke-width: 0.1px; }
-.pc-art .i1.outline { stroke: var(--pc-hue); }
-.pc-art .i2.outline { stroke: var(--ground); }
-.pc-art .i3.outline { stroke: var(--pc-acc); }
+/* The loop: its poster at rest, the video over it once it plays (same frame, so the swap never shifts). The ink is a
+   filter on the box (PlainCard.tsx), so poster and video take it together. */
+.pc-loop { position: relative; display: block; aspect-ratio: 400 / 310; pointer-events: none; }
+.pc-loop > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.pc-loop-vid { opacity: 0; transition: opacity 160ms ease-out; }
+.pc-loop[data-hot] .pc-loop-vid { opacity: 1; }
 
-/* Fading: washed out as well as broken (the missing pixels are the shape cue; the wash is the mood). */
-.pc.fading .pc-field, .pc-open.fading .pc-band { filter: saturate(0.25) brightness(0.92); }
-
-/* Claimed and locked: not earned, so no coloured field. The frame is a line on the page and the pattern is a drawing
-   of where the colour will go. Claimed outlines; locked is faint dots behind a dashed frame. */
+/* Proof by fill, never colour alone (the word is in the label, and on Plan under the card):
+   practising the lower half solid, the upper faint; new faint; fading washed out; claimed and locked have no field. */
+.pc.practising .pc-loop, .pc-open.practising .pc-band-art { -webkit-mask-image: linear-gradient(to top, #000 50%, rgb(0 0 0 / 0.32) 50%); mask-image: linear-gradient(to top, #000 50%, rgb(0 0 0 / 0.32) 50%); }
+.pc.new .pc-loop { opacity: 0.42; }
+.pc.fading .pc-field, .pc-open.fading .pc-band { filter: saturate(0.25) brightness(0.94); }
+.pc.fading .pc-loop { opacity: 0.7; }
 .mv-cf.pc:is(.claimed, .locked) { background: transparent; }
 .pc:is(.claimed, .locked) .pc-field { background: rgb(var(--paper-rgb) / 0.04); }
-.pc.claimed .pc-art .outline { stroke: var(--pc-tint); }
-.pc:is(.claimed, .locked) .pc-art .dot { fill: var(--pc-tint); }
-.pc.locked .pc-art { opacity: 0.45; }
-.pc-open.claimed, .pc-open.locked { --pc-tint: rgb(var(--paper-rgb) / 0.06); }
+.pc.claimed .pc-loop { opacity: 0.7; }
+.pc.locked .pc-loop { opacity: 0.35; }
+.pc-open.claimed, .pc-open.locked { --pc-tint: var(--ground); }
 
 /* onboarding's word ("Tap to claim"), the one time a deck face carries words: a quiet label on the frame's foot */
 .pc-note { position: absolute; left: 50%; bottom: 7cqw; translate: -50% 0; padding: 0 max(6px, 5cqw); height: max(18px, 15cqw); display: inline-flex; align-items: center; border-radius: 99px; white-space: nowrap;
@@ -65,10 +63,10 @@
 .pc-go:hover { text-decoration-color: currentColor; }
 .pc-go.due { text-decoration-color: var(--c-mar); }
 .pc-go:focus-visible { outline: 2px solid var(--ground); outline-offset: 3px; border-radius: 4px; }
-/* The band: the pattern on its tint, bleeding off the sides and bottom, about a third of the card. Cropped, so the
-   card shows a slice of the same blot its deck face shows whole. */
-.pc-band { position: relative; flex: none; margin: auto -7.5cqw 0; height: 33%; background: var(--pc-tint); overflow: hidden; }
-.pc-band-art { position: absolute; left: 50%; top: 50%; width: 82%; height: auto; translate: -50% -50%; aspect-ratio: 10 / 14; }
+/* The band: the same loop on its tint, playing, larger than the band and cropped by it, so it bleeds off the sides.
+   It ties the open card to the face it had in the deck. */
+.pc-band { position: relative; flex: none; margin: auto -7.5cqw 0; height: 34%; background: var(--pc-tint); overflow: hidden; }
+.pc-band-art { position: absolute; left: 50%; top: 50%; width: 64%; translate: -54% -50%; }
 
 /* ---------- Plan: the card's name under it, since the card itself is wordless ---------- */
 .jt-cap { display: none; }
@@ -81,3 +79,15 @@
 [data-look='ascii'] .jt-grow > :is(b, small) { display: none; }
 [data-look='ascii'] .jt-cap small { display: inline-flex; align-items: center; gap: 3px; }
 [data-look='ascii'] .jt-grow + .jt-cap small { color: var(--note); }
+
+/* The plain card lifts straight up, once: the slot's own tilt and lift (holo.css .hc-opener) give way to the card's. */
+[data-look='ascii'] .sc-slot.hc-opener:has(.pc):hover { transform: none; }
+
+/* Centred (the lead, 2026-11-30: "why is everything so left aligned"): the open card's words and the board's names sit
+   on the card's middle line, like the art above or below them. */
+.pc-open { text-align: center; }
+.pc-top { justify-content: center; position: relative; }
+.pc-mark { position: absolute; right: 0; top: 50%; translate: 0 -50%; }
+.pc-meta { justify-content: center; }
+.pc-go { align-self: center; }
+[data-look='ascii'] .jt-cap { text-align: center; justify-items: center; }

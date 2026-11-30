@@ -10,32 +10,88 @@
  * Both are in the ASCII look only (SkillCard picks); the old faces (CardFront, CardBack) stay for the other looks and
  * for the Studio's side-by-side. The proof word is always in the label, so state is never colour alone.
  */
-import { memo } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PROOF_WORD, WEIGHT_WORD, earns, persona, skillsOf, type Proof, type Skill } from '@/base/journey'
 import { ProofGlyph } from '@/base/SkillCard'
 import { cx } from '@/base/cx'
 import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
-import { COLS, ROWS, pathsOf, patternOf, type Stage } from './cardArt'
+import { artUrl, stageOf, tintOf, type Stage, type Tint } from './cardArt'
 import { actionLabel, barFor, cardAction } from './cardAction'
 import { evidence, evidenceFor } from './evidence'
 import './plaincard.css'
 
-const stageOf = (skill: Skill, proof: Proof): Stage => (skill.price && proof === 'new' ? 'locked' : proof)
+/**
+ * The inks a card's art is drawn in. Each is one SVG filter: alpha from the loop's brightness (so devault's black drops
+ * out), colour flooded to the ink. Literal colours, because a filter can't read CSS variables: they are base.css's
+ * --c-*-ink and --c-mar (the strong hue on a tint), and the tints themselves (the art on a claimed card's dark field).
+ */
+const INKS: Record<string, string> = {
+  'hue-pis': '#254b3a', 'hue-blue': '#10264a', 'hue-lav': '#40242b', 'hue-paper': '#c9742a',
+  'tint-pis': '#bed599', 'tint-blue': '#96c5f9', 'tint-lav': '#c8b3d3', 'tint-paper': '#ead6c1'
+}
+function ensureInks() {
+  if (typeof document === 'undefined' || document.getElementById('pc-inks')) return
+  const box = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  box.id = 'pc-inks'
+  box.setAttribute('aria-hidden', 'true')
+  box.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden')
+  box.innerHTML = Object.entries(INKS)
+    .map(([k, c]) => `<filter id="pc-${k}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.25 1.25 1.25 0 -0.08" result="a"/><feFlood flood-color="${c}"/><feComposite in2="a" operator="in"/></filter>`)
+    .join('')
+  document.body.appendChild(box)
+}
+const still = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** the pattern, one path per ink and fill; `band` crops it to the lower rows for the open card's foot */
-export const CardArt = memo(function CardArt({ id, stage, roll = 0, className }: { id: string; stage: Stage; roll?: number; className?: string }) {
-  const p = patternOf(id, roll)
-  const paths = pathsOf(p, stage)
+/**
+ * A card's art: its devault loop's poster at rest, the loop itself while the card is hovered or focused (`hover`), or
+ * all the time on an open card (`always`). The video mounts on the first hover only, so a board of cards loads one small
+ * image each and only the card under the pointer plays. Reduced motion keeps the poster.
+ */
+export function CardLoop({ art, ink, play = 'hover', className }: { art: string; ink: string; play?: 'hover' | 'always'; className?: string }) {
+  const box = useRef<HTMLSpanElement>(null)
+  const vid = useRef<HTMLVideoElement>(null)
+  const [hot, setHot] = useState(play === 'always')
+  const [woke, setWoke] = useState(play === 'always')
+  const [reduce] = useState(still)
+  useState(ensureInks)
+  const u = artUrl(art)
+  useEffect(() => {
+    if (play !== 'hover') return
+    const host = box.current?.closest('.sc-slot, .stk-face, button, a, [data-drift-host]') ?? box.current?.parentElement
+    if (!host) return
+    const on = () => {
+      setWoke(true)
+      setHot(true)
+    }
+    const off = () => setHot(false)
+    host.addEventListener('pointerenter', on)
+    host.addEventListener('pointerleave', off)
+    host.addEventListener('focusin', on)
+    host.addEventListener('focusout', off)
+    return () => {
+      host.removeEventListener('pointerenter', on)
+      host.removeEventListener('pointerleave', off)
+      host.removeEventListener('focusin', on)
+      host.removeEventListener('focusout', off)
+    }
+  }, [play])
+  useEffect(() => {
+    const v = vid.current
+    if (!v) return
+    if (hot && document.visibilityState !== 'hidden') v.play()?.catch(() => {})
+    else v.pause()
+  }, [hot, woke])
   return (
-    <svg className={cx('pc-art', className)} viewBox={`0 0 ${COLS} ${ROWS}`} preserveAspectRatio="xMidYMid meet" shapeRendering="crispEdges" aria-hidden="true">
-      {Object.entries(paths).map(([k, d]) => {
-        const [ink, fill] = k.split('-')
-        return <path key={k} className={`i${ink} ${fill}`} d={d} />
-      })}
-    </svg>
+    <span ref={box} className={cx('pc-loop', className)} data-hot={hot || undefined} style={{ filter: `url(#pc-${ink})` }} aria-hidden="true">
+      <img className="pc-loop-still" src={u.poster} alt="" decoding="async" draggable={false} />
+      {woke && !reduce && <video ref={vid} className="pc-loop-vid" src={u.mp4} muted loop playsInline preload="auto" disablePictureInPicture tabIndex={-1} />}
+    </span>
   )
-})
+}
+
+/** what ink a stage draws its art in: the strong hue on a tint, or the tint itself on a dark (unearned) field */
+const inkOf = (tint: Tint, stage: Stage) => (stage === 'claimed' || stage === 'locked' ? `tint-${tint}` : `hue-${tint}`)
 
 /** where the skill counts, by its branch's name */
 function branchOf(skill: Skill) {
@@ -54,7 +110,7 @@ export function DeckFace({ skill, proof = skill.proof, onOpen, className, as = '
   const Tag = as
   const stage = stageOf(skill, proof)
   const act = cardAction(skill, proof)
-  const tint = patternOf(skill.id).tint
+  const tint = tintOf(skill.id)
   return (
     <Tag
       type={as === 'button' ? 'button' : undefined}
@@ -63,7 +119,7 @@ export function DeckFace({ skill, proof = skill.proof, onOpen, className, as = '
       onClick={onOpen}
     >
       <span className="pc-field">
-        <CardArt id={skill.id} stage={stage} />
+        <CardLoop art={skill.art} ink={inkOf(tint, stage)} />
       </span>
       {note && <span className="pc-note">{note}</span>}
     </Tag>
@@ -80,7 +136,7 @@ function evidenceLine(skill: Skill, proof: Proof) {
 export function OpenFace({ skill, proof = skill.proof }: { skill: Skill; proof?: Proof }) {
   useTrack(evidence)
   const stage = stageOf(skill, proof)
-  const tint = patternOf(skill.id).tint
+  const tint = tintOf(skill.id)
   const branch = branchOf(skill)
   const act = cardAction(skill, proof)
   return (
@@ -110,7 +166,7 @@ export function OpenFace({ skill, proof = skill.proof }: { skill: Skill; proof?:
         <span aria-hidden="true"> →</span>
       </a>
       <span className="pc-band" aria-hidden="true">
-        <CardArt id={skill.id} stage={stage} className="pc-band-art" />
+        <CardLoop art={skill.art} ink={inkOf(tint, stage)} play="always" className="pc-band-art" />
       </span>
     </div>
   )
