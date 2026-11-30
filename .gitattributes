@@ -5,3 +5,5 @@ bank/out/** text eol=lf
 bank/mocks/out/** text eol=lf
 kg/cs/gate_ratings.jsonl text eol=lf
 bank/games/*/scenarios.json text eol=lf
+bank/**/*.json text eol=lf
+kg/gates/*.json text eol=lf
