@@ -1,6 +1,6 @@
 {
  "model": "text-embedding-3-large@768",
  "dimensions": 768,
- "rows": 25147,
+ "rows": 25426,
  "made_by": "25,129 rows cut from text-embedding-3-large at 3072 to 768 (l2_normalize(subvector), kb/src/kb/eval/embed_bakeoff.py, 2026-11-30); rows added since embedded at 768 through LiteLLM (kb/src/kb/vectors.py embed_missing, EMBEDDING_DIMENSIONS=768)"
 }

@@ -43,7 +43,10 @@ CARD_W = {"founder": {"Framing a problem": 1.0, "Customer interviews": 1.0, "Pic
                      "Wireframing": 1.0, "Prototyping": 1.0, "Working in a design tool": 0.7, "A case study": 1.0,
                      "Design critique round": 1.0, "UX research": 0.7, "Accessibility": 0.7,
                      "Agent experience": 1.0}}.get(GRAPH, {})
-# Keep deep-goal additions here so they are reproducible without changing the gitignored spreadsheet.
+# Rows the sheet lacks, from the deep-goal cards (T034 B.7 to B.9; docs/sources/deep-goals/source-map.yaml: q_mental_arithmetic,
+# q_estimation, q_market_making, q_options_and_betting, f_market_sizing, d_ux_research, d_accessibility, d_agent_experience).
+# Kept here, not in the gitignored sheet. An (L1, L2) the sheet already has gets these L3s appended; a name already in the
+# graph (TAM/SAM/SOM) becomes a ref, not a copy. cs rows here belong to goal_quant (the Quant goal lives in cs, 2026-11-30).
 EXTRA = {"cs": [("Quant", "Mental Arithmetic", ["Speed arithmetic", "Fractions and percentages", "Number sequence patterns"]),
                 ("Quant", "Estimation", ["Fermi estimation", "Estimation sanity checks"]),
                 ("Quant", "Market Making", ["Two-sided quotes", "Inventory skew", "Updating quotes on order flow"]),

@@ -64063,6 +64063,12 @@
       "type": "goal",
       "name": "AI engineer",
       "status": "proposed"
+    },
+    {
+      "id": "goal_quant",
+      "type": "goal",
+      "name": "Quant",
+      "status": "approved"
     }
   ],
   "edges": [
@@ -151576,6 +151582,1104 @@
       "from": "goal_ai_engineer",
       "type": "needs",
       "to": "zookeeper",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "acf_pacf",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "binomial_distribution",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "binomial_theorem",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "bootstrap_subsampling",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "cdf",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "conditional_probability_bayes",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "confidence_intervals",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "constrained_optimization_kkt",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "convex_functions",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "da_regression_diagnostics",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "da_simple_multiple_regression",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "discrete_expectation_linearity",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "eigenvalues_eigenvectors",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "expectation_variance",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "exploratory_data_analysis",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "geometric_negative_binomial",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "inclusion_exclusion",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "linear_regression_intro",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "markov_chains_basics",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "matrix_operations",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "maximum_likelihood",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "mvn_joint_marginal_conditional",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "normal_distribution",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "overfitting_underfitting",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "permutations_combinations",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "pmf_pdf",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "point_estimation_unbiased",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "poisson_distribution",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "probability_axioms",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "random_vectors_covariance",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "sampling_distributions",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "sum_product_rules",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "test_normal_mean",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "uniform_exponential",
+      "w": 1.0
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "amortized_analysis",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "anova",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "bayes_decision_theory",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "bayes_minimax_estimators",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "bayesian_case_studies",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "bayesian_vs_frequentist",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "beta_binomial_model",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "beta_gamma",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "bias_variance_decomposition",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "big_o",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "binary_heap",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "binary_search",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "box_jenkins",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "change_variables_integration",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "chi_square_tests",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "conjugate_functions",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "convex_sets_geometry",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "correlation_sampling",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "covariance_tests",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "critical_points_hessian_test",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "da_acf_pacf",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "data_reduction_sampling",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "diagonalization",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "feature_extraction_projection",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "game_as_lp",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "generating_functions",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "gibbs_sampling",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "gradient_descent",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "gradient_divergence_curl",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "gram_schmidt_qr",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "grid_approximation",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "hamiltonian_monte_carlo",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "hidden_markov_models",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "kernel_density_estimation",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "lagrange_multipliers",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "lagrangian_duality",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "las_vegas_monte_carlo",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "linear_homogeneous_recurrences",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "matrix_inverse",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "matrix_rank",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "mean_vector_sampling",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "memoization_vs_tabulation",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "minimax",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "modelling_with_recurrences",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "momentum_nag",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "multiple_integrals",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "multivariate_regression",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "mv_mle",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "mv_probability_inequalities",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "mvn_linear_functions",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "nonconvex_optimization",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "nonlinear_regression",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "nonparametric_density_estimation",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "nonparametric_regression",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "normal_unknown_mean_variance",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "orthogonal_subspaces_projection",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "partial_derivatives",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "pigeonhole_principle",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "posterior_predictive",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "probabilistic_data_models",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "probability_inequalities",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "risk_loss_decision",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "second_order_taylor_view",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "simple_partial_multiple_correlation",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "sn_data_bias",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "span_linear_independence",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "special_matrices",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "statistical_outliers",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "step_counting",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "stochastic_gradient_descent",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "taylor_two_var",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "ts_imputation",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "ts_outliers_anomalies",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "var_models",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "adjacency_matrix",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "area_volume_applications",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "bagging",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "bayes_classifier",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "bayesian_vs_nonbayesian_ml",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "bfs",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "bigdata_time_series_text",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "boosting",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "centrality_measures",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "classification_metrics",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "complex_vector_spaces",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "counting_sort",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "da_logistic_classification",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "determinants",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "dfs",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "dijkstra",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "divisibility_gcd",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "gmm_em",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "graph_laplacian",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "greedy_choice_property",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "hotelling_t2",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "knapsack_01",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "lda_qda_gaussian",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "limits_two_var",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "linear_map_definition",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "linear_regression_gradient_descent",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "logistic_regression_intro",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "longest_common_subsequence",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "manova",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "matrix_chain_multiplication",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "matrix_of_linear_map",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "misclassification_cost",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "modular_arithmetic_ops",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "mvn_quadratic_forms",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "naive_bayes_ai",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "nonparametric_bayes",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "parametric_density_estimation",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "power_series_method",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "probabilistic_graphical_models",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "rank_nullity",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "recurrence_from_code",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "recursion_tree_method",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "riemann_integral",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "sigmoid_log_loss",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "softmax_multiclass",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "strassen_matrix_multiplication",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "substitution_method",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "ts_neural_models",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "vector_space_axioms",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "wishart_distribution",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "agent_types",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "amplitude_estimation",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "bayes_in_r",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "bigdata_applications",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "cascades_threshold_models",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "cosine_similarity_ranking",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "ddpm_training_sampling",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "degree_correlations",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "degree_distributions",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "dsge_simulated_moments",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "groups",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "limit_epsilon_delta",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "ml_definition_tasks",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "nia_motivation",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "nia_pso",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "orthonormal_states",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "quantum_phase_estimation",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "reparameterization_trick",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "selection_operators",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "spark_mllib",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "stochastic_block_model",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "tensors_vectorization",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "tsp_as_lp",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "vae_variants",
+      "w": 0.2
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "vanishing_exploding_gradients",
       "w": 0.2
     }
   ]
