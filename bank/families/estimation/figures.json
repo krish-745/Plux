@@ -1,0 +1,402 @@
+[
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Algeria",
+    "year": 2023,
+    "value": 22614984,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/DZ/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Angola",
+    "year": 2023,
+    "value": 18568216,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/AO/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Argentina",
+    "year": 2023,
+    "value": 22941417,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/AR/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Bangladesh",
+    "year": 2023,
+    "value": 87109279,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/BD/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Brazil",
+    "year": 2023,
+    "value": 107227668,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/BR/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Canada",
+    "year": 2023,
+    "value": 20161078,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/CA/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "China",
+    "year": 2023,
+    "value": 691540464,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/CN/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Congo, Dem. Rep.",
+    "year": 2023,
+    "value": 53305848,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/CD/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Egypt, Arab Rep.",
+    "year": 2023,
+    "value": 56705185,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/EG/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Ethiopia",
+    "year": 2023,
+    "value": 64205530,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/ET/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "France",
+    "year": 2023,
+    "value": 35232867,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/FR/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Germany",
+    "year": 2023,
+    "value": 42164031,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/DE/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Ghana",
+    "year": 2023,
+    "value": 16910369,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/GH/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "India",
+    "year": 2023,
+    "value": 696186332,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/IN/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Indonesia",
+    "year": 2023,
+    "value": 139934300,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/ID/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Iran, Islamic Rep.",
+    "year": 2023,
+    "value": 44547105,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/IR/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Italy",
+    "year": 2023,
+    "value": 30173430,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/IT/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Japan",
+    "year": 2023,
+    "value": 63745563,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/JP/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Kenya",
+    "year": 2023,
+    "value": 27821991,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/KE/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Malaysia",
+    "year": 2023,
+    "value": 16716229,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/MY/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Mexico",
+    "year": 2023,
+    "value": 66813627,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/MX/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Morocco",
+    "year": 2023,
+    "value": 18689276,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/MA/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Nigeria",
+    "year": 2023,
+    "value": 112676013,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/NG/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Pakistan",
+    "year": 2023,
+    "value": 121773246,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/PK/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Peru",
+    "year": 2023,
+    "value": 17010174,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/PE/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Philippines",
+    "year": 2023,
+    "value": 57580382,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/PH/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Poland",
+    "year": 2023,
+    "value": 18908458,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/PL/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Saudi Arabia",
+    "year": 2023,
+    "value": 13260611,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/SA/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "South Africa",
+    "year": 2023,
+    "value": 32461907,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/ZA/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Spain",
+    "year": 2023,
+    "value": 24611600,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/ES/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Sudan",
+    "year": 2023,
+    "value": 25221195,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/SD/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Tanzania",
+    "year": 2023,
+    "value": 33603791,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/TZ/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Thailand",
+    "year": 2023,
+    "value": 36752428,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/TH/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Turkiye",
+    "year": 2023,
+    "value": 42719404,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/TR/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Uganda",
+    "year": 2023,
+    "value": 24533989,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/UG/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Ukraine",
+    "year": 2023,
+    "value": 20188500,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/UA/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "United Kingdom",
+    "year": 2023,
+    "value": 34790678,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/GB/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "United States",
+    "year": 2023,
+    "value": 167544120,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/US/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Uzbekistan",
+    "year": 2023,
+    "value": 17670093,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/UZ/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  },
+  {
+    "dataset": "World Development Indicators",
+    "indicator": "Population, female (SP.POP.TOTL.FE.IN)",
+    "country": "Viet Nam",
+    "year": 2023,
+    "value": 51201223,
+    "licence": "CC BY 4.0 (World Bank dataset terms, checked 2026-11-30)",
+    "attribution": "The World Bank: World Development Indicators: World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+    "url": "https://api.worldbank.org/v2/country/VN/indicator/SP.POP.TOTL.FE.IN?date=2023&format=json"
+  }
+]
