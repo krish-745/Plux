@@ -12,6 +12,7 @@
  * Reduced motion: no flight in, no tear to watch, no confetti; a press or Enter opens it and the card fades in under a
  * "Proven" stamp. Nothing happens without input.
  */
+import { Dialog, DialogContent } from '@ui-sdk/react/dialog'
 import { useEffect, useRef, useState } from 'react'
 import { proxy, ref } from 'valtio'
 import { useTrack } from '@/base/store'
@@ -71,6 +72,7 @@ function Show({ p }: { p: Packed }) {
   const [torn, setTorn] = useState(false)
   const [loud, setLoud] = useState(sound.on)
   const [said, say] = useState('')
+  const skip = useRef(() => {})
 
   function close() {
     setState('out')
@@ -95,18 +97,14 @@ function Show({ p }: { p: Packed }) {
       }
     })
     m.hit.focus({ preventScroll: true })
-    /* before it is torn, Escape skips to the end; after, the open card has it. A new screen takes the pack away. */
-    const jump = () => {
+    skip.current = () => {
       if (opened.card) return
       m.skip()
       rushCard()
     }
-    const key = (e: KeyboardEvent) => e.key === 'Escape' && jump()
     const gone = () => clear()
-    addEventListener('keydown', key)
     addEventListener('hashchange', gone)
     return () => {
-      removeEventListener('keydown', key)
       removeEventListener('hashchange', gone)
       m.destroy()
     }
@@ -124,7 +122,10 @@ function Show({ p }: { p: Packed }) {
 
   return (
     <>
-      <div className="pk-layer" data-state={state} data-torn={torn ? '' : undefined} data-still={reduce ? '' : undefined} role="dialog" aria-modal="true" aria-label={`A new card: ${p.skill.t}`}>
+      {/* Escape never closes the pack: before it is torn it skips to the end. Once torn the card is its own modal
+          dialog, a sibling rather than a child, so the pack steps back to non-modal and leaves it the keyboard */}
+      <Dialog open modal={!torn} dismissible={false} onDismissAttempt={(d) => d.reason === 'escape-key' && skip.current()}>
+      <DialogContent inline className="pk-layer" data-state={state} data-torn={torn ? '' : undefined} data-still={reduce ? '' : undefined} aria-label={`A new card: ${p.skill.t}`} initialFocus={() => stage.current?.querySelector<HTMLElement>('.pk-hit') ?? null}>
         <div className="pk-backdrop" aria-hidden="true" />
         <Drift id="pack-drift" on={!torn} className={torn ? 'pk-drift torn' : 'pk-drift'} />
         <div ref={stage} className="pk-stage" />
@@ -152,7 +153,8 @@ function Show({ p }: { p: Packed }) {
         <p className="pk-say" aria-live="polite">
           {said}
         </p>
-      </div>
+      </DialogContent>
+      </Dialog>
       <div ref={fx} className="pk-fx" aria-hidden="true" />
     </>
   )

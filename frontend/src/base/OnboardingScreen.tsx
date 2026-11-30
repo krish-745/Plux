@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { Checkbox } from '@ui-sdk/react/checkbox'
+import { Radio, RadioGroup } from '@ui-sdk/react/radio'
+import { Switch, SwitchThumb } from '@ui-sdk/react/switch'
 import Dim from './Dim'
 import Drift from './Drift'
 import Guide, { type GuideHandle } from './Guide'
@@ -308,17 +311,19 @@ export default function OnboardingScreen() {
     if (step === 'sharpen') setFits([...examples])
     go(1)
   }
-  function tap(e: React.SyntheticEvent, beat: 'hop' | 'nod' | 'cheer' | 'tilt' = 'nod') {
-    guide.current?.lookAt(e.currentTarget as Element)
+  function tap(e: React.SyntheticEvent | Element, beat: 'hop' | 'nod' | 'cheer' | 'tilt' = 'nod') {
+    guide.current?.lookAt(e instanceof Element ? e : (e.currentTarget as Element))
     guide.current?.react(beat)
   }
+  /* a radio picked by click or arrow key: the guide looks at the one now checked */
+  const picked = (group: string, id: string) => document.querySelector(`[data-pick='${group}'] [data-value='${CSS.escape(id)}']`) ?? document.body
   /* ONB-04 on /mvp: up to three journeys in all, the picked tile leading. "Not sure" is an answer too. */
   function toggleAlso(id: JourneyId) {
     prefs.notSure = false
     if (prefs.also.includes(id)) prefs.also = prefs.also.filter((x) => x !== id)
     else if (prefs.also.length < 2) prefs.also = [...prefs.also, id]
   }
-  function pickGoal(id: PersonaId, e: React.MouseEvent) {
+  function pickGoal(id: PersonaId, e: Element) {
     if (mvp) prefs.also = prefs.also.filter((x) => x !== id)
     if (goal !== id) {
       setClaims([])
@@ -337,15 +342,15 @@ export default function OnboardingScreen() {
       setFly('')
     }, 300)
   }
-  function pickVoice(id: string, e: React.MouseEvent) {
+  function pickVoice(id: string, e: Element) {
     setVoice(id)
     if (mvp) prefs.voice = id as Voice
-    guide.current?.lookAt(e.currentTarget)
+    guide.current?.lookAt(e)
     guide.current?.feel(VOICE_MOOD[id]!)
   }
-  function pickAnswer(o: string, e: React.MouseEvent) {
+  function pickAnswer(o: string, e: Element) {
     setAnswer(o)
-    guide.current?.lookAt(e.currentTarget)
+    guide.current?.lookAt(e)
     guide.current?.feel(o === DONT ? 'sheepish' : 'asking')
   }
 
@@ -531,7 +536,7 @@ export default function OnboardingScreen() {
                       )}
                       <div className={cx('tiles', testQ.options.join('').length > 30 ? 'two' : 'four')}>
                         {testQ.options.map((o, i) => (
-                          <button key={o} className={cx('pick short', { on: answer === o })} style={{ '--i': i } as CSSProperties} onClick={(e) => pickAnswer(o, e)}>
+                          <button key={o} className={cx('pick short', { on: answer === o })} style={{ '--i': i } as CSSProperties} onClick={(e) => pickAnswer(o, e.currentTarget)}>
                             <b>{o}</b>
                           </button>
                         ))}
@@ -601,15 +606,7 @@ export default function OnboardingScreen() {
                   </div>
                   <input value={name} onChange={(e) => setName(e.target.value)} className="big-field" placeholder="First name" aria-label="First name" autoFocus />
                   <div className="stack">
-                    <button
-                      className="option t-check"
-                      role="checkbox"
-                      aria-checked={adult}
-                      onClick={(e) => {
-                        setAdult(!adult)
-                        tap(e)
-                      }}
-                    >
+                    <Checkbox className="option t-check" checked={adult} onCheckedChange={(c) => setAdult(c === true)} onClick={tap}>
                       <span className="box">
                         <svg viewBox="0 0 24 24">
                           <path d="M6 13l4 4 8-9" />
@@ -619,16 +616,8 @@ export default function OnboardingScreen() {
                         <b>I’m 18 or over</b>
                         <small>Younger students get a restricted mode.</small>
                       </span>
-                    </button>
-                    <button
-                      className="option t-check"
-                      role="checkbox"
-                      aria-checked={consent}
-                      onClick={(e) => {
-                        setConsent(!consent)
-                        tap(e)
-                      }}
-                    >
+                    </Checkbox>
+                    <Checkbox className="option t-check" checked={consent} onCheckedChange={(c) => setConsent(c === true)} onClick={tap}>
                       <span className="box">
                         <svg viewBox="0 0 24 24">
                           <path d="M6 13l4 4 8-9" />
@@ -638,7 +627,7 @@ export default function OnboardingScreen() {
                         <b>Use my answers to plan for me</b>
                         <small>You can see, change or delete anything later.</small>
                       </span>
-                    </button>
+                    </Checkbox>
                   </div>
                 </>
               ) : step === 'goal' ? (
@@ -647,9 +636,9 @@ export default function OnboardingScreen() {
                     <h1 className="t-stagger-line t-stagger-line--1">What do you want to be ready for?</h1>
                     <p className="sub t-stagger-line t-stagger-line--2">{called}, your whole plan points at this. You can change it later and keep your progress.</p>
                   </div>
-                  <div className="tiles two">
+                  <RadioGroup className="tiles two" data-pick="goal" aria-label="What do you want to be ready for?" value={goal || null} onValueChange={(v) => v && pickGoal(v as PersonaId, picked('goal', v))}>
                     {GOALS.map((g, i) => (
-                      <button key={g.id} className={cx('pick persona', { on: goal === g.id })} aria-pressed={goal === g.id} style={{ '--i': i } as CSSProperties} onClick={(e) => pickGoal(g.id, e)}>
+                      <Radio key={g.id} value={g.id} data-value={g.id} className={cx('pick persona', { on: goal === g.id })} style={{ '--i': i } as CSSProperties}>
                         <Dim name={g.art} size={72} />
                         <b>{g.t}</b>
                         <small>{g.s}</small>
@@ -658,9 +647,9 @@ export default function OnboardingScreen() {
                             <i key={x}>{x}</i>
                           ))}
                         </span>
-                      </button>
+                      </Radio>
                     ))}
-                  </div>
+                  </RadioGroup>
                   {mvp && goal && (
                     <div className="mv-also" data-req="ONB-04">
                       <p id="mv-also-h">
@@ -712,32 +701,31 @@ export default function OnboardingScreen() {
               ) : step === 'voice' ? (
                 <>
                   <h1 className="center">How should I sound?</h1>
-                  <div className="voices">
+                  <RadioGroup className="voices" data-pick="voice" aria-label="How should I sound?" value={voice || null} onValueChange={(v) => v && pickVoice(v, picked('voice', v))}>
                     {VOICES.map((v) => (
-                      <button key={v.id} className={cx('voice', { on: voice === v.id })} aria-pressed={voice === v.id} onClick={(e) => pickVoice(v.id, e)}>
+                      <Radio key={v.id} value={v.id} data-value={v.id} className={cx('voice', { on: voice === v.id })}>
                         <span className="voice-head">
                           <b>{v.id}</b>
                           <small>{mvp && v.id === 'Strict' ? 'The teacher you remember' : v.line}</small>
                         </span>
                         <span className="voice-says">{LINES[goal || 'sde'][v.id]!(called)}</span>
-                      </button>
+                      </Radio>
                     ))}
-                  </div>
+                  </RadioGroup>
                   <div className="voice-row">
                     Voice on{' '}
-                    <button
+                    <Switch
                       className={cx('t-toggle', { 'is-init': toggled })}
-                      role="switch"
-                      aria-checked={voiceOn}
                       aria-label="Voice on"
                       data-on={voiceOn}
-                      onClick={() => {
-                        setVoiceOn(!voiceOn)
+                      checked={voiceOn}
+                      onCheckedChange={(on) => {
+                        setVoiceOn(on)
                         setToggled(true)
                       }}
                     >
-                      <span className="t-toggle-thumb" />
-                    </button>
+                      <SwitchThumb className="t-toggle-thumb" />
+                    </Switch>
                   </div>
                 </>
               ) : step === 'background' ? (
@@ -748,38 +736,24 @@ export default function OnboardingScreen() {
                   </div>
                   <div className="ob-rows">
                     <div>
-                      <small>Your branch</small>
-                      <div className="chips-row">
+                      <small id="ob-branch-h">Your branch</small>
+                      <RadioGroup className="chips-row" data-pick="branch" aria-labelledby="ob-branch-h" value={branch || null} onValueChange={(v) => v && (setBranch(v), tap(picked('branch', v)))}>
                         {BRANCHES.map((b) => (
-                          <button
-                            key={b}
-                            className={cx('chip', { on: branch === b })}
-                            onClick={(e) => {
-                              setBranch(b)
-                              tap(e)
-                            }}
-                          >
+                          <Radio key={b} value={b} data-value={b} className={cx('chip', { on: branch === b })}>
                             {b}
-                          </button>
+                          </Radio>
                         ))}
-                      </div>
+                      </RadioGroup>
                     </div>
                     <div>
-                      <small>Your year</small>
-                      <div className="chips-row">
+                      <small id="ob-year-h">Your year</small>
+                      <RadioGroup className="chips-row" data-pick="year" aria-labelledby="ob-year-h" value={year || null} onValueChange={(v) => v && (setYear(v), tap(picked('year', v)))}>
                         {YEARS.map((y) => (
-                          <button
-                            key={y}
-                            className={cx('chip', { on: year === y })}
-                            onClick={(e) => {
-                              setYear(y)
-                              tap(e)
-                            }}
-                          >
+                          <Radio key={y} value={y} data-value={y} className={cx('chip', { on: year === y })}>
                             {y}
-                          </button>
+                          </Radio>
                         ))}
-                      </div>
+                      </RadioGroup>
                     </div>
                   </div>
                 </>
@@ -809,31 +783,33 @@ export default function OnboardingScreen() {
                         <code>{question.code}</code>
                       </pre>
                     )}
-                    <div className={cx('tiles', question.options.join('').length > 30 ? 'two' : 'four')}>
+                    <RadioGroup className={cx('tiles', question.options.join('').length > 30 ? 'two' : 'four')} data-pick="answer" aria-label="Your answer" value={answer || null} onValueChange={(v) => v && pickAnswer(v, picked('answer', v))}>
                       {question.options.map((o, i) => (
-                        <button key={o} className={cx('pick short', { on: answer === o })} style={{ '--i': i } as CSSProperties} onClick={(e) => pickAnswer(o, e)}>
+                        <Radio key={o} value={o} data-value={o} className={cx('pick short', { on: answer === o })} style={{ '--i': i } as CSSProperties}>
                           <b>{o}</b>
-                        </button>
+                        </Radio>
                       ))}
-                    </div>
+                    </RadioGroup>
                     <Transition name="pop">
                       {answer && answer !== DONT && (
                         <div key="sure" className="sure">
-                          <small>How sure are you?</small>
-                          <div className="chips-row">
+                          <small id="ob-sure-h">How sure are you?</small>
+                          <RadioGroup
+                            className="chips-row"
+                            aria-labelledby="ob-sure-h"
+                            value={sure || null}
+                            onValueChange={(v) => {
+                              if (!v) return
+                              setSure(v)
+                              guide.current?.feel(v === 'Guessing' ? 'sheepish' : 'proven')
+                            }}
+                          >
                             {['Sure', 'Think so', 'Guessing'].map((x) => (
-                              <button
-                                key={x}
-                                className={cx('chip', { on: sure === x })}
-                                onClick={() => {
-                                  setSure(x)
-                                  guide.current?.feel(x === 'Guessing' ? 'sheepish' : 'proven')
-                                }}
-                              >
+                              <Radio key={x} value={x} className={cx('chip', { on: sure === x })}>
                                 {x}
-                              </button>
+                              </Radio>
                             ))}
-                          </div>
+                          </RadioGroup>
                         </div>
                       )}
                     </Transition>
@@ -844,41 +820,34 @@ export default function OnboardingScreen() {
                   <div ref={reveal} className="t-stagger">
                     <h1 className="t-stagger-line t-stagger-line--1">How much time on a normal day?</h1>
                   </div>
-                  <div className="tiles four">
+                  <RadioGroup
+                    className="tiles four"
+                    aria-label="How much time on a normal day?"
+                    value={time || null}
+                    onValueChange={(v) => {
+                      if (!v) return
+                      setTime(v)
+                      guide.current?.feel(TIMES.find((t) => t.id === v)!.mood)
+                    }}
+                  >
                     {TIMES.map((t, i) => (
-                      <button
-                        key={t.id}
-                        className={cx('pick', { on: time === t.id })}
-                        aria-pressed={time === t.id}
-                        style={{ '--i': i } as CSSProperties}
-                        onClick={() => {
-                          setTime(t.id)
-                          guide.current?.feel(t.mood)
-                        }}
-                      >
+                      <Radio key={t.id} value={t.id} className={cx('pick', { on: time === t.id })} style={{ '--i': i } as CSSProperties}>
                         <Dim name={t.art} size={48} />
                         <b>{t.id}</b>
                         <small>{t.line}</small>
-                      </button>
+                      </Radio>
                     ))}
-                  </div>
+                  </RadioGroup>
                   <div className="ob-rows centre">
                     <div>
-                      <small>Open electives you have left</small>
-                      <div className="chips-row">
+                      <small id="ob-elect-h">Open electives you have left</small>
+                      <RadioGroup className="chips-row" data-pick="electives" aria-labelledby="ob-elect-h" value={electives || null} onValueChange={(v) => v && (setElectives(v), tap(picked('electives', v)))}>
                         {ELECTIVES.map((x) => (
-                          <button
-                            key={x}
-                            className={cx('chip', { on: electives === x })}
-                            onClick={(e) => {
-                              setElectives(x)
-                              tap(e)
-                            }}
-                          >
+                          <Radio key={x} value={x} data-value={x} className={cx('chip', { on: electives === x })}>
                             {x}
-                          </button>
+                          </Radio>
                         ))}
-                      </div>
+                      </RadioGroup>
                     </div>
                   </div>
                 </>

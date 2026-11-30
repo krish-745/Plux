@@ -488,3 +488,40 @@
 .lx-axis { color: var(--soft); font-size: var(--t-caption); }
 /* The Studio's speed dial scales the Lustre timings too (studio.css rebinds only the --m-* it knew). */
 .ds { --m-enter: calc(300ms * var(--ds-speed, 1)); --m-exit: calc(150ms * var(--ds-speed, 1)); --m-step: calc(40ms * var(--ds-speed, 1)); }
+
+/* Tabs.tsx: the base.css .t-tabs pill, placed by SegmentedControlIndicator instead of measured by hand */
+.t-tab { border: 0; background: none; font-family: inherit; cursor: pointer; }
+.t-tab[data-checked] { color: var(--text); }
+/* :is() matches the weight of base.css's `.t-tabs.quiet .t-tabs-pill` */
+:is(.t-tabs, .t-tabs.quiet) .t-tabs-pill[data-slot] {
+  top: var(--segmented-control-indicator-top); height: var(--segmented-control-indicator-height);
+  width: var(--segmented-control-indicator-width); transform: translateX(var(--segmented-control-indicator-left));
+}
+:is(.t-tabs, .t-tabs.quiet) :is(.t-tabs-pill:not([data-visible]), .t-tabs-pill[data-activation-direction='none']) { transition: none; }
+:is(.t-tabs, .t-tabs.quiet) .t-tabs-pill:not([data-visible]) { opacity: 0; }
+.t-tab:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+
+/* Radio groups that kept their old look: the chips, voices, Fork's lead and the You swatches */
+.mv-time-set { display: contents; }
+:is(.mv-time-chip, .mv-voice-opt, .swatch)[data-slot='radio'] { font-family: inherit; cursor: pointer; }
+:is(.mv-voice-opt, .mv-lead .pill):focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+.swatch[data-slot='radio']:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+
+/* Onboarding's checkboxes and voice switch, and the outside-step tick, keep their base.css and mvp.css look */
+:is(.t-check, .mv-tick)[data-slot='checkbox'], .t-toggle[data-slot='switch'] { cursor: pointer; }
+.mv-tick[data-disabled] { cursor: default; }
+:is(.t-check, .t-toggle, .mv-tick):focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+
+/* CheckSheet: the .flag sheet over the .mv-scrim, now a ui-sdk Dialog (focus trap, Escape, scroll lock, focus return) */
+/* the entrances are filled animations that hold opacity at 1 over any transition, so the exit is an animation too */
+@keyframes ui-sheet-out { to { opacity: 0; scale: 0.98; } }
+@keyframes ui-scrim-out { to { opacity: 0; } }
+.mv-scrim[data-slot='dialog-backdrop'][data-ending-style] { animation: ui-scrim-out 150ms var(--ease-settle) both; }
+.mv-sheet[data-slot='dialog-content'] {
+  position: fixed; z-index: 81; left: 50%; top: 50%; translate: -50% -50%; width: min(420px, calc(100vw - 32px)); max-height: calc(100dvh - 32px);
+  overflow-y: auto; text-align: left; color: var(--text);
+}
+.mv-sheet[data-slot='dialog-content'][data-ending-style] { animation: ui-sheet-out 150ms var(--ease-settle) both; }
+.mv-sheet[data-slot='dialog-content']:focus-visible { outline: none; }
+@keyframes ui-sheet-fade { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mv-sheet[data-slot='dialog-content'][data-ending-style] { animation-name: ui-sheet-fade; } }

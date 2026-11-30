@@ -70,15 +70,19 @@ const RAMP = [
 ] as const
 const SPACE = [2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 56]
 
-/** every hand-rolled control in the app, and the ui-sdk part it would move to */
+/** every hand-rolled control in the app, the ui-sdk part it moved to, or why it stayed */
 const PORT = [
-  { where: 'Tabs.tsx', now: 'Hand-rolled tablist', to: 'Tabs', note: 'Arrow keys, activation direction for the stretch' },
-  { where: 'TimeChips, VoicePick, ForkScreen, YouScreen', now: 'Hand-rolled radio groups', to: 'SegmentedControl / Radio', note: 'Four copies of the same keyboard code' },
-  { where: 'OnboardingScreen', now: 'role=switch, role=checkbox divs', to: 'Switch, Checkbox', note: 'Form and fieldset support for free' },
-  { where: 'CheckSheet, LearnBoard', now: 'role=dialog', to: 'Dialog', note: 'Focus trap, Escape, scroll lock, exit animation' },
-  { where: 'holo OpenCard, Pack', now: 'role=dialog + own motion', to: 'Dialog behaviour, keep the motion', note: 'The flight and tear stay ours; focus and dismissal move' },
-  { where: '.pill buttons', now: '<button className="pill">', to: 'Button', note: 'Pending state from a returned promise' },
-  { where: 'Dev strip, Studio', now: 'Done', to: 'Menu (switcher)', note: 'Studio tabs stay links: they navigate' }
+  { where: 'Tabs.tsx', now: 'Moved', to: 'SegmentedControl', note: 'Not Tabs: no panel belongs to each choice. Arrow keys, one tab stop, the pill placed by the indicator' },
+  { where: 'TimeChips, VoicePick, ForkScreen, YouScreen', now: 'Moved', to: 'RadioGroup / Radio', note: 'Four copies of the same keyboard code gone. Other stays a button that opens the minutes field' },
+  { where: 'OnboardingScreen goal, voice, time', now: 'Moved', to: 'RadioGroup / Radio', note: 'Single choices that were aria-pressed buttons. The multi-pick journeys and claims stay toggles' },
+  { where: 'OnboardingScreen, OutsideStep', now: 'Moved', to: 'Switch, Checkbox', note: 'Space and click both work, form-ready' },
+  { where: 'CheckSheet', now: 'Moved', to: 'Dialog', note: 'Focus trap, Escape, scroll lock, focus return, exit fade' },
+  { where: 'LearnBoard side question', now: 'Moved', to: 'Dialog, non-modal', note: 'Inline and beside the lesson; focus stays in the composer and the board’s Escape order closes it' },
+  { where: 'holo OpenCard, Pack', now: 'Moved', to: 'Dialog, inline', note: 'The flight and tear stay ours; focus, trap and scroll lock moved. Inline so the confetti stays above the card' },
+  { where: '.pill buttons', now: 'Stay', to: 'Button', note: 'Button adds a pending state for slow actions, and no pill runs one. A native button is enough' },
+  { where: 'data-tip tooltips', now: 'Stay', to: 'Tooltip', note: 'Next pass: Escape to dismiss and no delay between neighbours, but the buttons already carry the name, and the dock’s tools slide' },
+  { where: 'Flag toast, plan change', now: 'Stay', to: 'Toast', note: 'Already role=status and announced; one fixed message each, so a queue adds nothing yet' },
+  { where: 'Dev strip, Studio', now: 'Moved', to: 'Menu (switcher)', note: 'Studio tabs stay links: they navigate' }
 ]
 
 function Tick() {
@@ -608,12 +612,12 @@ export default function SystemLab() {
 
           <section className="ds-sec">
             <h2>Moving the app onto ui-sdk</h2>
-            <p className="st-note">What the screens hand-roll today and the part each would use. Nothing here is moved yet except the dev switcher; this is the list to approve.</p>
+            <p className="st-note">Each hand-rolled control, the ui-sdk part it moved to, and the few that stay, with why. The look is unchanged; keyboard, focus and roles are ui-sdk’s.</p>
             <table className="ds-port">
               <thead>
                 <tr>
                   <th>Where</th>
-                  <th>Today</th>
+                  <th>Status</th>
                   <th>ui-sdk</th>
                   <th>Why</th>
                 </tr>
