@@ -1,12 +1,60 @@
-/** Talk (Just talk, §3.5): opened from the dock, full screen. Filled in with VoiceRoom. */
+/**
+ * Talk (Just talk, §3.5): a mode of the dock, opened full screen (NAV-02). Voice or text. The sample call covers
+ * "Why is this here?" (YAP-03) and a switch rehearsal (YAP-02); Plux answers from the plan's reasons and never
+ * changes the plan on its own (YAP-05). Esc or Back returns to where the student was.
+ */
+import { useEffect, useState } from 'react'
 import { agent } from './agent'
+import VoiceRoom, { ORB_LOOKS, useCall, type Exchange, type OrbLook } from './VoiceRoom'
+
+/** A sample call, worked out from the sample plan. Labelled as a sample on screen. */
+export const TALK: Exchange[] = [
+  { them: 'Ask why anything is in your plan, or what a switch would cost.', you: 'Why is Operating Systems before Databases?' },
+  { them: 'Your mid-sem is in 19 days and Scheduling is at 3 of 5. Databases has no exam this month.', you: 'What if I switch to data science?' },
+  { them: 'Recursion, Hashing and SQL carry over, so you keep 31%. It’s about 40 more hours. Nothing changes unless you pick it. Want the numbers on your plan?' }
+]
 
 export default function TalkScreen() {
+  const call = useCall(TALK)
+  const [look, setLook] = useState<OrbLook>(() => {
+    const v = Number(new URLSearchParams(location.search).get('ov'))
+    return ORB_LOOKS[v - 1] ?? 'face'
+  })
+  const proto = new URLSearchParams(location.search).has('dev') && new URLSearchParams(location.search).get('proto') === 'orb'
+  const leave = () => (agent.talk = false)
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && (e.stopPropagation(), leave())
+    addEventListener('keydown', k, { capture: true })
+    return () => removeEventListener('keydown', k, { capture: true })
+  }, [])
+
   return (
-    <div className="ag-talkscreen" role="dialog" aria-label="Talk">
-      <button type="button" className="pill small" onClick={() => (agent.talk = false)}>
-        Back
-      </button>
+    <div className="ag-talkscreen" role="dialog" aria-modal="true" aria-label="Talk">
+      <VoiceRoom
+        title="Just talk"
+        call={call}
+        look={look}
+        onLeave={leave}
+        leaveLabel="Back"
+        sample="Sample conversation, worked out from your plan."
+        end={
+          <>
+            <p>Nothing in your plan changed.</p>
+            <a className="pill small accent" href="#map" onClick={leave}>
+              Open your plan
+            </a>
+          </>
+        }
+      />
+      {proto && (
+        <nav className="proto-picker ag-picker" data-position="top" data-ready="" aria-label="Orb variants">
+          {ORB_LOOKS.map((l) => (
+            <button key={l} type="button" className={l === look ? 'proto-picker-item on' : 'proto-picker-item'} aria-pressed={l === look} onClick={() => setLook(l)}>
+              {l === 'face' ? 'Face in orb' : l === 'glow' ? 'Orb is glow' : 'Ring'}
+            </button>
+          ))}
+        </nav>
+      )}
     </div>
   )
 }

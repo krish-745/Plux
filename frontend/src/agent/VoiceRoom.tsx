@@ -1,0 +1,350 @@
+/**
+ * Plux's voice, for Talk (Just talk, §3.5) and the Arena's interview, role-play and viva rooms (§3.4, MOD-10).
+ * One orb moves through four moods: Ready, Listening, Thinking, Speaking (plus Cut off and No voice). Under it, the
+ * live line and the call timer; around it, the transcript. Typing works at every point, with or without a microphone
+ * (VOX-05). Plux keeps its ink face in a cap; in a room it plays a part and says so first (03b §4), and its face stays
+ * Focused (MOOD-05).
+ *
+ * Nothing here listens to words. With the student's yes, the microphone gives the glow its level and nothing else;
+ * speech to text is the backend's, so a held key plays the sample answer, as the Arena already does (VOX-06, PS §5).
+ *
+ * `useCall` runs a scripted call (the opener, free turns, the close), so the lead can wire the Arena rooms to the
+ * same component. Three orbs sit behind the dev picker (`?dev&proto=orb`): the face in the orb (picked), the orb as
+ * its glow, and a ring.
+ */
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useMicrophone } from 'voice-glow'
+import Icon, { MascotIcon } from '@/base/Icon'
+import { cx } from '@/base/cx'
+import { Transcript, clock, type Role, type Turn } from '@/base/ds/Arena'
+import { Beam, Voice, useHidden, useReducedMotion } from './fx'
+
+export type Mood = 'ready' | 'listening' | 'thinking' | 'speaking' | 'interrupted' | 'failed'
+export const MOOD_WORD: Record<Mood, string> = { ready: 'Ready', listening: 'Listening', thinking: 'Thinking', speaking: 'Speaking', interrupted: 'Cut off', failed: 'No voice' }
+export type OrbLook = 'face' | 'glow' | 'ring'
+export const ORB_LOOKS: OrbLook[] = ['face', 'glow', 'ring']
+
+export interface Exchange {
+  them: string
+  you?: string
+}
+
+/* ---------- The level the glow follows ---------- */
+
+/** A level for the glow: the microphone's while listening (if allowed), a made-up meter from the words while
+ *  speaking, a slow breath otherwise. A getter, so nothing re-renders per frame. */
+function useLevel(mood: Mood) {
+  const m = useRef(mood)
+  m.current = mood
+  return useMemo(() => {
+    const t0 = performance.now()
+    return () => {
+      const t = (performance.now() - t0) / 1000
+      if (m.current === 'speaking') return 0.42 + 0.3 * Math.abs(Math.sin(t * 7.3)) * (0.6 + 0.4 * Math.sin(t * 2.1))
+      if (m.current === 'listening') return 0.35 + 0.35 * Math.abs(Math.sin(t * 5.1 + Math.sin(t * 1.7)))
+      if (m.current === 'thinking') return 0.3
+      return 0.12 + 0.05 * Math.sin(t * 1.4)
+    }
+  }, [])
+}
+
+/* ---------- The orb ---------- */
+
+export function VoiceOrb({ mood, look = 'face', stream, size = 176 }: { mood: Mood; look?: OrbLook; stream?: MediaStream | null; size?: number }) {
+  const level = useLevel(mood)
+  const reduced = useReducedMotion()
+  const hidden = useHidden()
+  const live = mood === 'listening' || mood === 'speaking'
+  /* The breath and the bloom follow the level through one CSS variable, written once a frame while it's visible. */
+  const el = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (reduced || hidden) return
+    let raf = 0
+    const tick = () => {
+      el.current?.style.setProperty('--lv', level().toFixed(3))
+      raf = requestAnimationFrame(tick)
+    }
+    tick()
+    return () => cancelAnimationFrame(raf)
+  }, [level, reduced, hidden])
+
+  const face = <MascotIcon size={Math.round(size * 0.46)} className="vo-face" />
+  return (
+    <div ref={el} className={cx('vo', `vo-${look}`, `is-${mood}`)} style={{ '--vo': `${size}px` } as React.CSSProperties} role="img" aria-label={`Plux, ${MOOD_WORD[mood].toLowerCase()}`}>
+      {look === 'face' && (
+        <>
+          <i className="vo-bloom" aria-hidden="true" />
+          <Voice className="vo-voice" type="pill" stream={mood === 'listening' ? stream : null} level={level} thinking={mood === 'thinking'} active={mood !== 'failed'}>
+            <div className="vo-disc">{face}</div>
+          </Voice>
+        </>
+      )}
+      {look === 'glow' && (
+        <>
+          <i className="vo-sky" aria-hidden="true" />
+          <div className="vo-sit">{face}</div>
+        </>
+      )}
+      {look === 'ring' && (
+        <Beam active={live || mood === 'thinking'} size="pulse-outside" strength={mood === 'thinking' ? 0.6 : 1} className="vo-ring">
+          <div className="vo-disc">{face}</div>
+        </Beam>
+      )}
+    </div>
+  )
+}
+
+/* ---------- A scripted call ---------- */
+
+const words = (s: string) => s.split(' ')
+
+/** Runs a call from a script: Plux (or the part it plays) speaks word by word, the student holds to talk or types,
+ *  a short true-whatever-you-said line fills the wait (the reflex lane), and the call closes after the last line. */
+export function useCall(script: Exchange[], reflex: string[] = ['Okay.', 'Achha, okay.', 'Right.']) {
+  const [mood, setMood] = useState<Mood>('ready')
+  const [turns, setTurns] = useState<Turn[]>([])
+  const [step, setStep] = useState(0)
+  const [started, setStarted] = useState<number | null>(null)
+  const [ended, setEnded] = useState(false)
+  const timers = useRef<number[]>([])
+  const live = useRef({ mood, step })
+  live.current = { mood, step }
+  const stopAll = () => {
+    timers.current.forEach((t) => (clearTimeout(t), clearInterval(t)))
+    timers.current = []
+  }
+  useEffect(() => stopAll, [])
+  const stamp = () => clock(started ? (Date.now() - started) / 1000 : 0)
+
+  function speak(n: number) {
+    const ws = words(script[n]!.them)
+    let k = 0
+    setMood('speaking')
+    setTurns((ts) => [...ts, { who: 'them', text: '', at: stamp(), partial: true }])
+    const t = window.setInterval(() => {
+      k++
+      setTurns((ts) => ts.map((x, i) => (i === ts.length - 1 ? { ...x, text: ws.slice(0, k).join(' '), partial: k < ws.length } : x)))
+      if (k >= ws.length) {
+        clearInterval(t)
+        setMood('ready')
+        if (n === script.length - 1) setEnded(true)
+      }
+    }, 140)
+    timers.current.push(t)
+  }
+  function start() {
+    setStarted(Date.now())
+    timers.current.push(window.setTimeout(() => speak(0), 400))
+  }
+  /** Hold to talk. Cutting in while Plux speaks stops it and keeps only what was heard (VOX-03). */
+  function press(down: boolean) {
+    const s = live.current.mood
+    const mine = script[live.current.step]?.you
+    if (down) {
+      if (s === 'thinking' || !started || ended || !mine) return
+      if (s === 'speaking') {
+        stopAll()
+        setTurns((ts) => ts.map((x, i) => (i === ts.length - 1 ? { ...x, partial: false, cut: true } : x)))
+      }
+      const ws = words(mine)
+      let k = 0
+      setMood('listening')
+      setTurns((ts) => [...ts, { who: 'you', text: '', at: stamp(), partial: true }])
+      const t = window.setInterval(() => {
+        k = Math.min(ws.length, k + 1)
+        setTurns((ts) => ts.map((x, i) => (i === ts.length - 1 ? { ...x, text: ws.slice(0, k).join(' ') } : x)))
+        if (k >= ws.length) clearInterval(t)
+      }, 160)
+      timers.current.push(t)
+      return
+    }
+    if (s !== 'listening') return
+    stopAll()
+    send(mine!)
+  }
+  function send(text: string) {
+    if (!text.trim() || ended) return
+    setTurns((ts) => {
+      const last = ts[ts.length - 1]
+      const mine = { who: 'you' as const, text: text.trim(), at: last?.who === 'you' ? last.at : stamp() }
+      return last?.who === 'you' && last.partial ? [...ts.slice(0, -1), mine] : [...ts, mine]
+    })
+    const n = live.current.step + 1
+    setStep(n)
+    if (n >= script.length) return setEnded(true)
+    setMood('thinking')
+    timers.current.push(
+      window.setTimeout(() => setTurns((ts) => [...ts, { who: 'them', text: reflex[n % reflex.length]!, at: stamp(), reflex: true }]), 420),
+      window.setTimeout(() => speak(n), 1200)
+    )
+  }
+  function end() {
+    stopAll()
+    setMood('ready')
+    setEnded(true)
+  }
+  const cut = mood === 'ready' && turns[turns.length - 1]?.cut
+  return { mood: (cut ? 'interrupted' : mood) as Mood, turns, started, ended, waiting: !!started && !ended && mood === 'ready' && !!script[step]?.you, start, press, send, end }
+}
+
+/* ---------- The room ---------- */
+
+export interface VoiceRoomProps {
+  /** "Just talk", or the part Plux plays. */
+  title: string
+  /** In a room, the part Plux plays; Talk has none. */
+  role?: Role
+  /** The step-out line, said before a room starts (03b §4). */
+  stepOut?: string
+  /** What the other side is called in the transcript. */
+  them?: string
+  call: ReturnType<typeof useCall>
+  /** A countdown for timed rooms; otherwise the call timer counts up. */
+  limit?: number
+  look?: OrbLook
+  onLeave: () => void
+  leaveLabel?: string
+  /** The close: what happens when the call ends (a report, a summary, back). */
+  end?: ReactNode
+  sample?: string
+}
+
+export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, limit, look = 'face', onLeave, leaveLabel = 'Leave', end, sample }: VoiceRoomProps) {
+  const [mode, setMode] = useState<'voice' | 'text'>('voice')
+  const [draft, setDraft] = useState('')
+  const mic = useMicrophone()
+  const now = useTick(!!call.started && !call.ended)
+  const secs = call.started ? Math.floor((now - call.started) / 1000) : 0
+  const mood: Mood = mode === 'voice' && mic.state === 'error' ? 'failed' : call.mood
+
+  /* Space holds to talk, except while typing. */
+  useEffect(() => {
+    if (!call.started || mode !== 'voice') return
+    const typing = (e: KeyboardEvent) => e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || (e.target as HTMLElement)?.closest?.('button')
+    const down = (e: KeyboardEvent) => e.key === ' ' && !e.repeat && !typing(e) && (e.preventDefault(), call.press(true))
+    const up = (e: KeyboardEvent) => e.key === ' ' && !typing(e) && (e.preventDefault(), call.press(false))
+    addEventListener('keydown', down)
+    addEventListener('keyup', up)
+    return () => (removeEventListener('keydown', down), removeEventListener('keyup', up))
+  })
+
+  const tail = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    tail.current?.scrollTo({ top: tail.current.scrollHeight, behavior: 'smooth' })
+  }, [call.turns])
+  const line = [...call.turns].reverse().find((t) => !t.reflex || call.mood === 'thinking')
+
+  return (
+    <section className={cx('vr', { 'is-live': !!call.started })} aria-label={title}>
+      <header className="vr-bar">
+        <button type="button" className="pill small ghosted" onClick={onLeave}>
+          <Icon name="chevron" size={14} className="vr-back" /> {leaveLabel}
+        </button>
+        <div className="vr-title">
+          <b>{title}</b>
+          {role && (
+            <span className="vr-badge" aria-label={`Plux, playing ${role.title}`}>
+              <span className={cx('an-role', role.kind && `is-${role.kind}`)} aria-hidden="true">
+                {role.glyph}
+              </span>
+              In character
+            </span>
+          )}
+        </div>
+        <span className="vr-time" aria-label={limit ? 'Time left' : 'Call time'}>
+          {clock(limit ? Math.max(0, limit - secs) : secs)}
+        </span>
+      </header>
+
+      <div className="vr-stage">
+        <div className="vr-orb">
+          <VoiceOrb mood={mood} look={look} stream={mic.stream} />
+          <p className="vr-mood" role="status">
+            {MOOD_WORD[mood]}
+          </p>
+          <p className="vr-line" aria-live="polite">
+            {call.started ? (line?.text ?? '') : (stepOut ?? '')}
+          </p>
+        </div>
+
+        {!call.started ? (
+          <div className="vr-start">
+            <button
+              type="button"
+              className="pill accent"
+              onClick={() => {
+                if (mode === 'voice' && mic.supported) void mic.start()
+                call.start()
+              }}
+            >
+              {role ? 'I’m ready' : 'Start voice chat'}
+            </button>
+            <button type="button" className="pill ghosted" onClick={() => (setMode('text'), call.start())}>
+              Type instead
+            </button>
+            <small>Uses your microphone level only, if you allow it.</small>
+          </div>
+        ) : call.ended ? (
+          <div className="vr-end">{end}</div>
+        ) : (
+          <div className="vr-talk">
+            {mode === 'voice' ? (
+              <button
+                type="button"
+                className={cx('vr-hold', { on: call.mood === 'listening' })}
+                aria-pressed={call.mood === 'listening'}
+                disabled={!call.waiting && call.mood !== 'speaking' && call.mood !== 'listening'}
+                onPointerDown={() => call.press(true)}
+                onPointerUp={() => call.press(false)}
+                onPointerLeave={() => call.mood === 'listening' && call.press(false)}
+              >
+                <Icon name="mic" bold size={20} />
+                {call.mood === 'listening' ? 'Let go to send' : 'Hold to talk'}
+                <kbd className="ui-kbd">Space</kbd>
+              </button>
+            ) : (
+              <form
+                className="vr-type"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  if (!call.waiting) return
+                  call.send(draft)
+                  setDraft('')
+                }}
+              >
+                <label className="mv-sr" htmlFor="vr-type">
+                  Your answer
+                </label>
+                <input id="vr-type" className="ui-input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={call.waiting ? 'Type your reply' : 'Wait for Plux to finish'} autoComplete="off" />
+                <button type="submit" className="pill small accent" disabled={!draft.trim() || !call.waiting}>
+                  Send
+                </button>
+              </form>
+            )}
+            <button type="button" className="pill small ghosted" onClick={() => setMode((m) => (m === 'voice' ? 'text' : 'voice'))}>
+              {mode === 'voice' ? 'Type instead' : 'Talk instead'}
+            </button>
+          </div>
+        )}
+      </div>
+
+      {call.turns.filter((t) => !t.reflex).length > (call.ended ? 0 : 1) && (
+        <div className="vr-log" ref={tail}>
+          {/* The newest line is already under the orb while the call is live; the transcript holds the rest. */}
+          <Transcript turns={call.turns.filter((t) => !t.reflex && (call.ended || t !== line))} them={them} />
+        </div>
+      )}
+      {sample && <small className="vr-sample">{sample}</small>}
+    </section>
+  )
+}
+
+function useTick(on: boolean) {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    if (!on) return
+    const t = window.setInterval(() => setNow(Date.now()), 1000)
+    return () => clearInterval(t)
+  }, [on])
+  return now
+}

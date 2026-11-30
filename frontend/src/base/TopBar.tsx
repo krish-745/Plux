@@ -132,6 +132,8 @@ export default function TopBar({ screen }: { screen: string }) {
     lastAsked.current = asked.n
     reveal()
     if (asked.draft) setDraft(asked.draft)
+    /* NAV-02: on /mvp, Talk is a mode of the dock that opens Just talk full screen. */
+    if (mvp && asked.talk) return void ((agent.talk = true), conceal())
     setListening(!!asked.talk)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [asked])
@@ -341,7 +343,7 @@ export default function TopBar({ screen }: { screen: string }) {
           <button type="button" className="tool" style={{ '--i': 2 } as CSSProperties} aria-label="Close" data-tip="Close" tabIndex={open ? 0 : -1} onClick={conceal}>
             <Icon name="close" bold size={26} />
           </button>
-          <button type="button" className="tool" style={{ '--i': 3 } as CSSProperties} aria-label="Talk" data-tip="Talk" tabIndex={open ? 0 : -1} onClick={() => setListening(!listening)}>
+          <button type="button" className="tool" style={{ '--i': 3 } as CSSProperties} aria-label="Talk" data-tip="Talk" tabIndex={open ? 0 : -1} onClick={() => (mvp ? ((agent.talk = true), conceal()) : setListening(!listening))}>
             <Icon name="mic" bold size={26} />
           </button>
           <span className={cx('end', { on: open && !!draft })}>

@@ -190,7 +190,7 @@ function TurnItem({ at, newest, onAsk }: { at: AgentTurn; newest: boolean; onAsk
         <MascotIcon size={22} className="ag-a-face" />
         <div className="ag-a-body">
           {at.act && <ToolCard at={at} phase={phase} />}
-          {at.t.kind !== 'captured' && <TurnBody t={at.t} still={still} onAsk={onAsk} />}
+          {at.t.kind !== 'captured' && <TurnBody t={at.t} still={still} onAsk={onAsk} onSurface={!!at.act} />}
         </div>
       </div>
     </li>

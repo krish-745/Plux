@@ -71,12 +71,12 @@ export default function DockReply({ q, t, about, onClose, onAsk }: { q: string; 
 
 /** One turn's body without the dock's frame, for the agent sidebar's conversation. A turn already seen renders whole
  *  (`still`), so reopening the sidebar doesn't stream old answers again. */
-export function TurnBody({ t, still, onAsk }: { t: Turn; still?: boolean; onAsk?: (draft: string) => void }) {
+export function TurnBody({ t, still, onAsk, onSurface }: { t: Turn; still?: boolean; onAsk?: (draft: string) => void; onSurface?: boolean }) {
   useTrack(dock)
   const s = useStream(t, still)
   return (
     <div className={cx('fa-reply ag-body', `is-${t.kind}`)} aria-busy={!s.done}>
-      {t.kind === 'reply' && <Answer t={t} s={s} onAsk={onAsk} />}
+      {t.kind === 'reply' && <Answer t={t} s={s} onAsk={onAsk} onSurface={onSurface} />}
       {t.kind === 'blocked' && <Blocked t={t} />}
       {t.kind === 'captured' && <Captured t={t} />}
       {t.kind === 'capped' && <Capped />}
@@ -84,7 +84,9 @@ export function TurnBody({ t, still, onAsk }: { t: Turn; still?: boolean; onAsk?
   )
 }
 
-function Answer({ t, s, onAsk }: { t: Extract<Turn, { kind: 'reply' }>; s: ReturnType<typeof useStream>; onAsk?: (draft: string) => void }) {
+/** `onSurface`: the agent put the thing it made on the product surface, so the answer names it instead of drawing a
+ *  second copy (one object, one place). */
+function Answer({ t, s, onAsk, onSurface }: { t: Extract<Turn, { kind: 'reply' }>; s: ReturnType<typeof useStream>; onAsk?: (draft: string) => void; onSurface?: boolean }) {
   const r = t.r
   useTrack(log)
   /* The change's state is the log's, so the sidebar, the tray and Today can never disagree. */
@@ -97,7 +99,7 @@ function Answer({ t, s, onAsk }: { t: Extract<Turn, { kind: 'reply' }>; s: Retur
           <span className="an-chip">Plain mode</span> The model isn’t answering. This comes from your plan, not a guess.
         </p>
       )}
-      {s.phase !== 'words' && (
+      {s.phase !== 'words' && !onSurface && (
         <p className="fa-tool" role="status">
           <span className="ui-status" data-state="working" aria-hidden="true" />
           {s.phase === 'slow' ? 'Slower than usual. Still on it.' : (t.tool?.doing ?? 'Thinking it through')}
@@ -124,7 +126,7 @@ function Answer({ t, s, onAsk }: { t: Extract<Turn, { kind: 'reply' }>; s: Retur
               ))}
             </ul>
           )}
-          {r.kind === 'change' && (
+          {r.kind === 'change' && !onSurface && (
             <div className="mv-change" data-tier={r.change.tier}>
               <span className="mv-tier">Plan change · {state === 'open' ? 'waiting for you' : state === 'approved' ? 'you approved' : state === 'undone' ? 'taken back' : 'you said not this'}</span>
               <b>{r.change.title}</b>
@@ -157,7 +159,7 @@ function Answer({ t, s, onAsk }: { t: Extract<Turn, { kind: 'reply' }>; s: Retur
               </span>
             </a>
           )}
-          {t.tool && r.kind !== 'words' && r.kind !== 'decline' && <small className="fa-madeby">{t.tool.made}</small>}
+          {t.tool && !onSurface && r.kind !== 'words' && r.kind !== 'decline' && <small className="fa-madeby">{t.tool.made}</small>}
           {r.kind === 'words' && r.cites.length === 0 && onAsk && (
             <div className="fa-tries">
               {['What should I improve?', 'Why this order?'].map((x) => (
