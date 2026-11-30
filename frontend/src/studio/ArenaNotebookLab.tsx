@@ -113,12 +113,12 @@ function Spec({ label, note, children, wide }: { label: string; note?: string; c
   )
 }
 
-function Block({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
+function Block({ title, note, children, cls }: { title: string; note?: string; children: ReactNode; cls?: string }) {
   return (
     <section className="ds-sec anl-sec">
       <h2>{title}</h2>
       {note && <p className="st-note">{note}</p>}
-      <div className="anl-grid">{children}</div>
+      <div className={cls ? `anl-grid ${cls}` : 'anl-grid'}>{children}</div>
     </section>
   )
 }
@@ -219,6 +219,7 @@ function DiffExperiment() {
           onAccept={() => setState('accepted')}
           onDecline={() => setState('declined')}
           onEdit={() => setState('editing')}
+          onCancel={() => setState('proposed')}
           onUndo={() => setState('proposed')}
         />
       </div>
@@ -231,7 +232,7 @@ function DiffExperiment() {
         ))}
       </div>
       <h3 className="anl-sub">States</h3>
-      <div className="anl-grid">
+      <div className="anl-grid is-2">
         <Spec label="Touches your own words" note="Marked; needs a yes (NB-05)">
           <DiffProposal title="Merge your two heap notes" pieces={[{ t: 'heapify goes bottom-up' }, { t: ', in O(n)', op: 'add' }, { t: '. like settling sand', op: 'cut' }]} ownBlock />
         </Spec>
@@ -350,8 +351,8 @@ export default function ArenaNotebookLab() {
 
       <TimerExperiment />
 
-      <Block title="Notebook · The page and its blocks" note="Sorted by code under course, unit and skill (NB-03). Each block shows who wrote it. The mastery dot comes from the engine, never from notes (NB-06).">
-        <Spec label="Course notebook" wide>
+      <Block cls="is-page" title="Notebook · The page and its blocks" note="Sorted by code under course, unit and skill (NB-03). Each block shows who wrote it. The mastery dot comes from the engine, never from notes (NB-06).">
+        <Spec label="Course notebook">
           <NotebookPage course="Data Structures" unit="Unit 3 · Trees" sections={SECTIONS} loose={LOOSE} />
         </Spec>
         <Spec label="Version history" note="Restore any version; Plux’s changes are marked">

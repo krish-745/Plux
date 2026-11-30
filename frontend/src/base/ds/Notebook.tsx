@@ -75,7 +75,7 @@ export type Block =
 function By({ by }: { by: Author }) {
   if (by === 'plux') return <MascotIcon size={18} className="an-plux" />
   return (
-    <span className={cx('an-block-by', { 'is-you': by === 'you' })} title={by === 'you' ? 'You wrote this' : 'Saved word for word'}>
+    <span className={cx('an-block-by', by === 'you' ? 'is-you' : 'is-saved')} title={by === 'you' ? 'You wrote this' : 'Saved word for word'}>
       {by === 'you' ? 'Y' : '“'}
     </span>
   )
@@ -205,7 +205,7 @@ export type DiffView = 'inline' | 'split' | 'margin'
 export type DiffState = 'proposed' | 'accepted' | 'declined' | 'editing'
 export type Piece = { t: string; op?: 'add' | 'cut' }
 
-export function DiffProposal({ title, pieces, view = 'inline', state = 'proposed', ownBlock, when = 'Just now', onAccept, onDecline, onEdit, onUndo }: {
+export function DiffProposal({ title, pieces, view = 'inline', state = 'proposed', ownBlock, when = 'Just now', version = 7, onAccept, onDecline, onEdit, onCancel, onUndo }: {
   title: string
   pieces: Piece[]
   view?: DiffView
@@ -215,14 +215,16 @@ export function DiffProposal({ title, pieces, view = 'inline', state = 'proposed
   onAccept?: () => void
   onDecline?: () => void
   onEdit?: () => void
+  onCancel?: () => void
   onUndo?: () => void
+  version?: number
 }) {
   const [parked, setParked] = useState<number[]>([])
   if (state === 'accepted' || state === 'declined') {
     return (
       <div className="an an-diff is-done an-raised" role="status">
         <MascotIcon size={20} className="an-plux" />
-        <b>{state === 'accepted' ? 'Merged. Version 7 saved' : 'Left as it was'}</b>
+        <b>{state === 'accepted' ? `Accepted. Saved as version ${version}` : 'Declined. Nothing changed'}</b>
         {state === 'accepted' && (
           <button type="button" className="an-btn is-quiet is-sm" onClick={onUndo}>
             <Undo /> Undo
@@ -299,7 +301,7 @@ export function DiffProposal({ title, pieces, view = 'inline', state = 'proposed
             Edit
           </button>
         )}
-        <button type="button" className="an-btn is-quiet" onClick={onDecline}>
+        <button type="button" className="an-btn is-quiet" onClick={state === 'editing' ? onCancel : onDecline}>
           {state === 'editing' ? 'Cancel' : 'Decline'}
         </button>
         <span className="an-meta" title={before}>

@@ -50,6 +50,7 @@
 .an-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 /* now: paper, the one action */
 .an-btn.is-key { background: var(--paper); color: var(--ink-on-paper, #1a1612); box-shadow: var(--an-paper-key); }
+.an-btn.is-key:disabled { background: transparent; color: var(--faint); box-shadow: inset 0 0 0 1px var(--an-quiet-line); opacity: 1; }
 .an-btn.is-key:active:not(:disabled) { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 0 0 1px rgb(0 0 0 / 0.35), 0 2px 4px -1px rgb(0 0 0 / 0.5); }
 /* quiet: text until you reach it */
 .an-btn.is-quiet { background: transparent; box-shadow: none; color: var(--soft); }
@@ -109,7 +110,7 @@
 /* C: a thin bar under a small readout */
 .an-timer.is-bar { grid-template-columns: 1fr auto; gap: 6px 12px; width: 220px; }
 .an-timer.is-bar .an-timer-face { font-size: 16px; font-weight: 750; justify-self: end; }
-.an-timer.is-bar .an-bar { grid-column: 1 / -1; height: 6px; border-radius: 6px; overflow: hidden; }
+.an-timer.is-bar .an-bar { grid-column: 1 / -1; height: 6px; border-radius: 6px; overflow: hidden; background: rgb(255 255 255 / 0.07); }
 .an-timer.is-bar .an-bar i { display: block; height: 100%; border-radius: 6px; background: var(--paper); transform-origin: left; transition: scale 1000ms linear, background-color 200ms ease; }
 .an-timer.is-bar[data-zone='minute'] .an-bar i, .an-timer.is-bar[data-zone='ten'] .an-bar i { background: var(--an-hot); }
 .an-timer.is-bar .an-timer-say { grid-row: 1; }
@@ -270,7 +271,7 @@ kbd.an-kbd { display: inline-grid; place-items: center; min-width: 20px; height:
 /* A block: the content, and a small author mark in the gutter (no left stripe, R6) */
 .an-block { position: relative; display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
 .an-block-by { display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 7px; color: var(--faint); font: 750 11px/1 var(--ui); }
-.an-block-by.is-you { background: var(--an-well); box-shadow: var(--an-sunk); color: var(--soft); }
+.an-block-by:is(.is-you, .is-saved) { background: var(--an-well); box-shadow: var(--an-sunk); color: var(--soft); }
 .an-block-body { display: grid; gap: 8px; min-width: 0; }
 .an-block-body > p { margin: 0; font-size: 15.5px; line-height: 1.55; text-wrap: pretty; }
 .an-block.is-own .an-block-body > p { font-family: var(--board, var(--ui)); font-size: 18px; line-height: 1.4; color: var(--paper); }
@@ -294,11 +295,11 @@ kbd.an-kbd { display: inline-grid; place-items: center; min-width: 20px; height:
 /* ---------- Citation: a chip that lights the sentence it supports ---------- */
 .an-cite {
   display: inline-flex; align-items: center; gap: 4px; height: 21px; margin: 0 2px; padding: 0 7px; border-radius: 6px; border: 0; vertical-align: 1px;
-  background: var(--an-well); box-shadow: var(--an-sunk); color: var(--soft); font: 700 11.5px/1 var(--ui); font-variant-numeric: tabular-nums; cursor: pointer;
+  background: rgb(255 255 255 / 0.07); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.3); color: var(--soft); font: 700 11.5px/1 var(--ui); font-variant-numeric: tabular-nums; cursor: pointer;
   transition: color 150ms ease, background-color 150ms ease;
 }
 .an-cite:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
-.an-cite[data-popup-open], .an-cite.is-open { background: var(--paper); color: var(--ink-on-paper, #1a1612); box-shadow: none; }
+.an-cite[data-open], .an-cite.is-open { background: var(--paper); color: var(--ink-on-paper, #1a1612); box-shadow: none; }
 .an-cite.is-none { background: transparent; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); color: var(--faint); cursor: default; border: 0; }
 .an-claim { border-radius: 4px; transition: background-color 150ms ease; }
 .an-claim.is-lit { background: rgb(216 162 94 / 0.16); box-shadow: 0 0 0 2px rgb(216 162 94 / 0.16); }
@@ -336,7 +337,7 @@ kbd.an-kbd { display: inline-grid; place-items: center; min-width: 20px; height:
 .an-diff textarea.an-field { height: auto; min-height: 92px; padding: 10px 12px; resize: vertical; line-height: 1.5; }
 
 /* ---------- Version history: a line with stops, not a list of rows ---------- */
-.an-history { position: relative; display: grid; gap: 2px; max-width: 360px; margin: 0; padding: 0; list-style: none; }
+.an-history { position: relative; display: grid; gap: 2px; width: 100%; max-width: 400px; margin: 0; padding: 0; list-style: none; }
 .an-history::before { content: ''; position: absolute; left: 7px; top: 12px; bottom: 12px; width: 2px; border-radius: 2px; background: var(--an-well); box-shadow: var(--an-sunk); }
 .an-ver { position: relative; display: grid; grid-template-columns: 16px 1fr auto; gap: 2px 12px; align-items: center; padding: 8px 8px 8px 0; border-radius: 12px; }
 .an-ver > i { position: relative; z-index: 1; width: 16px; height: 16px; border-radius: 50%; background: var(--an-surface); box-shadow: inset 0 0 0 2px var(--soft); }
@@ -410,3 +411,6 @@ kbd.an-kbd { display: inline-grid; place-items: center; min-width: 20px; height:
   .an :is(.an-btn, .an-talk-key, .an-ticket, .an-flag):active { scale: 1; }
   .an-timer :is(.an-ring-fill, .an-bar i) { transition: none; }
 }
+
+/* Glyph sizes where a part holds one */
+.an-diff-own svg, .an-spin svg { width: 16px; height: 16px; flex: none; }

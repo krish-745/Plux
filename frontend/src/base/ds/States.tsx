@@ -38,7 +38,7 @@ export function StepLoader({ steps, at, state = 'working', open = true, still }:
           <Spin still={still} />
         )}
         <b>{state === 'done' ? `Done in ${total} s` : now?.label}</b>
-        <span className="an-meta">{state === 'done' ? `${steps.length} steps` : `${at + 1} of ${steps.length}`}</span>
+        <span className="an-meta">{state === 'done' ? `${steps.length} steps` : `${steps.slice(0, at).reduce((n, x) => n + (x.secs ?? 0), 0)} s`}</span>
       </div>
       {state === 'slow' && <p className="an-steps-slow">Slower than usual. Still on it.</p>}
       {open && state !== 'done' && (

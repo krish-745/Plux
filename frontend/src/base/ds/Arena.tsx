@@ -82,7 +82,7 @@ const SAY: Record<TimerZone, (left: number) => string> = {
   minute: () => 'Last minute',
   ten: (l) => `${Math.ceil(l)} seconds`,
   paused: () => 'Paused',
-  over: () => 'Time. Grading now'
+  over: () => 'Time’s up'
 }
 
 export function Timer({ left, total, look = 'digits', paused = false }: { left: number; total: number; look?: TimerStyle; paused?: boolean }) {
@@ -271,12 +271,12 @@ export function agreement(grades: (number | null)[]): 'pending' | 'agree' | 'spl
   return Math.max(...g) - Math.min(...g) <= 1 ? 'agree' : 'split'
 }
 
-const median = (g: number[]) => [...g].sort((a, b) => a - b)[Math.floor(g.length / 2)]
+const median = (g: number[]) => [...g].sort((a, b) => a - b)[Math.floor(g.length / 2)] ?? 0
 
 export function CriterionCard({ c }: { c: Criterion }) {
   const a = agreement(c.grades)
   const done = c.grades.filter((g) => g != null) as number[]
-  const level = a === 'pending' ? null : median(done)
+  const level = a === 'agree' ? median(done) : null
   return (
     <article className={cx('an-crit', a === 'split' ? 'is-split' : 'an-raised', { 'is-pending': a === 'pending' })} aria-label={c.name}>
       <div className="an-crit-top">
@@ -287,7 +287,7 @@ export function CriterionCard({ c }: { c: Criterion }) {
               <i key={n} className={cx({ on: level != null && n <= level })} />
             ))}
           </span>
-          {level == null ? 'Grading' : `${LEVELS[level - 1]} ${level}/4`}
+          {a === 'pending' ? 'Grading' : a === 'split' || level == null ? 'No score' : `${LEVELS[level - 1]} ${level}/4`}
         </span>
       </div>
       <blockquote>{c.quote}</blockquote>
@@ -295,7 +295,7 @@ export function CriterionCard({ c }: { c: Criterion }) {
       <div className="an-gradings">
         <span aria-hidden="true">
           {c.grades.map((g, i) => (
-            <i key={i} className={cx({ 'is-wait': g == null, 'is-off': a === 'split' && g != null && level != null && Math.abs(g - level) > 1 })}>
+            <i key={i} className={cx({ 'is-wait': g == null, 'is-off': a === 'split' && g != null && Math.abs(g - median(done)) > 1 })}>
               {g ?? '·'}
             </i>
           ))}
