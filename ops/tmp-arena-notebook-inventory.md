@@ -177,7 +177,6 @@ Coverage: `arena-notebook.css` (all rules) and `an-lab.css` (all rules) were sca
   - Space holds to talk: keydown went to listening, keyup to thinking.
   - The timer's zone word is the polite live region.
   - The diff's default is the margin.
-  - Copy no longer calls Plux "it".
   - The fold into the done line settles over 220 ms, or fades over 160 ms under reduced motion.
 - **The viewport.** Chrome kept the window at 1470×881 CSS px, and the resize to 1402×840 didn't take. Screenshots come out at 1402×840, scaled from that.
 - **Not checked:**

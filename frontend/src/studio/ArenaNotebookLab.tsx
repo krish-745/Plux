@@ -274,10 +274,10 @@ export default function ArenaNotebookLab() {
 
       <Block title="Arena · Scenario card" note="What’s offered for this goal (MOD-11), with the one Start. Evidence is always marked as capped.">
         <Spec label="Offered">
-          <ScenarioCard role={TECH} brief="Five questions on backend design. Follow-ups, and no hints." chips={['5 questions', '15 min']} />
+          <ScenarioCard role={TECH} brief="Five questions on backend design. It asks follow-ups and won’t help you." chips={['5 questions', '15 min']} />
         </Spec>
         <Spec label="Text only" note="No mic, or a judge without one">
-          <ScenarioCard role={PROF} brief="Ask for a summer project. Bring what you’ve built." chips={['12 turns', '15 min']} state="text-only" />
+          <ScenarioCard role={PROF} brief="Ask for a summer project. It wants to know what you’ve built." chips={['12 turns', '15 min']} state="text-only" />
         </Spec>
         <Spec label="Not offered by default" note="Quiet; you can still ask (MOD-12)">
           <ScenarioCard role={INVESTOR} brief="Two minutes to pitch, then questions on the numbers." chips={['12 turns', '10 min']} state="not-offered" />

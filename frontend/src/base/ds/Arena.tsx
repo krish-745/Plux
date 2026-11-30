@@ -51,7 +51,7 @@ export function ScenarioCard({ role, brief, chips, state = 'offered', onStart }:
           </>
         ) : (
           <>
-            <span className="an-meta">{state === 'text-only' ? 'You type, Plux reads' : 'Voice, or type any time'}</span>
+            <span className="an-meta">{state === 'text-only' ? 'You type, it reads' : 'Voice, or type any time'}</span>
             <button type="button" className="pill small accent" onClick={onStart}>
               Start
             </button>
@@ -148,8 +148,8 @@ const TALK: Record<TalkState, { b: string; s: (m: TalkMode) => ReactNode }> = {
   idle: { b: 'Hold to talk', s: (m) => (m === 'push' ? <>Or hold <kbd className="ui-kbd">Space</kbd></> : 'Hands-free is off') },
   listening: { b: 'Listening', s: (m) => (m === 'push' ? 'Let go when you’re done' : 'Pause to hand over') },
   thinking: { b: 'Thinking', s: () => 'About your answer' },
-  speaking: { b: 'Interviewer', s: (m) => (m === 'free' ? 'Start talking to cut in' : 'Hold to cut in') },
-  interrupted: { b: 'You cut in', s: () => 'Your turn' },
+  speaking: { b: 'Interviewer', s: (m) => (m === 'free' ? 'Talk over it to cut in' : 'Hold to cut in') },
+  interrupted: { b: 'You cut in', s: () => 'It stopped. Your turn' },
   failed: { b: 'Mic is off', s: () => 'Type your answer instead' }
 }
 
