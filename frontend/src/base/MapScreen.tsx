@@ -53,12 +53,12 @@ const link = (a: string, b: string) => {
 }
 /* /mvp: one line per view saying what it is and how it joins the others, so a first visit needs no tour. */
 const EXPLAIN: Record<string, string> = {
-  today: 'The steps that fit today, one for each slot of time. Home shows the one you pick.',
-  week: 'The same steps spread over your week. Only today is fixed; the rest moves as you prove things.',
-  tree: 'Your goal broken into branches of skill cards. Courses on your degree teach them; a card turns Proven only when you show it on the Board.',
-  journey: 'Your courses, term by term. Each one feeds skill cards on your journey, and each course has its own skills inside.',
-  skills: 'The skills inside one course and how they build on each other. Pick one to see the evidence behind it.',
-  history: 'Every change to your journey and degree, newest first, with why it happened and a way to undo it.'
+  today: 'One step for each slot of time you have today.',
+  week: 'Only today is fixed. The rest moves as you prove things.',
+  tree: 'A card turns Proven only when you show it on the Board.',
+  journey: 'Your courses, term by term, and the cards each one feeds.',
+  skills: 'How the skills in this course build on each other.',
+  history: 'Every change, newest first, with a way to undo it.'
 }
 const SKILL_MOOD: Record<State, MoodId> = { proven: 'proven', going: 'listening', shaky: 'notYet', new: 'notStarted' }
 

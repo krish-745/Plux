@@ -855,3 +855,24 @@
 .mv-peek .mv-change .pill.small:not(.mv-quiet) { background: var(--key-gloss, none), var(--primary, var(--paper)); color: var(--ground); border: 0; box-shadow: var(--key, none); }
 .mv-peek .mv-change .pill.small.mv-quiet { color: rgb(var(--paper-rgb) / 0.72); border-color: transparent; background: transparent; }
 @media (hover: hover) { .mv-peek .mv-change .pill.small:not(.mv-quiet):hover { background: var(--key-gloss-hi, none), var(--primary, var(--paper)); } }
+
+/* ── Plan, reworked (product-lead ask, 2026-11-30) ──
+   The header is an eyebrow, the title and one short line. Branches stop being slabs: the cards are the objects,
+   each branch is a band on the ground with a hairline above it and its progress as pips (a level being cleared). */
+.plan .mv-plan-head .h-goal { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: rgb(var(--paper-rgb) / 0.62); text-shadow: 0 0 10px var(--ground); }
+.plan .mv-plan-head .mv-forecast { color: var(--brand-amber, #d8a25e); }
+.plan .mv-explain { font-size: 15px; margin-top: 6px; color: rgb(var(--paper-rgb) / 0.7); text-shadow: 0 0 10px var(--ground), 0 0 18px var(--ground); }
+[data-edition='mvp'] .jt-rows { gap: 0; }
+[data-edition='mvp'] .jt-branch { padding: 22px 8px 22px 4px; border-radius: 0; background: none; border: 0; border-top: 1px solid rgb(var(--paper-rgb) / 0.08); grid-template-columns: 220px minmax(0, 1fr); }
+[data-edition='mvp'] .jt-branch:first-child { border-top: 0; }
+[data-edition='mvp'] .jt-head h2 { font-size: 22px; }
+[data-edition='mvp'] .jt-head small { color: rgb(var(--paper-rgb) / 0.66); }
+.jt-meter { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; }
+.jt-pips { display: inline-flex; gap: 3px; }
+.jt-pips i { width: 14px; height: 6px; border-radius: 3px; background: rgb(var(--paper-rgb) / 0.12); }
+.jt-pips i[data-p='proven'] { background: var(--c-pis, #c2cf9a); box-shadow: 0 0 8px color-mix(in srgb, var(--c-pis, #c2cf9a) 50%, transparent); }
+.jt-pips i[data-p='practising'] { background: linear-gradient(90deg, var(--c-blue, #aebdb8) 50%, rgb(var(--paper-rgb) / 0.12) 50%); }
+.jt-pips i[data-p='fading'] { background: var(--brand-amber, #d8a25e); animation: jt-fade 2.4s ease-in-out infinite; }
+@keyframes jt-fade { 50% { opacity: 0.45; } }
+.jt-meter small { font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; color: rgb(var(--paper-rgb) / 0.62); }
+@media (prefers-reduced-motion: reduce) { .jt-pips i { animation: none !important; } }

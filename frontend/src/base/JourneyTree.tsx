@@ -1,5 +1,5 @@
 /** The journey as branches off one line. Grow one, set one aside or cut one, and it tells you what that costs before anything moves. */
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { BackDrift } from './Drift'
 import Icon from './Icon'
 import SkillCard from './SkillCard'
@@ -73,6 +73,7 @@ export default function JourneyTree() {
             <header className="jt-head">
               <h2>{b.t}</h2>
               <small>{b.why}</small>
+              {mvp && <BranchMeter b={b} />}
               <span className="jt-acts">
                 <button className="jt-act" onClick={() => propose(b, 'archived')}>
                   Archive
@@ -159,5 +160,24 @@ export default function JourneyTree() {
         ) : null}
       </Transition>
     </div>
+  )
+}
+
+/** /mvp: how far this branch is, as proof pips (one per core or supporting card, filled when proven, half when
+ * practising) and the count in words, so a branch reads like a level you're clearing. */
+function BranchMeter({ b }: { b: Branch }) {
+  const cards = skillsOf(b).filter((s) => s.weight !== 'stretch')
+  const done = cards.filter((s) => s.proof === 'proven').length
+  return (
+    <span className="jt-meter" aria-label={`${done} of ${cards.length} proven`} style={{ '--n': cards.length } as CSSProperties}>
+      <span className="jt-pips" aria-hidden="true">
+        {cards.map((s) => (
+          <i key={s.id} data-p={s.proof} />
+        ))}
+      </span>
+      <small>
+        {done}/{cards.length} proven
+      </small>
+    </span>
   )
 }
