@@ -26,6 +26,7 @@ import { ARC, asRecords, type Evidence as LessonEvidence, type Strength } from '
 import { componentOf, reveal as revealLabels } from '@/scenes/components'
 import SceneView, { anchorOf } from '@/scenes/SceneView'
 import { LEAD_MS, WORD_MS, parseFocus, plain } from '@/scenes/focus'
+import { missStart } from '@/scenes/arc'
 import { loadScene, type Loaded } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
 import { gradeSayBack } from '@/scenes/validate'
@@ -102,6 +103,8 @@ function createBoard(mvp = false) {
     /* Scene mode: the Board plays a generated or stock scene (src/scenes) through the same loop. */
     scene: false,
     sVar: false,
+    /** LOOP-29: the lesson opens on its own question; a pass skips the teaching. */
+    sCheck: false,
     sAnswered: false,
     sTries: 0,
     sWalk: -1,
@@ -338,7 +341,7 @@ function createBoard(mvp = false) {
     S.typing = false
     S.draft = ''
     S.browsing = false
-    S.sVar = S.sAnswered = false
+    S.sVar = S.sAnswered = S.sCheck = false
     S.sTries = 0
     S.sWalk = -1
     S.sMark = []
@@ -397,19 +400,38 @@ function createBoard(mvp = false) {
       S.loadingAt = S.loadingSteps.length
       face.current?.react('cheer')
       await wait(400, id)
-      void teachScene()
+      void openCheck()
     } catch (e) {
       if (e !== stale) throw e
     }
   }
-  async function teachScene() {
+  /** LOOP-29: every lesson opens with its own short check, on the whole drawing, before any teaching. No help on it:
+   *  it asks what the student already knows. */
+  async function openCheck() {
+    const id = ++run
+    S.phase = 'lesson'
+    try {
+      await wait(300, id)
+      S.showFocus = true
+      S.sCheck = true
+      revealAll()
+      await say('Before I teach it, one question. Get it and we skip ahead.', id, [0, 0.15])
+      S.stage = 'ask'
+      S.showSlots = true
+      askScroll()
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+
+  async function teachScene(from = 0) {
     const id = ++run
     S.phase = 'lesson'
     try {
       await wait(400, id)
       S.showFocus = true
       const beats = sc().beats
-      for (let i = 0; i < beats.length; i++) {
+      for (let i = from; i < beats.length; i++) {
         const bt = beats[i]!
         beat(Math.min(i, 3))
         S.sMark = bt.mark ?? []
@@ -475,6 +497,24 @@ function createBoard(mvp = false) {
     S.stage = 'none'
     S.showSlots = false
     try {
+      if (S.sCheck) {
+        S.sCheck = false
+        if (ok) {
+          /* A pass is strong evidence; the unseen variant, done alone, makes the second. Lesson skipped. */
+          keepEv({ what: 'Checked first', strength: 'strong', right: true })
+          S.lit = true
+          face.current?.feel('firstTry')
+          await say('First try, no hints. Skipping the lesson. One unseen one to make it proof.', id)
+          return await sceneVariant(id)
+        }
+        keepEv({ what: 'Checked first', strength: 'weak', right: false })
+        face.current?.feel('notYet')
+        record('memories', `Missed the opening check: ${sc().title}`, c.why(d, a, pick))
+        await say(`Not yet. ${c.why(d, a, pick)} Let’s build it.`, id, [0, 0.2])
+        S.lit = false
+        S.drawn = new Set()
+        return void teachScene(missStart(sc()))
+      }
       if (S.sVar) {
         keepEv({ what: 'On your own', strength: ok ? 'strong' : 'medium', right: ok })
         S.sAnswered = true
@@ -2039,7 +2079,7 @@ function ScenePage({ b }: { b: Board }) {
           )}
         </div>
       )}
-      {(S.stage === 'ask' || S.stage === 'ladder') && (
+      {(S.stage === 'ask' || S.stage === 'ladder') && !S.sCheck && (
         <div className={cx('mv-help fade-up', { shut: !S.helpOpen })} data-req="BRD-15" role="group" aria-label="Help">
           <button className="pill small mv-stuck" aria-expanded={S.helpOpen} onClick={b.toggleHelp}>
             Stuck?

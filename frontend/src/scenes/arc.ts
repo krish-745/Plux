@@ -24,3 +24,9 @@ export function verdict(ev: Evidence[]) {
   if (meetsBar(recs.map((r) => ({ ...r, day: 0 })))) return 'proven' as const
   return ev.some((e) => e.right && e.strength !== 'weak') ? ('practising' as const) : ('unchanged' as const)
 }
+
+/** LOOP-29: where a missed opening check starts the lesson. Past the opener, at the first beat that builds the
+ *  drawing: the student has seen the question, so they need the build, not the pitch. */
+export function missStart(scene: { beats: { draw?: string[] }[] }) {
+  return Math.max(0, scene.beats.findIndex((x) => x.draw?.length))
+}

@@ -40,6 +40,11 @@ describe('a lesson runs on the original Board', () => {
     expect(screen.getByRole('button', { name: 'Right of 6' })).toBeTruthy()
     // The answers are the dashed spots on the drawing, not a row of text buttons (review B1).
     expect(screen.queryByRole('group', { name: 'Your answer' })).toBeNull()
+    // LOOP-29: the lesson opens on its own check, with no help offered. A miss starts the lesson at the build.
+    expect(screen.queryByRole('group', { name: 'Help' })).toBeNull()
+    await click('Right of 1')
+    await run(30000)
+    expect(screen.getByRole('button', { name: 'Right of 6' })).toBeTruthy()
     await click('Right of 1')
     await run(8000)
     expect(screen.getByText(/Not yet. Walk it with me/)).toBeTruthy()
@@ -52,9 +57,22 @@ describe('a lesson runs on the original Board', () => {
     await act(async () => void fireEvent.change(field, { target: { value: 'compare at each node, smaller left, until an empty spot' } }))
     await click('Check my answer')
     await run(2000)
-    // A wrong first try makes the right answer medium: one strong pass (the unseen one) isn't the bar yet (CARD-09).
+    // A missed check and a wrong first try make the right answer medium: one strong pass isn't the bar (CARD-09).
     expect(screen.getByText('Practising')).toBeTruthy()
     expect(skill('bst').proof).toBe('practising')
+  }, 20000)
+
+  it('a passed opening check skips the lesson and goes to the unseen one (LOOP-29)', async () => {
+    render(
+      <Mvp.Provider value>
+        <LearnBoard card="bst" />
+      </Mvp.Provider>
+    )
+    await run(30000)
+    await click('Right of 6')
+    await run(12000)
+    expect(screen.getByText(/Skipping the lesson/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Right of 25' })).toBeTruthy()
   }, 20000)
 
   it('takes a typed answer from the Board’s typing bar, and lists the lessons in its drawer', async () => {
