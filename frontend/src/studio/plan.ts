@@ -389,26 +389,26 @@ export const PLACES: Place[] = [
       {
         "id": "notebook-course-notebook-slice-a",
         "name": "Course notebook (slice A)",
-        "status": "Partial (mock)",
+        "status": "Exists",
         "rows": "NB-01 to NB-04, NB-06, R-178 to R-181, R-185",
-        "lacking": "Only an in-memory \"Words and notes\" drawer. Needs the page, blocks drawn by code, live scenes, empty state, pane closed during checks",
-        "pri": "D1"
+        "lacking": "The page filed by code in syllabus order with mastery dots, course, goal and mix shelves, the empty state. Board lines, side answers, scenes and deck misses save into it and survive a reload; a saved scene draws again with its check, as practice; the notes pane shuts during checks",
+        "pri": "—"
       },
       {
         "id": "notebook-plux-s-edits-as-a-diff",
         "name": "Plux's edits as a diff",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "NB-05, R-182",
-        "lacking": "Proposal, diff, Accept, Decline, Edit, version history",
-        "pri": "D2"
+        "lacking": "One proposal beside its block with Accept, Decline, Edit and Undo, and the version history with restore. The dock's propose_change is the backend's",
+        "pri": "—"
       },
       {
         "id": "notebook-make-me-notes-cheat-sheet",
         "name": "Make me notes, cheat sheet",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "NB-08, NB-09, R-184, R-186",
-        "lacking": "One-page download, drafts with citations",
-        "pri": "D2"
+        "lacking": "Make me notes drafts from class notes as one proposal, weak skills first, every line cited, a skill with no notes says so, Decline leaves nothing. The one-page view downloads on this computer",
+        "pri": "—"
       }
     ]
   },

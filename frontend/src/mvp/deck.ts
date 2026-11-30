@@ -10,6 +10,7 @@ import { proxy } from 'valtio/vanilla'
 import { activeSkills, goalName, journey, persona, setProof, testable, type PersonaId, type Skill } from '@/base/journey'
 import { classOn, phaseOn, MIDSEM } from './calendar'
 import { TEST_OUT, type Question } from './checks'
+import { mistakeFor } from './notebook'
 import { record } from './evidence'
 import { dayLabel, log } from './log'
 
@@ -41,6 +42,8 @@ export interface DeckCard {
   /** quests carry a true deadline (DLY-05) */
   due?: string
   optional?: boolean
+  /** NB-07: a saved mistake asked again. Practice only: retrying a saved question logs no evidence (R-185). */
+  retry?: boolean
 }
 export const KIND_WORD: Record<Kind, string> = { recall: 'Recall', teach: 'Teach it back', chocolate: 'Chocolate problem', checkin: 'Outside check-in', insider: 'Insider', quest: 'Quest', recap: 'Class recap' }
 
@@ -72,6 +75,9 @@ export function buildDeck(day = log.today, cards: Skill[] = activeSkills(), who:
   const blank = cards.find((s) => !testable(s) && !s.readOnly && s.weight === 'core')
   const due = [...cards.filter((s) => s.proof === 'fading'), ...cards.filter((s) => s.proof === 'practising')].slice(0, quiet || blank ? 2 : 3)
   for (const s of due) {
+    /* NB-07: a saved mistake on this card comes back first, then a fresh question from the same card */
+    const m = mistakeFor(s.id)
+    if (m?.ask) out.push({ id: `mistake-${s.id}`, kind: 'recall', skill: s.id, title: s.t, line: 'The one you saved after missing it. Then a fresh one.', q: { q: m.text, options: m.ask.options, right: m.ask.right, level: 'Medium' }, retry: true })
     const q = testable(s) ? quiz(s.id, day) : undefined
     if (q) out.push({ id: `recall-${s.id}`, kind: 'recall', skill: s.id, title: s.t, line: s.proof === 'fading' ? 'A review is due. One question holds it.' : 'One question, from where you left off.', q })
     else out.push({ id: `teach-${s.id}`, kind: 'teach', skill: s.id, title: s.t, line: 'No question for this yet. Explain it in two lines, as if to a junior.' })
@@ -122,7 +128,7 @@ export function answer(card: DeckCard, pick: number, sure: boolean) {
   deckState.sure.total += sure ? 1 : 0
   deckState.sure.right += sure && right ? 1 : 0
   deckState.result[card.id] = right ? 'pass' : 'miss'
-  if (!right) return false
+  if (!right || card.retry) return right
   const s = activeSkills().find((x) => x.id === card.skill)
   if (s?.proof === 'fading') setProof(s.id, 'proven', `Review held on ${dayLabel(log.today)}`)
   else record({ card: card.skill, what: card.kind === 'chocolate' ? 'Chocolate problem, alone' : 'Daily deck recall', strength: card.kind === 'chocolate' ? 'strong' : 'medium', item: card.q.q, right: true, unseenAlone: card.kind === 'chocolate' }, log.today)

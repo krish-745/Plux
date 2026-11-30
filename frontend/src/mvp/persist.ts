@@ -7,6 +7,7 @@ import { subscribe } from 'valtio/vanilla'
 import { journey } from '@/base/journey'
 import { evidence } from './evidence'
 import { log } from './log'
+import { notebook } from './notebook'
 import { prefs } from './prefs'
 
 /* v2: G3 added tallies, levels and read-only flags to the seed; a v1 save would overwrite them with stale cards. */
@@ -22,7 +23,7 @@ function read(): Record<string, unknown> | null {
 }
 function write() {
   try {
-    window.localStorage.setItem(KEY, JSON.stringify({ log, prefs, evidence, journey: { personaId: journey.personaId, personas: journey.personas, points: journey.points, streak: journey.streak, shelves: journey.shelves, added: journey.added } }))
+    window.localStorage.setItem(KEY, JSON.stringify({ log, prefs, evidence, notebook: { blocks: notebook.blocks, versions: notebook.versions }, journey: { personaId: journey.personaId, personas: journey.personas, points: journey.points, streak: journey.streak, shelves: journey.shelves, added: journey.added } }))
   } catch {
     /* storage blocked or full: keep going in memory */
   }
@@ -45,6 +46,10 @@ export function startPersist() {
     Object.assign(log, saved.log ?? {})
     Object.assign(prefs, saved.prefs ?? {})
     Object.assign(evidence, saved.evidence ?? {})
+    /* R-178: what the student saved survives a reload. */
+    const nb = saved.notebook as Partial<typeof notebook> | undefined
+    if (Array.isArray(nb?.blocks)) notebook.blocks = nb.blocks.map((b) => ({ ...b, fresh: false }))
+    if (Array.isArray(nb?.versions)) notebook.versions = nb.versions
     const j = (saved.journey ?? {}) as Partial<typeof journey>
     if (j.personas) Object.assign(journey.personas, j.personas)
     for (const k of ['personaId', 'points', 'streak'] as const) if (j[k] !== undefined) (journey as Record<string, unknown>)[k] = j[k]
@@ -56,7 +61,7 @@ export function startPersist() {
     clearTimeout(t)
     t = window.setTimeout(write, 250)
   }
-  const stops = [subscribe(log, later), subscribe(prefs, later), subscribe(evidence, later), subscribe(journey, later)]
+  const stops = [subscribe(log, later), subscribe(prefs, later), subscribe(evidence, later), subscribe(journey, later), subscribe(notebook, later)]
   return () => {
     stops.forEach((s) => s())
     started = false

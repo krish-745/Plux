@@ -17,6 +17,7 @@ import { useTrack } from '@/base/store'
 import { feel, rest } from '@/base/theme'
 import { KIND_WORD, SKIP_WHY, GOT_IN_WAY, acceptTodo, answer, todaysDeck, checkTodo, comeback, deckState, finish, examWeek, gotInWay, keepCard, left, openTodos, pass, proofDays, skip, skipTodo, teachBack, todos, warmUp, week, type DeckCard, type Todo } from './deck'
 import { log, openChanges } from './log'
+import { isSaved, notebook, saveDeckMistake } from './notebook'
 import { packsQuiet, rhythm, spend, unopened, packs } from './rhythm'
 import { ProtoPicker, useVariant } from './ProtoPicker'
 import './screens-b.css'
@@ -378,7 +379,8 @@ function Play({ card, flat = false, sure: said }: { card: DeckCard; flat?: boole
           </div>
           {picked !== null && (
             <div className="b-card-acts">
-              <p className="b-after">{picked === q.right ? (card.kind === 'chocolate' ? 'Solved alone. Strong evidence.' : 'Held. One proof for the week.') : 'Not this time. It comes back sooner, nothing lost.'}</p>
+              <p className="b-after">{card.retry ? (picked === q.right ? 'Got it this time. Practice, so it doesn’t count as proof.' : 'Still not it. The fresh one next is the real check.') : picked === q.right ? (card.kind === 'chocolate' ? 'Solved alone. Strong evidence.' : 'Held. One proof for the week.') : 'Not this time. It comes back sooner, nothing lost.'}</p>
+              {picked !== q.right && !card.retry && card.skill && <SaveMiss card={card} pick={picked} />}
               <button className="pill small accent" onClick={next}>
                 Next card
               </button>
@@ -387,6 +389,17 @@ function Play({ card, flat = false, sure: said }: { card: DeckCard; flat?: boole
         </>
       )}
     </div>
+  )
+}
+
+/** NB-04 in the deck: a miss can be saved; it files in the notebook and comes back first when its card is due (NB-07). */
+function SaveMiss({ card, pick }: { card: DeckCard; pick: number }) {
+  useTrack(notebook)
+  const done = isSaved(`deck-${card.skill}-${card.q!.q}`)
+  return (
+    <button className={cx('pill small', done ? 'mv-quiet' : 'ghosted')} disabled={done} onClick={() => saveDeckMistake(card.skill!, card.title, card.q!, pick)}>
+      {done ? 'Saved to your notebook' : 'Save the mistake'}
+    </button>
   )
 }
 

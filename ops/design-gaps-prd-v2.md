@@ -91,9 +91,9 @@ These cut across every place. Fix them first, or every screen below needs rework
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Course notebook (slice A) | Partial (mock) | NB-01 to NB-04, NB-06, R-178 to R-181, R-185 | Only an in-memory "Words and notes" drawer. Needs the page, blocks drawn by code, live scenes, empty state, pane closed during checks | D1 |
-| Plux's edits as a diff | Missing | NB-05, R-182 | Proposal, diff, Accept, Decline, Edit, version history | D2 |
-| Make me notes, cheat sheet | Missing | NB-08, NB-09, R-184, R-186 | One-page download, drafts with citations | D2 |
+| Course notebook (slice A) | Exists | NB-01 to NB-04, NB-06, R-178 to R-181, R-185 | The page filed by code in syllabus order with mastery dots, course, goal and mix shelves, the empty state. Board lines, side answers, scenes and deck misses save into it and survive a reload; a saved scene draws again with its check, as practice; the notes pane shuts during checks | — |
+| Plux's edits as a diff | Exists | NB-05, R-182 | One proposal beside its block with Accept, Decline, Edit and Undo, and the version history with restore. The dock's propose_change is the backend's | — |
+| Make me notes, cheat sheet | Exists | NB-08, NB-09, R-184, R-186 | Make me notes drafts from class notes as one proposal, weak skills first, every line cited, a skill with no notes says so, Decline leaves nothing. The one-page view downloads on this computer | — |
 
 ### You
 

@@ -13,7 +13,8 @@ import { BlockView, CheatSheet, Claim, DiffProposal, MasteryDot, NotebookEmpty, 
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { MascotIcon } from '@/base/Icon'
-import { MASTERY, NOTEBOOKS, SOURCES, SYLLABUS, accept, after, decline, file, notebook, restore, undo, type NbBlock } from './notebook'
+import { MASTERY, NOTEBOOKS, SOURCES, SYLLABUS, accept, after, decline, file, makeNotes, notebook, notes, restore, undo, type NbBlock } from './notebook'
+import { LiveScene, NotesDraft } from './NotebookMore'
 import './places.css'
 
 /** The goal's route puts hashing first: an OA asks it most (sample order). */
@@ -42,7 +43,7 @@ function toBlock(b: NbBlock): Block {
 }
 
 export default function NotebookScreen() {
-  useTrack(notebook)
+  useTrack(notebook, notes)
   const [id = 'ds', view = 'page'] = useParts()
   const nb = NOTEBOOKS.find((n) => n.id === id) ?? NOTEBOOKS[0]!
   const empty = nb.id === 'algo'
@@ -99,6 +100,11 @@ export default function NotebookScreen() {
             <h1>{empty ? nb.title : nb.kind === 'goal' ? 'In your route’s order' : nb.sub}</h1>
             {!empty && <p className="mv-nb-of">{nb.title}, {nb.kind === 'goal' ? 'your goal notebook' : nb.kind === 'mix' ? 'a mix' : 'course notebook'}</p>}
           </div>
+          {!empty && view === 'page' && (
+            <button type="button" className="pill small ghosted nb-make" disabled={!!notes.draft} onClick={() => makeNotes(`Notes for ${nb.kind === 'course' ? nb.sub : nb.title}`, order)}>
+              Make me notes
+            </button>
+          )}
           {!empty && (
             <div className="mv-views" role="tablist" aria-label="View">
               {(
@@ -132,6 +138,7 @@ export default function NotebookScreen() {
           </section>
         ) : (
           <div className="mv-nb-cols">
+            <NotesDraft />
             <article className="mv-doc an-raised" aria-label={`${nb.title} notebook`}>
               {(p.state === 'proposed' || editing) && (
                 <button type="button" className="mv-fresh mv-waiting an-quiet" onClick={() => document.getElementById('mv-pending')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
@@ -187,7 +194,21 @@ function FiledBlock({ b, pending }: { b: NbBlock; pending?: ReactNode }) {
       )}
       {/* While the proposal is open, the diff is this block: showing both would say it twice. */}
       {!(pending && (notebook.proposal.state === 'proposed' || notebook.proposal.state === 'editing')) && <BlockView b={toBlock(b)} className={cx({ 'is-fresh': b.fresh, 'is-target': !!pending && notebook.proposal.state === 'proposed' })} tag={b.fresh ? <span className="mv-new">New</span> : undefined} />}
+      {b.kind === 'scene' && b.card && <SceneAgain card={b.card} />}
     </>
+  )
+}
+
+/** R-179: a saved scene opens again as the scene itself, its check working. Closed until asked, so the page stays a page. */
+function SceneAgain({ card }: { card: string }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <li className="nb-again">
+      <button type="button" className="pill small ghosted" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        {open ? 'Fold it away' : 'Draw it again'}
+      </button>
+      {open && <LiveScene card={card} />}
+    </li>
   )
 }
 
