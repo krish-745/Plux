@@ -12,7 +12,7 @@ const TABS = [
 /* /mvp adds PRD v2's two new places, in the rail's order: Today, Plan, Board, Arena, Notebook, You (§3.14). */
 const MVP_TABS = [...TABS.slice(0, 3), { id: 'arena', label: 'Arena', icon: 'flag' }, { id: 'notebook', label: 'Notebook', icon: 'notes' }, TABS[3]!]
 
-export default function TabBar({ screen, inert }: { screen: string; inert?: boolean }) {
+export default function TabBar({ screen, inert, top }: { screen: string; inert?: boolean; top?: boolean }) {
   /* On /mvp, #lessons is an old alias of the Board. */
   const mvp = useMvp()
   const tabs = mvp ? MVP_TABS : TABS
@@ -26,6 +26,29 @@ export default function TabBar({ screen, inert }: { screen: string; inert?: bool
     dir.current = at > prev.current ? 'r' : 'l'
     prev.current = at
   }
+  /* /mvp's top nav: bare icon tiles centred in the header, the page you're on on a soft square. Pointing at (or tabbing
+     to) a tile widens it to show its name. The bar stays centred on its live width (mvp.css: translate -50%), so as a
+     name grows the tiles on both sides move outward by the same amount; nothing here measures. The name stays in the
+     DOM when folded, so it is still the link's accessible name. */
+  if (top)
+    return (
+      <nav className="mv-topnav" aria-label="Sections">
+        <ul>
+          {tabs.map((t) => (
+            <li key={t.id}>
+              <a href={`#${href(t.id)}`} className={on(t.id) ? 'on' : undefined} aria-current={on(t.id) ? 'page' : undefined}>
+                <Icon name={t.icon} bold size={20} />
+                <span className="mv-tn-label">
+                  <span>
+                    <span>{t.label}</span>
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
   return (
     <nav className="tabbar" aria-label="Sections" inert={inert}>
       <ul data-dir={dir.current} style={{ '--at': at, '--n': tabs.length } as CSSProperties}>
