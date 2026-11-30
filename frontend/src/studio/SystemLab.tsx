@@ -3,7 +3,7 @@
  * #studio/system: Plux's design system as it stands, on ui-sdk. The tweaks on the left write CSS variables on this
  * page only, so a radius, a press, a curve or a speed can be judged on every part at once before it becomes a token.
  */
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Button } from '@ui-sdk/react/button'
 import { Checkbox, CheckboxIndicator } from '@ui-sdk/react/checkbox'
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@ui-sdk/react/dialog'
@@ -14,18 +14,21 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
 import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@ui-sdk/react/select'
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack, SliderValue } from '@ui-sdk/react/slider'
 import { Switch, SwitchThumb } from '@ui-sdk/react/switch'
-import { Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs'
+import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs'
 import { Toast, ToastDescription, ToastRegion, ToastTitle, toast } from '@ui-sdk/react/toast'
 import { Toggle } from '@ui-sdk/react/toggle'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@ui-sdk/react/tooltip'
+import Count from '@/base/Count'
+import Icon from '@/base/Icon'
 import ArenaNotebookLab from './ArenaNotebookLab'
 
 const EASES = {
+  out: 'var(--m-out)',
+  spring: 'var(--m-spring)',
+  'spring-soft': 'var(--m-spring-soft)',
+  snap: 'var(--m-snap)',
   settle: 'var(--ease-settle)',
-  pop: 'var(--ease-pop)',
-  up: 'var(--ease-up)',
-  bloom: 'var(--ease-bloom)',
-  spring: 'var(--ease-spring)'
+  pop: 'var(--ease-pop)'
 } as const
 type Ease = keyof typeof EASES
 
@@ -41,7 +44,7 @@ const COLOURS = [
   ['--c-lav', 'Lavender'],
   ['--c-mar', 'Marigold'],
   ['--primary', 'Primary'],
-  ['--row', 'Row']
+  ['--sky-3', 'Glow (sky)']
 ] as const
 
 const VOICES = [
@@ -51,9 +54,23 @@ const VOICES = [
   { name: 'Text', css: { fontSize: 17, fontWeight: 420, fontVariationSettings: 'var(--rond-text)' }, spec: '420 · ROND 40' }
 ]
 
+/** The type ramp and space scale in ui.css. Measured 2026-11-30: Today had 11 sizes and 20 spacing values. */
+const RAMP = [
+  ['--t-display', 40, 'Page titles'],
+  ['--t-h1', 30, 'Screen headings'],
+  ['--t-h2', 24, 'Big numbers, card titles'],
+  ['--t-title', 20, 'Section and dialog titles'],
+  ['--t-lead', 17, 'A lede, a big field'],
+  ['--t-body', 15, 'Body, inputs, tabs'],
+  ['--t-small', 14, 'Labels, menus, controls'],
+  ['--t-caption', 12.5, 'Hints, errors, meta'],
+  ['--t-micro', 11, 'Badges, kbd, uppercase labels']
+] as const
+const SPACE = [2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 56]
+
 /** every hand-rolled control in the app, and the ui-sdk part it would move to */
 const PORT = [
-  { where: 'Tabs.tsx', now: 'Hand-rolled tablist', to: 'Tabs', note: 'Arrow keys, activation direction for the slide' },
+  { where: 'Tabs.tsx', now: 'Hand-rolled tablist', to: 'Tabs', note: 'Arrow keys, activation direction for the stretch' },
   { where: 'TimeChips, VoicePick, ForkScreen, YouScreen', now: 'Hand-rolled radio groups', to: 'SegmentedControl / Radio', note: 'Four copies of the same keyboard code' },
   { where: 'OnboardingScreen', now: 'role=switch, role=checkbox divs', to: 'Switch, Checkbox', note: 'Form and fieldset support for free' },
   { where: 'CheckSheet, LearnBoard', now: 'role=dialog', to: 'Dialog', note: 'Focus trap, Escape, scroll lock, exit animation' },
@@ -66,6 +83,14 @@ function Tick() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true">
       <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function Arrow() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
   )
 }
@@ -85,13 +110,51 @@ function Dial({ label, value, min, max, step, unit = '', onChange }: { label: st
   )
 }
 
+function Seg({ label, items, value, disabled }: { label: string; items: string[]; value: string; disabled?: string }) {
+  return (
+    <SegmentedControl className="ui-seg" aria-label={label} defaultValue={value}>
+      <SegmentedControlIndicator className="ui-seg-ind" />
+      {items.map((m) => (
+        <SegmentedControlItem key={m} value={m} className="ui-seg-item" disabled={m === disabled}>
+          {m}
+        </SegmentedControlItem>
+      ))}
+    </SegmentedControl>
+  )
+}
+
+/** A labelled cell in a state matrix. */
+function Cell({ name, children }: { name: string; children: ReactNode }) {
+  return (
+    <figure className="ds-cell">
+      <div>{children}</div>
+      <figcaption>{name}</figcaption>
+    </figure>
+  )
+}
+
 export default function SystemLab() {
   const [radius, setRadius] = useState(24)
   const [press, setPress] = useState(0.97)
   const [speed, setSpeed] = useState(1)
-  const [ease, setEase] = useState<Ease>('settle')
+  const [ease, setEase] = useState<Ease>('out')
   const [run, setRun] = useState(0)
   const [notify, setNotify] = useState(true)
+  const [streak, setStreak] = useState(12)
+  const [made, setMade] = useState(62)
+  const [slash, setSlash] = useState(false)
+
+  /* The `/` keycap goes down while the key is held. */
+  useEffect(() => {
+    const down = (e: KeyboardEvent) => e.key === '/' && setSlash(true)
+    const up = (e: KeyboardEvent) => e.key === '/' && setSlash(false)
+    window.addEventListener('keydown', down)
+    window.addEventListener('keyup', up)
+    return () => {
+      window.removeEventListener('keydown', down)
+      window.removeEventListener('keyup', up)
+    }
+  }, [])
 
   const vars = {
     '--r-card': `${radius}px`,
@@ -119,21 +182,42 @@ export default function SystemLab() {
             <SelectContent className="ui-pop">
               {(Object.keys(EASES) as Ease[]).map((e) => (
                 <SelectItem key={e} value={e} className="ui-menu-item">
-                  --ease-{e}
+                  {e === 'settle' || e === 'pop' ? `--ease-${e}` : `--m-${e}`}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
-          <button className="pill small" onClick={() => (setRadius(24), setPress(0.97), setSpeed(1), setEase('settle'))}>
+          <button className="pill small" onClick={() => (setRadius(24), setPress(0.97), setSpeed(1), setEase('out'))}>
             Reset
           </button>
-          <p className="ds-hint">Values that feel right go into base.css as tokens. DialKit (?dev) still tunes the screens themselves.</p>
+          <p className="ds-hint">Speed scales every --m-* duration on this page, so a part can be watched slowly. Values that feel right go into the tokens.</p>
         </aside>
 
         <div className="ds-main">
           <section className="ds-sec">
+            <h2>Light</h2>
+            <p className="ds-note">One light, from below: the sky&rsquo;s glow catches the lower lip of anything raised. Hover turns the rim up; press tucks the part in and the lip goes dark. Left is the old top-lit rim, right is now.</p>
+            <div className="ds-ab">
+              <div className="ds-mat ds-mat-top">
+                <small>A · top-lit (before)</small>
+                <button className="pill">Something else</button>
+                <button className="pill accent">
+                  Start · 10 min <Arrow />
+                </button>
+              </div>
+              <div className="ds-mat">
+                <small>B · lit from below (now)</small>
+                <button className="pill">Something else</button>
+                <button className="pill accent">
+                  Start · 10 min <Arrow />
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section className="ds-sec">
             <h2>Motion</h2>
-            <p className="st-note">Each curve over the same distance. Press Play, then change the curve or speed.</p>
+            <p className="st-note">Each curve over the same distance. Press Play, then change the curve or speed. Toggles and indicators use <code>--m-spring</code>: one overshoot, settled inside 300 ms.</p>
             <div className="ds-curves" data-run={run % 2}>
               {(Object.keys(EASES) as Ease[]).map((e) => (
                 <div key={e} className={`ds-lane${e === ease ? ' on' : ''}`}>
@@ -149,83 +233,134 @@ export default function SystemLab() {
 
           <section className="ds-sec">
             <h2>Buttons</h2>
-            <p className="ds-note">A ladder of four. The key is spent once per view; everything else steps down.</p>
-            {(
-              [
-                ['Key', 'pill accent', 'Start · 10 min'],
-                ['Secondary', 'pill', 'Something else'],
-                ['Quiet', 'pill ghosted', 'Not now'],
-                ['Danger', 'pill danger', 'Drop this goal'],
-              ] as const
-            ).map(([rung, cls, label]) => (
-              <div className="ds-row" key={rung}>
-                <span className="ds-rung">{rung}</span>
-                <Button className={cls}>
-                  {label}
-                  {rung === 'Key' && (
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  )}
-                </Button>
-                <Button className={`${cls} small`}>Small</Button>
-                <Button className={cls} onClick={() => new Promise((r) => setTimeout(r, 1400 * speed))}>
-                  Pending on press
-                </Button>
-                <Button className={cls} disabled>
-                  Disabled
-                </Button>
-              </div>
-            ))}
+            <p className="ds-note">A ladder of four. The key is spent once per view; everything else steps down. Hover, press and Tab to see the live states; pending and disabled are fixed here.</p>
+            <div className="ds-matrix">
+              <span />
+              {['Rest', 'Small', 'Press me', 'Pending', 'Disabled'].map((h) => (
+                <span key={h} className="ds-head">
+                  {h}
+                </span>
+              ))}
+              {(
+                [
+                  ['Key', 'pill accent', 'Start · 10 min'],
+                  ['Secondary', 'pill', 'Something else'],
+                  ['Quiet', 'pill ghosted', 'Not now'],
+                  ['Danger', 'pill danger', 'Drop this goal']
+                ] as const
+              ).map(([rung, cls, label]) => (
+                <div className="ds-matrix-row" key={rung}>
+                  <span className="ds-rung">{rung}</span>
+                  <Button className={cls}>
+                    {label}
+                    {rung === 'Key' && <Arrow />}
+                  </Button>
+                  <Button className={`${cls} small`}>Small</Button>
+                  <Button className={cls} onClick={() => new Promise((r) => setTimeout(r, 1600 * speed))}>
+                    Save
+                  </Button>
+                  <button className={cls} data-pending="" aria-busy="true">
+                    Saving
+                  </button>
+                  <Button className={cls} disabled>
+                    Disabled
+                  </Button>
+                </div>
+              ))}
+            </div>
             <div className="ds-row">
               <span className="ds-rung">Toggle</span>
               <Toggle className="pill small" defaultPressed>
-                Toggle
+                On
               </Toggle>
+              <Toggle className="pill small">Off</Toggle>
             </div>
           </section>
 
           <section className="ds-sec">
             <h2>Controls</h2>
-            <div className="ds-row">
-              <label className="ds-field">
-                <Switch className="ui-switch" checked={notify} onCheckedChange={(v) => setNotify(v as boolean)}>
+            <p className="ds-note">Sunk slots, raised thumbs. The switch springs across and squashes toward where it&rsquo;s going while you hold it.</p>
+            <div className="ds-cells">
+              <Cell name="Switch">
+                <Switch className="ui-switch" checked={notify} onCheckedChange={(v) => setNotify(v as boolean)} aria-label="Nudges">
                   <SwitchThumb className="ui-switch-thumb" />
                 </Switch>
-                Nudges {notify ? 'on' : 'off'}
-              </label>
-              <label className="ds-field">
-                <Checkbox className="ui-check" defaultChecked>
+              </Cell>
+              <Cell name="Off, disabled">
+                <Switch className="ui-switch" disabled aria-label="Off, disabled">
+                  <SwitchThumb className="ui-switch-thumb" />
+                </Switch>
+              </Cell>
+              <Cell name="On, disabled">
+                <Switch className="ui-switch" disabled defaultChecked aria-label="On, disabled">
+                  <SwitchThumb className="ui-switch-thumb" />
+                </Switch>
+              </Cell>
+              <Cell name="Checkbox">
+                <Checkbox className="ui-check" defaultChecked aria-label="Done before">
                   <CheckboxIndicator className="ui-check-ind">
                     <Tick />
                   </CheckboxIndicator>
                 </Checkbox>
-                I&rsquo;ve done this before
-              </label>
-              <SegmentedControl className="ui-seg" aria-label="Session length" defaultValue="10">
-                <SegmentedControlIndicator className="ui-seg-ind" />
-                {['5', '10', '30'].map((m) => (
-                  <SegmentedControlItem key={m} value={m} className="ui-seg-item">
-                    {m} min
-                  </SegmentedControlItem>
-                ))}
-              </SegmentedControl>
+              </Cell>
+              <Cell name="Unchecked">
+                <Checkbox className="ui-check" aria-label="Unchecked">
+                  <CheckboxIndicator className="ui-check-ind">
+                    <Tick />
+                  </CheckboxIndicator>
+                </Checkbox>
+              </Cell>
+              <Cell name="Disabled">
+                <Checkbox className="ui-check" disabled aria-label="Disabled">
+                  <CheckboxIndicator className="ui-check-ind">
+                    <Tick />
+                  </CheckboxIndicator>
+                </Checkbox>
+              </Cell>
+              <Cell name="Error">
+                <Checkbox className="ui-check" aria-invalid="true" aria-label="Error">
+                  <CheckboxIndicator className="ui-check-ind">
+                    <Tick />
+                  </CheckboxIndicator>
+                </Checkbox>
+              </Cell>
+            </div>
+            <div className="ds-row">
+              <Seg label="Session length" items={['5 min', '10 min', '30 min', 'Other']} value="10 min" />
+              <Seg label="With a disabled item" items={['Day', 'Week', 'Term']} value="Week" disabled="Term" />
             </div>
             <Tabs defaultValue="today" className="ds-tabs">
               <TabsList aria-label="Example" className="ui-tabs-list">
                 <TabsTab value="today" className="ui-tab">Today</TabsTab>
                 <TabsTab value="week" className="ui-tab">This week</TabsTab>
                 <TabsTab value="all" className="ui-tab">All cards</TabsTab>
+                <TabsTab value="later" className="ui-tab" disabled>
+                  Later
+                </TabsTab>
+                <TabsIndicator className="ui-tabs-ind" />
               </TabsList>
               <TabsPanel value="today" className="ui-tabs-panel">One card is about to fade.</TabsPanel>
               <TabsPanel value="week" className="ui-tabs-panel">Four sessions, 2 h 10 min.</TabsPanel>
               <TabsPanel value="all" className="ui-tabs-panel">29 cards, 2 proven.</TabsPanel>
             </Tabs>
+            <div className="ds-grid2">
+              <Dial label="Daily goal" value={made} min={0} max={100} step={1} unit=" min" onChange={setMade} />
+              <Slider className="ui-slider" defaultValue={30} disabled>
+                <span className="ui-slider-label">Disabled</span>
+                <SliderValue className="ui-slider-value" />
+                <SliderControl className="ui-slider-control">
+                  <SliderTrack className="ui-slider-track">
+                    <SliderIndicator className="ui-slider-ind" />
+                    <SliderThumb className="ui-slider-thumb" aria-label="Disabled" />
+                  </SliderTrack>
+                </SliderControl>
+              </Slider>
+            </div>
           </section>
 
           <section className="ds-sec">
-            <h2>Fields, progress, status</h2>
-            <p className="ds-note">Wells are sunk into the stock like the time chips. Status is a shape and a word, never colour alone.</p>
+            <h2>Fields</h2>
+            <p className="ds-note">Wells are sunk into the stock like the time chips. Focus opens a soft ring; an error nudges the well once and says how to fix it.</p>
             <div className="ds-grid2">
               <Field className="ui-field">
                 <FieldLabel className="ui-label">Your answer</FieldLabel>
@@ -235,15 +370,26 @@ export default function SystemLab() {
               <Field className="ui-field" invalid>
                 <FieldLabel className="ui-label">Course code</FieldLabel>
                 <FieldControl className="ui-input" defaultValue="CS 21O" aria-invalid="true" />
-                <FieldError className="ui-error" match>That has a letter O. Codes are like CS 210.</FieldError>
+                <FieldError className="ui-error" match>
+                  That has a letter O. Codes are like CS 210.
+                </FieldError>
               </Field>
-              <Field className="ui-field" style={{ gridColumn: '1 / -1' }}>
+              <Field className="ui-field" disabled>
+                <FieldLabel className="ui-label">Institute</FieldLabel>
+                <FieldControl className="ui-input" defaultValue="Set by your admin" disabled />
+              </Field>
+              <Field className="ui-field">
                 <FieldLabel className="ui-label">Note</FieldLabel>
                 <FieldControl className="ui-textarea" render={<textarea />} placeholder="Write what you want to remember" />
               </Field>
             </div>
-            <div className="ds-grid2" style={{ marginTop: 18 }}>
-              <Progress className="ui-progress" value={62}>
+          </section>
+
+          <section className="ds-sec">
+            <h2>Progress, loading, status</h2>
+            <p className="ds-note">A paper fill revealed by clip-path. Loading is a band of the sky&rsquo;s light crossing a sunk shape. Counts pop digit by digit.</p>
+            <div className="ds-grid2">
+              <Progress className="ui-progress" value={made}>
                 <ProgressLabel className="ui-progress-label">Making your lesson</ProgressLabel>
                 <ProgressValue className="ui-progress-value" />
                 <ProgressTrack className="ui-progress-track">
@@ -257,8 +403,6 @@ export default function SystemLab() {
                   <ProgressIndicator className="ui-progress-ind" />
                 </ProgressTrack>
               </Progress>
-            </div>
-            <div className="ds-grid2" style={{ marginTop: 18 }}>
               <Progress className="ui-progress ui-meter" data-tone="good" value={80}>
                 <ProgressLabel className="ui-progress-label">Explains the trade-off</ProgressLabel>
                 <ProgressValue className="ui-progress-value" />
@@ -274,36 +418,63 @@ export default function SystemLab() {
                 </ProgressTrack>
               </Progress>
             </div>
-            <div className="ds-row" style={{ marginTop: 18 }}>
+            <div className="ds-skel" aria-label="Loading a card" role="status">
+              <i className="ui-skeleton" style={{ width: 44, height: 44, borderRadius: 12 }} />
+              <div>
+                <i className="ui-skeleton" data-glyphs="" style={{ width: '60%', height: 14 }} />
+                <i className="ui-skeleton" style={{ width: '38%', height: 12 }} />
+              </div>
+            </div>
+            <div className="ds-row">
               <span className="ui-status" data-state="idle">Not started</span>
               <span className="ui-status" data-state="working">Grading</span>
               <span className="ui-status" data-state="needs">Needs you</span>
               <span className="ui-status" data-state="done">Proven</span>
               <span className="ui-status" data-state="failed">Didn’t save</span>
-              <span style={{ marginLeft: 'auto', color: 'var(--faint)', fontSize: 13 }}>
-                Ask anything <kbd className="ui-kbd">/</kbd> · places <kbd className="ui-kbd">1</kbd>–<kbd className="ui-kbd">6</kbd>
+            </div>
+            <div className="ds-row">
+              <span className="ds-count" aria-label={`${streak} day streak`}>
+                <Count value={streak} />
+                <small>day streak</small>
+              </span>
+              <button className="pill small" onClick={() => setStreak((n) => n + 1)}>
+                +1 day
+              </button>
+              <button className="pill small ghosted" onClick={() => setStreak(9)}>
+                Reset
+              </button>
+              <span className="ds-kbds">
+                Ask anything{' '}
+                <kbd className="ui-kbd" data-down={slash ? '' : undefined}>
+                  /
+                </kbd>{' '}
+                · places <kbd className="ui-kbd">1</kbd>–<kbd className="ui-kbd">6</kbd>
               </span>
             </div>
           </section>
 
           <section className="ds-sec">
             <h2>Overlays</h2>
+            <p className="ds-note">Popups grow from their trigger and rise 4 px out of the side they open on. Tooltips wait 400 ms for the first; sweep along the row and the next ones open at once. Toasts stack; hover spreads them.</p>
             <div className="ds-row">
               <Menu>
                 <MenuTrigger className="pill">Menu</MenuTrigger>
                 <MenuContent className="ui-menu" sideOffset={6}>
-                  <MenuItem className="ui-menu-item" value="swap">Swap this card</MenuItem>
-                  <MenuItem className="ui-menu-item" value="later">Later today</MenuItem>
+                  <MenuItem className="ui-menu-item" value="swap">
+                    Swap this card
+                  </MenuItem>
+                  <MenuItem className="ui-menu-item" value="later">
+                    Later today
+                  </MenuItem>
+                  <MenuItem className="ui-menu-item" value="never" disabled>
+                    Never (locked by your plan)
+                  </MenuItem>
                   <MenuSeparator className="ui-menu-sep" />
-                  <MenuItem className="ui-menu-item" value="skip">Skip</MenuItem>
+                  <MenuItem className="ui-menu-item" value="skip">
+                    Skip
+                  </MenuItem>
                 </MenuContent>
               </Menu>
-              <Tooltip>
-                <TooltipTrigger className="pill">Tooltip</TooltipTrigger>
-                <TooltipContent className="ui-tip" sideOffset={6}>
-                  Plux picks this from your fading cards
-                </TooltipContent>
-              </Tooltip>
               <Dialog>
                 <DialogTrigger className="pill">Dialog</DialogTrigger>
                 <DialogBackdrop className="ui-backdrop" />
@@ -311,14 +482,81 @@ export default function SystemLab() {
                   <DialogTitle render={<h2 />}>Move the OS sprint?</DialogTitle>
                   <DialogDescription render={<p />}>It shifts to Monday. Your mid-sem is in 19 days, so the plan still fits.</DialogDescription>
                   <div className="ui-dialog-foot">
-                    <DialogClose className="pill small">Not this</DialogClose>
+                    <DialogClose className="pill small ghosted">Not this</DialogClose>
                     <DialogClose className="pill small accent">Approve</DialogClose>
                   </div>
                 </DialogContent>
               </Dialog>
-              <button className="pill" onClick={() => toast('Recursion kept fresh', { description: 'Next check in about a week' })}>
-                Toast
+              <span className="ds-tips" role="toolbar" aria-label="Tooltip group">
+                {(
+                  [
+                    ['notes', 'Your notebook'],
+                    ['board', 'Open the board'],
+                    ['flame', 'Streak: 12 days'],
+                    ['bell', 'Nudges are on']
+                  ] as const
+                ).map(([ic, tip]) => (
+                  <Tooltip key={ic} delay={400}>
+                    <TooltipTrigger className="pill small ds-icon" aria-label={tip}>
+                      <Icon name={ic} size={18} />
+                    </TooltipTrigger>
+                    <TooltipContent className="ui-tip" sideOffset={8}>
+                      {tip}
+                    </TooltipContent>
+                  </Tooltip>
+                ))}
+              </span>
+            </div>
+            <div className="ds-row">
+              <span className="ds-rung">Toasts</span>
+              <button className="pill small" onClick={() => toast('Recursion kept fresh', { description: 'Next check in about a week' })}>
+                Plain
               </button>
+              <button className="pill small" onClick={() => toast.success('Card proven', { description: 'Backend engineer, now 33%' })}>
+                Done
+              </button>
+              <button className="pill small" onClick={() => toast.warning('Mid-sem in 6 days', { description: 'Two cards are still fading' })}>
+                Needs you
+              </button>
+              <button className="pill small" onClick={() => toast.error('Didn’t save', { description: 'Your note is kept here. Try again.' })}>
+                Failed
+              </button>
+              <button className="pill small" onClick={() => toast.loading('Making your lesson', { description: 'step 2 of 4' })}>
+                Working
+              </button>
+            </div>
+          </section>
+
+          <section className="ds-sec">
+            <h2>Type and space</h2>
+            <p className="st-note">One family, Allo. Nine sizes and eleven spaces, as tokens in ui.css. Today used 11 sizes (12 to 15.5 in half steps) and 20 spacing values before.</p>
+            <div className="ds-ramp">
+              {RAMP.map(([token, px, use]) => (
+                <div key={token}>
+                  <span style={{ fontSize: `var(${token})` }}>Keep your Recursion card</span>
+                  <small>
+                    <code>{token}</code> {px}px · {use}
+                  </small>
+                </div>
+              ))}
+            </div>
+            <div className="ds-space">
+              {SPACE.map((n) => (
+                <div key={n}>
+                  <i style={{ width: `var(--sp-${n})` }} />
+                  <code>--sp-{n}</code>
+                </div>
+              ))}
+            </div>
+            <div className="ds-type">
+              {VOICES.map((v) => (
+                <div key={v.name}>
+                  <span style={v.css as CSSProperties}>{v.name === 'Wordmark' ? 'plux' : 'Keep your Recursion card'}</span>
+                  <small>
+                    {v.name} · {v.spec}
+                  </small>
+                </div>
+              ))}
             </div>
           </section>
 
@@ -338,34 +576,20 @@ export default function SystemLab() {
           </section>
 
           <section className="ds-sec">
-            <h2>Type</h2>
-            <p className="st-note">One family, Allo, in four voices. Roundness (ROND) rises with weight.</p>
-            <div className="ds-type">
-              {VOICES.map((v) => (
-                <div key={v.name}>
-                  <span style={v.css as CSSProperties}>{v.name === 'Wordmark' ? 'plux' : 'Keep your Recursion card'}</span>
-                  <small>
-                    {v.name} · {v.spec}
-                  </small>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="ds-sec">
-            <h2>Shape and depth</h2>
+            <h2>Surfaces</h2>
+            <p className="ds-note">Three and nothing else: raised (things you use), sunk (things you put something into), paper (the one action).</p>
             <div className="ds-row">
-              <div className="ds-shape" style={{ borderRadius: 'var(--r-card)' }}>
-                Card
-                <small>--r-card</small>
+              <div className="ds-shape ui-raised" style={{ borderRadius: 'var(--r-card)', boxShadow: 'var(--raised)' }}>
+                Raised
+                <small>--raised, the rim</small>
               </div>
-              <div className="ds-shape glass">
-                Glass
-                <small>--glass, --glass-near</small>
+              <div className="ds-shape sunk">
+                Sunk
+                <small>--sunk</small>
               </div>
-              <div className="ds-shape row">
-                Row
-                <small>--row, --row-line</small>
+              <div className="ds-shape paper">
+                Paper
+                <small>--primary, --key</small>
               </div>
             </div>
           </section>
