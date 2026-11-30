@@ -725,18 +725,31 @@ html[data-edition='mvp'][data-nav='key'] :is(.page-enter-active, .page-leave-act
    so it stretches along the rail and settles. Same contract as the tab bar's (--at, --n, data-dir), turned on its side. */
 @property --rail-t { syntax: '<length>'; inherits: false; initial-value: 0px; }
 @property --rail-b { syntax: '<length>'; inherits: false; initial-value: 0px; }
-.lu-rail { position: relative; --rail-row: 48px; --rail-r: var(--r-md, 14px); }
+.lu-rail { position: relative; --rail-row: 48px; --rail-round: var(--r-md, 14px); }
 .lu-rail::before {
   content: ''; position: absolute; inset: 0 0 auto; z-index: 0; height: calc(var(--n, 6) * var(--rail-row)); pointer-events: none;
-  border-radius: var(--rail-r); background: var(--paper);
+  border-radius: var(--rail-round); background: var(--paper);
   box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.12), var(--shadow-crisp);
   --rail-t: calc(var(--at, 0) * var(--rail-row));
   --rail-b: calc((var(--n, 6) - 1 - var(--at, 0)) * var(--rail-row));
-  clip-path: inset(var(--rail-t) 0 var(--rail-b) 0 round var(--rail-r));
+  clip-path: inset(var(--rail-t) 0 var(--rail-b) 0 round var(--rail-round));
   transition: --rail-b var(--m-lead) var(--m-out), --rail-t var(--m-trail) var(--m-out) var(--m-lag);
 }
 .lu-rail[data-dir='up']::before { transition: --rail-t var(--m-lead) var(--m-out), --rail-b var(--m-trail) var(--m-out) var(--m-lag); }
 .lu-rail > * { position: relative; z-index: 1; }
+/* The same indicator along a row of equal tiles (data-axis='x', data-dir='left' when moving left): --rail-row is the
+   tile pitch. Absolute inside its own row and clip-path only, so it holds up inside a scaled or translated surface
+   (the agent sidebar shrinks the page): nothing here is position: fixed or measured against the viewport. */
+@property --rail-l { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --rail-e { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.lu-rail[data-axis='x']::before {
+  inset: 0 auto 0 0; width: calc(var(--n, 6) * var(--rail-row)); height: auto;
+  --rail-l: calc(var(--at, 0) * var(--rail-row));
+  --rail-e: calc((var(--n, 6) - 1 - var(--at, 0)) * var(--rail-row));
+  clip-path: inset(0 var(--rail-e) 0 var(--rail-l) round var(--rail-round));
+  transition: --rail-e var(--m-lead) var(--m-out), --rail-l var(--m-trail) var(--m-out) var(--m-lag);
+}
+.lu-rail[data-axis='x'][data-dir='left']::before { transition: --rail-l var(--m-lead) var(--m-out), --rail-e var(--m-trail) var(--m-out) var(--m-lag); }
 
 /* Number changes on /mvp: a digit that moved rolls 6 px and settles on the ease-out, 300 ms, no overshoot (it's feedback,
    and springs wobble). The digits that didn't change stay still. */
