@@ -6,16 +6,16 @@ Read-only checks of every question and stem. Stems may have no format; objective
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | common | assignment | 175 | 14 | 161 | 0 | 0 | 0 | 0 | 157 | 128 | 0 |
 | common | derived | 727 | 723 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 |
-| common | pyq | 1378 | 469 | 909 | 0 | 365 | 213 | 8 | 259 | 413 | 0 |
+| common | pyq | 1378 | 583 | 795 | 0 | 251 | 174 | 8 | 259 | 413 | 0 |
 | common | tutorial | 183 | 84 | 99 | 0 | 0 | 0 | 0 | 30 | 77 | 0 |
 | common | unspecified | 185 | 100 | 85 | 0 | 0 | 0 | 0 | 0 | 85 | 0 |
 | cs | derived | 908 | 905 | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 | cs | generated | 1001 | 1001 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cs | pyq | 838 | 591 | 247 | 0 | 128 | 62 | 3 | 85 | 36 | 0 |
+| cs | pyq | 838 | 655 | 183 | 0 | 64 | 41 | 3 | 85 | 36 | 0 |
 | cs | unspecified | 145 | 144 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | design | generated | 299 | 298 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | econ | assignment | 347 | 304 | 43 | 0 | 0 | 0 | 0 | 32 | 11 | 0 |
-| econ | pyq | 386 | 291 | 95 | 0 | 59 | 54 | 1 | 22 | 16 | 0 |
+| econ | pyq | 386 | 292 | 94 | 0 | 58 | 54 | 1 | 22 | 16 | 0 |
 | econ | tutorial | 142 | 114 | 28 | 0 | 0 | 0 | 0 | 8 | 20 | 0 |
 | econ | unspecified | 154 | 144 | 10 | 6 | 0 | 0 | 0 | 0 | 4 | 0 |
 | founder | generated | 122 | 122 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -53,13 +53,13 @@ Read-only checks of every question and stem. Stems may have no format; objective
 - common/pyq: `q_csx02_ese2018_9bc2fd_1_c`
 - common/pyq: `q_csx02_ese2018_9bc2fd_1_e`
 - common/pyq: `q_csx02_ese2018_9bc2fd_1_o`
-- common/pyq: `q_csx02_ese2024_cf66a9_1`
 - common/pyq: `q_csx02_ese2024_cf66a9_2`
 - common/pyq: `q_csx02_ese2024_cf66a9_3`
 - common/pyq: `q_csx02_ese2024_cf66a9_4`
 - common/pyq: `q_csx02_ese2024_cf66a9_5`
-- common/pyq: `q_csx02_ese2024_cf66a9_6`
 - common/pyq: `q_csx02_ese2024_cf66a9_7`
+- common/pyq: `q_csx02_ese_311ef0_11`
+- common/pyq: `q_csx02_ese_311ef0_1_a`
 
 ### msq_key
 
