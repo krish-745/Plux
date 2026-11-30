@@ -569,6 +569,16 @@ def db_conn():
 
 def main(argv):
     global ROOT
+    if "--load-seed" in argv:  # no JSON, work/ or pipeline needed: kg/seed/kg.seed.gz holds every graph
+        only = [argv[argv.index("--graph") + 1]] if "--graph" in argv else None  # --graph g: that graph only
+        if only:
+            os.environ["FUNDA_GRAPH"] = only[0]
+        from load_pg import load_seed
+        with db_conn() as conn:
+            counts = load_seed(conn, reset="--reset" in argv, only=only)
+        for g, c in counts.items():
+            print(f"loaded seed {g}: " + ", ".join(f"{k} {v}" for k, v in c.items()))
+        return 0
     if "--graph" not in argv or argv.index("--graph") + 1 >= len(argv) or argv[argv.index("--graph") + 1] not in GRAPHS:
         print(f"--graph {'|'.join(GRAPHS)} is required: each graph builds on its own (D014)", file=sys.stderr)
         return 2
@@ -576,18 +586,11 @@ def main(argv):
     gname, argv = argv[i + 1], argv[:i] + argv[i + 2:]
     os.environ["FUNDA_GRAPH"] = gname  # load_pg (imported below) and pipeline/paths.py read it at import
     ROOT = HERE / gname
-    load_db, reset, export, from_seed = ("--load" in argv, "--reset" in argv, "--export-seed" in argv, "--load-seed" in argv)
-    argv = [a for a in argv if a not in ("--load", "--reset", "--export-seed", "--load-seed")]
-    if reset and not (load_db or from_seed):
+    load_db, reset, export = ("--load" in argv, "--reset" in argv, "--export-seed" in argv)
+    argv = [a for a in argv if a not in ("--load", "--reset", "--export-seed")]
+    if reset and not load_db:
         print("--reset only goes with --load or --load-seed", file=sys.stderr)
         return 2
-    if from_seed:  # no JSON, work/ or pipeline needed: kg/seed/kg.seed.gz holds the whole graph
-        conn = db_conn()
-        from load_pg import load_seed
-        with conn:
-            counts = load_seed(conn, reset=reset)
-        print("loaded seed: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
-        return 0
     courses = [json.loads(p.read_text(encoding="utf-8")) for p in graph_files("*/courses/*.json").values()]
     graph, ontology, modules, errors = build(courses)
     programs = [(p.parent, json.loads(p.read_text(encoding="utf-8"))) for p in sorted(ROOT.glob("*/program.json"))]
@@ -649,12 +652,12 @@ def main(argv):
         with db_conn() as conn:
             counts = load(conn, data, sources + xsources, reset)
         print("loaded: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
-    if export:  # after a load: write kg/seed/kg.seed.gz from the database
+    if export:  # after a load: write kg/seed/kg.seed.gz (every loaded graph) from the database
         from load_pg import SEED, export_seed
         with db_conn() as conn:
             counts = export_seed(conn)
         print(f"seed: {SEED.relative_to(HERE.parent)} ({SEED.stat().st_size / 1e6:.1f} MB): "
-              + ", ".join(f"{k} {v}" for k, v in counts.items()))
+              + "; ".join(f"{g} {c['kg_nodes']} nodes, {c['kg_edges']} edges" for g, c in counts.items()))
     return 0
 
 
