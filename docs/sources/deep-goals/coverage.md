@@ -203,3 +203,6 @@ Per card: learn / prove / mock rows and their state. GEN = generated from the sp
 - exercises/ocw_6_041sc: 197 files (answers yes 85, partial 11, no 101; 4 sets skipped).
 - Matching was done by a small model and checked only for structure (yes rows have an answer, no email-like strings). A person should spot-check a sample before these ship. All rows are nc:true, status ship_nc.
 - No Method H for ocw_15_401 / 15_390 / 6_042j (no solutions in what was collected).
+
+## Where the data is
+All collected files, the manifest, link records, the excluded log and the 593 exercises are on the data-only branch `wbs/3.4-t041-corpus` (under `corpus/deep-goals/`). It shares no history with main: do not merge it. Several sources are non-commercial and course files may name staff, so scrub before anything ships (docs/anonymity.md).
