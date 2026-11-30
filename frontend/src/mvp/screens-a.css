@@ -1,51 +1,6 @@
 /* Fork A's screens on /mvp: the rail, the dock at rest, the changes tray, the dock's reply states, You and the Board's
    additions. Built on base.css tokens only; class names start with fa- so the shared sheets stay untouched. */
 
-/* ── The rail (NAV-01): six places down the left edge, the same pill sliding between them ── */
-.tabbar.fa-rail { position: fixed; inset: auto; left: 20px; top: 50%; translate: 0 -50%; z-index: 32; padding: 6px; border-radius: 34px; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-near); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
-.tabbar.fa-rail ul { flex-direction: column; justify-content: flex-start; gap: 2px; }
-.tabbar.fa-rail ul::before { width: 72px; height: 64px; border-radius: 26px; transform: translateY(calc(var(--at) * 66px)); }
-/* The ascii look's pill stretches to the next place instead of sliding; the rail does the same, top to bottom. */
-@property --fa-pt { syntax: '<length>'; inherits: false; initial-value: 0px; }
-@property --fa-pb { syntax: '<length>'; inherits: false; initial-value: 0px; }
-[data-look='ascii'] .tabbar.fa-rail ul::before {
-  --s: 66px;
-  width: 72px; height: calc(var(--n, 6) * var(--s) - 2px); border-radius: 26px; transform: none;
-  --fa-pt: calc(var(--at) * var(--s));
-  --fa-pb: calc((var(--n, 6) - 1 - var(--at)) * var(--s));
-  clip-path: inset(var(--fa-pt) 0 var(--fa-pb) 0 round 26px);
-  transition: opacity 160ms, --fa-pb 200ms var(--ease-settle), --fa-pt 260ms var(--ease-settle) 30ms;
-}
-[data-look='ascii'] .tabbar.fa-rail ul[data-dir='l']::before { transition: opacity 160ms, --fa-pt 200ms var(--ease-settle), --fa-pb 260ms var(--ease-settle) 30ms; }
-.tabbar.fa-rail li { width: 72px; opacity: 1; translate: none; scale: 1; filter: none; }
-.tabbar.fa-rail a { height: 64px; border-radius: 26px; gap: 3px; }
-.tabbar.fa-rail a span { font-size: 11.5px; }
-.tabbar.fa-rail a:active { transform: scale(0.96); }
-.tabbar.fa-rail a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-/* The icon answers the pointer: a small lift, never on the current place. */
-@media (hover: hover) and (pointer: fine) {
-  .tabbar.fa-rail a:not(.on):hover svg { transform: translateY(-1.5px) scale(1.06); }
-}
-/* A narrow window folds the rail to icons; the label shows beside the icon on hover or focus. */
-@media (max-width: 1180px) {
-  .tabbar.fa-rail { left: 12px; }
-  .tabbar.fa-rail ul::before { width: 52px; height: 52px; border-radius: 20px; transform: translateY(calc(var(--at) * 54px)); }
-  [data-look='ascii'] .tabbar.fa-rail ul::before { --s: 54px; width: 52px; clip-path: inset(var(--fa-pt) 0 var(--fa-pb) 0 round 20px); }
-  .tabbar.fa-rail li { width: 52px; }
-  .tabbar.fa-rail a { height: 52px; border-radius: 20px; }
-  .tabbar.fa-rail a span { position: absolute; left: calc(100% + 12px); top: 50%; translate: -4px -50%; padding: 6px 10px; border-radius: 10px; background: var(--ink); color: var(--text); font-size: 13px; line-height: 16px; white-space: nowrap; box-shadow: var(--drop); opacity: 0; pointer-events: none; transition: opacity 150ms ease, translate 150ms var(--ease-settle); }
-  .tabbar.fa-rail a:focus-visible span { opacity: 1; translate: 0 -50%; }
-  @media (hover: hover) and (pointer: fine) { .tabbar.fa-rail a:hover span { opacity: 1; translate: 0 -50%; } }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tabbar.fa-rail ul::before, .tabbar.fa-rail svg, .tabbar.fa-rail a span { transition: opacity 150ms ease; }
-  .tabbar.fa-rail a:not(.on):hover svg { transform: none; }
-  [data-look='ascii'] .tabbar.fa-rail ul::before, [data-look='ascii'] .tabbar.fa-rail ul[data-dir='l']::before { transition: opacity 160ms; }
-}
-
-/* The places keep clear of the rail when the window is too narrow for both. */
-@media (max-width: 1360px) { html[data-edition='mvp'] body:has(.fa-rail) { padding-left: 76px; } }
-
 /* ── The dock at rest: the tray on the left, the ask in the middle (NAV-02, NAV-03) ── */
 .fa-dock-rest { position: absolute; inset: 4px; z-index: 1; display: flex; align-items: center; gap: 4px; transition: opacity 240ms ease 80ms, filter 240ms ease 80ms, scale var(--morph) var(--ease-settle); }
 .navp-bar.open .fa-dock-rest { opacity: 0; filter: blur(4px); scale: 0.96; pointer-events: none; transition: opacity 150ms ease, filter 150ms ease, scale var(--morph) var(--ease-settle); }
@@ -60,10 +15,6 @@
   .fa-tray-btn:hover { color: var(--icon-on); background: var(--glass-on); }
   .fa-ask:hover { color: var(--text); background: var(--glass-on); }
 }
-
-/* The keys, shown once (NAV-06). It sits under the rail so it points at what it explains. */
-.fa-keys { position: fixed; left: 20px; top: calc(50% + 218px); z-index: 32; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-near); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); font-size: 13.5px; color: var(--soft); animation: fa-rise 240ms var(--ease-settle) 600ms both; }
-.fa-keys kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 6px; font: inherit; font-size: 12px; font-weight: 700; color: var(--text); box-shadow: inset 0 0 0 1px var(--glass-line); }
 
 /* What's selected, at the start of the dock's chips (NAV-02). */
 .fa-subject { display: inline-flex; align-items: center; gap: 6px; height: 34px; max-width: 280px; padding: 0 6px 0 13px; border-radius: 80px; background: var(--glass-on); border: 1px solid var(--glass-line); color: var(--text); font-size: 13.5px; font-weight: 700; overflow: hidden; opacity: 0; translate: 0 8px; transition: opacity 120ms ease, translate 160ms ease; }
@@ -116,7 +67,7 @@
 @keyframes fa-rise { from { opacity: 0; transform: translateY(6px); } }
 @keyframes fa-fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .fa-tray--sheet, .fa-tray--ledger, .fa-tray--sheet .fa-tray-item, .fa-keys { animation-name: fa-fade; }
+  .fa-tray--sheet, .fa-tray--ledger, .fa-tray--sheet .fa-tray-item { animation-name: fa-fade; }
 }
 
 /* ── The dock's reply states (R-042, R-011, R-012, R-271) ── */

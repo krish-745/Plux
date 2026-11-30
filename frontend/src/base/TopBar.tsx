@@ -3,6 +3,7 @@ import Count from './Count'
 import Guide, { type GuideHandle } from './Guide'
 import Icon from './Icon'
 import Logo from './Logo'
+import { logo } from './logoStore'
 import TabBar, { MVP_TABS } from './TabBar'
 import { cx } from './cx'
 import { journey, multiplier, nextMultiplier, persona } from './journey'
@@ -20,7 +21,7 @@ import { notebook } from '@/mvp/notebook'
 const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
 
 export default function TopBar({ screen }: { screen: string }) {
-  useTrack(journey, theme, dock, log, notebook)
+  useTrack(journey, theme, logo, dock, log, notebook)
   const chips = persona().chips
   const guide = useRef<GuideHandle>(null)
   const input = useRef<HTMLInputElement>(null)
@@ -58,23 +59,7 @@ export default function TopBar({ screen }: { screen: string }) {
     if (proto) setTray(true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  /* NAV-06: the keys are shown once, on the first visit. */
-  const [keysHint, setKeysHint] = useState(() => {
-    if (!mvp) return false
-    try {
-      return !localStorage.getItem('plux-keys-seen')
-    } catch {
-      return false
-    }
-  })
-  function seenKeys() {
-    setKeysHint(false)
-    try {
-      localStorage.setItem('plux-keys-seen', '1')
-    } catch {
-      /* It shows again next visit. */
-    }
-  }
+
   // Window listeners read these between renders.
   const live = useRef({ open, draft, listening })
   live.current = { open, draft, listening }
@@ -180,7 +165,7 @@ export default function TopBar({ screen }: { screen: string }) {
     /* NAV-02: the dock reads the page. Whatever the student last touched (a card, a note, a result) is what's selected. */
     const touch = (e: PointerEvent) => {
       const t = e.target as Element
-      if (!mvp || t.closest('.navp, .mascot, .mv-reply, .fa-tray, .fa-rail, [data-dock-keep]')) return
+      if (!mvp || t.closest('.navp, .mascot, .mv-reply, .fa-tray, .mv-topnav, [data-dock-keep]')) return
       dock.subject = subjectOf(t)
     }
     const onKey = (e: KeyboardEvent) => {
@@ -223,8 +208,11 @@ export default function TopBar({ screen }: { screen: string }) {
     <>
       <header className={cx('top', { 'no-m': home })}>
         <a href="#today" className="mark" aria-label="Funda home">
-          <Logo live />
+          {/* /mvp: the vector mark, no drift. On Today the big professor is the mascot, so the mark is the braced word;
+              everywhere else the mascot slides in beside the word. A DialKit override still wins. */}
+          {mvp ? <Logo variant={logo.override === 'auto' ? (home ? 'braced' : 'lockup') : undefined} /> : <Logo live />}
         </a>
+        {mvp && <TabBar screen={screen} top />}
         <div className="meters">
           <span className="m-flame" tabIndex={0} onPointerEnter={() => feel_('proven')}>
             <Icon name="flame" bold size={18} />
@@ -254,18 +242,6 @@ export default function TopBar({ screen }: { screen: string }) {
           </span>
         </div>
       </header>
-
-      {mvp && <TabBar screen={screen} rail />}
-      {mvp && keysHint && (
-        <aside className="fa-keys" aria-label="Keyboard">
-          <p>
-            <kbd>1</kbd>–<kbd>6</kbd> for places, <kbd>/</kbd> to ask
-          </p>
-          <button type="button" className="pill small ghosted" onClick={seenKeys}>
-            Got it
-          </button>
-        </aside>
-      )}
 
       <button className={cx('mascot', { centre: home })} aria-label="Ask Plux" onClick={toggle}>
         <Guide ref={guide} size={132} tone="Moon" wakeGlyph={home ? 5.5 : 8.5} />
@@ -312,7 +288,7 @@ export default function TopBar({ screen }: { screen: string }) {
           }}
         >
           {mvp ? (
-            /* On /mvp the places live in the rail, so the dock at rest is the dock: the tray on its left, the ask in the middle. */
+            /* On /mvp the places live in the header, so the dock at rest is the dock: the tray on its left, the ask in the middle. */
             <div className="fa-dock-rest" inert={open}>
               <button type="button" className={cx('fa-tray-btn', { on: tray })} aria-label={`Today’s changes${waiting() ? `, ${waiting()} waiting for you` : ''}`} aria-expanded={tray} onClick={() => setTray((x) => !x)}>
                 <Icon name="list" bold size={22} />

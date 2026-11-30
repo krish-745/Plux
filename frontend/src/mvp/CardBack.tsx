@@ -6,13 +6,14 @@
  * One plain element that fills whatever holds it and measures itself (its own container, sized in cqw), so the holo thread's openCard() can fly it and tilt it
  * as a single face (src/mvp/holo/). It draws no motion of its own.
  */
-import { PROOF_WORD, WEIGHT_WORD, goalName, persona, skillsOf, type Proof, type Skill } from '@/base/journey'
+import { WEIGHT_WORD, evidenceLine, goalName, persona, proofLabel, skillsOf, type Proof, type Skill } from '@/base/journey'
 import { ProofGlyph } from '@/base/SkillCard'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import ChalkArt from './ChalkArt'
 import { actionLabel, barFor, cardAction, nextCheck } from './cardAction'
 import { evidence, evidenceFor } from './evidence'
+import { CardTags } from './PlainCard'
 
 const STRENGTH = { strong: 'Strong', medium: 'Medium', weak: 'Weak' } as const
 
@@ -36,7 +37,7 @@ export default function CardBack({ skill, proof = skill.proof }: { skill: Skill;
   const reads = [...free, ...taught].slice(0, 2)
 
   return (
-    <div className={cx('mv-cb', proof, skill.weight, { locked, hug: !reads.length })} aria-label={`${skill.t}, ${locked ? 'locked' : PROOF_WORD[proof]}`}>
+    <div className={cx('mv-cb', proof, skill.weight, { locked, hug: !reads.length })} aria-label={`${skill.t}, ${locked ? 'locked' : proofLabel(skill, proof)}`}>
       <div className="mv-cb-in">
       <header className="mv-cb-head">
         <span className="mv-cb-name">
@@ -44,10 +45,12 @@ export default function CardBack({ skill, proof = skill.proof }: { skill: Skill;
           <b>{skill.t}</b>
           <small>
             <ProofGlyph proof={proof} />
-            {locked ? 'Locked' : PROOF_WORD[proof]}
+            {locked ? 'Locked' : proofLabel(skill, proof)}
           </small>
         </span>
       </header>
+      {!locked && <p className="b-ev mv-cb-ev">{evidenceLine(skill, proof)}</p>}
+      <CardTags skill={skill} proof={proof} className="mv-cb-tags" />
 
       <section className="mv-cb-sec">
         <h3>To prove it</h3>
@@ -66,7 +69,7 @@ export default function CardBack({ skill, proof = skill.proof }: { skill: Skill;
             ))}
           </ol>
         ) : (
-          <p>{proof === 'new' || locked ? 'Nothing yet. Your first try starts the record.' : skill.ev}</p>
+          <p>{proof === 'new' || proof === 'claimed' || locked ? 'Nothing yet. Your first try starts the record.' : evidenceLine(skill, proof)}</p>
         )}
       </section>
 

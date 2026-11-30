@@ -2,7 +2,10 @@
  * Plan's left rail on /mvp: who this journey is for, how far along it is, what to do next, and each branch as a level
  * being cleared. It stays put while the views on the right change, so every view answers "where am I" the same way.
  * Readiness is a dot meter in the look's ASCII grain: filled dots are proven, amber rings are the forecast range.
+ * Its classes are `mv-goal-*`, not `mv-ready`: Arena's ready room owns that name, and sharing it once pushed the
+ * number 10vh down and folded the meter to nothing.
  */
+import './goal-card.css'
 import type { CSSProperties } from 'react'
 import Icon from '@/base/Icon'
 import Tabs from '@/base/Tabs'
@@ -43,19 +46,26 @@ export default function PlanRail({ onBranch, onJourney }: { onBranch: (id: strin
         </p>
       </div>
 
-      <div className="mv-ready" data-req="PLAN-05">
-        <b className="mv-ready-n">
-          {ready}
-          <span>%</span>
-        </b>
-        <span className="mv-dots" role="img" aria-label={`${ready}% ready now. Likely ${f.lo} to ${f.hi}% by ${f.by}.`}>
+      <div className="mv-goal-ready" data-req="PLAN-05">
+        <p className="mv-goal-now">
+          <b>
+            {ready}
+            <span>%</span>
+          </b>
+          <span>ready now</span>
+        </p>
+        <span className="mv-goal-dots" role="img" aria-label={`${ready}% ready now. Likely ${f.lo} to ${f.hi}% by ${f.by}.`}>
           {Array.from({ length: DOTS }, (_, i) => (
             <i key={i} data-s={i < filled ? 'on' : i >= lo && i < hi ? 'likely' : undefined} style={{ '--i': i } as CSSProperties} />
           ))}
         </span>
-        <small>
-          Likely <em>{f.lo}–{f.hi}%</em> by {f.by}, at 6 hours a week
-        </small>
+        <p className="mv-goal-likely">
+          <i aria-hidden="true" />
+          <span>
+            Likely <em>{f.lo}–{f.hi}%</em> by {f.by}
+            <small>at 6 hours a week</small>
+          </span>
+        </p>
       </div>
 
       {next && words && (
@@ -80,7 +90,7 @@ export default function PlanRail({ onBranch, onJourney }: { onBranch: (id: strin
                   <i key={s.id} data-p={s.proof} />
                 ))}
               </span>
-              <small>
+              <small aria-label={`${done} of ${cards.length} proven`}>
                 {done}/{cards.length}
               </small>
             </button>

@@ -1,0 +1,31 @@
+/* Plan's goal card (PlanRail): readiness as one object (number, meter, forecast), then the one next step, then the
+   branches. Scoped to `.mv-rail` and named `mv-goal-*` so no other screen's class can leak in (Arena's `.mv-ready`
+   once did). */
+.mv-rail { gap: 20px; }
+.mv-rail .mv-rail-goal { display: grid; gap: 6px; }
+.mv-rail .mv-rail-goal p { margin: 0; text-wrap: pretty; }
+
+.mv-goal-ready { display: grid; gap: 12px; padding: 4px 0 2px; }
+.mv-goal-now { display: flex; align-items: baseline; gap: 10px; margin: 0; }
+.mv-goal-now b { font-size: 56px; line-height: 0.85; letter-spacing: -0.045em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mv-goal-now b span { font-size: 26px; letter-spacing: 0; margin-left: 2px; color: rgb(var(--paper-rgb) / 0.55); }
+.mv-goal-now > span { font-size: 14px; font-weight: 600; color: rgb(var(--paper-rgb) / 0.62); }
+
+/* 40 dots in two rows of 20: one dot is 2.5% of the goal. */
+.mv-goal-dots { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 4px; width: 100%; }
+.mv-goal-dots i { aspect-ratio: 1; border-radius: 50%; background: rgb(var(--paper-rgb) / 0.1); }
+.mv-goal-dots i[data-s='on'] { background: var(--paper); animation: mv-dot-in 420ms var(--ease-settle) both; animation-delay: calc(var(--i) * 12ms); }
+.mv-goal-dots i[data-s='likely'] { background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--brand-amber, #d8a25e) 85%, transparent); }
+
+/* The forecast reads as the meter's legend: the same amber ring, then the range. */
+.mv-goal-likely { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 13.5px; line-height: 1.35; color: rgb(var(--paper-rgb) / 0.78); }
+.mv-goal-likely > i { flex: none; width: 9px; height: 9px; margin-top: 4px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--brand-amber, #d8a25e); }
+.mv-goal-likely em { font-style: normal; font-weight: 700; color: var(--brand-amber, #d8a25e); font-variant-numeric: tabular-nums; }
+.mv-goal-likely small { display: block; font-size: 12.5px; color: rgb(var(--paper-rgb) / 0.5); }
+
+.mv-rail .mv-rail-branches { gap: 2px; }
+.mv-rail .mv-rail-branch { min-height: 38px; }
+.mv-rail .mv-rail-branch b { font-weight: 650; }
+.mv-rail .mv-rail-branch:active { scale: 0.99; }
+
+@media (prefers-reduced-motion: reduce) { .mv-goal-dots i { animation: none !important; } }
