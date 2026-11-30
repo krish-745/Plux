@@ -469,7 +469,7 @@ export const PLACES: Place[] = [
       {
         "id": "dock-dock",
         "name": "Dock",
-        "status": "Partial (no streaming, no tool step)",
+        "status": "Partial (streams with a tool step and card; no /btw, no answers about what's selected)",
         "rows": "NAV-02, R-042, R-188",
         "lacking": "Prompt bar with talk, photo and file, sample replies. Needs streaming with a tool-made card, answers about what's selected, quick capture, /btw",
         "pri": "D0 (R-042)"
@@ -477,7 +477,7 @@ export const PLACES: Place[] = [
       {
         "id": "dock-dock-fallbacks",
         "name": "Dock fallbacks",
-        "status": "Partial (blocked requests name the rule; no slow-model or out-of-words reply)",
+        "status": "Exists",
         "rows": "R-011, R-012, R-260, R-271, R-374",
         "lacking": "Blocked request names the rule and offers the nearest option; slow or no model gets a code-led reply; \"Out of words for today\"",
         "pri": "D0"

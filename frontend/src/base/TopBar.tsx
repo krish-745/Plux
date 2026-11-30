@@ -34,7 +34,7 @@ export default function TopBar({ screen }: { screen: string }) {
   }, [])
   const home = screen === 'today' && !(mvp && sub)
   /* On /mvp the dock answers in place (PROF-03). The prototype sends every question to the Board. */
-  const [said, setSaid] = useState<{ q: string; r: Reply } | null>(null)
+  const [said, setSaid] = useState<{ q: string; r: Reply; n: number } | null>(null)
   // Window listeners read these between renders.
   const live = useRef({ open, draft, listening })
   live.current = { open, draft, listening }
@@ -96,7 +96,7 @@ export default function TopBar({ screen }: { screen: string }) {
   function go() {
     if (!draft.trim()) return
     if (mvp) {
-      setSaid({ q: draft.trim(), r: answer(draft) })
+      setSaid({ q: draft.trim(), r: answer(draft), n: Date.now() })
       setDraft('')
       guide.current?.feel('listening', 1200)
       return
@@ -211,7 +211,7 @@ export default function TopBar({ screen }: { screen: string }) {
       </div>
 
       <div className={cx('navp', { open, listening })}>
-        {mvp && open && said && <DockReply q={said.q} r={said.r} onClose={() => setSaid(null)} />}
+        {mvp && open && said && <DockReply key={said.n} q={said.q} r={said.r} onClose={() => setSaid(null)} />}
         {/* H6: on Today at rest, the dock says it's there: one line that opens it. */}
         {mvp && home && !open && (
           <button type="button" className="mv-askbar" onClick={reveal}>

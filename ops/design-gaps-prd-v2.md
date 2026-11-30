@@ -109,8 +109,8 @@ These cut across every place. Fix them first, or every screen below needs rework
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Dock | Partial (no streaming, no tool step) | NAV-02, R-042, R-188 | Prompt bar with talk, photo and file, sample replies. Needs streaming with a tool-made card, answers about what's selected, quick capture, `/btw` | **D0** (R-042) |
-| Dock fallbacks | Partial (blocked requests name the rule; no slow-model or out-of-words reply) | R-011, R-012, R-260, R-271, R-374 | Blocked request names the rule and offers the nearest option; slow or no model gets a code-led reply; "Out of words for today" | **D0** |
+| Dock | Partial (streams with a tool step and card; no /btw, no answers about what's selected) | NAV-02, R-042, R-188 | Prompt bar with talk, photo and file, sample replies. Needs streaming with a tool-made card, answers about what's selected, quick capture, `/btw` | **D0** (R-042) |
+| Dock fallbacks | Exists | R-011, R-012, R-260, R-271, R-374 | Blocked request names the rule and offers the nearest option; slow or no model gets a code-led reply; "Out of words for today" | **D0** |
 | Changes tray | Partial (on Today as a subpage; no badge) | NAV-03, NAV-04, R-189 | Everything Plux changed today, Accept or Undo, the one badge | D1 |
 | Just talk (full screen) | Missing | YAP-01 to YAP-05, R-120, R-122 | Talk mode, trial journeys, switch rehearsal with carry-over and hours | D1 |
 | Voice states | Partial (listening only) | VOX-01 to VOX-05, R-101 to R-104 | Talk button and listening state exist. Needs reflex line, thinking, speaking, barge-in, voice failed so text takes over, spoken "yes" leaves the card proposed | D1 (if the spike passed) |

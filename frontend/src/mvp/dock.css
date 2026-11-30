@@ -1,0 +1,76 @@
+/*
+ * The dock's turn (DockReply.tsx). Refs from the lead's Marked library:
+ *  - the tool step is withAnimationUI's state sequence (a button shrinks to a loading bar, then lands on a tick);
+ *  - the words arrive and the card rises after them, like kvnkld's suggestion card passing loading before "Added".
+ * Local tokens below are requests for the design system (session A owns base.css).
+ */
+body {
+  --dkr-word: 160ms;          /* one word fading in: under the 26 ms beat x 6, so about six words are in flight */
+  --dkr-swap: 220ms;          /* label and mark swap in the tool step */
+  --dkr-rise: 300ms;          /* the tool-made card rising in */
+}
+
+/* The reply sits on the same card stock as everything else in the matte look, lit on its top rim. */
+[data-look='ascii'] .mv-reply.dkr {
+  border: 1px solid transparent;
+  background: linear-gradient(var(--stock), var(--stock)) padding-box, var(--rim) border-box;
+  box-shadow: var(--raised-hi), 0 30px 60px -20px rgb(0 0 0 / 0.6);
+  transform-origin: 50% 100%;
+}
+.mv-reply.dkr { gap: 12px; }
+[data-look='ascii'] .mv-reply.dkr .mv-reply-cards li { background: var(--stock-sunk); box-shadow: var(--sunk); }
+
+.dkr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- The tool step: working mark → tick, label swaps in place ---------- */
+.dkr-tool { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: 28px; font-size: 13.5px; font-weight: 650; color: var(--soft); }
+.dkr-tool-mark { position: relative; display: grid; place-items: center; width: 22px; height: 22px; flex: none; }
+.dkr-tool-bar, .dkr-tool-tick { grid-area: 1 / 1; transition: opacity var(--dkr-swap) ease, scale var(--dkr-swap) var(--ease-settle), filter var(--dkr-swap) ease; }
+.dkr-tool-tick { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; scale: 0.4; }
+.dkr-tool-tick path { stroke-dasharray: 12; stroke-dashoffset: 12; transition: stroke-dashoffset 260ms var(--ease-settle) 80ms; }
+.dkr-tool-label { display: grid; }
+.dkr-tool-label > span { grid-area: 1 / 1; transition: opacity var(--dkr-swap) ease, translate var(--dkr-swap) var(--ease-settle), filter var(--dkr-swap) ease; }
+.dkr-tool-then { opacity: 0; translate: 0 6px; filter: blur(3px); color: var(--text); }
+.dkr-tool[data-state='done'] .dkr-tool-now { opacity: 0; translate: 0 -6px; filter: blur(3px); }
+.dkr-tool[data-state='done'] .dkr-tool-then { opacity: 1; translate: 0 0; filter: none; }
+.dkr-tool[data-state='done'] .dkr-tool-bar { opacity: 0; scale: 0.6; }
+.dkr-tool[data-state='done'] .dkr-tool-tick { opacity: 1; scale: 1; }
+.dkr-tool[data-state='done'] .dkr-tool-tick path { stroke-dashoffset: 0; }
+.dkr-tool-wait { flex-basis: 100%; padding-left: 30px; font-size: 12.5px; font-weight: 500; color: var(--faint); animation: dkr-in 220ms var(--ease-settle) both; }
+
+/* The step is a chip sunk into the card; the working mark is a short bar sliding in it, and lands as a paper tick.
+   Picked over a bare text line (lost in the reply) and a dotted scan track (an extra row of decoration). */
+.dkr-tool { justify-self: start; padding: 3px 12px 3px 5px; border-radius: 999px; background: var(--stock-sunk, var(--row)); box-shadow: var(--sunk, none); }
+.dkr-tool .dkr-tool-mark { width: 22px; height: 22px; border-radius: 50%; background: var(--stock-up, var(--row-up)); transition: background-color var(--dkr-swap) ease, color var(--dkr-swap) ease; }
+.dkr-tool .dkr-tool-bar { width: 12px; height: 3px; border-radius: 2px; overflow: hidden; background: rgb(var(--paper-rgb) / 0.14); }
+.dkr-tool .dkr-tool-bar::after { content: ''; display: block; width: 50%; height: 100%; border-radius: inherit; background: var(--paper); animation: dkr-slide 700ms cubic-bezier(0.65, 0, 0.35, 1) infinite alternate; }
+.dkr-tool[data-state='done'] .dkr-tool-mark { background: var(--paper); color: var(--ink-on-paper, var(--ground)); }
+
+/* ---------- Words, the plain-mode line, the rule, the made card ---------- */
+.dkr-w { opacity: 0.08; transition: opacity var(--dkr-word) ease; }
+.dkr-w.on { opacity: 1; }
+.dkr-plain { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--soft); animation: dkr-in 220ms var(--ease-settle) both; }
+.dkr-rule { display: flex; align-items: center; gap: 8px; margin: 0; animation: dkr-in 220ms var(--ease-settle) both; }
+.dkr-rule small { font-size: 13px; color: var(--faint); }
+.dkr-made { animation: dkr-rise var(--dkr-rise) var(--ease-settle) both; animation-delay: calc(var(--i, 0) * 60ms); }
+.dkr-made > li { animation: dkr-rise var(--dkr-rise) var(--ease-settle) both; animation-delay: calc(var(--i, 0) * 60ms); }
+ul.dkr-made { animation: none; }
+.mv-reply.dkr .an-banner { max-width: none; }
+
+/* ---------- Out of words: Plux dozes, the plan is one tap away ---------- */
+.dkr-cap-body { display: flex; align-items: center; gap: 14px; }
+.dkr-cap-body b { display: block; font-size: 18px; letter-spacing: -0.01em; }
+.dkr-cap-body p { margin: 2px 0 0; color: var(--soft); font-size: 15px; }
+.dkr-cap-face { position: relative; display: grid; place-items: center; width: 56px; height: 56px; flex: none; border-radius: 18px; color: var(--paper); background: var(--stock-sunk, var(--row)); box-shadow: var(--sunk, none); }
+.dkr-cap-z { position: absolute; top: 2px; right: 6px; font: italic 700 13px/1 var(--board); color: var(--faint); animation: dkr-z 2.4s ease-in-out infinite; }
+
+@keyframes dkr-slide { from { translate: -30% 0; } to { translate: 130% 0; } }
+@keyframes dkr-in { from { opacity: 0; translate: 0 4px; } }
+@keyframes dkr-rise { from { opacity: 0; translate: 0 10px; scale: 0.97; filter: blur(3px); } }
+@keyframes dkr-z { 0%, 100% { opacity: 0; translate: 0 2px; } 40%, 60% { opacity: 1; translate: 2px -4px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dkr-tool *, .dkr-w, .dkr-made, .dkr-made > li, .dkr-plain, .dkr-rule, .dkr-tool-wait { animation: none !important; transition: opacity 150ms ease !important; translate: none !important; filter: none !important; scale: none !important; }
+  .dkr-tool-tick path { stroke-dashoffset: 0; }
+  .dkr-cap-z { animation: none; opacity: 1; }
+}
