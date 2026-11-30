@@ -42,6 +42,10 @@ def bank_sha(graphs):
             if p.exists():
                 h.update(f"{g}/{name}\n".encode())
                 h.update(p.read_bytes().replace(b"\r\n", b"\n"))
+        k = HERE / g / "keys.json"  # G3 agreements move items between tiers, so they are part of a version
+        if k.exists():
+            h.update(f"{g}/keys\n".encode())
+            h.update(k.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
 
 
