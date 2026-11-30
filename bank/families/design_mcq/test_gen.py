@@ -1,4 +1,4 @@
-﻿import json
+import json
 from bank.common import check_item
 from bank.families.design_mcq.gen import ITEMS, generate, contrast
 
@@ -14,8 +14,8 @@ def independent_ratio(a, b):
 
 def test_items_and_sources():
     rows = generate(0)
-    assert len(rows) == 30
-    assert len({r['question_text'] for r in rows}) == 30
+    assert len(rows) == 60
+    assert len({r['question_text'] for r in rows}) == 60
     for row in rows:
         assert not check_item(row), (row['id'], check_item(row))
         source = row['source']
@@ -34,7 +34,7 @@ def test_numeric_keys_independently():
             expected = ratio >= 4.5
         else:
             expected = a >= 24 and b >= 24
-        assert row['options']['ABCD'.index(row['answer'])] == ('Yes' if expected else 'No')
+        assert row['options']['ABCD'.index(row['answer'])].startswith('Yes:' if expected else 'No:')
 
 
 def test_seed_is_deterministic():
