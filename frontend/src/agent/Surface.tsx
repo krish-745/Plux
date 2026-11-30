@@ -63,12 +63,13 @@ export default function Surface({ children, top, look }: { children: ReactNode; 
   /* The card look scales the whole place into the frame: work its numbers out from the window. */
   function measure() {
     if (!root) return
-    /* --ag-side is a clamp(), so read the sidebar's real width. */
-    const side = document.querySelector<HTMLElement>('.ag-side')?.offsetWidth || 384
-    const gap = 18
-    const s = (innerWidth - side - gap * 2 - 12) / innerWidth
+    /* --ag-side and --ag-gap can be tuned live from DialKit, so measure them directly. */
+    const side = document.querySelector<HTMLElement>('.ag-side')?.offsetWidth || 280
+    const gap = parseFloat(getComputedStyle(root).getPropertyValue('--ag-gap')) || 16
+    const pad = 10
+    const s = (innerWidth - side - gap * 2 - pad) / innerWidth
     root.style.setProperty('--ag-scale', s.toFixed(4))
-    root.style.setProperty('--ag-w', `${Math.round(innerWidth - side - gap * 2 - 12)}px`)
+    root.style.setProperty('--ag-w', `${Math.round(innerWidth - side - gap * 2 - pad)}px`)
     root.style.setProperty('--ag-y', `${((innerHeight - innerHeight * s) / 2).toFixed(1)}px`)
   }
   useEffect(() => {

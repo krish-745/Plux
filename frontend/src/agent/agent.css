@@ -5,9 +5,9 @@
  * until that branch merges.
  */
 :root {
-  --ag-side: clamp(340px, 29vw, 420px);
-  --ag-gap: 18px;
-  --ag-left: calc(var(--ag-side) + var(--ag-gap) + 12px);
+  --ag-side: clamp(264px, 20.5vw, 312px);
+  --ag-gap: 16px;
+  --ag-left: calc(var(--ag-side) + var(--ag-gap) + 10px);
   --ag-r: 28px;
   --ag-t: var(--shell, 460ms);
   --ag-ease: var(--ease-settle, cubic-bezier(0.22, 1, 0.36, 1));
@@ -29,6 +29,24 @@ html[data-agent] .ag-surface :is(.navp, .veil, .fa-keys) { opacity: 0; visibilit
 html[data-agent] .ag-surface .mascot { opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 0s linear 200ms; }
 /* Screens sized off the window (vw) are sized off the frame instead (--ag-w, measured in Surface.tsx). */
 html[data-agent='open'][data-agent-look='frame'] .ag-surface .mv-peek { width: min(880px, calc(var(--ag-w, 100vw) - 48px)); }
+/* Compact inner sidebars inside the frame so the primary work gets the room. */
+html[data-agent='open'][data-agent-look='frame'] .ag-surface .mv-nb { grid-template-columns: min(var(--mv-nb-w, 200px), 188px) minmax(0, 1fr); gap: 20px; }
+html[data-agent='open'][data-agent-look='frame'] .ag-surface .mv-week-v .mv-sess { padding: 7px 8px; }
+html[data-agent='open'][data-agent-look='frame'] .ag-surface .mv-week-v .mv-sess b { font-size: 12px; }
+html[data-agent='open'][data-agent-look='frame'] .ag-surface .boards { width: min(var(--boards-w, 252px), 212px); }
+html[data-agent='open'][data-agent-look='frame'] .ag-surface .learn.boards-on .stage { margin-left: calc(min(var(--boards-w, 252px), 212px) + 12px); }
+@media (max-width: 1360px) {
+  /* Below ~1040px frame width, fold Plan's rail into a compact top card so the view header, Week and Degree keep full width. */
+  html[data-agent='open'][data-agent-look='frame'] .ag-surface .scene.plan.mv-plan { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+  html[data-agent='open'][data-agent-look='frame'] .ag-surface .mv-plan > :not(.mv-rail) { grid-column: 1; }
+  html[data-agent='open'][data-agent-look='frame'] .ag-surface .mv-plan .mv-rail { position: static; grid-row: auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; row-gap: 10px; padding: 14px 18px; align-items: start; }
+  html[data-agent='open'][data-agent-look='frame'] .ag-surface .mv-plan .mv-rail > :not(.mv-rail-branches) { grid-column: 1; }
+  html[data-agent='open'][data-agent-look='frame'] .ag-surface .mv-plan .mv-rail-branches { grid-column: 2; grid-row: 1 / span 10; align-self: center; }
+  html[data-agent='open'][data-agent-look='frame'] .ag-surface .mv-plan .mv-plan-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'title' 'nav' 'crumbs' 'explain'; gap: 10px 0; }
+  html[data-agent='open'][data-agent-look='frame'] .ag-surface .mv-plan .mv-plan-head .mv-plan-nav { justify-self: start; justify-content: flex-start; flex-wrap: wrap; max-width: 100%; }
+}
+html[data-agent='open'] .proto { left: calc(var(--ag-left) + 12px); }
+html[data-agent='open'] .sw-trigger { left: calc(var(--ag-left) + 14px); bottom: 26px; }
 
 /* The sky: clipped to the frame, as on the Board. */
 html[data-edition='mvp'] .app-stage { clip-path: inset(0 round 0); transition: clip-path var(--ag-t) var(--ag-ease); }
@@ -219,6 +237,7 @@ html[data-agent='open'] .ag-sweep-frame { visibility: visible; }
 .vo-ring { border-radius: 50%; }
 
 .ag-picker { position: fixed; top: 16px; left: 50%; translate: -50% 0; z-index: 70; }
+.ag-talkscreen .ag-picker { top: auto; bottom: 18px; }
 
 @media (prefers-reduced-motion: reduce) {
   .ag-talkscreen { animation: none; }

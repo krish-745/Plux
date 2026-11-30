@@ -202,6 +202,7 @@ export interface VoiceRoomProps {
   /** A countdown for timed rooms; otherwise the call timer counts up. */
   limit?: number
   look?: OrbLook
+  orbSize?: number
   onLeave: () => void
   leaveLabel?: string
   /** The close: what happens when the call ends (a report, a summary, back). */
@@ -209,7 +210,7 @@ export interface VoiceRoomProps {
   sample?: string
 }
 
-export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, limit, look = 'face', onLeave, leaveLabel = 'Leave', end, sample }: VoiceRoomProps) {
+export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, limit, look = 'face', orbSize = 176, onLeave, leaveLabel = 'Leave', end, sample }: VoiceRoomProps) {
   const [mode, setMode] = useState<'voice' | 'text'>('voice')
   const [draft, setDraft] = useState('')
   const mic = useMicrophone()
@@ -258,7 +259,7 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
 
       <div className="vr-stage">
         <div className="vr-orb">
-          <VoiceOrb mood={mood} look={look} stream={mic.stream} />
+          <VoiceOrb mood={mood} look={look} size={orbSize} stream={mic.stream} />
           <p className="vr-mood" role="status">
             {MOOD_WORD[mood]}
           </p>

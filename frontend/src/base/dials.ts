@@ -31,8 +31,10 @@ interface Curve {
   ease?: number[]
 }
 
-export function useDials() {
-  const v = useDialKit('Funda', {
+export function useDials(defaultCollapsed = false) {
+  const v = useDialKit(
+    'Funda',
+    {
     Theme: {
       Palette: { type: 'select', options: PALETTES.map((p) => p.id), default: 'Chalkboard' },
       'Button style': { type: 'select', options: BUTTON_STYLES, default: 'Top light' }
@@ -95,7 +97,7 @@ export function useDials() {
       'Letter gap': [0, -0.06, 0.06, 0.002],
       'Line wobble': [1, 0, 2.4, 0.1]
     }
-  })
+  }, { defaultCollapsed })
 
   useEffect(() => {
     const s = document.documentElement.style

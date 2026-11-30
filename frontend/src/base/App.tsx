@@ -56,8 +56,9 @@ import ArenaScreen from '@/mvp/ArenaScreen'
 import NotebookScreen from '@/mvp/NotebookScreen'
 import Switcher from '@/studio/Switcher'
 import AgentLayer from '@/agent/AgentLayer'
-import Surface, { surfaceLook, type SurfaceLook } from '@/agent/Surface'
+import Surface from '@/agent/Surface'
 import { closeAgent } from '@/agent/agent'
+import { MvpDials, mvpDials } from '@/mvp/mvpDials'
 
 const SCREENS = [
   { id: 'landing', label: 'Landing', c: LandingScreen },
@@ -79,7 +80,7 @@ const read = (list: typeof SCREENS) => {
 /** The prototype: one page, a screen per hash, as base.html was. With `mvp`, the same screens plus what the PRD's MVP adds. */
 export default function App({ mvp = false }: { mvp?: boolean }) {
   edition.mvp = mvp
-  useDials()
+  useDials(mvp)
   const list = mvp ? MVP_SCREENS : SCREENS
   const [screen, setScreen] = useState(() => read(list))
   /* The Studio and the briefs draw a different page per sub-hash, so they re-key on the whole hash. */
@@ -108,10 +109,14 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
     document.documentElement.dataset.screen = screen
   }, [screen])
   /* G1: on /mvp the screen strip and the dials are dev tools, shown only with ?dev in the URL. Every screen still opens by its hash. */
-  useTrack(look)
-  const [dev] = useState(() => !mvp || new URLSearchParams(location.search).has('dev'))
+  useTrack(look, mvpDials)
+  const [dev] = useState(() => {
+    if (!mvp) return true
+    const q = new URLSearchParams(location.search)
+    return q.has('dev') || q.has('dials')
+  })
+  const [dialsOpen] = useState(() => typeof location !== 'undefined' && new URLSearchParams(location.search).has('dials'))
   /* /mvp: the agent sidebar. Rooms are focused sessions, so it hands the space back when one starts. */
-  const [agentLook, setAgentLook] = useState<SurfaceLook>(surfaceLook)
   useEffect(() => {
     if (room) closeAgent()
   }, [room])
@@ -130,7 +135,7 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
         </div>
       )}
       {mvp ? (
-        <Surface top={top} look={agentLook}>
+        <Surface top={top} look={mvpDials.surfaceLook}>
           {page}
         </Surface>
       ) : (
@@ -139,11 +144,12 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
           {page}
         </>
       )}
-      {mvp && <AgentLayer look={agentLook} setLook={setAgentLook} />}
+      {mvp && <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />}
       {/* /mvp: the open card flies over every screen, so it sits outside the page transition's transformed box */}
       {mvp && <PackLayer />}
       {mvp && <OpenCardLayer />}
       {dev && mvp && <Switcher key={hash} screen={screen} screens={list} />}
+      {dev && mvp && <MvpDials />}
       {dev && !mvp && (
         <nav className="proto" aria-label="Prototype screens">
           {list.map((s) => (
@@ -153,7 +159,7 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
           ))}
         </nav>
       )}
-      {dev && <DialRoot position="bottom-right" theme="dark" defaultOpen={false} />}
+      {dev && <DialRoot position="bottom-right" theme="dark" defaultOpen={dialsOpen} />}
     </Mvp.Provider>
   )
 }

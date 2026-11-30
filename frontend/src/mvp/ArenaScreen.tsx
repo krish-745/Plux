@@ -19,6 +19,7 @@ import { MascotIcon } from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { VoiceOrb } from '@/agent/VoiceRoom'
+import { mvpDials } from './mvpDialState'
 import { GOAL, GRADING_STEPS, HINT_RUNGS, MOCK, OA, PRACTICE, REFLEX, ROOMS, addResult, arena, mark, roomById, saveable, sessionOf, sprintFor, type Answers } from './arena'
 import { isSaved, notebook, saveMistake } from './notebook'
 import './places.css'
@@ -366,6 +367,7 @@ function proposeSprint(skill: string, days: number) {
 const wordsOf = (s: string) => s.split(' ')
 
 function TalkRoom({ id }: { id: string }) {
+  useTrack(mvpDials)
   const room = roomById(id)!
   const { script: SCRIPT, criteria, topic } = sessionOf(id)
   const sub = location.hash.split('/')[3]
@@ -584,7 +586,7 @@ function TalkRoom({ id }: { id: string }) {
       </div>
       {/* Plux's voice orb (src/agent/VoiceRoom): the same four moods as Talk, its face kept Focused in a room (MOOD-05). */}
       <footer className="mv-talkbar" data-voiceroom-slot>
-        {mode === 'voice' && <VoiceOrb size={96} mood={talk === 'idle' ? (used > 0 && turns[turns.length - 1]?.cut ? 'interrupted' : 'ready') : talk === 'failed' ? 'failed' : talk === 'interrupted' ? 'interrupted' : talk} />}
+        {mode === 'voice' && <VoiceOrb size={mvpDials.arenaOrbSize} look={mvpDials.orbLook} mood={talk === 'idle' ? (used > 0 && turns[turns.length - 1]?.cut ? 'interrupted' : 'ready') : talk === 'failed' ? 'failed' : talk === 'interrupted' ? 'interrupted' : talk} />}
         {mode === 'voice' ? (
           <TalkControl mode="push" them={room.as?.[1]} state={talk === 'idle' && used > 0 && turns[turns.length - 1]?.cut ? 'interrupted' : talk} onPress={press} />
         ) : (

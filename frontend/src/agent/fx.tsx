@@ -16,6 +16,8 @@ import { BorderBeam, type BorderBeamProps } from 'border-beam'
 import { VoiceBeam, type VoiceBeamLevel } from 'voice-glow'
 import { DistortionWave, type DistortionWaveHandle } from 'distortion-waves'
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type ReactNode } from 'react'
+import { useTrack } from '@/base/store'
+import { mvpDials } from '@/mvp/mvpDialState'
 
 /** Our glow: the warm light from below, the sky's blue, a touch of the brand amber. Not the stock rainbow. */
 export const GLOW = ['#f0b36a', '#e9876b', '#d8a25e', '#96c5f9', '#7fa8f0']
@@ -60,8 +62,10 @@ export function hasWebGL2() {
 /* ---------- Beam ---------- */
 
 export function Beam({ active, children, size = 'md', strength = 0.85, bright = 1.3, className }: { active: boolean; children: ReactNode; size?: BorderBeamProps['size']; strength?: number; bright?: number; className?: string }) {
+  useTrack(mvpDials)
   const reduced = useReducedMotion()
   const hidden = useHidden()
+  const power = Math.min(2, strength * mvpDials.beamStrength)
   /* Reduced motion: a still ring of the same light, carried by CSS (agent.css). */
   if (reduced)
     return (
@@ -70,7 +74,7 @@ export function Beam({ active, children, size = 'md', strength = 0.85, bright = 
       </div>
     )
   return (
-    <BorderBeam className={className} size={size} colorVariant="sunset" theme="dark" hueRange={40} saturation={1.15} brightness={bright} glowSize={bright > 1.3 ? 1.3 : 1} strength={strength} active={active && !hidden}>
+    <BorderBeam className={className} size={size} colorVariant="sunset" theme="dark" hueRange={40} saturation={1.15} brightness={bright} glowSize={bright > 1.3 ? 1.3 : 1} strength={power} active={active && !hidden && power > 0}>
       {children}
     </BorderBeam>
   )

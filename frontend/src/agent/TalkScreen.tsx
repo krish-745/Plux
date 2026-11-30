@@ -3,9 +3,11 @@
  * "Why is this here?" (YAP-03) and a switch rehearsal (YAP-02); Plux answers from the plan's reasons and never
  * changes the plan on its own (YAP-05). Esc or Back returns to where the student was.
  */
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+import { useTrack } from '@/base/store'
+import { mvpDials } from '@/mvp/mvpDialState'
 import { agent } from './agent'
-import VoiceRoom, { ORB_LOOKS, useCall, type Exchange, type OrbLook } from './VoiceRoom'
+import VoiceRoom, { ORB_LOOKS, useCall, type Exchange } from './VoiceRoom'
 
 /** A sample call, worked out from the sample plan. Labelled as a sample on screen. */
 export const TALK: Exchange[] = [
@@ -15,11 +17,8 @@ export const TALK: Exchange[] = [
 ]
 
 export default function TalkScreen() {
+  useTrack(mvpDials)
   const call = useCall(TALK)
-  const [look, setLook] = useState<OrbLook>(() => {
-    const v = Number(new URLSearchParams(location.search).get('ov'))
-    return ORB_LOOKS[v - 1] ?? 'face'
-  })
   const proto = new URLSearchParams(location.search).has('dev') && new URLSearchParams(location.search).get('proto') === 'orb'
   const leave = () => (agent.talk = false)
   useEffect(() => {
@@ -33,7 +32,8 @@ export default function TalkScreen() {
       <VoiceRoom
         title="Just talk"
         call={call}
-        look={look}
+        look={mvpDials.orbLook}
+        orbSize={mvpDials.talkOrbSize}
         onLeave={leave}
         leaveLabel="Back"
         sample="Sample conversation, worked out from your plan."
@@ -49,7 +49,7 @@ export default function TalkScreen() {
       {proto && (
         <nav className="proto-picker ag-picker" data-position="top" data-ready="" aria-label="Orb variants">
           {ORB_LOOKS.map((l) => (
-            <button key={l} type="button" className={l === look ? 'proto-picker-item on' : 'proto-picker-item'} aria-pressed={l === look} onClick={() => setLook(l)}>
+            <button key={l} type="button" className={l === mvpDials.orbLook ? 'proto-picker-item on' : 'proto-picker-item'} aria-pressed={l === mvpDials.orbLook} onClick={() => (mvpDials.orbLook = l)}>
               {l === 'face' ? 'Face in orb' : l === 'glow' ? 'Orb is glow' : 'Ring'}
             </button>
           ))}

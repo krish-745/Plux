@@ -210,7 +210,7 @@
    NOTEBOOK
    ===================================================================================== */
 
-.mv-nb { display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 40px; max-width: 1180px; }
+.mv-nb { display: grid; grid-template-columns: var(--mv-nb-w, 200px) minmax(0, 1fr); gap: var(--mv-nb-gap, 28px); max-width: 1180px; }
 .mv-nb-main { min-width: 0; }
 .mv-nb-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
 .mv-nb-head > div:first-child { display: grid; gap: 6px; }

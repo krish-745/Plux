@@ -12,6 +12,16 @@ export function devData(search = typeof location === 'undefined' ? '' : location
   return d === 'worst' || d === 'empty' || d === 'one' ? d : 'demo'
 }
 
+/** Switches the dev fixture at the URL boundary and reloads so every store re-seeds cleanly. */
+export function setDevData(d: DevData) {
+  if (typeof location === 'undefined') return
+  const u = new URL(location.href)
+  if (d === 'demo') u.searchParams.delete('data')
+  else u.searchParams.set('data', d)
+  location.href = u.toString()
+  location.reload()
+}
+
 /** Long course names, Hindi, a missing reason, a long unbroken token, and every state at once. */
 export const WORST_TRAY: TrayItem[] = [
   { id: 'w1', kind: 'plan', title: 'I moved Introduction to Probability, Statistics and Stochastic Processes for Engineers up to Sem 5', why: 'You said quant research, and the first round tests expectation, variance and conditional probability before anything else.', state: 'waiting' },
