@@ -9,7 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 FORMATS = {'mcq', 'msq', 'numeric', 'short', 'long', 'proof', 'code'}
-RULES = ('schema', 'mcq_options', 'mcq_key', 'msq_key', 'numeric_answer', 'needs_figure')
+RULES = ('schema', 'mcq_options', 'mcq_key', 'msq_key', 'numeric_answer', 'needs_figure', 'answer_in_text')
+LEAK = re.compile(r'[✓✔]|(?<![A-Za-z])(?:Ans|Answer|Correct Answer|Correct option|Solution|Sol)\s*[:=]', re.I)  # the key or a worked solution printed in the question
 FIGURE = re.compile(r'\bfigure\b|\bfig\.|\bcircuit below\b|\bdiagram\b|\bgraph below\b', re.I)
 TABLE = re.compile(r'\btable below\b', re.I)
 PART = re.compile(r'\bpart\s*\(a\)', re.I)
@@ -56,6 +57,8 @@ def check(question, answer, parent=None):
     missing_parent = bool(PART.search(text)) and not parent_text.strip()
     if missing_figure or missing_table or missing_parent:
         errors.append('needs_figure')
+    if LEAK.search(text):
+        errors.append('answer_in_text')
     return errors
 
 

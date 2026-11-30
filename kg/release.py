@@ -47,6 +47,8 @@ def bank_sha(graphs):
             if k.exists():
                 h.update(f"{g}/{name}\n".encode())
                 h.update(k.read_bytes().replace(b"\r\n", b"\n"))
+    h.update(b"gates/g1_shape\n")  # a changed G1 rule moves items between tiers too
+    h.update((HERE / "gates" / "g1_shape.py").read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
 
 

@@ -58,3 +58,11 @@ def test_shape_edge_cases():
     assert check(q, {'answer': '3/2'}) == []
     assert check(q, {'answer': '1/0'}) == ['numeric_answer']
     assert 'schema' in check({'kind': 'question', 'format': None, 'question_text': ''}, None)
+
+
+def test_answer_in_text():
+    q = {'kind': 'question', 'format': 'mcq', 'question_text': 'Pick one. (a) 1 (b) 2 (c) 3 (d) 4\n\nAns: (b)'}
+    a = {'options': ['1', '2', '3', '4'], 'answer': 'B'}
+    assert check(q, a) == ['answer_in_text']
+    assert check(dict(q, question_text='Pick one and justify your answer.'), a) == []
+    assert check(dict(q, question_text='Pick one.\n- ✓ b) 2'), a) == ['answer_in_text']
