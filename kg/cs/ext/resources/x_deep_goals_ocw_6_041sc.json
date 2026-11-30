@@ -1,0 +1,3014 @@
+{
+ "course": {
+  "id": "x_deep_goals_ocw_6_041sc",
+  "name": "Probabilistic Systems Analysis and Applied Probability",
+  "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+  "licence": "CC BY-NC-SA 4.0"
+ },
+ "resources": [
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_an_inference_example",
+   "title": "Conditional inference example",
+   "role": "practice",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/0dbf6983b7bca93bb68a6025cd1db590_MIT6_041SCF13_An_Inference_Example_300k.pdf",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "03ae6b5e53e2bddc53d46deeb8ea8aaea67ab413044c475ea190603519f36297",
+   "corpus_path": "ocw_6_041sc/exams/0dbf6983b7bca93bb68a6025cd1db590_MIT6_041SCF13_An_Inference_Example_300k.pdf",
+   "exercise_count": 2,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 0,
+    "unavailable": 2
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_assn01",
+   "title": "Problem set 1",
+   "role": "practice",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_assn01/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "32bb16c9e0914dfa08d90cb83f79bc1a53605b3540467567cf71b944d303814a",
+   "corpus_path": "ocw_6_041sc/problem_sets/e4fee5efe26df824acdc774649e3d9c0_MIT6_041SCF13_assn01.pdf",
+   "exercise_count": 6,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 0,
+    "unavailable": 4
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_assn02",
+   "title": "Problem set 2",
+   "role": "practice",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_assn02/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "79df864e03bf17368ce87d28b74f69f6d7b04358a7c615f7c8b9b5aef9d9df11",
+   "corpus_path": "ocw_6_041sc/problem_sets/e2e52082c7d0e5db481ad06002b1acaa_MIT6_041SCF13_assn02.pdf",
+   "exercise_count": 5,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 4
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_assn03",
+   "title": "Problem set 3",
+   "role": "practice",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_assn03/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.5
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "d51bd1f22ff5d51a9a8518b5e358363eb2696969f9c11bd8b7183b0f2e94ffed",
+   "corpus_path": "ocw_6_041sc/problem_sets/0cd022ac75d791aa4690fa4a17e76ff4_MIT6_041SCF13_assn03.pdf",
+   "exercise_count": 5,
+   "answer_availability": {
+    "complete": 4,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_assn04",
+   "title": "Problem set 4",
+   "role": "practice",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_assn04/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.25
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "25334ba9c8368585e624d66841f58124a2d1d8e109bffe1793c7beebc0e99ebc",
+   "corpus_path": "ocw_6_041sc/problem_sets/4e3784a4552074d32c78e349078789ba_MIT6_041SCF13_assn04.pdf",
+   "exercise_count": 5,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 1,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_assn05",
+   "title": "Problem set 5",
+   "role": "practice",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_assn05/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.25
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.15
+    },
+    {
+     "skill": "cdf",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "b108b449a94e55ad441d51eae236ea720020c301bfc62124943f9ba7f92da2bf",
+   "corpus_path": "ocw_6_041sc/problem_sets/b5dad399299e6592d628be90214cb649_MIT6_041SCF13_assn05.pdf",
+   "exercise_count": 6,
+   "answer_availability": {
+    "complete": 6,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_assn06",
+   "title": "Problem set 6",
+   "role": "practice",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_assn06/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.25
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.15
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "3843cdab7a7dbad7d456825a49e44e9206e6ac22f2f56bc970d4d218b14c6c5c",
+   "corpus_path": "ocw_6_041sc/problem_sets/7eb0be3e3877da4467de63ab4e3818bb_MIT6_041SCF13_assn06.pdf",
+   "exercise_count": 5,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 1,
+    "unavailable": 3
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_assn07",
+   "title": "Problem set 7",
+   "role": "practice",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_assn07/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.5
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    },
+    {
+     "skill": "geometric_negative_binomial",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "2ddb16c41d57ea5a0e87d96cc8acca1b1aa3a700b7f7a768caf3f07baea41f12",
+   "corpus_path": "ocw_6_041sc/problem_sets/095723a0e09d080996a0ac9692499f8b_MIT6_041SCF13_assn07.pdf",
+   "exercise_count": 6,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 3,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_assn08",
+   "title": "Problem set 8",
+   "role": "practice",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_assn08/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "markov_chains_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "0496133dee66ed301612532e4d5d8743fad93471a8b90a35441644ea66695251",
+   "corpus_path": "ocw_6_041sc/problem_sets/7c3dd57e959150cbbe067522a7060a1b_MIT6_041SCF13_assn08.pdf",
+   "exercise_count": 4,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 1,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_assn09",
+   "title": "Problem set 9",
+   "role": "practice",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_assn09/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_inequalities",
+     "w": 0.5
+    },
+    {
+     "skill": "central_limit_theorem",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "4474e5f277bbe7a161aebb6458f6a70cc4342af3cb35dc71ef803cd6ab94f294",
+   "corpus_path": "ocw_6_041sc/problem_sets/e923d1cd3998aed05df0c6c6a46f3f42_MIT6_041SCF13_assn09.pdf",
+   "exercise_count": 4,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_assn10",
+   "title": "Problem set 10",
+   "role": "practice",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_assn10/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_inequalities",
+     "w": 0.5
+    },
+    {
+     "skill": "central_limit_theorem",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    },
+    {
+     "skill": "sampling_distributions",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "a5e12e6fd73aa17e0f26088682feeb2ade69e1da652a7f0cff2c0c9b92689bc7",
+   "corpus_path": "ocw_6_041sc/problem_sets/d03d0c8d078a67b886792ebc81845e5f_MIT6_041SCF13_assn10.pdf",
+   "exercise_count": 6,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 0,
+    "unavailable": 4
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_assn11",
+   "title": "Problem set 11",
+   "role": "practice",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_assn11/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.5
+    },
+    {
+     "skill": "point_estimation_unbiased",
+     "w": 0.25
+    },
+    {
+     "skill": "poisson_distribution",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "95a971db7927842118970c1eb6d45d0313712c934adf758a02e9bc6e1ebece64",
+   "corpus_path": "ocw_6_041sc/problem_sets/bf74977fb047c638d4ae4c96f8fe3a94_MIT6_041SCF13_assn11.pdf",
+   "exercise_count": 6,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 0,
+    "unavailable": 4
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_conditioning_example",
+   "title": "Conditioning example",
+   "role": "practice",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/download/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "exercise_count": 1,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 0,
+    "unavailable": 1
+   },
+   "sha256": "9786cbc15b8dbac16f255d00081633963c26bcefcd852b594eb49f76eeda9363",
+   "sha256_scope": "ordered_exercise_file_hash_manifest",
+   "exercise_parent_id": "ocw_6_041sc:conditioning-example"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_conditioning_example_b2",
+   "title": "Conditioning example, second transcript",
+   "role": "practice",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/download/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "exercise_count": 1,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 0,
+    "unavailable": 1
+   },
+   "sha256": "2612857f92d01cf4c58a05ab8c1f56b0f8371c926876a6ef95ebe61c64a9d746",
+   "sha256_scope": "ordered_exercise_file_hash_manifest",
+   "exercise_parent_id": "ocw_6_041sc:conditioning-example-b2"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_derived_distribution_example",
+   "title": "Derived distribution example",
+   "role": "practice",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/fdd3468d189bdf3570a06c3395c929b6_MIT6_041SCF13_Derived_Distribution_Example_300k.pdf",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.25
+    },
+    {
+     "skill": "cdf",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "c5bd34614bdc759d30b987dae539d0d9256f07d691cea886119b90de8e3113fd",
+   "corpus_path": "ocw_6_041sc/exams/fdd3468d189bdf3570a06c3395c929b6_MIT6_041SCF13_Derived_Distribution_Example_300k.pdf",
+   "exercise_count": 2,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 0,
+    "unavailable": 2
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_edit_2_no34_rec21_p1_probbounds",
+   "title": "Probability bounds worked example",
+   "role": "practice",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/29d0247600fcc1d40857e8e2db5544ba_MIT6_041SCF13_Edit_2_No34_Rec21_P1_ProbBounds_300k.pdf",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_inequalities",
+     "w": 0.5
+    },
+    {
+     "skill": "central_limit_theorem",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "d582fcc32dc9b5f9640042a7827058976ca34026b034092ef498cffb7256ce67",
+   "corpus_path": "ocw_6_041sc/recitations/29d0247600fcc1d40857e8e2db5544ba_MIT6_041SCF13_Edit_2_No34_Rec21_P1_ProbBounds_300k.pdf",
+   "exercise_count": 2,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 0,
+    "unavailable": 2
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_edit2_no33_rec20_p3_convgprob2",
+   "title": "Convergence in probability worked example",
+   "role": "practice",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/98ff6b8efd51dcf95d90c854cab5c7df_MIT6_041SCF13_Edit2_No33_Rec20_P3_ConvgProb2_300k.pdf",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_inequalities",
+     "w": 0.5
+    },
+    {
+     "skill": "central_limit_theorem",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "a72cb14e505b1b0ac511f0a5b145f12143422b104005b5e75ecd4f23075c9913",
+   "corpus_path": "ocw_6_041sc/recitations/98ff6b8efd51dcf95d90c854cab5c7df_MIT6_041SCF13_Edit2_No33_Rec20_P3_ConvgProb2_300k.pdf",
+   "exercise_count": 1,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_final",
+   "title": "Final examination",
+   "role": "practice",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_final/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "markov_chains_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "8747e270a0895db8c938e5b47837a7d920c0571d52463b006479b1c374fb6b82",
+   "corpus_path": "ocw_6_041sc/exams/f8f6e35a64a91e44928bc8da702a0b65_MIT6_041SCF13_final.pdf",
+   "exercise_count": 1,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_final_f09",
+   "title": "Fall 2009 final examination",
+   "role": "practice",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_final_f09/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "markov_chains_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.15
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "18aeb6fee252abaf5bc36b912b31faa1732ae58881406512553989c1291d8b3a",
+   "corpus_path": "ocw_6_041sc/exams/366ba5189ff589206a34694d36559dea_MIT6_041SCF13_final_f09.pdf",
+   "exercise_count": 4,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 0,
+    "unavailable": 4
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_final_s09",
+   "title": "Spring 2009 final examination",
+   "role": "practice",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_final_s09/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.5
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.25
+    },
+    {
+     "skill": "x_p_values",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "91545b554c10a73f8bfa13494ff0dc878533db462e37e37cc4a86051523acbf6",
+   "corpus_path": "ocw_6_041sc/exams/3c8ab5eef0c4c049599cd89e0129389b_MIT6_041SCF13_final_s09.pdf",
+   "exercise_count": 2,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_mixed_distribution_example",
+   "title": "Mixed distribution example",
+   "role": "practice",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/19a30d95b584ef8fc2da2c5b2f038c2f_MIT6_041SCF13_Mixed_Distribution_Example_300k.pdf",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.25
+    },
+    {
+     "skill": "cdf",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "50b0127334fae51cbeb34fc28694887644216fb5afa75fe18b5fa1067880ea6e",
+   "corpus_path": "ocw_6_041sc/exams/19a30d95b584ef8fc2da2c5b2f038c2f_MIT6_041SCF13_Mixed_Distribution_Example_300k.pdf",
+   "exercise_count": 1,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_no32_rec20_p2_convgprob1_part_28a_29to_28d_29",
+   "title": "Convergence in probability, parts A to D",
+   "role": "practice",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/ca3067aafbb6a4171ceac9303728a64d_MIT6_041SCF13_No32_Rec20_P2_ConvgProb1_Part_28a_29to_28d_29_300k.pdf",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_inequalities",
+     "w": 0.5
+    },
+    {
+     "skill": "central_limit_theorem",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "4e1287e9df11c5421885aea11a683dcef8c2cffcd19e604f9a7a4b26a8d8be4d",
+   "corpus_path": "ocw_6_041sc/recitations/ca3067aafbb6a4171ceac9303728a64d_MIT6_041SCF13_No32_Rec20_P2_ConvgProb1_Part_28a_29to_28d_29_300k.pdf",
+   "exercise_count": 1,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_no32_rec20_p2_convgprob1_part_ef",
+   "title": "Convergence in probability, parts E and F",
+   "role": "practice",
+   "ord": 23,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/b4b7c8bf51d25fc09b7adaa3dae98618_MIT6_041SCF13_No32_Rec20_P2_ConvgProb1_Part_ef_300k.pdf",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_inequalities",
+     "w": 0.5
+    },
+    {
+     "skill": "central_limit_theorem",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "81982230274d0d6b5245833e9bb14feb8849f70eec6197c4beb3a938b2076f5d",
+   "corpus_path": "ocw_6_041sc/recitations/b4b7c8bf51d25fc09b7adaa3dae98618_MIT6_041SCF13_No32_Rec20_P2_ConvgProb1_Part_ef_300k.pdf",
+   "exercise_count": 1,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_quiz01",
+   "title": "Quiz 1",
+   "role": "practice",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_quiz01/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.15
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "b91fb74fb927b08e8a48f70aad7c7fe82350f7ac02e7bf9c9a5946d48707d19f",
+   "corpus_path": "ocw_6_041sc/exams/f168b1a65cbabf8a6c66bd00058745df_MIT6_041SCF13_quiz01.pdf",
+   "exercise_count": 1,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_quiz01_f09",
+   "title": "Fall 2009 quiz 1",
+   "role": "practice",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_quiz01_f09/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "088586379ac3833a5ecc8b6703753c6f75d84e270ddb5385b1dd0521c9509b6f",
+   "corpus_path": "ocw_6_041sc/exams/658092a5b70f843d55476d84eb5b3510_MIT6_041SCF13_quiz01_f09.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 0,
+    "unavailable": 3
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_quiz01_revi",
+   "title": "Quiz 1 review",
+   "role": "practice",
+   "ord": 26,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_quiz01_revi/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "d72415297020c440b51f5d7c04aa107262d29fc4994f997927223a07b8fe2d65",
+   "corpus_path": "ocw_6_041sc/exams/337c2b848282f31191196653a3fd7a45_MIT6_041SCF13_quiz01_revi.pdf",
+   "exercise_count": 4,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 0,
+    "unavailable": 4
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_quiz01_s09",
+   "title": "Spring 2009 quiz 1",
+   "role": "practice",
+   "ord": 27,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_quiz01_s09/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.15
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "45a626ba331edc9493c19cc7b634ed0e8662c9d0db21062d553d6a12bf47bd68",
+   "corpus_path": "ocw_6_041sc/exams/dd524390df7bb78133d1bff2fc5d13ae_MIT6_041SCF13_quiz01_s09.pdf",
+   "exercise_count": 2,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_quiz02",
+   "title": "Quiz 2",
+   "role": "practice",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_quiz02/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "uniform_exponential",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.25
+    },
+    {
+     "skill": "cdf",
+     "w": 0.15
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "0ba88ae1755721d550fc6800e55eb2bd346df69466604d338da5ca11f7a163a6",
+   "corpus_path": "ocw_6_041sc/exams/e76c7f4b1973a8bc173bdceb42130b53_MIT6_041SCF13_quiz02.pdf",
+   "exercise_count": 2,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 0,
+    "unavailable": 2
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_quiz02_f09",
+   "title": "Fall 2009 quiz 2",
+   "role": "practice",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_quiz02_f09/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "uniform_exponential",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.25
+    },
+    {
+     "skill": "cdf",
+     "w": 0.15
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "a9483f28660eb90dc3c90871288490baf6f7607241f45b71c48939fdbb34bb64",
+   "corpus_path": "ocw_6_041sc/exams/84cea77fc73829361e91a7c2df7bf9b3_MIT6_041SCF13_quiz02_f09.pdf",
+   "exercise_count": 4,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 0,
+    "unavailable": 2
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_quiz02_revi",
+   "title": "Quiz 2 review",
+   "role": "practice",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_quiz02_revi/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.25
+    },
+    {
+     "skill": "cdf",
+     "w": 0.15
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "3cc178501de98ce93d2843d57676dc41bee19177b4494525ccec7ba9bd983436",
+   "corpus_path": "ocw_6_041sc/exams/9a8b47aba47d109d8a68115aad3282bb_MIT6_041SCF13_quiz02_revi.pdf",
+   "exercise_count": 1,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_quiz02_s08",
+   "title": "Spring 2008 quiz 2",
+   "role": "practice",
+   "ord": 31,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_quiz02_s08/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "expectation_variance",
+     "w": 0.5
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "489e47f5ac9f591b35f31b350e3d55ffe45849ffc09f67d27819955872124ad6",
+   "corpus_path": "ocw_6_041sc/exams/90d216ea3cf9aa7810207ccfa09b26df_MIT6_041SCF13_quiz02_s08.pdf",
+   "exercise_count": 1,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec01",
+   "title": "Recitation 1",
+   "role": "practice",
+   "ord": 32,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec01/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "243f6b65a9d7a0758b09938e533f34d58bd00a89547ad208974364c0a92191d8",
+   "corpus_path": "ocw_6_041sc/recitations/7d7a9f7972d09b7401910ef7bc6a134e_MIT6_041SCF13_rec01.pdf",
+   "exercise_count": 4,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 0,
+    "unavailable": 2
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec02",
+   "title": "Recitation 2",
+   "role": "practice",
+   "ord": 33,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec02/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "7bad2fcc8965226bdfd93682b5af5f5fc0678e814caf410e22018418a48b54f4",
+   "corpus_path": "ocw_6_041sc/recitations/6f2a143e2dab0a50606ee78d1833b3bc_MIT6_041SCF13_rec02.pdf",
+   "exercise_count": 4,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec03",
+   "title": "Recitation 3",
+   "role": "practice",
+   "ord": 34,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec03/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "842471965d9ac3708e6aeb723d7f89492ff37cafa61929d0052696b6f3b492ba",
+   "corpus_path": "ocw_6_041sc/recitations/7c24a4d318ff99608ad17fff8c1024fc_MIT6_041SCF13_rec03.pdf",
+   "exercise_count": 4,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 0,
+    "unavailable": 2
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec04",
+   "title": "Recitation 4",
+   "role": "practice",
+   "ord": 35,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec04/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.5
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "2f569519bf67be0e45dd91cc47bc0f11fc0cde7c47e384d855974c2f30f999ee",
+   "corpus_path": "ocw_6_041sc/recitations/9c3a88be11cf2a35a34f127e6d51274a_MIT6_041SCF13_rec04.pdf",
+   "exercise_count": 5,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 4
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec05",
+   "title": "Recitation 5",
+   "role": "practice",
+   "ord": 36,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec05/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "expectation_variance",
+     "w": 0.5
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "c80b9e8bfe35c5919aeba192526e4064af5088e502d987639b5660093f7bd929",
+   "corpus_path": "ocw_6_041sc/recitations/2ed2c8b66806d95b328c3b9f87bfc5a0_MIT6_041SCF13_rec05.pdf",
+   "exercise_count": 4,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 0,
+    "unavailable": 2
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec06",
+   "title": "Recitation 6",
+   "role": "practice",
+   "ord": 37,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec06/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.25
+    },
+    {
+     "skill": "cdf",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "b8ee982e3210100a984e50a52661d715eddf51f6f00269b2aab24f40f0b3081c",
+   "corpus_path": "ocw_6_041sc/recitations/70b7207f9fd6cb7177979f5729ecbb77_MIT6_041SCF13_rec06.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 2
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec07",
+   "title": "Recitation 7",
+   "role": "practice",
+   "ord": 38,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec07/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.25
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "260f30173298449f90507dfcfb484017a2ac1fcd5b5b4b28a7a2bf9e7664624b",
+   "corpus_path": "ocw_6_041sc/recitations/7772e2976dac3b36fe9fc1adb824af78_MIT6_041SCF13_rec07.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 2
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec08",
+   "title": "Recitation 8",
+   "role": "practice",
+   "ord": 39,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec08/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "uniform_exponential",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.25
+    },
+    {
+     "skill": "cdf",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "c68c994fb803e610b88908977660ad00aae61f4e655a49288de0786b1afdebc8",
+   "corpus_path": "ocw_6_041sc/recitations/76bc41eee60fa0297a504c71816943da_MIT6_041SCF13_rec08.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 2
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec09",
+   "title": "Recitation 9",
+   "role": "practice",
+   "ord": 40,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec09/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "uniform_exponential",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.25
+    },
+    {
+     "skill": "cdf",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "15cf316716b5a93783bf37317caa7a2b8e8aa0fa2a2026fa5a89c978dda260a6",
+   "corpus_path": "ocw_6_041sc/recitations/f2478b892157475f5f2d838ee2db27a5_MIT6_041SCF13_rec09.pdf",
+   "exercise_count": 4,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 3
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec10",
+   "title": "Recitation 10",
+   "role": "practice",
+   "ord": 41,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec10/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.25
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "5561ccbf5fda34767611ad63cc082704daf57314d19588ba445b1aca1121c875",
+   "corpus_path": "ocw_6_041sc/recitations/425d7741c996aa8b265cb19e251e5065_MIT6_041SCF13_rec10.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 2
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec11",
+   "title": "Recitation 11",
+   "role": "practice",
+   "ord": 42,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec11/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.25
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "b8a9db95922e228924dac359d72445203dc7f4e18cf11b59d47a6deab3c10bb6",
+   "corpus_path": "ocw_6_041sc/recitations/893dc6de025db8176ee123247a8b6be1_MIT6_041SCF13_rec11.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 2
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec12",
+   "title": "Recitation 12",
+   "role": "practice",
+   "ord": 43,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec12/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "correlation_covariance",
+     "w": 0.5
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "51f731324eed8e4a26b4841265cae071e58728f5bafce52d3ee668f7b84bb0b8",
+   "corpus_path": "ocw_6_041sc/recitations/706dcd26eceee73b9a20759105320e1b_MIT6_041SCF13_rec12.pdf",
+   "exercise_count": 4,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 3
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec13",
+   "title": "Recitation 13",
+   "role": "practice",
+   "ord": 44,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec13/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "f6660d452008ceb38b20e4215a13e505e7068e851a48a830540ea5e35aac8e8a",
+   "corpus_path": "ocw_6_041sc/recitations/b0fe6a9921228217f1bfcef7147508ff_MIT6_041SCF13_rec13.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec14",
+   "title": "Recitation 14",
+   "role": "practice",
+   "ord": 45,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec14/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "geometric_negative_binomial",
+     "w": 0.5
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "9b2dc6fd245359e5b83cf9e2ea4ce5a9a55097ff4a44954986fe1753fdfa56f4",
+   "corpus_path": "ocw_6_041sc/recitations/32f5253f318b2de3f5cdd121de8dc59f_MIT6_041SCF13_rec14.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec15",
+   "title": "Recitation 15",
+   "role": "practice",
+   "ord": 46,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec15/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.5
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "d6baed23d7323462a70fb444bbcb48bdac096b622bda0fbc10b1436763aea102",
+   "corpus_path": "ocw_6_041sc/recitations/fbbf6de524ad21b736634d42bb02bfa7_MIT6_041SCF13_rec15.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 1,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec17",
+   "title": "Recitation 17",
+   "role": "practice",
+   "ord": 47,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec17/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.5
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "552382d478ac7b3b89f5ad669e0b7aa80eb113d531666136575f873e1536f42b",
+   "corpus_path": "ocw_6_041sc/recitations/55a6d422246485d8ad384d85c15f63b7_MIT6_041SCF13_rec17.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec18",
+   "title": "Recitation 18",
+   "role": "practice",
+   "ord": 48,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec18/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "markov_chains_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "fb8320ed0850e3d9fa9b7a63124e08d82b1fdeed033fce27239415665e6022bc",
+   "corpus_path": "ocw_6_041sc/recitations/2b7791fa9513a259834499e4ca2fe856_MIT6_041SCF13_rec18.pdf",
+   "exercise_count": 1,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec19",
+   "title": "Recitation 19",
+   "role": "practice",
+   "ord": 49,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec19/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "markov_chains_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "5761763b152728a0b9dba2234dbf974230e27a0388aa6a9b3017538b93a9cd44",
+   "corpus_path": "ocw_6_041sc/recitations/76b15c9224e073f83056d4a387acaebe_MIT6_041SCF13_rec19.pdf",
+   "exercise_count": 1,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 1,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec20",
+   "title": "Recitation 20",
+   "role": "practice",
+   "ord": 50,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec20/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_inequalities",
+     "w": 0.5
+    },
+    {
+     "skill": "central_limit_theorem",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "b0661e30643d8566855c21d2853cbad5d6a585f9d06a3d6c2beaf712f85b9f38",
+   "corpus_path": "ocw_6_041sc/recitations/375a072d6adb6d84c229d49ff81aab8c_MIT6_041SCF13_rec20.pdf",
+   "exercise_count": 1,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 1,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec21",
+   "title": "Recitation 21",
+   "role": "practice",
+   "ord": 51,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec21/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_inequalities",
+     "w": 0.5
+    },
+    {
+     "skill": "central_limit_theorem",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "c5671559f7601fc3252f9e57123e8e5aa3c216de03ceff26eb8127d8c7e80517",
+   "corpus_path": "ocw_6_041sc/recitations/67372f49e4ffbeb9524de39b77ef2882_MIT6_041SCF13_rec21.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec22",
+   "title": "Recitation 22",
+   "role": "practice",
+   "ord": 52,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec22/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "f015d55b8243eaaa15a9808bba98bf87e16fc6b8db6b38f39c34b1e61bcc03ef",
+   "corpus_path": "ocw_6_041sc/recitations/02fce22ae3fc617cbe06b13118c76a56_MIT6_041SCF13_rec22.pdf",
+   "exercise_count": 1,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec23",
+   "title": "Recitation 23",
+   "role": "practice",
+   "ord": 53,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec23/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.5
+    },
+    {
+     "skill": "point_estimation_unbiased",
+     "w": 0.25
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "37803e6b83b1d4203a9cdaf7706fc315c243ac324604d267206378ec39caedac",
+   "corpus_path": "ocw_6_041sc/recitations/d0bf280e42fbf4a04e82d71cb97b1c17_MIT6_041SCF13_rec23.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 2
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_rec24",
+   "title": "Recitation 24",
+   "role": "practice",
+   "ord": 54,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_rec24/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.5
+    },
+    {
+     "skill": "point_estimation_unbiased",
+     "w": 0.25
+    },
+    {
+     "skill": "least_squares",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "74c8acdb6439b0ae43e5c2a454e2508abf8b8c243434027f33390d96307ad732",
+   "corpus_path": "ocw_6_041sc/recitations/f1ac3241b21fb59317499672c9f4197e_MIT6_041SCF13_rec24.pdf",
+   "exercise_count": 2,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_tut01",
+   "title": "Tutorial 1",
+   "role": "practice",
+   "ord": 55,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/3f8bbcd1d229617f3af116d3bfd6035e_MIT6_041SCF13_tut01.pdf",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "d2d22d40f539cd19939d7bfa52725d9958a026b3d97d700b2f0868f95b540c08",
+   "corpus_path": "ocw_6_041sc/tutorials/3f8bbcd1d229617f3af116d3bfd6035e_MIT6_041SCF13_tut01.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_tut01_f10",
+   "title": "Fall 2010 tutorial 1",
+   "role": "practice",
+   "ord": 56,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf10_tut01/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "e90dfe2908396aef9a8307ad8a9d30fa62a1cd4065a42f2fdd523a62a428debd",
+   "corpus_path": "ocw_6_041sc/tutorials/d7b8d818028ba5d3d92a7f752e01f4e1_MIT6_041SCF10_tut01.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 0,
+    "unavailable": 3
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_tut02",
+   "title": "Tutorial 2",
+   "role": "practice",
+   "ord": 57,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/problem-sets/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.5
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "exercise_count": 4,
+   "answer_availability": {
+    "complete": 4,
+    "partial": 0,
+    "unavailable": 0
+   },
+   "sha256": "088b4a29e13a5ccc037f8b2a32199303a2c79b919ec573e28d7f6584116c8567",
+   "sha256_scope": "ordered_exercise_file_hash_manifest",
+   "exercise_parent_id": "ocw_6_041sc:tut02"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_tut03",
+   "title": "Tutorial 3",
+   "role": "practice",
+   "ord": 58,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/problem-sets/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "expectation_variance",
+     "w": 0.5
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "exercise_count": 2,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 0,
+    "unavailable": 2
+   },
+   "sha256": "3996d3ec416eae3ce05104fb4439097a44fd273b26a2cd89a67b626875a5f8dc",
+   "sha256_scope": "ordered_exercise_file_hash_manifest",
+   "exercise_parent_id": "ocw_6_041sc:tut03"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_tut04",
+   "title": "Tutorial 4",
+   "role": "practice",
+   "ord": 59,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_tut04/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "normal_distribution",
+     "w": 0.5
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.25
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "aa09d3f007f02e1ff7cbf05a075aaada38275df181e1e801eda4fd0a4b327db3",
+   "corpus_path": "ocw_6_041sc/tutorials/1385ea6ef12369f8bc004488916b2aa8_MIT6_041SCF13_tut04.pdf",
+   "exercise_count": 2,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 1,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_tut05",
+   "title": "Tutorial 5",
+   "role": "practice",
+   "ord": 60,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_tut05/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "cdf",
+     "w": 0.25
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "0de7eddb0fde16c024b98752a01a7e0974f84fcbf68955d3ebd63e6a4c692a41",
+   "corpus_path": "ocw_6_041sc/tutorials/1714a3d9737e85801728b2a184a0f9e4_MIT6_041SCF13_tut05.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_tut06",
+   "title": "Tutorial 6",
+   "role": "practice",
+   "ord": 61,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_tut06/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.25
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "03f13e913cb53e4bc0050e60d5b874abbbbad5fbb6504fd7a8abafc625cab08a",
+   "corpus_path": "ocw_6_041sc/tutorials/04213fc89c68951ea01641479e257646_MIT6_041SCF13_tut06.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_tut07",
+   "title": "Tutorial 7",
+   "role": "practice",
+   "ord": 62,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_tut07/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "geometric_negative_binomial",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "5bc15fd1d9f3d417d64e07b5a056ffe35743306ed3b8a54f16f9560b5e2c91e2",
+   "corpus_path": "ocw_6_041sc/tutorials/5f47fa756042808e730bdcd833a71d61_MIT6_041SCF13_tut07.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 1,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_tut08",
+   "title": "Tutorial 8",
+   "role": "practice",
+   "ord": 63,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_tut08/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.5
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "6643a120ae20af671b268637b25388b41d7c4b4044e983c9e863abc5df389325",
+   "corpus_path": "ocw_6_041sc/tutorials/15ce1578da9bc9b0ea8fd9a7a990e57b_MIT6_041SCF13_tut08.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_tut09",
+   "title": "Tutorial 9",
+   "role": "practice",
+   "ord": 64,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_tut09/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "markov_chains_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "9151dbd63598620ffa712a95f8b64dd0750cdd442fdce662e86365927b21a227",
+   "corpus_path": "ocw_6_041sc/tutorials/7e899706c2991aec4b95eb483fc7c22d_MIT6_041SCF13_tut09.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 2
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_tut10",
+   "title": "Tutorial 10",
+   "role": "practice",
+   "ord": 65,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_tut10/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "markov_chains_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "8e997b5fbe70249bb7f11638b941b9186590704f966b39b77fb101133e61fc58",
+   "corpus_path": "ocw_6_041sc/tutorials/6ec54769568e5dbafa384fcc5fee0b16_MIT6_041SCF13_tut10.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 2
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_practice_tut11",
+   "title": "Tutorial 11",
+   "role": "practice",
+   "ord": 66,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_tut11/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.25
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "50082179ce5118d7ada8054ccadd5ca8c81cefb33091fd1b085b03a4164cbcad",
+   "corpus_path": "ocw_6_041sc/tutorials/cdaa922a4c6a42502d590c1c3a9c6c41_MIT6_041SCF13_tut11.pdf",
+   "exercise_count": 2,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_l01",
+   "title": "Probability models and sample spaces",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l01/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "d9538a403bd0390f54f3f1c6edec12a49777821facb459f1e6004744fe5498b0",
+   "corpus_path": "ocw_6_041sc/lecture_notes/ff296575da32c406c2e56131e1e38997_MIT6_041SCF13_L01.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_l02",
+   "title": "Conditioning and Bayes' rule",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l02/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "261a03813dbf289eb81dd78ce487fba332958ec5502526a7843df2a2de16ef52",
+   "corpus_path": "ocw_6_041sc/lecture_notes/a1462fa23de9d08c0dfd233a57278fed_MIT6_041SCF13_L02.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_l03",
+   "title": "Independence",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l03/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "2ac46c0ef60bc554acfce65eaf5a43e0b784f0288774aff62112125ef5ff7c0a",
+   "corpus_path": "ocw_6_041sc/lecture_notes/a2015627268f4846eb3b1368623ce46f_MIT6_041SCF13_L03.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_l04",
+   "title": "Counting",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l04/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.5
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "512a15facda793bb10ac54b55f7ad0c15b1a3dbf6ac2f0e89d8b458f1ab5737f",
+   "corpus_path": "ocw_6_041sc/lecture_notes/17ea1d60167279b01569bc6dcd030966_MIT6_041SCF13_L04.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_l05",
+   "title": "Discrete random variables",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l05/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.25
+    },
+    {
+     "skill": "cdf",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "c7a75287b315b88c7047b447d71bf5fe8e2ddfe721fe89dd2f56e04aefcac54d",
+   "corpus_path": "ocw_6_041sc/lecture_notes/e49cdbaf3129125869700c46aa661fa1_MIT6_041SCF13_L05.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_l06",
+   "title": "Discrete random variables and joint PMFs",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l06/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.25
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "a2adfd90bc3f9e5ceccef851fd5d8b922b7099b37fa1786fbeb6ba039e0a4dfb",
+   "corpus_path": "ocw_6_041sc/lecture_notes/9866bcafa1403ea4163ec3c6b31a53c0_MIT6_041SCF13_L06.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_l08",
+   "title": "Continuous random variables",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l08/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.25
+    },
+    {
+     "skill": "cdf",
+     "w": 0.15
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "e3bf20b5aaa40c0c4742254f74de3f655957099beb6113d44ed6d668134d43c7",
+   "corpus_path": "ocw_6_041sc/lecture_notes/7c4bf7cd98bf19b40e9965ee27d79c89_MIT6_041SCF13_L08.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_l09",
+   "title": "Joint continuous distributions",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l09/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.25
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "79f92c77476b3cff4cba4bd215c132f166a1e0b820ef44b806479be089e9706a",
+   "corpus_path": "ocw_6_041sc/lecture_notes/0e64d4c45353c6ed659a2f5969407843_MIT6_041SCF13_L09.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_l12",
+   "title": "Iterated expectations",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l12/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "expectation_variance",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "f02657ecf841a0cd82824a8fb8888758dda2552897c15538dfe8128f45432ad9",
+   "corpus_path": "ocw_6_041sc/lecture_notes/e3e0a97e8298a57f911e24c304008870_MIT6_041SCF13_L12.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_l13",
+   "title": "Bernoulli process",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l13/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "binomial_distribution",
+     "w": 0.5
+    },
+    {
+     "skill": "geometric_negative_binomial",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "72d07b2f66b85aa02ddc966587e34199bdd6ee39fd7e1f21c31677c936233693",
+   "corpus_path": "ocw_6_041sc/lecture_notes/7b9979e4868029c95f7d54b03d7d1175_MIT6_041SCF13_L13.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_l14",
+   "title": "Poisson process, part 1",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l14/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.5
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "e720fdd97b41ea19e55f55911d8a5ee468b49fc9bdae587c2d616d53a37c7ca5",
+   "corpus_path": "ocw_6_041sc/lecture_notes/9135c378ced3fd5f2709ab80d7d67818_MIT6_041SCF13_L14.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_l15",
+   "title": "Poisson process, part 2",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l15/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.5
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "73d60b3aa3a9e891432b9e3d9962130d2b1f30d5afb87efd4c7c1e96edcf0d18",
+   "corpus_path": "ocw_6_041sc/lecture_notes/92100e282f5ebf4991bb732cdf9d6902_MIT6_041SCF13_L15.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_l16",
+   "title": "Markov chains",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l16/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "markov_chains_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "9537e6b6c9a86bd566b8a31faa0d9c920829132571a5631d78aada9c94c4ca1b",
+   "corpus_path": "ocw_6_041sc/lecture_notes/290daad9889bbffb3b9c1c29f5028f98_MIT6_041SCF13_L16.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_l19",
+   "title": "Weak law of large numbers",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l19/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_inequalities",
+     "w": 0.5
+    },
+    {
+     "skill": "central_limit_theorem",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "0c7585c432d8ec04c19134c707dde42a6cc5c85bfaf4bf2f510035a452ad9be2",
+   "corpus_path": "ocw_6_041sc/lecture_notes/d569abb143b22f469a09ff218cb3383c_MIT6_041SCF13_L19.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_l20",
+   "title": "Central limit theorem",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l20/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "normal_distribution",
+     "w": 0.5
+    },
+    {
+     "skill": "central_limit_theorem",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "cb2bdd06c65497a353d7b3900bb09be3d325096525725839dc2898a159e7514c",
+   "corpus_path": "ocw_6_041sc/lecture_notes/e2d51b7d3f67afbc118dbb3478276ec5_MIT6_041SCF13_L20.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_l21",
+   "title": "Bayesian statistical inference",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l21/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "f3caff9449b7db73157cd8ec5c62f7619de9792e3ec663dee56cca7d29e46202",
+   "corpus_path": "ocw_6_041sc/lecture_notes/e581867107d8494749a2ced11ad812ff_MIT6_041SCF13_L21.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_6_041sc_l23",
+   "title": "Classical statistical inference",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l23/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.5
+    },
+    {
+     "skill": "point_estimation_unbiased",
+     "w": 0.25
+    },
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_041sc",
+   "sha256": "fc987ef25c1610cd8ad72ef8112c4e44dd543f63198f63ca952bee24dfb68a81",
+   "corpus_path": "ocw_6_041sc/lecture_notes/6e8de3b1fae4b6dd8b6a677c70fd90b8_MIT6_041SCF13_L23.pdf"
+  }
+ ]
+}

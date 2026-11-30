@@ -356,18 +356,22 @@
    "role": "teach",
    "ord": 160,
    "url": "https://www.gov.uk/service-manual/user-research/analyse-a-research-session",
-   "licence": "OGL-UK-3.0",
+   "licence": "OGL v3.0",
    "from_source": "xsrc_62e19cf2d530",
    "covers": [
     {
      "skill": "fnd_synthesis_and_affinity_mapping",
-     "w": 0.6
+     "w": 0.5
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+    "tagged_by": "manual"
+   },
+   "nc": false,
+   "sha256": "683c08d9c08d235b8575f10b4aa74626eb3913118a7911f3941eec7b21c6eb18",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research"
   },
   {
    "id": "fnd_r_516ccbf4917f",
@@ -375,18 +379,22 @@
    "role": "teach",
    "ord": 167,
    "url": "https://www.gov.uk/service-manual/user-research/find-user-research-participants",
-   "licence": "OGL-UK-3.0",
+   "licence": "OGL v3.0",
    "from_source": "xsrc_516ccbf4917f",
    "covers": [
     {
      "skill": "fnd_recruiting_interviewees",
-     "w": 0.8
+     "w": 0.5
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+    "tagged_by": "manual"
+   },
+   "nc": false,
+   "sha256": "6130e0a9647e947f22c71bc819cdc5d371cafb69ab1fd79b191ae6f8988d3b5b",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research"
   },
   {
    "id": "fnd_r_266881115d4f",
@@ -394,7 +402,7 @@
    "role": "teach",
    "ord": 187,
    "url": "https://www.gov.uk/service-manual/user-research/using-in-depth-interviews",
-   "licence": "OGL-UK-3.0",
+   "licence": "OGL v3.0",
    "from_source": "xsrc_266881115d4f",
    "covers": [
     {
@@ -403,13 +411,21 @@
     },
     {
      "skill": "fnd_avoiding_leading_questions",
-     "w": 0.3
+     "w": 0.25
+    },
+    {
+     "skill": "fnd_follow_ups",
+     "w": 0.15
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+    "tagged_by": "manual"
+   },
+   "nc": false,
+   "sha256": "2e31f1de094104fd77be1c8acd88f06f09b7b4ec766920f5d3d32d548d165534",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research"
   },
   {
    "id": "fnd_r_190edac416fd",
@@ -428,6 +444,33 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_f77dc8d56e1d",
+   "title": "User research in alpha",
+   "role": "teach",
+   "ord": 190,
+   "url": "https://www.gov.uk/service-manual/user-research/user-research-in-alpha",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "29b7f0a094eccfecf4dd6f166c578e6d88de9b28f0d240c7cdaa12d0679fc756",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_paper_prototypes",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
    }
   }
  ]
