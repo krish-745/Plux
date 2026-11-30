@@ -7,7 +7,7 @@ import '@/funda/register'
 import TabBar from '@/base/TabBar'
 import ArenaScreen from './ArenaScreen'
 import NotebookScreen from './NotebookScreen'
-import { MOCK, ROOMS, mark, saveable, sprintFor } from './arena'
+import { MOCK, ROOMS, mark, saveable, sessionOf, sprintFor } from './arena'
 import { Mvp } from './edition'
 import { accept, after, decline, file, notebook, resetNotebook, saveMistake, undo } from './notebook'
 
@@ -109,6 +109,13 @@ describe('the pages', () => {
     expect(screen.getByText(/I’m your interviewer/)).toBeTruthy()
     expect(container.querySelector('.pill.accent')?.textContent).toContain('I’m ready')
     expect(keys(container)).toBe(1)
+  })
+  it('a role play plays its own part: the pitch room steps out as an investor', () => {
+    go('arena/room/pitch')
+    mvp(<ArenaScreen />)
+    expect(screen.getByText(/I’m an investor/)).toBeTruthy()
+    expect(sessionOf('pitch').criteria.map((c) => c.name)).toEqual(['The problem', 'Who pays', 'The moat'])
+    expect(sessionOf('nope')).toBe(sessionOf('tech'))
   })
   it('Notebook shows the page filed by skill, with Plux’s proposal as its one key', () => {
     go('notebook/ds')

@@ -9,13 +9,14 @@
  * The voice is a script. Holding to talk plays the sample student's answer; nothing listens (VOX-06, PS §5).
  */
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import type { Exchange } from './arena'
 import { Character, MockFlag, PastResults, RubricReport, SaveMistake, ScenarioCard, TalkControl, Timer, Transcript, TurnCount, clock, type TalkState, type Turn } from '@/base/ds/Arena'
 import { StepLoader } from '@/base/ds/States'
 import { Keys, Lock, Mic, Tick } from '@/base/ds/glyphs'
 import { MascotIcon } from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
-import { GOAL, GRADING_STEPS, CRITERIA, HINT_RUNGS, MOCK, OA, PRACTICE, REFLEX, ROOMS, SCRIPT, addResult, arena, mark, roomById, saveable, sprintFor, type Answers } from './arena'
+import { GOAL, GRADING_STEPS, HINT_RUNGS, MOCK, OA, PRACTICE, REFLEX, ROOMS, addResult, arena, mark, roomById, saveable, sessionOf, sprintFor, type Answers } from './arena'
 import { isSaved, notebook, saveMistake } from './notebook'
 import './places.css'
 
@@ -361,9 +362,10 @@ const wordsOf = (s: string) => s.split(' ')
 
 function TalkRoom({ id }: { id: string }) {
   const room = roomById(id)!
+  const { script: SCRIPT, criteria, topic } = sessionOf(id)
   const sub = location.hash.split('/')[3]
   const [phase, setPhase] = useState<'ready' | 'live' | 'grading' | 'report'>(sub === 'report' ? 'report' : 'ready')
-  const [turns, setTurns] = useState<Turn[]>(() => (sub === 'report' ? fullTranscript() : []))
+  const [turns, setTurns] = useState<Turn[]>(() => (sub === 'report' ? fullTranscript(SCRIPT) : []))
   const [talk, setTalk] = useState<TalkState>('idle')
   const [mode, setMode] = useState<'voice' | 'text'>('voice')
   const [draft, setDraft] = useState('')
@@ -458,7 +460,7 @@ function TalkRoom({ id }: { id: string }) {
       setGradeAt(k)
       if (k >= GRADING_STEPS.length) {
         window.clearInterval(t)
-        addResult({ room: id, title: `${room.role.title}: rate limiter`, state: 'done', agreed: 'Solid on 2 of 3 agreed', level: 3 })
+        addResult({ room: id, title: `${room.role.title}: ${topic}`, state: 'done', agreed: 'Graded 3 times', level: 3 })
         after(500, () => setPhase('report'))
       }
     })
@@ -516,7 +518,7 @@ function TalkRoom({ id }: { id: string }) {
             ))}
             <span className="an-chip is-cap">Practice score, capped</span>
           </div>
-          <Character state="step-out" role={room.role} mins={room.mins} onReady={begin} />
+          <Character state="step-out" role={room.role} mins={room.mins} as={room.as?.[0]} onReady={begin} />
           <p className="an-meta mv-ready-note">
             <Mic /> Hold the key or <kbd className="ui-kbd">Space</kbd> to talk. You can type instead at any point.
           </p>
@@ -543,7 +545,7 @@ function TalkRoom({ id }: { id: string }) {
         <RoomBar leave="Arena" />
         <div className="mv-report">
           <Character state="back" role={room.role} />
-          <RubricReport title={`${room.role.title}: rate limiter`} criteria={CRITERIA} onPractise={() => {
+          <RubricReport title={`${room.role.title}: ${topic}`} criteria={criteria} onPractise={() => {
               /* Another round, from the top: the same room is where trade-offs get practised. */
               setTurns([])
               setStep(0)
@@ -577,7 +579,7 @@ function TalkRoom({ id }: { id: string }) {
       </div>
       <footer className="mv-talkbar">
         {mode === 'voice' ? (
-          <TalkControl mode="push" state={talk === 'idle' && used > 0 && turns[turns.length - 1]?.cut ? 'interrupted' : talk} onPress={press} />
+          <TalkControl mode="push" them={room.as?.[1]} state={talk === 'idle' && used > 0 && turns[turns.length - 1]?.cut ? 'interrupted' : talk} onPress={press} />
         ) : (
           <form
             className="mv-type an-raised"
@@ -619,7 +621,7 @@ function TalkRoom({ id }: { id: string }) {
 }
 
 /** For opening a past report directly: the whole script, as it went. */
-function fullTranscript(): Turn[] {
+function fullTranscript(SCRIPT: Exchange[]): Turn[] {
   const out: Turn[] = []
   SCRIPT.forEach((x, i) => {
     out.push({ who: 'them', text: x.them, at: clock(i * 70 + 4) })

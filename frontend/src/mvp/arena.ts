@@ -18,6 +18,8 @@ export interface Room {
   /** MOD-11: offered first, also offered, or only on request (MOD-12). */
   offer: 'first' | 'also' | 'ask'
   mins: number
+  /** The part Plux plays, for its step-out line, and the short name on the talk control. */
+  as?: [string, string]
 }
 
 export const GOAL = 'Backend engineer'
@@ -27,6 +29,7 @@ export const OA = { title: 'Online assessment mock', window: '14 Dec', daysTo: 1
 export const ROOMS: Room[] = [
   {
     id: 'tech',
+    as: ['your interviewer', 'Interviewer'],
     kind: 'interview',
     role: { glyph: 'T', kind: 'interviewer', title: 'Technical round', who: 'Backend interviewer at a product company' },
     brief: 'Design a rate limiter out loud. It pushes on trade-offs and on what breaks.',
@@ -45,6 +48,7 @@ export const ROOMS: Room[] = [
   },
   {
     id: 'viva',
+    as: ['your examiner', 'Examiner'],
     kind: 'interview',
     role: { glyph: 'V', kind: 'prof', title: 'Project viva', who: 'Asks about the chat app you built' },
     brief: 'Explain one design choice in your own project, then defend it.',
@@ -54,6 +58,7 @@ export const ROOMS: Room[] = [
   },
   {
     id: 'pitch',
+    as: ['an investor', 'Investor'],
     kind: 'roleplay',
     role: { glyph: '₹', kind: 'investor', title: 'Seed pitch', who: 'An angel who has heard 40 pitches this month' },
     brief: 'Two minutes to pitch, then questions. It ends at 12 turns.',
@@ -63,6 +68,7 @@ export const ROOMS: Room[] = [
   },
   {
     id: 'prof',
+    as: ['the professor', 'Professor'],
     kind: 'roleplay',
     role: { glyph: 'P', kind: 'prof', title: 'Meet a professor', who: 'Runs a systems lab; you want a summer project' },
     brief: 'Ask for a project in five minutes without wasting theirs.',
@@ -181,3 +187,57 @@ export const arena = proxy({
 export function addResult(r: Omit<ArenaResult, 'id' | 'when'>) {
   arena.results.unshift({ ...r, id: `r${Date.now()}`, when: 'Just now' })
 }
+
+/* ---------- Each room's own script and rubric (M5 to M8). Rooms without one use the technical round's ---------- */
+
+export interface Session {
+  topic: string
+  script: Exchange[]
+  criteria: Criterion[]
+}
+export const SESSIONS: Record<string, Session> = {
+  tech: { topic: 'rate limiter', script: SCRIPT, criteria: CRITERIA },
+  viva: {
+    topic: 'your chat app',
+    script: [
+      { them: 'Tell me one design choice in your chat app you’d defend.', you: 'I used WebSockets instead of polling, so messages arrive in under a second.' },
+      { them: 'What did that cost you?', you: 'Each connection stays open, so the server holds more memory per user.' },
+      { them: 'How many users before that hurts?', you: 'I didn’t measure it. Maybe a few thousand on one box?' },
+      { them: 'Fair. That’s the viva. Thanks.', you: '' }
+    ],
+    criteria: [
+      { name: 'Owns the choice', grades: [3, 3, 3], quote: 'I used WebSockets instead of polling.', why: 'Named it and the reason.' },
+      { name: 'Knows the cost', grades: [3, 2, 3], quote: 'Each connection stays open.', why: 'Said what it costs, in plain terms.' },
+      { name: 'Numbers', grades: [1, 1, 2], quote: 'I didn’t measure it.', why: 'No measurement behind the guess.' }
+    ]
+  },
+  pitch: {
+    topic: 'seed pitch',
+    script: [
+      { them: 'You have two minutes. What are you building?', you: 'A study buddy that plans your week around your real exam dates.' },
+      { them: 'Who pays for it?', you: 'Students, about a hundred rupees a month. Maybe colleges later.' },
+      { them: 'Why won’t a big app just copy you?', you: 'Hmm. We know each college’s calendar and syllabus, and that takes time to build.' },
+      { them: 'Okay. I’ve heard enough. Thank you.', you: '' }
+    ],
+    criteria: [
+      { name: 'The problem', grades: [3, 3, 4], quote: 'Plans your week around your real exam dates.', why: 'One sentence, and specific.' },
+      { name: 'Who pays', grades: [2, 2, 3], quote: 'About a hundred rupees a month.', why: 'A price, no proof anyone pays it.' },
+      { name: 'The moat', grades: [1, 3, 3], quote: 'That takes time to build.', why: 'The three gradings disagree here.' }
+    ]
+  },
+  prof: {
+    topic: 'a summer project',
+    script: [
+      { them: 'You wanted to talk about a project. Go ahead.', you: 'I read your paper on cache-aware scheduling and want to try it on ARM boards.' },
+      { them: 'What would you do in the first two weeks?', you: 'Reproduce your main graph on one board, then change one thing.' },
+      { them: 'And if it doesn’t reproduce?', you: 'Then that’s my first finding, and I’d write down why.' },
+      { them: 'Good. Send me a one-page plan.', you: '' }
+    ],
+    criteria: [
+      { name: 'Did the reading', grades: [3, 4, 3], quote: 'I read your paper on cache-aware scheduling.', why: 'Named the work, not a field.' },
+      { name: 'A first step', grades: [3, 3, 3], quote: 'Reproduce your main graph on one board.', why: 'Small and checkable.' },
+      { name: 'Handles a no', grades: [3, 3, 4], quote: 'Then that’s my first finding.', why: 'Turned a failure into a result.' }
+    ]
+  }
+}
+export const sessionOf = (id: string) => SESSIONS[id] ?? SESSIONS.tech!

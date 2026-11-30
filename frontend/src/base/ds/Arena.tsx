@@ -149,12 +149,13 @@ const TALK: Record<TalkState, { b: string; s: (m: TalkMode) => ReactNode }> = {
   idle: { b: 'Hold to talk', s: (m) => (m === 'push' ? <>Or hold <kbd className="ui-kbd">Space</kbd></> : 'Hands-free is off') },
   listening: { b: 'Listening', s: (m) => (m === 'push' ? 'Let go when you’re done' : 'Pause to hand over') },
   thinking: { b: 'Thinking', s: () => 'About your answer' },
-  speaking: { b: 'Interviewer', s: (m) => (m === 'free' ? 'Talk over it to cut in' : 'Hold to cut in') },
+  speaking: { b: 'Speaking', s: (m) => (m === 'free' ? 'Talk over it to cut in' : 'Hold to cut in') },
   interrupted: { b: 'You cut in', s: () => 'It stopped. Your turn' },
   failed: { b: 'Mic is off', s: () => 'Type your answer instead' }
 }
 
-export function TalkControl({ mode = 'push', state = 'idle', still, onPress }: { mode?: TalkMode; state?: TalkState; still?: boolean; onPress?: (down: boolean) => void }) {
+/** `them` names who is speaking in the speaking state (the role Plux plays). */
+export function TalkControl({ mode = 'push', state = 'idle', still, them = 'Interviewer', onPress }: { mode?: TalkMode; state?: TalkState; still?: boolean; them?: string; onPress?: (down: boolean) => void }) {
   const t = TALK[state]
   const live = state === 'listening' || state === 'speaking'
   /* The level is the part's one loop: it holds still while the tab is hidden (and under reduced motion, in CSS). */
@@ -197,7 +198,7 @@ export function TalkControl({ mode = 'push', state = 'idle', still, onPress }: {
             {state === 'listening' || state === 'interrupted' ? <Stop /> : state === 'speaking' || state === 'thinking' ? <MascotIcon size={22} /> : <Mic />}
           </button>
           <div className="an-talk-body" aria-live="polite">
-            <b>{t.b}</b>
+            <b>{state === 'speaking' ? them : t.b}</b>
             <small>{t.s(mode)}</small>
           </div>
           {state === 'thinking' ? (
@@ -247,7 +248,8 @@ export function Transcript({ turns, them = 'Interviewer' }: { turns: Turn[]; the
 
 export type CharacterState = 'step-out' | 'in' | 'back'
 
-export function Character({ state, role, mins = 15, onReady }: { state: CharacterState; role: Role; mins?: number; onReady?: () => void }) {
+/** `as` names the part Plux plays, in the step-out line ("your interviewer", "an investor"). */
+export function Character({ state, role, mins = 15, as = 'your interviewer', onReady }: { state: CharacterState; role: Role; mins?: number; as?: string; onReady?: () => void }) {
   if (state === 'in') {
     return (
       <span className="an an-role-badge an-quiet" aria-label={`Plux, playing ${role.title}`}>
@@ -262,7 +264,7 @@ export function Character({ state, role, mins = 15, onReady }: { state: Characte
   return (
     <div className="an an-stepout an-raised">
       <MascotIcon size={34} className="an-plux" />
-      <p>{state === 'step-out' ? `For ${mins} minutes I’m your interviewer, and I won’t be nice.` : 'Back to me. Your report is below.'}</p>
+      <p>{state === 'step-out' ? `For ${mins} minutes I’m ${as}, and I won’t be nice.` : 'Back to me. Your report is below.'}</p>
       {state === 'step-out' && (
         <button type="button" className="pill small accent" onClick={onReady}>
           I’m ready
