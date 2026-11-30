@@ -125,6 +125,8 @@ const aboutThis = (t: string) => /\b(this|it|that|here)\b/.test(t)
 /** Answers about the selected subject, or null to fall through to the plan replies. */
 export function aboutSubject(raw: string, s: Subject): Reply | null {
   const t = raw.toLowerCase()
+  /* "Why this order?" is about the plan's order, not the selected thing, whatever "this" points at. */
+  if (/\bthis order\b/.test(t)) return null
   const named = cardNamed(t)
   if (named && s.kind === 'card' && named.id !== s.id) return null
   if (!aboutThis(t) && !named) return null

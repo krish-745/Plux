@@ -72,3 +72,10 @@ describe('the agent conversation', () => {
     expect(agent.turns).toHaveLength(0)
   })
 })
+
+describe('what is selected', () => {
+  it('"Why this order?" stays a plan question while a card is selected', async () => {
+    const { aboutSubject } = await import('@/mvp/dock')
+    expect(aboutSubject('Why this order?', { kind: 'card', label: 'Recursion', id: 'recursion' })).toBeNull()
+  })
+})

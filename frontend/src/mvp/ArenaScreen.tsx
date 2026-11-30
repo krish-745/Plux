@@ -18,6 +18,7 @@ import { Keys, Lock, Mic, Tick } from '@/base/ds/glyphs'
 import { MascotIcon } from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
+import { VoiceOrb } from '@/agent/VoiceRoom'
 import { GOAL, GRADING_STEPS, HINT_RUNGS, MOCK, OA, PRACTICE, REFLEX, ROOMS, addResult, arena, mark, roomById, saveable, sessionOf, sprintFor, type Answers } from './arena'
 import { isSaved, notebook, saveMistake } from './notebook'
 import './places.css'
@@ -581,8 +582,9 @@ function TalkRoom({ id }: { id: string }) {
       <div className="mv-stage" ref={tail}>
         <Transcript turns={turns} them={room.role.title} />
       </div>
-      {/* Fork D's shared VoiceRoom orb replaces the TalkControl below after the merge; keep this slot. */}
+      {/* Plux's voice orb (src/agent/VoiceRoom): the same four moods as Talk, its face kept Focused in a room (MOOD-05). */}
       <footer className="mv-talkbar" data-voiceroom-slot>
+        {mode === 'voice' && <VoiceOrb size={96} mood={talk === 'idle' ? (used > 0 && turns[turns.length - 1]?.cut ? 'interrupted' : 'ready') : talk === 'failed' ? 'failed' : talk === 'interrupted' ? 'interrupted' : talk} />}
         {mode === 'voice' ? (
           <TalkControl mode="push" them={room.as?.[1]} state={talk === 'idle' && used > 0 && turns[turns.length - 1]?.cut ? 'interrupted' : talk} onPress={press} />
         ) : (

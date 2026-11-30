@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTrack } from '@/base/store'
 import { agent } from './agent'
+import { dock } from '@/mvp/dock'
 import AgentSidebar from './AgentSidebar'
 import { Sweep, type SweepHandle } from './fx'
 import Spotlight from './spot'
@@ -28,6 +29,13 @@ export default function AgentLayer({ look, setLook }: { look: SurfaceLook; setLo
     if (agent.swaps !== swaps.current && agent.open) sweep.current?.play()
     swaps.current = agent.swaps
   }, [agent.swaps, agent.open])
+
+  /* What's selected belongs to the page it was selected on: a new place starts with nothing selected. */
+  useEffect(() => {
+    const clear = () => (dock.subject = null)
+    addEventListener('hashchange', clear)
+    return () => removeEventListener('hashchange', clear)
+  }, [])
 
   const [proto] = useState(() => typeof location !== 'undefined' && new URLSearchParams(location.search).has('dev') && new URLSearchParams(location.search).get('proto') === 'agent')
   return (
