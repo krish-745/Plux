@@ -45,5 +45,12 @@ def test_written_bytes_and_key_distribution():
     assert encoded(generate(0)) == expected
 
 
+def test_difficulty_distribution():
+    items = generate(0)
+    counts = Counter(item["difficulty_raw"] for item in items)
+    assert max(counts.values()) <= .4 * len(items)
+    assert all(len(set(counts) & set(range(lo, hi + 1))) >= 3 for lo, hi in ((4, 7), (8, 11), (12, 16)))
+
+
 def encoded(items):
     return "".join(json.dumps(x, ensure_ascii=False, sort_keys=True) + "\n" for x in sorted(items, key=lambda x: x["id"])).encode("utf-8")

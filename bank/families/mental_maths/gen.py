@@ -1,11 +1,13 @@
 """Generate a deterministic arithmetic sprint without external services.
 
-Difficulty rule: direct integer operations score 4; fractional or decimal
-arithmetic scores 8; combined percentage calculations score 12. Each score
-rates concepts, length, insight and calculation equally.
+Difficulty rule: concepts and length count operations and grouped expressions;
+insight distinguishes direct arithmetic, fraction/decimal work and combined
+operations; calculation counts carry/borrow, large operands and decimal places.
+Grouped expressions add a length step for a large inner operand.
 """
 from fractions import Fraction
 from random import Random
+import re
 
 from bank.common import write_items
 
@@ -53,13 +55,34 @@ def cases(seed):
                 yield skill, level, text, result
 
 
+def difficulty(expression, skill):
+    nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", expression)]
+    if "(" in expression:
+        magnitude = nums[1] if "%" in expression else nums[0]
+        multiplier = nums[0] if "%" in expression else nums[1]
+        return {"concepts": 3, "length": 3 + (magnitude >= 60), "insight": 3,
+                "calculation": 3 + (multiplier >= (60 if "%" in expression else 15))}
+    if " of " in expression:
+        return {"concepts": 2, "length": 1, "insight": 1,
+                "calculation": 1 + (nums[0] >= 5) + (nums[-1] >= 500)}
+    if "." in expression or " * " in expression or " / " in expression:
+        return {"concepts": 2, "length": 2, "insight": 2,
+                "calculation": 1 + (nums[0] >= (4 if "." in expression else 40))
+                + (nums[0] >= (7 if "." in expression else 60))
+                + ((nums[1] % 1 != 0) if "." in expression else nums[1] >= 10)}
+    a, b = map(int, nums)
+    carry = a % 10 + b >= 10 if "+" in expression else a % 10 < b
+    return {"concepts": 1, "length": 1, "insight": 1,
+            "calculation": 1 + carry + (a >= 70)}
+
+
 def generate(seed=0):
     items = []
     rng = Random(seed + 917)
     key_offset, mcq_count = rng.randrange(4), 0
     for skill, level, expression, answer in cases(seed):
         n = len(items)
-        part = {k: level for k in ("concepts", "length", "insight", "calculation")}
+        part = difficulty(expression, skill)
         item = {"id": f"g_mental_maths_{n + 1:04d}", "family": "mental_maths",
                 "question_text": f"Calculate {expression}.", "solution": f"Evaluating the expression gives {sprint(answer)}.",
                 "tests": [{"skill": skill, "w": 1}], "difficulty_parts": part,
