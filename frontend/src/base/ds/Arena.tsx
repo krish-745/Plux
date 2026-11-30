@@ -14,7 +14,8 @@ import './arena-notebook.css'
 export type Role = { glyph: string; kind?: 'interviewer' | 'investor' | 'prof'; title: string; who: string }
 export type ScenarioState = 'offered' | 'not-offered' | 'text-only'
 
-export function ScenarioCard({ role, brief, chips, state = 'offered', onStart }: { role: Role; brief: string; chips: string[]; state?: ScenarioState; onStart?: () => void }) {
+/** `primary` makes Start the paper button; a page with several cards sets it on one at most (one key per view). */
+export function ScenarioCard({ role, brief, chips, state = 'offered', primary = true, cap = true, foot, onStart }: { role: Role; brief: string; chips: string[]; state?: ScenarioState; primary?: boolean; cap?: boolean; foot?: string; onStart?: () => void }) {
   const off = state === 'not-offered'
   return (
     <article className={cx('an an-scenario an-raised', { 'is-off': off })} aria-label={role.title}>
@@ -39,7 +40,7 @@ export function ScenarioCard({ role, brief, chips, state = 'offered', onStart }:
             <Keys /> Text, no mic
           </span>
         )}
-        <span className="an-chip is-cap">Practice only</span>
+        {cap && <span className="an-chip is-cap">Practice only</span>}
       </div>
       <div className="an-scenario-foot">
         {off ? (
@@ -51,8 +52,8 @@ export function ScenarioCard({ role, brief, chips, state = 'offered', onStart }:
           </>
         ) : (
           <>
-            <span className="an-meta">{state === 'text-only' ? 'You type, it reads' : 'Voice, or type any time'}</span>
-            <button type="button" className="pill small accent" onClick={onStart}>
+            <span className="an-meta">{foot ?? (state === 'text-only' ? 'You type, it reads' : 'Voice, or type any time')}</span>
+            <button type="button" className={cx('pill small', { accent: primary })} onClick={onStart}>
               Start
             </button>
           </>
@@ -415,7 +416,7 @@ export function SaveMistake({ q, saved, onSave }: { q: string; saved: boolean; o
       <p>{q}</p>
       {saved ? (
         <span className="ui-status" data-state="done" role="status">
-          Saved to notes
+          Saved to notebook
         </span>
       ) : (
         <button type="button" className="pill small" onClick={onSave}>

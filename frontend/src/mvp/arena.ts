@@ -1,0 +1,183 @@
+/**
+ * Arena on /mvp (PRD v2 §3.3 MOD-10 to MOD-12, MOCK-01, M3 to M9; §3.14; NB-04). Sample data and the rules code owns:
+ * what's offered for the goal, how a timed mock is marked, which answers may be saved afterwards, and the scripted
+ * interview the room plays. No model and no microphone: the "voice" is a script (VOX-06, PS §5).
+ */
+import { proxy } from 'valtio/vanilla'
+import type { Criterion, Role } from '@/base/ds/Arena'
+
+/* ---------- What's offered (MOD-11, for the backend engineer goal) ---------- */
+
+export type Kind = 'mock' | 'interview' | 'practice' | 'roleplay'
+export interface Room {
+  id: string
+  kind: Kind
+  role: Role
+  brief: string
+  chips: string[]
+  /** MOD-11: offered first, also offered, or only on request (MOD-12). */
+  offer: 'first' | 'also' | 'ask'
+  mins: number
+}
+
+export const GOAL = 'Backend engineer'
+/** MOCK-01: mocks are scheduled before real dates. The window is sample data. */
+export const OA = { title: 'Online assessment mock', window: '14 Dec', daysTo: 12, mins: 20, questions: 5 }
+
+export const ROOMS: Room[] = [
+  {
+    id: 'tech',
+    kind: 'interview',
+    role: { glyph: 'T', kind: 'interviewer', title: 'Technical round', who: 'Backend interviewer at a product company' },
+    brief: 'Design a rate limiter out loud. It pushes on trade-offs and on what breaks.',
+    chips: ['15 min', 'Voice or text'],
+    offer: 'first',
+    mins: 15
+  },
+  {
+    id: 'trees',
+    kind: 'practice',
+    role: { glyph: 'P', title: 'Practice: trees', who: 'From past papers, hints free' },
+    brief: 'Four questions on AVL trees and heaps. Take a nudge whenever you’re stuck.',
+    chips: ['About 8 min', 'Hints on'],
+    offer: 'first',
+    mins: 8
+  },
+  {
+    id: 'viva',
+    kind: 'interview',
+    role: { glyph: 'V', kind: 'prof', title: 'Project viva', who: 'Asks about the chat app you built' },
+    brief: 'Explain one design choice in your own project, then defend it.',
+    chips: ['10 min', 'Voice or text'],
+    offer: 'also',
+    mins: 10
+  },
+  {
+    id: 'pitch',
+    kind: 'roleplay',
+    role: { glyph: '₹', kind: 'investor', title: 'Seed pitch', who: 'An angel who has heard 40 pitches this month' },
+    brief: 'Two minutes to pitch, then questions. It ends at 12 turns.',
+    chips: ['12 turns', 'Voice or text'],
+    offer: 'ask',
+    mins: 15
+  },
+  {
+    id: 'prof',
+    kind: 'roleplay',
+    role: { glyph: 'P', kind: 'prof', title: 'Meet a professor', who: 'Runs a systems lab; you want a summer project' },
+    brief: 'Ask for a project in five minutes without wasting theirs.',
+    chips: ['12 turns', 'Voice or text'],
+    offer: 'ask',
+    mins: 10
+  }
+]
+export const roomById = (id: string) => ROOMS.find((r) => r.id === id)
+
+/* ---------- The timed mock (M4): code marks it ---------- */
+
+export interface MockQ {
+  id: string
+  skill: string
+  q: string
+  options: string[]
+  right: number
+  why: string
+  source: string
+}
+
+export const MOCK: MockQ[] = [
+  { id: 'm1', skill: 'Heaps', q: 'Building a binary heap from n unsorted keys, bottom-up, costs', options: ['O(n)', 'O(n log n)', 'O(log n)', 'O(n²)'], right: 0, why: 'Most nodes sit near the leaves and barely move, so the sum is linear.', source: 'Past paper, 2024' },
+  { id: 'm2', skill: 'AVL rotations', q: 'Insert 1 into the AVL tree 3 → 2 (2 is the left child). Which fixes it?', options: ['Left rotation at 3', 'Right rotation at 3', 'Left-right at 2', 'Nothing, it’s balanced'], right: 1, why: 'Left-left case: one right rotation at the first unbalanced node, 3.', source: 'Past paper, 2023' },
+  { id: 'm3', skill: 'Hashing', q: 'With chaining, a lookup’s expected cost grows with', options: ['The key length only', 'The load factor', 'The table’s age', 'Nothing, always O(1)'], right: 1, why: 'Chains get longer as the table fills, so cost follows n / m.', source: 'Class notes, Lecture 16' },
+  { id: 'm4', skill: 'BST delete', q: 'Deleting a BST node with two children, you swap it with', options: ['Its parent', 'The root', 'Its in-order successor', 'Any leaf'], right: 2, why: 'The successor keeps the order and has at most one child.', source: 'Past paper, 2024' },
+  { id: 'm5', skill: 'Traversals', q: 'Which traversal of a BST prints the keys in sorted order?', options: ['Pre-order', 'In-order', 'Post-order', 'Level order'], right: 1, why: 'Left, node, right visits smaller keys first.', source: 'Past paper, 2022' }
+]
+
+export type Answers = Record<string, number | undefined>
+/** Marked by code. A blank counts as wrong. */
+export function mark(qs: MockQ[], answers: Answers) {
+  const right = qs.filter((q) => answers[q.id] === q.right).map((q) => q.id)
+  return { right: right.length, of: qs.length, wrong: qs.filter((q) => !right.includes(q.id)).map((q) => q.id) }
+}
+/** NB-04: after a mock, only the wrong and the flagged answers offer Save. Never during it. */
+export function saveable(qs: MockQ[], answers: Answers, flagged: string[]) {
+  const { wrong } = mark(qs, answers)
+  return qs.filter((q) => wrong.includes(q.id) || flagged.includes(q.id))
+}
+/** MOCK-01 / ADP-10: under 60% opens a short sprint on the weakest skill. */
+export function sprintFor(qs: MockQ[], answers: Answers) {
+  const { right, of, wrong } = mark(qs, answers)
+  if (right / of >= 0.6) return null
+  const skill = qs.find((q) => q.id === wrong[0])?.skill ?? qs[0]!.skill
+  return { skill, days: 4 }
+}
+
+/* ---------- Practice with hints (R-034, R-130): free, three rungs, labelled by source ---------- */
+
+export interface PracticeQ extends MockQ {
+  hints: [string, string]
+}
+export const PRACTICE: PracticeQ[] = [
+  { ...MOCK[1]!, hints: ['Which side is heavy? That names the case.', 'Left-left: the fix is one rotation, the opposite way, at 3.'] },
+  { ...MOCK[0]!, hints: ['Count how far each level’s nodes can sink.', 'Half the nodes are leaves and sink 0. Add the levels up: about 2n.'] },
+  { ...MOCK[3]!, hints: ['You need a node that keeps the order and is easy to remove.', 'The smallest key in the right subtree has no left child.'] },
+  { ...MOCK[4]!, hints: ['Think of where smaller keys live.', 'Visit left, then the node, then right.'] }
+]
+export const HINT_RUNGS = ['Nudge', 'Worked step', 'Just show me'] as const
+
+/* ---------- The interview script (M5): what the room plays, turn by turn ---------- */
+
+export interface Exchange {
+  /** What the interviewer says. */
+  them: string
+  /** What the sample student says when they hold to talk (no microphone in the prototype). */
+  you: string
+}
+export const SCRIPT: Exchange[] = [
+  { them: 'Design a rate limiter for our public API. Where do you start?', you: 'First, is the limit per user or per API key? And what happens to a request over the limit?' },
+  { them: 'Per key, and over the limit we return 429. Keys can be shared by a whole team.', you: 'Then a token bucket per key in Redis, refilled every second, so short bursts are fine.' },
+  { them: 'Why a bucket and not a sliding window?', you: 'Sliding window is more exact, I think. The bucket is cheaper and allows bursts.' },
+  { them: 'Redis goes down for a minute. What happens?', you: 'Hmm. We could just let requests through? Or keep a small local count on each server.' },
+  { them: 'Good. That’s the round. Thanks.', you: '' }
+]
+/** The reflex lane (§3.4): true whatever the answer was. Never a fact or an opinion. */
+export const REFLEX = ['Okay.', 'Achha, okay.', 'Right.', 'Mm, go on.']
+
+/** Each criterion graded 3 times (04 "agreement rule"); "Edge cases" splits, so it doesn't count. */
+export const CRITERIA: Criterion[] = [
+  { name: 'Problem solving', grades: [3, 3, 4], quote: 'Then a token bucket per key in Redis, refilled every second.', why: 'Picked a real design and placed it.' },
+  { name: 'Trade-offs', grades: [2, 2, 2], quote: 'Sliding window is more exact, I think.', why: 'Named the option, not what it costs.' },
+  { name: 'Clarity', grades: [3, 3, 3], quote: 'First, is the limit per user or per API key?', why: 'Asked before designing.' },
+  { name: 'Edge cases', grades: [1, 3, 4], quote: 'We could just let requests through?', why: 'The three gradings disagree here.' }
+]
+export const GRADING_STEPS = [
+  { label: 'Reading your answers', secs: 1 },
+  { label: 'Grading, 1 of 3', secs: 2 },
+  { label: 'Grading, 2 of 3', secs: 2 },
+  { label: 'Grading, 3 of 3', secs: 2 },
+  { label: 'Checking they agree', secs: 1 }
+]
+
+/* ---------- Results the student has (sample) plus what this session adds ---------- */
+
+export interface ArenaResult {
+  id: string
+  room: string
+  title: string
+  when: string
+  state: 'done' | 'grading' | 'split'
+  agreed?: string
+  level?: number
+}
+
+export const arena = proxy({
+  results: [
+    { id: 'r1', room: 'tech', title: 'Technical round: URL shortener', when: 'Last Tuesday', state: 'done', agreed: 'Solid on 3 of 4', level: 3 },
+    { id: 'r2', room: 'oa', title: 'OA mock: arrays', when: '9 days ago', state: 'done', agreed: '4 of 5 right', level: 3 },
+    { id: 'r3', room: 'viva', title: 'Project viva', when: '2 weeks ago', state: 'split', agreed: 'Split' }
+  ] as ArenaResult[]
+})
+
+export function addResult(r: Omit<ArenaResult, 'id' | 'when'>) {
+  arena.results.unshift({ ...r, id: `r${Date.now()}`, when: 'Just now' })
+}
