@@ -1,2 +1,4 @@
 # The seed is plain JSON compared byte for byte with a fresh export (kb/tests/test_seed.py): keep LF on every OS
 seed_data/** text eol=lf
+# bank/out is generated and compared byte for byte by its tests
+bank/out/** text eol=lf

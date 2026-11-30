@@ -1,0 +1,87 @@
+"""Shared checks and writer for generated item families (bank/SPEC.md)."""
+import json
+from fractions import Fraction
+from functools import cache
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "bank" / "out"
+PARTS = ("concepts", "length", "insight", "calculation")
+REQUIRED = ("id", "family", "format", "question_text", "answer", "solution", "tests", "difficulty_parts", "difficulty_raw",
+            "checked_by")
+
+
+@cache
+def leaf_skills() -> frozenset:
+    ids = set()
+    for g in ("cs", "common"):
+        rows = json.loads((ROOT / "seed_data" / "kg" / g / "kg_skills.json").read_text(encoding="utf-8"))
+        ids |= {s["id"] for s in rows}
+    return frozenset(ids)
+
+
+def band(raw: int) -> str:
+    return "easy" if raw <= 7 else "medium" if raw <= 11 else "hard"
+
+
+def check_item(it: dict) -> list[str]:
+    """Problems with one item; empty when it follows bank/SPEC.md."""
+    e = [f"missing {k}" for k in REQUIRED if it.get(k) in (None, "", [], {})]
+    if not str(it.get("id", "")).startswith(f"g_{it.get('family')}_"):
+        e.append("id must be g_<family>_<n>")
+    if it.get("format") == "mcq":
+        opts = it.get("options") or []
+        if len(opts) != 4 or len(set(opts)) != 4:
+            e.append("mcq needs 4 distinct options")
+        if it.get("answer") not in ("A", "B", "C", "D"):
+            e.append("mcq answer must be A to D")
+        else:
+            key = "ABCD".index(it["answer"])
+            reasons = it.get("distractor_reasons") or []
+            if len(reasons) != 4 or any(bool(r) == (i == key) for i, r in enumerate(reasons)):
+                e.append("distractor_reasons: a reason for each wrong option, empty for the key")
+    elif it.get("format") == "numeric":
+        try:
+            v = float(Fraction(str(it["answer"])))
+        except (ValueError, KeyError, ZeroDivisionError):
+            e.append("numeric answer must be an exact number string")
+        else:
+            if abs(v - float(it.get("answer_value", "nan"))) > 1e-9 * max(1.0, abs(v)):
+                e.append("answer_value must equal answer")
+        if "tolerance" not in it and "log_tolerance" not in it:
+            e.append("numeric needs tolerance or log_tolerance")
+    else:
+        e.append("format must be mcq or numeric")
+    tests = it.get("tests") or []
+    if not 1 <= len(tests) <= 4 or sum(t.get("w", 0) for t in tests) > 1 + 1e-9:
+        e.append("tests: 1 to 4 skills, weights summing to at most 1")
+    e += [f"unknown skill {t.get('skill')}" for t in tests if t.get("skill") not in leaf_skills()]
+    parts = it.get("difficulty_parts") or {}
+    if set(parts) != set(PARTS) or any(not 1 <= parts[k] <= 4 for k in parts) or sum(parts.values()) != it.get("difficulty_raw"):
+        e.append("difficulty_parts: the four criteria, each 1 to 4, summing to difficulty_raw")
+    return e
+
+
+def check_spread(items: list[dict], need: int = 2) -> list[str]:
+    """Every skill the family tests has `need` items in each band."""
+    count = {}
+    for it in items:
+        for t in it["tests"]:
+            count.setdefault(t["skill"], {"easy": 0, "medium": 0, "hard": 0})[band(it["difficulty_raw"])] += 1
+    return [f"{s}: {b} has {n} < {need}" for s, c in sorted(count.items()) for b, n in c.items() if n < need]
+
+
+def write_items(family: str, items: list[dict]) -> Path:
+    """Check every item, refuse duplicates, write bank/out/<family>.jsonl deterministically."""
+    errs = [f"{it.get('id')}: {m}" for it in items for m in check_item(it)]
+    if len({it["id"] for it in items}) != len(items):
+        errs.append("duplicate ids")
+    if len({it["question_text"] for it in items}) != len(items):
+        errs.append("duplicate question_text")
+    if errs:
+        raise ValueError(f"{family}: {len(errs)} problems, first: {errs[:5]}")
+    OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / f"{family}.jsonl"
+    lines = (json.dumps(it, ensure_ascii=False, sort_keys=True) + "\n" for it in sorted(items, key=lambda i: i["id"]))
+    path.write_bytes("".join(lines).encode("utf-8"))
+    return path

@@ -1,0 +1,28 @@
+from bank.common import check_item, check_spread
+
+BASE = {"id": "g_t_0001", "family": "t", "format": "numeric", "question_text": "Two dice: P(sum is 7)?", "answer": "1/6",
+        "answer_value": 1 / 6, "tolerance": 0.005, "solution": "6 of 36 outcomes.", "checked_by": "fractions+enumeration",
+        "tests": [{"skill": "x_kelly_sizing", "w": 1.0}],
+        "difficulty_parts": {"concepts": 1, "length": 1, "insight": 1, "calculation": 1}, "difficulty_raw": 4}
+
+
+def test_a_good_numeric_item_passes():
+    assert check_item(BASE) == []
+
+
+def test_a_good_mcq_item_passes():
+    it = dict(BASE, format="mcq", options=["1/6", "1/36", "7/36", "1/2"], answer="A",
+              distractor_reasons=["", "one ordered pair only", "counts sums up to 7", "confuses odd and even"])
+    del it["answer_value"], it["tolerance"]
+    assert check_item(it) == []
+
+
+def test_bad_items_are_caught():
+    assert check_item(dict(BASE, answer_value=0.5))  # answer_value disagrees
+    assert check_item(dict(BASE, tests=[{"skill": "no_such_skill", "w": 1}]))
+    assert check_item(dict(BASE, difficulty_raw=5))
+    assert check_item(dict(BASE, format="mcq", options=["a", "a", "b", "c"], answer="A"))
+
+
+def test_spread_needs_two_per_band():
+    assert check_spread([BASE])  # one easy item, no medium or hard
