@@ -17,3 +17,5 @@
 | Online-course credit rules (2.1) | stream 4 | Not in the KB |
 | Seeds are `kg.seed.gz`, the PS asks for plain CSV/JSON (6.1) | stream 4 | The JSON sources are in `kg/`; check the loader reads plain files or document it |
 | New student copy | product lead | Needs a yes and a /humanizer pass |
+
+**Note (tech-1, 2026-11-30):** the `kg.seed.gz` row is closed. The seed is plain JSON in `seed_data/kg/<graph>/<table>.json` and the vectors are plain JSON in `seed_data/vectors/`, on `wbs/4.1-knowledge-graphs` (197f18a7); the loader and reset read those files.

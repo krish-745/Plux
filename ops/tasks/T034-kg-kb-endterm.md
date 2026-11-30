@@ -68,3 +68,10 @@ updated: 2026-11-29
 - The campus seed passes the anonymity check.
 
 **Not in scope:** new-course processing (on hold), the planner (stream 5), and Studio's interface (T039).
+
+## Notes
+
+- 2026-11-30 (tech-1): **A.1 done except G6.** Vectors at 768 ship on `wbs/4.1-knowledge-graphs` (197f18a7) as plain JSON in `seed_data/vectors/text-embedding-3-large@768/`, tagged with model and dimension; the seed is plain JSON in `seed_data/kg/` (40.5 MB with vectors under 0.25 GB, well inside 2 GB). The bake-off and I-405 at 768 sit next to the 256 numbers in I-405. Left: re-tune G6's duplicate threshold at 768.
+- 2026-11-30 (tech-1): **A.3:** the 438 broken goal edges and 84 goal skills in no graph are 0 and 0 in today's seed (the counts came from the 2026-11-19 seed cb07478). The D016 vs D018 skill size question is still open with the tech lead.
+- 2026-11-30 (tech-1): **B.8 and B.9, skills only.** From the map's cards: founder Market sizing (top-down, bottom-up, sanity check; refs TAM/SAM/SOM), design UX research (4), accessibility (+3) and agent experience (5). Founder 69 to 72 skills, design 71 to 83 (d70329ca, in the seed at 197f18a7). Material, tagging and questions wait for T041's hand-off.
+- 2026-11-30 (tech-1): `scripts/anonymity-check.sh` now reads the seed (plain JSON). An ME note's paper author line and an Econ OCR typo were fixed. It still flags "flourishing" in four Econ notes, a team first name inside an ordinary word; the check is left as it is for now.
