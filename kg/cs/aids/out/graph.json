@@ -76689,11 +76689,6 @@
       "to": "method_overriding"
     },
     {
-      "from": "e_communication",
-      "type": "requires",
-      "to": "business_letters"
-    },
-    {
       "from": "ea_benchmarks_metrics",
       "type": "requires",
       "to": "de_applications"
@@ -77999,11 +77994,6 @@
       "to": "frequency_domain_filtering"
     },
     {
-      "from": "immutability_purity",
-      "type": "requires",
-      "to": "higher_order_functions"
-    },
-    {
       "from": "impedance_admittance",
       "type": "requires",
       "to": "phasors"
@@ -78462,11 +78452,6 @@
       "from": "lagrangian_duality",
       "type": "requires",
       "to": "constrained_optimization_kkt"
-    },
-    {
-      "from": "lambda_calculus",
-      "type": "requires",
-      "to": "functions_discrete"
     },
     {
       "from": "lan_ethernet_switching",
@@ -79799,11 +79784,6 @@
       "to": "np_complete"
     },
     {
-      "from": "np_hard",
-      "type": "requires",
-      "to": "travelling_salesman"
-    },
-    {
       "from": "object_detection_cv",
       "type": "requires",
       "to": "cnn_intro"
@@ -80074,11 +80054,6 @@
       "to": "dfs"
     },
     {
-      "from": "pattern_matching_adts",
-      "type": "requires",
-      "to": "higher_order_functions"
-    },
-    {
       "from": "pattern_representation",
       "type": "requires",
       "to": "pr_system_design"
@@ -80087,11 +80062,6 @@
       "from": "pca",
       "type": "requires",
       "to": "diagonalization"
-    },
-    {
-      "from": "pca",
-      "type": "requires",
-      "to": "dimensionality_reduction_intro"
     },
     {
       "from": "pda",
@@ -80806,11 +80776,6 @@
     {
       "from": "random_walk_embeddings",
       "type": "requires",
-      "to": "matrix_factorization_embeddings"
-    },
-    {
-      "from": "random_walk_embeddings",
-      "type": "requires",
       "to": "stochastic_gradient_descent"
     },
     {
@@ -81062,11 +81027,6 @@
       "from": "reparameterization_trick",
       "type": "requires",
       "to": "elbo"
-    },
-    {
-      "from": "research_proposals_abstracts",
-      "type": "requires",
-      "to": "project_reports"
     },
     {
       "from": "resolution_propositional",

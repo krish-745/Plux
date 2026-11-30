@@ -24561,9 +24561,6 @@
     "dynamic_binding": [
       "method_overriding"
     ],
-    "e_communication": [
-      "business_letters"
-    ],
     "early_stopping": [
       "train_test_split_cv"
     ],
@@ -25220,9 +25217,6 @@
       "base_conversion",
       "mm_data_types"
     ],
-    "immutability_purity": [
-      "higher_order_functions"
-    ],
     "impedance_admittance": [
       "phasors"
     ],
@@ -25485,9 +25479,6 @@
     "lagrangian_duality": [
       "conjugate_functions",
       "constrained_optimization_kkt"
-    ],
-    "lambda_calculus": [
-      "functions_discrete"
     ],
     "lan_ethernet_switching": [
       "mac_protocols"
@@ -26147,8 +26138,7 @@
       "vertex_cover"
     ],
     "np_hard": [
-      "np_complete",
-      "travelling_salesman"
+      "np_complete"
     ],
     "object_lifecycle_memory": [
       "c_free_and_leaks",
@@ -26316,15 +26306,11 @@
       "bfs",
       "dfs"
     ],
-    "pattern_matching_adts": [
-      "higher_order_functions"
-    ],
     "pattern_representation": [
       "pr_system_design"
     ],
     "pca": [
-      "diagonalization",
-      "dimensionality_reduction_intro"
+      "diagonalization"
     ],
     "pda": [
       "nfa_to_dfa",
@@ -26712,7 +26698,6 @@
       "matrix_operations"
     ],
     "random_walk_embeddings": [
-      "matrix_factorization_embeddings",
       "stochastic_gradient_descent"
     ],
     "randomized_quicksort": [
@@ -26853,9 +26838,6 @@
     ],
     "replication_redundancy": [
       "replication_consistency_models"
-    ],
-    "research_proposals_abstracts": [
-      "project_reports"
     ],
     "resolution_propositional": [
       "entailment_model_checking"

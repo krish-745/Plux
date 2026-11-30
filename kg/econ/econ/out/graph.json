@@ -67705,11 +67705,6 @@
       "to": "r_basics"
     },
     {
-      "from": "dav_evaluation",
-      "type": "requires",
-      "to": "dav_logistic_regression"
-    },
-    {
       "from": "dav_hierarchical",
       "type": "requires",
       "to": "dav_kmeans"
@@ -68103,11 +68098,6 @@
       "from": "dynamic_panel_nickell_bias",
       "type": "requires",
       "to": "fixed_effects_within"
-    },
-    {
-      "from": "e_communication",
-      "type": "requires",
-      "to": "business_letters"
     },
     {
       "from": "economic_efficiency_climate",
@@ -71143,11 +71133,6 @@
       "from": "reputation_short_lived_opponents",
       "type": "requires",
       "to": "repeated_games_stage_game"
-    },
-    {
-      "from": "research_proposals_abstracts",
-      "type": "requires",
-      "to": "project_reports"
     },
     {
       "from": "resource_rent_user_cost",

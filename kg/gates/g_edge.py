@@ -14,7 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 KG = HERE.parent
 PROGRAMMES = {"cse": "cs/cse", "aids": "cs/aids", "me": "me/me", "econ": "econ/econ"}
-N, BAR, SEED = 50, 45, 230
+N, BAR, SEED = 50, 45, 231  # round 2: a fresh sample after round 1 (seed 230) drove fixes
 FIELDS = ["edge", "from", "from_name", "from_course", "to", "to_name", "to_course", "verdict", "note"]
 
 
@@ -66,7 +66,12 @@ def report():
     for prog in PROGRAMMES:
         t = res[prog] = tally(read(prog))
         out.append(f"| {prog} | {t['checked']} | {t['sensible']} | {t['wrong']} | {t['status']} |")
-    out += ["", "## Wrong edges", ""]
+    out += ["", "Round 1 (seed 230, 2026-12-01): cse 49, aids 43 (fail), me 50, econ 49 sensible of 50. Its 9 wrong edges were",
+            "removed from the course files (lambda calculus, two writing skills, PCA's duplicate, NP-hard's TSP example,",
+            "two functional-programming links, DeepWalk's matrix factorisation, classifier metrics' logistic regression).",
+            "Round 2 is a fresh sample, so fixing round 1's finds cannot pass the gate by itself.",
+            "Verdicts are a first pass by tech-1's agent session; tech-1 confirms them. Round 2's wrong edges below stay in the",
+            "graph until then (removing them changes the sample).", "", "## Wrong edges", ""]
     for prog in PROGRAMMES:
         for r in read(prog):
             if r["verdict"].strip().lower() == "n":

@@ -28,12 +28,12 @@
       {"id": "summarisation_precis", "name": "Summarisation and précis writing", "source": "syllabus", "requires": ["reading_comprehension"]},
       {"id": "business_letters", "name": "Business letters, notices, agendas and minutes", "source": "syllabus", "requires": ["sentence_construction_agreement"]},
       {"id": "cv_resume", "name": "Writing a CV or résumé", "source": "syllabus", "requires": ["sentence_construction_agreement"]},
-      {"id": "e_communication", "name": "Email and electronic communication", "source": "syllabus", "requires": ["business_letters"]}
+      {"id": "e_communication", "name": "Email and electronic communication", "source": "syllabus"}
     ]},
     {"id": "academic_professional_writing", "name": "Academic and professional writing and speaking", "source": "syllabus", "children": [
       {"id": "statement_of_purpose", "name": "Statement of purpose", "source": "syllabus", "requires": ["cv_resume"]},
       {"id": "project_reports", "name": "Writing project reports", "source": "syllabus", "requires": ["summarisation_precis"]},
-      {"id": "research_proposals_abstracts", "name": "Writing research proposals and abstracts", "source": "syllabus", "requires": ["project_reports"]},
+      {"id": "research_proposals_abstracts", "name": "Writing research proposals and abstracts", "source": "syllabus"},
       {"id": "presentations", "name": "Developing and delivering persuasive presentations", "source": "syllabus", "requires": ["persuasion_negotiation", "nonverbal_communication"]},
       {"id": "group_discussions", "name": "Group discussions", "source": "syllabus", "requires": ["active_listening", "persuasion_negotiation"]},
       {"id": "interviews_nervousness", "name": "Interviews, telephone etiquette and handling nervousness", "source": "syllabus", "requires": ["presentations"]}

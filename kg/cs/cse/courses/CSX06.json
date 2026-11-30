@@ -98,7 +98,7 @@
       {"id": "class_np", "name": "The class NP and polynomial-time verification", "source": "syllabus", "requires": ["class_p"]},
       {"id": "polynomial_reductions", "name": "Polynomial-time reductions", "source": "syllabus", "requires": ["class_np"]},
       {"id": "np_complete", "name": "NP-completeness and proving a problem NP-complete", "source": "syllabus", "requires": ["polynomial_reductions", "vertex_cover"]},
-      {"id": "np_hard", "name": "NP-hard problems and how they differ from NP-complete", "source": "syllabus", "requires": ["np_complete", "travelling_salesman"]},
+      {"id": "np_hard", "name": "NP-hard problems and how they differ from NP-complete", "source": "syllabus", "requires": ["np_complete"]},
       {"id": "clique_problem", "name": "Clique problem and its NP-completeness", "requires": ["np_complete"]}
     ]},
     {"id": "randomized_approximation", "name": "Elements of randomized and approximation algorithms", "source": "syllabus", "children": [
