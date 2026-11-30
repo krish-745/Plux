@@ -54,6 +54,7 @@
   <label>Student <select id="sid"></select></label>
   <label>Effort <select id="effort"><option value="">default</option><option>low</option><option>medium</option><option>high</option></select></label>
   <label>Mode <select id="mode"><option value="">main</option><option value="aside">aside</option></select></label>
+  <button id="recent" type="button">Recent calls</button>
   <span id="status" style="margin-left:auto;color:var(--mute);font-size:12px"></span>
 </header>
 <div class="wrap">
@@ -86,6 +87,80 @@ async function init() {
 function sentences(text) { return (text || "").split(/(?<=[.!?])\s+/).filter(Boolean); }
 
 // Leak checks, all in the browser, from what the server already returns:
+// What went into one call, piece by piece, each labelled with where it came from.
+const SYS_PARTS = [
+  ["How to talk:", "Tone", "the student's chosen talking style (settings)"],
+  ["Student card:", "Student card", "the engine's profile of this student: programme, goal, hours"],
+  ["Memory index:", "Memories", "saved memories about this student (memory store), best first"],
+  ["Last time:", "Session notes", "notes written when earlier chats closed"],
+  ["Summary of earlier messages:", "Chat summary", "the folded summary of this chat's older messages"]];
+const V_PARTS = {
+  facts: ["Facts from code", "what the handler worked out for this question (intent, records, notes found)"],
+  passages: ["Retrieved passages", "note text found by search for this question"],
+  plan: ["Plan", "the engine's current plan: this week's topics, courses, readiness"],
+  on_screen: ["On screen", "what the student is looking at right now"],
+  page: ["Page", "the open page's details"],
+  memory: ["Full memories", "the full text of the memories picked for this question"],
+  earlier_side_questions: ["Earlier side questions", "this thread's last side questions"],
+  student_message: ["Student's message", "what the student typed"],
+  instruction: ["Instruction", "this call's task, fixed text in code"]};
+const tok = s => Math.ceil(((typeof s === "string" ? s : JSON.stringify(s)) || "").length / 4);
+function pieces(c) {
+  const out = [];
+  const sys = c.system || "";
+  if (sys) {
+    const parts = sys.split(/\n\n(?=(?:How to talk:|Student card:|Memory index:|Last time:|Summary of earlier messages:))/);
+    parts.forEach((p, i) => {
+      const m = SYS_PARTS.find(([h]) => p.startsWith(h));
+      out.push(m ? { where: "system", label: m[1], from: m[2], text: p }
+        : { where: "system", label: i === 0 ? "Rules" : "System text", from: "fixed text in code for this call type", text: p });
+    });
+  }
+  let msgs = c.user;
+  if (typeof msgs === "string") msgs = [{ role: "user", content: msgs }];
+  msgs = Array.isArray(msgs) ? msgs : [];
+  const lastUser = msgs.map(m => m.role).lastIndexOf("user");
+  const hist = [];
+  const flushHist = () => {
+    if (!hist.length) return;
+    out.push({ where: "messages", label: `Chat so far (${hist.length} messages)`, from: "this thread's recent messages, oldest first",
+      text: hist.map(m => `${m.role === "assistant" ? "PROFESSOR" : m.role === "tool" ? "TOOL" : "STUDENT"}: ${typeof m.content === "string" ? m.content : JSON.stringify(m.content)}`).join("\n\n") });
+    hist.length = 0;
+  };
+  msgs.forEach((m, i) => {
+    const content = typeof m.content === "string" ? m.content : JSON.stringify(m.content ?? "");
+    let obj = null;
+    if (m.role === "user" && content.startsWith("{")) { try { obj = JSON.parse(content); } catch (_) {} }
+    if (m.role === "tool" || m.tool_calls) {
+      flushHist();
+      out.push(m.tool_calls
+        ? { where: "messages", label: "Model asked for tools", from: "the model's own earlier step in this turn", text: JSON.stringify(m.tool_calls, null, 1) }
+        : { where: "messages", label: `Tool result${m.name ? ": " + m.name : ""}`, from: "a record or search the model asked for (see Tools tab)", text: content });
+    } else if (obj && i === lastUser) {
+      flushHist();
+      Object.entries(obj).forEach(([k, v]) => {
+        const [label, from] = V_PARTS[k] || [k, "live facts for this turn"];
+        out.push({ where: "live facts", label, from, text: typeof v === "string" ? v : JSON.stringify(v, null, 1) });
+      });
+    } else if (m.role === "user" && content.startsWith("Earlier in this chat")) {
+      flushHist();
+      out.push({ where: "messages", label: "Older messages, one line each", from: "messages too old for the recent window, not yet summarised", text: content });
+    } else if (msgs.length === 1) {
+      out.push({ where: "messages", label: m.role === "user" ? "Input" : m.role, from: "the text this call works on", text: content });
+    } else hist.push(m);
+  });
+  flushHist();
+  out.forEach(p => p.tokens = tok(p.text));
+  return out;
+}
+function piecesHtml(c) {
+  const ps = pieces(c), total = ps.reduce((a, p) => a + p.tokens, 0) || 1;
+  const colors = { system: "var(--accent)", messages: "#8a7cf0", "live facts": "#d9a440" };
+  return `<div class="card"><h3>What went into this call (~${total} tokens, estimated as characters ÷ 4)</h3>
+    <div style="display:flex;height:10px;border-radius:5px;overflow:hidden;margin-bottom:8px">${ps.map(p => `<span title="${esc(p.label)}: ${p.tokens}" style="flex:${p.tokens};background:${colors[p.where]};border-right:1px solid var(--panel)"></span>`).join("")}</div>
+    ${ps.map(p => `<details><summary><span class="tag" style="background:${colors[p.where]};color:#111">${esc(p.where)}</span> <b>${esc(p.label)}</b> · ${p.tokens} tok (${Math.round(100 * p.tokens / total)}%) <span style="color:var(--mute)">— ${esc(p.from)}</span></summary><pre>${esc(p.text)}</pre></details>`).join("")}</div>`;
+}
+
 function leakChecks(t) {
   const out = [];
   const r = t.reply, calls = t.calls || [];
@@ -176,6 +251,7 @@ function render() {
     body = calls.map(c => `<div class="card"><h3>${esc(c.call_type)} · ${esc(c.model)} ${c.ok ? '<span class="tag ok">ok</span>' : '<span class="tag bad">failed</span>'}
         <span class="tag">${esc(c.latency_ms)} ms</span><span class="tag">${esc(c.input_tokens)}→${esc(c.output_tokens)} tok</span>${c.cached ? '<span class="tag">cached</span>' : ""}</h3>
         ${c.error ? `<div class="flag bad">${esc(c.error)}</div>` : ""}
+        ${piecesHtml(c)}
         <details open><summary>Reply text</summary><pre>${esc(c.text || "(empty)")}</pre></details>
         <details><summary>System prompt (${(c.system || "").length} chars)</summary><pre>${esc(c.system)}</pre></details>
         <details><summary>User / messages sent</summary><pre>${esc(typeof c.user === "string" ? c.user : JSON.stringify(c.user, null, 1))}</pre></details>
@@ -212,6 +288,28 @@ async function send(e) {
   $("#send").disabled = false; drawLog(); render(); $("#q").focus();
 }
 
+
+function callHtml(c) {
+  return `<div class="card"><h3>#${esc(c.id)} ${esc(c.call_type)} · ${esc(c.model)} ${c.ok ? '<span class="tag ok">ok</span>' : '<span class="tag bad">failed</span>'}
+      <span class="tag">${esc(c.latency_ms)} ms</span><span class="tag">${esc(c.input_tokens)}→${esc(c.output_tokens)} tok</span><span class="tag">$${(c.cost_usd || 0).toFixed(5)}</span>${c.fake ? '<span class="tag">fake</span>' : ""}${c.cached ? '<span class="tag">cached</span>' : ""}</h3>
+      <div style="color:var(--mute);font-size:12px">${esc(c.created_at)} · student ${esc(c.student_id || "none")} · turn ${esc(c.turn_id || "-")}</div>
+      ${c.error ? `<div class="flag bad">${esc(c.error)}</div>` : ""}
+      ${piecesHtml(c)}
+      ${c.thinking ? `<details><summary>Thinking</summary><pre>${esc(c.thinking)}</pre></details>` : ""}
+      <details open><summary>Reply text</summary><pre>${esc(c.text || "(empty)")}</pre></details></div>`;
+}
+async function showRecent() {
+  const box = $("#insp");
+  box.innerHTML = '<div class="empty">Loading…</div>';
+  const last = (await api("/api/admin/lab/last-call")).id;
+  const calls = (await api(`/api/admin/lab/calls?after=${Math.max(0, last - 40)}&limit=40`)).reverse();
+  box.innerHTML = `<div class="card"><h3>Last ${calls.length} model calls, newest first (every student, background jobs too). Click one to open it.</h3></div>` +
+    calls.map((c, i) => `<details data-i="${i}"><summary><b>#${esc(c.id)}</b> ${esc(c.call_type)} · ${esc(c.student_id || "no student")} · ${c.ok ? "ok" : "failed"} · ${esc(c.input_tokens)}→${esc(c.output_tokens)} tok</summary><div class="slot"></div></details>`).join("");
+  box.querySelectorAll("details[data-i]").forEach(d => d.addEventListener("toggle", () => {
+    const slot = d.querySelector(".slot"); if (d.open && !slot.innerHTML) slot.innerHTML = callHtml(calls[+d.dataset.i]);
+  }));
+}
+$("#recent").onclick = () => showRecent().catch(err => $("#status").textContent = err.message);
 $("#f").onsubmit = send;
 $("#q").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) send(e); });
 init().catch(err => $("#status").textContent = err.message);
