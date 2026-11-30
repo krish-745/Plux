@@ -54,14 +54,14 @@ These cut across every place. Fix them first, or every screen below needs rework
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| The trail (top to bottom, cup) | Missing | TRL-01 to TRL-07, R-037 | Today's Journey is a left-to-right tree of tiles. Needs a vertical trail: stops, "you are here", the cup filling with readiness, head start. Q-TRAIL: does it replace Plan's main view or sit as a tab? | **D0** |
-| Trail extras | Missing | TRL-03 to TRL-06, TRL-08, R-157, R-207, R-225 | Cup facts, the peek past the cup, the 404, letter to future you, skip list | D2 |
-| Plan nodes and cards with levels | Partial | MOD-01 to MOD-08, R-023, R-024, R-190, R-229 | See G3. Also "Counts for {n} goals", "Opens {n} cards", "In {n} of our {m} past papers", the honest radar tag | **D0** |
-| Change cards | Partial | R-014, R-254 | Exist. Need plain words always, before and after, the factor that moved, Undo | **D0** |
-| Degree, Skills, Fork | Exists | PLAN-01, v0.2 §5 | Fork and Degree exist. Fit band, interest vs evidence and override (R-340 to R-343) are new | D1 |
-| Deep-goal maps | Missing | 03g §4, KG-04 | Quant, Designer, Founder, UPSC and higher-studies maps. Today only the software journey is drawn in full | D1 |
-| CPI runway | Missing | OUT-14, R-142 | SPI needed per term, or "not reachable" | D2 |
-| Exam view: what this paper asks | Missing | EXM-03, R-199 | Topics by count with the student's proof word, "Mock this paper" | D1 |
+| The trail (top to bottom, cup) | Exists | TRL-01 to TRL-07, R-037 | Built (Trail.tsx), Plan's first view on /mvp; Q-TRAIL answered by the product lead 2026-11-30 | **D0** |
+| Trail extras | Exists | TRL-03 to TRL-06, TRL-08, R-157, R-207, R-225 | Sourced cup facts, the letter at the cup, the skip list with Add it back, the peek past the cup (scroll resists), the 404 with the next goal. Cup-full maintenance view deferred (handoff) | D2 |
+| Plan nodes and cards with levels | Exists | MOD-01 to MOD-08, R-023, R-024, R-190, R-229 | Levels and the four words; "Counts for", "Opens", "In n of our m past papers" (now gated per EXM-01); the honest radar tag on every card | **D0** |
+| Change cards | Exists | R-014, R-254 | ChangeCards: plain words, before and after, the factor, Undo; the Degree move toast on Plan | **D0** |
+| Degree, Skills, Fork | Exists | PLAN-01, v0.2 §5 | Plus the Goals view: interest and evidence side by side, the fit band, the override line, "Which do you want to test first?" (R-340, R-342 copy, R-343) | D1 |
+| Deep-goal maps | Exists | 03g §4, KG-04 | Quant, Designer, Founder, UPSC and higher studies, drawn in Goals with stops, how each is proven, and the goal mock. Not full personas yet (handoff) | D1 |
+| CPI runway | Exists | OUT-14, R-142 | Under Degree: CPI, credits, target; SPI per term or "Not reachable" with the best reachable target | D2 |
+| Exam view: what this paper asks | Exists | EXM-03, R-199 | #map/exam, from the exam tile: topics by count, the student's proof word, years on hover, gated; "Mock this paper" opens a 25-minute mock in its format | D1 |
 
 ### Board
 

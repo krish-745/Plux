@@ -3,6 +3,7 @@
  * "Counts for {n} goals", "Opens {n} cards", "In {n} of our {m} past papers", and "Goal asks for {level}".
  * All counted by code from the journey store. Never more than three, so a card never turns into a label sheet.
  */
+import { PAPER_SETS, papersLine } from './planRules'
 import { PERSONAS, activeBranches, asksFor, skillsOf, type Proof, type Skill } from '@/base/journey'
 
 export interface Tag { kind: 'asks' | 'goals' | 'opens' | 'papers'; text: string }
@@ -31,6 +32,8 @@ export function tagsFor(s: Skill, proof: Proof = s.proof): Tag[] {
   if (goals > 1) out.push({ kind: 'goals', text: `Counts for ${goals} goals` })
   const opens = opensFor(s, proof)
   if (opens > 0) out.push({ kind: 'opens', text: `Opens ${plural(opens, 'card', 'cards')}` })
-  if (s.papers && s.papers[1] > 0) out.push({ kind: 'papers', text: `In ${s.papers[0]} of our ${s.papers[1]} past papers` })
+  /* EXM-01's gate: 3+ dated papers, asked twice, spot check passed. Otherwise the line doesn't appear. */
+  const papers = s.papers ? papersLine(s.papers[0], { ...PAPER_SETS.placement!, dated: s.papers[1] }) : null
+  if (papers) out.push({ kind: 'papers', text: papers })
   return out.slice(0, 3)
 }

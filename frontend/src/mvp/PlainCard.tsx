@@ -17,6 +17,8 @@ import { cx } from '@/base/cx'
 import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
 import { tagsFor } from './tags'
+import { radarOf, RADAR_WHY } from './planRules'
+import './plan-more.css'
 import './screens-b.css'
 import { artShift, artUrl, cardArtOf, stageOf, tintOf, type Stage, type Tint } from './cardArt'
 import { actionLabel, barFor, cardAction } from './cardAction'
@@ -141,7 +143,7 @@ export function OpenFace({ skill, proof = skill.proof }: { skill: Skill; proof?:
   return (
     <div className={cx('pc-open', `t-${tint}`, stage, proof)} aria-label={`${skill.t}, ${stage === 'locked' ? 'locked' : proofLabel(skill, proof)}`}>
       <header className="pc-top">
-        <span className="pc-eyebrow">{branch?.t ?? WEIGHT_WORD[skill.weight]}</span>
+        <span className="pc-eyebrow">{branch?.t ?? WEIGHT_WORD[skill.weight]}</span>{/* slop-lint: ok, the card's set line names its branch, like a trading card's set */}
         <svg className="pc-mark" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
           <path d="M8 4.5C5.5 4.5 5.5 6 5.5 8v2.2c0 1-.6 1.8-1.7 1.8 1.1 0 1.7.8 1.7 1.8V16c0 2 0 3.5 2.5 3.5M16 4.5c2.5 0 2.5 1.5 2.5 3.5v2.2c0 1 .6 1.8 1.7 1.8-1.1 0-1.7.8-1.7 1.8V16c0 2 0 3.5-2.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
         </svg>
@@ -176,9 +178,13 @@ export function OpenFace({ skill, proof = skill.proof }: { skill: Skill; proof?:
 /** The card's tags (MOD-08, R-229): at most three, counted by code. Quiet text, never coloured chips. */
 export function CardTags({ skill, proof = skill.proof, className }: { skill: Skill; proof?: Proof; className?: string }) {
   const tags = tagsFor(skill, proof)
-  if (!tags.length) return null
+  /* AIR-00: every card carries one static radar tag, on top of the (at most three) counted ones */
+  const radar = radarOf(skill)
   return (
     <ul className={cx('b-tags', className)} aria-label="About this card">
+      <li data-kind="radar" data-radar={radar} title={RADAR_WHY[radar]}>
+        {radar}
+      </li>
       {tags.map((t) => (
         <li key={t.kind} data-kind={t.kind}>
           {t.text}

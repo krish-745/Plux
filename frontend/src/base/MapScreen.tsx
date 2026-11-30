@@ -18,6 +18,7 @@ import { find, forecast, isOn, log, redo, undo } from '@/mvp/log'
 import { exploring } from '@/mvp/next'
 import PlanRail from '@/mvp/PlanRail'
 import Trail from '@/mvp/Trail'
+import { ExamPaper, GoalsView, Runway } from '@/mvp/PlanMore'
 import { JOURNEY_NAME } from '@/mvp/readiness'
 
 type State = 'proven' | 'going' | 'new' | 'shaky'
@@ -61,16 +62,32 @@ const EXPLAIN: Record<string, string> = {
   tree: 'A card turns Proven only when you show it on the Board.',
   journey: 'Your courses, term by term, and the cards each one feeds.',
   skills: 'How the skills in this course build on each other.',
-  history: 'Every change, newest first, with a way to undo it.'
+  history: 'Every change, newest first, with a way to undo it.',
+  goals: 'Each goal with what you want and what you’ve shown, kept apart.',
+  exam: 'What past papers asked, most often first, and where you stand on each.'
 }
 const SKILL_MOOD: Record<State, MoodId> = { proven: 'proven', going: 'listening', shaky: 'notYet', new: 'notStarted' }
 
 export default function MapScreen() {
   useTrack(journey, log)
   const mvp = useMvp()
-  type Zoom = 'trail' | 'today' | 'week' | 'tree' | 'journey' | 'skills' | 'history'
-  /* The trail is Plan's first view on /mvp (product lead, 2026-11-30: "Yes I want the trail!"); `/` keeps the journey. */
-  const [zoom, setZoom] = useState<Zoom>(mvp ? 'trail' : 'tree')
+  type Zoom = 'trail' | 'today' | 'week' | 'tree' | 'journey' | 'skills' | 'history' | 'goals' | 'exam'
+  /* The trail is Plan's first view on /mvp (product lead, 2026-11-30: "Yes I want the trail!"); `/` keeps the journey.
+     A sub-hash opens a view directly (`#map/exam` from the exam tile, `#map/goals`). */
+  const subZoom = (): Zoom | null => {
+    const v = location.hash.slice(1).split('/')[1]
+    return mvp && (v === 'exam' || v === 'goals' || v === 'journey' || v === 'tree' || v === 'history') ? v : null
+  }
+  const [zoom, setZoom] = useState<Zoom>(() => subZoom() ?? (mvp ? 'trail' : 'tree'))
+  useEffect(() => {
+    const on = () => {
+      const v = subZoom()
+      if (v) setZoom(v)
+    }
+    window.addEventListener('hashchange', on)
+    return () => window.removeEventListener('hashchange', on)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const [mine, setMoved] = useState(true)
   /* On /mvp the Databases move is a real entry in the change log, so Undo on Home moves it here too. */
   const moved = mvp ? isOn('db-move') : mine
@@ -83,7 +100,7 @@ export default function MapScreen() {
   /* PLAN-04 on /mvp: four reading distances, nearest first (today, this week, this semester, the degree), then the
      change history. The skill map stays one tap away from its course. */
   const views = mvp
-    ? [{ id: 'trail', label: 'Trail' }, { id: 'tree', label: 'Cards' }, { id: 'today', label: 'Today' }, { id: 'week', label: 'This week' }, ...(journey.personaId === 'sde' ? [{ id: 'journey', label: 'Degree' }] : [])]
+    ? [{ id: 'trail', label: 'Trail' }, { id: 'tree', label: 'Cards' }, { id: 'today', label: 'Today' }, { id: 'week', label: 'This week' }, ...(journey.personaId === 'sde' ? [{ id: 'journey', label: 'Degree' }] : []), { id: 'goals', label: 'Goals' }]
     : base
   const ready = readiness()
   const f = forecast(ready)
@@ -162,7 +179,7 @@ export default function MapScreen() {
             )}
           </p>}
           <h1>
-            <SwapText text={zoom === 'trail' ? 'Your trail' : zoom === 'today' ? (mvp ? 'By the time you have' : 'Today, by the time you have') : zoom === 'week' ? 'This week' : zoom === 'tree' ? (mvp ? 'Your branches' : `${goalName()}, ${ready}% there`) : zoom === 'journey' ? (mvp ? 'Your degree' : 'Your whole degree') : zoom === 'history' ? (mvp ? 'Plan history' : 'How your plan has changed') : 'Data Structures, skill by skill'} />
+            <SwapText text={zoom === 'trail' ? 'Your trail' : zoom === 'today' ? (mvp ? 'By the time you have' : 'Today, by the time you have') : zoom === 'week' ? 'This week' : zoom === 'tree' ? (mvp ? 'Your branches' : `${goalName()}, ${ready}% there`) : zoom === 'journey' ? (mvp ? 'Your degree' : 'Your whole degree') : zoom === 'history' ? (mvp ? 'Plan history' : 'How your plan has changed') : zoom === 'goals' ? 'Your goals, side by side' : zoom === 'exam' ? 'What this paper asks' : 'Data Structures, skill by skill'} />
           </h1>
           {mvp && zoom === 'skills' && (
             <nav className="mv-crumbs" aria-label="Where you are">
@@ -214,10 +231,15 @@ export default function MapScreen() {
           <WeekView key="w" />
         ) : zoom === 'history' ? (
           <History key="h" />
+        ) : zoom === 'goals' ? (
+          <GoalsView key="g" />
+        ) : zoom === 'exam' ? (
+          <ExamPaper key="x" />
         ) : zoom === 'tree' ? (
           <JourneyTree key="t" />
         ) : zoom === 'journey' ? (
-          <div key="j" className="degree">
+          <div key="j" className="mv-degree-wrap">
+          <div className="degree">
             {sems(moved).map((s) => (
               <section key={s.n} className={cx('term', s.c, { 'mv-provisional': mvp && s.c === 'next' && s.n !== 'Sem 6' })}>
                 <header>
@@ -245,6 +267,8 @@ export default function MapScreen() {
               <small>August 2027</small>
               <Dim name="cap" size={88} />
             </section>
+          </div>
+          {mvp && <Runway />}
           </div>
         ) : (
           <div key="s" className="graph">

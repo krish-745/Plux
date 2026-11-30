@@ -262,7 +262,7 @@ export const nextMultiplier = () => (journey.streak >= 14 ? null : journey.strea
 export const earns = (s: Skill) => Math.round(10 * WEIGHT[s.weight] * multiplier())
 export const maths = (s: Skill) => `${WEIGHT_WORD[s.weight]} ×${WEIGHT[s.weight]} · streak ×${multiplier()} = ${earns(s)}`
 
-const findSkill = (id: string) => Object.values(journey.personas).flatMap((p) => p.branches).flatMap((b) => [...b.skills, b.more]).find((s) => s.id === id)
+export const findSkill = (id: string) => Object.values(journey.personas).flatMap((p) => p.branches).flatMap((b) => [...b.skills, b.more]).find((s) => s.id === id)
 const NEXT: Record<Proof, Proof> = { new: 'practising', claimed: 'practising', practising: 'proven', fading: 'proven', proven: 'proven' }
 /** A check passed: this is the only way points come in, and the only thing that moves a card forward. Returns what it paid. */
 export function award(id: string, ev: string, moves = true) {

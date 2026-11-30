@@ -38,6 +38,7 @@
 .m-exam .r-exam-pop small { font-weight: 500; color: var(--soft); }
 @media (hover: hover) { .m-exam:hover .m-pop { opacity: 1; transform: none; pointer-events: auto; } }
 .m-exam:focus .m-pop, .m-exam:focus-within .m-pop { opacity: 1; transform: none; pointer-events: auto; }
+.r-exam-link { justify-self: start; font-size: 13px; font-weight: 700; color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(var(--paper-rgb) / 0.3); }
 .r-exam-ask { display: grid; gap: 8px; padding-top: 4px; }
 .r-exam-ask label { font-size: 14px; font-weight: 700; color: var(--text); }
 .r-exam-ask span { display: flex; gap: 6px; }

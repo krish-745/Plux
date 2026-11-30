@@ -99,6 +99,21 @@ export const MOCK: MockQ[] = [
   { id: 'm5', skill: 'Traversals', q: 'Which traversal of a BST prints the keys in sorted order?', options: ['Pre-order', 'In-order', 'Post-order', 'Level order'], right: 1, why: 'Left, node, right visits smaller keys first.', source: 'Past paper, 2022' }
 ]
 
+/** EXM-03 "Mock this paper": a timed mock in that paper's format, past-paper items first. */
+export const PAPER_MOCK: MockQ[] = [
+  { id: 'o1', skill: 'CPU scheduling', q: 'Three jobs arrive at time 0 with bursts of 6, 2 and 4 ms. The average waiting time under SJF is', options: ['2.67 ms', '4.67 ms', '4 ms', '6 ms'], right: 0, why: 'SJF runs 2, 4, 6: waits of 0, 2 and 6, so 8 / 3.', source: 'Past paper, 2024' },
+  { id: 'o2', skill: 'CPU scheduling', q: 'Round robin with a very large time quantum behaves like', options: ['SJF', 'FCFS', 'Priority scheduling', 'Shortest remaining time'], right: 1, why: 'Every job finishes inside one quantum, so they simply run in arrival order.', source: 'Past paper, 2022' },
+  { id: 'o3', skill: 'Deadlocks', q: 'Taking every lock in one global order prevents deadlock by breaking', options: ['Mutual exclusion', 'Hold and wait', 'No preemption', 'Circular wait'], right: 3, why: 'With one order, no cycle of waiting threads can form.', source: 'Past paper, 2025' },
+  { id: 'o4', skill: 'Paging and page faults', q: 'With 4 KB pages, how many bits of an address are the page offset?', options: ['10', '12', '20', '32'], right: 1, why: '4 KB is 2¹² bytes, so 12 bits pick the byte inside the page.', source: 'Past paper, 2023' },
+  { id: 'o5', skill: 'Semaphores', q: 'A semaphore set to 1 and wrapped around a critical section gives', options: ['Mutual exclusion', 'Deadlock freedom', 'Fair ordering', 'Nothing on its own'], right: 0, why: 'Only one thread can take the single permit, so only one is inside at a time.', source: 'Past paper, 2025' }
+]
+export interface MockSet { id: string; title: string; short: string; result: string; mins: number; daysTo: number; window: string; qs: MockQ[] }
+/** Which mock a room plays: the OA by default, or a past paper's format (`#arena/mock/os-midsem`). */
+export function mockSet(id?: string): MockSet {
+  if (id === 'os-midsem') return { id, title: 'OS mid-sem, past-paper format', short: 'mid-sem', result: 'OS mid-sem mock: past-paper format', mins: 25, daysTo: 19, window: 'the mid-sem', qs: PAPER_MOCK }
+  return { id: 'oa', title: OA.title, short: 'OA', result: 'OA mock: trees and hashing', mins: OA.mins, daysTo: OA.daysTo, window: OA.window, qs: MOCK }
+}
+
 export type Answers = Record<string, number | undefined>
 /** Marked by code. A blank counts as wrong. */
 export function mark(qs: MockQ[], answers: Answers) {

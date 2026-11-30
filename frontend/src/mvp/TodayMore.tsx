@@ -141,6 +141,10 @@ export function ExamTile() {
             <small>
               {next.course} {next.t}, {dayLabel(next.day!)}
             </small>
+            {/* EXM-03: the paper behind the countdown */}
+            <a className="r-exam-link" href="#map/exam">
+              What this paper asks
+            </a>
           </>
         )}
         {ask && (

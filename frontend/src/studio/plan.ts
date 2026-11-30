@@ -189,33 +189,33 @@ export const PLACES: Place[] = [
       {
         "id": "plan-the-trail-top-to-bottom-cup",
         "name": "The trail (top to bottom, cup)",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "TRL-01 to TRL-07, R-037",
-        "lacking": "Today's Journey is a left-to-right tree of tiles. Needs a vertical trail: stops, \"you are here\", the cup filling with readiness, head start. Q-TRAIL: does it replace Plan's main view or sit as a tab?",
+        "lacking": "Built (Trail.tsx), Plan's first view on /mvp; Q-TRAIL answered by the product lead 2026-11-30",
         "pri": "D0"
       },
       {
         "id": "plan-trail-extras",
         "name": "Trail extras",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "TRL-03 to TRL-06, TRL-08, R-157, R-207, R-225",
-        "lacking": "Cup facts, the peek past the cup, the 404, letter to future you, skip list",
+        "lacking": "Sourced cup facts, the letter at the cup, the skip list with Add it back, the peek past the cup (scroll resists), the 404 with the next goal. Cup-full maintenance view deferred (handoff)",
         "pri": "D2"
       },
       {
         "id": "plan-plan-nodes-and-cards-with-levels",
         "name": "Plan nodes and cards with levels",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "MOD-01 to MOD-08, R-023, R-024, R-190, R-229",
-        "lacking": "See G3. Also \"Counts for {n} goals\", \"Opens {n} cards\", \"In {n} of our {m} past papers\", the honest radar tag",
+        "lacking": "Levels and the four words; \"Counts for\", \"Opens\", \"In n of our m past papers\" (now gated per EXM-01); the honest radar tag on every card",
         "pri": "D0"
       },
       {
         "id": "plan-change-cards",
         "name": "Change cards",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "R-014, R-254",
-        "lacking": "Exist. Need plain words always, before and after, the factor that moved, Undo",
+        "lacking": "ChangeCards: plain words, before and after, the factor, Undo; the Degree move toast on Plan",
         "pri": "D0"
       },
       {
@@ -223,31 +223,31 @@ export const PLACES: Place[] = [
         "name": "Degree, Skills, Fork",
         "status": "Exists",
         "rows": "PLAN-01, v0.2 §5",
-        "lacking": "Fork and Degree exist. Fit band, interest vs evidence and override (R-340 to R-343) are new",
+        "lacking": "Plus the Goals view: interest and evidence side by side, the fit band, the override line, \"Which do you want to test first?\" (R-340, R-342 copy, R-343)",
         "pri": "D1"
       },
       {
         "id": "plan-deep-goal-maps",
         "name": "Deep-goal maps",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "03g §4, KG-04",
-        "lacking": "Quant, Designer, Founder, UPSC and higher-studies maps. Today only the software journey is drawn in full",
+        "lacking": "Quant, Designer, Founder, UPSC and higher studies, drawn in Goals with stops, how each is proven, and the goal mock. Not full personas yet (handoff)",
         "pri": "D1"
       },
       {
         "id": "plan-cpi-runway",
         "name": "CPI runway",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "OUT-14, R-142",
-        "lacking": "SPI needed per term, or \"not reachable\"",
+        "lacking": "Under Degree: CPI, credits, target; SPI per term or \"Not reachable\" with the best reachable target",
         "pri": "D2"
       },
       {
         "id": "plan-exam-view-what-this-paper-asks",
         "name": "Exam view: what this paper asks",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "EXM-03, R-199",
-        "lacking": "Topics by count with the student's proof word, \"Mock this paper\"",
+        "lacking": "#map/exam, from the exam tile: topics by count, the student's proof word, years on hover, gated; \"Mock this paper\" opens a 25-minute mock in its format",
         "pri": "D1"
       }
     ]
