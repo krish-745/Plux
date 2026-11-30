@@ -1,0 +1,118 @@
+{
+  "course_skill|common|internal": {
+    "population": 424,
+    "sample": 4
+  },
+  "course_skill|cs|external": {
+    "population": 527,
+    "sample": 6
+  },
+  "course_skill|cs|internal": {
+    "population": 1434,
+    "sample": 21
+  },
+  "course_skill|design|external": {
+    "population": 83,
+    "sample": 3
+  },
+  "course_skill|econ|internal": {
+    "population": 1217,
+    "sample": 18
+  },
+  "course_skill|founder|external": {
+    "population": 73,
+    "sample": 3
+  },
+  "course_skill|me|internal": {
+    "population": 1088,
+    "sample": 16
+  },
+  "goal_skill|cs|goal_ai_engineer|0.2": {
+    "population": 527,
+    "sample": 6
+  },
+  "goal_skill|cs|goal_ai_engineer|0.4": {
+    "population": 621,
+    "sample": 7
+  },
+  "goal_skill|cs|goal_ai_engineer|0.7": {
+    "population": 202,
+    "sample": 3
+  },
+  "goal_skill|cs|goal_ai_engineer|1.0": {
+    "population": 50,
+    "sample": 3
+  },
+  "goal_skill|cs|goal_gate_cs|0.2": {
+    "population": 94,
+    "sample": 3
+  },
+  "goal_skill|cs|goal_gate_cs|0.4": {
+    "population": 110,
+    "sample": 3
+  },
+  "goal_skill|cs|goal_gate_cs|0.7": {
+    "population": 107,
+    "sample": 3
+  },
+  "goal_skill|cs|goal_gate_cs|1.0": {
+    "population": 427,
+    "sample": 4
+  },
+  "goal_skill|cs|goal_quant|0.2": {
+    "population": 33,
+    "sample": 3
+  },
+  "goal_skill|cs|goal_quant|0.4": {
+    "population": 61,
+    "sample": 3
+  },
+  "goal_skill|cs|goal_quant|0.7": {
+    "population": 85,
+    "sample": 3
+  },
+  "goal_skill|cs|goal_quant|1.0": {
+    "population": 61,
+    "sample": 3
+  },
+  "goal_skill|cs|goal_software_engineer|0.2": {
+    "population": 552,
+    "sample": 6
+  },
+  "goal_skill|cs|goal_software_engineer|0.4": {
+    "population": 500,
+    "sample": 5
+  },
+  "goal_skill|cs|goal_software_engineer|0.7": {
+    "population": 233,
+    "sample": 3
+  },
+  "goal_skill|cs|goal_software_engineer|1.0": {
+    "population": 43,
+    "sample": 3
+  },
+  "goal_skill|design|goal_designer|0.4": {
+    "population": 9,
+    "sample": 3
+  },
+  "goal_skill|design|goal_designer|0.7": {
+    "population": 27,
+    "sample": 3
+  },
+  "goal_skill|design|goal_designer|1.0": {
+    "population": 47,
+    "sample": 3
+  },
+  "goal_skill|founder|goal_founder|0.4": {
+    "population": 14,
+    "sample": 3
+  },
+  "goal_skill|founder|goal_founder|0.7": {
+    "population": 20,
+    "sample": 3
+  },
+  "goal_skill|founder|goal_founder|1.0": {
+    "population": 38,
+    "sample": 3
+  }
+}
