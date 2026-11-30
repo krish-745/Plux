@@ -28,7 +28,14 @@ export interface Persona {
 
 export const WEIGHT: Record<Weight, number> = { core: 3, support: 2, stretch: 1 }
 export const WEIGHT_WORD: Record<Weight, string> = { core: 'Core', support: 'Supporting', stretch: 'Stretch' }
-export const PROOF_WORD: Record<Proof, string> = { new: 'Not started', claimed: 'You said so', practising: 'Practising', proven: 'Proven', fading: 'Review due' }
+const PROTO_WORD: Record<Proof, string> = { new: 'Not started', claimed: 'You said so', practising: 'Practising', proven: 'Proven', fading: 'Review due' }
+/** G3, MOD-08, R-190: /mvp says four words only. A claim alone stays Not started; a proven card due for review is Shaky.
+ * Display only: the `Proof` type and everything that ranks on it are unchanged. `/` keeps the prototype's five. */
+export const MVP_PROOF_WORD: Record<Proof, string> = { new: 'Not started', claimed: 'Not started', practising: 'In progress', proven: 'Proven', fading: 'Shaky' }
+export const PROOF_WORD = Object.defineProperties(
+  {} as Record<Proof, string>,
+  Object.fromEntries((Object.keys(PROTO_WORD) as Proof[]).map((k) => [k, { enumerable: true, get: () => (edition.mvp ? MVP_PROOF_WORD : PROTO_WORD)[k] }]))
+)
 const PROOF_VALUE: Record<Proof, number> = { new: 0, claimed: 0.1, practising: 0.4, fading: 0.7, proven: 1 }
 
 const c = (code: string, t: string, open = false): Course => ({ code, t, open })
