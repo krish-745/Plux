@@ -433,6 +433,160 @@
         "card-art-chai-poster.webp": 4352
       },
       "over": []
+    },
+    {
+      "id": "card-art-database",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'database': the deck face's loop (inked on its tint) and the open card's band",
+      "style": "Drift",
+      "input": "icon-database.png",
+      "draft": true,
+      "sizes": {
+        "card-art-database.mp4": 116574,
+        "card-art-database-poster.webp": 5630
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-graph",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'graph': the deck face's loop (inked on its tint) and the open card's band",
+      "style": "Drift",
+      "input": "icon-graph.png",
+      "draft": true,
+      "sizes": {
+        "card-art-graph.mp4": 136469,
+        "card-art-graph-poster.webp": 6222
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-pie",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'pie': the deck face's loop (inked on its tint) and the open card's band",
+      "style": "Drift",
+      "input": "icon-pie.png",
+      "draft": true,
+      "sizes": {
+        "card-art-pie.mp4": 128138,
+        "card-art-pie-poster.webp": 5718
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-flag",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'flag': the deck face's loop (inked on its tint) and the open card's band",
+      "style": "Drift",
+      "input": "icon-flag.png",
+      "draft": true,
+      "sizes": {
+        "card-art-flag.mp4": 80237,
+        "card-art-flag-poster.webp": 3552
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-rocket",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'rocket': the deck face's loop (inked on its tint) and the open card's band",
+      "style": "Drift",
+      "input": "icon-rocket.png",
+      "draft": true,
+      "sizes": {
+        "card-art-rocket.mp4": 88553,
+        "card-art-rocket-poster.webp": 3766
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-calculator",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'calculator': the deck face's loop (inked on its tint) and the open card's band",
+      "style": "Drift",
+      "input": "icon-calculator.png",
+      "draft": true,
+      "sizes": {
+        "card-art-calculator.mp4": 128117,
+        "card-art-calculator-poster.webp": 5738
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-megaphone",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'megaphone': the deck face's loop (inked on its tint) and the open card's band",
+      "style": "Drift",
+      "input": "icon-megaphone.png",
+      "draft": true,
+      "sizes": {
+        "card-art-megaphone.mp4": 92515,
+        "card-art-megaphone-poster.webp": 4096
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-briefcase",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'briefcase': the deck face's loop (inked on its tint) and the open card's band",
+      "style": "Drift",
+      "input": "icon-briefcase.png",
+      "draft": true,
+      "sizes": {
+        "card-art-briefcase.mp4": 109765,
+        "card-art-briefcase-poster.webp": 5154
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-servers",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'servers': the deck face's loop (inked on its tint) and the open card's band",
+      "style": "Drift",
+      "input": "icon-servers.png",
+      "draft": true,
+      "sizes": {
+        "card-art-servers.mp4": 132885,
+        "card-art-servers-poster.webp": 7304
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-ticket",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'ticket': the deck face's loop (inked on its tint) and the open card's band",
+      "style": "Drift",
+      "input": "icon-ticket.png",
+      "draft": true,
+      "sizes": {
+        "card-art-ticket.mp4": 106545,
+        "card-art-ticket-poster.webp": 5378
+      },
+      "over": []
+    },
+    {
+      "id": "card-art-tag",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'tag': the deck face's loop (inked on its tint) and the open card's band",
+      "style": "Drift",
+      "input": "icon-tag.png",
+      "draft": true,
+      "sizes": {
+        "card-art-tag.mp4": 102188,
+        "card-art-tag-poster.webp": 4482
+      },
+      "over": []
     }
   ]
 }
