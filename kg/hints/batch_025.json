@@ -1,0 +1,202 @@
+{
+ "n_csx06_ddd68d_fedce2e8_d1": {
+  "nudge": "Think about what would happen to the output slot if the count for v never changed.",
+  "step": "Each copy of v needs its own slot, so the next copy has to land in a different position. Rule out C: the decrease never resets the array to zeros."
+ },
+ "n_csx06_e5ba27_13f1c8b9_d1": {
+  "nudge": "Breadth-first levels count arcs from the start node.",
+  "step": "Find the arcs from node 5 to its first neighbours, then the arcs from those neighbours to node 4. Count the level at which node 4 first appears."
+ },
+ "n_csx06_e5ba27_4624e168_d1": {
+  "nudge": "Think about what happens to a second copy of a node that has already been visited.",
+  "step": "When the second copy is popped, check whether its node was already visited. Rule out A: the arc from 5 makes node 2 reachable."
+ },
+ "n_csx06_e5ba27_6be3f5c3_d1": {
+  "nudge": "Breadth-first search removes nodes in the order they joined the queue.",
+  "step": "Track the queue after each removal, adding each new neighbour at the back in list order. Rule out D: it removes node 3 before node 1, which breaks the queue order."
+ },
+ "n_csx06_e5ba27_7da0cefc_d1": {
+  "nudge": "A sink has arcs coming in and none going out.",
+  "step": "Check each node's outgoing arcs. Rule out D: this graph does contain a node with no outgoing arcs."
+ },
+ "n_csx06_e5ba27_817416b1_d1": {
+  "nudge": "The path matrix marks every pair joined by a path, not only by a single arc.",
+  "step": "List the pairs that can reach each other by following arcs forward. Count the pairs you have listed."
+ },
+ "n_csx06_e5ba27_8b362c87_d1": {
+  "nudge": "Think about what the node states prevent.",
+  "step": "Ask which state a node must be in before it can be queued, and what queuing changes. Rule out D: a stack belongs to depth-first search, not to breadth-first search."
+ },
+ "n_csx06_e5ba27_b0e9b0d3_d1": {
+  "nudge": "Each pair of nodes is joined by exactly one edge, so count the pairs.",
+  "step": "Count the pairs among the five nodes, making sure each pair is counted only once."
+ },
+ "n_csx06_e5ba27_ba46d68f_d1": {
+  "nudge": "The last neighbour pushed is the first one popped.",
+  "step": "Push the neighbours of node 5 in list order, then decide which one is on top. Rule out D: node 4 is not a neighbour of node 5."
+ },
+ "n_csx06_e5ba27_d558a42d_d1": {
+  "nudge": "Compare how much space each structure needs when a graph has few arcs.",
+  "step": "Think about whether the space depends on the number of nodes squared or on the number of arcs. Rule out D: a list does not store each entry as a single bit."
+ },
+ "n_csx06_e5ba27_e243c4dd_d1": {
+  "nudge": "Level 2 holds the nodes reached from level 1 nodes in one step.",
+  "step": "List level 1 first, which is the neighbours of A. Then find the new nodes that each of them adds. Rule out D: F has no edges, so it is never reached."
+ },
+ "n_csx06_e5ba27_e71b4223_d1": {
+  "nudge": "Think about what an undirected edge does to the two matrix entries it touches.",
+  "step": "Each undirected edge sets two entries of the matrix. Check whether the matrix stays the same when the nodes are reordered. Rule out C: a sparse graph has mostly zeros."
+ },
+ "n_csx06_f0c467_0d1a52f3_d1": {
+  "nudge": "Huffman merges the two smallest weights first.",
+  "step": "Find the two smallest frequencies in the list. Rule out D: a has the largest frequency, so it is not merged early."
+ },
+ "n_csx06_f0c467_2ee92b41_d1": {
+  "nudge": "The bag takes whole items only, so think in terms of combinations.",
+  "step": "Check which combinations weigh 60 kg or less, and find the one with the largest value. Rule out D: a total of 270 needs part of an item, which whole-item packing does not allow."
+ },
+ "n_csx06_f0c467_3488d757_d1": {
+  "nudge": "Think about where the codes live in the tree.",
+  "step": "A code is the path from the root to a leaf. Ask what can sit below a leaf. Rule out B: edges are labelled 0 and 1, not all 1."
+ },
+ "n_csx06_f0c467_5fad3822_d1": {
+  "nudge": "A fixed-length code gives every symbol the same number of bits.",
+  "step": "Find the bits per symbol from the number of distinct symbols, then multiply by the total number of symbols in the message."
+ },
+ "n_csx06_f0c467_62b4f451_d1": {
+  "nudge": "Huffman's cost is the sum of the merged weights.",
+  "step": "Merge the two smallest each time, and add up every merged weight. Rule out C: 33 is a larger total, not the optimum."
+ },
+ "n_csx06_f0c467_63921343_d1": {
+  "nudge": "This variant gives each activity a value and asks for the best total.",
+  "step": "Think about which algorithm handles activities that carry values. Rule out A: an activity cannot be partly taken in this variant."
+ },
+ "n_csx06_f0c467_6573975a_d1": {
+  "nudge": "Greedy by value per kilogram works when items can be split.",
+  "step": "Rank the items by value per kilogram, take whole items while they fit, then take a fraction of the next item to fill the bag."
+ },
+ "n_csx06_f0c467_761f001f_d1": {
+  "nudge": "Huffman's cost is the total of each frequency times its depth in the tree.",
+  "step": "Build the tree by merging the two smallest counts, then add up the merged weights. Rule out C: that is the fixed-length cost."
+ },
+ "n_csx06_f0c467_79bba1b7_d1": {
+  "nudge": "A fixed-length code needs enough bits to name five symbols.",
+  "step": "Find the bits per symbol, then multiply by the twelve symbols in the message. Rule out A: two bits give only four codes, too few for five symbols."
+ },
+ "n_csx06_f0c467_8401d024_d1": {
+  "nudge": "Huffman's next merge uses the two smallest trees in the forest.",
+  "step": "Look at the weights, find the two smallest, and check whether they are equal or differ. Rule out D: the tree of weight 5 is not among the two smallest."
+ },
+ "n_csx06_f0c467_86e732c0_d1": {
+  "nudge": "The root weight equals the sum of all the leaf frequencies.",
+  "step": "Add the frequencies of all nine symbols."
+ },
+ "n_csx06_f0c467_892187dc_d1": {
+  "nudge": "Greedy by earliest finish takes the first compatible activity each time.",
+  "step": "Start with the first activity, then take the next one that starts at or after the finish you have. Keep going to the end of the list."
+ },
+ "n_csx06_f0c467_91625d49_d1": {
+  "nudge": "Greedy by value per kilogram works when items can be split.",
+  "step": "Rank the items by value per kilogram, take whole items while they fit, then take a fraction of the next item to use the leftover space."
+ },
+ "n_csx06_f0c467_93b59e0f_d1": {
+  "nudge": "The sort is the costly step in this method.",
+  "step": "Count the cost of the sort and the cost of the one pass after it. The larger of the two sets the total. Rule out C: checking every pair is not what this method does."
+ },
+ "n_csx06_f0c467_9c1ab109_d1": {
+  "nudge": "Take the jobs with the largest profit first, placing each in a free slot no later than its deadline.",
+  "step": "Sort the jobs by profit, then for each job find a free slot no later than its deadline. Add the profits of the jobs that fit."
+ },
+ "n_csx06_f0c467_aadbd346_d1": {
+  "nudge": "Each merge joins the two smallest current weights.",
+  "step": "Merge the two smallest weights first, then list what remains. Repeat once more. Rule out D: two equal 8s are never made by these merges."
+ },
+ "n_csx06_f0c467_af17e6bc_d1": {
+  "nudge": "Think about whether a locally best choice always leads to the best overall answer.",
+  "step": "A greedy algorithm never goes back, so it is not guaranteed to be optimal. Rule out D: greedy uses no recurrence function."
+ },
+ "n_csx06_f0c467_afb04707_d1": {
+  "nudge": "Count how often each symbol occurs, then multiply by its code length.",
+  "step": "Add up the bits for each symbol type, including spaces. Rule out B: it uses two bits for every symbol."
+ },
+ "n_csx06_f0c467_c33ee847_d1": {
+  "nudge": "Think about the goal of the problem and what a greedy rule can miss.",
+  "step": "A tour is a closed route that visits each city exactly once. Rule out C: the largest set of non-overlapping activities is a different problem."
+ },
+ "n_csx06_f0c467_c8b8b836_d1": {
+  "nudge": "The depth of e depends on the merges that involve the smaller weights.",
+  "step": "Trace the merges from the start: the two smallest merge first, then the next pair. Count the edges from the root down to e. Rule out C: three bits would need e to sit three levels down, which these merges do not give."
+ },
+ "n_csx06_f0c467_e9d30004_d1": {
+  "nudge": "The smallest frequencies are merged first, so they end up deepest in the tree.",
+  "step": "Trace the merges of the smallest symbols and count the depth of each one. Rule out A: h has the largest frequency and sits near the top."
+ },
+ "n_csx06_f0c467_eb5fbfa7_d1": {
+  "nudge": "Each merge reduces the number of trees by one.",
+  "step": "Start from nine trees and subtract the number of merges done."
+ },
+ "n_csx06_f0c467_f13f7466_d1": {
+  "nudge": "The total cost equals the sum of the merged weights.",
+  "step": "Add up each merged weight in order. Rule out D: 216 is larger than the optimum."
+ },
+ "n_csx07_3314a5_0ccde58a_d1": {
+  "nudge": "A 4-bit counter wraps around after its largest value.",
+  "step": "Add one on each edge, and wrap around to zero if the count passes its largest value. Track each edge in turn."
+ },
+ "n_csx07_3314a5_55d92386_d1": {
+  "nudge": "Think about what enable does on a clock edge.",
+  "step": "The register updates only when enable is high. Rule out A: enable is not a reset."
+ },
+ "n_csx07_3314a5_5f1682ca_d1": {
+  "nudge": "The clock toggles every five time units.",
+  "step": "List the times at which the clock toggles, then count the rising edges within the window."
+ },
+ "n_csx07_3314a5_767eb368_d1": {
+  "nudge": "An asynchronous reset does not wait for the clock.",
+  "step": "Check whether the sensitivity list triggers the block on the reset edge. Rule out C: that describes a synchronous reset, which this design does not have."
+ },
+ "n_csx07_3314a5_85580818_d1": {
+  "nudge": "An instance parameter overrides the default value.",
+  "step": "Find the value the instance sets, then work out the width of the port from it. Rule out A: 4 is the default, used only when there is no override."
+ },
+ "n_csx07_3314a5_8a2605e1_d1": {
+  "nudge": "The block only runs on a clock edge or a reset edge.",
+  "step": "Between clock edges, check whether changes in d affect q. Rule out A: that describes a latch, not a flip-flop."
+ },
+ "n_csx07_3314a5_8bc59c2a_d1": {
+  "nudge": "Check which branch of the if runs when sel is 0.",
+  "step": "Find the input that the active branch copies into y. Rule out C: X appears only when a signal is undriven."
+ },
+ "n_csx07_3314a5_a322f7f8_d1": {
+  "nudge": "Follow the transitions one clock edge at a time.",
+  "step": "Write the state after each edge, then count to the fourth edge. Rule out C: that is the state after two edges."
+ },
+ "n_csx07_3314a5_ef837770_d1": {
+  "nudge": "One kind of block runs once at the start, while the other repeats on events.",
+  "step": "Compare the two kinds of block with what their keywords mean. Rule out D: an always block does not stop after one run."
+ },
+ "n_csx07_46eb6c_01279613_d1": {
+  "nudge": "For a D flip-flop, the input equation gives the next value of B for each row.",
+  "step": "List the rows where the next value of B is 1, then find an expression that covers exactly those rows. Rule out D: it sets B to 1 for some rows where B must be 0."
+ },
+ "n_csx07_46eb6c_014b0ac9_d1": {
+  "nudge": "A shift left by three multiplies by eight.",
+  "step": "Multiply the value by two raised to the power of the shift amount."
+ },
+ "n_csx07_46eb6c_01fc3810_d1": {
+  "nudge": "Overflow in two's complement is found by comparing the two carries at the sign bit.",
+  "step": "Compare the carry into the sign bit with the carry out of it. If they differ, overflow has occurred. Rule out D: unequal carries signal overflow, not its absence."
+ },
+ "n_csx07_46eb6c_0236470b_d1": {
+  "nudge": "Check whether the choice between the two prime implicants changes the cost.",
+  "step": "Compare the two options' sizes and whether they give the same number of literals. Rule out D: both choices are the same size."
+ },
+ "n_csx07_46eb6c_057464b5_d1": {
+  "nudge": "In two's complement, the top bit has a negative weight.",
+  "step": "Add the weights of the set bits, giving the top bit its negative weight."
+ },
+ "n_csx07_46eb6c_07b9eafc_d1": {
+  "nudge": "The stack's position and growth direction are fixed by the memory layout.",
+  "step": "Check where the stack starts and which way the stack pointer moves as data is pushed. Rule out D: growing upward would run into the top of memory."
+ }
+}

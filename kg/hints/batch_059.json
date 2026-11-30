@@ -169,7 +169,7 @@
   },
   "n_csx03_09eb9e_61eddd17_d1": {
     "nudge": "The final node must close the circle.",
-    "step": "The assignment happens before the new node is linked, and later steps leave that field alone. Identify the node named by the header."
+    "step": "The assignment happens before the new node is linked, and later steps leave that field alone. Trace its value through those steps."
   },
   "n_csx03_09eb9e_782d5b4a_d1": {
     "nudge": "Deleting the front makes the old second node the new front.",
