@@ -113,12 +113,12 @@ def generate(seed=0):
         cost = shares * entry + sum(sign * premium for sign, kind, strike, premium in legs)
         expiry = shares * spot + sum(sign * max(spot-strike if kind == "call" else strike-spot, 0) for sign, kind, strike, premium in legs)
         profit = expiry - cost
-        description = ", ".join(f"{'buy' if sign > 0 else 'sell'} {abs(sign)} {kind} option(s) at strike {strike} for premium {premium} each" for sign, kind, strike, premium in legs)
+        description = ", ".join(f"{'buy' if sign > 0 else 'sell'} {abs(sign)} {kind}{'s' if abs(sign) > 1 else ''} at strike {strike} for premium {premium} each" for sign, kind, strike, premium in legs)
         stock = f"Buy {shares} share at {entry}; " if shares else ""
         level = 3 if shares + len(legs) >= 3 else 2
         part = {k: level for k in ("concepts", "length", "insight", "calculation")}
         items.append({"id": f"g_options_kelly_{len(items)+1:04d}", "family": "options_kelly", "format": "numeric",
-                      "question_text": f"For a {name}: {stock}{description}. At expiry the stock is {spot}. Find total profit.",
+                      "question_text": f"For {'an' if name[0] in 'aeiou' else 'a'} {name}: {stock}{description}. At expiry the stock is {spot}. Find total profit.",
                       "answer": str(profit), "answer_value": float(profit), "tolerance": 0,
                       "solution": f"Expiry position value is {expiry}; initial cost is {cost}; profit is {expiry} - {cost} = {profit}.",
                       "tests": [{"skill": "x_option_payoffs_and_profit", "w": 1}], "difficulty_parts": part,
@@ -134,12 +134,12 @@ def generate(seed=0):
                 roots.append(F(left))
             elif pl * pr < 0 or pr == 0:
                 roots.append(F(left) - pl * F(right-left) / (pr-pl))
-        description = ", ".join(f"{'buy' if sign > 0 else 'sell'} {abs(sign)} {kind} option(s) at strike {strike} for premium {premium} each" for sign, kind, strike, premium in legs)
+        description = ", ".join(f"{'buy' if sign > 0 else 'sell'} {abs(sign)} {kind}{'s' if abs(sign) > 1 else ''} at strike {strike} for premium {premium} each" for sign, kind, strike, premium in legs)
         stock = "Buy one share for 100; " if shares else ""
         for metric, value in (("maximum profit", max(profits)), ("maximum loss", -min(profits)), ("lowest breakeven stock price", min(roots))):
             part = {k: 3 for k in ("concepts", "length", "insight", "calculation")}
             items.append({"id": f"g_options_kelly_{len(items)+1:04d}", "family": "options_kelly", "format": "numeric",
-                          "question_text": f"For a {name}: {stock}{description}. With nonnegative expiry prices and no fees, find the {metric}.",
+                          "question_text": f"For {'an' if name[0] in 'aeiou' else 'a'} {name}: {stock}{description}. With nonnegative expiry prices and no fees, find the {metric}.",
                           "answer": str(value), "answer_value": float(value), "tolerance": 0,
                           "solution": f"Subtract initial cost from the piecewise expiry value and examine every strike and tail. The {metric} is {value}.",
                           "tests": [{"skill": "x_option_payoffs_and_profit", "w": 1}], "difficulty_parts": part, "difficulty_raw": 12,
