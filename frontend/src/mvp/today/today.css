@@ -1,0 +1,101 @@
+/*
+ * Today on /mvp (src/mvp/today): the question, the week ring, Also waiting, the Daily Deck, the to-do card, the
+ * comeback and the stop line. On the ascii look's matte stock (look-ascii.css) and the place tokens in base.css.
+ * Three emphasis levels per view: the thing on stage at --em-1, what supports it at --em-2, the rest at --em-3.
+ * Motion: transform and opacity, ease-out on enter, under 300 ms; card turns and the deck's throw are the exceptions,
+ * driven by the student's own gesture. Hover only on fine pointers. Reduced motion keeps fades.
+ */
+
+/* ---------- R-227: Today shows no meter but its own. The ring stands where the top bar's meters stand ---------- */
+[data-edition='mvp'][data-screen='today'] .top .meters { visibility: hidden; }
+
+/* ---------- The surfaces: raised card stock with a lit rim, as the rest of the app ---------- */
+.tq, .dk-card, .td-todo, .wr-pop, .cb-stamp, .sl {
+  border: 1px solid transparent;
+  background: linear-gradient(var(--stock, var(--row)), var(--stock, var(--row))) padding-box, var(--rim, none) border-box;
+  box-shadow: var(--raised, var(--glass-near));
+}
+
+/* =========================================================================
+   The question (LOOP-28)
+   ========================================================================= */
+.tq { position: relative; display: grid; gap: var(--sp-4); width: min(600px, calc(100vw - 48px)); margin: 0 auto; padding: 22px 24px 20px; border-radius: 28px; text-align: left; animation: td-in var(--dur-enter) var(--ease-out-strong) both; }
+.tq-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 32px; }
+.tq-kind { color: var(--em-3); font-size: var(--fs-meta); font-weight: 700; letter-spacing: 0.01em; }
+.tq-kind i { margin: 0 4px; font-style: normal; color: var(--em-4); }
+.tq-later { height: 32px; padding: 0 12px; border-radius: var(--r-chip); color: var(--em-3); font-size: var(--fs-meta); font-weight: 700; transition: color var(--dur-tap) ease, background-color var(--dur-tap) ease, scale var(--dur-tap) var(--ease-out-strong); }
+.tq-later:active { scale: 0.96; }
+.tq-ask { margin: 0; color: var(--em-1); font-size: 26px; line-height: 1.2; font-weight: 720; letter-spacing: -0.01em; text-wrap: balance; }
+.tq-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); padding: 5px; border-radius: 20px; background: var(--stock-sunk, var(--deep)); box-shadow: var(--sunk, inset 0 0 0 1px var(--line)); }
+.tq-opt { position: relative; display: grid; place-items: center; min-height: 54px; padding: 10px 14px 10px 28px; border-radius: 15px; color: var(--em-2); font-size: 15.5px; font-weight: 700; line-height: 1.25; text-wrap: balance; text-align: center; transition: color var(--dur-tap) ease, background-color var(--dur-tap) ease, opacity var(--dur-swap) ease, scale var(--dur-tap) var(--ease-out-strong), box-shadow var(--dur-swap) ease; }
+.tq-opt kbd { position: absolute; top: 50%; left: 12px; translate: 0 -50%; font: 600 11px/1 var(--ui); color: var(--em-4); }
+.tq-opt:active:not(:disabled) { scale: 0.97; }
+.tq-opt:disabled { cursor: default; }
+.tq-opt.on { color: var(--em-1); border: 1px solid transparent; background: linear-gradient(var(--stock-up, var(--row-up)), var(--stock-up, var(--row-up))) padding-box, var(--rim, none) border-box; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4), 0 2px 6px -2px rgb(0 0 0 / 0.6); }
+.tq-opt.right { color: var(--c-pis); }
+.tq-opt.right::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-pis) 70%, transparent); pointer-events: none; animation: td-fade var(--dur-swap) ease both; }
+.tq-opt.off { opacity: 0.4; }
+.tq-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 40px; }
+.tq-foot:empty { display: none; }
+.tq-said { margin: 0; color: var(--em-2); font-size: 15px; font-weight: 600; line-height: 1.35; text-wrap: pretty; animation: td-in var(--dur-enter) var(--ease-out-strong) both; }
+.tq-said.right { color: var(--em-1); }
+.tq-next { flex: none; height: 40px; padding: 0 20px; border-radius: var(--r-chip); background: var(--paper); color: var(--ink-on-paper, var(--ground)); font-weight: 750; box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.12), 0 6px 16px -8px rgb(0 0 0 / 0.6); animation: td-in var(--dur-enter) var(--ease-out-strong) 60ms both; transition: scale var(--dur-tap) var(--ease-out-strong); }
+.tq-next:active { scale: 0.96; }
+@media (hover: hover) and (pointer: fine) {
+  .tq-later:hover { color: var(--em-1); background: rgb(var(--paper-rgb) / 0.05); }
+  .tq-opt:not(:disabled):hover { color: var(--em-1); background: rgb(var(--paper-rgb) / 0.05); }
+}
+:is(.tq-later, .tq-opt, .tq-next, .aw-link, .wr-btn, .wr-set button):focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; }
+
+/* While the question is up, it is the one thing on stage. Variant b keeps the step under it, a level quieter. */
+.td-asking { padding-bottom: var(--sp-6); }
+.td-vb.td-asking .tq { margin-bottom: var(--sp-6); }
+.td-vb.td-asking :is(.h-say, .h-words, .mv-rule, .mv-time-chips, .mv-time, .pill.go, .mv-else) { opacity: 0.42; filter: saturate(0.6); transition: opacity var(--dur-swap) ease; }
+.td-vb.td-asking :is(.h-say, .h-words, .mv-rule, .mv-time-chips, .mv-time, .pill.go, .mv-else):hover { opacity: 1; filter: none; }
+/* The step arrives after the question the way the question arrived: a short rise. */
+.h-centre:not(.td-asking) > .h-say { animation: td-in var(--dur-enter) var(--ease-out-strong) both; }
+
+/* =========================================================================
+   The week ring (NAV-07, ECO-04)
+   ========================================================================= */
+.wr { position: fixed; top: 14px; right: 24px; z-index: 40; }
+.wr-btn { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px 0 4px; border-radius: var(--r-chip); color: var(--em-1); text-align: left; transition: background-color var(--dur-tap) ease, scale var(--dur-tap) var(--ease-out-strong); }
+.wr-btn:active { scale: 0.97; }
+@media (hover: hover) and (pointer: fine) { .wr-btn:hover { background: rgb(var(--paper-rgb) / 0.05); } }
+.wr-ring { position: absolute; width: 48px; height: 48px; rotate: -90deg; }
+.wr-btn { position: relative; padding-left: 58px; }
+.wr-ring { left: 2px; top: 2px; }
+.wr-arc { fill: none; stroke: rgb(var(--paper-rgb) / 0.14); stroke-width: 4; stroke-linecap: round; transition: stroke var(--dur-swap) ease; }
+.wr-arc.on { stroke: var(--paper); }
+.wr.done .wr-arc.on { stroke: var(--c-pis); }
+.wr-n { position: absolute; left: 2px; top: 2px; display: grid; place-items: center; width: 48px; height: 48px; font-size: 17px; font-weight: 780; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.wr-copy { display: grid; gap: 1px; line-height: 1.15; }
+.wr-copy span { font-size: 13.5px; font-weight: 700; }
+.wr-copy small { color: var(--em-3); font-size: var(--fs-micro); font-weight: 600; font-variant-numeric: tabular-nums; }
+.wr-copy small i { font-style: normal; color: var(--em-2); letter-spacing: 1px; }
+.wr-pop { position: absolute; top: calc(100% + 8px); right: 0; width: 280px; padding: 16px; border-radius: 20px; transform-origin: top right; animation: td-pop var(--dur-swap) var(--ease-out-strong) both; }
+.wr-pop p { margin: 0 0 var(--sp-3); color: var(--em-2); font-size: 14px; line-height: 1.4; text-wrap: pretty; }
+.wr-set { display: flex; align-items: center; gap: var(--sp-2); font-size: 14px; font-weight: 700; }
+.wr-set span { flex: 1; }
+.wr-set button { width: 32px; height: 32px; border-radius: 10px; background: var(--stock-sunk, var(--deep)); box-shadow: var(--sunk, none); font-size: 18px; line-height: 1; transition: scale var(--dur-tap) var(--ease-out-strong), opacity var(--dur-tap) ease; }
+.wr-set button:active:not(:disabled) { scale: 0.92; }
+.wr-set button:disabled { opacity: 0.35; }
+.wr-set output { min-width: 18px; text-align: center; font-variant-numeric: tabular-nums; font-size: 17px; }
+
+/* =========================================================================
+   Also waiting (R-227): background emphasis, one line
+   ========================================================================= */
+.aw { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 10px; margin-top: var(--sp-6); color: var(--em-3); font-size: 14.5px; }
+.aw-lead { margin-right: 2px; color: var(--em-4); font-weight: 700; }
+.aw-dot { font-style: normal; color: var(--em-4); }
+.aw-link { padding: 4px 2px; color: var(--em-3); font-weight: 600; text-decoration: underline; text-decoration-color: rgb(var(--paper-rgb) / 0.18); text-underline-offset: 4px; transition: color var(--dur-tap) ease, text-decoration-color var(--dur-tap) ease; }
+.aw-link b { color: var(--em-2); font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) { .aw-link:hover { color: var(--em-1); text-decoration-color: rgb(var(--paper-rgb) / 0.5); } }
+
+@keyframes td-in { from { opacity: 0; transform: translateY(10px) scale(0.985); filter: blur(3px); } }
+@keyframes td-pop { from { opacity: 0; transform: scale(0.96) translateY(-4px); } }
+@keyframes td-fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tq, .tq-said, .tq-next, .wr-pop, .h-centre:not(.td-asking) > .h-say { animation-name: td-fade; }
+}

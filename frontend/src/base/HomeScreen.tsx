@@ -30,6 +30,12 @@ import { NEXT_GAP, RULE_WORD, addOn, candidates, exploring, rank, wordsFor } fro
 import TimeChips from '@/mvp/TimeChips'
 import { JOURNEY_NAME, readinessOf } from '@/mvp/readiness'
 import { stockFor } from '@/scenes/stock'
+import AlsoWaiting from '@/mvp/today/AlsoWaiting'
+import TodayQuestion from '@/mvp/today/TodayQuestion'
+import WeekRing from '@/mvp/today/WeekRing'
+import { firstQuestion } from '@/mvp/today/rules'
+import { deckToday, today } from '@/mvp/today/store'
+import '@/mvp/today/today.css'
 
 /* MVP only: the face that goes with each rule. */
 const MOOD_OF = { sprint: 'deadline', review: 'notYet', unblocks: 'almost', shared: 'asking', next: 'listening' } as const
@@ -38,7 +44,7 @@ const MOOD_OF = { sprint: 'deadline', review: 'notYet', unblocks: 'almost', shar
 const ORDER: Record<Skill['proof'], number> = { fading: 0, practising: 1, proven: 2, claimed: 3, new: 4 }
 
 export default function HomeScreen() {
-  useTrack(journey, log)
+  useTrack(journey, log, today)
   const mvp = useMvp()
   const [picked, setPicked] = useState('bus')
   /* H-T: on /mvp the slot is minutes, starting on the next gap in the day */
@@ -69,6 +75,14 @@ export default function HomeScreen() {
     return () => window.removeEventListener('hashchange', sync)
   }, [])
   const view = mvp ? sub : 'all'
+  /* NAV-07, R-227, LOOP-28 on /mvp: Today is one thing at a time. The question first (the deck's first recall card),
+     then the next step, then one "Also waiting" line. The ring with this week's proofs replaces the top bar's meters. */
+  const solo = mvp && view === ''
+  const q0 = solo ? firstQuestion(deckToday()) : undefined
+  const [settled, setSettled] = useState(() => !q0 || !!today.said[q0.id] || today.later.includes(q0.id))
+  /* A/B for the lead, from the URL only, never saved: ?today=b keeps the step on stage under the question */
+  const [variant] = useState(() => new URLSearchParams(location.search).get('today') ?? 'a')
+  const asking = solo && !!q0 && !settled
   const SUB_TITLE = { changes: 'What I changed', coming: 'Coming up', cards: 'Your cards' } as const
   const [aside, setAside] = useState('')
   const said = aside || now.why
@@ -140,8 +154,10 @@ export default function HomeScreen() {
       )}
 
       {(view === 'all' || view === '') && (
-      <section className="h-centre">
-        {calendarSlot ? (
+      <section className={cx('h-centre', { 'td-asking': asking, [`td-v${variant}`]: solo })}>
+        {solo && <WeekRing />}
+        {asking && <TodayQuestion card={q0!} onSettle={() => setSettled(true)} />}
+        {asking && variant !== 'b' ? null : calendarSlot ? (
           <CalendarStep phase={phase} />
         ) : (
         <>
@@ -218,7 +234,8 @@ export default function HomeScreen() {
         </>
         )}
 
-        {view === '' && <PeekTiles coming={later.length + 2} next={later[0]} />}
+        {view === '' && !mvp && <PeekTiles coming={later.length + 2} next={later[0]} />}
+        {solo && <AlsoWaiting />}
 
         {!mvp && (
         <div className="h-ask">
