@@ -125,6 +125,48 @@
         "onboarding-drift-still@2x.webp": 4970
       },
       "over": []
+    },
+    {
+      "id": "empty-drift-route",
+      "kind": "still",
+      "w": 120,
+      "use": "Empty state, Changes: nothing in your plan has moved. Plux icon set (provisional): rerun with prep --icons when the set changes",
+      "style": "Drift",
+      "input": "icon-route.png",
+      "draft": true,
+      "sizes": {
+        "empty-drift-route.webp": 5280,
+        "empty-drift-route@2x.webp": 11960
+      },
+      "over": []
+    },
+    {
+      "id": "empty-drift-spark",
+      "kind": "still",
+      "w": 120,
+      "use": "Empty state, You: no pattern noticed yet. Plux icon set (provisional)",
+      "style": "Drift",
+      "input": "icon-spark.png",
+      "draft": true,
+      "sizes": {
+        "empty-drift-spark.webp": 4012,
+        "empty-drift-spark@2x.webp": 8432
+      },
+      "over": []
+    },
+    {
+      "id": "empty-drift-clock",
+      "kind": "still",
+      "w": 120,
+      "use": "Empty state, Today: nothing else fits the time you picked. Plux icon set (provisional)",
+      "style": "Drift",
+      "input": "icon-clock.png",
+      "draft": true,
+      "sizes": {
+        "empty-drift-clock.webp": 5518,
+        "empty-drift-clock@2x.webp": 12800
+      },
+      "over": []
     }
   ]
 }

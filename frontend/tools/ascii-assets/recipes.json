@@ -15,8 +15,8 @@
     { "id": "onboarding-drift", "from": "pack-drift", "input": "mascot.png", "kind": "loop", "w": 960, "crf": 32, "use": "Onboarding background: Plux drifting" },
     { "id": "card-field-drift", "input": "mascot.png", "kind": "still", "w": 320, "use": "Card art field, and the reduced-motion still for the pack" },
     { "id": "onboarding-drift-still", "from": "card-field-drift", "input": "mascot.png", "kind": "still", "w": 960, "use": "Onboarding background, reduced-motion still" },
-    { "id": "empty-drift-book", "input": "icon-book.png", "kind": "still", "w": 200, "use": "Empty state: nothing to read yet. Icon swaps when the set is picked" },
-    { "id": "empty-drift-flag", "input": "icon-flag.png", "kind": "still", "w": 200, "use": "Empty state: no goal set. Icon swaps when the set is picked" },
-    { "id": "empty-drift-lock", "input": "icon-lock.png", "kind": "still", "w": 200, "use": "Locked card state. Icon swaps when the set is picked" }
+    { "id": "empty-drift-route", "input": "icon-route.png", "kind": "still", "w": 120, "use": "Empty state, Changes: nothing in your plan has moved. Plux icon set (provisional): rerun with prep --icons when the set changes" },
+    { "id": "empty-drift-spark", "input": "icon-spark.png", "kind": "still", "w": 120, "use": "Empty state, You: no pattern noticed yet. Plux icon set (provisional)" },
+    { "id": "empty-drift-clock", "input": "icon-clock.png", "kind": "still", "w": 120, "use": "Empty state, Today: nothing else fits the time you picked. Plux icon set (provisional)" }
   ]
 }

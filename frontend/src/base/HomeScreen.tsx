@@ -4,6 +4,7 @@
  */
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import CardStack from './CardStack'
+import Drift from './Drift'
 import Face from './Face'
 import Icon from './Icon'
 import Develop from './Develop'
@@ -198,7 +199,10 @@ export default function HomeScreen() {
                   </button>
                 ))
               ) : (
-                <p className="mv-empty">Nothing else fits {minutes} minutes. Pick a longer slot for a new card.</p>
+                <>
+                  <Drift id="empty-drift-clock" loop={false} className="empty-drift" />
+                  <p className="mv-empty">Nothing else fits {minutes} minutes. Pick a longer slot for a new card.</p>
+                </>
               )
             ) : (
               <>
