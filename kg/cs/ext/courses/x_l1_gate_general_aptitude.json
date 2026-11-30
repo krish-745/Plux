@@ -1,0 +1,70 @@
+{
+ "course_id": "x_l1_gate_general_aptitude",
+ "course_name": "GATE General Aptitude",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_verbal_aptitude",
+   "name": "Verbal Aptitude",
+   "children": [
+    {
+     "ref": "sentence_construction_agreement"
+    },
+    {
+     "ref": "tenses"
+    },
+    {
+     "ref": "active_passive_voice"
+    },
+    {
+     "ref": "advanced_vocabulary"
+    },
+    {
+     "ref": "reading_comprehension"
+    },
+    {
+     "id": "x_verbal_reasoning",
+     "name": "Verbal reasoning"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_quantitative_aptitude",
+   "name": "Quantitative Aptitude",
+   "children": [
+    {
+     "ref": "x_fractions_and_percentages"
+    },
+    {
+     "ref": "x_number_sequence_patterns"
+    },
+    {
+     "id": "x_numerical_aptitude",
+     "name": "Numerical aptitude"
+    },
+    {
+     "id": "x_data_interpretation",
+     "name": "Data interpretation"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_analytical_and_spatial_aptitude",
+   "name": "Analytical and Spatial Aptitude",
+   "children": [
+    {
+     "id": "x_analytical_reasoning",
+     "name": "Analytical reasoning"
+    },
+    {
+     "id": "x_spatial_reasoning",
+     "name": "Spatial reasoning"
+    }
+   ]
+  }
+ ]
+}
