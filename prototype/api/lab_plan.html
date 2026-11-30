@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Funda lab: full plan</title>
+<style>
+  :root { --bg:#f6f5f2; --panel:#fff; --line:#e4e1da; --ink:#1d1d1b; --mute:#6b6760; --accent:#2f5d8a;
+          --ok:#e3f1e6; --okink:#2b6b3a; --warn:#fbf0d9; --warnink:#8a5a00; --done:#eeece7; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; gap:14px; align-items:center; flex-wrap:wrap; padding:12px 20px; background:var(--panel);
+           border-bottom:1px solid var(--line); position:sticky; top:0; z-index:2; }
+  header h1 { font-size:16px; margin:0; }
+  header a { color:var(--accent); font-size:13px; }
+  select { font:inherit; padding:4px 6px; }
+  main { padding:16px 20px; max-width:1300px; }
+  .summary { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 12px; }
+  .stat b { display:block; font-size:16px; }
+  .stat span { color:var(--mute); font-size:12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(360px, 1fr)); gap:12px; }
+  .sem { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .sem.now { border:2px solid var(--accent); }
+  .sem.done { background:var(--done); }
+  .sem h2 { font-size:14px; margin:0 0 8px; display:flex; justify-content:space-between; }
+  .sem h2 small { color:var(--mute); font-weight:normal; }
+  .course { border-top:1px solid var(--line); padding:6px 0; cursor:pointer; }
+  .course:first-of-type { border-top:none; }
+  .course .top { display:flex; gap:6px; align-items:baseline; }
+  .code { font-family:ui-monospace, monospace; font-size:12px; color:var(--mute); min-width:52px; }
+  .tag { font-size:11px; padding:1px 6px; border-radius:8px; background:var(--done); color:var(--mute); white-space:nowrap; }
+  .tag.core { background:var(--ok); color:var(--okink); }
+  .tag.el { background:var(--warn); color:var(--warnink); }
+  .feeds { color:var(--mute); font-size:12px; margin:2px 0 0 58px; }
+  .topics { margin:4px 0 0 58px; font-size:12px; columns:2; }
+  .week { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:14px; }
+  .row { display:flex; gap:8px; align-items:center; padding:2px 0; }
+  .bar { height:8px; background:var(--accent); border-radius:4px; display:inline-block; }
+  .muted { color:var(--mute); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Full plan</h1>
+  <label>Student <select id="sid"></select></label>
+  <label>Version <select id="ver"></select></label>
+  <span id="status" class="muted"></span>
+  <a href="/lab" style="margin-left:auto">← back to the chat lab</a>
+</header>
+<main id="main"><p class="muted">Loading…</p></main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function api(p) { const r = await fetch(p); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); }
+
+async function init() {
+  const st = await api("/api/admin/lab/students");
+  $("#sid").innerHTML = st.map(s => `<option value="${esc(s.id)}">${esc(s.id)}${s.goal ? " · " + esc(s.goal) : ""}</option>`).join("");
+  const want = new URLSearchParams(location.search).get("student");
+  if (want) $("#sid").value = want;
+  $("#sid").onchange = () => load();
+  $("#ver").onchange = () => load(+$("#ver").value);
+  await load();
+}
+
+async function load(version) {
+  const sid = $("#sid").value, q = encodeURIComponent(sid);
+  history.replaceState(null, "", `?student=${q}`);
+  $("#status").textContent = "loading…";
+  // the rich view (credits, type, compulsory, topics) is the live plan; an older version comes from the lab's store
+  const [sem, wk, lab] = await Promise.all([api(`/api/students/${q}/plan/semester`), api(`/api/students/${q}/plan/week`),
+    api(`/api/admin/lab/plan?student_id=${q}${version ? "&version=" + version : ""}`)]);
+  const latest = lab.versions.length ? lab.versions[lab.versions.length - 1].version : null;
+  $("#ver").innerHTML = lab.versions.map(v => `<option value="${v.version}" ${v.version === lab.plan.version ? "selected" : ""}>v${v.version} (${esc(v.trigger || "-")})${v.version === latest ? " · now" : ""}</option>`).join("");
+  const old = version && version !== latest;
+  $("#main").innerHTML = (old ? oldHtml(lab.plan) : liveHtml(sem, wk));
+  document.querySelectorAll(".course[data-code]").forEach(el => el.onclick = () => topics(el));
+  $("#status").textContent = "";
+}
+
+function courseHtml(c) {
+  const kind = c.compulsory ? '<span class="tag core">compulsory</span>' : c.type ? `<span class="tag el">${esc(c.type)}</span>` : "";
+  return `<div class="course" data-code="${esc(c.code)}"><div class="top"><span class="code">${esc(c.code)}</span>
+    <span>${esc(c.name)}</span>${c.credits != null ? `<span class="tag">${esc(c.credits)} cr</span>` : ""}${kind}
+    ${c.slot ? `<span class="tag">slot ${esc(c.slot)}</span>` : ""}</div>
+    ${(c.feeds || []).length ? `<div class="feeds">Teaches: ${c.feeds.map(esc).join(" · ")}${c.feeds.length >= 6 ? " … (click for all)" : ""}</div>` : ""}
+    <div class="topics" hidden></div></div>`;
+}
+
+function liveHtml(sem, wk) {
+  const cur = sem.semesters.find(s => s.current);
+  const credits = sem.semesters.reduce((a, s) => a + (s.credits || 0), 0);
+  const stats = [[sem.goal, "goal"], [`v${sem.version}`, "plan version"], [cur ? `semester ${cur.semester}` : "-", "now in"],
+    [sem.completed.length, "courses done"], [sem.semesters.reduce((a, s) => a + s.courses.length, 0), "courses ahead"],
+    [credits.toFixed(1), "credits ahead"], [sem.standing?.cpi ?? "-", `CPI (line ${sem.standing?.line ?? "-"})`],
+    [sem.coverage?.level ?? "-", "goal coverage"], [`${wk.minutes} / ${wk.budget_minutes} min`, "this week planned / budget"]];
+  let h = `<div class="summary">${stats.map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>`;
+  h += `<div class="week"><h2 style="font-size:14px;margin:0 0 6px">This week (short term)</h2>` +
+    (wk.blocks.map(b => `<div class="row"><span style="min-width:340px">${esc(b.topic_name)}</span><span class="bar" style="width:${Math.min(260, Math.max(2, b.minutes * 3))}px"></span><span>${esc(b.minutes)} min</span><span class="muted">${esc(b.reason_words || "")}</span></div>`).join("") || '<span class="muted">No topics this week.</span>') + `</div>`;
+  h += `<h2 style="font-size:14px">Every semester (long term)</h2><div class="grid">`;
+  h += `<div class="sem done"><h2>Done <small>${sem.completed.length} courses</small></h2>${sem.completed_named.map(c => courseHtml({code: c.code, name: c.name})).join("")}</div>`;
+  h += sem.semesters.map(s => `<div class="sem ${s.current ? "now" : ""}"><h2>Semester ${esc(s.semester)}${s.current ? " · now" : ""} <small>${s.courses.length} courses · ${esc(s.credits)} credits</small></h2>${s.courses.map(courseHtml).join("")}</div>`).join("");
+  h += `</div>`;
+  if (Object.keys(sem.options || {}).length) h += `<div class="week" style="margin-top:12px"><b>Open choices:</b> <pre>${esc(JSON.stringify(sem.options, null, 1))}</pre></div>`;
+  if ((sem.coverage?.limits || []).length || (sem.coverage?.outside_catalogue || []).length)
+    h += `<div class="week" style="margin-top:12px"><b>Goal coverage limits:</b> <pre>${esc(JSON.stringify(sem.coverage, null, 1))}</pre></div>`;
+  return h;
+}
+
+function oldHtml(p) {
+  return `<div class="summary"><div class="stat"><b>v${esc(p.version)}</b><span>older version (${esc(p.trigger || "-")})</span></div>
+    <div class="stat"><b>${esc(p.week.minutes)} min</b><span>this week then</span></div></div>
+    <div class="week"><h2 style="font-size:14px;margin:0 0 6px">That week</h2>${p.week.blocks.map(b => `<div class="row"><span style="min-width:340px">${esc(b.name)}</span><span class="bar" style="width:${Math.min(260, Math.max(2, b.minutes * 3))}px"></span><span>${esc(b.minutes)} min</span></div>`).join("")}</div>
+    <div class="grid">${p.semesters.map(s => `<div class="sem"><h2>Semester ${esc(s.semester)} <small>${s.courses.length} courses</small></h2>${s.courses.map(c => courseHtml(c)).join("")}</div>`).join("")}</div>`;
+}
+
+async function topics(el) {
+  const box = el.querySelector(".topics");
+  if (!box.hidden) { box.hidden = true; return; }
+  if (!box.innerHTML) {
+    const d = await api(`/api/admin/lab/course-topics?code=${encodeURIComponent(el.dataset.code)}`);
+    box.innerHTML = d.topics.length ? d.topics.map(t => `<div>• ${esc(t.name)}</div>`).join("") : '<span class="muted">No topic map for this course.</span>';
+  }
+  box.hidden = false;
+}
+
+init().catch(e => $("#status").textContent = e.message);
+</script>
+</body>
+</html>

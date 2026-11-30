@@ -25,6 +25,23 @@ def lab_page() -> str:
     return PAGE.read_text(encoding="utf-8")
 
 
+@router.get("/lab/plan", response_class=HTMLResponse, include_in_schema=False)
+def lab_plan_page() -> str:
+    """The whole plan for one student on one page: every semester, done and ahead, each course and its topics."""
+    return PAGE.with_name("lab_plan.html").read_text(encoding="utf-8")
+
+
+@router.get("/api/admin/lab/course-topics")
+def course_topics(code: str) -> dict:
+    """Every topic a course teaches, by name, for the plan page's course rows."""
+    from prototype.api.engine import world
+    from prototype.api.explain import topic_name
+
+    course = world().kg.courses.get(code)
+    tids = list((course.teaches if course else {}).keys())
+    return {"code": code, "topics": [{"id": t, "name": topic_name(t)} for t in tids]}
+
+
 @router.get("/api/admin/lab/last-call")
 def last_call() -> dict:
     """The newest call id, so the page can fetch exactly the calls one turn makes (id > this)."""
