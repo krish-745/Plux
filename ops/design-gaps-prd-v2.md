@@ -79,13 +79,13 @@ These cut across every place. Fix them first, or every screen below needs rework
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Arena home | Missing | 03 §3.14, MOD-10, MOD-11, R-106 | What's offered for this goal, past results with feedback. The place itself doesn't exist | D1 |
-| Timed mock | Elsewhere (MVP 1.1 `/s/[sid]/mock`) | MOCK-01, R-028 | Works with a server lock in a plain kit. Needs the Board look, the results screen, Save on flagged and wrong (R-181), the sprint card on a weak mock | **D0** |
-| Practice, hints | Elsewhere (MVP 1.1 `/practise`) | R-034, R-130, R-165 | Hints free on goal cards (nudge, worked step, "just show me"), source labels "past paper, {year}" | **D0** |
-| Voice mock interview | Missing | M5, R-105 | Interview mode, step-out line, per-criterion report with quotes, text mode with no mic | D1 |
-| Role play, viva, answer writing, teach-back | Missing | M6 to M9, R-107 to R-110, R-371 | Scenario card, 12-turn cap, rubric report | D1 |
-| Studio: Canvas, Pad, Sheet, Talk, Game | Missing | STU-01 to STU-05, M12 to M23, R-355 to R-368 | Five workspaces, the report card, "Practised" never "Proven" before the gate. Build order: Game (quant), Canvas (designer), Sheet (founder) | D1 (Game), D2 (rest) |
-| Timed set, ghost run, chocolate problem | Missing | M3, M10, R-151, R-159 | "Your best", spoiler-free copyable result | D2 |
+| Arena home | Exists | 03 §3.14, MOD-10, MOD-11, R-106 | Up next mock, rooms picked for the goal with the rest on request, a Studio shelf, past results with feedback | — |
+| Timed mock | Exists | MOCK-01, R-028 | In the Board look: brief, the timed set with the notebook closed, results, Save on flagged and wrong (R-181), the sprint card on a weak mock. The server lock is the backend's | — |
+| Practice, hints | Exists | R-034, R-130, R-165 | Hint rungs free on goal cards, "past paper, {year}" source labels | — |
+| Voice mock interview | Exists | M5, R-105 | Interview room with the voice orb, step-out line, per-criterion report with quotes, typing with no mic | — |
+| Role play, viva, answer writing, teach-back | Exists | M6 to M9, R-107 to R-110, R-371 | Scenario cards, 12-turn cap, rubric report. Answer writing is the Studio's Pad; teach-back is a card in Today's deck | — |
+| Studio: Canvas, Pad, Sheet, Talk, Game | Exists | STU-01 to STU-05, M12 to M23, R-355 to R-368 | Five workspaces on Arena's home (Talk is the pitch room), a report card with code's checks and where they point, Practised until the κ gate, Save to notebook. One task each; more tasks per workspace are deferred in the handoff | — |
+| Timed set, ghost run, chocolate problem | Exists | M3, M10, R-151, R-159 | The Studio's Game: 80 items in 8 minutes, the ghost after the run, a spoiler-free result to copy. The chocolate problem is a card in Today's deck | — |
 
 ### Notebook (new place)
 

@@ -325,58 +325,58 @@ export const PLACES: Place[] = [
       {
         "id": "arena-arena-home",
         "name": "Arena home",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "03 §3.14, MOD-10, MOD-11, R-106",
-        "lacking": "What's offered for this goal, past results with feedback. The place itself doesn't exist",
-        "pri": "D1"
+        "lacking": "Up next mock, rooms picked for the goal with the rest on request, a Studio shelf, past results with feedback",
+        "pri": "—"
       },
       {
         "id": "arena-timed-mock",
         "name": "Timed mock",
-        "status": "Elsewhere (MVP 1.1 /s/[sid]/mock)",
+        "status": "Exists",
         "rows": "MOCK-01, R-028",
-        "lacking": "Works with a server lock in a plain kit. Needs the Board look, the results screen, Save on flagged and wrong (R-181), the sprint card on a weak mock",
-        "pri": "D0"
+        "lacking": "In the Board look: brief, the timed set with the notebook closed, results, Save on flagged and wrong (R-181), the sprint card on a weak mock. The server lock is the backend's",
+        "pri": "—"
       },
       {
         "id": "arena-practice-hints",
         "name": "Practice, hints",
-        "status": "Elsewhere (MVP 1.1 /practise)",
+        "status": "Exists",
         "rows": "R-034, R-130, R-165",
-        "lacking": "Hints free on goal cards (nudge, worked step, \"just show me\"), source labels \"past paper, {year}\"",
-        "pri": "D0"
+        "lacking": "Hint rungs free on goal cards, \"past paper, {year}\" source labels",
+        "pri": "—"
       },
       {
         "id": "arena-voice-mock-interview",
         "name": "Voice mock interview",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "M5, R-105",
-        "lacking": "Interview mode, step-out line, per-criterion report with quotes, text mode with no mic",
-        "pri": "D1"
+        "lacking": "Interview room with the voice orb, step-out line, per-criterion report with quotes, typing with no mic",
+        "pri": "—"
       },
       {
         "id": "arena-role-play-viva-answer-writing-teach-back",
         "name": "Role play, viva, answer writing, teach-back",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "M6 to M9, R-107 to R-110, R-371",
-        "lacking": "Scenario card, 12-turn cap, rubric report",
-        "pri": "D1"
+        "lacking": "Scenario cards, 12-turn cap, rubric report. Answer writing is the Studio's Pad; teach-back is a card in Today's deck",
+        "pri": "—"
       },
       {
         "id": "arena-studio-canvas-pad-sheet-talk-game",
         "name": "Studio: Canvas, Pad, Sheet, Talk, Game",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "STU-01 to STU-05, M12 to M23, R-355 to R-368",
-        "lacking": "Five workspaces, the report card, \"Practised\" never \"Proven\" before the gate. Build order: Game (quant), Canvas (designer), Sheet (founder)",
-        "pri": "D1 (Game), D2 (rest)"
+        "lacking": "Five workspaces on Arena's home (Talk is the pitch room), a report card with code's checks and where they point, Practised until the κ gate, Save to notebook. One task each; more tasks per workspace are deferred in the handoff",
+        "pri": "—"
       },
       {
         "id": "arena-timed-set-ghost-run-chocolate-problem",
         "name": "Timed set, ghost run, chocolate problem",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "M3, M10, R-151, R-159",
-        "lacking": "\"Your best\", spoiler-free copyable result",
-        "pri": "D2"
+        "lacking": "The Studio's Game: 80 items in 8 minutes, the ghost after the run, a spoiler-free result to copy. The chocolate problem is a card in Today's deck",
+        "pri": "—"
       }
     ]
   },
