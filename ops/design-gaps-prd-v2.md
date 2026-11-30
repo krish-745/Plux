@@ -102,8 +102,8 @@ These cut across every place. Fix them first, or every screen below needs rework
 | What Plux thinks you know | Partial | YOU-10, R-221 | "What I know about you" and "Correct this" exist. Needs the four proof words, why ("2 passes, last 18 days ago"), "That's wrong" starting a 60-second check | D1 |
 | What Plux knows (memory) | Partial | KNW-33, KNW-34, YOU-12, R-305 | "What I've noticed" exists. Needs sections, source line per row, Edit, Forget, Keep, Pick-ups and Memory switches, Forget everything with its one confirmation, the empty state | D1 |
 | Stamp book, chalk tiers, shop | Missing | ECO-02, ECO-11, ECO-12, R-194 | Stamps, tiers, wallet, shop with limits | D2 |
-| Sure and right, solo rate | Missing | DLY-06, AIR-05, R-033, R-127 | Two small reads after enough data | **D0** (R-033) |
-| Settings | Partial | PLX-09, MDL-01 to MDL-04, R-046 | Tone exists (VoicePick). Needs Quick, Balanced, Deep with a speed hint; model menu only when more than one model; language | **D0** (R-046) |
+| Sure and right, solo rate | Exists | DLY-06, AIR-05, R-033, R-127 | Two small reads after enough data | **D0** (R-033) |
+| Settings | Exists | PLX-09, MDL-01 to MDL-04, R-046 | Tone exists (VoicePick). Needs Quick, Balanced, Deep with a speed hint; model menu only when more than one model; language | **D0** (R-046) |
 
 ### Dock and Just talk
 

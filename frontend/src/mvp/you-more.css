@@ -1,0 +1,78 @@
+/*
+ * You: How I work (YouSettings.tsx) and the two reads (YouReads.tsx). Matte card stock: tracks are sunk, the chosen
+ * thing is raised out of them, the same two moves as the time chips in look-ascii.css.
+ * Local tokens below are requests for the design system (session A owns base.css).
+ */
+body {
+  --ym-lead: 200ms;   /* the thumb's leading edge */
+  --ym-trail: 300ms;  /* its trailing edge, so it stretches toward the choice, then settles */
+  --ym-yes: var(--paper);
+  --ym-miss: var(--an-hot, #d8873f);
+}
+
+.ym-settings { display: grid; gap: 28px; margin-top: 4px; }
+.ym-settings .mv-voice { margin-top: 0; }
+.ym-group { display: grid; gap: 10px; }
+.ym-group h3 { margin: 0; }
+
+/* ---------- The track and its thumb ---------- */
+.ym-track { position: relative; display: flex; gap: 4px; padding: 4px; border-radius: 22px; background: var(--stock-sunk, var(--glass)); box-shadow: var(--sunk, inset 0 0 0 1px var(--glass-line)); isolation: isolate; }
+.ym-thumb {
+  position: absolute; z-index: -1; top: 4px; bottom: 4px; left: var(--l); right: var(--r); border-radius: 18px;
+  border: 1px solid transparent;
+  background: linear-gradient(var(--stock-up, var(--row-up)), var(--stock-up, var(--row-up))) padding-box, var(--rim, linear-gradient(transparent, transparent)) border-box;
+  box-shadow: var(--raised, 0 2px 8px rgb(0 0 0 / 0.3));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ym-track[data-dir='right'] .ym-thumb { transition: right var(--ym-lead) var(--ease-settle), left var(--ym-trail) var(--ease-settle) 40ms; }
+  .ym-track[data-dir='left'] .ym-thumb { transition: left var(--ym-lead) var(--ease-settle), right var(--ym-trail) var(--ease-settle) 40ms; }
+}
+.ym-opt { flex: 1 1 0; display: grid; justify-items: start; gap: 2px; min-height: 44px; padding: 8px 14px; border-radius: 18px; text-align: left; color: var(--soft); transition: color 150ms ease, scale 150ms var(--ease-settle); }
+.ym-opt b { font-size: 15px; font-weight: 700; letter-spacing: -0.005em; }
+.ym-opt small { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--faint); font-variant-numeric: tabular-nums; transition: color 150ms ease; }
+.ym-opt.on { color: var(--text); }
+.ym-opt.on small { color: var(--soft); }
+.ym-opt:active { scale: 0.97; }
+@media (hover: hover) and (pointer: fine) { .ym-opt:not(.on):hover { color: var(--text); } }
+.ym-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.ym-gauge { width: 12px; height: 10px; flex: none; }
+.ym-gauge rect { fill: rgb(var(--paper-rgb) / 0.18); transition: fill 200ms ease; }
+.ym-opt.on .ym-gauge rect.on { fill: var(--paper); }
+.ym-gauge rect.on { fill: rgb(var(--paper-rgb) / 0.5); }
+
+/* The line under the track: all three lines share one cell and cross-fade, so the height never jumps. */
+.ym-swap { display: grid; margin: 0; font-size: 14px; line-height: 1.45; color: var(--soft); }
+.ym-swap > span { grid-area: 1 / 1; opacity: 0; transition: opacity 150ms ease, translate 200ms var(--ease-settle); translate: 0 3px; }
+.ym-swap > span.on { opacity: 1; translate: 0 0; transition-delay: 60ms; }
+.ym-swap em { font-style: normal; color: var(--faint); }
+.ym-foot { margin: -8px 0 0; font-size: 13px; color: var(--faint); }
+
+/* ---------- The reads: two objects side by side, one dot per event ---------- */
+.ym-reads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 4px 0 18px; }
+.ym-read { display: grid; align-content: start; gap: 8px; margin: 0; padding: 16px 18px; border-radius: var(--r-card, 24px); border: 1px solid transparent; background: linear-gradient(var(--stock, var(--row)), var(--stock, var(--row))) padding-box, var(--rim, linear-gradient(transparent, transparent)) border-box; box-shadow: var(--raised, none); }
+.ym-read figcaption { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+.ym-num { font-size: 30px; line-height: 1; font-weight: 750; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ym-num span { font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--faint); }
+.ym-num.is-wait { color: var(--soft); }
+.ym-read p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--soft); text-wrap: pretty; }
+.ym-read p a { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(var(--paper-rgb) / 0.35); }
+
+.ym-dots { display: grid; grid-template-columns: repeat(var(--cols, 13), 9px); gap: 5px; padding: 2px 0; }
+.ym-dot { width: 9px; height: 9px; border-radius: 50%; }
+.ym-dot.yes { background: var(--ym-yes); }
+.ym-dot.miss { box-shadow: inset 0 0 0 1.5px var(--ym-miss); }
+.ym-dot.hint { background: rgb(var(--paper-rgb) / 0.28); }
+.ym-dot.seen { background: rgb(var(--paper-rgb) / 0.4); }
+.ym-dot.slot { box-shadow: inset 0 0 0 1px rgb(var(--paper-rgb) / 0.16); }
+@media (prefers-reduced-motion: no-preference) {
+  .ym-dot:not(.slot) { animation: ym-dot 260ms var(--ease-pop) both; animation-delay: calc(120ms + var(--i) * 14ms); }
+}
+@keyframes ym-dot { from { opacity: 0; scale: 0.3; } }
+
+/* On How I work the voice choice uses the same grammar as the tracks: the chosen card is raised, not painted paper.
+   Paper stays for actions. Scoped here so onboarding's voice step is untouched. */
+.ym-settings .mv-voice-opts { padding: 4px; border-radius: 22px; background: var(--stock-sunk, var(--glass)); box-shadow: var(--sunk, none); gap: 4px; }
+.ym-settings .mv-voice-opt { background: transparent; border-color: transparent; color: var(--soft); }
+.ym-settings .mv-voice-opt.on { color: var(--text); border: 1px solid transparent; background: linear-gradient(var(--stock-up, var(--row-up)), var(--stock-up, var(--row-up))) padding-box, var(--rim, linear-gradient(transparent, transparent)) border-box; box-shadow: var(--raised, none); }
+@media (hover: hover) and (pointer: fine) { .ym-settings .mv-voice-opt:not(.on):hover { background: rgb(255 255 255 / 0.03); color: var(--text); } }

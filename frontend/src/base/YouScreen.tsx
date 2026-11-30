@@ -11,7 +11,8 @@ import { reveal } from './reveal'
 import { useTrack } from './store'
 import { COLOURS, setAccent, theme } from './theme'
 import { useMvp } from '@/mvp/edition'
-import VoicePick from '@/mvp/VoicePick'
+import YouSettings from '@/mvp/YouSettings'
+import YouReads from '@/mvp/YouReads'
 import { Contest, Heatmap, Observations, SOURCES } from '@/mvp/YouMore'
 
 type Know = { k: string; v: string; i: string; c: string }
@@ -109,7 +110,7 @@ export default function YouScreen() {
                 { id: 'know', label: 'What I know' },
                 { id: 'proof', label: 'Your proof' },
                 { id: 'noticed', label: 'What I’ve noticed' },
-                { id: 'sound', label: 'How I sound' }
+                { id: 'sound', label: 'How I work' }
               ]}
               value={part}
               quiet
@@ -164,6 +165,7 @@ export default function YouScreen() {
         {show('proof') && (
         <>
         <h3>Proof so far</h3>
+        {mvp && <YouReads />}
         {mvp && <Heatmap />}
         <div className="proof">
           {proof.map((p, i) => (
@@ -179,7 +181,7 @@ export default function YouScreen() {
         </div>
         </>
         )}
-        {mvp && part === 'sound' && <VoicePick />}
+        {mvp && part === 'sound' && <YouSettings />}
       </section>
     </main>
   )

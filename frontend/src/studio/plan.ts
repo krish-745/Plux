@@ -445,7 +445,7 @@ export const PLACES: Place[] = [
       {
         "id": "you-sure-and-right-solo-rate",
         "name": "Sure and right, solo rate",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "DLY-06, AIR-05, R-033, R-127",
         "lacking": "Two small reads after enough data",
         "pri": "D0 (R-033)"
@@ -453,7 +453,7 @@ export const PLACES: Place[] = [
       {
         "id": "you-settings",
         "name": "Settings",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "PLX-09, MDL-01 to MDL-04, R-046",
         "lacking": "Tone exists (VoicePick). Needs Quick, Balanced, Deep with a speed hint; model menu only when more than one model; language",
         "pri": "D0 (R-046)"
