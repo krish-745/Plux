@@ -127,7 +127,6 @@
   --key: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -2px 0 rgb(0 0 0 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.42), 0 1px 1px rgb(0 0 0 / 0.3), 0 12px 24px -12px rgb(0 0 0 / 0.8);
   --key-press: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 1px 3px rgb(0 0 0 / 0.14), 0 0 0 1px rgb(0 0 0 / 0.42), 0 1px 2px rgb(0 0 0 / 0.4);
   --danger-ink: #f0a08c;
-  --cta-ring: 0 0 0 2px var(--ground), 0 0 0 4px rgb(var(--paper-rgb) / 0.7);
 }
 :where([data-look='ascii']) .pill {
   border: 1px solid transparent;
@@ -162,11 +161,10 @@
 
 :where([data-look='ascii']) .pill:is(:disabled, [data-disabled]) { opacity: 1; scale: 1; border-color: rgb(255 255 255 / 0.06); background: transparent; color: var(--faint); box-shadow: none; cursor: not-allowed; }
 :where([data-look='ascii']) .pill[data-pending] { opacity: 0.7; cursor: progress; }
-:where([data-look='ascii']) .pill:focus-visible { outline: none; box-shadow: var(--raised), var(--cta-ring); }
-:where([data-look='ascii']) .pill:is(.accent, .light, .paper):focus-visible { box-shadow: var(--key), var(--cta-ring); }
+/* Focus keeps ui.css's amber outline: an outline survives the paper cards' box-shadow overrides and shows on paper too. */
 
 @media (hover: hover) and (pointer: fine) {
-  :where([data-look='ascii']) .pill:hover:not(:active, :disabled, [data-disabled]) { background: linear-gradient(var(--stock-up), var(--stock-up)) padding-box, var(--rim) border-box; box-shadow: var(--raised-hi); }
+  :where([data-look='ascii']) .pill:hover:not(:active, :disabled, [data-disabled], [data-pressed], .dark, .picked) { background: linear-gradient(var(--stock-up), var(--stock-up)) padding-box, var(--rim) border-box; box-shadow: var(--raised-hi); }
   :where([data-look='ascii']) .pill:is(.accent, .light, .paper):hover:not(:active, :disabled, [data-disabled]) { background: var(--key-gloss-hi), var(--primary); box-shadow: var(--key); }
   :where([data-look='ascii']) .pill:is(.accent, .light, .paper):hover > svg:last-child:not(:first-child) { translate: 2px 0; }
   :where([data-look='ascii']) .pill:is(.ghosted, .outline, .ghost):hover:not(:active, :disabled, [data-disabled]) { background: var(--quiet-fill); border-color: rgb(255 255 255 / 0.12); color: var(--text); box-shadow: none; }

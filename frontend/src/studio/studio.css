@@ -83,7 +83,7 @@ body:has(:is(.hc-layer, .pk-layer)) .st-holo-card { visibility: hidden; }
 .ds-field { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-size: 15px; }
 .ds-tabs { margin-top: 16px; }
 .ds .pill { transition-duration: calc(var(--press) * var(--ds-speed)); transition-timing-function: var(--ds-ease); }
-.ds .pill:active:not([data-disabled]) { transform: scale(var(--ds-press)); }
+.ds .pill:active:not([data-disabled]) { transform: none; scale: var(--ds-press); }
 .ds :is(.ui-menu, .ui-pop, .ui-tip, .ui-dialog, .ui-switch-thumb, .ui-seg-ind) { transition-duration: calc(200ms * var(--ds-speed)); transition-timing-function: var(--ds-ease); }
 .ds-curves { display: grid; gap: 6px; margin: 12px 0 14px; }
 .ds-lane { position: relative; display: grid; grid-template-columns: 64px 1fr; align-items: center; height: 26px; }

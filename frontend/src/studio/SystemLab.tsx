@@ -257,6 +257,22 @@ export default function SystemLab() {
                 </ProgressTrack>
               </Progress>
             </div>
+            <div className="ds-grid2" style={{ marginTop: 18 }}>
+              <Progress className="ui-progress ui-meter" data-tone="good" value={80}>
+                <ProgressLabel className="ui-progress-label">Explains the trade-off</ProgressLabel>
+                <ProgressValue className="ui-progress-value" />
+                <ProgressTrack className="ui-progress-track">
+                  <ProgressIndicator className="ui-progress-ind" />
+                </ProgressTrack>
+              </Progress>
+              <Progress className="ui-progress ui-meter" data-tone="warn" value={40}>
+                <ProgressLabel className="ui-progress-label">Uses numbers from the case</ProgressLabel>
+                <ProgressValue className="ui-progress-value" />
+                <ProgressTrack className="ui-progress-track">
+                  <ProgressIndicator className="ui-progress-ind" />
+                </ProgressTrack>
+              </Progress>
+            </div>
             <div className="ds-row" style={{ marginTop: 18 }}>
               <span className="ui-status" data-state="idle">Not started</span>
               <span className="ui-status" data-state="working">Grading</span>

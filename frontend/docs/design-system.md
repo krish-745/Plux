@@ -45,7 +45,7 @@ All of them are ui-sdk behaviour with our classes on top.
 - **Status:** `.ui-status[data-state]` uses a shape and a word: idle is a ring, working spins, needs-you is an amber diamond, done is a solid dot, failed is a cross.
 - **Kbd:** `.ui-kbd`, for shortcuts such as `/` and `1` to `6`.
 - **Menus, tooltips, dialogs, toasts, switch, checkbox, segmented, tabs, slider:** these are in `ui.css`.
-- **Arena and Notebook parts:** they live in `src/base/ds/` (on branch `arena-notebook-system` until merged).
+- **Arena and Notebook parts:** they live in `src/base/ds/` (on branch `claude/arena-notebook-system-668c2b` until merged).
 
 ## Motion
 
