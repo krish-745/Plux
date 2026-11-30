@@ -146,16 +146,36 @@ export default function SystemLab() {
 
           <section className="ds-sec">
             <h2>Buttons</h2>
+            <p className="ds-note">A ladder of four. The key is spent once per view; everything else steps down.</p>
+            {(
+              [
+                ['Key', 'pill accent', 'Start · 10 min'],
+                ['Secondary', 'pill', 'Something else'],
+                ['Quiet', 'pill ghosted', 'Not now'],
+                ['Danger', 'pill danger', 'Drop this goal'],
+              ] as const
+            ).map(([rung, cls, label]) => (
+              <div className="ds-row" key={rung}>
+                <span className="ds-rung">{rung}</span>
+                <Button className={cls}>
+                  {label}
+                  {rung === 'Key' && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  )}
+                </Button>
+                <Button className={`${cls} small`}>Small</Button>
+                <Button className={cls} onClick={() => new Promise((r) => setTimeout(r, 1400 * speed))}>
+                  Pending on press
+                </Button>
+                <Button className={cls} disabled>
+                  Disabled
+                </Button>
+              </div>
+            ))}
             <div className="ds-row">
-              <Button className="pill accent">Start · 10 min</Button>
-              <Button className="pill">Something else</Button>
-              <Button className="pill small">Small</Button>
-              <Button className="pill" onClick={() => new Promise((r) => setTimeout(r, 1400 * speed))}>
-                Pending on press
-              </Button>
-              <Button className="pill" disabled>
-                Disabled
-              </Button>
+              <span className="ds-rung">Toggle</span>
               <Toggle className="pill small" defaultPressed>
                 Toggle
               </Toggle>

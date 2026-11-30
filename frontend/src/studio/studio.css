@@ -77,6 +77,8 @@ body:has(:is(.hc-layer, .pk-layer)) .st-holo-card { visibility: hidden; }
 .ds-sec { padding: 22px; border-radius: var(--r-card); background: var(--row); border: 0.5px solid var(--row-line); }
 .ds-sec h2 { margin-bottom: 6px; }
 .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+.ds-note { margin: 4px 0 6px; color: var(--faint); font-size: 13.5px; text-wrap: pretty; }
+.ds-rung { width: 84px; flex: none; color: var(--faint); font-size: 12.5px; letter-spacing: 0.02em; }
 .ds-field { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-size: 15px; }
 .ds-tabs { margin-top: 16px; }
 .ds .pill { transition-duration: calc(var(--press) * var(--ds-speed)); transition-timing-function: var(--ds-ease); }
