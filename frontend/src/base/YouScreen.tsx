@@ -6,7 +6,7 @@ import Tabs from './Tabs'
 import TiltCard from './TiltCard'
 import { TransitionGroup } from './Transition'
 import { cx } from './cx'
-import { PROOF_WORD, activeSkills, journey, persona } from './journey'
+import { PROOF_WORD, activeSkills, journey, multiplier, nextMultiplier, persona, proven, readiness } from './journey'
 import { reveal } from './reveal'
 import { useTrack } from './store'
 import { COLOURS, setAccent, theme } from './theme'
@@ -73,17 +73,22 @@ export default function YouScreen() {
       <aside className="you-left">
         <TiltCard width={320} height={400} corner={28}>
           <div className="me">
-            <h4>
-              Riya’s
-              <br />
-              Funda
-            </h4>
+            {mvp ? (
+              <h4>Riya</h4>
+            ) : (
+              <h4>
+                Riya’s
+                <br />
+                Funda
+              </h4>
+            )}
             <small>{persona().aim}</small>
             <div className="me-disc">
               <Guide ref={guide} size={168} tone="Moon" />
             </div>
           </div>
         </TiltCard>
+        {mvp && <YouStats />}
         <div className="swatches" role="radiogroup" aria-label="Your colour">
           {COLOURS().map((c) => (
             <button key={c.id} className={cx('swatch', { on: theme.accentId === c.id })} role="radio" aria-checked={theme.accentId === c.id} aria-label={c.label} style={{ background: c.dot }} onClick={() => colour(c.id)} />
@@ -177,5 +182,51 @@ export default function YouScreen() {
         {mvp && part === 'sound' && <VoicePick />}
       </section>
     </main>
+  )
+}
+
+/** /mvp: the three numbers the student plays for, each with what the next step is. Nothing here is new mechanics:
+ * the streak multiplier, points and proof all live in journey.ts. */
+function YouStats() {
+  useTrack(journey)
+  const next = nextMultiplier()
+  const all = activeSkills().filter((s) => s.weight !== 'stretch').length
+  const done = proven()
+  const toNext = next ? next.days - journey.streak : 0
+  const from = next ? (next.days === 3 ? 0 : next.days === 7 ? 3 : 7) : 14
+  const streakFill = next ? (journey.streak - from) / (next.days - from) : 1
+  return (
+    <dl className="mv-stats" aria-label="Your progress">
+      <div className="mv-stat" data-k="streak">
+        <dt>Streak</dt>
+        <dd>
+          <b>
+            <Icon name="flame" bold size={18} /> {journey.streak} days
+          </b>
+          <i className="mv-stat-bar" style={{ '--v': streakFill } as CSSProperties} />
+          <small>{next ? `${toNext} ${toNext === 1 ? 'day' : 'days'} to ×${next.x} points` : `×${multiplier()} points, the top rate`}</small>
+        </dd>
+      </div>
+      <div className="mv-stat" data-k="points">
+        <dt>Points</dt>
+        <dd>
+          <b>
+            <Icon name="bolt" bold size={18} /> {journey.points}
+          </b>
+          <small>Earning ×{multiplier()} now</small>
+        </dd>
+      </div>
+      <div className="mv-stat" data-k="proven">
+        <dt>Proven</dt>
+        <dd>
+          <b>
+            {done}
+            <span>/{all}</span>
+          </b>
+          <i className="mv-stat-bar" style={{ '--v': all ? done / all : 0 } as CSSProperties} />
+          <small>{readiness()}% of the way there</small>
+        </dd>
+      </div>
+    </dl>
   )
 }

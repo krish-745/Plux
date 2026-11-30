@@ -68,7 +68,7 @@
 
 /* ── You: sources (YOU-01), observations (YOU-03), heatmap (YOU-02), contest (YOU-04) ── */
 .you.mv .knows .know-acts { grid-row: 1 / 4; }
-.knows small.mv-src-line { grid-column: 1; margin-top: 2px; font-size: 12.5px; color: var(--faint); }
+.knows small.mv-src-line { grid-column: 2; margin-top: 2px; font-size: 12.5px; color: var(--faint); }
 .mv-src-line i { font-style: normal; font-weight: 700; }
 .mv-src-line i[data-str='Strong'] { color: var(--c-pis); }
 .mv-src-line i[data-str='Medium'] { color: var(--note); }
@@ -762,3 +762,60 @@
   .mv-rv-grid th[scope='row'] { font-size: 12px; padding-right: 4px; white-space: normal; }
   .mv-rv-big { --cf-w: 160px; }
 }
+
+/* ── You, redesigned (product-lead ask, 2026-11-30) ──
+   Left: the player. The card, then the three numbers they play for, then their colour.
+   Right: what Plux knows, as ONE list on one surface (R1: no slab stack), each fact a line with where it came from. */
+.you.mv { grid-template-columns: 300px minmax(0, 1fr); gap: 64px; max-width: 1040px; padding-bottom: 160px; }
+.you.mv .you-left { top: 88px; display: grid; gap: 16px; }
+.you.mv .you-left .swatches { margin-top: 4px; }
+.you.mv .me h4 { font-size: 44px; }
+.mv-stats { display: grid; gap: 1px; margin: 0; border-radius: 20px; overflow: hidden; background: rgb(var(--paper-rgb) / 0.06); box-shadow: inset 0 0 0 0.5px var(--row-line); }
+.mv-stat { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 14px 16px; background: var(--ground); }
+.mv-stat dt { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); }
+.mv-stat dd { margin: 0; display: grid; gap: 6px; }
+.mv-stat b { display: inline-flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.mv-stat b span { color: var(--faint); font-weight: 500; }
+.mv-stat small { font-size: 13px; color: var(--soft); }
+.mv-stat[data-k='streak'] b svg { color: var(--warm, #e08a4c); }
+.mv-stat[data-k='points'] b svg { color: var(--brand-amber); }
+.mv-stat-bar { display: block; height: 4px; border-radius: 4px; background: rgb(var(--paper-rgb) / 0.1); overflow: hidden; position: relative; }
+.mv-stat-bar::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: currentColor; color: var(--paper); clip-path: inset(0 calc(100% - var(--v) * 100%) 0 0 round 4px); transition: clip-path 600ms var(--ease-settle); }
+.mv-stat[data-k='streak'] .mv-stat-bar::after { background: var(--warm, #e08a4c); }
+
+.you.mv .you-right h1 { font-size: 44px; }
+.you.mv .lead { font-size: 16px; color: var(--soft); margin: 6px 0 20px; }
+.you.mv .mv-you-nav { margin-bottom: 16px; }
+.you.mv .knows { display: block; padding: 4px 20px; border-radius: 24px; background: var(--row); box-shadow: inset 0 0 0 0.5px var(--row-line); }
+.you.mv .knows li { grid-template-columns: 36px minmax(0, 1fr) auto; grid-template-rows: auto auto auto; row-gap: 2px; column-gap: 14px; padding: 16px 0; border-radius: 0; background: none; border: 0; border-top: 1px solid var(--line); }
+.you.mv .knows li:first-child { border-top: 0; }
+.you.mv .know-i { grid-row: 1 / 4; align-self: start; width: 36px; height: 36px; color: var(--soft); background: rgb(var(--paper-rgb) / 0.06); }
+.you.mv .knows li > small:not(.mv-src-line) { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); }
+.you.mv .knows b { font-size: 17px; line-height: 1.35; text-wrap: pretty; }
+.you.mv .knows small.mv-src-line { font-size: 13px; margin-top: 4px; }
+.you.mv .knows .know-acts { align-self: center; }
+/* Text that sits straight on the ASCII glow gets a ground-coloured halo so the glyphs never cut through words. */
+[data-edition='mvp'] :is(.you-right > div > .lead, .mv-lede) { text-shadow: 0 0 10px var(--ground), 0 0 20px var(--ground); }
+/* You › Your proof: the heatmap is a tight strip with its key beside it; the skills are one list on one surface,
+   each a row of name, state word, bar and the contest links (R1, R4). */
+.you.mv .you-right h3 { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); margin: 4px 0 10px; }
+.you.mv .mv-heat { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 20px; padding: 18px 20px; margin-bottom: 14px; border-radius: 24px; border: 0; box-shadow: inset 0 0 0 0.5px var(--row-line); }
+.you.mv .mv-heat-grid { grid-auto-columns: 14px; grid-template-rows: repeat(7, 14px); gap: 4px; justify-content: start; }
+.you.mv .mv-heat i { width: 14px; height: 14px; border-radius: 4px; }
+.you.mv .mv-heat figcaption { flex-direction: column; align-items: flex-start; justify-content: flex-end; margin: 0; gap: 10px; }
+.you.mv .proof { display: block; padding: 4px 20px; border-radius: 24px; background: var(--row); box-shadow: inset 0 0 0 0.5px var(--row-line); }
+.you.mv .proof-item { grid-template-columns: minmax(0, 1fr) 120px 120px; grid-template-areas: 'name bar word' 'acts acts acts'; align-items: center; column-gap: 18px; row-gap: 4px; padding: 14px 0; border-radius: 0; background: none; border: 0; border-top: 1px solid var(--line); }
+.you.mv .proof-item:first-child { border-top: 0; }
+.you.mv .proof-item:hover { transform: none; }
+.you.mv .proof-item b { grid-area: name; font-size: 16px; }
+.you.mv .proof-item i { grid-area: bar; height: 4px; background: rgb(var(--paper-rgb) / 0.1); }
+.you.mv .proof-item u { width: 100%; background: var(--paper); transform: none; animation: none; clip-path: inset(0 calc(100% - var(--v) * 100%) 0 0 round 4px); }
+.you.mv .proof-item small { grid-area: word; font-size: 13px; color: var(--soft); text-align: right; }
+.you.mv .proof-item .mv-contest { grid-area: acts; min-height: 0; }
+.you.mv .proof-item .mv-contest-acts { font-size: 13px; opacity: 0.0; transition: opacity 150ms ease; }
+.you.mv .proof-item:is(:hover, :focus-within) .mv-contest-acts { opacity: 1; }
+@media (hover: none) { .you.mv .proof-item .mv-contest-acts { opacity: 1; } }
+.you.mv .you-right h3 { text-shadow: 0 0 10px var(--ground), 0 0 20px var(--ground); }
+.you.mv .proof-item { row-gap: 0; }
+.you.mv .proof-item .mv-contest:not(:has(form)) { max-height: 0; overflow: hidden; transition: max-height 200ms var(--ease-settle); }
+.you.mv .proof-item:is(:hover, :focus-within) .mv-contest { max-height: 40px; }
