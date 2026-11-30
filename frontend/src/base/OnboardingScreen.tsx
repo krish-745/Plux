@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Dim from './Dim'
+import Drift from './Drift'
 import Guide, { type GuideHandle } from './Guide'
 import Icon from './Icon'
 import SkillCard from './SkillCard'
@@ -325,6 +326,7 @@ export default function OnboardingScreen() {
         <div className="stg-glow">
           <Sky still />
         </div>
+        <Drift id="today-drift-wordmark" on={!open} className="ob-drift" />
       </div>
       <div className="ob-floats" aria-hidden="true">
         {FLOATS.map((f) => (

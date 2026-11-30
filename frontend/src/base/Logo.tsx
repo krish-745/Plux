@@ -1,12 +1,17 @@
 import type { CSSProperties } from 'react'
 import { useTrack } from './store'
 import { logo, type LogoVariant } from './logoStore'
+import { look } from './look'
+import Drift from './Drift'
 
 /**
  * The Plux logo in every brand variant, from docs/brand/svg/01_logotype_gradient.svg (outlined Allo, no font needed).
  * All parts live in one frame, the brand file's own units: mascot x 64-617, braces 799-931 and 1898-2030, letters 960-1881.
  * A variant only moves the letters, fades the braces and fades the mascot, so switching variants animates (base.css, .lg-*).
  * `auto` follows the brand rule: when an avatar is on screen the mascot is already there, so the logo is the braced word.
+ * `live` (the top bar's mark, ASCII look only): the mark is a devault drift loop instead of the vector, the one asset that
+ * drifts right. Two loops: the braced word (shown whenever an avatar is on screen, so nearly always) and the mascot (the
+ * lockup, before an avatar mounts). Each holds still while its variant is not showing.
  */
 const TOP = 85
 const H = 478
@@ -22,13 +27,14 @@ const LAYOUT: Record<Exclude<LogoVariant, 'auto'>, { word: number; width: number
 }
 
 /** Height comes from `--logo-h` (DialKit: Surfaces → Logo height) unless a caller passes one. */
-export default function Logo({ height, variant }: { height?: number; variant?: LogoVariant }) {
-  useTrack(logo)
+export default function Logo({ height, variant, live }: { height?: number; variant?: LogoVariant; live?: boolean }) {
+  useTrack(logo, look)
   const want = variant ?? logo.override
   const v = want === 'auto' ? (logo.avatars > 0 ? 'braced' : 'lockup') : want
   const at = LAYOUT[v]
+  const drift = live && look.look === 'ascii'
   return (
-    <span className="logo" data-variant={v} style={{ ...(height ? { '--logo-h': `${height}px` } : {}), '--lw': at.width } as CSSProperties} role="img" aria-label="Plux">
+    <span className={drift ? 'logo live' : 'logo'} data-variant={v} data-drift={drift ? v : undefined} style={{ ...(height ? { '--logo-h': `${height}px` } : {}), '--lw': at.width } as CSSProperties} role="img" aria-label="Plux">
       <svg viewBox={`0 ${TOP} ${MAX_W} ${H}`} aria-hidden="true">
         <g className={at.mascot ? 'lg-mascot' : 'lg-mascot off'} transform="translate(-64 0)">
         <g>
@@ -48,6 +54,8 @@ export default function Logo({ height, variant }: { height?: number; variant?: L
           </g>
         </g>
       </svg>
+      {drift && <Drift id="mark-drift" on={at.mascot} className={at.mascot ? 'lg-drift' : 'lg-drift off'} />}
+      {drift && <Drift id="mark-word-drift" on={v === 'braced'} className={v === 'braced' ? 'lg-drift-word' : 'lg-drift-word off'} />}
     </span>
   )
 }

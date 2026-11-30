@@ -1,0 +1,102 @@
+/*
+ * The devault drift assets (Drift.tsx, tools/ascii-assets). Each is beige light; a loop's black turns transparent through
+ * the #drift-alpha filter (Drift.tsx says why not a blend), so the pixels sit on whatever surface is under them, the way
+ * the Today sky's glyphs do. One wind: every asset trails left,
+ * except the top-left mark, which trails right.
+ */
+.drift { display: block; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.drift-black { filter: url(#drift-alpha); }
+
+/* ---------- The top-left mark: the mascot is the live loop, the vector stays for the other looks ---------- */
+/* The loop's frame, measured on its body (cli crop 440×270, body 7–332 × 11–260), mapped onto the vector mascot's box in
+   the logo's own units (x 2–553, y 3–453 of 478), so switching between them never shifts the mark. */
+/* The vector steps aside only once the loop has drawn a frame, so a slow or missing file never leaves the bar blank. */
+.logo.live:has(.lg-drift[data-ready]) .lg-mascot > g { opacity: 0; }
+.logo .lg-drift {
+  position: absolute;
+  left: calc(var(--logo-h) * -9.8 / 478);
+  top: calc(var(--logo-h) * -1 / 478);
+  width: calc(var(--logo-h) * 743.7 / 478);
+  height: calc(var(--logo-h) * 456.3 / 478);
+  max-width: none;
+  object-fit: fill;
+  transition: opacity 220ms ease-out, scale 280ms var(--ease-settle);
+}
+/* Leaves with the vector's own exit (base.css .lg-mascot.off): fade and settle back. No blur: the filter is the alpha. */
+.logo .lg-drift.off { opacity: 0; scale: 0.92; }
+
+@media (prefers-reduced-motion: reduce) {
+  .logo .lg-drift { transition: opacity 200ms ease-out; }
+  .logo .lg-drift.off { scale: 1; }
+}
+
+/* The braced word, the mark nearly always (an avatar is on screen). Body 9–390 × 8–147 of the 440×155 crop, mapped onto
+   the braced word's box (x 0–1231, y 11–448 of 478). The vector word hides only while this variant shows. */
+.logo[data-drift='braced']:has(.lg-drift-word[data-ready]) .lg-word { opacity: 0; transition: none; }
+.logo .lg-drift-word {
+  position: absolute;
+  left: calc(var(--logo-h) * -29.1 / 478);
+  top: calc(var(--logo-h) * -14.8 / 478);
+  width: calc(var(--logo-h) * 1421.7 / 478);
+  height: calc(var(--logo-h) * 500.8 / 478);
+  max-width: none;
+  object-fit: fill;
+  transition: opacity 220ms ease-out;
+}
+.logo .lg-drift-word.off { opacity: 0; }
+/* The drift trails a few pixels past the closing brace: let it, or the wind stops at a wall. */
+.logo[data-drift='braced'] { overflow: visible; }
+
+/* ---------- Card backs: the braced mark, still at rest, drifting while its card is hovered or focused ---------- */
+/* ASCII look only; the other looks keep their own slots. The crop (420×180) has the mark at the right and its trail at the
+   left, so the box is offset left by the trail's share to keep the mark itself centred. */
+.back-drift { display: none; }
+[data-look='ascii'] .back-drift { display: block; position: absolute; pointer-events: none; aspect-ratio: 420 / 180; }
+.back-drift .drift { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 180ms ease-out; }
+.back-drift .bd-loop { opacity: 0; }
+.back-drift[data-hot] .bd-loop { opacity: 1; }
+.back-drift[data-hot] .bd-loop + .bd-still, .back-drift[data-hot]:has(.bd-loop) .bd-still { opacity: 0; }
+
+/* The unlock slot on Plan: a card not yet in hand shows its back. Quiet emphasis stays (outline only); the mark is light
+   on the page, a little dimmer than the words so the name and price still lead. */
+[data-look='ascii'] .jt-grow { position: relative; isolation: isolate; align-content: end; padding-bottom: 14px; }
+[data-look='ascii'] .jt-grow-back { left: -6%; width: 112%; top: 12%; z-index: -1; opacity: 0.62; transition: opacity 180ms ease-out; }
+[data-look='ascii'] .jt-grow:is(:hover, :focus-visible) .jt-grow-back { opacity: 0.95; }
+/* ---------- The pack: Plux drifting large and faint behind it, the room's glow (as the wordmark is behind Today) ----------
+   The wrapper keeps its own print (the skill's art). Once the pack is torn the glow steps back and holds still, so the
+   card rising out of it leads. No backdrop blur in this look: the dark ground does the separating. */
+.pk-drift { display: none; }
+[data-look='ascii'] .pk-drift { display: block; position: absolute; left: 50%; top: 47%; width: min(170vh, 1600px); aspect-ratio: 1; translate: -50% -50%; object-fit: contain; opacity: 0.08; transition: opacity 400ms ease-out; }
+[data-look='ascii'] .pk-drift.torn { opacity: 0.03; }
+[data-look='ascii'] .pk-backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: radial-gradient(60% 46% at 50% 44%, rgb(232 154 60 / 0.12), #0000 70%), radial-gradient(120% 90% at 50% 40%, rgb(var(--ground-rgb) / 0.975), rgb(var(--ground-rgb) / 0.99)); }
+
+/* ---------- Onboarding: the braced word drifting large and faint behind the card ----------
+   Not the mascot: Plux's avatar is already in the card, and the brand never shows two of it. The card covers the middle,
+   so what shows is the braces and the edges of the word either side, moving in the house wind. Fades with the floats
+   when the card opens. */
+.ob-drift { display: none; }
+[data-look='ascii'] .ob-drift { display: block; position: absolute; left: 50%; top: 50%; width: max(1500px, 125vw); aspect-ratio: 1; translate: -50% -50%; object-fit: contain; opacity: 0.08; transition: opacity 400ms ease; }
+[data-look='ascii'] .onb.open .ob-drift { opacity: 0; }
+
+/* ---------- Empty states (full views only): the place's own icon, drifting, above the sentence ----------
+   Ground emphasis: art straight on the page, no surface, dimmer than the words. Not in the peeks under Today's card:
+   look-ascii.css keeps those a hairline and a sentence. Icons are the provisional Plux set (recipes.json). */
+.empty-drift { display: none; }
+[data-look='ascii'] .empty-drift { display: block; width: 120px; height: auto; margin: 20px 8px 4px; opacity: 0.55; }
+
+/* ---------- Skill cards on the page: the same material as every raised surface ----------
+   Coloured card stock, lit on its top edge, a fine dark outline, the soft deep shadow under it (look-ascii.css --raised).
+   Only cards resting in a slot or a pile; the open card has its own glaze (holo.css) and outlines stay outlines. */
+[data-look='ascii'] :is(.sc-slot, .stk-face) .mv-cf:not(.claimed, .locked) {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.32), inset 0 -1px 0 rgb(0 0 0 / 0.14), var(--raised);
+}
+[data-look='ascii'] :is(.sc-slot, .stk-face) .mv-cf.new { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), var(--raised); }
+@media (hover: hover) and (pointer: fine) {
+  [data-look='ascii'] :is(.sc-slot, .stk-face):hover .mv-cf:not(.claimed, .locked) { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.36), inset 0 -1px 0 rgb(0 0 0 / 0.14), var(--raised-hi); }
+}
+/* While its card is open, the slot is only a dashed outline (holo.css [data-hc-away]): no material under it. */
+[data-look='ascii'] :is(.sc-slot, .stk-face)[data-hc-away] .mv-cf:not(.claimed, .locked) { box-shadow: none; }
+[data-look='ascii'] .sc-slot:focus-visible .mv-cf { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--paper), var(--raised-hi); }
+
+/* The back says "a card to get" and the price says what it costs; the plus would sit on the mascot's chin. */
+[data-look='ascii'] .jt-grow > svg:first-of-type { display: none; }

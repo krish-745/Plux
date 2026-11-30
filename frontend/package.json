@@ -12,7 +12,8 @@
     "start": "NEXT_TELEMETRY_DISABLED=1 next start -p 5190",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "assets:ascii": "node tools/ascii-assets/cli.mjs"
   },
   "dependencies": {
     "@fontsource-variable/gabarito": "5.3.0",

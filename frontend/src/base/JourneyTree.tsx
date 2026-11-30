@@ -1,5 +1,6 @@
 /** The journey as branches off one line. Grow one, set one aside or cut one, and it tells you what that costs before anything moves. */
 import { useState } from 'react'
+import { BackDrift } from './Drift'
 import Icon from './Icon'
 import SkillCard from './SkillCard'
 import { Transition, TransitionGroup } from './Transition'
@@ -92,6 +93,7 @@ export default function JourneyTree() {
               {canExtend(b) && (
                 <li key="grow">
                   <button className="jt-grow" aria-label={`Add ${b.more.t} for ${b.more.price} points`} onClick={(e) => grow(b, e)}>
+                    <BackDrift className="jt-grow-back" />
                     <Icon name="plus" bold size={20} />
                     <b>{b.more.t}</b>
                     <small>
