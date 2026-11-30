@@ -107,7 +107,8 @@ export default function Trail() {
                         <span className="b-stop-copy">
                           <b>
                             {s.t}
-                              </b>
+                            {s.id === here && <span className="b-here">You are here</span>}
+                          </b>
                           <small>{proofLabel(s)}</small>
                           {variant === 'Spine' && <small className="b-stop-ev">{evidenceLine(s)}</small>}
                           {goals > 1 && <small className="b-stop-tag">Counts for {goals} goals</small>}

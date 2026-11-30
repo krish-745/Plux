@@ -92,8 +92,11 @@ describe('/mvp screens', () => {
   it('Plan reads near to far, with History apart, and a forecast', async () => {
     mvp(<MapScreen />)
     expect(screen.getByRole('img', { name: /Likely \d+ to \d+% by/ })).toBeTruthy()
-    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(expect.arrayContaining(['Today', 'This week', 'Journey', 'Degree']))
-    fireEvent.click(screen.getByRole('button', { name: 'Which courses feed these?' }))
+    // The trail is Plan's first view (product lead, 2026-11-30); the card grid is its second tab.
+    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(expect.arrayContaining(['Trail', 'Cards', 'Today', 'This week', 'Degree']))
+    expect(await screen.findByText('You are here')).toBeTruthy()
+    fireEvent.click(screen.getByRole('tab', { name: 'Cards' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Which courses feed these?' }))
     fireEvent.click(await screen.findByRole('button', { name: 'Open the Data Structures skills' }))
     expect(await screen.findByRole('navigation', { name: 'Where you are' })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /History/ }))
