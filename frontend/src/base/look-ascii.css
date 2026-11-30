@@ -269,6 +269,23 @@
 }
 :where(html[data-edition='mvp'][data-look='ascii']) :is(a, button).row-card:active { --lip: transparent; transition-duration: var(--m-press); }
 
+/*
+ * The peeks under Today's card fade a whole raised surface in on hover (::before). On /mvp that surface takes the
+ * same one-sided light: a dim, even rim with no bright top line, the arc on the bottom edge and the warmth in the
+ * face. The prototype's rule is more specific than :where(), so this one names the edition to win.
+ */
+html[data-edition='mvp'][data-look='ascii'] a.row-card.mv-peek-row {
+  transition: border-color var(--m-hover) ease, color var(--m-hover) ease, scale 160ms var(--ease-settle), --spot var(--m-release) var(--m-out), --pool var(--m-release) var(--m-out);
+}
+html[data-edition='mvp'][data-look='ascii'] a.row-card.mv-peek-row::before {
+  --spot: inherit; --pool: inherit;
+  background: radial-gradient(90% 120% at 50% 135%, var(--pool), transparent 70%) padding-box, linear-gradient(var(--stock), var(--stock)) padding-box, radial-gradient(50% 70% at 50% 100%, var(--spot), transparent) border-box, linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.03)) border-box;
+  transition: opacity var(--m-release) var(--m-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-edition='mvp'][data-look='ascii'] a.row-card.mv-peek-row:hover::before { transition-duration: var(--m-hover); }
+}
+
 /* The ladder. Specificity stays at :where() level so the paper cards' own button rules still win. */
 @property --gloss { syntax: '<number>'; inherits: false; initial-value: 0.18; }
 :where(html[data-edition='mvp'][data-look='ascii']) .pill {
