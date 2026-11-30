@@ -119,6 +119,16 @@
   "agreed": "2026-12-01",
   "matches": "stored key"
  },
+ "n_csx02_9d3a8f_d71a2c91_d1": {
+  "answer": "C",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
  "n_csx02_9d3a8f_dd60ab3a_d1": {
   "answer": "D",
   "gate": "G3",
@@ -179,6 +189,16 @@
   "agreed": "2026-12-01",
   "matches": "stored key"
  },
+ "n_csx02_b4f3da_cad6c400_d1": {
+  "answer": "B",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
  "n_csx02_b4f3da_dd41e5a1_d1": {
   "answer": "B",
   "gate": "G3",
@@ -219,6 +239,16 @@
   "agreed": "2026-12-01",
   "matches": "stored key"
  },
+ "n_csx02_e3d848_6a226bc6_d1": {
+  "answer": "B",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
  "n_csx02_e3d848_7fc583c3_d1": {
   "answer": "4",
   "gate": "G3",
@@ -229,7 +259,27 @@
   "agreed": "2026-12-01",
   "matches": "stored key"
  },
+ "n_csx02_e3d848_835938ba_d1": {
+  "answer": "B",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
  "n_csx02_e3d848_db5000c6_d1": {
+  "answer": "C",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
+ "n_csx02_e3d848_e63f11c7_d1": {
   "answer": "C",
   "gate": "G3",
   "solvers": [
@@ -351,6 +401,16 @@
  },
  "n_csx03_077c14_cf0d1225_d1": {
   "answer": "C",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
+ "n_csx03_077c14_df43da7e_d1": {
+  "answer": "B",
   "gate": "G3",
   "solvers": [
    "gpt-6.1-terra low",
@@ -519,6 +579,16 @@
   "agreed": "2026-12-01",
   "matches": "stored key"
  },
+ "n_csx03_2ac938_e978ed9c_d1": {
+  "answer": "A",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
  "n_csx03_2ac938_ed64939a_d1": {
   "answer": "D",
   "gate": "G3",
@@ -559,6 +629,16 @@
   "agreed": "2026-12-01",
   "matches": "stored key"
  },
+ "n_csx03_4aca85_45bfb71c_d1": {
+  "answer": "B",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
  "n_csx03_4aca85_4c5c135c_d1": {
   "answer": "1",
   "gate": "G3",
@@ -591,6 +671,26 @@
  },
  "n_csx03_4aca85_74b58920_d1": {
   "answer": "B",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
+ "n_csx03_4aca85_bdbc4b60_d1": {
+  "answer": "B",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
+ "n_csx03_71739a_21f8489b_d1": {
+  "answer": "A",
   "gate": "G3",
   "solvers": [
    "gpt-6.1-terra low",
@@ -671,6 +771,26 @@
  },
  "n_csx03_777739_32f182bf_d1": {
   "answer": "47",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
+ "n_csx03_777739_a72e8d68_d1": {
+  "answer": "A",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
+ "n_csx03_777739_ce675d81_d1": {
+  "answer": "A",
   "gate": "G3",
   "solvers": [
    "gpt-6.1-terra low",
@@ -789,6 +909,16 @@
   "agreed": "2026-12-01",
   "matches": "stored key"
  },
+ "n_csx03_cf525a_0f742fe9_d1": {
+  "answer": "B",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
  "n_csx03_cf525a_1d04dc46_d1": {
   "answer": "A",
   "gate": "G3",
@@ -840,6 +970,16 @@
   "matches": "stored key"
  },
  "n_csx03_cf525a_ca26aea7_d1": {
+  "answer": "A",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
+ "n_csx03_cf525a_dc1d413f_d1": {
   "answer": "A",
   "gate": "G3",
   "solvers": [
@@ -949,8 +1089,28 @@
   "agreed": "2026-12-01",
   "matches": "stored key"
  },
+ "n_hsx01_36ac20_78235bbc_d1": {
+  "answer": "A",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
  "n_hsx01_36ac20_c7e8f9f4_d1": {
   "answer": "B",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
+ "n_hsx01_36ac20_cbf3003e_d1": {
+  "answer": "550",
   "gate": "G3",
   "solvers": [
    "gpt-6.1-terra low",
@@ -1209,6 +1369,16 @@
   "agreed": "2026-12-01",
   "matches": "stored key"
  },
+ "n_max01_c3e82b_9949f9e2_d1": {
+  "answer": "A",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
  "n_max01_d2614e_2f5ebd1e_d1": {
   "answer": "A",
   "gate": "G3",
@@ -1221,6 +1391,16 @@
  },
  "n_max01_d2614e_569ef678_d1": {
   "answer": "A",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
+ "n_max01_d2614e_5e88ad03_d1": {
+  "answer": "B",
   "gate": "G3",
   "solvers": [
    "gpt-6.1-terra low",
@@ -1261,6 +1441,36 @@
  },
  "n_max01_dc11c0_6efe3c7b_d1": {
   "answer": "A",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
+ "n_max01_dc11c0_8aab5248_d1": {
+  "answer": "B",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
+ "n_max01_dc11c0_95e1a4c1_d1": {
+  "answer": "36.18",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
+ "n_max01_dc11c0_d92183cd_d1": {
+  "answer": "3.68",
   "gate": "G3",
   "solvers": [
    "gpt-6.1-terra low",
@@ -1391,6 +1601,16 @@
  },
  "n_max02_48e420_9d067875_d1": {
   "answer": "D",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
+ "n_max02_7ef4bb_3b3bbfa5_d1": {
+  "answer": "B",
   "gate": "G3",
   "solvers": [
    "gpt-6.1-terra low",
@@ -1659,6 +1879,26 @@
   "agreed": "2026-12-01",
   "matches": "stored key"
  },
+ "n_phx01_d22f0c_3fd444f3_d1": {
+  "answer": "B",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
+ "n_phx01_d22f0c_84574aef_d1": {
+  "answer": "B",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
  "q_csx02_ese2024_cf66a9_31": {
   "answer": "7",
   "gate": "G3",
@@ -1668,5 +1908,55 @@
   ],
   "agreed": "2026-12-01",
   "matches": "stored key"
+ },
+ "q_csx02_ese2024_cf66a9_42": {
+  "answer": "188",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
+ "q_csx03_quiz2011_434010_a37": {
+  "answer": "b, c",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
+ "q_csx24_ese2017_c682f0_8_a": {
+  "answer": "0.5",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key"
+ },
+ "q_phx01_tutorial2025_9aadd1_3": {
+  "answer": "1/2",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key (1/2 = 0.5)"
+ },
+ "q_phx01_tutorial_aba711_4": {
+  "answer": "1/2",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra low",
+   "gpt-6-luna low"
+  ],
+  "agreed": "2026-12-01",
+  "matches": "stored key (1/2 = 0.5)"
  }
 }

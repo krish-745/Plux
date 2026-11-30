@@ -1,0 +1,10 @@
+{
+ "q_csx03_quiz2011_434010_a2": {
+  "stored": "{B,C,D}",
+  "both_solvers": "ACD",
+  "why": "ambiguous: whether resetting the parent's reference counts as an adjustment decides (a) or (b)",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "action": "not machine-checked; a person rewrites the stem or retires the item (QB-05)"
+ }
+}

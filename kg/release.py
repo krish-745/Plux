@@ -42,10 +42,11 @@ def bank_sha(graphs):
             if p.exists():
                 h.update(f"{g}/{name}\n".encode())
                 h.update(p.read_bytes().replace(b"\r\n", b"\n"))
-        k = HERE / g / "keys.json"  # G3 agreements move items between tiers, so they are part of a version
-        if k.exists():
-            h.update(f"{g}/keys\n".encode())
-            h.update(k.read_bytes().replace(b"\r\n", b"\n"))
+        for name in ("keys", "keys_disputed"):  # G3 results move items between tiers, so they are part of a version
+            k = HERE / g / f"{name}.json"
+            if k.exists():
+                h.update(f"{g}/{name}\n".encode())
+                h.update(k.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
 
 
@@ -64,6 +65,8 @@ def manifest(version):
         grading = {r["question_id"]: r for r in read(g, "kg_answer_grading")}
         stems = {q["id"]: q for q in qs}
         agreed = g3_keys(g)
+        dp = HERE / g / "keys_disputed.json"  # both blind solves agree against the stored key: a person decides
+        disputed = set(json.loads(dp.read_text(encoding="utf-8"))) if dp.exists() else set()
         c = Counter()
         for q in sorted(qs, key=lambda x: x["id"]):
             if q["kind"] != "question":
@@ -75,6 +78,8 @@ def manifest(version):
                 gates["G4"]["pass" if code_key else "not run (hand-anchored key)"] += 1
             if q["id"] in agreed:
                 gates["G3"]["pass"] += 1
+            elif q["id"] in disputed:
+                gates["G3"]["fail (both solvers against the key)"] += 1
             tier = "machine-checked" if not fails and q["format"] in OBJECTIVE and (code_key or q["id"] in agreed) else "proposed"
             if tier == "machine-checked":
                 machine.add(q["id"])

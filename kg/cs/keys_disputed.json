@@ -1,0 +1,10 @@
+{
+ "q_csx59_mse2024_d296ed_2_b": {
+  "stored": "5",
+  "both_solvers": "15",
+  "why": "ambiguous: 5 blocks of a 514 MB file at 128 MB, or 15 stored blocks with replication 3",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "action": "not machine-checked; a person rewrites the stem or retires the item (QB-05)"
+ }
+}
