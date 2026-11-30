@@ -15,6 +15,34 @@
       "over": []
     },
     {
+      "id": "mark-drift",
+      "kind": "loop",
+      "w": 66,
+      "use": "The Plux mark at the top left, always on. The one asset that drifts RIGHT (pixels trail to 0 degrees): it leads the page the way you read. Coarse detail so the face still reads at 28 px",
+      "style": "Drift",
+      "input": "mascot.png",
+      "draft": false,
+      "sizes": {
+        "mark-drift.mp4": 40463,
+        "mark-drift-poster.webp": 2482
+      },
+      "over": []
+    },
+    {
+      "id": "mark-word-drift",
+      "kind": "loop",
+      "w": 78,
+      "use": "The top-left mark when an avatar is on screen (the braced word, the brand rule), so in practice always. Drifts RIGHT like mark-drift",
+      "style": "Drift",
+      "input": "wordmark_paper.png",
+      "draft": false,
+      "sizes": {
+        "mark-word-drift.mp4": 51380,
+        "mark-word-drift-poster.webp": 2444
+      },
+      "over": []
+    },
+    {
       "id": "card-back-drift",
       "kind": "still",
       "w": 320,

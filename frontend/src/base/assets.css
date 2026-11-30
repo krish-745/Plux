@@ -1,0 +1,47 @@
+/*
+ * The devault drift assets (Drift.tsx, tools/ascii-assets). Each is beige light; a loop's black turns transparent through
+ * the #drift-alpha filter (Drift.tsx says why not a blend), so the pixels sit on whatever surface is under them, the way
+ * the Today sky's glyphs do. One wind: every asset trails left,
+ * except the top-left mark, which trails right.
+ */
+.drift { display: block; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.drift-black { filter: url(#drift-alpha); }
+
+/* ---------- The top-left mark: the mascot is the live loop, the vector stays for the other looks ---------- */
+/* The loop's frame, measured on its body (cli crop 440×270, body 7–332 × 11–260), mapped onto the vector mascot's box in
+   the logo's own units (x 2–553, y 3–453 of 478), so switching between them never shifts the mark. */
+.logo.live .lg-mascot > g { opacity: 0; }
+.logo .lg-drift {
+  position: absolute;
+  left: calc(var(--logo-h) * -9.8 / 478);
+  top: calc(var(--logo-h) * -1 / 478);
+  width: calc(var(--logo-h) * 743.7 / 478);
+  height: calc(var(--logo-h) * 456.3 / 478);
+  max-width: none;
+  object-fit: fill;
+  transition: opacity 220ms ease-out, scale 280ms var(--ease-settle);
+}
+/* Leaves with the vector's own exit (base.css .lg-mascot.off): fade and settle back. No blur: the filter is the alpha. */
+.logo .lg-drift.off { opacity: 0; scale: 0.92; }
+
+@media (prefers-reduced-motion: reduce) {
+  .logo .lg-drift { transition: opacity 200ms ease-out; }
+  .logo .lg-drift.off { scale: 1; }
+}
+
+/* The braced word, the mark nearly always (an avatar is on screen). Body 9–390 × 8–147 of the 440×155 crop, mapped onto
+   the braced word's box (x 0–1231, y 11–448 of 478). The vector word hides only while this variant shows. */
+.logo[data-drift='braced'] .lg-word { opacity: 0; transition: none; }
+.logo .lg-drift-word {
+  position: absolute;
+  left: calc(var(--logo-h) * -29.1 / 478);
+  top: calc(var(--logo-h) * -14.8 / 478);
+  width: calc(var(--logo-h) * 1421.7 / 478);
+  height: calc(var(--logo-h) * 500.8 / 478);
+  max-width: none;
+  object-fit: fill;
+  transition: opacity 220ms ease-out;
+}
+.logo .lg-drift-word.off { opacity: 0; }
+/* The drift trails a few pixels past the closing brace: let it, or the wind stops at a wall. */
+.logo[data-drift='braced'] { overflow: visible; }

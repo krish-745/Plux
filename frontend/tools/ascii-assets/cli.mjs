@@ -81,13 +81,16 @@ async function loop(r, src) {
   const poster = join(OUT, `${r.id}-poster.webp`)
   // Never wider than devault's own frame: upscaling a video only adds bytes.
   const { stdout } = await run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width', '-of', 'csv=p=0', src])
-  const w = Math.min(r.w * 2, Number(stdout.trim()) || r.w * 2)
+  // `crop` (ffmpeg's w:h:x:y, in devault's frame) keeps only the part a small surface needs.
+  const crop = r.crop ? `crop=${r.crop},` : ''
+  const srcW = r.crop ? Number(r.crop.split(':')[0]) : Number(stdout.trim())
+  const w = Math.min(r.w * 2, srcW || r.w * 2)
   await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-t', '6', '-an',
-    '-vf', `scale=${w}:-2:flags=neighbor,format=yuv420p`, '-c:v', 'libx264', '-preset', 'slow', '-crf', String(r.crf ?? 30),
+    '-vf', `${crop}scale=${w}:-2:flags=${w < srcW / 2 ? 'area' : 'neighbor'},format=yuv420p`, '-c:v', 'libx264', '-preset', 'slow', '-crf', String(r.crf ?? 30),
     '-movflags', '+faststart', mp4])
   const frame = join(EXPORTS, `${r.id}.poster.png`)
-  await run('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '1.5', '-i', src, '-frames:v', '1', frame])
-  await sharp(frame).resize({ width: w, kernel: 'nearest' }).webp({ quality: 72 }).toFile(poster)
+  await run('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '1.5', '-i', src, ...(crop ? ['-vf', crop.slice(0, -1)] : []), '-frames:v', '1', frame])
+  await sharp(frame).resize({ width: w, kernel: w < srcW / 2 ? 'lanczos3' : 'nearest' }).webp({ quality: 72 }).toFile(poster)
   return [mp4, poster]
 }
 

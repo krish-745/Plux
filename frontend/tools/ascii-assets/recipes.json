@@ -7,6 +7,8 @@
   },
   "recipes": [
     { "id": "today-drift-wordmark", "input": "wordmark_paper.png", "kind": "loop", "w": 720, "use": "Today background: the braced wordmark drifting. The reference loop the house style was taken from" },
+    { "id": "mark-drift", "input": "mascot.png", "kind": "loop", "w": 66, "crop": "440:270:190:225", "crf": 28, "set": { "Detail (columns)": 48, "Amount": 40, "Distance": 45, "Direction": 0, "Shimmer": 40 }, "use": "The Plux mark at the top left, always on. The one asset that drifts RIGHT (pixels trail to 0 degrees): it leads the page the way you read. Coarse detail so the face still reads at 28 px" },
+    { "id": "mark-word-drift", "input": "wordmark_paper.png", "kind": "loop", "w": 78, "crop": "440:155:150:285", "crf": 28, "set": { "Detail (columns)": 90, "Amount": 40, "Distance": 45, "Direction": 0, "Shimmer": 40 }, "use": "The top-left mark when an avatar is on screen (the braced word, the brand rule), so in practice always. Drifts RIGHT like mark-drift" },
     { "id": "card-back-drift", "input": "braced_mark.png", "kind": "still", "w": 320, "use": "Holo card back, at rest" },
     { "id": "card-back-drift-loop", "input": "braced_mark.png", "kind": "loop", "w": 320, "use": "Holo card back while hovered or opened. Only one card plays at a time" },
     { "id": "pack-drift", "input": "mascot.png", "kind": "loop", "w": 360, "use": "Pack wrapper while it sways" },
