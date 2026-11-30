@@ -29,7 +29,15 @@ export interface Change {
   href?: string
   /** The last day this still makes sense; after it, it leaves Home (a sprint for an exam that's over). */
   until?: number
+  /** R-014: what it was and what it is now, in plain words */
+  before?: string
+  after?: string
+  /** R-254: the plan-value factor that moved */
+  factor?: Factor
 }
+/** The plan value's factors (`04e` §10), each in plain words for a change card. */
+export type Factor = 'need' | 'gap' | 'opens' | 'urgency' | 'due'
+export const FACTOR_WORD: Record<Factor, string> = { need: 'What your goal needs', gap: 'How far you are from it', opens: 'What it opens', urgency: 'How soon it’s needed', due: 'A review falling due' }
 export interface Note { id: string; persona: PersonaId; day: number; what: string; detail: string }
 
 export const TIER_WORD: Record<Tier, string> = { 1: 'Small change', 2: 'Plan change', 3: 'Big change' }
@@ -50,15 +58,15 @@ export function ago(day: number, today: number) {
 }
 
 const seed = (): Change[] => [
-  { id: 'db-move', persona: 'sde', tier: 2, title: 'I moved Databases up to Sem 5', why: 'You said backend at a product company, and backend rounds test SQL early.', source: 'Your goal, set on 3 Nov', day: 0, state: 'applied', href: '#map' },
-  { id: 'rec-review', persona: 'sde', tier: 1, title: 'Recursion review moved to tonight', why: '2 of 4 right since August. Without a review it fades before Friday.', source: 'From 4 checks', day: 0, state: 'applied' },
-  { id: 'os-sprint', persona: 'sde', tier: 3, title: 'Start an OS sprint on Monday', why: 'The mid-sem is in 19 days and Scheduling is at 3 of 5. Twenty minutes a day covers it.', source: 'Institute calendar', day: 0, state: 'proposed', until: 18, alt: { title: 'A lighter OS sprint from Wednesday', why: 'Ten minutes a day. Ready by the exam, with less margin: about 70% instead of 80%.' } },
+  { id: 'db-move', persona: 'sde', tier: 2, title: 'I moved Databases up to Sem 5', why: 'You said backend at a product company, and backend rounds test SQL early.', source: 'Your goal, set on 3 Nov', day: 0, state: 'applied', href: '#map', before: 'Databases in Sem 6', after: 'Databases in Sem 5', factor: 'need' },
+  { id: 'rec-review', persona: 'sde', tier: 1, title: 'Recursion review moved to tonight', why: '2 of 4 right since August. Without a review it fades before Friday.', source: 'From 4 checks', day: 0, state: 'applied', before: 'Review on Saturday', after: 'Review tonight', factor: 'due' },
+  { id: 'os-sprint', persona: 'sde', tier: 3, title: 'Start an OS sprint on Monday', why: 'The mid-sem is in 19 days and Scheduling is at 3 of 5. Twenty minutes a day covers it.', source: 'Institute calendar', day: 0, state: 'proposed', until: 18, before: 'Scheduling at your normal pace', after: '20 minutes a day from Monday', factor: 'urgency', alt: { title: 'A lighter OS sprint from Wednesday', why: 'Ten minutes a day. Ready by the exam, with less margin: about 70% instead of 80%.' } },
   { id: 'add-int', persona: 'sde', tier: 3, title: 'Added the Interviews branch', why: 'Placements open in Sem 7, and timed sets need a term of practice.', source: 'You approved it', day: -9, state: 'approved', seen: true },
   { id: 'first-plan', persona: 'sde', tier: 3, title: 'Your first plan', why: 'Four branches for the Backend engineer journey, from your goal and two short checks.', source: 'Onboarding', day: -14, state: 'approved', seen: true },
 
-  { id: 'proto-back', persona: 'pm', tier: 2, title: 'I moved Prototyping back', why: 'You haven’t talked to enough people yet to know what to build.', source: 'From 2 interview logs', day: 0, state: 'applied', href: '#map' },
-  { id: 'met-review', persona: 'pm', tier: 1, title: 'Metrics review moved to tonight', why: '1 of 3 right since September. You keep reaching for signups.', source: 'From 3 checks', day: 0, state: 'applied' },
-  { id: 'int-sprint', persona: 'pm', tier: 3, title: 'Five interviews by Friday', why: 'You’ve done two. Three more gives you enough to pick a segment.', source: 'Your deadline', day: 0, state: 'proposed', alt: { title: 'Three interviews by next Wednesday', why: 'Slower, but still enough to compare two segments.' } },
+  { id: 'proto-back', persona: 'pm', tier: 2, title: 'I moved Prototyping back', why: 'You haven’t talked to enough people yet to know what to build.', source: 'From 2 interview logs', day: 0, state: 'applied', href: '#map', before: 'Prototyping this month', after: 'Prototyping after 5 interviews', factor: 'gap' },
+  { id: 'met-review', persona: 'pm', tier: 1, title: 'Metrics review moved to tonight', why: '1 of 3 right since September. You keep reaching for signups.', source: 'From 3 checks', day: 0, state: 'applied', before: 'Review next week', after: 'Review tonight', factor: 'due' },
+  { id: 'int-sprint', persona: 'pm', tier: 3, title: 'Five interviews by Friday', why: 'You’ve done two. Three more gives you enough to pick a segment.', source: 'Your deadline', day: 0, state: 'proposed', before: 'Two interviews done', after: 'Five by Friday', factor: 'urgency', alt: { title: 'Three interviews by next Wednesday', why: 'Slower, but still enough to compare two segments.' } },
   { id: 'first-plan-pm', persona: 'pm', tier: 3, title: 'Your first plan', why: 'Four branches for the Product founder journey, from your goal and two short checks.', source: 'Onboarding', day: -14, state: 'approved', seen: true }
 ]
 

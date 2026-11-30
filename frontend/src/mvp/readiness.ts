@@ -1,13 +1,12 @@
-/** Readiness per journey (CARD-13): the weighted share of a journey's cards that are proven. Stretch cards don't count. */
-import { NAMES, PERSONAS, WEIGHT, type PersonaId } from '@/base/journey'
+/** Readiness per journey (CARD-13): the weighted share of a journey's cards that are proven. Stretch cards and cards code can't test (DAT-02) don't count. */
+import { NAMES, PERSONAS, PROOF_VALUE as VALUE, WEIGHT, testable, type PersonaId } from '@/base/journey'
 
-const VALUE = { new: 0, claimed: 0.1, practising: 0.4, fading: 0.7, proven: 1 }
 export function readinessOf(id: PersonaId) {
   let got = 0
   let all = 0
   for (const b of PERSONAS[id].branches)
     for (const s of b.skills) {
-      if (s.weight === 'stretch') continue
+      if (s.weight === 'stretch' || !testable(s)) continue
       all += WEIGHT[s.weight]
       got += WEIGHT[s.weight] * VALUE[s.proof]
     }

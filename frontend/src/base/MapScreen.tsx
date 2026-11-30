@@ -17,6 +17,7 @@ import { useMvp } from '@/mvp/edition'
 import { find, forecast, isOn, log, redo, undo } from '@/mvp/log'
 import { exploring } from '@/mvp/next'
 import PlanRail from '@/mvp/PlanRail'
+import Trail from '@/mvp/Trail'
 import { JOURNEY_NAME } from '@/mvp/readiness'
 
 type State = 'proven' | 'going' | 'new' | 'shaky'
@@ -54,6 +55,7 @@ const link = (a: string, b: string) => {
 }
 /* /mvp: one line per view saying what it is and how it joins the others, so a first visit needs no tour. */
 const EXPLAIN: Record<string, string> = {
+  trail: 'Top to bottom, every card on the way to your goal.',
   today: 'One step for each slot of time you have today.',
   week: 'Only today is fixed. The rest moves as you prove things.',
   tree: 'A card turns Proven only when you show it on the Board.',
@@ -66,8 +68,9 @@ const SKILL_MOOD: Record<State, MoodId> = { proven: 'proven', going: 'listening'
 export default function MapScreen() {
   useTrack(journey, log)
   const mvp = useMvp()
-  type Zoom = 'today' | 'week' | 'tree' | 'journey' | 'skills' | 'history'
-  const [zoom, setZoom] = useState<Zoom>('tree')
+  type Zoom = 'trail' | 'today' | 'week' | 'tree' | 'journey' | 'skills' | 'history'
+  /* The trail is Plan's first view on /mvp (product lead, 2026-11-30: "Yes I want the trail!"); `/` keeps the journey. */
+  const [zoom, setZoom] = useState<Zoom>(mvp ? 'trail' : 'tree')
   const [mine, setMoved] = useState(true)
   /* On /mvp the Databases move is a real entry in the change log, so Undo on Home moves it here too. */
   const moved = mvp ? isOn('db-move') : mine
@@ -80,7 +83,7 @@ export default function MapScreen() {
   /* PLAN-04 on /mvp: four reading distances, nearest first (today, this week, this semester, the degree), then the
      change history. The skill map stays one tap away from its course. */
   const views = mvp
-    ? [{ id: 'today', label: 'Today' }, { id: 'week', label: 'This week' }, { id: 'tree', label: 'Journey' }, ...(journey.personaId === 'sde' ? [{ id: 'journey', label: 'Degree' }] : [])]
+    ? [{ id: 'trail', label: 'Trail' }, { id: 'tree', label: 'Cards' }, { id: 'today', label: 'Today' }, { id: 'week', label: 'This week' }, ...(journey.personaId === 'sde' ? [{ id: 'journey', label: 'Degree' }] : [])]
     : base
   const ready = readiness()
   const f = forecast(ready)
@@ -159,7 +162,7 @@ export default function MapScreen() {
             )}
           </p>}
           <h1>
-            <SwapText text={zoom === 'today' ? (mvp ? 'By the time you have' : 'Today, by the time you have') : zoom === 'week' ? 'This week' : zoom === 'tree' ? (mvp ? 'Your branches' : `${goalName()}, ${ready}% there`) : zoom === 'journey' ? (mvp ? 'Your degree' : 'Your whole degree') : zoom === 'history' ? (mvp ? 'Plan history' : 'How your plan has changed') : 'Data Structures, skill by skill'} />
+            <SwapText text={zoom === 'trail' ? 'Your trail' : zoom === 'today' ? (mvp ? 'By the time you have' : 'Today, by the time you have') : zoom === 'week' ? 'This week' : zoom === 'tree' ? (mvp ? 'Your branches' : `${goalName()}, ${ready}% there`) : zoom === 'journey' ? (mvp ? 'Your degree' : 'Your whole degree') : zoom === 'history' ? (mvp ? 'Plan history' : 'How your plan has changed') : 'Data Structures, skill by skill'} />
           </h1>
           {mvp && zoom === 'skills' && (
             <nav className="mv-crumbs" aria-label="Where you are">
@@ -203,7 +206,9 @@ export default function MapScreen() {
       </header>
 
       <Transition name="board-swap" mode="out-in">
-        {zoom === 'today' ? (
+        {zoom === 'trail' ? (
+          <Trail key="r" />
+        ) : zoom === 'today' ? (
           <TodayView key="d" />
         ) : zoom === 'week' ? (
           <WeekView key="w" />

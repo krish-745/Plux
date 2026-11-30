@@ -10,7 +10,8 @@ import { cx } from '@/base/cx'
 import { TransitionGroup } from '@/base/Transition'
 import { useTrack } from '@/base/store'
 import { feel } from '@/base/theme'
-import { NOT_THIS, TIER_WORD, approve, decline, keep, log, openChanges, undo, type Change } from './log'
+import { FACTOR_WORD, NOT_THIS, TIER_WORD, approve, decline, keep, log, openChanges, undo, type Change } from './log'
+import './screens-b.css'
 
 /** `titled` is off on Today's changes subpage, whose page title already says it (review H3). */
 export default function ChangeCards({ titled = true }: { titled?: boolean }) {
@@ -46,7 +47,16 @@ export function ChangeCard({ c, compact = false }: { c: Change; compact?: boolea
         {TIER_WORD[c.tier]} · {proposed ? 'Proposed' : 'Done'}
       </small>
       <b>{c.title}</b>
+      {/* R-014: before and after in plain words, and the factor that moved (R-254) */}
+      {c.before && c.after && (
+        <p className="b-diff" aria-label={`Before: ${c.before}. After: ${c.after}.`}>
+          <s>{c.before}</s>
+          <Icon name="arrow" size={14} />
+          <b>{c.after}</b>
+        </p>
+      )}
       <p>{c.why}</p>
+      {c.factor && <small className="b-factor">Moved by: {FACTOR_WORD[c.factor].toLowerCase()}</small>}
       {!compact && <small className="mv-src">Based on: {c.source}</small>}
       {asking ? (
         <div className="mv-why" role="group" aria-label="Why not?">
