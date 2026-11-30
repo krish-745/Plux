@@ -1,6 +1,6 @@
 # Generated item families (T034 B.7, Q-FAMILY)
 
-Code writes these questions and code computes every key, with one exception: `design_mcq` and `founder_mcq` items are written by hand and each key is anchored to a cited source sentence (`source.anchor`), as the source map's `gen.design_mcq` check says, and a person checks a 10% sample. Any design_mcq key that rests on a number (a contrast ratio, a target size) is still computed in code. PRD v2: `03g` §1 (STU-01, STU-02) and §4, `03` MOD-02 and MOD-07,
+Code writes these questions and code computes every key, with one exception: `design_mcq`, `design_cases` and `founder_mcq` items are written by hand and each key is anchored to a cited source sentence (`source.anchor`), as the source map's `gen.design_mcq` check says, and a person checks a 10% sample. Any design_mcq key that rests on a number (a contrast ratio, a target size) is still computed in code. PRD v2: `03g` §1 (STU-01, STU-02) and §4, `03` MOD-02 and MOD-07,
 `docs/sources/deep-goals/source-map.yaml` (`gen:`). No model API calls. No text copied from books, course files or past
 papers: every stem is our own wording. A source may suggest the *kind* of problem only.
 
@@ -31,7 +31,7 @@ papers: every stem is our own wording. A source may suggest the *kind* of proble
 | `log_tolerance` | float | estimation only, instead of `tolerance`: accepted if abs(log10(guess) − log10(answer_value)) ≤ this |
 | `distractor_reasons` | list[str] | mcq only: one per option in order, the reason that option is wrong; empty string for the key |
 | `solution` | str | worked solution, our own wording |
-| `tests` | list[{skill, w}] | 1 to 4 existing leaf skills of the family's graph (`bank.common.FAMILY_GRAPH`: cs families use `seed_data/kg/{cs,common}/kg_skills.json`, `numbers_cases` and `founder_mcq` use founder's, `design_mcq` design's), weights summing to at most 1 |
+| `tests` | list[{skill, w}] | 1 to 4 existing leaf skills of the family's graph (`bank.common.FAMILY_GRAPH`: cs families use `seed_data/kg/{cs,common}/kg_skills.json`, `numbers_cases` and `founder_mcq` use founder's, `design_mcq` and `design_cases` design's), weights summing to at most 1 |
 | `difficulty_parts` | {concepts, length, insight, calculation} | each 1 to 4, the rubric in `kg/SCHEMA.md` "Question difficulty", set by the generator's own rule |
 | `difficulty_raw` | int | the sum, 4 to 16 |
 | `checked_by` | str | how the key was cross-checked, e.g. `fractions+enumeration` |
