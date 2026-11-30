@@ -106,17 +106,20 @@ describe('/mvp screens', () => {
     fireEvent.click(screen.getAllByRole('button', { name: /Approve/ })[0]!)
     expect(find(id)!.state).toBe('approved')
   })
-  it('You shows sources, observations and contest', () => {
+  it('You shows what Plux thinks you know, the reads, what it keeps and settings (YOU-10, R-033, KNW-33, R-046)', () => {
     mvp(<YouScreen />)
-    expect(screen.getByText('You said, 3 Nov', { exact: false })).toBeTruthy()
-    // One question per view: proof and observations sit on their own tabs.
-    expect(screen.queryByRole('button', { name: 'This is wrong' })).toBeNull()
-    fireEvent.click(screen.getByRole('tab', { name: 'What I’ve noticed' }))
-    expect(screen.getAllByText('What I’ve noticed').length).toBeGreaterThan(1)
-    fireEvent.click(screen.getByRole('tab', { name: 'Your proof' }))
-    expect(screen.getAllByRole('button', { name: 'This is wrong' }).length).toBeGreaterThan(0)
-    fireEvent.click(screen.getAllByRole('button', { name: 'I know this' })[0]!)
+    // One question per view: what Plux thinks you know comes first, each card with its reason and a dispute.
+    expect(screen.getAllByRole('button', { name: /That’s wrong|60 seconds to prove it/ }).length).toBeGreaterThan(0)
+    const rec = screen.getByText('Recursion', { selector: '.fa-bel b' }).closest('li')!
+    fireEvent.click(rec.querySelector('button')!)
     expect(screen.getByRole('dialog')).toBeTruthy()
+    fireEvent.click(screen.getByRole('tab', { name: 'Your proof' }))
+    expect(screen.getByText('Sure and right')).toBeTruthy()
+    fireEvent.click(screen.getByRole('tab', { name: 'What I keep' }))
+    expect(screen.getAllByText('You told me on 3 Nov', { exact: false }).length).toBeGreaterThan(0)
+    fireEvent.click(screen.getByRole('tab', { name: 'Settings' }))
+    expect(screen.getByRole('radio', { name: /Balanced/ }).getAttribute('aria-checked')).toBe('true')
+    expect(screen.queryByLabelText('Model')).toBeNull()
   })
   it('the Board still renders', () => {
     mvp(<LearnBoard />)

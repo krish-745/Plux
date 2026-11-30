@@ -11,8 +11,8 @@ import { reveal } from './reveal'
 import { useTrack } from './store'
 import { COLOURS, setAccent, theme } from './theme'
 import { useMvp } from '@/mvp/edition'
-import VoicePick from '@/mvp/VoicePick'
-import { Contest, Heatmap, Observations, SOURCES } from '@/mvp/YouMore'
+import { PROOF4 } from '@/mvp/dock'
+import { Heatmap, Memory, Reads, Settings, SOURCES, ThinksYouKnow } from '@/mvp/YouMore'
 
 type Know = { k: string; v: string; i: string; c: string }
 const knowsFor = (): Know[] => {
@@ -31,7 +31,8 @@ export default function YouScreen() {
   const mvp = useMvp()
   const [knows, setKnows] = useState(knowsFor)
   /* /mvp: one question per view, like the Board. What I know is first because it's what the student can correct. */
-  const [part, setPart] = useState<'know' | 'proof' | 'noticed' | 'sound'>('know')
+  /* /mvp (PRD v2 §3.14): what Plux thinks you know comes first, then your proof, what it keeps, and settings. */
+  const [part, setPart] = useState<'think' | 'proof' | 'keep' | 'settings' | 'know'>(mvp ? 'think' : 'know')
   const show = (k: typeof part) => !mvp || part === k
   const key = `${journey.personaId}|${persona().aim}`
   const seen = useRef(key)
@@ -43,7 +44,7 @@ export default function YouScreen() {
   const proof = activeSkills()
     .filter((s) => s.proof !== 'new')
     .slice(0, 5)
-    .map((s) => ({ t: s.t, s: PROOF_WORD[s.proof], v: BAR[s.proof], skill: s }))
+    .map((s) => ({ t: s.t, s: mvp ? PROOF4[s.proof] : PROOF_WORD[s.proof], v: BAR[s.proof], skill: s }))
   const guide = useRef<GuideHandle>(null)
   const [editing, setEditing] = useState('')
   const [draft, setDraft] = useState('')
@@ -106,10 +107,10 @@ export default function YouScreen() {
             <Tabs
               label="About you"
               options={[
-                { id: 'know', label: 'What I know' },
+                { id: 'think', label: 'What you know' },
                 { id: 'proof', label: 'Your proof' },
-                { id: 'noticed', label: 'What I’ve noticed' },
-                { id: 'sound', label: 'How I sound' }
+                { id: 'keep', label: 'What I keep' },
+                { id: 'settings', label: 'Settings' }
               ]}
               value={part}
               quiet
@@ -159,11 +160,13 @@ export default function YouScreen() {
         </TransitionGroup>
         )}
 
-        {mvp && part === 'noticed' && <Observations />}
+        {mvp && part === 'think' && <ThinksYouKnow />}
+        {mvp && part === 'keep' && <Memory />}
 
         {show('proof') && (
         <>
         <h3>Proof so far</h3>
+        {mvp && <Reads />}
         {mvp && <Heatmap />}
         <div className="proof">
           {proof.map((p, i) => (
@@ -173,13 +176,12 @@ export default function YouScreen() {
                 <u style={{ '--v': p.v, '--d': `${500 + i * 90}ms` } as CSSProperties} />
               </i>
               <small>{p.s}</small>
-              {mvp && <Contest skill={p.skill} />}
             </div>
           ))}
         </div>
         </>
         )}
-        {mvp && part === 'sound' && <VoicePick />}
+        {mvp && part === 'settings' && <Settings />}
       </section>
     </main>
   )
