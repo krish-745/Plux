@@ -364,15 +364,15 @@
     },
     "pyq": {
       "total": 1378,
-      "passing": 449,
-      "failing": 929,
+      "passing": 469,
+      "failing": 909,
       "rules": {
         "schema": {
           "count": 0,
           "ids": []
         },
         "mcq_options": {
-          "count": 385,
+          "count": 365,
           "ids": [
             "q_csx02_ese2018_9bc2fd_1_a",
             "q_csx02_ese2018_9bc2fd_1_b",
@@ -577,26 +577,6 @@
             "q_csx17_mse2024_b1f467_7",
             "q_csx17_mse2024_b1f467_8",
             "q_csx17_mse2024_b1f467_9",
-            "q_csx17_other_1dda4d_1",
-            "q_csx17_other_1dda4d_11",
-            "q_csx17_other_1dda4d_12",
-            "q_csx17_other_1dda4d_13",
-            "q_csx17_other_1dda4d_14",
-            "q_csx17_other_1dda4d_15",
-            "q_csx17_other_1dda4d_16",
-            "q_csx17_other_1dda4d_17",
-            "q_csx17_other_1dda4d_18",
-            "q_csx17_other_1dda4d_19",
-            "q_csx17_other_1dda4d_2",
-            "q_csx17_other_1dda4d_20",
-            "q_csx17_other_1dda4d_22",
-            "q_csx17_other_1dda4d_3",
-            "q_csx17_other_1dda4d_4",
-            "q_csx17_other_1dda4d_5",
-            "q_csx17_other_1dda4d_6",
-            "q_csx17_other_1dda4d_7",
-            "q_csx17_other_1dda4d_8",
-            "q_csx17_other_1dda4d_9",
             "q_csx17_quiz_e251b3_13",
             "q_csx17_quiz_e251b3_14",
             "q_csx17_quiz_e251b3_20",
@@ -762,7 +742,7 @@
           ]
         },
         "mcq_key": {
-          "count": 233,
+          "count": 213,
           "ids": [
             "q_csx02_ese2018_9bc2fd_1_c",
             "q_csx02_ese2018_9bc2fd_1_e",
@@ -843,26 +823,6 @@
             "q_csx17_mse2024_8bff22_28",
             "q_csx17_mse2024_b1f467_12",
             "q_csx17_mse2024_b1f467_16",
-            "q_csx17_other_1dda4d_1",
-            "q_csx17_other_1dda4d_11",
-            "q_csx17_other_1dda4d_12",
-            "q_csx17_other_1dda4d_13",
-            "q_csx17_other_1dda4d_14",
-            "q_csx17_other_1dda4d_15",
-            "q_csx17_other_1dda4d_16",
-            "q_csx17_other_1dda4d_17",
-            "q_csx17_other_1dda4d_18",
-            "q_csx17_other_1dda4d_19",
-            "q_csx17_other_1dda4d_2",
-            "q_csx17_other_1dda4d_20",
-            "q_csx17_other_1dda4d_22",
-            "q_csx17_other_1dda4d_3",
-            "q_csx17_other_1dda4d_4",
-            "q_csx17_other_1dda4d_5",
-            "q_csx17_other_1dda4d_6",
-            "q_csx17_other_1dda4d_7",
-            "q_csx17_other_1dda4d_8",
-            "q_csx17_other_1dda4d_9",
             "q_csx17_quiz_e251b3_13",
             "q_csx17_quiz_e251b3_14",
             "q_csx17_quiz_e251b3_20",
@@ -2555,17 +2515,16 @@
     },
     "pyq": {
       "total": 386,
-      "passing": 290,
-      "failing": 96,
+      "passing": 291,
+      "failing": 95,
       "rules": {
         "schema": {
           "count": 0,
           "ids": []
         },
         "mcq_options": {
-          "count": 60,
+          "count": 59,
           "ids": [
-            "q_hsx35_quiz_c92b4f_8",
             "q_hsx36_ese2025_e141a9_5_1",
             "q_hsx36_ese2025_e141a9_5_2",
             "q_hsx36_ese2025_e141a9_5_3",
@@ -2628,9 +2587,8 @@
           ]
         },
         "mcq_key": {
-          "count": 55,
+          "count": 54,
           "ids": [
-            "q_hsx35_quiz_c92b4f_8",
             "q_hsx36_ese2025_e141a9_5_1",
             "q_hsx36_ese2025_e141a9_5_2",
             "q_hsx36_ese2025_e141a9_5_3",
