@@ -1,0 +1,202 @@
+{
+ "q_csx09_ese2025_855cec_14": {
+  "nudge": "Assume the opposite of the conclusion and look for a contradiction.",
+  "step": "Assume both factors are greater than the square root of n. Both are positive, so multiply the two inequalities and compare the product with n. Then see what that does to the equation n = ab."
+ },
+ "q_csx09_ese2025_855cec_15": {
+  "nudge": "Split the proof into cases on the signs of x and y.",
+  "step": "Take the four sign cases separately. In each case, decide the sign of the product xy, then remove the absolute values using the sign rule for each factor."
+ },
+ "q_csx09_ese2025_855cec_16": {
+  "nudge": "Split the proof into cases on which of a, b and c is the smallest.",
+  "step": "Take the case where a is the smallest, then the case where b is, then the case where c is. In each case, evaluate both sides using the smallest value and check they agree."
+ },
+ "q_csx09_ese2025_855cec_17_b": {
+  "nudge": "Run Dijkstra's method from a on the second graph.",
+  "step": "Write the edge weights of G2 as a list first. Then fix the smallest tentative label at each step, updating neighbours and keeping a predecessor for each label, so you can read off the path to z."
+ },
+ "q_csx09_ese2025_855cec_18": {
+  "nudge": "Think about the smallest graphs that cannot be drawn in a plane without a crossing.",
+  "step": "For the first graph, count the vertices and the edges when every pair is joined. For the second, split six vertices into two groups of three with edges only across the groups. Explain why each needs a crossing."
+ },
+ "q_csx09_ese2025_855cec_19": {
+  "nudge": "Use the handshake lemma to find the number of edges from the degrees.",
+  "step": "Add up the degrees to get twice the number of edges. Then use Euler's formula for a connected planar graph, with the vertex count and the edge count, to find the number of regions."
+ },
+ "q_csx09_ese2025_855cec_2": {
+  "nudge": "Read 'gold or silver ornaments are precious' as a statement about every item.",
+  "step": "Write it as: every item that is a gold or a silver ornament is precious. Rule out any formula whose antecedent uses 'and', since that covers only items that are both. Rule out any existential quantifier, since the claim is about all items."
+ },
+ "q_csx09_ese2025_855cec_3": {
+  "nudge": "Work out what 'some boy' and 'taller than all the girls' each need in the formula.",
+  "step": "The boy must be joined to the rest of the statement by a conjunction, not an implication. Rule out any formula that puts an implication on the boy, since that is true whenever the boy is not a boy."
+ },
+ "q_csx09_ese2025_855cec_4": {
+  "nudge": "Check each formula for truth values, looking for a case where it fails.",
+  "step": "For each formula, try the case that makes the consequent false. Use the case where the antecedent is true to see whether the formula can fail. A formula that passes every case is a tautology."
+ },
+ "q_csx09_ese2025_855cec_5": {
+  "nudge": "Apply the rule that moves a negation through a quantifier.",
+  "step": "Move the negation inward and flip the quantifier. Rule out any existential form, since it says a different thing. Rule out any form where the negation sits in front of a variable, since that is not a formula."
+ },
+ "q_csx09_ese2025_855cec_6": {
+  "nudge": "Translate 'not every apple is green' into 'some apple is not green'.",
+  "step": "Check each choice by translating it back into words. Rule out any formula that says every apple is not green, since that changes the meaning."
+ },
+ "q_csx09_ese2025_855cec_7": {
+  "nudge": "Find the identity element first, then the inverse of a.",
+  "step": "Solve for the element e that leaves a unchanged under the operation. Then solve for x in the equation that combines a and x to give e. Rule out any choice that works only for one value."
+ },
+ "q_csx09_ese2025_855cec_8": {
+  "nudge": "Find the identity of the set under multiplication, then test each candidate with -i.",
+  "step": "Work out which element leaves every number unchanged. Multiply -i by i and by the other candidates, and check which product gives the identity. Rule out the identity itself, since it is not the inverse of -i."
+ },
+ "q_csx09_ese2025_855cec_9": {
+  "nudge": "Test closure, identity and inverses for each set in turn.",
+  "step": "For the rational set, check closure first, using the product of two negative numbers. For the matrix sets, ask whether the set contains an identity and whether each member has an inverse inside the set."
+ },
+ "q_csx09_mse2013_d80f30_1": {
+  "nudge": "Assume the negation of the conclusion and use the premises on it.",
+  "step": "Assume there is an x that is F and S. Use the first premise with modus ponens to get the universal statement about M and W. Then use the second premise to get an element that is M and not W, and look for the contradiction."
+ },
+ "q_csx09_mse2013_d80f30_2_a": {
+  "nudge": "Use inclusion-exclusion, and first find the number studying at least one subject.",
+  "step": "Subtract the students who study none from the total. Write the inclusion-exclusion sum with the unknown count for all three subjects, then solve the equation for that count."
+ },
+ "q_csx09_mse2013_d80f30_2_b": {
+  "nudge": "Subtract the overlaps from each single-subject group.",
+  "step": "Find the exact pair counts by subtracting the all-three count from each pairwise count. Then subtract the pair counts and the all-three count from each subject total to get the single-subject counts, and add them."
+ },
+ "q_csx09_mse2013_d80f30_3": {
+  "nudge": "Use the pigeonhole principle on the nonempty subsets.",
+  "step": "Count the nonempty subsets of the ten numbers, and bound the number of possible sums using the smallest and largest. Then remove the common elements of two subsets with equal sums, so that the remaining parts are disjoint and still have equal sums."
+ },
+ "q_csx09_mse2013_d80f30_4": {
+  "nudge": "Choose the chairman and the president first, then the rest of the committee.",
+  "step": "Count the ordered choices for chairman and president, including the case where one person holds both roles. Then count the subsets of the remaining people that can join the committee alongside them."
+ },
+ "q_csx09_mse2013_d80f30_5_a": {
+  "nudge": "Check whether divisibility on positive integers has a meet and a join for every pair.",
+  "step": "Check the reflexive, antisymmetric and transitive properties first. Then ask whether each pair of elements has a greatest lower bound and a least upper bound under divisibility."
+ },
+ "q_csx09_mse2013_d80f30_5_b": {
+  "nudge": "Look for two uncountable sets that are far apart.",
+  "step": "Pick two intervals that do not overlap, and find their intersection. Then decide whether that intersection is uncountable or countable."
+ },
+ "q_csx09_mse2013_d80f30_5_c": {
+  "nudge": "Substitute zero for both variables in the given equation.",
+  "step": "Put a and b equal to zero in g(a + b) = g(a) + g(b), and simplify. Check whether the result forces g(0) to equal zero."
+ },
+ "q_csx09_mse2013_d80f30_5_d": {
+  "nudge": "Write the premises and the conclusion as implications, then ask whether the conclusion must follow.",
+  "step": "Look for a case where both premises are true but the conclusion is false. Think about how the premise 'if mathematician then clever' limits the possibilities, and what it says about someone who is rich but not a mathematician."
+ },
+ "q_csx09_mse2014_4bc33a_1": {
+  "nudge": "Test each person's statement for consistency with each possible type.",
+  "step": "Start with C, since its statement refers to its own type. Check what happens if C is each type. Then test B's claim with the spy possibility in mind, and check A's claim last."
+ },
+ "q_csx09_mse2014_4bc33a_2": {
+  "nudge": "Use the complement counts, and the fact that the triple intersection is empty.",
+  "step": "Let x, y and z be the sizes of the pairwise intersections. Write each symmetric difference as the two set sizes minus twice the intersection. Add the three equations, then find the size of the union."
+ },
+ "q_csx09_mse2014_4bc33a_3": {
+  "nudge": "Use the gap method for choosing items from a row with no two next to each other.",
+  "step": "Shift the chosen stops to remove the gaps that the no-adjacent rule creates. The set then becomes an ordinary choice from a smaller row. Count the ways to pick that smaller set."
+ },
+ "q_csx09_mse2014_4bc33a_4": {
+  "nudge": "Assume the 100 products have distinct residues, and look at what that forces.",
+  "step": "If the residues are all different, each residue from zero to 99 appears exactly once. Count the odd products, and the products that are multiples of four, and compare those counts with what the permutations allow."
+ },
+ "q_csx09_mse2014_4bc33a_5": {
+  "nudge": "Use cases on P(x) for an arbitrary x.",
+  "step": "Let x be arbitrary and assume not R(x). Suppose not P(x). Use the first premise to get Q(x), then the second premise to get R(x), and find the contradiction with the assumption."
+ },
+ "q_csx09_mse2014_4bc33a_6_a": {
+  "nudge": "Count how many times each digit appears in each position.",
+  "step": "Count the four-digit numbers first. Note that each digit appears equally often in each position, so the total of each place depends only on the sum of the digits and the place value."
+ },
+ "q_csx09_mse2014_4bc33a_6_b": {
+  "nudge": "Recall what makes divisibility a partial order, and what gcd and lcm give.",
+  "step": "Check the reflexive, antisymmetric and transitive properties of divisibility. Then say what the meet and join of two positive integers are under divisibility."
+ },
+ "q_csx09_mse2014_4bc33a_6_c": {
+  "nudge": "Take a pair from the intersection and check it in each relation.",
+  "step": "Assume the pair is in every relation. Use the symmetry of each relation to get the reversed pair in each one. Conclude that the reversed pair is in the intersection."
+ },
+ "q_csx09_mse2014_4bc33a_6_d": {
+  "nudge": "Check reflexive, symmetric and transitive for the product rule.",
+  "step": "For transitivity, multiply the two given equations together and cancel the nonzero terms. Check that the cancellation is allowed because the elements are nonzero."
+ },
+ "q_csx09_mse2014_4bc33a_6_e": {
+  "nudge": "Start from the given pairs and add only what the two properties force.",
+  "step": "Add the reflexive pairs for every element that appears. Then close under transitivity, adding any pair forced by chaining two pairs. Repeat until no new pair appears."
+ },
+ "q_csx09_mse2015_90551b_1": {
+  "nudge": "Start with the speaker whose statement refers to its own type.",
+  "step": "Test C first, checking what happens for each type. Then test B's claim with the spy possibility in mind, and check A's claim last. Keep each person's statement tied to its own truth value."
+ },
+ "q_csx09_mse2015_90551b_2": {
+  "nudge": "Recall what an onto map between two finite sets of equal size must be.",
+  "step": "A map from 20 elements onto 20 elements must be one-to-one. Count the choices for the five multiples of four, given that their images must be multiples of three, then count the placements of the other elements."
+ },
+ "q_csx09_mse2015_90551b_3": {
+  "nudge": "Name each simple statement with a letter, then build the argument step by step.",
+  "step": "Translate the premises and the conclusion into symbols. Use the premise that says P is false with the second premise, then use the first premise to reach the conclusion."
+ },
+ "q_csx09_mse2015_90551b_4": {
+  "nudge": "Think about the truth value of the last implication for each setting.",
+  "step": "Split the settings of the first n variables into those that make Q_n true and those that make it false. For each group, count how many values of the new variable make the new formula true."
+ },
+ "q_csx09_mse2015_90551b_5_a": {
+  "nudge": "Let an arbitrary element stand in, and assume the negation of R.",
+  "step": "Get P or Q from the first premise for that element. Then look at the form of the second premise, and use a case split on P to reach P."
+ },
+ "q_csx09_mse2015_90551b_5_b": {
+  "nudge": "Use the existential premise to name a witness, then apply the implication.",
+  "step": "Pick an element that is M and not W from the second premise. Use the first premise with that element to get the contradiction with the assumption about F and S."
+ },
+ "q_csx09_mse2015_90551b_6_a": {
+  "nudge": "Recall what makes an order a lattice.",
+  "step": "Check whether each pair of elements has a least upper bound and a greatest lower bound under divisibility. Explain why the partial-order properties hold first."
+ },
+ "q_csx09_mse2015_90551b_6_b": {
+  "nudge": "Start from the given pairs, add the reflexive pairs, then close under transitivity.",
+  "step": "Add the missing reflexive pairs for the elements that appear. Then add any pair forced by chaining two pairs, and repeat until no pair is added."
+ },
+ "q_csx09_mse2015_90551b_6_c": {
+  "nudge": "Look for two sets whose intersection is too small to be uncountable.",
+  "step": "Pick two uncountable sets that are far apart, and find their intersection. Explain why an empty or finite set is countable."
+ },
+ "q_csx09_mse2015_90551b_6_d": {
+  "nudge": "Count the Hindus first, then bound the Bengali Muslims from below.",
+  "step": "Find the number of Hindus. Ask how many Bengalis can be Hindus, and so how many Bengalis must be Muslims. Then check whether that smallest count can actually be reached."
+ },
+ "q_csx09_mse2015_90551b_6_e": {
+  "nudge": "Write a few terms of the sequence and look for the pattern.",
+  "step": "For each element j, count the sets P_m that contain it, with m from j up to n. The element is in Q_n exactly when that count is odd. Use this to count the elements of Q_(2k)."
+ },
+ "q_csx10_mse_08ea04_a1": {
+  "nudge": "Check each statement against the basic facts about the simplex method.",
+  "step": "Recall that a basic feasible solution is a corner of the feasible region. Then check whether the optimal value of a linear program is always attained at a basic feasible solution, and whether the basic variables are always nonnegative."
+ },
+ "q_csx10_mse_08ea04_a10": {
+  "nudge": "Test each statement against what branch and bound is known to do.",
+  "step": "Consider whether the method can solve the travelling salesman and assignment problems. Then check whether it can report more than one optimal solution when ties are kept during the search."
+ },
+ "q_csx10_mse_08ea04_a11": {
+  "nudge": "Think about which method splits the feasible set into subsets.",
+  "step": "Compare the method that examines subsets, bounds them and discards the ones that cannot hold the optimum with the methods that add cuts or move between corner points. Rule out the cutting plane and simplex methods."
+ },
+ "q_csx10_mse_08ea04_a13": {
+  "nudge": "Check each row and column of the table against its supply and demand.",
+  "step": "Add the allocations in each row and compare with supply, then do the same for each column against demand. Notice any figure that is a cost rather than an allocation, and decide whether the table is a feasible solution."
+ },
+ "q_csx10_mse_08ea04_a14": {
+  "nudge": "Check each statement against how a Gomory cut is built.",
+  "step": "Check the first two statements against how the LP relaxation and the cut row are chosen. For the third, compute the fractional parts of the coefficients. For the last, ask whether an optimal LP solution can satisfy a cut that is meant to remove it."
+ },
+ "q_csx10_mse_08ea04_a15": {
+  "nudge": "Recall the weak duality relationship between primal and dual values.",
+  "step": "For a maximisation primal and a minimisation dual, compare the value of any feasible primal solution with any feasible dual solution. Rule out the claim that they are always equal, since equality holds only at optimality."
+ }
+}

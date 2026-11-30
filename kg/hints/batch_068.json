@@ -1,0 +1,202 @@
+{
+  "n_phx01_e5667a_5c833e43_d1": {
+    "nudge": "Follow a point of constant phase.",
+    "step": "Set $kx-\\omega t$ equal to a constant and differentiate with respect to time. Relate speed to wavelength and period."
+  },
+  "n_phx01_e5667a_885362c6_d1": {
+    "nudge": "The centre of mass is the mass-weighted average of displacements.",
+    "step": "Write $(M\\psi_a+M(-\\psi_a))/(2M)$ and consider what the result says about this mode."
+  },
+  "n_phx01_e5667a_e1c4af0f_d1": {
+    "nudge": "Take the continuum limit of the discrete chain.",
+    "step": "For neighbouring displacements expand $u(x\\pm\\Delta x)$ in a Taylor series. Compare the resulting equation with the standard wave equation."
+  },
+  "n_phx01_e5667a_e49d949f_d1": {
+    "nudge": "Use the transverse-wave speed for a stretched string.",
+    "step": "Substitute tension and linear density into $v=\\sqrt{T/\\mu}$, keeping SI units consistent."
+  },
+  "q_cex01_other_2c9633_1": {
+    "nudge": "Use the quadrant to place each projection relative to the ground line.",
+    "step": "Draw projectors at the specified spacing. Mark elevation from height above or below HP and plan from distance in front of or behind VP."
+  },
+  "q_cex01_other_2c9633_2": {
+    "nudge": "Construct elevation, plan, and profile from the stated distances.",
+    "step": "For a first-quadrant point, use its height above HP for elevation and its distance in front of VP for plan; transfer depth to the profile view."
+  },
+  "q_cex01_other_2c9633_3": {
+    "nudge": "Identify which views show true length.",
+    "step": "A line perpendicular to the profile plane is parallel to both principal planes. Draw its projections from the given endpoint and orientation."
+  },
+  "q_cex01_other_2c9633_4": {
+    "nudge": "A line parallel to both principal planes has a special orientation.",
+    "step": "Draw both projections parallel to the ground line at their stated distances. Check whether either view is foreshortened."
+  },
+  "q_cex01_other_2c9633_5": {
+    "nudge": "Project the endpoint coordinates in each view.",
+    "step": "Use the 50 mm separation between projectors and the given changes in height and depth. Join the corresponding endpoint projections."
+  },
+  "q_cex01_other_2c9633_7": {
+    "nudge": "A line parallel to VP shows its true length in elevation.",
+    "step": "Draw the 60 mm elevation at the given inclination to the ground line, then project its endpoints to obtain the plan at the stated depth."
+  },
+  "q_cex01_tutorial_535652_1": {
+    "nudge": "Start with the true shape in a convenient plane.",
+    "step": "Construct the pentagon with the stated side, then tilt about the specified edge and project the resulting vertices into the other view."
+  },
+  "q_cex01_tutorial_535652_2": {
+    "nudge": "Use an auxiliary initial position with the resting side fixed.",
+    "step": "Draw the true rectangle in the view where its plane is parallel to a principal plane, rotate about AB to the required inclination, and project."
+  },
+  "q_cex01_tutorial_535652_3": {
+    "nudge": "Construct the true hexagon before applying the inclination.",
+    "step": "Draw a regular hexagon of side 30 mm, keep its specified side on HP, and tilt its plane before projecting the final views."
+  },
+  "q_cex01_tutorial_535652_4": {
+    "nudge": "The projected circle is generally an ellipse.",
+    "step": "Determine the plane normal from its stated inclinations. Project two perpendicular in-plane diameter directions onto each principal plane."
+  },
+  "q_chx02_ese2025_19fdfc_10": {
+    "nudge": "Name ligands before the metal and determine oxidation states.",
+    "step": "Identify each ligand including hapticity where relevant, then balance charges to find the metal oxidation state."
+  },
+  "q_chx02_ese2025_19fdfc_11": {
+    "nudge": "Find the metal oxidation state and d-electron count first.",
+    "step": "Use ligand strength and geometry to choose the appropriate splitting pattern, then fill orbitals under the relevant pairing rules."
+  },
+  "q_chx02_ese2025_19fdfc_12": {
+    "nudge": "Combine d-electron count with the appropriate crystal-field splitting.",
+    "step": "Determine each metal oxidation state, geometry, and electron configuration. Sum the orbital energy contributions relative to the barycentre."
+  },
+  "q_chx02_ese2025_19fdfc_13": {
+    "nudge": "Count metal d electrons and ligand donations consistently.",
+    "step": "Choose the ionic electron-counting method, assign ligand charges and metal oxidation state, then add the electrons donated by each ligand."
+  },
+  "q_chx02_ese2025_19fdfc_14": {
+    "nudge": "The active catalyst is a rhodium carbonyl iodide complex.",
+    "step": "Identify the rhodium oxidation state and coordination geometry, then arrange the carbonyl and iodide ligands around the centre."
+  },
+  "q_chx02_ese2025_19fdfc_15": {
+    "nudge": "Consider both structural and biochemical roles.",
+    "step": "Think about chlorophyll and the stabilisation of ATP-dependent enzyme reactions."
+  },
+  "q_chx02_ese2025_19fdfc_16": {
+    "nudge": "Consider the trace element in glutathione peroxidase.",
+    "step": "Identify the element incorporated into the active site of this peroxide-reducing enzyme."
+  },
+  "q_chx02_ese2025_19fdfc_17": {
+    "nudge": "Methylcobalamin is a form of vitamin B12.",
+    "step": "Identify the central metal, its surrounding corrin ring, and the axial groups including the methyl ligand."
+  },
+  "q_chx02_ese2025_19fdfc_18": {
+    "nudge": "Compare their structures and oxygen-binding roles.",
+    "step": "Consider subunit count, location, binding cooperativity, and whether the protein mainly stores or transports oxygen."
+  },
+  "q_chx02_ese2025_19fdfc_2": {
+    "nudge": "Carbonyl stretching depends on bond strength and molecular context.",
+    "step": "Compare conjugation and ring strain in the supplied structures before arranging their expected C=O frequencies."
+  },
+  "q_chx02_ese2025_19fdfc_3": {
+    "nudge": "These terms describe absorption intensity.",
+    "step": "Compare changes in molar absorptivity with shifts in wavelength, then provide an example of an increase and a decrease."
+  },
+  "q_chx02_ese2025_19fdfc_5": {
+    "nudge": "Consider the stereochemistry of the chiral centre.",
+    "step": "Identify the enantiomer with the stronger pharmacological action, then relate it to the drug mechanism."
+  },
+  "q_chx02_ese2025_19fdfc_8": {
+    "nudge": "Draw both chair conformations for cis and trans isomers.",
+    "step": "Mark each methyl group axial or equatorial in one chair, then flip the ring and compare steric interactions."
+  },
+  "q_chx02_mse2026_b4689d_1": {
+    "nudge": "Use the first law with the stated adiabatic condition.",
+    "step": "Set $q=0$, calculate the volume change, and use the appropriate work expression for the process and external pressure."
+  },
+  "q_chx02_mse2026_b4689d_10_a": {
+    "nudge": "Enumerate occupation patterns satisfying the total energy.",
+    "step": "Let $n_0+n_1+n_2=4$ and impose the stated energy constraint. For each allowed pattern count assignments to distinguishable molecules."
+  },
+  "q_chx02_mse2026_b4689d_10_b": {
+    "nudge": "Use the configurational entropy relation.",
+    "step": "In the ice-rule approximation estimate the number of allowed proton arrangements per molecule, then apply $S=R\\ln W$ per mole."
+  },
+  "q_chx02_mse2026_b4689d_2": {
+    "nudge": "A heat pump delivers heat to the hot reservoir.",
+    "step": "Write $\\mathrm{COP}_{HP}=Q_H/W$ and use reversible heat and temperature ratios with the energy balance."
+  },
+  "q_chx02_mse2026_b4689d_3": {
+    "nudge": "Combine the pressure-altitude relation with Clausius-Clapeyron.",
+    "step": "Use the barometric formula for the pressure at height $h$, then relate that pressure to the boiling temperature through the integrated vapor-pressure equation."
+  },
+  "q_chx02_mse2026_b4689d_5": {
+    "nudge": "Compare the proton activity in the two standard-state conventions.",
+    "step": "Write $\\Delta_rG=\\Delta_rG^\\circ+RT\\ln Q$ and substitute the fixed biological proton activity with its stoichiometric coefficient."
+  },
+  "q_chx02_mse2026_b4689d_6": {
+    "nudge": "Write the overall cell reaction and reaction quotient.",
+    "step": "Combine the zinc and calomel half-reactions, then use the Nernst equation with ionic activities and the correct electron count."
+  },
+  "q_chx02_mse2026_b4689d_7": {
+    "nudge": "Express equilibrium concentrations using the degree of dissociation.",
+    "step": "For $HA\\rightleftharpoons H^++A^-$, use $[HA]=c(1-\\alpha)$ and each ion concentration $c\\alpha$, then form $K_a$."
+  },
+  "q_chx02_mse2026_b4689d_8": {
+    "nudge": "Relate standard Gibbs energy to equilibrium constant.",
+    "step": "Use $\\Delta_rG^\\circ=-RT\\ln K$, then combine the resulting equilibrium expression with the stated initial composition."
+  },
+  "q_chx02_mse2026_b4689d_9_b": {
+    "nudge": "The activity depends on the chosen standard state.",
+    "step": "Calculate activity from the appropriate Raoult-law or Henry-law reference, then use $\\gamma=a/x_C$ for each convention."
+  },
+  "q_chx02_other_0d9bf9_p1": {
+    "nudge": "For reversible isothermal expansion integrate the gas pressure.",
+    "step": "Use $P=nRT/V$ in the work integral from $V_1$ to $V_2$ and state the chosen sign convention."
+  },
+  "q_chx02_other_0d9bf9_p2": {
+    "nudge": "Insert the van der Waals pressure into the reversible work integral.",
+    "step": "For one mole use $P=RT/(V-b)-a/V^2$ and integrate term by term between the volume limits."
+  },
+  "q_chx02_other_0d9bf9_p3": {
+    "nudge": "Use the reversible isothermal van der Waals work expression.",
+    "step": "Substitute the stated volumes and constants into the integral of $RT/(V-b)-a/V^2$, with consistent units and sign convention."
+  },
+  "q_chx02_quiz2026_831852_1": {
+    "nudge": "Integrate heat capacity over each temperature range.",
+    "step": "For $C_{p,m}=a+bT$, use $\\Delta H=\\int C_p\\,dT$ and $\\Delta S=\\int C_p/T\\,dT$, splitting at any change in coefficients."
+  },
+  "q_chx02_quiz2026_831852_2_a": {
+    "nudge": "Mean ionic quantities combine cation and anion contributions.",
+    "step": "Form the stoichiometrically weighted geometric mean of ionic activity coefficients, then apply the limiting law in terms of ionic strength."
+  },
+  "q_chx02_quiz2026_831852_3_a": {
+    "nudge": "Find the initial amount of each ideal gas.",
+    "step": "Use $n_i=p_iV_i/(RT)$ for each compartment, then calculate the mixing entropy from the final mole fractions."
+  },
+  "q_chx02_quiz2026_831852_3_b": {
+    "nudge": "Write ideal mixing entropy as a function of mole fraction.",
+    "step": "Use $\\Delta S_{mix}=-nR[x\\ln x+(1-x)\\ln(1-x)]$ and differentiate with respect to $x$."
+  },
+  "q_chx02_quiz2026_831852_4": {
+    "nudge": "Relate electrode potential to thermodynamic quantities.",
+    "step": "Write the electrode reaction and electron count, then use $\\Delta G^\\circ=-nFE^\\circ$ and the temperature derivative for entropy."
+  },
+  "q_chx02_quiz2026_831852_5_a": {
+    "nudge": "Use chemical potentials of the two ideal gases.",
+    "step": "For each species write $\\mu_i=\\mu_i^\\circ+RT\\ln(p_i/p^\\circ)$ and subtract reactant from product."
+  },
+  "q_chx02_quiz2026_831852_5_b": {
+    "nudge": "Introduce a reaction extent and use the equilibrium quotient.",
+    "step": "For initial equal moles, express equilibrium amounts of hydrogen, iodine, and HI in terms of extent, then form $K$ using partial pressures."
+  },
+  "q_chx02_tutorial_e36f4d_1": {
+    "nudge": "Preserve stereochemistry while changing the viewing direction.",
+    "step": "In a Fischer projection horizontal bonds point toward the viewer. Choose the carbon-carbon viewing axis and transfer substituents to a Newman diagram."
+  },
+  "q_chx02_tutorial_e36f4d_3": {
+    "nudge": "Count independent stereogenic double bonds and check symmetry.",
+    "step": "For each double bond verify that both ends have distinguishable substituents, then count combinations and remove duplicates caused by symmetry."
+  },
+  "q_chx02_tutorial_e36f4d_5": {
+    "nudge": "Begin with the ketone skeleton and its oxime group.",
+    "step": "Replace the carbonyl oxygen by $=NOH$, then use the specified syn or anti relationship to arrange the substituents about the double bond."
+  }
+}

@@ -1,0 +1,202 @@
+{
+ "n_csx06_3030cc_bf3a64af_d1": {
+  "nudge": "List the letters the two words share, then check which of them can be matched in the same order.",
+  "step": "Work through the first word from left to right and see which of its letters can be matched, in order, inside the second word. Count the matched letters."
+ },
+ "n_csx06_3030cc_d8a3e781_d1": {
+  "nudge": "Add each line's exit time to its fastest time, then compare the two totals.",
+  "step": "Work out the total for leaving from the first line and the total for leaving from the second line. Then pick the smaller one. Rule out D: a route can always end on a line."
+ },
+ "n_csx06_3030cc_dc5df3b0_d1": {
+  "nudge": "Compare staying on line 1 with switching across from line 2.",
+  "step": "Work out the time if the chassis stays on line 1 after station 1. Then work out the time if it switches from line 2 first, and keep the smaller total."
+ },
+ "n_csx06_3030cc_e90c6960_d1": {
+  "nudge": "Use the table of LCS lengths, with one row for each prefix of X.",
+  "step": "Fill the table row by row, adding one on a match and otherwise taking the larger of the neighbouring entries. Read the answer from the bottom-right cell."
+ },
+ "n_csx06_3030cc_f0e4aef0_d1": {
+  "nudge": "A common subsequence must use only letters that both words contain, in the same order.",
+  "step": "For each option, check that every letter appears in both words in that order. Rule out B: it uses a letter the first word does not contain."
+ },
+ "n_csx06_36ffa4_02c34e2c_d1": {
+  "nudge": "Think about how the input size grows with m, which is measured in bits.",
+  "step": "With n bits, m can be close to $2^n$. Trial division takes about m steps, so ask whether that is polynomial in n. Rule out C: the input size is the number of bits in m, not m itself."
+ },
+ "n_csx06_36ffa4_02cee2f1_d1": {
+  "nudge": "Think about what the scan direction does to copies of the same value.",
+  "step": "Equal values are written in reverse order, so the earlier copies land before the later ones. Rule out B: the count array has a fixed size and does not grow."
+ },
+ "n_csx06_36ffa4_032b2677_d1": {
+  "nudge": "Think about the simplest greedy rule for building a tour one city at a time.",
+  "step": "At each step the rule takes the closest city not yet visited. Rule out B: trying every tour is exact brute force, not this heuristic."
+ },
+ "n_csx06_36ffa4_060ac8be_d1": {
+  "nudge": "Look at how many choices remain for each queen as placements are pruned.",
+  "step": "Each queen has a shrinking set of valid columns, which gives a factorial-style bound in the notes. Rule out B: $2^N$ fits a yes-or-no choice per queen, which is not this search."
+ },
+ "n_csx06_36ffa4_064984e8_d1": {
+  "nudge": "Find the longest suffix of the new string that is also a prefix of P.",
+  "step": "The new string is $aaa$. Check its suffixes against the prefixes of $aaba$, starting from the longest. Rule out A: Q0 is the empty string, which is shorter than the match available."
+ },
+ "n_csx06_36ffa4_09081845_d1": {
+  "nudge": "Three of these options describe steps in the dynamic programming recipe. Find the one that describes a different method.",
+  "step": "The steps are to characterize an optimal structure, define its value recursively, compute bottom-up, and construct a solution. Check each option against that list."
+ },
+ "n_csx06_36ffa4_0b1affc8_d1": {
+  "nudge": "Work out how many bits each symbol needs in a fixed-length code.",
+  "step": "Five symbols need the smallest number of bits that gives at least five codes. Then multiply that bit count by the message length of 12."
+ },
+ "n_csx06_36ffa4_0b44d370_d1": {
+  "nudge": "Ask how much work each level of the recursion does, and how many branches each level has.",
+  "step": "Use the master theorem on $T(n) = 2T(n/\\sqrt{2}) + O(n^2)$. Compare the work per level as the depth grows. Rule out B: this recurrence has two branches, so one branch cannot be its answer."
+ },
+ "n_csx06_36ffa4_0b5d7c10_d1": {
+  "nudge": "Counting sort never compares two input elements to decide their order.",
+  "step": "Think about the work the algorithm does in terms of n and the range k. Rule out A: an n log n bound is for comparison sorts, and this method does no comparisons."
+ },
+ "n_csx06_36ffa4_0c1399a9_d1": {
+  "nudge": "Look for letters that appear in both strings, in the same order.",
+  "step": "Only letters shared by the two strings can be in the answer. Count how many shared letters you can keep in order. Rule out D: the strings share fewer than five letters."
+ },
+ "n_csx06_36ffa4_0c5ae6d1_d1": {
+  "nudge": "Sort by finish time, then take each activity whose start is at or after the finish of the last one taken.",
+  "step": "After sorting, step through the list. Mark each activity as taken or skipped by comparing its start with the finish of the last one taken."
+ },
+ "n_csx06_36ffa4_0d85033b_d1": {
+  "nudge": "Think about which algorithm needs nonnegative edge weights.",
+  "step": "Dijkstra's greedy step assumes no edge is negative, so look for the algorithm that handles negative edges. Rule out C: changing negative weights to zero changes the shortest paths."
+ },
+ "n_csx06_36ffa4_0db7d2ee_d1": {
+  "nudge": "Multiply each symbol's count by its codeword length, then add the totals.",
+  "step": "A appears eight times and has a one-bit codeword. The other four symbols each appear once, with three-bit codewords. Add the two totals."
+ },
+ "n_csx06_36ffa4_0de5ef85_d1": {
+  "nudge": "Find the step that dominates the running time.",
+  "step": "Compare the cost of sorting the edges with the cost of the disjoint-set operations. For a connected graph, one of these clearly dominates. Rule out D: it counts only the make-set step."
+ },
+ "n_csx06_36ffa4_11156f57_d1": {
+  "nudge": "Compute the pattern's hash, then find windows whose hash matches but whose digits differ.",
+  "step": "Compute each two-digit window's value modulo 11 and compare it with the pattern's hash. Then check the matching windows against the pattern's digits."
+ },
+ "n_csx06_36ffa4_13dd899d_d1": {
+  "nudge": "Each element adds exactly one count, so think about the total of the count array.",
+  "step": "Count how many elements feed the count array in total. Running totals are not taken yet, so they do not change the sum."
+ },
+ "n_csx06_36ffa4_1444d333_d1": {
+  "nudge": "Count the possible starting positions for a window of length 4 in a text of length 20.",
+  "step": "The last window starts at position 20 minus 4 plus 1. The windows run from position 1 to that last start."
+ },
+ "n_csx06_36ffa4_1641f360_d1": {
+  "nudge": "Kruskal's algorithm takes edges from the lightest up, skipping any that form a cycle.",
+  "step": "Sort the edges by weight, then add each edge that joins two separate components. Stop when you have one fewer edge than there are vertices."
+ },
+ "n_csx06_36ffa4_18088421_d1": {
+  "nudge": "Think about how many heap operations each vertex and each edge trigger.",
+  "step": "Each extract-min and decrease-key costs log V on a heap. Count how many of these operations there are in terms of V and E. Rule out C: V cubed is the Floyd-Warshall bound, which is for all pairs."
+ },
+ "n_csx06_36ffa4_184d3837_d1": {
+  "nudge": "A transitive closure entry is 1 when some path leads from the row vertex to the column vertex.",
+  "step": "Trace which vertices can reach which along the two edges. Rule out A: there is no path from vertex 3 back to vertex 1, since the edges only go forward."
+ },
+ "n_csx06_36ffa4_18bddf3c_d1": {
+  "nudge": "Multiply each symbol's count by its codeword length, then add the totals.",
+  "step": "Count how often each symbol occurs in the message, then multiply each count by its codeword length. Add all the products."
+ },
+ "n_csx06_36ffa4_18f46f89_d1": {
+  "nudge": "List the subsets by size, starting with pairs, then triples, then the full set.",
+  "step": "Check the pairs first, then the triples, then the full set. Keep the subsets whose sums equal the target."
+ },
+ "n_csx06_36ffa4_19a47b57_d1": {
+  "nudge": "The flow along a path can be no more than its weakest arc.",
+  "step": "Find the smallest residual capacity on the three arcs. That value is the bottleneck. Rule out D: capacities are not added along a path."
+ },
+ "n_csx06_36ffa4_1ccf1419_d1": {
+  "nudge": "The runs are independent, so their failures multiply.",
+  "step": "Each run fails with probability at most $1 - 2/n^2$. Multiply that by itself $n^2$ times, then compare the result with a familiar limit."
+ },
+ "n_csx06_36ffa4_1d7a1324_d1": {
+  "nudge": "Think about what insertion sort costs when every element lands in one bucket.",
+  "step": "The one bucket holds all n values, so insertion sort on that bucket dominates the running time. Rule out D: it is the best case, when the values spread across the buckets."
+ },
+ "n_csx06_36ffa4_1db85ecf_d1": {
+  "nudge": "Any two joined regions need different colours, so look for a group where every pair is joined.",
+  "step": "Three regions that all share borders form a triangle, so each needs its own colour. Count the colours needed for that triangle."
+ },
+ "n_csx06_36ffa4_1efc1c0f_d1": {
+  "nudge": "Count the nodes in a path in terms of its edges.",
+  "step": "A path with n edges passes through n plus 1 nodes. Work out that count for a path of length 3."
+ },
+ "n_csx06_36ffa4_1f28aae3_d1": {
+  "nudge": "Use the remaining capacity on each arc, not the original capacity.",
+  "step": "The first arc still has its full capacity. The second arc has only what is left after the unit already sent. The smaller of the two is the limit. Rule out D: capacities are not added along a path."
+ },
+ "n_csx06_36ffa4_1fc0e533_d1": {
+  "nudge": "Think about what a hash can and cannot promise.",
+  "step": "Different strings can map to the same hash value modulo q. So after a hash match, compare the characters before reporting a match. Rule out B: real matches always have equal hashes."
+ },
+ "n_csx06_36ffa4_21cc373f_d1": {
+  "nudge": "Think about whether the merge order changes the final total.",
+  "step": "Test a small example with a tie and see whether the total cost changes with the tie-break. Rule out C: a tie does not stop the algorithm."
+ },
+ "n_csx06_36ffa4_21f997ae_d1": {
+  "nudge": "List the letters the two words share, then check which of them can be matched in the same order.",
+  "step": "Work through the first word from left to right and see which of its letters can be matched, in order, inside the second word. Count the matched letters."
+ },
+ "n_csx06_36ffa4_24d7f266_d1": {
+  "nudge": "Follow the merges in order, and track the frequency of each new tree.",
+  "step": "Merge the two smallest trees each time and note the new frequency. Count the merges until you reach the fifth one."
+ },
+ "n_csx06_36ffa4_24fbd201_d1": {
+  "nudge": "Think about which neighbours must be ready before each entry.",
+  "step": "An entry needs the row above it and the entry to its left. Test whether the order you pick always finishes those first. Rule out A: it fills from the bottom right, so entries read cells that are not computed yet."
+ },
+ "n_csx06_36ffa4_27e3c011_d1": {
+  "nudge": "More hash functions set more bits but also fill the filter faster.",
+  "step": "Think about the balance between too few hashes, which miss, and too many, which fill the bits. Find the number of hashes that balances them using the ratio m over n. Rule out A: one hash ignores that balance."
+ },
+ "n_csx06_36ffa4_2875c4e5_d1": {
+  "nudge": "Follow the split table from the top pair, (1,6).",
+  "step": "Each entry tells you where to split. Recurse on the left and right parts, and add a pair of parentheses around each pair."
+ },
+ "n_csx06_36ffa4_292bff1e_d1": {
+  "nudge": "Ask which choice leaves the most room for later activities.",
+  "step": "Picking the activity that ends first leaves the most free time afterwards. Rule out A: a short activity can sit across the gap between two longer ones and block both."
+ },
+ "n_csx06_36ffa4_2a020122_d1": {
+  "nudge": "Think about what the minimum spanning tree optimises and what kind of graph it needs.",
+  "step": "A minimum spanning tree is a spanning tree of an undirected weighted graph. Check which option matches that description. Rule out C: the largest total weight describes a different problem."
+ },
+ "n_csx06_36ffa4_2aa09f9b_d1": {
+  "nudge": "Relax only changes an estimate when the new candidate is better.",
+  "step": "Check when the update fires: only if the new candidate distance is smaller. Rule out D: Relax never changes d of u, only d of v."
+ },
+ "n_csx06_36ffa4_2bb7df18_d1": {
+  "nudge": "Follow the predecessor chain back from the destination, then print in forward order.",
+  "step": "The procedure recurses to the predecessor first, so the path prints from the source to the destination. Trace each predecessor from vertex 2 back to vertex 1. Rule out B: it skips the intermediate vertices the predecessors record."
+ },
+ "n_csx06_36ffa4_2ce1d21c_d1": {
+  "nudge": "Multiply the value by the number of buckets, then take the whole part.",
+  "step": "Compute $n \\times x$, then take the integer part, not the nearest integer. Rule out C: rounding instead of taking the integer part gives a different bucket."
+ },
+ "n_csx06_36ffa4_2e17b35d_d1": {
+  "nudge": "Think about what Q holds, and what the key check prevents.",
+  "step": "Vertices already in the tree have left Q, and a key only drops when a cheaper edge appears. Rule out C: the update targets vertices still outside the tree, so C is reversed."
+ },
+ "n_csx06_36ffa4_2f5452a2_d1": {
+  "nudge": "Count how many table lookups the matcher does for each text character.",
+  "step": "Each text character costs one lookup, so the work grows with the text length. Building the table is a separate cost."
+ },
+ "n_csx06_36ffa4_31183897_d1": {
+  "nudge": "The conversion keeps the flow problem the same, so think about what must not change.",
+  "step": "Equivalent networks keep the same maximum flow. Check whether the conversion adds or removes source arcs. Rule out D: capacities are not scaled."
+ },
+ "n_csx06_36ffa4_31a2e708_d1": {
+  "nudge": "Follow each merge as a chain, and count how many edges the deepest leaf has.",
+  "step": "Track each Huffman merge: the tree grows into a chain, so the deepest leaf gets the most bits. Rule out A: a fixed-length code would give three bits for eight symbols, which does not describe these codewords."
+ },
+ "n_csx06_36ffa4_31f25b28_d1": {
+  "nudge": "Think about whether every problem that can be solved quickly can also have its yes answers checked quickly.",
+  "step": "P problems can be solved quickly, and NP problems have their yes answers checked quickly. Rule out A: NP is defined by checking, not by solving."
+ }
+}

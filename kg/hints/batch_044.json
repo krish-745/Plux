@@ -1,0 +1,202 @@
+{
+  "q_csx11_mse2014_a1b62d_2": {
+    "nudge": "Separate membership in a complexity class from hardness under reductions.",
+    "step": "Define NP using polynomial-time verification and coNP using complements. Then state completeness as membership plus hardness and give a representative problem for each class."
+  },
+  "q_csx11_mse2014_a1b62d_3_a": {
+    "nudge": "The theorem connects Boolean satisfiability with all problems in NP.",
+    "step": "State both that SAT belongs to NP and that every language in NP reduces to it in polynomial time."
+  },
+  "q_csx11_mse2014_a1b62d_3_b": {
+    "nudge": "The theorem compares nondeterministic space with deterministic space.",
+    "step": "For a suitable space bound f(n), state the deterministic space upper bound in terms of f and specify the necessary condition on f."
+  },
+  "q_csx11_mse2014_a1b62d_4": {
+    "nudge": "NP-completeness requires both membership and hardness.",
+    "step": "A satisfying assignment is a polynomial-size certificate. For hardness, encode a polynomial-time verifier's computation as a Boolean formula whose satisfiability matches acceptance."
+  },
+  "q_csx11_mse2014_a1b62d_5_a": {
+    "nudge": "Choose one literal per clause, making incompatible choices nonadjacent.",
+    "step": "Create a vertex for each literal occurrence and edges between compatible occurrences from different clauses. Relate a clique of clause-count size to a satisfying assignment."
+  },
+  "q_csx11_mse2014_a1b62d_5_b": {
+    "nudge": "Show a polynomial verifier and reduce from a known NP-complete problem.",
+    "step": "A proposed cover can be checked against every edge. For hardness use the relationship between vertex covers and independent sets or the complement of a clique."
+  },
+  "q_csx11_mse2014_a1b62d_6": {
+    "nudge": "Show polynomial-space evaluation and polynomial-space hardness separately.",
+    "step": "Recursively assign each quantified variable and reuse space when exploring branches. For hardness encode the bounded-space computation of an arbitrary polynomial-space machine."
+  },
+  "q_csx11_mse2014_a1b62d_7": {
+    "nudge": "A logarithmic-space machine can rescan its read-only input.",
+    "step": "First check that all zeros precede all ones. Count each group using binary counters whose sizes grow logarithmically with input length, then compare them."
+  },
+  "q_csx11_mse2014_a1b62d_8": {
+    "nudge": "Select both endpoints of an uncovered edge.",
+    "step": "Repeat until no uncovered edge remains. The selected edges are disjoint, so compare the algorithm's two endpoints per edge with the minimum cover's requirement."
+  },
+  "q_csx11_mse2023_77bc55_1_a": {
+    "nudge": "An NFA can guess where the final two zeros begin.",
+    "step": "Use a start state that can keep scanning and a transition on zero that starts a two-symbol suffix check. Accept only when the check ends with the input."
+  },
+  "q_csx11_mse2023_77bc55_1_b": {
+    "nudge": "Only one transition is needed to accept the single-character string.",
+    "step": "Make the start state nonaccepting, add a transition labelled zero to an accepting state, and leave other transitions absent."
+  },
+  "q_csx11_mse2023_77bc55_1_c": {
+    "nudge": "The empty string and every sequence of zeros must be accepted.",
+    "step": "Use a start state that is also accepting and consider which symbol needs a self-loop."
+  },
+  "q_csx11_mse2023_77bc55_1_d": {
+    "nudge": "An NFA can guess the start of the final zero run.",
+    "step": "Use states for the initial zero run, the middle one run and a final accepting zero run. Allow the transition to the final state on zero."
+  },
+  "q_csx11_mse2023_77bc55_1_e": {
+    "nudge": "Use nondeterminism to choose which of the two conditions to check.",
+    "step": "One branch tracks parity of zeros and the other counts ones up to two. Combine their acceptance conditions and check the required state count."
+  },
+  "q_csx11_mse2023_77bc55_1_f": {
+    "nudge": "Track how much of the target substring has been matched.",
+    "step": "Use successive states for 0, 01, 010 and 0101. Allow arbitrary prefix scanning and arbitrary continuation after the accepting state."
+  },
+  "q_csx11_mse2023_77bc55_2_i": {
+    "nudge": "Remove epsilon and unit productions before replacing long right sides.",
+    "step": "Introduce a fresh start symbol because S occurs on a right side. Identify nullable variables, add the necessary alternatives, then convert remaining productions into CNF forms."
+  },
+  "q_csx11_mse2023_77bc55_2_ii_a": {
+    "nudge": "Follow the productions that generate operators and operands.",
+    "step": "For the first string, repeatedly apply the unary-minus production until the numeral remains. For the second, begin with a binary expression and derive the right operand."
+  },
+  "q_csx11_mse2023_77bc55_2_ii_b": {
+    "nudge": "Separate the grammar for a full expression from the grammar for a restricted operand.",
+    "step": "Define a right operand that permits at most one unary minus before a numeral. Use it after binary operators while retaining the allowed examples."
+  },
+  "q_csx11_mse2023_77bc55_2_iii": {
+    "nudge": "Build expressions for each condition separately and combine with union or concatenation.",
+    "step": "For even zeros, pair zeros with arbitrary ones between them. For exactly two ones, place arbitrary zeros around and between the two ones."
+  },
+  "q_csx11_mse2023_77bc55_3_a": {
+    "nudge": "Rewrite the reversal condition as membership in a reversed language.",
+    "step": "Let the reverse of R2 contain reversals of its words. Express the requested set as an intersection and use closure under reversal and intersection."
+  },
+  "q_csx11_mse2023_77bc55_3_b": {
+    "nudge": "Look for a regular first language that makes concatenation uninformative.",
+    "step": "Try the empty language for L1. Determine the concatenation with an arbitrary nonregular L2 and compare with the assumptions."
+  },
+  "q_csx11_mse2023_77bc55_3_c": {
+    "nudge": "Choose a long even palindrome whose pumped prefix lies in one end block.",
+    "step": "Assume pumping length p and choose matching zero blocks around a long central block of ones. Pump within the first p symbols and compare the two ends."
+  },
+  "q_csx11_mse2023_77bc55_4_a": {
+    "nudge": "Use the stack to count a and b symbols together, then match c symbols.",
+    "step": "Push one marker for each a and b while enforcing their order. Pop one per c and accept when the input and markers end together."
+  },
+  "q_csx11_mse2023_77bc55_4_b": {
+    "nudge": "Use stack changes to enforce a fixed ratio between the two counts.",
+    "step": "Arrange that each a contributes three markers and each b removes two, while ensuring the a block has even length. Accept when the stack balances."
+  },
+  "q_csx11_mse_2c5a97_1": {
+    "nudge": "Build the function from primitive-recursive initial functions and composition.",
+    "step": "First express Fibonacci using a pair of successive values. Then examine how the specified exponentiation and multiplication can be built by primitive recursion."
+  },
+  "q_csx11_mse_2c5a97_2_a": {
+    "nudge": "Define the finite sum by recursion on its upper bound.",
+    "step": "Use f(n,0) as the base case. For the next bound add f evaluated at the new index to the previous sum."
+  },
+  "q_csx11_mse_2c5a97_2_b": {
+    "nudge": "Diagonalisation can construct a computable function outside an effective enumeration.",
+    "step": "Enumerate primitive-recursive definitions and evaluate the nth function on n. Modify that result so the constructed function differs from each entry at its own index."
+  },
+  "q_csx11_mse_2c5a97_3_a": {
+    "nudge": "A solution is a nonempty sequence of tile indices, with repetition allowed.",
+    "step": "Describe the finite list of pairs of strings and require the concatenated top strings to equal the corresponding concatenated bottom strings."
+  },
+  "q_csx11_mse_2c5a97_3_b": {
+    "nudge": "Reduce a known undecidable acceptance problem to instances of PCP.",
+    "step": "Encode valid computation histories as matching strings using tiles. Explain how a match exists exactly when the simulated machine accepts, and why the construction is computable."
+  },
+  "q_csx11_mse_2c5a97_4_a": {
+    "nudge": "Apply the recursion theorem to a machine that can obtain its own description.",
+    "step": "Construct a computable transformation that turns a description into a machine printing that description. Use the theorem to obtain a fixed point and ignore the input."
+  },
+  "q_csx11_mse_2c5a97_5_a": {
+    "nudge": "Assume a decider exists and build a machine that contradicts its prediction about itself.",
+    "step": "Use the recursion theorem to obtain the machine's own description. Ask the assumed decider about that machine on its input, then arrange the opposite behaviour."
+  },
+  "q_csx11_mse_2c5a97_5_b": {
+    "nudge": "Unary strings are determined completely by their lengths.",
+    "step": "For each tile compute top length minus bottom length. A match requires a nonempty sum of these differences to equal zero; analyse the possible signs."
+  },
+  "q_csx11_mse_2c5a97_6_a": {
+    "nudge": "For equal-length binary strings, the first differing bit decides their numeric order.",
+    "step": "Construct a finite automaton that scans paired digits and remembers whether the values are equal so far or which row first became larger."
+  },
+  "q_csx11_mse_88d5ac_1_a": {
+    "nudge": "Track the required initial prefix separately from the current suffix.",
+    "step": "First verify the leading a then b. Once that succeeds, track whether the current ending is empty of a partial match, a, or ab."
+  },
+  "q_csx11_mse_88d5ac_1_b": {
+    "nudge": "After each a, two b symbols are mandatory.",
+    "step": "Use a state expecting the first b and another expecting the second. Reject any other symbol before the requirement is satisfied."
+  },
+  "q_csx11_mse_88d5ac_1_c": {
+    "nudge": "Track both the number of ab occurrences and the last symbol.",
+    "step": "Use counts zero, one and at least two, together with whether the previous character is a. Accept only states with one occurrence and a permitted ending."
+  },
+  "q_csx11_mse_88d5ac_2_a": {
+    "nudge": "Augment the expression with an end marker and number the symbol leaves.",
+    "step": "Draw the syntax tree and compute nullable, firstpos and lastpos bottom-up. Use concatenation and star nodes to populate followpos before constructing DFA states."
+  },
+  "q_csx11_mse_88d5ac_2_b": {
+    "nudge": "The DFA needs to remember the suffix relevant to a final ba.",
+    "step": "Track whether the current string ends with b, ends with ba, or has neither useful suffix. Check which state accepts and distinguish the states."
+  },
+  "q_csx11_mse_88d5ac_3": {
+    "nudge": "The marker separates a push phase from a matching pop phase.",
+    "step": "Push each a or b before c. After c, read each symbol and pop a matching marker; accept only when both input and stack reach their ends together."
+  },
+  "q_csx11_mse_88d5ac_4": {
+    "nudge": "A stack naturally matches nested opening and closing parentheses.",
+    "step": "Push a marker for each opening parenthesis and pop one for each closing parenthesis. Add a bottom marker and a final state for the conversion."
+  },
+  "q_csx11_mse_88d5ac_5_a": {
+    "nudge": "Inspect how each production changes the counts of a, b and c.",
+    "step": "Every nonempty production contributes one of each symbol. Prove that invariant by induction, then investigate whether every string satisfying it can be derived."
+  },
+  "q_csx11_mse_88d5ac_5_b": {
+    "nudge": "Find one string with two structurally different parse trees.",
+    "step": "Try a short string beginning with b and containing several a symbols. Derive it once using bSS and again using another placement of the b production."
+  },
+  "q_csx11_mse_950b79_a10": {
+    "nudge": "Read the productions as a repeated prefix followed by a terminating symbol.",
+    "step": "At each recursive step choose a or b before S; the terminating production supplies the final a. Compare that pattern with the statements."
+  },
+  "q_csx11_mse_950b79_a11": {
+    "nudge": "Consider whether one stack can enforce the required count relations.",
+    "step": "For the second language, push markers for each a and b and pop for c. For the first, examine the independent equality constraints and use a suitable non-context-free proof."
+  },
+  "q_csx11_mse_950b79_a12": {
+    "nudge": "For the equality case, add two a symbols for each b.",
+    "step": "A recursive production can add aa at the front and b at the end. For the inequality case split into the cases above and below the required ratio."
+  },
+  "q_csx11_mse_950b79_a1_a": {
+    "nudge": "Try a nonempty string that belongs to both concatenations.",
+    "step": "Choose one factor nonempty and the other empty in each expression. Check whether the same short word can be formed both ways."
+  },
+  "q_csx11_mse_950b79_a1_b": {
+    "nudge": "The outer star allows several separate repetitions.",
+    "step": "Try producing each character of abcd in a separate repetition of the inner expression, setting the unused starred factors to empty."
+  },
+  "q_csx11_mse_950b79_a1_c": {
+    "nudge": "Express set difference using complement and intersection.",
+    "step": "Rewrite each difference as one language intersected with the complement of the other. Apply closure under complement, intersection and union."
+  },
+  "q_csx11_mse_950b79_a1_d": {
+    "nudge": "A finite automaton only needs to remember parity.",
+    "step": "Use one state for even and one for odd counts. An a leaves the state unchanged; a b toggles it."
+  },
+  "q_csx11_mse_950b79_a1_e": {
+    "nudge": "The grammar can add a symbols around a generated b and concatenate subexpressions.",
+    "step": "Start by splitting S into two S symbols, then use productions that add a symbols and terminate each branch with b. Track the intermediate string."
+  }
+}

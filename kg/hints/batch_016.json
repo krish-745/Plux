@@ -1,0 +1,202 @@
+{
+ "g_sequences_0020": {
+  "nudge": "Look for a constant multiplier between terms, not a constant difference.",
+  "step": "Divide each term by the one before it to find the ratio. Then multiply the last shown term by that ratio. Option D is not that product."
+ },
+ "g_sequences_0021": {
+  "nudge": "Look at the differences between neighbouring terms, then at the differences of those.",
+  "step": "Write the first differences and check whether their differences are constant. Extend the first differences by one more step, then add the last one to the last shown term."
+ },
+ "g_sequences_0022": {
+  "nudge": "Look at the differences between neighbouring terms, then at the differences of those.",
+  "step": "Write the first differences and check whether their differences are constant. Extend the first differences by one more step, then add the last one to the last shown term."
+ },
+ "g_sequences_0023": {
+  "nudge": "Look at the differences between neighbouring terms, then at the differences of those.",
+  "step": "Write the first differences and check whether their differences are constant. Extend the first differences by one more step, then add the last one to the last shown term."
+ },
+ "g_sequences_0024": {
+  "nudge": "Look at the differences between neighbouring terms, then at the differences of those.",
+  "step": "Write the first differences and check whether their differences are constant. Extend the first differences by one more step, then add the last one to the last shown term."
+ },
+ "g_sequences_0025": {
+  "nudge": "Look at the differences between neighbouring terms, then at the differences of those.",
+  "step": "Write the first differences and check whether their differences are constant. Extend the first differences by one more step, then add the last one to the last shown term."
+ },
+ "g_sequences_0026": {
+  "nudge": "Look at the differences between neighbouring terms, then at the differences of those.",
+  "step": "Write the first differences and check whether their differences are constant. Extend the first differences by one more step, then add the last one to the last shown term."
+ },
+ "g_sequences_0027": {
+  "nudge": "Look at the differences between neighbouring terms, then at the differences of those.",
+  "step": "Write the first differences and check whether their differences are constant. Extend the first differences by one more step, then add the last one to the last shown term."
+ },
+ "g_sequences_0028": {
+  "nudge": "Look at the differences between neighbouring terms, then at the differences of those.",
+  "step": "Write the first differences and check whether their differences are constant. Extend the first differences by one more step, then add the last one to the last shown term."
+ },
+ "g_sequences_0029": {
+  "nudge": "Look at the differences between neighbouring terms, then at the differences of those.",
+  "step": "Write the first differences and check whether their differences are constant. Extend the first differences by one more step, then add the last one to the last shown term."
+ },
+ "g_sequences_0030": {
+  "nudge": "Look at the differences between neighbouring terms, then at the differences of those.",
+  "step": "Write the first differences and check whether their differences are constant. Extend the first differences by one more step, then add the last one to the last shown term."
+ },
+ "g_sequences_0031": {
+  "nudge": "Split the sequence into its sizes and its signs. The signs alternate.",
+  "step": "Ignore the signs and look at the sizes, which change by a fixed step. Work out the next size, then give it the sign the pattern predicts. Option D has the wrong sign."
+ },
+ "g_sequences_0032": {
+  "nudge": "Split the sequence into its sizes and its signs. The signs alternate.",
+  "step": "Look at the sizes first and find their fixed step. Then check which sign the next position takes. Option B has the wrong sign."
+ },
+ "g_sequences_0033": {
+  "nudge": "Split the sequence into its sizes and its signs. The signs alternate.",
+  "step": "Ignore the signs and find the step between the sizes. Then give the next size the sign the pattern predicts."
+ },
+ "g_sequences_0034": {
+  "nudge": "Split the sequence into its sizes and its signs. The signs alternate. Option C has the wrong sign.",
+  "step": "Ignore the signs and find the step between the sizes. Then give the next size the sign the pattern predicts."
+ },
+ "g_sequences_0035": {
+  "nudge": "Split the sequence into its sizes and its signs. The signs alternate. Option B has the wrong sign.",
+  "step": "Ignore the signs and find the step between the sizes. Then give the next size the sign the pattern predicts."
+ },
+ "g_sequences_0036": {
+  "nudge": "Split the sequence into its sizes and its signs. The signs alternate. Option A has the wrong sign.",
+  "step": "Ignore the signs and find the step between the sizes. Then give the next size the sign the pattern predicts."
+ },
+ "g_sequences_0037": {
+  "nudge": "Split the sequence into its sizes and its signs. The signs alternate.",
+  "step": "Ignore the signs and find the step between the sizes. Then give the next size the sign the pattern predicts."
+ },
+ "g_sequences_0038": {
+  "nudge": "Split the sequence into its sizes and its signs. The signs alternate. Option A has the wrong sign.",
+  "step": "Ignore the signs and find the step between the sizes. Then give the next size the sign the pattern predicts."
+ },
+ "g_sequences_0039": {
+  "nudge": "Split the sequence into its sizes and its signs. The signs alternate. Option C has the wrong sign.",
+  "step": "Ignore the signs and find the step between the sizes. Then give the next size the sign the pattern predicts."
+ },
+ "g_sequences_0040": {
+  "nudge": "Split the sequence into its sizes and its signs. The signs alternate. Option C has the wrong sign.",
+  "step": "Ignore the signs and find the step between the sizes. Then give the next size the sign the pattern predicts."
+ },
+ "g_sequences_0041": {
+  "nudge": "The sequence is two sequences woven together. Separate the odd and even positions.",
+  "step": "Take the odd-position terms and the even-position terms separately. Find the step in each, then extend the sequence that supplies the next term."
+ },
+ "g_sequences_0042": {
+  "nudge": "The sequence is two sequences woven together. Separate the odd and even positions.",
+  "step": "Take the odd-position terms and the even-position terms separately. Find the step in each, then extend the sequence that supplies the next term."
+ },
+ "g_sequences_0043": {
+  "nudge": "The sequence is two sequences woven together. Separate the odd and even positions. Option D is negative, but every shown term is positive.",
+  "step": "Take the odd-position terms and the even-position terms separately. Find the step in each, then extend the sequence that supplies the next term."
+ },
+ "g_sequences_0044": {
+  "nudge": "The sequence is two sequences woven together. Separate the odd and even positions.",
+  "step": "Take the odd-position terms and the even-position terms separately. Find the step in each, then extend the sequence that supplies the next term."
+ },
+ "g_sequences_0045": {
+  "nudge": "The sequence is two sequences woven together. Separate the odd and even positions.",
+  "step": "Take the odd-position terms and the even-position terms separately. Find the step in each, then extend the sequence that supplies the next term."
+ },
+ "g_sequences_0046": {
+  "nudge": "The sequence is two sequences woven together. Separate the odd and even positions.",
+  "step": "Take the odd-position terms and the even-position terms separately. Find the step in each, then extend the sequence that supplies the next term."
+ },
+ "g_sequences_0047": {
+  "nudge": "The sequence is two sequences woven together. Separate the odd and even positions.",
+  "step": "Take the odd-position terms and the even-position terms separately. Find the step in each, then extend the sequence that supplies the next term."
+ },
+ "g_sequences_0048": {
+  "nudge": "The sequence is two sequences woven together. Separate the odd and even positions.",
+  "step": "Take the odd-position terms and the even-position terms separately. Find the step in each, then extend the sequence that supplies the next term."
+ },
+ "g_sequences_0049": {
+  "nudge": "The sequence is two sequences woven together. Separate the odd and even positions.",
+  "step": "Take the odd-position terms and the even-position terms separately. Find the step in each, then extend the sequence that supplies the next term."
+ },
+ "g_sequences_0050": {
+  "nudge": "The sequence is two sequences woven together. Separate the odd and even positions.",
+  "step": "Take the odd-position terms and the even-position terms separately. Find the step in each, then extend the sequence that supplies the next term."
+ },
+ "g_sequences_0051": {
+  "nudge": "Each term is built from the two terms before it. Test that rule on the shown terms.",
+  "step": "Add the two terms before the last shown term and check that the sum is the last term. Then apply the same rule to the last two shown terms."
+ },
+ "g_sequences_0052": {
+  "nudge": "Each term is built from the two terms before it. Test that rule on the shown terms.",
+  "step": "Add the two terms before the last shown term and check that the sum is the last term. Then apply the same rule to the last two shown terms."
+ },
+ "g_sequences_0053": {
+  "nudge": "Each term is built from the two terms before it. Test that rule on the shown terms.",
+  "step": "Add the two terms before the last shown term and check that the sum is the last term. Then apply the same rule to the last two shown terms."
+ },
+ "g_sequences_0054": {
+  "nudge": "Each term is built from the two terms before it. Option A doubles the last term, which the rule does not do.",
+  "step": "Add the two terms before the last shown term and check that the sum is the last term. Then apply the same rule to the last two shown terms."
+ },
+ "g_sequences_0055": {
+  "nudge": "Each term is built from the two terms before it. Test that rule on the shown terms.",
+  "step": "Add the two terms before the last shown term and check that the sum is the last term. Then apply the same rule to the last two shown terms."
+ },
+ "g_sequences_0056": {
+  "nudge": "Each term is built from the two terms before it. Option D is the last term plus itself, not the sum of the last two.",
+  "step": "Add the two terms before the last shown term and check that the sum is the last term. Then apply the same rule to the last two shown terms."
+ },
+ "g_sequences_0057": {
+  "nudge": "Each term is built from the two terms before it. Test that rule on the shown terms.",
+  "step": "Add the two terms before the last shown term and check that the sum is the last term. Then apply the same rule to the last two shown terms."
+ },
+ "g_sequences_0058": {
+  "nudge": "Each term is built from the two terms before it. Test that rule on the shown terms.",
+  "step": "Add the two terms before the last shown term and check that the sum is the last term. Then apply the same rule to the last two shown terms."
+ },
+ "g_sequences_0059": {
+  "nudge": "Each term is built from the two terms before it. Option B doubles the last term instead of adding the two before it.",
+  "step": "Add the two terms before the last shown term and check that the sum is the last term. Then apply the same rule to the last two shown terms."
+ },
+ "g_sequences_0060": {
+  "nudge": "Each term is built from the two terms before it. Option B doubles the last term instead of adding the two before it.",
+  "step": "Add the two terms before the last shown term and check that the sum is the last term. Then apply the same rule to the last two shown terms."
+ },
+ "g_statistics_0001": {
+  "nudge": "The mean is the total divided by the number of values.",
+  "step": "Add the four values to get the total, then divide by how many values there are. Option D would be right only if there were five values."
+ },
+ "g_statistics_0002": {
+  "nudge": "The mean is the total divided by the number of values.",
+  "step": "Add the four values to get the total, then divide by how many values there are. Give the answer to 3 decimal places."
+ },
+ "g_statistics_0003": {
+  "nudge": "The mean is the total divided by the number of values. Option C divides by three, not four.",
+  "step": "Add the four values to get the total, then divide by how many values there are."
+ },
+ "g_statistics_0004": {
+  "nudge": "The mean is the total divided by the number of values.",
+  "step": "Add all nine values to get the total, then divide by nine. Round to 3 decimal places."
+ },
+ "g_statistics_0005": {
+  "nudge": "The mean is the total divided by the number of values. Option D divides by eight, not nine.",
+  "step": "Add all nine values to get the total, then divide by nine."
+ },
+ "g_statistics_0006": {
+  "nudge": "The mean is the total divided by the number of values.",
+  "step": "Add all nine values to get the total, then divide by nine. Round to 3 decimal places."
+ },
+ "g_statistics_0007": {
+  "nudge": "A combined mean lets you rebuild the total of all ten observations.",
+  "step": "Multiply the combined mean by 10 to get the total of all observations. Subtract group A's total and the three known values in group B. Option D leaves out group B's known values."
+ },
+ "g_statistics_0008": {
+  "nudge": "A combined mean lets you rebuild the total of all ten observations.",
+  "step": "Multiply the combined mean by 10 to get the total of all observations. Subtract group A's total and the three known values in group B. Round to 3 decimal places."
+ },
+ "g_statistics_0009": {
+  "nudge": "A combined mean lets you rebuild the total of all ten observations.",
+  "step": "Multiply the combined mean by 10 to get the total of all observations. Subtract group A's total and the three known values in group B. Option C leaves out group A's total."
+ }
+}

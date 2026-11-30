@@ -1,0 +1,202 @@
+{
+  "q_csx03_mse2025_512892_12": {
+    "nudge": "Preserve the successor before reversing a link.",
+    "step": "Track previous, current, and next nodes. Save the next node, point current back to previous, and advance."
+  },
+  "q_csx03_mse2025_512892_13": {
+    "nudge": "Identify the node immediately before the tail.",
+    "step": "The loop leaves $p$ at the second-last node. Save its successor before disconnecting and freeing it."
+  },
+  "q_csx03_mse2025_512892_14": {
+    "nudge": "Join each vertical chain to the next chain.",
+    "step": "Walk down to the last node of the current chain, attach the next top-level chain there, and continue until all are linked."
+  },
+  "q_csx03_mse2025_512892_15": {
+    "nudge": "A circular doubly linked queue needs both directions repaired.",
+    "step": "Connect the new node between the old rear and front, update their links, and account separately for an empty queue."
+  },
+  "q_csx03_mse2025_512892_16": {
+    "nudge": "Add digits as in elementary arithmetic.",
+    "step": "Traverse the lists in digit order, sum corresponding digits and carry, append the resulting digit, and preserve any final carry."
+  },
+  "q_csx03_mse2025_512892_17": {
+    "nudge": "Use a stack of candidate previous days.",
+    "step": "Process temperatures from left to right. Pop indices whose temperatures do not block the current span, then use the remaining top as the boundary."
+  },
+  "q_csx03_mse2025_512892_18": {
+    "nudge": "Convert the innermost expressions first.",
+    "step": "In prefix notation each operator precedes its operands. Convert each parenthesised part, then combine them outward."
+  },
+  "q_csx03_mse2025_512892_19": {
+    "nudge": "Use a stack for postfix evaluation.",
+    "step": "Push operands. On a binary operator pop the right operand and then the left, calculate, and push the result."
+  },
+  "q_csx03_mse2025_512892_2": {
+    "nudge": "Track how the loop variables grow.",
+    "step": "Write the value of $i$ and accumulated $s$ after $k$ iterations. Solve the loop condition for the number of iterations."
+  },
+  "q_csx03_mse2025_512892_20": {
+    "nudge": "Scan a prefix expression from right to left.",
+    "step": "Push operands; on an operator pop the left operand first and then the right, compute, and push the result."
+  },
+  "q_csx03_mse2025_512892_5": {
+    "nudge": "Trace the base cases and recursive calls separately.",
+    "step": "Write a recurrence for printed output and for runtime. The recursion depth gives a starting point for auxiliary space."
+  },
+  "q_csx03_mse2025_512892_6": {
+    "nudge": "First list the values satisfying the push condition.",
+    "step": "Transform each qualifying input as the code specifies, then pop in last-in-first-out order."
+  },
+  "q_csx03_mse2025_512892_7": {
+    "nudge": "Trace each insertion and its effect on links.",
+    "step": "If insertion is at the head, each new node becomes the first node. Follow the displayed calls before tracing the print."
+  },
+  "q_csx03_mse2025_512892_8": {
+    "nudge": "Trace adjacent node values through the loop.",
+    "step": "Identify which two nodes are swapped and how the pointers advance. Check the final unpaired node if present."
+  },
+  "q_csx03_quiz2011_434010_a1": {
+    "nudge": "Compare each claim with the B-tree definition.",
+    "step": "Check node capacity, key ordering, minimum occupancy, and equal leaf depth, including the special root case."
+  },
+  "q_csx03_quiz2011_434010_a10": {
+    "nudge": "Recursion needs a stopping condition.",
+    "step": "Follow what happens when a call always makes another call without reaching a terminating branch."
+  },
+  "q_csx03_quiz2011_434010_a11": {
+    "nudge": "Compare indexed access with resizing costs.",
+    "step": "Arrays provide direct indexed access, while insertion or growth may require shifting or reallocating elements."
+  },
+  "q_csx03_quiz2011_434010_a12": {
+    "nudge": "Analyse work as input size changes.",
+    "step": "Count the basic operations performed as a function of input size rather than relying on a particular machine clock."
+  },
+  "q_csx03_quiz2011_434010_a13": {
+    "nudge": "Space complexity counts memory used as a function of input.",
+    "step": "Identify the storage for input and auxiliary variables, and check which convention the question uses."
+  },
+  "q_csx03_quiz2011_434010_a14": {
+    "nudge": "Consider insertion and deletion when size changes.",
+    "step": "A linked structure can add or remove nodes by updating links without moving a contiguous block of elements."
+  },
+  "q_csx03_quiz2011_434010_a15": {
+    "nudge": "Compare worst-case heights and operation costs.",
+    "step": "An AVL tree maintains logarithmic height. Check which offered comparison is supported asymptotically and whether alternatives share that bound."
+  },
+  "q_csx03_quiz2011_434010_a16": {
+    "nudge": "Recall the role of external leaf nodes.",
+    "step": "Standard red-black trees treat missing children as black NIL leaves. Compare that convention with the listed claims."
+  },
+  "q_csx03_quiz2011_434010_a17": {
+    "nudge": "A chain is a possible tree shape.",
+    "step": "Consider inserting ordered keys into an ordinary unbalanced search tree and compare its height with balanced variants."
+  },
+  "q_csx03_quiz2011_434010_a18": {
+    "nudge": "Count the integers in the requested inclusive range.",
+    "step": "The scores greater than 50 start at 51. Use upper minus lower plus one for the number of buckets."
+  },
+  "q_csx03_quiz2011_434010_a19": {
+    "nudge": "Insert at the next heap position, then restore heap order.",
+    "step": "Append the new value to the level-order array and compare it with its parent, swapping upward as necessary."
+  },
+  "q_csx03_quiz2011_434010_a2": {
+    "nudge": "Consider the cases of zero, one, and two children.",
+    "step": "For a node with two children, use an inorder successor or predecessor before removing a simpler node. Compare each statement with these cases."
+  },
+  "q_csx03_quiz2011_434010_a20": {
+    "nudge": "The last postorder element is the root.",
+    "step": "Identify the root and partition the remaining traversal into subtrees, then check each proposed preorder against those subtree orders."
+  },
+  "q_csx03_quiz2011_434010_a21": {
+    "nudge": "Identify what stops the recursive calls.",
+    "step": "A recursive routine needs a reachable terminating case; check what happens without it."
+  },
+  "q_csx03_quiz2011_434010_a22": {
+    "nudge": "Insert keys one at a time and check balance.",
+    "step": "After each insertion update heights on the path to the root. Distinguish a single rotation from a double rotation when counting."
+  },
+  "q_csx03_quiz2011_434010_a23": {
+    "nudge": "Separate the leaf case from the recursive case.",
+    "step": "If the node is a leaf it contributes one. Otherwise combine the counts from existing children, treating an empty subtree appropriately."
+  },
+  "q_csx03_quiz2011_434010_a24": {
+    "nudge": "Compare when preorder and inorder visit the root.",
+    "step": "Preorder visits the root before its left subtree; inorder visits it after that subtree. Consider what this forces at every node."
+  },
+  "q_csx03_quiz2011_434010_a25": {
+    "nudge": "The representation provides a first-child link and sibling links.",
+    "step": "To locate a particular relative, follow the available links and count how many nodes may need scanning in the worst case."
+  },
+  "q_csx03_quiz2011_434010_a26": {
+    "nudge": "Fit keys and child references into one block.",
+    "step": "For an order-$M$ node, write the total bytes for $M$ references and $M-1$ keys and require it not to exceed the block size."
+  },
+  "q_csx03_quiz2011_434010_a27": {
+    "nudge": "Compare path-based operations with traversal of all nodes.",
+    "step": "A balanced-tree search follows one root-to-leaf path; an operation visiting every node has a different cost."
+  },
+  "q_csx03_quiz2011_434010_a3": {
+    "nudge": "Use the definitions of big-O for each claim.",
+    "step": "Choose constants that bound each function for large $n$, then test how sums or products of those bounds behave."
+  },
+  "q_csx03_quiz2011_434010_a31": {
+    "nudge": "Invert the heap child-index formulas.",
+    "step": "With one-based indexing, the children of $p$ are $2p$ and $2p+1$. Determine the integer parent index of position $i$."
+  },
+  "q_csx03_quiz2011_434010_a32": {
+    "nudge": "Compare parent-child ordering for each structure.",
+    "step": "The left child exceeds its parent. Test that relation against the BST, min-heap, and max-heap rules individually."
+  },
+  "q_csx03_quiz2011_434010_a33": {
+    "nudge": "After each insertion apply the stated splay procedure.",
+    "step": "Trace the search path and rotations for each key, updating the root before the next insertion."
+  },
+  "q_csx03_quiz2011_434010_a34": {
+    "nudge": "Consider which operations access or restructure a splay tree.",
+    "step": "Trace the standard implementations of find, insertion, and deletion, and check whether each splays a node."
+  },
+  "q_csx03_quiz2011_434010_a35": {
+    "nudge": "Check each statement against the red-black invariants.",
+    "step": "Inspect root colour, NIL leaf colour, red parent-child restrictions, and equal black height on root-to-leaf paths."
+  },
+  "q_csx03_quiz2011_434010_a36": {
+    "nudge": "Check each claim using graph representation definitions.",
+    "step": "For adjacency lists examine neighbour storage; for matrices examine entries and symmetry for directed and undirected graphs."
+  },
+  "q_csx03_quiz2011_434010_a37": {
+    "nudge": "Good pivots aim to avoid unbalanced partitions.",
+    "step": "Compare exact median, random selection, and median-of-three in terms of partition quality and selection cost."
+  },
+  "q_csx03_quiz2011_434010_a38": {
+    "nudge": "Depth-first traversal explores a path before backtracking.",
+    "step": "Follow one unvisited neighbour as far as possible, then return to the most recent vertex with unexplored neighbours."
+  },
+  "q_csx03_quiz2011_434010_a39": {
+    "nudge": "Identify the imbalance shape after insertion.",
+    "step": "A straight-line imbalance and a zigzag imbalance require different rotation patterns. Examine each statement against those cases."
+  },
+  "q_csx03_quiz2011_434010_a4": {
+    "nudge": "Inorder traversal of a BST has a fixed ordering.",
+    "step": "For a fixed tree shape, place the sorted keys in inorder positions and consider whether any other assignment preserves the BST property."
+  },
+  "q_csx03_quiz2011_434010_a40_a": {
+    "nudge": "Each comparison discards roughly half the remaining array.",
+    "step": "After $k$ steps about $n/2^k$ elements remain. Solve for when the range becomes constant size."
+  },
+  "q_csx03_quiz2011_434010_a40_b": {
+    "nudge": "Count shifts for each insertion.",
+    "step": "In the worst case the next item moves past all earlier items. Sum the costs for successive positions."
+  },
+  "q_csx03_quiz2011_434010_a40_c": {
+    "nudge": "Count vertex visits and adjacency-list scans.",
+    "step": "Each vertex is enqueued at most once and each adjacency entry is inspected a bounded number of times."
+  },
+  "q_csx03_quiz2011_434010_a40_d": {
+    "nudge": "Consider consistently unbalanced pivot partitions.",
+    "step": "If each pivot leaves subproblems of sizes zero and $n-1$, write the corresponding recurrence."
+  },
+  "q_csx03_quiz2011_434010_a40_e": {
+    "nudge": "Amortised cost concerns a sequence of operations.",
+    "step": "Use the splay-tree access lemma to bound total cost over a sequence, rather than assuming every individual insertion has the same worst-case bound."
+  }
+}

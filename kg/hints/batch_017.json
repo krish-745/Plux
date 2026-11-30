@@ -1,0 +1,202 @@
+{
+ "g_statistics_0010": {
+  "nudge": "The median depends on the order of the values, so sort them before anything else.",
+  "step": "Sort the four values. With an even count the median sits between the two middle values, so find the midpoint of those two."
+ },
+ "g_statistics_0011": {
+  "nudge": "Sort the four values first, then find the midpoint of the two middle ones. Option C is only the lower of the two middle values.",
+  "step": "Sort the values, then average the two middle ones."
+ },
+ "g_statistics_0012": {
+  "nudge": "Sort the values first. An even count means the median is between two middle values.",
+  "step": "Sort the four values, then find the midpoint of the two middle ones."
+ },
+ "g_statistics_0013": {
+  "nudge": "Sort the nine values first. With an odd count the median is one of the values.",
+  "step": "Sort the values and count to the middle position, the fifth one."
+ },
+ "g_statistics_0014": {
+  "nudge": "Sort the nine values first. With an odd count the median is one of the values.",
+  "step": "Sort the values and count to the middle position, the fifth one."
+ },
+ "g_statistics_0015": {
+  "nudge": "Sort the nine values first. With an odd count the median is one of the values.",
+  "step": "Sort the values and count to the middle position, the fifth one."
+ },
+ "g_statistics_0016": {
+  "nudge": "Trimming changes the set before you average. Sort the values first to see which ones are the extremes.",
+  "step": "Sort the six values, remove one value from each end, then find the mean of the four left."
+ },
+ "g_statistics_0017": {
+  "nudge": "Trimming changes the set before you average. Sort the values first to see which ones are the extremes.",
+  "step": "Sort the six values, remove one value from each end, then find the mean of the four that remain."
+ },
+ "g_statistics_0018": {
+  "nudge": "Trimming changes the set before you average. Sort the values first to see which ones are the extremes.",
+  "step": "Sort the six values, remove one value from each end, then find the mean of the four that remain."
+ },
+ "g_statistics_0019": {
+  "nudge": "The sample variance divides by n minus 1. Option A divides by n, which is the population version.",
+  "step": "Find the mean, then the squared distance of each value from it. Add those squares and divide by three."
+ },
+ "g_statistics_0020": {
+  "nudge": "Start from the mean, then measure each value's squared distance from it.",
+  "step": "Find the mean of the four values, then add up the squared distances from that mean. Divide by three."
+ },
+ "g_statistics_0021": {
+  "nudge": "Start from the mean, then measure each value's squared distance from it. Option A divides by n, not n minus 1.",
+  "step": "Find the mean of the four values, then add up the squared distances from that mean. Divide by three."
+ },
+ "g_statistics_0022": {
+  "nudge": "Start from the mean, then measure each value's squared distance from it.",
+  "step": "Find the mean of the nine values, then add up the squared distances from that mean. Divide by eight."
+ },
+ "g_statistics_0023": {
+  "nudge": "Start from the mean, then measure each value's squared distance from it. Option A divides by nine, not eight.",
+  "step": "Find the mean of the nine values, then add up the squared distances from that mean. Divide by eight."
+ },
+ "g_statistics_0024": {
+  "nudge": "Start from the mean, then measure each value's squared distance from it.",
+  "step": "Find the mean of the nine values, then add up the squared distances from that mean. Divide by eight."
+ },
+ "g_statistics_0025": {
+  "nudge": "Adding a value changes the mean, so recompute the mean before the squared distances.",
+  "step": "Find the new mean with seven values, then add up the squared distances from that mean. Divide by six. Option C divides by seven, which is the population version."
+ },
+ "g_statistics_0026": {
+  "nudge": "Adding a value changes the mean, so recompute the mean before the squared distances.",
+  "step": "Find the new mean with seven values, then add up the squared distances from that mean. Divide by six."
+ },
+ "g_statistics_0027": {
+  "nudge": "Adding a value changes the mean, so recompute the mean before the squared distances. Option C divides by seven, which is the population version.",
+  "step": "Find the new mean with seven values, then add up the squared distances from that mean. Divide by six."
+ },
+ "g_statistics_0028": {
+  "nudge": "The standard deviation is the square root of the variance. Compute the variance first.",
+  "step": "Find the mean, then the squared distances from it. Divide the sum by three and take the square root."
+ },
+ "g_statistics_0029": {
+  "nudge": "The standard deviation is the square root of the variance. Option B is the variance, not the standard deviation.",
+  "step": "Find the mean, then the squared distances from it. Divide the sum by three and take the square root."
+ },
+ "g_statistics_0030": {
+  "nudge": "The standard deviation is the square root of the variance. Compute the variance first.",
+  "step": "Find the mean, then the squared distances from it. Divide the sum by three and take the square root."
+ },
+ "g_statistics_0031": {
+  "nudge": "The standard deviation is the square root of the variance. Option A divides by nine, the population version.",
+  "step": "Find the mean, then the squared distances from it. Divide the sum by eight and take the square root."
+ },
+ "g_statistics_0032": {
+  "nudge": "The standard deviation is the square root of the variance. Compute the variance first.",
+  "step": "Find the mean, then the squared distances from it. Divide the sum by eight and take the square root."
+ },
+ "g_statistics_0033": {
+  "nudge": "Option A divides by nine, the population version. Use n minus 1 for a sample.",
+  "step": "Find the mean, then the squared distances from it. Divide the sum by eight and take the square root."
+ },
+ "g_statistics_0034": {
+  "nudge": "Adding a constant does not change the spread, but multiplying does.",
+  "step": "Find the sample standard deviation of the original values, then multiply it by the factor in front of x. The shift of 3 does not change the spread."
+ },
+ "g_statistics_0035": {
+  "nudge": "Adding a constant does not change the spread, but multiplying does. Option C has not been scaled.",
+  "step": "Find the sample standard deviation of the original values, then multiply it by the factor in front of x."
+ },
+ "g_statistics_0036": {
+  "nudge": "Adding a constant does not change the spread, but multiplying does.",
+  "step": "Find the sample standard deviation of the original values, then multiply it by the factor in front of x."
+ },
+ "g_statistics_0037": {
+  "nudge": "A z-score is how far a value sits from the mean, measured in standard deviations.",
+  "step": "Find the mean of the list, subtract it from 7, then divide by the known standard deviation. Option D has the wrong sign, since 7 is above the mean."
+ },
+ "g_statistics_0038": {
+  "nudge": "A z-score is how far a value sits from the mean, measured in standard deviations.",
+  "step": "Find the mean of the list, subtract it from 10, then divide by the known standard deviation."
+ },
+ "g_statistics_0039": {
+  "nudge": "A z-score is how far a value sits from the mean, measured in standard deviations. Option B has the wrong sign, since 7 is above the mean.",
+  "step": "Find the mean of the list, subtract it from 7, then divide by the known standard deviation."
+ },
+ "g_statistics_0040": {
+  "nudge": "A z-score is how far a value sits from the mean, measured in standard deviations.",
+  "step": "Find the mean of the list, subtract it from 3, then divide by the known standard deviation."
+ },
+ "g_statistics_0041": {
+  "nudge": "A z-score is how far a value sits from the mean, measured in standard deviations. Option B has the wrong sign, since 9 is above the mean.",
+  "step": "Find the mean of the list, subtract it from 9, then divide by the known standard deviation."
+ },
+ "g_statistics_0042": {
+  "nudge": "A z-score is how far a value sits from the mean, measured in standard deviations.",
+  "step": "Find the mean of the list, subtract it from 8, then divide by the known standard deviation."
+ },
+ "g_statistics_0043": {
+  "nudge": "The mean is shared by both z-scores, so it cancels in the subtraction.",
+  "step": "Subtract the two values, then divide by the known standard deviation. Option A has the wrong sign, since 2 is smaller than 8."
+ },
+ "g_statistics_0044": {
+  "nudge": "The mean is shared by both z-scores, so it cancels in the subtraction.",
+  "step": "Subtract the two values, then divide by the known standard deviation."
+ },
+ "g_statistics_0045": {
+  "nudge": "The mean is shared by both z-scores, so it cancels in the subtraction. Option C has the wrong sign, since 3 is smaller than 4.",
+  "step": "Subtract the two values, then divide by the known standard deviation."
+ },
+ "g_statistics_0046": {
+  "nudge": "The upper endpoint is the sample mean plus the critical value times the standard deviation over the square root of n.",
+  "step": "Find the sample mean, then add the critical value times the known standard deviation divided by the square root of four."
+ },
+ "g_statistics_0047": {
+  "nudge": "The upper endpoint is the sample mean plus the critical value times the standard deviation over the square root of n. Option C is the lower endpoint.",
+  "step": "Find the sample mean, then add the critical value times the known standard deviation divided by the square root of four."
+ },
+ "g_statistics_0048": {
+  "nudge": "The upper endpoint is the sample mean plus the critical value times the standard deviation over the square root of n.",
+  "step": "Find the sample mean, then add the critical value times the known standard deviation divided by the square root of four."
+ },
+ "g_statistics_0049": {
+  "nudge": "The upper endpoint is the sample mean plus the critical value times the standard deviation over the square root of n. Option A is the lower endpoint.",
+  "step": "Find the sample mean over all nine values, then add the critical value times the known standard deviation divided by the square root of nine."
+ },
+ "g_statistics_0050": {
+  "nudge": "The upper endpoint is the sample mean plus the critical value times the standard deviation over the square root of n.",
+  "step": "Find the sample mean over all nine values, then add the critical value times the known standard deviation divided by the square root of nine."
+ },
+ "g_statistics_0051": {
+  "nudge": "The upper endpoint is the sample mean plus the critical value times the standard deviation over the square root of n. Option C is only the margin of error, not a bound.",
+  "step": "Find the sample mean over all nine values, then add the critical value times the known standard deviation divided by the square root of nine."
+ },
+ "g_statistics_0052": {
+  "nudge": "Pool the two samples into one before finding the mean. The lower endpoint subtracts the margin.",
+  "step": "Combine all ten values, find their mean, then subtract the critical value times the known standard deviation divided by the square root of ten."
+ },
+ "g_statistics_0053": {
+  "nudge": "Pool the two samples into one before finding the mean. Option D is above the mean, so it cannot be a lower endpoint.",
+  "step": "Combine all ten values, find their mean, then subtract the critical value times the known standard deviation divided by the square root of ten."
+ },
+ "g_statistics_0054": {
+  "nudge": "Pool the two samples into one before finding the mean. The lower endpoint subtracts the margin.",
+  "step": "Combine all ten values, find their mean, then subtract the critical value times the known standard deviation divided by the square root of ten."
+ },
+ "g_statistics_0055": {
+  "nudge": "Compare the test statistic with the critical values. Enter 1 only if it falls outside them.",
+  "step": "Find the sample mean, subtract the hypothesised mean, and divide by the known standard deviation over the square root of n. Then check whether that value lies outside plus or minus 2."
+ },
+ "g_statistics_0056": {
+  "nudge": "Compare the test statistic with the critical values. Enter 1 only if it falls outside them.",
+  "step": "Find the sample mean, subtract the hypothesised mean, and divide by the known standard deviation over the square root of n. Then check whether that value lies outside plus or minus 2."
+ },
+ "g_statistics_0057": {
+  "nudge": "Compare the test statistic with the critical values. Enter 1 only if it falls outside them.",
+  "step": "Find the sample mean, subtract the hypothesised mean, and divide by the known standard deviation over the square root of n. Then check whether that value lies outside plus or minus 2."
+ },
+ "g_statistics_0058": {
+  "nudge": "Compare the test statistic with the critical values. Enter 1 only if it falls outside them.",
+  "step": "Find the sample mean over all nine values, subtract the hypothesised mean, and divide by the known standard deviation over the square root of nine. Then check whether that value lies outside plus or minus 2."
+ },
+ "g_statistics_0059": {
+  "nudge": "Compare the test statistic with the critical values. Enter 1 only if it falls outside them.",
+  "step": "Find the sample mean over all nine values, subtract the hypothesised mean, and divide by the known standard deviation over the square root of nine. Then check whether that value lies outside plus or minus 2."
+ }
+}

@@ -1,0 +1,202 @@
+{
+  "q_eex02_mse2025_c467f3_6": {
+    "nudge": "Compare the phase of complex power with the phase difference of voltage and current.",
+    "step": "Write $V=|V|e^{j\\theta_v}$ and $I=|I|e^{j\\theta_i}$. Compare the phase of $VI^*$ with that of $VI$."
+  },
+  "q_eex02_mse2025_c467f3_7": {
+    "nudge": "Assign mesh currents and handle current-source constraints.",
+    "step": "For a current source shared by two meshes, form a supermesh and add the current-source constraint. Apply Kirchhoff voltage law around each independent loop."
+  },
+  "q_eex02_mse2025_c467f3_8_i": {
+    "nudge": "Express load power in terms of load resistance.",
+    "step": "Replace the source network with $V_{Th}$ and $R_{Th}$, write $P_L=V_{Th}^2R_L/(R_{Th}+R_L)^2$, and differentiate with respect to $R_L$."
+  },
+  "q_eex02_mse2025_c467f3_8_ii": {
+    "nudge": "Think of a linear two-terminal network as an equivalent source and resistance.",
+    "step": "Find the short-circuit current and the resistance seen at the terminals with independent sources deactivated; state how these form the equivalent."
+  },
+  "q_eex02_mse2026_53f85b_1": {
+    "nudge": "Convert the specified delta using complex impedances.",
+    "step": "Each star arm equals the product of the two adjacent delta impedances divided by the sum of all three. Then simplify the resulting circuit."
+  },
+  "q_eex02_mse2026_53f85b_2": {
+    "nudge": "Maximise load power using the Thevenin impedance.",
+    "step": "Write $Z_{Th}=R_{Th}+jX_{Th}$ and $Z_L=R_L+jX_L$. Express average load power in terms of $R_L,X_L$ and optimise both."
+  },
+  "q_eex02_mse2026_53f85b_4_a": {
+    "nudge": "The power factor is the cosine of the phase angle.",
+    "step": "Set $\\cos\\theta=0.856$ and use the inverse cosine; interpret the sign from the stated leading or lagging condition."
+  },
+  "q_eex02_mse2026_53f85b_4_b": {
+    "nudge": "Convert the given apparent-power unit.",
+    "step": "Use $1\\,\\mathrm{kVA}=1000\\,\\mathrm{VA}$ and apply it to the specified rating."
+  },
+  "q_eex02_mse2026_53f85b_4_c": {
+    "nudge": "Average power uses apparent power and power factor.",
+    "step": "Use $P=S\\cos\\theta$, keeping the units consistent before converting to kilowatts."
+  },
+  "q_eex02_mse2026_53f85b_4_d": {
+    "nudge": "Reactive power is the quadrature component of apparent power.",
+    "step": "Find $\\sin\\theta$ from $\\cos\\theta=0.856$, then use $Q=S\\sin\\theta$ with the sign implied by the load."
+  },
+  "q_eex02_mse2026_53f85b_4_e": {
+    "nudge": "Find rms current from apparent power first.",
+    "step": "Use $S=V_{rms}I_{rms}$, then convert a sinusoidal rms current to its peak value."
+  },
+  "q_eex02_mse2026_53f85b_4_f": {
+    "nudge": "Use voltage-current magnitude and their phase difference.",
+    "step": "Calculate $|Z|=V_{rms}/I_{rms}$ and derive the phase angle from the power factor. A lagging current determines the impedance angle sign."
+  },
+  "q_eex02_mse2026_53f85b_5_a": {
+    "nudge": "Compare the rated primary and secondary voltages.",
+    "step": "An ideal transformer voltage ratio follows its turns ratio. Check whether the secondary voltage is higher or lower."
+  },
+  "q_eex02_mse2026_53f85b_5_b": {
+    "nudge": "Voltage ratio equals turns ratio for an ideal transformer.",
+    "step": "Use $N_1/N_2=V_1/V_2$ and substitute the two rated voltages."
+  },
+  "q_eex02_mse2026_53f85b_5_c": {
+    "nudge": "Use the turns ratio from the preceding part.",
+    "step": "Write $N_1=(V_1/V_2)N_2$ and substitute the specified secondary turns."
+  },
+  "q_eex02_mse2026_53f85b_5_d": {
+    "nudge": "Apparent power equals rms voltage times rms current.",
+    "step": "Use $I_1=S/V_1$ with the transformer rating in volt-amperes."
+  },
+  "q_eex02_mse2026_53f85b_5_e": {
+    "nudge": "Use the same apparent-power rating on the secondary.",
+    "step": "For the ideal transformer, calculate $I_2=S/V_2$ with consistent units."
+  },
+  "q_eex02_mse2026_53f85b_5_f": {
+    "nudge": "Use the rated secondary voltage and current.",
+    "step": "Multiply $V_2$ by $I_2$ in rms units, then convert volt-amperes to kilovolt-amperes."
+  },
+  "q_eex02_mse_66247f_1": {
+    "nudge": "Check whether the diode is forward biased.",
+    "step": "Assume the stated cut-in drop, apply Kirchhoff voltage law around the series loop, and verify that the resulting current direction supports the assumption."
+  },
+  "q_eex02_mse_66247f_10": {
+    "nudge": "Average the actual output waveform over a full cycle.",
+    "step": "For a diode with a nonzero drop, conduction begins when $V_m\\sin\\theta$ exceeds that drop. Integrate the conducting portion and divide by $2\\pi$; check the ideal-diode assumption."
+  },
+  "q_eex02_mse_66247f_11": {
+    "nudge": "Construct complementary pull-up and pull-down networks.",
+    "step": "A NOR output is high only when both inputs are low. Determine which series or parallel arrangements provide paths to each supply."
+  },
+  "q_eex02_mse_66247f_12": {
+    "nudge": "A NAND gate negates an AND operation.",
+    "step": "Write $Y=\\overline{ABC}$ and check when the product $ABC$ equals one."
+  },
+  "q_eex02_mse_66247f_13": {
+    "nudge": "The virtual-short approximation depends on feedback and operating range.",
+    "step": "Consider an ideal high-gain amplifier with negative feedback operating in its linear region; saturation does not support the same approximation."
+  },
+  "q_eex02_mse_66247f_14": {
+    "nudge": "Compare the output swing with the supply rails.",
+    "step": "A practical amplifier has finite headroom. Check the device output-swing specification rather than assuming it reaches either rail."
+  },
+  "q_eex02_mse_66247f_15": {
+    "nudge": "Identify both minority and majority carriers in the base.",
+    "step": "The base of a PNP transistor is n-type. Consider injected holes and electron current associated with recombination."
+  },
+  "q_eex02_mse_66247f_17_a": {
+    "nudge": "Relate gate voltage to channel formation.",
+    "step": "Sketch source and drain in a p-type substrate under an insulated gate. Discuss threshold and how drain current varies with drain voltage."
+  },
+  "q_eex02_mse_66247f_17_b": {
+    "nudge": "Use the given operating point to determine the model parameter.",
+    "step": "In the stated saturation model $I_D=k(V_{GS}-V_{th})^2$. Solve for $k$, then differentiate with respect to $V_{GS}$ to find $g_m$."
+  },
+  "q_eex02_mse_66247f_2": {
+    "nudge": "Identify the base material and its carrier populations.",
+    "step": "The PNP base is n-type; consider both injected minority holes and majority electrons involved in maintaining current."
+  },
+  "q_eex02_mse_66247f_3": {
+    "nudge": "Compare injected minority carriers with equilibrium majority carriers.",
+    "step": "Low-level injection means the injected carrier concentration is small enough that the majority-carrier population is essentially unchanged."
+  },
+  "q_eex02_mse_66247f_4": {
+    "nudge": "Use the exponential current-voltage relation.",
+    "step": "Taking the ratio of collector currents cancels the scale current: $I_2/I_1=e^{\\Delta V_{EB}/V_T}$. Take logarithms."
+  },
+  "q_eex02_mse_66247f_5": {
+    "nudge": "Consider the roles of emitter, base, and collector.",
+    "step": "The emitter must inject carriers efficiently while the base allows them to cross. Compare the relative doping levels that support these roles."
+  },
+  "q_eex02_mse_66247f_6": {
+    "nudge": "Examine how current gain is defined and what affects it.",
+    "step": "Use $\\beta=I_C/I_B$ and compare the stated choices with its temperature dependence under the conditions assumed by the problem."
+  },
+  "q_eex02_mse_66247f_7": {
+    "nudge": "Trace the reverse-biased diode voltage during each half-cycle.",
+    "step": "Draw the bridge current path for one polarity and inspect the voltage across a nonconducting diode at the input peak."
+  },
+  "q_eex02_mse_66247f_8": {
+    "nudge": "Check the diode state and use the series voltage balance.",
+    "step": "Assume a forward drop, calculate the resistor voltage from the source, and verify the resulting current has the assumed direction."
+  },
+  "q_eex02_mse_66247f_9": {
+    "nudge": "Start with the DC operating-point constraints.",
+    "step": "Apply Kirchhoff voltage law to the base and collector loops. Relate base and collector currents using the specified gain."
+  },
+  "q_eex02_quiz2025_350efa_a1": {
+    "nudge": "Compare the bias of both transistor junctions.",
+    "step": "For saturation, inspect the emitter-base and collector-base junctions separately rather than considering just one."
+  },
+  "q_eex02_quiz2025_350efa_a10": {
+    "nudge": "Use the ideal op-amp input conditions and node current balance.",
+    "step": "Under negative feedback the inverting input is at the non-inverting input voltage and draws no current. Apply Kirchhoff current law at that node."
+  },
+  "q_eex02_quiz2025_350efa_a2": {
+    "nudge": "Follow the conducting path during each half-cycle.",
+    "step": "In a full-wave arrangement the diodes alternate conduction. Trace one particular diode as the input polarity reverses."
+  },
+  "q_eex02_quiz2025_350efa_a3": {
+    "nudge": "Count output pulses in one input cycle.",
+    "step": "A full-wave rectifier produces a pulse from each half-cycle. Relate that pulse count to frequency."
+  },
+  "q_eex02_quiz2025_350efa_a4": {
+    "nudge": "Consider the ideal amplifier model.",
+    "step": "An ideal op-amp has extremely large open-loop gain and behaves as a strong voltage source at its output. Compare the listed impedance and gain pairs."
+  },
+  "q_eex02_quiz2025_350efa_a5": {
+    "nudge": "Apply the inverting summing-amplifier relation.",
+    "step": "For ideal feedback, write $V_o=-R_f(V_1/R_1+V_2/R_2)$ and substitute the given input values."
+  },
+  "q_eex02_quiz2025_350efa_a6": {
+    "nudge": "Determine the base voltage and divider current.",
+    "step": "Use $V_B=V_E+V_{BE}$, then apply Ohm law to the upper divider resistor using its voltage drop and current."
+  },
+  "q_eex02_quiz2025_350efa_a7": {
+    "nudge": "Find the voltage across the base-to-ground resistor.",
+    "step": "First use $V_B=V_E+V_{BE}$. Divide that voltage by the specified current through $R_2$."
+  },
+  "q_eex02_quiz2025_350efa_a8": {
+    "nudge": "Use the emitter voltage and approximate emitter current.",
+    "step": "With very large transistor gain, $I_E\\approx I_C$. Apply Ohm law to the emitter resistor."
+  },
+  "q_eex02_quiz2025_350efa_a9": {
+    "nudge": "Find the voltage drop across the collector resistor.",
+    "step": "Subtract collector voltage from supply voltage and divide by collector current."
+  },
+  "q_eex02_quiz2025_350efa_b1": {
+    "nudge": "Identify the junction biases of the active region.",
+    "step": "Compare emitter-base and collector-base junction conditions needed for amplification."
+  },
+  "q_eex02_quiz2025_350efa_b10": {
+    "nudge": "Use superposition at the inverting summing node.",
+    "step": "For the ideal op-amp, write $V_o=-R_f(V_1/R_1+V_2/R_2)$ and substitute the two inputs and resistances."
+  },
+  "q_eex02_quiz2025_350efa_b2": {
+    "nudge": "Trace the diode state as the input changes sign.",
+    "step": "For an ideal half-wave rectifier, identify the half-cycle in which the diode is forward biased."
+  },
+  "q_eex02_quiz2025_350efa_b3": {
+    "nudge": "Count the output pulses per input cycle.",
+    "step": "Each half-cycle contributes a pulse in full-wave rectification. Relate this to the input frequency."
+  },
+  "q_eex02_quiz2025_350efa_b4": {
+    "nudge": "Compare the ideal model with the available choices.",
+    "step": "An ideal op-amp draws no input current and has unbounded open-loop gain. Check whether any listed pair matches both properties."
+  }
+}

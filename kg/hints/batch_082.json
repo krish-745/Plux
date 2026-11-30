@@ -1,0 +1,202 @@
+{
+  "q_max02_tutorial_a5c18e_9": {
+    "nudge": "Compare each estimator expectation with the parameter it estimates.",
+    "step": "Use linearity of expectation with $E[X_i]=\\mu$. Treat the printed denominators carefully when computing each expectation."
+  },
+  "q_max02_tutorial_c31e31_1": {
+    "nudge": "The draws are without replacement, so use combinations.",
+    "step": "For $k$ white balls, count choices of $k$ from 4 and $3-k$ from 6, then divide by the number of ways to choose 3 from 10."
+  },
+  "q_max02_tutorial_c31e31_10": {
+    "nudge": "Count successes in a fixed number of independent trials.",
+    "step": "Use the binomial formula $P(X=k)=\\binom4k(0.2)^k(0.8)^{4-k}$ for the requested count."
+  },
+  "q_max02_tutorial_c31e31_11": {
+    "nudge": "Use the complement of at least one hit.",
+    "step": "If there are $n$ independent shots, the probability of no hits is $(0.5)^n$. Compare its complement with the required threshold."
+  },
+  "q_max02_tutorial_c31e31_12": {
+    "nudge": "The first success on a given attempt follows earlier failures.",
+    "step": "For a first pass on attempt $k$, multiply $k-1$ failure probabilities by the pass probability."
+  },
+  "q_max02_tutorial_c31e31_13": {
+    "nudge": "Apply the geometric distribution to independent calls.",
+    "step": "The probability that the first connection occurs on call $k$ is $(1-0.03)^{k-1}(0.03)$."
+  },
+  "q_max02_tutorial_c31e31_14": {
+    "nudge": "Use the Poisson approximation to the number of occurrences.",
+    "step": "The mean is $\\lambda=np$ using 104 trials and probability $1/52$ per trial. Take the complement of zero occurrences."
+  },
+  "q_max02_tutorial_c31e31_15": {
+    "nudge": "An at-least probability is often easiest by complement.",
+    "step": "With $X\\sim\\operatorname{Poisson}(1.8)$, subtract the probabilities below the requested threshold from one."
+  },
+  "q_max02_tutorial_c31e31_16": {
+    "nudge": "A density must integrate to one.",
+    "step": "Set $k\\int_0^1 xe^{-x}dx=1$ and evaluate the integral by parts."
+  },
+  "q_max02_tutorial_c31e31_17": {
+    "nudge": "Differentiate the CDF on its continuous support.",
+    "step": "For $x\\ge0$, apply the product rule to $1-(1+x)e^{-x}$. Also check the behaviour at the boundary."
+  },
+  "q_max02_tutorial_c31e31_18": {
+    "nudge": "Normalise first, then use symmetry and moments.",
+    "step": "Split the integral at zero or use evenness to impose $2a\\int_0^\\infty e^{-x}dx=1$. Consider the parity of $xf(x)$ for the mean."
+  },
+  "q_max02_tutorial_c31e31_19": {
+    "nudge": "Use the CDF to express the probability conditions.",
+    "step": "For $0<x\\le1$, integrate $3t^2$ from zero to $x$. Translate each requested probability into an equation involving that CDF."
+  },
+  "q_max02_tutorial_c31e31_2": {
+    "nudge": "The probabilities in the table must add to one.",
+    "step": "Sum the entries in terms of $k$, set the total equal to one, and then use the resulting distribution for the requested quantities."
+  },
+  "q_max02_tutorial_c31e31_20_a": {
+    "nudge": "Check the support of the stated density before integrating.",
+    "step": "Express 8:30 as minutes relative to 8:00 and integrate the density over the part of its support up to that time."
+  },
+  "q_max02_tutorial_c31e31_20_b": {
+    "nudge": "Translate the times into the random variable units and check support.",
+    "step": "The interval corresponds to 15 to 30 minutes after 8:00. Compare that interval with where the printed density is nonzero."
+  },
+  "q_max02_tutorial_c31e31_20_c": {
+    "nudge": "Find the single-day probability, then use independence across days.",
+    "step": "Integrate the stated density up to 40 minutes after 8:00. Use that probability in a binomial model for five days."
+  },
+  "q_max02_tutorial_c31e31_21": {
+    "nudge": "Use the formulas for a uniform distribution and its interval probabilities.",
+    "step": "For bounds $-2$ and $3$, start with mean $(a+b)/2$ and variance $(b-a)^2/12$. Translate the requested condition into an interval length."
+  },
+  "q_max02_tutorial_c31e31_22": {
+    "nudge": "Standardise to the standard normal distribution.",
+    "step": "Use $Z=(X-100)/15$ and apply the requested bound before consulting the normal CDF."
+  },
+  "q_max02_tutorial_c31e31_23": {
+    "nudge": "Convert the height and variance to compatible quantities.",
+    "step": "Convert six feet to inches, take the square root of the variance, and standardise the threshold. Multiply the upper-tail probability by 1000."
+  },
+  "q_max02_tutorial_c31e31_24": {
+    "nudge": "The two tail probabilities determine two standard scores.",
+    "step": "Set $(45-\\mu)/\\sigma=\\Phi^{-1}(0.31)$ and $(64-\\mu)/\\sigma=\\Phi^{-1}(0.92)$, then solve the two equations."
+  },
+  "q_max02_tutorial_c31e31_25": {
+    "nudge": "Convert the upper-tail probability to a CDF probability.",
+    "step": "Use $\\Phi((70-60)/\\sigma)=0.94$ and solve for the unknown standard deviation."
+  },
+  "q_max02_tutorial_c31e31_26_a": {
+    "nudge": "The exponential lifetime distribution is memoryless.",
+    "step": "Use the exponential survival function with rate equal to the reciprocal mean lifetime, conditioned on survival to the start of ownership."
+  },
+  "q_max02_tutorial_c31e31_26_b": {
+    "nudge": "Consider the lifetime distribution of the replacement.",
+    "step": "The replacement begins a new lifetime with the specified exponential mean. Identify the relevant mean without adding the time already elapsed."
+  },
+  "q_max02_tutorial_c31e31_27_a": {
+    "nudge": "Use the survival function of an exponential lifetime.",
+    "step": "For rate $\\lambda$, $P(T\\ge t)=e^{-\\lambda t}$. Substitute the stated rate and 10000 hours."
+  },
+  "q_max02_tutorial_c31e31_27_b": {
+    "nudge": "Use the complement of exponential survival.",
+    "step": "Write $P(T\\le t)=1-e^{-\\lambda t}$ and substitute the given rate and 7000 hours."
+  },
+  "q_max02_tutorial_c31e31_28_a": {
+    "nudge": "The waiting time is a sum of inter-arrival times.",
+    "step": "In a Poisson process at 20 per minute, each inter-arrival time has mean $1/20$ minute. Add the means for 100 arrivals."
+  },
+  "q_max02_tutorial_c31e31_28_b": {
+    "nudge": "Count the number of inter-arrival intervals between the two calls.",
+    "step": "Each interval has mean $1/20$ minute. Multiply by the number of intervals from call 60 to call 80."
+  },
+  "q_max02_tutorial_c31e31_28_c": {
+    "nudge": "Convert the time window to minutes and use a Poisson count.",
+    "step": "The mean count in 15 seconds is rate times $0.25$ minute. Subtract probabilities for counts below three from one."
+  },
+  "q_max02_tutorial_c31e31_29_a": {
+    "nudge": "Take logarithms to use the normal distribution.",
+    "step": "Write $P(X>10)=P(\\ln X>\\ln10)$ and standardise using the given normal mean and variance."
+  },
+  "q_max02_tutorial_c31e31_29_b": {
+    "nudge": "The requested time is the median.",
+    "step": "Set $P(X\\le t)=0.5$ and take logarithms. The median of the normal variable $\\ln X$ equals its mean."
+  },
+  "q_max02_tutorial_c31e31_29_c": {
+    "nudge": "Use lognormal moment formulas.",
+    "step": "For $\\ln X\\sim N(\\theta,\\omega^2)$, start with $E[X]=e^{\\theta+\\omega^2/2}$ and compute variance from the first two moments."
+  },
+  "q_max02_tutorial_c31e31_3": {
+    "nudge": "Normalise the table and retain a valid probability solution.",
+    "step": "Sum all entries to obtain an equation in $k$, set it equal to one, and check that the resulting probabilities are nonnegative."
+  },
+  "q_max02_tutorial_c31e31_30": {
+    "nudge": "Scale the time threshold into a proportion of the maximum.",
+    "step": "Let $Y=T/2.5$. Use the given beta density on $0\\le Y\\le1$ and integrate over the corresponding interval."
+  },
+  "q_max02_tutorial_c31e31_31_a": {
+    "nudge": "A nonnegative random variable permits Markov inequality.",
+    "step": "Use $P(X\\ge c)\\le E[X]/c$ with the given mean and threshold; compare the strict event with the bounded event."
+  },
+  "q_max02_tutorial_c31e31_31_b": {
+    "nudge": "The interval is centred on the mean.",
+    "step": "Express the event as $|X-75|\\le10$ and apply Chebyshev inequality using variance 25."
+  },
+  "q_max02_tutorial_c31e31_4": {
+    "nudge": "Check nonnegativity and total probability first.",
+    "step": "Sum the mass function as a geometric series with ratio $1/4$, then use the same series or its complement for the requested event."
+  },
+  "q_max02_tutorial_c31e31_5": {
+    "nudge": "The jumps of a CDF are probabilities.",
+    "step": "The jump at zero is $k$, and the jump at one is the difference between the next two levels. Use the stated condition to determine $k$."
+  },
+  "q_max02_tutorial_c31e31_6": {
+    "nudge": "All six possible values have the same probability.",
+    "step": "Set $(0+1+2+3+4+x)/6$ equal to the given mean and solve."
+  },
+  "q_max02_tutorial_c31e31_7": {
+    "nudge": "Use total probability, the mean, and the second moment.",
+    "step": "Let $p=P(X=-1)$ and $q=P(X=1)$. The zero mean gives $-p+q=0$; use the variance for a second relation."
+  },
+  "q_max02_tutorial_c31e31_8": {
+    "nudge": "The lengths form a discrete uniform distribution.",
+    "step": "Assign probability $1/5$ to each length and compute $E[L]$ and $E[L^2]$. Then use $\\operatorname{Var}(L)=E[L^2]-E[L]^2$."
+  },
+  "q_max02_tutorial_c31e31_9": {
+    "nudge": "Model the number of busy lines as a binomial count.",
+    "step": "With independent lines use $X\\sim\\operatorname{Binomial}(5,0.01)$. Apply the binomial formula to each requested event."
+  },
+  "q_mex04_ese_07a1ea_2_a": {
+    "nudge": "Reduce each loading to a resultant and moment about A.",
+    "step": "Choose common force and moment signs, then sum the forces and their moments about A, including any applied couples."
+  },
+  "q_mex04_ese_07a1ea_2_b": {
+    "nudge": "Equivalent systems must agree in both force and moment.",
+    "step": "Compare the force-couple results from part (a) using the same reference point and sign convention."
+  },
+  "q_mex04_ese_07a1ea_2_c": {
+    "nudge": "Draw a free-body diagram for each relevant loading case.",
+    "step": "Place the support reactions at P and Q. Apply force balance and take moments about one support to solve the other reaction."
+  },
+  "q_mex04_ese_07a1ea_3_f": {
+    "nudge": "Consider both the number and geometry of the restraints.",
+    "step": "List the reaction directions and check whether a rigid-body motion remains possible. Counting unknowns alone does not establish the constraint geometry."
+  },
+  "q_mex04_ese_07a1ea_3_g": {
+    "nudge": "Check whether equilibrium uniquely determines all reactions.",
+    "step": "List the support components and cable tension, then use force and moment equations, including a moment about the line joining the supports."
+  },
+  "q_mex04_ese2026_d5568e_2_a": {
+    "nudge": "Isolate the disk from both torsional members.",
+    "step": "Show the applied torque and the resisting torques transmitted by the tube and shaft. Choose signs and apply rotational equilibrium."
+  },
+  "q_mex04_ese2026_d5568e_2_b": {
+    "nudge": "Cut the shaft free at its connections.",
+    "step": "Show the torque applied by the disk and the opposing fixed-support reaction. Indicate their directions consistently."
+  },
+  "q_mex04_ese2026_d5568e_2_c": {
+    "nudge": "Isolate the tube between disk and support.",
+    "step": "Show the end torque transmitted by the disk and the opposing support reaction on the tube free-body diagram."
+  },
+  "q_mex04_ese2026_d5568e_2_d": {
+    "nudge": "Use solid-circle and annular-section polar moment formulas.",
+    "step": "For a shaft $J=\\pi d^4/32$; for the tube subtract the inner diameter fourth power from the outer. Check the assumed tube dimensions against the figure."
+  }
+}

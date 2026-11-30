@@ -1,0 +1,202 @@
+{
+ "n_csx07_46eb6c_73a0ef46_d1": {
+  "nudge": "J is 1 only when x and y are both 1, and K is 1 only when x and y are both 0.",
+  "step": "Check whether those two conditions can hold at the same time for any combination of Q, x and y."
+ },
+ "n_csx07_46eb6c_73d693d7_d1": {
+  "nudge": "In the AND table, think about what a 1 input does when the other input is unknown.",
+  "step": "The output depends on the unknown input, since it could be 0 or 1. Rule out A: a 1 input does not force the output to 0."
+ },
+ "n_csx07_46eb6c_73f09fc2_d1": {
+  "nudge": "A gate type can build every Boolean function if it can build NOT, AND and OR.",
+  "step": "Check whether each gate type gives 1 for all-zero inputs, which a NOT needs. Rule out C: AND gives 0 for all-zero inputs, so it cannot make NOT."
+ },
+ "n_csx07_46eb6c_742c4944_d1": {
+  "nudge": "Amdahl's law: the part that cannot be improved sets the limit on speedup.",
+  "step": "Find the time that stays the same however fast multiplication becomes, then see what speedup that allows. Rule out D: 80 is the multiplication time, not the speedup."
+ },
+ "n_csx07_46eb6c_74e7ecab_d1": {
+  "nudge": "Codes that name no state never occur during normal operation.",
+  "step": "Decide what a designer may assume about such codes when simplifying the equations. Rule out D: unused codes are not given outputs."
+ },
+ "n_csx07_46eb6c_7614246d_d1": {
+  "nudge": "A twisted ring counter doubles the number of states of the plain ring.",
+  "step": "Work out the state count of the plain ring and multiply it by two. Rule out D: sixteen states need a binary counter, not this feedback."
+ },
+ "n_csx07_46eb6c_76f678c5_d1": {
+  "nudge": "The longest path through the datapath sets the clock period.",
+  "step": "Trace which instruction uses the most units in sequence, including data memory and the register write. Rule out D: sw uses the same memory path but writes no register, so it is shorter."
+ },
+ "n_csx07_46eb6c_779d7d28_d1": {
+  "nudge": "Substitute the present values into each input equation, one at a time.",
+  "step": "Work out J_A and K_A first, then J_B and K_B. Rule out D: x' is 0 here, so J_B cannot be 1."
+ },
+ "n_csx07_46eb6c_7896ce8b_d1": {
+  "nudge": "Fix x and y, then compare F with z for each pair of values.",
+  "step": "For each pair of x and y, list F as z varies, and find which data inputs follow z-bar. Check every choice."
+ },
+ "n_csx07_46eb6c_790e7182_d1": {
+  "nudge": "In a fully associative cache, a block can go in any entry.",
+  "step": "Think about how many entries must be checked on each access. Rule out D: if a block can sit in any entry, every entry must be checked."
+ },
+ "n_csx07_46eb6c_7a5fe9e3_d1": {
+  "nudge": "Ask what the CPU must wait for during a store to a write-through cache.",
+  "step": "Think about how a buffer lets the CPU continue before the memory write finishes. Rule out D: a buffer does not remove the valid bit."
+ },
+ "n_csx07_46eb6c_7b384041_d1": {
+  "nudge": "F is 1 whenever x is 1, plus one more case where y is 0 and z is 1.",
+  "step": "Count the combinations with x equal to 1, then add the extra case. Rule out D: 011 and 010 both give F equal to 0."
+ },
+ "n_csx07_46eb6c_7ec587e1_d1": {
+  "nudge": "Look at the equation that gives the next state of the stored values.",
+  "step": "Ask which signals appear in that equation. Rule out D: the clock only times the update."
+ },
+ "n_csx07_46eb6c_7f209a50_d1": {
+  "nudge": "Follow each state through the equations, and note which states never appear.",
+  "step": "Work out the next state from each state in turn until the sequence returns to its start. Count the states on that cycle."
+ },
+ "n_csx07_46eb6c_7f366343_d1": {
+  "nudge": "Blocking assignments update one at a time, in the order they are written.",
+  "step": "Think about whether the data can move through more than one stage on a single edge. Rule out C: speed is not the problem."
+ },
+ "n_csx07_46eb6c_824980e9_d1": {
+  "nudge": "Find the groups of adjacent 1-cells in the map, pairs first.",
+  "step": "Group the 1-cells into pairs that differ in one variable, then check that each term covers only 1-cells. Rule out D: A'C' covers a 0-cell."
+ },
+ "n_csx07_46eb6c_831e7321_d1": {
+  "nudge": "An asynchronous reset does not wait for a clock edge.",
+  "step": "Check which edge triggers the always block. Rule out B: waiting for the next clock edge describes a synchronous reset."
+ },
+ "n_csx07_46eb6c_846cb454_d1": {
+  "nudge": "Compare the new power with the old one, using the ratios of load, voltage and frequency.",
+  "step": "Multiply the load ratio, the squared voltage ratio and the frequency ratio. Round the result to two decimal places."
+ },
+ "n_csx07_46eb6c_87960683_d1": {
+  "nudge": "Complement A first, then apply OR with B.",
+  "step": "Work out the complement of A, then OR it with B."
+ },
+ "n_csx07_46eb6c_88c27c73_d1": {
+  "nudge": "Add the three inputs and read the total in binary.",
+  "step": "Work out the total of x, y and the carry in. Then split it into the sum bit and the carry out. Rule out D: a total of three cannot come from these inputs."
+ },
+ "n_csx07_46eb6c_8a216fcf_d1": {
+  "nudge": "Gate primitives take the output first, then the inputs, in parentheses.",
+  "step": "Check which line uses the gate keyword with the output listed first. Rule out D: assign is for behavioural statements, not gate primitives."
+ },
+ "n_csx07_46eb6c_8a3bbc45_d1": {
+  "nudge": "A universal shift register needs two features beyond a plain shift register.",
+  "step": "Think about which two features let it shift in either direction and load a whole word. Rule out D: a clear and parallel outputs do not allow shifting."
+ },
+ "n_csx07_46eb6c_8c7d1725_d1": {
+  "nudge": "Think about how assign statements behave in a circuit.",
+  "step": "They are continuous connections that update when their inputs change, so their order does not matter. Rule out D: assign is used at module level, outside any always block."
+ },
+ "n_csx07_46eb6c_8c9eddb9_d1": {
+  "nudge": "Stalls are counted in clock cycles, so a faster clock makes each fixed-time miss cost more cycles.",
+  "step": "Think about what share of the total cycles the stalls take on a fast CPU. Rule out D: the number of memory accesses per instruction comes from the program."
+ },
+ "n_csx07_46eb6c_8e207133_d1": {
+  "nudge": "EXPAND grows each cube as far as it can while staying clear of the OFF-set.",
+  "step": "Think about what a cube looks like once it cannot grow any further. Rule out D: EXPAND checks against the OFF-set, and don't-cares are not turned into new cubes."
+ },
+ "n_csx07_46eb6c_8ecb3e9b_d1": {
+  "nudge": "Some storage types lose their data when power is removed, and some keep it.",
+  "step": "Think about which of these storage types is non-volatile. Rule out C: registers are volatile."
+ },
+ "n_csx07_46eb6c_911bf110_d1": {
+  "nudge": "When clear and load are both 1, check which one takes priority on the clock edge.",
+  "step": "Work out the priority between load and count, and whether clear is active. Rule out D: clear is 1 here, so the counter is not cleared."
+ },
+ "n_csx07_46eb6c_9147b788_d1": {
+  "nudge": "Replace the matching terms in f1 with f2 times x.",
+  "step": "Check that f2 times x gives the first two terms of f1. Rule out D: it adds a term that f1 does not have."
+ },
+ "n_csx07_46eb6c_923c9e75_d1": {
+  "nudge": "Look at how many bits change between neighbouring positions in each code.",
+  "step": "In a Gray code one bit changes at each step. In binary several bits can change at once. Rule out C: three bits give eight positions in either code."
+ },
+ "n_csx07_46eb6c_93f17f51_d1": {
+  "nudge": "Convert each product term to the row numbers it covers.",
+  "step": "Work out the minterm numbers for each term, then compare the complete list with each option. Rule out D: m2 and m3 are not in F."
+ },
+ "n_csx07_46eb6c_9505bfeb_d1": {
+  "nudge": "With load low, the multiplexer passes each flip-flop's own output back to its input.",
+  "step": "Think about what the clock edge then loads into each flip-flop. Rule out A: external inputs are loaded only when load is 1."
+ },
+ "n_csx07_46eb6c_95321c41_d1": {
+  "nudge": "A maxterm group records where the function is 0, and the sum term reflects that.",
+  "step": "For each variable in the group, decide whether it is 0 or 1 across the whole group. Rule out D: a product term is the wrong form for a product-of-sums expression."
+ },
+ "n_csx07_46eb6c_95bb7683_d1": {
+  "nudge": "Which block adds a constant to the PC to find the next instruction address?",
+  "step": "The sequential next address needs an adder. Rule out A: the ALU computes results for the instruction, not the PC increment."
+ },
+ "n_csx07_46eb6c_960daf04_d1": {
+  "nudge": "Step 3 assigns the binary codes. Think about what the next step writes.",
+  "step": "Consider which step uses the binary codes in place of the state names. Rule out D: the logic diagram is the last step."
+ },
+ "n_csx07_46eb6c_9671f767_d1": {
+  "nudge": "With load low, the register keeps its value on clock edges. With load high it takes the external inputs.",
+  "step": "Track the register after each of the three edges. Rule out C: nothing clears the register."
+ },
+ "n_csx07_46eb6c_96cc2249_d1": {
+  "nudge": "Use postulate 2a with x equal to 0, and postulate 5a.",
+  "step": "Work out what 0 plus its complement must equal, then deduce the complement of 0. Rule out C: x is a variable, not a constant."
+ },
+ "n_csx07_46eb6c_97be5258_d1": {
+  "nudge": "Add the address cycle, the one DRAM access (the four banks run together), and the word transfers.",
+  "step": "Work out the bus cycles for each step and add them together."
+ },
+ "n_csx07_46eb6c_98cc0e8a_d1": {
+  "nudge": "A down counter passes a borrow, not a carry, from one stage to the next.",
+  "step": "Think about which output of the previous stage the next stage uses when counting down. Rule out D: a constant 1 would toggle every stage on every pulse."
+ },
+ "n_csx07_46eb6c_99542aa9_d1": {
+  "nudge": "The prefix gives the width and the letter b gives the base.",
+  "step": "Read the digits as binary and add the values of the bits that are 1."
+ },
+ "n_csx07_46eb6c_9bd9edbc_d1": {
+  "nudge": "Feedback from an output into its own logic can keep a value.",
+  "step": "Think about what that means for whether the output depends on past inputs. Rule out C: that describes a combinational circuit, which the feedback rules out."
+ },
+ "n_csx07_46eb6c_9e45c996_d1": {
+  "nudge": "The clock must be slow enough for the logic between flip-flops to settle.",
+  "step": "Think about what the combinational logic must finish before the next pulse arrives. Rule out D: the supply voltage does not set this timing rule."
+ },
+ "n_csx07_46eb6c_9f1e65d1_d1": {
+  "nudge": "For any two numbers, consider how many of the three comparison relations can be true together.",
+  "step": "Think about whether any two of greater than, equal and less than can hold at once. Rule out A: one relation is always true."
+ },
+ "n_csx07_46eb6c_a017bbd6_d1": {
+  "nudge": "A latch that is open during the pulse can pass its new output back into its own inputs.",
+  "step": "Think about what changes while the clock is high. Rule out B: latches store both 0 and 1."
+ },
+ "n_csx07_46eb6c_a10d39ed_d1": {
+  "nudge": "A combinational element's output depends only on its present inputs.",
+  "step": "Check which element stores state. Rule out C: a register stores state, so it is sequential."
+ },
+ "n_csx07_46eb6c_a2e32f1a_d1": {
+  "nudge": "Find which minterms the data input for A equal 0, B equal 1, C equal 0 covers, and what F does across them.",
+  "step": "Check F on minterms 4 and 5. Rule out A: D gives F equal to 0 on minterm 4."
+ },
+ "n_csx07_46eb6c_a38121df_d1": {
+  "nudge": "Memory is one word wide, so each word needs its own memory access.",
+  "step": "Add the address cycle, four memory accesses, and four word transfers."
+ },
+ "n_csx07_46eb6c_a3c62234_d1": {
+  "nudge": "In a stored-program computer, a program is just data in memory.",
+  "step": "Think about what tools can do when code and data share the same memory. Rule out D: programs run from memory."
+ },
+ "n_csx07_46eb6c_a40da8a4_d1": {
+  "nudge": "Each MIPS instruction is a fixed number of bytes long.",
+  "step": "Work out how many bytes one instruction occupies, and move the PC by that amount. Rule out D: adding eight would skip an instruction."
+ },
+ "n_csx07_46eb6c_a666d001_d1": {
+  "nudge": "A serial transfer uses the output of A to feed B, and loops A's output back into A.",
+  "step": "Trace each register's input and output connections. Rule out D: a parallel transfer is not a serial connection."
+ },
+ "n_csx07_46eb6c_a76f378a_d1": {
+  "nudge": "Find the smallest number of bits whose powers of two cover 36 codes.",
+  "step": "Check the powers of two around 36 and pick the first one large enough."
+ }
+}

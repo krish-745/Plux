@@ -1,0 +1,202 @@
+{
+  "n_cex01_3524c2_f7a48cea_d1": {
+    "nudge": "A line parallel to a projection plane appears at true length on that plane.",
+    "step": "Turning the plan parallel to XY makes the line parallel to VP. Consider what its elevation then reveals about length and inclination."
+  },
+  "n_cex01_3524c2_fb229dfd_d1": {
+    "nudge": "A line viewed along its direction collapses in projection.",
+    "step": "The line is perpendicular to HP and parallel to VP. Apply each relation separately to the plan and elevation."
+  },
+  "n_cex01_628c6e_0d5e4fcd_d1": {
+    "nudge": "Each generator becomes a straight radial line in the development.",
+    "step": "Follow a line on the cone from the apex to the base rim. Its true length becomes the radius of the unfolded sector."
+  },
+  "n_cex01_628c6e_655523d0_d1": {
+    "nudge": "Join the centre to two neighbouring corners.",
+    "step": "The six central triangles are equilateral, so compare a side with the circumradius. Opposite corners lie across the diameter."
+  },
+  "n_cex01_628c6e_8eb35b31_d1": {
+    "nudge": "Think of cutting the surface and opening it without stretching.",
+    "step": "The operation preserves the surfaces in a flat layout. Compare this with a projection, which records a view instead."
+  },
+  "n_cex01_628c6e_95243d83_d1": {
+    "nudge": "An unfolded surface preserves distances along its edges.",
+    "step": "The projection shortens the slanted edge. Find the actual edge length before transferring it to the flat pattern."
+  },
+  "n_cex01_628c6e_bdb03d36_d1": {
+    "nudge": "Form a right triangle using the pyramid height and the centre-to-corner distance.",
+    "step": "Half the square's diagonal is 30 divided by the square root of 2. Combine that distance with the 40 mm height using Pythagoras."
+  },
+  "n_cex01_9a663a_197d1f4b_d1": {
+    "nudge": "The projection on VP uses the inclination to VP.",
+    "step": "Multiply the true length by the cosine of its 45-degree inclination to VP and round the result."
+  },
+  "n_cex01_9a663a_198e2882_d1": {
+    "nudge": "A projection on a parallel plane shows the full length.",
+    "step": "The line is parallel to VP and has changing height. Determine what its elevation reveals about length and inclination."
+  },
+  "n_cex01_9a663a_1ef66f02_d1": {
+    "nudge": "The top projection uses the angle with HP.",
+    "step": "Multiply 75 mm by the cosine of 30 degrees, then compare the result with the choices."
+  },
+  "n_cex01_9a663a_5353f9e3_d1": {
+    "nudge": "Compare the denominators in the tangents of the true and apparent angles.",
+    "step": "If z is the height difference, tan(theta) uses the plan length as denominator, while tan(alpha) uses its XY component. Compare those lengths."
+  },
+  "n_cex01_9a663a_6d55693e_d1": {
+    "nudge": "The top-view length is the adjacent component of the true length.",
+    "step": "Set cos(theta) = 30/50 and take the inverse cosine in degrees."
+  },
+  "n_cex01_9a663a_9c000f6d_d1": {
+    "nudge": "A segment parallel to HP appears at full length in its projection on HP.",
+    "step": "The segment is perpendicular to VP, so its elevation collapses. Consider the view projected onto the other plane."
+  },
+  "n_cex01_9a663a_bbdcbc8f_d1": {
+    "nudge": "Relate the plan length to the true length using cosine.",
+    "step": "Write 40 = true length times cos(30 degrees). Divide by the cosine and round."
+  },
+  "n_cex01_9a663a_c1a9f60f_d1": {
+    "nudge": "Resolve the two views into shared XY, height and depth components.",
+    "step": "The elevation gives XY = 55 cos 50 degrees and height = 55 sin 50 degrees. Use the plan angle to find depth, then combine all three components."
+  },
+  "n_cex01_9a663a_c9198b4d_d1": {
+    "nudge": "Use the relationship between elevation length and inclination to VP.",
+    "step": "Set cos(phi) = 65/90 and take the inverse cosine in degrees, rounding to one decimal place."
+  },
+  "n_cex01_9a663a_d0895eec_d1": {
+    "nudge": "The coordinate differences are mutually perpendicular.",
+    "step": "Subtract the two heights and the two depths. Combine those differences with the projector separation using the three-dimensional distance formula."
+  },
+  "n_cex01_9a663a_d2c0afac_d1": {
+    "nudge": "A nonzero inclination to a plane foreshortens a line projected on that plane.",
+    "step": "Apply the cosine projection rule once for HP and once for VP. Compare each projected length with the true length."
+  },
+  "n_cex01_9a663a_da763b6e_d1": {
+    "nudge": "The plan, elevation and profile labels use different numbers of primes.",
+    "step": "The plan uses none and elevation uses one. Apply the profile-view convention to the lowercase point label."
+  },
+  "n_cex01_9a663a_e8c8dd80_d1": {
+    "nudge": "Both endpoints have the same position in the projection onto HP.",
+    "step": "Think of looking along the line's direction: its projected endpoints coincide. Compare that result with the choices."
+  },
+  "n_cex01_9a663a_ea69bb9b_d1": {
+    "nudge": "A view shows true length when the line is parallel to its receiving plane.",
+    "step": "Neither view is aligned with XY. Consider whether either reference plane is parallel to the line and how rotation can reveal its length."
+  },
+  "n_cex01_b7b3b1_03c601cd_d1": {
+    "nudge": "A trace is the intersection of the plane with a reference plane.",
+    "step": "Sketch a plane perpendicular to both HP and VP, then unfold the reference planes. Compare the two intersection lines with XY."
+  },
+  "n_cex01_b7b3b1_0b510ab5_d1": {
+    "nudge": "The horizontal trace lies on HP.",
+    "step": "In elevation, HP appears edge-on as the reference line. Locate the projection of a point that lies in HP."
+  },
+  "n_cex01_b7b3b1_0f63e256_d1": {
+    "nudge": "Begin with the surface parallel to the plane on which it will show its true shape.",
+    "step": "The eventual inclination is to VP. Choose the initial position that gives an undistorted projection onto VP."
+  },
+  "n_cex01_b7b3b1_1fb989d2_d1": {
+    "nudge": "Tilting a circle foreshortens it in one direction.",
+    "step": "One diameter remains unshortened while the perpendicular diameter is projected at reduced length. Identify the resulting curve."
+  },
+  "n_cex01_b7b3b1_2748dab4_d1": {
+    "nudge": "A surface perpendicular to HP appears edge-on in plan.",
+    "step": "The plane's VP inclination sets the angle of that edge-on projection to XY. Combine the shape and orientation."
+  },
+  "n_cex01_b7b3b1_27c2074d_d1": {
+    "nudge": "The first construction stage places the surface parallel to HP.",
+    "step": "A plane parallel to its receiving plane projects without distortion. Identify the view projected onto HP."
+  },
+  "n_cex01_b7b3b1_27cef1ed_d1": {
+    "nudge": "The horizontal trace is where the plane meets HP.",
+    "step": "A plane parallel to VP intersects HP along a line at constant depth. Determine its direction relative to XY."
+  },
+  "n_cex01_b7b3b1_54da952c_d1": {
+    "nudge": "A plane trace is named for the reference plane it intersects.",
+    "step": "Here the intersection is with HP. Match that plane to the trace terminology."
+  },
+  "n_cex01_b7b3b1_62b4f399_d1": {
+    "nudge": "The resting side lies in HP, so its plan shows its true direction.",
+    "step": "Use the side's stated inclination to VP for its angle to xy in plan. The other angle describes the surface tilt."
+  },
+  "n_cex01_b7b3b1_6f72754c_d1": {
+    "nudge": "A plane parallel to one reference plane does not intersect it.",
+    "step": "Consider whether it meets HP and VP separately, then determine the direction of any resulting trace relative to xy."
+  },
+  "n_cex01_b7b3b1_7cf38493_d1": {
+    "nudge": "A plane perpendicular to VP appears edge-on in elevation.",
+    "step": "The resulting line shows the plane's inclination to HP against xy. Combine the line shape with the stated tilt."
+  },
+  "n_cex01_b7b3b1_8568a295_d1": {
+    "nudge": "The vertical trace is the intersection with VP.",
+    "step": "The given plane has constant height above HP. Find where a plane at that height crosses VP and compare with xy."
+  },
+  "n_cex01_b7b3b1_aed4c6bb_d1": {
+    "nudge": "A line parallel to HP has a true-length plan.",
+    "step": "Calculate the square diagonal from its two 50 mm sides using Pythagoras. Since it is parallel to HP, its plan has that length."
+  },
+  "n_cex01_b7b3b1_b80f60ac_d1": {
+    "nudge": "A line trace is named for the reference plane it meets.",
+    "step": "Extend the line if necessary and identify its intersection with HP. Compare this definition with the choices."
+  },
+  "n_cex01_b7b3b1_bc1a1333_d1": {
+    "nudge": "In first-angle projection the front portion of HP is folded downward.",
+    "step": "The plane is at constant depth in front of VP. Transfer that depth to the plan after HP is unfolded."
+  },
+  "n_cex01_b7b3b1_ddf809c9_d1": {
+    "nudge": "A face parallel to a projection plane is undistorted in that view.",
+    "step": "The surface is parallel to VP. Identify the projection made on VP and compare it with the edge-on view on HP."
+  },
+  "n_cex01_b7b3b1_eae1f93a_d1": {
+    "nudge": "The plan is an edge-on line whose span is the horizontal width of the hexagon.",
+    "step": "For a regular hexagon with a horizontal side, the opposite extreme corners are each one side-length from the centre. Add those spans."
+  },
+  "n_cex01_b7b3b1_ef30c098_d1": {
+    "nudge": "The vertical diameter remains full length; the other direction is foreshortened.",
+    "step": "Multiply the horizontal diameter by the cosine of the plane's inclination to VP. Compare that length with the full vertical diameter."
+  },
+  "n_cex01_b7b3b1_f0be7b54_d1": {
+    "nudge": "An inclined surface is foreshortened in plan unless it is edge-on.",
+    "step": "The plane is neither parallel nor perpendicular to HP. Project its corners to HP and consider how the outline changes."
+  },
+  "n_cex01_b7b3b1_f3e41672_d1": {
+    "nudge": "Start with the inclined surface parallel to the reference plane, then arrange the edge for the later rotation.",
+    "step": "Place the surface parallel to HP to draw its true shape. Choose an initial edge direction that allows the subsequent VP inclination to be constructed."
+  },
+  "n_cex01_b7b3b1_fc97126e_d1": {
+    "nudge": "A surface perpendicular to VP is seen edge-on in elevation.",
+    "step": "Its edge-on line shows the stated inclination to HP against xy. Match both the projection shape and angle."
+  },
+  "n_cex01_c43db4_00004607_d1": {
+    "nudge": "Each trace is the intersection with one of the reference planes.",
+    "step": "Sketch both intersections and unfold HP into VP. Check whether the two traces align and how they meet xy."
+  },
+  "n_cex01_c43db4_1116553f_d1": {
+    "nudge": "The surface projects edge-on onto VP.",
+    "step": "In elevation its line measures the inclination to HP against xy. Use the given tilt without substituting its complement."
+  },
+  "n_cex01_c43db4_1407c39f_d1": {
+    "nudge": "Tilting the circular surface foreshortens one diameter in plan.",
+    "step": "Project the circle onto HP: one direction retains its extent and another is shortened. Identify the resulting outline."
+  },
+  "n_cex01_c43db4_16143ef2_d1": {
+    "nudge": "A surface parallel to a projection plane is shown without foreshortening.",
+    "step": "VP receives the elevation. Determine which view shows the full outline when the surface is parallel to that plane."
+  },
+  "n_cex01_c43db4_23ff352c_d1": {
+    "nudge": "A plane trace is an intersection line with a reference plane.",
+    "step": "Assess each statement by identifying the plane being intersected and the dimension of the intersection."
+  },
+  "n_cex01_c43db4_2983a222_d1": {
+    "nudge": "The surface appears edge-on in its projection onto HP.",
+    "step": "The resulting plan line is measured against xy. Relate that angle to the plane's inclination to VP."
+  },
+  "n_cex01_c43db4_3cd8c402_d1": {
+    "nudge": "After the first tilt, inspect which reference plane sees the surface edge-on.",
+    "step": "The second stage changes the HP inclination while retaining the chosen edge alignment. Identify the projection that collapses to a line."
+  },
+  "n_cex01_c43db4_6a3bdb24_d1": {
+    "nudge": "The initial stage draws the true shape before tilting.",
+    "step": "Place the surface parallel to the plane to which the final inclination is specified, and then perform the tilt."
+  }
+}
