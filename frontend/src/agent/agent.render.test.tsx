@@ -1,19 +1,29 @@
 // @vitest-environment happy-dom
 /* The agent's parts render without WebGL, a microphone or a model, and the voice room works in text alone (VOX-05). */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import '@/funda/register'
 import { Mvp } from '@/mvp/edition'
 import { dock } from '@/mvp/dock'
 import AgentSidebar from './AgentSidebar'
+import FullScreenChat from './FullScreenChat'
 import { agent, ask, clearAgent, closeAgent } from './agent'
 import { Beam, Sweep, Voice } from './fx'
 import VoiceRoom, { VoiceOrb, useCall, type Exchange } from './VoiceRoom'
+
+beforeAll(() => {
+  Element.prototype.getAnimations ??= () => []
+  Element.prototype.scrollIntoView ??= () => {}
+  HTMLElement.prototype.showPopover ??= () => {}
+  HTMLElement.prototype.hidePopover ??= () => {}
+})
 
 beforeEach(() => {
   vi.useFakeTimers()
   clearAgent()
   closeAgent()
+  agent.fx.fullscreen = 0
+  agent.fx.sidebar = 0
   dock.asked = 0
   dock.subject = null
 })
@@ -60,10 +70,30 @@ describe('the sidebar', () => {
 
   it('Esc hands the space back and keeps the conversation', () => {
     render(<AgentSidebar />)
-    act(() => void ask('what should I improve?'))
+    act(() => void ask('open my plan'))
+    expect(agent.open).toBe(true)
     act(() => void fireEvent.keyDown(window, { key: 'Escape' }))
     expect(agent.open).toBe(false)
     expect(agent.turns).toHaveLength(1)
+  })
+})
+
+describe('full-screen chat', () => {
+  it('renders conversational answers and lets you pop over to the sidebar quietly', async () => {
+    render(
+      <Mvp.Provider value>
+        <FullScreenChat />
+      </Mvp.Provider>
+    )
+    act(() => void ask('explain heaps', null, { from: 'dock' }))
+    expect(agent.fullscreen).toBe(true)
+    expect(agent.fx.sidebar).toBe(0)
+    await act(async () => void vi.advanceTimersByTime(1000))
+    expect(screen.getByText('explain heaps')).toBeTruthy()
+    act(() => fireEvent.click(screen.getByRole('button', { name: 'Open in sidebar' })))
+    expect(agent.fullscreen).toBe(false)
+    expect(agent.open).toBe(true)
+    expect(agent.fx.sidebar).toBe(0)
   })
 })
 

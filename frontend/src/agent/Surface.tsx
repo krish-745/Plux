@@ -17,7 +17,7 @@ import { agent } from './agent'
 
 export type SurfaceLook = 'frame' | 'card' | 'push'
 export const LOOKS: SurfaceLook[] = ['frame', 'card', 'push']
-const CLOSE_MS = 460
+const CLOSE_MS = 260
 
 export function surfaceLook(): SurfaceLook {
   if (typeof location === 'undefined') return 'frame'

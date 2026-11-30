@@ -1,16 +1,22 @@
 /**
- * The agent's conversation (sidebar, multi-turn). A prompt sent from the dock becomes a turn here; the sidebar shows
- * the conversation on the left while the product surface stays live on the right, and Plux acts on that surface:
- * it opens the place the answer lives in and points at the thing it changed. Every act has Undo.
+ * The agent's conversation (full-screen chat or left sidebar, multi-turn).
  *
- * `turn()` in `src/mvp/dock.ts` stays the single source of what a prompt does (it files the note, drafts the change,
- * counts the ask). This store only remembers the turns, works out where on the surface each one lands (`actOf`), and
- * takes it back. Pure apart from `location.hash`, so it has tests (`agent.test.ts`).
+ * A prompt sent from the dock is classified by intent (`classifyIntent`):
+ * - Prompts that interact with or guide the student into the product (filing a note, drafting a plan change,
+ *   opening a Board lesson or section) go directly to the left **sidebar** with the orange border beam & surface wave
+ *   while Plux acts on the live right-hand surface.
+ * - Conversational prompts that talk back and answer inline (explanations, card summaries, readiness, Q&A) open
+ *   **full-screen chat** with the bottom-up orange wave / border beam animation.
+ *
+ * Switching manually from full-screen chat to the sidebar (`popToSidebar`) moves the conversation over quietly
+ * without re-playing the border beam animation.
  */
 import { proxy, ref } from 'valtio/vanilla'
 import { aboutSubject, dock, turn, type Subject, type Turn } from '@/mvp/dock'
 import { find, undo as undoChange } from '@/mvp/log'
 import { notebook, uncapture } from '@/mvp/notebook'
+
+export type PromptIntent = 'chat' | 'app'
 
 /** What Plux did on the surface for one turn: where it went, what it points at, and the words on the tool card. */
 export interface Act {
@@ -32,17 +38,26 @@ export interface AgentTurn {
   t: Turn
   about: Subject | null
   act: Act | null
+  intent: PromptIntent
   /** Taken back with Undo. */
   undone: boolean
-  /** Streamed once; reopening the sidebar shows it whole. */
+  /** Streamed once; reopening or switching views shows it whole. */
   seen: boolean
 }
 
 export const agent = proxy({
   /** The sidebar is open and the surface has made room for it. */
   open: false,
+  /** Full-screen chat is open (conversational answers). */
+  fullscreen: false,
+  /** Whether the bottom dock prompt bar is open on /mvp. */
+  promptOpen: false,
+  /** Dock capsule bounds, used as origin for the prompt wave and prompt flight. */
+  promptAnchor: null as DOMRect | null,
+  /** Bumps ONLY on prompt-driven openings so manual view toggles (e.g. full screen -> sidebar) skip the border beam. */
+  fx: { fullscreen: 0, sidebar: 0 },
   turns: [] as AgentTurn[],
-  /** Plux is working on the newest turn: the sidebar and the target glow. Presentation only. */
+  /** Plux is working on the newest turn: the sidebar/compose beam and the target glow. Presentation only. */
   working: false,
   /** The element Plux is acting on, found on the surface after it moved there. */
   target: null as Element | null,
@@ -58,9 +73,14 @@ export const agent = proxy({
 export function point(el: Element | null) {
   agent.target = el ? ref(el) : null
 }
-/** Remembers where the prompt was typed, for the flight into the sidebar. */
+/** Remembers where the prompt was typed, for the flight into the conversation. */
 export function launchedFrom(r: DOMRect | null) {
   agent.from = r ? ref(r) : null
+}
+/** Tracks whether the bottom dock prompt bar is open and its last resting/open rectangle. */
+export function setPromptState(open: boolean, rect?: DOMRect | null) {
+  agent.promptOpen = open
+  if (rect !== undefined) agent.promptAnchor = rect ? ref(rect) : null
 }
 
 let ids = 0
@@ -70,7 +90,7 @@ const place = (h: string) => h.split('/')[0] ?? ''
 const PLACE_WORD: Record<string, string> = { today: 'Today', map: 'your plan', board: 'the Board', arena: 'Arena', notebook: 'your notebook', you: 'You' }
 
 /** Where a turn lands on the surface. A capture opens the notebook on the new note, a drafted change opens Today on
- *  its card, a lesson opens the Board. Words, cards, a blocked request and a capped day stay in the sidebar. */
+ *  its card, a lesson opens the Board, a section step guides there. Words, cards, blocked requests and capped days stay in chat. */
 export function actOf(t: Turn, from = here()): Act | null {
   if (t.kind === 'captured') {
     const b = notebook.blocks.find((x) => x.id === t.block)
@@ -82,26 +102,54 @@ export function actOf(t: Turn, from = here()): Act | null {
   if (r.kind === 'lesson') return { kind: 'open', href: `board/${r.card}`, doing: 'Finding a board lesson', done: `Opened ${r.title} on the Board`, from }
   if (r.kind === 'step') {
     const to = r.href.replace(/^#/, '')
-    return { kind: 'open', href: to, doing: 'Checking your plan', done: `Opened ${PLACE_WORD[place(to)] ?? 'it'}`, from }
+    const dest = PLACE_WORD[place(to)] ?? 'it'
+    const guide = to === 'map' || to === 'arena' || to === 'notebook' || to === 'you' || to.startsWith('today/') || to === 'board'
+    return {
+      kind: 'open',
+      href: to,
+      doing: guide ? `Opening ${dest}` : 'Checking your plan',
+      done: `Opened ${dest}`,
+      from
+    }
   }
   return null
 }
 
-/** Sends a prompt: runs the turn, remembers it, opens the sidebar and moves the surface to where the answer lives. */
-export function ask(raw: string, subject: Subject | null = dock.subject): AgentTurn | null {
+/** Classifies whether a prompt interacts with / guides into the app ('app' -> sidebar) or asks for a conversational
+ *  answer ('chat' -> full-screen chat). Pure, so routing is deterministic and testable. */
+export function classifyIntent(_raw: string, _t: Turn, act: Act | null): PromptIntent {
+  return act ? 'app' : 'chat'
+}
+
+/** Sends a prompt: runs the turn, classifies intent, and routes to full-screen chat or the sidebar. */
+export function ask(raw: string, subject: Subject | null = dock.subject, opts?: { from?: 'dock' | 'fullscreen' | 'sidebar' }): AgentTurn | null {
   const q = raw.trim()
   if (!q) return null
+  const source = opts?.from ?? (agent.open ? 'sidebar' : agent.fullscreen ? 'fullscreen' : 'dock')
   const about = subject && aboutSubject(q, subject) ? { ...subject } : null
   const t = turn(q, subject)
   const act = actOf(t)
-  const at: AgentTurn = { id: `at-${++ids}`, q, t: ref(t), about, act, undone: false, seen: false }
+  const intent = classifyIntent(q, t, act)
+  const at: AgentTurn = { id: `at-${++ids}`, q, t: ref(t), about, act, intent, undone: false, seen: false }
   agent.turns.push(at)
-  agent.open = true
+  if (source === 'sidebar') {
+    agent.open = true
+    agent.fullscreen = false
+  } else if (intent === 'app') {
+    const wasSidebar = agent.open
+    agent.open = true
+    agent.fullscreen = false
+    if (!wasSidebar) agent.fx.sidebar += 1
+  } else {
+    agent.fullscreen = true
+    agent.open = false
+    if (source === 'dock') agent.fx.fullscreen += 1
+  }
   agent.working = !!act || t.kind === 'reply'
   return at
 }
 
-/** Moves the surface for a turn's act. Called by the sidebar once the tool line has had its moment. */
+/** Moves the surface for a turn's act. Called once the tool line has had its moment. */
 export function perform(a: Act) {
   if (typeof location === 'undefined') return
   if (place(here()) !== place(a.href) || here() !== a.href) {
@@ -129,11 +177,28 @@ export function undoTurn(id: string) {
 }
 
 export function openAgent() {
+  agent.fullscreen = false
   agent.open = true
+  agent.fx.sidebar += 1
+}
+/** Pops full-screen chat over into the sidebar quietly — never triggers the border beam animation. */
+export function popToSidebar() {
+  launchedFrom(null)
+  agent.target = null
+  agent.fullscreen = false
+  agent.open = true
+}
+/** Expands the sidebar into full-screen chat quietly without re-firing the submit beam. */
+export function expandToFullScreen() {
+  launchedFrom(null)
+  agent.target = null
+  agent.open = false
+  agent.fullscreen = true
 }
 /** Hands the space back. The conversation stays, so reopening picks it up. */
 export function closeAgent() {
   agent.open = false
+  agent.fullscreen = false
   agent.working = false
   agent.target = null
 }

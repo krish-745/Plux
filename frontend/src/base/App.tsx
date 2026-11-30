@@ -58,7 +58,7 @@ import NotebookScreen from '@/mvp/NotebookScreen'
 import Switcher from '@/studio/Switcher'
 import AgentLayer from '@/agent/AgentLayer'
 import Surface from '@/agent/Surface'
-import { closeAgent } from '@/agent/agent'
+import { agent, closeAgent } from '@/agent/agent'
 import { MvpDials, mvpDials } from '@/mvp/mvpDials'
 
 const SCREENS = [
@@ -110,7 +110,7 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
     document.documentElement.dataset.screen = screen
   }, [screen])
   /* G1: on /mvp the screen strip and the dials are dev tools, shown only with ?dev in the URL. Every screen still opens by its hash. */
-  useTrack(look, mvpDials)
+  useTrack(look, mvpDials, agent)
   const [dev] = useState(() => {
     if (!mvp) return true
     const q = new URLSearchParams(location.search)
@@ -132,7 +132,7 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
     <Mvp.Provider value={mvp}>
       {inApp && (
         <div className="app-stage">
-          {look.look !== 'desk' ? <Sky /> : look.ground === 'toner' ? <DeskGround /> : <AsciiField />}
+          {look.look !== 'desk' ? <Sky still={mvp && (agent.promptOpen || agent.fullscreen || agent.talk)} /> : look.ground === 'toner' ? <DeskGround /> : <AsciiField />}
         </div>
       )}
       {mvp ? (

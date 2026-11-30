@@ -14,7 +14,7 @@
  */
 import { BorderBeam, type BorderBeamProps } from 'border-beam'
 import { VoiceBeam, type VoiceBeamLevel } from 'voice-glow'
-import { DistortionWave, type DistortionWaveHandle } from 'distortion-waves'
+import { DistortionWave, type DistortionWaveHandle, type PlayOptions, type WaveStyleInput } from 'distortion-waves'
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type ReactNode } from 'react'
 import { useTrack } from '@/base/store'
 import { mvpDials } from '@/mvp/mvpDialState'
@@ -23,6 +23,19 @@ import { mvpDials } from '@/mvp/mvpDialState'
 export const GLOW = ['#f0b36a', '#e9876b', '#d8a25e', '#96c5f9', '#7fa8f0']
 /** The wave's palette: one warm colour; the library lightens it ahead of the front and deepens it behind. */
 export const WAVE = '#e9a066'
+/** Fast, punchy wave timing (~0.9s total, 30ms launch) so prompt submissions never feel sluggish. */
+export const FAST_WAVE: WaveStyleInput = {
+  anticipation: 0.03,
+  travel: 0.72,
+  linger: -0.2,
+  rimFade: 0.88,
+  hairlineLinger: 0.14,
+  hairlineFade: 0.72,
+  particleLife: 0.84,
+  particleCount: 28,
+  blur: 10,
+  strength: 0.92
+}
 
 const mq = (q: string) => (typeof matchMedia === 'function' ? matchMedia(q) : null)
 
@@ -61,7 +74,25 @@ export function hasWebGL2() {
 
 /* ---------- Beam ---------- */
 
-export function Beam({ active, children, size = 'md', strength = 0.85, bright = 1.3, className }: { active: boolean; children: ReactNode; size?: BorderBeamProps['size']; strength?: number; bright?: number; className?: string }) {
+export function Beam({
+  active,
+  children,
+  size = 'md',
+  strength = 0.85,
+  bright = 1.25,
+  duration = 1.05,
+  borderRadius,
+  className
+}: {
+  active: boolean
+  children: ReactNode
+  size?: BorderBeamProps['size']
+  strength?: number
+  bright?: number
+  duration?: number
+  borderRadius?: number
+  className?: string
+}) {
   useTrack(mvpDials)
   const reduced = useReducedMotion()
   const hidden = useHidden()
@@ -73,8 +104,22 @@ export function Beam({ active, children, size = 'md', strength = 0.85, bright = 
         {children}
       </div>
     )
+  /* staticColors avoids per-frame CSS filter: hue-rotate() + blur() repaints across large surfaces. */
   return (
-    <BorderBeam className={className} size={size} colorVariant="sunset" theme="dark" hueRange={40} saturation={1.15} brightness={bright} glowSize={bright > 1.3 ? 1.3 : 1} strength={power} active={active && !hidden && power > 0}>
+    <BorderBeam
+      className={className}
+      size={size}
+      colorVariant="sunset"
+      theme="dark"
+      staticColors
+      duration={duration}
+      saturation={1.15}
+      brightness={bright}
+      glowSize={0.75}
+      borderRadius={borderRadius}
+      strength={power}
+      active={active && !hidden && power > 0}
+    >
       {children}
     </BorderBeam>
   )
@@ -111,20 +156,39 @@ export function Voice({ children, level, stream, thinking = false, active = true
 /* ---------- Sweep ---------- */
 
 export interface SweepHandle {
-  play: () => void
+  play: (opts?: PlayOptions) => void
+  reset: () => void
 }
 
 /** A wave of our glow across whatever box it sits in, colour only. It's a transparent layer that never takes a
  *  click. Without WebGL 2, or with reduced motion, it does nothing: the view change itself is the crossfade. */
-export const Sweep = forwardRef<SweepHandle, { type?: 'horizontal' | 'vertical' | 'center'; className?: string }>(function Sweep({ type = 'horizontal', className }, ref) {
+export const Sweep = forwardRef<
+  SweepHandle,
+  { type?: 'horizontal' | 'vertical' | 'center'; cornerRadius?: number; waveStyle?: WaveStyleInput; resolution?: number; className?: string }
+>(function Sweep({ type = 'horizontal', cornerRadius, waveStyle, resolution = 1, className }, ref) {
   const wave = useRef<DistortionWaveHandle>(null)
+  const playOpts = useRef<PlayOptions | undefined>(undefined)
   const reduced = useReducedMotion()
   const hidden = useHidden()
   const ok = !reduced && hasWebGL2()
   const [run, setRun] = useState(0)
-  useImperativeHandle(ref, () => ({ play: () => ok && !hidden && setRun((n) => n + 1) }), [ok, hidden])
+  useImperativeHandle(
+    ref,
+    () => ({
+      play: (opts) => {
+        if (!ok || hidden) return
+        playOpts.current = opts
+        setRun((n) => n + 1)
+      },
+      reset: () => {
+        setRun(0)
+        wave.current?.reset()
+      }
+    }),
+    [ok, hidden]
+  )
   useEffect(() => {
-    if (run) wave.current?.play()
+    if (run) wave.current?.play(playOpts.current)
   }, [run])
   if (!ok) return null
   return (
@@ -133,6 +197,9 @@ export const Sweep = forwardRef<SweepHandle, { type?: 'horizontal' | 'vertical' 
       className={className ? `ag-sweep ${className}` : 'ag-sweep'}
       aria-hidden="true"
       type={type}
+      cornerRadius={cornerRadius}
+      waveStyle={{ ...FAST_WAVE, ...waveStyle }}
+      resolution={resolution}
       capture={false}
       prewarm={false}
       live={false}

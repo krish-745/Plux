@@ -117,6 +117,23 @@ export function reply(raw: string): Reply {
   if (has(text, /next|what should i|plan my week|today|now/) && top)
     return { kind: 'step', text: has(text, /week/) ? 'Your week is on Plan, a day at a time. Here’s today’s part.' : opener(v, 'One thing, for the time you have:', 'Next:', 'Do this next:'), title: wordsFor(top).title, href: stockFor(top.id) ? `#board/${top.id}` : '#board', cites: [`${top.t}: ${top.ev}`, RULE_WORD[top.why]] }
 
+  // Section guiding & app navigation requests: route the student straight to that place in the product.
+  const NAV_VERB = /\b(open|show|go to|take me to|take me|navigate to|view|guide me to|switch to|start|back to)\b/
+  if (NAV_VERB.test(text)) {
+    const guides: { re: RegExp; title: string; href: string; text: string; cite: string }[] = [
+      { re: /\b(plan|roadmap|week|degree|schedule|map)\b/, title: 'Plan', href: '#map', text: 'Here’s your plan, showing how every skill connects across the term.', cite: 'Your plan' },
+      { re: /\b(arena|mock(?: interview)?|interview|speak(?:ing)?)\b/, title: 'Arena', href: '#arena', text: 'Opening the Arena so you can start a room or timed mock.', cite: 'Arena' },
+      { re: /\b(notebook|notes)\b/, title: 'Notebook', href: '#notebook', text: 'Opening your notebook.', cite: 'Your notebook' },
+      { re: /\b(changes|what changed)\b/, title: 'Today’s changes', href: '#today/changes', text: 'Opening today’s changes so you can approve or undo them.', cite: 'Change log' },
+      { re: /\b(cards|deck)\b/, title: 'Your cards', href: '#today/cards', text: 'Opening your skill cards.', cite: 'Your cards' },
+      { re: /\b(you|profile|settings|progress|beliefs)\b/, title: 'You', href: '#you', text: 'Opening your You page with proof, beliefs and preferences.', cite: 'Your profile' },
+      { re: /\b(board|lessons?)\b/, title: 'Board', href: '#board', text: 'Opening the Board.', cite: 'The Board' },
+      { re: /\b(home|today)\b/, title: 'Today', href: '#today', text: 'Taking you back to Today.', cite: 'Today' }
+    ]
+    const hit = guides.find((g) => g.re.test(text))
+    if (hit) return { kind: 'step', text: hit.text, title: hit.title, href: hit.href, cites: [hit.cite] }
+  }
+
   // PROF-09: not in the knowledge base, said plainly, with the part we do have.
   return { kind: 'words', text: 'That’s outside what I have on file. I can answer from your cards, your plan and the courses in the catalogue: try “what should I improve?”, “why this order?” or “explain recursion”.', cites: [] }
 }

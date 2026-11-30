@@ -13,7 +13,9 @@ import { theme } from './theme'
 import ChangesTray, { TrayPicker, type TrayLook } from '@/mvp/ChangesTray'
 import { useMvp } from '@/mvp/edition'
 import { SUBJECT_WORD, dock, readDevFlags, subjectOf, subjectOfText } from '@/mvp/dock'
-import { agent, ask, launchedFrom } from '@/agent/agent'
+import { agent, ask, launchedFrom, setPromptState } from '@/agent/agent'
+import { Beam } from '@/agent/fx'
+import { mvpDials } from '@/mvp/mvpDialState'
 import { waiting } from '@/mvp/tray'
 import { log } from '@/mvp/log'
 import { notebook } from '@/mvp/notebook'
@@ -21,10 +23,11 @@ import { notebook } from '@/mvp/notebook'
 const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
 
 export default function TopBar({ screen }: { screen: string }) {
-  useTrack(journey, theme, logo, dock, log, notebook)
+  useTrack(journey, theme, logo, dock, log, notebook, mvpDials)
   const chips = persona().chips
   const guide = useRef<GuideHandle>(null)
   const input = useRef<HTMLInputElement>(null)
+  const dockForm = useRef<HTMLFormElement>(null)
   const [open, setOpen] = useState(false)
   const [listening, setListening] = useState(false)
   const [draft, setDraft] = useState('')
@@ -96,6 +99,7 @@ export default function TopBar({ screen }: { screen: string }) {
     const fromText = sel && subjectOfText(sel)
     if (fromText) dock.subject = fromText
     setTray(false)
+    if (mvp) setPromptState(true, dockForm.current?.getBoundingClientRect() ?? null)
     setOpen(true)
     setFocusN((n) => n + 1)
   }
@@ -103,11 +107,16 @@ export default function TopBar({ screen }: { screen: string }) {
     input.current?.blur()
     setListening(false)
     setOpen(false)
+    if (mvp) setPromptState(false)
   }
   function toggle() {
     if (live.current.open) conceal()
     else reveal()
   }
+
+  useEffect(() => {
+    if (mvp) setPromptState(open, dockForm.current?.getBoundingClientRect() ?? null)
+  }, [mvp, open])
 
   const asked = theme.asked
   const lastAsked = useRef(asked.n)
@@ -127,9 +136,11 @@ export default function TopBar({ screen }: { screen: string }) {
   function go() {
     if (!draft.trim()) return
     if (mvp) {
-      /* The prompt moves into the agent sidebar: the conversation goes on there while the product makes room. */
-      launchedFrom(input.current?.closest('form')?.getBoundingClientRect() ?? null)
-      ask(draft)
+      /* Classify the prompt: conversational answers open full-screen chat; app actions open the left sidebar. */
+      const rect = dockForm.current?.getBoundingClientRect() ?? null
+      launchedFrom(rect)
+      setPromptState(false, rect)
+      ask(draft, dock.subject, { from: 'dock' })
       setDraft('')
       conceal()
       guide.current?.feel('listening', 1200)
@@ -163,12 +174,12 @@ export default function TopBar({ screen }: { screen: string }) {
       const l = live.current
       if (!l.open || l.draft.trim() || l.listening) return
       const t = e.target as Element
-      if (!t.closest('.navp, .mascot, .mv-reply, .ag-side')) conceal()
+      if (!t.closest('.navp, .mascot, .mv-reply, .ag-side, .ag-fs, .proto-picker')) conceal()
     }
     /* NAV-02: the dock reads the page. Whatever the student last touched (a card, a note, a result) is what's selected. */
     const touch = (e: PointerEvent) => {
       const t = e.target as Element
-      if (!mvp || t.closest('.navp, .mascot, .mv-reply, .fa-tray, .mv-topnav, [data-dock-keep]')) return
+      if (!mvp || t.closest('.navp, .mascot, .mv-reply, .fa-tray, .mv-topnav, .proto-picker, [data-dock-keep]')) return
       dock.subject = subjectOf(t)
     }
     const onKey = (e: KeyboardEvent) => {
@@ -181,6 +192,7 @@ export default function TopBar({ screen }: { screen: string }) {
       }
       if (e.key === '/' && !field) {
         e.preventDefault()
+        if (mvp && agent.fullscreen) return document.getElementById('ag-fs-input')?.focus()
         if (mvp && agent.open) return document.getElementById('ag-input')?.focus()
         reveal()
       } else if (e.key === 'v' && !field) {
@@ -251,16 +263,18 @@ export default function TopBar({ screen }: { screen: string }) {
         <Guide ref={guide} size={132} tone="Moon" wakeGlyph={home ? 5.5 : 8.5} />
       </button>
 
-      {/* After Nexus Loop's veil: a bloom anchored at the bottom centre that rises over the whole page, a band of the palette riding its edge, a little chalk dust going up with it. */}
-      <div className={cx('veil', { open })} aria-hidden="true">
-        <i className="veil-pool" />
-        <i className="veil-tint" />
-        <div className="veil-rise">
-          <i className="veil-crest" />
-          <i className="veil-dust" />
+      {/* Prototype only (/): the old bottom-up veil. On /mvp, AgentLayer's PromptStage owns the heavy blur and orange effects. */}
+      {!mvp && (
+        <div className={cx('veil', { open })} aria-hidden="true">
+          <i className="veil-pool" />
+          <i className="veil-tint" />
+          <div className="veil-rise">
+            <i className="veil-crest" />
+            <i className="veil-dust" />
+          </div>
+          <i className="veil-page" />
         </div>
-        <i className="veil-page" />
-      </div>
+      )}
 
       <div className={cx('navp', { open, listening })}>
         {mvp && tray && !open && <ChangesTray key={trayN} look={trayLook} onClose={() => setTray(false)} />}
@@ -282,6 +296,7 @@ export default function TopBar({ screen }: { screen: string }) {
         </div>
         {/* One capsule the whole way: the tabs spread and blur out as it widens, and the prompt resolves in the same shape. */}
         <form
+          ref={dockForm}
           className={cx('dock navp-bar', { open })}
           style={{ '--mic-r': `${draft ? 77 : 29}px` } as CSSProperties}
           aria-label="Ask Plux"
@@ -290,6 +305,13 @@ export default function TopBar({ screen }: { screen: string }) {
             go()
           }}
         >
+          {mvp && open && mvpDials.promptLook === 'halo-sweep' && (
+            <div className="ag-dock-beam-wrap" aria-hidden="true">
+              <Beam active={open} size="md" strength={0.9} bright={1.4} borderRadius={80} className="ag-dock-beam">
+                <div className="ag-dock-beam-fill" />
+              </Beam>
+            </div>
+          )}
           {mvp ? (
             /* On /mvp the places live in the header, so the dock at rest is the dock: the tray on its left, the ask in the middle. */
             <div className="fa-dock-rest" inert={open}>

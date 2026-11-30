@@ -10,7 +10,7 @@ import type { OrbLook } from '@/agent/VoiceRoom'
 import { look, type IconSet } from '@/base/look'
 import { comeback } from './deck'
 import { dock, type ModelState } from './dock'
-import { mvpDials } from './mvpDialState'
+import { PROMPT_LOOKS, mvpDials, type PromptLook } from './mvpDialState'
 import { devData, setDevData, type DevData } from './worst'
 
 export { mvpDials } from './mvpDialState'
@@ -24,6 +24,7 @@ export function MvpDials() {
         'Toggle Just talk': { type: 'action', label: 'Toggle Just talk' },
         'Replay wave': { type: 'action', label: 'Replay wave' },
         Surface: { type: 'select', options: ['frame', 'card', 'push'], default: mvpDials.surfaceLook },
+        'Prompt fx': { type: 'select', options: PROMPT_LOOKS, default: mvpDials.promptLook },
         'Sidebar (px)': [276, 220, 380, 4],
         'Gap (px)': [16, 8, 28, 2],
         'Radius (px)': [28, 12, 40, 2],
@@ -73,6 +74,7 @@ export function MvpDials() {
 
   const prev = useRef({
     surface: v.Agent.Surface,
+    promptFx: v.Agent['Prompt fx'],
     orb: v['Voice orb'].Style,
     icons: v.Lustre.Icons,
     model: v.States.Model,
@@ -115,6 +117,10 @@ export function MvpDials() {
     if (prev.current.surface !== a.Surface) {
       prev.current.surface = a.Surface
       mvpDials.surfaceLook = a.Surface as SurfaceLook
+    }
+    if (prev.current.promptFx !== a['Prompt fx']) {
+      prev.current.promptFx = a['Prompt fx']
+      mvpDials.promptLook = a['Prompt fx'] as PromptLook
     }
     if (prev.current.orb !== v['Voice orb'].Style) {
       prev.current.orb = v['Voice orb'].Style

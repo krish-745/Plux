@@ -4,6 +4,8 @@ import type { OrbLook } from '@/agent/VoiceRoom'
 
 const SURFACE_LOOKS: SurfaceLook[] = ['frame', 'card', 'push']
 const ORB_LOOKS: OrbLook[] = ['face', 'glow', 'ring']
+export type PromptLook = 'subtle-rise' | 'orange-beam' | 'halo-sweep'
+export const PROMPT_LOOKS: PromptLook[] = ['subtle-rise', 'orange-beam', 'halo-sweep']
 
 function pickFromSearch<T extends string>(param: string, list: readonly T[], fallback: T): T {
   if (typeof location === 'undefined') return fallback
@@ -15,6 +17,7 @@ function pickFromSearch<T extends string>(param: string, list: readonly T[], fal
 export const mvpDials = proxy({
   surfaceLook: pickFromSearch('av', SURFACE_LOOKS, 'frame'),
   orbLook: pickFromSearch('ov', ORB_LOOKS, 'face'),
+  promptLook: pickFromSearch('pv', PROMPT_LOOKS, 'subtle-rise'),
   talkOrbSize: 176,
   arenaOrbSize: 96,
   beamStrength: 1
