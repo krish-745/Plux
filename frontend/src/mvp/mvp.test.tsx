@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 /* /mvp: the change log's rules, and each screen showing what the MVP adds while `/` stays as it was. */
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import '@/funda/register'
@@ -137,12 +137,17 @@ describe('/mvp screens', () => {
     expect(openChanges()[0]!.source).toMatch(/checkpoint/)
   })
   it('Admin previews impact and the time machine adds a change card', () => {
+    location.hash = '#admin/catalogue'
     mvp(<AdminScreen />)
     fireEvent.click(screen.getAllByRole('button', { name: /Edit/ })[0]!)
     // CS201 teaches Riya's Data Structures cards and nothing on the founder plan: a real count, not a made-up one.
     expect(screen.getByText('1 of 2 sample plans use CS201.')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))
     expect(screen.getByText(/1 of 2 sample plans use CS201; checked: Sem \d+ is at \d+ of 24 credits/)).toBeTruthy()
+    act(() => {
+      location.hash = '#admin'
+      window.dispatchEvent(new HashChangeEvent('hashchange'))
+    })
     const before = log.changes.length
     fireEvent.click(screen.getByRole('button', { name: /A weak quiz/ }))
     expect(log.changes.length).toBe(before + 1)

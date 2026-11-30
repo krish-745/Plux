@@ -120,8 +120,8 @@ These cut across every place. Fix them first, or every screen below needs rework
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Admin console | Elsewhere (MVP 1.1, 10 pages) | R-007, R-025 to R-027, R-036, R-039, R-053, R-246 | Works in a plain kit. Judges see it, so it needs one pass on hierarchy and the judge presets' before and after diff, not the Board look | D1 |
-| Eval lab | Missing | EVL-01 to EVL-06 | Model grid, bars, held-out, review queue. Readable tables are enough | D2 |
+| Admin console | Exists | R-007, R-025 to R-027, R-036, R-039, R-053, R-246 | On /mvp at `#admin`, plain tables in five tabs. Students and clock (+1, 3, 7 or 30 days with a simulated student and an event log; injected events); judge presets for six levers with before and after, reasons and the change card that names the edit; the lever suite run live; catalogue edits that re-check plans; the question bank by trust status with the figure flag and R3 coverage; the proof rule beside its shadow. The full MVP 1.1 set (attention feed, funnel, twins, cost) is not ported, see the handoff | — |
+| Eval lab | Exists | EVL-01 to EVL-06 | `#admin/evals`: bars that rise after two passing runs, the 12-cell model grid per call type with the default picked by code, held-out aggregates and baselines with the oracle share, and the generator-and-judge review queue. Only the lever suite runs live; the rest are sample numbers labelled so until `python -m evals` is connected | — |
 
 ## 3. What I'd do in the next two days
 
