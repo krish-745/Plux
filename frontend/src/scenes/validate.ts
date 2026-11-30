@@ -2,6 +2,7 @@
  * Every scene passes here before anything is drawn (BRD-11, BRD-12). Schema first, then the facts, in code:
  * the component checks its data, works out each answer, and a scene whose stated answer disagrees is rejected.
  */
+import { focusIds } from './focus'
 import { componentOf } from './components'
 import { KINDS, type Ask, type Kind, type Scene } from './types'
 
@@ -57,6 +58,8 @@ export function validateScene(raw: unknown): Checked {
         if (!Array.isArray(list)) errors.push(`Beat ${i + 1}: ${key} is a list of part ids`)
         else for (const id of list) if (!ids.has(String(id))) errors.push(`Beat ${i + 1}: there is no part "${String(id)}" to ${key}`)
       }
+      /* R-044: a focus tag points at a part, so the part has to exist. */
+      for (const id of focusIds(String(b.say))) if (!ids.has(id)) errors.push(`Beat ${i + 1}: there is no part "${id}" to point at`)
       if (b.ask !== undefined) {
         asks++
         errors.push(...checkAsk(kind, raw.data, b.ask, `Beat ${i + 1}`))

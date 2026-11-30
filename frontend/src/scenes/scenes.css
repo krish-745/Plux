@@ -93,3 +93,9 @@ text.sb-text { fill: var(--soft); }
   .mv-scene .pencil { display: none; }
   .mv-scene .ink, .mv-scene .write-in, .mv-scene .sb-part.on { animation: sb-fade 200ms ease-out both !important; clip-path: none; }
 }
+
+/* ---------- Focus tags (R-044): the pencil arrives, then the part is marked, then the word lands ---------- */
+.sb-focus { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: sb-focus-in 280ms var(--ease-settle) forwards; }
+@keyframes sb-focus-in { to { stroke-dashoffset: 0; } }
+/* Picked over a spotlight (the whole drawing pulsed on every tag) and an accent stroke (invisible on the cream accent). */
+@media (prefers-reduced-motion: reduce) { .sb-focus { animation: none; stroke-dashoffset: 0; } }

@@ -27,6 +27,7 @@ import { componentOf, reveal as revealLabels } from '@/scenes/components'
 import SceneView, { anchorOf } from '@/scenes/SceneView'
 import { loadScene, type Loaded } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
+import { LEAD, parseFocus } from '@/scenes/focus'
 import { gradeSayBack } from '@/scenes/validate'
 import { useTrack } from './store'
 
@@ -105,6 +106,8 @@ function createBoard(mvp = false) {
     sTries: 0,
     sWalk: -1,
     sMark: [] as string[],
+    /* R-044: the part a focus tag points at right now; the pencil reaches it before its word. */
+    sFocus: null as string | null,
     sEvidence: [] as LessonEvidence[],
     sResult: null as null | { proof: 'proven' | 'practising' | 'unchanged'; paid: number }
   })
@@ -258,11 +261,21 @@ function createBoard(mvp = false) {
   }
 
   /** Speaks word by word. `span` is the stretch of the bar these words fill; null leaves the bar to something else. */
-  async function say(text: string, id: number, span: [number, number] | null = [0, 1]) {
-    S.transcript.push(text)
+  async function say(text: string, id: number, span: [number, number] | null = [0, 1], point = true) {
+    /* Focus tags (R-044): before a tagged word, the pencil travels to its part and settles, the part lights, then the
+       word lands. While a beat is drawing, the pencil is busy drawing, so the part only lights. */
+    const f = parseFocus(text)
+    S.transcript.push(f.plain)
     S.lineKey += 1
-    const words = text.split(' ')
+    const words = f.words
     for (let i = 1; i <= words.length; i++) {
+      const tag = f.at[i - 1]
+      if (tag) {
+        S.sFocus = tag
+        const part = point && X.loaded ? comp().parts(sData() as never).find((p) => p.id === tag) : undefined
+        if (part) S.pencil = anchorOf(part)
+        await wait(LEAD, id)
+      }
       S.line = words.slice(0, i).join(' ')
       if (span) S.beatFill = span[0] + ((span[1] - span[0]) * i) / words.length
       face.current?.bob()
@@ -336,6 +349,7 @@ function createBoard(mvp = false) {
     S.sTries = 0
     S.sWalk = -1
     S.sMark = []
+    S.sFocus = null
   }
 
   function nextIntro() {
@@ -407,8 +421,9 @@ function createBoard(mvp = false) {
         const bt = beats[i]!
         beat(Math.min(i, 3))
         S.sMark = bt.mark ?? []
+        S.sFocus = null
         if (bt.draw?.length) {
-          const talking = say(bt.say, id, null)
+          const talking = say(bt.say, id, null, false)
           talking.catch(() => {})
           /* B3: the pencil draws each part in, in the order the line names them, as on the original Board. A long
              list (a table's cells) goes quicker so the line and the drawing finish together. */
@@ -425,10 +440,14 @@ function createBoard(mvp = false) {
           }
           S.pencil = null
           await talking
-        } else await say(bt.say, id)
+        } else {
+          await say(bt.say, id)
+          S.pencil = null
+        }
         if (i >= 2) S.showRule = true
       }
       S.sMark = []
+      S.sFocus = null
       revealAll()
       S.stage = 'ask'
       S.showSlots = true
@@ -1993,7 +2012,7 @@ function ScenePage({ b }: { b: Board }) {
         </div>
       )}
       <div className={cx('mv-scene', { dim: S.dim })}>
-        <SceneView pencil={S.pencil} parts={parts} shown={shown} marked={new Set(S.sMark)} lit={lit} taps={taps} onTap={(id) => void b.answerScene(id)} labels={revealLabels(scene.kind, data, ask, answered)} title={`${c.name}: ${scene.title}`} />
+        <SceneView pencil={S.pencil} focus={S.sFocus} parts={parts} shown={shown} marked={new Set(S.sMark)} lit={lit} taps={taps} onTap={(id) => void b.answerScene(id)} labels={revealLabels(scene.kind, data, ask, answered)} title={`${c.name}: ${scene.title}`} />
       </div>
       {S.showRule && !S.sVar && S.stage !== 'ladder' && <p className="rule write-in">{chalk(scene.rule)}</p>}
       {asking && (

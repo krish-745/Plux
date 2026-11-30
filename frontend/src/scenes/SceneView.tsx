@@ -49,7 +49,7 @@ export function anchorOf(p: Part) {
   return { x: p.x, y: p.y }
 }
 
-export default function SceneView({ parts, shown, marked, lit, taps, onTap, labels, title, pencil }: {
+export default function SceneView({ parts, shown, marked, lit, taps, onTap, labels, title, pencil, focus = null }: {
   parts: Part[]
   /** Parts drawn so far. Anything not listed stays off the board. */
   shown: Set<string>
@@ -62,6 +62,8 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
   title: string
   /** The original Board's pencil, where it is drawing now. */
   pencil?: { x: number; y: number } | null
+  /** The part a focus tag points at (R-044). It lights while the pencil holds on it. */
+  focus?: string | null
 }) {
   const [hot, setHot] = useState('')
   const open = new Map(taps.map((t) => [t.id, t]))
@@ -89,7 +91,7 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
       {parts.map((p) => {
         const on = shown.has(p.id)
         const t = tapOf.get(p.id)
-        const cls = cx('sb-part', `sb-${p.t}`, { on, mark: marked.has(p.id), lit: lit.has(p.id), tap: !!t && p.t !== 'slot', hot: !!t && hot === t.id })
+        const cls = cx('sb-part', `sb-${p.t}`, { on, mark: marked.has(p.id), focus: focus === p.id, lit: lit.has(p.id), tap: !!t && p.t !== 'slot', hot: !!t && hot === t.id })
         const label = labels?.[p.id] ?? ('label' in p ? p.label : '')
         switch (p.t) {
           case 'edge':
@@ -164,6 +166,8 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
             ) : null
         }
       })}
+      {/* R-044: a chalk mark on the part the voice is about to name. A ring round a node, an underline under a box. */}
+      {focus && shown.has(focus) && <FocusMark key={focus} part={parts.find((p) => p.id === focus)} />}
       {pencil && (
         <g className="pencil" aria-hidden="true" style={{ transform: `translate(${pencil.x + 20}px, ${pencil.y - 42}px)` }}>
           <path d="M0 40L6 22 26 2l12 12-20 20z" fill="var(--text)" />
@@ -172,4 +176,14 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
       )}
     </svg>
   )
+}
+
+function FocusMark({ part }: { part?: Part }) {
+  if (!part) return null
+  if (part.t === 'node' || part.t === 'slot' || part.t === 'key') return <path className="sb-focus" d={wobble(part.x, part.y, R + 11, part.x / 5 + part.y / 3)} pathLength={1} aria-hidden="true" />
+  if (part.t === 'edge') return null
+  const { x, y } = anchorOf(part)
+  const w = part.t === 'text' ? part.label.length * (part.size ?? 20) * 0.55 : part.w
+  const h = part.t === 'text' ? 6 : part.h / 2 + 8
+  return <path className="sb-focus" d={`M${x - w / 2 + 4} ${y + h + 2}q${w / 2} 5 ${w - 8} -1`} pathLength={1} aria-hidden="true" />
 }

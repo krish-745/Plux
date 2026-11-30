@@ -68,7 +68,7 @@ These cut across every place. Fix them first, or every screen below needs rework
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
 | Lesson player and stock scenes | Exists | BRD-10 to BRD-14, R-043 | 8 components, 10 stock scenes, side question, Save to notes | — |
-| Pointer and focus tags | Missing | BRD-22, BT-01 to BT-13, R-044 | Pencil points at the element before the word | **D0** |
+| Pointer and focus tags | Exists | BRD-22, BT-01 to BT-13, R-044 | Pencil points at the element before the word | **D0** |
 | Check first, then the lesson | Partial (stock lessons only, one fixed question) | LOOP-29 | Opening check; a pass proves the card and skips the lesson; a miss starts at the right step | D1 |
 | Generated lesson states | Partial (loading steps; no thinking pose, no generator wired) | BRD-20, R-045, R-139 | "Drawing it out" thinking pose past 600 ms, fallback to stock without a seam, cached replay | D1 |
 | New components | Missing | BRD-21, R-140 | Timeline, source quote, argument map, case card, flowchart, chart, code runner, in the Board look | D1 |

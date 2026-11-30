@@ -269,7 +269,7 @@ export const PLACES: Place[] = [
       {
         "id": "board-pointer-and-focus-tags",
         "name": "Pointer and focus tags",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "BRD-22, BT-01 to BT-13, R-044",
         "lacking": "Pencil points at the element before the word",
         "pri": "D0"
