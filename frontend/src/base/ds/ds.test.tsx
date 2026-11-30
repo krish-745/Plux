@@ -63,7 +63,7 @@ describe('every part renders every state', () => {
   it('the timer speaks only through its zone word; Save appears only after a mock', () => {
     expect(html(<Timer left={30} total={900} />)).toMatch(/aria-live="polite"[^>]*>Last minute/)
     expect(html(<SaveMistake q="q" saved={false} />)).toContain('Save')
-    expect(html(<SaveMistake q="q" saved />)).toContain('Saved to notes')
+    expect(html(<SaveMistake q="q" saved />)).toContain('Saved to notebook')
   })
   it('the lab renders whole', () => {
     expect(html(<ArenaNotebookLab />)).toContain('Arena &amp; Notebook')

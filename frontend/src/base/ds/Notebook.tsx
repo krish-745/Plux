@@ -118,10 +118,11 @@ export function TreeScene({ hot = 4 }: { hot?: number }) {
   )
 }
 
-export function BlockView({ b }: { b: Block }) {
+export function BlockView({ b, className, tag }: { b: Block; className?: string; tag?: ReactNode }) {
   const author: Author = b.kind === 'text' ? b.by : b.kind === 'own' ? 'you' : 'saved'
   return (
-    <li className={cx('an-block', { 'is-own': b.kind === 'own' })}>
+    <li className={cx('an-block', { 'is-own': b.kind === 'own' }, className)}>
+      {tag}
       <By by={author} />
       <div className="an-block-body">
         {b.kind === 'text' && <p>{b.text}</p>}
@@ -438,7 +439,7 @@ export function NotebookEmpty({ state = 'empty', onOpen }: { state?: 'empty' | '
         <rect x="22" y="36" width="52" height="22" rx="4" />
         <rect className="is-card is-drop" x="34" y="12" width="28" height="20" rx="4" />
       </svg>
-      <b>No notes yet</b>
+      <b>Nothing saved yet</b>
       <p>Save a line from any lesson and it files itself here.</p>
       <button type="button" className="pill small" onClick={onOpen}>
         Open a lesson

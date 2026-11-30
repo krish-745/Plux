@@ -14,7 +14,8 @@ import './arena-notebook.css'
 export type Role = { glyph: string; kind?: 'interviewer' | 'investor' | 'prof'; title: string; who: string }
 export type ScenarioState = 'offered' | 'not-offered' | 'text-only'
 
-export function ScenarioCard({ role, brief, chips, state = 'offered', onStart }: { role: Role; brief: string; chips: string[]; state?: ScenarioState; onStart?: () => void }) {
+/** `primary` makes Start the paper button; a page with several cards sets it on one at most (one key per view). */
+export function ScenarioCard({ role, brief, chips, state = 'offered', primary = true, cap = true, foot, onStart }: { role: Role; brief: string; chips: string[]; state?: ScenarioState; primary?: boolean; cap?: boolean; foot?: string; onStart?: () => void }) {
   const off = state === 'not-offered'
   return (
     <article className={cx('an an-scenario an-raised', { 'is-off': off })} aria-label={role.title}>
@@ -39,7 +40,7 @@ export function ScenarioCard({ role, brief, chips, state = 'offered', onStart }:
             <Keys /> Text, no mic
           </span>
         )}
-        <span className="an-chip is-cap">Practice only</span>
+        {cap && <span className="an-chip is-cap">Practice only</span>}
       </div>
       <div className="an-scenario-foot">
         {off ? (
@@ -51,8 +52,8 @@ export function ScenarioCard({ role, brief, chips, state = 'offered', onStart }:
           </>
         ) : (
           <>
-            <span className="an-meta">{state === 'text-only' ? 'You type, it reads' : 'Voice, or type any time'}</span>
-            <button type="button" className="pill small accent" onClick={onStart}>
+            <span className="an-meta">{foot ?? (state === 'text-only' ? 'You type, it reads' : 'Voice, or type any time')}</span>
+            <button type="button" className={cx('pill small', { accent: primary })} onClick={onStart}>
               Start
             </button>
           </>
@@ -148,12 +149,13 @@ const TALK: Record<TalkState, { b: string; s: (m: TalkMode) => ReactNode }> = {
   idle: { b: 'Hold to talk', s: (m) => (m === 'push' ? <>Or hold <kbd className="ui-kbd">Space</kbd></> : 'Hands-free is off') },
   listening: { b: 'Listening', s: (m) => (m === 'push' ? 'Let go when you’re done' : 'Pause to hand over') },
   thinking: { b: 'Thinking', s: () => 'About your answer' },
-  speaking: { b: 'Interviewer', s: (m) => (m === 'free' ? 'Talk over it to cut in' : 'Hold to cut in') },
+  speaking: { b: 'Speaking', s: (m) => (m === 'free' ? 'Talk over it to cut in' : 'Hold to cut in') },
   interrupted: { b: 'You cut in', s: () => 'It stopped. Your turn' },
   failed: { b: 'Mic is off', s: () => 'Type your answer instead' }
 }
 
-export function TalkControl({ mode = 'push', state = 'idle', still, onPress }: { mode?: TalkMode; state?: TalkState; still?: boolean; onPress?: (down: boolean) => void }) {
+/** `them` names who is speaking in the speaking state (the role Plux plays). */
+export function TalkControl({ mode = 'push', state = 'idle', still, them = 'Interviewer', onPress }: { mode?: TalkMode; state?: TalkState; still?: boolean; them?: string; onPress?: (down: boolean) => void }) {
   const t = TALK[state]
   const live = state === 'listening' || state === 'speaking'
   /* The level is the part's one loop: it holds still while the tab is hidden (and under reduced motion, in CSS). */
@@ -196,7 +198,7 @@ export function TalkControl({ mode = 'push', state = 'idle', still, onPress }: {
             {state === 'listening' || state === 'interrupted' ? <Stop /> : state === 'speaking' || state === 'thinking' ? <MascotIcon size={22} /> : <Mic />}
           </button>
           <div className="an-talk-body" aria-live="polite">
-            <b>{t.b}</b>
+            <b>{state === 'speaking' ? them : t.b}</b>
             <small>{t.s(mode)}</small>
           </div>
           {state === 'thinking' ? (
@@ -246,7 +248,8 @@ export function Transcript({ turns, them = 'Interviewer' }: { turns: Turn[]; the
 
 export type CharacterState = 'step-out' | 'in' | 'back'
 
-export function Character({ state, role, mins = 15, onReady }: { state: CharacterState; role: Role; mins?: number; onReady?: () => void }) {
+/** `as` names the part Plux plays, in the step-out line ("your interviewer", "an investor"). */
+export function Character({ state, role, mins = 15, as = 'your interviewer', onReady }: { state: CharacterState; role: Role; mins?: number; as?: string; onReady?: () => void }) {
   if (state === 'in') {
     return (
       <span className="an an-role-badge an-quiet" aria-label={`Plux, playing ${role.title}`}>
@@ -261,7 +264,7 @@ export function Character({ state, role, mins = 15, onReady }: { state: Characte
   return (
     <div className="an an-stepout an-raised">
       <MascotIcon size={34} className="an-plux" />
-      <p>{state === 'step-out' ? `For ${mins} minutes I’m your interviewer, and I won’t be nice.` : 'Back to me. Your report is below.'}</p>
+      <p>{state === 'step-out' ? `For ${mins} minutes I’m ${as}, and I won’t be nice.` : 'Back to me. Your report is below.'}</p>
       {state === 'step-out' && (
         <button type="button" className="pill small accent" onClick={onReady}>
           I’m ready
@@ -415,7 +418,7 @@ export function SaveMistake({ q, saved, onSave }: { q: string; saved: boolean; o
       <p>{q}</p>
       {saved ? (
         <span className="ui-status" data-state="done" role="status">
-          Saved to notes
+          Saved to notebook
         </span>
       ) : (
         <button type="button" className="pill small" onClick={onSave}>
