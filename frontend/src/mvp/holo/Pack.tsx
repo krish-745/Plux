@@ -15,6 +15,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { proxy, ref } from 'valtio'
 import { useTrack } from '@/base/store'
+import Drift from '@/base/Drift'
 import { PROOF_WORD, type Skill } from '@/base/journey'
 import { openCard, opened, rushCard } from './OpenCard'
 import { ART, artFor } from '../ChalkArt'
@@ -125,6 +126,7 @@ function Show({ p }: { p: Packed }) {
     <>
       <div className="pk-layer" data-state={state} data-torn={torn ? '' : undefined} data-still={reduce ? '' : undefined} role="dialog" aria-modal="true" aria-label={`A new card: ${p.skill.t}`}>
         <div className="pk-backdrop" aria-hidden="true" />
+        <Drift id="pack-drift" on={!torn} className={torn ? 'pk-drift torn' : 'pk-drift'} />
         <div ref={stage} className="pk-stage" />
         <button className="pk-sound" type="button" aria-pressed={loud} aria-label="Sound" onClick={toggleSound}>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
