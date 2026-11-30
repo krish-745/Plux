@@ -218,7 +218,7 @@ def save(sid: str, cand: dict, *, origin: str = "stated", actor: str = "student"
             cur.execute("SELECT count(*) AS n FROM p1_memory_log WHERE student_id=%s AND turn_id=%s "
                         "AND op IN ('add','update','propose')", (sid, turn_id))
             if cur.fetchone()["n"] >= mem.MAX_SAVES_PER_TURN:
-                return None, "two memories per message is the limit"
+                return None, f"{mem.MAX_SAVES_PER_TURN} memories per message is the limit"
         if origin == "inferred" and thread_id:
             cur.execute("SELECT count(*) AS n FROM p1_memory WHERE student_id=%s AND thread_id=%s AND origin='inferred'",
                         (sid, thread_id))

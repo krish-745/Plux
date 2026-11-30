@@ -209,12 +209,12 @@ class ChatSettings:
 def get_chat_settings() -> ChatSettings:
     env = os.environ.get
     return ChatSettings(
-        context_target=max(1000, _int_env("CHAT_CONTEXT_TARGET", 9000)),
+        context_target=max(1000, _int_env("CHAT_CONTEXT_TARGET", 50000)),  # 04i §2 (30 Nov): 50K ceiling
         context_window=max(0, _int_env("LLM_CONTEXT_WINDOW", 0)),
-        recent_tokens=max(200, _int_env("CHAT_RECENT_TOKENS", 3000)),
+        recent_tokens=max(200, _int_env("CHAT_RECENT_TOKENS", 35000)),  # 04i §2: ~35K word for word
         recent_min_turns=max(1, _int_env("CHAT_RECENT_MIN_TURNS", 4)),
         passage_tokens=chat_passage_tokens(),
-        fold_tokens=max(200, _int_env("CHAT_FOLD_TOKENS", 1500)),
+        fold_tokens=max(200, _int_env("CHAT_FOLD_TOKENS", 10000)),  # 04i §2: fold in ~10K chunks
         cache_markers=(env("LLM_CACHE_MARKERS") or "auto").strip().lower(),
         tokenizer=(env("LLM_TOKENIZER") or "estimate").strip().lower(),
         student_daily_cap=max(0, _int_env("LLM_STUDENT_DAILY_CAP", 0)),

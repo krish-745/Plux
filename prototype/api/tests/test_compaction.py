@@ -10,6 +10,15 @@ import pytest
 from prototype.api import context, db, jobs, threads
 
 
+@pytest.fixture(autouse=True)
+def _part2_budget(monkeypatch):
+    """These checks test the folding and trimming mechanics at the Part 2 sizes (9K / 3K / 1.5K). The 30 Nov defaults
+    (50K / 35K / 10K, 04i §2) are covered by test_endterm_runtime; here the old sizes keep the chats short."""
+    monkeypatch.setenv("CHAT_CONTEXT_TARGET", "9000")
+    monkeypatch.setenv("CHAT_RECENT_TOKENS", "3000")
+    monkeypatch.setenv("CHAT_FOLD_TOKENS", "1500")
+
+
 def _sid(i: int) -> str:
     from prototype.api.engine import world
 

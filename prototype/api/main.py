@@ -31,6 +31,7 @@ from prototype.api import (
     explain,
     grading,
     kg_read,
+    lab,
     onboarding,
     progress,
     mock,
@@ -71,6 +72,7 @@ async def lifespan(app: FastAPI):
     memory_store.load_seed()
     vectors.backfill()  # memory v2: rows lacking a vector for the current model (a no-op while vectors are off)
     jobs.enqueue("spoken_cleanup", "daily", delay_s=3600)  # Part 5: spoken lines live a day
+    jobs.enqueue("idle_sweep", "every", delay_s=60)  # 04i §2: close idle chats about every 10 minutes
     from prototype.api.speech import config as speech_cfg
 
     threading.Thread(target=speech_cfg.startup_check, daemon=True).start()  # v4 §5.3: Indus asked for but not there
@@ -89,6 +91,7 @@ app.include_router(flags.router)  # B3 S6 (the flag route moved here)
 app.include_router(admin.router)  # p1.1 C1: the /admin console
 app.include_router(timemachine.router)  # p1.1 D1: /api/admin/time
 app.include_router(digest.router)  # p1.1 C1: admin summaries, worded by a cheap model, checked by code
+app.include_router(lab.router)  # 6.4: the tech lead's test lab at /lab
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 

@@ -78,10 +78,10 @@ def test_caps_forty_live_rows_and_two_saves_per_turn(client):
     row, why = memory_store.save(sid, _m("one-more", "One more thing to keep."), origin="inferred")
     assert row is None and "40" in why
     _clean(sid)
-    assert memory_store.save(sid, _m("a-one", "First fact."), turn_id=999001)[0]
-    assert memory_store.save(sid, _m("b-two", "Second fact entirely."), turn_id=999001)[0]
-    row, why = memory_store.save(sid, _m("c-three", "Third fact now."), turn_id=999001)
-    assert row is None and "two" in why
+    for i, name in enumerate(("a-one", "b-two", "c-three", "d-four", "e-five")[:memory.MAX_SAVES_PER_TURN]):
+        assert memory_store.save(sid, _m(name, f"Fact {name} number {i} entirely."), turn_id=999001)[0]
+    row, why = memory_store.save(sid, _m("f-six", "Sixth fact now."), turn_id=999001)
+    assert memory.MAX_SAVES_PER_TURN == 5 and row is None and "5 memories" in why  # 04i §3
 
 
 def test_a_dated_fact_expires_on_the_simulated_clock(client):

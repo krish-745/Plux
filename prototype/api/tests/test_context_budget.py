@@ -5,7 +5,17 @@ from __future__ import annotations
 import json
 import random
 
+import pytest
+
 from prototype.api import context
+
+
+@pytest.fixture(autouse=True)
+def _part2_budget(monkeypatch):
+    """The budget mechanics at the Part 2 sizes (9K / 3K / 1.5K); the 30 Nov defaults are 50K / 35K / 10K (04i §2)."""
+    monkeypatch.setenv("CHAT_CONTEXT_TARGET", "9000")
+    monkeypatch.setenv("CHAT_RECENT_TOKENS", "3000")
+    monkeypatch.setenv("CHAT_FOLD_TOKENS", "1500")
 from prototype.api.context import Inputs
 
 

@@ -44,6 +44,7 @@ from app import tracing  # noqa: E402
 
 from ..config import EFFORTS, DoorSettings  # noqa: E402
 from .fake import fake_json_dict, fake_text  # noqa: E402
+from .slots import limited  # noqa: E402
 from .store import Store, now_iso  # noqa: E402
 
 RETRYABLE = ("RateLimitError", "Timeout", "ServiceUnavailableError", "InternalServerError", "APIConnectionError")
@@ -128,6 +129,8 @@ def error_kind_of(error: str | None) -> str | None:
         return "timeout"
     if "cap of" in error or error.startswith("Daily cap"):
         return "cap"
+    if error.startswith("Busy"):
+        return "busy"  # every model slot was taken (04i §4, LLM_CONCURRENCY)
     return "other"
 
 
@@ -239,7 +242,7 @@ class ModelDoor:
             return self._fail(call_type, chosen, effort, system, user, capped, note), []
         kwargs = self._kwargs(chosen, system, user, None, None, effort, messages=messages)
         kwargs.update(tools=tools, tool_choice="auto", parallel_tool_calls=False)
-        completion = self._completion or _litellm_completion()
+        completion = limited(self._completion or _litellm_completion())  # 04i §4: slots counted in Postgres
         started = time.monotonic()
         attempts, retries, last_error = 0, 0, ""
         while True:
@@ -445,7 +448,7 @@ class ModelDoor:
               name: str | None, key: str, use_cache: bool, note: str | None = None,
               messages: list[dict] | None = None) -> CallResult:
         kwargs = self._kwargs(model, system, user, schema, name, effort, messages=messages)
-        completion = self._completion or _litellm_completion()
+        completion = limited(self._completion or _litellm_completion())  # 04i §4: slots counted in Postgres
         started = time.monotonic()
         attempts, retries, last_error = 0, 0, ""
         while True:
@@ -774,7 +777,7 @@ class StreamCall:
         d = self.door
         kwargs = d._kwargs(model, system, user, None, None, effort, messages=self.messages)
         kwargs.update(stream=True, stream_options={"include_usage": True})
-        completion = d._completion or _litellm_completion()
+        completion = limited(d._completion or _litellm_completion())  # 04i §4
         started = time.monotonic()
         attempts, retries, last_error = 0, 0, ""
         parts: list[str] = []

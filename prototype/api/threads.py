@@ -107,7 +107,7 @@ def _float(name: str, default: float) -> float:
 
 
 def idle_hours() -> float:
-    return _float("CHAT_THREAD_IDLE_HOURS", 6)
+    return _float("CHAT_THREAD_IDLE_HOURS", 2)  # 04i §2 (30 Nov): a session closes after 2 h idle
 
 
 def idle_days() -> float:
