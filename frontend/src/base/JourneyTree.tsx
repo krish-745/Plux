@@ -106,6 +106,13 @@ export default function JourneyTree() {
                       {b.more.price}
                     </small>
                   </button>
+                  <span className="jt-cap" aria-hidden="true">
+                    <b>{b.more.t}</b>
+                    <small>
+                      <Icon name="bolt" bold size={11} />
+                      {b.more.price} to add
+                    </small>
+                  </span>
                 </li>
               )}
             </TransitionGroup>

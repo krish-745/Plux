@@ -60,7 +60,7 @@
 /* The unlock slot on Plan: a card not yet in hand shows its back. Quiet emphasis stays (outline only); the mark is light
    on the page, a little dimmer than the words so the name and price still lead. */
 [data-look='ascii'] .jt-grow { position: relative; isolation: isolate; align-content: end; padding-bottom: 14px; }
-[data-look='ascii'] .jt-grow-back { left: -6%; width: 112%; top: 12%; z-index: -1; opacity: 0.62; transition: opacity 180ms ease-out; }
+[data-look='ascii'] .jt-grow-back { left: -6%; width: 112%; top: 50%; translate: 0 -50%; z-index: -1; opacity: 0.62; transition: opacity 180ms ease-out; }
 [data-look='ascii'] .jt-grow:is(:hover, :focus-visible) .jt-grow-back { opacity: 0.95; }
 /* ---------- The pack: Plux drifting large and faint behind it, the room's glow (as the wordmark is behind Today) ----------
    The wrapper keeps its own print (the skill's art). Once the pack is torn the glow steps back and holds still, so the
@@ -84,19 +84,10 @@
 .empty-drift { display: none; }
 [data-look='ascii'] .empty-drift { display: block; width: 120px; height: auto; margin: 20px 8px 4px; opacity: 0.55; }
 
-/* ---------- Skill cards on the page: the same material as every raised surface ----------
-   Coloured card stock, lit on its top edge, a fine dark outline, the soft deep shadow under it (look-ascii.css --raised).
-   Only cards resting in a slot or a pile; the open card has its own glaze (holo.css) and outlines stay outlines. */
-[data-look='ascii'] :is(.sc-slot, .stk-face) .mv-cf:not(.claimed, .locked) {
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.32), inset 0 -1px 0 rgb(0 0 0 / 0.14), var(--raised);
-}
-[data-look='ascii'] :is(.sc-slot, .stk-face) .mv-cf.new { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), var(--raised); }
-@media (hover: hover) and (pointer: fine) {
-  [data-look='ascii'] :is(.sc-slot, .stk-face):hover .mv-cf:not(.claimed, .locked) { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.36), inset 0 -1px 0 rgb(0 0 0 / 0.14), var(--raised-hi); }
-}
-/* While its card is open, the slot is only a dashed outline (holo.css [data-hc-away]): no material under it. */
-[data-look='ascii'] :is(.sc-slot, .stk-face)[data-hc-away] .mv-cf:not(.claimed, .locked) { box-shadow: none; }
-[data-look='ascii'] .sc-slot:focus-visible .mv-cf { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--paper), var(--raised-hi); }
+/* ---------- Skill cards on the page: flat, no raised shadow (the lead, 2026-11-30: "no 3D shadow") ----------
+   The card is a flat coloured object on the page; only keyboard focus draws a ring. */
+[data-look='ascii'] .sc-slot:focus-visible .mv-cf { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--paper); }
+[data-look='ascii'] .mv-cf.pc { box-shadow: none; }
 
 /* The back says "a card to get" and the price says what it costs; the plus would sit on the mascot's chin. */
 [data-look='ascii'] .jt-grow > svg:first-of-type { display: none; }
