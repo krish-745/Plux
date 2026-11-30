@@ -26,3 +26,15 @@ The end-of-game report combines several measures. Average spread describes the p
 The reference players provide a baseline rather than an optimum. The fixed player quotes around the starting price throughout the run. The skewing player shifts its midpoint against its current position, keeping the same four-tick spread. Neither player sees the hidden value. Their results depend on the scenario and its seed, and a lower inventory measure does not guarantee a higher profit. Compare players on the same scenario before drawing a conclusion.
 
 A practical review starts with the sequence of fills and the resulting position, then checks the final cash and mark. Look at spread discipline and inventory alongside P&L, because one favorable final price can make a risky position look successful. The adverse-selection measure isolates unfavorable fills against informed traders using the hidden value at execution. It is useful feedback after play, not information available to the player during a turn. Update speed is reported only for scenarios with jumps and measures movement in the jump direction, not whether the quote reaches the correct value.
+
+## Check yourself
+
+1. What is the spread between a bid of 98 and an ask of 102?
+2. Which side does the player trade against an incoming sell order?
+3. Does a size of one guarantee a fill?
+
+### Answers
+
+1. Four ticks.
+2. The bid; the player buys.
+3. No. A trader must choose that side and position capacity must remain.

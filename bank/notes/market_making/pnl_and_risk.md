@@ -26,3 +26,15 @@ The end-of-game report combines several measures. Average spread describes the p
 The reference players provide a baseline rather than an optimum. The fixed player quotes around the starting price throughout the run. The skewing player shifts its midpoint against its current position, keeping the same four-tick spread. Neither player sees the hidden value. Their results depend on the scenario and its seed, and a lower inventory measure does not guarantee a higher profit. Compare players on the same scenario before drawing a conclusion.
 
 A practical review starts with the sequence of fills and the resulting position, then checks the final cash and mark. Look at spread discipline and inventory alongside P&L, because one favorable final price can make a risky position look successful. The adverse-selection measure isolates unfavorable fills against informed traders using the hidden value at execution. It is useful feedback after play, not information available to the player during a turn. Update speed is reported only for scenarios with jumps and measures movement in the jump direction, not whether the quote reaches the correct value.
+
+## Check yourself
+
+1. How is an open position valued at the end?
+2. What is P&L with cash minus 94, inventory one, and final value 101?
+3. Does mean absolute inventory measure a cash charge?
+
+### Answers
+
+1. At the final hidden fair value.
+2. Seven ticks: minus 94 plus 101.
+3. No. It measures position exposure.
