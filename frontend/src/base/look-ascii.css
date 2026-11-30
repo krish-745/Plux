@@ -288,9 +288,9 @@
   :where(html[data-edition='mvp'][data-look='ascii']) .pill:is(.accent, .light, .paper):hover:not(:active, :disabled, [data-disabled]) { --gloss: 0.32; box-shadow: var(--key-hi); }
 }
 
-/* Focus locks on: the amber ring arrives from 8 px out and closes to 3 px, once. */
+/* Focus: the amber ring, at once (see the tactile pass below). */
 :where(html[data-edition='mvp']) :is(.pill, .row-card, .sw-trigger, .mv-time-chip, .tabbar a):focus-visible {
-  outline: 2px solid var(--ring); outline-offset: 3px; animation: ui-ring-lock var(--m-pop) var(--m-out);
+  outline: 2px solid var(--ring); outline-offset: 3px;
 }
 
 /* Pending: the label holds, a band of the sky's light crosses the button until the work is done. */
@@ -359,15 +359,12 @@ html[data-edition='mvp'][data-look='ascii'] .pill:is(.accent, .light, .paper):ho
 html[data-edition='mvp'][data-look='ascii'] :is(.row-card:focus-visible > svg:last-child, .pill:is(.accent, .light, .paper):is(:focus-visible, :active) > svg:last-child:not(:first-child)) { translate: 2px 0; }
 
 /* One focus ring, on anything focusable, including what the screen forks add. Zero specificity, so a part that draws
-   its own ring (the fields' well light) keeps it; it locks on from 8 px out, once. */
+   its own ring (the fields' well light) keeps it. The ring is there at once: focus moves on a key press, many times a
+   session, so it never animates (the old lock-on also moved outline-offset, which isn't a compositor property). */
 :where(html[data-edition='mvp']) :where(a[href], button, [role='button'], [role='tab'], [role='radio'], [role='switch'], [role='checkbox'], [role='menuitem'], [role='option'], summary, [tabindex]:not([tabindex='-1'])):focus-visible {
   outline: var(--ring-w) solid var(--ring, var(--brand-amber)); outline-offset: var(--ring-gap);
-  animation: ui-ring-lock var(--m-pop) var(--m-out);
 }
-:where(html[data-edition='mvp']) :is(.pill, .row-card, .sw-trigger, .mv-time-chip, .tabbar a, .ui-seg-item, .ui-tab, .ui-switch, .ui-check, .ds-select):focus-visible { outline-width: var(--ring-w); outline-offset: var(--ring-gap); }
-@media (prefers-reduced-motion: reduce) {
-  :where(html[data-edition='mvp']) :where(a[href], button, [role], summary, [tabindex]):focus-visible { animation: none; }
-}
+html[data-edition='mvp'] :is(.pill, .row-card, .sw-trigger, .mv-time-chip, .tabbar a, .ui-seg-item, .ui-tab, .ui-switch, .ui-check, .ui-slider-thumb, .ds-select):focus-visible { outline-width: var(--ring-w); outline-offset: var(--ring-gap); animation: none; }
 
 /* 44 px targets for the small text buttons: an invisible band 44 px tall over the word, so the hit area grows and the
    drawing doesn't move. Only on parts that draw nothing with ::after. */

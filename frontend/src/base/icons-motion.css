@@ -99,3 +99,6 @@ svg[data-ic] { transform-box: view-box; overflow: visible; }
 @media (prefers-reduced-motion: reduce) {
   svg[data-ic], svg[data-ic] * { transition: none !important; animation: none !important; transform: none !important; }
 }
+
+/* /mvp: the icons' one move lands on the strong ease-out too, not the built-in one. */
+html[data-edition='mvp'] :is(svg[data-ic], svg[data-ic] *) { animation-timing-function: var(--m-out); }
