@@ -20,6 +20,8 @@ COPY engine/data ./engine/data
 COPY experiments/kg ./experiments/kg
 COPY experiments/prototype_1_3 ./experiments/prototype_1_3
 COPY kg ./kg
+# the seed data as plain JSON (PS section 6): every graph, and the precomputed vectors at 768
+COPY seed_data ./seed_data
 COPY kb/migrations ./kb/migrations
 COPY kb/src ./kb/src
 COPY prototype/__init__.py ./prototype/__init__.py

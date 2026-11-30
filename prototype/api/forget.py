@@ -18,9 +18,9 @@ def _sqlite(sid: str) -> dict:
     llm = get_llm()
     if llm is None:
         from prototype.api.config import get_door_settings
-        from prototype.api.modeldoor.store import Store
+        from prototype.api.modeldoor.store import make_store
 
-        store = Store(get_door_settings().data_dir)
+        store = make_store(get_door_settings().data_dir)
         try:
             return store.forget_student(sid)
         finally:

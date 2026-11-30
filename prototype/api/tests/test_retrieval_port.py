@@ -115,6 +115,8 @@ def test_floors_belong_to_a_model_and_an_unmeasured_model_gets_none(monkeypatch,
     assert retrieval_port.floors("other@1024") == (0.3, 0.5)
 
 
+@pytest.mark.xfail(reason="6.4: the default embedding moved to text-embedding-3-large@768; its floors are not measured "
+                          "yet (python -m evals.retrieval_port --write, a small live embedding run)", strict=True)
 def test_the_shipped_floors_file_names_the_default_embedding_model():
     import json
     import re

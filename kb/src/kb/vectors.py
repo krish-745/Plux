@@ -3,7 +3,8 @@
 - Every model call goes through LiteLLM, configured only by env vars: EMBEDDING_MODEL (e.g.
   openrouter/openai/text-embedding-3-large), optional EMBEDDING_DIMENSIONS (cuts the vector, e.g. 1024), and the
   provider key LLM_API_KEY / LLM_API_BASE. No model names in code.
-- The vectors are made at build time and written to kg/seed/vectors.<model>.gz as 2-byte numbers, apart from the graph
+- The vectors are made at build time and written as plain JSON to seed_data/vectors/<model>/ (note parts to
+  seed_data/part_vectors/<model>/), apart from the graph
   seed, so a graph edit doesn't rewrite megabytes of vectors. At runtime only the student's question is embedded.
 - ensure() runs at start-up: it loads the vectors seed for the current model if there is one, then embeds whatever is
   still missing or stale (its row text changed), in batches committed one at a time, keyed by (model, item, text hash),
@@ -16,27 +17,30 @@ write the vectors seed.
 
 from __future__ import annotations
 
-import base64
-import gzip
 import hashlib
+import json
 import logging
 import os
 import re
-import struct
 from collections.abc import Callable
 from functools import lru_cache
 from pathlib import Path
 
 log = logging.getLogger("kb.vectors")
-SEED_DIR = Path(__file__).resolve().parents[3] / "kg" / "seed"
+SEED_DIR = Path(__file__).resolve().parents[3] / "seed_data" / "vectors"
+PART_SEED_DIR = SEED_DIR.parent / "part_vectors"
 MAX_CHARS = 24_000  # about 6k tokens: under text-embedding-3's 8k input (the longest note is about 11k characters)
 Embed = Callable[[list[str]], list[list[float]]]
 
 
 def model_key(model: str | None = None, dims: int | None = None) -> str:
-    """The name stored in kg_vectors.model: the model and its size, e.g. openrouter/openai/text-embedding-3-large@1024."""
+    """The name stored in kg_vectors.model: the model without its provider route, and its size, e.g.
+    text-embedding-3-large@768 for openrouter/openai/text-embedding-3-large or openai/text-embedding-3-large. The same
+    model gives the same vectors by any route, so a judge on OpenAI directly finds the seed we made through OpenRouter
+    (4.1 197f18a)."""
     model = model if model is not None else os.environ.get("EMBEDDING_MODEL", "")
     dims = dims if dims is not None else int(os.environ.get("EMBEDDING_DIMENSIONS") or 0)
+    model = model.rsplit("/", 1)[-1]
     return f"{model}@{dims}" if model and dims else model
 
 
@@ -109,37 +113,56 @@ def embed_missing(conn, model: str, embed: Embed, batch: int = 64, stop: Callabl
     return done
 
 
-# --- the vectors seed: gzip of lines "item_id \t text_sha \t base64 of float16s", after a "# model" header ---
+# --- the vectors seed, plain JSON (PS section 6; from 4.1 197f18a): seed_data/vectors/<model>/meta.json names the model
+# and how it was made; part-NNN.json files hold rows {"item_id", "text_sha", "embedding": [numbers]}, PART rows a file.
+# Numbers are written to 5 significant digits, enough to give back the same 2-byte halfvec on load.
+PART = 4000
+
+
+def _write_json_seed(path: Path, model: str, rows: list[dict], dims: int) -> None:
+    path.mkdir(parents=True, exist_ok=True)
+    for old in path.glob("part-*.json"):  # a smaller export leaves no stale part behind
+        old.unlink()
+    for n, i in enumerate(range(0, len(rows), PART)):
+        lines = [json.dumps({k: v for k, v in r.items() if k != "embedding"})[:-1] + ',"embedding":['
+                 + ",".join(f"{float(x):.5g}" for x in r["embedding"]) + "]}" for r in rows[i:i + PART]]
+        (path / f"part-{n:03d}.json").write_bytes(("[\n" + ",\n".join(lines) + "\n]\n").encode("utf-8"))
+    meta = {"model": model, "dimensions": dims, "rows": len(rows),
+            "made_by": "uv run --project kb python -m kb.vectors --export (kb/src/kb/vectors.py), EMBEDDING_MODEL and"
+                       " EMBEDDING_DIMENSIONS set, through LiteLLM"}
+    (path / "meta.json").write_bytes((json.dumps(meta, indent=1) + "\n").encode("utf-8"))
+
+
+def _read_json_seed(path: Path, model: str) -> list[dict] | None:
+    if not (path / "meta.json").exists():
+        return None
+    if json.loads((path / "meta.json").read_text(encoding="utf-8"))["model"] != model:
+        raise ValueError(f"{path} is not for {model}")
+    return [r for p in sorted(path.glob("part-*.json")) for r in json.loads(p.read_text(encoding="utf-8"))]
+
+
+def _vec(text: str) -> list[float]:
+    return [float(x) for x in text.strip("[]").split(",")]
+
 
 def seed_path(model: str) -> Path:
-    return SEED_DIR / f"vectors.{re.sub(r'[^A-Za-z0-9.@-]+', '_', model)}.gz"
+    return SEED_DIR / re.sub(r"[^A-Za-z0-9.@-]+", "_", model)
 
 
 def export(conn, model: str, path: Path | None = None) -> int:
-    path = path or seed_path(model)
     rows = conn.execute("SELECT item_id, text_sha, embedding::text FROM kg_vectors WHERE model = %s ORDER BY item_id",
                         (model,)).fetchall()
-    with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=9, mtime=0) as out:
-        out.write(f"# {model}\n".encode())
-        for item, s, emb in rows:
-            v = [float(x) for x in emb.strip("[]").split(",")]
-            out.write(f"{item}\t{s}\t{base64.b64encode(struct.pack(f'<{len(v)}e', *v)).decode()}\n".encode())
-    return len(rows)
+    out = [{"item_id": i, "text_sha": s, "embedding": _vec(e)} for i, s, e in rows]
+    _write_json_seed(path or seed_path(model), model, out, len(out[0]["embedding"]) if out else 0)
+    return len(out)
 
 
 def load(conn, model: str, path: Path | None = None) -> int:
-    """Load the vectors seed for `model` (only items still in the graph). Returns rows loaded; 0 if there is no file."""
-    path = path or seed_path(model)
-    if not path.exists():
+    """Load the vectors seed for `model` (only items still in the graph). Returns rows loaded; 0 if there is none."""
+    seed = _read_json_seed(path or seed_path(model), model)
+    if seed is None:
         return 0
-    rows = []
-    with gzip.open(path, "rt", encoding="utf-8") as f:
-        if f.readline().strip() != f"# {model}":
-            raise ValueError(f"{path} is not for {model}")
-        for line in f:
-            item, s, b = line.rstrip("\n").split("\t")
-            raw = base64.b64decode(b)
-            rows.append((model, item, s, to_halfvec(struct.unpack(f"<{len(raw) // 2}e", raw))))
+    rows = [(model, r["item_id"], r["text_sha"], to_halfvec(r["embedding"])) for r in seed]
     with conn.cursor() as cur:
         cur.execute("CREATE TEMP TABLE _vec (model text, item_id text, text_sha text, embedding text) ON COMMIT DROP")
         with cur.copy("COPY _vec FROM STDIN") as cp:
@@ -152,7 +175,7 @@ def load(conn, model: str, path: Path | None = None) -> int:
     return n
 
 
-# --- note parts (kb/migrations/014): the same rules, keyed by (note_id, ord); seed lines "note_id#ord \t sha \t b64" ---
+# --- note parts (kb/migrations/014): the same rules, keyed by (note_id, ord); JSON seed rows {note_id, ord, text_sha, embedding} ---
 
 def missing_parts(conn, model: str) -> list[tuple[str, int, str, str]]:
     """(note_id, ord, text_sha, text) for every note part with no vector for `model`, or a stale one."""
@@ -188,35 +211,23 @@ def embed_missing_parts(conn, model: str, embed: Embed, batch: int = 64, stop: C
 
 
 def part_seed_path(model: str) -> Path:
-    return SEED_DIR / f"part_vectors.{re.sub(r'[^A-Za-z0-9.@-]+', '_', model)}.gz"
+    return PART_SEED_DIR / re.sub(r"[^A-Za-z0-9.@-]+", "_", model)
 
 
 def export_parts(conn, model: str, path: Path | None = None) -> int:
-    path = path or part_seed_path(model)
     rows = conn.execute("SELECT note_id, ord, text_sha, embedding::text FROM kg_part_vectors WHERE model = %s "
                         "ORDER BY note_id, ord", (model,)).fetchall()
-    with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=9, mtime=0) as out:
-        out.write(f"# {model}\n".encode())
-        for note, ord_, s, emb in rows:
-            v = [float(x) for x in emb.strip("[]").split(",")]
-            out.write(f"{note}#{ord_}\t{s}\t{base64.b64encode(struct.pack(f'<{len(v)}e', *v)).decode()}\n".encode())
-    return len(rows)
+    out = [{"note_id": n, "ord": o, "text_sha": s, "embedding": _vec(e)} for n, o, s, e in rows]
+    _write_json_seed(path or part_seed_path(model), model, out, len(out[0]["embedding"]) if out else 0)
+    return len(out)
 
 
 def load_parts(conn, model: str, path: Path | None = None) -> int:
-    """Load the part vectors seed for `model` (only parts still in the graph). Returns rows loaded; 0 with no file."""
-    path = path or part_seed_path(model)
-    if not path.exists():
+    """Load the part vectors seed for `model` (only parts still in the graph). Returns rows loaded; 0 with no seed."""
+    seed = _read_json_seed(path or part_seed_path(model), model)
+    if seed is None:
         return 0
-    rows = []
-    with gzip.open(path, "rt", encoding="utf-8") as f:
-        if f.readline().strip() != f"# {model}":
-            raise ValueError(f"{path} is not for {model}")
-        for line in f:
-            key, s, b = line.rstrip("\n").split("\t")
-            note, ord_ = key.rsplit("#", 1)
-            raw = base64.b64decode(b)
-            rows.append((model, note, int(ord_), s, to_halfvec(struct.unpack(f"<{len(raw) // 2}e", raw))))
+    rows = [(model, r["note_id"], int(r["ord"]), r["text_sha"], to_halfvec(r["embedding"])) for r in seed]
     with conn.cursor() as cur:
         cur.execute("CREATE TEMP TABLE _pvec (model text, note_id text, ord int, text_sha text, embedding text) "
                     "ON COMMIT DROP")
@@ -244,7 +255,10 @@ def ensure(conn, embed: Embed | None = None, model: str | None = None, stop: Cal
     embedded = embed_missing(conn, model, embed, stop=stop)
     have = conn.execute("SELECT EXISTS (SELECT 1 FROM kg_part_vectors WHERE model = %s)", (model,)).fetchone()[0]
     parts_loaded = 0 if have else load_parts(conn, model)
-    parts_embedded = embed_missing_parts(conn, model, embed, stop=stop)
+    # Part vectors have no seed at 768 yet (3.1 shipped them at 256 only), so embedding ~2.3k parts on every fresh
+    # database would spend money unasked: it runs only with EMBED_PARTS_ON_START=1 or when a part seed was loaded.
+    parts_embedded = (embed_missing_parts(conn, model, embed, stop=stop)
+                      if parts_loaded or os.environ.get("EMBED_PARTS_ON_START") == "1" else 0)
     return {"model": model, "loaded": loaded, "embedded": embedded, "parts_loaded": parts_loaded,
             "parts_embedded": parts_embedded}
 

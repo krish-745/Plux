@@ -13,14 +13,14 @@ psycopg = pytest.importorskip("psycopg")
 from kb import db, retrieve, sources  # noqa: E402
 from kb.db import migrate  # noqa: E402
 
-SEED = Path(__file__).resolve().parents[2] / "kg" / "seed" / "kg.seed.gz"
+SEED = Path(__file__).resolve().parents[2] / "seed_data" / "kg"
 GRAPHS = ("cs", "me", "econ", "founder", "design")
 
 
 @pytest.fixture(scope="module", autouse=True)
 def _graphs(test_dsn):
     import sys
-    sys.path.insert(0, str(SEED.parents[1]))
+    sys.path.insert(0, str(SEED.parents[1] / "kg"))
     from load_pg import load_seed
     c = psycopg.connect(test_dsn)
     c.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public;")
@@ -247,9 +247,9 @@ def test_vectors_seed_round_trip(vecs, tmp_path):
     from kb import vectors
     before = _q("SELECT item_id, embedding::text AS e FROM kg_vectors WHERE model = 'fake@64' ORDER BY 1 LIMIT 50")
     with psycopg.connect(vecs["dsn"]) as c:
-        n = vectors.export(c, "fake@64", tmp_path / "v.gz")
+        n = vectors.export(c, "fake@64", tmp_path / "v")
         c.execute("DELETE FROM kg_vectors WHERE model = 'fake@64'")
-        assert vectors.load(c, "fake@64", tmp_path / "v.gz") == n
+        assert vectors.load(c, "fake@64", tmp_path / "v") == n
     assert _q("SELECT item_id, embedding::text AS e FROM kg_vectors WHERE model = 'fake@64' ORDER BY 1 LIMIT 50") == before
 
 
@@ -269,9 +269,9 @@ def test_note_parts_embed_resume_go_stale_and_round_trip(vecs, tmp_path):
         c.rollback()
         before = c.execute("SELECT note_id, ord, embedding::text FROM kg_part_vectors WHERE model = 'fake@64' "
                            "ORDER BY 1, 2 LIMIT 50").fetchall()
-        n = vectors.export_parts(c, "fake@64", tmp_path / "p.gz")
+        n = vectors.export_parts(c, "fake@64", tmp_path / "p")
         c.execute("DELETE FROM kg_part_vectors WHERE model = 'fake@64'")
-        assert vectors.load_parts(c, "fake@64", tmp_path / "p.gz") == n
+        assert vectors.load_parts(c, "fake@64", tmp_path / "p") == n
         assert c.execute("SELECT note_id, ord, embedding::text FROM kg_part_vectors WHERE model = 'fake@64' "
                          "ORDER BY 1, 2 LIMIT 50").fetchall() == before
 

@@ -52888,7 +52888,7 @@
       "status": "proposed"
     },
     {
-      "id": "n_hsx38_4593ec_5e9ef5ac",
+      "id": "n_hsx38_4593ec_efbf7fbc",
       "type": "note",
       "course_id": "HSX38",
       "title": "Senior: abstinence and generalised rent",
@@ -114336,13 +114336,13 @@
       "w": 0.5
     },
     {
-      "from": "n_hsx38_4593ec_5e9ef5ac",
+      "from": "n_hsx38_4593ec_efbf7fbc",
       "type": "covers",
       "to": "ricardo_falling_profit",
       "w": 0.3
     },
     {
-      "from": "n_hsx38_4593ec_5e9ef5ac",
+      "from": "n_hsx38_4593ec_efbf7fbc",
       "type": "covers",
       "to": "ricardo_diminishing_returns_rent",
       "w": 0.3

@@ -14,13 +14,14 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import os
 import sys
 
 from app.qgen import checks, context, pipeline
 from app.qgen.config import BANDS, DEFAULT, TYPES
 from app.qgen.pool import Pool
 
-DSN = "postgresql://funda:funda@localhost:5433/funda"
+DSN = os.environ.get("DATABASE_URL") or "postgresql://funda:funda@localhost:5433/funda"
 
 
 def _conn(dsn: str):

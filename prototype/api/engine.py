@@ -11,7 +11,6 @@ in explain.py, through the LiteLLM wrapper.
 from __future__ import annotations
 
 import random
-import sqlite3
 import threading
 from contextlib import ExitStack
 from pathlib import Path
@@ -32,38 +31,42 @@ BELIEF_VARIANT = "V7_floor_decay"  # the variant tech-2's full runs use
 DEMO = ("S028", "S026", "S013")  # software engineer, AI engineer, designer (no topic map)
 
 
-class _ThreadConn:
-    """A sqlite3 connection per thread on one file (WAL), so the API's worker threads can share the Store.
-    Engine writes are still serialised by World.lock."""
-
-    def __init__(self, path: Path) -> None:
-        self.path = str(path)
-        self._local = threading.local()
-
-    def _conn(self) -> sqlite3.Connection:
-        c = getattr(self._local, "c", None)
-        if c is None:
-            c = self._local.c = sqlite3.connect(self.path, timeout=30)
-            c.execute("PRAGMA journal_mode=WAL")
-        return c
-
-    def __getattr__(self, name):
-        return getattr(self._conn(), name)
+# The engine's five tables in Postgres (schema `engine` of the one database), the same columns as the engine's own
+# SQLite SCHEMA (experiments/prototype_1_3/event_store.py). JSON stays in text columns so the engine reads it unchanged;
+# plan_versions gets a rowid, which admin.py's activity feed orders by (it was SQLite's implicit rowid).
+ENGINE_SCHEMA = """
+CREATE TABLE students (student_id text PRIMARY KEY, profile_json text NOT NULL);
+CREATE TABLE evidence_log (event_id bigint PRIMARY KEY, student_id text NOT NULL, payload_json text NOT NULL);
+CREATE INDEX evidence_log_student ON evidence_log (student_id, event_id);
+CREATE TABLE student_skill_state (student_id text, skill_id text, state_json text NOT NULL,
+                                  PRIMARY KEY (student_id, skill_id));
+CREATE TABLE plan_versions (student_id text, version int, trigger text, trigger_event_id bigint,
+                            plan_json text NOT NULL, delta_json text, rowid bigserial UNIQUE,
+                            PRIMARY KEY (student_id, version));
+CREATE TABLE admin_log (id bigserial PRIMARY KEY, action text NOT NULL, payload_json text NOT NULL);
+"""
 
 
 class P1Store(Store):
-    """The engine's Store drops its tables whenever it is built. Keep them when the file already has a run,
-    so a restart doesn't wipe the students' history. reset_all() still drops and rebuilds, as the engine means."""
+    """The engine's Store, kept in Postgres (schema `engine`) instead of a SQLite file (6.4: one database).
+    The engine's Store drops its tables whenever it is built. Keep them when the schema already has a run,
+    so a restart doesn't wipe the students' history. reset_all() still drops and rebuilds, as the engine means.
+    `path` is kept for the old signature and ignored."""
 
-    def __init__(self, kg, calib, path):
+    def __init__(self, kg, calib, path=None, dsn: str | None = None, schema: str = "engine"):
+        from prototype.api.pgshim import PgConn
+
         self._gen: dict[str, int] = {}  # V8 latency: bumped on every belief write; keys the caches below
         self._raw_cache: dict[str, tuple] = {}
         self._plan_cache: dict[str, tuple] = {}
+        self.kg = kg
+        self.calib = calib
+        self.now_days = None
+        self.db = PgConn(dsn or get_p1_settings().database_url, schema)
         self._keep = True
-        super().__init__(kg, calib, path)
+        self._create()
+        self.db.commit()
         self._keep = False
-        self.db.close()
-        self.db = _ThreadConn(Path(path))
 
     # ---- V8 latency: one parse and one projection per (student, belief write, clock), not five per request ----
     # Profiled 17 Nov: a 3-answer submit spent 0.88 of 1.4 s re-parsing and re-projecting ~1,600 beliefs five times.
@@ -149,7 +152,9 @@ class P1Store(Store):
             have = {r[0] for r in self.db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
             if set(TABLES) <= have:
                 return
-        super()._create()
+        for t in TABLES:
+            self.db.execute(f"DROP TABLE IF EXISTS {t}")
+        self.db.executescript(ENGINE_SCHEMA)
 
 
 def index_resources(kg) -> None:
@@ -185,9 +190,7 @@ class World:
         programmes.install()  # each student planned against their own programme's courses in the merged graph
         self.kg, self.c2l = pg_graph.make_world() if s.kg_from_pg else make_world()  # R8: the graph from Postgres
         index_resources(self.kg)  # V8 latency
-        s.data_dir.mkdir(parents=True, exist_ok=True)
-        self.path = Path(s.data_dir) / "engine.sqlite"
-        self.store = P1Store(self.kg, Calibration(), path=self.path)
+        self.store = P1Store(self.kg, Calibration())  # Postgres schema `engine` (6.4), not P1_DATA_DIR/engine.sqlite
         self.buddy = Buddy(self.store, rules=dict(REAL_RULES), llm=None)
         # Seed students: the synthetic profiles in git (evals/students, stream 2). Only the visible profile is read;
         # the hidden truth next to it is for the eval harness and never enters the app.

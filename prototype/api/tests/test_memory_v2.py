@@ -108,7 +108,7 @@ def test_a_dated_near_duplicate_is_proposed_not_merged(client):
 def test_forget_removes_the_row_redacts_the_turn_rebuilds_and_blocks_relearning(client):
     from prototype.api import forget
     from prototype.api.config import get_door_settings
-    from prototype.api.modeldoor.store import Store
+    from prototype.api.modeldoor.store import make_store
 
     sid = _sid(55)
     _clean(sid)
@@ -116,7 +116,7 @@ def test_forget_removes_the_row_redacts_the_turn_rebuilds_and_blocks_relearning(
     assert (r.json().get("memory_saved") or {}).get("action") == "add", r.json()
     row = next(x for x in memory_store.rows(sid) if "metro" in x["description"].lower())
     th = threads.get(r.json()["thread_id"])
-    store = Store(get_door_settings().data_dir)
+    store = make_store(get_door_settings().data_dir)  # the store the app logs to (Postgres by default, 6.4)
     store.log_call({"created_at": "2026-01-01T00:00:00+00:00", "call_type": "reply", "model": "m", "system": "s",
                     "user": "metro", "text": "metro", "ok": 1, "latency_ms": 1, "cached": 0, "fake": 0, "attempts": 1,
                     "student_id": sid})

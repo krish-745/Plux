@@ -1,7 +1,8 @@
 # Prototype 1 (T022, docs/architecture/PrototypePlan_v1.md).
 # Start everything: cd prototype && docker compose up --build   (or: sh prototype/up.sh)
 # The only outbound call is the model provider, from the api service, through LiteLLM.
-name: funda-p13
+# 6.4: one stack, one Postgres database `funda` for everything (graph, students, engine, model log, question bank)
+name: funda
 
 services:
   db:
@@ -42,6 +43,9 @@ services:
       LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-20}
       LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-700}
       LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-low}
+      LLM_MODEL_BY_CALL: ${LLM_MODEL_BY_CALL:-}
+      LLM_STORE: ${LLM_STORE:-postgres}
+      EMBED_PARTS_ON_START: ${EMBED_PARTS_ON_START:-0}
       LLM_MODELS: ${LLM_MODELS:-}
       LLM_FAKE: ${LLM_FAKE:-}
       LLM_CACHE: ${LLM_CACHE:-1}

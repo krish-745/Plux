@@ -20,7 +20,7 @@ from typing import Any
 from prototype.api.config import get_door_settings, get_p1_settings  # sets LITELLM_LOCAL_MODEL_COST_MAP first
 from prototype.api.modeldoor import CallResult, ModelDoor
 from prototype.api.modeldoor.door import current_request
-from prototype.api.modeldoor.store import Store, now_iso
+from prototype.api.modeldoor.store import make_store, now_iso
 
 
 class LLMUnavailable(RuntimeError):
@@ -34,7 +34,7 @@ class P1LLM:
         litellm.drop_params = True  # backstop: a provider that refuses a parameter drops it instead of failing
         litellm.num_retries = 0  # the door retries, honouring Retry-After; no second layer
         self.ds = get_door_settings()
-        self.door = ModelDoor(self.ds, Store(self.ds.data_dir), completion_fn=completion_fn)
+        self.door = ModelDoor(self.ds, make_store(self.ds.data_dir), completion_fn=completion_fn)
         self.counts: Counter = Counter()
         self.fallbacks: Counter = Counter()
         self.latency_ms: list[int] = []

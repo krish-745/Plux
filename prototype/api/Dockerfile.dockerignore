@@ -5,6 +5,7 @@
 !experiments/kg/**
 !experiments/prototype_1_3/**
 !kg/**
+!seed_data/**
 !kb/migrations/**
 !kb/src/**
 !prototype/__init__.py

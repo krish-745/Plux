@@ -250,3 +250,50 @@ class Store:
     def close(self) -> None:
         with self._lock:
             self._db.close()
+
+
+# --- 6.4 unified backend: the same log and cache in Postgres (schema `llm` of the one database) ----------------------
+# Same columns as the SQLite SCHEMA plus every ADDED_COLUMNS entry, so the methods above run unchanged through
+# prototype/api/pgshim.py. created_at stays ISO text: the daily cap compares its first 10 characters.
+PG_SCHEMA = """
+CREATE TABLE IF NOT EXISTS llm_calls (
+    id bigserial PRIMARY KEY, created_at text NOT NULL, call_type text NOT NULL, model text NOT NULL, effort text,
+    system text NOT NULL, "user" text NOT NULL, text text NOT NULL, thinking text, ok int NOT NULL, error text,
+    latency_ms int NOT NULL, input_tokens int, output_tokens int, reasoning_tokens int, cost_usd double precision,
+    cached int NOT NULL, fake int NOT NULL, attempts int NOT NULL,
+    request_id text, route text, student_id text, session_id text, model_note text, sections text,
+    cache_read_tokens int, thread_id text, turn_id text, est_tokens int, error_kind text
+);
+CREATE INDEX IF NOT EXISTS llm_calls_day ON llm_calls (substr(created_at, 1, 10));
+CREATE TABLE IF NOT EXISTS llm_fallbacks (
+    id bigserial PRIMARY KEY, created_at text NOT NULL, call_type text NOT NULL, reason text NOT NULL,
+    request_id text, route text, student_id text, session_id text
+);
+CREATE TABLE IF NOT EXISTS llm_cache (
+    key text PRIMARY KEY, model text NOT NULL, text text NOT NULL, thinking text, input_tokens int,
+    output_tokens int, reasoning_tokens int, cost_usd double precision, created_at text NOT NULL, student_id text
+);
+CREATE TABLE IF NOT EXISTS llm_token_ratio (
+    model text PRIMARY KEY, ratio double precision NOT NULL, n int NOT NULL, updated_at text NOT NULL
+);
+"""
+
+
+class PgStore(Store):
+    """The model door's store in Postgres. Same methods; `data_dir` is accepted and unused."""
+
+    def __init__(self, data_dir: Path | None = None, dsn: str | None = None) -> None:
+        from prototype.api.config import get_p1_settings
+        from prototype.api.pgshim import PgConn
+
+        self.data_dir = Path(data_dir) if data_dir else None
+        self.db_path = None
+        self._lock = threading.Lock()
+        self._db = PgConn(dsn or get_p1_settings().database_url, "llm", PG_SCHEMA)
+
+
+def make_store(data_dir: Path) -> Store:
+    """Postgres by default (one database); LLM_STORE=sqlite keeps the old file in P1_DATA_DIR."""
+    import os
+
+    return Store(data_dir) if os.environ.get("LLM_STORE", "").lower() == "sqlite" else PgStore(data_dir)

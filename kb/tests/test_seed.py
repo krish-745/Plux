@@ -1,17 +1,16 @@
-"""kg/seed/kg.seed.gz: every graph in one file, one block per graph in load order (kg/load_pg.py export_seed and load_seed).
-The common block holds the first year and the IDE/HSS pool, loaded once; the cs and me blocks load on top of it.
+"""seed_data/kg/<graph>/<table>.json: every graph as plain JSON, loaded in SEED_ORDER (kg/load_pg.py export_seed and
+load_seed). The common graph holds the first year and the IDE/HSS pool, loaded once; cs and me load on top of it.
 
-- It is anonymous: no private term (.anonymity-local, substring match like scripts/anonymity-check.sh, which skips this
-  binary file), no real course code, no email.
+- It is anonymous: no private term (.anonymity-local, substring match like scripts/anonymity-check.sh), no real course
+  code, no email.
 - It is fresh: the cs and common seeds together hold what the current kg/cs JSON loads, so a seed not re-exported after
   a change fails.
 - common, cs and me load into one database with no key clash; cs and me refuse to load without common; a cs reset leaves
   common; common refuses a reset under cs; an ME student's courses reach ME and first-year skills (test database
   kb_test, tests/conftest.py; skipped when down).
-- The whole file loads into an empty database in one go and exports back to the same bytes; reloading one graph leaves
+- The whole seed loads into an empty database in one go and exports back to the same bytes; reloading one graph leaves
   the others' counts alone.
 """
-import gzip
 import json
 import re
 import sys
@@ -20,7 +19,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[2]
-SEED = REPO / "kg" / "seed" / "kg.seed.gz"
+SEED = REPO / "seed_data" / "kg"
 sys.path.insert(0, str(REPO / "kg"))
 
 pytestmark = pytest.mark.skipif(not SEED.exists(), reason="no seed exported")
@@ -30,9 +29,13 @@ GRAPHS = ("common", "cs", "me", "econ", "founder", "design")
 
 
 def seed_text(graph="cs"):
-    """One graph's block of the seed."""
-    blocks = gzip.decompress(SEED.read_bytes()).decode("utf-8").split("\\. graph ")[1:]
-    return next(b.split("\n", 1)[1] for b in blocks if b.split("\n", 1)[0] == graph)
+    """Every file of one graph's seed, as text."""
+    return "\n".join(p.read_text(encoding="utf-8") for p in sorted((SEED / graph).glob("*.json")))
+
+
+def section(graph, table):
+    """A seed table's rows, as dicts keyed by column."""
+    return json.loads((SEED / graph / f"{table}.json").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("graph", ["cs", "me", "common"])
@@ -65,14 +68,7 @@ def json_counts():
 
 
 def seed_counts(graph="cs"):
-    counts, table = {}, None
-    for line in seed_text(graph).splitlines():
-        if line.startswith("\\. "):
-            table = line.split()[1]
-            counts[table] = 0
-        else:
-            counts[table] += 1
-    return counts
+    return {p.stem: len(json.loads(p.read_text(encoding="utf-8"))) for p in (SEED / graph).glob("*.json")}
 
 
 def test_seed_matches_the_json():
@@ -82,27 +78,18 @@ def test_seed_matches_the_json():
         assert got == n, f"{table}: seeds hold {got}, kg/ JSON has {n}: re-export common, then cs (build.py --load --reset --export-seed)"
 
 
-def section(graph, table):
-    """A seed table's rows, as lists of column values."""
-    out, cur = [], None
-    for line in seed_text(graph).splitlines():
-        if line.startswith(r"\. "):
-            cur = line.split()[1]
-        elif cur == table:
-            out.append(line.split("\t"))
-    return out
-
-
 def test_seed_has_slots_and_ltpc():
     """The planner reads elective slots and L-T-P-C from Postgres (kb/migrations/009), not program.json."""
-    slots = {(p, s, c) for p, s, c, _ in section("cs", "kg_programme_slots")}
+    def slot_set(graph):
+        return {(r["programme"], r["slot"], r["course_id"]) for r in section(graph, "kg_programme_slots")}
+    slots = slot_set("cs")
     assert ("cse", "DE-I", "CSX29") in slots and ("aids", "IDE-I", "PHX03") in slots  # PHX03 lives in kg/common
     every = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(REPO.glob("kg/*/*/program.json"))]
     want = {(p["program_id"], s, c) for p in every for s, cs in p["electives"].items() for c in cs}
-    assert slots | {(p, s, c) for g in ("me", "econ") for p, s, c, _ in section(g, "kg_programme_slots")} == want
+    assert slots | slot_set("me") | slot_set("econ") == want
     assert not section("common", "kg_programme_slots")
-    ltpc = {r[0]: r[10] for g in ("cs", "me", "econ", "common") for r in section(g, "kg_courses")}
-    assert ltpc["CSX29"] == "3-0-0-3" and all(v != r"\N" for k, v in ltpc.items() if not k.startswith(("x_", "des_", "fnd_")))
+    ltpc = {r["id"]: r["ltpc"] for g in ("cs", "me", "econ", "common") for r in section(g, "kg_courses")}
+    assert ltpc["CSX29"] == "3-0-0-3" and all(v is not None for k, v in ltpc.items() if not k.startswith(("x_", "des_", "fnd_")))
 
 
 def test_seeds_share_a_database(test_dsn):
@@ -176,22 +163,18 @@ def test_seeds_share_a_database(test_dsn):
 @pytest.mark.parametrize("graph", GRAPHS)
 def test_seed_holds_only_its_graph(graph):
     """Graphs share one database (kb/migrations/007): every node in a graph's block is tagged with that graph."""
-    lines, table = [], None
-    for line in seed_text(graph).splitlines():
-        if line.startswith(r"\. "):
-            table = line.split()[1]
-        elif table == "kg_nodes":
-            lines.append(line)
-    assert lines and {l.split("\t")[-1] for l in lines} == {graph}
+    nodes = section(graph, "kg_nodes")
+    assert nodes and {n["graph"] for n in nodes} == {graph}
 
 
 def test_seed_order():
-    text = gzip.decompress(SEED.read_bytes()).decode("utf-8")
-    assert [l.split()[2] for l in text.splitlines() if l.startswith(r"\. graph ")] == list(GRAPHS)
+    from load_pg import SEED_ORDER, read_seed
+    assert SEED_ORDER == GRAPHS and list(read_seed(SEED)) == list(GRAPHS)
+    assert sorted(p.name for p in SEED.iterdir()) == sorted(GRAPHS)
 
 
 def test_seed_round_trip(test_dsn, tmp_path):
-    """The whole file fills an empty database in one go, every edge lands in its block's graph (kb/migrations/010),
+    """The whole seed fills an empty database in one go, every edge lands in its block's graph (kb/migrations/010),
     the database exports back to the same bytes, and reloading founder leaves every other graph alone."""
     psycopg = pytest.importorskip("psycopg")
     from kb.db import migrate
@@ -208,8 +191,10 @@ def test_seed_round_trip(test_dsn, tmp_path):
     assert list(loaded) == list(GRAPHS)
     nodes, edges = counts()
     assert nodes == {g: loaded[g]["kg_nodes"] for g in GRAPHS} and edges == {g: loaded[g]["kg_edges"] for g in GRAPHS}
-    export_seed(c, tmp_path / "again.gz")
-    assert gzip.decompress((tmp_path / "again.gz").read_bytes()) == gzip.decompress(SEED.read_bytes())  # header names the file
+    export_seed(c, tmp_path)
+    files = sorted(p.relative_to(SEED) for p in SEED.rglob("*.json"))
+    assert files == sorted(p.relative_to(tmp_path) for p in tmp_path.rglob("*.json"))
+    assert [f for f in files if (tmp_path / f).read_bytes() != (SEED / f).read_bytes()] == []
     load_seed(c, SEED, only=["founder"], reset=True)
     assert counts() == (nodes, edges)
     c.close()

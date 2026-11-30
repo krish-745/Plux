@@ -17,11 +17,12 @@ from psycopg.rows import dict_row
 
 from prototype.api.config import ROOT, get_p1_settings
 
+QGEN_MIGRATIONS = ROOT / "app" / "qgen" / "migrations"  # question_candidates and friends (tech-3's qgen)
 MIGRATIONS = ROOT / "kb" / "migrations"  # tech-1's graph schema (4.1); stream 3's v1 tables are in experiments/kb-v1-ingest
 GRAPHS = ("common", "cs", "me", "econ", "founder", "design")  # load order: cs, me and econ sit on common
 
 
-SEED = ROOT / "kg" / "seed" / "kg.seed.gz"  # every graph, in load order (tech-1's kg-retrieval-plan step 2)
+SEED = ROOT / "seed_data" / "kg"  # every graph as plain JSON (seed_data/kg/<graph>/<table>.json), in load order (tech-1's kg-retrieval-plan step 2)
 
 P1_SCHEMA = """
 CREATE TABLE IF NOT EXISTS p1_shown (
@@ -147,6 +148,8 @@ def migrate() -> None:
         conn.execute(spoken.SCHEMA)
         conn.execute(pending.SCHEMA)
         vectors.migrate(conn)  # pgvector; a database without it means vectors are off, nothing else changes
+        for f in sorted(QGEN_MIGRATIONS.glob("*.sql")):  # 6.4: the question bank lives in the same database
+            conn.execute(f.read_text(encoding="utf-8"))
         conn.commit()
 
 
