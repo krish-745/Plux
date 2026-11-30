@@ -44,6 +44,10 @@
   <h1>Full plan</h1>
   <label>Student <select id="sid"></select></label>
   <label>Version <select id="ver"></select></label>
+  <span style="border-left:1px solid var(--line);padding-left:14px">
+    <label>Move to semester <select id="semsel"></select></label>
+    <button id="semgo" type="button">Move and replan</button>
+  </span>
   <span id="status" class="muted"></span>
   <a href="/lab" style="margin-left:auto">← back to the chat lab</a>
 </header>
@@ -72,6 +76,9 @@ async function load(version) {
     api(`/api/admin/lab/plan?student_id=${q}${version ? "&version=" + version : ""}`)]);
   const latest = lab.versions.length ? lab.versions[lab.versions.length - 1].version : null;
   $("#ver").innerHTML = lab.versions.map(v => `<option value="${v.version}" ${v.version === lab.plan.version ? "selected" : ""}>v${v.version} (${esc(v.trigger || "-")})${v.version === latest ? " · now" : ""}</option>`).join("");
+  const cur = sem.semesters.find(s => s.current)?.semester;
+  $("#semsel").innerHTML = Array.from({length: 8}, (_, k) => k + 1)
+    .map(n => `<option value="${n}" ${n === cur ? "selected" : ""}>${n}${n === cur ? " (now)" : ""}</option>`).join("");
   const old = version && version !== latest;
   $("#main").innerHTML = (old ? oldHtml(lab.plan) : liveHtml(sem, wk));
   document.querySelectorAll(".course[data-code]").forEach(el => el.onclick = () => topics(el));
@@ -123,6 +130,20 @@ async function topics(el) {
   }
   box.hidden = false;
 }
+
+// 6.4: move the student to another semester (admin edit). Forward, the plan's courses for the semesters passed
+// count as done (graded at the student's CGPA); then the engine replans and a new version appears.
+$("#semgo").onclick = async () => {
+  const sid = $("#sid").value, to = +$("#semsel").value;
+  if (!confirm(`Move ${sid} to semester ${to} and replan? Courses planned for the semesters passed will count as done.`)) return;
+  $("#status").textContent = "moving and replanning…";
+  const r = await fetch(`/api/admin/edit/student/${encodeURIComponent(sid)}`, {method: "PATCH",
+    headers: {"content-type": "application/json"}, body: JSON.stringify({current_semester: to})});
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) { $("#status").textContent = "Refused: " + (body.detail?.message || body.detail || r.status); return; }
+  await load();
+  $("#status").textContent = `Moved to semester ${to}; plan rebuilt.`;
+};
 
 init().catch(e => $("#status").textContent = e.message);
 </script>

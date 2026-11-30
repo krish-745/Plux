@@ -171,6 +171,7 @@ class ProfileEdit(BaseModel):
     goal_id: str | None = None
     weekly_hours_available: float | None = None
     year: int | None = None
+    current_semester: int | None = None  # 6.4: move straight to a semester; passed semesters' courses count as done
     self_declared_skills: dict[str, float] | None = None
 
 
@@ -194,6 +195,10 @@ def edit_student(sid: str, body: ProfileEdit) -> dict:
             _refuse("Weekly hours must be above 0 and at most 80.")
         if "year" in changes and not 1 <= changes["year"] <= (w.profile(sid).last_semester + 1) // 2:
             _refuse(f"Year must be between 1 and {(w.profile(sid).last_semester + 1) // 2}.")
+        if "current_semester" in changes and not 1 <= changes["current_semester"] <= w.profile(sid).last_semester:
+            _refuse(f"Semester must be between 1 and {w.profile(sid).last_semester}.")
+        if "current_semester" in changes and "year" in changes:
+            _refuse("Send a semester or a year, not both.")
         goals = w.buddy.kg.goals
         if "goal_id" in changes and changes["goal_id"] not in goals:
             _refuse(f"Unknown goal {changes['goal_id']!r}. Goals: {', '.join(sorted(goals))}.")

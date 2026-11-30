@@ -601,6 +601,21 @@ class World:
             if moved:  # the planner works on the semester: a year edit moves her to that year's first semester
                 new = new.model_copy(update={"current_semester": min(2 * new.year - 1, new.last_semester),
                                              "registered_courses": []})
+            if "current_semester" in changes and new.current_semester != old.current_semester:
+                # 6.4 (lab, 1 Dec): move straight to a semester. Forward, the plan's courses for the semesters passed
+                # count as done, graded at her CGPA (an assumption: 0.7 when the CGPA isn't known). Backward only
+                # moves the pointer: earlier semesters aren't in the plan, so nothing done is taken away.
+                done = dict(old.completed_courses)
+                if new.current_semester > old.current_semester:
+                    _, plan = self.latest(sid)
+                    grade = round(min(1.0, float(old.cgpa) / 10), 2) if getattr(old, "cgpa_known", False) and \
+                        old.cgpa else 0.7
+                    for s in range(old.current_semester, new.current_semester):
+                        for c in plan.get("semesters", {}).get(str(s), []):
+                            done.setdefault(c, grade)
+                new = new.model_copy(update={"completed_courses": done, "registered_courses": [],
+                                             "year": (new.current_semester + 1) // 2})
+                moved = True
             self.store.update_profile(new)
             if "self_declared_skills" in changes:
                 self.store.replay(sid)  # priors come from the profile
@@ -611,7 +626,7 @@ class World:
                 raise PlanInvalid(res.get("error") or "the plan could not be rebuilt")
             if moved:
                 self.buddy.register(sid)  # fix the new semester's courses as her registration
-            keys = list(changes) + (["current_semester"] if moved else [])
+            keys = list(dict.fromkeys(list(changes) + (["current_semester", "year"] if moved else [])))
             return {"before": {k: getattr(old, k) for k in keys}, "after": {k: getattr(new, k) for k in keys},
                     "replan": res}
 
