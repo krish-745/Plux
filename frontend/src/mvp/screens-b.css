@@ -1,0 +1,14 @@
+/*
+ * Fork B's styles: Onboarding, Today and Plan on /mvp. Existing tokens only (base.css, tokens.css).
+ * Anything that needs a new token uses a local fallback and is listed in the fork's done note.
+ */
+
+/* ---------- G3: the evidence line and the card's tags (MOD-08) ---------- */
+.b-ev { margin: 1.5cqw 0 0; font-size: max(12px, 3.6cqw); font-weight: 500; line-height: 1.35; color: rgb(var(--ground-rgb) / 0.7); text-wrap: pretty; font-variant-numeric: tabular-nums; }
+.b-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35em 0.5em; margin: 2.5cqw 0 0; padding: 0; list-style: none; font-size: max(11px, 3.3cqw); font-weight: 600; color: rgb(var(--ground-rgb) / 0.62); }
+.b-tags li { padding: 0.2em 0.6em; border-radius: 999px; box-shadow: inset 0 0 0 1px rgb(var(--ground-rgb) / 0.16); font-variant-numeric: tabular-nums; }
+.b-tags li[data-kind='asks'] { color: var(--ground); box-shadow: inset 0 0 0 1.5px rgb(var(--ground-rgb) / 0.4); }
+/* the classic card back sits on a dark face, so its tags read off the text colour instead */
+.mv-cb .b-ev, .mv-cb .b-tags { color: inherit; opacity: 0.78; }
+.mv-cb .b-tags { justify-content: flex-start; }
+.mv-cb .b-tags li { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent); }

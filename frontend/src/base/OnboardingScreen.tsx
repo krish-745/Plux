@@ -131,7 +131,7 @@ export default function OnboardingScreen() {
       out.push({ skill: skillOf(r.q.skill), proof: r.right && !r.guess ? 'practising' : 'new', note: r.right ? (r.guess ? 'Right, but a guess' : 'Tested, right') : 'Tested, not yet' })
     }
     for (const id of claims) {
-      if (out.length < 3 && !out.some((d) => d.skill.id === id)) out.push({ skill: skillOf(id), proof: 'claimed', note: 'You said so' })
+      if (out.length < 3 && !out.some((d) => d.skill.id === id)) out.push({ skill: skillOf(id), proof: 'claimed', note: 'You said you know it' })
     }
     for (const s of claimable) {
       if (out.length < 3 && !out.some((d) => d.skill.id === s.id)) out.push({ skill: s, proof: 'new', note: 'Not tested yet' })
@@ -564,7 +564,7 @@ export default function OnboardingScreen() {
                   <div className="ob-claims">
                     {claimable.map((s, i) => (
                       <button key={s.id} className={cx('sc-slot', { picked: claims.includes(s.id) })} style={{ '--i': i } as CSSProperties} aria-pressed={claims.includes(s.id)} aria-label={s.t} onClick={(e) => toggleClaim(s.id, e)}>
-                        <SkillCard skill={s} proof={claims.includes(s.id) ? 'claimed' : 'new'} note={claims.includes(s.id) ? 'You said so' : 'Tap to claim'} />
+                        <SkillCard skill={s} proof={claims.includes(s.id) ? 'claimed' : 'new'} note={claims.includes(s.id) ? 'You said you know it' : 'Tap to claim'} />
                       </button>
                     ))}
                   </div>

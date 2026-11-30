@@ -5,7 +5,7 @@ import Icon from './Icon'
 import SkillCard from './SkillCard'
 import { Transition, TransitionGroup } from './Transition'
 import { cx } from './cx'
-import { PROOF_WORD, activeBranches, canExtend, extend, impactOf, journey, maths, restore, shelfOf, shelve, shelved, skillsOf, type Branch, type Impact, type Shelf, type Skill } from './journey'
+import { activeBranches, evidenceLine, proofLabel, canExtend, extend, impactOf, journey, maths, restore, shelfOf, shelve, shelved, skillsOf, type Branch, type Impact, type Shelf, type Skill } from './journey'
 import type { MoodId } from './moods'
 import { useTrack } from './store'
 import { feel } from './theme'
@@ -86,13 +86,13 @@ export default function JourneyTree() {
             <TransitionGroup tag="ol" name="jt-card" className="jt-cards">
               {skillsOf(b).map((s) => (
                 <li key={s.id}>
-                  <button className={cx('sc-slot', { picked: sel?.id === s.id, 'hc-opener': mvp })} aria-label={`${s.t}: ${PROOF_WORD[s.proof]}`} onClick={(e) => open(s, e)}>
+                  <button className={cx('sc-slot', { picked: sel?.id === s.id, 'hc-opener': mvp })} aria-label={`${s.t}: ${proofLabel(s)}. ${evidenceLine(s)}`} onClick={(e) => open(s, e)}>
                     <SkillCard skill={s} />
                   </button>
                   {/* the plain card carries no words, so the board names it underneath (ASCII look only, plaincard.css) */}
                   <span className="jt-cap" aria-hidden="true">
                     <b>{s.t}</b>
-                    <small>{s.price && s.proof === 'new' ? 'Locked' : PROOF_WORD[s.proof]}</small>
+                    <small>{s.price && s.proof === 'new' ? 'Locked' : proofLabel(s)}</small>
                   </span>
                 </li>
               ))}
@@ -151,10 +151,10 @@ export default function JourneyTree() {
           <aside key={sel.id} className="diff jt-bar">
             <div>
               <b>
-                {sel.t}: {PROOF_WORD[sel.proof]}
+                {sel.t}: {proofLabel(sel)}
               </b>
               <small>
-                {sel.ev}. {maths(sel)} a check
+                {evidenceLine(sel)} {maths(sel)} a check
                 {sel.courses.length > 0 && <>. Earned through {sel.courses.map((c) => `${c.code} ${c.t}`).join(', ')}</>}.
               </small>
             </div>
