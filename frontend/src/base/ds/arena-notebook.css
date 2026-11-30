@@ -349,7 +349,10 @@ kbd.an-kbd { display: inline-grid; place-items: center; min-width: 20px; height:
 .an-ver b { font-size: 14px; font-weight: 700; }
 .an-ver small { color: var(--faint); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .an-ver .an-btn { opacity: 0; transition: opacity 150ms ease; }
-.an-ver:is(:hover, :focus-within) .an-btn, .an-ver.is-picked .an-btn { opacity: 1; }
+.an-ver:focus-within .an-btn, .an-ver.is-picked .an-btn { opacity: 1; }
+/* No hover on touch: Restore stays visible there */
+@media not ((hover: hover) and (pointer: fine)) { .an-ver .an-btn { opacity: 1; } }
+@media (hover: hover) and (pointer: fine) { .an-ver:hover .an-btn { opacity: 1; } }
 .an-ver.is-picked { background: var(--an-quiet-fill); }
 
 /* ---------- Cheat sheet: the one paper page in the Notebook ---------- */
