@@ -15,8 +15,7 @@ def test_sequences():
         shown = [int(x) for x in item["question_text"].split(": ")[1].split(", ")[:-1]]
         value = int(item["options"]["ABCD".index(item["answer"])] if item["format"] == "mcq" else item["answer"])
         if item["format"] == "mcq":
-            assert all(int(option) not in shown for i, option in enumerate(item["options"])
-                       if i != "ABCD".index(item["answer"]))
+            assert all(int(option) not in shown for option in item["options"])
         assert set(predictions(shown).values()) == {value}
         question = item["question_text"]
         if "arithmetic sequence" in question and "interleaved" not in question:
@@ -41,6 +40,13 @@ def test_written_bytes_and_key_distribution():
     expected = (Path(__file__).parents[2] / "out" / "sequences.jsonl").read_bytes()
     assert encoded(items) == expected
     assert encoded(generate(0)) == expected
+
+
+def test_difficulty_distribution():
+    items = generate(0)
+    counts = Counter(item["difficulty_raw"] for item in items)
+    assert max(counts.values()) <= .4 * len(items)
+    assert all(len(set(counts) & set(range(lo, hi + 1))) >= 3 for lo, hi in ((4, 7), (8, 11), (12, 16)))
 
 
 def encoded(items):

@@ -1,7 +1,8 @@
 """Fermi estimates from an offline WDI snapshot.
 
-Difficulty: easy combines two figures; medium adds a unit conversion; hard
-combines two figures with two conversions or an explicit population assumption.
+Difficulty rule: concepts, length and insight reflect the calculation's rate,
+unit conversion and modelling assumptions. Calculation adds points for large
+inputs and decimal values; handling million-scale inputs adds a hard-case step.
 Ratings are provisional until calibrated with learner responses.
 """
 import json
@@ -26,6 +27,18 @@ def rounded(value, significant, grouping=False):
         return format(number.quantize(quantum), ",f" if grouping else "f")
 
 
+def difficulty(level, kind, v, w):
+    decimal = w.denominator != 1
+    if level == 1:
+        return {"concepts": 1, "length": 1, "insight": 1 + (kind == 4),
+                "calculation": min(4, 1 + (v >= 10000) + (v >= 1000000) + (w >= 100) + decimal)}
+    if level == 2:
+        return {"concepts": 2, "length": 2, "insight": 1 + (kind == 4),
+                "calculation": min(4, 2 + (v >= 100) + (w >= 100) + (w >= 1000000) + decimal)}
+    return {"concepts": 3, "length": 3 + (v >= 1000000 or w >= 1000000),
+            "insight": 3, "calculation": 3 + (v >= 100)}
+
+
 def generate(seed=0):
     data = json.loads(Path(__file__).with_name("figures.json").read_text(encoding="utf-8"))["figures"]
     countries = sorted({x["country_code"] for x in data})
@@ -47,21 +60,23 @@ def generate(seed=0):
                 question = f"Estimate the average number of births per {unit} in {place} in {year}."
                 expression = f"population {v} × crude birth rate {w} / 1,000 / {divisor}"
             elif kind == 1:
-                unit, divisor, level = (("the whole life expectancy", 1, 1), ("one twelfth of the life expectancy", 12, 2), ("one 365th of the life expectancy", 365, 3))[i % 3]
+                unit, divisor, level = (("dollars", 1, 1), ("thousands of dollars", 1000, 2), ("millions of dollars", 1000000, 3))[i % 3]
                 answer = v*w/divisor
-                question = f"Estimate {place}'s cumulative GDP per person over {unit}, in {year} US dollars, assuming that year's GDP per person stays constant. Use life expectancy at birth."
+                question = f"If GDP per person in {place} stayed at its {year} level, what would its total be over a newborn's expected lifetime? Give your estimate in {unit}."
                 expression = f"GDP per person {v} × life expectancy {w} / {divisor}"
             elif kind == 2:
                 level = i % 3 + 1
                 factor = (1, 100, 1000)[level-1]
                 answer = factor*v/w
-                question = f"Estimate how many people have electricity access in {place} in {year} for every {factor} people using the internet."
+                people = "person" if factor == 1 else "people"
+                question = f"About how many people had electricity access in {place} in {year} for every {factor} {people} using the internet?"
                 expression = f"{factor} × electricity access percentage {v} / internet-use percentage {w}"
             elif kind == 3:
                 level = i % 3 + 1
                 factor = (1, 100, 1000)[level-1]
                 answer = factor*v/(100-w)
-                question = f"Estimate all mobile subscriptions in {place} in {year} per {factor} residents aged 15 or older. Count all subscriptions, regardless of the subscriber's age."
+                residents = "resident" if factor == 1 else "residents"
+                question = f"About how many mobile subscriptions were there in {place} in {year} per {factor} {residents} aged 15 or older? Count all subscriptions, regardless of the subscriber's age."
                 expression = f"{factor} × subscriptions per 100 residents {v} / (100 − under-15 percentage {w})"
             else:
                 level = i % 3 + 1
@@ -71,7 +86,7 @@ def generate(seed=0):
                 question = f"Estimate the number of female urban residents of {place} in {year}, in {unit}, assuming females have the same urban share as the total population."
                 expression = f"urban percentage {v} / 100 × female population {w} / {divisor}"
             n = len(items)
-            part = {key: level for key in ("concepts", "length", "insight", "calculation")}
+            part = difficulty(level, kind, v, w)
             item = {"id": f"g_estimation_{n+1:04d}", "family": "estimation", "question_text": question,
                     "solution": f"{expression} ≈ {rounded(answer, 3)}. References: {x['indicator']} and {y['indicator']}, {place}, {year}; see bank/families/estimation/figures.json.",
                     "tests": [{"skill": "x_fermi_estimation" if n % 2 else "x_estimation_sanity_checks", "w": 1}],

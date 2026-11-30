@@ -46,6 +46,13 @@ def test_display_rounding():
     assert rounded(Fraction("0.001234"), 2) == "0.0012"
 
 
+def test_difficulty_distribution():
+    items = generate(0)
+    counts = Counter(item["difficulty_raw"] for item in items)
+    assert max(counts.values()) <= .4 * len(items)
+    assert all(len(set(counts) & set(range(lo, hi + 1))) >= 3 for lo, hi in ((4, 7), (8, 11), (12, 16)))
+
+
 def test_written_bytes():
     expected = (Path(__file__).parents[2] / "out" / "estimation.jsonl").read_bytes()
     for _ in range(2):

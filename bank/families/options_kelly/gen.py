@@ -1,14 +1,62 @@
 """Exact expiry profits, parity and Kelly sizing.
 
-Difficulty rule: a single payoff or direct formula scores 4; a two-leg payoff
-or discounted parity scores 8; a three-leg position, arbitrage, or a Kelly
-problem with probability derived from two independent events scores 12.
+Difficulty rule: concepts count position/payoff, premium, parity, probability
+and growth ideas; length counts legs and comparison steps; insight reflects
+sign, complement, break-even or arbitrage reasoning; calculation counts legs,
+fractional odds and large inputs. Each part is capped at four.
 """
 from fractions import Fraction as F
 from math import log
 from random import Random
+import re
 
 from bank.common import write_items
+
+
+def difficulty(item):
+    text = item["question_text"]
+    skill = item["tests"][0]["skill"]
+    shape = item.get("risk_shape")
+    numbers = [int(x) for x in re.findall(r"\d+", text)]
+    large = any(x >= 100 for x in numbers)
+    if shape and shape["name"] == "discounted_strike":
+        return {"concepts": 2, "length": 2, "insight": 1, "calculation": 2 + large}
+    if shape and shape["metric"] in ("interest", "side"):
+        return {"concepts": 3, "length": 3, "insight": 3, "calculation": 3 + (shape["metric"] == "side")}
+    if shape:
+        legs = text.count(" at strike ") + ("Buy one share" in text)
+        return {"concepts": 3, "length": 3 + (legs >= 4),
+                "insight": 2 + (shape["metric"] == "lowest breakeven stock price"),
+                "calculation": 3 + (legs >= 3)}
+    if "risk-free initial profit" in text:
+        return {"concepts": 3, "length": 3, "insight": 3, "calculation": 3 + large}
+    if "Two independent trials" in text:
+        return {"concepts": 3, "length": 3, "insight": 3,
+                "calculation": 3 + ("/20" in text)}
+    if "net returns -1" in text or "Kelly growth" in text or "full Kelly fraction" in text:
+        return {"concepts": 3, "length": 3 + ("exceed" in text), "insight": 3,
+                "calculation": 3 + ("net returns -1" in text)}
+    if text.startswith("For a ") or text.startswith("For an "):
+        legs = text.count(" at strike ") + ("Buy 1 share" in text)
+        return {"concepts": 2, "length": 2 + (legs >= 3), "insight": 2,
+                "calculation": 2 + (legs >= 3)}
+    if "straddle profit" in text or "spread profit" in text:
+        return {"concepts": 2, "length": 2, "insight": 2,
+                "calculation": 2 + ("spread profit" in text) + (max(numbers) >= 60)}
+    if "half the strike" in text:
+        return {"concepts": 2, "length": 2, "insight": 2, "calculation": 2 + large}
+    if "loses with probability" in text:
+        return {"concepts": 2, "length": 2, "insight": 2,
+                "calculation": 2 + ("/20" in text) + ("/2" in text)}
+    if "natural-log growth" in text:
+        return {"concepts": 2, "length": 2, "insight": 2, "calculation": 2 + ("six" in text)}
+    if skill == "x_option_payoffs_and_profit":
+        return {"concepts": 1, "length": 1, "insight": 1 + ("short" in text),
+                "calculation": 1 + (max(numbers) >= 60)}
+    if skill == "x_put_call_parity":
+        return {"concepts": 1, "length": 1, "insight": 1, "calculation": 2 + large}
+    return {"concepts": 1, "length": 1, "insight": 1,
+            "calculation": 1 + ("/" in text) + ("/20" in text)}
 
 
 def cases():
@@ -204,6 +252,9 @@ def generate(seed=0):
                       "question_text": question, "answer": rounded, "answer_value": float(rounded), "tolerance": 0.0000005,
                       "solution": solution, "tests": [{"skill": "x_kelly_sizing", "w": 1}],
                       "difficulty_parts": part, "difficulty_raw": 12, "checked_by": "derivative and independent grid"})
+    for item in items:
+        item["difficulty_parts"] = difficulty(item)
+        item["difficulty_raw"] = sum(item["difficulty_parts"].values())
     return items
 
 

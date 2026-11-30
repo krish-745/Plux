@@ -1,8 +1,9 @@
 """Sequences with a single continuation among the stated catalogue.
 
-Difficulty rule: arithmetic and geometric score 4, quadratic, alternating and
-Fibonacci-like rules score 8, and two interleaved arithmetic rules score 12.
-The four parts receive the same level, reflecting the relationships involved.
+Difficulty rule: concepts count the rule's ideas (interleaving two streams is
+three); length counts continuation steps, with an extra step for large stream
+increments; insight distinguishes direct rules, sign/second differences and
+interleaving; calculation counts large shown terms and changes. Each is 1–4.
 """
 from fractions import Fraction
 from random import Random
@@ -33,6 +34,20 @@ def predictions(s):
     return out
 
 
+def difficulty(rule, shown):
+    largest = max(abs(v) for v in shown)
+    change = max(abs(shown[i] - shown[i-1]) for i in range(1, len(shown)))
+    if rule == "interleaved arithmetic":
+        increments = [abs(shown[i] - shown[i-2]) for i in range(2, len(shown))]
+        return {"concepts": 3, "length": 3 + (max(increments) >= 10),
+                "insight": 3, "calculation": 3 + (largest >= 35)}
+    if rule in ("second differences", "alternating sign", "Fibonacci-like"):
+        return {"concepts": 2, "length": 2, "insight": 2,
+                "calculation": 1 + (largest >= 50) + (change >= 10) + (largest >= 100)}
+    return {"concepts": 1, "length": 1, "insight": 1 + (rule == "geometric"),
+            "calculation": 1 + (largest >= 100) + (change >= 10)}
+
+
 def generate(seed=0):
     rng = Random(seed)
     items, seen = [], set()
@@ -59,11 +74,12 @@ def generate(seed=0):
                     s.append(s[-1] + s[-2])
             shown, answer = s[:-1], s[-1]
             possible = predictions(shown)
-            if tuple(shown) in seen or rule not in possible or set(possible.values()) != {answer}:
+            if (tuple(shown) in seen or rule not in possible or set(possible.values()) != {answer}
+                    or (len(items) % 4 and answer in shown)):
                 continue
             seen.add(tuple(shown))
             n = len(items)
-            part = {k: level for k in ("concepts", "length", "insight", "calculation")}
+            part = difficulty(rule, shown)
             item = {"id": f"g_sequences_{n + 1:04d}", "family": "sequences",
                     "question_text": f"Continue this {rule} sequence: {', '.join(map(str, shown))}, ?",
                     "solution": f"Applying the {rule} rule to the shown terms gives {answer}.",

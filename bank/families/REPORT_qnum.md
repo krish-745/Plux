@@ -2,9 +2,9 @@
 
 | Family | Items | MCQ / numeric | Easy / medium / hard |
 | --- | ---: | ---: | ---: |
-| sequences | 60 | 45 / 15 | 20 / 30 / 10 |
-| mental_maths | 120 | 96 / 24 | 40 / 40 / 40 |
-| options_kelly | 104 | 37 / 67 | 21 / 36 / 47 |
+| sequences | 60 | 45 / 15 | 21 / 29 / 10 |
+| mental_maths | 120 | 96 / 24 | 43 / 37 / 40 |
+| options_kelly | 104 | 37 / 67 | 21 / 48 / 35 |
 | estimation | 40 | 15 / 25 | 15 / 15 / 10 |
 
 The estimation set uses two reference figures per item. Each of the following
@@ -52,15 +52,25 @@ Sequences use a finite rule catalogue, not all possible mathematical rules.
 Difficulty ratings remain provisional. Sprint distractors with a carry or
 borrow slip state its resulting difference rather than the full mistaken work.
 
+Raw difficulty distributions (score: item count):
+
+- Sequences: 4: 6, 5: 4, 6: 1, 7: 10, 8: 10, 9: 10, 10: 9, 12: 1, 13: 4, 14: 5.
+- Mental maths: 4: 5, 5: 21, 6: 10, 7: 7, 8: 14, 9: 17, 10: 6, 12: 10, 13: 19, 14: 11.
+- Options and Kelly: 4: 3, 5: 15, 6: 3, 8: 11, 9: 20, 10: 7, 11: 10, 12: 25, 13: 9, 14: 1.
+- Estimation: 5: 7, 6: 5, 7: 3, 8: 3, 9: 9, 10: 3, 12: 2, 13: 6, 14: 2.
+
+Each family has at least three distinct raw values in each band, no single
+value accounts for more than 40% of its items, and every tested skill retains
+at least two items per band. The four parts are now calculated from item
+features, as documented in each generator.
+
 Verification:
 
 ```text
 kb\.venv\Scripts\python.exe -m pytest -q bank -p no:cacheprovider
-..............                                                           [100%]
-14 passed in 0.41s
+..................                                                       [100%]
+18 passed in 0.35s
 ```
-
-Item validation also passed for seeds 0 through 9 in all three changed families.
 
 The commit containing this report records the work; a commit cannot contain
 its own hash. The repository Brain brief was unavailable because its plugin
