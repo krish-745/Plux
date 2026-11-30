@@ -48,3 +48,20 @@ def test_hard_composite_answers():
     assert problem('inclusion', 2, 0)[1:3] == (Fraction(10), Fraction(10))
     assert problem('expectation', 2, 0)[1:3] == (Fraction(1), Fraction(1))
 
+
+def test_difficulty_distribution():
+    from collections import Counter
+    from bank.common import band
+    items = generate(0)
+    counts = Counter(item['difficulty_raw'] for item in items)
+    assert all(count <= len(items) * 0.4 for count in counts.values())
+    assert all(len({raw for raw in counts if band(raw) == group}) >= 3
+               for group in ('easy', 'medium', 'hard'))
+
+
+def test_difficulty_tracks_workload():
+    from bank.families.probability.gen import difficulty
+    short = difficulty('geometric', 0, 0)
+    longer = difficulty('geometric', 0, 4)
+    assert short['concepts'] == longer['concepts']
+    assert short['calculation'] < longer['calculation']

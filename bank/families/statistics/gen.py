@@ -1,12 +1,14 @@
 ﻿"""Statistics questions, checked using NumPy and independent Python formulas.
 
-Difficulty: direct descriptive calculations are easy; medium items entail
-more intermediate computations. Hard items explicitly combine two or more
-operations, such as estimating then transforming or making a decision; each
-hard item has topic-specific scores for concepts, length, insight and calculation.
+Difficulty rule: concepts, solution steps and insight are scored for the
+specific statistical method. Calculation starts at 1; add one for at least 6
+observations, one for at least 9, and one if the observations total at least 50
+in absolute value. Cap at 4. Paired observations count as one observation each;
+pooled samples count all observations. The input values determine this score.
 """
 import math
 import random
+import re
 from fractions import Fraction
 
 import numpy as np
@@ -19,13 +21,32 @@ SKILLS = ('descriptive_statistics', 'descriptive_statistics', 'descriptive_stati
           'correlation_covariance', 'maximum_likelihood')
 
 
-HARD_PARTS = {
-    'mean': (3, 3, 3, 3), 'median': (2, 3, 3, 4),
-    'variance': (3, 3, 2, 4), 'sd': (3, 2, 4, 3),
-    'z': (2, 3, 4, 3), 'ci': (3, 4, 2, 3),
-    'test': (4, 3, 3, 3), 'correlation': (3, 2, 4, 3),
-    'regression': (3, 4, 2, 3), 'mle': (3, 3, 3, 3),
+# (concepts, work steps, insight) for the method used by each template.
+METHODS = {
+    'mean': (1, 1, 1), 'median': (1, 2, 1), 'variance': (2, 2, 1),
+    'sd': (2, 2, 1), 'z': (2, 2, 1), 'ci': (2, 2, 2),
+    'test': (2, 2, 2), 'correlation': (2, 2, 2),
+    'regression': (2, 2, 2), 'mle': (1, 2, 2),
 }
+HARD_METHODS = {
+    'mean': (3, 3, 4), 'median': (3, 3, 4), 'variance': (3, 4, 3),
+    'sd': (3, 3, 4), 'z': (3, 3, 4), 'ci': (3, 4, 3),
+    'test': (4, 3, 3), 'correlation': (3, 3, 4),
+    'regression': (3, 4, 3), 'mle': (3, 4, 3),
+}
+
+
+def difficulty(topic, level, stem):
+    """Score the method and actual size and arithmetic load of the sample."""
+    groups = re.findall(r'\[([^\]]+)\]', stem)
+    # The second list is another sample only in the pooled interval problem.
+    if not (topic == 'ci' and level == 2):
+        groups = groups[:1]
+    values = [int(v) for group in groups for v in re.findall(r'-?\d+', group)]
+    count = len(values) // 2 if topic in ('correlation', 'regression') else len(values)
+    calculation = min(4, 1 + (count >= 6) + (count >= 9) + (sum(map(abs, values)) >= 50))
+    method = HARD_METHODS[topic] if level == 2 else METHODS[topic]
+    return dict(zip(('concepts', 'length', 'insight', 'calculation'), (*method, calculation)))
 
 
 def hard_problem(topic, variant, seed):
@@ -104,7 +125,11 @@ def problem(topic, level, variant, seed):
         return hard_problem(topic, variant, seed)
     rng = random.Random(f'{seed}:{topic}:{level}:{variant}')
     n = (4, 9, 16)[level]
-    x = [rng.randrange(1, 12) for _ in range(n)]
+    # Keep the short paired samples small enough for hand calculation.
+    limit = 6 if topic in ('correlation', 'regression') and level == 0 else 12
+    x = [rng.randrange(1, limit) for _ in range(n)]
+    while topic in ('correlation', 'regression') and len(set(x)) == 1:
+        x = [rng.randrange(1, limit) for _ in range(n)]
     xtext = ', '.join(map(str, x))
     mean = sum(x)/n
     np_x = np.array(x, dtype=float)
@@ -171,7 +196,11 @@ def distractors(topic, level, variant, seed):
     """Calculate plausible answers from specific mistakes on the same sample."""
     rng = random.Random(f'{seed}:{topic}:{level}:{variant}')
     n = (4, 9, 16)[level]
-    x = [rng.randrange(1, 12) for _ in range(n)]
+    # Keep the short paired samples small enough for hand calculation.
+    limit = 6 if topic in ('correlation', 'regression') and level == 0 else 12
+    x = [rng.randrange(1, limit) for _ in range(n)]
+    while topic in ('correlation', 'regression') and len(set(x)) == 1:
+        x = [rng.randrange(1, limit) for _ in range(n)]
     mean = sum(x)/n
     ordered = sorted(x)
     median = (ordered[(n-1)//2] + ordered[n//2])/2
@@ -319,7 +348,7 @@ def generate(seed=0):
                 answer = str(int(value)) if topic == 'test' else f'{value:.3f}'
                 if answer == '-0.000':
                     answer = '0.000'
-                parts = dict(zip(('concepts','length','insight','calculation'), HARD_PARTS[topic] if level == 2 else (level+1,)*4))
+                parts = difficulty(topic, level, stem)
                 item = dict(id=f'g_statistics_{len(rows)+1:04}', family=FAMILY, question_text=stem,
                             solution=solution, tests=[{'skill': SKILLS[ti], 'w': 1.0}],
                             difficulty_parts=parts, difficulty_raw=sum(parts.values()), checked_by='python+numpy')

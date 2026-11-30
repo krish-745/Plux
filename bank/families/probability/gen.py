@@ -1,9 +1,10 @@
 """Probability questions; fractions are checked against finite outcome enumeration.
 
-Difficulty: easy items require direct counting or substitution; medium items
-require several event or arithmetic steps. Hard items combine conditioning,
-complements, counting or linearity: three concepts/steps/insights/calculations
-are considered separately for the multi-step constructions in hard_problem.
+Difficulty rule: concepts, steps and insight are scored from the operations
+required by each problem template. The calculation score starts at 1 and adds
+one for at least 3 repeated terms, one for at least 6, and one when the largest
+intermediate count is at least 100, capped at 4. Counts and term numbers come
+from the actual parameters of each item, not from its assigned band.
 """
 from fractions import Fraction as F
 from itertools import product, permutations, combinations
@@ -19,13 +20,62 @@ SKILLS = ('probability_axioms', 'binomial_distribution', 'probability_axioms', '
           'permutations_combinations', 'inclusion_exclusion', 'geometric_negative_binomial')
 
 
-HARD_PARTS = {
-    'dice': (3, 3, 3, 3), 'coin': (3, 3, 2, 4),
-    'card': (3, 3, 3, 3), 'urn': (3, 3, 2, 4),
-    'bayes': (3, 3, 2, 4), 'independence': (3, 3, 2, 4),
-    'expectation': (3, 2, 4, 3), 'permutation': (3, 3, 3, 4),
-    'inclusion': (3, 3, 3, 3), 'geometric': (2, 3, 4, 3),
+# (distinct concepts, solution steps, insight): one profile per method.
+METHODS = {
+    'dice': (1, 2, 2), 'coin': (2, 2, 1), 'card': (2, 2, 1),
+    'urn': (1, 1, 1), 'bayes': (2, 2, 2), 'independence': (1, 2, 1),
+    'expectation': (2, 2, 2), 'permutation': (1, 2, 2),
+    'inclusion': (2, 2, 1), 'geometric': (1, 2, 1),
 }
+HARD_METHODS = {
+    'dice': (3, 3, 4), 'coin': (3, 3, 4), 'card': (3, 3, 4),
+    'urn': (3, 4, 3), 'bayes': (3, 4, 3), 'independence': (3, 3, 4),
+    'expectation': (3, 3, 4), 'permutation': (3, 3, 4),
+    'inclusion': (3, 3, 4), 'geometric': (2, 4, 4),
+}
+
+
+def difficulty(topic, level, variant):
+    """Score the template's method and the actual item's counting workload."""
+    n = level + 2
+    if level == 2:
+        if topic in ('urn', 'bayes'):
+            a, b = variant+3, 9 if topic == 'urn' else 8
+            terms, magnitude = 4, a*(a-1)+b*(b-1)
+        elif topic in ('expectation', 'permutation'):
+            terms, magnitude = variant+4, factorial(variant+4)
+        elif topic == 'inclusion':
+            terms, magnitude = 7, 4*(variant+2)+2
+        elif topic == 'geometric':
+            terms, magnitude = variant+3, 2**(variant+3)
+        elif topic == 'coin':
+            terms, magnitude = variant+4, 2**(variant+4)
+        elif topic == 'card':
+            terms, magnitude = 3, comb((variant+3)*4, 2)
+        else:
+            terms, magnitude = 3, (variant+4)**3
+        method = HARD_METHODS[topic]
+    else:
+        if topic == 'dice': terms, magnitude = n, (variant+4)**n
+        elif topic == 'coin': terms, magnitude = n+variant, 2**(n+variant)
+        elif topic == 'card': terms, magnitude = 2, comb((variant+2)*(n+2), 2)
+        elif topic == 'urn': terms, magnitude = 1, variant+n+3
+        elif topic == 'bayes': terms, magnitude = 2, variant+n+4
+        elif topic == 'independence': terms, magnitude = n, (variant+4)**n
+        elif topic == 'expectation': terms, magnitude = n, n*(variant+5)
+        elif topic == 'permutation':
+            terms, magnitude = n, factorial(n+variant+2)//factorial(variant+2)
+        elif topic == 'inclusion': terms, magnitude = 2+level+1, 2*n+variant+7
+        else:
+            terms = n+4*level+variant
+            magnitude = 2**terms
+        method = METHODS[topic]
+        if level == 1 and topic == 'bayes':
+            method = (2, 3, 2)  # weighted likelihoods and normalization
+        if level == 1 and topic == 'inclusion':
+            method = (3, 3, 2)  # union, overlap and complement
+    calculation = min(4, 1 + (terms >= 3) + (terms >= 6) + (magnitude >= 100))
+    return dict(zip(('concepts', 'length', 'insight', 'calculation'), (*method, calculation)))
 
 
 def hard_problem(topic, variant):
@@ -149,8 +199,13 @@ def problem(topic, level, variant):
         a, b = variant + 2, n + 2
         # Two equally likely boxes, with total 10 balls in each.
         outcomes = [(box, ball) for box in range(2) for ball in range(10)]
+        if level == 1:
+            outcomes = [(box, ball) for box in (0, 1, 1) for ball in range(10)]
         red = [x for x in outcomes if x[1] < (a if x[0] == 0 else b)]
         hits = sum(x[0] == 0 for x in red)
+        if level == 1:
+            return (f'Box A is chosen with probability 1/3 and box B with probability 2/3. Each has 10 balls; A has {a} red and B has {b}. Given one red draw, what is the probability A was chosen?',
+                    F(a, a+2*b), F(hits, len(red)), f'The weighted red counts are {a} and {2*b}; normalize to {a}/({a}+{2*b}).')
         return (f'Choose box A or B with equal probability, then draw one ball. Each box has 10 balls; A has {a} red balls and B has {b}. Given a red ball, what is the probability box A was chosen?',
                 F(a, a+b), F(hits, len(red)), f'Among the equally weighted red outcomes, {a} come from A and {b} from B.')
     if topic == 'independence':
@@ -176,6 +231,11 @@ def problem(topic, level, variant):
     if topic == 'inclusion':
         a, b, overlap = n + variant + 3, n + 4, level + 1
         first = set(range(a)); second = set(range(a-overlap, a-overlap+b))
+        if level == 1:
+            total = a+b-overlap+variant+3
+            return (f'Among {total} people, {a} use A, {b} use B, and {overlap} use both. How many use neither?',
+                    F(total-(a+b-overlap)), F(len(set(range(total))-(first | second))),
+                    f'First find {a}+{b}-{overlap} using at least one tool, then subtract from {total}.')
         return (f'In a group, {a} people use tool A, {b} use tool B, and {overlap} use both. How many use at least one of the tools?',
                 F(a+b-overlap), F(len(first | second)), f'Add {a} and {b}, then subtract the {overlap} counted twice.')
     trials = n + 4*level + variant
@@ -216,6 +276,11 @@ def distractors(topic, level, variant):
                 (F(red,red+blue-1), 'Reduces the total but forgets to remove the red ball.')]
     if topic == 'bayes':
         a,b=variant+2,n+2
+        if level == 1:
+            return [(F(a, a+b), 'Treats the two boxes as equally likely.'),
+                    (F(2*b, a+2*b), 'Finds the posterior of B rather than A.'),
+                    (F(a,10), 'Uses P(red | A) instead of P(A | red).'),
+                    (F(1,3), 'Uses the prior without updating for the red draw.')]
         return [(F(a,10), 'Uses P(red | A) instead of P(A | red).'),
                 (F(b,a+b), 'Finds P(B | red) instead of P(A | red).'),
                 (F(a+b,20), 'Reports the overall probability of red rather than the conditional probability.'),
@@ -240,6 +305,12 @@ def distractors(topic, level, variant):
                 (F(factorial(size-1)//factorial(size-places)), 'Forgets the first position in the product of choices.')]
     if topic == 'inclusion':
         a,b,overlap=n+variant+3,n+4,level+1
+        if level == 1:
+            total=a+b-overlap+variant+3
+            return [(F(a+b-overlap), 'Counts the people using at least one tool instead of neither.'),
+                    (F(total-a-b), 'Subtracts both groups without restoring the overlap.'),
+                    (F(total-a-b-overlap), 'Subtracts the overlap instead of adding it back.'),
+                    (F(total-a), 'Counts everyone who does not use A, including B-only users.')]
         return [(F(a+b), 'Adds the groups without removing the overlap counted twice.'),
                 (F(a+b-2*overlap), 'Subtracts the overlap twice instead of once.'),
                 (F(a-overlap), 'Counts only people using A but not B.'),
@@ -324,7 +395,7 @@ def generate(seed=0):
                 stem, value, check, solution = problem(topic, level, variant)
                 if value != check:
                     continue
-                parts = dict(zip(('concepts','length','insight','calculation'), HARD_PARTS[topic] if level == 2 else (level+1,)*4))
+                parts = difficulty(topic, level, variant)
                 item = dict(id=f'g_probability_{len(rows)+1:04}', family=FAMILY, question_text=stem,
                             solution=solution, tests=[{'skill': SKILLS[ti], 'w': 1.0}],
                             difficulty_parts=parts, difficulty_raw=sum(parts.values()), checked_by='fractions+enumeration')
