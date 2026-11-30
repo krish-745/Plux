@@ -6,6 +6,9 @@ import { cx } from './cx'
 import { useMvp } from '@/mvp/edition'
 import CardBack from '@/mvp/CardBack'
 import CardFront from '@/mvp/CardFront'
+import { DeckFace, OpenFace } from '@/mvp/PlainCard'
+import { useTrack } from './store'
+import { look } from './look'
 
 /** /mvp: one small glyph per proof state, drawn like the icon set (24 grid, 1.75 stroke, round caps), always next to its word. */
 export function ProofGlyph({ proof }: { proof: Proof }) {
@@ -36,9 +39,27 @@ export function ProofGlyph({ proof }: { proof: Proof }) {
   )
 }
 
-export default function SkillCard({ skill, big, proof, note }: { skill: Skill; big?: boolean; proof?: Proof; note?: string }) {
+/** Which faces a card wears: 'plain' (the lead's direction, PlainCard.tsx) in the ASCII look, 'classic' elsewhere. */
+export type CardStyle = 'plain' | 'classic'
+export function useCardStyle(): CardStyle {
+  useTrack(look)
+  return look.look === 'ascii' ? 'plain' : 'classic'
+}
+
+export default function SkillCard({ skill, big, proof, note, style }: { skill: Skill; big?: boolean; proof?: Proof; note?: string; style?: CardStyle }) {
   const shown = proof ?? skill.proof
   const mvp = useMvp()
+  const auto = useCardStyle()
+  if (mvp && (style ?? auto) === 'plain')
+    return big ? (
+      <div className="mv-cb-fill">
+        <OpenFace skill={skill} proof={shown} />
+      </div>
+    ) : (
+      <div className="mv-cf-fill">
+        <DeckFace skill={skill} proof={shown} note={note} as="div" />
+      </div>
+    )
   /* /mvp (review K5-K7): the small card is the collectible front; opened, it turns over to its back. */
   if (mvp)
     return big ? (

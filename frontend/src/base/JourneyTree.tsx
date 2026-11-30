@@ -88,6 +88,11 @@ export default function JourneyTree() {
                   <button className={cx('sc-slot', { picked: sel?.id === s.id, 'hc-opener': mvp })} aria-label={`${s.t}: ${PROOF_WORD[s.proof]}`} onClick={(e) => open(s, e)}>
                     <SkillCard skill={s} />
                   </button>
+                  {/* the plain card carries no words, so the board names it underneath (ASCII look only, plaincard.css) */}
+                  <span className="jt-cap" aria-hidden="true">
+                    <b>{s.t}</b>
+                    <small>{s.price && s.proof === 'new' ? 'Locked' : PROOF_WORD[s.proof]}</small>
+                  </span>
                 </li>
               ))}
               {canExtend(b) && (

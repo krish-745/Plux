@@ -1,0 +1,77 @@
+/*
+ * The plain card (PlainCard.tsx): a colourful object on the dark page. Sizes in cqw so a pile card and an open card are
+ * the same card. Inks: --pc-tint the field, --pc-hue the strong colour, --ground near-black, --pc-acc the accent.
+ */
+.pc, .pc-open { --pc-tint: var(--c-pis); --pc-hue: var(--c-pis-ink); --pc-acc: var(--c-mar); --pc-frame: var(--paper); }
+:is(.pc, .pc-open).t-blue { --pc-tint: var(--c-blue); --pc-hue: var(--c-blue-ink); }
+:is(.pc, .pc-open).t-lav { --pc-tint: var(--c-lav); --pc-hue: var(--c-lav-ink); }
+:is(.pc, .pc-open).t-paper { --pc-tint: color-mix(in srgb, var(--paper) 78%, var(--c-mar)); --pc-hue: var(--c-mar); --pc-acc: var(--c-blue-ink); }
+
+/* ---------- The deck face: frame, field, pattern. Nothing else. ---------- */
+.mv-cf.pc { display: block; padding: 4.5cqw; background: var(--pc-frame); color: var(--ground); }
+.mv-cf-fill > .mv-cf.pc { padding: 4.5cqw; }
+.pc-field { position: relative; display: grid; place-items: center; width: 100%; height: 100%; border-radius: max(6px, 7cqw); background: var(--pc-tint); overflow: hidden; }
+.pc-field .pc-art { width: 84%; height: 86%; }
+
+.pc-art path { stroke: none; }
+.pc-art .i1 { fill: var(--pc-hue); }
+.pc-art .i2 { fill: var(--ground); }
+.pc-art .i3 { fill: var(--pc-acc); }
+.pc-art .outline { fill: none; stroke-width: 0.1px; }
+.pc-art .i1.outline { stroke: var(--pc-hue); }
+.pc-art .i2.outline { stroke: var(--ground); }
+.pc-art .i3.outline { stroke: var(--pc-acc); }
+
+/* Fading: washed out as well as broken (the missing pixels are the shape cue; the wash is the mood). */
+.pc.fading .pc-field, .pc-open.fading .pc-band { filter: saturate(0.25) brightness(0.92); }
+
+/* Claimed and locked: not earned, so no coloured field. The frame is a line on the page and the pattern is a drawing
+   of where the colour will go. Claimed outlines; locked is faint dots behind a dashed frame. */
+.mv-cf.pc:is(.claimed, .locked) { background: transparent; }
+.pc:is(.claimed, .locked) .pc-field { background: rgb(var(--paper-rgb) / 0.04); }
+.pc.claimed .pc-art .outline { stroke: var(--pc-tint); }
+.pc:is(.claimed, .locked) .pc-art .dot { fill: var(--pc-tint); }
+.pc.locked .pc-art { opacity: 0.45; }
+.pc-open.claimed, .pc-open.locked { --pc-tint: rgb(var(--paper-rgb) / 0.06); }
+
+/* onboarding's word ("Tap to claim"), the one time a deck face carries words: a quiet label on the frame's foot */
+.pc-note { position: absolute; left: 50%; bottom: 7cqw; translate: -50% 0; padding: 0 max(6px, 5cqw); height: max(18px, 15cqw); display: inline-flex; align-items: center; border-radius: 99px; white-space: nowrap;
+  font: 700 max(11px, 8.5cqw) / 1 var(--ui); color: var(--paper); background: rgb(var(--ground-rgb) / 0.86); }
+
+/* Hover: the card lifts straight up, 7px in 150ms, on fine pointers only. That is the only hover motion. */
+.mv-cf.pc { transition: transform 150ms var(--ease-settle), box-shadow 150ms var(--ease-settle); }
+@media (hover: hover) and (pointer: fine) {
+  .mv-cf.pc:hover, :is(.sc-slot, .stk-face):hover .mv-cf.pc { transform: translateY(-7px); }
+}
+.mv-cf.pc.is-hover { transform: translateY(-7px); }
+@media (prefers-reduced-motion: reduce) {
+  .mv-cf.pc, .mv-cf.pc:hover, :is(.sc-slot, .stk-face):hover .mv-cf.pc { transform: none; transition: none; }
+}
+
+/* ---------- The open face: off-white, words above, the card's own pattern as a band at its foot ---------- */
+.pc-open { position: absolute; inset: 0; container-type: inline-size; overflow: hidden; display: flex; flex-direction: column;
+  padding: 7cqw 7.5cqw 0; border-radius: inherit; background: var(--paper); color: var(--ground); font-family: var(--ui); text-align: left; }
+.pc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pc-eyebrow { font-size: max(11px, 3.6cqw); font-weight: 700; letter-spacing: 0.01em; color: rgb(var(--ground-rgb) / 0.62); }
+.pc-mark { color: var(--ground); width: max(16px, 5.6cqw); height: auto; }
+.pc-title { margin: 9cqw 0 0; font: 400 max(30px, 15cqw) / 0.98 'Instrument Serif', Georgia, serif; letter-spacing: -0.01em; text-wrap: balance; }
+.pc-why { margin: 3.5cqw 0 0; font-size: max(13px, 4.3cqw); line-height: 1.35; color: rgb(var(--ground-rgb) / 0.66); text-wrap: pretty; }
+.pc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 1.1em; margin: 4.5cqw 0 0; font-size: max(11px, 3.6cqw); font-weight: 700; color: rgb(var(--ground-rgb) / 0.72); font-variant-numeric: tabular-nums; }
+.pc-meta > span { display: inline-flex; align-items: center; gap: 0.35em; }
+.pc-proof { color: var(--ground); }
+.pc-proof .sc-glyph { --sc: var(--paper); width: 1.25em; height: 1.25em; }
+.pc-ev { font-weight: 500; }
+.pc-go { align-self: flex-start; margin-top: 4cqw; font-size: max(13px, 4cqw); font-weight: 700; color: var(--ground); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.25em; text-decoration-color: rgb(var(--ground-rgb) / 0.3); }
+.pc-go:hover { text-decoration-color: currentColor; }
+.pc-go.due { text-decoration-color: var(--c-mar); }
+.pc-go:focus-visible { outline: 2px solid var(--ground); outline-offset: 3px; border-radius: 4px; }
+/* The band: the pattern on its tint, bleeding off the sides and bottom, about a third of the card. Cropped, so the
+   card shows a slice of the same blot its deck face shows whole. */
+.pc-band { position: relative; flex: none; margin: auto -7.5cqw 0; height: 33%; background: var(--pc-tint); overflow: hidden; }
+.pc-band-art { position: absolute; left: 50%; top: 50%; width: 82%; height: auto; translate: -50% -50%; aspect-ratio: 10 / 14; }
+
+/* ---------- Plan: the card's name under it, since the card itself is wordless ---------- */
+.jt-cap { display: none; }
+[data-look='ascii'] .jt-cap { display: grid; gap: 2px; width: 120px; margin-top: 10px; font-family: var(--ui); text-align: left; }
+[data-look='ascii'] .jt-cap b { font-size: 13px; line-height: 1.2; font-weight: 700; color: var(--text); text-wrap: balance; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+[data-look='ascii'] .jt-cap small { font-size: 11px; font-weight: 600; color: var(--faint); }
