@@ -30,3 +30,13 @@ export function verdict(ev: Evidence[]) {
 export function missStart(scene: { beats: { draw?: string[] }[] }) {
   return Math.max(0, scene.beats.findIndex((x) => x.draw?.length))
 }
+
+/** ECO-11: the named moment a lesson earns, shown as a stamp next to "+{points}". Stamps pay nothing extra.
+ *  First try: the opening check or the first turn right, with no hints. Called it: the student claimed the card, then
+ *  proved it (YOU-11). Called it wins when both hold, because it's the rarer one. */
+export type Stamp = 'First try' | 'Called it'
+export function stampFor(ev: Evidence[], proven: boolean, claimedBefore: boolean): Stamp | null {
+  if (proven && claimedBefore) return 'Called it'
+  if (ev.some((e) => (e.what === 'Checked first' || e.what === 'Your turn') && e.strength === 'strong' && e.right)) return 'First try'
+  return null
+}

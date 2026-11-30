@@ -58,7 +58,7 @@ describe('a lesson runs on the original Board', () => {
     await click('Check my answer')
     await run(2000)
     // A missed check and a wrong first try make the right answer medium: one strong pass isn't the bar (CARD-09).
-    expect(screen.getByText('Practising')).toBeTruthy()
+    expect(screen.getByText('In progress')).toBeTruthy()
     expect(skill('bst').proof).toBe('practising')
   }, 20000)
 

@@ -14,7 +14,7 @@ import Sky from './Sky'
 import StepPlayer from './StepPlayer'
 import { Transition } from './Transition'
 import { cx } from './cx'
-import { award as prove, journey } from './journey'
+import { activeSkills, award as prove, journey } from './journey'
 import { CHAPTERS, EDGES, LADDER, NEW_EDGE, NEW_NODE, NODES, PATH_TO_NEW, SLOTS, type Slot, edgePath, wobble } from './lesson'
 import type { MoodId } from './moods'
 import { useMvp } from '@/mvp/edition'
@@ -26,7 +26,7 @@ import { ARC, asRecords, type Evidence as LessonEvidence, type Strength } from '
 import { componentOf, reveal as revealLabels } from '@/scenes/components'
 import SceneView, { anchorOf } from '@/scenes/SceneView'
 import { LEAD_MS, WORD_MS, parseFocus, plain } from '@/scenes/focus'
-import { missStart } from '@/scenes/arc'
+import { missStart, stampFor, type Stamp } from '@/scenes/arc'
 import { loadScene, type Generate, type Loaded } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
 import { gradeSayBack } from '@/scenes/validate'
@@ -112,7 +112,7 @@ function createBoard(mvp = false) {
     sWalk: -1,
     sMark: [] as string[],
     sEvidence: [] as LessonEvidence[],
-    sResult: null as null | { proof: 'proven' | 'practising' | 'unchanged'; paid: number }
+    sResult: null as null | { proof: 'proven' | 'practising' | 'unchanged'; paid: number; stamp: Stamp | null }
   })
   /* The scene itself stays out of the store: it's data the loop reads, not state the page tracks. */
   const X = { loaded: null as Loaded | null, pending: null as Loaded | null }
@@ -616,11 +616,13 @@ function createBoard(mvp = false) {
     keepEv({ what: 'Say it back', strength: 'medium', right: g.met === g.of })
     S.stage = 'none'
     S.typing = false
+    /* Read before the evidence lands, which may move the card off its claim. */
+    const claimed = activeSkills().find((x) => x.id === sc().card)?.proof === 'claimed'
     let got = 0
     for (const r of asRecords(sc().card, S.sEvidence)) got += recordEvidence(r, log.today)
     const proven = meetsBar(evidenceFor(sc().card))
     if (proven) add({ tier: 1, title: `${sc().title}: proven on the Board`, why: `Two strong passes, one an unseen one done alone.${got ? ` +${got} points.` : ''}`, source: 'The Board', state: 'applied' })
-    S.sResult = { proof: proven ? 'proven' : S.sEvidence.some((e) => e.right && e.strength !== 'weak') ? 'practising' : 'unchanged', paid: got }
+    S.sResult = { proof: proven ? 'proven' : S.sEvidence.some((e) => e.right && e.strength !== 'weak') ? 'practising' : 'unchanged', paid: got, stamp: stampFor(S.sEvidence, proven, claimed) }
     S.earned = got
     if (got) {
       S.gain = `+${got}`
@@ -2180,7 +2182,7 @@ function SceneEnd({ b }: { b: Board }) {
             <Dim name="shield" size={60} />
           </span>
           <div>
-            <small>{r.proof === 'proven' ? 'Proven' : r.proof === 'practising' ? 'Practising' : 'Not yet'}</small>
+            <small>{r.proof === 'proven' ? 'Proven' : r.proof === 'practising' ? 'In progress' : 'Not yet'}</small>
             <h2>{b.sc().title}</h2>
           </div>
         </div>
@@ -2205,8 +2207,13 @@ function SceneEnd({ b }: { b: Board }) {
         </p>
         )}
         <div className="tally">
-          <span>
+          <span className="tally-points">
             <Dim name="bolt" size={22} /> +{r.paid} points
+            {r.stamp && (
+              <span className="stamp" data-stamp={r.stamp}>
+                {r.stamp}
+              </span>
+            )}
           </span>
           <span>
             <Dim name="flame" size={22} /> Day {journey.streak} kept

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { missStart, verdict } from './arc'
+import { missStart, stampFor, verdict } from './arc'
 import { STOCK } from './stock'
 
 describe('check first, then the lesson (LOOP-29)', () => {
@@ -17,4 +17,11 @@ describe('check first, then the lesson (LOOP-29)', () => {
       if (s.beats.some((b) => b.draw?.length)) expect(s.beats[at]!.draw?.length, s.card).toBeGreaterThan(0)
     }
   })
+})
+
+describe('stamps (ECO-11)', () => {
+  const first = { what: 'Checked first', strength: 'strong' as const, right: true }
+  it('a clean opening check is First try', () => expect(stampFor([first], false, false)).toBe('First try'))
+  it('a claim then proved is Called it', () => expect(stampFor([first], true, true)).toBe('Called it'))
+  it('help means no stamp', () => expect(stampFor([{ what: 'Your turn', strength: 'medium', right: true }], false, false)).toBeNull())
 })
