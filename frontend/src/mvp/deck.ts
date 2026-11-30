@@ -92,6 +92,14 @@ export function buildDeck(day = log.today, cards: Skill[] = activeSkills(), who:
   return out.slice(0, 5)
 }
 
+/** The deck as dealt for the day: answering a card changes the cards, but never re-deals the deck under the student. */
+const dealt = new Map<string, DeckCard[]>()
+export function todaysDeck(day = log.today, who: PersonaId = journey.personaId) {
+  const k = `${who}:${day}`
+  if (!dealt.has(k)) dealt.set(k, buildDeck(day, activeSkills(), who))
+  return dealt.get(k)!
+}
+
 /* ── playing a card ───────────────────────────────────── */
 export const deckState = proxy({ done: {} as Record<string, 'pass' | 'miss' | 'skip' | 'kept' | 'declined'>, result: {} as Record<string, 'pass' | 'miss'>, sure: { right: 0, total: 0 } })
 /** The card leaves the deck when the student moves on, so the answer's feedback stays on screen until then. */
@@ -200,6 +208,7 @@ export function resetToday() {
   week.proofs = 5
   deckState.done = {}
   deckState.result = {}
+  dealt.clear()
   deckState.sure = { right: 0, total: 0 }
   todos.list = TODOS()
   comeback.on = false

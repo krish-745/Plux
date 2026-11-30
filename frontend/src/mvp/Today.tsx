@@ -15,7 +15,7 @@ import { cx } from '@/base/cx'
 import { activeSkills, journey } from '@/base/journey'
 import { useTrack } from '@/base/store'
 import { feel, rest } from '@/base/theme'
-import { KIND_WORD, SKIP_WHY, GOT_IN_WAY, WEEK_TARGET, acceptTodo, answer, buildDeck, checkTodo, comeback, deckState, finish, examWeek, gotInWay, keepCard, left, openTodos, pass, proofDays, skip, skipTodo, teachBack, todos, warmUp, week, type DeckCard, type Todo } from './deck'
+import { KIND_WORD, SKIP_WHY, GOT_IN_WAY, WEEK_TARGET, acceptTodo, answer, todaysDeck, checkTodo, comeback, deckState, finish, examWeek, gotInWay, keepCard, left, openTodos, pass, proofDays, skip, skipTodo, teachBack, todos, warmUp, week, type DeckCard, type Todo } from './deck'
 import { log, openChanges } from './log'
 import { ProtoPicker, useVariant } from './ProtoPicker'
 import './screens-b.css'
@@ -41,7 +41,7 @@ export function WeekRing({ size = 44 }: { size?: number }) {
 /** One object: the ring with proofs this week, then "Also waiting" with counts, each opening its own page. */
 export function WeekBar({ small = false }: { small?: boolean }) {
   useTrack(week, log, deckState, todos, journey)
-  const deck = left(buildDeck())
+  const deck = left(todaysDeck())
   const changes = openChanges().length
   const tds = openTodos().filter((t) => t.state === 'open').length
   const waiting = [
@@ -146,7 +146,7 @@ export function DailyDeck() {
   useTrack(deckState, journey, week)
   const [variant, setVariant] = useVariant(VARIANTS)
   const [round, setRound] = useState(0)
-  const all = buildDeck()
+  const all = todaysDeck()
   const rest = left(all)
   const quiet = examWeek()
   const top = rest[0]

@@ -28,7 +28,7 @@ import { log } from '@/mvp/log'
 import { NEXT_GAP, RULE_WORD, addOn, candidates, exploring, rank, wordsFor } from '@/mvp/next'
 import TimeChips from '@/mvp/TimeChips'
 import { Comeback, DailyDeck, FirstQuestion, TodoList, WeekBar, doorAsked } from '@/mvp/Today'
-import { buildDeck, comeback } from '@/mvp/deck'
+import { comeback, todaysDeck } from '@/mvp/deck'
 import { JOURNEY_NAME, readinessOf } from '@/mvp/readiness'
 import { stockFor } from '@/scenes/stock'
 
@@ -43,7 +43,7 @@ export default function HomeScreen() {
   const mvp = useMvp()
   /* LOOP-28: every open starts on one loaded question, the deck's first recall, with "Not now". */
   const [door, setDoor] = useState(() => mvp && !doorAsked())
-  const doorCard = mvp ? buildDeck().find((c) => c.kind === 'recall' && c.q) : undefined
+  const doorCard = mvp ? todaysDeck().find((c) => c.kind === 'recall' && c.q) : undefined
   /* CMB: a dev switch (?comeback) stands in for the lapse line until real dates drive it. */
   useState(() => {
     if (mvp && /[?&]comeback\b/.test(location.search)) comeback.on = true

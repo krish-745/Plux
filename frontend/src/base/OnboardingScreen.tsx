@@ -14,7 +14,7 @@ import { reveal } from './reveal'
 import { useTrack } from './store'
 import { useMvp } from '@/mvp/edition'
 import { JOURNEYS, prefs, type JourneyId, type Voice } from '@/mvp/prefs'
-import { evidenceLine, proofLabel } from './journey'
+import { PROOF_WORD, evidenceLine, proofLabel } from './journey'
 import { DONT as DONT_MVP, MICRO, TEACH, TESTOUT, clearOnb, clock, gapOf, isRight, loadOnb, rapidDone, rapidFor, saveOnb, testoutLine, testoutProof, type Answer, type Q as MQ } from '@/mvp/onboard'
 import '@/mvp/screens-b.css'
 
@@ -196,10 +196,10 @@ export default function OnboardingScreen() {
   /* /mvp: the cards day 0 actually earned: the taught topic, the gap rapid fire found, one more to start on. */
   const dealtMvp = (() => {
     if (!mvp) return []
-    const out: { skill: Skill; proof: Proof; note: string }[] = []
-    if (taughtId && tests.length) out.push({ skill: skillOf(taughtId), proof: testProof, note: micro ? 'After a 3-minute lesson' : testoutLine(tests) })
-    if (gap && !out.some((d) => d.skill.id === gap)) out.push({ skill: skillOf(gap), proof: 'new', note: 'The gap rapid fire found' })
-    for (const a of rapid) if (out.length < 3 && isRight(a) && !out.some((d) => d.skill.id === a.q.skill)) out.push({ skill: skillOf(a.q.skill), proof: 'practising', note: 'Right on rapid fire' })
+    const out: { skill: Skill; proof: Proof; note: string; label?: string }[] = []
+    if (taughtId && tests.length) out.push({ skill: skillOf(taughtId), proof: testProof, note: micro ? 'After a 3-minute lesson' : testoutLine(tests), label: PROOF_WORD[testProof] })
+    if (gap && !out.some((d) => d.skill.id === gap)) out.push({ skill: skillOf(gap), proof: 'new', note: 'The gap rapid fire found', label: 'Gap found' })
+    for (const a of rapid) if (out.length < 3 && isRight(a) && !out.some((d) => d.skill.id === a.q.skill)) out.push({ skill: skillOf(a.q.skill), proof: 'practising', note: 'Right on rapid fire', label: 'In progress' })
     return out.slice(0, 3)
   })()
   const verdict = (() => {
@@ -914,7 +914,7 @@ export default function OnboardingScreen() {
                   <div className="ob-deal">
                     {(mvp ? dealtMvp : dealt).map((d, i) => (
                       <span key={d.skill.id} className="sc-slot" style={{ '--i': i } as CSSProperties}>
-                        <SkillCard skill={d.skill} proof={d.proof} note={d.note} />
+                        <SkillCard skill={d.skill} proof={d.proof} note={('label' in d && typeof d.label === 'string' && d.label) || d.note} />
                       </span>
                     ))}
                   </div>
