@@ -8,8 +8,8 @@ What it does, once:
 1. Loads the seed into a scratch database (kb_eval on the DATABASE_URL server; dropped and made again each run).
 2. Embeds every searchable row (kb.vectors, through LiteLLM) with the -large model at 3072, and the gold questions too.
    The vectors are cached in work/bakeoff/, so a rerun or a crash costs nothing more.
-3. Makes 1536, 1024, 512 and 256 by keeping the first N numbers and re-normalising (no API call), and embeds the
-   -small model at 1536 as the comparison row.
+3. Makes 1536, 1024, 768, 512 and 256 by keeping the first N numbers and re-normalising (no API call), and embeds the
+   -small model at 1536 (and cut to 768) as the comparison rows.
 4. Scores every size, plus word match alone, with RRF k = 10, 30 and 60: recall@5 and MRR for the right skill and the
    right note (or resource), recall at each kept-skill count 1..20, and the page hit rate (question-match).
 Prints the table and writes work/bakeoff/results.json. The pick: the smallest size whose skill and note recall@5 are
@@ -38,7 +38,7 @@ REPO = Path(__file__).resolve().parents[4]
 WORK = REPO / "work" / "bakeoff"
 TECH3 = REPO / "evals" / "kb" / "gold" / "queries.jsonl"
 EXTRA = Path(__file__).with_name("retrieval_gold_extra.jsonl")
-SIZES = (3072, 1536, 1024, 512, 256)
+SIZES = (3072, 1536, 1024, 768, 512, 256)  # 768: the endterm guidelines fix text-embedding-3 at 768
 KS = (10, 30, 60)
 
 
@@ -176,7 +176,7 @@ def main(argv):
           f"{sum(r['from'] == 'extra' for r in rows)} extra), {len(left_out)} tech-3 rows not_in_kb")
 
     def embed_corpus(model, dims):
-        key = f"{model}@{dims}"
+        key = vectors.model_key(model, dims)
         cache = WORK / vectors.seed_path(key).name
         if cache.exists():
             vectors.load(conn, key, cache)
@@ -188,7 +188,7 @@ def main(argv):
         return key
 
     def embed_queries(model, dims):
-        cache = WORK / f"queries.{vectors.seed_path(f'{model}@{dims}').stem}.json"
+        cache = WORK / f"queries.{vectors.seed_path(vectors.model_key(model, dims)).stem}.json"
         have = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else {}
         todo = [r["query"] for r in rows if r["query"] not in have]
         if todo:
@@ -201,7 +201,7 @@ def main(argv):
     qbig = embed_queries(large, 3072)
     for n in SIZES[1:]:
         conn.execute("""INSERT INTO kg_vectors SELECT %s, item_id, text_sha, l2_normalize(subvector(embedding, 1, %s))
-                        FROM kg_vectors WHERE model = %s ON CONFLICT DO NOTHING""", (f"{large}@{n}", n, big))
+                        FROM kg_vectors WHERE model = %s ON CONFLICT DO NOTHING""", (vectors.model_key(large, n), n, big))
     conn.commit()
     # the 2026-11-17 open question: skill rows with the parent topic in front ("<L2> · <L3> · aliases") or bare
     bare = vectors.model_key(f"{large}~bare", 3072)  # the key find_nodes looks up for model "<large>~bare" at 3072
@@ -226,8 +226,11 @@ def main(argv):
     configs = [("words only", None, None, None)] + [(f"large@{n}", large, n, qbig) for n in SIZES] + \
         [("bare L3@3072", f"{large}~bare", 3072, qbig)]
     if small:
-        embed_corpus(small, 1536)
-        configs.append(("small@1536", small, 1536, embed_queries(small, 1536)))
+        sm = embed_corpus(small, 1536)
+        conn.execute("""INSERT INTO kg_vectors SELECT %s, item_id, text_sha, l2_normalize(subvector(embedding, 1, 768))
+                        FROM kg_vectors WHERE model = %s ON CONFLICT DO NOTHING""", (vectors.model_key(small, 768), sm))
+        qsmall = embed_queries(small, 1536)
+        configs += [("small@1536", small, 1536, qsmall), ("small@768", small, 768, qsmall)]
 
     conn.commit()
     conn.autocommit = True

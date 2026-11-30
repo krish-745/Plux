@@ -5,6 +5,7 @@
 3. founder results never hold an id from another graph;
 4. me results never hold a cs id.
 """
+import json
 from pathlib import Path
 
 import pytest
@@ -13,14 +14,14 @@ psycopg = pytest.importorskip("psycopg")
 from kb import db, retrieve, sources  # noqa: E402
 from kb.db import migrate  # noqa: E402
 
-SEED = Path(__file__).resolve().parents[2] / "kg" / "seed" / "kg.seed.gz"
+SEED = Path(__file__).resolve().parents[2] / "seed_data" / "kg"
 GRAPHS = ("cs", "me", "econ", "founder", "design")
 
 
 @pytest.fixture(scope="module", autouse=True)
 def _graphs(test_dsn):
     import sys
-    sys.path.insert(0, str(SEED.parents[1]))
+    sys.path.insert(0, str(SEED.parents[1] / "kg"))
     from load_pg import load_seed
     c = psycopg.connect(test_dsn)
     c.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public;")
@@ -247,10 +248,19 @@ def test_vectors_seed_round_trip(vecs, tmp_path):
     from kb import vectors
     before = _q("SELECT item_id, embedding::text AS e FROM kg_vectors WHERE model = 'fake@64' ORDER BY 1 LIMIT 50")
     with psycopg.connect(vecs["dsn"]) as c:
-        n = vectors.export(c, "fake@64", tmp_path / "v.gz")
+        n = vectors.export(c, "fake@64", tmp_path / "v")
         c.execute("DELETE FROM kg_vectors WHERE model = 'fake@64'")
-        assert vectors.load(c, "fake@64", tmp_path / "v.gz") == n
+        assert vectors.load(c, "fake@64", tmp_path / "v") == n
+        assert json.loads((tmp_path / "v" / "meta.json").read_text())["dimensions"] == 64
+        json.loads((tmp_path / "v" / "part-000.json").read_text())  # plain JSON (PS section 6)
     assert _q("SELECT item_id, embedding::text AS e FROM kg_vectors WHERE model = 'fake@64' ORDER BY 1 LIMIT 50") == before
+
+
+def test_model_key_ignores_the_provider_route():
+    from kb import vectors
+    keys = {vectors.model_key(m, 768) for m in ("openrouter/openai/text-embedding-3-large", "openai/text-embedding-3-large",
+                                                "text-embedding-3-large")}
+    assert keys == {"text-embedding-3-large@768"}
 
 
 def test_find_nodes_fuses_both_lists(vecs):

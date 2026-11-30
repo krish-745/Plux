@@ -408,7 +408,7 @@ def skill_graph(skill: str) -> str | None:
 
 
 def embed_on_start() -> dict:
-    """First start, in a background thread: load the vectors seed for EMBEDDING_MODEL (kg/seed/vectors.<model>.gz), then
+    """First start, in a background thread: load the vectors seed for EMBEDDING_MODEL (seed_data/vectors/<model>/), then
     embed only the rows it lacks (an admin rename, a new skill) through LiteLLM. Search runs on word match alone until
     vectors exist, so nothing waits on this; with no EMBEDDING_MODEL it does nothing. A failure is logged, never raised."""
     import logging

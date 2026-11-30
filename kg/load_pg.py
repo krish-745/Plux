@@ -290,14 +290,14 @@ def load(conn, data, sources, reset=False):
     return {k: len(v) for k, v in data.items()}
 
 
-# --- The seed: every graph in one file (kg/seed/kg.seed.gz), so anyone can fill a database without kg/ JSON, work/ or the
-# pipeline. Graphs are written in load order (SEED_ORDER: common first, cs, me and econ sit on it); each block holds only that
-# graph's nodes (kg_nodes.graph) and edges (kg_edges.graph, kb/migrations/010).
-# Format: gzip of blocks "\. graph <name>", each followed by sections "\. <table> <col,col,...>" and that table's rows in
-# Postgres COPY text format.
+# --- The seed: every graph as plain JSON (seed_data/kg/<graph>/<table>.json), so anyone can fill a database without kg/
+# JSON, work/ or the pipeline (PS section 6 and the endterm guidelines: seed data as plain CSV / JSON files in seed_data/).
+# Graphs load in SEED_ORDER (common first, cs, me and econ sit on it); each graph's folder holds only that graph's nodes
+# (kg_nodes.graph) and edges (kg_edges.graph, kb/migrations/010).
+# Each file is a JSON array of row objects, one row per line, keyed by column name, in a fixed order (same graphs, same bytes).
 # Rows that point at a document carry its sha256, not its uuid, so the seed loads into a database whose documents table
 # already has other rows (stream 3). documents rows leave out dev_path and course_raw (raw paths and codes).
-SEED = HERE / "seed" / "kg.seed.gz"
+SEED = HERE.parent / "seed_data" / "kg"
 SEED_ORDER = ("common", "cs", "me", "econ", "founder", "design")
 SEED_TABLES = [  # (table, export query, columns on import); order respects the foreign keys
     ("documents", "SELECT sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"
@@ -334,45 +334,34 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
     ("kg_edges", "SELECT src, dst, type, w FROM kg_edges WHERE graph = '{g}' ORDER BY type, src, dst", "src, dst, type, w"),
 ]
 BY_SHA = {"kg_question_sources": "document_id", "kg_notes": "document_id", "kg_resources": "document_id"}  # sha256 column -> uuid on import
-MARK = "\\. "  # starts a section; a COPY data line can never start with backslash-dot (COPY escapes a backslash)
 
 
 def export_seed(conn, path=SEED):
-    """Write every loaded graph to `path`, in SEED_ORDER. Returns {graph: {table: rows}}."""
-    import gzip
-    path.parent.mkdir(parents=True, exist_ok=True)
+    """Write every loaded graph to `path`/<graph>/<table>.json, in SEED_ORDER. Returns {graph: {table: rows}}."""
     counts = {}
-    with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=9, mtime=0) as out:  # same graphs, same bytes
-        for g in SEED_ORDER:
-            if not _loaded(conn, g):
-                continue
-            out.write(f"{MARK}graph {g}\n".encode())
-            counts[g] = {}
-            for table, query, cols in SEED_TABLES:
-                query = query.format(g=g, own=f"(SELECT id FROM kg_nodes WHERE graph = '{g}')")
-                out.write(f"{MARK}{table} {cols.replace(' ', '')}\n".encode())
-                with conn.cursor().copy(f"COPY ({query}) TO STDOUT") as cp:
-                    for chunk in cp:
-                        out.write(bytes(chunk))
-                counts[g][table] = conn.execute(f"SELECT count(*) FROM ({query}) t").fetchone()[0]
+    for g in SEED_ORDER:
+        if not _loaded(conn, g):
+            continue
+        (path / g).mkdir(parents=True, exist_ok=True)
+        counts[g] = {}
+        for table, query, _ in SEED_TABLES:
+            query = query.format(g=g, own=f"(SELECT id FROM kg_nodes WHERE graph = '{g}')")
+            rws = [r for (r,) in conn.execute(f"SELECT row_to_json(t)::text FROM ({query}) t")]
+            text = "[\n" + ",\n".join(rws) + "\n]\n" if rws else "[]\n"
+            (path / g / f"{table}.json").write_bytes(text.encode("utf-8"))  # bytes: no CRLF on Windows
+            counts[g][table] = len(rws)
     return counts
 
 
 def read_seed(path=SEED):
-    """{graph: [(table, cols, lines)]} in file order."""
-    import gzip
-    graphs, cur = {}, None
-    with gzip.open(path, "rb") as f:
-        for line in f:
-            if line.startswith(MARK.encode()):
-                _, name, rest = line.decode().split()
-                if name == "graph":
-                    graphs[rest] = []
-                else:
-                    cur = (name, rest.split(","), [])
-                    graphs[next(reversed(graphs))].append(cur)
-            else:
-                cur[2].append(line)
+    """{graph: [(table, cols, rows as JSON text, row count)]} for the graphs in `path`, in SEED_ORDER."""
+    graphs = {}
+    for g in SEED_ORDER:
+        if (path / g).is_dir():
+            graphs[g] = []
+            for table, _, cols in SEED_TABLES:
+                text = (path / g / f"{table}.json").read_text(encoding="utf-8")
+                graphs[g].append((table, cols.split(", "), text, len(json.loads(text))))
     return graphs
 
 
@@ -394,31 +383,17 @@ def load_seed(conn, path=SEED, reset=False, only=None):
 
 def _load_block(conn, sections):
     counts = {}
-    for table, cols, lines in sections:
-        if table == "documents" or table in BY_SHA:
-            tmp = f"_seed_{table}"
-            types = ", ".join(f"{c} text" for c in cols)
-            conn.execute(f"DROP TABLE IF EXISTS {tmp}")  # the previous graph's, in the same transaction
-            conn.execute(f"CREATE TEMP TABLE {tmp} ({types}) ON COMMIT DROP")
-            target = tmp
-        else:
-            target = table
-        with conn.cursor().copy(f"COPY {target} ({', '.join(cols)}) FROM STDIN") as cp:
-            for l in lines:
-                cp.write(l)
-        if table == "documents":  # add only the missing ones, never change an existing row (stream 3 owns the table)
-            conn.execute(f"""INSERT INTO documents ({', '.join(cols)})
-                             SELECT sha256, title, doc_type, bucket, department, course_code, exam_year::int, semester,
-                                    exam_kind, page_count::int FROM {tmp} ON CONFLICT (sha256) DO NOTHING""")
-        elif table in BY_SHA:
+    for table, cols, text, n in sections:
+        # Postgres casts each JSON value to the column's own type (json_populate_record over the table's row type)
+        if table in BY_SHA:  # the file names the document by sha256; the table holds its uuid
             rest = [c for c in cols if c != "sha256"]
-            sel = ", ".join(f"t.{c}" for c in rest)
-            casts = {"kg_question_sources": {"year": "int", "marks": "numeric", "paper_marks": "numeric"},
-                     "kg_notes": {"pages": "int[]"}, "kg_resources": {"ord": "int", "duration_s": "int"}}[table]
-            sel = ", ".join(f"t.{c}::{casts[c]}" if c in casts else f"t.{c}" for c in rest)
-            ins = ", ".join(rest[:1] + ["document_id"] + rest[1:])
-            first, others = sel.split(", ", 1)
-            conn.execute(f"INSERT INTO {table} ({ins}) SELECT {first}, d.id, {others} FROM {tmp} t"
-                         f" LEFT JOIN documents d ON d.sha256 = t.sha256")
-        counts[table] = len(lines)
+            conn.execute(f"INSERT INTO {table} ({', '.join(rest)}, document_id)"
+                         f" SELECT {', '.join(f'r.{c}' for c in rest)}, d.id FROM json_array_elements(%s::json) e"
+                         f" CROSS JOIN LATERAL json_populate_record(NULL::{table}, e) r"
+                         f" LEFT JOIN documents d ON d.sha256 = e->>'sha256'", (text,))
+        else:
+            conflict = " ON CONFLICT (sha256) DO NOTHING" if table == "documents" else ""  # never change a stream-3 row
+            conn.execute(f"INSERT INTO {table} ({', '.join(cols)}) SELECT {', '.join(cols)}"
+                         f" FROM json_populate_recordset(NULL::{table}, %s::json){conflict}", (text,))
+        counts[table] = n
     return counts

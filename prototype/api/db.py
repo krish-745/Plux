@@ -21,7 +21,7 @@ MIGRATIONS = ROOT / "kb" / "migrations"
 GRAPHS = ("common", "cs", "me", "founder", "design")  # load order: cs and me sit on common
 
 
-SEED = ROOT / "kg" / "seed" / "kg.seed.gz"  # every graph, in load order (tech-1's kg-retrieval-plan step 2)
+SEED = ROOT / "seed_data" / "kg"  # every graph as plain JSON, loaded in order (tech-1's kg-retrieval-plan step 2)
 
 P1_SCHEMA = """
 CREATE TABLE IF NOT EXISTS p1_shown (
