@@ -1,0 +1,202 @@
+{
+ "q_csx06_ese2025_7618c3_7": {
+  "nudge": "Think about what the last characters of two prefixes can contribute when they differ.",
+  "step": "If the last characters differ, an optimal common subsequence must drop one of them. Explain which prefix each arrow inherits from, and why taking the larger of the two is safe."
+ },
+ "q_csx06_ese2025_7618c3_8": {
+  "nudge": "Think about whether equal hash values guarantee equal strings.",
+  "step": "Explain that the hash maps many strings to the same value. Then describe the check that follows a hash match, and what that check costs for each candidate."
+ },
+ "q_csx06_ese2025_7618c3_9": {
+  "nudge": "Ask what a certificate must be, and how it is checked.",
+  "step": "State the certificate as a sequence of vertices. List what a verifier must confirm in polynomial time, then explain why the check has to be efficient for NP to mean anything."
+ },
+ "q_csx06_ese_d3b95f_10": {
+  "nudge": "Think about how the root list is represented and what a merge has to do.",
+  "step": "Consider whether joining two circular lists needs a scan of either list. Check what merge defers, and when consolidation happens."
+ },
+ "q_csx06_ese_d3b95f_11": {
+  "nudge": "Think about which problems have exact fast algorithms and which do not.",
+  "step": "Consider which class lacks polynomial exact algorithms, since that is where approximation is used. Rule out the classes that already have polynomial exact methods."
+ },
+ "q_csx06_ese_d3b95f_12": {
+  "nudge": "Consider what a ratio of two costs measures.",
+  "step": "Compare the approximate solution's cost with the optimum. Rule out the choices that measure running time, iterations or input size."
+ },
+ "q_csx06_ese_d3b95f_13": {
+  "nudge": "Recall the standard approximation factor for vertex cover.",
+  "step": "Think about the classical algorithm that takes both ends of a maximal matching, and the factor it guarantees. Then judge the claim against that factor."
+ },
+ "q_csx06_ese_d3b95f_14": {
+  "nudge": "Recall the worst-case ratio of greedy scheduling by decreasing processing times.",
+  "step": "Sort the jobs by decreasing time and assign each to the least-loaded machine. Recall the worst-case bound for m machines, and check it for m equal to 2."
+ },
+ "q_csx06_ese_d3b95f_15": {
+  "nudge": "Think about how the points are processed in angular order, and what gets removed when a turn fails.",
+  "step": "Consider which structure supports removing the most recent point and adding a new one. Rule out the queue, hash table and heap, which do not give that behaviour."
+ },
+ "q_csx06_ese_d3b95f_18": {
+  "nudge": "Consider whether a single operation, or a sequence of operations, is guaranteed fast.",
+  "step": "Test each statement: is any single operation guaranteed fast, and what is the amortized bound over m operations? Rule out the statement that every single operation is efficient."
+ },
+ "q_csx06_ese_d3b95f_19_a": {
+  "nudge": "Compute the amortized cost per insertion, including the backup.",
+  "step": "Let a backup happen every k insertions. Write the average cost per insertion as one plus the backup cost divided by k, then ask for which k that average is constant."
+ },
+ "q_csx06_ese_d3b95f_19_b": {
+  "nudge": "Choose a potential that counts insertions since the last backup.",
+  "step": "Define the potential as a multiple of that count and check that it is nonnegative and zero after a backup. Then compute the amortized cost of a plain insert and of the insert that triggers the backup."
+ },
+ "q_csx06_ese_d3b95f_20": {
+  "nudge": "Build the adjacency from the description, then check queue order at each step.",
+  "step": "Use the edges stated in the text and run BFS from the candidate start. Rule out any order that visits a second-level node before a first-level node."
+ },
+ "q_csx06_ese_d3b95f_21": {
+  "nudge": "Recall how each operation changes the root list and the potential.",
+  "step": "For each operation, state how much work it does and what the potential pays for. Extract-min consolidates the root list, merge joins two lists, and decrease-key cuts a node."
+ },
+ "q_csx06_ese_d3b95f_22": {
+  "nudge": "Find a cut that bounds the flow, then build augmenting paths.",
+  "step": "Check the cut between the source side and the sink side, then augment along paths using bottleneck values. Compare your total with the listed values and note any mismatch."
+ },
+ "q_csx06_ese_d3b95f_23": {
+  "nudge": "On each day, count what must be reviewed before a new card appears.",
+  "step": "Consider the day when k minus one cards are already known, with a shuffle that puts all of them first. Add the daily costs over the n days, then express the total in big-O notation."
+ },
+ "q_csx06_ese_d3b95f_24": {
+  "nudge": "Consider how likely a new card is to appear early in a shuffle as the deck grows.",
+  "step": "On a day with i known cards, find the expected number of known cards before the first unseen card. Then ask how that expected value changes as m grows."
+ },
+ "q_csx06_ese_d3b95f_25": {
+  "nudge": "Start with the cost matrix, and a lower bound from row and column minima.",
+  "step": "Reduce the matrix and compute the root bound. Branch on edges and bound each child. Keep the best complete tour and prune any branch whose bound is not better."
+ },
+ "q_csx06_ese_d3b95f_26": {
+  "nudge": "Access the key first so that it moves to the root, then join the two sides.",
+  "step": "Trace the access path and the splay rotations. Remove the root, then join the subtrees by splaying the maximum of the left part. Check the final in-order listing of keys."
+ },
+ "q_csx06_ese_d3b95f_5": {
+  "nudge": "Think about what a search does after it records a full solution.",
+  "step": "Consider whether backtracking stops at the first full solution or keeps exploring other branches. Rule out moves back to the root, since backtracking returns only to the previous choice point."
+ },
+ "q_csx06_ese_d3b95f_6": {
+  "nudge": "Think about which traversal finds back edges directly.",
+  "step": "Check which search detects a cycle by finding a back edge in linear time. Rule out the two minimum spanning tree algorithms, since they build trees rather than detect cycles."
+ },
+ "q_csx06_ese_d3b95f_7": {
+  "nudge": "Count how much work a single traversal of the graph does.",
+  "step": "Run a traversal from each unvisited vertex and add up the work over all vertices and edges. Rule out the choices that ignore either the vertices or the edges."
+ },
+ "q_csx06_ese_d3b95f_8": {
+  "nudge": "Think about which direction of reduction gives hardness.",
+  "step": "Work out what a reduction into a problem implies about that problem's hardness. Rule out R being NP-complete, since R is not known to lie in NP. Rule out Q, since a reduction from Q says nothing about how hard Q is."
+ },
+ "q_csx06_ese_d3b95f_9": {
+  "nudge": "Recall the amortized cost of each Fibonacci heap operation.",
+  "step": "List the cost of insert, union, decrease-key, extract-min and delete. Find the pair where both operations are constant time. Rule out pairs that include extract-min or delete."
+ },
+ "q_csx06_ese_d3b95f_ii_5": {
+  "nudge": "Think about reducing sorting to convex hull by placing points on a curve.",
+  "step": "Map each number to a point on a convex curve, so that every point lies on the hull. Explain how reading the hull order gives the sorted order, then apply the comparison-sort lower bound."
+ },
+ "q_csx06_ese_e6af58_1": {
+  "nudge": "Count the loops over the vertices and the size of the distance matrix.",
+  "step": "Three nested loops over the vertices give the time, and an in-place distance matrix gives the space. Compare each choice's pair of bounds against those two counts."
+ },
+ "q_csx06_ese_e6af58_10": {
+  "nudge": "Fill the DP table row by row, comparing skipping each book with taking it.",
+  "step": "Use P[i,t] as the larger of skipping and taking. Compute the rows needed for P[4,4], and track which choice gave the maximum. Rule out choices whose table entries are wrong."
+ },
+ "q_csx06_ese_e6af58_11": {
+  "nudge": "Track which predecessor each update sets, and the order of the k loop.",
+  "step": "Apply the update rule pass by pass: when a shorter route through k is found, copy the predecessor from k. Ties leave the matrix unchanged. Compare the final matrix with each choice."
+ },
+ "q_csx06_ese_e6af58_12": {
+  "nudge": "Test each statement in each set against the theorems you know.",
+  "step": "Check the max-flow min-cut theorem, the link between matching and flow, and König's theorem. Rule out sets that use a maximum where a minimum is correct."
+ },
+ "q_csx06_ese_e6af58_13": {
+  "nudge": "Recall how the low-point values are defined from back edges and tree children.",
+  "step": "For each item, decide whether it takes a minimum over children's Min values, over back edges' Val values, or uses Val of the vertex itself. Rule out items that take a maximum."
+ },
+ "q_csx06_ese_e6af58_2": {
+  "nudge": "Write the ratio for a maximisation problem with a factor of two.",
+  "step": "Use the approximation ratio S0 over S(A), which is at most two. Rule out additive forms, since the ratio is multiplicative."
+ },
+ "q_csx06_ese_e6af58_3": {
+  "nudge": "Recall which of the two problems is known to be NP-complete.",
+  "step": "Check subgraph isomorphism against the standard NP-complete list, and graph isomorphism against what is known about it. Rule out any choice that calls subgraph isomorphism not NP-complete."
+ },
+ "q_csx06_ese_e6af58_4": {
+  "nudge": "Think about which SAT variants become easy when clauses are short.",
+  "step": "Consider the number of literals per clause and the known polynomial algorithms for short clauses. Rule out variants with three or more literals per clause."
+ },
+ "q_csx06_ese_e6af58_6": {
+  "nudge": "Track the root and rank after each union, and the path compression in each find.",
+  "step": "Apply each union with union by rank, noting which root wins a tie. Then apply the two finds, and compare the final parent of each node with each choice."
+ },
+ "q_csx06_ese_e6af58_7": {
+  "nudge": "Check each candidate as a subsequence of both strings.",
+  "step": "Test each choice against both strings letter by letter, then try to extend the best candidate. Consider whether any longer common subsequence exists beyond the choices."
+ },
+ "q_csx06_ese_e6af58_8": {
+  "nudge": "Fill the chain table by sub-chain length, trying each split point.",
+  "step": "Use the dimensions to compute the cost of each split for every sub-chain, from length two upward. Compare the final cost and the parenthesisation with each choice."
+ },
+ "q_csx06_ese_e6af58_9": {
+  "nudge": "Compute the prefix function by checking when each prefix extends or falls back.",
+  "step": "For each position, find the longest proper border, falling back through earlier values when the next character fails to match. Compare your sequence with each choice."
+ },
+ "q_csx06_mse2014_6f121a_1": {
+  "nudge": "Write the expected cost recurrence using the pivot's rank.",
+  "step": "Average over the pivot's rank to get a recurrence in smaller values. Guess a bound of the form a n log n, and check that the substitution works with a suitable constant."
+ },
+ "q_csx06_mse2014_6f121a_2": {
+  "nudge": "The master theorem does not apply here, so try a recursion tree.",
+  "step": "Sum the work at each level of the recursion tree, using the logarithm of the node size at that level. The resulting sum is a harmonic-type sum, so relate it to log log n."
+ },
+ "q_csx06_mse2014_6f121a_3_a": {
+  "nudge": "Define a table over prefixes of the two strings.",
+  "step": "Give the base cases and the three-way recurrence for delete, insert, and replace or match. Describe how to store the choices, then walk back to get the sequence of operations."
+ },
+ "q_csx06_mse2014_6f121a_3_b": {
+  "nudge": "Fill a small table for the given strings with unit costs.",
+  "step": "Fill the table row by row, then trace back from the final cell and read off each operation. Check that the total cost equals the value in the final cell."
+ },
+ "q_csx06_mse2014_6f121a_3_c": {
+  "nudge": "Count the cells in the table and the work per cell.",
+  "step": "Multiply the table size by the constant work per cell for the time, then state the space. Mention the saving if only the cost value is needed."
+ },
+ "q_csx06_mse2014_6f121a_4": {
+  "nudge": "Adapt merge sort so that it counts crossings during the merge.",
+  "step": "Describe the recursive split, then how the merge counts right items smaller than the remaining left items. Give the recurrence and the total time, and check the method on the given example."
+ },
+ "q_csx06_quiz2025_dff399_1": {
+  "nudge": "Think about the worst-case input order for insertion sort.",
+  "step": "In the worst case each insertion compares with all earlier elements. Add the comparisons for the six elements, and check the sum against the choices."
+ },
+ "q_csx06_quiz2025_dff399_10": {
+  "nudge": "Recall the order in which inorder traversal visits a tree.",
+  "step": "Inorder visits the left subtree, then the node, then the right subtree. Use the BST property to decide the order of the output. Rule out preorder, which visits the root first."
+ },
+ "q_csx06_quiz2025_dff399_14": {
+  "nudge": "Think about a property that holds at certain points during a loop.",
+  "step": "Decide which choice is a condition, and whether it holds at the boundaries of each iteration. Rule out the choices that describe a constant or a decreasing function."
+ },
+ "q_csx06_quiz2025_dff399_16": {
+  "nudge": "Think about where a maximum subarray can lie relative to the midpoint.",
+  "step": "Recall the case split that the recursion relies on. Rule out assumptions about positive values or about the first element, since the array may hold negative numbers."
+ },
+ "q_csx06_quiz2025_dff399_2": {
+  "nudge": "Compare each choice with n log n using ratios.",
+  "step": "Compute the ratio of each choice to n log n, and see whether that ratio grows or shrinks as n grows. Rule out choices whose ratio goes to zero."
+ },
+ "q_csx06_quiz2025_dff399_23": {
+  "nudge": "Count the nodes at each depth using the minimum number of children.",
+  "step": "Multiply the minimum branching factor down the levels to find the number of leaves, then multiply by the minimum number of keys per node. Rule out bounds that are linear in the height."
+ },
+ "q_csx06_quiz2025_dff399_24": {
+  "nudge": "Guess a linear bound and check whether the recurrence fits it.",
+  "step": "Substitute the guess cn into the right-hand side and check the sum of the fractions of n. Use the same idea for a lower bound. Rule out the n log n and larger choices."
+ }
+}
