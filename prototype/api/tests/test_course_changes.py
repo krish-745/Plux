@@ -5,6 +5,7 @@ Each test undoes what it applied (revert), newest first, so the shared test data
 from __future__ import annotations
 
 import copy
+import json
 
 import pytest
 
@@ -17,6 +18,12 @@ def _one(sql, args=()):
     with db.cursor() as cur:
         cur.execute(sql, args)
         return cur.fetchone()
+
+
+def _rows(sql, args=()):
+    with db.cursor() as cur:
+        cur.execute(sql, args)
+        return cur.fetchall()
 
 
 def _examples(client):
@@ -40,7 +47,7 @@ def test_lab_page_and_examples(client):
     assert "Course changes lab" in client.get(API + "/lab").text
     ex = _examples(client)
     assert {"1-new-course", "2-add-skill-and-prerequisite", "3-change-course-data", "4-add-material",
-            "5-a-refused-change"} <= set(ex)
+            "5-a-refused-change", "6-move-course-to-another-semester", "7-new-course-reusing-skills"} <= set(ex)
 
 
 def test_preview_checks_everything_and_writes_nothing(client):
@@ -72,6 +79,11 @@ def test_preview_checks_everything_and_writes_nothing(client):
                                                                  "requires": ["sorting"]}]}]}], "same or an earlier semester"),
     ([{"op": "rename", "id": "hashing", "name": "Hashing CS301"}], "real-looking course code"),
     ([{"op": "set_course", "id": "CSX06"}], "Nothing to change"),
+    ([{"op": "add_ref", "topic_id": "linear_time_sorting", "skill": "no_such_skill"}], "no skill has that id"),
+    ([{"op": "add_ref", "topic_id": "linear_time_sorting", "skill": "counting_sort"}], "already under"),
+    # a semester move is re-checked both ways, topics included: CSX14 (semester 4) has a skill that requires the topic
+    # sql_basic of CSX12, so CSX12 can't move to semester 5 (only that topic-level prerequisite stops it)
+    ([{"op": "set_course", "id": "CSX12", "semester": 5}], "android_databases_content_providers"),
 ])
 def test_bad_change_sets_are_refused_whole(client, ops, says):
     r = client.post(API + "/apply", json={"graph": "cs", "title": "bad", "ops": ops})
@@ -86,6 +98,15 @@ def test_a_goal_graph_is_refused(client):
         "graph": "founder", "title": "x", "ops": [{"op": "rename", "id": "x", "name": "y"}]}))
 
 
+def _where(sid, code):
+    """The semester a student's latest plan puts a course in, or None."""
+    from prototype.api.engine import world
+    latest = world().store.latest_plan(sid)
+    if not latest:
+        return None
+    return next((int(s) for s, cs in latest[1].get("semesters", {}).items() if code in cs), None)
+
+
 def test_new_course_takes_effect_everywhere_then_reverts(client):
     from prototype.api import jobs, retrieve
     from prototype.api.engine import world
@@ -95,7 +116,16 @@ def test_new_course_takes_effect_everywhere_then_reverts(client):
     assert r.status_code == 200, r.text
     out = r.json()
     cid = out["id"]
+    placed = []
     try:
+        # Adobe's check (docs/product/why.md): add a course, ask for a plan, see the course used. The cse students who
+        # haven't reached semester 6 are re-planned, and the new course is in their plans.
+        replans = out["follow_up"].get("replans") or {}
+        assert replans, out["follow_up"]
+        placed = [sid for sid in replans if _where(sid, "CSX90")]
+        assert placed, {sid: replans[sid] for sid in list(replans)[:5]}
+        # the twin-skill warning: example 1 re-creates skills Cyber Security already has
+        assert any("aes_internals" in w and "ref" in w for w in out["warnings"]), out["warnings"]
         # the catalogue, Adminer's view of it, and the log
         row = _one("SELECT name, semester, credits, programmes FROM kg_courses WHERE id = 'CSX90'")
         assert row["name"] == "Applied Cryptography" and row["semester"] == 6 and list(row["programmes"]) == ["cse"]
@@ -114,6 +144,116 @@ def test_new_course_takes_effect_everywhere_then_reverts(client):
     assert rev["status"] == "reverted"
     assert _one("SELECT 1 AS x FROM kg_nodes WHERE id = ANY(%s)", (out["created"],)) is None
     assert "CSX90" not in world().buddy.kg.courses
+    assert not any(_where(sid, "CSX90") for sid in placed)  # undone in the plans too
+
+
+def test_move_a_course_to_another_semester(client):
+    assert _one("SELECT semester FROM kg_courses WHERE id = 'CSX13'")["semester"] == 4
+    r = client.post(API + "/apply", json=_examples(client)["6-move-course-to-another-semester"])
+    assert r.status_code == 200, r.text
+    out = r.json()
+    try:
+        assert out["planner"]["moved"] == [{"course": "CSX13", "from": 4, "to": 5}]
+        assert _one("SELECT semester FROM kg_courses WHERE id = 'CSX13'")["semester"] == 5
+        replans = out["follow_up"].get("replans") or {}
+        moved = [sid for sid, x in replans.items() if x.get("status") == "replanned" and _where(sid, "CSX13")]
+        assert moved, replans  # some student who plans it got a new plan
+        assert all(_where(sid, "CSX13") >= 5 for sid in moved), {sid: _where(sid, "CSX13") for sid in moved}
+    finally:
+        _revert(client, out["id"])
+    assert _one("SELECT semester FROM kg_courses WHERE id = 'CSX13'")["semester"] == 4
+
+
+def test_reuse_an_existing_skill_with_ref(client):
+    q = "SELECT dst, w FROM kg_edges WHERE src = 'public_key_basics' AND type = 'part_of'"
+    weights = {r["dst"]: r["w"] for r in _rows(q)}
+    r = client.post(API + "/apply", json=_examples(client)["7-new-course-reusing-skills"])
+    assert r.status_code == 200, r.text
+    out = r.json()
+    try:
+        assert "public_key_basics" not in out["created"]  # reused, not copied
+        assert not any("looks like the existing" in w for w in out["warnings"]), out["warnings"]
+        topic = _rows("SELECT src, w FROM kg_edges WHERE dst = 'smsg_foundations' AND type = 'part_of'")
+        assert {t["src"] for t in topic} == {"public_key_basics", "diffie_hellman", "aes_internals"}
+        assert abs(sum(t["w"] for t in topic) - 1) < 1e-6
+    finally:
+        _revert(client, out["id"])
+    assert {r["dst"]: r["w"] for r in _rows(q)} == weights
+
+
+DRAFT = {"graph": "cs", "id": "CSX93", "name": "Secure Systems Design", "semester": 8, "credits": 3,
+         "programmes": ["cse"], "ltpc": "3-0-0-3",
+         "syllabus": "Unit 1: key exchange and public-key encryption revisited. Unit 2: secure channels, forward "
+                     "secrecy, the double ratchet. Unit 3: threat modelling for messaging systems."}
+
+
+def test_draft_a_course_from_its_syllabus(client, monkeypatch):
+    from prototype.api import course_changes
+
+    seen = {}
+
+    def fake(system, user):
+        seen["user"] = user
+        return json.dumps({"topics": [
+            {"id": "ssd_foundations", "name": "Foundations", "skills": [
+                {"id": "", "name": "", "ref": "diffie_hellman", "requires": []},
+                {"id": "", "name": "", "ref": "public_key_basics", "requires": []},
+                {"id": "ssd_threat_models", "name": "Threat models for messaging", "ref": "", "requires": []}]},
+            {"id": "ssd_channels", "name": "Secure channels", "skills": [
+                {"id": "ssd_forward_secrecy", "name": "Forward secrecy", "ref": "", "requires": ["diffie_hellman"]},
+                {"id": "ssd_ratchet", "name": "The double ratchet", "ref": "", "requires": ["ssd_forward_secrecy"]},
+                {"id": "ssd_signatures", "name": "Digital signature schemes", "ref": "", "requires": []}]}]})
+
+    monkeypatch.setattr(course_changes, "_draft_call", fake)
+    logged = _one("SELECT count(*) AS n FROM p1_course_changes")["n"]
+    r = client.post(API + "/draft", json=DRAFT)
+    assert r.status_code == 200, r.text
+    out = r.json()
+    assert "diffie_hellman" in seen["user"] and "<syllabus>" in seen["user"]  # the model saw what it may reuse
+    op = out["change_set"]["ops"][0]
+    assert op["op"] == "add_course" and op["topics"][0]["skills"][0] == {"ref": "diffie_hellman"}
+    pv = out["preview"]  # the same checks and preview as a hand-written change set
+    assert "ssd_ratchet" in pv["created"] and "diffie_hellman" not in pv["created"]
+    assert any("6 skills" in w for w in pv["warnings"]), pv["warnings"]  # tech-1's size rule: 20 to 30 for 3 credits
+    assert _one("SELECT 1 AS x FROM kg_nodes WHERE id = 'CSX93'") is None  # a draft is never applied
+    assert _one("SELECT count(*) AS n FROM p1_course_changes")["n"] == logged
+
+
+def test_draft_without_a_model_says_so(client, monkeypatch):
+    from prototype.api import llm
+
+    monkeypatch.setattr(llm, "get_llm", lambda: None)
+    r = client.post(API + "/draft", json=DRAFT)
+    assert r.status_code == 503 and "LLM_MODEL" in r.json()["detail"]["message"]
+
+
+def test_reembed_touches_only_the_changed_rows(client):
+    """PS: a changed course updates its embeddings. With a fake embedder: after a first full pass, applying a change
+    embeds exactly the rows its preview said would go stale, nothing else."""
+    from prototype.api import course_changes
+
+    model, texts = "test-fake@4", []
+
+    def embed(batch):
+        texts.extend(batch)
+        return [[0.1, 0.2, 0.3, 0.4] for _ in batch]
+
+    try:
+        course_changes.reembed(embed=embed, model=model)  # first pass: every row
+        texts.clear()
+        r = client.post(API + "/apply", json=_examples(client)["3-change-course-data"])
+        assert r.status_code == 200, r.text
+        out = r.json()
+        try:
+            got = course_changes.reembed(embed=embed, model=model)
+            assert got["embedded"] == out["search"]["vectors_to_embed"] > 0, (got, out["search"])
+            assert any("Hashing and hash tables" in t for t in texts)
+        finally:
+            _revert(client, out["id"])
+    finally:
+        with db.cursor() as cur:
+            cur.execute("DELETE FROM kg_vectors WHERE model = %s", (model,))
+            cur.execute("DELETE FROM kg_part_vectors WHERE model = %s", (model,))
 
 
 def test_existing_course_change_replans_and_reverts(client):

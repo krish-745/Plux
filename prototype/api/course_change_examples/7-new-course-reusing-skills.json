@@ -1,0 +1,37 @@
+{
+  "graph": "cs",
+  "title": "New course: Secure Messaging (CSX91), reusing skills that Cyber Security and Cryptography already teach",
+  "author": "tech-lead",
+  "ops": [
+    {
+      "op": "add_course",
+      "id": "CSX91",
+      "name": "Secure Messaging",
+      "semester": 8,
+      "credits": 3,
+      "course_type": "Core",
+      "programmes": ["cse"],
+      "ltpc": "3-0-0-3",
+      "topics": [
+        {
+          "id": "smsg_foundations",
+          "name": "Foundations, taught again",
+          "skills": [
+            {"ref": "public_key_basics"},
+            {"ref": "diffie_hellman"},
+            {"ref": "aes_internals"}
+          ]
+        },
+        {
+          "id": "smsg_protocols",
+          "name": "Messaging protocols",
+          "skills": [
+            {"id": "smsg_forward_secrecy", "name": "Forward secrecy and ephemeral keys", "aliases": ["perfect forward secrecy", "PFS"], "requires": ["diffie_hellman"]},
+            {"id": "smsg_double_ratchet", "name": "The double ratchet algorithm", "aliases": ["double ratchet"], "requires": ["smsg_forward_secrecy"]},
+            {"id": "smsg_group_messaging", "name": "Group key agreement for group chats", "requires": ["smsg_double_ratchet"]}
+          ]
+        }
+      ]
+    }
+  ]
+}
