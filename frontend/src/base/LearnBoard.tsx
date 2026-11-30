@@ -1244,7 +1244,41 @@ export default function LearnBoard({ card }: { card?: string }) {
           </div>
         </header>
 
-        {phase === 'intro' ? (
+        {phase === 'intro' && mvp ? (
+          /* /mvp: Plux says each step itself, in its own hand, with the thing shown working rather than a picture of
+             it. Step 1 lights the real Voice button up top. Skip is always there. */
+          <section className="intro mv-intro" data-step={S.introAt} aria-live="polite">
+            <div key={S.introAt} className="mv-intro-say">
+              <p className="mv-intro-count">
+                {S.introAt + 1} of {INTRO.length}
+              </p>
+              <h2>{INTRO[S.introAt]!.t}</h2>
+              <p className="mv-intro-hand">{INTRO[S.introAt]!.s}</p>
+              <IntroDemo art={INTRO[S.introAt]!.art} />
+              <div className="mv-intro-acts">
+                <button className="pill accent" onClick={b.nextIntro} autoFocus>
+                  {S.introAt < INTRO.length - 1 ? 'Next' : 'Let’s go'} <Icon name="arrow" size={16} />
+                </button>
+                {S.introAt < INTRO.length - 1 && (
+                  <button
+                    className="pill ghosted"
+                    onClick={() => {
+                      S.introAt = INTRO.length - 1
+                      b.nextIntro()
+                    }}
+                  >
+                    Skip
+                  </button>
+                )}
+              </div>
+              <div className="mv-intro-pips" aria-hidden="true">
+                {INTRO.map((_, n) => (
+                  <i key={n} className={cx({ on: n === S.introAt, done: n < S.introAt })} />
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : phase === 'intro' ? (
           <section className="intro">
             <div key={S.introAt} className="intro-card pop-in">
               <div className="sunburst">
@@ -2097,6 +2131,44 @@ function SceneEnd({ b }: { b: Board }) {
         </div>
         )}
       </div>
+    </div>
+  )
+}
+
+/** The Board intro's live demos (/mvp): each is the thing itself, small. Pure CSS motion; still under reduced motion. */
+function IntroDemo({ art }: { art: string }) {
+  if (art === 'book')
+    return (
+      <div className="mv-demo mv-demo-voice" aria-hidden="true">
+        {Array.from({ length: 13 }, (_, i) => (
+          <i key={i} style={{ '--i': i } as CSSProperties} />
+        ))}
+      </div>
+    )
+  if (art === 'query')
+    return (
+      <div className="mv-demo mv-demo-space" aria-hidden="true">
+        <kbd className="ui-kbd">Hold Space</kbd>
+        <span>“wait, why log n?”</span>
+      </div>
+    )
+  if (art === 'tree')
+    return (
+      <div className="mv-demo mv-demo-chips" aria-hidden="true">
+        {['Why?', 'I’m lost', 'Show an example', 'Can we do graphs?'].map((t, i) => (
+          <span key={t} style={{ '--i': i } as CSSProperties}>
+            {t}
+          </span>
+        ))}
+      </div>
+    )
+  return (
+    <div className="mv-demo mv-demo-prove" aria-hidden="true">
+      {['Lesson', 'Practice', 'On your own'].map((t, i) => (
+        <span key={t} style={{ '--i': i } as CSSProperties} data-last={i === 2 || undefined}>
+          {t}
+        </span>
+      ))}
     </div>
   )
 }

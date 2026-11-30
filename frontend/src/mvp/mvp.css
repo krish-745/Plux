@@ -876,3 +876,43 @@
 @keyframes jt-fade { 50% { opacity: 0.45; } }
 .jt-meter small { font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; color: rgb(var(--paper-rgb) / 0.62); }
 @media (prefers-reduced-motion: reduce) { .jt-pips i { animation: none !important; } }
+
+/* ── Board intro on /mvp: Plux says it (product-lead ask, 2026-11-30) ──
+   No modal card: words on the ground under Plux, Plux's line in its own hand (the board font), a live demo, one key.
+   Lead: the title; support: the hand line and demo arrive with it; the pips and Skip don't move. */
+.mv-intro { padding-top: 210px; align-content: start; }
+.mv-intro-say { display: grid; justify-items: center; gap: 10px; width: min(560px, 100%); text-align: center; animation: mv-intro-in 320ms var(--ease-settle) both; }
+@keyframes mv-intro-in { from { opacity: 0; translate: 0 8px; filter: blur(4px); } }
+.mv-intro-count { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(var(--paper-rgb) / 0.5); }
+.mv-intro-say h2 { font-size: 40px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
+.mv-intro-hand { font-family: var(--board); font-size: 21px; line-height: 1.35; color: rgb(var(--paper-rgb) / 0.82); max-width: 30ch; text-wrap: balance; }
+.mv-intro-acts { display: flex; gap: 10px; margin-top: 18px; }
+.mv-intro-acts .pill.accent { min-width: 168px; height: 52px; font-size: 17px; }
+.mv-intro-acts .pill.ghosted { height: 52px; }
+.mv-intro-pips { display: flex; gap: 6px; margin-top: 14px; }
+.mv-intro-pips i { width: 6px; height: 6px; border-radius: 3px; background: rgb(var(--paper-rgb) / 0.2); transition: width 260ms var(--ease-settle), background-color 200ms ease; }
+.mv-intro-pips i.done { background: rgb(var(--paper-rgb) / 0.5); }
+.mv-intro-pips i.on { width: 22px; background: var(--paper); }
+
+.mv-demo { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 64px; margin-top: 10px; }
+.mv-demo-voice i { width: 4px; height: 36px; border-radius: 2px; background: var(--paper); transform-origin: 50% 50%; animation: mv-wave 1.1s ease-in-out infinite; animation-delay: calc(var(--i) * -90ms); }
+@keyframes mv-wave { 0%, 100% { scale: 1 0.18; opacity: 0.5; } 50% { scale: 1 1; opacity: 1; } }
+.mv-demo-space { gap: 14px; }
+.mv-demo-space .ui-kbd { height: 40px; padding: 0 18px; font-size: 15px; animation: mv-key 1.8s var(--ease-settle) infinite; }
+@keyframes mv-key { 0%, 30%, 100% { translate: 0 0; } 10%, 25% { translate: 0 2px; box-shadow: var(--sunk, none); } }
+.mv-demo-space span { font-family: var(--board); font-size: 19px; color: var(--brand-amber, #d8a25e); animation: mv-say 1.8s ease-out infinite; }
+@keyframes mv-say { 0%, 8% { opacity: 0; translate: -4px 0; } 18%, 80% { opacity: 1; translate: 0 0; } 100% { opacity: 0; } }
+.mv-demo-chips { flex-wrap: wrap; gap: 8px; max-width: 420px; }
+.mv-demo-chips span { padding: 8px 14px; border-radius: 18px; font-size: 14px; font-weight: 600; background: linear-gradient(var(--stock-up, #33302d), var(--stock, #2a2826)) padding-box, var(--rim, transparent) border-box; border: 1px solid transparent; box-shadow: var(--raised); animation: mv-chip 3.2s var(--ease-settle) infinite; animation-delay: calc(var(--i) * 0.5s); }
+@keyframes mv-chip { 0%, 100% { translate: 0 0; } 6% { translate: 0 -4px; background: var(--paper); color: var(--ground); } 14% { translate: 0 0; } }
+.mv-demo-prove { gap: 0; }
+.mv-demo-prove span { position: relative; padding: 8px 14px; font-size: 14px; font-weight: 600; color: rgb(var(--paper-rgb) / 0.6); }
+.mv-demo-prove span + span::before { content: ''; position: absolute; left: -8px; top: 50%; width: 16px; height: 1.5px; background: rgb(var(--paper-rgb) / 0.3); }
+.mv-demo-prove span[data-last] { margin-left: 8px; border-radius: 16px; color: var(--ground); background: var(--c-pis, #c2cf9a); box-shadow: 0 0 18px color-mix(in srgb, var(--c-pis, #c2cf9a) 45%, transparent); animation: mv-proved 2.4s var(--ease-settle) infinite; }
+@keyframes mv-proved { 0%, 40% { scale: 0.96; filter: saturate(0.3); } 55%, 100% { scale: 1; filter: none; } }
+
+/* step 1 lights the real Voice button */
+html:has(.mv-intro[data-step='0']) .bar button[title='Voice'] { position: relative; }
+html:has(.mv-intro[data-step='0']) .bar button[title='Voice']::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; box-shadow: 0 0 0 2px var(--brand-amber, #d8a25e); animation: mv-coach 1.6s ease-out infinite; pointer-events: none; }
+@keyframes mv-coach { 0% { opacity: 1; scale: 0.9; } 100% { opacity: 0; scale: 1.35; } }
+@media (prefers-reduced-motion: reduce) { .mv-intro-say, .mv-demo *, .mv-demo .ui-kbd { animation: none !important; } }
