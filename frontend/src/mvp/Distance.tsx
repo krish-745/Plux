@@ -3,6 +3,7 @@
  * from the same ranking Home uses (next.ts), so what Home says and what Plan shows can't disagree. During a sprint
  * (MVP-09, CAL-03) the week opens with the sprint itself.
  */
+import type { CSSProperties } from 'react'
 import Icon from '@/base/Icon'
 import { journey } from '@/base/journey'
 import { useTrack } from '@/base/store'
@@ -22,28 +23,39 @@ const kindOf = (p: Pick) => (p.why === 'sprint' ? 'sprint' : p.why === 'review' 
 export function TodayView() {
   useTrack(journey, log)
   const rows = slotRows(candidates(), SLOTS.map((s) => s.m), exploring())
+  /* R2: a reason said once. When every slot is there for the same reason it leads the view, not each row. */
+  const shared = rows.length > 1 && rows.every((r) => r.why === rows[0]!.why) ? rows[0]!.why : null
   return (
-    <section className="mv-dist" aria-label="Today">
-      <p className="muted mv-dist-lead">{dayLabel(log.today)}</p>
-      <ol className="mv-today">
-        {rows.map((r) => (
-          <li key={r.mins.join('-')}>
-            <span className="mv-slot">
-              <b>{r.mins.join(' or ')} min</b>
-              <small>{r.mins.map((m) => SLOTS.find((s) => s.m === m)!.t).join(' or ').toLowerCase().replace(/^./, (c) => c.toUpperCase())}</small>
-            </span>
-            <a className="mv-step" href={href(r.id)}>
-              <b>{r.title}</b>
-              <small>{r.why}</small>
-            </a>
-          </li>
-        ))}
-        {!rows.length && (
-          <li>
-            <span className="mv-step none">Nothing fits today yet. Start a card first.</span>
-          </li>
-        )}
-      </ol>
+    <section className="mv-dist mv-today-v" aria-label="Today">
+      <p className="mv-dist-lead">
+        <b>{dayLabel(log.today)}</b>
+        {shared && <span>{shared}</span>}
+      </p>
+      {rows.length ? (
+        <ol className="mv-slots">
+          {rows.map((r, i) => (
+            <li key={r.mins.join('-')}>
+              <span className="mv-slot-time">
+                <b>{r.mins.join(' or ')}</b>
+                <small>min</small>
+              </span>
+              <span className="mv-slot-when">{r.mins.map((m) => SLOTS.find((s) => s.m === m)!.t).join(' or ').toLowerCase().replace(/^./, (c) => c.toUpperCase())}</span>
+              <span className="mv-slot-gauge" aria-hidden="true">
+                {Array.from({ length: 30 }, (_, i) => (
+                  <i key={i} data-on={i < Math.max(...r.mins) || undefined} />
+                ))}
+              </span>
+              <b className="mv-slot-what">{r.title}</b>
+              {!shared && (i === 0 || rows[i - 1]!.why !== r.why) && <small className="mv-slot-why">{r.why}</small>}
+              <a className="pill small mv-slot-go" href={href(r.id)}>
+                Start <Icon name="arrow" size={14} />
+              </a>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="mv-step none">Nothing fits today yet. Start a card first.</p>
+      )}
     </section>
   )
 }
@@ -76,30 +88,38 @@ export function WeekView() {
           {Math.round(total / 6) / 10} of 6 h planned
         </small>
       </div>
-      <ol className="mv-week">
+      <ol className="mv-week mv-week-v">
         {week.map((d, i) => (
-          <li key={d.day} className={i === 0 ? 'now' : undefined}>
+          <li key={d.day} className={i === 0 ? 'now' : undefined} aria-label={`${i === 0 ? 'Today' : dayLabel(d.day)}: ${d.minutes ? `${d.minutes} minutes` : 'free'}`}>
             <header>
               <b>{i === 0 ? 'Today' : dayLabel(d.day).split(' ')[0]}</b>
               <small>{dayLabel(d.day).split(' ').slice(1).join(' ')}</small>
             </header>
-            {d.picks.length ? (
-              d.picks.map((p) => (
-                <a key={p.id} className={`mv-sess ${p.why}`} href={href(p.id)} title={`${p.t} · ${p.minutes} min · ${kindOf(p)}`}>
-                  <b>{p.t}</b>
-                  <small>
-                    {p.minutes} min · {kindOf(p)}
-                  </small>
-                </a>
-              ))
-            ) : (
-              <p className="mv-rest">
-                <Icon name="clock" size={14} /> Free
-              </p>
-            )}
+            <div className="mv-week-col">
+              {d.picks.length ? (
+                d.picks.map((p) => (
+                  <a key={p.id} className={`mv-sess ${p.why}`} data-kind={kindOf(p)} href={href(p.id)} style={{ '--m': p.minutes } as CSSProperties} title={`${p.t} · ${p.minutes} min · ${kindOf(p)}`}>
+                    <b>{p.t}</b>
+                    <small>
+                      {p.minutes} min · {kindOf(p)}
+                    </small>
+                  </a>
+                ))
+              ) : (
+                <p className="mv-rest">Free</p>
+              )}
+            </div>
+            <footer>{d.minutes ? `${d.minutes} min` : '—'}</footer>
           </li>
         ))}
       </ol>
+      <p className="mv-week-key" aria-hidden="true">
+        {(['review', 'practice', 'new', 'sprint'] as const).map((k) => (
+          <span key={k} data-kind={k}>
+            <i /> {k}
+          </span>
+        ))}
+      </p>
     </section>
   )
 }

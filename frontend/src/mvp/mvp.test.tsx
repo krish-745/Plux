@@ -90,7 +90,7 @@ describe('/mvp screens', () => {
   })
   it('Plan reads near to far, with History apart, and a forecast', async () => {
     mvp(<MapScreen />)
-    expect(screen.getByText(/Likely \d+–\d+% by then/)).toBeTruthy()
+    expect(screen.getByRole('img', { name: /Likely \d+ to \d+% by/ })).toBeTruthy()
     expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(expect.arrayContaining(['Today', 'This week', 'Journey', 'Degree']))
     fireEvent.click(screen.getByRole('button', { name: 'Which courses feed these?' }))
     fireEvent.click(await screen.findByRole('button', { name: 'Open the Data Structures skills' }))

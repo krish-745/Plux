@@ -20,7 +20,7 @@ describe('Plan at a distance (PLAN-04)', () => {
   })
   it('each slot offers something different for its length (review P2)', () => {
     render(<TodayView />)
-    const titles = [...document.querySelectorAll('.mv-step b')].map((b) => b.textContent)
+    const titles = [...document.querySelectorAll('.mv-slot-what')].map((b) => b.textContent)
     expect(new Set(titles).size).toBe(titles.length)
     expect(titles.some((t) => /, then start /.test(t ?? ''))).toBe(true)
   })

@@ -33,7 +33,7 @@ export interface Change {
 export interface Note { id: string; persona: PersonaId; day: number; what: string; detail: string }
 
 export const TIER_WORD: Record<Tier, string> = { 1: 'Small change', 2: 'Plan change', 3: 'Big change' }
-export const STATE_WORD: Record<ChangeState, string> = { applied: 'Done by Funda', approved: 'You approved', proposed: 'Waiting for you', undone: 'You undid it', declined: 'You said not this' }
+export const STATE_WORD: Record<ChangeState, string> = { applied: 'Done by Plux', approved: 'You approved', proposed: 'Waiting for you', undone: 'You undid it', declined: 'You said not this' }
 export const NOT_THIS = ['Not enough time', 'Not my goal right now', 'I’d rather choose', 'Something else']
 
 /** Day 0 is Thursday 12 November 2026. Negative days are history from before today. */

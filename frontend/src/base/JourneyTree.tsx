@@ -69,7 +69,7 @@ export default function JourneyTree() {
     <div className="jt">
       <TransitionGroup tag="div" name="jt-row" className="jt-rows">
         {activeBranches().map((b) => (
-          <section key={b.id} className="jt-branch">
+          <section key={b.id} id={`br-${b.id}`} className="jt-branch">
             <header className="jt-head">
               <h2>{b.t}</h2>
               <small>{b.why}</small>

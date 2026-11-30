@@ -16,6 +16,7 @@ import History from '@/mvp/History'
 import { useMvp } from '@/mvp/edition'
 import { find, forecast, isOn, log, redo, undo } from '@/mvp/log'
 import { exploring } from '@/mvp/next'
+import PlanRail from '@/mvp/PlanRail'
 import { JOURNEY_NAME } from '@/mvp/readiness'
 
 type State = 'proven' | 'going' | 'new' | 'shaky'
@@ -131,15 +132,24 @@ export default function MapScreen() {
   }
 
   return (
-    <main ref={page} className="scene plan">
-      {journeys && (
+    <main ref={page} className={cx('scene plan', { 'mv-plan': mvp })}>
+      {mvp && (
+        <PlanRail
+          onJourney={focus}
+          onBranch={(id) => {
+            if (zoom !== 'tree') setView('tree')
+            window.setTimeout(() => document.getElementById(`br-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), zoom === 'tree' ? 0 : 360)
+          }}
+        />
+      )}
+      {journeys && !mvp && (
         <div className="mv-journeys" data-req="PLAN-01">
           <Tabs label="Journey" options={journeys.map((id) => ({ id, label: JOURNEY_NAME[id] }))} value={journey.personaId} quiet onChange={focus} />
         </div>
       )}
       <header className={cx('plan-head', { 'mv-plan-head': mvp })}>
         <div className={mvp ? 'mv-head-copy' : undefined}>
-          <p className="h-goal">
+          {!mvp && <p className="h-goal">
             {p.aim}, by {p.by}
             {mvp && (
               <span className="mv-forecast" data-req="PLAN-05">
@@ -147,9 +157,9 @@ export default function MapScreen() {
                 · Likely {f.lo}–{f.hi}% by then, at 6 hours a week
               </span>
             )}
-          </p>
+          </p>}
           <h1>
-            <SwapText text={zoom === 'today' ? 'Today, by the time you have' : zoom === 'week' ? 'This week' : zoom === 'tree' ? `${goalName()}, ${ready}% there` : zoom === 'journey' ? 'Your whole degree' : zoom === 'history' ? 'How your plan has changed' : 'Data Structures, skill by skill'} />
+            <SwapText text={zoom === 'today' ? (mvp ? 'By the time you have' : 'Today, by the time you have') : zoom === 'week' ? 'This week' : zoom === 'tree' ? (mvp ? 'Your branches' : `${goalName()}, ${ready}% there`) : zoom === 'journey' ? (mvp ? 'Your degree' : 'Your whole degree') : zoom === 'history' ? (mvp ? 'Plan history' : 'How your plan has changed') : 'Data Structures, skill by skill'} />
           </h1>
           {mvp && zoom === 'skills' && (
             <nav className="mv-crumbs" aria-label="Where you are">
