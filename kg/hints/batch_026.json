@@ -1,0 +1,202 @@
+{
+ "n_csx07_46eb6c_08aebbbd_d1": {
+  "nudge": "Check which input pair is forbidden for an SR latch while the clock is high.",
+  "step": "Work out what both S and R at 1 do to the outputs. Rule out C: holding the old value needs both inputs at 0."
+ },
+ "n_csx07_46eb6c_090d6547_d1": {
+  "nudge": "Think about what the outputs of a sequential circuit depend on.",
+  "step": "Consider whether outputs follow only the inputs, only the stored state, or both. Rule out D: the clock only controls when storage changes."
+ },
+ "n_csx07_46eb6c_0a19c5df_d1": {
+  "nudge": "Compare what each kind of output depends on, and when those signals can change.",
+  "step": "A Moore output depends on the state alone, while a Mealy output also depends on the input. Rule out D: the timing of the two models really differs."
+ },
+ "n_csx07_46eb6c_0a90a852_d1": {
+  "nudge": "Each multiplier bit is ANDed with each multiplicand bit.",
+  "step": "Multiply the number of multiplier bits by the number of multiplicand bits."
+ },
+ "n_csx07_46eb6c_0ab102bf_d1": {
+  "nudge": "Separate reuse of the same item from reuse of nearby items.",
+  "step": "The counter is reused at the same place each time, while the array is used at neighbouring places. Rule out C: it ignores the nearby-items pattern in the array."
+ },
+ "n_csx07_46eb6c_0c138575_d1": {
+  "nudge": "A byte is a fixed number of bits.",
+  "step": "Divide the word size in bits by the number of bits in a byte."
+ },
+ "n_csx07_46eb6c_0cee83bd_d1": {
+  "nudge": "Track the state after each rising edge.",
+  "step": "Follow the transitions one edge at a time. Rule out D: every state has a defined next state."
+ },
+ "n_csx07_46eb6c_0f8986a2_d1": {
+  "nudge": "A right shift moves each bit one place to the right, with the serial input entering at the left.",
+  "step": "Shift the register once for each pulse, bringing in the serial input at the left each time. Rule out D: the bits are in the wrong order for a right shift."
+ },
+ "n_csx07_46eb6c_108156ab_d1": {
+  "nudge": "A correction is needed for invalid BCD sums and for any sum that produces a carry.",
+  "step": "List the binary sums that need correction, then find the expression that matches exactly those sums. Rule out B: it corrects eight and nine, which are valid."
+ },
+ "n_csx07_46eb6c_10e26471_d1": {
+  "nudge": "Performance is the inverse of execution time.",
+  "step": "Divide the execution time on machine B by the execution time on machine A."
+ },
+ "n_csx07_46eb6c_114c1a56_d1": {
+  "nudge": "Substitute the present state and the input into each equation.",
+  "step": "Work out the next value of A, then the next value of B, then the output, one equation at a time. Rule out D: it gets the next value of A wrong."
+ },
+ "n_csx07_46eb6c_11568b7a_d1": {
+  "nudge": "A NAND gate is an AND gate followed by a NOT.",
+  "step": "Tie both inputs to x and simplify. Rule out A: NAND always inverts, so it cannot act as a buffer."
+ },
+ "n_csx07_46eb6c_13c8f8c0_d1": {
+  "nudge": "Apply De Morgan's law to the complement of a sum.",
+  "step": "The complement of a sum is the product of the complements. Rule out D: it is not a complement at all."
+ },
+ "n_csx07_46eb6c_16a77644_d1": {
+  "nudge": "Factor out the shared expression, then check that each function is unchanged.",
+  "step": "Replace the shared part with a new name, then check that each rewritten function still equals the original. Rule out D: adding z instead of multiplying changes f2."
+ },
+ "n_csx07_46eb6c_1a03afc0_d1": {
+  "nudge": "Compute each next-state input from the present values.",
+  "step": "Work out the toggle inputs T_A and T_B, then toggle each bit whose input is 1. Then compute the output. Rule out D: the output is A times B, which is 0 here."
+ },
+ "n_csx07_46eb6c_1ac32955_d1": {
+  "nudge": "Least recently used replacement removes the entry that has gone unused for the longest time.",
+  "step": "Compare how long ago each entry was used. Rule out D: only one block is replaced per miss."
+ },
+ "n_csx07_46eb6c_1b9284f0_d1": {
+  "nudge": "A ring counter moves one set bit around the ring.",
+  "step": "Count how many distinct positions the single set bit can take before the pattern repeats. Rule out D: sixteen is what a binary counter reaches, not a ring counter."
+ },
+ "n_csx07_46eb6c_1cd149c5_d1": {
+  "nudge": "Think about which layer sits between software design and hardware circuits.",
+  "step": "Software design sits above the organization layer, which sits above the circuits. Rule out C: transistors lie below the circuit level."
+ },
+ "n_csx07_46eb6c_1d96281d_d1": {
+  "nudge": "Each yes answer adds that card's value to the number.",
+  "step": "Write the answers as bits, then add the card values where the answer is yes."
+ },
+ "n_csx07_46eb6c_1e195060_d1": {
+  "nudge": "Reduction compares the rows of each state.",
+  "step": "Think about which form makes row-by-row comparison easy. Rule out D: timing diagrams show behaviour over time, not the input to reduction."
+ },
+ "n_csx07_46eb6c_1e813cf0_d1": {
+  "nudge": "Work out the next state, then compare each flip-flop before and after the pulse.",
+  "step": "Find which bits change from 1 to 0, and count them."
+ },
+ "n_csx07_46eb6c_1eb50ba5_d1": {
+  "nudge": "Use the Hamming rule that relates the data bits to the check bits.",
+  "step": "Find the smallest number of check bits p such that the data bits plus p fit within two to the power p minus 1. Rule out A: three check bits cannot cover eight data bits."
+ },
+ "n_csx07_46eb6c_1ef96739_d1": {
+  "nudge": "Each pulse shifts the bits one place right, bringing in a zero at the left.",
+  "step": "Track the register after each pulse until every bit is zero."
+ },
+ "n_csx07_46eb6c_1f42e970_d1": {
+  "nudge": "In a half adder, the sum is an XOR and the carry is an AND.",
+  "step": "Compute the XOR and the AND of the two inputs. Rule out B: that is the result of adding zero and one."
+ },
+ "n_csx07_46eb6c_2029056f_d1": {
+  "nudge": "A bit toggles when all the bits below it are 1.",
+  "step": "Work out the next state, then check which bits change. Rule out D: A3 does not change, since not all the lower bits are 1."
+ },
+ "n_csx07_46eb6c_207309cb_d1": {
+  "nudge": "In two's complement addition, discard the carry out of the top bit.",
+  "step": "Write both numbers in 8-bit two's complement, add them, and drop any carry out of the top bit. Rule out D: it drops the plus 13 instead of adding it."
+ },
+ "n_csx07_46eb6c_23f122fc_d1": {
+  "nudge": "Compute each sum into a temporary register, then combine the two temporaries.",
+  "step": "Use one temporary for g plus h and one for i plus j, then subtract. Rule out D: it overwrites f and never uses the sums."
+ },
+ "n_csx07_46eb6c_24f113c4_d1": {
+  "nudge": "Equality needs every bit pair to match at once.",
+  "step": "Think about when all the per-bit match signals are 1 together. Rule out C: an XOR chain is 1 when an odd number of bits match."
+ },
+ "n_csx07_46eb6c_2540c051_d1": {
+  "nudge": "Each minterm of S gives one input to the OR gate.",
+  "step": "Count the minterms listed for S."
+ },
+ "n_csx07_46eb6c_27303357_d1": {
+  "nudge": "The summary should not be dominated by one program, and should not change with the choice of reference machine.",
+  "step": "Think about which kind of average of performance ratios behaves that way. Rule out D: the median ignores the size of the ratios."
+ },
+ "n_csx07_46eb6c_290a37c7_d1": {
+  "nudge": "Trace the state after each input and read off the output for each step.",
+  "step": "Write the state and output after each of the six 1s, then count the 1s among the outputs."
+ },
+ "n_csx07_46eb6c_29344c21_d1": {
+  "nudge": "A co-kernel is the cube that divides the expression to leave the kernel behind.",
+  "step": "Divide f by each cube and check which quotients give u plus v. Check each candidate separately."
+ },
+ "n_csx07_46eb6c_298392ac_d1": {
+  "nudge": "One period covers a high phase and a low phase of the clock.",
+  "step": "Add the time for one high phase and one low phase."
+ },
+ "n_csx07_46eb6c_2a9e07c9_d1": {
+  "nudge": "Octal groups bits in threes, counted from the right.",
+  "step": "Split the bits into groups of three from the right and read each group as one digit. Rule out A: it reads the digits in reverse order."
+ },
+ "n_csx07_46eb6c_2d9bc4ef_d1": {
+  "nudge": "List the rows where F1 is 1, then test each option against that list.",
+  "step": "Find which simple function is 1 on exactly those rows. Rule out B: A + B + C is 1 on a row where F1 is 0."
+ },
+ "n_csx07_46eb6c_2f59016f_d1": {
+  "nudge": "Each output bit is the OR of the inputs whose code has that bit set.",
+  "step": "Work out each output bit from the active inputs. Rule out D: with two inputs active, the output cannot be zero."
+ },
+ "n_csx07_46eb6c_3059288a_d1": {
+  "nudge": "CPU time is instruction count times CPI times cycle time.",
+  "step": "Multiply CPI by cycle time for each computer, then compare the two results. Rule out C: it multiplies the two CPIs instead of comparing times."
+ },
+ "n_csx07_46eb6c_30c1cb01_d1": {
+  "nudge": "Each output bit needs its own selector that chooses between the two data inputs.",
+  "step": "Count the output bits, since each one needs one selector."
+ },
+ "n_csx07_46eb6c_34b22826_d1": {
+  "nudge": "Look for the largest groups of 1s that a single term can cover.",
+  "step": "Test which terms cover exactly the listed minterms. Rule out D: A'B' covers minterm 3, which is 0 in f."
+ },
+ "n_csx07_46eb6c_36155c91_d1": {
+  "nudge": "Work out which input the select line chooses.",
+  "step": "With the select line at 1, the output takes I1. Rule out C: I0 is ignored when the select line is 1."
+ },
+ "n_csx07_46eb6c_38574ffd_d1": {
+  "nudge": "In a master-slave flip-flop, the first stage is open while the clock is high.",
+  "step": "Check which stage is enabled when the clock is 1, and whether Q changes at that time. Rule out B: the disabled slave blocks changes at D."
+ },
+ "n_csx07_46eb6c_38a7939f_d1": {
+  "nudge": "Look at what both inputs at 1 do to the two NOR outputs.",
+  "step": "Work out the two NOR outputs when both inputs are 1. Rule out B: both inputs at 0 hold the stored value."
+ },
+ "n_csx07_46eb6c_38e46926_d1": {
+  "nudge": "The output chosen is the one whose number matches the inputs read as a binary number.",
+  "step": "Read A as the high bit and B as the low bit to get a number, then check which output that number selects. Rule out D: it is the output selected by binary 11."
+ },
+ "n_csx07_46eb6c_3946dcb4_d1": {
+  "nudge": "A jump address is a word address, and each word is four bytes long.",
+  "step": "Shift the 26-bit field left by two places, then add the upper bits from PC plus 4."
+ },
+ "n_csx07_46eb6c_3a1ff31b_d1": {
+  "nudge": "Sign extension copies the top bit into the upper bits.",
+  "step": "Copy A's top bit into the four upper positions, then read the 8-bit value as a decimal number."
+ },
+ "n_csx07_46eb6c_3b3d4d6d_d1": {
+  "nudge": "The JK characteristic equation gives the next state of the flip-flop.",
+  "step": "Make the D input equal to that next-state expression, and check each of the four input cases. Rule out D: with J and K at 0 it would set Q to 1, not hold it."
+ },
+ "n_csx07_46eb6c_3b45fb4f_d1": {
+  "nudge": "The interface between hardware and software is the set of rules that programs use to talk to the hardware.",
+  "step": "Identify the term for that set of instructions and their behaviour. Rule out D: cache memory is a hardware component, not an interface."
+ },
+ "n_csx07_46eb6c_3b6cc15d_d1": {
+  "nudge": "The lui instruction places its value in the upper half of the register.",
+  "step": "Multiply 61 by 65536 for the upper half, then add the lower 16 bits given by the ori instruction."
+ },
+ "n_csx07_46eb6c_3b7e2954_d1": {
+  "nudge": "Think about which signals are defined at every moment of time.",
+  "step": "A digital signal is defined only at set times. Rule out C: discrete-time signals are defined only at specific instants."
+ },
+ "n_csx07_46eb6c_3ba7be4f_d1": {
+  "nudge": "Count each appearance of a variable in the factored form, whether primed or not.",
+  "step": "Count the variables in each factor, including those with a prime. Then subtract the count of the factored form from the count of the unfactored form to check."
+ }
+}
