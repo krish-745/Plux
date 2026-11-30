@@ -2,7 +2,8 @@
 import { useState } from 'react'
 import { BackDrift } from './Drift'
 import Icon from './Icon'
-import SkillCard from './SkillCard'
+import SkillCard, { useCardStyle } from './SkillCard'
+import { DeckFace } from '@/mvp/PlainCard'
 import { Transition, TransitionGroup } from './Transition'
 import { cx } from './cx'
 import { PROOF_WORD, activeBranches, canExtend, extend, impactOf, journey, maths, restore, shelfOf, shelve, shelved, skillsOf, type Branch, type Impact, type Shelf, type Skill } from './journey'
@@ -22,6 +23,8 @@ export default function JourneyTree() {
   const [sel, setSel] = useState<Skill | null>(null)
   const [short, setShort] = useState('')
   const mvp = useMvp()
+  const cardStyle = useCardStyle()
+  const plain = mvp && cardStyle === 'plain'
 
   function open(s: Skill, e: React.MouseEvent) {
     setAsk(null)
@@ -98,7 +101,14 @@ export default function JourneyTree() {
               {canExtend(b) && (
                 <li key="grow">
                   <button className="jt-grow" aria-label={`Add ${b.more.t} for ${b.more.price} points`} onClick={(e) => grow(b, e)}>
-                    <BackDrift className="jt-grow-back" />
+                    {plain ? (
+                      /* the card to add is the card itself, locked: its own picture, dashed, faint until you pick it */
+                      <span className="mv-cf-fill jt-grow-fill">
+                        <DeckFace skill={b.more} proof="new" as="div" />
+                      </span>
+                    ) : (
+                      <BackDrift className="jt-grow-back" />
+                    )}
                     <Icon name="plus" bold size={20} />
                     <b>{b.more.t}</b>
                     <small>

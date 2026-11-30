@@ -5,7 +5,7 @@
 .pc, .pc-open { --pc-tint: var(--c-pis); --pc-hue: var(--c-pis-ink); --pc-acc: var(--c-mar); --pc-frame: var(--paper); }
 :is(.pc, .pc-open).t-blue { --pc-tint: var(--c-blue); --pc-hue: var(--c-blue-ink); }
 :is(.pc, .pc-open).t-lav { --pc-tint: var(--c-lav); --pc-hue: var(--c-lav-ink); }
-:is(.pc, .pc-open).t-paper { --pc-tint: color-mix(in srgb, var(--paper) 78%, var(--c-mar)); --pc-hue: var(--c-mar); --pc-acc: var(--c-blue-ink); }
+:is(.pc, .pc-open).t-paper { --pc-tint: var(--note); --pc-hue: color-mix(in srgb, var(--c-mar) 58%, #000); --pc-acc: var(--c-blue-ink); }
 
 /* ---------- The deck face: frame, field, and the skill's own devault loop. Nothing else. ---------- */
 .mv-cf.pc { display: block; padding: calc(var(--cf-w, 120px) * 0.045); background: var(--pc-frame); color: var(--ground); }
@@ -17,9 +17,9 @@
    filter on the box (PlainCard.tsx), so poster and video take it together. */
 .pc-loop { position: relative; display: block; aspect-ratio: 400 / 310; pointer-events: none; }
 .pc-loop > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-/* the loops' crop sits the icon 12.5% right and 2% low (its drift streak trails in from the left): centre the icon
-   itself, and let the streak run off the field's edge */
-.pc-loop > * { translate: -12.5% -2%; }
+/* each loop's crop sits its icon about 13% right (its drift streak trails in from the left): cardArt.ts ART_SHIFT
+   measures each one, and the frame moves by it so the icon itself is centred and the streak runs off the edge */
+.pc-loop > * { translate: var(--art-dx, -12.8%) var(--art-dy, -2%); }
 .pc-loop-vid { opacity: 0; transition: opacity 160ms ease-out; }
 .pc-loop[data-hot] .pc-loop-vid { opacity: 1; }
 
@@ -76,7 +76,7 @@
 /* The band: the same loop on its tint, playing, larger than the band and cropped by it, so it bleeds off the sides.
    It ties the open card to the face it had in the deck. */
 .pc-band { position: relative; flex: none; margin: auto -7.5cqw 0; height: 34%; background: var(--pc-tint); overflow: hidden; }
-.pc-band-art { position: absolute; left: 50%; top: 50%; width: 64%; translate: -50% -50%; }
+.pc-band-art { position: absolute; left: 50%; top: 50%; height: 100%; width: auto; translate: -50% -50%; }
 
 /* ---------- Plan: the card's name under it, since the card itself is wordless ---------- */
 .jt-cap { display: none; }
@@ -122,4 +122,21 @@
 [data-look='ascii'] :is(div:has(> main), header.top, .navp):has(~ .hc-layer[data-calm][data-state='closing']) { transition-duration: 240ms; }
 @media (prefers-reduced-motion: reduce) {
   [data-look='ascii'] div:has(> main):has(~ .hc-layer[data-calm][data-state='open']) { filter: none; }
+}
+
+/* ---------- Plan: the card to add is that card, locked ----------
+   Its own picture on the dashed locked face, a plus over it on hover, lifted like any card, so it reads as "this one,
+   for a price" (the price is in the caption under it). */
+[data-look='ascii'] .jt-grow:has(.jt-grow-fill) { box-shadow: none; padding: 0; }
+[data-look='ascii'] .jt-grow-fill .mv-cf.pc { --cf-w: 120px; }
+[data-look='ascii'] .jt-grow:has(.jt-grow-fill) > svg { display: block; position: absolute; z-index: 1; top: 50%; left: 50%; translate: -50% -50%; width: 32px; height: 32px; padding: 7px; border-radius: 99px;
+  color: var(--ground); background: var(--paper); opacity: 0; scale: 0.9; transition: opacity 150ms ease-out, scale 150ms var(--ease-settle); }
+[data-look='ascii'] .jt-grow:has(.jt-grow-fill):is(:hover, :focus-visible) > svg { opacity: 1; scale: 1; }
+[data-look='ascii'] .jt-grow:has(.jt-grow-fill):is(:hover, :focus-visible) .pc-loop { opacity: 0.55; }
+@media (hover: hover) and (pointer: fine) {
+  [data-look='ascii'] .jt-grow:has(.jt-grow-fill):hover { transform: translateY(-7px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-look='ascii'] .jt-grow:has(.jt-grow-fill):hover { transform: none; }
+  [data-look='ascii'] .jt-grow:has(.jt-grow-fill) > svg { transition: none; }
 }
