@@ -1058,3 +1058,6 @@ html:has(.mv-intro[data-step='0']) .bar button[title='Voice']::after { content: 
 /* History: a fixed date column so every title starts on one edge; the History toggle reads as on */
 .mv-plan .mv-h-row { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; }
 .mv-plan .mv-hist.on { background: var(--key-gloss, none), var(--primary, var(--paper)); color: var(--ground); opacity: 1; }
+/* the dot meter always spans the rail (a shrink-to-fit parent after the lustre merge left it 0px wide) */
+.mv-ready { justify-items: stretch; }
+.mv-dots { width: 100%; }
