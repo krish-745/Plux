@@ -12,6 +12,9 @@ import { useTrack } from '@/base/store'
 import CheckSheet from './CheckSheet'
 import { TEST_OUT } from './checks'
 import { provenBy, record } from './log'
+import { EFFORTS, SURE_MIN, SOLO_MIN, beliefs, bySection, editRow, forget, forgetEverything, keepRow, listedModels, memory, reads, settings, soloReady, sureReady, type Belief, type PickUps } from './you'
+import VoicePick from './VoicePick'
+import './screens-a.css'
 
 /** Where each row on "What I know about you" came from, and how sure Funda is of it (YOU-01). */
 export const SOURCES: Record<string, { src: string; str: 'Strong' | 'Medium' | 'Weak' }> = {
@@ -165,5 +168,257 @@ export function Contest({ skill }: { skill: Skill }) {
         />
       )}
     </div>
+  )
+}
+
+/* =====================================================================================
+   PRD v2 You (§3.12, §3.14, 03f §5)
+   ===================================================================================== */
+
+/** YOU-10: each card as an object with its proof word, the evidence line and why. "That's wrong" never changes the
+ *  belief by itself; it starts a 60-second check, and a pass moves it up (YOU-10). A claim gets one offer (YOU-11). */
+export function ThinksYouKnow() {
+  useTrack(journey)
+  const list = beliefs()
+  return (
+    <section className="fa-beliefs" aria-labelledby="fa-bel-h" data-req="YOU-10">
+      <h3 id="fa-bel-h">What I think you know</h3>
+      <p className="fa-sub">Each one says why. Disagree and we check it together, in about a minute.</p>
+      {list.length === 0 ? (
+        <p className="fa-empty">No cards yet. Pick a goal and they show up here.</p>
+      ) : (
+        <ul className="fa-bel-grid">
+          {list.map((b, i) => (
+            <BeliefCard key={b.skill.id} b={b} i={i} />
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+function BeliefCard({ b, i }: { b: Belief; i: number }) {
+  const [checking, setChecking] = useState(false)
+  const [said, setSaid] = useState('')
+  const qs = TEST_OUT[b.skill.id]
+  function dispute() {
+    if (qs) setChecking(true)
+    else {
+      record('objections', `“${b.skill.t}: ${b.word}” is wrong`, 'No quick check for this card yet')
+      setSaid('No quick check for this one yet. Noted, and I’ll ask you on the Board.')
+    }
+  }
+  return (
+    <li className="fa-bel" data-word={b.word} style={{ '--i': i } as CSSProperties} data-dock-subject={JSON.stringify({ kind: 'card', label: b.skill.t, id: b.skill.id })}>
+      <div className="fa-bel-top">
+        <b>{b.skill.t}</b>
+        <span className="fa-word" data-word={b.word}>
+          {b.word}
+        </span>
+      </div>
+      <p className="fa-bel-line">{b.line}</p>
+      <small className="fa-bel-why">{b.why}</small>
+      <div className="fa-bel-acts">
+        {said ? (
+          <small className="mv-said" role="status">
+            {said}
+          </small>
+        ) : b.claim && qs ? (
+          <button type="button" className="pill small accent" onClick={() => setChecking(true)}>
+            60 seconds to prove it?
+          </button>
+        ) : (
+          <button type="button" className="pill small ghosted" onClick={dispute}>
+            That’s wrong
+          </button>
+        )}
+      </div>
+      {checking && qs && (
+        <CheckSheet
+          title={`${b.skill.t}, in about a minute`}
+          lead={`${qs.length} questions. A pass moves it up. A miss shows exactly what was missed.`}
+          questions={qs}
+          onDone={(right) => {
+            if (right === qs.length) {
+              provenBy(b.skill.id, b.skill.t, `Checked when you disputed it: ${right} of ${qs.length}`, 'Your “That’s wrong”')
+              setSaid(b.claim ? `Called it. ${right} of ${qs.length}, Proven.` : `${right} of ${qs.length}. Moved up to Proven.`)
+            } else {
+              record('objections', `“${b.skill.t}: ${b.word}” is wrong`, `Checked: ${right} of ${qs.length}`)
+              setSaid(`${right} of ${qs.length}. It stays ${b.word} for now.`)
+            }
+          }}
+          onClose={() => setChecking(false)}
+        />
+      )}
+    </li>
+  )
+}
+
+/** R-033 and R-127: two small reads, each a ring, each shown only once there's enough data to mean something. */
+export function Reads() {
+  const r = reads()
+  const sure = sureReady(r)
+  const solo = soloReady(r)
+  return (
+    <div className="fa-reads" data-req="R-033">
+      <Ring label="Sure and right" ready={sure} n={r.sure.right} of={r.sure.total} line={sure ? `When you said “got it”, you were right ${r.sure.right} of ${r.sure.total} times.` : `Shows after ${SURE_MIN} answers. ${r.sure.total} so far.`} />
+      <Ring label="Solved alone" ready={solo} n={r.solo.alone} of={r.solo.tried} line={solo ? `${r.solo.alone} of ${r.solo.tried} with no hints.` : `Shows after ${SOLO_MIN} tries. ${r.solo.tried} so far.`} />
+    </div>
+  )
+}
+function Ring({ label, ready, n, of, line }: { label: string; ready: boolean; n: number; of: number; line: string }) {
+  const v = ready && of ? n / of : 0
+  return (
+    <figure className={cx('fa-ring', { 'is-waiting': !ready })}>
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle className="fa-ring-track" cx="32" cy="32" r="27" />
+        {ready && <circle className="fa-ring-fill" cx="32" cy="32" r="27" pathLength={1} style={{ '--v': v } as CSSProperties} />}
+      </svg>
+      <span className="fa-ring-num">{ready ? n : '·'}</span>
+      <figcaption>
+        <b>{label}</b>
+        <small>{line}</small>
+      </figcaption>
+    </figure>
+  )
+}
+
+/** KNW-33: what Plux keeps about you, by section, each row with where it came from. Forget really forgets (KNW-34). */
+export function Memory() {
+  useTrack(memory)
+  const [editing, setEditing] = useState('')
+  const [draft, setDraft] = useState('')
+  const [confirm, setConfirm] = useState(false)
+  const groups = bySection(memory.rows)
+  return (
+    <section className="fa-mem" aria-labelledby="fa-mem-h" data-req="KNW-33">
+      <div className="fa-mem-head">
+        <h3 id="fa-mem-h">What I keep</h3>
+        <div className="fa-switches">
+          <div className="fa-switch" role="radiogroup" aria-label="Pick-ups">
+            <small>Pick-ups</small>
+            {(['On', 'Fewer', 'Off'] as PickUps[]).map((p) => (
+              <button key={p} type="button" role="radio" aria-checked={memory.pickUps === p} className={cx({ on: memory.pickUps === p })} onClick={() => (memory.pickUps = p)}>
+                {p}
+              </button>
+            ))}
+          </div>
+          <div className="fa-switch" role="radiogroup" aria-label="Memory">
+            <small>Memory</small>
+            {[false, true].map((p) => (
+              <button key={String(p)} type="button" role="radio" aria-checked={memory.paused === p} className={cx({ on: memory.paused === p })} onClick={() => (memory.paused = p)}>
+                {p ? 'Paused' : 'On'}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      {memory.paused && <p className="fa-sub">Paused. Nothing new is kept; what’s here stays.</p>}
+      {memory.forgot && (
+        <p className="fa-forgot" role="status">
+          {memory.forgot === 'everything' ? 'Forgotten, all of it. Out of every chat, summary and plan.' : 'Forgotten. Out of every chat, summary and plan.'}
+        </p>
+      )}
+      {groups.length === 0 ? (
+        <p className="fa-empty">Nothing kept yet. Pin a deadline and I’ll plan around it.</p>
+      ) : (
+        <div className="fa-mem-panel">
+          {groups.map((g) => (
+            <div key={g.section} className="fa-mem-sec">
+              <h4>{g.section}</h4>
+              <TransitionGroup tag="ul" name="forget">
+                {g.rows.map((r) => (
+                  <li key={r.id} className={cx('fa-mem-row', { 'is-proposed': r.state === 'proposed' })}>
+                    {editing === r.id ? (
+                      <form
+                        className="know-edit"
+                        onSubmit={(e) => {
+                          e.preventDefault()
+                          editRow(r.id, draft)
+                          setEditing('')
+                        }}
+                      >
+                        <input value={draft} onChange={(e) => setDraft(e.target.value)} aria-label={`Edit: ${r.fact}`} autoFocus />
+                        <button className="pill small paper">Save</button>
+                      </form>
+                    ) : (
+                      <>
+                        <b>{r.fact}</b>
+                        <small>{r.state === 'proposed' ? `${r.from}. Keep it? I’ll plan around it.` : r.from}</small>
+                        <span className="fa-mem-acts">
+                          {r.state === 'proposed' && (
+                            <button type="button" className="pill small accent" onClick={() => keepRow(r.id)}>
+                              Keep this
+                            </button>
+                          )}
+                          <button type="button" className="pill small ghosted" onClick={() => (setEditing(r.id), setDraft(r.fact))}>
+                            <Icon name="pen" size={13} /> Edit
+                          </button>
+                          <button type="button" className="pill small ghosted" onClick={() => forget(r.id)}>
+                            {r.state === 'proposed' ? 'Not now' : 'Forget'}
+                          </button>
+                        </span>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </TransitionGroup>
+            </div>
+          ))}
+        </div>
+      )}
+      {groups.length > 0 && (
+        <div className="fa-mem-foot">
+          {confirm ? (
+            <>
+              <span>Forget all {memory.rows.length}? This can’t be undone.</span>
+              <button type="button" className="pill small fa-danger" onClick={() => (forgetEverything(), setConfirm(false))}>
+                Forget everything
+              </button>
+              <button type="button" className="pill small ghosted" onClick={() => setConfirm(false)}>
+                Keep them
+              </button>
+            </>
+          ) : (
+            <button type="button" className="fa-link" onClick={() => setConfirm(true)}>
+              Forget everything
+            </button>
+          )}
+        </div>
+      )}
+    </section>
+  )
+}
+
+/** R-046, MDL-01 to MDL-04: one control, Quick, Balanced or Deep, with a speed hint and never a price. A model menu
+ *  shows only when more than one model is listed. Grading and planning keep their floors, so this shapes chat only. */
+export function Settings() {
+  useTrack(settings)
+  const models = listedModels()
+  return (
+    <section className="fa-settings" aria-labelledby="fa-set-h" data-req="R-046">
+      <h3 id="fa-set-h">How I think</h3>
+      <div className="fa-efforts" role="radiogroup" aria-labelledby="fa-set-h">
+        {EFFORTS.map((e) => (
+          <button key={e.id} type="button" role="radio" aria-checked={settings.effort === e.id} className={cx('fa-effort', { on: settings.effort === e.id })} onClick={() => (settings.effort = e.id)}>
+            <b>{e.id}</b>
+            <small>{e.line}</small>
+            <span className="fa-hint">{e.hint}</span>
+          </button>
+        ))}
+      </div>
+      <p className="fa-sub">This changes chat only. Checks, grading and plan changes always get a careful pass.</p>
+      {models.length > 1 && (
+        <label className="fa-model">
+          <span>Model</span>
+          <select value={settings.model} onChange={(e) => (settings.model = e.target.value)}>
+            {models.map((m) => (
+              <option key={m}>{m}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      <VoicePick />
+    </section>
   )
 }
