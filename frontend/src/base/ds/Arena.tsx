@@ -80,7 +80,7 @@ export const clock = (s: number) => `${Math.floor(Math.max(0, s) / 60)}:${String
 const SAY: Record<TimerZone, (left: number) => string> = {
   calm: () => 'Time left',
   minute: () => 'Last minute',
-  ten: (l) => `${Math.ceil(l)} seconds`,
+  ten: () => 'Wrap up',
   paused: () => 'Paused',
   over: () => 'Time’s up'
 }

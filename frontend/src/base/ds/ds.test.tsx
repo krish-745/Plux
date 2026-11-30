@@ -25,7 +25,7 @@ describe('rules the parts encode', () => {
 describe('every part renders every state', () => {
   it('timer: 3 looks × 5 zones, each says its zone in words', () => {
     for (const look of ['digits', 'ring', 'bar'] as TimerStyle[])
-      for (const [left, paused, word] of [[600, false, 'Time left'], [45, false, 'Last minute'], [7, false, '7 seconds'], [300, true, 'Paused'], [0, false, 'Time’s up']] as const)
+      for (const [left, paused, word] of [[600, false, 'Time left'], [45, false, 'Last minute'], [7, false, 'Wrap up'], [300, true, 'Paused'], [0, false, 'Time’s up']] as const)
         expect(html(<Timer left={left} total={900} look={look} paused={paused} />)).toContain(word)
   })
   it('talk control: every state has a word, and only failed shows a text field', () => {

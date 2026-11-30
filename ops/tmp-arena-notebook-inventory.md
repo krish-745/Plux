@@ -84,12 +84,64 @@ The lead's saved refs are 6, all already used by the look: the stretching tab, P
 
 ## Experiments, and what to use
 
-(filled in after trying them in Chrome)
+These were tried in Chrome at 1402×840 on `/mvp?dev#studio/system`: scrubbed to each zone, then run live from 0:15 to 0:00.
 
-## Local tokens to promote (for the parent)
+### The timer under pressure: use **A, digits in a sunk well**
 
-(filled in as built)
+- **What I saw.** In the last minute of a 15-minute mock, the ring (B) and the bar (C) are already slivers: 0:48 is 5% of the arc. Under 10 seconds the ring is a single dot and the bar a tick. Neither says how much is left. Only the number does, and the digits carry it at 30 px in tabular figures without moving.
+- **The word under the clock had to change.** It first said "7 seconds" next to 0:07, the same fact twice. Now the zones read "Time left", "Last minute", "Wrap up", "Paused" and "Time's up", so the word adds an instruction instead of repeating the number.
+- **The ring and bar do have one strength.** At "calm" they show the share of time used at a glance. If a long mock (2 hours or more) wants that, put the bar under the digits as a quiet second line, not as the main reading.
+- **Nothing pulses at any zone.** The colour (marigold, not red) and the word change once at 60 s and once at 10 s. The timer's live region speaks only at those thresholds.
+
+### Plux's edit as a diff: use **C, the margin**, with inline (A) for edits of one line or less
+
+- **Inline (A).** With two long cuts struck through in red, the paragraph is hard to read as the new version. It works when the change is a word or a clause.
+- **Side by side (B).** You read everything twice. In a 620 px card each column is about 280 px, so lines wrap every 4 to 6 words. It needs a full-width pane we don't have in a side pane.
+- **Margin (C).** The new version reads cleanly. Each cut waits beside it in its own card with "Put back", so nothing Plux removes is hidden. This is the dev_ya ref's idea: facts wait in the margin until you put them back. It also covers NB-05's rule that Plux never deletes a student's words without a yes.
+  - **Known gap:** the margin doesn't show where a cut came from. A follow-up is to light its spot in the text on hover, the way the citation chip lights its sentence.
+- **Done states fold the card to one line in place:** "Accepted. Saved as version 7 · Undo", or "Declined. Nothing changed". This is the suggestion-card ref's pattern.
+
+## Token report (token-mapping, read-only, on `base/ds/arena-notebook.css` and `studio/an-lab.css`)
+
+- **Token list:** the `[data-look='ascii'] body` custom properties in `look-ascii.css` and the `:root` properties in `base.css`. They were read from the files.
+- **Values scanned:** 33 distinct raw colour values, 14 radii and 16 durations.
+- **Fixed in this pass:** raw copies of palette colours were replaced by their tokens.
+  - `--brand-amber`, `--c-pis` and the marigold: amber at 16%, 35% and 45%, pistachio at 16% and 55%. They now use `color-mix(in srgb, var(--token) N%, transparent)`, as `ui.css` does.
+  - `#1a1612` became `--ink-on-paper` everywhere.
+- **Exact:**
+  - `--stock`, `--stock-up` and `--stock-sunk`; `--rim`, `--raised`, `--raised-hi` and `--sunk`; `--quiet-line` and `--quiet-fill`.
+  - `--paper`, `--text`, `--soft` and `--faint`; `--ease-settle` and `--r-card`. The page and the report use 24 px.
+  - Each is read through an `--an-*` alias with a fallback, so the parts still draw outside the ascii look.
+- **Gaps.** No token's job covers these. They are defined locally on `.an`, and the parent should promote them:
+
+| Local token | Value | Job |
+| --- | --- | --- |
+| `--an-rec`, `--an-rec-rgb` | `#e2735c` (4.8:1 on stock) | Recording and listening; also the strike on cut words. Never alone: it comes with a word and a stop shape |
+| `--an-on-rec` | `#fff` (3.1:1 on rec, a glyph only) | The stop glyph on the recording key |
+| `--an-hot` | `#d8873f` (5.2:1 on stock) | The last minute. `--c-mar` itself is 4.2:1 on stock, too low for 12.5 px text |
+| `--an-ins`, `--an-ins-line` | pistachio at 16% and 55% | Words Plux adds |
+| `--an-del`, `--an-del-ink` | rec at 12%, paper at 55% | Words Plux cuts |
+| `--an-on-paper-mark` | `#9a5a1c` (4.8:1 on paper) | Emphasis on the paper cheat sheet |
+| `--an-paper-key` | the same shadow as `.pill.go` in `look-ascii.css` | The paper key's lit edge and shadow. Worth one shared token: two places now copy it |
+| (inline) `0 0 0 1px rgb(0 0 0 / .4), 0 2px 6px -2px rgb(0 0 0 / .6)` | the same as `.mv-time-chip.on` | A small raised control. A third copy would make it a token (`--raised-sm`) |
+
+- **Radii.** There is no radius scale beyond `--r-card`. The parts use 80 px for pills, and 22, 20, 18, 16, 14 and 12 px for nested surfaces stepping down. A scale of `--r-1` to `--r-4` would replace 9 raw values. That's a call for the person who owns `base.css`.
+- **Durations.** `--press` (150 ms) matches 12 uses of 150 ms. The task's press, 160 ms on `--ease-settle`, has no token; it is the 4 uses of 160 ms. The voice loop's 900 to 1200 ms are a loop, outside the UI budget on purpose.
+- **Do not use:** `--glass-line` (0.07). Its value matches the citation chip's fill, but its job is a line, so the chip keeps a raw value.
+
+Coverage: `arena-notebook.css` (all rules) and `an-lab.css` (all rules) were scanned. The TSX inline styles were not scanned: two, the chip's tick colour and `justifySelf`.
+
+## Buttons and the CTA ladder
+
+- **Every button here is `.an-btn`.** The variants are `.is-key` (paper, one per part), plain (secondary), `.is-quiet` and `.is-danger`, plus `.is-sm`.
+- **When the parent's ladder lands in `look-ascii.css`,** the switch is a rename in `arena-notebook.css` and the four components. Nothing else styles them.
+- **Press** is `scale .97` over 160 ms on `--ease-settle`, as the task says. That beats ui-craft's `.96` and `--press` 150 ms.
 
 ## For the product lead to decide
 
-(filled in as built)
+1. **Does Plux play the interviewer itself, or another face?** The specimens use Plux's mark on the interviewer's lines, after the step-out line ("For 15 minutes I'm your interviewer…"). PRD `03b` line 98 lets other characters have their own manner and maybe another voice. Should the investor and the professor get their own coin (the T, ₹ and P squares here), or stay Plux in a role badge?
+2. **The level words on the rubric.** The words are Missing, Thin, Solid and Strong, scored out of 4. The PRD doesn't fix a scale.
+3. **What "agree" means.** It is coded as all three gradings within one level of each other (`agreement()` in `Arena.tsx`). The PRD says "counts when gradings agree", so this is a stand-in until the tech lead fixes the rule.
+4. **"Try it anyway" on modalities that aren't offered (MOD-12).** Should it be a button on the card, or only something you get by asking Plux?
+5. **Own words in the board hand (Virgil).** The student's own text uses the Board's chalk font, so it reads as theirs at a glance. Keep it, or use one type everywhere?
+6. **The cheat sheet's colour** is paper: the only paper object in the Notebook, as the thing you take away. The alternative is the dark stock like everything else.

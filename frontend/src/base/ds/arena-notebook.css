@@ -13,11 +13,13 @@
 .an {
   --an-rec: #e2735c;            /* recording: a warm red, never the only signal (a word and a shape go with it) */
   --an-rec-rgb: 226 115 92;
-  --an-ins: rgb(190 213 153 / 0.16);   /* --c-pis at 16%: words Plux adds */
-  --an-ins-line: rgb(190 213 153 / 0.55);
-  --an-del: rgb(226 115 92 / 0.12);    /* --an-rec at 12%: words Plux cuts */
+  --an-on-rec: #fff;
+  --an-ins: color-mix(in srgb, var(--c-pis) 16%, transparent);   /* --c-pis at 16%: words Plux adds */
+  --an-ins-line: color-mix(in srgb, var(--c-pis) 55%, transparent);
+  --an-del: rgb(var(--an-rec-rgb) / 0.12);    /* --an-rec at 12%: words Plux cuts */
   --an-del-ink: rgb(var(--paper-rgb) / 0.55);
-  --an-hot: var(--c-mar);       /* the last minute: marigold, not alarm red */
+  --an-on-paper-mark: #9a5a1c;  /* emphasis on the paper cheat sheet: --c-mar darkened to pass 4.5:1 on --paper */
+  --an-hot: #d8873f;            /* the last minute: --c-mar lifted to 5.2:1 on --stock for small text; marigold, not alarm red */
   --an-surface: var(--stock, var(--row));
   --an-surface-up: var(--stock-up, var(--row-up));
   --an-well: var(--stock-sunk, rgb(0 0 0 / 0.25));
@@ -68,8 +70,8 @@
 .an-meta { color: var(--faint); font-size: 13px; font-variant-numeric: tabular-nums; }
 .an-chip { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 80px; border: 1px solid var(--an-quiet-line); color: var(--soft); font-size: 12.5px; font-weight: 650; white-space: nowrap; }
 .an-chip svg { width: 13px; height: 13px; }
-.an-chip.is-cap { color: var(--brand-amber); border-color: rgb(216 162 94 / 0.35); }
-.an-chip.is-warn { color: var(--an-hot); border-color: rgb(201 116 42 / 0.45); }
+.an-chip.is-cap { color: var(--brand-amber); border-color: color-mix(in srgb, var(--brand-amber) 35%, transparent); }
+.an-chip.is-warn { color: var(--an-hot); border-color: color-mix(in srgb, var(--an-hot) 45%, transparent); }
 .an-plux { flex: none; color: var(--paper); }
 
 /* =====================================================================================
@@ -131,7 +133,7 @@
 .an-talk-key:active, .an-talk-key[aria-pressed='true'] { scale: 0.97; }
 .an-talk-key:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; }
 /* Listening: the key turns to the recording colour and a ring sits round it. The word "Listening" carries it too. */
-.an-talk[data-state='listening'] .an-talk-key { background: var(--an-rec); color: #fff; box-shadow: 0 0 0 4px rgb(var(--an-rec-rgb) / 0.22), 0 0 0 1px rgb(0 0 0 / 0.35); }
+.an-talk[data-state='listening'] .an-talk-key { background: var(--an-rec); color: var(--an-on-rec); box-shadow: 0 0 0 4px rgb(var(--an-rec-rgb) / 0.22), 0 0 0 1px rgb(0 0 0 / 0.35); }
 .an-talk[data-state='thinking'] .an-talk-key, .an-talk[data-state='speaking'] .an-talk-key { background: var(--an-surface-up); color: var(--soft); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4); }
 .an-talk[data-state='failed'] .an-talk-key { background: transparent; color: var(--faint); box-shadow: inset 0 0 0 1px var(--an-quiet-line); }
 .an-talk-body { display: grid; gap: 1px; min-width: 0; flex: 1; }
@@ -224,7 +226,7 @@ kbd.an-kbd { display: inline-grid; place-items: center; min-width: 20px; height:
 .an-gradings span { display: inline-flex; gap: 3px; }
 .an-gradings i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--an-well); box-shadow: var(--an-sunk); color: var(--soft); font: 750 11.5px/1 var(--ui); font-style: normal; font-variant-numeric: tabular-nums; }
 .an-gradings i.is-wait { color: transparent; }
-.an-gradings i.is-off { color: var(--an-hot); box-shadow: inset 0 0 0 1px rgb(201 116 42 / 0.5); }
+.an-gradings i.is-off { color: var(--an-hot); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--an-hot) 50%, transparent); }
 .an-crit.is-split { border-color: var(--an-quiet-line); background: var(--an-quiet-fill); box-shadow: none; }
 .an-crit.is-split .an-pips i.on { background: var(--faint); }
 .an-crit.is-pending blockquote, .an-crit.is-pending .an-crit-why { opacity: 0.5; }
@@ -250,7 +252,7 @@ kbd.an-kbd { display: inline-grid; place-items: center; min-width: 20px; height:
 .an-flag { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 80px; border: 1px solid var(--an-quiet-line); background: transparent; color: var(--faint); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: color 150ms ease, border-color 150ms ease, scale 160ms var(--ease-settle); }
 .an-flag svg { width: 14px; height: 14px; }
 .an-flag:active { scale: 0.97; }
-.an-flag[aria-pressed='true'] { color: var(--brand-amber); border-color: rgb(216 162 94 / 0.45); }
+.an-flag[aria-pressed='true'] { color: var(--brand-amber); border-color: color-mix(in srgb, var(--brand-amber) 45%, transparent); }
 .an-flag[aria-pressed='true'] svg path { fill: currentColor; }
 .an-flag:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
 
@@ -302,10 +304,10 @@ kbd.an-kbd { display: inline-grid; place-items: center; min-width: 20px; height:
 .an-cite[data-open], .an-cite.is-open { background: var(--paper); color: var(--ink-on-paper, #1a1612); box-shadow: none; }
 .an-cite.is-none { background: transparent; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); color: var(--faint); cursor: default; border: 0; }
 .an-claim { border-radius: 4px; transition: background-color 150ms ease; }
-.an-claim.is-lit { background: rgb(216 162 94 / 0.16); box-shadow: 0 0 0 2px rgb(216 162 94 / 0.16); }
+.an-claim.is-lit { background: color-mix(in srgb, var(--brand-amber) 16%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-amber) 16%, transparent); }
 @media (hover: hover) and (pointer: fine) {
   .an-cite:not(.is-none):hover { color: var(--text); }
-  .an-claim:has(.an-cite:not(.is-none):hover) { background: rgb(216 162 94 / 0.16); box-shadow: 0 0 0 2px rgb(216 162 94 / 0.16); }
+  .an-claim:has(.an-cite:not(.is-none):hover) { background: color-mix(in srgb, var(--brand-amber) 16%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-amber) 16%, transparent); }
 }
 /* the open card. ui.css's .ui-pop carries a backdrop blur; the look has none, so it is dropped here */
 .an-cite-pop.ui-pop { width: 300px; padding: 14px; background: var(--an-surface); border: 1px solid transparent; background: linear-gradient(var(--an-surface), var(--an-surface)) padding-box, var(--an-rim) border-box; box-shadow: var(--raised-hi, var(--an-raised)); -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -359,10 +361,10 @@ kbd.an-kbd { display: inline-grid; place-items: center; min-width: 20px; height:
 .an-sheet-cols section { display: grid; gap: 3px; align-content: start; }
 .an-sheet-cols b { font-size: 8.5px; font-weight: 800; }
 .an-sheet-cols p { margin: 0; font-size: 7.5px; line-height: 1.35; opacity: 0.78; }
-.an-sheet-cols em { font-style: normal; font-weight: 800; color: #9a5a1c; }
+.an-sheet-cols em { font-style: normal; font-weight: 800; color: var(--an-on-paper-mark); }
 .an-sheet-cols svg { width: 100%; height: 34px; }
-.an-sheet-cols svg :is(line) { stroke: #1a1612; stroke-width: 1; opacity: 0.6; }
-.an-sheet-cols svg circle { fill: var(--paper); stroke: #1a1612; stroke-width: 1; }
+.an-sheet-cols svg :is(line) { stroke: var(--ink-on-paper, #1a1612); stroke-width: 1; opacity: 0.6; }
+.an-sheet-cols svg circle { fill: var(--paper); stroke: var(--ink-on-paper, #1a1612); stroke-width: 1; }
 .an-sheet-side { display: grid; gap: 10px; align-content: end; max-width: 260px; }
 .an-sheet-side p { margin: 0; color: var(--soft); font-size: 14px; line-height: 1.45; text-wrap: pretty; }
 
