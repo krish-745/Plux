@@ -69,6 +69,14 @@
 [data-look='ascii'] .pk-drift.torn { opacity: 0.03; }
 [data-look='ascii'] .pk-backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: radial-gradient(60% 46% at 50% 44%, rgb(232 154 60 / 0.12), #0000 70%), radial-gradient(120% 90% at 50% 40%, rgb(var(--ground-rgb) / 0.975), rgb(var(--ground-rgb) / 0.99)); }
 
+/* ---------- Onboarding: the braced word drifting large and faint behind the card ----------
+   Not the mascot: Plux's avatar is already in the card, and the brand never shows two of it. The card covers the middle,
+   so what shows is the braces and the edges of the word either side, moving in the house wind. Fades with the floats
+   when the card opens. */
+.ob-drift { display: none; }
+[data-look='ascii'] .ob-drift { display: block; position: absolute; left: 50%; top: 50%; width: max(1500px, 125vw); aspect-ratio: 1; translate: -50% -50%; object-fit: contain; opacity: 0.08; transition: opacity 400ms ease; }
+[data-look='ascii'] .onb.open .ob-drift { opacity: 0; }
+
 /* ---------- Skill cards on the page: the same material as every raised surface ----------
    Coloured card stock, lit on its top edge, a fine dark outline, the soft deep shadow under it (look-ascii.css --raised).
    Only cards resting in a slot or a pile; the open card has its own glaze (holo.css) and outlines stay outlines. */
