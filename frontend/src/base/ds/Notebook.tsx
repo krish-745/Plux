@@ -12,12 +12,14 @@ import './arena-notebook.css'
 
 /* ---------- Mastery dot: the engine's, never the notebook's (NB-06) ---------- */
 
-export type Mastery = 'new' | 'practised' | 'proven'
+export type Mastery = 'new' | 'practised' | 'shaky' | 'proven'
+/** PRD v2's four proof words (MOD-08). The keys stay the engine's; only what the student reads changed. */
+export const MASTERY_WORD: Record<Mastery, string> = { new: 'Not started', practised: 'In progress', shaky: 'Shaky', proven: 'Proven' }
 export function MasteryDot({ m }: { m: Mastery }) {
   return (
     <span className={cx('an-mastery', `is-${m}`)}>
       <i aria-hidden="true" />
-      {m === 'new' ? 'New' : m === 'practised' ? 'Practised' : 'Proven'}
+      {MASTERY_WORD[m]}
     </span>
   )
 }

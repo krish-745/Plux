@@ -436,6 +436,7 @@ function createBoard(mvp = false) {
       await wait(300, id)
       S.showFocus = true
       S.sCheck = true
+      S.drawerOpen = false
       revealAll()
       await say('Before I teach it, one question. Get it and we skip ahead.', id, [0, 0.15])
       S.stage = 'ask'
@@ -598,6 +599,8 @@ function createBoard(mvp = false) {
     await wait(700, id)
     S.sVar = true
     S.sAnswered = false
+    /* NB-04, NAV-05: the notes pane closes for a check done alone. */
+    S.drawerOpen = false
     S.lit = false
     S.showScaffold = false
     S.showRule = false
@@ -1155,6 +1158,8 @@ export default function LearnBoard({ card }: { card?: string }) {
   const mvp = useMvp()
   const [b] = useState(() => createBoard(mvp))
   const S = b.S
+  /* NB-04, NAV-05: the notes pane stays shut while a check is answered alone (the opening check, the unseen one). */
+  const closedForCheck = S.stage === 'ask' && (S.sCheck || S.sVar)
   useEffect(() => {
     if (!card) return
     let live = true
@@ -1331,7 +1336,7 @@ export default function LearnBoard({ card }: { card?: string }) {
               <button className="ghost" aria-label="What's left to cover" title="What's left" onClick={() => (S.topicsOpen = true)}>
                 <Icon name="list" />
               </button>
-              <button className="ghost" aria-label="Words and notes" title="Words and notes" onClick={() => (S.drawerOpen = !S.drawerOpen)}>
+              <button className="ghost" aria-label="Words and notes" title={closedForCheck ? 'Closed during the check' : 'Words and notes'} disabled={closedForCheck} onClick={() => (S.drawerOpen = !S.drawerOpen)}>
                 <Icon name="notes" />
               </button>
             </div>
