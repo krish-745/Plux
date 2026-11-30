@@ -38,7 +38,7 @@ These cut across every place. Fix them first, or every screen below needs rework
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Today layout | Partial | NAV-07, R-227 | Today has hand cards, Coming up, change cards, readiness. PRD wants one question, one next step, one "Also waiting" line with counts, and one number (proofs this week) plus the weekly ring. Today has more than that and needs cutting down | D1 |
+| Today layout | Partial | NAV-07, R-227 | Re-audited 2026-11-30 after f53bcfe: one next step with time chips, then three peek tiles (Changes, Coming up, Your cards), and points and streak in the top bar. PRD wants one question, one next step, one "Also waiting" line with counts, and one number (proofs this week) plus the weekly ring | D1 |
 | Daily Deck (swipe) | Missing | DLY-01 to DLY-07, R-032, R-031 | Swipe cards: recall, teach-back, chocolate problem, outside check-in, insider, quest. Confidence tap. Finished-deck state. Exam-week quiet | **D0** |
 | Proactive to-dos | Partial | TODO-01 to TODO-04, R-038, R-125 | Coming up rows exist. Needs the to-do card (kind, why, place, time, how it's checked), Accept / Skip this with a reason, "Why this?", and the return check | **D0** |
 | Comeback | Missing | CMB-01 to CMB-04, R-048, R-195 | "Glad you're back" pose, warm-up question, optional "what got in the way?", smaller Today. Never a missed-day count | **D0** |

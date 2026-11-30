@@ -95,7 +95,7 @@ export const PLACES: Place[] = [
         "name": "Today layout",
         "status": "Partial",
         "rows": "NAV-07, R-227",
-        "lacking": "Today has hand cards, Coming up, change cards, readiness. PRD wants one question, one next step, one \"Also waiting\" line with counts, and one number (proofs this week) plus the weekly ring. Today has more than that and needs cutting down",
+        "lacking": "Re-audited 2026-11-30 after f53bcfe: one next step with time chips, then three peek tiles (Changes, Coming up, Your cards), and points and streak in the top bar. PRD wants one question, one next step, one \"Also waiting\" line with counts, and one number (proofs this week) plus the weekly ring",
         "pri": "D1"
       },
       {
