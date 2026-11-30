@@ -14,10 +14,11 @@ It answers five research questions (side questions, sessions, memory, a student-
 | 2 | `02-threads-asides-context.md` | You build sessions, `/btw`, page awareness, the context budget, compaction, streaming, the door changes or the jobs table |
 | 3 | `03-memory-and-instructions.md` | You build long-term memory, Forget, the You panel, or the student's standing instructions |
 | 4 | `04-agent-proposals-onboardingV2.md` | You build the tool loop, stored plan-change proposals, when a change needs approval, the change log and putting a change back, the onboarding guide, or unprompted lines |
-| 5 | `05-speechV3.md` | Before any speech work. A voice agent on local models: speech input in the browser, an Indian voice from a `voice` container, and spoken approve, decline, Undo and put back through a confirm step run by code. `05-speechV2.md` holds the browser input details v3 builds on |
+| 5 | `05-speechV4.md`, then `05-speechV3.md` | Before any speech work. v4 swaps the models: Whisper-tiny Hinglish for speech in and Kokoro-82M (kokoro-js) for the voice, both in the browser, with Indus kept behind `SPEECH_TTS=indus`. v3: A voice agent on local models: speech input in the browser, an Indian voice from a `voice` container, and spoken approve, decline, Undo and put back through a confirm step run by code. `05-speechV2.md` holds the browser input details v3 builds on |
 | 6 | `06-litellm-and-references.md` | You are about to hand-write something LiteLLM may already do, or you want the source of a design choice |
 | 7 | `07-build-order-and-evals.md` | You pick up a work package. Files, the check to write first, done-when, eval bars, risks |
 | 8 | `08-reading-panel-and-genui.md` | You build the reading panel for references, components in the Professor's replies, or need to know what GPT-5.x through OpenRouter can do. Added 2026-11-19; its work packages are listed in part 4 §4.8 |
+| 9 | `09-copilot-actions.md` | You make the Professor move the screen itself (open, focus, a tab, a hint, a source) with action levels fixed in code, or let screens declare what can be done on them. Added 2026-11-29, a proposal |
 
 Evidence tags used throughout: **[code]** read in a branch snapshot; **[pkg]** found in an installed LiteLLM 1.108.4 (the app pins 1.109.1); **[docs]** from vendor docs or a paper through a reading agent, to be opened before coding against it.
 
@@ -65,6 +66,9 @@ Evidence tags used throughout: **[code]** read in a branch snapshot; **[pkg]** f
 | 12 | Which model is current: `ops/insights/I-503` names a GPT-6 model as the default; the brief says GPT-5.x through OpenRouter only (part 8 §8.2.3) | Settle and update `.env.example` | Tech lead | None; no step depends on the id |
 | 13 | Hinglish replies written with Hindi words in Devanagari when speech is on, so the voice reads them as Hindi (part 5 v3 S3) | Yes, only for students who chose Hinglish and turned speech on | Product lead | WP 14 |
 | 14 | Speech may approve tier 2 changes and put changes back after a read-back and a strict confirm word; replaces "a spoken yes never approves" (part 5 v3 S4) | Yes, as the brief asks; tier 3 stays tap only | Product lead | WP 15 |
+| 15 | Default speech engines become Whisper-tiny Hinglish (in) and Kokoro-82M (out), both in the browser; Indus moves behind a switch. No Indian voice and no Hindi audio under Kokoro (part 5 v4 S5 to S10, including two licence calls) | Yes | Both leads | WP 17 |
+| 16 | May the Professor move the screen without a tap (view-only moves, the `auto` level in part 9 §9.2)? | Yes, on by default in speech mode and off in typed mode, with a setting on You; check with 3 students | Product lead | WP 18, 21 |
+| 17 | The turn body gains `available` (each screen's allowed moves) and the `show` tool gains `tab` and `source` (part 9 §9.3) | Yes | Tech lead | WP 19, 20 |
 
 ## Build order in one line
 

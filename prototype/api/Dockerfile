@@ -20,7 +20,7 @@ COPY engine/data ./engine/data
 COPY experiments/kg ./experiments/kg
 COPY experiments/prototype_1_3 ./experiments/prototype_1_3
 COPY kg ./kg
-COPY prototype/kb_migrations ./kb/migrations
+COPY kb/migrations ./kb/migrations
 COPY kb/src ./kb/src
 COPY prototype/__init__.py ./prototype/__init__.py
 COPY prototype/api ./prototype/api

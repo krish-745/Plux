@@ -32,9 +32,37 @@ from prototype.api.voice import grammar
     ("later", False, False, "later"),
     ("stop these", False, False, "stop_nudges"),
     ("by the way what is a heap", False, False, "aside"),
+    # 2026-11-30: allow / proceed and their negatives, English and Hinglish
+    ("allow", True, False, "yes"),  # a plain yes: a plan change still needs "confirm" after the read-back
+    ("Proceed.", True, False, "yes"),
+    ("haan kar do", True, False, "yes"),
+    ("don't allow", True, False, "cancel"),
+    ("do not proceed", True, False, "cancel"),
+    ("mat karo", True, False, "cancel"),
+    ("rehne do", True, False, "cancel"),
+    ("allow", False, False, "approve"),  # nothing pending: asks to approve the change on screen
+    ("approve it", False, False, "approve"),
+    ("don't allow", False, False, "decline"),
+    ("don't proceed", False, False, "decline"),
 ])
 def test_grammar_matches_each_command(text, pending, playing, expected):
     assert grammar.match(text, pending=pending, playing=playing).command == expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("open it", "open"), ("yes", "open"), ("haan", "open"), ("kholo", "open"), ("show me", "open"),
+    ("stay here", "stay"), ("no", "stay"), ("not now", "stay"), ("nahi", "stay"), ("yahin raho", "stay"),
+    ("allow", "approve"),  # "allow" is about a plan change, never a screen move
+    ("what is a heap", "none"),
+    # 2026-11-30, from a real chat: a yes-word, then an open verb, then anything about the card itself
+    ("Yeah, open.", "open"), ("yeah open it", "open"), ("ok open it", "open"), ("haan open karo", "open"),
+    ("Yeah, open. I want to see what's in this week", "open"), ("yes please show me", "open"),
+    ("no, stay here", "stay"), ("no don't open it", "stay"),
+    ("yeah open what you know", "none"),  # names another page: copilot.resolve takes it there
+    ("yes but what about CSX07", "none"),
+])
+def test_a_waiting_suggestion_card_takes_open_or_stay(text, expected):
+    assert grammar.match(text, suggestion=True).command == expected
 
 
 @pytest.mark.parametrize("text,pending", [
@@ -45,6 +73,9 @@ def test_grammar_matches_each_command(text, pending, playing, expected):
     ("yes", False),  # nothing pending, nothing playing: ordinary text for the router
     ("no", False),
     ("stop", False),
+    ("how do I proceed with graphs", False),  # "proceed" only counts as the whole utterance
+    ("allow me to ask about trees", False),
+    ("change my plan", False),  # a request: the model turns it into a Change card
 ])
 def test_near_misses_go_to_the_router(text, pending):
     assert grammar.match(text, pending=pending).command == "none"
@@ -77,7 +108,8 @@ def test_the_readback_names_every_rule_that_fired(field, value, words):
     assert words.lower() in control.surprise_words("reject_course", {"code": "CSX06"}, found).lower()
 
 
-def test_speech_never_auto_applies_cases_3_and_6():
+def test_speech_never_auto_applies_cases_3_and_6(monkeypatch):
+    monkeypatch.setenv("CONTROL_CHAT_APPLY_UNDO", "1")  # even with case 6 switched on for typing
     clean = {**DELTA, "removed_courses": []}
     assert control.decide("set_hours", "student_ui", "", {"hours_per_week": 6}, None, modality="speech")[0] == "ask"
     assert control.decide("set_hours", "student_request", "set my hours to 6", {"hours_per_week": 6},
@@ -127,6 +159,45 @@ def test_an_hours_change_by_voice_reads_back_and_applies_only_on_confirm(client)
     assert proposals.get(pid)["decided_via"] == "voice"
     v = proposals.get(pid)["applied_version"]
     assert planlog.meta(sid)[v]["via"] == "voice"
+
+
+def test_allow_reads_back_and_only_confirm_applies(client):
+    from prototype.api.engine import world
+
+    w = world()
+    sid = _sid(92)
+    _reset(sid)
+    h = w.profile(sid).weekly_hours_available
+    p = proposals.create(w, sid, "set_hours", {"hours_per_week": h + 2}, origin="professor", reason="more practice")
+    _say(client, sid, "what's pending?")
+    r = _say(client, sid, "allow")
+    assert r["voice"]["status"] == "pending" and r["voice"]["strict"] and w.profile(sid).weekly_hours_available == h
+    again = _say(client, sid, "proceed")  # a plain yes is not enough for a plan change
+    assert again["voice"]["status"] == "need_confirm" and w.profile(sid).weekly_hours_available == h
+    done = _say(client, sid, "confirm")
+    assert done["voice"]["status"] == "confirmed" and proposals.get(p["id"])["status"] == "applied"
+
+
+def test_dont_allow_on_a_read_back_changes_nothing(client):
+    from prototype.api.engine import world
+
+    w = world()
+    sid = _sid(91)
+    _reset(sid)
+    h = w.profile(sid).weekly_hours_available
+    p = proposals.create(w, sid, "set_hours", {"hours_per_week": h + 1}, origin="professor", reason="more practice")
+    _say(client, sid, "what's pending?")
+    _say(client, sid, "allow")
+    c = _say(client, sid, "don't allow")
+    assert c["voice"]["status"] == "cancelled" and proposals.get(p["id"])["status"] == "proposed"
+
+
+@pytest.mark.parametrize("text,choice", [("open it", "open"), ("stay here", "stay")])
+def test_a_suggestion_card_by_voice(client, text, choice):
+    sid = _sid(90)
+    _reset(sid)
+    r = _say(client, sid, text, suggestion={"type": "open", "label": "See plan history"})
+    assert r["voice"]["status"] == "suggestion" and r["voice"]["choice"] == choice
 
 
 def test_cancel_leaves_it_proposed_and_other_speech_cancels(client):

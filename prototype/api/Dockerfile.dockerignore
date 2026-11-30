@@ -5,7 +5,7 @@
 !experiments/kg/**
 !experiments/prototype_1_3/**
 !kg/**
-!prototype/kb_migrations/**
+!kb/migrations/**
 !kb/src/**
 !prototype/__init__.py
 !prototype/api/**

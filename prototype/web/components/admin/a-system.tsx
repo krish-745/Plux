@@ -20,6 +20,7 @@ import {
 import { Spinner } from "@/components/ui/spinner"
 import { ErrorState, Loading } from "@/components/funda/states"
 import { StatTile } from "@/components/admin/charts"
+import { SpeechModels } from "@/components/admin/a-speech-models"
 import {
   Empty,
   PageHead,
@@ -134,6 +135,8 @@ export function SystemView() {
           </p>
         )}
       </Section>
+
+      <SpeechModels />
 
       <Section
         title="Students"

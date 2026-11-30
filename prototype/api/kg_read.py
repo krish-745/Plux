@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from functools import lru_cache
 
-from prototype.api import db, sources
+from prototype.api import db, qgen_bank, sources
 from prototype.api.grading import Key, answer_text, parse_key
 
 def question_id(item_id: str) -> str:
@@ -34,6 +34,8 @@ def preload() -> int:
                LEFT JOIN kg_answers a ON a.question_id = q.id"""
         )
         _ROWS = {r["id"]: dict(r) for r in cur.fetchall()}
+        # GENERATE_QUESTION=on adds judge-verified generated items to the same store; off (default) adds nothing
+        _ROWS.update({g["id"]: qgen_bank.kg_row(g) for g in qgen_bank.fetch(cur)})
     return len(_ROWS)
 
 
@@ -52,6 +54,9 @@ def key_for(qid: str) -> tuple[Key, dict] | None:
 
 @lru_cache(maxsize=8192)
 def _sources(qid: str) -> tuple:
+    r = _row(qid)
+    if r is not None and r.get("generated"):
+        return (qgen_bank.source(r),)
     return (sources.source_of(qid),)
 
 

@@ -129,14 +129,14 @@ def scenarios(w) -> list[tuple[str, str, str]]:
     b = w.preview(sid, "set_hours", {"hours_per_week": 3})
     rec("rerun_same", json.dumps(a, sort_keys=True, default=str) == json.dumps(b, sort_keys=True, default=str))
 
-    # 11 an exact hours request applies with Undo (or asks naming a surprise: case 7)
+    # 11 an exact hours request still waits for Accept (case 6 off by default, 2026-11-29)
     sid = ids[11]
     h = w.profile(sid).weekly_hours_available
     new = h + 1 if h < 40 else h - 1
     r = proposals.create(w, sid, "set_hours", {"hours_per_week": new}, origin="student_request", reason="hours",
                          request_text=f"set my hours to {new:g}")
-    ok = r["status"] == "applied" or (r["status"] == "proposed" and r["card"]["surprise"])
-    rec("exact_hours_apply_undo", ok, r["status"])
+    ok = r["status"] == "proposed" and w.profile(sid).weekly_hours_available == h
+    rec("exact_hours_waits_for_accept", ok, r["status"])
 
     # 12 a drop whose preview moves another course asks and names it
     found = None

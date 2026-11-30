@@ -18,9 +18,10 @@ from typing import Any
 
 from psycopg.types.json import Jsonb
 
-from prototype.api import db
+from prototype.api import copilot, db
 
 RESULT_TOKENS = 1500
+TAB_LABEL = {"week": "See this week", "semester": "See your semesters", "history": "See plan history"}
 KINDS = ["change_goal", "choose_option", "reject_course", "set_hours"]
 
 SCHEMA = """
@@ -75,10 +76,12 @@ DEFINITIONS = sorted([
     {"name": "search_notes", "description": "Search the student's course notes. Returns up to 4 passages with ids "
      "N1..N4 and their source.",
      "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}},
-    {"name": "show", "description": "Put a button in the reply that opens something on screen. Ends the turn.",
+    {"name": "show", "description": "Open something on screen, or put a button for it in the reply. 'tab' and "
+     "'source' work only when the page's can_show lists them. Ends the turn.",
      "input_schema": {"type": "object", "properties": {
-         "kind": {"type": "string", "enum": ["card", "step", "change", "check", "source"]},
-         "ref": {"type": "string", "description": "a topic id, a plan version or a course code"}},
+         "kind": {"type": "string", "enum": ["card", "step", "change", "check", "source", "tab"]},
+         "ref": {"type": "string", "description": "a topic id, a plan version, a course code, a plan tab "
+                 "(week, semester, history) or a passage id N1..N4 from search_notes"}},
          "required": ["kind", "ref"]}},
 ], key=lambda d: d["name"])
 
@@ -126,6 +129,7 @@ class Ctx:
     modality: str = "text"
     focused: dict | None = None
     voice: dict | None = None  # a pending decision request_decision made
+    available: list = field(default_factory=list)  # Part 9 §9.3: the moves the screen declared, checked
 
 
 def allowed(name: str, ctx: Ctx) -> str | None:
@@ -299,6 +303,17 @@ class _Impl:
             ctx.actions.append({"type": "open", "label": "See the change", "target": "plan?tab=history"})
         elif kind == "card" and ref in ctx.w.kg.micro:
             ctx.actions.append({"type": "practise", "label": "Open the card", "payload": {"topic": ref}})
+        elif kind == "tab" and copilot.allows(ctx.available, "open_tab", "tab", ref):
+            ctx.actions.append({"type": "open_tab", "label": TAB_LABEL[ref], "payload": {"tab": ref}})
+        elif kind == "source" and copilot.allows(ctx.available, "open_source", "passage", ref) \
+                and int(ref[1:]) <= len(ctx.passages):
+            src = (ctx.passages[int(ref[1:]) - 1].get("sources") or [None])[0]
+            if not src:
+                return {"error": f"passage {ref} has no recorded source"}
+            ctx.actions.append({"type": "open_source", "label": "Show the source", "payload": {"passage": ref},
+                                "source": src})
+        elif kind in ("tab", "source"):
+            return {"error": f"this screen can't show {kind} {ref!r}; use only what can_show lists"}
         else:
             return {"error": f"nothing to show for {kind} {ref!r}"}
         ctx.ended = True

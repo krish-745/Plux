@@ -1,7 +1,7 @@
-"""Kind A retrieval over the five graphs (tech-1's kg-retrieval-plan S3), plus 1.1's R1 graph choice, L6, L7 and L8.
+"""Kind A retrieval over the six graphs (tech-1's kg-retrieval-plan S3), plus 1.1's R1 graph choice, L6, L7 and L8.
 
 Signatures follow S3, so tech-1 can lift this module into `kb/src/kb/retrieve.py`. `graph` is required on every
-function, with no default. A `cs` or `me` call sees its own graph plus `common`; `founder` and `design` see only
+function, with no default. A `cs`, `me` or `econ` call sees its own graph plus `common`; `founder` and `design` see only
 themselves. Every result carries a `graph` tag (the graph that owns the row) and a Source (R4, see sources.py).
 """
 
@@ -15,8 +15,8 @@ from functools import lru_cache
 from prototype.api import db, sources
 from prototype.api.config import ROOT
 
-GRAPHS = ("common", "cs", "me", "founder", "design")
-VISIBLE = {"common": ("common",), "cs": ("cs", "common"), "me": ("me", "common"),
+GRAPHS = ("common", "cs", "me", "econ", "founder", "design")  # kb's GRAPHS (4.1 d4eef18 added econ)
+VISIBLE = {"common": ("common",), "cs": ("cs", "common"), "me": ("me", "common"), "econ": ("econ", "common"),
            "founder": ("founder",), "design": ("design",)}
 
 # Foreign-key indexes S3 asks for, for tech-1. IF NOT EXISTS, so migrate() can run it every start.
@@ -38,6 +38,7 @@ def visible(graph: str) -> tuple[str, ...]:
 # ---------------- R1: which graphs a student uses ----------------
 
 _ME = re.compile(r"\bmech|^\s*me\s*$|\bB\.?Tech\.?\s+(in\s+)?ME\b", re.I)
+_ECON = re.compile(r"\becon", re.I)  # not a bare "EC": that is often Electronics
 
 
 ENGINE_GOALS = {"GOAL_SDE": "goal_software_engineer", "GOAL_AI": "goal_ai_engineer", "GOAL_FOUNDER": "goal_founder",
@@ -54,8 +55,11 @@ def goal_graph(goal_id: str) -> str | None:
 
 
 def programme_graph(programme: str | None) -> str:
-    """Mechanical reads `me`; every other programme (CSE, AIDS, IDE ...) reads `cs`, which is where prototype 1 starts."""
-    return "me" if programme and _ME.search(programme) else "cs"
+    """Mechanical reads `me`, Economics `econ`; every other programme (CSE, AIDS, IDE ...) reads `cs`, where prototype 1
+    starts."""
+    if programme and _ME.search(programme):
+        return "me"
+    return "econ" if programme and _ECON.search(programme) else "cs"
 
 
 def graphs_for(student) -> list[str]:

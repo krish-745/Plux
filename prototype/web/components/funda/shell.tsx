@@ -12,7 +12,9 @@ import { cn } from "@/lib/utils"
 import { dayLabel, type Nudge, type Student } from "@/lib/api"
 import { useApi } from "@/lib/use-api"
 import { ProfessorDock } from "@/components/funda/professor-dock"
+import { MovePill } from "@/components/funda/move-pill"
 import { StudentProvider, useStudent } from "@/components/funda/student-context"
+import { useWide } from "@/lib/use-wide"
 
 const NAV = [
   { href: "", label: "Today" },
@@ -128,9 +130,21 @@ export function Shell({ sid, children }: { sid: string; children: React.ReactNod
   const day = status.data?.students.find((s) => s.id === sid)?.day
   return (
     <StudentProvider sid={sid} student={student}>
+      <Page day={day}>{children}</Page>
+      <ProfessorDock />
+      <MovePill />
+    </StudentProvider>
+  )
+}
+
+/** On a wide screen the open dock is a side panel: the page makes room for it instead of sitting under a backdrop. */
+function Page({ day, children }: { day?: number; children: React.ReactNode }) {
+  const { dockOpen } = useStudent()
+  const wide = useWide()
+  return (
+    <div className={cn("transition-[padding] duration-200 ease-out", wide && dockOpen && "pr-[28rem]")}>
       <Header day={day} />
       <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:py-8">{children}</main>
-      <ProfessorDock />
-    </StudentProvider>
+    </div>
   )
 }

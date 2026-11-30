@@ -127,6 +127,19 @@ def load(programme: str, conn=None) -> dict:
         if q["course_id"] in wanted:
             nodes.append({"id": q["id"], "type": "question", "course_id": q["course_id"], "source_kind": q["source"],
                           "format": q["format"], "marks": _num(q["marks"])})
+    # GENERATE_QUESTION=on: judge-verified generated items join as questions on their skill's course (qgen_bank.py)
+    from prototype.api import qgen_bank
+
+    generated_edges = []
+    with conn.cursor() as cur:
+        generated = qgen_bank.fetch(cur)
+    for g in generated:
+        r = skill_rows.get(g["skill"])
+        cid = (r["course_id"] if r else None) or (min(up(g["skill"])) if up(g["skill"]) else None)
+        if g["skill"] in seen and cid in wanted:
+            nodes.append({"id": g["id"], "type": "question", "course_id": cid, "source_kind": "derived",
+                          "format": qgen_bank.fmt(g), "marks": None})
+            generated_edges.append({"from": g["id"], "type": "tests", "to": g["skill"], "w": 1.0})
     for n in _rows(
         conn,
         "SELECT k.id, k.name, d.course_code AS course_id FROM kg_notes k JOIN kg_nodes n ON n.id = k.id "
@@ -146,6 +159,7 @@ def load(programme: str, conn=None) -> dict:
             if e["type"] in WEIGHTED:
                 d["w"] = round(float(e["w"]), 4)
             edges.append(d)
+    edges += generated_edges
     # graph.json's order, which ties in the planner can follow: part_of and requires by (from, to), then the item
     # edges (stable), then each goal's `needs` by weight, heaviest first, then id
     rank = {"part_of": 0, "requires": 1, "tests": 2, "derived_from": 2, "covers": 3, "needs": 4}

@@ -40,8 +40,9 @@ def model_key(model: str | None = None, dims: int | None = None) -> str:
     return f"{model}@{dims}" if model and dims else model
 
 
-def litellm_embed(model: str | None = None, dims: int | None = None) -> Embed:
-    """An Embed that calls EMBEDDING_MODEL through LiteLLM with the LLM_* provider settings."""
+def litellm_embed(model: str | None = None, dims: int | None = None, timeout: float | None = None) -> Embed:
+    """An Embed that calls EMBEDDING_MODEL through LiteLLM with the LLM_* provider settings. `timeout` (seconds) is for
+    the waiting path; build-time batches leave it unset."""
     model = model if model is not None else os.environ.get("EMBEDDING_MODEL", "")
     dims = dims if dims is not None else int(os.environ.get("EMBEDDING_DIMENSIONS") or 0)
     if not model:
@@ -53,6 +54,8 @@ def litellm_embed(model: str | None = None, dims: int | None = None) -> Embed:
         kw = {"model": model, "input": texts}
         if dims:
             kw["dimensions"] = dims
+        if timeout:
+            kw["timeout"] = timeout
         if os.environ.get("LLM_API_KEY"):
             kw["api_key"] = os.environ["LLM_API_KEY"]
         if os.environ.get("LLM_API_BASE"):
@@ -149,21 +152,111 @@ def load(conn, model: str, path: Path | None = None) -> int:
     return n
 
 
+# --- note parts (kb/migrations/014): the same rules, keyed by (note_id, ord); seed lines "note_id#ord \t sha \t b64" ---
+
+def missing_parts(conn, model: str) -> list[tuple[str, int, str, str]]:
+    """(note_id, ord, text_sha, text) for every note part with no vector for `model`, or a stale one."""
+    rows = conn.execute("""SELECT p.note_id, p.ord, p.part_text, v.text_sha FROM kg_note_parts p
+                           LEFT JOIN kg_part_vectors v ON v.note_id = p.note_id AND v.ord = p.ord AND v.model = %s
+                           ORDER BY p.note_id, p.ord""", (model,)).fetchall()
+    out = []
+    for note, ord_, text, have in rows:
+        text = (text or "")[:MAX_CHARS]
+        if text.strip() and have != sha(text):
+            out.append((note, ord_, sha(text), text))
+    return out
+
+
+def embed_missing_parts(conn, model: str, embed: Embed, batch: int = 64, stop: Callable[[], bool] | None = None) -> int:
+    todo = missing_parts(conn, model)
+    done = 0
+    for i in range(0, len(todo), batch):
+        if stop and stop():
+            break
+        part = todo[i:i + batch]
+        vecs = embed([t for *_, t in part])
+        with conn.cursor() as cur:
+            cur.executemany("""INSERT INTO kg_part_vectors (model, note_id, ord, text_sha, embedding)
+                               VALUES (%s, %s, %s, %s, %s::halfvec)
+                               ON CONFLICT (model, note_id, ord) DO UPDATE SET text_sha = EXCLUDED.text_sha,
+                               embedding = EXCLUDED.embedding""",
+                            [(model, n, o, s, to_halfvec(v)) for (n, o, s, _), v in zip(part, vecs, strict=True)])
+        conn.commit()
+        done += len(part)
+        log.info("embedded %d of %d note parts (%s)", done, len(todo), model)
+    return done
+
+
+def part_seed_path(model: str) -> Path:
+    return SEED_DIR / f"part_vectors.{re.sub(r'[^A-Za-z0-9.@-]+', '_', model)}.gz"
+
+
+def export_parts(conn, model: str, path: Path | None = None) -> int:
+    path = path or part_seed_path(model)
+    rows = conn.execute("SELECT note_id, ord, text_sha, embedding::text FROM kg_part_vectors WHERE model = %s "
+                        "ORDER BY note_id, ord", (model,)).fetchall()
+    with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=9, mtime=0) as out:
+        out.write(f"# {model}\n".encode())
+        for note, ord_, s, emb in rows:
+            v = [float(x) for x in emb.strip("[]").split(",")]
+            out.write(f"{note}#{ord_}\t{s}\t{base64.b64encode(struct.pack(f'<{len(v)}e', *v)).decode()}\n".encode())
+    return len(rows)
+
+
+def load_parts(conn, model: str, path: Path | None = None) -> int:
+    """Load the part vectors seed for `model` (only parts still in the graph). Returns rows loaded; 0 with no file."""
+    path = path or part_seed_path(model)
+    if not path.exists():
+        return 0
+    rows = []
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        if f.readline().strip() != f"# {model}":
+            raise ValueError(f"{path} is not for {model}")
+        for line in f:
+            key, s, b = line.rstrip("\n").split("\t")
+            note, ord_ = key.rsplit("#", 1)
+            raw = base64.b64decode(b)
+            rows.append((model, note, int(ord_), s, to_halfvec(struct.unpack(f"<{len(raw) // 2}e", raw))))
+    with conn.cursor() as cur:
+        cur.execute("CREATE TEMP TABLE _pvec (model text, note_id text, ord int, text_sha text, embedding text) "
+                    "ON COMMIT DROP")
+        with cur.copy("COPY _pvec FROM STDIN") as cp:
+            for r in rows:
+                cp.write_row(r)
+        cur.execute("""INSERT INTO kg_part_vectors SELECT v.model, v.note_id, v.ord, v.text_sha, v.embedding::halfvec
+                       FROM _pvec v JOIN kg_note_parts p ON p.note_id = v.note_id AND p.ord = v.ord
+                       ON CONFLICT (model, note_id, ord) DO NOTHING""")
+        n = cur.rowcount
+    conn.commit()
+    return n
+
+
 def ensure(conn, embed: Embed | None = None, model: str | None = None, stop: Callable[[], bool] | None = None) -> dict:
-    """Start-up: load the vectors seed for the current model when the table has none for it, then embed what's missing.
-    A judge running the model we tested never embeds anything here: the seed already holds its vectors."""
+    """Start-up: load the vectors seeds (items, then note parts) for the current model when their table has none for
+    it, then embed what's missing. A judge running the model we tested never embeds anything here: the seeds already
+    hold its vectors."""
     model = model or model_key()
     if not model:
         return {"model": None, "loaded": 0, "embedded": 0}
+    embed = embed or litellm_embed()
     have = conn.execute("SELECT EXISTS (SELECT 1 FROM kg_vectors WHERE model = %s)", (model,)).fetchone()[0]
     loaded = 0 if have else load(conn, model)
-    embedded = embed_missing(conn, model, embed or litellm_embed(), stop=stop)
-    return {"model": model, "loaded": loaded, "embedded": embedded}
+    embedded = embed_missing(conn, model, embed, stop=stop)
+    have = conn.execute("SELECT EXISTS (SELECT 1 FROM kg_part_vectors WHERE model = %s)", (model,)).fetchone()[0]
+    parts_loaded = 0 if have else load_parts(conn, model)
+    parts_embedded = embed_missing_parts(conn, model, embed, stop=stop)
+    return {"model": model, "loaded": loaded, "embedded": embedded, "parts_loaded": parts_loaded,
+            "parts_embedded": parts_embedded}
+
+
+def query_timeout() -> float:
+    """Seconds a student's question may wait for its embedding (EMBED_TIMEOUT_MS, default 1200, as memory); past it, word match."""
+    return max(50, int(os.environ.get("EMBED_TIMEOUT_MS") or 1200)) / 1000.0
 
 
 @lru_cache(maxsize=512)
 def _query_vector(model: str, text: str) -> str | None:
-    return to_halfvec(litellm_embed()([text])[0])
+    return to_halfvec(litellm_embed(timeout=query_timeout())([text])[0])
 
 
 _query_embed: Embed | None = None  # tests set a fake
@@ -194,3 +287,4 @@ if __name__ == "__main__":
         print(ensure(c))
         if "--export" in sys.argv:
             print("exported", export(c, model_key()), "->", seed_path(model_key()))
+            print("exported", export_parts(c, model_key()), "parts ->", part_seed_path(model_key()))

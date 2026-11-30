@@ -17,10 +17,8 @@ from psycopg.rows import dict_row
 
 from prototype.api.config import ROOT, get_p1_settings
 
-# this checkout keeps the graph migrations the prototype was built on in prototype/kb_migrations (kb/migrations here is
-# stream 3's own work); the image copies them to kb/migrations, so inside the container the second path is used
-MIGRATIONS = next(p for p in (ROOT / "prototype" / "kb_migrations", ROOT / "kb" / "migrations") if p.exists())
-GRAPHS = ("common", "cs", "me", "founder", "design")  # load order: cs and me sit on common
+MIGRATIONS = ROOT / "kb" / "migrations"  # tech-1's graph schema (4.1); stream 3's v1 tables are in experiments/kb-v1-ingest
+GRAPHS = ("common", "cs", "me", "econ", "founder", "design")  # load order: cs, me and econ sit on common
 
 
 SEED = ROOT / "kg" / "seed" / "kg.seed.gz"  # every graph, in load order (tech-1's kg-retrieval-plan step 2)

@@ -329,6 +329,7 @@ export type Action = {
   label: string
   payload?: Record<string, string>
   target?: string
+  source?: Source // open_source: the passage's recorded source, from the server (Part 9 §9.3)
 }
 
 export type Resume = {
@@ -368,6 +369,7 @@ export type Turn = {
   context?: ContextAbout | null
   memory_saved?: unknown
   replayed?: boolean
+  auto_ok?: boolean // Part 9 §9.2: may the first view-only move run without a tap (not an aside, flagged or onboarding)
   used_memories?: { id: number; description: string }[]
   proposal?: ProposalCard | null
   voice?: VoiceResult | null
@@ -390,6 +392,7 @@ export type VoiceResult = {
   say?: string
   say_tpl?: string
   items?: { n: number; kind: string; id: string; one_line: string }[]
+  choice?: "open" | "stay" // status "suggestion": the waiting card's Open or Stay here, said aloud
 }
 
 /** Part 4 §4.3: a plan change the Professor proposed or the student asked for, checked by a dry run. */

@@ -8,9 +8,9 @@ This is the CSE slice of [`plan_kbv1.md`](plan_kbv1.md). It takes the teammate's
 
 | # | Teammate's plan says | Existing decision says | This plan does |
 | --- | --- | --- | --- |
-| 1 | No database server; the app loads `out/graph.json` | D001/D003: Postgres + AGE + pgvector | Both. `kg/*.json` is the reviewed, editable source; `build.py` validates it and loads Postgres. `out/graph.json` + `out/index.json` are an export (plan_kbv1 §8.4) |
+| 1 | No database server; the app loads `out/graph.json` | D001/D003: Postgres + AGE + pgvector | Both. `kg/*.json` is the reviewed, editable source; `build.py` validates it and loads Postgres (graph in `kg_*` tables, multi-hop queries in recursive SQL, no AGE: I-403). `out/graph.json` + `out/index.json` are an export (plan_kbv1 §8.4) |
 | 2 | Layout tool chosen by a spike (Marker/Docling) | D002: text layer → Chandra `fast` for notes/photos → local RapidOCR | Chandra is **already running on every CSE PDF and image**, so it is the de facto tool. The spike becomes a quality check on Chandra's output (§4 step ②) |
-| 3 | Handwriting and photos go to a vision LLM | D002: exam papers stay local; Chandra data not shipped; retention terms unconfirmed | **D006 (2026-11-11) reverted by D007 (2026-11-12):** back to D002: scanned NOTES and every photo (any type) go to Datalab; scanned PDF pages of papers stay local. `kb/tests/test_ocr_route.py` pins it |
+| 3 | Handwriting and photos go to a vision LLM | D002: exam papers stay local; Chandra data not shipped; retention terms unconfirmed | **Resolved by D006 (2026-11-11):** only scanned NOTES go to Chandra; exam papers, answer scripts and images of any other type stay on local OCR. `kb/tests/test_ocr_route.py` enforces it |
 | 4 | Chandra cap | D002: `KB_CHANDRA_MAX_PAGES` = 2,500 (≈ $7.50); 713 already used | CSE needs ≈ 1,763 pages, so 713 + 1,763 ≈ 2,476. It may hit the cap if any non-CSE pages are in the run |
 | 5 | "Mastery tracked on skills" | plan_kbv1 §7: the product lead hasn't agreed skills/ALUs as product concepts | The graph stores the `tests` weights a mastery model would need. How mastery is computed is the product lead's call, not this plan's |
 
@@ -79,12 +79,12 @@ The teammate's item names map onto D004 like this: `course`/`topic` = academic c
 
 | Node | What it is | Key fields | Stored in | Mastery? |
 | --- | --- | --- | --- | --- |
-| course | One syllabus course | `code`, `curriculum_version`, `credits` | `kg/cse/courses/*.json` (exists) → `courses` | rolled up |
+| course | One syllabus course | `code`, `curriculum_version`, `credits` | `kg/cs/cse/courses/*.json` (exists) → `courses` | rolled up |
 | topic | Node with children; top level = module | `id`, `name`, `parent` | same | rolled up |
 | skill | Leaf: the smallest testable idea | `id`, `name`, `definition`, `aliases[]`, `canonical_id` (for duplicates) | same | **yes, only here** |
-| stem | Shared setup for sub-parts ("Consider grammar G…") | `id`, `text`, `figures[]`, `source`, `page` | `kg/cse/questions/<COURSE>.json` | no |
+| stem | Shared setup for sub-parts ("Consider grammar G…") | `id`, `text`, `figures[]`, `source`, `page` | `kg/cs/cse/questions/<COURSE>.json` | no |
 | question | One question or sub-part (PYQ, tutorial or generated) | `id`, `stem_id`, `number` ("3b"), `text`, `format` (mcq/short/long/numeric/proof/code), `options[]`, `marks`, `exam` (MSE/ESE/quiz/tutorial), `year`, `figures[]`, `answer{final, explanation, rubric_steps[{text, marks, skill}]}`, `answer_source` (official/llm), `parent_node_id` (derived) | same | no, evidence |
-| note | One topic-sized chunk of notes or slides | `id` (sha + page + position), `kind` (definition/explanation/example/proof/algorithm), `text`, `pages`, `chunk_ids[]` | `kg/cse/notes/<COURSE>.json` + `chunks` | no, teaches |
+| note | One topic-sized chunk of notes or slides | `id` (sha + page + position), `kind` (definition/explanation/example/proof/algorithm), `text`, `pages`, `chunk_ids[]` | `kg/cs/cse/notes/<COURSE>.json` + `chunks` | no, teaches |
 | source | One original file | `id` = sha256, `neutral_label` (e.g. `CS2101-ESE-2023`), `type`, `course`, `exam`, `year`, `pages` | `kg/sources.json` → `documents` | no |
 | raptor_node | Summary of a group of notes (per course/module) | `id`, `level`, `text`, `model`, `prompt_version` | `raptor_nodes` (Postgres only, never in git) | no |
 
@@ -140,7 +140,7 @@ flowchart LR
   R5 --> REV[⑥ Review<br/>person approves]
   REV --> KG[(kg/*.json)]
   KG --> B[⑦ build.py<br/>checks + out/]
-  B --> PG[(Postgres: chunks, FTS,<br/>pgvector, AGE)]
+  B --> PG[(Postgres: chunks, FTS,<br/>pgvector, kg_* tables)]
   PG --> RAP[⑧ RAPTOR tree<br/>per course]
   RAP --> PG
   R2 -->|fails| NH[needs_human.json]
@@ -195,14 +195,14 @@ All LLM calls go through the LiteLLM wrapper (PS §5) with caching; batch by cou
 
 **⑥ Review.** A person moves items from `proposed` to `approved` (CSV or admin page). Review load is §12 Q4.
 
-**⑦ Build.** `build.py` checks §3.4 and writes `kg/cse/out/`:
+**⑦ Build.** `build.py` checks §3.4 and writes `kg/cs/cse/out/`:
 
 - `graph.json`: the full graph;
 - `index.json`: skill → questions, skill → notes, skill → prerequisites, note → chunks;
 - `questions.json`: the app format, `parent_node_id` derived;
 - `coverage.json`: skills with no questions or no notes, and items that matched no skill (gaps in the skill graph).
 
-It then loads Postgres: `kg_edges` + `edge_evidence` (plan_kbv1 §3), notes into `chunks`, and rebuilds the AGE view.
+It then loads Postgres: `kg_edges` + `edge_evidence` (plan_kbv1 §3), notes into `chunks`.
 
 **⑧ Index.** Embed (§6), build FTS, build the RAPTOR tree per course (§7.2).
 
@@ -299,7 +299,7 @@ kg/                        committed, reviewed truth
   sources.json
   cse/courses/  cse/questions/  cse/notes/
   build.py  test_build.py  →  cse/out/ (graph.json, index.json, questions.json, coverage.json)
-Postgres                   chunks + FTS + pgvector, kg_edges, edge_evidence, raptor_*, AGE view
+Postgres                   chunks + FTS + pgvector, kg_edges, edge_evidence, raptor_*
 ```
 
 Whether question, answer and notes **text** goes into git, or only IDs, is §12 Q2.

@@ -27,9 +27,12 @@ CREATE TABLE IF NOT EXISTS p1_spoken (
 );
 CREATE INDEX IF NOT EXISTS p1_spoken_student ON p1_spoken (student_id, created_at);
 ALTER TABLE p1_instructions ADD COLUMN IF NOT EXISTS speech_on boolean NOT NULL DEFAULT false;
+-- the student chose speech_on themselves; until then SPEECH_DEFAULT_ON decides (Part 5 v4)
+ALTER TABLE p1_instructions ADD COLUMN IF NOT EXISTS speech_chosen boolean NOT NULL DEFAULT false;
 ALTER TABLE p1_instructions ADD COLUMN IF NOT EXISTS speech_lang text NOT NULL DEFAULT 'en';
 ALTER TABLE p1_instructions ADD COLUMN IF NOT EXISTS speech_light boolean NOT NULL DEFAULT false;
 ALTER TABLE p1_instructions ADD COLUMN IF NOT EXISTS voice_mode text NOT NULL DEFAULT 'hold';
+ALTER TABLE p1_instructions ADD COLUMN IF NOT EXISTS voice_patience text NOT NULL DEFAULT 'normal';
 """
 TABLES = ("p1_spoken",)
 
@@ -56,7 +59,9 @@ def resolve(ref: str, sid: str | None) -> tuple[str, str] | None:
     if ref.startswith("tpl:"):
         say = lines.LINES.get(ref[4:])
         return (say, lang_of(say)) if say else None
-    if not sid or ":" not in ref or ref.split(":", 1)[0] not in ("turn", "pending", "nudge"):
+    if not sid or ":" not in ref or ref.split(":", 1)[0] not in ("turn", "pending", "nudge", "onb"):
+        return None
+    if ref.startswith("onb:") and sid != f"draft:{ref.split(':')[1]}":  # an onboarding line: only its own draft
         return None
     with db.cursor() as cur:
         cur.execute("SELECT say, lang FROM p1_spoken WHERE ref=%s AND student_id=%s", (ref, sid))

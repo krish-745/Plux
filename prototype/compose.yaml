@@ -5,7 +5,8 @@ name: funda-p13
 
 services:
   db:
-    image: pgvector/pgvector:pg16
+    # pinned by digest (pgvector 0.8.7, Postgres 16.16): a moving tag could change the extension under a volume
+    image: pgvector/pgvector:pg16@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
     environment:
       POSTGRES_USER: funda
       POSTGRES_PASSWORD: funda
@@ -31,8 +32,13 @@ services:
       EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
       EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-}
       RETRIEVAL: ${RETRIEVAL:-kb}
-      NOTE_COS_FLOOR: ${NOTE_COS_FLOOR:-0.33}
-      LINK_COS_FLOOR: ${LINK_COS_FLOOR:-0.48}
+      GENERATE_QUESTION: ${GENERATE_QUESTION:-off}
+      # empty: the floors measured for EMBEDDING_MODEL in prototype/api/retrieval_floors.json; set both to override
+      NOTE_COS_FLOOR: ${NOTE_COS_FLOOR:-}
+      LINK_COS_FLOOR: ${LINK_COS_FLOOR:-}
+      RERANK: ${RERANK:-off}
+      EMBED_TIMEOUT_MS: ${EMBED_TIMEOUT_MS:-}
+      MEMORY_RETRIEVAL: ${MEMORY_RETRIEVAL:-}
       LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-20}
       LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-700}
       LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-low}
@@ -42,10 +48,18 @@ services:
       LLM_DAILY_CAP: ${LLM_DAILY_CAP:-500}
       LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-2}
       LLM_EFFORT_BY_CALL: ${LLM_EFFORT_BY_CALL:-route=low,chat_summarize=low,memory_extract=low}
+      LLM_CONTEXT_WINDOW: ${LLM_CONTEXT_WINDOW:-0}  # the model's window when LiteLLM's map doesn't know it; 0 = unset
       OPENROUTER_DATA_COLLECTION: ${OPENROUTER_DATA_COLLECTION:-deny}
       FUNDA_TRACING: ${FUNDA_TRACING:-off}
       DATABASE_URL: postgresql://funda:funda@db:5432/funda
       SPEECH: ${SPEECH:-local}
+      SPEECH_DEFAULT_ON: ${SPEECH_DEFAULT_ON:-on}
+      CONTROL_CHAT_APPLY_UNDO: ${CONTROL_CHAT_APPLY_UNDO:-0}
+      SPEECH_STT: ${SPEECH_STT:-whisper_hinglish}
+      SPEECH_TTS: ${SPEECH_TTS:-kokoro}
+      SPEECH_KOKORO_VOICE: ${SPEECH_KOKORO_VOICE:-af_heart}
+      SPEECH_KOKORO_DTYPE: ${SPEECH_KOKORO_DTYPE:-q8}
+      SPEECH_FAKE: ${SPEECH_FAKE:-0}
       VOICE: ${VOICE:-on}
       VOICE_URL: ${VOICE_URL:-http://voice:8010}
       VOICE_FAKE: ${VOICE_FAKE:-0}
@@ -62,7 +76,10 @@ services:
 
   # Part 5 v3: the Professor's voice (Indus Pocket TTS, CPU). No ports published: only the api reaches it, and it
   # reaches nothing. The api does not depend on it; without it the app shows captions only.
+  # Part 5 v4 §5.3: built and started only with COMPOSE_PROFILES=indus (and SPEECH_TTS=indus) in prototype/.env.
+  # The default voice is Kokoro, in the student's browser, so a plain `docker compose up` builds no PyTorch image.
   voice:
+    profiles: ["indus"]
     build:
       context: voice
     environment:

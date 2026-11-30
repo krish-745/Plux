@@ -27,6 +27,9 @@ type Ctx = {
   clearPending: () => void
   context: DockContext
   setContext: (c: DockContext) => void
+  /** Part 9 §9.4: the dock folded away because the Professor moved the screen; a "Back to chat" chip shows */
+  movedAway: boolean
+  setMovedAway: (v: boolean) => void
 }
 
 const StudentCtx = React.createContext<Ctx | null>(null)
@@ -43,6 +46,7 @@ export function StudentProvider({
   const [dockOpen, setDockOpen] = React.useState(false)
   const [pending, setPending] = React.useState<string | null>(null)
   const [context, setContext] = React.useState<DockContext>({ screen: "today" })
+  const [movedAway, setMovedAway] = React.useState(false)
   const value = React.useMemo<Ctx>(
     () => ({
       sid,
@@ -57,8 +61,10 @@ export function StudentProvider({
       clearPending: () => setPending(null),
       context,
       setContext,
+      movedAway,
+      setMovedAway,
     }),
-    [sid, student, dockOpen, pending, context]
+    [sid, student, dockOpen, pending, context, movedAway]
   )
   return <StudentCtx.Provider value={value}>{children}</StudentCtx.Provider>
 }

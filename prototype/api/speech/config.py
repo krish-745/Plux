@@ -1,13 +1,45 @@
-"""Speech settings (Part 5 v3 §5.9), all from env. Speech input runs in the browser; speech output runs in the `voice`
-container, which only the API reaches. Everything is optional: with SPEECH=off no speech control renders, with VOICE=off
-or the container down the browser falls back to captions (and local browser voices where marked local)."""
+"""Speech settings (Part 5 v4 §5.3, v3 §5.9), all from env and read at run time: changing engine needs
+`docker compose up -d`, never a rebuild.
+
+Speech in always runs in the browser (SPEECH_STT picks the model). Speech out (SPEECH_TTS) is Kokoro in the browser by
+default, or Indus in the `voice` container (compose profile `indus`), which only the API reaches, or off. Everything is
+optional: SPEECH=off hides every speech control, VOICE=off or an engine that fails leaves captions only.
+Unknown values fall back to the defaults with one log line, never an error at start.
+"""
 
 from __future__ import annotations
 
+import logging
 import os
 import threading
 import time
 from dataclasses import dataclass
+
+log = logging.getLogger(__name__)
+
+STT_MODELS = {  # engine -> (model repo under /speech/models/, languages, script, download MB incl. runtime)
+    "whisper_hinglish": ("MaybeSomeone19/whisper-tiny-hinglish-onnx", ["en", "hi"], "roman", 64),
+    "whisper_swift": ("Hirecentive-D3l/Whisper-Hindi2Hinglish-Swift-ONNX", ["en", "hi"], "roman", 107),
+    "whisper_small_en": ("onnx-community/whisper-small.en", ["en"], "latin", 252),
+    "moonshine": ("onnx-community/moonshine-base-ONNX", ["en"], "latin", 63),
+}
+TTS_ENGINES = ("kokoro", "indus", "off")
+KOKORO_MODEL = "onnx-community/Kokoro-82M-v1.0-ONNX"
+KOKORO_DTYPES = {"q8": 93}  # dtype -> download MB. Transformers.js 3.8.1 has no q8f16 dtype, so S7's 86 MB build
+#                             can't be loaded through kokoro-js yet; fp32 (326 MB) is too big for students.
+KOKORO_VOICES = ("af_heart",)  # only the voice files the web image carries (web/speech-models.lock)
+DEFAULT_STT, DEFAULT_TTS, DEFAULT_VOICE, DEFAULT_DTYPE = "whisper_hinglish", "kokoro", "af_heart", "q8"
+
+CREDIT = {
+    "kokoro": "Kokoro-82M by hexgrad, Apache-2.0",
+    "indus": "Indus Pocket TTS by Indus Labs, derived from Kyutai Pocket TTS, CC-BY-4.0",
+}
+STT_CREDIT = {
+    "whisper_hinglish": "speech recognition by Whisper-tiny Hinglish (Abhishek Gautam), MIT",
+    "whisper_swift": "speech recognition by Whisper-Hindi2Hinglish-Swift (Oriserve), Apache-2.0",
+    "whisper_small_en": "speech recognition by Whisper small.en (OpenAI), Apache-2.0",
+    "moonshine": "speech recognition by Moonshine (Useful Sensors), MIT",
+}
 
 
 def _flag(name: str, default: str) -> str:
@@ -21,11 +53,27 @@ def _int(name: str, default: int) -> int:
         return default
 
 
+_warned: set[str] = set()
+
+
+def _choice(name: str, value: str, allowed, default: str) -> str:
+    if value in allowed:
+        return value
+    if name not in _warned:  # one log line per setting, not one per request
+        _warned.add(name)
+        log.warning("%s=%r is not one of %s; using %r", name, value, ", ".join(allowed), default)
+    return default
+
+
 @dataclass(frozen=True)
 class SpeechSettings:
     speech: str  # local | off
-    stt_en: str
-    fake: bool  # SPEECH_FAKE: the browser worker returns a fixed transcript, no model
+    stt_engine: str  # whisper_hinglish | whisper_swift | whisper_small_en | moonshine
+    tts_engine: str  # kokoro | indus | off
+    kokoro_voice: str
+    kokoro_dtype: str
+    default_on: bool  # SPEECH_DEFAULT_ON: speech is on for a student who hasn't turned it on or off themselves
+    fake: bool  # SPEECH_FAKE: the browser workers return a fixed transcript and silence, no models
     voice: str  # on | off
     voice_url: str
     voice_fake: bool
@@ -34,9 +82,16 @@ class SpeechSettings:
 
 
 def get_speech_settings() -> SpeechSettings:
+    # SPEECH_STT_EN (v3) is ignored: old .env files that still set it get the default STT
     return SpeechSettings(
         speech=_flag("SPEECH", "local"),
-        stt_en=os.environ.get("SPEECH_STT_EN") or "onnx-community/moonshine-base-ONNX",
+        stt_engine=_choice("SPEECH_STT", _flag("SPEECH_STT", DEFAULT_STT), tuple(STT_MODELS), DEFAULT_STT),
+        tts_engine=_choice("SPEECH_TTS", _flag("SPEECH_TTS", DEFAULT_TTS), TTS_ENGINES, DEFAULT_TTS),
+        kokoro_voice=_choice("SPEECH_KOKORO_VOICE", _flag("SPEECH_KOKORO_VOICE", DEFAULT_VOICE), KOKORO_VOICES,
+                             DEFAULT_VOICE),
+        kokoro_dtype=_choice("SPEECH_KOKORO_DTYPE", _flag("SPEECH_KOKORO_DTYPE", DEFAULT_DTYPE), tuple(KOKORO_DTYPES),
+                             DEFAULT_DTYPE),
+        default_on=_flag("SPEECH_DEFAULT_ON", "on") in ("1", "true", "on"),
         fake=_flag("SPEECH_FAKE", "0") in ("1", "true", "on"),
         voice=_flag("VOICE", "on"),
         voice_url=(os.environ.get("VOICE_URL") or "http://voice:8010").rstrip("/"),
@@ -52,10 +107,13 @@ HEALTH_TTL_S = 20.0
 
 
 def voice_up() -> bool:
-    """Is the voice service there? Cached for 20 s, so a page load never waits on it more than once."""
+    """Is the Indus voice service there? False unless SPEECH_TTS=indus. Cached for 20 s, so a page load never waits on
+    it more than once."""
     s = get_speech_settings()
-    if s.voice != "on":
+    if s.voice != "on" or s.tts_engine != "indus":
         return False
+    if s.voice_fake:
+        return True
     with _lock:
         if time.monotonic() - _health["at"] < HEALTH_TTL_S:
             return bool(_health["ok"])
@@ -64,21 +122,48 @@ def voice_up() -> bool:
         import httpx
 
         ok = httpx.get(f"{s.voice_url}/health", timeout=1.5).status_code == 200
-    except Exception:  # noqa: BLE001 - absent or starting: captions only
+    except Exception:  # noqa: BLE001 - absent or starting: fall back
         ok = False
     with _lock:
         _health.update(at=time.monotonic(), ok=ok)
     return ok
 
 
+def startup_check() -> None:
+    """One warning at start when Indus is asked for but its container isn't there (§5.12: COMPOSE_PROFILES lives in
+    prototype/.env, so compose run from elsewhere silently leaves Indus off)."""
+    s = get_speech_settings()
+    if s.speech == "local" and s.voice == "on" and s.tts_engine == "indus" and not voice_up():
+        log.warning("SPEECH_TTS=indus but the voice service is not reachable; is COMPOSE_PROFILES=indus set?")
+
+
+def _tts(s: SpeechSettings, enabled: bool) -> dict:
+    engine = s.tts_engine if enabled and s.voice == "on" else "off"
+    fallback_from = None
+    if engine == "indus" and not voice_up():
+        engine, fallback_from = "kokoro", "indus"  # the browser confirms Kokoro is in the image (manifest.json)
+    if engine == "kokoro":
+        return {"engine": "kokoro", "available": True, "fallback_from": fallback_from, "model": KOKORO_MODEL,
+                "voice": s.kokoro_voice, "dtype": s.kokoro_dtype, "languages": ["en"], "rate": 24000,
+                "download_mb": KOKORO_DTYPES[s.kokoro_dtype]}
+    if engine == "indus":
+        return {"engine": "indus", "available": True, "fallback_from": None, "voice": "inaya",
+                "languages": ["en", "hi"], "rate": 24000, "format": "audio/L16", "download_mb": 0}
+    return {"engine": "off", "available": False, "fallback_from": None, "languages": [], "rate": 24000,
+            "download_mb": 0}
+
+
 def payload() -> dict:
-    """GET /api/speech/config."""
+    """GET /api/speech/config (§5.3)."""
     s = get_speech_settings()
     enabled = s.speech == "local"
-    return {"enabled": enabled, "fake": s.fake,
-            "stt": {"en": s.stt_en} if enabled else {},
-            "tts": {"available": enabled and voice_up(), "voice": "inaya", "languages": ["en", "hi"],
-                    "rate": 24000, "format": "audio/L16"},
+    stt: dict = {}
+    if enabled:
+        model, langs, script, mb = STT_MODELS[s.stt_engine]
+        stt = {"engine": s.stt_engine, "model": model, "languages": langs, "script": script, "download_mb": mb}
+    tts = _tts(s, enabled)
+    credit = "; ".join(c for c in (CREDIT.get(tts["engine"]), STT_CREDIT.get(s.stt_engine) if enabled else None) if c)
+    return {"enabled": enabled, "fake": s.fake, "stt": stt, "tts": tts,
             "silence_ms": s.silence_ms, "confirm_seconds": s.confirm_seconds,
-            "credit": "Indus Pocket TTS by Indus Labs, derived from Kyutai Pocket TTS, CC-BY-4.0",
+            "credit": credit[:1].upper() + credit[1:] if credit else "",
             "disclosure": "The Professor's voice is generated by a model."}

@@ -1,7 +1,7 @@
 """When to ask before a plan change (Part 4 §4.7.1, decision PC-17). Decided in code, never by the model.
 
 Controls:
-- ask         a Change card with Approve, Not this, Tell me more; nothing changes until the tap;
+- ask         a Change card with Accept, Reject, Tell me more; nothing changes until the tap;
 - apply_undo  applied at once; the reply or toast carries Undo, and the log carries Put it back;
 - apply       applied at once with no Undo, because no inverse exists (none left in this build: see engine.INVERSE);
 - log_only    applied by the engine from the student's answers, an admin edit or the first plan; shown, not reversible.
@@ -10,9 +10,9 @@ Controls:
 student: something beyond what they named moves, a choice they had is gone, coverage or standing changes, the week
 churns, the solver could not meet every request, or the preview could not tell.
 
-CONTROL_CHAT_APPLY_UNDO (default on) is case 6: a tier 2 change the student asked for in their own exact words is
-applied with Undo instead of asked again. Drift from TIER-2 ("proposed, needs approval"), flagged to the product lead
-(README decision 10); turning the switch off makes case 7 cover it.
+CONTROL_CHAT_APPLY_UNDO (default off) is case 6: when on, a tier 2 change the student asked for in their own exact
+words is applied with Undo instead of asked. Off by default since 2026-11-29: a change asked for in chat always shows
+a Change card and waits for Accept or Reject, as TIER-2 says ("proposed, needs approval"; README decision 10).
 """
 
 from __future__ import annotations
@@ -40,7 +40,7 @@ INVERSE = {"set_hours", "change_goal", "reject_course", "choose_option", "restor
 
 
 def chat_apply_undo() -> bool:
-    return os.environ.get("CONTROL_CHAT_APPLY_UNDO", "1") not in ("0", "false", "off", "")
+    return os.environ.get("CONTROL_CHAT_APPLY_UNDO", "0") not in ("0", "false", "off", "")
 
 
 def _hours_in(text: str) -> set[float]:

@@ -105,24 +105,25 @@ def scenarios(client, w, write_golden: bool) -> list[tuple[str, str, str]]:
     else:
         out.append(("professor_put_back_memory", "SKIP", "the Professor's change made no new version"))
 
-    # 7 "set my hours to 8" in chat applies with Undo (or asks, naming a surprise)
+    # 7 "set my hours to 8" in chat shows a Change card and waits for Accept (case 6 off by default, 2026-11-29)
     sid = ids[25]
     w.apply(sid, "set_hours", {"hours_per_week": 12})
     r = client.post("/api/professor/turn", json={"student_id": sid, "text": "set my hours to 8"}).json()
     p = r.get("proposal") or {}
-    rec("chat_hours_apply_undo", (p.get("applied") and any(a["type"] == "undo" for a in r["actions"]))
-        or (not p.get("applied") and bool(p.get("surprise_words"))), r.get("text", "")[:120])
+    rec("chat_hours_waits_for_accept", bool(p) and not p.get("applied")
+        and any(a["type"] == "approve_proposal" for a in r["actions"])
+        and w.profile(sid).weekly_hours_available == 12, r.get("text", "")[:120])
 
-    # 8 "drop X" asks only when the preview also moves another course, and names it; else applies with Undo
+    # 8 "drop X" waits for Accept; when the preview also moves another course, the card names it
     sid = ids[26]
     code = _droppable(w, sid)
     if code:
         r = client.post("/api/professor/turn", json={"student_id": sid, "text": f"drop {code}"}).json()
         p = r.get("proposal") or {}
-        rec("drop_asks_only_with_surprise", (p.get("applied") and not p.get("surprise"))
-            or (not p.get("applied") and bool(p.get("surprise_words"))), r.get("text", "")[:120])
+        rec("drop_waits_and_names_surprises", bool(p) and not p.get("applied")
+            and (not p.get("surprise") or bool(p.get("surprise_words"))), r.get("text", "")[:120])
     else:
-        out.append(("drop_asks_only_with_surprise", "SKIP", "no droppable course"))
+        out.append(("drop_waits_and_names_surprises", "SKIP", "no droppable course"))
 
     # 9 a revert never changes the evidence log
     sid = ids[27]

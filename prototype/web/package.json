@@ -9,7 +9,9 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --test tests/*.test.mjs",
+    "check:transformers": "node scripts/check-one-transformers.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -23,6 +25,7 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "katex": "0.19.1",
+    "kokoro-js": "1.2.1",
     "lucide-react": "^1.73.0",
     "next": "16.4.5",
     "next-themes": "^0.4.6",

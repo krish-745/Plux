@@ -257,7 +257,7 @@ def get_memory_settings() -> MemorySettings:
         # the size stream 4 settled (EMBEDDING_DIMENSIONS, 256 on 2.5), so memory's key matches kg_vectors.model
         embedding_dim=max(64, _int_env("EMBEDDING_DIMENSIONS", _int_env("EMBEDDING_DIM", 1024))),
         retrieval=(env("MEMORY_RETRIEVAL") or "fts").strip().lower(),
-        embed_timeout_ms=max(50, _int_env("EMBED_TIMEOUT_MS", 700)),
+        embed_timeout_ms=max(50, _int_env("EMBED_TIMEOUT_MS", 1200)),  # 2026-11-30, OpenRouter large@256: p50 634, p90 749, p95 1110 ms
         sim_floor=f("MEMORY_SIM_FLOOR", 0.30),
         dup_cos=f("MEMORY_DUP_COS", 0.88),
         embed_daily_cap=max(0, _int_env("LLM_EMBED_DAILY_CAP", 5000)),

@@ -1,0 +1,113 @@
+{
+  "version": "1.0",
+  "licence_gate_mode": "open_and_rewrite",
+  "allowed_gate_modes": {
+    "open_only": ["open"],
+    "open_and_rewrite": ["open", "rewrite_of_public", "inspired_by"]
+  },
+  "sources": [
+    {
+      "id": "nptel",
+      "name": "NPTEL / SWAYAM",
+      "licence": "CC BY-SA 4.0",
+      "licence_class": "open",
+      "allowed_relations": ["verbatim", "isomorphic_rewrite"],
+      "preferred": true,
+      "notes": "Openly licensed; attribution and licence required on item."
+    },
+    {
+      "id": "openstax",
+      "name": "OpenStax",
+      "licence": "CC BY 4.0",
+      "licence_class": "open",
+      "allowed_relations": ["verbatim", "isomorphic_rewrite"],
+      "preferred": true,
+      "notes": "Openly licensed textbook exercises; attribution and licence required."
+    },
+    {
+      "id": "mit_ocw",
+      "name": "MIT OpenCourseWare",
+      "licence": "CC BY-NC-SA 4.0",
+      "licence_class": "open",
+      "nc_flagged": true,
+      "allowed_relations": ["verbatim", "isomorphic_rewrite"],
+      "preferred": true,
+      "notes": "Openly licensed (NC clause flagged for product lead decision 1)."
+    },
+    {
+      "id": "open_data_structures",
+      "name": "Open Data Structures (Pat Morin)",
+      "licence": "CC BY 4.0",
+      "licence_class": "open",
+      "allowed_relations": ["verbatim", "isomorphic_rewrite"],
+      "preferred": true,
+      "notes": "Openly licensed DSA textbook."
+    },
+    {
+      "id": "mdn",
+      "name": "MDN Web Docs",
+      "licence": "CC BY-SA 2.5",
+      "licence_class": "open",
+      "allowed_relations": ["verbatim", "isomorphic_rewrite"],
+      "preferred": true,
+      "notes": "Openly licensed JS/DOM/Events/Fetch documentation."
+    },
+    {
+      "id": "gate_pyq",
+      "name": "GATE PYQs",
+      "licence": "public_exam_rewrite",
+      "licence_class": "rewrite_of_public",
+      "allowed_relations": ["isomorphic_rewrite"],
+      "preferred": false,
+      "notes": "Public exam paper, not openly licensed. Ship isomorphic rewrite (new numbers/wording), cite exam/year/Q-no."
+    },
+    {
+      "id": "upsc_ese_pyq",
+      "name": "UPSC ESE PYQs",
+      "licence": "public_exam_rewrite",
+      "licence_class": "rewrite_of_public",
+      "allowed_relations": ["isomorphic_rewrite"],
+      "preferred": false,
+      "notes": "Public exam paper, not openly licensed. Ship isomorphic rewrite (new numbers/wording), cite exam/year/Q-no."
+    },
+    {
+      "id": "gfg",
+      "name": "GeeksforGeeks",
+      "licence": "original_inspired",
+      "licence_class": "inspired_by",
+      "allowed_relations": ["inspired_by"],
+      "preferred": false,
+      "notes": "Copyrighted; link only as inspired_by and ship an original problem on the same idea. No scraping."
+    },
+    {
+      "id": "leetcode",
+      "name": "LeetCode",
+      "licence": "original_inspired",
+      "licence_class": "inspired_by",
+      "allowed_relations": ["inspired_by"],
+      "preferred": false,
+      "notes": "Copyrighted; link only as inspired_by and ship an original problem on the same idea. No scraping."
+    },
+    {
+      "id": "hackerrank",
+      "name": "HackerRank",
+      "licence": "original_inspired",
+      "licence_class": "inspired_by",
+      "allowed_relations": ["inspired_by"],
+      "preferred": false,
+      "notes": "Copyrighted; link only as inspired_by and ship an original problem on the same idea. No scraping."
+    }
+  ],
+  "difficulty_mapping": {
+    "GATE 1-mark": 5,
+    "GATE 2-mark": 7,
+    "GATE 2-mark hard": 10,
+    "ESE 1-mark": 5,
+    "ESE 2-mark": 7,
+    "ESE conventional": 10,
+    "Easy": 3,
+    "Medium": 5,
+    "Medium-High": 7,
+    "Hard": 10
+  }
+}

@@ -7,3 +7,10 @@
 .anonymity-local
 .bias-local
 .coach-local.yaml
+
+# the model door's local cache and call log (prompts can hold institute text): never commit
+prototype/data/
+
+# Python bytecode
+__pycache__/
+*.pyc

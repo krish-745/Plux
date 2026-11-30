@@ -59,6 +59,7 @@ import {
 } from "@/lib/api"
 import type { Nudge } from "@/lib/api"
 import { useApi } from "@/lib/use-api"
+import { focusMove, useScreenActions } from "@/lib/copilot/registry"
 
 const MINUTES = [15, 30, 60, 90]
 const TIME_WORDS: Record<number, string> = {
@@ -110,7 +111,7 @@ function StepCard({ sid, step }: { sid: string; step: Block }) {
     qs.map((q) => q.id.replace(/^(ex|quiz)_/, "").split("__")[0])
   ).size
   return (
-    <Card className="ring-2 ring-primary/25">
+    <Card className="ring-2 ring-primary/25" data-ai-id="today.next">
       <CardHeader>
         <CardDescription className="min-w-0 [overflow-wrap:anywhere]">
           Your next step · {step.reason_words}
@@ -217,6 +218,7 @@ export default function TodayPage() {
     `students/${sid}/today?minutes=${minutes}`
   )
   useDockContext({ screen: "today", topic: data?.step?.topic })
+  useScreenActions([focusMove("today", "Highlight the next step card")])
 
   if (error) return <ErrorState error={error} onRetry={reload} />
   if (!data) return <Loading step="Working out your next step…" />

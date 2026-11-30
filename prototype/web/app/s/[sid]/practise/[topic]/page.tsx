@@ -41,7 +41,8 @@ import { BuddySays, finishLine } from "@/components/funda/buddy"
 import { ProvenNow } from "@/components/funda/celebrate"
 import { ChangeCard } from "@/components/funda/change-card"
 import { PastPapers } from "@/components/funda/past-papers"
-import { SourceChips } from "@/components/funda/source-chip"
+import { SourceChips, SourceDialog } from "@/components/funda/source-chip"
+import { focusMove, useScreenActions } from "@/lib/copilot/registry"
 import { MathText } from "@/components/funda/math-text"
 import { RichText } from "@/components/funda/rich-text"
 import { ErrorState, Loading } from "@/components/funda/states"
@@ -267,8 +268,40 @@ export default function PractisePage() {
     started.current = Date.now()
   }, [idx])
 
+  // Part 9 §9.3: the next hint in the existing order (never the answer), a passage's source, and focus
+  const [shownSource, setShownSource] = React.useState<Source | null>(null)
+  const canHint = !!q && !drafts[q.item_id]?.shown && (drafts[q.item_id]?.hints.length ?? 0) < 3 && busy === null && !out
+  useScreenActions([
+    ...(canHint ? [{ type: "show_hint", describe: "Show the next hint, never the answer", run: () => void requestHint() }] : []),
+    {
+      type: "open_source",
+      describe: "Show where a passage from your notes comes from",
+      args: { passage: ["N1", "N2", "N3", "N4"] },
+      run: (_args: Record<string, string>, a?: { source?: unknown }) => {
+        if (a?.source) setShownSource(a.source as Source)
+      },
+    },
+    focusMove("practise", "Highlight the question or where it comes from"),
+  ])
+
   function patch(id: string, p: Partial<Draft>) {
     setDrafts((d) => ({ ...d, [id]: { ...(d[id] ?? { hints: [], seconds: 0 }), ...p } }))
+  }
+
+  async function requestHint() {
+    if (!q) return
+    const d = drafts[q.item_id]
+    const rung = (d?.hints.length ?? 0) + 1
+    if (rung > 3) return
+    setBusy("hint")
+    try {
+      const r = await post<{ text: string }>(`items/${q.item_id}/hint`, { rung, student_id: sid, session: session.current })
+      patch(q.item_id, { hints: [...(d?.hints ?? []), r.text] })
+    } catch (e) {
+      toast.error((e as Error).message)
+    } finally {
+      setBusy(null)
+    }
   }
 
   function leave(nextIdx: number) {
@@ -311,19 +344,7 @@ export default function PractisePage() {
   const isLast = idx === open.length - 1
   const doneCount = open.filter((x) => answered(x, drafts[x.item_id])).length
 
-  async function hint() {
-    const rung = (d?.hints.length ?? 0) + 1
-    if (rung > 3) return
-    setBusy("hint")
-    try {
-      const r = await post<{ text: string }>(`items/${q.item_id}/hint`, { rung, student_id: sid, session: session.current })
-      patch(q.item_id, { hints: [...(d?.hints ?? []), r.text] })
-    } catch (e) {
-      toast.error((e as Error).message)
-    } finally {
-      setBusy(null)
-    }
-  }
+  const hint = requestHint
 
   async function showMe() {
     setBusy("show")
@@ -378,6 +399,7 @@ export default function PractisePage() {
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
+      <SourceDialog source={shownSource} onClose={() => setShownSource(null)} />
       <div className="flex flex-col gap-3">
         <Button variant="ghost" size="sm" className="self-start" render={<Link href={`/s/${sid}`} />}>
           <ArrowLeftIcon data-icon="inline-start" />
@@ -396,7 +418,7 @@ export default function PractisePage() {
         <PastPapers sid={sid} topic={topic} />
       </div>
 
-      <Card key={q.item_id} className="animate-in fade-in-0 slide-in-from-bottom-1 duration-200">
+      <Card key={q.item_id} className="animate-in fade-in-0 slide-in-from-bottom-1 duration-200" data-ai-id="practise.question">
         <CardHeader>
           <CardDescription className="num">
             Question {idx + 1} of {open.length}
@@ -405,7 +427,11 @@ export default function PractisePage() {
             {q.stem && <RichText text={q.stem} className="mb-2 block text-muted-foreground" />}
             <RichText text={q.text} />
           </CardTitle>
-          <SourceChips sources={q.sources} className="mt-2" />
+          {!!q.sources?.length && (
+            <div data-ai-id="practise.sources" className="mt-2 self-start">
+              <SourceChips sources={q.sources} />
+            </div>
+          )}
           <CardAction className="flex flex-col items-end gap-1">
             <Badge variant="outline">{q.source === "pyq" ? "Past paper" : "Practice question"}</Badge>
           </CardAction>

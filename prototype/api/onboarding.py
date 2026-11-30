@@ -505,8 +505,11 @@ def check_next(draft_id: str) -> dict:
     cs["current"] = {"item_id": item.item_id, "subject": s.code}
     _save(draft_id, check_state=cs)
     pub = kg_read.item_public(item.item_id) or {}
+    n = len(cs["asked"]) + 1
+    refs = say_refs(draft_id, f"q{n}", question_say(pub.get("text") or "", pub.get("stem"), pub.get("options")))
     return {"done": False, "subject": {"code": s.code, "name": s.name}, "progress": _progress(subs, cs),
-            "question": {k: pub.get(k) for k in ("item_id", "format", "text", "stem", "options", "sources")}}  # R4 hook (A3)
+            "question": {k: pub.get(k) for k in ("item_id", "format", "text", "stem", "options", "sources")},
+            "say_refs": refs}  # R4 hook (A3)
 
 
 class CheckAnswer(BaseModel):
@@ -542,8 +545,12 @@ def check_answer(draft_id: str, body: CheckAnswer) -> dict:
     _save(draft_id, check_state=cs)
     behaviour.record(draft_id, "answer_given", None, item=body.item_id, correct=correct, seconds=body.seconds, attempts=1, hints=0, dont_know=body.dont_know, onboarding=True)  # p1.1 C2
     reveal = kg_read.item_reveal(body.item_id)
-    return {"correct": correct, "dont_know": body.dont_know, "answer": reveal.get("answer"),
-            "sources": reveal.get("sources", [])}  # R4 hook (A3)
+    ans = reveal.get("answer")
+    line = ("Right." if correct else "Noted. Your plan will cover it." if body.dont_know
+            else "Not this time." + (f" The answer: {ans}." if ans else ""))
+    refs = say_refs(draft_id, f"a{len(cs['asked'])}", line + " Say next when you're ready.")
+    return {"correct": correct, "dont_know": body.dont_know, "answer": ans,
+            "sources": reveal.get("sources", []), "say_refs": refs}  # R4 hook (A3)
 
 
 @router.post("/{draft_id}/check/skip")
@@ -631,10 +638,14 @@ def build_profile(w: World, facts: dict, cs: dict, student_id: str,
     return profile, answers
 
 
-def _next_id() -> str:
+def _next_id(taken: set[str] | frozenset[str] = frozenset()) -> str:
+    """The next U-number. `taken` is the engine's own students: its event store can hold an id whose onboarding row
+    is gone (a test run or an admin reset removed the row but not the student), and reusing it fails on insert."""
     with db.cursor() as cur:
         cur.execute("SELECT max(substring(student_id from 2)::int) AS n FROM p1_onboarding WHERE student_id LIKE 'U%'")
         n = (cur.fetchone()["n"] or 0) + 1
+    while f"U{n:04d}" in taken:
+        n += 1
     return f"U{n:04d}"
 
 
@@ -651,7 +662,8 @@ def finish(draft_id: str) -> dict:
         subs, cs = _state(w, facts, cs)
         if subs and not cs.get("done"):
             raise HTTPException(409, "finish the quick check first, or skip it")
-        sid = _next_id()
+        # every id the engine's own store holds, joined or not: a row left there by a test run or a reset still blocks it
+        sid = _next_id({r[0] for r in w.store.db.execute("SELECT student_id FROM students").fetchall()})
         profile, answers = build_profile(w, facts, cs, sid)
         w.add_student(profile, answers)
         from prototype.api import planlog
@@ -754,6 +766,48 @@ def profile_update(w: World, sid: str, body: ProfileUpdate) -> dict:
 # shows the options instead. With the model down, the form works as today.
 
 GUIDE_STEPS = ("goals", "sharpen", "time")
+
+
+# ---------------- 2026-11-30: onboarding lines the browser's voice may say ----------------
+#
+# The by-reference rule (Part 5 v4 §5.5) holds before a student exists: a line the server wrote for this draft (a
+# read-back, a check question, its result) is stored under `onb:<draft>:<key>` with the owner `draft:<id>`, and the
+# browser fetches it by that ref from GET /onboarding/{id}/say. Nothing else on the page can be spoken.
+
+def say_refs(draft_id: str, key: str, text: str) -> list[str]:
+    from prototype.api.speech import spoken
+
+    if not text or not text.strip():
+        return []
+    return [x["ref"] for x in spoken.put_text(f"onb:{draft_id}:{key}", _guide_owner(draft_id), text)]
+
+
+LETTERS = "ABCDEFGH"
+
+
+def question_say(text: str, stem: str | None, options: list | None) -> str:
+    """A check question for the ear: the stem, the question, then up to four options as "A: …". More than four is
+    too many to hold in mind by ear (VUI guidance says about three), so the screen carries them."""
+    parts = [x.strip() for x in (stem, text) if x and x.strip()]
+    opts = [str(o) for o in options or []]
+    if opts and len(opts) <= 4:
+        parts.append(" ".join(f"{LETTERS[i]}: {o.rstrip('.')}." for i, o in enumerate(opts)))
+    elif opts:
+        parts.append(f"{len(opts)} options, on screen. Say a letter, or the option.")
+    return " ".join(parts)
+
+
+@router.get("/{draft_id}/say")
+def say(draft_id: str, ref: str) -> dict:
+    """The stored text of one onboarding line, for this draft only."""
+    from prototype.api.speech import spoken
+
+    if not ref.startswith(f"onb:{draft_id}:") or len(ref) > 100:
+        raise HTTPException(404, "nothing to say for that ref")
+    got = spoken.resolve(ref, _guide_owner(draft_id))
+    if got is None:
+        raise HTTPException(404, "nothing to say for that ref")
+    return {"say": got[0], "lang": got[1]}
 FILL_CONFIDENCE = 0.7
 
 
@@ -858,8 +912,13 @@ def guide(draft_id: str, body: GuideIn) -> dict:
     if conf < FILL_CONFIDENCE:
         return {"mode": "options_only", "step": body.step, "value": clean, "confidence": conf,
                 "clarify": got.get("clarify") or None}
+    rb = readback(body.step, clean)
+    import hashlib as _h
+
+    key = f"g{body.step}{_h.sha1(rb.encode()).hexdigest()[:6]}"
     return {"mode": "readback", "step": body.step, "value": clean, "confidence": conf,
-            "readback": readback(body.step, clean), "clarify": got.get("clarify") or None}
+            "readback": rb, "clarify": got.get("clarify") or None,
+            "say_refs": say_refs(draft_id, key, rb + " Say yes, or change it.")}
 
 
 class GuideAsk(BaseModel):

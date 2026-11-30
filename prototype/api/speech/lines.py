@@ -13,6 +13,15 @@ LINES: dict[str, str] = {
     "guide.check": "A short check, at most eight questions. Saying you don't know is always fine.",
     "guide.time": "How much time do you have each week? Say it however you like.",
     "guide.voice": "How should I talk to you?",
+    # onboarding by voice (2026-11-30): what the guide says back. Fixed text, so they are spoken by reference
+    "onb.talk": "Okay, I'll talk you through it. Hold the mic, or turn on hands-free, and say what you see on screen.",
+    "onb.picked": "Got it. Say next when you're ready.",
+    "onb.agreed": "Thanks. Say next to start.",
+    "onb.filled": "Got it. Say next if that's right.",
+    "onb.which": "Which one? I've highlighted them.",
+    "onb.no_match": "Sorry, I didn't get that. Say an option's name, or next.",
+    "onb.no_match_again": "You can also tap it. The things you can say are under the mic.",
+    "onb.help": "Say what you see on screen, like an option's name. Or say next, back, or skip.",
     # the voice agent
     "voice.cancelled": "Okay, nothing changed.",
     "voice.expired": "I didn't hear a confirm, so nothing changed.",
@@ -23,8 +32,11 @@ LINES: dict[str, str] = {
     "voice.declined": "Noted. I won't suggest that again.",
     "voice.nothing_open": "There's nothing waiting for you right now.",
     "voice.stopped": "Okay.",
+    "voice.not_heard": "Sorry, I didn't catch that.",
     "voice.say_confirm": "Say confirm, or tap Confirm. Say cancel to stop.",
     "voice.say_yes": "Say yes, or tap Confirm. Say cancel to stop.",
+    "move.opening": "Opening it now.",
+    "move.staying": "Okay, staying here.",
     "nudge.dismissed": "Okay, later.",
     "nudge.stopped": "Okay, I'll keep quiet for the rest of this session.",
 }

@@ -84,7 +84,7 @@ function Entry({ e, sid, onDone, newest }: { e: PlanLogEntry; sid: string; onDon
   const status =
     e.status === "put_back" ? C.alreadyBack : e.status === "changed_again" ? C.changedAgain : null
   return (
-    <div className="flex flex-col gap-2 rounded-lg border p-3">
+    <div className="flex flex-col gap-2 rounded-lg border p-3" data-ai-id={`plan.change.${e.version}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="text-sm font-medium">{e.what}</p>
         <span className="text-xs text-muted-foreground">

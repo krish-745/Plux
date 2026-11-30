@@ -33,7 +33,7 @@ To compare runs, filter traces by name `evals` and plot the `pass` or `measured`
 | --- | --- | --- |
 | Model calls through LiteLLM | Model, tokens, cost, latency, prompt version, schema repairs (text only with `content=True`) | T016, stream 6 (`app/llm/`, `kb/src/kb/llm.py`) |
 | Backend: API requests, workers, admin edits, frontend events via the API | One trace per request, linked worker traces; trace id in the JSON logs | T017, stream 7 |
-| Retrieval gold set (50 queries) | One `retriever` observation per query; recall@5, keyword vs hybrid as dataset runs | T018, stream 2 |
+| Retrieval gold set | Built for the note search: `python -m evals.retrieval_port` sends one `retriever` observation per row, scored `hit_at_3`, `in_pool` or `leak` (`evals/retrieval_port/README.md`). Not run against a live server yet | T018, stream 2 |
 | OCR gold pages | Word F1 per page; page hash only, never the image or text | T018, stream 2 |
 | Simulated students | One session per student, so a whole semester can be replayed | stream 2 |
 | Planner, adaptation | `check(plan)` violations, same-input-same-plan, expected Change per event | stream 5 |

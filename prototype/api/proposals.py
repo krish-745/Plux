@@ -3,7 +3,7 @@
 A proposal is a stored row, checked by a dry run on a copy of the student before anyone sees it (CHG-05), and applied
 by the engine's own commands. Whether it needs a tap at all is decided by control.decide (§4.7.1):
 - invalid     no card; the reply names the rule that blocks it and the nearest valid option (PROF-08);
-- ask         a Change card: Approve, Not this (with a one-tap reason), Tell me more (CHG-04);
+- ask         a Change card: Accept, Reject (with a one-tap reason), Tell me more (CHG-04);
 - apply_undo  applied at once, with Undo on the reply and Put back in the log.
 Approving re-checks the plan version: if the plan moved, the old card goes stale and a fresh preview is shown.
 Declining records the reason as a `goals` memory through the gate (CHG-06), so the Professor doesn't ask again.

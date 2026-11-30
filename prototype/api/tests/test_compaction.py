@@ -185,3 +185,108 @@ def test_a_job_queued_in_a_rolled_back_transaction_does_not_exist(client):
         cur.execute("SELECT count(*) AS n FROM p1_jobs WHERE key='rolled-back'")
         assert cur.fetchone()["n"] == 0
     assert psycopg  # imported for the driver's transaction semantics
+
+
+# ---------------- background memory (part 3 §3.5) ----------------
+
+class _AskLLM(_JSONLLM):
+    """Records what the summarise call was asked, and answers with fixed memory candidates."""
+
+    def __init__(self, out: dict):
+        super().__init__(out)
+        self.seen: list[dict] = []
+
+    def json(self, kind, *, system, user, schema, name, model=None):
+        self.seen.append({"system": system, "body": json.loads(user)})
+        return json.dumps(self.out)
+
+
+def _chat(tid: str, sid: str, n: int = 24) -> None:
+    """Short student turns (under the paste limit) and long replies, so turns leave the recent window."""
+    with db.cursor() as cur:
+        for i in range(n):
+            role, body = (("student", "I study best in the evenings, after 8pm.") if i % 2 == 0 else
+                          ("professor", "Stacks push and pop at one end. " * 50))
+            cur.execute("INSERT INTO p1_turns (student_id, session_id, role, text, thread_id, kind) "
+                        "VALUES (%s,%s,%s,%s,%s,'main')", (sid, tid, role, body, tid))
+
+
+_EVENINGS = {"summary": {h: "none" for h in context.HEADINGS}, "session_note": "",
+             "memories": [{"op": "add", "type": "learning", "name": "studies-evenings",
+                           "description": "Studies best in the evenings, after 8pm",
+                           "body": "You study best in the evenings, after 8pm.", "said": True}]}
+
+
+def test_compaction_asks_for_memories_and_saves_them_through_the_gate(client, monkeypatch):
+    import prototype.api.llm as llm
+    from prototype.api import memory_store
+
+    sid = _sid(27)
+    th = _thread(sid)
+    _chat(th["id"], sid)
+    fake = _AskLLM(_EVENINGS)
+    monkeypatch.setattr(llm, "get_llm", lambda: fake)
+    got = context.compact(th["id"], force=True)
+    assert got and got["by"] == "model"
+    ask = fake.seen[-1]
+    assert ask["body"]["want_memories"] is True and "existing_memories" in ask["body"]
+    assert "propose at most 2" in ask["system"]
+    saved = [r for r in memory_store.rows(sid) if r["name"] == "studies-evenings"]
+    assert saved and saved[0]["origin"] == "stated"
+
+
+def test_paused_memory_is_not_asked_and_nothing_is_saved(client, monkeypatch):
+    import prototype.api.llm as llm
+    from prototype.api import memory_store
+
+    sid = _sid(28)
+    th = _thread(sid)
+    _chat(th["id"], sid)
+    memory_store.set_paused(sid, True)
+    try:
+        fake = _AskLLM(_EVENINGS)
+        monkeypatch.setattr(llm, "get_llm", lambda: fake)
+        context.compact(th["id"], force=True)
+        assert fake.seen[-1]["body"]["want_memories"] is False
+        assert "existing_memories" not in fake.seen[-1]["body"]
+    finally:
+        memory_store.set_paused(sid, False)
+    assert not [r for r in memory_store.rows(sid, ("active", "proposed")) if r["name"] == "studies-evenings"]
+
+
+def test_a_rebuild_after_forget_does_not_mine_memories_again(client, monkeypatch):
+    import prototype.api.llm as llm
+
+    sid = _sid(29)
+    th = _thread(sid)
+    _chat(th["id"], sid)
+    fake = _AskLLM(_EVENINGS)
+    monkeypatch.setattr(llm, "get_llm", lambda: fake)
+    got = context.compact(th["id"], force=True, rebuild=True)
+    assert fake.seen[-1]["body"]["want_memories"] is False and got["memories"] == []
+
+
+def test_closing_a_thread_queues_a_memory_tidy(client):
+    sid = _sid(30)
+    th = _thread(sid)
+    _add(th["id"], sid, 6, chars=80)
+    with db.cursor() as cur:
+        cur.execute("DELETE FROM p1_jobs WHERE kind='memory_tidy' AND key=%s", (sid,))
+    assert threads.close(th["id"], "new_chat")
+    jobs.run_pending()
+    with db.cursor() as cur:
+        cur.execute("SELECT status FROM p1_jobs WHERE kind='memory_tidy' AND key=%s", (sid,))
+        r = cur.fetchone()
+    assert r and r["status"] == "done"
+
+
+def test_an_unknown_window_warns_once_and_falls_back(monkeypatch, caplog):
+    from prototype.api.modeldoor import capabilities as caps
+
+    monkeypatch.setattr(caps, "capabilities", lambda m: {})
+    monkeypatch.setattr(context, "_WARNED_WINDOW", set())
+    monkeypatch.delenv("LLM_CONTEXT_WINDOW", raising=False)
+    with caplog.at_level("WARNING", logger="funda.context"):
+        assert context.window_of("openrouter/openai/not-a-real-model") == 8192
+        context.window_of("openrouter/openai/not-a-real-model")
+    assert sum("LLM_CONTEXT_WINDOW is unset" in r.message for r in caplog.records) == 1

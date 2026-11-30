@@ -61,8 +61,8 @@ def test_the_named_course_is_never_its_own_surprise_and_no_delta_means_unknown()
     ("reject_course", "student_ui", "", {"code": "CSX06"}, None, "apply_undo"),  # case 3, inverse exists
     ("change_goal", "student_request", "switch me to AI", {"goal_id": "GOAL_AI"}, DELTA, "ask"),  # case 4
     ("set_hours", "professor", "", {"hours_per_week": 6}, DELTA, "ask"),  # case 5
-    ("set_hours", "student_request", "cut my hours to 6", {"hours_per_week": 6}, CLEAN, "apply_undo"),  # case 6
-    ("set_hours", "student_request", "cut my hours to six", {"hours_per_week": 6}, CLEAN, "apply_undo"),
+    ("set_hours", "student_request", "cut my hours to 6", {"hours_per_week": 6}, CLEAN, "ask"),  # case 6 off by default
+    ("set_hours", "student_request", "cut my hours to six", {"hours_per_week": 6}, CLEAN, "ask"),
     ("set_hours", "student_request", "fewer hours please", {"hours_per_week": 6}, CLEAN, "ask"),  # case 7: inexact
     ("reject_course", "student_request", "drop CSX06", {"code": "CSX06"},
      {**DELTA, "moved_courses": [{"course": "MA204"}]}, "ask"),  # case 7: a surprise
@@ -73,11 +73,15 @@ def test_the_eight_cases(kind, origin, text, payload, delta, expected):
     assert ctl == expected
 
 
-def test_case_6_switch_off_makes_exact_requests_ask(monkeypatch):
-    monkeypatch.setenv("CONTROL_CHAT_APPLY_UNDO", "0")
-    ctl, _ = control.decide("set_hours", "student_request", "cut my hours to 6", {"hours_per_week": 6},
-                            {"valid": True, "delta": CLEAN})
-    assert ctl == "ask"
+def test_chat_changes_ask_by_default_and_case_6_is_opt_in(monkeypatch):
+    """A plan change asked for in chat always waits for Accept or Reject (TIER-2), unless the switch turns case 6 on."""
+    monkeypatch.delenv("CONTROL_CHAT_APPLY_UNDO", raising=False)
+    args = ("set_hours", "student_request", "cut my hours to 6", {"hours_per_week": 6}, {"valid": True, "delta": CLEAN})
+    assert control.decide(*args)[0] == "ask"
+    monkeypatch.setenv("CONTROL_CHAT_APPLY_UNDO", "1")
+    assert control.decide(*args)[0] == "apply_undo"
+    assert control.decide("set_hours", "student_request", "cut my hours to six", {"hours_per_week": 6},
+                          {"valid": True, "delta": CLEAN})[0] == "apply_undo"
 
 
 def test_surprise_words_name_only_what_fired():

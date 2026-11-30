@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-SCREENS = ("today", "plan", "practise", "you", "start", "board")
+SCREENS = ("today", "plan", "practise", "you", "start", "board", "mock")
 VIEWS = ("path", "semester", "week", "history")
 _ITEM = re.compile(r"^[\w:.\-]{1,120}$")
 
@@ -52,6 +52,11 @@ def validate(w, sid: str, raw: dict | None) -> dict:
     mins = raw.get("minutes")
     if isinstance(mins, int) and not isinstance(mins, bool) and 1 <= mins <= 600:
         out["minutes"] = mins
+    from prototype.api import copilot  # Part 9 §9.3: the moves this screen declares, checked
+
+    av = copilot.validate_available(raw.get("available"), out.get("screen"))
+    if av:
+        out["available"] = av
     return out
 
 
@@ -88,6 +93,10 @@ def for_model(w, sid: str, pg: dict) -> dict:
     if pg.get("item_id"):
         out["question_open"] = True  # the id itself stays out of the prompt
     out["showing"] = showing(w, sid, pg)
+    if pg.get("available"):
+        from prototype.api import copilot
+
+        out["can_show"] = copilot.for_model(pg["available"])
     return out
 
 

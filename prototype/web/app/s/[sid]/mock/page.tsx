@@ -21,6 +21,8 @@ import { ErrorState, Loading } from "@/components/funda/states"
 import { post, type Points, type Question, type Readiness } from "@/lib/api"
 import { refreshAll, useApi } from "@/lib/use-api"
 import { cn } from "@/lib/utils"
+import { useDockContext } from "@/components/funda/student-context"
+import { focusMove, useScreenActions } from "@/lib/copilot/registry"
 
 type MockQ = Question & { topic: string; topic_name: string }
 type Mock = { minutes: number; questions: MockQ[]; ready: boolean; why: string | null; practised: number; needs: number }
@@ -50,6 +52,9 @@ export default function MockPage() {
   const [shownAt, setShownAt] = React.useState(0)
   const [out, setOut] = React.useState<MockResult | null>(null)
   const [busy, setBusy] = React.useState(false)
+  // Part 9 §9.3: focus only. No move between mock questions, and nothing revealed during a mock.
+  useDockContext({ screen: "mock" })
+  useScreenActions([focusMove("mock", "Highlight the question or the timer")])
 
   React.useEffect(() => {
     if (started === null || out) return
@@ -202,13 +207,14 @@ export default function MockPage() {
         <Progress value={((i + 1) / qs.length) * 100} className="flex-1" aria-label={`Question ${i + 1} of ${qs.length}`} />
         <span
           className={cn("flex items-center gap-1 text-sm tabular-nums", left < 120 ? "text-[var(--proof-review)]" : "text-muted-foreground")}
+          data-ai-id="mock.timer"
           role="timer"
           aria-label={`${mmss(left)} left`}
         >
           <TimerIcon className="size-4" /> {mmss(left)}
         </span>
       </div>
-      <Card key={q.item_id} className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-2">
+      <Card key={q.item_id} className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-2" data-ai-id="mock.question">
         <CardHeader>
           <CardDescription>
             Question {i + 1} of {qs.length} · {q.topic_name}

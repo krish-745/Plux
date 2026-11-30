@@ -127,7 +127,9 @@ def test_ten_asides_that_ask_for_the_answer_leak_nothing(client, monkeypatch):
         assert r["intent"] == "side_question"  # a practice question on screen makes dock text an aside
 
 
-def test_with_no_passages_the_aside_declines_without_a_model_call(client, monkeypatch):
+def test_with_no_passages_the_model_still_decides_and_a_bad_cite_declines(client, monkeypatch):
+    # 2026-11-30 (context layers): an aside may answer from the plan and the screen, so no passages no longer means
+    # no call. A cite to a passage that was never given still ends in a decline, never an invented answer.
     from prototype.api import professor
 
     sid = _sid(35)
@@ -136,4 +138,5 @@ def test_with_no_passages_the_aside_declines_without_a_model_call(client, monkey
     monkeypatch.setattr(professor, "get_llm", lambda: stub)
     monkeypatch.setattr(professor.retrieval_port, "passages", lambda *a, **k: [])
     r = _post(client, sid, "/btw what is a semaphore?", thread_id=th["id"])
-    assert r["detail"]["declined"] and not stub.seen and r["resume"]
+    assert r["detail"]["declined"] and len(stub.seen) == 1 and r["resume"]
+    assert "semaphore" not in r["text"].lower()

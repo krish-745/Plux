@@ -18,6 +18,7 @@ Results print to the terminal and go to `evals/out/results.json` (gitignored) so
 | `measures.py` | The 13 measures of PRD section 13, each a number or an honest "not wired" | Trail findings |
 | `adapters/engine.py` | Imports stream 5's engine from `ENGINE_PATH`; never copies it | M-07 now; M-03..M-06, M-09 later |
 | `scorecard.py`, `plans/scorecard.yaml` | Picks a winner among an experiment's arms: gates, weights per PS line, seed-noise ties, veto, simplest-arm tie-break, ±10 weight sensitivity. **Proposed**, see `plans/4c-engine-master-plan.md` §14. `python -m evals.scorecard <results.json>` | T010 reports |
+| `retrieval_port/` | Retrieval gold set: 86 on-topic and 60 off-topic questions, scored in code against the note search; bars and Langfuse tracing in its README. Suite `retrieval_port` | tech-1, tech-3 |
 | `tracing.py`, `langfuse/` | Optional Langfuse traces of every run (dev only). Tests in `tests/test_tracing.py` | Every stream, once each opts in |
 
 ## The simulator (sim-1)

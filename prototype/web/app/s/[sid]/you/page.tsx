@@ -20,6 +20,8 @@ import { Heatmap, StreakPoints } from "@/components/funda/progress-bits"
 import { Buddy } from "@/components/funda/buddy"
 import { MemoryPanel } from "@/components/funda/memory-panel"
 import { SpeechCard } from "@/components/funda/speech-card"
+import { CopilotCard } from "@/components/funda/copilot-card"
+import { focusMove, useScreenActions } from "@/lib/copilot/registry"
 import { Milestones, ProofRoad, milestones, proofLeft, proofShare } from "@/components/funda/celebrate"
 import type { Points } from "@/lib/api"
 
@@ -88,6 +90,7 @@ export default function YouPage() {
   const { data: pts } = useApi<Points>(`students/${sid}/progress`)
   const [filter, setFilter] = React.useState("goal")
   useDockContext({ screen: "you" })
+  useScreenActions([focusMove("you", "Highlight your memories, readiness, voice or screen-move settings")])
 
   if (error) return <ErrorState error={error} onRetry={reload} />
   if (!data) return <Loading step="Reading your answers and what they show…" />
@@ -206,7 +209,7 @@ export default function YouPage() {
             </CardContent>
           </Card>
         )}
-        <Card>
+        <Card data-ai-id="you.readiness">
           <CardHeader>
             <CardDescription>Ready for {r.goal}</CardDescription>
             <CardTitle className="num font-heading text-2xl">{r.has_topic_map ? pct(r.proven_share) : "Not measured"}</CardTitle>
@@ -258,8 +261,13 @@ export default function YouPage() {
           </CardContent>
         </Card>
 
-        <MemoryPanel sid={sid} />
-        <SpeechCard sid={sid} />
+        <div data-ai-id="you.memory">
+          <MemoryPanel sid={sid} />
+        </div>
+        <div data-ai-id="you.speech">
+          <SpeechCard sid={sid} />
+        </div>
+        <CopilotCard />
       </aside>
     </div>
   )

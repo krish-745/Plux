@@ -24,6 +24,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { PathView } from "@/components/funda/path-view"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { useRunAction } from "@/components/funda/actions"
+import { PendingChanges } from "@/components/funda/pending-changes"
 import { PlanLog } from "@/components/funda/plan-log"
 import { SourceChips } from "@/components/funda/source-chip"
 import { StageBCard } from "@/components/funda/stage-b-card"
@@ -31,6 +32,10 @@ import { ErrorState, Loading } from "@/components/funda/states"
 import { useDockContext, useStudent } from "@/components/funda/student-context"
 import { pct, type Course, type Goal, type OptionRow, type SemesterPlan, type WeekPlan } from "@/lib/api"
 import { useApi } from "@/lib/use-api"
+import { focusMove, useScreenActions } from "@/lib/copilot/registry"
+
+/** A data-ai-id part: letters, digits, _ and - only, as the server's check allows (Part 9 §9.3). */
+const aiPart = (s: string) => s.replace(/[^\w-]/g, "_").slice(0, 40)
 
 function DropCourse({ c }: { c: Course }) {
   const run = useRunAction()
@@ -103,7 +108,11 @@ function SemesterTab({ sid }: { sid: string }) {
         </Alert>
       )}
       {sems.map((s) => (
-        <Card key={s.semester} className={s.current ? "ring-2 ring-primary/25" : undefined}>
+        <Card
+          key={s.semester}
+          className={s.current ? "ring-2 ring-primary/25" : undefined}
+          data-ai-id={`plan.semester.${s.semester}`}
+        >
           <CardHeader>
             <CardTitle className="font-heading text-lg">Semester {s.semester}</CardTitle>
             <CardDescription className="num">
@@ -157,6 +166,7 @@ function WeekTab({ sid }: { sid: string }) {
         {data.blocks.map((b) => (
           <Item
             key={b.topic}
+            data-ai-id={`plan.week.${aiPart(b.topic)}`}
             variant="outline"
             render={b.assessed ? <Link href={`/s/${sid}/practise/${b.topic}`} /> : undefined}
           >
@@ -332,12 +342,22 @@ function PlanInner() {
   const router = useRouter()
   const tab = params.get("tab") ?? "path"
   useDockContext({ screen: "plan", view: tab })
+  useScreenActions([
+    {
+      type: "open_tab",
+      describe: "Switch the plan tab",
+      args: { tab: ["week", "semester", "history"] },
+      run: ({ tab: t }) => router.replace(`/s/${sid}/plan?tab=${t}`, { scroll: false }),
+    },
+    focusMove("plan", "Highlight a semester, a topic this week or a change"),
+  ])
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
       <section className="flex flex-col gap-4" aria-labelledby="plan-h">
         <h1 id="plan-h" className="text-3xl font-semibold">
           Your plan
         </h1>
+        <PendingChanges />
         <Tabs value={tab} onValueChange={(v) => router.replace(`/s/${sid}/plan?tab=${v}`, { scroll: false })}>
           <TabsList>
             <TabsTrigger value="path">Path</TabsTrigger>

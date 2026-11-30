@@ -74,6 +74,39 @@ def _conv(mod: str):
     return run
 
 
+def qgen(**_) -> dict:
+    """Question generation G2, code tier: 20 good items and 8 code-made mutant types, no model call
+    (docs/architecture/question-generation/README.md §1, step 1). `python -m evals.qgen --live` is the model tier."""
+    from evals.qgen.run import code_tier
+
+    return code_tier()
+
+
+def retrieval_port(**_) -> dict:
+    """Retrieval gold (evals/retrieval_port/README.md): check_gold on the gold files, then the port's hits and leaks at
+    the shipped floors against BARS. Needs the compose db with vectors loaded and EMBEDDING_MODEL (one embedding per
+    row, about 150, cached after the first run). Not in --quick."""
+    env = {**os.environ, "PYTHONPATH": str(ROOT), "PYTHONDONTWRITEBYTECODE": "1"}
+    from evals.retrieval_port.run import GOLDS, OFFS
+
+    files = [str(f) for f in GOLDS if f.exists()] + [a for f in OFFS if f.exists() for a in ("--off", str(f))]
+    c = subprocess.run([sys.executable, "-m", "evals.retrieval_port.check_gold", *files], cwd=ROOT,
+                       capture_output=True, text=True, env=env)
+    if "Traceback" in c.stderr:  # no database, say: a SKIP, said plainly
+        return {"status": "SKIP", "summary": "check_gold: " + c.stderr.strip().splitlines()[-1][:200]}
+    if c.returncode == 1:
+        return {"status": "FAIL", "summary": "check_gold: " + " | ".join(c.stdout.strip().splitlines()[:3])[:300]}
+    if c.returncode != 0:
+        return {"status": "SKIP", "summary": (c.stderr.strip().splitlines() or ["check_gold could not run"])[-1][:200]}
+    r = subprocess.run([sys.executable, "-m", "evals.retrieval_port"], cwd=ROOT, capture_output=True, text=True,
+                       env=env)
+    if r.returncode == 2 or "Traceback" in r.stderr:
+        return {"status": "SKIP", "summary": (r.stderr.strip().splitlines() or ["no vectors"])[-1][:200]}
+    lines = {ln.split(":", 1)[0]: ln.split(":", 1)[1].strip() for ln in r.stdout.splitlines() if ":" in ln}
+    return {"status": "PASS" if r.returncode == 0 else "FAIL",
+            "summary": f"shipped {lines.get('shipped', '?')[:160]}; bars {lines.get('bars', '?')[:120]}"}
+
+
 SUITES = {
     "onboarding": onboarding,
     "professor_gold": _slot("professor_gold", "the Professor gold set (E4)"),
@@ -86,5 +119,10 @@ SUITES = {
     "proposals": _conv("proposals"),  # Part 4 §4.3: 12 scenarios, bar 12 of 12
     "changelog": _conv("changelog"),  # Part 4 §4.7.4: 10 scenarios, bar 10 of 10
     "voice": _conv("voice"),  # Part 5 v3 §5.10 T2: 14 confirmation scenarios, bar 14 of 14
+    "qgen": qgen,  # question generation G2 code tier: good items pass, code mutants caught 100%
+    "retrieval_port": retrieval_port,  # retrieval gold: hits at 3, pool recall, leaks at the shipped floors
+    "copilot": _conv("copilot"),  # Part 9 §9.7 V-copilot: 20 cases, moves 11 of 12, changes 4 of 4, hostile 4 of 4
+    "routing": _conv("routing"),  # V-routing: 38 code rows; plan questions never sent to the notes (2026-11-30)
+    "context_scope": _conv("context_scope"),  # a question open: plan/progress asks answered, never the answer leaked
 }
-QUICK = ("injection",)  # plus the harness's own students and events checks, run in evals/__main__.py
+QUICK = ("injection", "qgen")  # plus the harness's own students and events checks, run in evals/__main__.py

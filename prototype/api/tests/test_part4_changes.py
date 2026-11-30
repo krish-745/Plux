@@ -67,17 +67,16 @@ def test_a_compulsory_course_is_invalid_with_no_card(client):
 
 # ---------------- proposals and the ask/undo rule ----------------
 
-def test_an_exact_hours_request_applies_with_undo_and_is_logged(client):
+def test_an_exact_hours_request_waits_for_approval_then_is_logged(client):
     w = _w()
     sid = _sid(72)
     h = w.profile(sid).weekly_hours_available
     new = 6.0 if h != 6 else 7.0
     out = proposals.create(w, sid, "set_hours", {"hours_per_week": new}, origin="student_request",
                            reason="set hours", request_text=f"set my hours to {new:g}")
-    assert out["status"] in ("applied", "proposed")
-    if out["status"] == "proposed":  # a preview with a surprise asks instead (case 7)
-        assert out["card"]["control"] == "ask" and out["card"]["surprise"]
-        out = proposals.approve(w, sid, out["id"])
+    assert out["status"] == "proposed" and out["card"]["control"] == "ask"  # chat changes always ask (case 6 off)
+    assert w.profile(sid).weekly_hours_available == h  # nothing moved before the tap
+    out = proposals.approve(w, sid, out["id"])
     assert w.profile(sid).weekly_hours_available == new
     m = planlog.meta(sid)[out["version"]]
     assert m["kind"] == "set_hours" and m["inputs_before"]["weekly_hours_available"] == h

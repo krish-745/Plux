@@ -253,6 +253,43 @@ def test_vectors_seed_round_trip(vecs, tmp_path):
     assert _q("SELECT item_id, embedding::text AS e FROM kg_vectors WHERE model = 'fake@64' ORDER BY 1 LIMIT 50") == before
 
 
+def test_note_parts_embed_resume_go_stale_and_round_trip(vecs, tmp_path):
+    """Part vectors (migration 014) follow the item rules: the start-up stop leaves them for later, a second pass
+    embeds only what's left, an edited part goes stale, and the part seed loads back the same rows."""
+    from kb import vectors
+    assert vecs["first"]["parts_embedded"] == 0  # stop() had already fired on the items
+    with psycopg.connect(vecs["dsn"]) as c:
+        left = len(vectors.missing_parts(c, "fake@64"))
+        assert left and vectors.embed_missing_parts(c, "fake@64", fake_embed, batch=500) == left
+        assert vectors.missing_parts(c, "fake@64") == []
+        note, ord_ = c.execute("SELECT note_id, ord FROM kg_note_parts ORDER BY 1, 2 LIMIT 1").fetchone()
+        c.execute("UPDATE kg_note_parts SET part_text = part_text || ' edited' WHERE note_id = %s AND ord = %s",
+                  (note, ord_))
+        assert (note, ord_) in {(n, o) for n, o, _, _ in vectors.missing_parts(c, "fake@64")}
+        c.rollback()
+        before = c.execute("SELECT note_id, ord, embedding::text FROM kg_part_vectors WHERE model = 'fake@64' "
+                           "ORDER BY 1, 2 LIMIT 50").fetchall()
+        n = vectors.export_parts(c, "fake@64", tmp_path / "p.gz")
+        c.execute("DELETE FROM kg_part_vectors WHERE model = 'fake@64'")
+        assert vectors.load_parts(c, "fake@64", tmp_path / "p.gz") == n
+        assert c.execute("SELECT note_id, ord, embedding::text FROM kg_part_vectors WHERE model = 'fake@64' "
+                         "ORDER BY 1, 2 LIMIT 50").fetchall() == before
+
+
+def test_a_note_is_found_by_the_part_that_answers(vecs):
+    """The part list ranks a note by its best part: a question worded like a later part of a long note finds it first,
+    and passages() fuses that list (no new embedding call: the same question vector)."""
+    from kb import vectors
+    with psycopg.connect(vecs["dsn"]) as c:
+        vectors.embed_missing_parts(c, "fake@64", fake_embed, batch=500)
+    row = _q("""SELECT p.note_id, p.part_text, n.graph FROM kg_note_parts p JOIN kg_nodes n ON n.id = p.note_id
+                WHERE p.ord > 0 AND n.graph = 'cs' AND length(p.part_text) > 400 ORDER BY p.note_id, p.ord LIMIT 1""")[0]
+    qv = retrieve.question_vector(row["part_text"][:600])
+    with db.cursor() as cur:
+        assert retrieve._part_note_ids(cur, qv, ["cs", "common"])[0] == row["note_id"]
+    assert row["note_id"] in [p["id"] for p in retrieve.passages("cs", row["part_text"][:600], skills=[], k=10, qv=qv)]
+
+
 def test_find_nodes_fuses_both_lists(vecs):
     rows = retrieve.find_nodes("cs", "binary search tree insertion and deletion", 10)
     assert rows and {r["kind"] for r in rows} <= {"skill", "topic", "course", "area"} and all(r["level"] in (1, 2, 3) for r in rows)

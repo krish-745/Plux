@@ -71,6 +71,9 @@ async def lifespan(app: FastAPI):
     memory_store.load_seed()
     vectors.backfill()  # memory v2: rows lacking a vector for the current model (a no-op while vectors are off)
     jobs.enqueue("spoken_cleanup", "daily", delay_s=3600)  # Part 5: spoken lines live a day
+    from prototype.api.speech import config as speech_cfg
+
+    threading.Thread(target=speech_cfg.startup_check, daemon=True).start()  # v4 §5.3: Indus asked for but not there
     jobs.start()  # Part 2 §2.9: compaction, thread close (off under tests: P1_JOBS_WORKER=0)
     yield
     jobs.stop()
@@ -524,6 +527,7 @@ class PageReq(BaseModel):
     step: dict | None = None
     open_change: int | None = None
     minutes: int | None = None
+    available: list[dict] | None = Field(None, max_length=8)  # Part 9 §9.3: the moves the screen declares
 
 
 class VoiceReq(BaseModel):
@@ -533,6 +537,7 @@ class VoiceReq(BaseModel):
     playing: bool = False
     pending_id: int | None = None
     focused: dict | None = None  # {kind, id}: the card highlighted on screen
+    suggestion: dict | None = None  # {type, label}: a "See plan history?" card waiting under the last reply
 
 
 class TurnReq(BaseModel):
@@ -556,6 +561,9 @@ def _turn_kwargs(body: TurnReq) -> dict:
     if voice and voice.get("focused") is not None:  # only {kind, id}, as strings
         f = voice["focused"]
         voice["focused"] = {"kind": str(f.get("kind", ""))[:20], "id": str(f.get("id", ""))[:20]}
+    if voice and voice.get("suggestion") is not None:  # only {type, label}, as short strings
+        s = voice["suggestion"]
+        voice["suggestion"] = {"type": str(s.get("type", ""))[:20], "label": str(s.get("label", ""))[:80]}
     return {"thread_id": body.thread_id, "mode": body.mode, "client_turn_id": body.client_turn_id,
             "modality": body.modality, "page_ctx": body.page.model_dump(exclude_none=True) if body.page else None,
             "voice": voice}
@@ -918,7 +926,7 @@ def plan_log_stats() -> dict:
     return planlog.stats()
 
 
-# ---------------- Part 5 v3: speech in, the voice out, decisions by voice ----------------
+# ---------------- Part 5 v3/v4: speech in, the voice out, decisions by voice ----------------
 
 @app.get("/api/speech/config")
 def speech_config() -> dict:
@@ -952,26 +960,61 @@ def speech_tts_fixed(ref: str = Query(..., pattern="^tpl:[a-z_.]+$")):
     return _tts_response(ref, None)
 
 
+def _say_response(ref: str, sid: str | None) -> dict:
+    from prototype.api.speech import spoken
+
+    got = spoken.resolve(ref, sid)
+    if got is None:
+        raise HTTPException(404, "nothing to say for that ref")
+    return {"say": got[0], "lang": got[1]}
+
+
+@app.get("/api/students/{sid}/speech/say")
+def speech_say(sid: str, ref: str = Query(..., max_length=80)) -> dict:
+    """Part 5 v4 §5.5: the stored text of a line, for the browser's own voice (Kokoro). By reference only, like the
+    tts route: the voice still says only what the server stored."""
+    return _say_response(ref, _sid(sid))
+
+
+@app.get("/api/speech/say")
+def speech_say_fixed(ref: str = Query(..., pattern="^tpl:[a-z_.]+$")) -> dict:
+    return _say_response(ref, None)
+
+
 class SpeechPrefs(BaseModel):
     speech_on: bool | None = None
     speech_lang: str | None = Field(None, pattern="^(en|hi)$")
     speech_light: bool | None = None
     voice_mode: str | None = Field(None, pattern="^(hold|hands_free)$")
+    voice_patience: str | None = Field(None, pattern="^(quick|normal|patient)$")  # hands-free: how long a pause may be
 
 
 @app.get("/api/students/{sid}/speech")
 def speech_prefs(sid: str) -> dict:
+    from prototype.api.speech.config import get_speech_settings
+
+    default_on = get_speech_settings().default_on
     with db.cursor() as cur:
-        cur.execute("SELECT speech_on, speech_lang, speech_light, voice_mode FROM p1_instructions WHERE student_id=%s",
-                    (_sid(sid),))
+        cur.execute("SELECT speech_on, speech_chosen, speech_lang, speech_light, voice_mode, voice_patience "
+                    "FROM p1_instructions "
+                    "WHERE student_id=%s", (_sid(sid),))
         r = cur.fetchone()
-    return dict(r) if r else {"speech_on": False, "speech_lang": "en", "speech_light": False, "voice_mode": "hold"}
+    if not r:
+        return {"speech_on": default_on, "speech_lang": "en", "speech_light": False, "voice_mode": "hold",
+                "voice_patience": "normal"}
+    out = dict(r)
+    chosen = out.pop("speech_chosen")
+    if not chosen:  # Part 5 v4: SPEECH_DEFAULT_ON until the student turns speech on or off themselves
+        out["speech_on"] = default_on
+    return out
 
 
 @app.post("/api/students/{sid}/speech")
 def set_speech_prefs(sid: str, body: SpeechPrefs) -> dict:
     sid = _sid(sid)
     vals = body.model_dump(exclude_none=True)
+    if "speech_on" in vals:
+        vals["speech_chosen"] = True
     if vals:
         cols = ", ".join(vals)
         with db.cursor() as cur:
