@@ -178,7 +178,7 @@
 
 /* What Plux thinks you know: each card is an object, its proof word the one coloured thing on it. */
 .fa-bel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
-.fa-bel { display: grid; grid-template-rows: auto auto 1fr auto; gap: 4px; padding: 14px 16px 12px; border-radius: 22px; background: var(--row); border: 0.5px solid var(--row-line); animation: fa-rise 240ms var(--ease-settle) both; animation-delay: calc(min(var(--i), 8) * 30ms); }
+.fa-bel { display: grid; grid-template-rows: auto auto 1fr auto; gap: 4px; padding: 14px 16px 12px; border-radius: 22px; background: var(--row); border: 0.5px solid var(--row-line); }
 .fa-bel-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .fa-bel-top b { font-size: 16px; line-height: 21px; font-weight: 700; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .fa-word { flex: none; padding: 2px 9px; border-radius: 80px; font-size: 12.5px; line-height: 18px; font-weight: 700; background: rgb(255 255 255 / 0.06); color: var(--soft); }
@@ -197,7 +197,7 @@
 .fa-ring svg { grid-row: 1; width: 64px; height: 64px; rotate: -90deg; }
 .fa-ring-track { fill: none; stroke: rgb(255 255 255 / 0.08); stroke-width: 6; }
 .fa-ring.is-waiting .fa-ring-track { stroke-dasharray: 2 5; stroke-linecap: round; }
-.fa-ring-fill { fill: none; stroke: var(--primary); stroke-width: 6; stroke-linecap: round; stroke-dasharray: var(--v) 1; animation: fa-ring 700ms var(--ease-settle) 120ms both; }
+.fa-ring-fill { fill: none; stroke: var(--primary); stroke-width: 6; stroke-linecap: round; stroke-dasharray: var(--v) 1; animation: fa-ring 300ms var(--ease-settle) 80ms both; }
 @keyframes fa-ring { from { stroke-dasharray: 0 1; } }
 .fa-ring-num { position: absolute; left: 16px; width: 64px; text-align: center; font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
 
@@ -247,7 +247,6 @@
 .fa-model select { height: 34px; padding: 0 10px; border-radius: 10px; background: var(--row); color: var(--text); border: 1px solid var(--row-line); font: inherit; }
 .fa-settings .mv-voice { margin-top: 18px; }
 @media (prefers-reduced-motion: reduce) {
-  .fa-bel { animation-name: fa-fade; }
   .fa-ring-fill { animation: none; }
 }
 
