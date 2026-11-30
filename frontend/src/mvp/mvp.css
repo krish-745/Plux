@@ -828,3 +828,30 @@
 .you.mv .mv-stats { box-shadow: var(--raised); }
 .you.mv .mv-stat small { color: rgb(var(--paper-rgb) / 0.72); }
 .you.mv .mv-stat dt { color: rgb(var(--paper-rgb) / 0.56); }
+
+/* ── Today, tightened (product-lead ask, 2026-11-30) ──
+   Plux's line says why; the rule is one tap away (HOME-09), the next gap sits beside the chips instead of under them,
+   and only Start is paper: the proposed change in the peek row is the raised material with an amber tag. */
+.home.mv-solo .mv-rule { position: relative; margin: 2px auto 14px; max-width: none; }
+.mv-rule-btn { min-height: 28px; padding: 0 10px; border-radius: 14px; font-size: 13px; font-weight: 600; color: rgb(var(--paper-rgb) / 0.62); text-decoration: underline dotted; text-underline-offset: 4px; text-decoration-color: rgb(var(--paper-rgb) / 0.35); transition: color 150ms ease; }
+@media (hover: hover) and (pointer: fine) { .mv-rule-btn:hover { color: var(--paper); } }
+.mv-rule-btn:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+.mv-rule-text { position: absolute; z-index: 5; left: 50%; top: calc(100% + 6px); width: max-content; max-width: 300px; padding: 10px 14px; border-radius: 14px; font-size: 13.5px; line-height: 1.4; text-align: left; color: var(--paper); background: var(--stock-up, #33302d); box-shadow: var(--raised); opacity: 0; translate: -50% -4px; scale: 0.97; pointer-events: none; transition: opacity 150ms ease, translate 200ms var(--ease-settle), scale 200ms var(--ease-settle); transform-origin: 50% 0; }
+.mv-rule:has(.mv-rule-btn:hover) .mv-rule-text, .mv-rule:has(.mv-rule-btn:focus-visible) .mv-rule-text, .mv-rule.pinned .mv-rule-text { opacity: 1; translate: -50% 0; scale: 1; }
+@media (prefers-reduced-motion: reduce) { .mv-rule-text { transition: opacity 150ms ease; translate: -50% 0; scale: 1; } }
+
+.home.mv-solo .mv-time { position: relative; }
+.home.mv-solo .mv-time-cap { position: absolute; left: calc(100% + 14px); top: 50%; translate: 0 -50%; margin: 0; white-space: nowrap; font-size: 13px; color: rgb(var(--paper-rgb) / 0.56); text-shadow: 0 0 10px var(--ground); }
+@media (max-width: 1100px) { .home.mv-solo .mv-time-cap { position: static; translate: none; } }
+.home.mv-solo .h-centre .pill.go { margin-top: 18px; }
+.home.mv-solo .mv-else { margin-top: 10px; }
+
+/* the peek row clears the Ask bar and the dock: they float over the last 190px */
+.home.mv-solo { padding-bottom: 200px; }
+.home.mv-solo .mv-peek { margin-top: 40px; }
+.mv-peek .mv-change { background: linear-gradient(180deg, var(--stock-up, #33302d), var(--stock, #2a2826)) padding-box, var(--rim, transparent) border-box; border: 1px solid transparent; color: var(--paper); box-shadow: var(--raised); }
+.mv-peek .mv-change p { color: rgb(var(--paper-rgb) / 0.72); }
+.mv-peek .mv-change .mv-tier, .mv-peek .mv-change[data-tier='3'] .mv-tier { color: var(--brand-amber, #d8a25e); }
+.mv-peek .mv-change .pill.small:not(.mv-quiet) { background: var(--key-gloss, none), var(--primary, var(--paper)); color: var(--ground); border: 0; box-shadow: var(--key, none); }
+.mv-peek .mv-change .pill.small.mv-quiet { color: rgb(var(--paper-rgb) / 0.72); border-color: transparent; background: transparent; }
+@media (hover: hover) { .mv-peek .mv-change .pill.small:not(.mv-quiet):hover { background: var(--key-gloss-hi, none), var(--primary, var(--paper)); } }

@@ -153,11 +153,7 @@ export default function HomeScreen() {
         <p key={mvp ? `${now.id}-words` : undefined} className={cx('h-words', { 'mv-swap': mvp })}>
           <Stream key={said} text={said} />
         </p>
-        {mvp && chosen && (
-          <p className="mv-rule" data-req="HOME-09">
-            <b>Why this one:</b> {RULE_WORD[chosen.why]} {phase === 'sprint' && <span>({PHASE_WORD[phase]})</span>}
-          </p>
-        )}
+        {mvp && chosen && <WhyThis rule={`${RULE_WORD[chosen.why]}${phase === 'sprint' ? ` (${PHASE_WORD[phase]})` : ''}`} />}
         {mvp ? (
           <TimeChips
             minutes={minutes}
@@ -361,5 +357,21 @@ function StartButton({ href, children }: { href: string; children: ReactNode }) 
         {Array.from({ length: WAVE_CELLS }, (_, i) => <i key={i}> </i>)}
       </span>
     </a>
+  )
+}
+
+/** HOME-09 on /mvp: the rule that picked the step, one tap away instead of a second paragraph under Plux's own words
+ * (R2, a reason said once). Hover or focus shows it; a click pins it. The sentence is always in the accessible name. */
+function WhyThis({ rule }: { rule: string }) {
+  const [pinned, setPinned] = useState(false)
+  return (
+    <p className={cx('mv-rule', { pinned })} data-req="HOME-09">
+      <button type="button" className="mv-rule-btn" aria-expanded={pinned} aria-describedby="mv-rule-text" onClick={() => setPinned((v) => !v)}>
+        Why this one?
+      </button>
+      <span id="mv-rule-text" className="mv-rule-text" role="note">
+        {rule}
+      </span>
+    </p>
   )
 }
