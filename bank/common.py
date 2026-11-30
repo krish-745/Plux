@@ -12,7 +12,8 @@ REQUIRED = ("id", "family", "format", "question_text", "answer", "solution", "te
 
 
 # Each family's questions load into one graph (D016: founder and design stand alone; Quant lives in cs, on common).
-FAMILY_GRAPH = {"numbers_cases": "founder", "founder_mcq": "founder", "design_mcq": "design", "design_cases": "design"}  # any other family is cs
+FAMILY_GRAPH = {"numbers_cases": "founder", "founder_mcq": "founder", "design_mcq": "design", "design_cases": "design",
+                "me_numeric": "me", "econ_numeric": "econ"}  # any other family is cs
 
 
 def graph_of(family: str) -> str:
@@ -22,7 +23,7 @@ def graph_of(family: str) -> str:
 @cache
 def leaf_skills(graph: str = "cs") -> frozenset:
     ids = set()
-    for g in (("cs", "common") if graph == "cs" else (graph,)):
+    for g in ((graph, "common") if graph in ("cs", "me", "econ") else (graph,)):  # these three sit on common
         rows = json.loads((ROOT / "seed_data" / "kg" / g / "kg_skills.json").read_text(encoding="utf-8"))
         ids |= {s["id"] for s in rows}
     return frozenset(ids)

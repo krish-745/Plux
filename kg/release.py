@@ -92,6 +92,7 @@ def manifest(version):
             ready = sum(len(tests[u]) >= 3 for u in units)
             goals.append({"goal": goal, "units": len(units), "units_with_3_machine_checked": ready,
                           "share": round(ready / len(units), 4) if units else 0.0})
+    queue = generation_queue(graphs, machine)
     return {
         "version": f"bank v{version}",
         "bank_sha": bank_sha(graphs),
@@ -102,8 +103,39 @@ def manifest(version):
                            "note": "the 04f §4 quality table comes from a person's verdicts on this sample (R-047, KG-19)"},
         "go_no_go": {"rule": "share of deep-goal units with 3 or more machine-checked items; 60% or more switches (04e §1)",
                      "goals": goals},
+        "generation_queue": queue,
         "bands": dict(sorted(bands.items())),
     }
+
+
+def generation_queue(graphs, machine, top=100):
+    """04f §3: per programme, priority = need x (1 + direct dependents) over skills with fewer than 3 machine-checked
+    items. need is the largest `needs` weight from the graph's goals; for a graph without goals (ME, Econ) it is
+    1 + the skill's dependents (requires is same- or earlier-semester by construction, so dependents come later)."""
+    edges = [e for g in graphs for e in read(g, "kg_edges")]
+    dependents, checked = Counter(), Counter()
+    for e in edges:
+        if e["type"] == "requires":
+            dependents[e["dst"]] += 1
+        elif e["type"] == "tests" and e["src"] in machine:
+            checked[e["dst"]] += 1
+    out = {}
+    for g in graphs:
+        if g == "common":  # its skills are queued by the programmes that use them
+            continue
+        goals = {r["id"] for r in read(g, "kg_goals")}
+        if goals:
+            need = {}
+            for e in read(g, "kg_edges"):
+                if e["type"] == "needs" and e["src"] in goals:
+                    need[e["dst"]] = max(need.get(e["dst"], 0), e["w"] or 0)
+        else:
+            need = {s["id"]: 1 + dependents[s["id"]] for s in read(g, "kg_skills")}
+        rows = sorted(({"skill": s, "priority": round(n * (1 + dependents[s]), 4), "need": n,
+                        "dependents": dependents[s], "machine_checked": checked[s]}
+                       for s, n in need.items() if checked[s] < 3 and n > 0), key=lambda r: (-r["priority"], r["skill"]))
+        out[g] = {"skills_below_3": len(rows), "top": rows[:top]}
+    return out
 
 
 def latest():

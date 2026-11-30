@@ -28,6 +28,10 @@ def test_skills_come_from_the_family_graph():
     founder = dict(BASE, id="g_numbers_cases_0001", family="numbers_cases", tests=[{"skill": "fnd_burn_rate_and_runway", "w": 1}])
     assert check_item(founder) == []
     assert check_item(dict(BASE, tests=[{"skill": "fnd_burn_rate_and_runway", "w": 1}]))  # a founder skill in a cs family
+    me = dict(BASE, id="g_me_numeric_0001", family="me_numeric", tests=[{"skill": "rankine_cycle_efficiency", "w": 1}])
+    assert check_item(me) == []
+    assert check_item(dict(me, tests=[{"skill": "matrix_operations", "w": 1}])) == []  # common skills count for me too
+    assert check_item(dict(me, tests=[{"skill": "nash_equilibrium", "w": 1}]))  # an econ skill in an me family
 
 
 def test_spread_needs_two_per_band():
