@@ -24,7 +24,7 @@ def independent_ratio(a, b):
 
 def test_items_and_sources():
     rows = generate(0)
-    assert len(rows) == len(ITEMS) == 159
+    assert len(rows) == len(ITEMS) == 184
     assert len({r['question_text'] for r in rows}) == len(rows)
     for row in rows:
         assert not check_item(row), (row['id'], check_item(row))
