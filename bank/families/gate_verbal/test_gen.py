@@ -26,3 +26,21 @@ def test_deterministic_output():
     encode = lambda items: ''.join(json.dumps(x, ensure_ascii=False, sort_keys=True) + '\n' for x in sorted(items, key=lambda x: x['id'])).encode()
     assert encode(generate()) == encode(generate())
     assert encode(generate()) == Path('bank/out/gate_verbal.jsonl').read_bytes()
+
+
+def test_round_two_keys():
+    # Independently reviewed answers, in question order.
+    expected = [
+        'slippery', 'concise', 'inconclusive', 'cautious', 'qualified', 'unsubstantiated',
+        'The extra room was full last Monday.',
+        'The first new-room attendance exceeded the old room capacity.',
+        'The amount in the first tank increased between the observations.',
+        'Notebook sales rose, but the cause is not established.',
+        'The observed changes differed between the two routes.',
+        'Most survey respondents from this firm reported cycling.',
+        'The new exhibit changed at the same time as the labels.',
+        'This tag is numbered.', 'This form is not approved.',
+        'Some cups on the shelf are not flexible.', 'Cube', 'The switch is off.',
+        'P cannot be released under the rule.', 'Z',
+    ]
+    assert [row['options']['ABCD'.index(row['answer'])] for row in generate()[20:]] == expected
