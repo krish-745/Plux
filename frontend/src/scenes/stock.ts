@@ -173,12 +173,160 @@ export const STOCK: Scene[] = [
       { id: 'ratio', label: 'Contrast ratio', any: ['ratio', 'contrast'] },
       { id: 'num', label: 'Knows the bar', any: ['4.5', '3 to 1', '3:1', 'aa'] }
     ] }
+  }),
+  /* BRD-21: one stock scene for each component of the wider library. */
+  s({
+    card: 'problem', kind: 'quote', title: 'Which line is the problem?',
+    data: { who: 'A second-year, on planning study time', lines: [
+      { text: 'I wish there was one app for all my notes', kind: 'wish' },
+      { text: 'Most planners are honestly too cluttered', kind: 'opinion' },
+      { text: 'Last mid-sem I lost two days hunting old PDFs', kind: 'pain' },
+      { text: 'I use my phone more than my laptop', kind: 'fact' }
+    ] },
+    beats: [
+      { say: 'Every pitch starts from a problem. Pick the wrong line and the rest is built on sand.' },
+      { say: 'Here’s one interview, four lines. They all sound useful.', draw: ['who', 'q0', 't0', 'q1', 't1', 'q2', 't2', 'q3', 't3'] },
+      { say: 'The rule: a <f ref="q0">wish</f> isn’t a problem, and neither is an <f ref="q1">opinion</f>. Look for something that already happened and cost them.' },
+      { say: 'Which line is the real problem?', ask: { q: 'problem', prompt: 'Tap the line that names a real problem.', claimed: 'q2' } }
+    ],
+    rule: 'A problem is *past behaviour* with a *cost*.',
+    variant: { data: { who: 'A shop owner, on billing', lines: [
+      { text: 'Last month I missed ₹4,000 in unpaid tabs', kind: 'pain' },
+      { text: 'A smarter app would really help me', kind: 'wish' },
+      { text: 'I take cash and UPI both', kind: 'fact' },
+      { text: 'Billing software is overpriced', kind: 'opinion' }
+    ] }, title: 'Which line is the problem?', ask: { q: 'problem', prompt: 'Tap the real problem.' }, say: 'A different interview. On your own.' },
+    sayBack: { prompt: 'In one line: how do you tell a real problem from a wish?', checklist: [
+      { id: 'past', label: 'It already happened', any: ['happened', 'past', 'already', 'last', 'did'] },
+      { id: 'cost', label: 'It cost them something', any: ['cost', 'lost', 'time', 'money', 'pain', 'hurt'] },
+      { id: 'not', label: 'Not a wish or an opinion', any: ['wish', 'opinion', 'future', 'predict'] }
+    ] }
+  }),
+  s({
+    card: 'git', kind: 'timeline', title: 'What changed right before it broke?',
+    data: { events: [
+      { label: 'Build went red', date: '2026-03-14' },
+      { label: 'Bumped the test runner', date: '2026-03-11' },
+      { label: 'Merged login refactor', date: '2026-03-13' },
+      { label: 'Renamed config keys', date: '2026-03-09' },
+      { label: 'Tagged release 2.3', date: '2026-03-15' }
+    ] },
+    beats: [
+      { say: 'A good review asks what changed right before it broke. The notes are rarely in order.' },
+      { say: 'Five things on one repo, as someone jotted them down.', draw: ['e0', 'd0', 'e1', 'd1', 'e2', 'd2', 'e3', 'd3', 'e4', 'd4'] },
+      { say: 'The rule: sort by the <f ref="d0">date</f>, then look one step back from the break.' },
+      { say: 'Which change landed just before the build went red?', ask: { q: 'before', at: [0], prompt: 'Tap the change that landed just before the build went red.', claimed: 'e2' } }
+    ],
+    rule: 'Read the *dates*, not the *list order*.',
+    variant: { data: { events: [
+      { label: 'Pages slowed down', date: '2026-07-22' },
+      { label: 'Added image upload', date: '2026-07-19' },
+      { label: 'Fixed a typo', date: '2026-07-16' },
+      { label: 'Switched the CDN', date: '2026-07-21' }
+    ] }, title: 'What changed right before?', ask: { q: 'before', at: [0], prompt: 'Tap the change just before pages slowed down.' }, say: 'Another repo. No help this time.' },
+    sayBack: { prompt: 'In one line: how do you find what changed right before a break?', checklist: [
+      { id: 'sort', label: 'Sorts by date', any: ['sort', 'order', 'date', 'time'] },
+      { id: 'back', label: 'Looks one step back', any: ['before', 'previous', 'back', 'last change'] }
+    ] }
+  }),
+  s({
+    card: 'pitch', kind: 'argument', title: 'Which reason is weakest?',
+    data: { claim: 'Students will pay for exam notes', reasons: [
+      { text: 'My roommate said he would', backing: 'one friend', kind: 'anecdote' },
+      { text: '40 of 200 pre-ordered', backing: 'a live pre-order page', kind: 'data' },
+      { text: 'Notes are always in demand', backing: 'nothing', kind: 'none' },
+      { text: 'Most said they’d pay ₹99', backing: 'a survey of 60', kind: 'survey' }
+    ] },
+    beats: [
+      { say: 'Judges poke at the weakest reason in a pitch, so find it before they do.' },
+      { say: 'One claim, four reasons, and what each one stands on.', draw: ['claim', 'sp', 'l0', 'r0', 'b0', 'l1', 'r1', 'b1', 'l2', 'r2', 'b2', 'l3', 'r3', 'b3'] },
+      { say: 'The rule: <f ref="b1">what people did</f> beats what they said. Even <f ref="r0">one story</f> beats nothing at all.' },
+      { say: 'Which reason holds the claim up least?', ask: { q: 'weakest', prompt: 'Tap the weakest reason.', claimed: 'r2' } }
+    ],
+    rule: 'Weigh what *backs* a reason, not how it *sounds*.',
+    variant: { data: { claim: 'Clubs need a shared calendar', reasons: [
+      { text: '30 clashes last semester', backing: 'the events sheet', kind: 'data' },
+      { text: 'Secretaries want it', backing: 'a poll of 25', kind: 'survey' },
+      { text: 'One club lost a hall', backing: 'one story', kind: 'anecdote' }
+    ] }, title: 'Which reason is weakest?', ask: { q: 'weakest', prompt: 'Tap the weakest reason.' }, say: 'A different pitch. On your own.' },
+    sayBack: { prompt: 'In one line: how do you find the weakest reason in a pitch?', checklist: [
+      { id: 'back', label: 'Looks at what backs it', any: ['back', 'evidence', 'source', 'proof', 'data'] },
+      { id: 'did', label: 'Doing beats saying', any: ['did', 'behaviour', 'measured', 'said', 'survey'] },
+      { id: 'weak', label: 'Nothing behind it is weakest', any: ['nothing', 'weakest', 'story', 'anecdote', 'none'] }
+    ] }
+  }),
+  s({
+    card: 'segments', kind: 'cases', title: 'Who do you sell to first?',
+    data: { cols: [{ name: 'People' }, { name: 'Pays a month', unit: '₹' }], cases: [
+      { name: 'Coaching', v: [12000, 300] }, { name: 'Hostels', v: [4000, 800] }, { name: 'Startups', v: [900, 2500] }
+    ], must: { col: 1, op: '>=', value: 500 }, best: { col: 0, by: 'max' } },
+    beats: [
+      { say: 'First startups often chase the biggest crowd, and the biggest crowd often can’t pay.' },
+      { say: 'Three groups you could sell to: how many there are, and what each pays a month.', draw: ['must', 'k0', 'k1', 'h0', 'c0_0', 'c0_1', 'h1', 'c1_0', 'c1_1', 'h2', 'c2_0', 'c2_1'] },
+      { say: 'The rule: anything that fails the <f ref="must">must-have</f> is out, however <f ref="c0_0">big</f> it is.' },
+      { say: 'Which group do you go after first?', ask: { q: 'pick', prompt: 'Tap the group to go after first.', claimed: 'h1' } }
+    ],
+    rule: 'Cut on the *must-have* first, then *compare*.',
+    variant: { data: { cols: [{ name: 'People' }, { name: 'Pays a month', unit: '₹' }], cases: [
+      { name: 'Gyms', v: [2500, 900] }, { name: 'Salons', v: [6000, 200] }, { name: 'Clinics', v: [300, 3000] }
+    ], must: { col: 1, op: '>=', value: 600 }, best: { col: 0, by: 'max' } }, title: 'Who first?', ask: { q: 'pick', prompt: 'Tap the group to go after first.' }, say: 'A different market. On your own.' },
+    sayBack: { prompt: 'In one line: how do you pick between segments?', checklist: [
+      { id: 'must', label: 'Cuts on the must-have', any: ['must', 'afford', 'pay', 'budget', 'cut', 'filter'] },
+      { id: 'then', label: 'Then compares the rest', any: ['then', 'biggest', 'most', 'compare', 'best'] }
+    ] }
+  }),
+  s({
+    card: 'mvp', kind: 'flow', title: 'Build it, fake it or wait?',
+    data: { input: { label: 'Students asking a week', value: 40 }, checks: [{ op: '>=', value: 100, then: 'Build it' }, { op: '>=', value: 20, then: 'Fake it first' }], otherwise: 'Keep talking' },
+    beats: [
+      { say: 'Ten real users is the bar for this card. A rule like this decides what you build for them.' },
+      { say: 'A founder wrote this down, so a busy week doesn’t decide for them.', draw: ['in', 'k0', 'y0', 'yt0', 'o0', 'n0', 'nt0', 'k1', 'y1', 'yt1', 'o1', 'n1', 'nt1', 'o2'] },
+      { say: 'The rule: go from the <f ref="k0">top</f> down, and stop at the first check that says yes.' },
+      { say: 'Forty students asked this week. Where does it end?', ask: { q: 'end', prompt: 'Tap where 40 a week ends up.', claimed: 'o1' } }
+    ],
+    rule: 'Stop at the *first yes*.',
+    variant: { data: { input: { label: 'Pre-orders this month', value: 12 }, checks: [{ op: '>=', value: 50, then: 'Ship it' }, { op: '>=', value: 15, then: 'One more test' }], otherwise: 'Rethink it' }, title: 'Where does 12 end?', ask: { q: 'end', prompt: 'Tap where 12 pre-orders end up.' }, say: 'A different rule. On your own.' },
+    sayBack: { prompt: 'In one line: how do you read a flowchart like this?', checklist: [
+      { id: 'order', label: 'Checks in order', any: ['top', 'order', 'in turn', 'one by one', 'each check'] },
+      { id: 'stop', label: 'Stops at the first yes', any: ['first yes', 'stop', 'first'] }
+    ] }
+  }),
+  s({
+    card: 'gtm', kind: 'chart', title: 'Which week moved?',
+    data: { title: 'Signups a week after launch', points: [{ label: 'Wk 1', v: 40 }, { label: 'Wk 2', v: 55 }, { label: 'Wk 3', v: 140 }, { label: 'Wk 4', v: 150 }, { label: 'Wk 5', v: 175 }] },
+    beats: [
+      { say: 'You keep asking which post worked. The chart already says, if you read rises, not heights.' },
+      { say: 'Five weeks of signups after a campus launch.', draw: ['title', 'c0', 'v0', 'x0', 'c1', 'v1', 'x1', 'c2', 'v2', 'x2', 'c3', 'v3', 'x3', 'c4', 'v4', 'x4'] },
+      { say: 'The rule: the <f ref="c4">tallest column</f> isn’t the news. The jump from the column before is.' },
+      { say: 'Which week rose the most?', ask: { q: 'rise', prompt: 'Tap the week that rose most from the week before.', claimed: 'r2' } }
+    ],
+    rule: 'A *rise* is the change from the *last* column.',
+    variant: { data: { title: 'Daily active users', points: [{ label: 'Mon', v: 300 }, { label: 'Tue', v: 320 }, { label: 'Wed', v: 260 }, { label: 'Thu', v: 400 }, { label: 'Fri', v: 420 }, { label: 'Sat', v: 380 }] }, title: 'Which day rose most?', ask: { q: 'rise', prompt: 'Tap the day that rose most from the day before.' }, say: 'A new chart. On your own.' },
+    sayBack: { prompt: 'In one line: how do you find the week that moved most?', checklist: [
+      { id: 'diff', label: 'Takes the change', any: ['change', 'difference', 'minus', 'subtract', 'jump', 'rise'] },
+      { id: 'before', label: 'From the one before', any: ['before', 'previous', 'last week', 'prior'] }
+    ] }
+  }),
+  s({
+    card: 'arrays', kind: 'code', title: 'What does this print?',
+    data: { acc: 0, from: 1, to: 6, step: 1, only: 'even', op: '+', term: 'i*i' },
+    beats: [
+      { say: 'Loops over arrays are in every online test, and the trap is nearly always the same line.' },
+      { say: 'Five lines of Python. No computer: we run it by hand.', draw: ['L0', 'L1', 'L2', 'L3', 'L4'] },
+      { say: 'The rule: <f ref="L1">range</f> stops before its end. The <f ref="L2">if</f> lets only even numbers through.' },
+      { say: 'So what does it print?', ask: { q: 'output', prompt: 'What does this print?', claimed: 'v:20' } }
+    ],
+    rule: '*range* stops *before* the end.',
+    variant: { data: { acc: 1, from: 1, to: 5, step: 1, op: '*', term: '2*i' }, title: 'What does this one print?', ask: { q: 'output', prompt: 'What does it print?' }, say: 'A new loop. On your own.' },
+    sayBack: { prompt: 'In one line: how do you work out what a loop prints?', checklist: [
+      { id: 'trace', label: 'Traces each pass', any: ['trace', 'each', 'one at a time', 'step', 'by hand'] },
+      { id: 'range', label: 'Knows where range stops', any: ['before', 'stops', 'exclusive', 'excludes', 'not included'] }
+    ] }
   })
 ]
 
 /** The deep cards (SCP-13) with no stock scene yet; they need components we haven't built. */
 export const NOT_YET = [
-  { card: 'problem', title: 'Framing a problem', needs: 'a quote component (pick the real problem out of an interview)' },
   { card: 'hierarchy', title: 'Visual hierarchy', needs: 'a screen component (edit a mock layout, measured in code)' }
 ]
 

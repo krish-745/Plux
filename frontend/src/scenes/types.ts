@@ -8,7 +8,7 @@
  * Framework-free on purpose: the backend can import this file to validate what it generates.
  */
 
-export const KINDS = ['tree', 'funnel', 'stack', 'table', 'equation', 'contrast', 'schedule', 'matrix'] as const
+export const KINDS = ['tree', 'funnel', 'stack', 'table', 'equation', 'contrast', 'schedule', 'matrix', 'timeline', 'quote', 'argument', 'cases', 'flow', 'chart', 'code'] as const
 export type Kind = (typeof KINDS)[number]
 
 /** One question asked on the board. `q` names a question the component knows how to answer. */
@@ -57,7 +57,7 @@ export type Part = { secret?: boolean } & (
   | { id: string; t: 'slot'; x: number; y: number; label: string; x1: number; y1: number }
   | { id: string; t: 'bar'; x: number; y: number; w: number; h: number; label: string; value: string }
   | { id: string; t: 'cell'; x: number; y: number; w: number; h: number; label: string; head?: boolean }
-  | { id: string; t: 'text'; x: number; y: number; label: string; size?: number; anchor?: 'start' | 'middle' | 'end' }
+  | { id: string; t: 'text'; x: number; y: number; label: string; size?: number; anchor?: 'start' | 'middle' | 'end'; mono?: boolean }
   /** A value waiting to be placed, drawn as the original Board's dashed ghost circle with a note under it. */
   | { id: string; t: 'key'; x: number; y: number; label: string; note: string }
   | { id: string; t: 'swatch'; x: number; y: number; w: number; h: number; fg: string; bg: string; label: string; size: number })

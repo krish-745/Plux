@@ -36,6 +36,11 @@ export function payFor(card: { weight: 'core' | 'support' | 'stretch' } & Parame
   return e.strength === 'strong' ? full : e.strength === 'medium' ? Math.round(full / 2) : 0
 }
 
+/** ECO-09: a fixed reward when a card first reaches proven, by the level it's proven at, paid once per card. The
+ *  frozen cards carry no Intermediate marker yet, so a card is Beginner unless it is proven at Advanced (MOD-01). */
+export const LEVEL_UP = { beginner: 25, intermediate: 60, advanced: 120 } as const
+export const levelUpFor = (s: { advanced?: boolean }) => (s.advanced ? LEVEL_UP.advanced : LEVEL_UP.beginner)
+
 const findSkill = (id: string) => Object.values(journey.personas).flatMap((p) => p.branches).flatMap((b) => [...b.skills, b.more]).find((s) => s.id === id)
 
 /** Records evidence on a card, pays for it, and moves the card only as far as the evidence allows. Returns points paid. */
@@ -54,7 +59,16 @@ export function record(e: Omit<Evidence, 'day'>, day = 0) {
     }
   }
   const mine = evidence.list.filter((x) => x.card === e.card)
-  setProof(e.card, proofOf(mine, s.proof), `${e.what}, ${e.strength} evidence`)
+  const next = proofOf(mine, s.proof)
+  /* ECO-09: the level-up pays once, the first time the card reaches proven. */
+  const up = `${e.card}:levelup`
+  if (next === 'proven' && s.proof !== 'proven' && !evidence.paid.includes(up)) {
+    const bonus = levelUpFor(s)
+    journey.points += bonus
+    evidence.paid.push(up)
+    paid += bonus
+  }
+  setProof(e.card, next, `${e.what}, ${e.strength} evidence`)
   return paid
 }
 

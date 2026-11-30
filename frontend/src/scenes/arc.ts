@@ -33,10 +33,13 @@ export function missStart(scene: { beats: { draw?: string[] }[] }) {
 
 /** ECO-11: the named moment a lesson earns, shown as a stamp next to "+{points}". Stamps pay nothing extra.
  *  First try: the opening check or the first turn right, with no hints. Called it: the student claimed the card, then
- *  proved it (YOU-11). Called it wins when both hold, because it's the rarer one. */
-export type Stamp = 'First try' | 'Called it'
-export function stampFor(ev: Evidence[], proven: boolean, claimedBefore: boolean): Stamp | null {
+ *  proved it (YOU-11). Level up: the card reached proven for the first time (ECO-09). Called it wins, then Level up,
+ *  because the rarer moment is the one worth naming. */
+export type Stamp = 'First try' | 'Called it' | 'Level up'
+export function stampFor(ev: Evidence[], proven: boolean, claimedBefore: boolean, leveledUp = false): Stamp | null {
   if (proven && claimedBefore) return 'Called it'
+  /* ECO-09: the card reached proven in this lesson for the first time. */
+  if (leveledUp) return 'Level up'
   if (ev.some((e) => (e.what === 'Checked first' || e.what === 'Your turn') && e.strength === 'strong' && e.right)) return 'First try'
   return null
 }

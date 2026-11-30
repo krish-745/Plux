@@ -263,55 +263,55 @@ export const PLACES: Place[] = [
         "name": "Lesson player and stock scenes",
         "status": "Exists",
         "rows": "BRD-10 to BRD-14, R-043",
-        "lacking": "8 components, 10 stock scenes, side question, Save to notes",
+        "lacking": "15 components, 17 stock scenes, side question, Save to notes",
         "pri": "—"
       },
       {
         "id": "board-pointer-and-focus-tags",
         "name": "Pointer and focus tags",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "BRD-22, BT-01 to BT-13, R-044",
-        "lacking": "Pencil points at the element before the word",
-        "pri": "D0"
+        "lacking": "Built on wbs/1.10: focus tags in scenes/focus.ts, linted by the validator; the pencil arrives before the word",
+        "pri": "—"
       },
       {
         "id": "board-check-first-then-the-lesson",
         "name": "Check first, then the lesson",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "LOOP-29",
-        "lacking": "Opening check; a pass proves the card and skips the lesson; a miss starts at the right step",
-        "pri": "D1"
+        "lacking": "Built on wbs/1.10: openCheck and missStart in scenes/arc.ts, tested in checkfirst.test.ts",
+        "pri": "—"
       },
       {
         "id": "board-generated-lesson-states",
         "name": "Generated lesson states",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "BRD-20, R-045, R-139",
-        "lacking": "\"Drawing it out\" thinking pose past 600 ms, fallback to stock without a seam, cached replay",
-        "pri": "D1"
+        "lacking": "Thinking pose past 600 ms, stock fallback, and now a per-card cached replay that opens in one step, with the next two cards written ahead. R-045's 20-lesson run needs the backend writer (handoff)",
+        "pri": "—"
       },
       {
         "id": "board-new-components",
         "name": "New components",
-        "status": "Missing",
+        "status": "Partial",
         "rows": "BRD-21, R-140",
-        "lacking": "Timeline, source quote, argument map, case card, flowchart, chart, code runner, in the Board look",
+        "lacking": "BRD-21's seven are built with stock scenes (scenes/wide.ts). R-140's audit kinds (graph traversal, sorting trace, probability tree, confusion matrix) are deferred, see the handoff",
         "pri": "D1"
       },
       {
         "id": "board-level-up-moment-stamps",
         "name": "Level-up moment, stamps",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "ECO-09, ECO-11",
-        "lacking": "\"+{points}\" and stamp after a pass; level-up moment",
-        "pri": "D1"
+        "lacking": "The proven reveal, +points with the level-up bonus paid once (25 or 120), and the First try, Called it and Level up stamps. Other ECO-11 stamps belong to the stamp book on You",
+        "pri": "—"
       },
       {
         "id": "board-plux-gets-quieter-catch-it",
         "name": "Plux gets quieter, Catch it",
         "status": "Missing",
         "rows": "BRD-24, BRD-25, R-223, R-224",
-        "lacking": "P2",
+        "lacking": "P2, outside every slice (10 line 191). Deferred with its cost in the handoff",
         "pri": "D2"
       }
     ]

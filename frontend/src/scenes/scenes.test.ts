@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { SLOTS } from '@/base/lesson'
-import { contrast, equation, evaluate, funnel, matrix, ratio, schedule, stack, table, tree } from './components'
-import { loadScene } from './source'
+import { COMPONENTS, contrast, evaluate, funnel, matrix, ratio, schedule, stack, table, tree } from './components'
+import { clearSceneCache, isCached, loadScene, prewarm } from './source'
 import { STOCK } from './stock'
 import type { Ask } from './types'
 import { gradeSayBack, validateScene } from './validate'
@@ -13,12 +13,13 @@ describe('every stock scene', () => {
     const r = validateScene(s)
     expect(r.ok ? [] : r.errors).toEqual([])
   })
-  it('covers ten of the twelve deep cards, each once', () => {
-    expect(new Set(STOCK.map((s) => s.card)).size).toBe(10)
+  it('covers seventeen cards, each once, with every component used', () => {
+    expect(new Set(STOCK.map((s) => s.card)).size).toBe(17)
+    expect(new Set(STOCK.map((s) => s.kind)).size).toBe(Object.keys(COMPONENTS).length)
   })
   it('lays every part inside the board', () => {
     for (const s of [...STOCK, ...STOCK.map((x) => ({ ...x, data: x.variant.data }))]) {
-      const c = { tree, funnel, stack, table, equation, contrast, schedule, matrix }[s.kind]
+      const c = COMPONENTS[s.kind]
       for (const p of c.parts(s.data as never)) {
         const x = 'x' in p ? p.x : p.x1
         expect(x, `${s.card} ${p.id}`).toBeGreaterThanOrEqual(0)
@@ -109,6 +110,7 @@ describe('the validator', () => {
 
 describe('loading a lesson', () => {
   const student = { goal: 'SDE', level: 'practising' as const, mistakes: [] }
+  beforeEach(() => clearSceneCache())
   it('uses a live scene that validates', async () => {
     const live = { ...STOCK[0]!, title: 'Live one' }
     const r = await loadScene('bst', student, async () => live)
@@ -125,6 +127,27 @@ describe('loading a lesson', () => {
     const r = await loadScene('metrics', student, async () => { throw new Error('timeout') })
     expect(r?.origin).toBe('stock')
   })
+  it('BRD-20: a second visit replays the cached scene exactly, without writing again', async () => {
+    let calls = 0
+    const live = { ...STOCK[0]!, title: 'Live one' }
+    await loadScene('bst', student, async () => (calls++, live))
+    const again = await loadScene('bst', student, async () => (calls++, { ...live, title: 'Different' }))
+    expect(calls).toBe(1)
+    expect(again?.cached).toBe(true)
+    expect(again?.scene.title).toBe('Live one')
+    expect(isCached('bst', { ...student, level: 'review' })).toBe(false)
+  })
+  it('a stock fallback is not cached, so the next visit tries the writer again', async () => {
+    await loadScene('metrics', student, async () => { throw new Error('timeout') })
+    expect(isCached('metrics', student)).toBe(false)
+  })
+  it('R-139: pre-writes the next two cards only', async () => {
+    const asked: string[] = []
+    const done = await prewarm(['bst', 'metrics', 'recursion'], student, async (card) => (asked.push(card), STOCK.find((s) => s.card === card)))
+    expect(done).toEqual(['bst', 'metrics'])
+    expect(asked).toEqual(['bst', 'metrics'])
+    expect(isCached('recursion', student)).toBe(false)
+  })
 })
 
 describe('say it back', () => {
@@ -140,7 +163,7 @@ describe('answers on the drawing (review B1)', () => {
     const where = (card: string) => {
       const s = STOCK.find((x) => x.card === card)!
       const ask = s.beats.find((b) => b.ask)!.ask!
-      const c = { tree, funnel, stack, table, equation, contrast, schedule, matrix }[s.kind]
+      const c = COMPONENTS[s.kind]
       return (c as { points?: (d: never, a: Ask) => Record<string, string[]> | null }).points?.(s.data as never, ask) ?? null
     }
     expect(Object.values(where('bst')!).every((p) => p.length === 1)).toBe(true)

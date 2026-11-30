@@ -67,13 +67,13 @@ These cut across every place. Fix them first, or every screen below needs rework
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Lesson player and stock scenes | Exists | BRD-10 to BRD-14, R-043 | 8 components, 10 stock scenes, side question, Save to notes | — |
-| Pointer and focus tags | Missing | BRD-22, BT-01 to BT-13, R-044 | Pencil points at the element before the word | **D0** |
-| Check first, then the lesson | Missing | LOOP-29 | Opening check; a pass proves the card and skips the lesson; a miss starts at the right step | D1 |
-| Generated lesson states | Missing | BRD-20, R-045, R-139 | "Drawing it out" thinking pose past 600 ms, fallback to stock without a seam, cached replay | D1 |
-| New components | Missing | BRD-21, R-140 | Timeline, source quote, argument map, case card, flowchart, chart, code runner, in the Board look | D1 |
-| Level-up moment, stamps | Missing | ECO-09, ECO-11 | "+{points}" and stamp after a pass; level-up moment | D1 |
-| Plux gets quieter, Catch it | Missing | BRD-24, BRD-25, R-223, R-224 | P2 | D2 |
+| Lesson player and stock scenes | Exists | BRD-10 to BRD-14, R-043 | 15 components, 17 stock scenes, side question, Save to notes | — |
+| Pointer and focus tags | Exists | BRD-22, BT-01 to BT-13, R-044 | Built on wbs/1.10: focus tags in `scenes/focus.ts`, linted by the validator; the pencil arrives before the word | — |
+| Check first, then the lesson | Exists | LOOP-29 | Built on wbs/1.10: `openCheck` and `missStart` in `scenes/arc.ts`, tested in `checkfirst.test.ts` | — |
+| Generated lesson states | Exists | BRD-20, R-045, R-139 | Thinking pose past 600 ms, stock fallback, and now a per-card cached replay that opens in one step, with the next two cards written ahead. R-045's 20-lesson run needs the backend writer (handoff) | — |
+| New components | Partial | BRD-21, R-140 | BRD-21's seven are built with stock scenes (`scenes/wide.ts`). R-140's audit kinds (graph traversal, sorting trace, probability tree, confusion matrix) are deferred, see the handoff | D1 |
+| Level-up moment, stamps | Exists | ECO-09, ECO-11 | The proven reveal, +points with the level-up bonus paid once (25 or 120), and the First try, Called it and Level up stamps. Other ECO-11 stamps belong to the stamp book on You | — |
+| Plux gets quieter, Catch it | Missing | BRD-24, BRD-25, R-223, R-224 | P2, outside every slice (`10` line 191). Deferred with its cost in the handoff | D2 |
 
 ### Arena (new place)
 
