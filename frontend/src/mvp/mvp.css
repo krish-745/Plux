@@ -26,7 +26,7 @@
 /* ── Home: an outside step (OUT) and "something else" (HOME-01) ── */
 .mv-out { align-items: flex-start; }
 .mv-tick { flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin: 2px 6px 0 4px; border-radius: var(--radius-sm); box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.5); color: var(--c-pis-ink); }
-.mv-tick:not(:disabled):hover { box-shadow: inset 0 0 0 1.5px var(--paper); }
+@media (hover: hover) and (pointer: fine) { .mv-tick:not(:disabled):hover { box-shadow: inset 0 0 0 1.5px var(--paper); } }
 .mv-tick[aria-checked='true'] { background: var(--c-pis); box-shadow: none; animation: pop-in 260ms var(--ease-pop) both; cursor: default; }
 .mv-out .pill.small { flex: none; align-self: center; }
 .mv-out.proven .row-copy small { color: var(--c-pis); }
@@ -35,7 +35,7 @@
 .mv-else-btn { height: 32px; padding: 0 12px; border-radius: 16px; font-size: 14px; font-weight: 700; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(var(--paper-rgb) / 0.3); }
 @media (hover: hover) { .mv-else-btn:hover { color: var(--text); } }
 .mv-else-opt { display: grid; gap: 2px; padding: 10px 14px; border-radius: 16px; background: var(--row); border: 0.5px solid var(--row-line); text-align: left; max-width: 240px; }
-.mv-else-opt:hover { background: var(--row-up); transform: translateY(-1px); }
+@media (hover: hover) and (pointer: fine) { .mv-else-opt:hover { background: var(--row-up); } }
 .mv-else-opt b { font-size: 14.5px; line-height: 18px; }
 .mv-else-opt small { font-size: 13px; color: var(--soft); }
 
@@ -86,7 +86,7 @@
 .mv-contest { min-height: 22px; }
 .mv-contest-acts { display: flex; flex-wrap: wrap; gap: 10px; }
 .mv-link { font-size: 12.5px; font-weight: 700; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(var(--paper-rgb) / 0.3); }
-.mv-link:hover { color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .mv-link:hover { color: var(--text); } }
 .mv-said { font-size: 12.5px; color: var(--c-pis); }
 .mv-contest .know-edit input { height: 30px; background: var(--row-up); font-size: 13px; }
 
@@ -95,11 +95,11 @@
 .mv-sheet header { display: flex; justify-content: space-between; align-items: center; }
 .mv-sheet header small { font-size: 13px; color: var(--soft); font-weight: 700; }
 .mv-x { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--icon); }
-.mv-x:hover { background: var(--glass-on); color: var(--icon-on); }
+@media (hover: hover) and (pointer: fine) { .mv-x:hover { background: var(--glass-on); color: var(--icon-on); } }
 .mv-q { font-size: 17px; line-height: 23px; font-weight: 700; }
 .mv-opts { display: grid; gap: 6px; }
 .mv-opt { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 46px; padding: 10px 14px; border-radius: var(--r-md); background: var(--row); border: 0.5px solid var(--row-line); text-align: left; font-size: 15px; }
-.mv-opt:not(:disabled):hover { background: var(--glass-on); transform: translateY(-1px); }
+@media (hover: hover) and (pointer: fine) { .mv-opt:not(:disabled):hover { background: var(--glass-on); } }
 .mv-opt:disabled { cursor: default; }
 .mv-opt.right { background: var(--c-pis); color: var(--c-pis-ink); }
 .mv-opt.wrong { box-shadow: inset 0 0 0 1.5px var(--warm); animation: mv-shake 320ms ease-out; }

@@ -486,3 +486,5 @@
 .lx-col { display: grid; gap: var(--sp-12); justify-items: start; min-width: 0; }
 .lx-cap { color: var(--faint); font-size: var(--t-micro); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
 .lx-axis { color: var(--soft); font-size: var(--t-caption); }
+/* The Studio's speed dial scales the Lustre timings too (studio.css rebinds only the --m-* it knew). */
+.ds { --m-enter: calc(300ms * var(--ds-speed, 1)); --m-exit: calc(150ms * var(--ds-speed, 1)); --m-step: calc(40ms * var(--ds-speed, 1)); }

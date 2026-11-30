@@ -353,7 +353,6 @@ html[data-edition='mvp'] :is(.mv-else-btn, .mv-else-opt, .mv-opt, .mv-x, .mv-lin
 
 /* Hover is colour and light only: nothing lifts or leans on /mvp. The arrows still lean on focus and press, where
    the person has committed. */
-html[data-edition='mvp'] :is(.mv-else-opt, .mv-opt):hover:not(:active) { transform: none; }
 html[data-edition='mvp'][data-look='ascii'] .row-card:hover > svg:last-child { translate: none; }
 html[data-edition='mvp'][data-look='ascii'] .pill:is(.accent, .light, .paper):hover > svg:last-child:not(:first-child) { translate: none; }
 html[data-edition='mvp'][data-look='ascii'] :is(.row-card:focus-visible > svg:last-child, .pill:is(.accent, .light, .paper):is(:focus-visible, :active) > svg:last-child:not(:first-child)) { translate: 2px 0; }
@@ -370,14 +369,6 @@ html[data-edition='mvp'] :is(.pill, .row-card, .sw-trigger, .mv-time-chip, .tabb
    drawing doesn't move. Only on parts that draw nothing with ::after. */
 html[data-edition='mvp'] :is(.mv-else-btn, .mv-see, .mv-link) { position: relative; }
 html[data-edition='mvp'] :is(.mv-else-btn, .mv-see, .mv-link)::after { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: var(--target); translate: 0 -50%; }
-
-/* Ungated hovers from mvp.css, made pointer-only. Touch keeps the press and never sticks on a hover. */
-@media (hover: none) {
-  html[data-edition='mvp'] .mv-tick:not(:disabled):hover { box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.5); }
-  html[data-edition='mvp'] :is(.mv-else-opt, .mv-opt):hover { background: var(--row); }
-  html[data-edition='mvp'] .mv-x:hover { background: none; color: var(--icon); }
-  html[data-edition='mvp'] .mv-link:hover { color: var(--soft); }
-}
 
 /* Small crisp shadows: on the dark ground a raised thing is a step lighter with a hairline edge. */
 :where(html[data-edition='mvp'][data-look='ascii']) .lu-crisp { background: var(--stock-up); box-shadow: var(--edge-hair), var(--shadow-crisp); }
