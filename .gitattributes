@@ -2,3 +2,4 @@
 seed_data/** text eol=lf
 # bank/out is generated and compared byte for byte by its tests
 bank/out/** text eol=lf
+bank/mocks/out/** text eol=lf
