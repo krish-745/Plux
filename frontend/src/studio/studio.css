@@ -178,3 +178,4 @@ body:has(:is(.hc-layer, .pk-layer)) .st-holo-card { visibility: hidden; }
 .dl-grid td svg { display: block; }
 .dl-why { color: var(--faint); font-size: 12.5px; text-wrap: pretty; }
 .st-built { margin: 8px 0 0; color: var(--soft); font-size: 15px; }
+.ds-hand { display: grid; gap: 18px; justify-items: start; padding: 20px 24px; border-radius: 16px; background: rgb(var(--paper-rgb) / 0.04); color: var(--paper); text-align: left; cursor: pointer; }

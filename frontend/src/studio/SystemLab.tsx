@@ -18,6 +18,7 @@ import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react
 import { Toast, ToastDescription, ToastRegion, ToastTitle, toast } from '@ui-sdk/react/toast'
 import { Toggle } from '@ui-sdk/react/toggle'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@ui-sdk/react/tooltip'
+import { HandWrite } from '../base/HandWrite'
 import Count from '@/base/Count'
 import Icon from '@/base/Icon'
 import ArenaNotebookLab from './ArenaNotebookLab'
@@ -124,6 +125,16 @@ function Seg({ label, items, value, disabled }: { label: string; items: string[]
 }
 
 /** A labelled cell in a state matrix. */
+function HandDemo() {
+  const [n, setN] = useState(1)
+  return (
+    <button type="button" className="ds-hand" onClick={() => setN(n + 1)}>
+      <HandWrite text={'Recursion: a function that calls itself on a smaller case → until the base case.'} size={30} width={560} seed={n} />
+      <span style={{ fontFamily: 'var(--hand)', fontSize: 22 }}>Architects Daughter, static: 7 days left · 82% ready</span>
+    </button>
+  )
+}
+
 function Cell({ name, children }: { name: string; children: ReactNode }) {
   return (
     <figure className="ds-cell">
@@ -558,6 +569,12 @@ export default function SystemLab() {
                 </div>
               ))}
             </div>
+          </section>
+
+          <section className="ds-sec">
+            <h2>Handwriting</h2>
+            <p className="st-note">Plux's hand. The pen writes each stroke on (EMS Tech, one-line Architects Daughter). The same letters as a normal font are var(--hand), for text that is already there. Click to write it again.</p>
+            <HandDemo />
           </section>
 
           <section className="ds-sec">

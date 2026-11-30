@@ -1292,3 +1292,13 @@ kbd { font: inherit; font-size: 12px; font-weight: 700; padding: 1px 7px; border
 /* Dev tools share the bottom-right corner: Agentation's toolbar sits on the edge, DialKit's panel above it. */
 .dialkit-panel[data-position='bottom-right'] { bottom: 72px; max-height: calc(100dvh - 72px - 16px); }
 .dialkit-panel[data-position='bottom-right'] .dialkit-panel-inner:not([data-folding='true']) { max-height: calc(100dvh - 72px - 16px); overflow-y: auto; }
+
+/* HandWrite: a pen writes the words on, stroke by stroke (hand.ts). Static text in the same hand uses var(--hand). */
+:root { --hand: 'Architects Daughter', 'Virgil', cursive; }
+.hand { display: inline-block; vertical-align: top; overflow: visible; }
+.hand-wait { font-family: var(--hand); line-height: 1.25; opacity: 0; }
+.hand path { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hand:not([data-still]) path { stroke-dashoffset: 1; animation: hand-draw var(--hd) cubic-bezier(0.45, 0, 0.55, 1) var(--hw) forwards; }
+}
+@keyframes hand-draw { to { stroke-dashoffset: 0; } }

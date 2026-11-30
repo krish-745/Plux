@@ -11,6 +11,7 @@ export const BOARD_FONTS: Record<string, string> = {
   /* The look of a Manim scene: TeX-like serif on clean strokes. System faces only, nothing fetched. */
   Manim: "'Latin Modern Roman', 'CMU Serif', 'STIX Two Text', 'Cambria Math', Georgia, serif",
   Virgil: "'Virgil', 'Allo', system-ui, sans-serif",
+  'Architects Daughter': "'Architects Daughter', 'Virgil', cursive",
   Gaegu: "'Gaegu', cursive",
   'Instrument Serif': "'Instrument Serif', Georgia, serif",
   Geist: "'Geist Variable', system-ui, sans-serif",
