@@ -74,7 +74,7 @@ export function FailedSave({ onRetry }: { onRetry?: () => void }) {
       <p>
         <b>Didn’t save.</b> Your text is still here.
       </p>
-      <button type="button" className="an-btn is-sm" onClick={onRetry}>
+      <button type="button" className="pill small" onClick={onRetry}>
         Try again
       </button>
     </div>

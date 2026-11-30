@@ -152,10 +152,10 @@ function TimerExperiment() {
             </SliderTrack>
           </SliderControl>
         </Slider>
-        <button type="button" className="an-btn" onClick={() => setRun((r) => !r)}>
+        <button type="button" className="pill small" onClick={() => setRun((r) => !r)}>
           {run ? 'Pause' : 'Run live'}
         </button>
-        <button type="button" className="an-btn is-quiet" onClick={() => (setLeft(15), setRun(true))}>
+        <button type="button" className="pill small ghosted" onClick={() => (setLeft(15), setRun(true))}>
           Last 15 s
         </button>
       </div>
@@ -303,7 +303,7 @@ export default function ArenaNotebookLab() {
         ))}
         <Spec label="Live" note="Press and hold the key">
           <TalkControl state={talk} mode="push" onPress={(down) => setTalk(down ? 'listening' : 'thinking')} />
-          <button type="button" className="an-btn is-quiet is-sm" onClick={() => setTalk('idle')}>
+          <button type="button" className="pill small ghosted" onClick={() => setTalk('idle')}>
             Reset
           </button>
         </Spec>

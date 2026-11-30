@@ -147,7 +147,7 @@ export function BlockView({ b }: { b: Block }) {
         <span className="an-block-meta">
           {b.from}
           {b.kind === 'question' && (
-            <button type="button" className="an-btn is-quiet is-sm">
+            <button type="button" className="pill small ghosted">
               Try again
             </button>
           )}
@@ -226,7 +226,7 @@ export function DiffProposal({ title, pieces, view = 'inline', state = 'proposed
         <MascotIcon size={20} className="an-plux" />
         <b>{state === 'accepted' ? `Accepted. Saved as version ${version}` : 'Declined. Nothing changed'}</b>
         {state === 'accepted' && (
-          <button type="button" className="an-btn is-quiet is-sm" onClick={onUndo}>
+          <button type="button" className="pill small ghosted" onClick={onUndo}>
             <Undo /> Undo
           </button>
         )}
@@ -252,7 +252,7 @@ export function DiffProposal({ title, pieces, view = 'inline', state = 'proposed
         </div>
       )}
       {state === 'editing' ? (
-        <textarea className="an-field" aria-label="Edit Plux's version" defaultValue={after} />
+        <textarea className="ui-textarea" aria-label="Edit Plux's version" defaultValue={after} />
       ) : view === 'split' ? (
         <div className="an-diff-split">
           <div className="an-sunk">
@@ -279,7 +279,7 @@ export function DiffProposal({ title, pieces, view = 'inline', state = 'proposed
               p.op === 'cut' && !parked.includes(i) ? (
                 <div key={i} className="an-parked an-quiet">
                   {p.t.trim()}
-                  <button type="button" className="an-btn is-quiet is-sm" onClick={() => setParked((x) => [...x, i])}>
+                  <button type="button" className="pill small ghosted" onClick={() => setParked((x) => [...x, i])}>
                     Put back
                   </button>
                 </div>
@@ -293,15 +293,15 @@ export function DiffProposal({ title, pieces, view = 'inline', state = 'proposed
         </p>
       )}
       <footer className="an-diff-foot">
-        <button type="button" className="an-btn is-key" onClick={onAccept}>
+        <button type="button" className="pill small accent" onClick={onAccept}>
           {state === 'editing' ? 'Save mine' : 'Accept'}
         </button>
         {state !== 'editing' && (
-          <button type="button" className="an-btn is-quiet" onClick={onEdit}>
+          <button type="button" className="pill small ghosted" onClick={onEdit}>
             Edit
           </button>
         )}
-        <button type="button" className="an-btn is-quiet" onClick={state === 'editing' ? onCancel : onDecline}>
+        <button type="button" className="pill small ghosted" onClick={state === 'editing' ? onCancel : onDecline}>
           {state === 'editing' ? 'Cancel' : 'Decline'}
         </button>
         <span className="an-meta" title={before}>
@@ -331,7 +331,7 @@ export function VersionHistory({ versions, picked }: { versions: Version[]; pick
           {i === 0 ? (
             <span className="an-meta">Now</span>
           ) : (
-            <button type="button" className="an-btn is-sm">
+            <button type="button" className="pill small">
               Restore
             </button>
           )}
@@ -393,7 +393,7 @@ export function CheatSheet({ course, exam, onDownload }: { course: string; exam:
       </div>
       <div className="an-sheet-side">
         <p>One page from your own notes and past papers. It downloads to this computer and goes nowhere else.</p>
-        <button type="button" className="an-btn is-key" onClick={onDownload} style={{ justifySelf: 'start' }}>
+        <button type="button" className="pill small accent" onClick={onDownload} style={{ justifySelf: 'start' }}>
           <Down /> Download page
         </button>
       </div>
@@ -425,7 +425,7 @@ export function NotebookEmpty({ state = 'empty', onOpen }: { state?: 'empty' | '
       </svg>
       <b>No notes yet</b>
       <p>Save a line from any lesson and it files itself here.</p>
-      <button type="button" className="an-btn is-sm" onClick={onOpen}>
+      <button type="button" className="pill small" onClick={onOpen}>
         Open a lesson
       </button>
     </div>

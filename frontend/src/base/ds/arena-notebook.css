@@ -38,32 +38,8 @@
 .an-sunk { background: var(--an-well); box-shadow: var(--an-sunk); }
 .an-quiet { border: 1px solid var(--an-quiet-line); background: var(--an-quiet-fill); }
 
-/* ---------- Buttons: one local ladder, so moving to the parent's CTA ladder is a rename ---------- */
-.an-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; padding: 0 15px; border-radius: 80px;
-  border: 1px solid transparent; background: linear-gradient(var(--an-surface-up), var(--an-surface-up)) padding-box, var(--an-rim) border-box;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4), 0 2px 6px -2px rgb(0 0 0 / 0.6);
-  color: var(--text); font: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer;
-  transition: scale 160ms var(--ease-settle), background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
-}
-.an-btn svg { width: 16px; height: 16px; flex: none; }
-.an-btn:active:not(:disabled) { scale: 0.97; }
-.an-btn:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
-.an-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-/* now: paper, the one action */
-.an-btn.is-key { background: var(--paper); color: var(--ink-on-paper, #1a1612); box-shadow: var(--an-paper-key); }
-.an-btn.is-key:disabled { background: transparent; color: var(--faint); box-shadow: inset 0 0 0 1px var(--an-quiet-line); opacity: 1; }
-.an-btn.is-key:active:not(:disabled) { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 0 0 1px rgb(0 0 0 / 0.35), 0 2px 4px -1px rgb(0 0 0 / 0.5); }
-/* quiet: text until you reach it */
-.an-btn.is-quiet { background: transparent; box-shadow: none; color: var(--soft); }
-/* destructive: a word, a quiet tone, never paper */
-.an-btn.is-danger { background: transparent; box-shadow: inset 0 0 0 1px rgb(var(--an-rec-rgb) / 0.4); color: var(--an-rec); }
-.an-btn.is-sm { height: 30px; padding: 0 11px; font-size: 13px; }
-@media (hover: hover) and (pointer: fine) {
-  .an-btn:not(.is-key, .is-quiet, .is-danger):hover:not(:disabled) { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4), 0 6px 14px -6px rgb(0 0 0 / 0.7); }
-  .an-btn.is-quiet:hover:not(:disabled) { background: rgb(255 255 255 / 0.05); color: var(--text); }
-  .an-btn.is-danger:hover:not(:disabled) { background: rgb(var(--an-rec-rgb) / 0.1); }
-}
+/* ---------- Buttons: the core CTA ladder (look-ascii.css): .pill.accent once per part, .pill, .pill.ghosted, .pill.danger ---------- */
+.an .pill > svg { width: 16px; height: 16px; flex: none; }
 
 /* Labels and small type */
 .an-eyebrow { margin: 0; color: var(--faint); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
@@ -126,7 +102,7 @@
 .an-talk { display: inline-flex; align-items: center; gap: 12px; min-width: 300px; height: 60px; padding: 0 16px 0 8px; border-radius: 80px; }
 .an-talk-key {
   position: relative; display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 0;
-  background: var(--paper); color: var(--ink-on-paper, #1a1612); box-shadow: var(--an-paper-key); cursor: pointer;
+  background: var(--key-gloss, none), var(--paper); color: var(--ink-on-paper, #1a1612); box-shadow: var(--key, var(--an-paper-key)); cursor: pointer;
   transition: scale 160ms var(--ease-settle), background-color 150ms ease, color 150ms ease;
 }
 .an-talk-key svg { width: 20px; height: 20px; }
@@ -140,7 +116,6 @@
 .an-talk-body b { font-size: 14.5px; font-weight: 700; }
 .an-talk-body small { color: var(--faint); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .an-talk[data-state='listening'] .an-talk-body b { color: var(--an-rec); }
-kbd.an-kbd { display: inline-grid; place-items: center; min-width: 20px; height: 18px; padding: 0 5px; border-radius: 5px; background: var(--an-well); box-shadow: var(--an-sunk); color: var(--soft); font: 650 11px/1 var(--ui); }
 
 /* The level: 7 bars. Still when idle; moving only while someone is talking, and only while the page is visible. */
 .an-level { display: inline-flex; align-items: center; gap: 3px; height: 26px; flex: none; }
@@ -175,9 +150,7 @@ kbd.an-kbd { display: inline-grid; place-items: center; min-width: 20px; height:
 .an-dots { display: inline-flex; gap: 4px; }
 .an-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--soft); opacity: 0.35; }
 .an-talk-type { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
-.an-field { flex: 1; min-width: 0; height: 36px; padding: 0 12px; border-radius: 12px; border: 0; background: var(--an-well); box-shadow: var(--an-sunk); color: var(--text); font: inherit; font-size: 14px; }
-.an-field::placeholder { color: var(--faint); }
-.an-field:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 1px; }
+.an-talk-type .ui-input { flex: 1; min-width: 0; height: 38px; }
 
 /* ---------- Live transcript: a document on the ground, not a stack of bubbles ---------- */
 .an-transcript { display: grid; gap: 14px; max-width: 520px; margin: 0; padding: 0; list-style: none; }
@@ -199,7 +172,7 @@ kbd.an-kbd { display: inline-grid; place-items: center; min-width: 20px; height:
 /* ---------- Plux steps out of character ---------- */
 .an-stepout { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; align-items: center; max-width: 440px; padding: 16px 18px; border-radius: 20px; }
 .an-stepout p { margin: 0; font-size: 16px; line-height: 1.4; text-wrap: pretty; }
-.an-stepout .an-btn { grid-column: 2; justify-self: start; }
+.an-stepout .pill { grid-column: 2; justify-self: start; }
 .an-role-badge { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 6px; border-radius: 80px; font-size: 13px; font-weight: 700; }
 .an-role-badge .an-role { width: 22px; height: 22px; border-radius: 7px; font-size: 12px; }
 .an-role-badge small { color: var(--faint); font-weight: 600; }
@@ -328,15 +301,14 @@ kbd.an-kbd { display: inline-grid; place-items: center; min-width: 20px; height:
 .an-diff-margin { display: grid; grid-template-columns: 1fr 160px; gap: 14px; }
 .an-diff-margin aside { display: grid; gap: 6px; align-content: start; }
 .an-parked { display: grid; gap: 6px; padding: 10px; border-radius: 12px; font-size: 13px; line-height: 1.4; color: var(--soft); }
-.an-parked .an-btn { justify-self: start; }
+.an-parked .pill { justify-self: start; }
 .an-diff-own { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 12px; color: var(--brand-amber); font-size: 13px; font-weight: 650; }
 .an-diff-foot { display: flex; align-items: center; gap: 8px; }
 .an-diff-foot .an-meta { margin-left: auto; }
 /* Done states fold the card into one line in place, the action's result where the action was */
 .an-diff.is-done { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px; border-radius: 80px; }
 .an-diff.is-done b { font-size: 14px; font-weight: 700; }
-.an-diff.is-done .an-btn { margin-left: auto; }
-.an-diff textarea.an-field { height: auto; min-height: 92px; padding: 10px 12px; resize: vertical; line-height: 1.5; }
+.an-diff.is-done .pill { margin-left: auto; }
 
 /* ---------- Version history: a line with stops, not a list of rows ---------- */
 .an-history { position: relative; display: grid; gap: 2px; width: 100%; max-width: 400px; margin: 0; padding: 0; list-style: none; }
@@ -348,11 +320,11 @@ kbd.an-kbd { display: inline-grid; place-items: center; min-width: 20px; height:
 .an-ver div { display: grid; min-width: 0; }
 .an-ver b { font-size: 14px; font-weight: 700; }
 .an-ver small { color: var(--faint); font-size: 12.5px; font-variant-numeric: tabular-nums; }
-.an-ver .an-btn { opacity: 0; transition: opacity 150ms ease; }
-.an-ver:focus-within .an-btn, .an-ver.is-picked .an-btn { opacity: 1; }
+.an-ver .pill { opacity: 0; transition: opacity 150ms ease; }
+.an-ver:focus-within .pill, .an-ver.is-picked .pill { opacity: 1; }
 /* No hover on touch: Restore stays visible there */
-@media not ((hover: hover) and (pointer: fine)) { .an-ver .an-btn { opacity: 1; } }
-@media (hover: hover) and (pointer: fine) { .an-ver:hover .an-btn { opacity: 1; } }
+@media not ((hover: hover) and (pointer: fine)) { .an-ver .pill { opacity: 1; } }
+@media (hover: hover) and (pointer: fine) { .an-ver:hover .pill { opacity: 1; } }
 .an-ver.is-picked { background: var(--an-quiet-fill); }
 
 /* ---------- Cheat sheet: the one paper page in the Notebook ---------- */
@@ -413,7 +385,7 @@ kbd.an-kbd { display: inline-grid; place-items: center; min-width: 20px; height:
 
 /* Press and reduced motion, in one place */
 @media (prefers-reduced-motion: reduce) {
-  .an :is(.an-btn, .an-talk-key, .an-ticket, .an-flag):active { scale: 1; }
+  .an :is(.an-talk-key, .an-ticket, .an-flag):active { scale: 1; }
   .an-timer :is(.an-ring-fill, .an-bar i) { transition: none; }
 }
 

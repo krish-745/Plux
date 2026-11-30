@@ -45,14 +45,14 @@ export function ScenarioCard({ role, brief, chips, state = 'offered', onStart }:
         {off ? (
           <>
             <span className="an-meta">Not in your picks</span>
-            <button type="button" className="an-btn is-sm" onClick={onStart}>
+            <button type="button" className="pill small" onClick={onStart}>
               Try it anyway
             </button>
           </>
         ) : (
           <>
             <span className="an-meta">{state === 'text-only' ? 'You type, it reads' : 'Voice, or type any time'}</span>
-            <button type="button" className="an-btn is-key" onClick={onStart}>
+            <button type="button" className="pill small accent" onClick={onStart}>
               Start
             </button>
           </>
@@ -145,7 +145,7 @@ export type TalkMode = 'push' | 'free'
 export type TalkState = 'idle' | 'listening' | 'thinking' | 'speaking' | 'interrupted' | 'failed'
 
 const TALK: Record<TalkState, { b: string; s: (m: TalkMode) => ReactNode }> = {
-  idle: { b: 'Hold to talk', s: (m) => (m === 'push' ? <>Or hold <kbd className="an-kbd">Space</kbd></> : 'Hands-free is off') },
+  idle: { b: 'Hold to talk', s: (m) => (m === 'push' ? <>Or hold <kbd className="ui-kbd">Space</kbd></> : 'Hands-free is off') },
   listening: { b: 'Listening', s: (m) => (m === 'push' ? 'Let go when you’re done' : 'Pause to hand over') },
   thinking: { b: 'Thinking', s: () => 'About your answer' },
   speaking: { b: 'Interviewer', s: (m) => (m === 'free' ? 'Talk over it to cut in' : 'Hold to cut in') },
@@ -164,8 +164,8 @@ export function TalkControl({ mode = 'push', state = 'idle', still, onPress }: {
             <MicOff />
           </span>
           <div className="an-talk-type">
-            <input className="an-field" aria-label="Your answer" placeholder="Type your answer" />
-            <button type="button" className="an-btn is-key is-sm">
+            <input className="ui-input" aria-label="Your answer" placeholder="Type your answer" />
+            <button type="button" className="pill small accent">
               Send
             </button>
           </div>
@@ -251,7 +251,7 @@ export function Character({ state, role, mins = 15, onReady }: { state: Characte
       <MascotIcon size={34} className="an-plux" />
       <p>{state === 'step-out' ? `For ${mins} minutes I’m your interviewer, and I won’t be nice.` : 'Back to me. Your report is below.'}</p>
       {state === 'step-out' && (
-        <button type="button" className="an-btn is-key" onClick={onReady}>
+        <button type="button" className="pill small accent" onClick={onReady}>
           I’m ready
         </button>
       )}
@@ -329,7 +329,7 @@ export function RubricReport({ title, criteria, onPractise }: { title: string; c
       </div>
       <footer className="an-report-foot">
         <span className="an-meta">Counts as practice on your cards, up to the cap</span>
-        <button type="button" className="an-btn is-key" disabled={pending > 0} onClick={onPractise}>
+        <button type="button" className="pill small accent" disabled={pending > 0} onClick={onPractise}>
           Practise the weak one
         </button>
       </footer>
@@ -367,7 +367,11 @@ export function PastResults({ results, onOpen }: { results: Result[]; onOpen?: (
                 {r.agreed}
               </span>
             )}
-            {r.state === 'grading' && <span className="an-meta">Grading, 2 of 3</span>}
+            {r.state === 'grading' && (
+              <span className="ui-status" data-state="working">
+                Grading, 2 of 3
+              </span>
+            )}
             {r.state === 'split' && (
               <span className="an-chip is-warn">
                 <Alert /> Split, not counted

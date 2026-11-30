@@ -45,7 +45,24 @@ All of them are ui-sdk behaviour with our classes on top.
 - **Status:** `.ui-status[data-state]` uses a shape and a word: idle is a ring, working spins, needs-you is an amber diamond, done is a solid dot, failed is a cross.
 - **Kbd:** `.ui-kbd`, for shortcuts such as `/` and `1` to `6`.
 - **Menus, tooltips, dialogs, toasts, switch, checkbox, segmented, tabs, slider:** these are in `ui.css`.
-- **Arena and Notebook parts:** they live in `src/base/ds/` (on branch `claude/arena-notebook-system-668c2b` until merged).
+- **Arena and Notebook parts** live in `src/base/ds/`. They are shown under Studio › Design system › Arena & Notebook, with every state.
+  - **Arena** (`Arena.tsx`):
+    - `ScenarioCard`: offered, text only, or not offered.
+    - `Timer`: digits; the ring and bar are kept only as the experiment.
+    - `TurnCount`.
+    - `TalkControl`: idle, listening, thinking, speaking, interrupted, or failed, so text takes over. It holds the page's one loop, which pauses when the tab is hidden.
+    - `Transcript`: partial, cut off, or reflex.
+    - `Character`: steps out, in character, or back.
+    - `RubricReport` and `CriterionCard`: graded 3 times, agreed or split, and capped.
+    - `PastResults` and `MockFlag`.
+  - **Notebook** (`Notebook.tsx`):
+    - `NotebookPage`, with blocks for text, own words, scene, question and citation, and a Loose section.
+    - `MasteryDot`, which shows the engine's state.
+    - `Cite`, `CiteCard` and `Claim`.
+    - `DiffProposal`: margin by default, or inline or side by side; proposed, editing, accepted with Undo, or declined; your own block is marked.
+    - `VersionHistory`, `CheatSheet` and `NotebookEmpty` (empty, or closed during a check).
+  - **Shared states** (`States.tsx`): `StepLoader` (working, slow, done), `Offline`, `FailedSave` and `ModelDown`.
+  - **What to use, and the local tokens to promote:** `ops/tmp-arena-notebook-inventory.md`.
 
 ## Motion
 

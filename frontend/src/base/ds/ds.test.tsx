@@ -36,8 +36,8 @@ describe('every part renders every state', () => {
     }
   })
   it('scenario card: one paper key when offered, none when not', () => {
-    expect(html(<ScenarioCard role={ROLE} brief="b" chips={[]} />).match(/is-key/g)).toHaveLength(1)
-    expect(html(<ScenarioCard role={ROLE} brief="b" chips={[]} state="not-offered" />)).not.toContain('is-key')
+    expect(html(<ScenarioCard role={ROLE} brief="b" chips={[]} />).match(/pill small accent/g)).toHaveLength(1)
+    expect(html(<ScenarioCard role={ROLE} brief="b" chips={[]} state="not-offered" />)).not.toContain('accent')
   })
   it('report: split gradings say they do not count; the action waits for grading', () => {
     const c = (grades: (number | null)[]) => ({ name: 'x', grades, quote: 'q', why: 'w' })
