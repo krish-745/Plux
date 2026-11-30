@@ -1,0 +1,202 @@
+{
+ "g_design_mcq_0210": {
+  "nudge": "Think about what it means to combine findings from different methods.",
+  "step": "Check whether the step keeps each method's context, or whether it throws away or flattens what disagrees. Rule out the choice that picks one preferred method before any comparison happens."
+ },
+ "g_design_mcq_0211": {
+  "nudge": "Look at whether the interview accounts and the exit counts point to the same step.",
+  "step": "Put the two sources side by side and ask whether they are linked. Rule out the choice that accepts the interview accounts without looking at the exit data."
+ },
+ "g_design_mcq_0212": {
+  "nudge": "Satisfaction scores and observed task failures can both be true.",
+  "step": "Ask what each method measured and who took part. Rule out the choice that treats the satisfaction score as proof that every task succeeded."
+ },
+ "g_design_mcq_0213": {
+  "nudge": "The support log covers only people who called in.",
+  "step": "Note which users each source reaches, and the limits that follow from that. Rule out the choice that treats the support log as representative of every user."
+ },
+ "g_design_mcq_0214": {
+  "nudge": "Look for a group difference that could explain both findings.",
+  "step": "Ask whether new users and existing users might behave differently. Rule out the choice that uses overall usage as a stand-in for whether people can first find the feature."
+ },
+ "g_design_mcq_0215": {
+  "nudge": "Scattered notes become useful once they are sorted by meaning.",
+  "step": "Start by grouping notes that describe the same thing, not by session or by a prior idea. Rule out the choice that turns every note into a fix before any themes are visible."
+ },
+ "g_design_mcq_0216": {
+  "nudge": "Disagreement between two groupings is a question about evidence.",
+  "step": "Each researcher should show which notes drive their grouping, then agree on the themes together. Rule out the choice that keeps the first grouping without any review."
+ },
+ "g_design_mcq_0217": {
+  "nudge": "Repeated notes from one person can inflate a theme.",
+  "step": "Count the people behind the theme separately from the notes that describe it. Rule out the choice that claims every user has the problem."
+ },
+ "g_design_mcq_0218": {
+  "nudge": "One contradicting note does not automatically overturn a theme.",
+  "step": "Check the context in which the contradicting note was made. Rule out the choice that treats the exception as proof that the whole theme is false."
+ },
+ "g_design_mcq_0219": {
+  "nudge": "The word obvious tells the participant what to think before they try.",
+  "step": "Rewrite the task so the participant shows their own route, instead of being told which control to use. Rule out the choice that tells the participant which menu holds the button."
+ },
+ "g_design_mcq_0220": {
+  "nudge": "A realistic goal describes what the person needs, not the control to use.",
+  "step": "Give the participant a need to meet, and leave the way of meeting it open. Rule out the choice that names the control inside the task."
+ },
+ "g_design_mcq_0221": {
+  "nudge": "A fair comparison means both groups start from the same goal.",
+  "step": "Use one neutral goal for both flows, then record where each group's context differed. Rule out the choice that tells one group where the coupon field is."
+ },
+ "g_design_mcq_0222": {
+  "nudge": "A real account change could cause harm, so think of a safe stand-in.",
+  "step": "Keep the task realistic by using a test record, and keep the instructions neutral. Rule out the choice that tells users the exact clicks to make."
+ },
+ "g_design_mcq_0223": {
+  "nudge": "Think about what the participant does while the task runs.",
+  "step": "Ask what the participant says out loud as they try the task. Rule out the choice where the moderator explains each correct click."
+ },
+ "g_design_mcq_0224": {
+  "nudge": "A silent pause needs a prompt that asks without steering.",
+  "step": "Use an open question that invites the participant's own view. Rule out the choice that points at a specific link or steers toward a button."
+ },
+ "g_design_mcq_0225": {
+  "nudge": "The follow-up should let the participant explain their own expectation.",
+  "step": "Ask an open question that invites them to describe what they expected. Rule out the choice that suggests a reason for their confusion."
+ },
+ "g_design_mcq_0226": {
+  "nudge": "Reading time matters, so do not break in while the participant reads.",
+  "step": "Wait for the participant to finish reading before asking anything, then use a neutral prompt. Rule out the choice that asks a leading question while they are still reading."
+ },
+ "g_design_mcq_0227": {
+  "nudge": "Help given during a task changes what a success means.",
+  "step": "Note the hesitation and the moderator's help as part of the result. Rule out the choice that counts the task as unaided because it finished."
+ },
+ "g_design_mcq_0228": {
+  "nudge": "Two problems here: small touch areas and tight spacing.",
+  "step": "Start with the size of each target and the space between targets, then check which exceptions apply. Rule out the choice that adds spacing but ignores the touch areas."
+ },
+ "g_design_mcq_0229": {
+  "nudge": "The touch area and the artwork can differ in size.",
+  "step": "Think about giving each control its own target that does not overlap the others. Rule out the choice that keeps overlapping touch areas because the artwork is small."
+ },
+ "g_design_mcq_0230": {
+  "nudge": "Two controls, and two different rules that might apply.",
+  "step": "Consider whether the link sits inside running text, which has its own rule, and check the button separately. Rule out the choice that judges both by the visible icon size alone."
+ },
+ "g_design_mcq_0231": {
+  "nudge": "A fix for one target can create a new overlap.",
+  "step": "Check that each target is separate and big enough, and that each has a clear label. Rule out the choice that separates targets but leaves them unlabelled."
+ },
+ "g_design_mcq_0232": {
+  "nudge": "Warnings need to stand out from body text in more than one way.",
+  "step": "Think about contrast and a clear heading, not only colour. Rule out the choice that relies on colour alone."
+ },
+ "g_design_mcq_0233": {
+  "nudge": "Hierarchy comes from the relative weight of the elements on the page.",
+  "step": "Make the main action carry the most weight, and reduce the decoration that competes with it. Rule out the choice that gives the action the same weight as secondary links."
+ },
+ "g_design_mcq_0234": {
+  "nudge": "Two problems: an error with no text, and an action that is hard to see.",
+  "step": "Add a text description of the error, and give the next action clear emphasis. Rule out the choice that keeps the error as colour only."
+ },
+ "q_mex13_tutorial_ce8fd1_6": {
+  "nudge": "Work out the radial clearance and the speed of the shaft surface.",
+  "step": "Find the clearance from the shaft and sleeve diameters. Then take the shear stress in the oil as viscosity times surface speed over clearance, and multiply by the area and the speed to get the heat rate."
+ },
+ "q_mex17_ese2023_8ce924_1_ii": {
+  "nudge": "Think about how each meshing pair changes the direction of rotation.",
+  "step": "Count the meshes between the first and last gear, since each external mesh reverses direction. Rule out the choice that depends on tooth numbers, since the number of teeth does not change the sense of rotation."
+ },
+ "q_mex17_ese2023_8ce924_1_iii": {
+  "nudge": "Recall that the propeller's angular momentum points along its spin axis.",
+  "step": "Work out the torque the aircraft's turn applies to the spinning propeller, and the reaction it causes on the airframe. Rule out the choice that says the effect is absent, since a turn always produces this torque."
+ },
+ "q_mex17_ese2023_8ce924_1_iv": {
+  "nudge": "Think about what counterweights can and cannot cancel.",
+  "step": "Consider how counterweights balance the force along the cylinder, and what leftover force remains in the transverse direction. Rule out the choice that says the forces are fully balanced, since a leftover force always remains."
+ },
+ "q_mex17_ese2023_8ce924_1_vii": {
+  "nudge": "Treat the arm as a frame, and count the turns relative to it.",
+  "step": "Fix the arm in your mind, so the gears only rotate relative to it. Use the tooth ratio for the relative turns, then add the turn of the arm. Rule out the choice of one turn, since the small gear's total turns exceed the arm's."
+ },
+ "q_mex17_ese2024_438f8c_1_iv": {
+  "nudge": "A link with two forces and a torque must satisfy force and moment balance.",
+  "step": "Work out what equal and opposite forces must be for force balance, then what the couple they form must do against the applied torque. Rule out the statement that the forces are collinear, since a couple needs forces that are parallel and separated."
+ },
+ "q_mex17_ese2024_438f8c_1_vi": {
+  "nudge": "Use power balance between the input and output of the linkage.",
+  "step": "Work out the input power from the input torque and speed, then set it equal to the output torque times the rocker speed. Rule out the choice that keeps the torque at its input value, since the speed ratio changes the torque."
+ },
+ "q_mex17_mse2018_58cf85_1_ii": {
+  "nudge": "Recall Grashof's rule, and which link must be fixed for two full rotations.",
+  "step": "Use Grashof's condition to confirm the linkage is a double crank, then decide which inversion keeps both neighbouring links rotating. Rule out the choice that fixes the longest link, since that gives a different mechanism."
+ },
+ "q_mex17_mse2018_58cf85_1_iii": {
+  "nudge": "Use the count of instantaneous centres for a set of links.",
+  "step": "Recall the formula for the number of instantaneous centres for n links, then count the links here. Rule out the choice that is twice the number of pairs, since each pair of links gives one centre only."
+ },
+ "q_mex17_mse2018_58cf85_1_iv": {
+  "nudge": "Consider the velocity of one point relative to another on a rigid link.",
+  "step": "Write the relative velocity as the angular velocity crossed with the separation vector, and think about its direction against that vector. Rule out the choice that makes the direction depend on the angular speed, since speed changes magnitude, not direction."
+ },
+ "q_mex17_mse2018_58cf85_1_ix": {
+  "nudge": "Think about the line along which the contact force acts.",
+  "step": "Consider the follower's motion direction and the common normal at the contact point. Rule out the tangent-based choices, since the force acts along the normal, not along a tangent."
+ },
+ "q_mex17_mse2018_58cf85_1_v": {
+  "nudge": "Think about how three bodies in relative motion share instantaneous centres.",
+  "step": "List the three pairs of bodies and their centres, then ask what geometric relation the three must satisfy. Rule out the choice that places them on a circle, since the theorem gives a collinear result."
+ },
+ "q_mex17_mse2018_58cf85_1_vii": {
+  "nudge": "Think about the velocity of the disc point that touches the path.",
+  "step": "Find which point on the disc has zero velocity when it rolls without slipping. Rule out the choice that places the centre of rotation at infinity, since that describes pure translation."
+ },
+ "q_mex17_mse2018_58cf85_1_viii": {
+  "nudge": "Think about where the pressure angle is largest on the pitch curve.",
+  "step": "Consider which point on the pitch curve makes the steepest angle between the normal and the follower motion. Rule out the choice that treats the pitch point as an arbitrary point on the curve."
+ },
+ "q_mex17_mse2018_58cf85_1_x": {
+  "nudge": "Think about the smallest circle that a cam profile touches.",
+  "step": "Relate the cam's basic size to the circle that sets its smallest radius. Rule out the choice that uses the pitch circle, since that circle comes from the follower's path, not the cam's basic size."
+ },
+ "q_mex17_mse2019_1047e9_1_i": {
+  "nudge": "Think about what fixing a link does to the motion of the chain.",
+  "step": "Consider what happens to the other links' motion when any link is chosen as the frame. Rule out the choice that fixes only the first link, since the frame can be any link."
+ },
+ "q_mex17_mse2019_1047e9_1_ii": {
+  "nudge": "Think about which link choice gives one link that rotates fully and one that only rocks.",
+  "step": "Use Grashof's classification, then decide which inversion gives a crank and a rocker. Rule out the choice that fixes the shortest link, since that inversion gives two full rotations."
+ },
+ "q_mex17_mse2019_1047e9_1_ix": {
+  "nudge": "Count the parts of a cam mechanism.",
+  "step": "List the cam, the follower and the frame, and check which of them is a link. Rule out the choice of two, since a cam and a follower alone cannot form a mechanism without a frame."
+ },
+ "q_mex17_mse2019_1047e9_1_x": {
+  "nudge": "Think about which kind of train has gear axes that move.",
+  "step": "Ask which train has a carrier that moves, so that some gear axes are not fixed. Rule out the choice that means a train with every axis fixed, such as a simple train."
+ },
+ "q_mex17_other_319fae_12_2": {
+  "nudge": "Find the overall velocity ratio from the driver gear to the last gear.",
+  "step": "Write the ratio as the product of the tooth ratios on the driving side over those on the driven side, cancelling any gear that appears on both. Then multiply by the driver speed to get the output speed."
+ },
+ "q_mex17_other_319fae_12_23": {
+  "nudge": "Use relative motion measured from the carrier for gears 2 and 5.",
+  "step": "Write each gear's speed relative to the carrier, then use the tooth ratio between gears 2 and 5 to set up one equation. Keep track of the sign, since the fixed gear has zero absolute speed."
+ },
+ "q_mex17_other_319fae_12_29": {
+  "nudge": "Use the relative velocity equations for gears on fixed axes and for the carrier.",
+  "step": "Set up one ratio equation for gears 2 and 3 from their tooth numbers. Write the speeds of gears 4 and 6 in terms of the carrier. Keep counterclockwise as positive."
+ },
+ "q_mex17_other_319fae_12_30": {
+  "nudge": "Start from the same relative equations, but with gear 9 as the input.",
+  "step": "Use the tooth ratio between gears 3 and 9 to relate their speeds. Then write the carrier-relative equation for gear 4, and solve for the carrier speed with counterclockwise positive."
+ },
+ "q_mex17_other_319fae_12_32": {
+  "nudge": "Think about a differential where one side gear can spin freely.",
+  "step": "Find the carrier speed from the drive shaft using the gear ratio. Then use the relation for a free side gear when the other side is held, and check the sign of each speed."
+ },
+ "q_mex17_quiz_3d950d_1_ii": {
+  "nudge": "Think about what each external meshing pair does to rotation.",
+  "step": "Count the meshes between the first and last gears. Rule out the choice that depends on tooth numbers, since the number of teeth does not change the sense of rotation."
+ }
+}
