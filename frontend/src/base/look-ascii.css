@@ -234,7 +234,7 @@
 /*
  * ---------- Lustre: /mvp only. / is the frozen prototype and keeps every rule above as it is ----------
  * One light from below (ui.css › the light model): the sky's glow catches the lower lip of every raised thing,
- * a faint ambient line sits on its top edge. Hover turns the rim up and lifts the shadow; press tucks the part
+ * a faint ambient line sits on its top edge. Hover lights the bottom edge only and lifts the shadow; press tucks the part
  * into the desk and the lip goes dark; release settles a touch slower than the press went in.
  */
 :where(html[data-edition='mvp'][data-look='ascii']) body {
@@ -249,9 +249,14 @@
  * Every raised surface reads its rim from --lit and --lip and its face from --face-a/--face-b, all registered, so
  * hover fades in and fades back out on leave instead of snapping a gradient. Arriving takes --m-hover (150 ms);
  * leaving takes --m-release (220 ms), so the part settles back rather than blinking off.
+ * Hover lights only where the glow from below would land: --spot, a short arc on the bottom edge that fades out
+ * before the corners, and --pool, a faint warmth rising into the face. The top edge never changes, so hover no
+ * longer reads as a ring lit on both sides (product-lead call, 2026-11-30; a pool-only option was too faint).
  */
 @property --face-a { syntax: '<color>'; inherits: false; initial-value: transparent; }
 @property --face-b { syntax: '<color>'; inherits: false; initial-value: transparent; }
+@property --pool { syntax: '<color>'; inherits: false; initial-value: transparent; }
+@property --spot { syntax: '<color>'; inherits: false; initial-value: transparent; }
 :where(html[data-edition='mvp'][data-look='ascii']) :is(.pill, .row-card, .meters, .mv-time-chip, .mv-peek-row) {
   --lit: var(--lit-rest);
   --lip: var(--lip-rest);
@@ -259,8 +264,8 @@
 }
 :where(html[data-edition='mvp'][data-look='ascii']) :is(a, button).row-card:not(.mv-peek-row) {
   --face-a: var(--row); --face-b: var(--row);
-  background: linear-gradient(var(--face-a), var(--face-b)) padding-box, var(--rim) border-box;
-  transition: box-shadow var(--m-release) var(--m-out), --lit var(--m-release) var(--m-out), --lip var(--m-release) var(--m-out), --face-a var(--m-release) var(--m-out), --face-b var(--m-release) var(--m-out), scale var(--m-release) var(--m-out);
+  background: radial-gradient(90% 120% at 50% 135%, var(--pool), transparent 70%) padding-box, linear-gradient(var(--face-a), var(--face-b)) padding-box, radial-gradient(50% 70% at 50% 100%, var(--spot), transparent) border-box, var(--rim) border-box;
+  transition: box-shadow var(--m-release) var(--m-out), --lit var(--m-release) var(--m-out), --lip var(--m-release) var(--m-out), --face-a var(--m-release) var(--m-out), --face-b var(--m-release) var(--m-out), --pool var(--m-release) var(--m-out), --spot var(--m-release) var(--m-out), scale var(--m-release) var(--m-out);
 }
 :where(html[data-edition='mvp'][data-look='ascii']) :is(a, button).row-card:active { --lip: transparent; transition-duration: var(--m-press); }
 
@@ -268,8 +273,8 @@
 @property --gloss { syntax: '<number>'; inherits: false; initial-value: 0.18; }
 :where(html[data-edition='mvp'][data-look='ascii']) .pill {
   --face-a: var(--stock-up); --face-b: var(--stock);
-  background: linear-gradient(var(--face-a), var(--face-b)) padding-box, var(--rim) border-box;
-  transition-property: scale, box-shadow, --lit, --lip, --face-a, --face-b, --gloss, background-color, border-color, color, opacity;
+  background: radial-gradient(90% 120% at 50% 135%, var(--pool), transparent 70%) padding-box, linear-gradient(var(--face-a), var(--face-b)) padding-box, radial-gradient(50% 70% at 50% 100%, var(--spot), transparent) border-box, var(--rim) border-box;
+  transition-property: scale, box-shadow, --lit, --lip, --face-a, --face-b, --pool, --spot, --gloss, background-color, border-color, color, opacity;
   transition-duration: var(--m-release);
   transition-timing-function: var(--m-out);
 }
@@ -281,10 +286,10 @@
 :where(html[data-edition='mvp'][data-look='ascii']) .pill:is(.accent, .light, .paper):active:not(:disabled, [data-disabled]) { --gloss: 0.08; }
 
 @media (hover: hover) and (pointer: fine) {
-  :where(html[data-edition='mvp'][data-look='ascii']) :is(.pill, :is(a, button).row-card, .mv-time-chip):hover:not(:active, :disabled, [data-disabled]) { --lit: var(--lit-hi); --lip: var(--lip-hi); transition-duration: var(--m-hover); }
+  :where(html[data-edition='mvp'][data-look='ascii']) :is(.pill, :is(a, button).row-card, .mv-time-chip):hover:not(:active, :disabled, [data-disabled]) { --spot: color-mix(in srgb, var(--glow) 85%, transparent); --pool: color-mix(in srgb, var(--glow) 8%, transparent); transition-duration: var(--m-hover); }
   /* Same face gradient as rest, with the bottom stop brought up: the colour animates, the gradient never swaps. */
-  :where(html[data-edition='mvp'][data-look='ascii']) .pill:hover:not(:active, :disabled, [data-disabled], [data-pressed], .dark, .picked) { --face-b: var(--stock-up); background: linear-gradient(var(--face-a), var(--face-b)) padding-box, var(--rim) border-box; }
-  :where(html[data-edition='mvp'][data-look='ascii']) :is(a, button).row-card:not(.mv-peek-row):hover { --face-a: var(--row-up); --face-b: var(--row-up); background: linear-gradient(var(--face-a), var(--face-b)) padding-box, var(--rim) border-box; }
+  :where(html[data-edition='mvp'][data-look='ascii']) .pill:hover:not(:active, :disabled, [data-disabled], [data-pressed], .dark, .picked) { --face-b: var(--stock-up); background: radial-gradient(90% 120% at 50% 135%, var(--pool), transparent 70%) padding-box, linear-gradient(var(--face-a), var(--face-b)) padding-box, radial-gradient(50% 70% at 50% 100%, var(--spot), transparent) border-box, var(--rim) border-box; }
+  :where(html[data-edition='mvp'][data-look='ascii']) :is(a, button).row-card:not(.mv-peek-row):hover { --face-a: var(--row-up); --face-b: var(--row-up); background: radial-gradient(90% 120% at 50% 135%, var(--pool), transparent 70%) padding-box, linear-gradient(var(--face-a), var(--face-b)) padding-box, radial-gradient(50% 70% at 50% 100%, var(--spot), transparent) border-box, var(--rim) border-box; }
   :where(html[data-edition='mvp'][data-look='ascii']) .pill:is(.accent, .light, .paper):hover:not(:active, :disabled, [data-disabled]) { --gloss: 0.32; box-shadow: var(--key-hi); }
 }
 
