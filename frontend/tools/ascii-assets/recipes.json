@@ -117,6 +117,177 @@
       "kind": "still",
       "w": 120,
       "use": "Empty state, Today: nothing else fits the time you picked. Plux icon set (provisional)"
+    },
+    {
+      "id": "card-art-bolt",
+      "input": "icon-bolt.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'bolt': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-bell",
+      "input": "icon-bell.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'bell': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-book",
+      "input": "icon-book.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'book': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-bus",
+      "input": "icon-bus.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'bus': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-pencil",
+      "input": "icon-pen.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'pencil': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-schedule",
+      "input": "icon-clock.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'schedule': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-stack",
+      "input": "icon-cells.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'stack': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-sprout",
+      "input": "icon-sprout.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'sprout': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-loop",
+      "input": "icon-cycle.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'loop': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-globe",
+      "input": "icon-globe.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'globe': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-exam",
+      "input": "icon-checked-doc.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'exam': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-chart",
+      "input": "icon-bar-chart.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'chart': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-cards",
+      "input": "icon-card-pair.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'cards': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-tree",
+      "input": "icon-node-tree.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'tree': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-shield",
+      "input": "icon-scale.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'shield': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-query",
+      "input": "icon-magnifier.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'query': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-lamp",
+      "input": "icon-bulb.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'lamp': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-code",
+      "input": "icon-code.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'code': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
+    },
+    {
+      "id": "card-art-chai",
+      "input": "icon-cup.png",
+      "kind": "loop",
+      "w": 150,
+      "use": "Skill card art for 'chai': a loop, recoloured in the card's ink on its tint: the deck face and the open card's band",
+      "crf": 30,
+      "crop": "400:310:108:198"
     }
   ]
 }

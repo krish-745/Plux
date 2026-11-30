@@ -1,0 +1,125 @@
+/*
+ * The plain card (PlainCard.tsx): a colourful object on the dark page. Sizes in cqw so a pile card and an open card are
+ * the same card. --pc-tint is the field; the art's ink is an SVG filter (PlainCard.tsx INKS).
+ */
+.pc, .pc-open { --pc-tint: var(--c-pis); --pc-hue: var(--c-pis-ink); --pc-acc: var(--c-mar); --pc-frame: var(--paper); }
+:is(.pc, .pc-open).t-blue { --pc-tint: var(--c-blue); --pc-hue: var(--c-blue-ink); }
+:is(.pc, .pc-open).t-lav { --pc-tint: var(--c-lav); --pc-hue: var(--c-lav-ink); }
+:is(.pc, .pc-open).t-paper { --pc-tint: color-mix(in srgb, var(--paper) 78%, var(--c-mar)); --pc-hue: var(--c-mar); --pc-acc: var(--c-blue-ink); }
+
+/* ---------- The deck face: frame, field, and the skill's own devault loop. Nothing else. ---------- */
+.mv-cf.pc { display: block; padding: calc(var(--cf-w, 120px) * 0.045); background: var(--pc-frame); color: var(--ground); }
+.mv-cf-fill > .mv-cf.pc { padding: 4.5cqw; }
+.pc-field { position: relative; display: grid; place-items: center; width: 100%; height: 100%; border-radius: max(6px, 7cqw); background: var(--pc-tint); overflow: hidden; }
+.pc-field .pc-loop { width: 96%; }
+
+/* The loop: its poster at rest, the video over it once it plays (same frame, so the swap never shifts). The ink is a
+   filter on the box (PlainCard.tsx), so poster and video take it together. */
+.pc-loop { position: relative; display: block; aspect-ratio: 400 / 310; pointer-events: none; }
+.pc-loop > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* the loops' crop sits the icon 12.5% right and 2% low (its drift streak trails in from the left): centre the icon
+   itself, and let the streak run off the field's edge */
+.pc-loop > * { translate: -12.5% -2%; }
+.pc-loop-vid { opacity: 0; transition: opacity 160ms ease-out; }
+.pc-loop[data-hot] .pc-loop-vid { opacity: 1; }
+
+/* Proof by fill, never colour alone (the word is in the label, and on Plan under the card). The art stays whole and
+   crisp in every state; the field says how far it is proven:
+   proven   the tint, full;  practising  the tint fills the lower half, the upper half is paler (a glass half full);
+   new      a pale tint, the art quieter;  fading  the tint greyed;  claimed/locked  no tint: a dark field, the art in
+   the tint's colour, outlined (dashed when locked). */
+.pc.practising .pc-field { background: linear-gradient(to top, var(--pc-tint) 50%, color-mix(in srgb, var(--pc-tint) 42%, var(--paper)) 50%); }
+.pc.new .pc-field { background: color-mix(in srgb, var(--pc-tint) 38%, var(--paper)); }
+.pc.new .pc-loop { opacity: 0.5; }
+.pc.fading .pc-field { background: color-mix(in srgb, var(--pc-tint) 30%, #9a9a94); }
+.pc.fading .pc-loop { opacity: 0.75; }
+.pc-open.fading .pc-band { filter: saturate(0.25) brightness(0.94); }
+.pc-open.practising .pc-band { background: linear-gradient(to top, var(--pc-tint) 50%, color-mix(in srgb, var(--pc-tint) 42%, var(--paper)) 50%); }
+.mv-cf.pc:is(.claimed, .locked) { background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--pc-tint) 55%, transparent); }
+.mv-cf.pc.locked { box-shadow: none; outline: 1.5px dashed rgb(var(--paper-rgb) / 0.22); outline-offset: -1.5px; }
+.pc:is(.claimed, .locked) .pc-field { background: rgb(var(--paper-rgb) / 0.035); }
+.pc.claimed .pc-loop { opacity: 0.85; }
+.pc.locked .pc-loop { opacity: 0.35; }
+.pc-open.claimed, .pc-open.locked { --pc-tint: var(--ground); }
+
+/* onboarding's word ("Tap to claim"), the one time a deck face carries words: a quiet label on the frame's foot */
+.pc-note { position: absolute; left: 50%; bottom: 7cqw; translate: -50% 0; padding: 0 max(6px, 5cqw); height: max(18px, 15cqw); display: inline-flex; align-items: center; border-radius: 99px; white-space: nowrap;
+  font: 700 max(11px, 8.5cqw) / 1 var(--ui); color: var(--paper); background: rgb(var(--ground-rgb) / 0.86); }
+
+/* Hover: the card lifts straight up, 7px in 150ms, on fine pointers only. That is the only hover motion. */
+.mv-cf.pc { transition: transform 150ms var(--ease-settle), box-shadow 150ms var(--ease-settle); }
+@media (hover: hover) and (pointer: fine) {
+  .mv-cf.pc:hover, :is(.sc-slot, .stk-face):hover .mv-cf.pc { transform: translateY(-7px); }
+}
+.mv-cf.pc.is-hover { transform: translateY(-7px); }
+@media (prefers-reduced-motion: reduce) {
+  .mv-cf.pc, .mv-cf.pc:hover, :is(.sc-slot, .stk-face):hover .mv-cf.pc { transform: none; transition: none; }
+}
+
+/* ---------- The open face: off-white, words above, the card's own pattern as a band at its foot ---------- */
+.pc-open { position: absolute; inset: 0; container-type: inline-size; overflow: hidden; display: flex; flex-direction: column;
+  padding: 7cqw 7.5cqw 0; border-radius: inherit; background: var(--paper); color: var(--ground); font-family: var(--ui); text-align: left; }
+.pc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pc-eyebrow { font-size: max(11px, 3.6cqw); font-weight: 700; letter-spacing: 0.01em; color: rgb(var(--ground-rgb) / 0.62); }
+.pc-mark { color: var(--ground); width: max(16px, 5.6cqw); height: auto; }
+.pc-title { margin: 8cqw 0 0; font: 800 max(26px, 11cqw) / 1 var(--ui); letter-spacing: -0.03em; text-wrap: balance; }
+.pc-why { margin: 3.5cqw 0 0; font-size: max(13px, 4.3cqw); line-height: 1.35; color: rgb(var(--ground-rgb) / 0.66); text-wrap: pretty; }
+.pc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 1.1em; margin: 4.5cqw 0 0; font-size: max(11px, 3.6cqw); font-weight: 700; color: rgb(var(--ground-rgb) / 0.72); font-variant-numeric: tabular-nums; }
+.pc-meta > span { display: inline-flex; align-items: center; gap: 0.35em; }
+.pc-proof { color: var(--ground); }
+.pc-proof .sc-glyph { --sc: var(--paper); width: 1.25em; height: 1.25em; }
+.pc-ev { font-weight: 500; }
+.pc-go { align-self: flex-start; margin-top: 4cqw; font-size: max(13px, 4cqw); font-weight: 700; color: var(--ground); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.25em; text-decoration-color: rgb(var(--ground-rgb) / 0.3); }
+.pc-go:hover { text-decoration-color: currentColor; }
+.pc-go.due { text-decoration-color: var(--c-mar); }
+.pc-go:focus-visible { outline: 2px solid var(--ground); outline-offset: 3px; border-radius: 4px; }
+/* The band: the same loop on its tint, playing, larger than the band and cropped by it, so it bleeds off the sides.
+   It ties the open card to the face it had in the deck. */
+.pc-band { position: relative; flex: none; margin: auto -7.5cqw 0; height: 34%; background: var(--pc-tint); overflow: hidden; }
+.pc-band-art { position: absolute; left: 50%; top: 50%; width: 64%; translate: -50% -50%; }
+
+/* ---------- Plan: the card's name under it, since the card itself is wordless ---------- */
+.jt-cap { display: none; }
+[data-look='ascii'] .jt-cap { display: grid; gap: 2px; width: 120px; margin-top: 10px; font-family: var(--ui); text-align: left; }
+[data-look='ascii'] .jt-cap b { font-size: 13px; line-height: 1.2; font-weight: 700; color: var(--text); text-wrap: balance; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+[data-look='ascii'] .jt-cap small { font-size: 11px; font-weight: 600; color: var(--faint); }
+/* the card to add is a card like the rest: same size, same place for its name, its price under it */
+[data-look='ascii'] .jt-cards { align-items: start; }
+[data-look='ascii'] .jt-grow { width: 120px; padding: 0; border-radius: 14px; }
+[data-look='ascii'] .jt-grow > :is(b, small) { display: none; }
+[data-look='ascii'] .jt-cap small { display: inline-flex; align-items: center; gap: 3px; }
+[data-look='ascii'] .jt-grow + .jt-cap small { color: var(--note); }
+
+/* The plain card lifts straight up, once: the slot's own tilt and lift (holo.css .hc-opener) give way to the card's. */
+[data-look='ascii'] .sc-slot.hc-opener:has(.pc):hover { transform: none; }
+
+/* Centred (the lead, 2026-11-30: "why is everything so left aligned"): the open card's words and the board's names sit
+   on the card's middle line, like the art above or below them. */
+.pc-open { text-align: center; }
+.pc-top { justify-content: center; position: relative; }
+.pc-mark { position: absolute; right: 0; top: 50%; translate: 0 -50%; }
+.pc-meta { justify-content: center; }
+.pc-go { align-self: center; }
+[data-look='ascii'] .jt-cap { text-align: center; justify-items: center; }
+
+/* Today's pile: three small plain cards fanned. The top one plays its loop while the tile is hovered. */
+.pc-pile i { background: none; box-shadow: none; container-type: inline-size; }
+.pc-pile .mv-cf.pc { --cf-w: 58px; width: 100%; height: 100%; padding: 3px; border-radius: 9px; }
+.pc-pile .pc-field { border-radius: 6px; }
+.pc-pile .pc-field .pc-loop { width: 86%; }
+
+/* Studio Cards lab: a new face and the current one side by side */
+.mv-rv-pair > span { display: flex; gap: 10px; align-items: end; }
+.mv-rv-pair .mv-rv-open { width: 280px; overflow: hidden; }
+
+/* ---------- Opening a plain card: the page steps back with the card's move, not after it ----------
+   No backdrop-filter in this look: the page itself blurs and dims (the elements before the card layer), on the same
+   timing as the card's travel; the top bar only dims. */
+.hc-layer[data-calm] .hc-backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(var(--ground-rgb) / 0.42); transition-duration: 380ms; transition-timing-function: var(--ease-settle); }
+[data-look='ascii'] :is(div:has(> main), header.top, .navp):has(~ .hc-layer[data-calm]) { transition: filter 380ms var(--ease-settle), opacity 380ms var(--ease-settle); }
+[data-look='ascii'] div:has(> main):has(~ .hc-layer[data-calm][data-state='open']) { filter: blur(6px); opacity: 0.55; }
+[data-look='ascii'] :is(header.top, .navp):has(~ .hc-layer[data-calm][data-state='open']) { opacity: 0.35; }
+[data-look='ascii'] :is(div:has(> main), header.top, .navp):has(~ .hc-layer[data-calm][data-state='closing']) { transition-duration: 240ms; }
+@media (prefers-reduced-motion: reduce) {
+  [data-look='ascii'] div:has(> main):has(~ .hc-layer[data-calm][data-state='open']) { filter: none; }
+}

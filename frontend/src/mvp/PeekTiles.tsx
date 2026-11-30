@@ -7,6 +7,8 @@ import Icon from '@/base/Icon'
 import { PROOF_WORD, activeSkills, journey, persona, type Skill } from '@/base/journey'
 import { useTrack } from '@/base/store'
 import ChalkArt from './ChalkArt'
+import { useCardStyle } from '@/base/SkillCard'
+import { DeckFace } from './PlainCard'
 import { ChangeCard } from './ChangeCards'
 import { STEPS } from './OutsideStep'
 import { dayLabel, log, openChanges } from './log'
@@ -34,6 +36,7 @@ export default function PeekTiles({ coming, next }: { coming: number; next?: { t
   const changes = openChanges()
   const first = changes.find((c) => c.state === 'proposed') ?? changes[0]
   const step = STEPS[journey.personaId]
+  const plain = useCardStyle() === 'plain'
   const deck = [...activeSkills()].sort((a, b) => ORDER[a.proof] - ORDER[b.proof])
   const top = deck[0]
   const p = persona()
@@ -78,10 +81,10 @@ export default function PeekTiles({ coming, next }: { coming: number; next?: { t
           <More n={0} href="#today/cards" what="cards" />
         </header>
         <a className="row-card mv-peek-row mv-peek-cards" href="#today/cards">
-          <span className="mv-pile" aria-hidden="true">
+          <span className={plain ? 'mv-pile pc-pile' : 'mv-pile'} aria-hidden="true">
             {deck.slice(0, 3).reverse().map((s, i, a) => (
-              <i key={s.id} className={TONE[s.proof]} style={{ rotate: `${(a.length - 1 - i) * -7}deg`, translate: `${(a.length - 1 - i) * -3}px 0` }}>
-                {i === a.length - 1 && <ChalkArt id={s.id} art={s.art} proof={s.proof} locked={!!s.price && s.proof === 'new'} size={42} />}
+              <i key={s.id} className={plain ? undefined : TONE[s.proof]} style={{ rotate: `${(a.length - 1 - i) * -7}deg`, translate: `${(a.length - 1 - i) * -3}px 0` }}>
+                {plain ? <DeckFace skill={s} as="div" /> : i === a.length - 1 && <ChalkArt id={s.id} art={s.art} proof={s.proof} locked={!!s.price && s.proof === 'new'} size={42} />}
               </i>
             ))}
           </span>
