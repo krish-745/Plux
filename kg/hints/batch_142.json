@@ -1,0 +1,26 @@
+{
+ "g_founder_numeric_0076": {
+  "nudge": "A vanity metric measures exposure rather than the outcome the decision is about.",
+  "step": "Ask whether the metric tracks the outcome in the question or only attention."
+ },
+ "g_founder_numeric_0077": {
+  "nudge": "With one input varied, revenue moves by the same percentage, so compare the size of the swings.",
+  "step": "Compare the percentage uncertainty of each input. The larger swing changes revenue more."
+ },
+ "g_founder_numeric_0078": {
+  "nudge": "A vanity metric measures exposure rather than the outcome the decision is about.",
+  "step": "Ask whether the metric tracks the outcome in the question or only attention."
+ },
+ "g_founder_numeric_0079": {
+  "nudge": "With one input varied, revenue moves by the same percentage, so compare the size of the swings.",
+  "step": "Compare the percentage uncertainty of each input. The larger swing changes revenue more."
+ },
+ "g_founder_numeric_0080": {
+  "nudge": "A referral loop is self-sustaining when invitations times the join rate reaches one.",
+  "step": "Multiply invitations by the join rate and compare the product with one."
+ },
+ "g_founder_numeric_0081": {
+  "nudge": "A vanity metric measures exposure rather than the outcome the decision is about.",
+  "step": "Ask whether the metric tracks the outcome in the question or only attention."
+ }
+}

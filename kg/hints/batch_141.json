@@ -1,0 +1,202 @@
+{
+ "g_founder_numeric_0026": {
+  "nudge": "Click-through rate is clicks divided by impressions, times 100.",
+  "step": "Divide clicks by impressions and multiply by 100 to get a percentage."
+ },
+ "g_founder_numeric_0027": {
+  "nudge": "Click-through rate is clicks divided by impressions, times 100.",
+  "step": "Divide clicks by impressions and multiply by 100 to get a percentage."
+ },
+ "g_founder_numeric_0028": {
+  "nudge": "The north star is the metric named in the definition, so check which metric doubled.",
+  "step": "Find the metric defined as the north star. Compare its before and after values."
+ },
+ "g_founder_numeric_0029": {
+  "nudge": "The north star is the metric named in the definition, so check which metric doubled.",
+  "step": "Find the metric defined as the north star. Compare its before and after values."
+ },
+ "g_founder_numeric_0030": {
+  "nudge": "The north star is the metric named in the definition, so check which metric doubled.",
+  "step": "Find the metric defined as the north star. Compare its before and after values."
+ },
+ "g_founder_numeric_0031": {
+  "nudge": "Post-money is pre-money plus investment, and the investor owns investment over post-money.",
+  "step": "Add the investment to the pre-money value. Divide the investment by that total and convert to percent."
+ },
+ "g_founder_numeric_0032": {
+  "nudge": "Post-money is pre-money plus investment, and the investor owns investment over post-money.",
+  "step": "Add the investment to the pre-money value. Divide the investment by that total and convert to percent."
+ },
+ "g_founder_numeric_0033": {
+  "nudge": "Price per share is pre-money value divided by the shares before the round.",
+  "step": "Find post-money from the stake, subtract the investment to get pre-money, then divide by the shares."
+ },
+ "g_founder_numeric_0034": {
+  "nudge": "Ownership is a holder's shares over total shares after every issuance.",
+  "step": "Sum all shares after every issuance, including pool top-ups. Divide founder shares by the total, times 100."
+ },
+ "g_founder_numeric_0035": {
+  "nudge": "Ownership is a holder's shares over total shares after every issuance.",
+  "step": "Sum all shares after every issuance, including pool top-ups. Divide founder shares by the total, times 100."
+ },
+ "g_founder_numeric_0036": {
+  "nudge": "Ownership is a holder's shares over total shares after every issuance.",
+  "step": "Sum all shares after every issuance, including pool top-ups. Divide founder shares by the total, times 100."
+ },
+ "g_founder_numeric_0037": {
+  "nudge": "A SAFE converts at the lower of the cap price and the discounted round price.",
+  "step": "Compute each conversion price, take the lower one, then divide the investment by it."
+ },
+ "g_founder_numeric_0038": {
+  "nudge": "A note converts at the lower of its cap and discounted prices, on principal plus accrued interest.",
+  "step": "Add simple interest to principal, then divide by the lower conversion price."
+ },
+ "g_founder_numeric_0039": {
+  "nudge": "A note converts at the lower of its cap and discounted prices, on principal plus accrued interest.",
+  "step": "Add simple interest to principal, then divide by the lower conversion price."
+ },
+ "g_founder_numeric_0040": {
+  "nudge": "Before the cliff nothing vests; after it, shares vest in equal monthly parts.",
+  "step": "Compare completed months with the cliff. After the cliff, take the grant times months over the vesting period."
+ },
+ "g_founder_numeric_0041": {
+  "nudge": "Before the cliff nothing vests; after it, shares vest in equal monthly parts.",
+  "step": "Compare completed months with the cliff. After the cliff, take the grant times months over the vesting period."
+ },
+ "g_founder_numeric_0042": {
+  "nudge": "Before the cliff nothing vests; after it, shares vest in equal monthly parts.",
+  "step": "Compare completed months with the cliff. After the cliff, take the grant times months over the vesting period."
+ },
+ "g_founder_numeric_0043": {
+  "nudge": "TAM is the number of potential customers times annual spend per customer.",
+  "step": "Multiply the customer count by the spend per customer per year."
+ },
+ "g_founder_numeric_0044": {
+  "nudge": "SAM is the reachable segment of TAM.",
+  "step": "Compute TAM from customers and price, then multiply by the reachable share."
+ },
+ "g_founder_numeric_0045": {
+  "nudge": "SOM is the market you can win, which is SAM times your expected share.",
+  "step": "Compute TAM from customers and price, then SAM and SOM by the stated shares."
+ },
+ "g_founder_numeric_0046": {
+  "nudge": "The viral coefficient is invitations per user times the join rate.",
+  "step": "Multiply the number of invitations by the fraction who join."
+ },
+ "g_founder_numeric_0047": {
+  "nudge": "Each cycle multiplies new users by the viral coefficient.",
+  "step": "Compute the coefficient from invitations and join rate, then apply it once per cycle. Sum initial users and new joiners."
+ },
+ "g_founder_numeric_0048": {
+  "nudge": "Each cycle multiplies new users by the viral coefficient.",
+  "step": "Compute the coefficient from invitations and join rate, then apply it once per cycle. Sum initial users and new joiners."
+ },
+ "g_founder_numeric_0049": {
+  "nudge": "Read the crossing points as the endpoints of the acceptable range, then subtract.",
+  "step": "Identify which crossing is the lower endpoint and which is the upper. Subtract as the question asks."
+ },
+ "g_founder_numeric_0050": {
+  "nudge": "Read the crossing points as the endpoints of the acceptable range, then subtract.",
+  "step": "Identify which crossing is the lower endpoint and which is the upper. Subtract as the question asks."
+ },
+ "g_founder_numeric_0051": {
+  "nudge": "Read the crossing points as the endpoints of the acceptable range, then subtract.",
+  "step": "Identify which crossing is the lower endpoint and which is the upper. Subtract as the question asks."
+ },
+ "g_founder_numeric_0052": {
+  "nudge": "Revenue is the number of paying users times their price.",
+  "step": "Multiply each group's count by its price, then add groups and any extra usage charges."
+ },
+ "g_founder_numeric_0053": {
+  "nudge": "Revenue is the number of paying users times their price.",
+  "step": "Multiply each group's count by its price, then add groups and any extra usage charges."
+ },
+ "g_founder_numeric_0054": {
+  "nudge": "Revenue is the number of paying users times their price.",
+  "step": "Multiply each group's count by its price, then add groups and any extra usage charges."
+ },
+ "g_founder_numeric_0055": {
+  "nudge": "Click-through rate is clicks divided by impressions, times 100.",
+  "step": "Divide clicks by impressions and multiply by 100 to get a percentage."
+ },
+ "g_founder_numeric_0056": {
+  "nudge": "Click-through rate is clicks divided by impressions, times 100.",
+  "step": "Divide clicks by impressions and multiply by 100 to get a percentage."
+ },
+ "g_founder_numeric_0057": {
+  "nudge": "Click-through rate is clicks divided by impressions, times 100.",
+  "step": "Divide clicks by impressions and multiply by 100 to get a percentage."
+ },
+ "g_founder_numeric_0058": {
+  "nudge": "The north star is the metric named in the definition, so check which metric doubled.",
+  "step": "Find the metric defined as the north star. Compare its before and after values."
+ },
+ "g_founder_numeric_0059": {
+  "nudge": "The north star is the metric named in the definition, so check which metric doubled.",
+  "step": "Find the metric defined as the north star. Compare its before and after values."
+ },
+ "g_founder_numeric_0060": {
+  "nudge": "The north star is the metric named in the definition, so check which metric doubled.",
+  "step": "Find the metric defined as the north star. Compare its before and after values."
+ },
+ "g_founder_numeric_0061": {
+  "nudge": "A note converts at the lower of its cap and discounted prices, on principal plus accrued interest.",
+  "step": "Add simple interest to principal, then divide by the lower conversion price."
+ },
+ "g_founder_numeric_0062": {
+  "nudge": "Before the cliff nothing vests; after it, shares vest in equal monthly parts.",
+  "step": "Compare completed months with the cliff. After the cliff, take the grant times months over the vesting period."
+ },
+ "g_founder_numeric_0063": {
+  "nudge": "A SAFE converts at the lower of the cap price and the discounted round price.",
+  "step": "Compute each conversion price, take the lower one, then divide the investment by it."
+ },
+ "g_founder_numeric_0064": {
+  "nudge": "A note converts at the lower of its cap and discounted prices, on principal plus accrued interest.",
+  "step": "Add simple interest to principal, then divide by the lower conversion price."
+ },
+ "g_founder_numeric_0065": {
+  "nudge": "Before the cliff nothing vests; after it, shares vest in equal monthly parts.",
+  "step": "Compare completed months with the cliff. After the cliff, take the grant times months over the vesting period."
+ },
+ "g_founder_numeric_0066": {
+  "nudge": "A SAFE converts at the lower of the cap price and the discounted round price.",
+  "step": "Compute each conversion price, take the lower one, then divide the investment by it."
+ },
+ "g_founder_numeric_0067": {
+  "nudge": "With one input varied, revenue moves by the same percentage, so compare the size of the swings.",
+  "step": "Compare the percentage uncertainty of each input. The larger swing changes revenue more."
+ },
+ "g_founder_numeric_0068": {
+  "nudge": "A vanity metric measures exposure rather than the outcome the decision is about.",
+  "step": "Ask whether the metric tracks the outcome in the question or only attention."
+ },
+ "g_founder_numeric_0069": {
+  "nudge": "With one input varied, revenue moves by the same percentage, so compare the size of the swings.",
+  "step": "Compare the percentage uncertainty of each input. The larger swing changes revenue more."
+ },
+ "g_founder_numeric_0070": {
+  "nudge": "A vanity metric measures exposure rather than the outcome the decision is about.",
+  "step": "Ask whether the metric tracks the outcome in the question or only attention."
+ },
+ "g_founder_numeric_0071": {
+  "nudge": "With one input varied, revenue moves by the same percentage, so compare the size of the swings.",
+  "step": "Compare the percentage uncertainty of each input. The larger swing changes revenue more."
+ },
+ "g_founder_numeric_0072": {
+  "nudge": "A vanity metric measures exposure rather than the outcome the decision is about.",
+  "step": "Ask whether the metric tracks the outcome in the question or only attention."
+ },
+ "g_founder_numeric_0073": {
+  "nudge": "With one input varied, revenue moves by the same percentage, so compare the size of the swings.",
+  "step": "Compare the percentage uncertainty of each input. The larger swing changes revenue more."
+ },
+ "g_founder_numeric_0074": {
+  "nudge": "A vanity metric measures exposure rather than the outcome the decision is about.",
+  "step": "Ask whether the metric tracks the outcome in the question or only attention."
+ },
+ "g_founder_numeric_0075": {
+  "nudge": "With one input varied, revenue moves by the same percentage, so compare the size of the swings.",
+  "step": "Compare the percentage uncertainty of each input. The larger swing changes revenue more."
+ }
+}
