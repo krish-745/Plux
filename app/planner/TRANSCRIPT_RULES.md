@@ -13,7 +13,7 @@ A study layer then splits each term's weekly minutes across them. All numbers si
 | CGPA floor | The line the CGPA rule measures from | A named row. A student's own floor (CAL-07) replaces it through `with_floor`. |
 | Backlogs (grade below 0.4) | The failed course's own minutes | +50% when it is planned again. Core backlogs are already forced back by the solver. |
 | Repeats | Same as backlogs | A repeat is a backlog that has been planned again. |
-| SPI (last term's grade average) | The change card text only | It moves nothing. It names the term when a grade changes. |
+| SPI (last term's grade average) | Nothing yet | Not read. Each course grade already carries its term; a per-term rule is left for T037. |
 
 ## Two edges
 
@@ -36,5 +36,4 @@ Same snapshot and same edit give the same plan twice: integer minutes, fixed tie
 
 ## Not built here
 
-The admin HTTP route for the lever (lives in `engine2/`, another lane). Per-term SPI as a rule.
-The 3-semester simulator (T037).
+The admin HTTP route for the lever (lives in `engine2/`, another lane). The 3-semester simulator (T037).
