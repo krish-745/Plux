@@ -1,0 +1,42 @@
+{
+ "n_cex01_b7b3b1_f3e41672_d1": {
+  "stored": "B",
+  "both_solvers": "C",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "why": "both blind solves agree against the stored key; not yet read by a person",
+  "action": "not machine-checked; a person rewrites the stem, fixes the key or retires the item (QB-05)"
+ },
+ "n_max02_341848_89c43287_d1": {
+  "stored": "2.26",
+  "both_solvers": "2.263",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "why": "both blind solves agree against the stored key; not yet read by a person",
+  "action": "not machine-checked; a person rewrites the stem, fixes the key or retires the item (QB-05)"
+ },
+ "q_csx03_quiz2011_434010_a2": {
+  "stored": "{B,C,D}",
+  "both_solvers": "ACD",
+  "why": "ambiguous: whether resetting the parent's reference counts as an adjustment decides (a) or (b)",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "action": "not machine-checked; a person rewrites the stem or retires the item (QB-05)"
+ },
+ "q_csx17_other_1dda4d_1": {
+  "stored": "A",
+  "both_solvers": "C",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "why": "both blind solves agree against the stored key; not yet read by a person",
+  "action": "not machine-checked; a person rewrites the stem, fixes the key or retires the item (QB-05)"
+ },
+ "q_csx17_other_1dda4d_3": {
+  "stored": "C",
+  "both_solvers": "B",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "why": "both blind solves agree against the stored key; not yet read by a person",
+  "action": "not machine-checked; a person rewrites the stem, fixes the key or retires the item (QB-05)"
+ }
+}

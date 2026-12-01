@@ -1,0 +1,162 @@
+{
+ "g_ai_numeric2_0081": {
+  "nudge": "A causal W-step rolling mean at index t averages the W observations ending at t.",
+  "step": "Slice the W elements ending at the target index and compute their arithmetic mean."
+ },
+ "g_ai_numeric2_0082": {
+  "nudge": "A causal W-step rolling mean at index t averages the W observations ending at t.",
+  "step": "Slice the W elements ending at the target index and compute their arithmetic mean."
+ },
+ "g_ai_numeric2_0083": {
+  "nudge": "With stride S, the number of valid sliding windows is floor((T - W - H) / S) + 1.",
+  "step": "Compute T - W - H, integer-divide by stride S, and add 1."
+ },
+ "g_ai_numeric2_0084": {
+  "nudge": "With stride S, the number of valid sliding windows is floor((T - W - H) / S) + 1.",
+  "step": "Compute T - W - H, integer-divide by stride S, and add 1."
+ },
+ "g_ai_numeric2_0085": {
+  "nudge": "Each BPE merge step introduces one new merged token into the vocabulary.",
+  "step": "Add the number of merges to the initial base vocabulary size."
+ },
+ "g_ai_numeric2_0086": {
+  "nudge": "Each BPE merge step introduces one new merged token into the vocabulary.",
+  "step": "Add the number of merges to the initial base vocabulary size."
+ },
+ "g_ai_numeric2_0087": {
+  "nudge": "BPE applies merge rules sequentially from left to right in the specified rule order.",
+  "step": "Apply the first merge rule across the token list, then apply the second merge rule to the result and count tokens."
+ },
+ "g_ai_numeric2_0088": {
+  "nudge": "BPE applies merge rules sequentially from left to right in the specified rule order.",
+  "step": "Apply the first merge rule across the token list, then apply the second merge rule to the result and count tokens."
+ },
+ "g_ai_numeric2_0089": {
+  "nudge": "BPE selects the adjacent symbol pair with the highest total frequency across all words.",
+  "step": "Count occurrences of each adjacent pair weighted by word frequency and find the maximum count."
+ },
+ "g_ai_numeric2_0090": {
+  "nudge": "BPE selects the adjacent symbol pair with the highest total frequency across all words.",
+  "step": "Count occurrences of each adjacent pair weighted by word frequency and find the maximum count."
+ },
+ "g_ai_numeric2_0091": {
+  "nudge": "Normalized term frequency divides a term's count in a document by the document's total token count.",
+  "step": "Divide the term's occurrence count by the total number of tokens in the document."
+ },
+ "g_ai_numeric2_0092": {
+  "nudge": "Normalized term frequency divides a term's count in a document by the document's total token count.",
+  "step": "Divide the term's occurrence count by the total number of tokens in the document."
+ },
+ "g_ai_numeric2_0093": {
+  "nudge": "Inverse Document Frequency is the natural log of total documents divided by document frequency.",
+  "step": "Divide N by df(t) and take the natural logarithm."
+ },
+ "g_ai_numeric2_0094": {
+  "nudge": "Inverse Document Frequency is the natural log of total documents divided by document frequency.",
+  "step": "Divide N by df(t) and take the natural logarithm."
+ },
+ "g_ai_numeric2_0095": {
+  "nudge": "TF-IDF multiplies normalized term frequency by ln(N / df(t)).",
+  "step": "Compute TF = count / doc_len and IDF = ln(N / df), then multiply them together."
+ },
+ "g_ai_numeric2_0096": {
+  "nudge": "TF-IDF multiplies normalized term frequency by ln(N / df(t)).",
+  "step": "Compute TF = count / doc_len and IDF = ln(N / df), then multiply them together."
+ },
+ "g_ai_numeric2_0097": {
+  "nudge": "Laplace smoothing adds 1 to the word count and |V| to the class's total word count.",
+  "step": "Compute (count(w, c) + 1) / (total_tokens_in_c + |V|)."
+ },
+ "g_ai_numeric2_0098": {
+  "nudge": "Laplace smoothing adds 1 to the word count and |V| to the class's total word count.",
+  "step": "Compute (count(w, c) + 1) / (total_tokens_in_c + |V|)."
+ },
+ "g_ai_numeric2_0099": {
+  "nudge": "A linear SVM's geometric margin width is 2 divided by the L2 norm of its weight vector.",
+  "step": "Compute ||w||_2 = sqrt(w_1^2 + w_2^2), then divide 2 by that norm."
+ },
+ "g_ai_numeric2_0100": {
+  "nudge": "A linear SVM's geometric margin width is 2 divided by the L2 norm of its weight vector.",
+  "step": "Compute ||w||_2 = sqrt(w_1^2 + w_2^2), then divide 2 by that norm."
+ },
+ "g_ai_numeric2_0101": {
+  "nudge": "Multinomial Naive Bayes scores a document by summing ln P(c) and ln P(w | c) for each token.",
+  "step": "Take natural logarithms of the prior and each word likelihood, then add them."
+ },
+ "g_ai_numeric2_0102": {
+  "nudge": "Multinomial Naive Bayes scores a document by summing ln P(c) and ln P(w | c) for each token.",
+  "step": "Take natural logarithms of the prior and each word likelihood, then add them."
+ },
+ "g_ai_numeric2_0103": {
+  "nudge": "Gini impurity of a node is 1 minus the sum of squared class proportions.",
+  "step": "Divide each class count by the total count, square each proportion, and subtract their sum from 1."
+ },
+ "g_ai_numeric2_0104": {
+  "nudge": "Gini impurity of a node is 1 minus the sum of squared class proportions.",
+  "step": "Divide each class count by the total count, square each proportion, and subtract their sum from 1."
+ },
+ "g_ai_numeric2_0105": {
+  "nudge": "Weighted split Gini averages the children's Gini impurities weighted by their sample fractions.",
+  "step": "Compute Gini for each child, multiply each by n_child / n_total, and sum them."
+ },
+ "g_ai_numeric2_0106": {
+  "nudge": "Weighted split Gini averages the children's Gini impurities weighted by their sample fractions.",
+  "step": "Compute Gini for each child, multiply each by n_child / n_total, and sum them."
+ },
+ "g_ai_numeric2_0107": {
+  "nudge": "Gini impurity reduction subtracts the sample-weighted child Gini from the parent node's Gini.",
+  "step": "Compute parent Gini and weighted child Gini, then subtract weighted child Gini from parent Gini."
+ },
+ "g_ai_numeric2_0108": {
+  "nudge": "Gini impurity reduction subtracts the sample-weighted child Gini from the parent node's Gini.",
+  "step": "Compute parent Gini and weighted child Gini, then subtract weighted child Gini from parent Gini."
+ },
+ "g_ai_numeric2_0109": {
+  "nudge": "filter(condition).count() counts only rows where the condition evaluates to True.",
+  "step": "Check each value in the list against the strict inequality and count how many pass."
+ },
+ "g_ai_numeric2_0110": {
+  "nudge": "filter(condition).count() counts only rows where the condition evaluates to True.",
+  "step": "Check each value in the list against the strict inequality and count how many pass."
+ },
+ "g_ai_numeric2_0111": {
+  "nudge": "groupBy('dept').sum('sal') sums salaries separately for each distinct department.",
+  "step": "Select only the salaries whose corresponding dept matches the target department and sum them."
+ },
+ "g_ai_numeric2_0112": {
+  "nudge": "groupBy('dept').sum('sal') sums salaries separately for each distinct department.",
+  "step": "Select only the salaries whose corresponding dept matches the target department and sum them."
+ },
+ "g_ai_numeric2_0113": {
+  "nudge": "SQL WHERE filters rows before AVG aggregates the remaining values in the target group.",
+  "step": "Keep only rows matching both dept = 'A' and score >= 50, then compute their arithmetic mean."
+ },
+ "g_ai_numeric2_0114": {
+  "nudge": "SQL WHERE filters rows before AVG aggregates the remaining values in the target group.",
+  "step": "Keep only rows matching both dept = 'A' and score >= 50, then compute their arithmetic mean."
+ },
+ "g_ai_numeric2_0115": {
+  "nudge": "Two 2D vectors are linearly independent iff the 2x2 determinant ad - bc is non-zero.",
+  "step": "Compute a*d - b*c from the components of u = (a, b) and v = (c, d)."
+ },
+ "g_ai_numeric2_0116": {
+  "nudge": "Two 2D vectors are linearly independent iff the 2x2 determinant ad - bc is non-zero.",
+  "step": "Compute a*d - b*c from the components of u = (a, b) and v = (c, d)."
+ },
+ "g_ai_numeric2_0117": {
+  "nudge": "Two 2D vectors are linearly dependent when their 2x2 determinant equals zero.",
+  "step": "Set a*k - b*c = 0 and solve for k."
+ },
+ "g_ai_numeric2_0118": {
+  "nudge": "Two 2D vectors are linearly dependent when their 2x2 determinant equals zero.",
+  "step": "Set a*k - b*c = 0 and solve for k."
+ },
+ "g_ai_numeric2_0119": {
+  "nudge": "The dimension of the span of vectors equals the matrix rank (number of linearly independent vectors).",
+  "step": "Check whether v_3 can be written as a linear combination of v_1 and v_2, or if all three pivots are non-zero."
+ },
+ "g_ai_numeric2_0120": {
+  "nudge": "The dimension of the span of vectors equals the matrix rank (number of linearly independent vectors).",
+  "step": "Check whether v_3 can be written as a linear combination of v_1 and v_2, or if all three pivots are non-zero."
+ }
+}

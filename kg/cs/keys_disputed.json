@@ -1,0 +1,26 @@
+{
+ "q_csx06_quiz2025_dff399_25": {
+  "stored": "A",
+  "both_solvers": "B",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "why": "both blind solves agree against the stored key; not yet read by a person",
+  "action": "not machine-checked; a person rewrites the stem, fixes the key or retires the item (QB-05)"
+ },
+ "q_csx20_other_3eb3fa_8": {
+  "stored": "B",
+  "both_solvers": "D",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "why": "both blind solves agree against the stored key; not yet read by a person",
+  "action": "not machine-checked; a person rewrites the stem, fixes the key or retires the item (QB-05)"
+ },
+ "q_csx59_mse2024_d296ed_2_b": {
+  "stored": "5",
+  "both_solvers": "15",
+  "why": "ambiguous: 5 blocks of a 514 MB file at 128 MB, or 15 stored blocks with replication 3",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "action": "not machine-checked; a person rewrites the stem or retires the item (QB-05)"
+ }
+}

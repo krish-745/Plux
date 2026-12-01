@@ -16,6 +16,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).parent))
 from dedupe_notes import find_duplicates  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "kb" / "src"))
+from kb.ingest.tags import links  # noqa: E402  shared with live uploads (kb/src/kb/ingest/tags.py)
 from codes import to_alias  # noqa: E402  kg/ holds course-code aliases; work/ holds real codes
 from paths import COMMON, GRAPH, KG, KG_CODE, WORK, kg_glob  # noqa: E402  kg/<graph>/, kg/common/, work/<graph>/; see paths.py
 
@@ -55,22 +57,6 @@ def find(text, marker, start=0):
     pat = r"\s*".join(re.escape(ch) for ch in re.sub(r"\s+", "", marker))
     m = re.compile(pat).search(text, start)
     return m.start() if m else -1
-
-
-def links(raw, leaves, dropped, where, total_is_one):
-    keep = [l for l in raw or [] if l.get("skill") in leaves and isinstance(l.get("w"), (int, float)) and l["w"] > 0]
-    dropped["unknown_skill"] += len(raw or []) - len(keep)
-    seen, out = set(), []
-    for l in keep:
-        if l["skill"] not in seen:
-            seen.add(l["skill"])
-            out.append({"skill": l["skill"], "w": float(l["w"])})
-    s = sum(l["w"] for l in out)
-    if out and (total_is_one or s > 1):  # normalise so build.py's weight rules hold
-        dropped["weights_rescaled"] += abs(s - 1) > 0.01
-        out = [{"skill": l["skill"], "w": round(l["w"] / s, 3)} for l in out]
-        out[-1]["w"] = round(1 - sum(l["w"] for l in out[:-1]), 3) if total_is_one else out[-1]["w"]
-    return out
 
 
 def note_tags(tiers):

@@ -1,0 +1,130 @@
+{
+  "g_gate_numeric5_0033": {
+    "nudge": "Waiting time is turnaround time minus CPU time when all processes arrive together.",
+    "step": "Trace the ready queue for one round, subtracting the time each process runs from its remaining burst."
+  },
+  "g_gate_numeric5_0034": {
+    "nudge": "Waiting time is turnaround time minus CPU time when all processes arrive together.",
+    "step": "Trace the ready queue for one round, subtracting the time each process runs from its remaining burst."
+  },
+  "g_gate_numeric5_0035": {
+    "nudge": "Waiting time is turnaround time minus CPU time when all processes arrive together.",
+    "step": "Trace the ready queue for one round, subtracting the time each process runs from its remaining burst."
+  },
+  "g_gate_numeric5_0036": {
+    "nudge": "Waiting time is turnaround time minus CPU time when all processes arrive together.",
+    "step": "Trace the ready queue for one round, subtracting the time each process runs from its remaining burst."
+  },
+  "g_gate_numeric5_0037": {
+    "nudge": "A state is safe if some process can finish and release resources repeatedly until none remain.",
+    "step": "Subtract each allocation from its maximum claim and compare the resulting needs with the available units."
+  },
+  "g_gate_numeric5_0038": {
+    "nudge": "A state is safe if some process can finish and release resources repeatedly until none remain.",
+    "step": "Subtract each allocation from its maximum claim and compare the resulting needs with the available units."
+  },
+  "g_gate_numeric5_0039": {
+    "nudge": "A state is safe if some process can finish and release resources repeatedly until none remain.",
+    "step": "Subtract each allocation from its maximum claim and compare the resulting needs with the available units."
+  },
+  "g_gate_numeric5_0040": {
+    "nudge": "A state is safe if some process can finish and release resources repeatedly until none remain.",
+    "step": "Subtract each allocation from its maximum claim and compare the resulting needs with the available units."
+  },
+  "g_gate_numeric5_0041": {
+    "nudge": "A state is safe if some process can finish and release resources repeatedly until none remain.",
+    "step": "Subtract each allocation from its maximum claim and compare the resulting needs with the available units."
+  },
+  "g_gate_numeric5_0042": {
+    "nudge": "A state is safe if some process can finish and release resources repeatedly until none remain.",
+    "step": "Subtract each allocation from its maximum claim and compare the resulting needs with the available units."
+  },
+  "g_gate_numeric5_0043": {
+    "nudge": "A minimum spanning tree connects all vertices without cycles while minimizing total edge weight.",
+    "step": "Order the edges by weight and consider the lightest edge; add an edge only when it joins separate components."
+  },
+  "g_gate_numeric5_0044": {
+    "nudge": "A minimum spanning tree connects all vertices without cycles while minimizing total edge weight.",
+    "step": "Order the edges by weight and consider the lightest edge; add an edge only when it joins separate components."
+  },
+  "g_gate_numeric5_0045": {
+    "nudge": "A minimum spanning tree connects all vertices without cycles while minimizing total edge weight.",
+    "step": "Order the edges by weight and consider the lightest edge; add an edge only when it joins separate components."
+  },
+  "g_gate_numeric5_0046": {
+    "nudge": "A minimum spanning tree connects all vertices without cycles while minimizing total edge weight.",
+    "step": "Order the edges by weight and consider the lightest edge; add an edge only when it joins separate components."
+  },
+  "g_gate_numeric5_0047": {
+    "nudge": "A minimum spanning tree connects all vertices without cycles while minimizing total edge weight.",
+    "step": "Order the edges by weight and consider the lightest edge; add an edge only when it joins separate components."
+  },
+  "g_gate_numeric5_0048": {
+    "nudge": "A minimum spanning tree connects all vertices without cycles while minimizing total edge weight.",
+    "step": "Order the edges by weight and consider the lightest edge; add an edge only when it joins separate components."
+  },
+  "g_gate_numeric5_0049": {
+    "nudge": "A common subsequence preserves order but may skip characters.",
+    "step": "Build a table for prefixes of the strings, starting with empty prefixes and extending one character at a time."
+  },
+  "g_gate_numeric5_0050": {
+    "nudge": "A common subsequence preserves order but may skip characters.",
+    "step": "Build a table for prefixes of the strings, starting with empty prefixes and extending one character at a time."
+  },
+  "g_gate_numeric5_0051": {
+    "nudge": "A common subsequence preserves order but may skip characters.",
+    "step": "Build a table for prefixes of the strings, starting with empty prefixes and extending one character at a time."
+  },
+  "g_gate_numeric5_0052": {
+    "nudge": "A common subsequence preserves order but may skip characters.",
+    "step": "Build a table for prefixes of the strings, starting with empty prefixes and extending one character at a time."
+  },
+  "g_gate_numeric5_0053": {
+    "nudge": "A common subsequence preserves order but may skip characters.",
+    "step": "Build a table for prefixes of the strings, starting with empty prefixes and extending one character at a time."
+  },
+  "g_gate_numeric5_0054": {
+    "nudge": "A common subsequence preserves order but may skip characters.",
+    "step": "Build a table for prefixes of the strings, starting with empty prefixes and extending one character at a time."
+  },
+  "g_gate_numeric5_0055": {
+    "nudge": "Each complete block is reversed independently, while a short final block stays in order.",
+    "step": "Mark the group boundaries in the original list before reversing the first complete group."
+  },
+  "g_gate_numeric5_0056": {
+    "nudge": "Each complete block is reversed independently, while a short final block stays in order.",
+    "step": "Mark the group boundaries in the original list before reversing the first complete group."
+  },
+  "g_gate_numeric5_0057": {
+    "nudge": "Each complete block is reversed independently, while a short final block stays in order.",
+    "step": "Mark the group boundaries in the original list before reversing the first complete group."
+  },
+  "g_gate_numeric5_0058": {
+    "nudge": "Each complete block is reversed independently, while a short final block stays in order.",
+    "step": "Mark the group boundaries in the original list before reversing the first complete group."
+  },
+  "g_gate_numeric5_0059": {
+    "nudge": "Each complete block is reversed independently, while a short final block stays in order.",
+    "step": "Mark the group boundaries in the original list before reversing the first complete group."
+  },
+  "g_gate_numeric5_0060": {
+    "nudge": "Each complete block is reversed independently, while a short final block stays in order.",
+    "step": "Mark the group boundaries in the original list before reversing the first complete group."
+  },
+  "g_gate_numeric5_0061": {
+    "nudge": "Shortest paths combine edge weights, and a vertex may be reached by more than one route.",
+    "step": "Set the source distance to zero and give each immediate successor a tentative distance from its incoming edge."
+  },
+  "g_gate_numeric5_0062": {
+    "nudge": "Shortest paths combine edge weights, and a vertex may be reached by more than one route.",
+    "step": "Set the source distance to zero and give each immediate successor a tentative distance from its incoming edge."
+  },
+  "g_gate_numeric5_0063": {
+    "nudge": "Shortest paths combine edge weights, and a vertex may be reached by more than one route.",
+    "step": "Set the source distance to zero and give each immediate successor a tentative distance from its incoming edge."
+  },
+  "g_gate_numeric5_0064": {
+    "nudge": "Shortest paths combine edge weights, and a vertex may be reached by more than one route.",
+    "step": "Set the source distance to zero and give each immediate successor a tentative distance from its incoming edge."
+  }
+}

@@ -1,0 +1,202 @@
+{
+ "g_gate_numeric3_0101": {
+  "nudge": "Track the deque after each push or pop, keeping the order from front to back.",
+  "step": "Start empty. Each push_back adds at the back, each push_front adds at the front, and pop_front removes the front. Apply the steps in order."
+ },
+ "g_gate_numeric3_0102": {
+  "nudge": "Apply each operation in order, and check which end each one touches.",
+  "step": "push_front puts an element at the front, push_back at the back. Follow the list after every step, then match the final order to the options."
+ },
+ "g_gate_numeric3_0103": {
+  "nudge": "A pop removes an element from the end it names, and pops are not added to the sum.",
+  "step": "Trace the deque after each operation. Pop_back removes the element at the back. Then compute the weighted sum by position, starting at 1 from the front."
+ },
+ "g_gate_numeric3_0104": {
+  "nudge": "Pops change which elements remain, so track the list after each pop.",
+  "step": "Each push_front adds to the front. Apply pop_front and pop_back in order, then the remaining pushes. Read the final list from front to back."
+ },
+ "g_gate_numeric3_0105": {
+  "nudge": "Track the front and back values separately, and add up the popped values.",
+  "step": "Follow the deque after each operation. Record every element removed by a pop. Then take the front element, the back element and the pop total."
+ },
+ "g_gate_numeric3_0106": {
+  "nudge": "Each pop removes an element from one end, so track both ends after every step.",
+  "step": "Trace the list through all nine operations, noting each pop. Then compute the weighted sum from front to back, with position 1 at the front."
+ },
+ "g_gate_numeric3_0107": {
+  "nudge": "Read the final list from front to back after applying every operation in order.",
+  "step": "Push_front places an element before the current front. Push_back places it after the back. Pop_back removes the last element. Match the final list to the options."
+ },
+ "g_gate_numeric3_0108": {
+  "nudge": "Pushes at the front reverse their order, so track the whole list after each push.",
+  "step": "Each push_front goes before everything already present, and each push_back goes after. Follow the list step by step, then take the front, back and pop total."
+ },
+ "g_gate_numeric3_0109": {
+  "nudge": "Find the fraction of time the bus is held, using the bytes per second and time per transfer.",
+  "step": "Divide the bytes per second by the bytes in one word to get transfers per second. Multiply by the stall time per transfer. Express the result as a percentage of one second."
+ },
+ "g_gate_numeric3_0110": {
+  "nudge": "Compute transfers per second from the rate, then the total stall time per second.",
+  "step": "Divide the byte rate by 4 for transfers per second. Multiply by the bus hold time per transfer. Divide by the length of one second, then convert to a percentage."
+ },
+ "g_gate_numeric3_0111": {
+  "nudge": "In burst mode, the CPU is blocked only during the burst, not during the fill.",
+  "step": "The fill time is the block size over the device rate. The burst time is the block size over the memory rate. Blocked share is burst time over the whole cycle."
+ },
+ "g_gate_numeric3_0112": {
+  "nudge": "Convert the transfer rate into transfers per second, then into stolen cycles per second.",
+  "step": "Divide the device byte rate by 4 for transfers per second. Multiply by the cycles stolen per transfer. Divide by the CPU clock rate, then convert to a percentage."
+ },
+ "g_gate_numeric3_0113": {
+  "nudge": "Burst time is the block size in words times the time per word.",
+  "step": "Compute the bus rate during the burst as bytes per word over time per word. The blocked share is the burst time over the full cycle, using the fill time from the device rate."
+ },
+ "g_gate_numeric3_0114": {
+  "nudge": "Add the two transfer rates, then find the stall per second from the total.",
+  "step": "Add the two device rates to get the combined bytes per second. Divide by 4 for transfers per second. Multiply by the stall per transfer, then convert to a percentage."
+ },
+ "g_gate_numeric3_0115": {
+  "nudge": "A burst cycle has fill, burst and overhead parts, and all three add to the cycle.",
+  "step": "Compute the fill time from block size and device rate. Compute the burst time from block size and bus rate. Add the fixed overhead, then find the blocked share of the total."
+ },
+ "g_gate_numeric3_0116": {
+  "nudge": "Compare two percentages formed from the same rate pair, one in each mode.",
+  "step": "Cycle stealing stalls for the device rate over the bus rate. Burst mode stalls for the device rate over the sum of the two rates. Subtract the burst value from the cycle value."
+ },
+ "g_gate_numeric3_0117": {
+  "nudge": "Stolen time has a per-word part and a fixed setup part, both within the transfer window.",
+  "step": "The transfer window is the block size over the device rate. Compute the per-word stall times the number of words, then add the fixed setup time. Divide by the window."
+ },
+ "g_gate_numeric3_0118": {
+  "nudge": "Find the eigenvalues of a two-by-two matrix from its trace and determinant.",
+  "step": "Compute the trace and the determinant of the matrix. Write the characteristic quadratic with those values. Solve it and take the largest root."
+ },
+ "g_gate_numeric3_0119": {
+  "nudge": "Eigenvalues are roots of a quadratic built from the trace and determinant.",
+  "step": "Compute the trace and the determinant. Write the characteristic equation and solve it. Order the two roots from smallest to largest for the diagonal."
+ },
+ "g_gate_numeric3_0120": {
+  "nudge": "The eigenvalues of a triangular matrix sit on its diagonal.",
+  "step": "Read the diagonal entries as the eigenvalues. Square each one, then add the squares to get the trace of D squared."
+ },
+ "g_gate_numeric3_0121": {
+  "nudge": "Use the eigenvalues to find the matrix power, then pick out the entry asked for.",
+  "step": "Find the eigenvalues from the trace and determinant. Raise each to the fourth power to form D to the fourth. Rebuild the matrix with the eigenvectors and read the entry."
+ },
+ "g_gate_numeric3_0122": {
+  "nudge": "For a triangular matrix, the eigenvalues are its diagonal entries.",
+  "step": "Read the diagonal entries and sort them from smallest to largest. Since the eigenvalues are distinct, D is the diagonal matrix of those sorted values."
+ },
+ "g_gate_numeric3_0123": {
+  "nudge": "The trace of a matrix power is the sum of its eigenvalues raised to that power.",
+  "step": "Find the eigenvalues from the trace and determinant of the matrix. Raise each to the fourth power and add the results."
+ },
+ "g_gate_numeric3_0124": {
+  "nudge": "Use the eigenvalues to build the sixth power of the matrix.",
+  "step": "Find the two eigenvalues from the trace and determinant. Raise each to the sixth power. Rebuild the matrix with the eigenvectors and read the requested entry."
+ },
+ "g_gate_numeric3_0125": {
+  "nudge": "Diagonalize the matrix, raise D to the sixth power, then rebuild the matrix.",
+  "step": "Find the eigenvalues and the eigenvectors. Compute D to the sixth power. Multiply the three factors back together and read row 1, column 2."
+ },
+ "g_gate_numeric3_0126": {
+  "nudge": "Distinct eigenvalues on the diagonal of a triangular matrix make the eigenvector matrix triangular.",
+  "step": "Read the diagonal eigenvalues. Build P as an upper-triangular matrix of eigenvectors. Compute D to the fourth power, then rebuild the matrix and read row 1, column 3."
+ },
+ "g_me_numeric2_0001": {
+  "nudge": "The proportional term is the gain times the current error at this instant.",
+  "step": "Only the proportional gain and the current error matter here. The integral and derivative terms are not part of this question, so ignore them."
+ },
+ "g_me_numeric2_0002": {
+  "nudge": "Check which gain multiplies which quantity.",
+  "step": "Multiply the proportional gain by the constant error. The integral and derivative gains do not enter the proportional part."
+ },
+ "g_me_numeric2_0003": {
+  "nudge": "Only the proportional gain multiplies the error in this part.",
+  "step": "Take the proportional gain and multiply it by the error. The other two gains are not used in this part of the controller."
+ },
+ "g_me_numeric2_0011": {
+  "nudge": "The integral of a constant from zero to T is the constant times T.",
+  "step": "Add the proportional term, which is gain times error, to the integral term, which is integral gain times error times T. The derivative term is zero for a constant error."
+ },
+ "g_me_numeric2_0012": {
+  "nudge": "The integral of a constant error over a time window is the error times the window length.",
+  "step": "Find the proportional term from its gain and error. Add the integral term, which is the integral gain times the error times the time at T."
+ },
+ "g_me_numeric2_0013": {
+  "nudge": "Only the integral term carries the time window, so check which gain it uses.",
+  "step": "The proportional term is gain times error. The integral term is integral gain times error times the time window. Add them."
+ },
+ "g_me_numeric2_0021": {
+  "nudge": "The integral of a linear error uses the trapezoid or Simpson rule, or its closed form.",
+  "step": "Find the error at time T. Integrate the linear error from zero to T. Add the proportional term and the derivative term, which is gain times the slope."
+ },
+ "g_me_numeric2_0022": {
+  "nudge": "Integrate a linear function over the interval from zero to T.",
+  "step": "The error starts at its initial value and grows at the slope. Compute the proportional term at T, the integral of the error, and the derivative term."
+ },
+ "g_me_numeric2_0023": {
+  "nudge": "Keep the decimal rounding in mind, and compute each term before adding.",
+  "step": "Compute the proportional term at T. Integrate the linear error from zero to T. Add the derivative term, which is gain times slope. Round to 3 decimal places."
+ },
+ "g_me_numeric2_0101": {
+  "nudge": "Find the outlet whirl first. The blade work is the blade speed times the change in whirl.",
+  "step": "Inlet whirl is jet speed times the cosine of the nozzle angle. Exit whirl for symmetric blades is twice the blade speed minus the inlet whirl. Multiply blade speed by their difference."
+ },
+ "g_me_numeric2_0102": {
+  "nudge": "Work depends only on blade speed and the change in whirl velocity.",
+  "step": "Compute the inlet whirl from the jet speed and nozzle angle. Then find the exit whirl for symmetric blades. Multiply blade speed by the change."
+ },
+ "g_me_numeric2_0103": {
+  "nudge": "Work per kilogram is blade speed times the change in whirl.",
+  "step": "Compute inlet whirl from the nozzle angle. Find exit whirl from symmetric blades. Multiply blade speed by the difference, giving the answer in J per kg."
+ },
+ "g_me_numeric2_0111": {
+  "nudge": "Diagram efficiency divides blade work by the jet kinetic energy per kilogram.",
+  "step": "Blade work is blade speed times the change in whirl. Jet kinetic energy per kilogram is half the square of the jet speed. Divide one by the other."
+ },
+ "g_me_numeric2_0112": {
+  "nudge": "Take the ratio of the blade work to the jet energy per kilogram.",
+  "step": "Compute blade work from blade speed and the whirl change. Compute the jet kinetic energy per kilogram from the jet speed. Divide the first by the second."
+ },
+ "g_me_numeric2_0113": {
+  "nudge": "Use the same two quantities as before, blade work and jet energy per kilogram.",
+  "step": "Blade work is blade speed times the whirl change. Jet energy per kilogram is half the jet speed squared. Divide, and round to 3 decimal places."
+ },
+ "g_me_numeric2_0121": {
+  "nudge": "At zero nozzle angle the jet is aligned with the blade direction.",
+  "step": "Inlet whirl then equals the full jet speed. Compute exit whirl for symmetric blades. Multiply blade speed by the change in whirl."
+ },
+ "g_me_numeric2_0122": {
+  "nudge": "At zero nozzle angle, inlet whirl is the whole jet speed.",
+  "step": "Set the inlet whirl to the jet speed. Find exit whirl from the symmetric blade rule. Multiply blade speed by the whirl change."
+ },
+ "g_me_numeric2_0123": {
+  "nudge": "The nozzle angle changes the inlet whirl, which then sets the work.",
+  "step": "With zero nozzle angle, the inlet whirl is the jet speed. Compute exit whirl and the change. Multiply by blade speed."
+ },
+ "g_me_numeric2_0201": {
+  "nudge": "With no inlet whirl, one of the two Euler terms is zero.",
+  "step": "Multiply tip speed by outlet whirl, then divide by g. Give the answer in metres, rounded as the question asks."
+ },
+ "g_me_numeric2_0202": {
+  "nudge": "Only the outlet term remains when there is no inlet whirl.",
+  "step": "Compute tip speed times outlet whirl, then divide by g. The result is the Euler head in metres."
+ },
+ "g_me_numeric2_0203": {
+  "nudge": "Use the outlet term alone, since the inlet whirl is zero.",
+  "step": "Multiply the outlet tip speed by the outlet whirl. Divide the product by g to get the head in metres."
+ },
+ "g_me_numeric2_0211": {
+  "nudge": "Both inlet and outlet terms contribute to the Euler head.",
+  "step": "Compute the product of outlet speed and outlet whirl, and the product of inlet speed and inlet whirl. Subtract the inlet product, then divide by g."
+ },
+ "g_me_numeric2_0212": {
+  "nudge": "The inlet term is subtracted from the outlet term before dividing by g.",
+  "step": "Find each product of speed and whirl at the inlet and outlet. Subtract the inlet product from the outlet product. Divide by g."
+ },
+ "g_me_numeric2_0213": {
+  "nudge": "Compute both products, then subtract, then divide by g.",
+  "step": "Multiply the inlet speed by the inlet whirl, and the outlet speed by the outlet whirl. Subtract, and divide the difference by g. Round as asked."
+ }
+}

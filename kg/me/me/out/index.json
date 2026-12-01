@@ -24734,9 +24734,6 @@
     "dav_decision_trees": [
       "r_basics"
     ],
-    "dav_evaluation": [
-      "dav_logistic_regression"
-    ],
     "dav_hierarchical": [
       "dav_kmeans"
     ],
@@ -24890,9 +24887,6 @@
     ],
     "dynamometer_power_endurance_testing": [
       "mep_torque_power"
-    ],
-    "e_communication": [
-      "business_letters"
     ],
     "ecu_engine_control": [
       "efi_components_injectors"
@@ -26290,9 +26284,6 @@
     ],
     "remaining_life_assessment": [
       "paris_law_crack_growth"
-    ],
-    "research_proposals_abstracts": [
-      "project_reports"
     ],
     "reynolds_transport_mass": [
       "multiple_integrals"

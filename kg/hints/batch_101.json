@@ -1,0 +1,202 @@
+{
+ "g_gate_verbal_0034": {
+  "nudge": "Apply the universal rule to the tag that is stated to be red.",
+  "step": "Every red tag is numbered, and this tag is red, so the rule applies to it directly. Rule out the choice that reverses the rule, since a numbered tag need not be red."
+ },
+ "g_gate_verbal_0035": {
+  "nudge": "Use the contrapositive of the rule, which runs in the opposite direction.",
+  "step": "The rule says approval needs a signature. Reason from the missing signature to the missing approval. Rule out the choice that says the form is approved, since that reverses the rule."
+ },
+ "g_gate_verbal_0036": {
+  "nudge": "Only the cups on the shelf that are ceramic inherit the rule about ceramic cups.",
+  "step": "No ceramic cup is flexible, and some shelf cups are ceramic. Those ceramic shelf cups are not flexible, so only a some-claim follows. Rule out the choice that says all shelf cups are ceramic."
+ },
+ "g_gate_verbal_0037": {
+  "nudge": "Count the spatial dimensions of each shape.",
+  "step": "Three of the shapes are flat figures in two dimensions. Find the one that is a solid, and rule out the choice that is a flat figure like the others."
+ },
+ "g_gate_verbal_0038": {
+  "nudge": "Exactly one of the two statements is true, and the lamp statement is true.",
+  "step": "Since exactly one is true, the other must be false. Work out what that means for the switch statement. Rule out the choice that says the switch may be either way, since the exactly-one condition settles it."
+ },
+ "g_gate_verbal_0039": {
+  "nudge": "Release needs both conditions, so check which file fails one of them.",
+  "step": "File P has the review but not the signature, so it fails one condition. Rule out the choice that says P was never reviewed, since the passage says it was reviewed."
+ },
+ "g_gate_verbal_0040": {
+  "nudge": "Use the light rule first to exclude one box, then the exactly-one condition.",
+  "step": "If the token were in Y the light would be on, and it is off, so Y is out. Use the statement about X next. Rule out the choice that says the answer cannot be determined, since the rules settle it."
+ },
+ "g_proof_problems_0001": {
+  "nudge": "Use an indicator for each position being a record, then add the expectations.",
+  "step": "For position i, the chance that the item there is the largest of the first i items is one over i. Add these chances across the positions, which needs no independence."
+ },
+ "g_proof_problems_0002": {
+  "nudge": "Use an indicator for each position being a record, then add the expectations.",
+  "step": "For position i, the chance that the item there is the largest of the first i items is one over i. Add these chances across the positions, which needs no independence."
+ },
+ "g_proof_problems_0003": {
+  "nudge": "Use an indicator for each bin, and find the chance that a fixed bin is empty.",
+  "step": "A fixed bin stays empty only if every ball avoids it. Find the chance that one ball misses it, then raise that to the number of balls. Sum that chance over the bins."
+ },
+ "g_proof_problems_0004": {
+  "nudge": "Use an indicator for each bin, and find the chance that a fixed bin is empty.",
+  "step": "A fixed bin stays empty only if every ball avoids it. Find the chance that one ball misses it, then raise that to the number of balls. Sum that chance over the bins."
+ },
+ "g_proof_problems_0005": {
+  "nudge": "Use a reflection argument on the vote path.",
+  "step": "Remove the first vote, since it must be A's. Count the paths that stay nonnegative by taking all paths of the right step counts and subtracting the paths that touch zero, found by reflection."
+ },
+ "g_proof_problems_0006": {
+  "nudge": "Use a reflection argument on the vote path.",
+  "step": "Remove the first vote, since it must be A's. Count the paths that stay nonnegative by taking all paths of the right step counts and subtracting the paths that touch zero, found by reflection."
+ },
+ "g_proof_problems_0007": {
+  "nudge": "Set up a recurrence on the number of cards that are displaced.",
+  "step": "Let D_k be the count for k cards. Card 1 can go to one of k minus 1 other slots. Split on whether the card that was in that slot is displaced to slot 1, then write the recurrence and evaluate it from the base cases."
+ },
+ "g_proof_problems_0008": {
+  "nudge": "Set up a recurrence on the number of cards that are displaced.",
+  "step": "Let D_k be the count for k cards. Card 1 can go to one of k minus 1 other slots. Split on whether the card that was in that slot is displaced to slot 1, then write the recurrence and evaluate it from the base cases."
+ },
+ "g_proof_problems_0009": {
+  "nudge": "Write a first-step equation for the expected plays from each state.",
+  "step": "Let e_i be the expected plays from i tokens. Write e_i as one plus the average of the two neighbours, with the boundary values set to zero, then solve the resulting pattern."
+ },
+ "g_proof_problems_0010": {
+  "nudge": "Write a first-step equation for the expected plays from each state.",
+  "step": "Let e_i be the expected plays from i tokens. Write e_i as one plus the average of the two neighbours, with the boundary values set to zero, then solve the resulting pattern."
+ },
+ "g_proof_problems_0011": {
+  "nudge": "Track the longest prefix of the pattern matched so far.",
+  "step": "Define one expectation per matched prefix length. Write the first-step equation for each, where a toss that completes the pattern ends the game, then solve the linear system."
+ },
+ "g_proof_problems_0012": {
+  "nudge": "Track the longest prefix of the pattern matched so far.",
+  "step": "Define one expectation per matched prefix length. Write the first-step equation for each, where a toss that completes the pattern ends the game, then solve the linear system."
+ },
+ "g_proof_problems_0013": {
+  "nudge": "Break the waiting time into stages by how many labels have appeared.",
+  "step": "In stage k, the chance of a new label is the number of unseen labels over the total. Use the mean of a geometric wait in each stage, then add the stage means."
+ },
+ "g_proof_problems_0014": {
+  "nudge": "Break the waiting time into stages by how many labels have appeared.",
+  "step": "In stage k, the chance of a new label is the number of unseen labels over the total. Use the mean of a geometric wait in each stage, then add the stage means."
+ },
+ "g_proof_problems_0015": {
+  "nudge": "Make each transient state's expected remaining steps a variable, with one equation per state.",
+  "step": "Let a be the value for A, and b and c for the other two. Write each equation as one plus the expected value of the next state, then substitute to solve for a."
+ },
+ "g_proof_problems_0016": {
+  "nudge": "Make each transient state's expected remaining steps a variable, with one equation per state.",
+  "step": "Let a be the value for A, and b and c for the other two. Write each equation as one plus the expected value of the next state, then substitute to solve for a."
+ },
+ "g_proof_problems_0017": {
+  "nudge": "Use a reflection argument across the diagonal.",
+  "step": "Count all paths first with a binomial coefficient. Then find the paths that touch the line one step above the diagonal and reflect them, giving a bijection, and subtract."
+ },
+ "g_proof_problems_0018": {
+  "nudge": "Use a reflection argument across the diagonal.",
+  "step": "Count all paths first with a binomial coefficient. Then find the paths that touch the line one step above the diagonal and reflect them, giving a bijection, and subtract."
+ },
+ "g_proof_problems_0019": {
+  "nudge": "Start with stars and bars, then remove the solutions that break the cap by inclusion-exclusion.",
+  "step": "Count the solutions with no cap first. Subtract the ones where a given entry exceeds 2, add back the pairs, then subtract the triples."
+ },
+ "g_proof_problems_0020": {
+  "nudge": "Start with stars and bars, then remove the solutions that break the cap by inclusion-exclusion.",
+  "step": "Count the solutions with no cap first. Subtract the ones where a given entry exceeds 2, add back the pairs, then subtract the triples."
+ },
+ "g_proof_problems_0021": {
+  "nudge": "Use a martingale: the expected value of the stopped position stays at its starting value.",
+  "step": "Let p be the chance of reaching the top. Write the expected stopped position as the top value times p plus zero times the rest, then set it equal to the starting position."
+ },
+ "g_proof_problems_0022": {
+  "nudge": "Use a martingale: the expected value of the stopped position stays at its starting value.",
+  "step": "Let p be the chance of reaching the top. Write the expected stopped position as the top value times p plus zero times the rest, then set it equal to the starting position."
+ },
+ "g_proof_problems_0023": {
+  "nudge": "Make the row player indifferent between the two columns that matter.",
+  "step": "Let p be the chance on the first row. Write the expected payoff against each column as a function of p, then set the first two equal to find p."
+ },
+ "g_proof_problems_0024": {
+  "nudge": "Make the row player indifferent between the two columns that matter.",
+  "step": "Let p be the chance on the first row. Write the expected payoff against each column as a function of p, then set the first two equal to find p."
+ },
+ "g_proof_problems_0025": {
+  "nudge": "Make the row player indifferent between the two columns that matter.",
+  "step": "Let p be the chance on the first row. Write the expected payoff against each column as a function of p, then set the first two equal to find p."
+ },
+ "g_proof_problems_0026": {
+  "nudge": "Make the row player indifferent between the two columns that matter.",
+  "step": "Let p be the chance on the first row. Write the expected payoff against each column as a function of p, then set the first two equal to find p."
+ },
+ "g_proof_problems_0027": {
+  "nudge": "Start at the second player's response and work back to the first player's offer.",
+  "step": "The second player accepts any offer of at least one. Compare the proposer's payoff for each accepted offer, and keep the offer with the best payoff."
+ },
+ "g_proof_problems_0028": {
+  "nudge": "Start at the second player's response and work back to the first player's offer.",
+  "step": "The second player accepts any offer of at least one. Compare the proposer's payoff for each accepted offer, and keep the offer with the best payoff."
+ },
+ "g_proof_problems_0029": {
+  "nudge": "Only the special cards matter, so compare the number of aces with the total of special cards.",
+  "step": "Ignore the other cards. Each special card is equally likely to come first among the special cards, so count how many of those are aces."
+ },
+ "g_proof_problems_0030": {
+  "nudge": "Only the special cards matter, so compare the number of aces with the total of special cards.",
+  "step": "Ignore the other cards. Each special card is equally likely to come first among the special cards, so count how many of those are aces."
+ },
+ "q_csx17_other_1dda4d_1": {
+  "nudge": "Count the faces that are prime numbers, then divide by the number of faces.",
+  "step": "List the faces 1 to 6 and decide which of them are prime. Count those and keep the total for the division."
+ },
+ "q_csx17_other_1dda4d_11": {
+  "nudge": "Think about which method lets the researcher decide who is included.",
+  "step": "Compare methods that use a random or fixed rule with one that depends on who is easy to reach. Rule out stratified sampling, which draws at random inside each group."
+ },
+ "q_csx17_other_1dda4d_12": {
+  "nudge": "Look for the method that splits the population into subgroups first.",
+  "step": "Each subgroup gets its share of the sample in proportion to its size. Rule out cluster sampling, which picks whole groups rather than sampling each subgroup."
+ },
+ "q_csx17_other_1dda4d_13": {
+  "nudge": "Ask which method gives each member the same chance from the start.",
+  "step": "Consider a method that draws from the full list with no grouping and no rule of spacing. Rule out systematic sampling, which depends on a start point and an interval."
+ },
+ "q_csx17_other_1dda4d_14": {
+  "nudge": "Consider how the population is divided before any selection happens.",
+  "step": "Decide whether the chosen units are whole groups, or whether individuals are drawn from every group. Rule out snowball sampling, which relies on referrals."
+ },
+ "q_csx17_other_1dda4d_15": {
+  "nudge": "Notice whether whole groups are kept intact at the last stage.",
+  "step": "The final stage surveys everyone in the chosen units, so the units are the groups themselves. Rule out convenience sampling, which picks whoever is easy to reach."
+ },
+ "q_csx17_other_1dda4d_16": {
+  "nudge": "Think about how the spread of the sample mean changes as the sample size grows.",
+  "step": "The standard error is the population spread divided by the square root of n. Rule out the choice that says the distribution becomes wider or stays constant."
+ },
+ "q_csx17_other_1dda4d_17": {
+  "nudge": "Think about the shape the sample mean approaches for large samples.",
+  "step": "The theorem names one specific shape for the sample mean, a bell shape. Rule out the choices that name a skewed shape or a discrete count distribution."
+ },
+ "q_csx17_other_1dda4d_18": {
+  "nudge": "Consider the shape of the sample mean for large n, even when the population is skewed.",
+  "step": "The shape of the sample mean becomes bell-shaped as n grows, even when the population is skewed. Rule out the choice that says it stays skewed."
+ },
+ "q_csx17_other_1dda4d_19": {
+  "nudge": "Think about which distribution the theorem centres its result on.",
+  "step": "Consider whether the result is about the population or the sample means. Rule out the choice about the central limit of the sample size, since that is not a meaning of the term here."
+ },
+ "q_csx17_other_1dda4d_2": {
+  "nudge": "The total number of balls is the denominator, and the red balls are the numerator.",
+  "step": "Add the red and blue balls for the total, then count the red ones. Rule out the choice that compares red with blue instead of with the total."
+ },
+ "q_csx17_other_1dda4d_20": {
+  "nudge": "Think about what the theorem lets you do without knowing the population's shape.",
+  "step": "The theorem supports inference about means from large samples even when the population shape is unknown. Rule out the choice that says the theorem removes hypothesis testing."
+ },
+ "q_csx17_other_1dda4d_22": {
+  "nudge": "Ask which spread measure uses every value's distance from the mean.",
+  "step": "Squared deviations make large distances count more. Rule out the IQR, which uses only the middle half of the data."
+ }
+}

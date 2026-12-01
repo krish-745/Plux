@@ -1,0 +1,202 @@
+{
+ "g_mental_maths_0034": {
+  "nudge": "Split 62 into a tens part and a units part, then multiply each by 7.",
+  "step": "Write $62 = 60 + 2$. Find $60 \\times 7$ first, then $2 \\times 7$, and add the two products."
+ },
+ "g_mental_maths_0035": {
+  "nudge": "Split 15 into 10 and 5 before multiplying by 65.",
+  "step": "Work out $65 \\times 10$ first. Then find $65 \\times 5$ as half of $65 \\times 10$, and add the two products."
+ },
+ "g_mental_maths_0036": {
+  "nudge": "Split 408 into parts that 6 divides evenly.",
+  "step": "Write $408 = 360 + 48$. Divide $360$ by $6$ first, then divide $48$ by $6$, and add the two quotients."
+ },
+ "g_mental_maths_0037": {
+  "nudge": "Multiplying a tens number by 3 starts with the digit 7.",
+  "step": "Work out $7 \\times 3$ first. Then put back the zero from 70 to scale the answer to the right size."
+ },
+ "g_mental_maths_0038": {
+  "nudge": "Split 18 into 10 and 8 before multiplying by 74.",
+  "step": "Find $74 \\times 10$ first. Then find $74 \\times 8$ by doubling 74 three times, and add the two products."
+ },
+ "g_mental_maths_0039": {
+  "nudge": "Dividing by 5 is the same as doubling and then dividing by 10.",
+  "step": "Double 380 first. Then divide that result by 10 to finish."
+ },
+ "g_mental_maths_0040": {
+  "nudge": "79 is one short of 80, so a round-up trick helps.",
+  "step": "Work out $80 \\times 4$ first. Then take one lot of 4 away from that product."
+ },
+ "g_mental_maths_0041": {
+  "nudge": "Do the multiplication first, then the subtraction, then the division by 10.",
+  "step": "Split 21 into 20 and 1 to find $21 \\times 14$. Subtract 40 from that product next, then continue with the division by 10."
+ },
+ "g_mental_maths_0042": {
+  "nudge": "Use the split trick for $24 \\times 16$ before you subtract 60.",
+  "step": "Write $16 = 10 + 6$. Find $24 \\times 10$ and $24 \\times 6$, then add them to get $24 \\times 16$. Subtract 60 from that and divide by 10."
+ },
+ "g_mental_maths_0043": {
+  "nudge": "Split 13 into 10 and 3 before multiplying by 28.",
+  "step": "Find $28 \\times 10$ first, then $28 \\times 3$, and add the two products. Subtract 30 next, then move the decimal point one place."
+ },
+ "g_mental_maths_0044": {
+  "nudge": "Treat 30 as 3 tens, so the multiplication gets smaller.",
+  "step": "Work out $3 \\times 14$ first, then put back the zero from 30. Subtract 40 from that product, then divide by 10."
+ },
+ "g_mental_maths_0045": {
+  "nudge": "Split 33 into 30 and 3 before multiplying by 12.",
+  "step": "Find $30 \\times 12$ first, then $3 \\times 12$, and add them. Subtract 20 next and divide by 10."
+ },
+ "g_mental_maths_0046": {
+  "nudge": "36 is close to 40, but the exact product still needs careful splitting.",
+  "step": "Work out $36 \\times 18$ by splitting 18 into 10 and 8. Subtract 80 from that product, then divide by 10."
+ },
+ "g_mental_maths_0047": {
+  "nudge": "Split 41 into 40 and 1 before multiplying by 16.",
+  "step": "Find $40 \\times 16$ first, then add $1 \\times 16$ to it. Subtract 60 and divide by 10 at the end."
+ },
+ "g_mental_maths_0048": {
+  "nudge": "Split 15 into 10 and 5 before multiplying by 44.",
+  "step": "Find $44 \\times 10$ first, then $44 \\times 5$ as half of $44 \\times 10$. Add them, subtract 50, then divide by 10."
+ },
+ "g_mental_maths_0049": {
+  "nudge": "Use a nearby round number for 18, then correct for the difference.",
+  "step": "Find $45 \\times 20$ first, then subtract $2 \\times 45$ from it. Subtract 80 from that result and divide by 10."
+ },
+ "g_mental_maths_0050": {
+  "nudge": "Multiplying a round number by 16 is simplest once you drop the zero.",
+  "step": "Work out $5 \\times 16$ first, then put back the zero from 50. Subtract 60 from that and divide by 10."
+ },
+ "g_mental_maths_0051": {
+  "nudge": "19 is one short of 20, so use the nearest round number.",
+  "step": "Work out $52 \\times 20$ first, then subtract one copy of 52. Subtract 90 from that and divide by 10."
+ },
+ "g_mental_maths_0052": {
+  "nudge": "Split 17 into 10 and 7 before multiplying by 56.",
+  "step": "Find $56 \\times 10$ first, then $56 \\times 7$ by splitting 56 into 50 and 6. Add the products, subtract 70, and divide by 10."
+ },
+ "g_mental_maths_0053": {
+  "nudge": "The same split idea applies: 17 is 10 plus 7.",
+  "step": "Find $57 \\times 10$ first, then $57 \\times 7$ by splitting 57 into 50 and 7. Add them, subtract 70, then divide by 10."
+ },
+ "g_mental_maths_0054": {
+  "nudge": "Split 13 into 10 and 3 before multiplying by 62.",
+  "step": "Find $62 \\times 10$ first, then $62 \\times 3$. Add those two products, subtract 30, and divide by 10."
+ },
+ "g_mental_maths_0055": {
+  "nudge": "Use a nearby round number for 17, then correct for the difference.",
+  "step": "Find $64 \\times 20$ first, then subtract $3 \\times 64$ from it. Subtract 70 from that result and divide by 10."
+ },
+ "g_mental_maths_0056": {
+  "nudge": "Split 15 into 10 and 5 before multiplying by 66.",
+  "step": "Find $66 \\times 10$ first, then $66 \\times 5$ as half of $66 \\times 10$. Add, subtract 50, then divide by 10."
+ },
+ "g_mental_maths_0057": {
+  "nudge": "69 is one short of 70, so a round-up trick helps.",
+  "step": "Work out $70 \\times 16$ first, then subtract one copy of 16. Subtract 60 and divide by 10."
+ },
+ "g_mental_maths_0058": {
+  "nudge": "Split 15 into 10 and 5 before multiplying by 72.",
+  "step": "Find $72 \\times 10$ first, then $72 \\times 5$ as half of $72 \\times 10$. Add them, subtract 50, then divide by 10."
+ },
+ "g_mental_maths_0059": {
+  "nudge": "Split 14 into 10 and 4 before multiplying by 76.",
+  "step": "Find $76 \\times 10$ first, then $76 \\times 4$ by doubling twice. Add the two products, subtract 40, and divide by 10."
+ },
+ "g_mental_maths_0060": {
+  "nudge": "79 is one short of 80, so round up and correct.",
+  "step": "Work out $80 \\times 18$ first, then subtract one copy of 18. Subtract 80 next and divide by 10."
+ },
+ "g_mental_maths_0061": {
+  "nudge": "Find one tenth first, then scale it up.",
+  "step": "One tenth of 210 is 21. Multiply that by 3 to finish."
+ },
+ "g_mental_maths_0062": {
+  "nudge": "Five tenths is the same as half.",
+  "step": "Find half of 240 by splitting it into 200 and 40. Halve each part separately, then add the results."
+ },
+ "g_mental_maths_0063": {
+  "nudge": "Find one tenth first, then scale it up.",
+  "step": "One tenth of 270 is 27. Multiply that by 3 to finish."
+ },
+ "g_mental_maths_0064": {
+  "nudge": "Find one tenth of 300 first, then scale it up.",
+  "step": "One tenth of 300 is 30. Multiply that value by 3 to finish."
+ },
+ "g_mental_maths_0065": {
+  "nudge": "Five tenths is half, so halve the number.",
+  "step": "Split 350 into 300 and 50. Halve each part separately, then add the two halves."
+ },
+ "g_mental_maths_0066": {
+  "nudge": "Find one tenth first, then multiply by 3.",
+  "step": "One tenth of 380 is 38. Multiply that by 3 to finish."
+ },
+ "g_mental_maths_0067": {
+  "nudge": "One tenth of 400 is a clean number, so start there.",
+  "step": "Find one tenth of 400 first. Then multiply that by 3 to finish."
+ },
+ "g_mental_maths_0068": {
+  "nudge": "Split 430 into 400 and 30 to find one tenth more easily.",
+  "step": "Find $3/10$ of 400 and $3/10$ of 30 separately. Then add the two results."
+ },
+ "g_mental_maths_0069": {
+  "nudge": "Find one tenth first, then scale it up.",
+  "step": "One tenth of 450 is 45. Multiply that by 2 to finish."
+ },
+ "g_mental_maths_0070": {
+  "nudge": "Find one tenth first, then scale it up.",
+  "step": "One tenth of 480 is 48. Multiply that by 4 to finish."
+ },
+ "g_mental_maths_0071": {
+  "nudge": "Find one tenth first, then scale it up.",
+  "step": "One tenth of 530 is 53. Multiply that by 3 to finish."
+ },
+ "g_mental_maths_0072": {
+  "nudge": "Five tenths is half, so halve the number.",
+  "step": "Split 550 into 500 and 50. Halve each part separately, then add the two halves."
+ },
+ "g_mental_maths_0073": {
+  "nudge": "Find one tenth first, then scale it up.",
+  "step": "One tenth of 590 is 59. Multiply that by 2 to finish."
+ },
+ "g_mental_maths_0074": {
+  "nudge": "Find one tenth first, then scale it up.",
+  "step": "One tenth of 620 is 62. Double that value to finish."
+ },
+ "g_mental_maths_0075": {
+  "nudge": "Eight tenths is eight times one tenth.",
+  "step": "One tenth of 650 is 65. Multiply that by 8 to finish."
+ },
+ "g_mental_maths_0076": {
+  "nudge": "Find one tenth first, then multiply by 3.",
+  "step": "One tenth of 680 is 68. Multiply that by 3 to finish."
+ },
+ "g_mental_maths_0077": {
+  "nudge": "One tenth of 700 is a clean number, so start there.",
+  "step": "One tenth of 700 is 70. Multiply that by 3 to finish."
+ },
+ "g_mental_maths_0078": {
+  "nudge": "Split 720 into 700 and 20 to find one tenth more easily.",
+  "step": "One tenth of 700 is 70 and one tenth of 20 is 2. Multiply each part by 3, then add the two results."
+ },
+ "g_mental_maths_0079": {
+  "nudge": "Find one tenth first, then scale it up by six.",
+  "step": "One tenth of 770 is 77. Multiply that by 6 to finish."
+ },
+ "g_mental_maths_0080": {
+  "nudge": "Find one tenth first, then scale it up by eight.",
+  "step": "One tenth of 790 is 79. Multiply that by 8 to finish."
+ },
+ "g_mental_maths_0081": {
+  "nudge": "Line up the decimal points before you subtract.",
+  "step": "Write 0.50 as 0.5, so both numbers have one decimal place. Then subtract the tenths."
+ },
+ "g_mental_maths_0082": {
+  "nudge": "Line up the decimal points and pad with zeros before subtracting.",
+  "step": "Write 2.6 as 2.60. Then subtract 2.25 from 2.60, starting in the hundredths column."
+ },
+ "g_mental_maths_0083": {
+  "nudge": "Pad the shorter decimal with a zero before subtracting.",
+  "step": "Write 2.7 as 2.70. Then subtract 0.75 from it, starting in the hundredths column."
+ }
+}

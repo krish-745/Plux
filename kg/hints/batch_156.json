@@ -1,0 +1,162 @@
+{
+ "g_gate_numeric6_0001": {
+  "nudge": "An IPv4 /p subnet leaves (32 - p) host bits, with 2 addresses reserved for network and broadcast.",
+  "step": "Compute 2^(32 - p) and subtract 2."
+ },
+ "g_gate_numeric6_0002": {
+  "nudge": "An IPv4 /p subnet leaves (32 - p) host bits, with 2 addresses reserved for network and broadcast.",
+  "step": "Compute 2^(32 - p) and subtract 2."
+ },
+ "g_gate_numeric6_0003": {
+  "nudge": "Maximum TCP throughput is bounded by one window of bits sent per round-trip time.",
+  "step": "Convert the window from KB to kilobits (multiply by 8) and divide by RTT in ms to get Mbps."
+ },
+ "g_gate_numeric6_0004": {
+  "nudge": "Maximum TCP throughput is bounded by one window of bits sent per round-trip time.",
+  "step": "Convert the window from KB to kilobits (multiply by 8) and divide by RTT in ms to get Mbps."
+ },
+ "g_gate_numeric6_0005": {
+  "nudge": "IPv4 fragment payload size must be a multiple of 8 bytes and fit inside (MTU - 20).",
+  "step": "Divide (MTU - 20) by 8 using floor to find max payload per fragment, then divide total payload by that size (rounding up)."
+ },
+ "g_gate_numeric6_0006": {
+  "nudge": "IPv4 fragment payload size must be a multiple of 8 bytes and fit inside (MTU - 20).",
+  "step": "Divide (MTU - 20) by 8 using floor to find max payload per fragment, then divide total payload by that size (rounding up)."
+ },
+ "g_gate_numeric6_0007": {
+  "nudge": "In C, pointer difference scaled to bytes equals the index difference times element size.",
+  "step": "Subtract the smaller index from the larger index and multiply by the element size in bytes."
+ },
+ "g_gate_numeric6_0008": {
+  "nudge": "In C, pointer difference scaled to bytes equals the index difference times element size.",
+  "step": "Subtract the smaller index from the larger index and multiply by the element size in bytes."
+ },
+ "g_gate_numeric6_0009": {
+  "nudge": "Pointer arithmetic p += k advances p by k elements in the array.",
+  "step": "Track the net index offset from index 0 after all += and -= operations, then read that array element."
+ },
+ "g_gate_numeric6_0010": {
+  "nudge": "Pointer arithmetic p += k advances p by k elements in the array.",
+  "step": "Track the net index offset from index 0 after all += and -= operations, then read that array element."
+ },
+ "g_gate_numeric6_0011": {
+  "nudge": "Row-major 2D array layout stores each row contiguously: offset = r * COLS + c.",
+  "step": "Compute (r * COLS + c), multiply by 4 bytes per int, and add to the base address."
+ },
+ "g_gate_numeric6_0012": {
+  "nudge": "Row-major 2D array layout stores each row contiguously: offset = r * COLS + c.",
+  "step": "Compute (r * COLS + c), multiply by 4 bytes per int, and add to the base address."
+ },
+ "g_gate_numeric6_0013": {
+  "nudge": "Successive discounts multiply the remaining price fractions (1 - d_1/100) * (1 - d_2/100).",
+  "step": "Multiply the two remaining fractions together, then subtract from 1 and express as a percentage."
+ },
+ "g_gate_numeric6_0014": {
+  "nudge": "Successive discounts multiply the remaining price fractions (1 - d_1/100) * (1 - d_2/100).",
+  "step": "Multiply the two remaining fractions together, then subtract from 1 and express as a percentage."
+ },
+ "g_gate_numeric6_0015": {
+  "nudge": "Over 2 years, the difference between annual compound interest and simple interest is P * (r / 100)^2.",
+  "step": "Compute (r / 100)^2 and multiply by the principal P."
+ },
+ "g_gate_numeric6_0016": {
+  "nudge": "Over 2 years, the difference between annual compound interest and simple interest is P * (r / 100)^2.",
+  "step": "Compute (r / 100)^2 and multiply by the principal P."
+ },
+ "g_gate_numeric6_0017": {
+  "nudge": "Combine filling and draining pipes by adding filling rates and subtracting draining rates.",
+  "step": "Compute the net hourly rate (1/a + 1/b - 1/c) and take its reciprocal."
+ },
+ "g_gate_numeric6_0018": {
+  "nudge": "Combine filling and draining pipes by adding filling rates and subtracting draining rates.",
+  "step": "Compute the net hourly rate (1/a + 1/b - 1/c) and take its reciprocal."
+ },
+ "g_gate_numeric6_0019": {
+  "nudge": "Merging two sorted lists of sizes m and n takes at most m + n - 1 comparisons.",
+  "step": "Add the two list sizes and subtract 1."
+ },
+ "g_gate_numeric6_0020": {
+  "nudge": "Merging two sorted lists of sizes m and n takes at most m + n - 1 comparisons.",
+  "step": "Add the two list sizes and subtract 1."
+ },
+ "g_gate_numeric6_0021": {
+  "nudge": "The k-th element of the sorted merge can be found by merging the two sorted lists in order.",
+  "step": "Merge A and B in ascending order (or advance two pointers) and read the 0-based index k."
+ },
+ "g_gate_numeric6_0022": {
+  "nudge": "The k-th element of the sorted merge can be found by merging the two sorted lists in order.",
+  "step": "Merge A and B in ascending order (or advance two pointers) and read the 0-based index k."
+ },
+ "g_gate_numeric6_0023": {
+  "nudge": "The optimal 2-way merge pattern repeatedly merges the two smallest runs first.",
+  "step": "At each step, pick the two smallest remaining sizes, add their sum to total cost, and put the sum back."
+ },
+ "g_gate_numeric6_0024": {
+  "nudge": "The optimal 2-way merge pattern repeatedly merges the two smallest runs first.",
+  "step": "At each step, pick the two smallest remaining sizes, add their sum to total cost, and put the sum back."
+ },
+ "g_gate_numeric6_0025": {
+  "nudge": "A virtual address splits into Virtual Page Number (VPN) bits and page-offset bits.",
+  "step": "Compute offset bits = log2(page_size_in_bytes), then subtract from the virtual address width."
+ },
+ "g_gate_numeric6_0026": {
+  "nudge": "A virtual address splits into Virtual Page Number (VPN) bits and page-offset bits.",
+  "step": "Compute offset bits = log2(page_size_in_bytes), then subtract from the virtual address width."
+ },
+ "g_gate_numeric6_0027": {
+  "nudge": "Single-level page table size equals the number of entries times the size of each entry.",
+  "step": "Multiply 2^vpn_bits by PTE bytes, then divide by 2^10 to convert bytes to KB."
+ },
+ "g_gate_numeric6_0028": {
+  "nudge": "Single-level page table size equals the number of entries times the size of each entry.",
+  "step": "Multiply 2^vpn_bits by PTE bytes, then divide by 2^10 to convert bytes to KB."
+ },
+ "g_gate_numeric6_0029": {
+  "nudge": "A 2-level page table needs 1 outer page table plus one inner page table per used outer entry.",
+  "step": "Add 1 (for the outer table) to the number of used inner tables, then multiply by the page table size in KB."
+ },
+ "g_gate_numeric6_0030": {
+  "nudge": "A 2-level page table needs 1 outer page table plus one inner page table per used outer entry.",
+  "step": "Add 1 (for the outer table) to the number of used inner tables, then multiply by the page table size in KB."
+ },
+ "g_gate_numeric6_0031": {
+  "nudge": "A category's percentage share is its value divided by the total across all categories times 100.",
+  "step": "Sum all four regional values, divide the target region's value by that sum, and multiply by 100."
+ },
+ "g_gate_numeric6_0032": {
+  "nudge": "A category's percentage share is its value divided by the total across all categories times 100.",
+  "step": "Sum all four regional values, divide the target region's value by that sum, and multiply by 100."
+ },
+ "g_gate_numeric6_0033": {
+  "nudge": "Percentage growth compares the change (Year 2 - Year 1) against the Year 1 base.",
+  "step": "Subtract Year 1 from Year 2, divide by Year 1, and multiply by 100."
+ },
+ "g_gate_numeric6_0034": {
+  "nudge": "Percentage growth compares the change (Year 2 - Year 1) against the Year 1 base.",
+  "step": "Subtract Year 1 from Year 2, divide by Year 1, and multiply by 100."
+ },
+ "g_gate_numeric6_0035": {
+  "nudge": "The ratio of total revenues divides the sum of Department A's quarters by the sum of Department B's.",
+  "step": "Sum Department A's three quarters and Department B's three quarters separately, then divide Total A by Total B."
+ },
+ "g_gate_numeric6_0036": {
+  "nudge": "The ratio of total revenues divides the sum of Department A's quarters by the sum of Department B's.",
+  "step": "Sum Department A's three quarters and Department B's three quarters separately, then divide Total A by Total B."
+ },
+ "g_gate_numeric6_0037": {
+  "nudge": "wait() (P) decrements a counting semaphore by 1, while signal() (V) increments it by 1.",
+  "step": "Subtract the number of wait() calls from the initial value and add the number of signal() calls."
+ },
+ "g_gate_numeric6_0038": {
+  "nudge": "wait() (P) decrements a counting semaphore by 1, while signal() (V) increments it by 1.",
+  "step": "Subtract the number of wait() calls from the initial value and add the number of signal() calls."
+ },
+ "g_gate_numeric6_0039": {
+  "nudge": "Once a semaphore initialized to S_0 allows S_0 processes through, each additional wait() blocks.",
+  "step": "Subtract S_0 from the total number of processes calling wait()."
+ },
+ "g_gate_numeric6_0040": {
+  "nudge": "Once a semaphore initialized to S_0 allows S_0 processes through, each additional wait() blocks.",
+  "step": "Subtract S_0 from the total number of processes calling wait()."
+ }
+}

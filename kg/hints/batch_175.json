@@ -1,0 +1,162 @@
+{
+  "q_mex04_mse2026_b9f5c8_2_c": {
+    "nudge": "Equivalent loading cases produce identical support reactions on the same simply supported beam.",
+    "step": "Draw the FBD with pin P at x = 0.5 m and roller Q at x = 2.5 m (span PQ = 2 m), take Sum(M_P) = 0 to solve for Q_y, and use Sum(F_y) = 0 for P_y."
+  },
+  "q_mex04_mse2026_b9f5c8_3_a": {
+    "nudge": "A 3D FBD of the bent rod needs every ball-and-socket reaction component, the cable pull along DF, and exact vertex coordinates.",
+    "step": "Assign (x, y, z) coordinates in cm to A, B, C, D, E, and F from the given origin, then sketch rod ABCDE with A_x, A_y, A_z, E_x, E_y, E_z, T_DF, and the 300 N load at C."
+  },
+  "q_mex04_mse2026_b9f5c8_3_b": {
+    "nudge": "The unit vector along cable DF points from D to F and equals the position difference divided by its Euclidean length.",
+    "step": "Subtract the coordinates of D from those of F to obtain r_DF, compute its magnitude sqrt(dx^2 + dy^2 + dz^2), and divide each component by that length."
+  },
+  "q_mex04_mse2026_b9f5c8_3_c": {
+    "nudge": "The moment about point A is r_AC x F, and projecting that vector onto the unit vector along AE gives the moment about axis AE.",
+    "step": "Convert r_AC to meters, compute the cross product r_AC x (-300 N j or k per Fig. 3 axes) for M_300,A, and take its dot product with lambda_AE."
+  },
+  "q_mex04_mse2026_b9f5c8_3_d": {
+    "nudge": "Expressing the cable tension vector as |T_DF| times its unit vector lets you write its moment about A or axis AE in terms of one scalar unknown.",
+    "step": "Multiply |T_DF| by lambda_DF from part (b), and form either r_AD x T_DF or its projection onto axis AE with |T_DF| factored out."
+  },
+  "q_mex04_mse2026_b9f5c8_3_e": {
+    "nudge": "Summing moments about the line AE connecting both ball-and-socket joints eliminates all six support reactions at A and E.",
+    "step": "Set the net moment along axis AE equal to zero: lambda_AE . (r_AD x |T_DF| lambda_DF + M_300,A) = 0, and solve the linear equation for |T_DF|."
+  },
+  "q_mex04_mse2026_b9f5c8_3_f": {
+    "nudge": "A 3D rigid body is properly constrained only if the reactions can prevent all six independent translations and rotations without redundancy.",
+    "step": "Count the unknown reaction components at A, E, and cable DF (seven total vs. six equations) and check whether any reaction axis—such as rotation about AE—is unrestrained or redundant."
+  },
+  "q_mex04_mse2026_b9f5c8_3_g": {
+    "nudge": "Two ball-and-socket joints share a line AE along which their axial components A_ae and E_ae cannot be separated by rigid-body statics alone.",
+    "step": "Compare the 6 unknown ball-and-socket components (plus cable tension) against the 6 scalar equilibrium equations, noting that axial components along AE enter only as a sum."
+  },
+  "q_mex04_mse2026_b9f5c8_4_a": {
+    "nudge": "A simple truss is built sequentially from one base triangle by adding each new joint using exactly two non-collinear bars.",
+    "step": "Examine the connectivity in Fig. 4 starting from an end triangle and check whether every added joint is braced by two bars or if the geometry forms a non-simple pattern."
+  },
+  "q_mex04_mse2026_b9f5c8_4_b": {
+    "nudge": "External reactions are statically determinate when the supports supply exactly three non-concurrent, non-parallel unknown force components.",
+    "step": "Identify the support types at A and H in Fig. 4, count their reaction components, and verify whether all reactions can be found from Sum(F_x)=0, Sum(F_y)=0, and Sum(M)=0."
+  },
+  "q_mex04_mse2026_b9f5c8_4_c": {
+    "nudge": "External reactions come directly from the three planar equilibrium equations if determinate, or require converting one support to a roller if indeterminate.",
+    "step": "Check your answer to part (b): if determinate, sum moments about A and forces in x and y to find the reactions at A and H; otherwise state the minimal support change needed."
+  },
+  "q_mex04_mse2026_b9f5c8_4_d": {
+    "nudge": "Members pushed into the pin joint they connect to are in compression; trace forces inward from the supports using joint equilibrium.",
+    "step": "Start at support joint A (or H) where only two members meet, solve Sum(F_y)=0 and Sum(F_x)=0 with the 2.4 m height and 3.8 m / 3.2 m spans, and record which bars push on the pins."
+  },
+  "q_mex04_mse2026_b9f5c8_4_e": {
+    "nudge": "Symmetry of the truss geometry and loading often gives equal axial forces in corresponding members on the left and right halves.",
+    "step": "Use the slope of the inclined chords (2.4 m rise over 3.8 m or 3.2 m run) in joint equilibrium at the outer and upper joints to compute the compressive member magnitudes."
+  },
+  "q_mex04_mse2026_b9f5c8_4_f": {
+    "nudge": "Members pulling away from the joints they frame into are in tension, typically along the bottom chord and vertical hangers under gravity loads.",
+    "step": "March along the bottom joints C, E, and G using Sum(F_x)=0 and Sum(F_y)=0 to identify which chords and verticals must pull to maintain equilibrium."
+  },
+  "q_mex04_mse2026_b9f5c8_4_g": {
+    "nudge": "Horizontal equilibrium at the outer support joint connects the bottom-chord tension directly to the horizontal component of the top chord.",
+    "step": "Substitute the known vertical reaction and inclined member force into Sum(F_x)=0 at A and at the interior bottom joints to compute the tensile forces."
+  },
+  "q_mex04_mse2026_b9f5c8_4_h": {
+    "nudge": "A pin FBD displays the external load at the joint along with axial force arrows pointing along each connected member's line of action.",
+    "step": "Isolate pin D, draw the downward 10.5 kN load, and attach the three member force vectors (BD, DE/DF, and vertical CD/DE per Fig. 4) with arrows showing compression or tension and their magnitudes."
+  },
+  "q_mex04_mse2026_b9f5c8_4_i": {
+    "nudge": "Only a zero-force member can be removed without upsetting equilibrium, provided its removal does not create an unstable mechanism.",
+    "step": "Check your calculated member forces from parts (d)-(g) to see if any bar carries zero force under the current symmetric loads; if none is zero, explain why removing any loaded bar breaks equilibrium."
+  },
+  "q_mex04_other_0ab504_1_a": {
+    "nudge": "To lift block A upward with minimum horizontal push P on wedge B, both friction forces oppose the impending upward-and-leftward slip.",
+    "step": "Draw separate FBDs of block A (friction downward on wall and down-slope on wedge) and wedge B (opposite interface forces plus leftward ground friction), then solve Block A first for N_2 and Wedge B for P."
+  },
+  "q_mex04_other_0ab504_1_b": {
+    "nudge": "Finding the minimum P to hold the block from slipping down reverses the impending motion, so all three friction arrows flip direction.",
+    "step": "Reverse wall friction to upward, wedge friction to up-the-plane on A (and down-the-plane on B), and ground friction to rightward, then re-solve the four equilibrium equations for P."
+  },
+  "q_mex04_other_0ab504_1_c": {
+    "nudge": "At P = 0, self-locking holds at the critical wedge angle where the wedge is on the verge of being squeezed out without horizontal support.",
+    "step": "Keep the downward-slip friction directions from part (b), set P = 0 in wedge B's x- and y-equilibrium equations to eliminate N_2 and find theta, then combine N_1 and mu N_1 for the resultant wall force."
+  },
+  "q_mex04_other_0ab504_2_a": {
+    "nudge": "Isolating the rigid end disk shows how the applied torque T_0 splits into resisting torques carried by the outer tube and inner shaft.",
+    "step": "Draw the circular disk with applied torque T_0 in one sense and opposing reaction torques T_1 (aluminum tube) and T_2 (steel shaft) in the opposite sense, giving T_0 = T_1 + T_2."
+  },
+  "q_mex04_other_0ab504_2_b": {
+    "nudge": "A concentric shaft in pure torsion carries a constant internal torque along its length balanced by an equal-and-opposite reaction at the wall.",
+    "step": "Sketch the 0.5 m steel shaft of radius 25 mm with torque T_2 applied at the disk end and an equal opposing torque T_2 exerted by the fixed support."
+  },
+  "q_mex04_other_0ab504_2_c": {
+    "nudge": "Isolating the hollow aluminum tube reveals the torque T_1 it transmits from the disk back to the fixed support.",
+    "step": "Draw the 0.5 m hollow tube (outer radius 38 mm, inner radius 30 mm) with torque T_1 at the free end and an equal opposite reaction torque T_1 at the wall."
+  },
+  "q_mex04_other_0ab504_2_d": {
+    "nudge": "The polar moment of inertia scales with the fourth power of diameter: (pi/32) d^4 for a solid rod and (pi/32)(D^4 - d^4) for a hollow tube.",
+    "step": "Convert all diameters (50 mm for steel; 76 mm outer, 60 mm inner for aluminum) to meters and evaluate J_2 and J_1 using the solid and hollow circular formulas."
+  },
+  "q_mex04_other_0ab504_2_e": {
+    "nudge": "Because both shafts are fixed at the wall and bonded to the same rigid disk, their angles of twist must be identical.",
+    "step": "Equate phi_1 = T_1 L / (J_1 G_1) and phi_2 = T_2 L / (J_2 G_2), cancel the common length L = 0.5 m, and solve for the ratio T_2 / T_1."
+  },
+  "q_mex04_other_0ab504_2_f": {
+    "nudge": "In a statically indeterminate torsion assembly, the member that hits its allowable shear stress first governs the maximum safe torque T_0.",
+    "step": "Compute the torque in each material at its allowable shear stress (tau_all J / c), use T_2 = 0.874 T_1 to test which limit is reached without overstressing the other, then sum T_1 + T_2."
+  },
+  "q_mex04_other_0ab504_3_a": {
+    "nudge": "A complete frame FBD replaces supports with their reaction components and labels every known load, angle, and dimension.",
+    "step": "Draw the frame ABC with dimensions a, the 45-degree angle at B, the load T, and the support reactions (such as C_x and A_y) along the shown x-y axes."
+  },
+  "q_mex04_other_0ab504_3_b": {
+    "nudge": "When drawing multiple frame FBDs, clearly separate external loads from support reactions and include all geometric spans and heights.",
+    "step": "Sketch each frame with its given dimensions (in m or mm), mark the applied loads (12 kN, 75 kN, or weight 2400*9.81 N), and show the reaction components at each pin or roller."
+  },
+  "q_mex04_other_0ab504_5_a": {
+    "nudge": "Uniaxial tension produces normal stress P/A along the load axis and zero normal stress on the unloaded transverse faces.",
+    "step": "Multiply width 12 mm by thickness 1.6 mm to get cross-sectional area A_0, divide the 2.75 kN longitudinal load by A_0 for sigma_x, and set sigma_y = sigma_z = 0."
+  },
+  "q_mex04_other_0ab504_5_b": {
+    "nudge": "Generalized Hooke's law for an isotropic linear-elastic material couples each normal strain to all three normal stresses via E and Poisson's ratio nu.",
+    "step": "Write epsilon_x = (sigma_x - nu(sigma_y + sigma_z))/E and cyclic permutations for epsilon_y and epsilon_z, defining E as elastic modulus and nu as Poisson's ratio."
+  },
+  "q_mex04_other_0ab504_5_c": {
+    "nudge": "Under uniaxial stress, longitudinal strain is sigma_x / E while transverse strains shrink by -nu * epsilon_x; dimensional changes equal original size times strain.",
+    "step": "Compute epsilon_x and epsilon_y = epsilon_z = -nu * epsilon_x using E = 200 GPa and nu = 0.3, multiply by L, W, and T for dimensional changes, and expand W(1+eps_y)T(1+eps_z) - WT for area change."
+  },
+  "q_mex04_other_29e6b8_1_a": {
+    "nudge": "Decomposing a notched quarter-disk into an additive quarter-circle minus a corner square avoids curved-boundary integration.",
+    "step": "Sketch the full quarter-circle of radius r in the first quadrant as Shape I, subtract the square of side a at the origin as Shape II, and label both."
+  },
+  "q_mex04_other_29e6b8_1_b": {
+    "nudge": "A quarter-circle of radius r has centroid at 4r/(3*pi) from both axes, while a corner square cutout carries negative area.",
+    "step": "Evaluate A, x_bar, y_bar, x_bar*A, and y_bar*A for the quarter-circle (r = 10 cm) and negative square (a = 5 cm), then sum the area and first-moment columns."
+  },
+  "q_mex04_other_29e6b8_1_c": {
+    "nudge": "Dividing the net first moments from the composite table by the net area gives the centroid coordinates of the shaded region.",
+    "step": "Use x_bar_net = Sum(x_bar * A) / Sum(A) and y_bar_net = Sum(y_bar * A) / Sum(A) with the totals computed in part (b)."
+  },
+  "q_mex04_other_29e6b8_1_d": {
+    "nudge": "Setting the symbolic composite centroid equal to E(a, a) yields a cubic equation in the dimensionless ratio a/r.",
+    "step": "Write Sum(x_bar * A) = r^3/3 - a^3/2 and Sum(A) = (pi r^2)/4 - a^2, set Sum(x_bar * A) / Sum(A) = a, divide by r^3, and solve for physically valid roots 0 < a/r < 1."
+  },
+  "q_mex04_other_29e6b8_1_e": {
+    "nudge": "A wireframe perimeter centroid treats each straight edge and circular arc as a line segment weighted by its length L.",
+    "step": "List segments AB, arc BC (length pi*r/2, centroid 2r/pi), CD, DE, and EA with r = 10 cm and a = 5 cm, then compute L, x_bar, y_bar, x_bar*L, and y_bar*L."
+  },
+  "q_mex04_other_29e6b8_1_f": {
+    "nudge": "The wireframe centroid coordinates equal the summed first moments of length divided by the total perimeter length.",
+    "step": "Divide Sum(x_bar * L) and Sum(y_bar * L) from your perimeter table by Sum(L) to locate (x_w, y_w)."
+  },
+  "q_mex04_other_29e6b8_2_a": {
+    "nudge": "Reducing each loading case to end A sums all vertical forces for R_eq and sums moments of forces plus couples about A for M_eq.",
+    "step": "Take upward forces and CCW moments as positive on the 3 m beam AB, compute R_eq = Sum(F_y) and M_eq = Sum(M_A) for cases (i) through (viii), and tabulate magnitudes and directions."
+  },
+  "q_mex04_other_29e6b8_2_b": {
+    "nudge": "Two force systems on a rigid beam are statically equivalent only when both their resultant force R_eq and resultant moment M_eq at A match.",
+    "step": "Scan the completed table from part (a) to find which two cases have identical R_eq magnitude/direction and identical M_eq magnitude/direction."
+  },
+  "q_mex04_other_29e6b8_2_c": {
+    "nudge": "Equivalent load cases produce the exact same support reactions at pin P and roller Q.",
+    "step": "Set up the beam FBD with P at 0.5 m from A and Q at 2.5 m from A (2 m apart), then solve Sum(F_x)=0, Sum(M_P)=0 for Q_y, and Sum(F_y)=0 for P_y for each equivalent case."
+  }
+}

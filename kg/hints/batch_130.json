@@ -1,0 +1,158 @@
+{
+ "g_quant_numeric2_0151": {
+  "nudge": "Use the shortcut formula for a 2 by 2 table.",
+  "step": "Compute N, the row totals and the column totals. Apply N times the squared difference of the cross-products, over the product of the four margins."
+ },
+ "g_quant_numeric2_0152": {
+  "nudge": "Find the missing count first, then the expected counts from the null proportions.",
+  "step": "Find the fourth category count from the total. Compute expected counts from the null proportions. Sum the chi-square terms."
+ },
+ "g_quant_numeric2_0153": {
+  "nudge": "The Yates correction shrinks each absolute deviation by a half before squaring.",
+  "step": "Compute expected counts from the margins. For each cell, subtract half from the absolute deviation, square, divide by expected, and sum."
+ },
+ "g_quant_numeric2_0154": {
+  "nudge": "A beta prior is conjugate to Bernoulli data, so add the counts to the parameters.",
+  "step": "Add successes to the first parameter and failures to the second. Compute the posterior mean as the first over the sum."
+ },
+ "g_quant_numeric2_0155": {
+  "nudge": "Posterior parameters add the observed successes and failures.",
+  "step": "Add the successes to alpha and the failures to beta. Compute the mean as alpha over alpha plus beta."
+ },
+ "g_quant_numeric2_0156": {
+  "nudge": "The beta mode uses alpha minus one and beta minus one.",
+  "step": "Add successes to alpha and failures to beta. Compute the mode as (alpha minus one) over (alpha plus beta minus two). Round."
+ },
+ "g_quant_numeric2_0157": {
+  "nudge": "Conjugate updates accumulate across batches.",
+  "step": "Add all successes to alpha and all failures to beta across both batches. Compute the posterior mean."
+ },
+ "g_quant_numeric2_0158": {
+  "nudge": "The beta variance formula uses alpha, beta and their sum.",
+  "step": "Compute the posterior parameters. Plug them into the beta variance formula. Round to 4 decimal places."
+ },
+ "g_quant_numeric2_0159": {
+  "nudge": "Solve the posterior mean equation for the number of successes.",
+  "step": "Write the posterior mean with the success count unknown, set it equal to the given fraction, and solve for it."
+ },
+ "g_quant_numeric2_0160": {
+  "nudge": "The prior mean and pseudo-count give the prior parameters.",
+  "step": "Recover alpha and beta from the prior mean and their total. Add the observed successes and failures. The predictive probability is the posterior mean."
+ },
+ "g_quant_numeric2_0161": {
+  "nudge": "The predictive probability of at least one success is one minus the probability of none.",
+  "step": "Compute the posterior parameters. Find the beta-binomial probability of zero successes in two trials, then subtract from one."
+ },
+ "g_quant_numeric2_0162": {
+  "nudge": "The posterior mean rises toward one with each success; solve the inequality for n.",
+  "step": "Write the posterior mean after n successes. Set it at least the threshold and solve the inequality for n."
+ },
+ "g_quant_numeric2_0163": {
+  "nudge": "The posterior parameters come from the prior plus the data.",
+  "step": "Add successes and failures to the prior parameters. Compute the predictive probability for the next trial."
+ },
+ "g_quant_numeric2_0164": {
+  "nudge": "The predictive failure probability uses the posterior beta parameters.",
+  "step": "Add the observed counts to the prior. Compute beta over the sum as the predictive failure probability."
+ },
+ "g_quant_numeric2_0165": {
+  "nudge": "Laplace's rule of succession uses a uniform prior.",
+  "step": "Add one to the successes and to the failures. Compute the predictive probability as the success count plus one over the trial count plus two."
+ },
+ "g_quant_numeric2_0166": {
+  "nudge": "The predictive probability for two trials uses sequential updates on the posterior.",
+  "step": "Compute the posterior parameters. Find the chance the first trial succeeds, then update alpha and find the chance the second succeeds. Multiply the two."
+ },
+ "g_quant_numeric2_0167": {
+  "nudge": "Exactly one success in two trials has two orders, each with the same structure.",
+  "step": "Compute the posterior parameters. Find the probability of success then failure, and failure then success. Add both."
+ },
+ "g_quant_numeric2_0168": {
+  "nudge": "Sequential predictive updates use the new counts after each observation.",
+  "step": "Update the parameters with the first observations. Add the next success, then compute the predictive probability for the following trial."
+ },
+ "g_quant_numeric2_0169": {
+  "nudge": "The variance of a beta-binomial uses its own formula with the number of trials.",
+  "step": "Compute the posterior parameters. Plug them and the number of trials into the beta-binomial variance formula. Round to 3 decimal places."
+ },
+ "g_quant_numeric2_0170": {
+  "nudge": "The predictive count of successes follows a beta-binomial, so sum its tail probabilities.",
+  "step": "Compute the posterior parameters. Sum the beta-binomial probabilities for the cases with at least two successes out of three."
+ },
+ "g_quant_numeric2_0171": {
+  "nudge": "Posterior weights on two hypotheses come from Bayes' rule.",
+  "step": "Compute the likelihood of the data under each coin. Multiply by the prior, normalize, and average the head probabilities with the posterior weights."
+ },
+ "g_quant_numeric2_0172": {
+  "nudge": "The forward variable multiplies transition sums by emission probabilities.",
+  "step": "Compute the first forward variables from the initial distribution and the first emission. Advance one step through the transition matrix, then multiply by the emission."
+ },
+ "g_quant_numeric2_0173": {
+  "nudge": "The total forward probability sums the final forward variables over the states.",
+  "step": "Compute the first-step values. Advance one step through the transition matrix and emissions. Sum over the two states."
+ },
+ "g_quant_numeric2_0174": {
+  "nudge": "Run the forward recursion with the given observation sequence.",
+  "step": "Initialize with the first emission and advance once through the transition and emission. Add the two final forward values."
+ },
+ "g_quant_numeric2_0175": {
+  "nudge": "Run the forward recursion for the whole sequence.",
+  "step": "Compute the first forward values from the initial distribution. Advance through the transition matrix and the emission for each observation."
+ },
+ "g_quant_numeric2_0176": {
+  "nudge": "The joint probability of a sequence is the sum of the final forward variables.",
+  "step": "Propagate the forward values through all three observations. Sum the two final values."
+ },
+ "g_quant_numeric2_0177": {
+  "nudge": "The filtered posterior divides the forward value by the total likelihood.",
+  "step": "Compute the forward values at time two. Normalize the first state's value by the sum over the states."
+ },
+ "g_quant_numeric2_0178": {
+  "nudge": "Normalize the forward variables at the final step to get the filtered posterior.",
+  "step": "Propagate the forward variables through three observations. Divide the final value of the state of interest by the sum over states."
+ },
+ "g_quant_numeric2_0179": {
+  "nudge": "The one-step-ahead predictive is a ratio of sequence likelihoods.",
+  "step": "Compute the likelihood of the first two observations and of all three. Divide the three-observation likelihood by the two-observation likelihood."
+ },
+ "g_quant_numeric2_0180": {
+  "nudge": "Run the forward recursion for all four observations and sum.",
+  "step": "Propagate the forward variables through each observation in turn. Sum the final values over both states."
+ },
+ "g_quant_numeric2_0181": {
+  "nudge": "Each market buy shifts the mid by a fraction of the spread.",
+  "step": "Multiply the spread by the shift fraction and add it to the initial mid."
+ },
+ "g_quant_numeric2_0182": {
+  "nudge": "The bid equals the mid minus half the spread, so update the mid first.",
+  "step": "Apply the buy to the mid, then subtract half the spread to get the bid."
+ },
+ "g_quant_numeric2_0183": {
+  "nudge": "Track the mid through each trade, adding the shift each time.",
+  "step": "Compute the shift per trade from the spread. Multiply by the net number of buys and add to the starting mid."
+ },
+ "g_quant_numeric2_0184": {
+  "nudge": "Net order flow sets the total shift in the mid.",
+  "step": "Count buys as plus and sells as minus. Multiply the net flow by the per-trade shift and add to the mid. Then subtract half the spread for the bid."
+ },
+ "g_quant_numeric2_0185": {
+  "nudge": "A linear impact rule makes the total shift depend on total signed volume.",
+  "step": "Add the signed trade sizes. Multiply the sum by the impact coefficient and add to the starting value."
+ },
+ "g_quant_numeric2_0186": {
+  "nudge": "Update the mid and spread after each trade, in sequence.",
+  "step": "After each trade, move the mid by half the current spread, then widen the spread. Compute the ask as the mid plus half the final spread."
+ },
+ "g_quant_numeric2_0187": {
+  "nudge": "Inventory skews the reference price, so track the mid and inventory step by step.",
+  "step": "After each trade, update the fair value and inventory. Compute the skewed mid using inventory times the skew, then add half the spread for the ask."
+ },
+ "g_quant_numeric2_0188": {
+  "nudge": "Cash flows and the final inventory value together give the mark-to-market P and L.",
+  "step": "Add up the cash received or paid at each trade's quoted price. Mark the ending inventory at the final fair value and add the two."
+ },
+ "g_quant_numeric2_0189": {
+  "nudge": "Count the trades needed for the bid to pass the initial ask.",
+  "step": "Compute the bid after k buys in terms of the starting mid and spread. Set it above the initial ask, solve for k, and round up."
+ }
+}

@@ -42,6 +42,7 @@ from prototype.api import (
     views,
 )
 from prototype.api.engine import world
+from prototype.api.ground import router as ground_router
 from prototype.api.llm import get_llm, preflight
 
 
@@ -64,6 +65,7 @@ app.include_router(strength.router)  # B3 S2
 app.include_router(feedback.router)  # B3 S5
 app.include_router(flags.router)  # B3 S6 (the flag route moved here)
 app.include_router(admin.router)  # p1.1 C1: the /admin console
+app.include_router(ground_router)  # T051 (tech-1): /api/ground for the eval lab; the agent calls kb.ground in-process
 app.include_router(timemachine.router)  # p1.1 D1: /api/admin/time
 app.include_router(livesim.router)  # live journey: simulated weeks on the real student
 app.include_router(digest.router)  # p1.1 C1: admin summaries, worded by a cheap model, checked by code
@@ -311,12 +313,15 @@ HINT_SYSTEM = (
 
 @app.post("/api/items/{item_id}/hint")
 def hint(item_id: str, body: HintReq) -> dict:
-    """Rung 1: a model nudge on model-written questions only (decision E), leak-checked. Rungs 2-3: stored solution."""
+    """Rungs 1 and 2: the stored hints (R-034). Rung 3: the stored solution. Only a question with no stored hint falls
+    back to a model nudge (model-written questions, leak-checked, decision E) or to the first solution steps."""
     pub = kg_read.item_public(item_id)
     if pub is None:
         raise HTTPException(404, "no such question")
     behaviour.record(body.student_id, "hint_given", body.session, item=item_id, rung=body.rung)  # p1.1 C2
     steps = kg_read.solution_steps(item_id)
+    if stored := kg_read.stored_hint(item_id, body.rung):
+        return {"rung": body.rung, "text": stored, "source": "stored"}
     if body.rung == 1:
         llm = get_llm()
         if llm and pub["source"] == "derived":

@@ -1,0 +1,202 @@
+{
+  "q_mex04_ese2026_d5568e_2_e": {
+    "nudge": "Equate the twists of the two attached members.",
+    "step": "Use $\\phi=TL/(GJ)$ for each member. The rigid disk makes their end rotations equal; solve that compatibility equation for the torque ratio."
+  },
+  "q_mex04_ese2026_d5568e_2_f": {
+    "nudge": "Check the stress limit in each member under the compatible torque split.",
+    "step": "Use $\\tau_{max}=Tc/J$ for the tube and shaft, together with their torque ratio. Find the applied torque at each limit and compare."
+  },
+  "q_mex04_ese2026_d5568e_5_a": {
+    "nudge": "The axial load acts on the cross-section normal to the load.",
+    "step": "Calculate $\\sigma_x=F/A$ using width times thickness for area. Consider the stress boundary conditions on the free transverse faces."
+  },
+  "q_mex04_ese2026_d5568e_5_b": {
+    "nudge": "Use isotropic three-dimensional Hooke law.",
+    "step": "The direct normal stress produces strain divided by $E$; each transverse normal stress contributes through Poisson ratio. Write the cyclic relations for all three axes."
+  },
+  "q_mex04_ese2026_d5568e_5_c": {
+    "nudge": "Substitute the stress state into the relations from part (b).",
+    "step": "With transverse stresses zero, retain the axial stress term and its Poisson contributions. Keep stress and modulus in consistent units."
+  },
+  "q_mex04_ese2026_d5568e_5_d": {
+    "nudge": "Strain is change in dimension divided by original dimension.",
+    "step": "For each direction use $\\delta=\\epsilon$ times the corresponding original length, width, or thickness. Use the strain sign to identify increase or decrease."
+  },
+  "q_mex04_ese_67a548_1_a": {
+    "nudge": "Draw separate free-body diagrams and choose friction directions from impending motion.",
+    "step": "For impending upward motion of the block, friction opposes relative motion at each contact. Use $F=\\mu_sN$ at limiting contacts and apply equilibrium."
+  },
+  "q_mex04_ese_67a548_1_b": {
+    "nudge": "The impending motion reverses compared with the raising case.",
+    "step": "Reverse the corresponding friction directions in both free-body diagrams, then write force balance with limiting friction."
+  },
+  "q_mex04_ese_67a548_1_c": {
+    "nudge": "Set the applied force to zero and check frictional equilibrium.",
+    "step": "Draw each body with the appropriate contact reactions. Apply equilibrium and verify that required friction does not exceed $\\mu_sN$."
+  },
+  "q_mex04_ese_67a548_2_a": {
+    "nudge": "Isolate the disk and list all axial torques.",
+    "step": "The applied torque is balanced by the torques transmitted by the tube and shaft. Choose a sign convention and write moment equilibrium."
+  },
+  "q_mex04_ese_67a548_2_b": {
+    "nudge": "Cut the steel shaft and show torques at its ends.",
+    "step": "Isolate the shaft between its support and the disk. Show the internal transmitted torque and the opposing support reaction."
+  },
+  "q_mex04_ese_67a548_2_c": {
+    "nudge": "Isolate the tube and represent its end torques.",
+    "step": "Cut the tube between the fixed support and disk. The torque transmitted at the cut must balance the end torque in equilibrium."
+  },
+  "q_mex04_ese_67a548_2_d": {
+    "nudge": "Use the polar second moment for solid and annular sections.",
+    "step": "For a solid circle $J=\\pi d^4/32$; for an annulus subtract the inner diameter fourth power from the outer one."
+  },
+  "q_mex04_ese_67a548_2_e": {
+    "nudge": "The rigid disk makes the members twist through the same angle.",
+    "step": "Write $T_1L/(G_1J_1)=T_2L/(G_2J_2)$ and solve for the torque ratio."
+  },
+  "q_mex04_ese_67a548_2_f": {
+    "nudge": "Use torque compatibility and check both stress limits.",
+    "step": "For either member set $\\tau=Tc/J$ at its allowable value. Use the torque ratio to find the corresponding stress in the other member."
+  },
+  "q_mex04_ese_67a548_3_a": {
+    "nudge": "Isolate the entire bent pipe at its fixed support.",
+    "step": "Show the applied load and the support force components and reaction moment at A. Then use planar equilibrium."
+  },
+  "q_mex04_ese_67a548_4_a": {
+    "nudge": "Replace each support by its possible reaction components.",
+    "step": "Isolate the member and show applied loads, pin reactions, and any forces from connecting links. Choose consistent positive directions."
+  },
+  "q_mex04_ese_67a548_4_c": {
+    "nudge": "A pin-connected link with no intermediate load is a two-force member.",
+    "step": "Its end forces must be equal, opposite, and collinear with the link. Use that direction when drawing the adjoining member free-body diagram."
+  },
+  "q_mex04_ese_67a548_4_d": {
+    "nudge": "Compute allowable shear stress and the area of each shear plane.",
+    "step": "Divide ultimate shear stress by the safety factor. For a circular pin use $\\pi d^2/4$ per plane and count the planes at each connection."
+  },
+  "q_mex04_ese_67a548_4_e": {
+    "nudge": "Compare link compression capacity with the force induced by the load.",
+    "step": "Divide ultimate stress by the safety factor and multiply by the combined cross-sectional area of the links. Relate their force to $P$ using equilibrium."
+  },
+  "q_mex04_ese_67a548_4_f": {
+    "nudge": "All failure limits must be satisfied simultaneously.",
+    "step": "Compare the permitted values of $P$ found from each pin and link. The controlling value is the most restrictive."
+  },
+  "q_mex04_ese_67a548_5_a": {
+    "nudge": "Use the cross-section perpendicular to the applied tensile load.",
+    "step": "Calculate $A=wt$ and divide the axial load by this area. Consider what free transverse faces imply for the other normal stresses."
+  },
+  "q_mex04_ese_67a548_5_b": {
+    "nudge": "Apply generalised Hooke law for an isotropic material.",
+    "step": "Each normal strain includes its direct stress term divided by $E$ and Poisson contributions from the other two normal stresses."
+  },
+  "q_mex04_ese_67a548_5_c": {
+    "nudge": "Substitute the uniaxial stress state into Hooke law.",
+    "step": "Use $\\sigma_y=\\sigma_z=0$ and consistent units for $\\sigma_x$ and $E$, then calculate the transverse strains using Poisson ratio."
+  },
+  "q_mex04_ese_67a548_5_d": {
+    "nudge": "Multiply each strain by its original dimension.",
+    "step": "Use $\\delta_L=\\epsilon_xL$ and the corresponding relations for width and thickness. Interpret each sign as expansion or contraction."
+  },
+  "q_mex04_mse2026_af85dd_2_b": {
+    "nudge": "Equivalent loads have the same resultant and moment about a common point.",
+    "step": "For each loading case sum the forces and moments using the same sign convention and reference point, then compare both quantities."
+  },
+  "q_mex04_mse2026_af85dd_2_c": {
+    "nudge": "Use the equivalence result from the previous part.",
+    "step": "If a pair has matching resultant force and moment, draw one common free-body diagram and solve its support reactions by equilibrium."
+  },
+  "q_mex04_mse2026_af85dd_3_g": {
+    "nudge": "Count the reaction unknowns and independent 3D equilibrium equations.",
+    "step": "Include the components supplied by both joints and the cable tension. Compare with three force and three moment equations."
+  },
+  "q_mex04_mse_489910_2_f": {
+    "nudge": "Bearing stress uses the projected contact area.",
+    "step": "First determine the force transmitted at D by equilibrium and link geometry. Divide its magnitude by pin diameter times bracket thickness."
+  },
+  "q_mex04_mse_489910_3_a": {
+    "nudge": "Isolate the bar and replace each connection with its force.",
+    "step": "Show the pin reaction components at E and the forces exerted by the connected rod and cylinder along their respective axes."
+  },
+  "q_mex04_mse_489910_3_b": {
+    "nudge": "Compare the number of unknown force components with planar equilibrium equations.",
+    "step": "List the pin components and the forces in the two connected members, then count independent force and moment equations."
+  },
+  "q_mex04_mse_489910_3_d": {
+    "nudge": "Remove one redundant constraint and replace it with an unknown force.",
+    "step": "Sketch a primary structure with the redundant member removed, then superpose the displacement from the redundant force and the prescribed thermal effect."
+  },
+  "q_mex04_mse_489910_4_a": {
+    "nudge": "Isolate each shaft at the flange connection.",
+    "step": "Show the fixed-end reaction torque and the flange torque on each shaft. The interaction torques at the common connection have opposite directions."
+  },
+  "q_mex04_mse_489910_4_b": {
+    "nudge": "Count the unknown support torques and independent equilibrium relations.",
+    "step": "Write torque equilibrium for the full assembly. Then consider whether a twist compatibility condition is also needed."
+  },
+  "q_mex04_mse_489910_4_i": {
+    "nudge": "Compare the torque path and resulting rotations in both cases.",
+    "step": "Identify whether the two flange locations belong to the same rigidly connected joint. Use the shaft torsional stiffnesses and the allowed rotation to compare."
+  },
+  "q_mex04_other_63b958_1_a": {
+    "nudge": "Reduce each load system to force and moment at B.",
+    "step": "Sum vertical forces with a consistent sign and add moments about B, including any applied couples."
+  },
+  "q_mex04_other_63b958_1_b": {
+    "nudge": "Compare both resultant force and moment about the same point.",
+    "step": "Use the force-couple reductions from the previous part. Matching only one of those quantities is insufficient."
+  },
+  "q_mex04_other_63b958_1_c": {
+    "nudge": "Draw the beam with the equivalent loads and support reactions.",
+    "step": "Use vertical force balance and take moments about one support to solve the other reaction. Then use the remaining force equation."
+  },
+  "q_mex04_other_63b958_1_d": {
+    "nudge": "Match both the resultant force and its moment.",
+    "step": "Sum the applied forces to obtain the single force. Set its moment about A equal to the total original moment about A to locate its line of action."
+  },
+  "q_mex04_other_63b958_2_a": {
+    "nudge": "Isolate the plate and replace each connection with its allowed reaction.",
+    "step": "Use the given point coordinates for force locations. Show cable forces along their segments, the weight, and the permitted hinge reaction components."
+  },
+  "q_mex04_other_63b958_2_b": {
+    "nudge": "Count the independent unknowns and three-dimensional equilibrium equations.",
+    "step": "List the hinge reaction components and the common cable tension. Compare with three force and three moment equations."
+  },
+  "q_mex04_other_63b958_2_c": {
+    "nudge": "The unit vector follows from the directed displacement.",
+    "step": "Form $\\vec{CD}=\\vec r_D-\\vec r_C$, then divide it by its magnitude."
+  },
+  "q_mex04_other_63b958_2_d": {
+    "nudge": "Compute the displacement from C to E before normalising.",
+    "step": "Subtract the coordinates of C from E and divide by the length of the resulting vector."
+  },
+  "q_mex04_other_63b958_2_e": {
+    "nudge": "Use moments to solve for cable tension and hinge reactions.",
+    "step": "The frictionless connection gives equal cable tensions. Write both cable forces using their unit vectors and take moments about A."
+  },
+  "q_mex04_other_63b958_2_f": {
+    "nudge": "After finding the cable and B forces, apply force equilibrium.",
+    "step": "Write $\\vec A=-(\\vec T_{CD}+\\vec T_{CE}+\\vec B+\\vec W)$ and evaluate its components."
+  },
+  "q_mex04_other_63b958_2_g": {
+    "nudge": "Use the support constraints and the preceding equilibrium solution.",
+    "step": "The hinge has the allowed transverse components found previously. Express its reaction as a vector in those coordinate directions."
+  },
+  "q_mex04_other_63b958_2_h": {
+    "nudge": "Examine equilibrium along the axis where thrust is removed.",
+    "step": "With both axial hinge components absent, sum the cable force components along that axis. Check whether they can balance."
+  },
+  "q_mex04_other_63b958_2_i": {
+    "nudge": "Adding a reaction component changes the number of unknowns.",
+    "step": "List all hinge components and the cable tension, then compare their count with the six independent rigid-body equilibrium equations."
+  },
+  "q_mex04_other_63b958_3_a": {
+    "nudge": "Find the wetted geometry before drawing the pressure resultant.",
+    "step": "Use the given water depth and gate angle to find the submerged length. Show hinge and support reactions and the hydrostatic force normal to the gate."
+  },
+  "q_mex04_other_63b958_3_b": {
+    "nudge": "Hydrostatic pressure increases linearly with depth.",
+    "step": "Find the maximum pressure from $\\rho gh$ and use the triangular pressure distribution over the wetted gate to calculate its resultant and components."
+  }
+}

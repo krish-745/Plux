@@ -13,6 +13,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
+# callers that load this file by path (prototype/api/db.py) need kg/ for the later imports; appended, so nothing is shadowed
+sys.path.append(str(Path(__file__).resolve().parent))
 try:
     from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
 except ImportError:  # a seed-only copy (build.py --load-seed) ships kg/ without pipeline/; text then comes from the seed
@@ -71,6 +73,68 @@ def _json(p):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
+BANK = HERE.parent / "bank" / "out"
+
+
+def bank_items():
+    """Generated questions (bank/SPEC.md: code writes the stem and computes the key) of the families that belong to the
+    active graph (bank.common.FAMILY_GRAPH). Each is checked again against the bank contract; one bad item stops the load."""
+    if not BANK.is_dir():
+        return []
+    sys.path.insert(0, str(HERE.parent))
+    from bank.common import check_item, graph_of
+    items = [json.loads(line) for p in sorted(BANK.glob("*.jsonl")) if graph_of(p.stem) == GRAPH
+             for line in p.read_text(encoding="utf-8").splitlines() if line]
+    errors = [f"{it.get('id')}: {e}" for it in items for e in check_item(it)]
+    if errors:
+        raise SystemExit(f"bank/out: {len(errors)} problems, first: {errors[:5]}")
+    return items
+
+
+NOTES = HERE.parent / "bank" / "notes"
+
+
+def bank_notes():
+    """Our own notes (bank/notes/<card>/*.md: front matter id, title, graph, covers, sources) of the active graph, as
+    (sources, {path: [note]}, {id: text}). Each note is its own source document (sha256 of the file, LF), so it loads
+    and seeds like any other note."""
+    import hashlib
+    import yaml
+    srcs, files, texts = [], {}, {}
+    for p in sorted(NOTES.glob("*/*.md")):
+        raw = p.read_text(encoding="utf-8").replace("\r\n", "\n")
+        _, front, body = raw.split("---\n", 2)
+        meta = yaml.safe_load(front)
+        if meta.get("graph") != GRAPH:
+            continue
+        sha = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+        sid = f"bsrc_{sha[:12]}"
+        srcs.append({"id": sid, "sha256": sha, "kind": "note", "course_id": None, "label": meta["title"], "pages": None})
+        files[p.relative_to(HERE.parent).as_posix()] = [{
+            "id": meta["id"], "course_id": None, "from_source": sid, "title": meta["title"], "pages": [],
+            "covers": meta["covers"], "review": {"status": "proposed", "tagged_by": "bank"}}]
+        texts[meta["id"]] = body.strip()
+    return srcs, files, texts
+
+
+def hints():
+    """{question id: (nudge, step)}: rungs 1 and 2 of R-034 (rung 3 is the solution), see hint_check.sources."""
+    from hint_check import sources
+    return {qid: (h["nudge"], h["step"]) for qid, h in sources().items()}
+
+
+def frozen_ranks(raw):
+    """R-133 (PRD v2 04f §5): an item keeps the 1 to 10 band the latest bank release gave it, so adding items never
+    moves an existing item's band; only items new since that release are ranked (against everything, by
+    difficulty_ranks). FUNDA_REBAND=1 re-ranks everything, for a deliberate re-banding in a new release."""
+    fresh = difficulty_ranks(raw)
+    rel = sorted((HERE / "releases").glob("bank_v*.json"), key=lambda p: int(p.stem.split("_v")[1]))
+    if os.environ.get("FUNDA_REBAND") or not rel:
+        return fresh
+    prev = json.loads(rel[-1].read_text(encoding="utf-8"))["bands"]
+    return {k: prev.get(k, v) for k, v in fresh.items()}
+
+
 def ratings():
     # kg/common items are rated once, on the cs side (tech-1, 2026-11-16); the graph's own ratings win
     shared = _json(WORK.parent / "cs" / "10_difficulty" / "ratings.json") if GRAPH in ("me", "econ") else {}
@@ -120,7 +184,11 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
             for c in codes:
                 progs[c].add(p["program_id"])
     qtext, ntext, answers = _text("questions"), _text("notes"), _text("answers")
-    diff = difficulty_ranks(ratings())
+    ntext.update(bank_notes()[2])
+    bank = bank_items()
+    hint = hints()
+    # generated items carry their raw score on the same 4-part rubric as the model ratings, so they rank on one scale
+    diff = frozen_ranks({**ratings(), **{it["id"]: it["difficulty_raw"] for it in bank}})
     aliases = skill_aliases()
 
     # origin (D016): internal or external on every node except skills and goals (None)
@@ -160,6 +228,13 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
             a = answers.get(q["id"])
             if a and a.get("answer") is not None:
                 answers_r.append((q["id"], a.get("options"), a["answer"], a.get("solution")))
+    grading_r = []
+    for it in bank:
+        nodes.append((it["id"], "question", "internal"))
+        questions_r.append((it["id"], "question", "generated", it["format"], it["question_text"], diff.get(it["id"]), None))
+        answers_r.append((it["id"], it.get("options"), it["answer"], it["solution"]))
+        grading_r.append((it["id"], it.get("tolerance"), it.get("log_tolerance"), it.get("distractor_reasons"),
+                          it["checked_by"], json.dumps(it["source"]) if it.get("source") else None, it.get("signals")))
     for notes in nfiles.values():
         for n in notes:
             nodes.append((n["id"], "note", "internal"))
@@ -177,6 +252,9 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
                 edges[(q["id"], t["skill"], "tests")] = t["w"]
             if q.get("derived_from"):
                 edges[(q["id"], q["derived_from"], "derived_from")] = None
+    for it in bank:
+        for t in it["tests"]:
+            edges[(it["id"], t["skill"], "tests")] = t["w"]
     for notes in nfiles.values():
         for n in notes:
             for c in n["covers"]:
@@ -219,7 +297,8 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
 
     docs_r = [(s["sha256"], s.get("label"), s.get("kind"), s.get("course_id"), s.get("pages")) for s in sources + xsources]
     return {"nodes": nodes, "courses": courses_r, "topics": topics_r, "skills": skills_r, "goals": goals_r,
-            "questions": questions_r, "qsources": qsources_r, "answers": answers_r, "notes": notes_r,
+            "questions": questions_r, "qsources": qsources_r, "answers": answers_r, "grading": grading_r,
+            "hints": [(q[0], *h) for q in questions_r if q[1] == "question" and (h := hint.get(q[0]))], "notes": notes_r,
             "resources": resources_r, "edges": edges_r, "documents": docs_r, "slots": slots_r}
 
 
@@ -278,6 +357,9 @@ def load(conn, data, sources, reset=False):
     copy("kg_question_sources", ("question_id", "document_id", "exam", "year", "number", "marks", "paper_marks"),
          [(r[0], doc_of[r[1]], *r[2:]) for r in data["qsources"]])
     copy("kg_answers", ("question_id", "options", "answer", "solution"), data["answers"])
+    copy("kg_answer_grading", ("question_id", "tolerance", "log_tolerance", "distractor_reasons", "checked_by", "source", "signals"),
+         data.get("grading", []))
+    copy("kg_hints", ("question_id", "nudge", "step"), data.get("hints", []))
     copy("kg_notes", ("id", "name", "document_id", "pages", "note_text"), [(r[0], r[1], doc_of[r[2]], *r[3:]) for r in data["notes"]])
     by_sha = {s["sha256"]: doc[s["sha256"]] for s in sources}
     copy("kg_resources", ("id", "name", "role", "ord", "url", "licence", "document_id", "solution_sha256", "summary", "duration_s"),
@@ -306,7 +388,8 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
                   " UNION SELECT document_id FROM kg_resources WHERE id IN {own})"
                   " ORDER BY sha256",
      "sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"),
-    ("kg_nodes", "SELECT id, kind, origin, graph FROM kg_nodes WHERE graph = '{g}' ORDER BY id", "id, kind, origin, graph"),
+    ("kg_nodes", "SELECT id, kind, origin, graph FROM kg_nodes WHERE graph = '{g}'"
+                 " AND origin IS DISTINCT FROM 'upload' ORDER BY id", "id, kind, origin, graph"),
     ("kg_courses", "SELECT id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence, ltpc, summer"
                    " FROM kg_courses WHERE id IN {own} ORDER BY id",
      "id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence, ltpc, summer"),
@@ -324,6 +407,11 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
      "question_id, sha256, exam, year, number, marks, paper_marks"),
     ("kg_answers", "SELECT question_id, options, answer, solution FROM kg_answers WHERE question_id IN {own} ORDER BY 1",
      "question_id, options, answer, solution"),
+    ("kg_answer_grading", "SELECT question_id, tolerance, log_tolerance, distractor_reasons, checked_by, source, signals"
+                          " FROM kg_answer_grading WHERE question_id IN {own} ORDER BY 1",
+     "question_id, tolerance, log_tolerance, distractor_reasons, checked_by, source, signals"),
+    ("kg_hints", "SELECT question_id, nudge, step FROM kg_hints WHERE question_id IN {own} ORDER BY 1",
+     "question_id, nudge, step"),
     ("kg_notes", "SELECT n.id, n.name, d.sha256, n.pages, n.note_text FROM kg_notes n"
                  " JOIN documents d ON d.id = n.document_id WHERE n.id IN {own} ORDER BY 1", "id, name, sha256, pages, note_text"),
     ("kg_note_parts", "SELECT note_id, ord, pages, part_text FROM kg_note_parts WHERE note_id IN {own} ORDER BY 1, 2",
@@ -331,7 +419,8 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
     ("kg_resources", "SELECT r.id, r.name, d.sha256, r.role, r.ord, r.url, r.licence, r.solution_sha256, r.summary, r.duration_s"
                      " FROM kg_resources r LEFT JOIN documents d ON d.id = r.document_id WHERE r.id IN {own} ORDER BY 1",
      "id, name, sha256, role, ord, url, licence, solution_sha256, summary, duration_s"),
-    ("kg_edges", "SELECT src, dst, type, w FROM kg_edges WHERE graph = '{g}' ORDER BY type, src, dst", "src, dst, type, w"),
+    ("kg_edges", "SELECT src, dst, type, w FROM kg_edges WHERE graph = '{g}' AND src NOT IN (SELECT id FROM kg_nodes"
+                 " WHERE origin = 'upload') ORDER BY type, src, dst", "src, dst, type, w"),
 ]
 BY_SHA = {"kg_question_sources": "document_id", "kg_notes": "document_id", "kg_resources": "document_id"}  # sha256 column -> uuid on import
 
@@ -345,7 +434,8 @@ def export_seed(conn, path=SEED):
         (path / g).mkdir(parents=True, exist_ok=True)
         counts[g] = {}
         for table, query, _ in SEED_TABLES:
-            query = query.format(g=g, own=f"(SELECT id FROM kg_nodes WHERE graph = '{g}')")
+            # live uploads (origin 'upload', kb/src/kb/ingest) are admin data, never part of the seed
+            query = query.format(g=g, own=f"(SELECT id FROM kg_nodes WHERE graph = '{g}' AND origin IS DISTINCT FROM 'upload')")
             rws = [r for (r,) in conn.execute(f"SELECT row_to_json(t)::text FROM ({query}) t")]
             text = "[\n" + ",\n".join(rws) + "\n]\n" if rws else "[]\n"
             (path / g / f"{table}.json").write_bytes(text.encode("utf-8"))  # bytes: no CRLF on Windows
@@ -360,7 +450,8 @@ def read_seed(path=SEED):
         if (path / g).is_dir():
             graphs[g] = []
             for table, _, cols in SEED_TABLES:
-                text = (path / g / f"{table}.json").read_text(encoding="utf-8")
+                f = path / g / f"{table}.json"
+                text = f.read_text(encoding="utf-8") if f.exists() else "[]"  # a seed made before the table existed
                 graphs[g].append((table, cols.split(", "), text, len(json.loads(text))))
     return graphs
 
@@ -373,12 +464,50 @@ def load_seed(conn, path=SEED, reset=False, only=None):
     if reset:
         for g in reversed(graphs):  # cs and me go before the common they sit on
             _clear(conn, True, g)
+        _clear_uploads(conn, graphs)
     counts = {}
     for g in graphs:
         _clear(conn, False, g)
         counts[g] = _load_block(conn, blocks[g])
+    stamp(conn, graphs, path)
     conn.commit()
     return counts
+
+
+def stamp(conn, graphs, path=SEED):
+    """Bank trust (R-026, R-039, kb/migrations/019), worked out from the seed files and the gates, never stored in the
+    seed. bank_version is set only when the seed is the one the latest release was cut from."""
+    import release
+    version, last = release.latest()
+    m = json.loads(last.read_text(encoding="utf-8")) if last else {}
+    if m.get("bank_sha") != release.bank_sha(sorted(p.name for p in path.iterdir() if p.is_dir()), path):
+        version = None
+    raw = {it["id"]: it["difficulty_raw"] for p in sorted(BANK.glob("*.jsonl"))
+           for it in map(json.loads, p.read_text(encoding="utf-8").splitlines())}
+    found = [(tier, "needs_figure" in fails, version, raw.get(q["id"]), q["id"])
+             for g in graphs for q, fails, _, _, tier in release.judge(g, path)]
+    with conn.cursor() as cur:
+        cur.executemany("UPDATE kg_questions SET trust = %s, needs_figure = %s, bank_version = %s, raw_difficulty = %s"
+                        " WHERE id = %s", found)
+    if version is not None:
+        conn.execute("INSERT INTO bank_releases (version, sha, manifest) VALUES (%s, %s, %s) ON CONFLICT (version)"
+                     " DO UPDATE SET sha = EXCLUDED.sha, manifest = EXCLUDED.manifest, loaded_at = now()",
+                     (version, m["bank_sha"], json.dumps(m)))
+
+
+def _clear_uploads(conn, graphs):
+    """A reset gives back exactly the seed (PS section 6): live uploads into these graphs go with their nodes (_clear),
+    and so do their upload rows and documents. A reset of every graph also empties the upload log and the model cache."""
+    if not conn.execute("SELECT to_regclass('kg_uploads') IS NOT NULL").fetchone()[0]:
+        return  # a database from before migration 015
+    if set(graphs) >= set(SEED_ORDER):
+        conn.execute("DELETE FROM kg_uploads")
+        conn.execute("DELETE FROM kg_llm_cache")
+    else:
+        conn.execute("DELETE FROM kg_uploads WHERE graph = ANY(%s)", (list(graphs),))
+    conn.execute("""DELETE FROM documents d WHERE d.bucket = 'admin_upload'
+                    AND NOT EXISTS (SELECT 1 FROM kg_notes WHERE document_id = d.id)
+                    AND NOT EXISTS (SELECT 1 FROM kg_uploads WHERE document_id = d.id)""")
 
 
 def _load_block(conn, sections):

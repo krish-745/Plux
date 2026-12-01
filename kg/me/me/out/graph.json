@@ -80941,11 +80941,6 @@
       "to": "r_basics"
     },
     {
-      "from": "dav_evaluation",
-      "type": "requires",
-      "to": "dav_logistic_regression"
-    },
-    {
       "from": "dav_hierarchical",
       "type": "requires",
       "to": "dav_kmeans"
@@ -81244,11 +81239,6 @@
       "from": "dynamometer_power_endurance_testing",
       "type": "requires",
       "to": "mep_torque_power"
-    },
-    {
-      "from": "e_communication",
-      "type": "requires",
-      "to": "business_letters"
     },
     {
       "from": "ecu_engine_control",
@@ -83854,11 +83844,6 @@
       "from": "remaining_life_assessment",
       "type": "requires",
       "to": "paris_law_crack_growth"
-    },
-    {
-      "from": "research_proposals_abstracts",
-      "type": "requires",
-      "to": "project_reports"
     },
     {
       "from": "reynolds_transport_mass",

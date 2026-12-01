@@ -23,7 +23,7 @@
     ]},
     {"id": "graph_representation_learning", "name": "Node and graph representation learning", "source": "syllabus", "children": [
       {"id": "matrix_factorization_embeddings", "name": "Matrix-factorisation embeddings", "requires": ["graph_laplacian"]},
-      {"id": "random_walk_embeddings", "name": "Random-walk embeddings: DeepWalk and node2vec", "requires": ["matrix_factorization_embeddings", "stochastic_gradient_descent"]},
+      {"id": "random_walk_embeddings", "name": "Random-walk embeddings: DeepWalk and node2vec", "requires": ["stochastic_gradient_descent"]},
       {"id": "message_passing", "name": "Message passing and neighbourhood aggregation", "requires": ["mlp_architecture", "adjacency_list"]},
       {"id": "gcn", "name": "Graph convolutional networks", "requires": ["message_passing", "graph_laplacian"]},
       {"id": "graphsage", "name": "GraphSAGE and inductive learning", "requires": ["message_passing"]},

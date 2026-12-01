@@ -1,0 +1,262 @@
+[
+  {
+    "id": "sop_01",
+    "kind": "sop",
+    "programme_type": "Research MS in computing",
+    "word_limit": 800,
+    "instruction": "Write a statement for a Research MS in computing application, explaining your preparation and research direction.",
+    "required_parts": {
+      "motivation": [
+        "motivation",
+        "why this field"
+      ],
+      "preparation": [
+        "preparation",
+        "prior work"
+      ],
+      "research fit": [
+        "research fit",
+        "lab fit"
+      ],
+      "goals": [
+        "goals",
+        "career aims"
+      ]
+    },
+    "skills": []
+  },
+  {
+    "id": "sop_02",
+    "kind": "sop",
+    "programme_type": "MS in human-computer interaction",
+    "word_limit": 750,
+    "instruction": "Write a statement for a MS in human-computer interaction application, explaining your preparation and research direction.",
+    "required_parts": {
+      "motivation": [
+        "motivation",
+        "why this field"
+      ],
+      "preparation": [
+        "preparation",
+        "prior work"
+      ],
+      "research fit": [
+        "research fit",
+        "lab fit"
+      ],
+      "goals": [
+        "goals",
+        "career aims"
+      ]
+    },
+    "skills": []
+  },
+  {
+    "id": "sop_03",
+    "kind": "sop",
+    "programme_type": "MS in data science",
+    "word_limit": 700,
+    "instruction": "Write a statement for a MS in data science application, explaining your preparation and research direction.",
+    "required_parts": {
+      "motivation": [
+        "motivation",
+        "why this field"
+      ],
+      "preparation": [
+        "preparation",
+        "prior work"
+      ],
+      "research fit": [
+        "research fit",
+        "lab fit"
+      ],
+      "goals": [
+        "goals",
+        "career aims"
+      ]
+    },
+    "skills": []
+  },
+  {
+    "id": "sop_04",
+    "kind": "sop",
+    "programme_type": "Research MS in robotics",
+    "word_limit": 800,
+    "instruction": "Write a statement for a Research MS in robotics application, explaining your preparation and research direction.",
+    "required_parts": {
+      "motivation": [
+        "motivation",
+        "why this field"
+      ],
+      "preparation": [
+        "preparation",
+        "prior work"
+      ],
+      "research fit": [
+        "research fit",
+        "lab fit"
+      ],
+      "goals": [
+        "goals",
+        "career aims"
+      ]
+    },
+    "skills": []
+  },
+  {
+    "id": "sop_05",
+    "kind": "sop",
+    "programme_type": "MS in information security",
+    "word_limit": 650,
+    "instruction": "Write a statement for a MS in information security application, explaining your preparation and research direction.",
+    "required_parts": {
+      "motivation": [
+        "motivation",
+        "why this field"
+      ],
+      "preparation": [
+        "preparation",
+        "prior work"
+      ],
+      "research fit": [
+        "research fit",
+        "lab fit"
+      ],
+      "goals": [
+        "goals",
+        "career aims"
+      ]
+    },
+    "skills": []
+  },
+  {
+    "id": "sop_06",
+    "kind": "sop",
+    "programme_type": "MS in environmental engineering",
+    "word_limit": 750,
+    "instruction": "Write a statement for a MS in environmental engineering application, explaining your preparation and research direction.",
+    "required_parts": {
+      "motivation": [
+        "motivation",
+        "why this field"
+      ],
+      "preparation": [
+        "preparation",
+        "prior work"
+      ],
+      "research fit": [
+        "research fit",
+        "lab fit"
+      ],
+      "goals": [
+        "goals",
+        "career aims"
+      ]
+    },
+    "skills": []
+  },
+  {
+    "id": "paper_01",
+    "kind": "paper_summary",
+    "programme_type": null,
+    "word_limit": 300,
+    "instruction": "Summarise a paper describing a controlled experiment; distinguish the authors? evidence from your interpretation.",
+    "required_parts": {
+      "problem": [
+        "problem",
+        "research question"
+      ],
+      "method": [
+        "method",
+        "approach"
+      ],
+      "result": [
+        "result",
+        "finding"
+      ],
+      "limitation": [
+        "limitation",
+        "constraint"
+      ]
+    },
+    "skills": []
+  },
+  {
+    "id": "paper_02",
+    "kind": "paper_summary",
+    "programme_type": null,
+    "word_limit": 350,
+    "instruction": "Summarise a paper describing a qualitative interview study; distinguish the authors? evidence from your interpretation.",
+    "required_parts": {
+      "problem": [
+        "problem",
+        "research question"
+      ],
+      "method": [
+        "method",
+        "approach"
+      ],
+      "result": [
+        "result",
+        "finding"
+      ],
+      "limitation": [
+        "limitation",
+        "constraint"
+      ]
+    },
+    "skills": []
+  },
+  {
+    "id": "paper_03",
+    "kind": "paper_summary",
+    "programme_type": null,
+    "word_limit": 300,
+    "instruction": "Summarise a paper describing a computational method; distinguish the authors? evidence from your interpretation.",
+    "required_parts": {
+      "problem": [
+        "problem",
+        "research question"
+      ],
+      "method": [
+        "method",
+        "approach"
+      ],
+      "result": [
+        "result",
+        "finding"
+      ],
+      "limitation": [
+        "limitation",
+        "constraint"
+      ]
+    },
+    "skills": []
+  },
+  {
+    "id": "paper_04",
+    "kind": "paper_summary",
+    "programme_type": null,
+    "word_limit": 350,
+    "instruction": "Summarise a paper describing an observational study; distinguish the authors? evidence from your interpretation.",
+    "required_parts": {
+      "problem": [
+        "problem",
+        "research question"
+      ],
+      "method": [
+        "method",
+        "approach"
+      ],
+      "result": [
+        "result",
+        "finding"
+      ],
+      "limitation": [
+        "limitation",
+        "constraint"
+      ]
+    },
+    "skills": []
+  }
+]

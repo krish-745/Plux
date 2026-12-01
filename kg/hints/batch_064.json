@@ -1,0 +1,202 @@
+{
+  "n_hsx01_36ac20_8ae4d60e_d1": {
+    "nudge": "Consider how much detail the reader needs to act.",
+    "step": "Identify the main purpose of the message and compare it with the effect of adding every available fact."
+  },
+  "n_hsx01_36ac20_a28ad01c_d1": {
+    "nudge": "Consider interruptions and attention during a focused task.",
+    "step": "Compare handling each incoming message immediately with reserving uninterrupted time to draft the report."
+  },
+  "n_hsx01_36ac20_ad1ef389_d1": {
+    "nudge": "Before choosing a remedy, determine what went wrong.",
+    "step": "Trace the communication process and identify the source of the breakdown before selecting and applying a solution."
+  },
+  "n_hsx01_36ac20_c7e8f9f4_d1": {
+    "nudge": "The receiver must be able to decode the message.",
+    "step": "Compare the language used with the language the colleague understands and identify the resulting barrier."
+  },
+  "n_hsx01_36ac20_cbf3003e_d1": {
+    "nudge": "Find the difference between the two rates.",
+    "step": "Subtract the speaking rate from the stated listening rate, keeping the units in words per minute."
+  },
+  "n_hsx01_36ac20_eb32a27b_d1": {
+    "nudge": "Consider the number of receivers and available return channels.",
+    "step": "Broadcast communication reaches a large audience. Compare the ease of immediate individual feedback with a face-to-face exchange."
+  },
+  "n_hsx01_36ac20_f07b6953_d1": {
+    "nudge": "Identify who is outside the organisation.",
+    "step": "Trace the direction of the messages between the company and its customers, then classify the communication by audience."
+  },
+  "n_max01_056b15_14f6ddaa_d1": {
+    "nudge": "Apply the maps in the stated order.",
+    "step": "First calculate $T(x,y)$, then apply $S$ to that result. Read the coefficients of $x$ and $y$ into matrix rows."
+  },
+  "n_max01_056b15_1ed077b3_d1": {
+    "nudge": "Test both addition and scalar multiplication.",
+    "step": "For differentiation compare $D(p+q)$ with $D(p)+D(q)$ and $D(cp)$ with $cD(p)$."
+  },
+  "n_max01_056b15_72675cea_d1": {
+    "nudge": "Express the input in the standard basis.",
+    "step": "Write $(1,2,3)=e_1+2e_2+3e_3$ and apply linearity to the known images."
+  },
+  "n_max01_0d2421_15fb5b14_d1": {
+    "nudge": "Check partial derivatives and continuity separately.",
+    "step": "Use difference quotients along the coordinate axes, then test the limit along a non-axis path."
+  },
+  "n_max01_0d2421_80ba9054_d1": {
+    "nudge": "Compare limits along different paths.",
+    "step": "Substitute $y=mx$ and simplify for nonzero $x$. Check whether the result depends on $m$."
+  },
+  "n_max01_0d2421_ef47fbae_d1": {
+    "nudge": "Test the ratio along two paths.",
+    "step": "For example, evaluate it along $y=0$ and along $y=x$ as $x$ approaches zero."
+  },
+  "n_max01_104620_1d9fe993_d1": {
+    "nudge": "Apply the basic limit laws and check their conditions.",
+    "step": "Examine each statement separately, especially any quotient whose denominator limit might be zero."
+  },
+  "n_max01_104620_2105f332_d1": {
+    "nudge": "Compare one-sided limits.",
+    "step": "For positive $x$, $|x|=x$; for negative $x$, $|x|=-x$. Evaluate each side of zero."
+  },
+  "n_max01_104620_a5576023_d1": {
+    "nudge": "Factor before cancelling the indeterminate expression.",
+    "step": "Factor both numerator and denominator, cancel the common factor for $x\\ne1$, and then take the limit."
+  },
+  "n_max01_10e45b_5ca659ef_d1": {
+    "nudge": "The directional derivative is the gradient dotted with the unit direction.",
+    "step": "Compute $\\nabla f=(2x+y,x)$ at $(1,2)$ and take its dot product with the supplied unit vector."
+  },
+  "n_max01_10e45b_85bc252e_d1": {
+    "nudge": "Account for changes through both input variables.",
+    "step": "Apply the chain rule: $dz/dt=f_x\\,dx/dt+f_y\\,dy/dt$."
+  },
+  "n_max01_10e45b_96cc6292_d1": {
+    "nudge": "Use the chain rule or substitute first.",
+    "step": "Write $\\partial z/\\partial r=y(\\partial x/\\partial r)+x(\\partial y/\\partial r)$, then substitute the stated values."
+  },
+  "n_max01_10e45b_9e0fd9f6_d1": {
+    "nudge": "Substitute the polar coordinates into the function.",
+    "step": "Use $\\cos^2\\theta+\\sin^2\\theta=1$, then differentiate with respect to each requested variable."
+  },
+  "n_max01_10e45b_ab28405d_d1": {
+    "nudge": "Use the directional derivative definition along the stated direction.",
+    "step": "Substitute $(x,y)=t\\mathbf u$ into $[f(t\\mathbf u)-f(0,0)]/t$ and examine the limit."
+  },
+  "n_max01_116914_5ec6a3fa_d1": {
+    "nudge": "The smallest subspace is the span of the vectors.",
+    "step": "Form $a(1,1,0)+b(0,1,1)$ for arbitrary scalars and compare with the choices."
+  },
+  "n_max01_116914_cd652ab7_d1": {
+    "nudge": "A sum is direct only if the intersection is trivial.",
+    "step": "A vector common to both planes must satisfy both coordinate restrictions. Determine the resulting intersection."
+  },
+  "n_max01_3679fd_df05a897_d1": {
+    "nudge": "Compare the number of vectors with the dimension.",
+    "step": "The standard basis has three elements. Use the relation between independent sets, spanning sets, and dimension."
+  },
+  "n_max01_64e710_0932d93b_d1": {
+    "nudge": "Use the dimension formula for a sum.",
+    "step": "Write $\\dim(W_1+W_2)=\\dim W_1+\\dim W_2-\\dim(W_1\\cap W_2)$ and substitute the known dimensions."
+  },
+  "n_max01_7dc4d1_3f6d3efd_d1": {
+    "nudge": "A limit concerns values near the point.",
+    "step": "In the definition, $0<|x-a|<\\delta$ excludes the point itself. Compare this with the offered statements."
+  },
+  "n_max01_7dc4d1_850a8681_d1": {
+    "nudge": "Bound the output difference using the input difference.",
+    "step": "Factor $|f(x)-2|=5|x-1|$ and compare the condition on $|x-1|$ with the proposed $\\delta$."
+  },
+  "n_max01_7dc4d1_889441fe_d1": {
+    "nudge": "Apply sum and quotient limit laws.",
+    "step": "Find the numerator and denominator limits separately, and verify that the denominator limit is nonzero."
+  },
+  "n_max01_7dc4d1_96086cf5_d1": {
+    "nudge": "Factor the difference of squares.",
+    "step": "Write $|x^2-4|=|x-2||x+2|$. The assumption $|x-2|<1$ bounds the second factor."
+  },
+  "n_max01_7dc4d1_9a03d347_d1": {
+    "nudge": "The order of quantifiers is essential.",
+    "step": "For every positive $\\varepsilon$, a positive $\\delta$ must work for all $x$ satisfying the stated distance condition."
+  },
+  "n_max01_7dc4d1_ece0fddf_d1": {
+    "nudge": "The value at the limiting point is excluded in the definition.",
+    "step": "For $x\\ne2$ near 2, the function equals $x^2$. Use those nearby values to assess the limit."
+  },
+  "n_max01_b20408_20a3cf03_d1": {
+    "nudge": "Write the vector as a linear combination of the basis.",
+    "step": "Equate components in $\\alpha_1(1,1)+\\alpha_2(1,-1)=(2,3)$ and solve the two equations."
+  },
+  "n_max01_b20408_377ca02f_d1": {
+    "nudge": "Count the free variables in the homogeneous equation.",
+    "step": "Solve for one coordinate in terms of the other three and use the resulting parametrisation to identify a basis."
+  },
+  "n_max01_c3e82b_048001f5_d1": {
+    "nudge": "Every linear map sends zero to zero.",
+    "step": "Evaluate $T(0)$ and compare it with the necessary condition for linearity."
+  },
+  "n_max01_c3e82b_73f061cc_d1": {
+    "nudge": "Test the sum map on addition and scalar multiplication.",
+    "step": "Expand $(S+T)(u+v)$ using linearity of each map, then group the terms."
+  },
+  "n_max01_c3e82b_9949f9e2_d1": {
+    "nudge": "Check additivity and homogeneity for each candidate.",
+    "step": "A linear map must send zero to zero. Eliminate any candidate that fails this test, then verify the remaining defining properties."
+  },
+  "n_max01_d2614e_2f5ebd1e_d1": {
+    "nudge": "Compute the characteristic polynomial and eigenspace.",
+    "step": "Find $\\det(A-\\lambda I)$, then solve $(A-\\lambda I)v=0$ for its roots and compare multiplicities."
+  },
+  "n_max01_d2614e_569ef678_d1": {
+    "nudge": "Check whether real eigenvalues exist.",
+    "step": "Compute $\\det(A-\\lambda I)$ and examine the roots over the field specified in the question."
+  },
+  "n_max01_d2614e_5e88ad03_d1": {
+    "nudge": "Conjugate transpose swaps indices and conjugates entries.",
+    "step": "Use $(A^*)_{ij}=\\overline{A_{ji}}$ for the requested row and column."
+  },
+  "n_max01_d2614e_93d31b9a_d1": {
+    "nudge": "Take determinants of the orthogonality equation.",
+    "step": "Use $\\det(AA^T)=\\det A\\det A^T=1$ and the equality of the transpose determinant."
+  },
+  "n_max01_d2614e_aa2c554f_d1": {
+    "nudge": "A Hermitian matrix equals its conjugate transpose.",
+    "step": "Check that diagonal entries are real and that each off-diagonal pair are complex conjugates."
+  },
+  "n_max01_d2614e_cf85529d_d1": {
+    "nudge": "Use the symmetric and skew-symmetric parts.",
+    "step": "Set $R=(A+A^T)/2$ and $S=(A-A^T)/2$, then calculate the requested entries."
+  },
+  "n_max01_dc11c0_6efe3c7b_d1": {
+    "nudge": "Bound the expression by the distance from the origin.",
+    "step": "Since $x^2/(x^2+y^2)\\le1$, the absolute value is at most $|x|$. Apply the squeeze theorem."
+  },
+  "n_max01_dc11c0_8aab5248_d1": {
+    "nudge": "Projection scales area according to the angle between normals.",
+    "step": "Relate the projected area to the tilted area by the absolute cosine of the angle, then solve for the requested quantity."
+  },
+  "n_max01_dc11c0_95e1a4c1_d1": {
+    "nudge": "Use the surface-area formula for a graph.",
+    "step": "For $z=x^2+y^2$, $dS=\\sqrt{1+4x^2+4y^2}\\,dA$. The plane bounds a disk; switch to polar coordinates."
+  },
+  "n_max01_dc11c0_d92183cd_d1": {
+    "nudge": "Project the spherical cap onto the xy-plane.",
+    "step": "For $z=\\sqrt{2-x^2-y^2}$ write the graph area element and use the cylinder to determine the planar integration region."
+  },
+  "n_max02_341848_0b5ce5c7_d1": {
+    "nudge": "Type-II error is acceptance under the alternative.",
+    "step": "Use the stated rejection rule to identify the acceptance event, then standardise its probability under $\\mu=8$."
+  },
+  "n_max02_341848_1f7d80fa_d1": {
+    "nudge": "Identify which hypothesis is actually true in a false rejection.",
+    "step": "Type I concerns rejecting the null. Condition that event on the null hypothesis being true."
+  },
+  "n_max02_341848_25340ac6_d1": {
+    "nudge": "Consider how changing the rejection region affects both errors.",
+    "step": "With sample size fixed, a smaller critical region reduces rejection under the null. Examine its effect on rejection under the alternative."
+  },
+  "n_max02_341848_40f8f92c_d1": {
+    "nudge": "Linear transformations preserve normality.",
+    "step": "Use $E[aX+b]=a\\mu+b$ and $\\operatorname{Var}(aX+b)=a^2\\sigma^2$ for the new parameters."
+  }
+}

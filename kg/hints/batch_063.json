@@ -1,0 +1,202 @@
+{
+  "n_eex02_72c102_ec5eab2f_d1": {
+    "nudge": "Use the series-resonance relations.",
+    "step": "Convert component values to SI units, calculate $\\omega_0=1/\\sqrt{LC}$, then use $Q=\\omega_0L/R$."
+  },
+  "n_eex02_72c102_f6fc3eb0_d1": {
+    "nudge": "Series RLC bandwidth is related to resistance and inductance.",
+    "step": "Use $\\Delta\\omega=R/L$ in radians per second, then divide by $2\\pi$ to obtain hertz."
+  },
+  "n_eex02_831f46_2a7db730_d1": {
+    "nudge": "Average the rectified waveform over one period.",
+    "step": "For ideal full-wave rectification integrate $|V_m\\sin\\theta|$ over $0$ to $2\\pi$ and divide by the period."
+  },
+  "n_eex02_831f46_30146c67_d1": {
+    "nudge": "A clamper shifts a waveform rather than simply cutting it.",
+    "step": "Consider how a charged capacitor adds a DC offset while the diode establishes a reference level."
+  },
+  "n_eex02_831f46_32cac97c_d1": {
+    "nudge": "Use the current relation among emitter, base, and collector.",
+    "step": "From $I_E=I_C+I_B$, express $I_B$ in terms of $I_E$ and $\\alpha$, then form $I_C/I_B$."
+  },
+  "n_eex02_831f46_42bab920_d1": {
+    "nudge": "Compare the location of the diode relative to the output path.",
+    "step": "Draw a diode in series with the load and another shunting it; consider how each limits the waveform."
+  },
+  "n_eex02_831f46_5d229360_d1": {
+    "nudge": "Consider carrier transport across the base.",
+    "step": "A thin, lightly doped base reduces the likelihood of injected carriers recombining before reaching the collector."
+  },
+  "n_eex02_831f46_5f303b3e_d1": {
+    "nudge": "Find the capacitor-induced DC shift.",
+    "step": "In an ideal negative clamper, determine which peak is clamped to the reference and shift the input range accordingly."
+  },
+  "n_eex02_831f46_7b4149f0_d1": {
+    "nudge": "Apply the stated output relation to both input extremes.",
+    "step": "The input spans $-V_m$ to $+V_m$. Subtract the clamping offset from each endpoint."
+  },
+  "n_eex02_831f46_878c73c5_d1": {
+    "nudge": "Use the small-signal resistance of a forward-biased junction.",
+    "step": "Apply $r_d=\\eta V_T/I$ using consistent voltage and current units."
+  },
+  "n_eex02_831f46_94a4f175_d1": {
+    "nudge": "Check the diode polarity and voltage during that interval.",
+    "step": "Compare the voltage across the diode with its forward-bias condition and identify whether the capacitor has a conducting path."
+  },
+  "n_eex02_831f46_a292d223_d1": {
+    "nudge": "The conducting diode connects across the output.",
+    "step": "Apply the ideal or stated diode-drop model to the parallel branch and determine the output constraint during conduction."
+  },
+  "n_eex02_831f46_ba8f6bc7_d1": {
+    "nudge": "Consider the depletion region at the collector junction.",
+    "step": "Increasing reverse bias widens that region. Examine how this changes effective base width and carrier recombination."
+  },
+  "n_eex02_831f46_c9be6ede_d1": {
+    "nudge": "The ideal bridge produces a full-wave rectified sine.",
+    "step": "Integrate the positive half-cycle and account for the repeated half-cycle when computing the average."
+  },
+  "n_eex02_831f46_cae29647_d1": {
+    "nudge": "Substitute the stated phase into the capacitor-voltage expression.",
+    "step": "Use $\\sin 270^\\circ$ in $V_C=V_m\\sin\\omega t$ and retain the sign."
+  },
+  "n_eex02_831f46_e632e527_d1": {
+    "nudge": "Compare the doping levels needed for the roles of the three transistor regions.",
+    "step": "The emitter injects carriers, while the base should permit their passage with limited recombination. Compare the doping levels described."
+  },
+  "n_eex02_831f46_ee556708_d1": {
+    "nudge": "Inspect the sign of the capacitor current after the peak.",
+    "step": "For $\\omega t>90^\\circ$, the cosine changes sign. Compare that implied current direction with the diode conduction direction."
+  },
+  "n_eex02_831f46_efc99c8c_d1": {
+    "nudge": "Apply KVL with consistent voltage polarities.",
+    "step": "Trace the single loop and sum the inductor, resistor, and reverse diode voltages. Solve the resulting equation for the peak inverse voltage."
+  },
+  "n_eex02_831f46_f2609b9f_d1": {
+    "nudge": "While the diode conducts, relate capacitor voltage to the input.",
+    "step": "Use the circuit polarity to express $V_C(t)$, then differentiate and multiply by $C$ to obtain the current."
+  },
+  "n_eex02_9c01b4_0101773d_d1": {
+    "nudge": "Substitute the controlling-voltage relation into KVL.",
+    "step": "Use $V_o=(10\\,\\mathrm{k}\\Omega)I$ in the given loop equation and solve for the loop current."
+  },
+  "n_eex02_9c01b4_12798624_d1": {
+    "nudge": "The open-circuit voltage is the Thevenin voltage.",
+    "step": "For the resistance, deactivate independent sources and calculate the equivalent seen at the terminals, or use a test source if needed."
+  },
+  "n_eex02_9c01b4_1294ea00_d1": {
+    "nudge": "Transform the series voltage source to a parallel current source.",
+    "step": "Use $I_N=V_{Th}/R_{Th}$ with the reference directions shown; preserve the sign."
+  },
+  "n_eex02_9c01b4_1d6a428c_d1": {
+    "nudge": "A terminal equivalent separates the network from its load.",
+    "step": "Once $V_{Th}$ and $R_{Th}$ are known, reconnect each candidate load and apply the resulting simple circuit equation."
+  },
+  "n_eex02_9c01b4_28fc30ab_d1": {
+    "nudge": "Set independent source values to zero.",
+    "step": "An ideal zero-volt source is a short circuit and an ideal zero-ampere source is an open circuit. Keep dependent sources active."
+  },
+  "n_eex02_9c01b4_34be41b4_d1": {
+    "nudge": "Use open-circuit voltage and short-circuit current.",
+    "step": "For the specified network, $R_{Th}=V_{oc}/I_{sc}$ when the ratio is well defined. Substitute the given values."
+  },
+  "n_eex02_9c01b4_358e04cb_d1": {
+    "nudge": "Dependent sources must remain active.",
+    "step": "Apply a test voltage or current at the terminals, solve the circuit with the dependent relationship, and take the voltage-current ratio."
+  },
+  "n_eex02_9c01b4_3690c056_d1": {
+    "nudge": "Find the controlling current first.",
+    "step": "Use the voltage across the resistor and Ohm law, then substitute that current into the dependent-source relation and apply KCL."
+  },
+  "n_eex02_9c01b4_36a0bb2a_d1": {
+    "nudge": "An independent test source can reveal terminal resistance.",
+    "step": "Apply a test voltage at the port while retaining dependent sources, solve for the resulting current, and form $V/I$."
+  },
+  "n_eex02_9c01b4_3ea29906_d1": {
+    "nudge": "Eliminate variables using the auxiliary equations.",
+    "step": "From $4(5-i_2)=v_x$, express $v_x$ and $i_3$ in terms of $i_2$, then substitute into the mesh equation."
+  },
+  "n_eex02_9c01b4_6091846c_d1": {
+    "nudge": "Norton current is the short-circuit terminal current.",
+    "step": "Calculate each branch contribution with the short in place and sum currents with the indicated reference direction."
+  },
+  "n_eex02_9c01b4_7002b4ad_d1": {
+    "nudge": "Substitute the given mesh currents into the loop equation.",
+    "step": "Rearrange the stated output-loop equation for the terminal voltage, then substitute the two mesh currents."
+  },
+  "n_eex02_9c01b4_7cdbbb89_d1": {
+    "nudge": "The load is in series with the Thevenin resistance.",
+    "step": "Use $I_L=V_{Th}/(R_{Th}+R_L)$ and repeat for each load value."
+  },
+  "n_eex02_9c01b4_7dd29c11_d1": {
+    "nudge": "Think of the source transformation of a Thevenin circuit.",
+    "step": "A Norton equivalent has a source in parallel with terminal resistance; its source current equals the short-circuit current."
+  },
+  "n_eex02_9c01b4_7f3b0ac7_d1": {
+    "nudge": "Use the star-to-delta conversion.",
+    "step": "For each delta branch, add the products of the star arms and divide by the opposite arm. The equal-arm case simplifies."
+  },
+  "n_eex02_9c01b4_83e4ab0e_d1": {
+    "nudge": "Combine the series pair before the parallel branch.",
+    "step": "Add 14 and 6 ohms, then use $R_{eq}=R_1R_2/(R_1+R_2)$ for the parallel combination."
+  },
+  "n_eex02_9c01b4_85f37476_d1": {
+    "nudge": "Substitute the test-source voltage into the loop equation.",
+    "step": "Use the stated relation for $V_o$, solve for test current, and calculate $R_{Th}=V_{test}/I_{test}$ with consistent reference signs."
+  },
+  "n_eex02_9c01b4_9895a422_d1": {
+    "nudge": "Combine the series chain first.",
+    "step": "Add the three series resistances, then combine that result in parallel with the 5-ohm resistor."
+  },
+  "n_eex02_9c01b4_9a709ece_d1": {
+    "nudge": "Terminal resistance is the test voltage divided by test current.",
+    "step": "Use $R=V_{test}/I_{test}$ with the given 1 V source and current."
+  },
+  "n_eex02_9c01b4_c936f7c7_d1": {
+    "nudge": "Simplify the parallel branch before adding series resistance.",
+    "step": "Calculate $10\\parallel40$ using the product-over-sum formula, then add the 20-ohm series resistor."
+  },
+  "n_hsx01_36ac20_0d9ae8ba_d1": {
+    "nudge": "Media richness depends on feedback and available cues.",
+    "step": "Compare how each medium carries tone, facial expression, body language, and immediate responses."
+  },
+  "n_hsx01_36ac20_14aea571_d1": {
+    "nudge": "Shared experience can support shared meaning.",
+    "step": "Consider how overlapping vocabulary and context affect encoding and interpretation of a message."
+  },
+  "n_hsx01_36ac20_182e11cc_d1": {
+    "nudge": "One word has multiple possible meanings.",
+    "step": "Identify the barrier that arises when sender and receiver interpret the same word differently."
+  },
+  "n_hsx01_36ac20_193b9310_d1": {
+    "nudge": "Routine objective messages need little immediate feedback.",
+    "step": "Compare the available media for personal cues, interaction, and complexity of the message."
+  },
+  "n_hsx01_36ac20_2b918fc5_d1": {
+    "nudge": "Count the people involved in the communication.",
+    "step": "Consider the example where the sender and receiver are the same person."
+  },
+  "n_hsx01_36ac20_30822e90_d1": {
+    "nudge": "Noise is not limited to audible sound.",
+    "step": "Consider any interference that distorts or obstructs a message between sender and receiver."
+  },
+  "n_hsx01_36ac20_36d76c56_d1": {
+    "nudge": "Compare formal channels with informal networks.",
+    "step": "Consider how information and rumours can move through casual relationships outside the official hierarchy."
+  },
+  "n_hsx01_36ac20_43c09c4c_d1": {
+    "nudge": "Adapt the report to the reader knowledge.",
+    "step": "Explain the fault in clear language, define necessary technical terms, and focus on information the audience needs."
+  },
+  "n_hsx01_36ac20_472bae71_d1": {
+    "nudge": "Consider how prior interests affect what is noticed or reported.",
+    "step": "The sender selects some experiences and omits others. Compare this behaviour with the communication barriers in the choices."
+  },
+  "n_hsx01_36ac20_78235bbc_d1": {
+    "nudge": "Consider the perspective used to judge another culture.",
+    "step": "The situation uses the standards of the observer own group as the benchmark. Identify that concept."
+  },
+  "n_hsx01_36ac20_7efdb7b3_d1": {
+    "nudge": "Physical barriers arise from the surrounding environment.",
+    "step": "Compare conditions such as noise, lighting, distance, or seating with barriers arising from language or attitudes."
+  }
+}

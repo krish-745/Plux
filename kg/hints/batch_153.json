@@ -1,0 +1,162 @@
+{
+ "g_quant_numeric3_0001": {
+  "nudge": "The CDF of Uniform(a, b) grows linearly from 0 at a to 1 at b.",
+  "step": "Divide (c - a) by the interval width (b - a)."
+ },
+ "g_quant_numeric3_0002": {
+  "nudge": "The CDF of Uniform(a, b) grows linearly from 0 at a to 1 at b.",
+  "step": "Divide (c - a) by the interval width (b - a)."
+ },
+ "g_quant_numeric3_0003": {
+  "nudge": "An Exponential(lambda) variable has survival probability P(X > t) = exp(-lambda * t).",
+  "step": "Multiply the rate lambda by t, negate it, and exponentiate."
+ },
+ "g_quant_numeric3_0004": {
+  "nudge": "An Exponential(lambda) variable has survival probability P(X > t) = exp(-lambda * t).",
+  "step": "Multiply the rate lambda by t, negate it, and exponentiate."
+ },
+ "g_quant_numeric3_0005": {
+  "nudge": "For independent exponentials, P(X < Y) equals X's rate divided by the sum of both rates.",
+  "step": "Divide lambda_1 by (lambda_1 + lambda_2)."
+ },
+ "g_quant_numeric3_0006": {
+  "nudge": "For independent exponentials, P(X < Y) equals X's rate divided by the sum of both rates.",
+  "step": "Divide lambda_1 by (lambda_1 + lambda_2)."
+ },
+ "g_quant_numeric3_0007": {
+  "nudge": "The standard error of the sample mean scales inversely with the square root of sample size n.",
+  "step": "Take the square root of n and divide sigma by it."
+ },
+ "g_quant_numeric3_0008": {
+  "nudge": "The standard error of the sample mean scales inversely with the square root of sample size n.",
+  "step": "Take the square root of n and divide sigma by it."
+ },
+ "g_quant_numeric3_0009": {
+  "nudge": "For independent samples, the variance of a difference equals the sum of their individual variances.",
+  "step": "Compute sigma_1^2 / n_1 and sigma_2^2 / n_2, then add them."
+ },
+ "g_quant_numeric3_0010": {
+  "nudge": "For independent samples, the variance of a difference equals the sum of their individual variances.",
+  "step": "Compute sigma_1^2 / n_1 and sigma_2^2 / n_2, then add them."
+ },
+ "g_quant_numeric3_0011": {
+  "nudge": "A one-sample t-statistic measures how many standard errors the sample mean lies from the null mean.",
+  "step": "Compute the standard error s / sqrt(n), then divide (x_bar - mu_0) by it."
+ },
+ "g_quant_numeric3_0012": {
+  "nudge": "A one-sample t-statistic measures how many standard errors the sample mean lies from the null mean.",
+  "step": "Compute the standard error s / sqrt(n), then divide (x_bar - mu_0) by it."
+ },
+ "g_quant_numeric3_0013": {
+  "nudge": "A Poisson(lambda) variable has PMF P(X = k) = lambda^k * exp(-lambda) / k!.",
+  "step": "Substitute k = 1 into lambda * exp(-lambda)."
+ },
+ "g_quant_numeric3_0014": {
+  "nudge": "A Poisson(lambda) variable has PMF P(X = k) = lambda^k * exp(-lambda) / k!.",
+  "step": "Substitute k = 1 into lambda * exp(-lambda)."
+ },
+ "g_quant_numeric3_0015": {
+  "nudge": "The sum of independent Poisson variables is Poisson with rate equal to the sum of their rates.",
+  "step": "Add the two rates to get lambda_total, then sum P(S = 0) and P(S = 1) using exp(-lambda_total)*(1 + lambda_total)."
+ },
+ "g_quant_numeric3_0016": {
+  "nudge": "The sum of independent Poisson variables is Poisson with rate equal to the sum of their rates.",
+  "step": "Add the two rates to get lambda_total, then sum P(S = 0) and P(S = 1) using exp(-lambda_total)*(1 + lambda_total)."
+ },
+ "g_quant_numeric3_0017": {
+  "nudge": "Conditioned on X + Y = n for independent Poissons, X follows Binomial(n, lambda_1 / (lambda_1 + lambda_2)).",
+  "step": "Compute p = lambda_1 / (lambda_1 + lambda_2) and multiply by n for the conditional expectation."
+ },
+ "g_quant_numeric3_0018": {
+  "nudge": "Conditioned on X + Y = n for independent Poissons, X follows Binomial(n, lambda_1 / (lambda_1 + lambda_2)).",
+  "step": "Compute p = lambda_1 / (lambda_1 + lambda_2) and multiply by n for the conditional expectation."
+ },
+ "g_quant_numeric3_0019": {
+  "nudge": "The MLE sample variance has expectation (n - 1)/n * sigma^2, so it underestimates sigma^2 by sigma^2 / n.",
+  "step": "Divide sigma^2 by n and attach a negative sign for the bias E[estimator] - sigma^2."
+ },
+ "g_quant_numeric3_0020": {
+  "nudge": "The MLE sample variance has expectation (n - 1)/n * sigma^2, so it underestimates sigma^2 by sigma^2 / n.",
+  "step": "Divide sigma^2 by n and attach a negative sign for the bias E[estimator] - sigma^2."
+ },
+ "g_quant_numeric3_0021": {
+  "nudge": "To minimize variance of a*theta_1 + (1-a)*theta_2, weight each estimator inversely to its variance.",
+  "step": "Divide sigma_2^2 by (sigma_1^2 + sigma_2^2) to find the optimal weight a."
+ },
+ "g_quant_numeric3_0022": {
+  "nudge": "To minimize variance of a*theta_1 + (1-a)*theta_2, weight each estimator inversely to its variance.",
+  "step": "Divide sigma_2^2 by (sigma_1^2 + sigma_2^2) to find the optimal weight a."
+ },
+ "g_quant_numeric3_0023": {
+  "nudge": "The inverse-variance weighted combination achieves variance equal to the harmonic-like product over sum.",
+  "step": "Multiply sigma_1^2 by sigma_2^2 and divide by (sigma_1^2 + sigma_2^2)."
+ },
+ "g_quant_numeric3_0024": {
+  "nudge": "The inverse-variance weighted combination achieves variance equal to the harmonic-like product over sum.",
+  "step": "Multiply sigma_1^2 by sigma_2^2 and divide by (sigma_1^2 + sigma_2^2)."
+ },
+ "g_quant_numeric3_0025": {
+  "nudge": "A valid discrete PMF must sum to 1 over all values in its support.",
+  "step": "Sum k from 1 to m using m*(m + 1)/2, then take the reciprocal to find c."
+ },
+ "g_quant_numeric3_0026": {
+  "nudge": "A valid discrete PMF must sum to 1 over all values in its support.",
+  "step": "Sum k from 1 to m using m*(m + 1)/2, then take the reciprocal to find c."
+ },
+ "g_quant_numeric3_0027": {
+  "nudge": "A valid continuous PDF integrates to 1 over its support.",
+  "step": "Integrate c * x^k from 0 to b to get c * b^(k+1) / (k + 1) = 1, then solve for c."
+ },
+ "g_quant_numeric3_0028": {
+  "nudge": "A valid continuous PDF integrates to 1 over its support.",
+  "step": "Integrate c * x^k from 0 to b to get c * b^(k+1) / (k + 1) = 1, then solve for c."
+ },
+ "g_quant_numeric3_0029": {
+  "nudge": "The expectation E[X] of a continuous variable integrates x * f(x) over its support.",
+  "step": "Multiply f(x) by x to get x^(k+1), integrate from 0 to b, and simplify the fraction times b."
+ },
+ "g_quant_numeric3_0030": {
+  "nudge": "The expectation E[X] of a continuous variable integrates x * f(x) over its support.",
+  "step": "Multiply f(x) by x to get x^(k+1), integrate from 0 to b, and simplify the fraction times b."
+ },
+ "g_quant_numeric3_0031": {
+  "nudge": "For independent variables, Var(aX + bY) = a^2 * Var(X) + b^2 * Var(Y).",
+  "step": "Square both coefficients (so negative signs become positive), multiply by the respective variances, and add."
+ },
+ "g_quant_numeric3_0032": {
+  "nudge": "For independent variables, Var(aX + bY) = a^2 * Var(X) + b^2 * Var(Y).",
+  "step": "Square both coefficients (so negative signs become positive), multiply by the respective variances, and add."
+ },
+ "g_quant_numeric3_0033": {
+  "nudge": "For X ~ N(mu, sigma^2), the lognormal mean E[exp(X)] equals exp(mu + sigma^2 / 2).",
+  "step": "Add half of sigma^2 to mu, then exponentiate."
+ },
+ "g_quant_numeric3_0034": {
+  "nudge": "For X ~ N(mu, sigma^2), the lognormal mean E[exp(X)] equals exp(mu + sigma^2 / 2).",
+  "step": "Add half of sigma^2 to mu, then exponentiate."
+ },
+ "g_quant_numeric3_0035": {
+  "nudge": "A lognormal variable exp(X) with X ~ N(mu, sigma^2) has variance (exp(sigma^2) - 1) * exp(2*mu + sigma^2).",
+  "step": "Evaluate (exp(sigma^2) - 1) and multiply by exp(2*mu + sigma^2)."
+ },
+ "g_quant_numeric3_0036": {
+  "nudge": "A lognormal variable exp(X) with X ~ N(mu, sigma^2) has variance (exp(sigma^2) - 1) * exp(2*mu + sigma^2).",
+  "step": "Evaluate (exp(sigma^2) - 1) and multiply by exp(2*mu + sigma^2)."
+ },
+ "g_quant_numeric3_0037": {
+  "nudge": "Shifting a random variable by a constant leaves its variance unchanged; scaling by a multiplies variance by a^2.",
+  "step": "Ignore the additive constant b and multiply Var(X) by a^2."
+ },
+ "g_quant_numeric3_0038": {
+  "nudge": "Shifting a random variable by a constant leaves its variance unchanged; scaling by a multiplies variance by a^2.",
+  "step": "Ignore the additive constant b and multiply Var(X) by a^2."
+ },
+ "g_quant_numeric3_0039": {
+  "nudge": "By definition, Var(X) = E[X^2] - (E[X])^2.",
+  "step": "Square E[X] and add it to Var(X) to recover E[X^2]."
+ },
+ "g_quant_numeric3_0040": {
+  "nudge": "By definition, Var(X) = E[X^2] - (E[X])^2.",
+  "step": "Square E[X] and add it to Var(X) to recover E[X^2]."
+ }
+}

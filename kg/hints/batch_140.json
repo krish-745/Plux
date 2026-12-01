@@ -1,0 +1,202 @@
+{
+ "g_gate_numeric2_0101": {
+  "nudge": "Take the minimum over the direct route and each neighbour's link cost plus its advertised cost.",
+  "step": "Add each link cost to the neighbour's advertised cost. Choose the smallest candidate."
+ },
+ "g_gate_numeric2_0102": {
+  "nudge": "Take the minimum over the direct route and each neighbour's link cost plus its advertised cost.",
+  "step": "Add each link cost to the neighbour's advertised cost. Choose the smallest candidate."
+ },
+ "g_gate_numeric2_0103": {
+  "nudge": "Tag bits are the address bits left after removing offset and index bits.",
+  "step": "Count offset bits from the block size and index bits from the number of sets. Subtract both from the address width."
+ },
+ "g_gate_numeric2_0104": {
+  "nudge": "Tag bits are the address bits left after removing offset and index bits.",
+  "step": "Count offset bits from the block size and index bits from the number of sets. Subtract both from the address width."
+ },
+ "g_gate_numeric2_0105": {
+  "nudge": "Tag bits are the address bits left after removing offset and index bits.",
+  "step": "Count offset bits from the block size and index bits from the number of sets. Subtract both from the address width."
+ },
+ "g_gate_numeric2_0106": {
+  "nudge": "A reference misses when its block is absent, and a full cache evicts a victim.",
+  "step": "Track the resident blocks through the trace. Count each reference whose block is not present."
+ },
+ "g_gate_numeric2_0107": {
+  "nudge": "A reference misses when its block is absent, and a full cache evicts a victim.",
+  "step": "Track the resident blocks through the trace. Count each reference whose block is not present."
+ },
+ "g_gate_numeric2_0108": {
+  "nudge": "Access time is seek plus half a rotation plus transfer time.",
+  "step": "Convert the rpm to milliseconds per revolution, halve it for rotational wait, then add seek and transfer times."
+ },
+ "g_gate_numeric2_0109": {
+  "nudge": "Access time is seek plus half a rotation plus transfer time.",
+  "step": "Convert the rpm to milliseconds per revolution, halve it for rotational wait, then add seek and transfer times."
+ },
+ "g_gate_numeric2_0110": {
+  "nudge": "Weight each access time by its probability and add.",
+  "step": "Multiply the normal access time by one minus the fault probability, then add the fault time times its probability."
+ },
+ "g_gate_numeric2_0111": {
+  "nudge": "Weight each access time by its probability and add.",
+  "step": "Multiply the normal access time by one minus the fault probability, then add the fault time times its probability."
+ },
+ "g_gate_numeric2_0112": {
+  "nudge": "Each pass compares adjacent pairs left to right and swaps out-of-order pairs.",
+  "step": "Run the passes in order, swapping adjacent pairs that are out of order. Count the swaps or read the array as asked."
+ },
+ "g_gate_numeric2_0113": {
+  "nudge": "Each pass compares adjacent pairs left to right and swaps out-of-order pairs.",
+  "step": "Run the passes in order, swapping adjacent pairs that are out of order. Count the swaps or read the array as asked."
+ },
+ "g_gate_numeric2_0114": {
+  "nudge": "Use the characteristic polynomial to write the inverse in terms of the matrix itself.",
+  "step": "From the characteristic equation, solve for the inverse using the trace and determinant. Read the requested entry."
+ },
+ "g_gate_numeric2_0115": {
+  "nudge": "Use the characteristic polynomial to write the inverse in terms of the matrix itself.",
+  "step": "From the characteristic equation, solve for the inverse using the trace and determinant. Read the requested entry."
+ },
+ "g_gate_numeric2_0116": {
+  "nudge": "The mode is the value that occurs most often.",
+  "step": "Count how often each value occurs. Report the value whose count is the largest."
+ },
+ "g_gate_numeric2_0117": {
+  "nudge": "The standard deviation is the square root of the population variance.",
+  "step": "Find the mean, the squared deviations, their average over n, then take the square root."
+ },
+ "g_gate_numeric2_0118": {
+  "nudge": "The mode is the value that occurs most often.",
+  "step": "Count how often each value occurs. Report the value whose count is the largest."
+ },
+ "g_gate_numeric2_0119": {
+  "nudge": "The standard deviation is the square root of the population variance.",
+  "step": "Find the mean, the squared deviations, their average over n, then take the square root."
+ },
+ "g_gate_numeric2_0120": {
+  "nudge": "Propagation time is the distance divided by the propagation speed.",
+  "step": "Divide the distance by the speed, then convert seconds to milliseconds."
+ },
+ "g_gate_numeric2_0121": {
+  "nudge": "Propagation time is the distance divided by the propagation speed.",
+  "step": "Divide the distance by the speed, then convert seconds to milliseconds."
+ },
+ "g_gate_numeric2_0122": {
+  "nudge": "Count the base cycles, then add the stall cycles caused by dependencies.",
+  "step": "Ideal cycles are instructions plus pipeline depth minus one. Add stalls per dependency, which depend on forwarding."
+ },
+ "g_gate_numeric2_0123": {
+  "nudge": "Count the base cycles, then add the stall cycles caused by dependencies.",
+  "step": "Ideal cycles are instructions plus pipeline depth minus one. Add stalls per dependency, which depend on forwarding."
+ },
+ "g_gate_numeric2_0124": {
+  "nudge": "Each pass compares adjacent pairs left to right and swaps out-of-order pairs.",
+  "step": "Run the passes in order, swapping adjacent pairs that are out of order. Count the swaps or read the array as asked."
+ },
+ "g_gate_numeric2_0125": {
+  "nudge": "Each pass compares adjacent pairs left to right and swaps out-of-order pairs.",
+  "step": "Run the passes in order, swapping adjacent pairs that are out of order. Count the swaps or read the array as asked."
+ },
+ "g_founder_numeric_0001": {
+  "nudge": "Post-money is pre-money plus investment, and the investor owns investment over post-money.",
+  "step": "Add the investment to the pre-money value. Divide the investment by that total and convert to percent."
+ },
+ "g_founder_numeric_0002": {
+  "nudge": "Post-money is pre-money plus investment, and the investor owns investment over post-money.",
+  "step": "Add the investment to the pre-money value. Divide the investment by that total and convert to percent."
+ },
+ "g_founder_numeric_0003": {
+  "nudge": "Price per share is pre-money value divided by the shares before the round.",
+  "step": "Find post-money from the stake, subtract the investment to get pre-money, then divide by the shares."
+ },
+ "g_founder_numeric_0004": {
+  "nudge": "Ownership is a holder's shares over total shares after every issuance.",
+  "step": "Sum all shares after every issuance, including pool top-ups. Divide founder shares by the total, times 100."
+ },
+ "g_founder_numeric_0005": {
+  "nudge": "Ownership is a holder's shares over total shares after every issuance.",
+  "step": "Sum all shares after every issuance, including pool top-ups. Divide founder shares by the total, times 100."
+ },
+ "g_founder_numeric_0006": {
+  "nudge": "Ownership is a holder's shares over total shares after every issuance.",
+  "step": "Sum all shares after every issuance, including pool top-ups. Divide founder shares by the total, times 100."
+ },
+ "g_founder_numeric_0007": {
+  "nudge": "A SAFE converts at the lower of the cap price and the discounted round price.",
+  "step": "Compute each conversion price, take the lower one, then divide the investment by it."
+ },
+ "g_founder_numeric_0008": {
+  "nudge": "A note converts at the lower of its cap and discounted prices, on principal plus accrued interest.",
+  "step": "Add simple interest to principal, then divide by the lower conversion price."
+ },
+ "g_founder_numeric_0009": {
+  "nudge": "A note converts at the lower of its cap and discounted prices, on principal plus accrued interest.",
+  "step": "Add simple interest to principal, then divide by the lower conversion price."
+ },
+ "g_founder_numeric_0010": {
+  "nudge": "Before the cliff nothing vests; after it, shares vest in equal monthly parts.",
+  "step": "Compare completed months with the cliff. After the cliff, take the grant times months over the vesting period."
+ },
+ "g_founder_numeric_0011": {
+  "nudge": "Before the cliff nothing vests; after it, shares vest in equal monthly parts.",
+  "step": "Compare completed months with the cliff. After the cliff, take the grant times months over the vesting period."
+ },
+ "g_founder_numeric_0012": {
+  "nudge": "Before the cliff nothing vests; after it, shares vest in equal monthly parts.",
+  "step": "Compare completed months with the cliff. After the cliff, take the grant times months over the vesting period."
+ },
+ "g_founder_numeric_0013": {
+  "nudge": "TAM is the number of potential customers times annual spend per customer.",
+  "step": "Multiply the customer count by the spend per customer per year."
+ },
+ "g_founder_numeric_0014": {
+  "nudge": "SAM is the reachable segment of TAM.",
+  "step": "Compute TAM from customers and price, then multiply by the reachable share."
+ },
+ "g_founder_numeric_0015": {
+  "nudge": "SOM is the market you can win, which is SAM times your expected share.",
+  "step": "Compute TAM from customers and price, then SAM and SOM by the stated shares."
+ },
+ "g_founder_numeric_0016": {
+  "nudge": "The viral coefficient is invitations per user times the join rate.",
+  "step": "Multiply the number of invitations by the fraction who join."
+ },
+ "g_founder_numeric_0017": {
+  "nudge": "Each cycle multiplies new users by the viral coefficient.",
+  "step": "Compute the coefficient from invitations and join rate, then apply it once per cycle. Sum initial users and new joiners."
+ },
+ "g_founder_numeric_0018": {
+  "nudge": "Each cycle multiplies new users by the viral coefficient.",
+  "step": "Compute the coefficient from invitations and join rate, then apply it once per cycle. Sum initial users and new joiners."
+ },
+ "g_founder_numeric_0019": {
+  "nudge": "Read the crossing points as the endpoints of the acceptable range, then subtract.",
+  "step": "Identify which crossing is the lower endpoint and which is the upper. Subtract as the question asks."
+ },
+ "g_founder_numeric_0020": {
+  "nudge": "Read the crossing points as the endpoints of the acceptable range, then subtract.",
+  "step": "Identify which crossing is the lower endpoint and which is the upper. Subtract as the question asks."
+ },
+ "g_founder_numeric_0021": {
+  "nudge": "Read the crossing points as the endpoints of the acceptable range, then subtract.",
+  "step": "Identify which crossing is the lower endpoint and which is the upper. Subtract as the question asks."
+ },
+ "g_founder_numeric_0022": {
+  "nudge": "Revenue is the number of paying users times their price.",
+  "step": "Multiply each group's count by its price, then add groups and any extra usage charges."
+ },
+ "g_founder_numeric_0023": {
+  "nudge": "Revenue is the number of paying users times their price.",
+  "step": "Multiply each group's count by its price, then add groups and any extra usage charges."
+ },
+ "g_founder_numeric_0024": {
+  "nudge": "Revenue is the number of paying users times their price.",
+  "step": "Multiply each group's count by its price, then add groups and any extra usage charges."
+ },
+ "g_founder_numeric_0025": {
+  "nudge": "Click-through rate is clicks divided by impressions, times 100.",
+  "step": "Divide clicks by impressions and multiply by 100 to get a percentage."
+ }
+}

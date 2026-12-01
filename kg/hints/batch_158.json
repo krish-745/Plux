@@ -1,0 +1,162 @@
+{
+ "g_gate_numeric6_0081": {
+  "nudge": "Maximum unfragmented UDP payload subtracts both the IPv4 header and the 8-byte UDP header from MTU.",
+  "step": "Subtract the IPv4 header bytes and 8 bytes from the MTU."
+ },
+ "g_gate_numeric6_0082": {
+  "nudge": "Maximum unfragmented UDP payload subtracts both the IPv4 header and the 8-byte UDP header from MTU.",
+  "step": "Subtract the IPv4 header bytes and 8 bytes from the MTU."
+ },
+ "g_gate_numeric6_0083": {
+  "nudge": "The 16-bit Internet checksum sums words with end-around carry, then takes the bitwise one's complement.",
+  "step": "Add the two 16-bit hex words (folding any carry bit back in), then subtract from 0xFFFF."
+ },
+ "g_gate_numeric6_0084": {
+  "nudge": "The 16-bit Internet checksum sums words with end-around carry, then takes the bitwise one's complement.",
+  "step": "Add the two 16-bit hex words (folding any carry bit back in), then subtract from 0xFFFF."
+ },
+ "g_gate_numeric6_0085": {
+  "nudge": "In a full binary tree with I internal nodes, there are always I + 1 leaves.",
+  "step": "Add 1 to the number of internal nodes."
+ },
+ "g_gate_numeric6_0086": {
+  "nudge": "In a full binary tree with I internal nodes, there are always I + 1 leaves.",
+  "step": "Add 1 to the number of internal nodes."
+ },
+ "g_gate_numeric6_0087": {
+  "nudge": "In a full k-ary tree, L = (k - 1)*I + 1 relates leaves L to internal nodes I.",
+  "step": "Multiply (k - 1) by the number of internal nodes and add 1."
+ },
+ "g_gate_numeric6_0088": {
+  "nudge": "In a full k-ary tree, L = (k - 1)*I + 1 relates leaves L to internal nodes I.",
+  "step": "Multiply (k - 1) by the number of internal nodes and add 1."
+ },
+ "g_gate_numeric6_0089": {
+  "nudge": "In a full k-ary tree, internal nodes I = (L - 1) / (k - 1), and total nodes = I + L.",
+  "step": "Compute I = (L - 1) / (k - 1) first, then add L."
+ },
+ "g_gate_numeric6_0090": {
+  "nudge": "In a full k-ary tree, internal nodes I = (L - 1) / (k - 1), and total nodes = I + L.",
+  "step": "Compute I = (L - 1) / (k - 1) first, then add L."
+ },
+ "g_gate_numeric6_0091": {
+  "nudge": "The first element of preorder is the root; its position in inorder splits left and right subtrees.",
+  "step": "Find the root (first element of preorder) inside the inorder list and count elements to its left."
+ },
+ "g_gate_numeric6_0092": {
+  "nudge": "The first element of preorder is the root; its position in inorder splits left and right subtrees.",
+  "step": "Find the root (first element of preorder) inside the inorder list and count elements to its left."
+ },
+ "g_gate_numeric6_0093": {
+  "nudge": "Recursively split inorder at the preorder root to rebuild left and right subtrees.",
+  "step": "Reconstruct the tree from preorder and inorder, identify the leaves (no children), and sum their values."
+ },
+ "g_gate_numeric6_0094": {
+  "nudge": "Recursively split inorder at the preorder root to rebuild left and right subtrees.",
+  "step": "Reconstruct the tree from preorder and inorder, identify the leaves (no children), and sum their values."
+ },
+ "g_gate_numeric6_0095": {
+  "nudge": "The last element of postorder is the root; use inorder to split into left and right subtrees.",
+  "step": "Rebuild the tree recursively from postorder and inorder, write out its preorder traversal, and read the requested index."
+ },
+ "g_gate_numeric6_0096": {
+  "nudge": "The last element of postorder is the root; use inorder to split into left and right subtrees.",
+  "step": "Rebuild the tree recursively from postorder and inorder, write out its preorder traversal, and read the requested index."
+ },
+ "g_gate_numeric6_0097": {
+  "nudge": "Interleaving two independent chains of lengths a and b preserves each chain's internal order.",
+  "step": "Count ways to choose a positions out of (a + b) using the binomial coefficient C(a + b, a)."
+ },
+ "g_gate_numeric6_0098": {
+  "nudge": "Interleaving two independent chains of lengths a and b preserves each chain's internal order.",
+  "step": "Count ways to choose a positions out of (a + b) using the binomial coefficient C(a + b, a)."
+ },
+ "g_gate_numeric6_0099": {
+  "nudge": "A valid topological sort places u before v for every directed edge (u, v).",
+  "step": "List all permutations of {0, 1, 2, 3} that respect every directed edge and count them."
+ },
+ "g_gate_numeric6_0100": {
+  "nudge": "A valid topological sort places u before v for every directed edge (u, v).",
+  "step": "List all permutations of {0, 1, 2, 3} that respect every directed edge and count them."
+ },
+ "g_gate_numeric6_0101": {
+  "nudge": "Kahn's lexicographic topological sort always pops the smallest available zero-indegree vertex.",
+  "step": "Maintain a min-heap of zero-indegree vertices, pop one at a time, and compute the weighted sum."
+ },
+ "g_gate_numeric6_0102": {
+  "nudge": "Kahn's lexicographic topological sort always pops the smallest available zero-indegree vertex.",
+  "step": "Maintain a min-heap of zero-indegree vertices, pop one at a time, and compute the weighted sum."
+ },
+ "g_gate_numeric6_0103": {
+  "nudge": "Maximal munch always matches the longest valid token starting at the current position.",
+  "step": "Scan left-to-right grouping multi-character operators (like ++ or <=) and identifiers as single tokens, then count."
+ },
+ "g_gate_numeric6_0104": {
+  "nudge": "Maximal munch always matches the longest valid token starting at the current position.",
+  "step": "Scan left-to-right grouping multi-character operators (like ++ or <=) and identifiers as single tokens, then count."
+ },
+ "g_gate_numeric6_0105": {
+  "nudge": "With patterns of lengths 3, 2, and 1, maximal munch greedily consumes length-3 tokens first.",
+  "step": "Divide the string length by 3 and round up for any remaining 1 or 2 characters."
+ },
+ "g_gate_numeric6_0106": {
+  "nudge": "With patterns of lengths 3, 2, and 1, maximal munch greedily consumes length-3 tokens first.",
+  "step": "Divide the string length by 3 and round up for any remaining 1 or 2 characters."
+ },
+ "g_gate_numeric6_0107": {
+  "nudge": "Maximal munch groups compound operators (++, --, ==, +=) before single-character operators.",
+  "step": "Scan left-to-right matching the longest operator at each position and count the resulting tokens."
+ },
+ "g_gate_numeric6_0108": {
+  "nudge": "Maximal munch groups compound operators (++, --, ==, +=) before single-character operators.",
+  "step": "Scan left-to-right matching the longest operator at each position and count the resulting tokens."
+ },
+ "g_gate_numeric6_0109": {
+  "nudge": "With a 1-level page table, a TLB hit takes t_tlb + t_mem and a miss takes t_tlb + 2*t_mem.",
+  "step": "Compute h*(t_tlb + t_mem) + (1 - h)*(t_tlb + 2*t_mem)."
+ },
+ "g_gate_numeric6_0110": {
+  "nudge": "With a 1-level page table, a TLB hit takes t_tlb + t_mem and a miss takes t_tlb + 2*t_mem.",
+  "step": "Compute h*(t_tlb + t_mem) + (1 - h)*(t_tlb + 2*t_mem)."
+ },
+ "g_gate_numeric6_0111": {
+  "nudge": "Write EAT = t_tlb + (2 - h)*t_mem and solve the linear equation for hit ratio h.",
+  "step": "Subtract t_tlb from target EAT, divide by t_mem, and subtract that from 2."
+ },
+ "g_gate_numeric6_0112": {
+  "nudge": "Write EAT = t_tlb + (2 - h)*t_mem and solve the linear equation for hit ratio h.",
+  "step": "Subtract t_tlb from target EAT, divide by t_mem, and subtract that from 2."
+ },
+ "g_gate_numeric6_0113": {
+  "nudge": "A 2-level page table requires 2 extra memory accesses (3 total) on a TLB miss.",
+  "step": "Weight (t_tlb + t_mem) by h and (t_tlb + 3*t_mem) by (1 - h), then add."
+ },
+ "g_gate_numeric6_0114": {
+  "nudge": "A 2-level page table requires 2 extra memory accesses (3 total) on a TLB miss.",
+  "step": "Weight (t_tlb + t_mem) by h and (t_tlb + 3*t_mem) by (1 - h), then add."
+ },
+ "g_gate_numeric6_0115": {
+  "nudge": "Without CSE, each binary operator in an expression generates one 3AC instruction.",
+  "step": "Count the binary operators (+, -, *, /) in the expression."
+ },
+ "g_gate_numeric6_0116": {
+  "nudge": "Without CSE, each binary operator in an expression generates one 3AC instruction.",
+  "step": "Count the binary operators (+, -, *, /) in the expression."
+ },
+ "g_gate_numeric6_0117": {
+  "nudge": "Common subexpression elimination computes a repeated subexpression once and reuses its temporary.",
+  "step": "Identify the repeated subexpression, count it only once, and add the remaining binary operations."
+ },
+ "g_gate_numeric6_0118": {
+  "nudge": "Common subexpression elimination computes a repeated subexpression once and reuses its temporary.",
+  "step": "Identify the repeated subexpression, count it only once, and add the remaining binary operations."
+ },
+ "g_gate_numeric6_0119": {
+  "nudge": "Reusing a dead temporary reduces peak live temporaries: linear chains need 1, balanced 4-leaf trees need 2.",
+  "step": "Trace the evaluation order and track the maximum number of temporaries simultaneously live."
+ },
+ "g_gate_numeric6_0120": {
+  "nudge": "Reusing a dead temporary reduces peak live temporaries: linear chains need 1, balanced 4-leaf trees need 2.",
+  "step": "Trace the evaluation order and track the maximum number of temporaries simultaneously live."
+ }
+}

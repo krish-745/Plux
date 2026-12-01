@@ -1,0 +1,202 @@
+{
+  "n_max02_341848_698f785b_d1": {
+    "nudge": "Use the chi-square upper-tail table.",
+    "step": "Find the row for 10 degrees of freedom and the column with upper-tail probability 0.05."
+  },
+  "n_max02_341848_69e99800_d1": {
+    "nudge": "A simple hypothesis fully specifies the distribution.",
+    "step": "The variance is fixed. Compare the choices for one that fixes the remaining unknown parameter to a single value."
+  },
+  "n_max02_341848_71e6817f_d1": {
+    "nudge": "Use a chi-square pivot for known mean.",
+    "step": "The statistic $\\sum(X_i-\\mu)^2/\\sigma^2$ has 10 degrees of freedom. Place it between appropriate quantiles and invert the inequalities."
+  },
+  "n_max02_341848_7a157694_d1": {
+    "nudge": "Maximise the Poisson likelihood.",
+    "step": "Write $\\ell(\\lambda)=-n\\lambda+(\\sum x_i)\\ln\\lambda+\\text{constant}$, differentiate, and set the derivative to zero."
+  },
+  "n_max02_341848_7af5d5d6_d1": {
+    "nudge": "A two-sided test splits its significance level across both tails.",
+    "step": "Standardise the sample mean under the null and compare its absolute value with the appropriate normal critical value."
+  },
+  "n_max02_341848_7f87529b_d1": {
+    "nudge": "Use the known-standard-deviation z statistic.",
+    "step": "Calculate $(\\bar x-8)/(0.5/\\sqrt{50})$ and compare its magnitude with the two-sided critical value."
+  },
+  "n_max02_341848_8946db6c_d1": {
+    "nudge": "Independent weighted sums have additive variances.",
+    "step": "For $T=\\sum a_iX_i$, use $\\operatorname{Var}(T)=\\sigma^2\\sum a_i^2$. Apply this to both estimators."
+  },
+  "n_max02_341848_89c43287_d1": {
+    "nudge": "Test the mean change using the sample mean standard error.",
+    "step": "Form $z=(528-520)/(25/\\sqrt{50})$ and compare with the critical value for the specified alternative."
+  },
+  "n_max02_341848_8dd48ae9_d1": {
+    "nudge": "The null sampling distribution determines the cutoff.",
+    "step": "Under the null, $\\bar X$ has mean 10 and standard deviation $2/\\sqrt{25}$. Set the requested tail probability using a normal quantile."
+  },
+  "n_max02_341848_a03d4a14_d1": {
+    "nudge": "Use a chi-square statistic when the normal mean is specified.",
+    "step": "Calculate $\\sum(x_i-45)^2$ from the listed observations, then divide by the hypothesised variance and compare with appropriate quantiles."
+  },
+  "n_max02_341848_a2a8df00_d1": {
+    "nudge": "Bias is expected estimate minus the target.",
+    "step": "Use $E[\\bar X]=\\mu$ and linearity to compute $E[T]-\\mu$."
+  },
+  "n_max02_341848_a9d1f7c8_d1": {
+    "nudge": "Type-I error is rejection probability under the null.",
+    "step": "Standardise the threshold: $P(X_1>5\\mid\\mu=3.5)=P(Z>(5-3.5)/1)$."
+  },
+  "n_max02_341848_ae3740c2_d1": {
+    "nudge": "Use factorial moments of the binomial distribution.",
+    "step": "$E[X/n]=p$ and $E[X(X-1)]=n(n-1)p^2$. Combine unbiased estimators for $p$ and $p^2$."
+  },
+  "n_max02_341848_bccf8628_d1": {
+    "nudge": "Standardise each normal observation.",
+    "step": "Each $(X_i-\\mu)/\\sigma$ is standard normal. The sum of their independent squares has a standard named distribution."
+  },
+  "n_max02_341848_be4da6fd_d1": {
+    "nudge": "Use the actual listed observations and known-mean pivot.",
+    "step": "Compute $\\sum(x_i-45)^2$ carefully, divide by the hypothesised variance, and use the appropriate chi-square degrees of freedom."
+  },
+  "n_max02_341848_bfa0f7de_d1": {
+    "nudge": "Take the expectation of each candidate estimator.",
+    "step": "Use $E[X_i]=p$ and independence for products, then compare each resulting expression with $p$ for all allowed values."
+  },
+  "n_max02_341848_c53917c9_d1": {
+    "nudge": "Use a normal interval with known population standard deviation.",
+    "step": "The standard error is $3200/\\sqrt{250}$. Multiply it by the two-sided critical value and apply it to the sample mean."
+  },
+  "n_max02_341848_cd8ba361_d1": {
+    "nudge": "Split the uncovered probability between two tails.",
+    "step": "For 90% coverage, each tail has probability $(1-0.90)/2$. Find the corresponding standard normal quantile."
+  },
+  "n_max02_341848_e436ce07_d1": {
+    "nudge": "Construct and maximise the Bernoulli likelihood.",
+    "step": "Count the ones and zeros, write $L(p)=p^{\\#1}(1-p)^{\\#0}$, then differentiate its logarithm."
+  },
+  "n_max02_341848_e5be0e65_d1": {
+    "nudge": "Independent chi-square variables add through their MGFs.",
+    "step": "Multiply $(1-2t)^{-4/2}$ and $(1-2t)^{-6/2}$ and identify the resulting distribution."
+  },
+  "n_max02_341848_e7054d96_d1": {
+    "nudge": "Use the margin-of-error requirement.",
+    "step": "Set $1.96(3200)/\\sqrt n\\le250$, solve for $n$, and round upward to a whole sample size."
+  },
+  "n_max02_341848_e9645d3d_d1": {
+    "nudge": "Standardise the sample mean under the null.",
+    "step": "Compute $z=(7.8-8)/(0.5/\\sqrt{50})$ and compare with the critical region specified by the alternative."
+  },
+  "n_max02_48e420_9d067875_d1": {
+    "nudge": "Test a proposed vector by differentiation or use eigenvectors.",
+    "step": "Calculate the characteristic polynomial of the coefficient matrix, then compare $Y\\prime$ with $AY$ for a candidate."
+  },
+  "n_max02_7ef4bb_3acde599_d1": {
+    "nudge": "This is a Cauchy-Euler equation.",
+    "step": "Substitute $y=x^m$ to obtain a quadratic in $m$. Complete the square or apply the quadratic formula to find the imaginary part."
+  },
+  "n_max02_7ef4bb_3b3bbfa5_d1": {
+    "nudge": "Differentiate $x^m$ and substitute.",
+    "step": "Use $y\\prime=mx^{m-1}$ and $y\\prime\\prime=m(m-1)x^{m-2}$. Factor out the common power of $x$."
+  },
+  "n_max02_7ef4bb_6bbee674_d1": {
+    "nudge": "Factor the characteristic polynomial.",
+    "step": "Try grouping terms in $m^5+m^4-2m^3-2m^2+m+1$. For each repeated root include the appropriate polynomial factors of $x$."
+  },
+  "n_max02_7ef4bb_976088fb_d1": {
+    "nudge": "Try a power solution for the Cauchy-Euler equation.",
+    "step": "Substitute $y=x^m$ and solve the indicial quadratic. For a repeated root include a logarithmic second solution."
+  },
+  "n_max02_7ef4bb_dda55caf_d1": {
+    "nudge": "Use reduction of order with the known solution.",
+    "step": "Set $y_2=v(x)e^{-x}$ and substitute into the differential equation, reducing it to an equation for $v\\prime$."
+  },
+  "n_max02_b913de_03bfd3ae_d1": {
+    "nudge": "The probability masses must total one.",
+    "step": "Set $c(1+2+3+4)=1$ and solve for $c$."
+  },
+  "n_max02_b913de_0409cea6_d1": {
+    "nudge": "Use the variance formula for a continuous uniform distribution.",
+    "step": "For bounds $a,b$, $\\operatorname{Var}(X)=(b-a)^2/12$. Substitute the interval endpoints."
+  },
+  "n_max02_b913de_0a22b55d_d1": {
+    "nudge": "Break the wait into independent waits for individual heads.",
+    "step": "Each geometric wait has mean $1/p$. Add the means of the three waits with $p=1/2$."
+  },
+  "n_max02_b913de_10236df0_d1": {
+    "nudge": "A density integrates to one.",
+    "step": "Set $\\int_0^3(x/6+k)dx=1$ and solve for $k$."
+  },
+  "n_max02_b913de_169b12d5_d1": {
+    "nudge": "The count in a fixed interval is Poisson.",
+    "step": "Convert six minutes to hours, multiply by the hourly rate, and use the zero-count probability $e^{-\\lambda t}$."
+  },
+  "n_max02_b913de_2e9665a1_d1": {
+    "nudge": "Use Chebyshev inequality for the complement.",
+    "step": "The interval is within 10 of the mean. Bound $P(|X-50|\\ge10)$ using the variance and subtract from one."
+  },
+  "n_max02_b913de_326bed08_d1": {
+    "nudge": "Standardise both interval endpoints.",
+    "step": "Use $\\sigma=\\sqrt4$ and subtract the standard normal CDF at the lower bound from that at the upper bound."
+  },
+  "n_max02_b913de_465830a0_d1": {
+    "nudge": "Use the discrete uniform variance formula or calculate moments.",
+    "step": "There are 49 equally likely integers. Compute $E[X]$ and $E[X^2]$ or apply the consecutive-integers variance formula."
+  },
+  "n_max02_b913de_5a4dff7b_d1": {
+    "nudge": "Take logarithms to convert the lognormal variable to normal.",
+    "step": "The condition $P(X>x)=0.99$ becomes $P(\\ln X>\\ln x)=0.99$. Find the corresponding standard normal quantile."
+  },
+  "n_max02_b913de_6ae0694e_d1": {
+    "nudge": "Compare consecutive Poisson probabilities.",
+    "step": "Using the PMF, simplify $P(X=2)/P(X=1)$ to an expression in $\\lambda$, then find $P(X=0)$."
+  },
+  "n_max02_b913de_6ebcdca0_d1": {
+    "nudge": "Scaling a variable scales its variance by the square.",
+    "step": "Find the variance of a fair die, then apply $\\operatorname{Var}(5X)=25\\operatorname{Var}(X)$."
+  },
+  "n_max02_b913de_75b12aaa_d1": {
+    "nudge": "Use the binomial distribution for the number of successes.",
+    "step": "With $n=4$ and $p=2/3$, sum the PMF for counts below 3 or use the complement."
+  },
+  "n_max02_b913de_7c4d1804_d1": {
+    "nudge": "No heads means every toss is a tail.",
+    "step": "For independent fair tosses write $P(\\text{no heads})=(1/2)^n$ and test the strict inequality at neighbouring integers."
+  },
+  "n_max02_b913de_a24c5282_d1": {
+    "nudge": "The first-error waiting time is geometric.",
+    "step": "For success probability $p$, the variance of the number of trials through the first success is $(1-p)/p^2$."
+  },
+  "n_max02_b913de_a607c18e_d1": {
+    "nudge": "Integrate the beta density or use its CDF.",
+    "step": "When $\\beta=1$, normalise the density proportional to $x^{\\alpha-1}$, integrate to 0.7, and take the complement."
+  },
+  "n_max02_b913de_bbd59f69_d1": {
+    "nudge": "Translate the richest group into an upper-tail fraction.",
+    "step": "Divide 250 by 10000, find the corresponding normal quantile, and convert back using the given mean and standard deviation."
+  },
+  "n_max02_b913de_de6d14c2_d1": {
+    "nudge": "Use CDF jumps at the interval endpoints.",
+    "step": "For a discrete variable, include the mass at the lower endpoint and exclude the mass at the upper endpoint. Sum the relevant jumps."
+  },
+  "n_max02_b913de_f118855c_d1": {
+    "nudge": "First normalise the probability mass function.",
+    "step": "Sum the fixed probabilities and the terms involving $k$, set the total to one, then compute the requested quantity."
+  },
+  "n_max02_cec4ca_2c7f434f_d1": {
+    "nudge": "Solve the triangular system from the bottom equation upward.",
+    "step": "First solve $y_2\\prime=3y_2$ using its initial value. Substitute that result into the linear equation for $y_1$."
+  },
+  "n_max02_cec4ca_aa748c56_d1": {
+    "nudge": "Complex eigenvalues yield real sine and cosine solutions.",
+    "step": "Compute the characteristic polynomial and eigenvalues. Form a complex eigen-solution and take its real or imaginary part."
+  },
+  "n_max02_ea9bb3_aed6a399_d1": {
+    "nudge": "Check whether the equation is singular at the initial point.",
+    "step": "Try a family $y=1+Cx$ and substitute it into both the differential equation and the initial condition."
+  },
+  "n_max02_f8f489_05abff07_d1": {
+    "nudge": "Use the normal central moments.",
+    "step": "For a normal variable $\\mu_4=3\\sigma^4$ and $\\mu_2=\\sigma^2$. Substitute into $\\beta_2=\\mu_4/\\mu_2^2$."
+  }
+}

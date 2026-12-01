@@ -1,0 +1,46 @@
+{
+ "course": {
+  "id": "x_deep_goals_ocw_6_042j_mcs",
+  "name": "Mathematics for Computer Science",
+  "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+  "licence": "CC BY-NC-SA 4.0"
+ },
+ "resources": [
+  {
+   "id": "x_r_deep_goals_ocw_6_042j_mcs_text",
+   "title": "Mathematics for Computer Science text",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "mathematical_induction",
+     "w": 0.5
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.25
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.15
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_6_042j_mcs",
+   "sha256": "a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a",
+   "corpus_path": "ocw_6_042j_mcs/static_resources/mit6_042js15_textbook.pdf"
+  }
+ ]
+}

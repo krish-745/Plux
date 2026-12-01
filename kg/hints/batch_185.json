@@ -1,0 +1,162 @@
+{
+  "q_hsx36_ese2025_e141a9_7_a": {
+    "nudge": "Higher government spending boosts Aggregate Demand at every price level, shifting the AD curve rightward along the upward-sloping SRAS curve.",
+    "step": "Draw a downward-sloping AD_0 and upward-sloping SRAS intersecting at initial equilibrium, shift AD_0 right to AD_1, and mark the higher short-run price level and higher output."
+  },
+  "q_hsx36_ese2025_e141a9_7_b": {
+    "nudge": "In the short run, sticky nominal wages and input contracts make higher prices raise profit margins and output, but once wages adjust upward, the boom cannot last.",
+    "step": "Explain how sticky nominal wages let firms temporarily expand production beyond potential output (Rs. 5,000 crore) when P rises to 115, until tight labor markets bid up wages."
+  },
+  "q_hsx36_ese2025_e141a9_7_c": {
+    "nudge": "An inflationary gap pushes nominal wages and input costs upward, shifting SRAS leftward until output returns to potential at a permanently higher price level.",
+    "step": "Trace the four steps in order: firms raise prices under excess demand, workers demand higher nominal wages raising production costs, SRAS shifts left, and equilibrium settles back at potential output."
+  },
+  "q_hsx36_ese2025_e141a9_7_d": {
+    "nudge": "Long-run equilibrium occurs at the intersection of the shifted AD_1 curve, the leftward-shifted SRAS_1 curve, and the vertical LRAS curve.",
+    "step": "Plot vertical LRAS at potential output, show AD_0 -> AD_1 and SRAS_0 -> SRAS_1, and mark the final intersection on LRAS at a higher price level."
+  },
+  "q_hsx36_ese2025_e141a9_8_a": {
+    "nudge": "Expansionary fiscal policy (higher government purchases or tax cuts) stimulates spending and shifts AD rightward.",
+    "step": "Sketch AD shifting right along SRAS to show higher real output and higher price level in the short run, and note the long-run return to LRAS with higher prices."
+  },
+  "q_hsx36_ese2025_e141a9_8_b": {
+    "nudge": "The short-run Phillips curve shows an inverse trade-off between unemployment and inflation; a recession moves the economy down and to the right along it.",
+    "step": "Draw the downward-sloping short-run Phillips curve with unemployment on the x-axis and inflation on the y-axis, and illustrate how lower demand raises unemployment while lowering inflation."
+  },
+  "q_hsx36_mse2025_6efb2c_1": {
+    "nudge": "Convex preferences mean any convex combination of two indifferent bundles is at least as preferred as either bundle, which is the defining property of quasi-concave utility.",
+    "step": "Write the upper contour set {z : U(z) >= U(x)} and prove that convexity of this set for every utility level is equivalent to U(tx + (1-t)y) >= min(U(x), U(y)) for t in [0, 1]."
+  },
+  "q_hsx36_mse2025_6efb2c_2": {
+    "nudge": "Set up the Lagrangian L = ln x + ln y + lambda(M - p_x x - p_y y), verify the second-order bordered Hessian sign, and substitute (x*, y*) back into U.",
+    "step": "Solve the FOCs (MRS = p_x / p_y) for x* and y*, check that the 3x3 bordered Hessian determinant of L is strictly positive at the optimum, then evaluate V(p_x, p_y, M) = U(x*, y*)."
+  },
+  "q_hsx36_mse2025_6efb2c_3": {
+    "nudge": "Slutsky compensation adjusts income to keep the original bundle affordable, whereas Hicksian compensation adjusts income to keep original utility constant; perfect substitutes yield corner solutions.",
+    "step": "Compare budget-pivot rotation through the initial bundle (Slutsky) vs. tangency on the initial indifference curve (Hicks), define cross-price signs for substitutes/complements, and maximize a x + b y subject to budget."
+  },
+  "q_hsx36_mse2025_6efb2c_4": {
+    "nudge": "A competitive firm's short-run supply curve is only the portion of its rising MC curve above minimum AVC; scale Y(tL, tK) to test homogeneity.",
+    "step": "Add the shutdown condition P >= min AVC to correct the supply statement, contrast short-run diminishing marginal returns with long-run returns to scale, and evaluate (tL)^0.9 (tK)^1.1."
+  },
+  "q_hsx36_mse2025_6efb2c_5": {
+    "nudge": "MR = P(1 + 1/e_d) is positive only when |e_d| > 1; for a U-shaped cubic cost C(Q), MC > 0 everywhere and AVC has a unique positive minimum.",
+    "step": "Explain why MR = MC > 0 forces |e_d| > 1, contrast block pricing (2nd degree) with market segmentation (3rd degree), and enforce MC(Q) > 0 for all Q >= 0 (discriminant < 0) plus AVC minimum at Q > 0."
+  },
+  "q_hsx36_mse2026_fcd6f5_1": {
+    "nudge": "Maximize U = 2 q_1 q_2 + q_2 = q_2(2 q_1 + 1) subject to p_1 q_1 + p_2 q_2 = M for Marshallian demand, and invert indirect utility (or minimize cost) for Hicksian demand.",
+    "step": "Equate MRS = 2 q_2 / (2 q_1 + 1) to p_1 / p_2 along with the budget constraint to find q_1(p_1, p_2, M), invert V(p_1, p_2, M) = U for expenditure e(p, U), and compute d(ln q_1)/d(ln p_1, p_2, M)."
+  },
+  "q_hsx36_mse2026_fcd6f5_2_a": {
+    "nudge": "A larger absolute own-price elasticity means consumers are more price-sensitive and switch more readily.",
+    "step": "Compare |-1.36| for national pasta brands against |-2.16| for private labels, and explain why shoppers treat private-label pasta as more price-elastic (fewer brand-loyal buyers)."
+  },
+  "q_hsx36_mse2026_fcd6f5_2_b": {
+    "nudge": "Stronger brand loyalty makes buyers less responsive to price hikes, which appears as a smaller magnitude (less negative) own-price elasticity.",
+    "step": "Compare the magnitudes across all three tiers in both pasta and biscuits (noting national brands are least elastic in pasta, whereas low-price brands are least elastic in biscuits)."
+  },
+  "q_hsx36_mse2026_fcd6f5_2_c": {
+    "nudge": "When demand is elastic (|e| > 1), lowering price increases total revenue; when inelastic (|e| < 1), raising price increases total revenue (and optimal markup satisfies (P-MC)/P = -1/e).",
+    "step": "Identify which categories have |e| > 1 versus |e| < 1 (such as low-price biscuits at -0.50) and recommend smaller markups / price cuts where elastic and higher markups where inelastic."
+  },
+  "q_hsx36_mse2026_fcd6f5_3_a": {
+    "nudge": "A bundle (x, y) is affordable under prices (P_X, P_Y) and income M if its total cost P_X x + P_Y y does not exceed M = 120.",
+    "step": "Compute 2(20) + 4(20) for bundle A under the second price vector, and 4(40) + 2(10) for bundle B under the first price vector, comparing each against M = 120."
+  },
+  "q_hsx36_mse2026_fcd6f5_3_b": {
+    "nudge": "Rationality (WARP) requires that if A was chosen when B was affordable, B cannot also be chosen when A is affordable—unless one wasn't actually affordable.",
+    "step": "Use your affordability checks from part (a) to see whether either bundle lay strictly inside or outside the other's budget set, and test WARP."
+  },
+  "q_hsx36_mse2026_fcd6f5_3_c": {
+    "nudge": "Homotheticity requires that scaling income at fixed prices scales optimal consumption proportionally along a ray from the origin.",
+    "step": "Note that the two observed choices A and B occurred at different relative price ratios (4/2 vs. 2/4) at the same income M = 120, so income-expansion rays at constant prices were never tested."
+  },
+  "q_hsx36_mse2026_fcd6f5_4": {
+    "nudge": "In a competitive industry, each firm equates price to marginal cost P = dC_i/dq_i above minimum AVC, and industry supply sums the n firm outputs.",
+    "step": "Compute MC_i = dC_i / dq_i, equate P = MC_i (for P >= min AVC) to solve for individual supply q_i(P), and multiply by n for industry supply Q(P) = n q_i(P)."
+  },
+  "q_hsx36_mse2026_fcd6f5_5_a": {
+    "nudge": "Positive statements describe testable facts about the world, whereas normative statements express value judgments about what ought to be.",
+    "step": "Check which label was assigned to the factual 8.2% GDP figure versus the value judgment 'should prioritize', and justify True or False."
+  },
+  "q_hsx36_mse2026_fcd6f5_5_b": {
+    "nudge": "Constant returns to scale (homogeneity of degree 1) concerns scaling all inputs together, not holding one input fixed.",
+    "step": "Test a CRS production function such as Cobb-Douglas Y = K^{0.5} L^{0.5}: scaling both K and L doubles output, yet MP_L = 0.5 (K/L)^{0.5} diminishes as L increases alone."
+  },
+  "q_hsx36_mse2026_fcd6f5_5_c": {
+    "nudge": "Both Hicksian and Slutsky substitution effects are non-positive for own-price increases, but they hold different things constant (utility vs. purchasing power).",
+    "step": "Cite the negative own-substitution sign from NSD / WARP, and explain why the income-compensation difference between keeping U constant and keeping p'x_0 constant can make their magnitudes differ."
+  },
+  "q_hsx36_mse2026_fcd6f5_5_d": {
+    "nudge": "Deadweight loss arises only when a tax distorts the equilibrium quantity traded below the efficient level.",
+    "step": "Check what happens to equilibrium quantity Q when either demand or supply is vertical (perfectly inelastic): Q does not change, so the Harberger DWL triangle has zero width."
+  },
+  "q_hsx36_mse2026_fcd6f5_5_e": {
+    "nudge": "Short-run marginal cost is the derivative of total cost C(Q) = FC + VC(Q) with respect to output Q.",
+    "step": "Differentiate C(Q) = FC + VC(Q) with respect to Q; since d(FC)/dQ = 0, check whether changing fixed cost alters MC(Q) at all."
+  },
+  "q_hsx37_ese2025_cc8fca_1": {
+    "nudge": "Rank Cost and Sales separately from 1 to 9 (assigning average rank 6.5 to the tied 19 values in Cost), then apply Spearman's formula with or without tie correction.",
+    "step": "Compute the rank differences d_i = R(Cost_i) - R(Sales_i) for all n = 9 pairs, sum d_i^2, plug into rho = 1 - 6 Sum(d_i^2) / [n(n^2 - 1)] (adjusting for the tie if exact), and interpret sign and strength."
+  },
+  "q_hsx37_ese2025_cc8fca_2": {
+    "nudge": "In two-way ANOVA without replication (5 rows/blocks by 4 columns/groups), partition SST into SS_Columns, SS_Rows, and SS_Error.",
+    "step": "Compute the grand total, correction factor CF = G^2/20, column sums, and row sums to find SS_total, SS_col (df = 3), SS_row (df = 4), and SS_err (df = 12), then form F = MS_col / MS_err."
+  },
+  "q_hsx37_ese2025_cc8fca_3": {
+    "nudge": "Zero sample correlation between X_1 and X_2 makes Sum x_{1t} x_{2t} = 0, so the OLS slope beta_1_hat is unchanged—but the residual variance sigma_hat^2 still includes beta_2^2 Var(X_2) when X_2 is omitted.",
+    "step": "Use the omitted-variable formula to show beta_1_tilde = beta_1_hat when r_{12} = 0, then compare Var(beta_1_tilde) = sigma_tilde^2 / S_{11} against Var(beta_1_hat) = sigma^2 / [S_{11}(1 - r_{12}^2)] noting RSS increases when X_2 is dropped."
+  },
+  "q_hsx37_ese2025_cc8fca_4_a": {
+    "nudge": "The dummy variable trap is perfect multicollinearity caused by including a full set of mutually exclusive category dummies alongside an intercept.",
+    "step": "Explain that if D_1 + D_2 + ... + D_k = 1 for every observation, X'X becomes singular and OLS cannot uniquely identify all coefficients unless one category (or the intercept) is dropped."
+  },
+  "q_hsx37_ese2025_cc8fca_4_b": {
+    "nudge": "Partial correlation measures the linear association between two variables after linearly removing the effect of one or more control variables from both.",
+    "step": "Write r_{12.3} = (r_{12} - r_{13} r_{23}) / sqrt((1 - r_{13}^2)(1 - r_{23}^2)) and interpret it as the correlation between the OLS residuals of X_1 on X_3 and X_2 on X_3."
+  },
+  "q_hsx37_ese2025_cc8fca_4_c": {
+    "nudge": "The Maximum Likelihood Estimate (MLE) is the parameter value that maximizes the joint likelihood (or log-likelihood) of observing the realized sample.",
+    "step": "Define L(theta; x) = prod f(x_i; theta), explain how setting d(ln L)/d(theta) = 0 finds theta_hat_MLE, and note key properties such as invariance and asymptotic efficiency."
+  },
+  "q_hsx37_ese2025_cc8fca_4_d": {
+    "nudge": "In factor analysis, factor loadings are the weights (or correlations, when orthogonal) linking each observed variable to the underlying latent factors.",
+    "step": "Write X_i = l_{i1} F_1 + ... + l_{im} F_m + e_i and explain that l_{ij} measures how strongly observed variable X_i loads on common factor F_j."
+  },
+  "q_hsx37_ese2025_cc8fca_4_e": {
+    "nudge": "Communality h_i^2 is the proportion of an observed variable's variance explained by all the common factors combined.",
+    "step": "Express h_i^2 = Sum_{j=1}^m l_{ij}^2 for orthogonal factors (so total variance = communality + specific variance) and interpret values closer to 1 as better explained by the factor model."
+  },
+  "q_hsx37_ese2025_cc8fca_5": {
+    "nudge": "Notice that (X_{2i} + X_{3i}) is an exact linear combination of X_{2i} and X_{3i}, creating perfect collinearity among the linear terms.",
+    "step": "Expand beta_2 X_2 + beta_3 X_3 + beta_4(X_2 + X_3) into (beta_2 + beta_4)X_2 + (beta_3 + beta_4)X_3, and identify which individual parameters (alpha, beta_5, beta_6) versus sums (beta_2+beta_4, beta_3+beta_4) are estimable."
+  },
+  "q_hsx37_ese2025_cc8fca_6_a": {
+    "nudge": "In column (3), the interaction coefficient on 'Education x performance-pay job' directly measures the difference in the return to education between PP and non-PP jobs.",
+    "step": "Read the coefficient and standard error on Education x performance-pay job in column (3), compute the t-ratio (estimate / SE), and test whether it is statistically significant."
+  },
+  "q_hsx37_ese2025_cc8fca_6_b": {
+    "nudge": "The total log-wage differential for a PP job at 16 years of education, 20 years of experience, and 10 years of tenure sums the PP dummy plus all three PP interactions evaluated at those values.",
+    "step": "Add the Performance-pay job dummy, 16 times (Education x PP), (Experience x PP at 20 years), and (Tenure x PP at 10 years) from column (3), and optionally convert exp(diff) - 1."
+  },
+  "q_hsx37_ese2025_cc8fca_6_c": {
+    "nudge": "Cross-sectional wage regressions across performance-pay and fixed-pay jobs commonly exhibit non-constant error variance (e.g., commission pay varies more with worker/firm traits).",
+    "step": "Explain why Var(u_i | X_i) likely differs between PP and non-PP workers or across education/experience levels, making robust (White/Huber) standard errors advisable."
+  },
+  "q_hsx37_mse2025_14f95f_1_a": {
+    "nudge": "Check unbiasedness by taking the expectation of each estimator conditional on X, using E[beta_hat] = beta for OLS.",
+    "step": "Verify E[beta_hat] = beta, then compute E[beta_tilde] = beta + N^{-1} 1 and E[beta_bar] = beta + N^{-1/2} 1 to see which offset vanishes for finite N."
+  },
+  "q_hsx37_mse2025_14f95f_1_b": {
+    "nudge": "Consistency requires convergence in probability to beta as N -> infinity; any bias term that shrinks to zero as N -> infinity still permits consistency if variance shrinks to zero.",
+    "step": "Check plim(beta_hat) = beta, then evaluate the limits of N^{-1} 1 and N^{-1/2} 1 as N -> infinity to see whether beta_tilde and beta_bar converge in probability to beta."
+  },
+  "q_hsx37_mse2025_14f95f_2": {
+    "nudge": "Dropping log K induces omitted-variable bias equal to beta_2 times the auxiliary slope of log K on log L.",
+    "step": "Write E[beta_1_tilde] = beta_1 + beta_2 * [Cov(log L, log K) / Var(log L)], and identify the two conditions under which this bias vanishes (beta_2 = 0 or log L and log K are uncorrelated)."
+  },
+  "q_hsx37_mse2025_14f95f_3_a": {
+    "nudge": "In simple linear regression, beta_1_hat = Sum(x_i y_i) / Sum(x_i^2) and beta_0_hat = Y_bar - beta_1_hat X_bar.",
+    "step": "Divide Sum(x_i y_i) = 3666.426 by Sum(x_i^2) = 25526.17 for beta_1_hat, compute X_bar = Sum(X_i)/3240 and Y_bar = Sum(Y_i)/3240, and substitute into beta_0_hat = Y_bar - beta_1_hat X_bar."
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "g_numbers_cases_0006": {
+    "nudge": "Compare cash above the floor with monthly net burn.",
+    "step": "Subtract revenue from spending, then divide the cash above the floor by that monthly burn."
+  },
+  "g_numbers_cases_0007": {
+    "nudge": "Treat the first two months separately from the period after hiring.",
+    "step": "Start with cash above the floor. Subtract two months of initial net burn, then divide the remainder by the new monthly burn."
+  },
+  "g_numbers_cases_0008": {
+    "nudge": "Recalculate revenue after the price cut before finding burn.",
+    "step": "Use 10 customers at $11(1-0.20)$ each, and compare that revenue with variable and other monthly costs."
+  },
+  "g_numbers_cases_0009": {
+    "nudge": "Retention compares the remaining cohort with its original size.",
+    "step": "Set up $90/120$, then convert the fraction to a percentage."
+  },
+  "g_numbers_cases_0010": {
+    "nudge": "Apply the survival fraction once per month.",
+    "step": "Each month retains $1-0.20$ of those present. Multiply the starting cohort by that fraction twice."
+  },
+  "g_numbers_cases_0011": {
+    "nudge": "Calculate paying survivors for each month separately.",
+    "step": "Multiply the initial cohort by 0.80 for the first month, then apply 0.80 again for the second. Sum the monthly revenues."
+  },
+  "g_numbers_cases_0012": {
+    "nudge": "Compare ending MRR with starting MRR.",
+    "step": "Find the ending subscriber count from $110+30-10$. Multiply each count by price, then divide the change by starting MRR."
+  },
+  "g_numbers_cases_0013": {
+    "nudge": "The activation rate uses visitors as its denominator.",
+    "step": "Divide activated users by total visitors, then multiply by 100."
+  },
+  "g_numbers_cases_0014": {
+    "nudge": "Apply each conversion rate to the group entering that stage.",
+    "step": "First multiply visitors by 0.50, then apply the payment fraction to the activated group."
+  },
+  "g_numbers_cases_0015": {
+    "nudge": "Work backward through the two conversion stages.",
+    "step": "Divide the desired payers by the fraction of activated users who pay, then divide by the activation fraction."
+  },
+  "g_numbers_cases_0016": {
+    "nudge": "Combine spending and customers across channels before dividing.",
+    "step": "Add both acquisition costs, add both customer counts, and divide the total spend by total customers."
+  },
+  "g_numbers_cases_0017": {
+    "nudge": "TAM describes the total potential market before reachability.",
+    "step": "Multiply all potential buyers by their annual spending. Consider whether the reachable fraction applies to this market measure."
+  },
+  "g_numbers_cases_0018": {
+    "nudge": "SAM is the serviceable portion of the total market.",
+    "step": "Multiply the total buyer count by annual spend, then apply the serviceable fraction."
+  },
+  "g_numbers_cases_0019": {
+    "nudge": "Apply the serviceable share before the capture share.",
+    "step": "Multiply total market value by 0.50, then apply the expected capture fraction to the result."
+  },
+  "g_numbers_cases_0020": {
+    "nudge": "Compute the top-down and bottom-up segment values separately.",
+    "step": "Use total market ? segment fraction for one estimate and buyers ? spend for the other, then subtract."
+  },
+  "g_numbers_cases_0021": {
+    "nudge": "Convert confidence to a decimal and substitute in RICE.",
+    "step": "Set up $(120 \\times 2 \\times 0.50)/10$ before evaluating."
+  },
+  "g_numbers_cases_0022": {
+    "nudge": "Use reach, impact, confidence, and effort in the given formula.",
+    "step": "Convert 50% to 0.50 and set up $(140 \\times 3 \\times 0.50)/10$."
+  },
+  "g_numbers_cases_0023": {
+    "nudge": "Compare expected gains after accounting for the certain cost.",
+    "step": "For each initiative, multiply its success gain by its probability and subtract the cost."
+  },
+  "g_numbers_cases_0024": {
+    "nudge": "Calculate RICE with each effort value.",
+    "step": "The new effort is $10-2$. Keep reach, impact, and confidence unchanged, then subtract the old score from the new one."
+  },
+  "g_numbers_cases_0025": {
+    "nudge": "Find CAC and monthly contribution per customer.",
+    "step": "Divide acquisition spending by customer count; subtract serving cost from monthly payment. Divide CAC by that contribution."
+  },
+  "g_numbers_cases_0026": {
+    "nudge": "The desired margin is a percentage of price, not cost.",
+    "step": "Let price be $P$ and write $(P-50)/P=0.20$. Solve before rounding."
+  },
+  "g_numbers_cases_0027": {
+    "nudge": "Calculate LTV and CAC separately before taking their ratio.",
+    "step": "Use $0.60 \\times 50 / 0.10$ for LTV and divide total acquisition spend by customers for CAC."
+  },
+  "g_numbers_cases_0028": {
+    "nudge": "Find the number of customers converted from the leads.",
+    "step": "Multiply 200 by the conversion fraction, then divide campaign spending by that result."
+  },
+  "g_numbers_cases_0029": {
+    "nudge": "Use contribution divided by monthly churn.",
+    "step": "Convert 10% to 0.10 and set up $40/0.10$."
+  },
+  "g_numbers_cases_0030": {
+    "nudge": "Calculate the discounted price before monthly contribution.",
+    "step": "Use $110(1-0.20)$ for the new price, subtract monthly cost, and divide by churn."
+  },
+  "g_numbers_cases_0031": {
+    "nudge": "Contribution per unit is price less variable cost per unit.",
+    "step": "Set up $110-40$; the number of units sold does not change the per-unit calculation."
+  },
+  "g_numbers_cases_0032": {
+    "nudge": "Compare per-customer acquisition cost to monthly contribution.",
+    "step": "Divide the CAC by monthly contribution to express payback in months."
+  },
+  "g_numbers_cases_0033": {
+    "nudge": "First find the contribution earned each month.",
+    "step": "Subtract monthly serving cost from revenue per customer, then divide CAC by the result."
+  },
+  "g_numbers_cases_0034": {
+    "nudge": "Exclude the separate review as instructed.",
+    "step": "Subtract the initiative effort from its impact; do not include the separate review effort."
+  },
+  "g_numbers_cases_0035": {
+    "nudge": "Find each impact-per-effort score before comparing them.",
+    "step": "Set up $110/10$ and $60/10$, then subtract the second score from the first."
+  },
+  "g_numbers_cases_0036": {
+    "nudge": "Use the supplied LTV and CAC directly.",
+    "step": "Form the ratio $330/30$ and round as requested."
+  },
+  "g_numbers_cases_0037": {
+    "nudge": "Find LTV from monthly contribution and churn first.",
+    "step": "Set up $40/0.10$, then divide that lifetime value by CAC."
+  },
+  "g_numbers_cases_0038": {
+    "nudge": "CAC is acquisition spend per acquired customer.",
+    "step": "Divide total acquisition spend by the number of customers acquired."
+  },
+  "g_numbers_cases_0039": {
+    "nudge": "Apply the stated contribution-based LTV formula.",
+    "step": "Multiply revenue by the margin fraction, then divide by monthly churn as a decimal."
+  },
+  "g_numbers_cases_0040": {
+    "nudge": "Break-even units cover fixed costs with unit contribution.",
+    "step": "First subtract variable cost from unit price; then divide fixed costs by that contribution."
+  },
+  "g_numbers_cases_0041": {
+    "nudge": "Compare total contribution before and after the discount.",
+    "step": "Calculate the discounted unit price using $120(1-0.20)$, then subtract unit cost and multiply by volume for each scenario."
+  },
+  "g_numbers_cases_0042": {
+    "nudge": "Net burn compares monthly spending with monthly revenue.",
+    "step": "Subtract the revenue from spending; the cash balance does not enter this monthly calculation."
+  },
+  "g_numbers_cases_0043": {
+    "nudge": "Use available cash above the floor and monthly net burn.",
+    "step": "Subtract the floor from cash and revenue from spending, then divide the former by the latter."
+  },
+  "g_numbers_cases_0044": {
+    "nudge": "Account for the change in burn after the first two months.",
+    "step": "Subtract two months of initial net burn from cash above the floor. Divide the remainder by the new burn and add the initial period."
+  },
+  "g_numbers_cases_0045": {
+    "nudge": "Recalculate monthly revenue after the price reduction.",
+    "step": "Multiply the discounted price by customer count, then compare it with total variable and other monthly costs."
+  },
+  "g_numbers_cases_0046": {
+    "nudge": "Retention is the surviving cohort divided by the starting cohort.",
+    "step": "Set up $100/140$ and convert the result to a percentage."
+  },
+  "g_numbers_cases_0047": {
+    "nudge": "Each month retains the complement of the churn rate.",
+    "step": "Multiply the starting cohort by 0.80 for each of the two months."
+  },
+  "g_numbers_cases_0048": {
+    "nudge": "Determine survivors at the start of each paid month.",
+    "step": "Apply 0.80 to the starting cohort, then apply it again for the second month. Multiply each survivor count by price and add."
+  },
+  "g_numbers_cases_0049": {
+    "nudge": "Compute starting and ending recurring revenue.",
+    "step": "The ending count is $120+30-10$. Multiply both counts by price, then divide the change by starting revenue."
+  },
+  "g_numbers_cases_0050": {
+    "nudge": "Use activated users over total visitors.",
+    "step": "Set up $240/1200$ and convert the fraction to a percentage."
+  },
+  "g_numbers_cases_0051": {
+    "nudge": "Apply the rates in the order users move through the funnel.",
+    "step": "Multiply visitors by the activation fraction, then multiply that result by the payer fraction."
+  },
+  "g_numbers_cases_0052": {
+    "nudge": "Work backwards from the desired number of paying users.",
+    "step": "Divide the target by the payment conversion rate, then divide by the activation rate."
+  },
+  "g_numbers_cases_0053": {
+    "nudge": "Blended CAC uses all acquisition spending and all acquired customers.",
+    "step": "Add the channel spends and customer counts separately, then divide total spend by total customers."
+  },
+  "g_numbers_cases_0054": {
+    "nudge": "Total addressable market precedes the reachable segment.",
+    "step": "Multiply all potential buyers by annual spending per buyer; consider which market measure uses the reachable percentage."
+  },
+  "g_numbers_cases_0055": {
+    "nudge": "Start with the total annual market and apply the serviceable share.",
+    "step": "Multiply buyer count by annual spend, then use the fraction that is serviceable."
+  }
+}

@@ -52888,7 +52888,7 @@
       "status": "proposed"
     },
     {
-      "id": "n_hsx38_4593ec_5e9ef5ac",
+      "id": "n_hsx38_4593ec_efbf7fbc",
       "type": "note",
       "course_id": "HSX38",
       "title": "Senior: abstinence and generalised rent",
@@ -67705,11 +67705,6 @@
       "to": "r_basics"
     },
     {
-      "from": "dav_evaluation",
-      "type": "requires",
-      "to": "dav_logistic_regression"
-    },
-    {
       "from": "dav_hierarchical",
       "type": "requires",
       "to": "dav_kmeans"
@@ -68103,11 +68098,6 @@
       "from": "dynamic_panel_nickell_bias",
       "type": "requires",
       "to": "fixed_effects_within"
-    },
-    {
-      "from": "e_communication",
-      "type": "requires",
-      "to": "business_letters"
     },
     {
       "from": "economic_efficiency_climate",
@@ -71143,11 +71133,6 @@
       "from": "reputation_short_lived_opponents",
       "type": "requires",
       "to": "repeated_games_stage_game"
-    },
-    {
-      "from": "research_proposals_abstracts",
-      "type": "requires",
-      "to": "project_reports"
     },
     {
       "from": "resource_rent_user_cost",
@@ -114336,13 +114321,13 @@
       "w": 0.5
     },
     {
-      "from": "n_hsx38_4593ec_5e9ef5ac",
+      "from": "n_hsx38_4593ec_efbf7fbc",
       "type": "covers",
       "to": "ricardo_falling_profit",
       "w": 0.3
     },
     {
-      "from": "n_hsx38_4593ec_5e9ef5ac",
+      "from": "n_hsx38_4593ec_efbf7fbc",
       "type": "covers",
       "to": "ricardo_diminishing_returns_rent",
       "w": 0.3

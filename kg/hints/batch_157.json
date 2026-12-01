@@ -1,0 +1,162 @@
+{
+ "g_gate_numeric6_0041": {
+  "nudge": "In a bounded buffer, empty + full always equals the buffer capacity.",
+  "step": "Find the number of items currently in the buffer (produced - consumed) and subtract from capacity."
+ },
+ "g_gate_numeric6_0042": {
+  "nudge": "In a bounded buffer, empty + full always equals the buffer capacity.",
+  "step": "Find the number of items currently in the buffer (produced - consumed) and subtract from capacity."
+ },
+ "g_gate_numeric6_0043": {
+  "nudge": "Differentiate a polynomial term-by-term using the power rule d/dx(x^n) = n * x^(n-1).",
+  "step": "Compute the derivative polynomial f'(x) first, then substitute x_0."
+ },
+ "g_gate_numeric6_0044": {
+  "nudge": "Differentiate a polynomial term-by-term using the power rule d/dx(x^n) = n * x^(n-1).",
+  "step": "Compute the derivative polynomial f'(x) first, then substitute x_0."
+ },
+ "g_gate_numeric6_0045": {
+  "nudge": "Use the quotient rule: (u/v)' = (u'v - uv') / v^2.",
+  "step": "Compute a*d - b*c for the numerator and (c*x_0 + d)^2 for the denominator, then divide."
+ },
+ "g_gate_numeric6_0046": {
+  "nudge": "Use the quotient rule: (u/v)' = (u'v - uv') / v^2.",
+  "step": "Compute a*d - b*c for the numerator and (c*x_0 + d)^2 for the denominator, then divide."
+ },
+ "g_gate_numeric6_0047": {
+  "nudge": "Critical points occur where the first derivative f'(x) equals zero.",
+  "step": "Differentiate f(x) to get 3*a*x^2 - 2*b*x = 0, factor out x, and solve for x > 0."
+ },
+ "g_gate_numeric6_0048": {
+  "nudge": "Critical points occur where the first derivative f'(x) equals zero.",
+  "step": "Differentiate f(x) to get 3*a*x^2 - 2*b*x = 0, factor out x, and solve for x > 0."
+ },
+ "g_gate_numeric6_0049": {
+  "nudge": "A balanced binary tree of n = 2^(h+1) - 1 nodes has minimum height h = floor(log2(n)).",
+  "step": "Take floor(log2(n)) for edge-based height."
+ },
+ "g_gate_numeric6_0050": {
+  "nudge": "A balanced binary tree of n = 2^(h+1) - 1 nodes has minimum height h = floor(log2(n)).",
+  "step": "Take floor(log2(n)) for edge-based height."
+ },
+ "g_gate_numeric6_0051": {
+  "nudge": "The number of structurally distinct BSTs on n keys is the n-th Catalan number C_n.",
+  "step": "Compute C(2*n, n) / (n + 1)."
+ },
+ "g_gate_numeric6_0052": {
+  "nudge": "The number of structurally distinct BSTs on n keys is the n-th Catalan number C_n.",
+  "step": "Compute C(2*n, n) / (n + 1)."
+ },
+ "g_gate_numeric6_0053": {
+  "nudge": "Insert keys sequentially (smaller left, larger right) to build the BST, then identify nodes with no children.",
+  "step": "Trace each insertion from the root, list all leaf nodes (both children empty), and sum their values."
+ },
+ "g_gate_numeric6_0054": {
+  "nudge": "Insert keys sequentially (smaller left, larger right) to build the BST, then identify nodes with no children.",
+  "step": "Trace each insertion from the root, list all leaf nodes (both children empty), and sum their values."
+ },
+ "g_gate_numeric6_0055": {
+  "nudge": "A B-tree node of order m (at most m children) can store at most m - 1 keys.",
+  "step": "Subtract 1 from the order m."
+ },
+ "g_gate_numeric6_0056": {
+  "nudge": "A B-tree node of order m (at most m children) can store at most m - 1 keys.",
+  "step": "Subtract 1 from the order m."
+ },
+ "g_gate_numeric6_0057": {
+  "nudge": "An internal B-tree node with p pointers holds p - 1 keys, bounded by block size B.",
+  "step": "Solve p * P + (p - 1) * K <= B for the largest integer p = floor((B + K) / (P + K))."
+ },
+ "g_gate_numeric6_0058": {
+  "nudge": "An internal B-tree node with p pointers holds p - 1 keys, bounded by block size B.",
+  "step": "Solve p * P + (p - 1) * K <= B for the largest integer p = floor((B + K) / (P + K))."
+ },
+ "g_gate_numeric6_0059": {
+  "nudge": "A maximally filled B-tree of order m and height h (root at level 0) has m^(h+1) - 1 keys.",
+  "step": "Compute m^(h + 1) and subtract 1."
+ },
+ "g_gate_numeric6_0060": {
+  "nudge": "A maximally filled B-tree of order m and height h (root at level 0) has m^(h+1) - 1 keys.",
+  "step": "Compute m^(h + 1) and subtract 1."
+ },
+ "g_gate_numeric6_0061": {
+  "nudge": "Climbing stairs with steps of 1 or 2 follows the Fibonacci recurrence dp[k] = dp[k-1] + dp[k-2].",
+  "step": "Start with dp[0] = 1, dp[1] = 1 and iterate up to n."
+ },
+ "g_gate_numeric6_0062": {
+  "nudge": "Climbing stairs with steps of 1 or 2 follows the Fibonacci recurrence dp[k] = dp[k-1] + dp[k-2].",
+  "step": "Start with dp[0] = 1, dp[1] = 1 and iterate up to n."
+ },
+ "g_gate_numeric6_0063": {
+  "nudge": "In 0/1 Knapsack, each item is either included or excluded without exceeding capacity W.",
+  "step": "Check feasible subsets of the 3 items whose weights sum to at most W and take the maximum value."
+ },
+ "g_gate_numeric6_0064": {
+  "nudge": "In 0/1 Knapsack, each item is either included or excluded without exceeding capacity W.",
+  "step": "Check feasible subsets of the 3 items whose weights sum to at most W and take the maximum value."
+ },
+ "g_gate_numeric6_0065": {
+  "nudge": "The LCS DP recurrence adds 1 when characters match and takes max(top, left) otherwise.",
+  "step": "Fill the 2D DP table for the two 5-character strings and read the bottom-right entry."
+ },
+ "g_gate_numeric6_0066": {
+  "nudge": "The LCS DP recurrence adds 1 when characters match and takes max(top, left) otherwise.",
+  "step": "Fill the 2D DP table for the two 5-character strings and read the bottom-right entry."
+ },
+ "g_gate_numeric6_0067": {
+  "nudge": "The edge connectivity of K_n equals its minimum degree, which is n - 1.",
+  "step": "Subtract 1 from the number of vertices n."
+ },
+ "g_gate_numeric6_0068": {
+  "nudge": "The edge connectivity of K_n equals its minimum degree, which is n - 1.",
+  "step": "Subtract 1 from the number of vertices n."
+ },
+ "g_gate_numeric6_0069": {
+  "nudge": "The edge connectivity of two dense cliques joined by b bridges is limited by the cut between them.",
+  "step": "Compare the number of cross-edges b against each clique's internal connectivity and take the minimum."
+ },
+ "g_gate_numeric6_0070": {
+  "nudge": "The edge connectivity of two dense cliques joined by b bridges is limited by the cut between them.",
+  "step": "Compare the number of cross-edges b against each clique's internal connectivity and take the minimum."
+ },
+ "g_gate_numeric6_0071": {
+  "nudge": "A bridge is an edge that does not lie on any cycle, so removing it disconnects the graph.",
+  "step": "Check which edges connect two otherwise separate components and are not part of a cycle."
+ },
+ "g_gate_numeric6_0072": {
+  "nudge": "A bridge is an edge that does not lie on any cycle, so removing it disconnects the graph.",
+  "step": "Check which edges connect two otherwise separate components and are not part of a cycle."
+ },
+ "g_gate_numeric6_0073": {
+  "nudge": "An even cycle is 2-colorable, while an odd cycle requires 3 colors.",
+  "step": "Check whether n is even (2 colors) or odd (3 colors)."
+ },
+ "g_gate_numeric6_0074": {
+  "nudge": "An even cycle is 2-colorable, while an odd cycle requires 3 colors.",
+  "step": "Check whether n is even (2 colors) or odd (3 colors)."
+ },
+ "g_gate_numeric6_0075": {
+  "nudge": "A wheel graph's central hub is adjacent to every outer-cycle vertex, requiring one extra color.",
+  "step": "Determine the chromatic number of the outer cycle C_n (2 if even, 3 if odd) and add 1 for the hub."
+ },
+ "g_gate_numeric6_0076": {
+  "nudge": "A wheel graph's central hub is adjacent to every outer-cycle vertex, requiring one extra color.",
+  "step": "Determine the chromatic number of the outer cycle C_n (2 if even, 3 if odd) and add 1 for the hub."
+ },
+ "g_gate_numeric6_0077": {
+  "nudge": "The chromatic number is the minimum number of colors needed so no adjacent vertices share a color.",
+  "step": "Check for a K_4 clique or odd cycles, then test whether 3 or 4 colors suffice."
+ },
+ "g_gate_numeric6_0078": {
+  "nudge": "The chromatic number is the minimum number of colors needed so no adjacent vertices share a color.",
+  "step": "Check for a K_4 clique or odd cycles, then test whether 3 or 4 colors suffice."
+ },
+ "g_gate_numeric6_0079": {
+  "nudge": "Every UDP datagram has a fixed 8-byte header.",
+  "step": "Subtract 8 from the total UDP length in bytes."
+ },
+ "g_gate_numeric6_0080": {
+  "nudge": "Every UDP datagram has a fixed 8-byte header.",
+  "step": "Subtract 8 from the total UDP length in bytes."
+ }
+}

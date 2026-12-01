@@ -1,0 +1,202 @@
+{
+ "g_swe_ai_numeric_0001": {
+  "nudge": "Count the rows where qty passes the threshold in the WHERE clause.",
+  "step": "Check each row's qty against the threshold. Count the rows that pass. The COUNT of matching rows is the value."
+ },
+ "g_swe_ai_numeric_0002": {
+  "nudge": "Read the WHERE test on qty, then count the matching rows.",
+  "step": "Compare each row's qty with the bound in the query. Count the rows that pass, then pick the matching option."
+ },
+ "g_swe_ai_numeric_0003": {
+  "nudge": "A strict greater-than test drops rows that only equal the bound.",
+  "step": "Test each qty with a strict comparison against the bound. Count the rows that pass the test."
+ },
+ "g_swe_ai_numeric_0011": {
+  "nudge": "Only rows that meet both conditions go into the sum.",
+  "step": "Apply the price test and the qty test together to each row. Add the qty values of the rows that pass both."
+ },
+ "g_swe_ai_numeric_0012": {
+  "nudge": "Check each row against both conditions before summing its qty.",
+  "step": "Keep rows with price at or above the bound and qty below the limit. Sum their qty values and match the total to the options."
+ },
+ "g_swe_ai_numeric_0013": {
+  "nudge": "Add qty for the rows that pass both tests, and skip the rest.",
+  "step": "Test each row for both conditions. Sum the qty of the rows that pass."
+ },
+ "g_swe_ai_numeric_0021": {
+  "nudge": "Evaluate the parentheses first, then apply the NOT to each row.",
+  "step": "For each row, check the OR inside the parentheses. Drop rows where qty equals the excluded value. Count what remains."
+ },
+ "g_swe_ai_numeric_0022": {
+  "nudge": "The OR is inside the parentheses, so it is decided before the NOT.",
+  "step": "Check qty above the bound or price below the bound for each row. Then remove rows with the excluded qty and count the rest."
+ },
+ "g_swe_ai_numeric_0023": {
+  "nudge": "Apply the OR test row by row, then the NOT test on qty.",
+  "step": "Keep rows that pass the OR inside the parentheses. Remove rows where qty equals the excluded value. Count the survivors."
+ },
+ "g_swe_ai_numeric_0101": {
+  "nudge": "Pair each order with its customer first, then keep the pairs in the named city.",
+  "step": "Match orders to customers by cid. Keep matched pairs whose city is the named one. Count those pairs."
+ },
+ "g_swe_ai_numeric_0102": {
+  "nudge": "Orders with no matching customer do not appear in a join.",
+  "step": "Match each order to a customer with the same cid. Keep pairs in the named city and count them."
+ },
+ "g_swe_ai_numeric_0103": {
+  "nudge": "Count joined pairs, not customers or orders on their own.",
+  "step": "Join on cid, filter to the named city, and count the resulting pairs."
+ },
+ "g_swe_ai_numeric_0111": {
+  "nudge": "Sum the amounts over matched pairs in that city only.",
+  "step": "Match orders to customers on cid. Keep the pairs in the named city and add their order amounts."
+ },
+ "g_swe_ai_numeric_0112": {
+  "nudge": "Add amounts from the joined rows, not the cid values.",
+  "step": "Join on cid and keep the rows in the named city. Add the amt field of each kept row."
+ },
+ "g_swe_ai_numeric_0113": {
+  "nudge": "The sum runs over the amounts of matched orders in one city.",
+  "step": "Join customers to orders on cid. Filter to the named city and sum the amt values that remain."
+ },
+ "g_swe_ai_numeric_0121": {
+  "nudge": "A left join keeps every customer, so look for customers whose order fields stay empty.",
+  "step": "After matching, count the customers with no order. A null order id marks them."
+ },
+ "g_swe_ai_numeric_0122": {
+  "nudge": "Count customers that have no matching order row after the left join.",
+  "step": "Keep every customer, match orders on cid, and count the customers whose order id is missing."
+ },
+ "g_swe_ai_numeric_0123": {
+  "nudge": "Customers with no order are the ones a left join leaves unmatched.",
+  "step": "Find the customers whose order columns are null after the left join. Count them."
+ },
+ "g_swe_ai_numeric_0201": {
+  "nudge": "Count the groups, not the rows.",
+  "step": "GROUP BY makes one group per distinct region. Count the distinct regions present in the table."
+ },
+ "g_swe_ai_numeric_0202": {
+  "nudge": "Each distinct region is one group, so count distinct regions.",
+  "step": "List the distinct region values. Count them and match the count to the options."
+ },
+ "g_swe_ai_numeric_0203": {
+  "nudge": "Repeated regions collapse into one group each.",
+  "step": "Count the distinct region names in the rows. That count is the value returned."
+ },
+ "g_swe_ai_numeric_0211": {
+  "nudge": "Total each region first, then take the largest total.",
+  "step": "Add the amounts within each region. Compare the regional totals and keep the biggest."
+ },
+ "g_swe_ai_numeric_0212": {
+  "nudge": "The outer MAX runs over per-region sums, not over single rows.",
+  "step": "Sum amounts for each region. Find the largest of those sums."
+ },
+ "g_swe_ai_numeric_0213": {
+  "nudge": "Group sums come first, and the maximum is taken over the groups.",
+  "step": "Compute each region's total from its rows. Take the largest total as the value."
+ },
+ "g_swe_ai_numeric_0221": {
+  "nudge": "Keep groups whose average, not sum, clears the threshold.",
+  "step": "Compute each region's average as its total over its row count. Count the regions whose average is above the threshold."
+ },
+ "g_swe_ai_numeric_0222": {
+  "nudge": "The HAVING test uses the average per region.",
+  "step": "For each region, divide its total by its row count. Count the regions above the threshold."
+ },
+ "g_swe_ai_numeric_0223": {
+  "nudge": "Compare averages with the threshold, and count the groups that pass.",
+  "step": "Compute the average amount per region. Count the regions whose average is strictly above the threshold."
+ },
+ "g_swe_ai_numeric_0301": {
+  "nudge": "Compare each salary with the average over all rows.",
+  "step": "Compute the mean salary across every row. Count the employees whose salary is strictly above it."
+ },
+ "g_swe_ai_numeric_0302": {
+  "nudge": "The inner query is a single average over the whole table.",
+  "step": "Find the average of all salaries. Count the employees paid strictly more than that average."
+ },
+ "g_swe_ai_numeric_0303": {
+  "nudge": "A strictly-greater test against the overall mean decides which rows count.",
+  "step": "Average all salaries. Count the rows whose salary is above the average."
+ },
+ "g_swe_ai_numeric_0311": {
+  "nudge": "Only departments with at least two employees qualify.",
+  "step": "Find departments with two or more rows. Take the largest salary among employees in those departments."
+ },
+ "g_swe_ai_numeric_0312": {
+  "nudge": "Departments with one employee are excluded from the outer MAX.",
+  "step": "Count the rows per department and keep those with at least two. Pick the largest salary among them."
+ },
+ "g_swe_ai_numeric_0313": {
+  "nudge": "Filter by department size first, then take the top salary.",
+  "step": "Keep only the employees whose department has two or more people. Find the maximum salary among those employees."
+ },
+ "g_swe_ai_numeric_0321": {
+  "nudge": "Each employee is compared with the top salary in their own department.",
+  "step": "For each employee, find the highest salary in their department. Count employees who equal that maximum."
+ },
+ "g_swe_ai_numeric_0322": {
+  "nudge": "The inner query depends on the outer row's department, so work department by department.",
+  "step": "Find each department's top salary. Count the employees whose salary matches their department's top."
+ },
+ "g_swe_ai_numeric_0323": {
+  "nudge": "Ties at the top count as matches, so count every row that equals its department maximum.",
+  "step": "For each department, find the maximum. Count all employees who hit that maximum, including ties."
+ },
+ "g_swe_ai_numeric_0401": {
+  "nudge": "Evaluate the recurrence from the base case upward.",
+  "step": "Start from the base value at zero. Apply the doubling-plus-one step once per level up to the input."
+ },
+ "g_swe_ai_numeric_0402": {
+  "nudge": "Each level doubles the value below it and adds one.",
+  "step": "Begin at the base case. Repeat the doubling-plus-one step until you reach the input level."
+ },
+ "g_swe_ai_numeric_0403": {
+  "nudge": "Trace the recursion one level at a time.",
+  "step": "Start from the base value. Apply the step once per level, carrying the result upward."
+ },
+ "g_swe_ai_numeric_0411": {
+  "nudge": "Count every call, including repeated ones, in the call tree.",
+  "step": "Each call makes two more calls until the base case. Count the nodes in the call tree, including the first call."
+ },
+ "g_swe_ai_numeric_0412": {
+  "nudge": "Repeated subproblems are still separate calls in the naive version.",
+  "step": "Trace the call tree for the input. Count each call, including those for values already computed."
+ },
+ "g_swe_ai_numeric_0413": {
+  "nudge": "The number of calls grows like Fibonacci numbers.",
+  "step": "Count calls for small inputs first. Find the pattern and extend it to the input asked."
+ },
+ "g_swe_ai_numeric_0421": {
+  "nudge": "Each pass halves n until it reaches one.",
+  "step": "Count how many times n can be halved before it drops to one. Track the count as you go."
+ },
+ "g_swe_ai_numeric_0422": {
+  "nudge": "Integer division by two shrinks the value quickly, so count the passes.",
+  "step": "Halve the value step by step, adding one per pass, until it reaches one."
+ },
+ "g_swe_ai_numeric_0423": {
+  "nudge": "Count the halvings, and stop as soon as the value is one.",
+  "step": "Repeatedly apply floor division by two, counting the steps until the value is at most one."
+ },
+ "g_swe_ai_numeric_0501": {
+  "nudge": "Each merge compares the front items of its two halves.",
+  "step": "Split the list in halves recursively. For each merge, count comparisons until one side runs out. Sum all merges."
+ },
+ "g_swe_ai_numeric_0502": {
+  "nudge": "Count one comparison per step while both halves still have items.",
+  "step": "Build the merge tree by splitting at the middle. Count the comparisons in each merge and add them."
+ },
+ "g_swe_ai_numeric_0503": {
+  "nudge": "Sum comparisons over every merge, including the small ones at the bottom.",
+  "step": "Sort each pair first, then merge pairs. Count each comparison in each merge and total them."
+ },
+ "g_swe_ai_numeric_0511": {
+  "nudge": "Merges at the bottom are small, and the top merge may be the largest.",
+  "step": "Split the list repeatedly until single items remain. Count comparisons level by level, then add them."
+ },
+ "g_swe_ai_numeric_0512": {
+  "nudge": "The count per merge depends on how many items reach the front.",
+  "step": "Build the merge tree. For each merge, count comparisons until one half is used up. Sum over all merges."
+ }
+}

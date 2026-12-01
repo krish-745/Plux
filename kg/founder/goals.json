@@ -162,6 +162,10 @@
     "w": 0.7
    },
    {
+    "skill": "fnd_bottom_up_sizing",
+    "w": 0.7
+   },
+   {
     "skill": "fnd_channel_selection",
     "w": 0.7
    },
@@ -226,11 +230,19 @@
     "group": "fnd_l2_getting_users"
    },
    {
+    "skill": "fnd_sanity_checking_an_estimate",
+    "w": 0.7
+   },
+   {
     "skill": "fnd_saying_no",
     "w": 0.7
    },
    {
     "skill": "fnd_tam_sam_som",
+    "w": 0.7
+   },
+   {
+    "skill": "fnd_top_down_sizing",
     "w": 0.7
    },
    {

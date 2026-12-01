@@ -1,0 +1,47 @@
+{
+ "course": {
+  "id": "x_deep_goals_hefferon_linear_algebra",
+  "name": "Linear Algebra",
+  "url": "https://hefferon.net/linearalgebra/",
+  "licence": "GNU FDL or CC BY-SA 3.0 US (author's source page)"
+ },
+ "resources": [
+  {
+   "id": "x_r_deep_goals_hefferon_linear_algebra_text",
+   "title": "Linear Algebra worked answers",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://hefferon.net/linearalgebra/",
+   "licence": "GNU FDL or CC BY-SA 3.0 US (author's source page)",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.5
+    },
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.25
+    },
+    {
+     "skill": "matrix_of_linear_map",
+     "w": 0.15
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": false,
+   "as_of": "2026-11-30",
+   "source_key": "hefferon_linear_algebra",
+   "sha256": "6e1761061c136a984400198f62253cf208ca36ddee81415ae13de81319b5429d",
+   "corpus_path": "hefferon_linear_algebra/jhanswer.pdf",
+   "material": "worked_answers_only"
+  }
+ ]
+}

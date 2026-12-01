@@ -93,14 +93,15 @@ def merge(per_graph: list[list[dict]], limit: int | None = None) -> list[dict]:
 
 def questions_for(graph: str, skill: str, difficulty: tuple[int, int] = (0, 10), exclude: list[str] | None = None,
                   limit: int = 10, with_sources: bool = True) -> list[dict]:
-    """Questions that test the skill or its `same_as` duplicates, by edge weight, then closeness to the wanted difficulty."""
+    """Questions that test the skill or its `same_as` duplicates, by edge weight, then closeness to the wanted difficulty.
+    A question flagged needs_figure is never served (R-039)."""
     lo, hi = difficulty
     mid = (lo + hi) / 2
     with db.cursor() as cur:
         cur.execute(
             """SELECT q.id, q.format, q.question_text AS text, q.difficulty, q.source, nq.graph, max(m.w) AS w
                FROM kg_skill_material m
-               JOIN kg_questions q ON q.id = m.item AND q.kind = 'question'
+               JOIN kg_questions q ON q.id = m.item AND q.kind = 'question' AND NOT q.needs_figure
                JOIN kg_nodes nq ON nq.id = q.id AND nq.kind = 'question'
                JOIN kg_nodes ns ON ns.id = m.skill AND ns.kind = 'skill'
                WHERE m.skill = %s AND m.type = 'tests' AND nq.graph = ANY(%s) AND ns.graph = ANY(%s)

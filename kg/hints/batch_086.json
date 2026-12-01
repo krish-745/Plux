@@ -1,0 +1,202 @@
+{
+  "q_phx01_mse2023_d33045_5": {
+    "nudge": "Use the corner as the origin and exploit symmetry.",
+    "step": "For a uniform cube, set $\\rho=M/L^3$ and integrate $I_{xx}=\\rho\\int_0^L\\int_0^L\\int_0^L(y^2+z^2)\\,dx\\,dy\\,dz$. Then find an off-diagonal entry."
+  },
+  "q_phx01_mse_bd9222_1": {
+    "nudge": "Use the cylindrical-coordinate gradient of the potential.",
+    "step": "Start with $\\vec F=-\\nabla V$ and include the $1/\\rho$ factor in the angular derivative. Then check the curl."
+  },
+  "q_phx01_mse_bd9222_2": {
+    "nudge": "Assign signs to the two forces before integrating.",
+    "step": "Along positive $x$, the net force is $A/x^2-B$. Use $F_x=-dV/dx$ and include an arbitrary constant."
+  },
+  "q_phx01_mse_bd9222_3": {
+    "nudge": "First evaluate the vector at the point, then rotate its planar components.",
+    "step": "At $P$, $\\rho=\\sqrt{13}$, $\\cos\\theta=-3/\\sqrt{13}$ and $\\sin\\theta=2/\\sqrt{13}$. Project the Cartesian vector onto the cylindrical basis."
+  },
+  "q_phx01_mse_bd9222_5": {
+    "nudge": "Find the equilibrium and expand the potential near it.",
+    "step": "Set $U\\prime(x_0)=0$ using $U\\prime(x)=-2\\alpha/x^3+\\beta/x^2$. Then use the curvature at $x_0$ to find the small-oscillation frequency."
+  },
+  "q_phx01_mse_bd9222_6": {
+    "nudge": "Use the exponential decay of the amplitude envelope.",
+    "step": "With amplitude $A(t)=A_0e^{-\\gamma t}$, the stated one-period decrease gives $e^{-\\gamma T}=0.95$. Solve for $\\gamma$ using the supplied logarithm."
+  },
+  "q_phx01_mse_bd9222_7": {
+    "nudge": "Compare the oscillation envelope at successive maxima.",
+    "step": "Write $x=Ae^{-\\gamma t}\\cos(\\omega_dt+\\phi)$ and differentiate to locate extrema. Successive maxima have the same phase separated by one damped period."
+  },
+  "q_phx01_quiz2025_42b02e_1": {
+    "nudge": "Distinguish an undefined operation from a defined expression that happens to vanish.",
+    "step": "The cross product of a vector with itself is zero. Evaluate the inner products first and check whether each expression is mathematically defined."
+  },
+  "q_phx01_quiz2025_42b02e_10": {
+    "nudge": "Count the indices needed to specify an inertia component.",
+    "step": "Write a typical component as $I_{ij}$ and relate the number of indices to tensor rank."
+  },
+  "q_phx01_quiz2025_42b02e_12": {
+    "nudge": "Compare angular momentum with the rotation axis in each geometry.",
+    "step": "For constant rotation, use $\\vec\\tau=d\\vec L/dt$. Determine whether the direction of $\\vec L$ changes as each configuration turns."
+  },
+  "q_phx01_quiz2025_42b02e_13": {
+    "nudge": "Use the symmetry of the cube about its centre.",
+    "step": "The central inertia tensor has equal principal moments. Relate $\\vec L$ to $\\vec\\omega$, then consider torque for rotation about a fixed axis."
+  },
+  "q_phx01_quiz2025_42b02e_14": {
+    "nudge": "Potential energy differentiates to the negative of force.",
+    "step": "Set $dU/dx=-(A/x^2-B)$ and integrate term by term, keeping an arbitrary constant."
+  },
+  "q_phx01_quiz2025_42b02e_15": {
+    "nudge": "Use radial force balance at the top and conservation of energy.",
+    "step": "At the top, both weight and normal force point toward the centre. Set $N+mg=mv^2/R$ with $N=3mg$, then relate that speed to the release height."
+  },
+  "q_phx01_quiz2025_42b02e_2": {
+    "nudge": "Differentiate the scalar distance in Cartesian coordinates.",
+    "step": "Start with $\\partial r/\\partial x=x/\\sqrt{x^2+y^2+z^2}$ and obtain the other components similarly."
+  },
+  "q_phx01_quiz2025_42b02e_3": {
+    "nudge": "Express the rotating polar unit vector in fixed Cartesian axes.",
+    "step": "Use $\\hat e_\\theta=-\\sin\\theta\\,\\hat x+\\cos\\theta\\,\\hat y$ and differentiate using the chain rule."
+  },
+  "q_phx01_quiz2025_42b02e_5": {
+    "nudge": "Check the curl of each candidate field.",
+    "step": "For a planar field $(P,Q)$, compare $\\partial Q/\\partial x$ with $\\partial P/\\partial y$. Apply the full curl test to any field with a $z$ component."
+  },
+  "q_phx01_quiz2025_42b02e_6": {
+    "nudge": "Polar coordinates match the circular boundaries.",
+    "step": "Use $1\\le r\\le3$, $\\pi\\le\\theta\\le3\\pi/2$, $x=r\\cos\\theta$, $y=r\\sin\\theta$, and include the Jacobian $r$."
+  },
+  "q_phx01_quiz2025_42b02e_7": {
+    "nudge": "Compare gravitational potential at the surface and at infinity.",
+    "step": "The required energy is $GMm/R=mgR$. Check the stated radius units carefully before comparing with the choices; the printed unit and choices conflict."
+  },
+  "q_phx01_quiz2025_42b02e_8": {
+    "nudge": "Compare how far the beam mass lies from each axis.",
+    "step": "The parallel-axis theorem relates the end-axis moment to the centre-axis moment by adding $Md^2$, where $d$ is the separation of axes."
+  },
+  "q_phx01_tutorial2025_327aa1_1": {
+    "nudge": "Use the supplied frequency-shift relation before estimating force.",
+    "step": "Rearrange $\\Delta f=-f_0k_{ts}/(2k)$ for $k_{ts}$, converting kHz to Hz. Then use the given displacement and stiffness to estimate force."
+  },
+  "q_phx01_tutorial2025_327aa1_2": {
+    "nudge": "Connect the resonance peak to sensitivity to frequency changes.",
+    "step": "A driven damped oscillator has a frequency-dependent response. Consider how the width and location of its resonance help a feedback loop tune a clock."
+  },
+  "q_phx01_tutorial2025_327aa1_3": {
+    "nudge": "Write one small-displacement equation for each bob.",
+    "step": "For small angles gravity contributes approximately $-(mg/l)x_i$, while spring extension depends on $x_2-x_1$. Add and subtract the equations to find collective motions."
+  },
+  "q_phx01_tutorial2025_327aa1_4": {
+    "nudge": "Start with the forced damped equation and calculate work from force times velocity.",
+    "step": "Write $m\\ddot x+b\\dot x+m\\omega_0^2x=F\\cos(\\omega t)$ with $b=m\\omega_0/\\sqrt2$ and $\\omega=\\omega_0/\\sqrt2$. Determine the applicable motion before integrating $F\\cos(\\omega t)\\dot x$."
+  },
+  "q_phx01_tutorial2025_327aa1_5": {
+    "nudge": "Use symmetric and antisymmetric combinations of the two displacements.",
+    "step": "The middle spring extension is $x_2-x_1$. Write Newton equations including $-b\\dot x_i$, then add and subtract them to decouple the modes."
+  },
+  "q_phx01_tutorial2025_327aa1_6": {
+    "nudge": "Relate energy decay to the damping rate and quality factor.",
+    "step": "Compute $\\omega_0=\\sqrt{k/m}$ and write $E/E_0=e^{-\\gamma t}$. The observed decay fixes $\\gamma$; use it in the expression for $Q$."
+  },
+  "q_phx01_tutorial2025_9aadd1_1": {
+    "nudge": "The boundary of the hemisphere is a circle.",
+    "step": "By Stokes theorem, replace the surface integral by circulation around $x^2+y^2=16$, $z=0$, oriented counter-clockwise from above."
+  },
+  "q_phx01_tutorial2025_9aadd1_2": {
+    "nudge": "Use Gauss theorem and a volume integral.",
+    "step": "Calculate $\\nabla\\cdot\\vec a=3z^2$. Integrate this over the sphere, using horizontal slices or spherical coordinates."
+  },
+  "q_phx01_tutorial2025_9aadd1_3": {
+    "nudge": "Apply the divergence theorem to the enclosed tetrahedron.",
+    "step": "The divergence is $1+1+1$. Set up its volume integral over $x,y,z\\ge0$ and $x+y+z\\le1$."
+  },
+  "q_phx01_tutorial2025_9aadd1_4": {
+    "nudge": "Take the negative gradient in cylindrical coordinates.",
+    "step": "Use $\\nabla V=\\hat e_\\rho\\partial_\\rho V+\\hat e_\\phi(1/\\rho)\\partial_\\phi V+\\hat e_z\\partial_z V$, then verify the curl."
+  },
+  "q_phx01_tutorial2025_9aadd1_5_a": {
+    "nudge": "Test the spatial curl before constructing a potential.",
+    "step": "The $x$ component of the curl is $\\partial F_z/\\partial y-\\partial F_y/\\partial z$. Evaluate it and then check the other components."
+  },
+  "q_phx01_tutorial2025_9aadd1_5_b": {
+    "nudge": "The force is spatially uniform even though it changes with time.",
+    "step": "Take spatial derivatives at fixed $t$ to check the curl. For a potential, integrate $-\\vec F$ with respect to position."
+  },
+  "q_phx01_tutorial2025_9aadd1_6": {
+    "nudge": "Choose the sign of each force along the positive axis.",
+    "step": "The repulsion points in $+x$ and the constant force in $-x$, giving $F_x=A/x^2-B$. Integrate $-F_x$ with respect to $x$."
+  },
+  "q_phx01_tutorial2025_9aadd1_7": {
+    "nudge": "A force derived from a scalar potential has a useful curl identity.",
+    "step": "For a radial potential, calculate $\\vec F=-dV/dr\\,\\hat e_r$ using the product rule; consider the domain away from $r=0$."
+  },
+  "q_phx01_tutorial2025_e6a978_1": {
+    "nudge": "Express gravitational and spring energy using the bead position.",
+    "step": "Take the bottom as the height reference. Write the spring length from the geometry and set initial energy equal to energy at a general angle."
+  },
+  "q_phx01_tutorial2025_e6a978_2": {
+    "nudge": "Combine radial force balance at the loop top with energy conservation.",
+    "step": "At the top, both weight and contact force point inward. Write the centripetal equation using the radius to the mass, then compare the top height with the release height."
+  },
+  "q_phx01_tutorial2025_e6a978_3": {
+    "nudge": "Use horizontal momentum and mechanical energy together.",
+    "step": "At the exit both velocities are horizontal. With opposite directions, conservation of momentum gives $mv=MV$; use the drop in gravitational energy for the second equation."
+  },
+  "q_phx01_tutorial2025_e6a978_4_a": {
+    "nudge": "Find stationary points and compare the potential to its value at infinity.",
+    "step": "Differentiate the given potential with respect to $r$ and set the derivative to zero. Check the sign change around the stationary point."
+  },
+  "q_phx01_tutorial2025_e6a978_4_b": {
+    "nudge": "Treat the separation as a coordinate with reduced mass.",
+    "step": "For two identical atoms, $\\mu=m/2$. Expand $U$ to second order at equilibrium and use $\\omega^2=U\\prime\\prime(r_0)/\\mu$."
+  },
+  "q_phx01_tutorial2025_e6a978_5_a": {
+    "nudge": "Add the gravitational potentials of the two spheres.",
+    "step": "The bead is a distance $\\sqrt{x^2+a^2}$ from either sphere. Write the potential contribution of one sphere before adding them."
+  },
+  "q_phx01_tutorial2025_e6a978_5_b": {
+    "nudge": "Mechanical energy is conserved between release and the origin.",
+    "step": "Set $\\frac12mV_0^2+U(3a)=\\frac12mv^2+U(0)$, using the potential from the previous part."
+  },
+  "q_phx01_tutorial2025_e6a978_5_c": {
+    "nudge": "Expand the gravitational potential near the origin.",
+    "step": "Use $(1+x^2/a^2)^{-1/2}\\approx1-x^2/(2a^2)$ and compare the quadratic term with $\\frac12 k_{\\rm eff}x^2$."
+  },
+  "q_phx01_tutorial2025_e6a978_6": {
+    "nudge": "The moving length of rope gains mass even at constant speed.",
+    "step": "The lifted mass is $\\lambda y$ and its momentum is $\\lambda yv_0$. Differentiate it, including $dy/dt=v_0$, before balancing forces."
+  },
+  "q_phx01_tutorial_aba711_1": {
+    "nudge": "The two surfaces together form a closed boundary.",
+    "step": "Use the divergence theorem. Differentiating the components gives $\\nabla\\cdot\\vec F=2-8xy$; set up the volume integral over the paraboloid."
+  },
+  "q_phx01_tutorial_aba711_2": {
+    "nudge": "Use polar coordinates for the third-quadrant annulus.",
+    "step": "The bounds are $1\\le r\\le3$ and $\\pi\\le\\theta\\le3\\pi/2$. Substitute $x=r\\cos\\theta$, $y=r\\sin\\theta$, and $dS=r\\,dr\\,d\\theta$."
+  },
+  "q_phx01_tutorial_aba711_3": {
+    "nudge": "Convert the flux to a volume integral using Gauss theorem.",
+    "step": "The divergence is $3z^2$. A horizontal slice at height $z$ has area $\\pi(R^2-z^2)$, giving a one-dimensional integral."
+  },
+  "q_phx01_tutorial_aba711_4": {
+    "nudge": "Use the divergence theorem for the closed surface.",
+    "step": "Compute $\\nabla\\cdot\\vec F=3$ and integrate it over the first-octant region $x+y+z\\le1$."
+  },
+  "q_phx01_tutorial_aba711_5": {
+    "nudge": "The force is the negative cylindrical gradient of the potential.",
+    "step": "Include the factor $1/\\rho$ on the angular derivative, then evaluate the curl of the resulting components."
+  },
+  "g_founder_mcq_0001": {
+    "nudge": "Look for an account of a real past event.",
+    "step": "Compare a question about a specific reminder with prompts asking for approval of a proposed product."
+  },
+  "g_founder_mcq_0002": {
+    "nudge": "A neutral opening does not assume why the delivery was late.",
+    "step": "Look for a prompt that lets the participant describe a particular recent delivery in their own words."
+  },
+  "g_founder_mcq_0003": {
+    "nudge": "Examine both the expected answer and the time frame.",
+    "step": "The wording suggests agreement and asks the shopkeeper to predict a future action. Consider what evidence a past example could provide."
+  }
+}

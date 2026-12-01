@@ -1,0 +1,46 @@
+{
+ "course": {
+  "id": "x_deep_goals_levin_discrete_math",
+  "name": "Discrete Mathematics: An Open Introduction",
+  "url": "https://discrete.openmathbooks.org/",
+  "licence": "CC BY-NC-SA 4.0"
+ },
+ "resources": [
+  {
+   "id": "x_r_deep_goals_levin_discrete_math_text",
+   "title": "Discrete Mathematics: An Open Introduction, fourth edition",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://discrete.openmathbooks.org/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "mathematical_induction",
+     "w": 0.5
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.25
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.15
+    },
+    {
+     "skill": "logical_equivalence",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "levin_discrete_math",
+   "sha256": "da85572c79111d63ce90e18a116e0551732c6a3725b7bc08aa16b3f4557d55ac",
+   "corpus_path": "levin_discrete_math/dmoi4.pdf"
+  }
+ ]
+}

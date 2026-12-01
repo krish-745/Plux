@@ -1,0 +1,202 @@
+{
+ "q_mex17_other_319fae_12_15": {
+  "nudge": "Compare the number of meshes needed with the direction the output must turn.",
+  "step": "Find the overall ratio from the speeds, then count the meshes needed to fit the mesh-ratio limit. Each external mesh reverses direction, so an even count keeps the input's sense of rotation."
+ },
+ "q_mex17_other_319fae_12_16": {
+  "nudge": "Two reductions may meet the ratio, so check the direction of the output.",
+  "step": "Find the overall ratio, then split it into two mesh ratios within the limit. Check the output direction with the parity of the number of meshes."
+ },
+ "q_mex17_other_319fae_12_17": {
+  "nudge": "Build a short table of gear pairs with their ratios, and pick the closest one.",
+  "step": "Set the target ratio, then for each tooth count on one gear find the nearest whole count on the other. Compute each ratio and its error, and keep the pair with the smallest error."
+ },
+ "q_mex17_other_319fae_12_18": {
+  "nudge": "Use the same table method for a ratio below one.",
+  "step": "Write the ratio as driven over driver, scan the driver tooth counts up to the limit, and compare the errors of the candidate pairs."
+ },
+ "q_mex17_other_319fae_12_19": {
+  "nudge": "Use the same table method for an irrational target ratio.",
+  "step": "Scan the tooth counts up to the limit for each gear, compute each ratio and its error from the target, and keep the closest pair."
+ },
+ "q_mex17_other_319fae_12_20": {
+  "nudge": "Start at the worm and trace the rotation back through the idler to the hob.",
+  "step": "Trace each mesh's direction from the worm to the stated gear. Count the meshes to decide the hand of the hob, then use the speed ratio to find the tooth count."
+ },
+ "q_mex17_other_319fae_12_21": {
+  "nudge": "Use the same table method for the given ratio.",
+  "step": "Scan candidate driven and driver tooth counts up to 100, compute the ratio and its error from the target, and choose the closest pair."
+ },
+ "q_mex17_other_319fae_12_22": {
+  "nudge": "Write relative velocity equations for the gears on fixed axes and for the carrier.",
+  "step": "Make the fixed gear's speed zero in the carrier frame, then write the relative ratio for gears 2 and 5 using their tooth numbers. Solve the resulting equations for the carrier speed."
+ },
+ "q_mex17_other_319fae_12_24": {
+  "nudge": "Repeat the relative velocity method with the new tooth numbers.",
+  "step": "Write the relative ratio for each mesh from the given teeth, apply the fixed gear condition, and solve for the carrier speed."
+ },
+ "q_mex17_other_319fae_12_25": {
+  "nudge": "Use the relative motion method with the arm as the reference.",
+  "step": "Write each gear's speed relative to the arm, using the tooth ratios of the meshes. Apply the fixed gear condition and solve for the output speed."
+ },
+ "q_mex17_other_319fae_12_26": {
+  "nudge": "Use the same relative motion method with the new teeth.",
+  "step": "Write each gear's speed relative to the arm from the tooth ratios, apply the fixed ring condition, and solve for the output speed."
+ },
+ "q_mex17_other_319fae_12_27": {
+  "nudge": "Use the same relative motion method with the new teeth.",
+  "step": "Write each gear's speed relative to the arm from the tooth ratios, apply the fixed ring condition, and solve for the output speed."
+ },
+ "q_mex17_other_319fae_12_28": {
+  "nudge": "Write the relative velocity equation for each fixed-axis mesh, with the carrier speed given.",
+  "step": "Write the relative ratio for each mesh, and apply the condition that gears fixed together share one speed. Solve the chain of equations to get gear 9."
+ },
+ "q_mex17_other_319fae_12_3": {
+  "nudge": "List the possible mesh pairs for each pair of shafts, then count the combinations.",
+  "step": "Find which gear pairs can mesh at each shaft pair, then multiply the counts of the shaft choices. For each combination, multiply the gear ratios to get the overall ratio."
+ },
+ "q_mex17_other_319fae_12_31": {
+  "nudge": "Use the differential relations for the planet and side gears.",
+  "step": "Write the carrier speed from the drive shaft and the ring gear, then apply the condition that neither wheel slips. Solve for the wheel speed."
+ },
+ "q_mex17_other_319fae_12_33": {
+  "nudge": "Use the turning geometry: each wheel's speed depends on its distance from the centre of the curve.",
+  "step": "Find each wheel's linear speed from its radius of turn, then convert to angular speed using the wheel radius. Relate the ring gear and the drive shaft through the differential ratio."
+ },
+ "q_mex17_other_319fae_12_34": {
+  "nudge": "Write relative velocity equations for gears 2 and 5 measured from the carrier.",
+  "step": "Write the relative speeds for gears 2 and 5 with the carrier removed, and use the tooth ratio between them. Relate gear 7 to gear 6 with the ratio of the second mesh."
+ },
+ "q_mex17_other_319fae_12_35": {
+  "nudge": "Use the expression from the previous part and substitute the given speeds.",
+  "step": "Set up the two relative equations with the given tooth numbers and speeds, then solve for the carrier speed. Use it to find the speeds of gears 6 and 7."
+ },
+ "q_mex17_other_319fae_12_36": {
+  "nudge": "Use the relative speeds of the gears with the carrier as the reference.",
+  "step": "Write each gear's relative speed with the carrier as reference, then apply the condition for the held member in each state of the transmission."
+ },
+ "q_mex17_other_319fae_12_37": {
+  "nudge": "Use the relative speed equations for gears 3, 5 and 7 with the carrier as input.",
+  "step": "Write the relative equations for gears 3 and 5, then use the given engine speed and the low-gear ratio to find the speed of gear 5."
+ },
+ "q_mex17_other_319fae_12_38": {
+  "nudge": "Use relative velocity equations for each mesh, with the carrier speed as the unknown.",
+  "step": "Take the carrier as the reference for gears 2 and 5, then write the relation for gears 5 and 6, and the one for gears 3 and 4, to reach gear 8."
+ },
+ "q_mex17_other_319fae_12_4": {
+  "nudge": "Use the gear ratio of the engaged meshes, then the differential and tire radius to get road speed.",
+  "step": "Multiply the tooth ratios of the meshes engaged in the given gear. Apply the differential ratio, then convert the shaft speed to road speed using the tire radius."
+ },
+ "q_mex17_other_319fae_12_5": {
+  "nudge": "Write the overall ratio as a product of the mesh ratios along the chosen path.",
+  "step": "Identify the meshes engaged in each case, then multiply their tooth ratios. Use the given motor speed to find each spindle speed."
+ },
+ "q_mex17_other_319fae_12_6": {
+  "nudge": "Use the concentric and speed-ratio conditions to pick the fewest gears.",
+  "step": "Write the required overall ratio, then look for a combination of one or two tooth counts from the list that gives it. Check the direction for each mesh."
+ },
+ "q_mex17_other_319fae_12_7": {
+  "nudge": "Start from the answer to the previous problem and change the direction.",
+  "step": "Keep the concentric axis, reuse the mesh arrangement from the previous problem, and check the direction of the external gear."
+ },
+ "q_mex17_other_319fae_12_8": {
+  "nudge": "Check whether a direct mesh with no idler satisfies the centre-distance condition.",
+  "step": "Use the centre-distance relation between the gears, and see whether the tooth numbers satisfy it. If not, add one idler."
+ },
+ "q_mex17_other_319fae_12_9": {
+  "nudge": "Use the same gear train with a new speed for the external gear.",
+  "step": "Write the new speed ratio, then reuse the mesh structure and the idler to check the tooth numbers."
+ },
+ "q_mex18_tutorial_d3d1e6_1": {
+  "nudge": "Check the thermal entry length first, then pick the correlation for the flow regime.",
+  "step": "Find the Reynolds number from velocity, diameter and kinematic viscosity, then decide whether the flow is laminar or turbulent. Use the energy balance along the pipe with a log mean temperature difference."
+ },
+ "q_mex18_tutorial_d3d1e6_2": {
+  "nudge": "Use the Reynolds number to get the friction factor, then the analogy for heat transfer.",
+  "step": "Compute the Reynolds number from the mass flow, diameter and viscosity. Find the friction factor from the Colebrook equation, then use the Chilton-Colburn analogy to get the Nusselt number and the heat rate."
+ },
+ "q_mex18_tutorial_fe6c7e_1": {
+  "nudge": "Treat the window as thermal resistances in series.",
+  "step": "Write the resistances of the glass layers, the air gap and the two surface films in series. Find the total resistance, then the heat flow, then the inner surface temperature."
+ },
+ "q_mex18_tutorial_fe6c7e_2": {
+  "nudge": "Add the resistances of the pipe wall, the insulation and the outer surface in series.",
+  "step": "Use cylindrical resistances: a logarithm of the radius ratio over two pi k L for each layer, plus the surface convection resistance. Sum them and divide the temperature difference by the total."
+ },
+ "q_mex24_other_420e29_14": {
+  "nudge": "Use the slab forging pressure formula with the friction term.",
+  "step": "Compute the yield term 2k from the yield strength, then the average pressure factor from the geometry ratio. Multiply the two."
+ },
+ "q_mex25_mse2023_d42e20_7": {
+  "nudge": "Think about what the mesh does to the numerical solution.",
+  "step": "Consider how cell size changes accuracy, stability and the cost of the solution. List three effects that come from the grid spacing."
+ },
+ "q_mex26_other_7c3a3b_2": {
+  "nudge": "Count the intervals first, since Simpson's rule needs an even number of them.",
+  "step": "Find the spacing from the x values, then apply the trapezoidal sum with the end values counted once and the inner values twice. For Simpson's rule, use the weights 1, 4, 2 over pairs of intervals."
+ },
+ "q_mex31_assignment_a15d97_1": {
+  "nudge": "Use the isentropic relations for the compressor and the efficiency to get the actual work.",
+  "step": "Find the isentropic temperature rise from the pressure ratio, then divide by the efficiency to get the actual compressor work. Use the turbine and fuel relations in the same way."
+ },
+ "q_mex31_assignment_a15d97_2": {
+  "nudge": "Compute the isentropic temperatures from the pressure ratios first.",
+  "step": "Find the compressor outlet temperature from the pressure ratio and the efficiency, then find the fuel flow from the energy balance in the combustor."
+ },
+ "q_mex31_assignment_a15d97_3": {
+  "nudge": "Treat the cases with and without intercooling separately.",
+  "step": "For each case, write the compression work from the pressure ratio and the stage temperatures. Then find the turbine work and the net work, and compare the two cases."
+ },
+ "q_mex31_assignment_a15d97_4": {
+  "nudge": "Use the regenerator effectiveness to find the air temperature after the regenerator.",
+  "step": "Find the isentropic temperatures across the compressor and turbine, apply the efficiencies, then use the effectiveness to find the heat recovered."
+ },
+ "q_mex31_assignment_a15d97_5": {
+  "nudge": "Compute the compressor and turbine work for both cases, with and without the regenerator.",
+  "step": "Find the isentropic temperature ratio for compression and divide by the efficiency. Do the same for expansion, then use the heat input and the regenerator to get the efficiency."
+ },
+ "q_mex31_assignment_a15d97_6": {
+  "nudge": "Track each stage: compression, heating, the high pressure turbine, reheat, and the low pressure turbine.",
+  "step": "Find the compressor work from the pressure ratio and efficiency, then the heat added and the turbine work at each stage. Combine them for the net work and the efficiency."
+ },
+ "q_mex31_assignment_a15d97_7": {
+  "nudge": "Use the two-stage compression with perfect intercooling and the regenerator effectiveness.",
+  "step": "Find the compressor work for the two equal stages, then the turbine expansion, the heat recovered by the regenerator, and the fuel heat input. Combine them for the efficiency."
+ },
+ "q_mex31_assignment_a15d97_8": {
+  "nudge": "Break the plant into its compressors, combustor, reheater and power turbine.",
+  "step": "Work out each stage's temperatures and work from the given pressure ratios and efficiencies, then add the heat input from the combustor and the reheater."
+ },
+ "q_mex31_mse2025_f8a207_6": {
+  "nudge": "Recall the properties a diesel fuel must have, and the number that rates its ignition quality.",
+  "step": "Name the ignition quality measure and the number that rates it. Then list the other properties the fuel needs for smooth running in the engine."
+ },
+ "q_mex33_other_3b376a_2": {
+  "nudge": "Compute the turning time for each diameter step, then the thread cutting time.",
+  "step": "Find the length of each turned section. Time equals length over feed rate, with the spindle speed from the cutting speed and diameter. Add the thread time separately."
+ },
+ "q_mex34_quiz_378d3b_5_b": {
+  "nudge": "Apply each method in turn to find a starting feasible solution.",
+  "step": "For the northwest corner rule, allocate from the top-left cell. For the other methods, pick the lowest cost cell or the largest penalty in each row or column, and continue until supply and demand are met."
+ },
+ "q_hsx35_quiz_c92b4f_8": {
+  "nudge": "Use the Poisson formula with the mean as lambda and the count as x.",
+  "step": "Substitute the mean for lambda and the count for x into e to the minus lambda times lambda to the power x over x factorial. Rule out the choice that swaps lambda and x in the powers, since the mean goes in the base."
+ },
+ "q_hsx35_tutorial_080930_104": {
+  "nudge": "Convert each cost to a z-score using its own type's mean and standard deviation.",
+  "step": "For each instrument, subtract its mean from its cost and divide by its standard deviation. Compare the three scores to find the lowest and highest relative costs."
+ },
+ "q_hsx36_assignment_d6a198_1": {
+  "nudge": "Recall the official definition of the Consumer Price Index.",
+  "step": "Explain what a price index measures, the basket of goods it tracks, and the change over time it reports."
+ },
+ "q_hsx41_assignment2023_25bd6f_1_1": {
+  "nudge": "Check whether price controls move the market away from equilibrium.",
+  "step": "Consider a price cap below equilibrium and a price floor above it, and see whether they stop some trades that would be efficient. Decide whether the statement holds in general."
+ },
+ "q_hsx41_assignment2023_25bd6f_1_3": {
+  "nudge": "Use the free entry condition and the zero profit condition for identical firms.",
+  "step": "Write the price in terms of marginal cost, then compare it with average cost at the output where profit is zero."
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "q_hsx35_tutorial_357962_5": {
+  "nudge": "A mixed distribution has a point mass as well as a continuous part.",
+  "step": "Read the jump of the distribution function at zero to find the weight of the point mass, then identify the exponential part from the rest. Write the mean as a weighted sum over the two parts, using the exponential's mean from its rate."
+ },
+ "q_hsx35_tutorial_357962_9": {
+  "nudge": "Transform the variable first, then use the variance formula.",
+  "step": "Write the variance of 2/X + 3 as a constant times the variance of 1/X. Find the first and second moments of 1/X by integrating the density over the range from zero to one."
+ },
+ "q_hsx36_ese2025_e141a9_6_e": {
+  "nudge": "Net indirect taxes are indirect taxes minus subsidies.",
+  "step": "Find the indirect taxes and the subsidies in the table, then subtract. Check that both are in the same crore units."
+ },
+ "q_hsx37_mse2025_14f95f_3_c": {
+  "nudge": "The residual variance estimate divides by the residual degrees of freedom.",
+  "step": "Work out the residual sum of squares from the given sums. Then divide by n minus two, the degrees of freedom left after estimating two coefficients."
+ },
+ "q_hsx37_mse2025_14f95f_3_e": {
+  "nudge": "The t-statistic divides the slope estimate by its standard error.",
+  "step": "Compute the slope from the given sums. Then find the standard error from the residual variance and the sum of squared deviations of X, and divide the slope by it."
+ },
+ "q_hsx37_quiz_01724d_2": {
+  "nudge": "Think about what zero covariance does and does not rule out.",
+  "step": "Zero covariance only rules out a linear relation between the variables. Rule out the choice that says zero covariance forces independence, since uncorrelated variables can still depend on each other in a nonlinear way."
+ },
+ "q_hsx37_quiz_01724d_3": {
+  "nudge": "Think about which test compares a whole vector of means.",
+  "step": "Recall what the test compares: a multivariate sample mean against a specified vector. Rule out the choice about comparing two independent variances, since that is a univariate comparison."
+ },
+ "q_hsx37_quiz_01724d_5": {
+  "nudge": "Count how many explanatory variables are used to predict one response.",
+  "step": "Here one response is predicted from several explanatory variables. Rule out the choice of univariate analysis, which looks at one variable at a time."
+ },
+ "q_hsx38_quiz_b01eb8_10": {
+  "nudge": "Think about how mercantilists tried to bring precious metals into a country.",
+  "step": "Consider which trade flow they tried to build up so that the balance of trade brings in bullion. Rule out the choice about population, since mercantilists focused on trade and bullion."
+ },
+ "q_hsx38_quiz_b01eb8_2": {
+  "nudge": "Think about what Petty did that was new compared with earlier writers.",
+  "step": "Consider whether he studied production, and whether he used measurement in his analysis. Rule out the choice that says he was simply the first to write about economics, since earlier writers existed."
+ },
+ "q_hsx38_quiz_b01eb8_4": {
+  "nudge": "Think about what Bodin linked to rising prices in 1569.",
+  "step": "Consider which quantity he connected with changes in the general price level. Rule out the choice about free international trade, since that is not his known contribution."
+ },
+ "q_hsx38_quiz_b01eb8_5": {
+  "nudge": "Aristotle contrasted two kinds of value for a good.",
+  "step": "Name the first kind, use value, then think about the other kind a good has when it is traded. Rule out the choice about surplus value, which is a later Marxian term."
+ },
+ "q_hsx38_quiz_b01eb8_7": {
+  "nudge": "Bullionists cared about one kind of wealth above the others.",
+  "step": "Think about the precious metals they tried to keep inside the country. Rule out the choice about wheat and barley, since bullionists focused on metals, not crops."
+ },
+ "q_hsx38_quiz_b01eb8_8": {
+  "nudge": "The Physiocrats had a French term for the surplus from land.",
+  "step": "Recall the term they used for the net product of agriculture. Rule out the choice about agricultural rent, since that is a separate concept."
+ },
+ "q_hsx40_other_188b9f_10": {
+  "nudge": "Think about the sector that holds the largest share of output and jobs early on.",
+  "step": "Consider which sector dominates output and employment in poor economies at the start of development. Rule out the choice about the technology sector, which is small early on."
+ },
+ "q_hsx40_other_188b9f_11": {
+  "nudge": "The Kuznets idea describes a curve that is not a straight line.",
+  "step": "Describe the shape Kuznets proposed for inequality over the course of development. Rule out the choice that says inequality stays constant."
+ },
+ "q_hsx40_other_188b9f_12": {
+  "nudge": "Inclusive development is about who gains from growth.",
+  "step": "Ask which groups must share in the gains for growth to count as inclusive. Rule out the choice that restricts the gains to urban areas."
+ },
+ "q_hsx40_other_188b9f_13": {
+  "nudge": "The Multidimensional Poverty Index looks beyond money.",
+  "step": "List the kinds of deprivation the index counts. Rule out the choice that counts income alone."
+ },
+ "q_hsx40_other_188b9f_16": {
+  "nudge": "Think about what the GDP total leaves out.",
+  "step": "Consider whether GDP subtracts the damage done to nature. Rule out the choice about imports, since imports are already accounted for in GDP."
+ },
+ "q_hsx40_other_188b9f_18": {
+  "nudge": "Human capital is about people, not machines or money.",
+  "step": "Distinguish the abilities of people from physical and financial assets. Rule out the choices that name physical or financial assets."
+ },
+ "q_hsx40_other_188b9f_19": {
+  "nudge": "Think about what builds people's abilities over a long time.",
+  "step": "Consider which kind of spending improves people's skills and health over the long run. Rule out the choice about military spending, which does not build the human base."
+ },
+ "q_hsx40_other_188b9f_2": {
+  "nudge": "GDP measures production, but development involves more than that.",
+  "step": "Ask what GDP does not show: how income is shared and how people actually live. Rule out the choice that says GDP includes exports, since that is not a limitation."
+ },
+ "q_hsx40_other_188b9f_20": {
+  "nudge": "Growth and better living standards are related, but not always the same.",
+  "step": "Judge whether the assertion is true, then whether the reason is true, then whether the reason explains the assertion. Rule out the choice that calls the assertion false."
+ },
+ "q_hsx40_other_188b9f_21": {
+  "nudge": "HDI combines income with social indicators.",
+  "step": "Judge the assertion, then judge the reason, then check whether the reason explains why HDI is better than GDP alone. Rule out the choice that says both statements are false."
+ },
+ "q_hsx40_other_188b9f_3": {
+  "nudge": "Growth whose benefits bypass part of the population has a specific name.",
+  "step": "Think about growth whose gains reach only some groups while inequality worsens. Rule out the choice that means balanced growth, which describes sectors growing together."
+ },
+ "q_hsx40_other_188b9f_4": {
+  "nudge": "Development can improve even when measured output does not rise.",
+  "step": "Look for a situation where education and health improve while GDP stays the same. Rule out the choices that describe a rise in GDP or in trade or investment."
+ },
+ "q_hsx40_other_188b9f_5": {
+  "nudge": "Sen's view of poverty looks beyond income.",
+  "step": "Ask what Sen defines poverty by, in terms of freedoms and abilities. Rule out the choice that says lack of income alone."
+ },
+ "q_hsx40_other_188b9f_6": {
+  "nudge": "The HDI has three components.",
+  "step": "Name the three components and see which choice moves one of them directly. Rule out the choice about population growth, since it does not enter HDI directly."
+ },
+ "q_hsx40_other_188b9f_7": {
+  "nudge": "Classical models focus on limits that come from land and people.",
+  "step": "Consider which forces drive an economy toward a stationary state. Rule out the choice about export growth, which is not a classical limit on growth."
+ },
+ "q_hsx40_other_188b9f_8": {
+  "nudge": "The stationary state is a classical idea from the early nineteenth century.",
+  "step": "Identify the classical economist who analysed rent and diminishing returns on land. Rule out the twentieth-century economist who wrote on demand management."
+ },
+ "q_hsx40_other_188b9f_9": {
+  "nudge": "Structural transformation means a change in the make-up of the economy.",
+  "step": "Think about where economic activity moves over the course of development. Rule out the choice about inflation, which is a change in prices, not a structural shift."
+ },
+ "q_hsx41_assignment2005_abedc5_3_c": {
+  "nudge": "Compensating variation keeps the original utility level at the new prices.",
+  "step": "Find the initial utility from the indirect utility function. Then find the income that gives the same utility at the new prices, and take its difference from the initial income."
+ },
+ "q_hsx41_quiz_322434_11": {
+  "nudge": "Think about what a constant average product implies for the marginal product.",
+  "step": "Check whether a constant average product forces the marginal product to change. Then decide whether a marginal product that falls as labour rises shows diminishing returns. Rule out any reading that says statement one describes diminishing returns."
+ },
+ "q_hsx41_quiz_322434_12": {
+  "nudge": "Diminishing returns and returns to scale describe different changes.",
+  "step": "Diminishing returns vary one input while the others stay fixed, and returns to scale vary all inputs together. Consider whether either property forces the other. Rule out the choice that says both statements hold."
+ },
+ "q_hsx41_quiz_322434_13": {
+  "nudge": "Check where marginal cost crosses each average curve.",
+  "step": "Recall where marginal cost meets the average variable cost and average cost curves. Rule out the choice that says both statements hold together."
+ },
+ "q_hsx41_quiz_322434_19": {
+  "nudge": "Differentiate the variable cost function to get marginal cost.",
+  "step": "Write the variable cost function and differentiate it with respect to output. Then check how the resulting expression changes as output rises. Rule out the choice that calls it constant."
+ },
+ "q_hsx41_quiz_322434_4": {
+  "nudge": "Think about what the student cannot do when comparing two options.",
+  "step": "Ask whether she can rank the two courses, or declare them equal. Rule out the choice about the more-is-preferred assumption, since her problem is about ranking."
+ },
+ "q_hsx41_quiz_83962b_1": {
+  "nudge": "Compare marginal revenue and marginal cost at the current output.",
+  "step": "Find which of the two is bigger, then decide the direction of the output change. Check whether profit is positive by comparing price with average total cost. Rule out the choice that cuts output, since marginal revenue exceeds marginal cost."
+ },
+ "q_hsx41_quiz_83962b_10": {
+  "nudge": "Compare how long the punishment lasts and how much future payoff it removes.",
+  "step": "Think about whether a shorter punishment threatens less, so the deviator gains more relative to the future. Rule out the choice that says cooperation becomes impossible."
+ },
+ "q_hsx41_quiz_83962b_2": {
+  "nudge": "A monopolist sets marginal revenue equal to marginal cost.",
+  "step": "Write the inverse demand curve and its marginal revenue curve. Set marginal revenue equal to the constant marginal cost and solve for quantity. Then read the price from the demand curve, and check the pair against it."
+ },
+ "q_hsx41_quiz_83962b_3": {
+  "nudge": "Find each firm's best response in the Cournot game.",
+  "step": "Write firm 1's profit as a function of its own output and its rival's output. Take the derivative for the best response, then use symmetry between the two firms. Check the profit using the price from the demand curve."
+ },
+ "q_hsx41_quiz_83962b_4": {
+  "nudge": "Think about why some buyers pay more for an option.",
+  "step": "Consider how elastic demand is for the luxury option, and what that means for the markup. Rule out the choice that says the options cost more to produce, since markups reflect demand, not cost alone."
+ },
+ "q_hsx41_quiz_83962b_7": {
+  "nudge": "A dominant strategy is best whatever the other player does.",
+  "step": "Compare each player's payoff from defecting and from cooperating against each choice of the other player. Write the inequalities this gives. Rule out the choice that says S and T can be any positive numbers."
+ },
+ "q_hsx42_assignment2023_5e2382_1_2": {
+  "nudge": "Uncovered interest parity equates the returns on the two bonds, in one currency.",
+  "step": "Write the parity condition, then solve it for the expected future exchange rate. Compute the gross return on each bond, and scale the current rate by the ratio of those returns."
+ },
+ "q_hsx42_assignment2023_be7ab2_2_2": {
+  "nudge": "Compare each project's present value with its cost.",
+  "step": "Find the present value of the stream as a function of the project number j. Then find which values of j give a present value above the cost of one project."
+ },
+ "q_hsx42_assignment2023_be7ab2_2_3": {
+  "nudge": "Use the same method with the new interest rate.",
+  "step": "Write the present value formula at the new rate, as a function of j. Find the smallest j that makes it exceed the cost, then count the projects from there to the last one."
+ },
+ "q_hsx43_quiz_b76e80_1_a": {
+  "nudge": "The Durbin-Watson statistic compares successive residuals with the residual sum of squares.",
+  "step": "Fit the regression of Y on X with an intercept to get the residuals. Then compute the sum of squared differences between consecutive residuals, and divide it by the sum of squared residuals."
+ }
+}

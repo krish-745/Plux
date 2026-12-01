@@ -1,0 +1,50 @@
+{
+ "g_swe_ai_numeric_1621": {
+  "nudge": "Information gain is the drop in entropy after the split.",
+  "step": "Compute the parent entropy from yes and no counts in base 2. Subtract the weighted entropy of the two branches."
+ },
+ "g_swe_ai_numeric_1622": {
+  "nudge": "Entropy is zero for a pure group and largest for an even split.",
+  "step": "Find parent entropy, then the entropy of each branch weighted by its size. Subtract the weighted sum from the parent."
+ },
+ "g_swe_ai_numeric_1623": {
+  "nudge": "A split can leave the information gain at zero.",
+  "step": "Compute the parent entropy and the weighted branch entropies. The gain is their difference."
+ },
+ "g_swe_ai_numeric_1701": {
+  "nudge": "Dot each key with the query, then divide by the square root of d.",
+  "step": "Compute q dot k for each key, then scale all three by one over the square root of d. Take the largest."
+ },
+ "g_swe_ai_numeric_1702": {
+  "nudge": "Compare the three scaled dot products.",
+  "step": "Compute the dot product of q with each key, then scale. Pick the largest scaled value."
+ },
+ "g_swe_ai_numeric_1703": {
+  "nudge": "The largest scaled score is the maximum of the three dot products over the scale.",
+  "step": "Compute the dot products, divide each by the square root of d, and take the maximum."
+ },
+ "g_swe_ai_numeric_1711": {
+  "nudge": "Softmax exponentiates each score, then divides by the total.",
+  "step": "Find the three scaled scores. Exponentiate each, sum the three values, and divide the key's value by the sum."
+ },
+ "g_swe_ai_numeric_1712": {
+  "nudge": "Weights are exponentials normalised across the three keys.",
+  "step": "Compute the scaled scores for all keys, then the softmax. Read the weight on the second key."
+ },
+ "g_swe_ai_numeric_1713": {
+  "nudge": "The weight on one key depends on all three scores.",
+  "step": "Scale the three dot products, apply the softmax, and read the weight of key two. Round to 3 decimal places."
+ },
+ "g_swe_ai_numeric_1721": {
+  "nudge": "The output coordinate is the weighted sum of value vectors.",
+  "step": "Compute the scaled scores and their softmax weights. Multiply each weight by the first coordinate of its value vector and add."
+ },
+ "g_swe_ai_numeric_1722": {
+  "nudge": "Uniform weights would average the value vectors, but softmax weights differ.",
+  "step": "Compute the softmax of the scaled scores. Form the weighted sum of the first coordinates of the value vectors."
+ },
+ "g_swe_ai_numeric_1723": {
+  "nudge": "Each value's first coordinate is multiplied by its softmax weight.",
+  "step": "Scale the dot products, compute the softmax, and sum weight times first coordinate over the three keys."
+ }
+}

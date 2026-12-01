@@ -1,0 +1,202 @@
+{
+ "n_csx07_46eb6c_3c27dc6d_d1": {
+  "nudge": "To compare how much cheaper the newer DRAM is, divide the older cost per GB by the newer one.",
+  "step": "Divide 6,480,000 by 6 to get the ratio, then read it as a whole number."
+ },
+ "n_csx07_46eb6c_3c8386d5_d1": {
+  "nudge": "Think about what happens when two drivers share one wire.",
+  "step": "Use a control signal to choose one source for the wire at each moment. Rule out D: the problem is an electrical conflict, not timing."
+ },
+ "n_csx07_46eb6c_3cc38ebf_d1": {
+  "nudge": "Noise margin is the gap between the output level of one gate and the input level the next gate needs.",
+  "step": "Use the minimum high output level and the minimum high input level, then subtract. Rule out D: 4.95 is the output level alone, not the margin."
+ },
+ "n_csx07_46eb6c_3e17a13a_d1": {
+  "nudge": "Read the two select lines as a binary number to find which output is chosen.",
+  "step": "The select lines give the output index, so the data goes only to that output. Rule out D: Y3 is chosen only by select code 11."
+ },
+ "n_csx07_46eb6c_3e24bf49_d1": {
+  "nudge": "Non-blocking assignments read the values that existed before the time step.",
+  "step": "Think about what b and c receive from a and b, which start out unknown. Rule out C: the registers start unknown, not zero."
+ },
+ "n_csx07_46eb6c_402763db_d1": {
+  "nudge": "A minterm covered by only one prime implicant forces that implicant into the cover.",
+  "step": "Ask what must be selected to cover that minterm. Rule out D: an essential prime implicant appears in every minimal cover."
+ },
+ "n_csx07_46eb6c_41e64973_d1": {
+  "nudge": "Turn each miss rate into extra cycles, using the clock cycle time.",
+  "step": "Work out the penalty in cycles for a miss that hits in L2 and for a miss that goes to main memory. Multiply each by its miss rate, then add the products to the base CPI."
+ },
+ "n_csx07_46eb6c_460280c4_d1": {
+  "nudge": "For each code, complement every bit and compare the result with the code for the nine's complement digit.",
+  "step": "Check all four codes in turn. A code is self-complementing when every digit passes this test."
+ },
+ "n_csx07_46eb6c_46b628ce_d1": {
+  "nudge": "On a long run of instructions, the speedup from pipelining approaches the ratio of the two clock periods.",
+  "step": "Divide the single-cycle clock period by the pipelined clock period."
+ },
+ "n_csx07_46eb6c_46f4f0a6_d1": {
+  "nudge": "Think about what the screen technology can sense when fingers touch it.",
+  "step": "Consider whether the screen supports several touch points at once. Rule out D: touchscreens replace the keyboard, so a keyboard is not needed."
+ },
+ "n_csx07_46eb6c_47e99702_d1": {
+  "nudge": "In a ripple-carry adder, the carry passes through every stage in turn.",
+  "step": "Multiply the number of stages by the carry delay of one stage."
+ },
+ "n_csx07_46eb6c_4b1bc715_d1": {
+  "nudge": "In a ripple counter, the clock is not shared by every flip-flop.",
+  "step": "Check what drives the clock input of the later flip-flops. Rule out A: a common clock to every flip-flop describes a synchronous counter."
+ },
+ "n_csx07_46eb6c_4cae64bd_d1": {
+  "nudge": "With reset low, a rising clock edge copies the data input into the flip-flop.",
+  "step": "Work out what the output becomes on the edge when d is 1. Rule out D: a D flip-flop copies its input and does not toggle."
+ },
+ "n_csx07_46eb6c_4d85fd38_d1": {
+  "nudge": "A parameter can be set for each instance, but a localparam cannot.",
+  "step": "Check which of the two overrides a module allows. Rule out C: parameters can be set per instance."
+ },
+ "n_csx07_46eb6c_4e7806dd_d1": {
+  "nudge": "Each word is four bytes, so the byte offset is the index times four.",
+  "step": "Multiply index 8 by four to get the byte offset from the base address. Rule out D: an offset of 64 is A[16], not A[8]."
+ },
+ "n_csx07_46eb6c_4f33e8b5_d1": {
+  "nudge": "Track the ideal output and the delayed output separately, each time one of them changes.",
+  "step": "After A returns to 1 the ideal output changes straight away, and the real output changes one gate delay later. Add the delay to the time A returns."
+ },
+ "n_csx07_46eb6c_50c952ea_d1": {
+  "nudge": "Follow the counter after each pulse, using the rule for the BCD cycle.",
+  "step": "Step from state 0111 through three pulses, remembering that the counter resets after 1001. Rule out D: 0001 is not reached until one more pulse."
+ },
+ "n_csx07_46eb6c_51008cd5_d1": {
+  "nudge": "Each bit after the binary point is worth one half, one quarter, one eighth, and so on.",
+  "step": "Add up the weights of the bits that are 1, both before and after the point."
+ },
+ "n_csx07_46eb6c_538c45a3_d1": {
+  "nudge": "Each enabled rising edge adds one to the count.",
+  "step": "Count how many enabled rising edges occur."
+ },
+ "n_csx07_46eb6c_5696edbe_d1": {
+  "nudge": "Think about whether the connections are matched by name or by position.",
+  "step": "Check each instantiation for an instance name and for named connections. Rule out C: that instance has no name."
+ },
+ "n_csx07_46eb6c_5722865b_d1": {
+  "nudge": "The definition of a digital system refers to what its information is made of.",
+  "step": "Check which option describes processing with discrete values. Rule out C: a paper-record device is not an electronic digital system."
+ },
+ "n_csx07_46eb6c_578f0b27_d1": {
+  "nudge": "The conditional operator uses the first value when the condition is true.",
+  "step": "With the condition being S, the value used when S is 1 must come first. Rule out C: the flipped select would pick A when S is 1."
+ },
+ "n_csx07_46eb6c_5859e663_d1": {
+  "nudge": "Read time is seek time plus rotational latency plus transfer time plus controller overhead.",
+  "step": "Work out the rotational latency from the spin speed, then add the other three parts. Use the actual seek time, not the quoted one."
+ },
+ "n_csx07_46eb6c_5957f8dc_d1": {
+  "nudge": "Priority means the highest active input decides the outputs.",
+  "step": "Work out x and y from their equations with the given inputs. Rule out D: x equals D2, which is 1 here."
+ },
+ "n_csx07_46eb6c_5a8ace42_d1": {
+  "nudge": "Think about why flash memory cells have a limited number of writes.",
+  "step": "Identify what the controller does to spread writes across blocks. Rule out B: flash is nonvolatile, so it does not need refreshing."
+ },
+ "n_csx07_46eb6c_5b8984ac_d1": {
+  "nudge": "AMAT is the hit time plus the miss rate times the miss penalty.",
+  "step": "Multiply the miss rate by the miss penalty, then add the hit time."
+ },
+ "n_csx07_46eb6c_5bacbe18_d1": {
+  "nudge": "With enable low the selected input passes through. With enable high the output is disabled.",
+  "step": "Think about what a disabled output looks like. Rule out D: all ones describes a disabled decoder with active-low outputs."
+ },
+ "n_csx07_46eb6c_5d0959c3_d1": {
+  "nudge": "Find the block address by dividing the byte address by the block size, rounding down.",
+  "step": "Divide 1200 by 16 and round down, then take that block address modulo 64."
+ },
+ "n_csx07_46eb6c_5e0897d3_d1": {
+  "nudge": "In a direct-mapped cache, the block address modulo the number of blocks gives the location.",
+  "step": "Find the remainder of 22 divided by 8. Rule out D: the address itself ignores the mapping."
+ },
+ "n_csx07_46eb6c_602a357a_d1": {
+  "nudge": "Two terms are adjacent when they differ in exactly one variable.",
+  "step": "Compare A'BC with each option, counting the variables that differ. Rule out A: it differs from A'BC in two variables, B and C."
+ },
+ "n_csx07_46eb6c_60dd0c05_d1": {
+  "nudge": "The XOR of two bits is 1 when they differ, so an XOR across all bits counts ones in parity.",
+  "step": "Check the XOR chain against a few examples, with an odd number of 1s and an even number. Rule out D: it is 1 only when all four bits are equal."
+ },
+ "n_csx07_46eb6c_619a1642_d1": {
+  "nudge": "A positive-edge flip-flop samples its input only at the rising edge.",
+  "step": "Check what D was at the rising edge, and whether a later change while the clock is high matters. Rule out C: a positive-edge device changes only at the rising edge."
+ },
+ "n_csx07_46eb6c_63bfc2a8_d1": {
+  "nudge": "Apply the precedence in order: NOT first, then AND, then OR.",
+  "step": "Work out the NOT of C, then the AND with B, then the OR with A."
+ },
+ "n_csx07_46eb6c_649f3e7a_d1": {
+  "nudge": "The instruction compares a register with a constant and writes 1 or 0 to the register.",
+  "step": "Look for the instruction that takes an immediate operand. Rule out C: a branch does not set the register."
+ },
+ "n_csx07_46eb6c_64c5290b_d1": {
+  "nudge": "A BCD digit wraps at ten, but a four-bit binary sum wraps at sixteen.",
+  "step": "Work out the difference between those two wrap points, and what adding that difference does to a sum from ten to fifteen. Rule out C: the sign bit has nothing to do with BCD correction."
+ },
+ "n_csx07_46eb6c_66729510_d1": {
+  "nudge": "Expand each term so that it names every variable.",
+  "step": "Count the distinct full product terms after expansion, removing repeats. Rule out D: repeated minterms count once."
+ },
+ "n_csx07_46eb6c_67216512_d1": {
+  "nudge": "Two states are equivalent when they give the same outputs and their next states are equivalent for each input.",
+  "step": "Compare pairs of rows with matching outputs first. Check whether their next states match for x equal to 0 and for x equal to 1. Rule out A: b and c go to different next states."
+ },
+ "n_csx07_46eb6c_6773466f_d1": {
+  "nudge": "Compare zero extension with sign extension for a byte whose top bit is 1.",
+  "step": "Think about which load fills the upper bits with zeros. Rule out B: sign extension would make the value negative."
+ },
+ "n_csx07_46eb6c_67fdb1c9_d1": {
+  "nudge": "Switches in series act as AND, and switches in parallel act as OR.",
+  "step": "Combine the two switches that must both be closed, then add the pair that needs at least one closed. Rule out B: S1 alone would turn the bulb on."
+ },
+ "n_csx07_46eb6c_68c3544c_d1": {
+  "nudge": "MIPS has no immediate subtract, so use a negative constant with an add-immediate instruction.",
+  "step": "Find which instruction adds an immediate value, then choose the constant that gives subtraction. Rule out D: adding one gives the wrong result."
+ },
+ "n_csx07_46eb6c_6a36d9cb_d1": {
+  "nudge": "The 7400-series numbers follow a fixed pattern of gate types.",
+  "step": "Recall which number is the quad two-input OR gate. Rule out B: 7408 is an AND gate."
+ },
+ "n_csx07_46eb6c_6b80b6a6_d1": {
+  "nudge": "A branch skips the code it guards when its test is true.",
+  "step": "Think about which test makes the fall-through code the case that matches the if. Rule out D: the assembler computes addresses for every branch, not only this one."
+ },
+ "n_csx07_46eb6c_6b968173_d1": {
+  "nudge": "The best measure captures the whole runtime of the program.",
+  "step": "Compare what MIPS, clock rate and core count each leave out. Rule out D: core count helps only if the program can use parallelism."
+ },
+ "n_csx07_46eb6c_6befc0f1_d1": {
+  "nudge": "A term is prime only if no larger implicant contains it.",
+  "step": "Check whether the four-minterm group that has the same shape contains this term's minterms. Rule out C: the group that covers those minterms also covers them."
+ },
+ "n_csx07_46eb6c_6c328561_d1": {
+  "nudge": "Find the J and K values that produce a change from 0 to 1 at the next pulse.",
+  "step": "Use the excitation table: J must be 1 for a set. Rule out D: J and K at 0 hold Q at 0."
+ },
+ "n_csx07_46eb6c_6d0df444_d1": {
+  "nudge": "A primitive gate output needs a connection type that a driver can use.",
+  "step": "Check which object type a primitive gate output connects to. Rule out A: a reg cannot drive a primitive gate output."
+ },
+ "n_csx07_46eb6c_6e348aa7_d1": {
+  "nudge": "BCD codes each decimal digit separately, in four bits.",
+  "step": "Write the code for each digit of 27 in order. Rule out A: it reverses the digits."
+ },
+ "n_csx07_46eb6c_6ffa171c_d1": {
+  "nudge": "Substitute each stage's carry into the next stage.",
+  "step": "Expand C1, then C2, then C3, keeping track of each term. Rule out D: a carry has no lone P term and no lone C0 term."
+ },
+ "n_csx07_46eb6c_70d8296d_d1": {
+  "nudge": "An always block runs again whenever one of the signals in its list changes.",
+  "step": "Check what is in the sensitivity list of this block. Rule out A: no clock is in the list."
+ },
+ "n_csx07_46eb6c_731b50fc_d1": {
+  "nudge": "A serial adder's sum bit is the XOR of the three bits, and its carry is the majority.",
+  "step": "Add x, y and the carry flip-flop value, then split the total into the sum bit and the carry. Rule out D: the carry out is 1, not 0."
+ }
+}

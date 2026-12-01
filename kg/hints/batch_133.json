@@ -1,0 +1,202 @@
+{
+ "g_swe_ai_numeric_1102": {
+  "nudge": "Square each error, then average over the five values.",
+  "step": "Subtract each prediction from its true value. Square the differences, sum them, and divide by five."
+ },
+ "g_swe_ai_numeric_1103": {
+  "nudge": "Errors are squared before averaging, so signs do not cancel.",
+  "step": "Find each difference between true and predicted values, square it, sum the squares, and divide by the count."
+ },
+ "g_swe_ai_numeric_1111": {
+  "nudge": "Take absolute values of residuals before averaging.",
+  "step": "Subtract each prediction from its true value, take absolute values, sum, and divide by the count. Round to 3 decimal places."
+ },
+ "g_swe_ai_numeric_1112": {
+  "nudge": "MAE weights every error by its size, not its square.",
+  "step": "Find each absolute residual and average the five values."
+ },
+ "g_swe_ai_numeric_1113": {
+  "nudge": "Absolute errors do not cancel across the list.",
+  "step": "Sum the absolute differences between truth and prediction, then divide by five."
+ },
+ "g_swe_ai_numeric_1121": {
+  "nudge": "Compare the model's squared error with the spread of the true values.",
+  "step": "Compute the sum of squared residuals and the sum of squared deviations of the true values from their mean. R-squared is one minus their ratio."
+ },
+ "g_swe_ai_numeric_1122": {
+  "nudge": "R-squared is one minus unexplained variance over total variance.",
+  "step": "Find the residual sum of squares and the total sum of squares about the mean. Subtract their ratio from one."
+ },
+ "g_swe_ai_numeric_1123": {
+  "nudge": "A negative R-squared can happen when predictions are worse than the mean.",
+  "step": "Compute the residual sum of squares and the total sum of squares. Take one minus their ratio as an exact fraction."
+ },
+ "g_swe_ai_numeric_1201": {
+  "nudge": "Evaluate e to the minus z, add one, then take the reciprocal.",
+  "step": "Compute exp of minus z, add one, and invert. Round to 3 decimal places."
+ },
+ "g_swe_ai_numeric_1202": {
+  "nudge": "The sigmoid of a negative score is below one half.",
+  "step": "Compute the reciprocal of one plus exp of minus z. Compare with the options after rounding."
+ },
+ "g_swe_ai_numeric_1203": {
+  "nudge": "A positive score gives a sigmoid above one half.",
+  "step": "Evaluate exp of minus z, add one, and take the reciprocal. Round the result."
+ },
+ "g_swe_ai_numeric_1211": {
+  "nudge": "Take the log of the probability each example gives its true label.",
+  "step": "For each example, find p for its label and take the negative log. Average the losses across examples."
+ },
+ "g_swe_ai_numeric_1212": {
+  "nudge": "For label 0, the probability of the true label is one minus p.",
+  "step": "Compute p for each score, pick the probability of the true label, and take the negative log. Average the losses."
+ },
+ "g_swe_ai_numeric_1213": {
+  "nudge": "Each example contributes the negative log of its true label's probability.",
+  "step": "Find the sigmoid of each score, pick the true-label probability, and average the negative logs."
+ },
+ "g_swe_ai_numeric_1221": {
+  "nudge": "Sum the negative log-probabilities of the true labels, without averaging.",
+  "step": "For each example take p for its true label, then the negative log. Add the four values."
+ },
+ "g_swe_ai_numeric_1222": {
+  "nudge": "A total loss is a sum, not a mean.",
+  "step": "Compute the sigmoid of each score and pick the probability for each true label. Sum their negative logs."
+ },
+ "g_swe_ai_numeric_1223": {
+  "nudge": "The loss on a label 0 example uses one minus p inside the log.",
+  "step": "Use the probability of the true label for each example, then sum the negative logs over the four examples."
+ },
+ "g_swe_ai_numeric_1301": {
+  "nudge": "Compute the linear score w1 x1 + w2 x2 + b first.",
+  "step": "Multiply each weight by its input, add them, and add the bias. Then apply the sigmoid and round."
+ },
+ "g_swe_ai_numeric_1302": {
+  "nudge": "Check which input feature is multiplied by a zero weight.",
+  "step": "Form the linear score from the two products and the bias. Apply the sigmoid to that score."
+ },
+ "g_swe_ai_numeric_1303": {
+  "nudge": "Negative inputs can make the score negative even with positive weights.",
+  "step": "Compute the score as the weighted sum of inputs plus bias. Apply the sigmoid and round."
+ },
+ "g_swe_ai_numeric_1311": {
+  "nudge": "Probability is at least one half exactly when the score is nonnegative.",
+  "step": "Count the scores that are zero or positive. That count is the number predicted class 1."
+ },
+ "g_swe_ai_numeric_1312": {
+  "nudge": "Test each score's sign against the threshold.",
+  "step": "Count the nonnegative scores in the list. Match the count to the options."
+ },
+ "g_swe_ai_numeric_1313": {
+  "nudge": "A score of zero sits exactly at the 0.5 boundary.",
+  "step": "Count the scores at or above zero, since those give probability at least one half."
+ },
+ "g_swe_ai_numeric_1321": {
+  "nudge": "The bias gradient for one example is the predicted probability minus the label.",
+  "step": "Compute the sigmoid of the score, then subtract the label. Round to 3 decimal places."
+ },
+ "g_swe_ai_numeric_1322": {
+  "nudge": "Check the sign of the result: prediction minus label.",
+  "step": "Find the sigmoid of the score and subtract the label from it. Match the value to the options."
+ },
+ "g_swe_ai_numeric_1323": {
+  "nudge": "The bias gradient is positive when the prediction is above the label.",
+  "step": "Compute the probability from the score and subtract the label. Round the result."
+ },
+ "g_swe_ai_numeric_1401": {
+  "nudge": "Set the derivative of the penalised loss to zero.",
+  "step": "The ridge weight equals the sum of x times y over the sum of x squared plus the penalty. Compute both sums."
+ },
+ "g_swe_ai_numeric_1402": {
+  "nudge": "The penalty lambda appears only in the denominator.",
+  "step": "Compute the sum of x times y and the sum of x squared, add lambda to the second. Divide the first by the result."
+ },
+ "g_swe_ai_numeric_1403": {
+  "nudge": "Sum over all points, then add the penalty in the denominator.",
+  "step": "Form the sums of x y and x squared over the points. Divide by the second plus lambda and round."
+ },
+ "g_swe_ai_numeric_1411": {
+  "nudge": "A coefficient is zero when its absolute unpenalised value is within the penalty.",
+  "step": "Compare each absolute value with lambda. Count how many fall at or below it."
+ },
+ "g_swe_ai_numeric_1412": {
+  "nudge": "Check each value's magnitude against lambda, not its sign.",
+  "step": "Take absolute values, then count those that do not exceed the penalty."
+ },
+ "g_swe_ai_numeric_1413": {
+  "nudge": "The soft threshold zeros any magnitude at or below lambda.",
+  "step": "Count the four values whose magnitude is at most lambda."
+ },
+ "g_swe_ai_numeric_1421": {
+  "nudge": "Shrink the magnitude by lambda, floor at zero, then keep the sign.",
+  "step": "Subtract lambda from the absolute value. If the result is negative, the coefficient is zero."
+ },
+ "g_swe_ai_numeric_1422": {
+  "nudge": "Keep the sign of z, after shrinking its magnitude.",
+  "step": "Compute the magnitude minus lambda. Floor at zero and attach the sign of z."
+ },
+ "g_swe_ai_numeric_1423": {
+  "nudge": "A negative input keeps a negative sign after shrinking.",
+  "step": "Subtract lambda from the absolute value, floor at zero, and attach the sign of z."
+ },
+ "g_swe_ai_numeric_1501": {
+  "nudge": "Each step moves w against the gradient of the loss.",
+  "step": "Compute the gradient of the mean squared error at the starting point. Subtract the learning rate times it."
+ },
+ "g_swe_ai_numeric_1502": {
+  "nudge": "The gradient of w uses the sum of x times the residual.",
+  "step": "At the start the residual equals the target. Average the negative of twice the sum of x times the target, then scale by the learning rate."
+ },
+ "g_swe_ai_numeric_1503": {
+  "nudge": "Only one update is applied, so w is the first step's result.",
+  "step": "Compute the gradient with respect to w at the starting point, then multiply by the learning rate and negate."
+ },
+ "g_swe_ai_numeric_1511": {
+  "nudge": "Starting from zero parameters, the residual equals the target.",
+  "step": "Compute the mean of minus twice x times y over the points. Multiply by the learning rate."
+ },
+ "g_swe_ai_numeric_1512": {
+  "nudge": "Use the averaged gradient over all points.",
+  "step": "Sum x times y over the points, divide by the number of points, then scale by the learning rate with a sign flip."
+ },
+ "g_swe_ai_numeric_1513": {
+  "nudge": "Points with repeated x values count separately in the sums.",
+  "step": "Sum x times y over all points, average, multiply by the learning rate, and negate."
+ },
+ "g_swe_ai_numeric_1521": {
+  "nudge": "Two updates: the second uses the w and b from the first.",
+  "step": "Apply one step, then compute the gradient at the new parameters. Apply the second step and read w."
+ },
+ "g_swe_ai_numeric_1522": {
+  "nudge": "Track both w and b across the two steps.",
+  "step": "Each step uses the residuals at the current w and b. Carry both values into the next step."
+ },
+ "g_swe_ai_numeric_1523": {
+  "nudge": "If every x is the same, the slope and the intercept are linked.",
+  "step": "Compute the gradient of the mean squared error at the current values. Update both parameters, then repeat once."
+ },
+ "g_swe_ai_numeric_1601": {
+  "nudge": "Gini is one minus the sum of squared class shares.",
+  "step": "Count yes and no labels. Square each share, sum, and subtract from one."
+ },
+ "g_swe_ai_numeric_1602": {
+  "nudge": "Count the yes and no labels across the whole node.",
+  "step": "Find the share of each label, square both, add them, and subtract from one."
+ },
+ "g_swe_ai_numeric_1603": {
+  "nudge": "Equal class counts give the largest Gini.",
+  "step": "Count yes and no labels. Compute one minus the sum of squared shares."
+ },
+ "g_swe_ai_numeric_1611": {
+  "nudge": "Weight each branch's Gini by its share of records.",
+  "step": "Split the records by feature. Compute each branch's Gini from its label counts, weight by branch size, and add."
+ },
+ "g_swe_ai_numeric_1612": {
+  "nudge": "A pure branch has zero Gini.",
+  "step": "Count labels in each feature branch, compute each branch's Gini, weight by size, and sum."
+ },
+ "g_swe_ai_numeric_1613": {
+  "nudge": "Weighted Gini adds two terms, one for each branch.",
+  "step": "Group the records by feature. For each group compute one minus squared shares, multiply by the group share, and add."
+ }
+}

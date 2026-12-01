@@ -123,7 +123,8 @@ def load(programme: str, conn=None) -> dict:
         "LEFT JOIN kg_question_sources s ON s.question_id = q.id LEFT JOIN documents d ON d.id = s.document_id "
         "LEFT JOIN kg_edges de ON de.src = q.id AND de.type = 'derived_from' "
         "LEFT JOIN kg_notes nn ON nn.id = de.dst LEFT JOIN documents dn ON dn.id = nn.document_id "
-        "WHERE q.kind = 'question' AND n.graph = ANY(%s) ORDER BY q.id", (graphs,)):
+        # a question that needs a missing figure never enters the engine's item pool (R-039)
+        "WHERE q.kind = 'question' AND NOT q.needs_figure AND n.graph = ANY(%s) ORDER BY q.id", (graphs,)):
         if q["course_id"] in wanted:
             nodes.append({"id": q["id"], "type": "question", "course_id": q["course_id"], "source_kind": q["source"],
                           "format": q["format"], "marks": _num(q["marks"])})

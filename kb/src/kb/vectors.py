@@ -5,6 +5,7 @@
   provider key LLM_API_KEY / LLM_API_BASE. No model names in code.
 - The vectors are made at build time and written as plain JSON to seed_data/vectors/<model>/, apart from the graph
   seed, so a graph edit doesn't rewrite megabytes of vectors. At runtime only the student's question is embedded.
+- ensure_background() runs ensure() in a thread at start-up; search is word-only until it finishes.
 - ensure() runs at start-up: it loads the vectors seed for the current model if there is one, then embeds whatever is
   still missing or stale (its row text changed), in batches committed one at a time, keyed by (model, item, text hash),
   so a crash or restart carries on where it stopped. Kind A never waits on it; hybrid search uses word match alone until
@@ -21,6 +22,7 @@ import json
 import logging
 import os
 import re
+import threading
 from collections.abc import Callable
 from functools import lru_cache
 from pathlib import Path
@@ -29,6 +31,8 @@ log = logging.getLogger("kb.vectors")
 SEED_DIR = Path(__file__).resolve().parents[3] / "seed_data" / "vectors"
 MAX_CHARS = 24_000  # about 6k tokens: under text-embedding-3's 8k input (the longest note is about 11k characters)
 Embed = Callable[[list[str]], list[list[float]]]
+QUERY_TIMEOUT_S = 1.0  # under search_notes' 2 s, so the word-only path still answers in time (04d section 3)
+building: set[str] = set()  # model keys ensure_background hasn't finished: no vector search on them yet
 
 
 def model_key(model: str | None = None, dims: int | None = None) -> str:
@@ -43,7 +47,7 @@ def model_key(model: str | None = None, dims: int | None = None) -> str:
     return f"{model}@{dims}" if model and dims else model
 
 
-def litellm_embed(model: str | None = None, dims: int | None = None) -> Embed:
+def litellm_embed(model: str | None = None, dims: int | None = None, timeout: float | None = None) -> Embed:
     """An Embed that calls EMBEDDING_MODEL through LiteLLM with the LLM_* provider settings."""
     model = model if model is not None else os.environ.get("EMBEDDING_MODEL", "")
     dims = dims if dims is not None else int(os.environ.get("EMBEDDING_DIMENSIONS") or 0)
@@ -56,6 +60,8 @@ def litellm_embed(model: str | None = None, dims: int | None = None) -> Embed:
         kw = {"model": model, "input": texts}
         if dims:
             kw["dimensions"] = dims
+        if timeout:
+            kw.update(timeout=timeout, max_retries=0)
         if os.environ.get("LLM_API_KEY"):
             kw["api_key"] = os.environ["LLM_API_KEY"]
         if os.environ.get("LLM_API_BASE"):
@@ -173,12 +179,32 @@ def ensure(conn, embed: Embed | None = None, model: str | None = None, stop: Cal
     return {"model": model, "loaded": loaded, "embedded": embedded}
 
 
-@lru_cache(maxsize=512)
-def _query_vector(model: str, text: str) -> str | None:
-    return to_halfvec(litellm_embed()([text])[0])
+def ensure_background(connect: Callable, embed: Embed | None = None, model: str | None = None) -> threading.Thread:
+    """ensure() in a daemon thread on its own connection (`connect()` makes it). Until it finishes, search for this
+    model is word-only; if it fails it stays word-only and the next start carries on where it stopped."""
+    model = model or model_key()
+    building.add(model)
+
+    def run():
+        try:
+            with connect() as conn:
+                log.info("vectors ready: %s", ensure(conn, embed, model))
+            building.discard(model)
+        except Exception:  # noqa: BLE001  no key, an outage: word match carries on alone
+            log.warning("embedding the missing rows failed; word match only", exc_info=True)
+
+    thread = threading.Thread(target=run, name="kb-vectors", daemon=True)
+    thread.start()
+    return thread
+
+
+@lru_cache(maxsize=10_000)  # in process, per question text (04d section 3); a failed call isn't kept
+def _query_vector(model: str, text: str) -> str:
+    return to_halfvec(litellm_embed(timeout=QUERY_TIMEOUT_S)([text])[0])
 
 
 _query_embed: Embed | None = None  # tests set a fake
+_query_slots = threading.BoundedSemaphore(8)
 
 
 def query_vector(text: str) -> tuple[str, str] | None:
@@ -189,11 +215,23 @@ def query_vector(text: str) -> tuple[str, str] | None:
         return None
     if _query_embed is not None:
         return model, to_halfvec(_query_embed([text])[0])
-    try:
-        return model, _query_vector(model, text)
-    except Exception:  # noqa: BLE001  the provider is down or over its cap: word match carries on alone
-        log.warning("query embedding failed; word match only", exc_info=True)
+    if not _query_slots.acquire(blocking=False):
         return None
+    done = threading.Event()
+    result = []
+
+    def embed_query():
+        try:
+            result.append(_query_vector(model, text))
+        except Exception:  # noqa: BLE001  the provider is down or over its cap
+            log.warning("query embedding failed; word match only")
+        finally:
+            _query_slots.release()
+            done.set()
+
+    # shortcut: at most eight abandoned calls can remain in flight; upgrade when provider cancellation is reliable.
+    threading.Thread(target=embed_query, name="kb-query-embedding", daemon=True).start()
+    return (model, result[0]) if done.wait(QUERY_TIMEOUT_S) and result else None
 
 
 if __name__ == "__main__":

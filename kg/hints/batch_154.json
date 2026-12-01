@@ -1,0 +1,162 @@
+{
+ "g_quant_numeric3_0041": {
+  "nudge": "For correlated variables, Var(X + Y) = Var(X) + Var(Y) + 2 * Cov(X, Y).",
+  "step": "Compute sigma_X^2 + sigma_Y^2 and add 2 * rho * sigma_X * sigma_Y."
+ },
+ "g_quant_numeric3_0042": {
+  "nudge": "For correlated variables, Var(X + Y) = Var(X) + Var(Y) + 2 * Cov(X, Y).",
+  "step": "Compute sigma_X^2 + sigma_Y^2 and add 2 * rho * sigma_X * sigma_Y."
+ },
+ "g_quant_numeric3_0043": {
+  "nudge": "The product of the eigenvalues of a square matrix equals its determinant.",
+  "step": "Compute the 2x2 determinant a*d - b*c."
+ },
+ "g_quant_numeric3_0044": {
+  "nudge": "The product of the eigenvalues of a square matrix equals its determinant.",
+  "step": "Compute the 2x2 determinant a*d - b*c."
+ },
+ "g_quant_numeric3_0045": {
+  "nudge": "A 2x2 symmetric matrix [[p, q], [q, p]] has eigenvalues p + q and p - q.",
+  "step": "Add the diagonal entry p and off-diagonal entry q (or solve the characteristic quadratic) for the larger eigenvalue."
+ },
+ "g_quant_numeric3_0046": {
+  "nudge": "A 2x2 symmetric matrix [[p, q], [q, p]] has eigenvalues p + q and p - q.",
+  "step": "Add the diagonal entry p and off-diagonal entry q (or solve the characteristic quadratic) for the larger eigenvalue."
+ },
+ "g_quant_numeric3_0047": {
+  "nudge": "If Av = lambda * v, then any polynomial p(A) satisfies p(A)v = p(lambda)v.",
+  "step": "Substitute the eigenvalue lambda into lambda^2 + c * lambda."
+ },
+ "g_quant_numeric3_0048": {
+  "nudge": "If Av = lambda * v, then any polynomial p(A) satisfies p(A)v = p(lambda)v.",
+  "step": "Substitute the eigenvalue lambda into lambda^2 + c * lambda."
+ },
+ "g_quant_numeric3_0049": {
+  "nudge": "The variance of a sum of n independent identically distributed variables is n times the single variance.",
+  "step": "Multiply n by the single-variable variance."
+ },
+ "g_quant_numeric3_0050": {
+  "nudge": "The variance of a sum of n independent identically distributed variables is n times the single variance.",
+  "step": "Multiply n by the single-variable variance."
+ },
+ "g_quant_numeric3_0051": {
+  "nudge": "The sample proportion of n independent Bernoulli(p) trials has standard deviation sqrt(p*(1-p)/n).",
+  "step": "Compute p*(1 - p), divide by n, and take the square root."
+ },
+ "g_quant_numeric3_0052": {
+  "nudge": "The sample proportion of n independent Bernoulli(p) trials has standard deviation sqrt(p*(1-p)/n).",
+  "step": "Compute p*(1 - p), divide by n, and take the square root."
+ },
+ "g_quant_numeric3_0053": {
+  "nudge": "By the CLT, a sum S_n of n i.i.d. terms has mean n*mu and standard deviation sigma*sqrt(n).",
+  "step": "Subtract n*mu from the target sum, then divide by sigma*sqrt(n)."
+ },
+ "g_quant_numeric3_0054": {
+  "nudge": "By the CLT, a sum S_n of n i.i.d. terms has mean n*mu and standard deviation sigma*sqrt(n).",
+  "step": "Subtract n*mu from the target sum, then divide by sigma*sqrt(n)."
+ },
+ "g_quant_numeric3_0055": {
+  "nudge": "For any random variable, P(a < X <= b) equals F(b) - F(a).",
+  "step": "Evaluate F(x_2) and F(x_1) using the given CDF formula and subtract."
+ },
+ "g_quant_numeric3_0056": {
+  "nudge": "For any random variable, P(a < X <= b) equals F(b) - F(a).",
+  "step": "Evaluate F(x_2) and F(x_1) using the given CDF formula and subtract."
+ },
+ "g_quant_numeric3_0057": {
+  "nudge": "The median m of a continuous distribution satisfies F(m) = 0.5.",
+  "step": "Set (m / b)^k = 0.5 and solve for m = b * (0.5)^(1/k)."
+ },
+ "g_quant_numeric3_0058": {
+  "nudge": "The median m of a continuous distribution satisfies F(m) = 0.5.",
+  "step": "Set (m / b)^k = 0.5 and solve for m = b * (0.5)^(1/k)."
+ },
+ "g_quant_numeric3_0059": {
+  "nudge": "The maximum of i.i.d. variables is at most t if and only if every individual variable is at most t.",
+  "step": "Raise the single-variable CDF value t to the n-th power."
+ },
+ "g_quant_numeric3_0060": {
+  "nudge": "The maximum of i.i.d. variables is at most t if and only if every individual variable is at most t.",
+  "step": "Raise the single-variable CDF value t to the n-th power."
+ },
+ "g_quant_numeric3_0061": {
+  "nudge": "A fixed-length sliding window checks every contiguous slice of length k.",
+  "step": "Compute the sum of each contiguous k-element slice and take the maximum."
+ },
+ "g_quant_numeric3_0062": {
+  "nudge": "A fixed-length sliding window checks every contiguous slice of length k.",
+  "step": "Compute the sum of each contiguous k-element slice and take the maximum."
+ },
+ "g_quant_numeric3_0063": {
+  "nudge": "A two-pointer window expands right until the sum reaches the target, then shrinks left to minimize length.",
+  "step": "Find the shortest contiguous slice whose sum is at least the target and report its length."
+ },
+ "g_quant_numeric3_0064": {
+  "nudge": "A two-pointer window expands right until the sum reaches the target, then shrinks left to minimize length.",
+  "step": "Find the shortest contiguous slice whose sum is at least the target and report its length."
+ },
+ "g_quant_numeric3_0065": {
+  "nudge": "Subarrays summing to k correspond to pairs of prefix sums whose difference equals k.",
+  "step": "Check all contiguous slices (or use a prefix-sum frequency map) and count how many sum to k."
+ },
+ "g_quant_numeric3_0066": {
+  "nudge": "Subarrays summing to k correspond to pairs of prefix sums whose difference equals k.",
+  "step": "Check all contiguous slices (or use a prefix-sum frequency map) and count how many sum to k."
+ },
+ "g_quant_numeric3_0067": {
+  "nudge": "Ordered selections of length k from n distinct items without repetition are counted by P(n, k).",
+  "step": "Multiply the k descending factors n * (n - 1) * ... * (n - k + 1)."
+ },
+ "g_quant_numeric3_0068": {
+  "nudge": "Ordered selections of length k from n distinct items without repetition are counted by P(n, k).",
+  "step": "Multiply the k descending factors n * (n - 1) * ... * (n - k + 1)."
+ },
+ "g_quant_numeric3_0069": {
+  "nudge": "Multiset permutations divide n! by the factorials of each repeated character's frequency.",
+  "step": "Count each letter's frequency in the word and divide total length factorial by the product of frequency factorials."
+ },
+ "g_quant_numeric3_0070": {
+  "nudge": "Multiset permutations divide n! by the factorials of each repeated character's frequency.",
+  "step": "Count each letter's frequency in the word and divide total length factorial by the product of frequency factorials."
+ },
+ "g_quant_numeric3_0071": {
+  "nudge": "Count non-adjacent arrangements by subtracting adjacent arrangements (treating the pair as one block) from n!.",
+  "step": "Subtract 2 * (n - 1)! from n!."
+ },
+ "g_quant_numeric3_0072": {
+  "nudge": "Count non-adjacent arrangements by subtracting adjacent arrangements (treating the pair as one block) from n!.",
+  "step": "Subtract 2 * (n - 1)! from n!."
+ },
+ "g_quant_numeric3_0073": {
+  "nudge": "When differentiating with respect to x, treat y as a constant.",
+  "step": "Differentiate each term in x while holding y fixed, then plug in (x_0, y_0)."
+ },
+ "g_quant_numeric3_0074": {
+  "nudge": "When differentiating with respect to x, treat y as a constant.",
+  "step": "Differentiate each term in x while holding y fixed, then plug in (x_0, y_0)."
+ },
+ "g_quant_numeric3_0075": {
+  "nudge": "A mixed partial derivative differentiates first with respect to one variable and then the other.",
+  "step": "Differentiate f with respect to x first, then differentiate the result with respect to y and substitute (x_0, y_0)."
+ },
+ "g_quant_numeric3_0076": {
+  "nudge": "A mixed partial derivative differentiates first with respect to one variable and then the other.",
+  "step": "Differentiate f with respect to x first, then differentiate the result with respect to y and substitute (x_0, y_0)."
+ },
+ "g_quant_numeric3_0077": {
+  "nudge": "The directional derivative along unit vector u is the dot product of the gradient and u.",
+  "step": "Compute the partial derivatives (f_x, f_y) at (x_0, y_0), then dot with (3/5, 4/5)."
+ },
+ "g_quant_numeric3_0078": {
+  "nudge": "The directional derivative along unit vector u is the dot product of the gradient and u.",
+  "step": "Compute the partial derivatives (f_x, f_y) at (x_0, y_0), then dot with (3/5, 4/5)."
+ },
+ "g_quant_numeric3_0079": {
+  "nudge": "The mode frequency is the highest occurrence count among all distinct elements.",
+  "step": "Count how many times each distinct value appears and take the maximum count."
+ },
+ "g_quant_numeric3_0080": {
+  "nudge": "The mode frequency is the highest occurrence count among all distinct elements.",
+  "step": "Count how many times each distinct value appears and take the maximum count."
+ }
+}

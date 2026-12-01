@@ -1,0 +1,202 @@
+{
+ "q_csx07_ese_b882ba_5_a": {
+  "nudge": "Start by grouping states that give the same outputs.",
+  "step": "Partition the states by output for each input, then split any group whose next states fall in different groups. Repeat until nothing splits, then list the merged states and the reduced table."
+ },
+ "q_csx07_ese_b882ba_5_b": {
+  "nudge": "Think about when each kind of machine's output can change.",
+  "step": "Compare when the outputs change in each model: from the state alone, or from the state and the input. Consider glitches and the number of states each design needs."
+ },
+ "q_csx07_ese_b882ba_6_a": {
+  "nudge": "Track the stable states as the two inputs change, one at a time.",
+  "step": "Write one row per stable state, with the inputs and the output. Then fill the entries for each input combination that a single change can reach."
+ },
+ "q_csx07_ese_b882ba_6_b": {
+  "nudge": "Look for states that have the same output and compatible next states.",
+  "step": "Merge the compatible states, assign the state variables race-free, then build the transition table and the output equation. Show each step."
+ },
+ "q_csx07_mse2011_594b30_1": {
+  "nudge": "Recall the register set of the 8085 and the width of each register.",
+  "step": "List the accumulator, the flag register, the six general-purpose registers and their pairs. State each one's width and its main use."
+ },
+ "q_csx07_mse2011_594b30_10": {
+  "nudge": "Think about whether the assembler knows the size of the memory operand.",
+  "step": "Explain what is missing for the memory operand and the immediate value. Then give the form that states the size explicitly."
+ },
+ "q_csx07_mse2011_594b30_11": {
+  "nudge": "Work out how the signed immediate is stored, then apply the compare and conditional jump rules.",
+  "step": "Find the value the move loads, the flags set by the compare, and whether the conditional jump is taken. Then compute the resulting IP."
+ },
+ "q_csx07_mse2011_594b30_12": {
+  "nudge": "Find the vector address from the interrupt number.",
+  "step": "Multiply the interrupt number by four to get the vector address. Then read the four bytes in order: offset low, offset high, segment low, segment high."
+ },
+ "q_csx07_mse2011_594b30_2": {
+  "nudge": "Compare the width of the address bus with the width of the registers.",
+  "step": "Explain how a 20-bit address bus compares with 16-bit registers, then how the segment and offset combine into a physical address."
+ },
+ "q_csx07_mse2011_594b30_3": {
+  "nudge": "Think about what the WAIT instruction checks.",
+  "step": "Describe what the processor does while the TEST pin is high, and what happens when that pin goes low."
+ },
+ "q_csx07_mse2011_594b30_4": {
+  "nudge": "Work out the 8-bit sum, then each flag from the result.",
+  "step": "Compute the sum in binary. Check the carry out of bit seven, the carry from bit three, and the zero, sign, parity and overflow flags one by one."
+ },
+ "q_csx07_mse2011_594b30_5": {
+  "nudge": "Think about what AAM does to the result of a multiply.",
+  "step": "Clear the high byte and load the low byte. Then explain what AAM does to AL, and where its quotient and remainder are placed."
+ },
+ "q_csx07_mse2011_594b30_6": {
+  "nudge": "Use a sequence that carries from the low word to the high word.",
+  "step": "Use ADD for the first word pair and ADC for the following pairs, with addresses set for the two numbers and the result. Explain how the carry passes between words."
+ },
+ "q_csx07_mse2011_594b30_7": {
+  "nudge": "Find the bit position of the trap flag in the flags register.",
+  "step": "Copy the flags to a register, clear that one bit with a mask, then load the flags back. Consider which instructions do the copy and the load."
+ },
+ "q_csx07_mse2011_594b30_8": {
+  "nudge": "Think about what a far call pushes onto the stack.",
+  "step": "Compute the return address after the call instruction. Write the stack contents for the pushed segment and offset, and update the stack pointer and the target."
+ },
+ "q_csx07_mse2011_594b30_9": {
+  "nudge": "Think about what happens to the interrupt flag when an interrupt is taken.",
+  "step": "Explain what the processor does to IF on entry to a service routine, and what STI does to allow nested interrupts inside that routine."
+ },
+ "q_csx07_mse2015_bac444_1_a": {
+  "nudge": "Build the truth table or the list of zero minterms for each function first.",
+  "step": "Find the zero minterms, then cover them with sum terms that have few literals. Write the product of sums for each function."
+ },
+ "q_csx07_mse2015_bac444_1_b": {
+  "nudge": "Use the don't-cares to make a large group, and think about the complement of the function.",
+  "step": "Choose the complement with the larger groups and write it as a sum of products. Then complement it with NOR gates to get the output in two gates."
+ },
+ "q_csx07_mse2015_bac444_2_a": {
+  "nudge": "Place the data bits in the positions that are not powers of two first.",
+  "step": "Put the four data bits in positions 3, 5, 6 and 7, then set each parity bit so that its group has even parity."
+ },
+ "q_csx07_mse2015_bac444_2_b": {
+  "nudge": "Recompute each check bit over its group of the received word.",
+  "step": "Compute each group's parity using the received bits. A zero result for all checks means no error."
+ },
+ "q_csx07_mse2015_bac444_2_c": {
+  "nudge": "Recompute the check bits on the received word, then read the syndrome as a binary number.",
+  "step": "Compute C1, C2 and C4 for the received word and form the syndrome. The syndrome names the bit position that is wrong, so correct that bit."
+ },
+ "q_csx07_mse2015_bac444_2_d": {
+  "nudge": "Use the overall parity bit together with the syndrome to tell one error from two.",
+  "step": "Compare the overall parity bit with the syndrome. A non-zero syndrome with even overall parity signals two errors, which can be detected but not corrected."
+ },
+ "q_csx07_mse2015_bac444_3": {
+  "nudge": "Group the minterms, including don't-cares, by their number of ones.",
+  "step": "Combine adjacent groups in passes, marking each implicant that combines. List the prime implicants, then choose the cover with the fewest literals."
+ },
+ "q_csx07_mse2015_bac444_4_a": {
+  "nudge": "Think about how a carry signal travels through a ripple adder.",
+  "step": "Explain the delay that grows with the number of stages. Then describe look-ahead, which uses generate and propagate signals to get each carry directly."
+ },
+ "q_csx07_mse2015_bac444_4_b": {
+  "nudge": "Consider how the partial products are formed and then added.",
+  "step": "Form the partial products with AND gates, then arrange adders in rows, each shifted one place. Add the rows to get the full product."
+ },
+ "q_csx07_mse2015_bac444_4_c": {
+  "nudge": "Think about how each output line can match exactly one input value.",
+  "step": "Describe a four-to-sixteen decoder as one AND gate per output, using each input or its complement. Show how a single output is selected."
+ },
+ "q_csx07_mse2017_0abe33_1_a": {
+  "nudge": "Use the two's complement rule: invert the bits and add one.",
+  "step": "Write seven in four bits, invert, then add one. Check the result by its value, with the sign bit worth minus eight."
+ },
+ "q_csx07_mse2017_0abe33_1_b": {
+  "nudge": "Think about what a transparent latch does while it is enabled.",
+  "step": "A transparent device passes its input through while the enable is active. Decide which choice describes an output that tracks the input."
+ },
+ "q_csx07_mse2017_0abe33_1_c": {
+  "nudge": "Convert each decimal digit to its four-bit code separately.",
+  "step": "Write the code for each digit of the number in BCD, then compare the result with each choice."
+ },
+ "q_csx07_mse2017_0abe33_1_d": {
+  "nudge": "Think about the input case that is forbidden for SR but defined for JK.",
+  "step": "List the input combinations that are forbidden for SR and what JK does with them. Then identify the choice that states this difference."
+ },
+ "q_csx07_mse2017_0abe33_1_e": {
+  "nudge": "Recall which input pair forces both NOR outputs low.",
+  "step": "Work out what happens to the two outputs for each input pair. Identify the pair that breaks the complement relation between Q and Q-bar."
+ },
+ "q_csx07_mse2017_0abe33_2_i": {
+  "nudge": "Place the minterms on the map and find the largest groups.",
+  "step": "Set up the four-variable map, group the ones, and identify the essential prime implicants. Then write the minimal expression and map it to NAND gates."
+ },
+ "q_csx07_mse2017_0abe33_2_ii": {
+  "nudge": "Build the voltage table for both logic conventions.",
+  "step": "Read the same voltage levels once with high as one and once with low as one. Compare each resulting truth table with the gate's own truth table."
+ },
+ "q_csx07_mse2017_0abe33_3_i": {
+  "nudge": "Decide which variables are the selects, then find the value of each data input.",
+  "step": "Assign A, B and D as selects in the stated order. For each select value, list the minterms that are set and what C does to the output."
+ },
+ "q_csx07_mse2017_0abe33_3_ii": {
+  "nudge": "Group the minterms that differ in one bit, in groups of powers of two.",
+  "step": "Write the minterms as five-bit strings, form groups of two, four and eight, and write the product term for each group. Check that all the ones are covered."
+ },
+ "q_csx07_mse2017_0abe33_4_i": {
+  "nudge": "Convert each hex digit to four bits.",
+  "step": "Write the binary form, then group the bits in threes for octal. Convert the hex digits to decimal using their place values."
+ },
+ "q_csx07_mse2017_0abe33_4_ii": {
+  "nudge": "Compute each parity check on the received word.",
+  "step": "Find the check bits and the syndrome for the received word, then decide whether there is an error and, if so, where it lies."
+ },
+ "q_csx07_mse2017_0abe33_5_a": {
+  "nudge": "Place the ones and the don't-cares on a four-variable map.",
+  "step": "Find the groups, using don't-cares where they help. Write the reduced expression, then check how it maps to NAND gates."
+ },
+ "q_csx07_mse2017_0abe33_5_b": {
+  "nudge": "Start from the JK characteristic equation and complement both sides.",
+  "step": "Apply De Morgan's law to each term, expand the product, and remove any term that is always zero."
+ },
+ "q_csx07_mse2017_0abe33_6_a": {
+  "nudge": "Write the full subtractor truth table, then map its outputs to decoder lines.",
+  "step": "Compute the difference and the borrow for each row of X, Y and the borrow in. Write each output as an OR of the decoder lines that give 1."
+ },
+ "q_csx07_mse2017_0abe33_6_b": {
+  "nudge": "Think about the output stage of a TTL gate.",
+  "step": "Describe the two transistors in the totem-pole stage and their roles. Explain how the output is driven high or low."
+ },
+ "q_csx07_mse2025_457873_1": {
+  "nudge": "Convert each term to decimal first.",
+  "step": "Convert each of the three base-five, base-six and base-seven values to decimal. Add the three results, then write the sum in base eight."
+ },
+ "q_csx07_mse2025_457873_2": {
+  "nudge": "Expand the right-hand side and simplify it with the Boolean laws.",
+  "step": "Multiply out the right side, use the fact that A times A-bar is zero, then apply absorption and consensus to reduce it to the left side."
+ },
+ "q_csx07_mse2025_457873_3_a": {
+  "nudge": "Place the data bits in the positions that are not powers of two first.",
+  "step": "Position the four data bits and the three parity bits. Then set each parity bit so that its covering group has even parity."
+ },
+ "q_csx07_mse2025_457873_3_b": {
+  "nudge": "Recompute each check on the received word.",
+  "step": "Find the syndrome from the three checks and read it as a binary number that names the error position. Flip that bit to correct the word."
+ },
+ "q_csx07_mse2025_457873_3_c": {
+  "nudge": "Use the overall parity bit together with the syndrome.",
+  "step": "Recompute the overall parity and the syndrome. Use the pattern of the two to decide whether the error is single, double, or absent."
+ },
+ "q_csx07_mse2025_457873_4": {
+  "nudge": "Find the zero groups first, using don't-cares where they help.",
+  "step": "Group the zeros into the largest blocks, write each block as a sum term, then multiply the sum terms and count the literals."
+ },
+ "q_csx07_mse2025_457873_5": {
+  "nudge": "Use the Quine-McCluskey method on the minterms and the don't-cares.",
+  "step": "Group the terms by their number of ones, then combine adjacent pairs repeatedly to get all prime implicants. Pick a minimal cover from them."
+ },
+ "q_csx07_mse2025_457873_6": {
+  "nudge": "Use the decoder outputs as minterms, and NOR gates for the rest.",
+  "step": "Split the function by the two inputs, find the remaining function of C for each case, then decide which decoder outputs and gates implement it."
+ },
+ "q_csx07_mse2025_457873_7": {
+  "nudge": "Name the flip-flop outputs, and write the state sequence from the given start state.",
+  "step": "Connect each flip-flop's D input to the previous stage's output, with the last stage feeding the first. Set the preset and clear pins for the start state, then write the sequence table."
+ }
+}

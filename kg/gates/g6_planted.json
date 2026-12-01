@@ -1,0 +1,12 @@
+[
+ {"of": "q_csx31_mse2010_d20da1_2_b", "text": "When does it pay off to build a prototype first?"},
+ {"of": "n_csx07_5f082b_ba70579b_d1", "text": "f(V,A,B,C,D) has minterms 0, 2, 4, 6, 9, 13, 21, 23, 25, 29 and 31 and reduces to V'A'D' + AC'D + VBD. Which product term covers minterm 21, where V=1, A=0, B=1, C=0 and D=1?"},
+ {"of": "n_cex01_f27422_7c75b02a_d1", "text": "On a line AB a semicircle is drawn with its centre at the midpoint of AB, and the semicircle is split into seven equal arcs. Find, to 2 decimal places, the angle in degrees that one arc subtends at the centre."},
+ {"of": "q_hsx01_mse2013_036857_5", "text": "State the meaning of these words: calligraphy, plethora, impertinent, frantic, trifle, subsistence, smother, redeem, blare, hag. [10]"},
+ {"of": "q_mex32_tutorial_e9620b_15", "text": "Why are seismic instruments called absolute instruments?"},
+ {"of": "q_mex19_tutorial2025_fd7082_1", "text": "A body has the displacement field d = (6x + y)i + (3 + z)j + (6x + 2y)k in micro units. Find the principal strains at (3, 1, -2) and the directions of the largest and smallest principal strains, then write the rotation matrix and find the angle of rotation."},
+ {"of": "q_hsx35_mse2024_5344c6_5", "text": "Write the pdf of a gamma G(alpha, beta) distribution, derive from it the pdf of a chi-square distribution with n degrees of freedom, and compute the moment generating function of X distributed as chi-square(n)."},
+ {"of": "q_hsx35_ese2024_59456a_2", "text": "Define a maximum likelihood estimator. For a random sample X1, ..., Xn from N(-2, sigma^2), find the MLE T of sigma^2 and determine E(T - E(T))^2."},
+ {"of": "g_founder_mcq_0020", "text": "Both district stores and a large enterprise segment report stock problems. The founder can interview the stores quickly, while the enterprise segment needs months of procurement before any contact. Which validation step should come first?"},
+ {"of": "g_design_mcq_0217", "text": "One participant contributes most of the similar complaints in a large affinity group, and a few come from others. Which summary of the group is strongest?"}
+]

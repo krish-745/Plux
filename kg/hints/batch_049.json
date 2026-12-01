@@ -1,0 +1,202 @@
+{
+  "q_csx20_ese2013_19d33e_7_c": {
+    "nudge": "With empty caches, only the destination can answer.",
+    "step": "Trace the request along each path, adding the per-link propagation delays. Compare arrival times at D before constructing the return route."
+  },
+  "q_csx20_ese2013_19d33e_7_d": {
+    "nudge": "A stale route can appear valid if its destination sequence number has not advanced.",
+    "step": "Track the route error and compare the destination sequence numbers advertised by neighbours. Consider what happens if a neighbour still routes through the node seeking a path."
+  },
+  "q_csx20_mse2012_fc045f_1_a": {
+    "nudge": "Fragment data must fit the MTU and non-final fragment sizes must be multiples of eight.",
+    "step": "Subtract the header from 200 bytes, then round the available data size down to a multiple of eight. Track byte positions and convert them to offset units."
+  },
+  "q_csx20_mse2012_fc045f_1_b": {
+    "nudge": "A request asks for a hardware address; a reply supplies it.",
+    "step": "Fill the common Ethernet and IP type and length fields first. Then trace sender and target addresses in the broadcast request and unicast reply."
+  },
+  "q_csx20_mse2012_fc045f_1_c": {
+    "nudge": "A local relay can forward the broadcast request beyond the subnet.",
+    "step": "The unconfigured client broadcasts locally. Consider how a configured relay agent receives that request and sends it to a remote server."
+  },
+  "q_csx20_mse2012_fc045f_2_b": {
+    "nudge": "Separate choosing a path from moving an individual packet.",
+    "step": "One function computes routes using network information; the other consults a table at a router for each arriving packet."
+  },
+  "q_csx20_mse2012_fc045f_2_c": {
+    "nudge": "The routing metric and traffic distribution can influence each other.",
+    "step": "A low-delay path attracts traffic, which increases its queue. Consider how rapid route changes could oscillate and how smoothing or dampening could help."
+  },
+  "q_csx20_mse2012_fc045f_3_c": {
+    "nudge": "Freshness requires a way to distinguish later updates from earlier ones.",
+    "step": "Consider a persistent counter, a clock-derived value and an epoch plus counter. Explain how each handles restarts and ordering."
+  },
+  "q_csx20_mse2012_fc045f_4_a": {
+    "nudge": "Compare the originator and scope of each link-state advertisement.",
+    "step": "One describes an individual router's links; the other represents a transit network and its attached routers. Identify who originates each."
+  },
+  "q_csx20_mse2012_fc045f_4_b": {
+    "nudge": "External type 1 and type 2 combine internal and external costs differently.",
+    "step": "For type 1 add each router's internal cost to the external metric. For type 2 inspect the external metric first and use internal cost as a tie-break."
+  },
+  "q_csx20_mse2012_fc045f_5_b": {
+    "nudge": "BGP carries the sequence of autonomous systems traversed by an advertisement.",
+    "step": "Follow a route advertisement as each AS prepends its identifier. Consider what happens when an AS sees its own identifier in the received path."
+  },
+  "q_csx20_mse2012_fc045f_6_a": {
+    "nudge": "The destination answers the first request that reaches it when caches are empty.",
+    "step": "Trace the two request paths and compare their total delays. Reverse the winning recorded path for the reply."
+  },
+  "q_csx20_mse2012_fc045f_6_b": {
+    "nudge": "Several cached routes may answer one discovery at nearly the same time.",
+    "step": "Describe how simultaneous replies consume capacity. Consider delaying replies based on route length or suppressing a reply when a better one is heard."
+  },
+  "q_csx20_mse2012_fc045f_6_c": {
+    "nudge": "AODV uses destination freshness and hop count to order routes.",
+    "step": "Draw a short chain to a destination and label each route with its sequence number. Consider the ordering imposed when a link fails and a new route is advertised."
+  },
+  "q_csx20_mse2012_fc045f_6_d": {
+    "nudge": "A multipoint relay set must cover all two-hop neighbours.",
+    "step": "For one node list its one-hop and two-hop neighbours. Select one-hop neighbours whose combined coverage reaches every two-hop neighbour, then invert the selections to find selectors."
+  },
+  "q_csx20_mse2016_1244c4_1": {
+    "nudge": "First find Shannon capacity, then equate it to Nyquist's rate.",
+    "step": "Bandwidth is the difference between the band endpoints. Convert dB to a linear SNR and use B log2(1+SNR), then solve 2B log2(levels) for the levels."
+  },
+  "q_csx20_mse2016_1244c4_2": {
+    "nudge": "Track the alternating polarity of ones and the runs of zeros.",
+    "step": "For AMI, choose a starting polarity and alternate it for successive ones; zeros have zero voltage. Then apply each substitution rule to sufficiently long zero runs."
+  },
+  "q_csx20_mse2016_1244c4_3": {
+    "nudge": "Compare useful transmission time with the full acknowledgement cycle.",
+    "step": "Let frame time be L/R and one-way propagation delay be Tp. For stop-and-wait divide frame time by frame time plus round-trip propagation, then consider a window of frames."
+  },
+  "q_csx20_mse2016_1244c4_4": {
+    "nudge": "Spread spectrum distributes energy over a broader frequency range.",
+    "step": "Compare hop duration with symbol duration to distinguish slow and fast hopping. Count possible hop patterns and modulation choices using the stated parameters."
+  },
+  "q_csx20_mse2016_1244c4_5": {
+    "nudge": "Compare reserved resources with statistical sharing before tracing the virtual circuit.",
+    "step": "A circuit reserves capacity even when idle. For the given path, follow setup, data transfer and teardown through each switch."
+  },
+  "q_csx20_mse2016_1244c4_6": {
+    "nudge": "Flood control, route updates and adaptive routing solve different problems.",
+    "step": "First explain how TTL bounds packet lifetime and sequence numbers identify duplicates. Then trace a link-cost change through distance-vector updates."
+  },
+  "q_csx20_mse2016_bfb8cc_1_a": {
+    "nudge": "Internet traffic is often bursty rather than continuously active.",
+    "step": "Compare a permanently reserved circuit with sharing capacity among users who transmit at different times."
+  },
+  "q_csx20_mse2016_bfb8cc_1_b": {
+    "nudge": "A serial path is limited by its slowest link.",
+    "step": "Convert all three rates to the same units and find their minimum. Convert file bytes to bits before dividing by throughput."
+  },
+  "q_csx20_mse2016_bfb8cc_1_c": {
+    "nudge": "Consider whether the offered traffic is steady or bursty.",
+    "step": "Compute the offered rate D divided by the interval. Compare the benefits of reserved capacity and shared packet bandwidth under that traffic pattern."
+  },
+  "q_csx20_mse2016_bfb8cc_1_d": {
+    "nudge": "Packets in a simultaneous burst wait for earlier packets to transmit.",
+    "step": "The first waits zero and the next waits one packet transmission time L/R. Sum the waiting times through the Nth packet and divide by N."
+  },
+  "q_csx20_mse2016_bfb8cc_2_a": {
+    "nudge": "Compare how many TCP connections are used for multiple objects.",
+    "step": "Trace the handshake and object requests for both approaches. Discuss latency and resource use for pages with several objects."
+  },
+  "q_csx20_mse2016_bfb8cc_2_b": {
+    "nudge": "Separate data transmission time, control-packet time and propagation delay.",
+    "step": "Compute the data packet time from bits divided by rate and do the same for control packets. Count the exchanges required by each protocol."
+  },
+  "q_csx20_mse2016_bfb8cc_2_c": {
+    "nudge": "Consider latency, reliability and network restrictions separately.",
+    "step": "UDP avoids connection setup and allows application-controlled timing. Compare that with TCP's reliability and its ability to traverse common network infrastructure."
+  },
+  "q_csx20_mse2016_bfb8cc_2_d": {
+    "nudge": "Selective Repeat must distinguish new packets from delayed duplicates.",
+    "step": "Compare sender and receiver windows when sequence numbers wrap. Determine how large the sequence space must be relative to the window size."
+  },
+  "q_csx20_mse2016_bfb8cc_3_a": {
+    "nudge": "Each finger starts a power-of-two distance ahead on the identifier ring.",
+    "step": "For each node calculate (node + 2 to the power i-1) modulo the ring size. Find the first live successor for each start."
+  },
+  "q_csx20_mse2016_bfb8cc_3_b": {
+    "nudge": "Chord forwards towards the target using the closest preceding finger.",
+    "step": "At node 1, inspect its finger entries and choose the closest entry preceding key 5. Repeat until the successor responsible for the key is reached."
+  },
+  "q_csx20_mse2016_bfb8cc_3_c": {
+    "nudge": "A joining node finds successors of its finger starts through a known node.",
+    "step": "Calculate node 0's starts, query node 1 for their successors, and then examine which existing finger entries should change."
+  },
+  "q_csx20_mse2016_bfb8cc_3_d": {
+    "nudge": "The predecessor and successor of the departing node must reconnect.",
+    "step": "Locate the departed node's adjacent live nodes. Transfer its key range to its successor and update successor, predecessor and affected finger references."
+  },
+  "q_csx20_other_3eb3fa_10": {
+    "nudge": "Find the modulus and Euler totient before calculating the public exponent.",
+    "step": "Compute n = pq and phi = (p-1)(q-1). Solve ed congruent to 1 modulo phi, then encrypt each numeric letter with modular exponentiation."
+  },
+  "q_csx20_other_3eb3fa_11": {
+    "nudge": "Slow start doubles the congestion window each round trip.",
+    "step": "Convert the receive window into MSS units. Starting at one MSS, find how many doublings reach that window and use the one-way delay to compute RTT if needed."
+  },
+  "q_csx20_other_3eb3fa_13": {
+    "nudge": "The usable sending window is limited by both congestion and receiver windows.",
+    "step": "Subtract acknowledged bytes from sent bytes to obtain bytes in flight. Subtract that amount from the smaller of the two window limits."
+  },
+  "q_csx20_other_3eb3fa_14": {
+    "nudge": "Separate header and data, and express non-final fragment lengths in multiples of eight.",
+    "step": "Subtract the header from both packet size and MTU. Round the allowed non-final data down to an eight-byte multiple, then compute offsets and flags."
+  },
+  "q_csx20_other_3eb3fa_15": {
+    "nudge": "Slow start doubles the window each RTT until the timeout.",
+    "step": "List the congestion window in MSS from the first through the sixth RTT. Apply the timeout threshold rule and convert the result to bytes."
+  },
+  "q_csx20_other_3eb3fa_16": {
+    "nudge": "Allocate the largest subnet first, allowing network and broadcast addresses.",
+    "step": "For each floor add two addresses to the host count and round up to a power of two. Assign aligned blocks in descending size within the /24 network."
+  },
+  "q_csx20_other_3eb3fa_1_a": {
+    "nudge": "Recall the sequence of control messages used to open a connection.",
+    "step": "The initiator first requests synchronisation; the peer acknowledges while sending its own request. Identify the final acknowledgement."
+  },
+  "q_csx20_other_3eb3fa_1_b": {
+    "nudge": "Consider whether IP guarantees packet ordering.",
+    "step": "Packets can take different paths and experience different delays. Determine which layer, if any, restores order for a reliable byte stream."
+  },
+  "q_csx20_other_3eb3fa_1_c": {
+    "nudge": "Application processes are distinguished by transport-layer identifiers.",
+    "step": "Consider how a receiving host directs incoming transport data to the right socket when several applications are active."
+  },
+  "q_csx20_other_3eb3fa_1_d": {
+    "nudge": "Distinguish transport segmentation from IP datagram fragmentation.",
+    "step": "Trace application data down the stack and identify where it is divided into transport units. Then consider the separate IP fragmentation mechanism."
+  },
+  "q_csx20_other_3eb3fa_1_e": {
+    "nudge": "Think of the mechanism that adjusts TCP's sending rate under congestion.",
+    "step": "Examine the congestion window and slow-start behaviour, then identify the protocol layer implementing them."
+  },
+  "q_csx20_other_3eb3fa_1_f": {
+    "nudge": "IP is a network-layer protocol.",
+    "step": "Distinguish splitting a transport segment from fragmenting an IP datagram to fit a link MTU. Identify the layer responsible for the latter."
+  },
+  "q_csx20_other_3eb3fa_1_g": {
+    "nudge": "Sequence numbers label positions in a byte stream.",
+    "step": "Consider what a receiver can infer from out-of-order numbers and gaps when reconstructing the stream."
+  },
+  "q_csx20_other_3eb3fa_1_h": {
+    "nudge": "Separate the transport service interface from the specific network carrying it.",
+    "step": "TCP and UDP use network-layer delivery services. Consider the extent to which a transport protocol can operate over different compatible network protocols."
+  },
+  "q_csx20_other_3eb3fa_1_i": {
+    "nudge": "ICMP carries control information associated with IP.",
+    "step": "Consider messages such as destination-unreachable and echo requests. Identify their purpose and the layer with which they are associated."
+  },
+  "q_csx20_other_3eb3fa_1_j": {
+    "nudge": "Different layers use different addressing scopes.",
+    "step": "Compare process identifiers at the transport layer with hardware addresses used on a local link."
+  },
+  "q_csx20_other_3eb3fa_2": {
+    "nudge": "Compare connection setup, delivery guarantees and message boundaries.",
+    "step": "Start with whether each protocol establishes a connection. Then contrast acknowledgement, retransmission, ordering and overhead."
+  }
+}

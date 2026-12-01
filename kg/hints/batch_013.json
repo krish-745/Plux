@@ -1,0 +1,202 @@
+{
+ "g_probability_0020": {
+  "nudge": "Each toss is equally likely, so count the sequences with exactly one head and divide by all sequences.",
+  "step": "Choose the one toss out of six that shows the head. The total number of equally likely sequences is $2^6$, so divide your count by that."
+ },
+ "g_probability_0021": {
+  "nudge": "Count the sequences with exactly two heads, out of all sequences.",
+  "step": "Choose which two of the three tosses show heads, then divide by $2^3$. Option A is the chance of at least one head, which is a different event."
+ },
+ "g_probability_0022": {
+  "nudge": "The positions of the heads are what matter, not their order in the sequence count.",
+  "step": "Choose which two of the four tosses show heads, then divide by $2^4$."
+ },
+ "g_probability_0023": {
+  "nudge": "Choose the positions of the two heads among the five tosses, then divide by all sequences.",
+  "step": "Count the ways to choose two of the five tosses for heads, and the total number of sequences is $2^5$. Option B is one specific sequence, not all arrangements with two heads."
+ },
+ "g_probability_0024": {
+  "nudge": "Choose the positions of the two heads among the six tosses.",
+  "step": "Count the ways to choose two of the six tosses for heads, then divide by $2^6$."
+ },
+ "g_probability_0025": {
+  "nudge": "Choose the positions of the two heads among the seven tosses.",
+  "step": "Count the ways to choose two of the seven tosses for heads, then divide by $2^7$. Option D is far too large for exactly two heads."
+ },
+ "g_probability_0026": {
+  "nudge": "The condition shrinks the sample space. Count the outcomes that satisfy it first.",
+  "step": "Every sequence except all tails has at least one head, so there are $2^4 - 1$ of them. Count the ones with exactly two heads, then divide by that count."
+ },
+ "g_probability_0027": {
+  "nudge": "The condition shrinks the sample space, so the denominator changes.",
+  "step": "Every sequence except all tails has at least one head, so there are $2^5 - 1$ of them. Count those with exactly two heads, then divide. Option C ignores the condition, so it is the unconditional probability."
+ },
+ "g_probability_0028": {
+  "nudge": "Start by removing the outcomes the condition rules out.",
+  "step": "Remove the all-tails sequence from the sample space. Count the sequences with exactly two heads, then divide by what remains."
+ },
+ "g_probability_0029": {
+  "nudge": "Remove the outcomes the condition rules out, then count again.",
+  "step": "The condition leaves $2^7 - 1$ sequences. Count those with exactly two heads, then divide by the number left. Option B ignores the condition, so rule it out."
+ },
+ "g_probability_0030": {
+  "nudge": "Remove the outcomes the condition rules out, then count the exact-two-heads case.",
+  "step": "Drop the all-tails sequence, then count sequences with exactly two heads. Divide that count by the number of sequences left."
+ },
+ "g_probability_0031": {
+  "nudge": "Count all unordered pairs from the 8 cards, then count the pairs drawn from one suit.",
+  "step": "The deck has 8 cards, so there are $\\binom{8}{2}$ unordered pairs. Count the pairs that come from one suit, add up both suits, and divide."
+ },
+ "g_probability_0032": {
+  "nudge": "Count all unordered pairs from the 12 cards, then the pairs that share a suit.",
+  "step": "Find $\\binom{12}{2}$ for all pairs. For one suit, count $\\binom{4}{2}$ pairs, then multiply by the number of suits."
+ },
+ "g_probability_0033": {
+  "nudge": "Count all unordered pairs from the 16 cards, then the pairs that share a suit.",
+  "step": "Find $\\binom{16}{2}$ for all pairs. For one suit, count $\\binom{4}{2}$ pairs, then multiply by the number of suits. Option D is the chance the suits differ, the opposite event."
+ },
+ "g_probability_0034": {
+  "nudge": "Count all unordered pairs from the 20 cards, then the pairs that share a suit.",
+  "step": "Find $\\binom{20}{2}$ for all pairs. For one suit, count $\\binom{4}{2}$ pairs, then multiply by the number of suits."
+ },
+ "g_probability_0035": {
+  "nudge": "Count all unordered pairs from the 24 cards, then the pairs that share a suit.",
+  "step": "Find $\\binom{24}{2}$ for all pairs. Count the pairs in one suit, multiply by the number of suits, and divide. Option B is the chance the suits differ."
+ },
+ "g_probability_0036": {
+  "nudge": "Count all unordered pairs from the 10 cards, then the pairs that share a suit.",
+  "step": "Find $\\binom{10}{2}$ for all pairs. For one suit, count $\\binom{5}{2}$ pairs, then multiply by the number of suits."
+ },
+ "g_probability_0037": {
+  "nudge": "Count all unordered pairs from the 15 cards, then the pairs that share a suit.",
+  "step": "Find $\\binom{15}{2}$ for all pairs. For one suit, count $\\binom{5}{2}$ pairs, then multiply by the number of suits. Option B is the complement of the event asked."
+ },
+ "g_probability_0038": {
+  "nudge": "Count all unordered pairs from the 20 cards, then the pairs that share a suit.",
+  "step": "Find $\\binom{20}{2}$ for all pairs. For one suit, count $\\binom{5}{2}$ pairs, then multiply by the number of suits."
+ },
+ "g_probability_0039": {
+  "nudge": "Count all unordered pairs from the 25 cards, then the pairs that share a suit.",
+  "step": "Find $\\binom{25}{2}$ for all pairs. For one suit, count $\\binom{5}{2}$ pairs, then multiply by the number of suits. Option D is the complement of the event asked."
+ },
+ "g_probability_0040": {
+  "nudge": "Count all unordered pairs from the 30 cards, then the pairs that share a suit.",
+  "step": "Find $\\binom{30}{2}$ for all pairs. For one suit, count $\\binom{5}{2}$ pairs, then multiply by the number of suits."
+ },
+ "g_probability_0041": {
+  "nudge": "First restrict to pairs with at least one card from suit A, then find the ones where both cards are from suit A.",
+  "step": "Take all pairs from the 12 cards, and remove pairs that have no card from suit A. The pairs with two cards from suit A are the only ones that meet both conditions."
+ },
+ "g_probability_0042": {
+  "nudge": "First restrict to pairs with at least one card from suit A, then find the ones where both cards are from suit A.",
+  "step": "Take all pairs from the 16 cards and remove the pairs that have no card from suit A. Then count the pairs where both cards are from suit A."
+ },
+ "g_probability_0043": {
+  "nudge": "First restrict to pairs with at least one card from suit A, then find the ones where both cards are from suit A.",
+  "step": "Take all pairs from the 20 cards and remove the pairs with no card from suit A. Count the pairs with two cards from suit A, then divide. Option B is the complement of the answer."
+ },
+ "g_probability_0044": {
+  "nudge": "First restrict to pairs with at least one card from suit A, then find the ones where both cards are from suit A.",
+  "step": "Take all pairs from the 24 cards and remove the pairs with no card from suit A. Count the pairs with two cards from suit A, then divide."
+ },
+ "g_probability_0045": {
+  "nudge": "First restrict to pairs with at least one card from suit A, then find the ones where both cards are from suit A.",
+  "step": "Take all pairs from the 28 cards and remove the pairs with no card from suit A. Count the pairs with two cards from suit A, then divide. Option D is the complement of the answer."
+ },
+ "g_probability_0046": {
+  "nudge": "After the first red ball is removed, count what is left in the urn.",
+  "step": "The urn now has one fewer ball, and one fewer red ball. Count the red balls and the total balls that remain."
+ },
+ "g_probability_0047": {
+  "nudge": "After the first red ball is removed, count what is left in the urn.",
+  "step": "The urn now has one fewer red ball and one fewer ball in total. Option A uses the original red count, which ignores the first draw."
+ },
+ "g_probability_0048": {
+  "nudge": "After the first red ball is removed, count what is left in the urn.",
+  "step": "Remove one red ball from the urn, then count the red balls and the total balls that remain."
+ },
+ "g_probability_0049": {
+  "nudge": "After the first red ball is removed, count what is left in the urn. Option D is the chance the first ball is red, not the second.",
+  "step": "Count the red balls and the total balls that remain after one red ball is removed."
+ },
+ "g_probability_0050": {
+  "nudge": "After the first red ball is removed, count what is left in the urn.",
+  "step": "Count the red balls and the total balls that remain after one red ball is removed."
+ },
+ "g_probability_0051": {
+  "nudge": "After the first red ball is removed, count what is left in the urn.",
+  "step": "Count the red balls and the total balls that remain after one red ball is removed. Option D is the chance the second ball is blue."
+ },
+ "g_probability_0052": {
+  "nudge": "After the first red ball is removed, count what is left in the urn.",
+  "step": "Count the red balls and the total balls that remain after one red ball is removed."
+ },
+ "g_probability_0053": {
+  "nudge": "After the first red ball is removed, count what is left in the urn.",
+  "step": "Count the red balls and the total balls that remain after one red ball is removed. Option B is the chance the second ball is blue."
+ },
+ "g_probability_0054": {
+  "nudge": "After the first red ball is removed, count what is left in the urn.",
+  "step": "Count the red balls and the total balls that remain after one red ball is removed."
+ },
+ "g_probability_0055": {
+  "nudge": "After the first red ball is removed, count what is left in the urn.",
+  "step": "Count the red balls and the total balls that remain after one red ball is removed. Option D is the chance the first ball is red, not the second."
+ },
+ "g_probability_0056": {
+  "nudge": "Work out the chance of two reds from each urn, then compare the two. Equal priors cancel.",
+  "step": "From urn A the chance both draws are red is $\\binom{3}{2}/\\binom{10}{2}$. Do the same for urn B. The answer is urn A's value divided by the sum of both values."
+ },
+ "g_probability_0057": {
+  "nudge": "Work out the chance of two reds from each urn, then compare the two. Equal priors cancel.",
+  "step": "From urn A the chance both draws are red is $\\binom{4}{2}/\\binom{10}{2}$. Do the same for urn B. Then divide urn A's value by the sum. Option D is urn B's share, the wrong way round."
+ },
+ "g_probability_0058": {
+  "nudge": "Work out the chance of two reds from each urn, then compare the two. Equal priors cancel.",
+  "step": "From urn A the chance both draws are red is $\\binom{5}{2}/\\binom{10}{2}$. Do the same for urn B, then divide urn A's value by the sum of both."
+ },
+ "g_probability_0059": {
+  "nudge": "Work out the chance of two reds from each urn, then compare the two. Equal priors cancel. Option B is urn B's share.",
+  "step": "From urn A the chance both draws are red is $\\binom{6}{2}/\\binom{10}{2}$. Do the same for urn B, then divide urn A's value by the sum of both."
+ },
+ "g_probability_0060": {
+  "nudge": "Work out the chance of two reds from each urn, then compare the two. Equal priors cancel.",
+  "step": "From urn A the chance both draws are red is $\\binom{7}{2}/\\binom{10}{2}$. Do the same for urn B, then divide urn A's value by the sum of both."
+ },
+ "g_probability_0061": {
+  "nudge": "Equal priors cancel, so compare the red fractions in the two boxes.",
+  "step": "Box A gives red with chance 2 out of 10, and box B with 4 out of 10. Divide A's red fraction by the sum of both red fractions. Option C is the chance it came from box B."
+ },
+ "g_probability_0062": {
+  "nudge": "Equal priors cancel, so compare the red fractions in the two boxes.",
+  "step": "Box A gives red with chance 3 out of 10, and box B with 4 out of 10. Divide A's red fraction by the sum of both."
+ },
+ "g_probability_0063": {
+  "nudge": "Equal priors cancel, so compare the red fractions in the two boxes.",
+  "step": "Box A gives red with chance 4 out of 10, and box B with 4 out of 10. Divide A's red fraction by the sum of both."
+ },
+ "g_probability_0064": {
+  "nudge": "Equal priors cancel, so compare the red fractions in the two boxes.",
+  "step": "Box A gives red with chance 5 out of 10, and box B with 4 out of 10. Divide A's red fraction by the sum of both."
+ },
+ "g_probability_0065": {
+  "nudge": "Equal priors cancel, so compare the red fractions in the two boxes.",
+  "step": "Box A gives red with chance 6 out of 10, and box B with 4 out of 10. Divide A's red fraction by the sum of both."
+ },
+ "g_probability_0066": {
+  "nudge": "Weight each box by its prior first, then compare how likely a red draw is from each.",
+  "step": "Multiply each box's prior by its red fraction: A gives $\\tfrac13 \\times \\tfrac{2}{10}$ and B gives $\\tfrac23 \\times \\tfrac{5}{10}$. Divide A's product by the sum of both products."
+ },
+ "g_probability_0067": {
+  "nudge": "Weight each box by its prior first, then compare how likely a red draw is from each. Option B is box A's red fraction alone, not the answer.",
+  "step": "Multiply each box's prior by its red fraction: A gives $\\tfrac13 \\times \\tfrac{3}{10}$ and B gives $\\tfrac23 \\times \\tfrac{5}{10}$. Divide A's product by the sum of both products."
+ },
+ "g_probability_0068": {
+  "nudge": "Weight each box by its prior first, then compare how likely a red draw is from each.",
+  "step": "Multiply each box's prior by its red fraction: A gives $\\tfrac13 \\times \\tfrac{4}{10}$ and B gives $\\tfrac23 \\times \\tfrac{5}{10}$. Divide A's product by the sum of both products."
+ },
+ "g_probability_0069": {
+  "nudge": "Weight each box by its prior first, then compare how likely a red draw is from each.",
+  "step": "Multiply each box's prior by its red fraction: A gives $\\tfrac13 \\times \\tfrac{5}{10}$ and B gives $\\tfrac23 \\times \\tfrac{5}{10}$. Divide A's product by the sum of both products."
+ }
+}
