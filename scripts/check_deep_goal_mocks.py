@@ -77,21 +77,24 @@ def gate_report(form, release, disputes):
     }
 
 
-def quant_report(form):
+def quant_report(form, scenarios):
     sections = {section["name"]: section for section in form["sections"]}
     names = ("Mental Maths Sprint", "Probability and Expected Value", "Sequences", "Market-Making Round")
     counts = {name: len(section["items"]) for name, section in sections.items()}
     sprint_seconds = sections.get(names[0], {}).get("time_limit_s")
-    market_round = sections.get(names[3], {})
-    placeholder = market_round.get("placeholder")
+    market = sections.get(names[3], {})
+    scenario = scenarios.get(market.get("scenario_ref"), {})
+    turns = scenario.get("turns", 0)
+    market_bound = market.get("modality") == "M20" and not market.get("placeholder") and turns == 60
     return {
         "section_items": counts,
         "sprint_seconds": sprint_seconds,
-        "market_making_placeholder": placeholder,
+        "market_making_scenario_bound": market_bound,
+        "market_making_turns": turns,
         "pass": (
             tuple(sections) == names and sprint_seconds == 480
-            and counts[names[0]] == 80 and counts[names[1]] == 15 and counts[names[2]] > 0
-            and counts[names[3]] > 0 and not placeholder
+            and counts[names[0]] == 80 and counts[names[1]] == 15 and counts[names[2]] == 10
+            and market_bound
         ),
     }
 
@@ -103,6 +106,11 @@ def main():
         marks: Counter(release[item["id"]][4] for item in items if item["id"] in release)
         for (section, marks), items in _load_technical_pool().items() if section == "Compiler Design"
     }
+    scenario_bank = ROOT / "bank" / "games" / "market_making" / "scenarios.json"
+    scenarios = {
+        scenario["description"]: scenario
+        for scenario in json.loads(scenario_bank.read_text(encoding="utf-8"))
+    }
     gate_forms = {}
     quant_forms = {}
     for index in range(1, 4):
@@ -110,7 +118,7 @@ def main():
             json.loads((FORMS / f"gate_form_{index}.json").read_text(encoding="utf-8")), release, disputes,
         )
         quant_forms[f"quant_form_{index}"] = quant_report(
-            json.loads((FORMS / f"quant_form_{index}.json").read_text(encoding="utf-8")),
+            json.loads((FORMS / f"quant_form_{index}.json").read_text(encoding="utf-8")), scenarios,
         )
     print(json.dumps({
         "gate": {
