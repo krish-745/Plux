@@ -7,6 +7,12 @@
 !kg/**
 !kb/migrations/**
 !kb/src/**
+!bank/mocks/out/quant_form_*.json
+!bank/out/mental_maths_sprint.jsonl
+!bank/out/probability.jsonl
+!bank/out/sequences.jsonl
+!bank/games/market_making/engine.py
+!bank/games/market_making/scenarios.json
 !prototype/__init__.py
 !prototype/api/**
 !seed_data/**

@@ -72,6 +72,14 @@ CREATE TABLE IF NOT EXISTS p1_onboarding (
   created_at timestamptz NOT NULL DEFAULT now(),
   finished_at timestamptz
 );
+CREATE TABLE IF NOT EXISTS p1_quant_mock (
+  student_id text NOT NULL,
+  form_id integer NOT NULL,
+  started_at double precision NOT NULL,
+  form_fingerprint text NOT NULL,
+  actions jsonb NOT NULL DEFAULT '[]'::jsonb,
+  PRIMARY KEY (student_id, form_id)
+);
 CREATE TABLE IF NOT EXISTS p1_flags (
   id bigserial PRIMARY KEY,
   student_id text,
@@ -84,7 +92,7 @@ CREATE TABLE IF NOT EXISTS p1_flags (
 
 P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags", "p1_shown", "p1_onboarding", "p1_events",
              "p1_sessions", "p1_change_feedback", "p1_flag_events", "p1_outside",
-             "p1_sim_batches", "p1_week_log")
+             "p1_sim_batches", "p1_week_log", "p1_quant_mock")
 
 
 def connect(autocommit: bool = True) -> psycopg.Connection:

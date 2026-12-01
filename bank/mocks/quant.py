@@ -8,6 +8,8 @@ from bank.families.mental_maths.gen import generate as gen_mental_maths
 
 MOCKS_OUT = Path(__file__).resolve().parent / "out"
 SPRINT_SEEDS = (101, 202, 303)
+# References into the reviewed M20 scenario bank, resolved only on the server.
+MARKET_SCENARIOS = ("Abrupt price changes 1", "Abrupt price changes 2", "Abrupt price changes 3")
 
 
 def build_sprint_items() -> tuple[list[dict], list[list[str]]]:
@@ -93,8 +95,7 @@ def build_forms(seed: int = 0) -> tuple[list[dict], list[dict]]:
                 {
                     "name": "Market-Making Round",
                     "modality": "M20",
-                    "placeholder": True,
-                    "note": "Market-making game (M20) is not built yet; listed as a placeholder section.",
+                    "scenario_ref": MARKET_SCENARIOS[idx],
                     "items": [],
                 },
             ],
