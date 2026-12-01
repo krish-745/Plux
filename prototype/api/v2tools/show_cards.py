@@ -15,7 +15,7 @@ from typing import Any
 
 from prototype.api.v2tools._common import err, gate, strict
 
-MAP_GATED = True  # 03e §4: DAT-05 waits for G-EDGE (R-230)
+MAP_GATED = True  # TODO(map-gate): 03e §4, DAT-05 waits for G-EDGE (R-230); set False when it passes
 MAX_IDS = 6
 SIDE_CAP = 12
 STATUS_EDGE = "unreviewed"
