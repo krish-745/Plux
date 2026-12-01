@@ -42,6 +42,7 @@ from prototype.api import (
     views,
 )
 from prototype.api.engine import world
+from prototype.api.engine2 import levers_router
 from prototype.api.llm import get_llm, preflight
 
 
@@ -67,6 +68,7 @@ app.include_router(admin.router)  # p1.1 C1: the /admin console
 app.include_router(timemachine.router)  # p1.1 D1: /api/admin/time
 app.include_router(livesim.router)  # live journey: simulated weeks on the real student
 app.include_router(digest.router)  # p1.1 C1: admin summaries, worded by a cheap model, checked by code
+app.include_router(levers_router.router)  # T056: the Adobe-case levers and the blocked answer
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 
