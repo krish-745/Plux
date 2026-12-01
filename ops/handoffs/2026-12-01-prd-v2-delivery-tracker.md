@@ -64,6 +64,10 @@ The combined prototype candidate `7bb35d8f` was replayed against disposable Post
 
 - T059 Adobe backend runner, runtime `105f16cb`. `python -m evals.adobe --json` twice against disposable PostgreSQL 16.16 returned byte-identical [results](2026-12-01-adobe-backend-results.json). Cases 5–8 pass for the covered backend paths. Cases 1–4 report blocked with the exact missing coverage or source. The credits lever emits `503 missing_source` with the same structured response fields as planner conflicts and timeouts. The held-out cohort, higher-studies dates and runway, and T064 presentation remain open.
 
+- Adobe regression follow-up. The runtime passed 35 study-hours, assessment, goal, lever, egress and metamorphic tests on disposable PostgreSQL 16.16. The first run omitted the civil-services fixture expected by the existing goal-coverage test. The rerun included S003 and disabled shadow processing, which the Adobe runner also disables.
+- R-027 and D019 bank readiness. Runtime `2904cc38` adds the read-only `python -m evals.bank_readiness` report for the loaded bank. Two reports matched byte for byte. Temporarily demoting a question inside a rolled-back transaction reduced the readiness count and rollback restored it. All five sampled programme and goal routes fall below 60% for three trusted, gradable quick quizzes per unit. [T047 records the counts](../tasks/T047-build-item-families.md#loaded-bank-readiness-2026-12-01).
+- T055 development cohort. `python -B evals/students/check_cohort150.py` passed for 132 development profiles, 69 from cohort150 and 63 from the frozen set. The R-025 outcome still needs the current runtime’s e12-equivalent replay and false-Proven rate at the time of proof over the required seeds and cohorts.
+
 ## Requirement map
 
 | Closing ticket | Primary PRD v2 IDs |
