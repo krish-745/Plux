@@ -29,6 +29,12 @@ shared:
   - scripts/*
 
 paths:
+  # one-day build lanes (2026-12-01 plan, T054): first match wins, so these come before evals/* and app/*
+  - {glob: "evals/plux/*", stream: 6}          # agent evals, tech-3 (3.5 work); tech-pm reviews
+  - {glob: "persona/*", stream: 6}
+  - {glob: "prototype/api/plux/*", stream: 6}
+  - {glob: "prototype/api/ground/*", stream: 4}
+  - {glob: "prototype/api/engine2/*", stream: 5}
   # the app skeleton started on wbs/5.1-research: each folder goes to its stream
   - {glob: "app/planner/*", stream: 5}
   - {glob: "app/validator/*", stream: 5}

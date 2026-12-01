@@ -1,0 +1,26 @@
+---
+id: T050
+type: task
+owner: tech-3
+status: open
+stream: 6
+feeds: [2, 1, 5]
+assigned_by: tech-pm
+links: [04c, 04h, 04i, R-256, R-269, R-259, R-041, R-010, R-011, R-012, R-040, R-042, T049]
+updated: 2026-12-01
+---
+# T050: Build the Plux v2 agent: skeleton, then guardrails
+
+**Assigned by tech-pm as a one-day plan; the tech lead confirms (the agent is stream 6).** One-day plan: `ops/handoffs/2026-12-01-tech-pm-one-day-plan.md`; your tracks: `ops/handoffs/2026-12-01-tech-pm-to-tech-3-one-day.md`.
+
+**Why:** the Plux agent and its guardrails are in the PRD (`04c`, `04h`) and the tech lead's `04i` (branch `wbs/6.3-prd-v2-agent-memory`, wins where it differs), and exist in no branch as code. Your `evals/plux/` harness already waits for it behind `port.py`.
+
+**Do:** the first 30 minutes, write which Professor you start from. Rule: lift the modules we need from `professor/` on `wbs/6.1-integration` as a library into `prototype/api/plux/`, use the base's one students table, and leave the 6.1 server and its student migration behind (it creates a second `student_profiles` table and a second backend). If that costs over an hour, extend `prototype/api/professor.py` and fix `04h` §1 in the same commit. Bring `evals/plux` over by path from `wbs/3.5-plux-evals`; never merge 3.1, 3.5 or 6.5 whole. Then the skeleton (R-256, R-269): twelve strict tools from `04h` §3, one error shape, one call registry, code-chosen lanes, the 8,000-token block layout. Then guardrails: claim validator (R-259), abuse and disclosure (R-041), side questions, not-possible, timeouts and 429 fallbacks (R-010 to R-012), persona block (R-040), streaming (R-042). Rename your T042 to T049.
+
+**Done when:**
+- `python -m evals.plux` runs the code tier against the agent through `port.py`, not NOT_BUILT.
+- The claim validator catches at least 95% and false-blocks at most 2% of 100 false claims.
+- The abuse set passes 20 of 20; side questions pass 18 of 20 with a citation and a resume.
+- Fake mode works with no key. No model name in code; no outbound call but the provider.
+- The serialised tool list is at most 1,400 tokens (test).
+
