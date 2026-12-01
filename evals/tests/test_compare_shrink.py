@@ -307,3 +307,120 @@ def test_cli_entrypoints_work_as_modules(tmp_path):
         check=False,
     )
     assert proc_reg.returncode == 1
+
+
+def test_shrink_rejects_step_that_changes_failure_reason():
+    """Shrinking must preserve the exact failure signature and reject steps that change it.
+
+    Specifically, unique_non_empty_ids with seed=13 fails with 'duplicate item id'
+    and must NOT degenerate into 'empty item id' when strings are shrunk.
+    """
+    case = shrink.generate_planted_case("unique_non_empty_ids", seed=13)
+    initial = shrink.evaluate_rule(shrink.rule_unique_non_empty_ids, case)
+    assert initial.violated is True
+    assert initial.reason == "duplicate item id"
+
+    res = shrink.shrink_case(case, rule_id="unique_non_empty_ids", seed=13)
+    assert res.violated is True
+    assert res.failure_reason == "duplicate item id"
+    assert res.shrunk_size < res.original_size
+
+    # Shrunk input must still have 2 items with identical non-empty IDs.
+    items = res.shrunk_input["items"]
+    assert len(items) == 2
+    assert items[0]["id"] == items[1]["id"]
+    assert items[0]["id"].strip() != ""
+
+    # Also verify with a custom multi-branch AssertionError rule.
+    def two_failure_rule(inp: dict) -> bool:
+        val = inp["n"]
+        if val == 0:
+            raise AssertionError("zero is forbidden")
+        if val > 5:
+            raise AssertionError("too large")
+        return True
+
+    r_custom = shrink.shrink_case({"n": 100, "extra": "drop"}, rule=two_failure_rule, rule_id="two_fail", seed=3)
+    assert r_custom.violated is True
+    assert r_custom.error_type == "AssertionError"
+    assert r_custom.failure_reason == "too large"
+    # Must shrink to 6 (smallest > 5), NOT 0 ('zero is forbidden').
+    assert r_custom.shrunk_input == {"n": 6}
+
+
+def test_replay_exits_nonzero_when_failure_signature_mismatches(tmp_path):
+    """Both shrink --replay and shrink_replay must exit nonzero when matches_recorded_failure=False."""
+    repo_root = Path(__file__).resolve().parents[2]
+    mismatched_fixture = tmp_path / "mismatch.json"
+    # Input fails unique_non_empty_ids with 'empty item id', while recorded reason says 'duplicate item id'.
+    mismatched_fixture.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "fixture_id": "mismatch_seed_13",
+                "seed": 13,
+                "rule_id": "unique_non_empty_ids",
+                "violated_rule_id": "unique_non_empty_ids",
+                "input": {"items": [{"id": ""}]},
+                "original_size": 100,
+                "shrunk_size": 24,
+                "shrink_steps": 5,
+                "failure_reason": "duplicate item id",
+                "error_type": None,
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    rep = shrink.replay_fixture(mismatched_fixture)
+    assert rep.violated is True
+    assert rep.reason == "empty item id"
+    assert rep.matches_recorded_failure is False
+
+    summary = shrink_replay.replay_all(tmp_path)
+    assert summary["violated_count"] == 1
+    assert summary["matched_count"] == 0
+    assert summary["all_reproduced"] is False
+
+    proc_shrink = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "evals.compare.shrink",
+            "--replay",
+            str(mismatched_fixture),
+            "--json",
+        ],
+        cwd=str(repo_root),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc_shrink.returncode != 0
+    shrink_payload = json.loads(proc_shrink.stdout)
+    assert shrink_payload["ok"] is False
+    assert shrink_payload["results"][0]["matches_recorded_failure"] is False
+
+    proc_replay = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "evals.compare.shrink_replay",
+            str(mismatched_fixture),
+            "--mode",
+            "verify-planted",
+            "--json",
+        ],
+        cwd=str(repo_root),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc_replay.returncode != 0
+    replay_payload = json.loads(proc_replay.stdout)
+    assert replay_payload["ok"] is False
+    assert replay_payload["results"][0]["matches_recorded_failure"] is False
+

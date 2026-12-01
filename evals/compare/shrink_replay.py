@@ -32,12 +32,14 @@ def replay_all(
 ) -> dict[str, Any]:
     """Replay all fixtures in ``fixtures_dir`` and return a structured summary."""
     results = replay_directory(fixtures_dir, registry=registry, rules=rules)
-    reproduced = [r for r in results if r.violated]
+    violated = [r for r in results if r.violated]
+    reproduced = [r for r in results if r.violated and r.matches_recorded_failure]
     passed = [r for r in results if r.passed]
     return {
         "fixtures_dir": str(fixtures_dir),
         "total": len(results),
-        "violated_count": len(reproduced),
+        "violated_count": len(violated),
+        "matched_count": len(reproduced),
         "passed_count": len(passed),
         "all_reproduced": bool(results) and len(reproduced) == len(results),
         "all_passed": bool(results) and len(passed) == len(results),
@@ -84,7 +86,7 @@ def main(argv: list[str] | None = None) -> int:
         results = replay_directory(target)
 
     if args.mode == "verify-planted":
-        ok = bool(results) and all(r.violated for r in results)
+        ok = bool(results) and all(r.violated and r.matches_recorded_failure for r in results)
     else:
         ok = bool(results) and all(r.passed for r in results)
 
