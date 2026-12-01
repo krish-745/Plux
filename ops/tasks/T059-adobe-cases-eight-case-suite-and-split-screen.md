@@ -61,3 +61,7 @@ Runtime `9f9d64fe` closes the question-selection gap in that replay. For synthet
 ## Goal change replay, 2026-12-01
 
 Runtime `6dae39d3` replays AI engineer → Software engineer → AI engineer twice on the same seeded learner after a simulated week. Each request writes a new plan version and a change reason naming both goals. The replay reads the profile, evidence ledger, skill states and plans back from SQLite. Both plans pass the independent verifier, and the return to AI restores the original plan. The higher-studies runway and sourced dates still need a separate fixture.
+
+## First-plan and infeasible request replay, 2026-12-01
+
+Runtime `3b14a825` exercises the empty-plan route for a synthetic learner with an existing profile. Choosing a goal after the API offers that first step writes a plan that passes the independent verifier. A synthetic one-credit cap conflicting with existing registration produces a typed `409` with the cap identifier. An injected solver timeout produces a distinct `503`. Both preserve the profile and empty plan state. A repeat request to move the registered course returns the same `409` and names its verified current placement as the nearest option.
