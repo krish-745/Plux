@@ -5,7 +5,6 @@ import argparse
 import json
 import os
 import re
-import sys
 import tempfile
 from collections import Counter, defaultdict, deque
 from pathlib import Path
