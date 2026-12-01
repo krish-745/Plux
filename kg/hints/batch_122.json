@@ -1,0 +1,202 @@
+{
+ "g_gate_numeric3_0051": {
+  "nudge": "Track p through each pass, adding it to s before p is multiplied.",
+  "step": "Start with p equal to 1. Each pass adds p to s, then multiplies p by 3. Stop once p reaches the bound, and sum every value that was added."
+ },
+ "g_gate_numeric3_0052": {
+  "nudge": "This loop is the subtractive Euclidean algorithm. Count every subtraction.",
+  "step": "Track a and b with each subtraction and count the steps. The loop ends when a and b are equal. Add that common value to the step count."
+ },
+ "g_gate_numeric3_0053": {
+  "nudge": "Each pass has two decrements, one explicit and one from the post-decrement in the test.",
+  "step": "Each pass subtracts 2 from x and counts it. Then the test x-- > 3 runs and lowers x again. Track x and the count until the test fails."
+ },
+ "g_gate_numeric3_0054": {
+  "nudge": "The && stops evaluating once its left side is false, so check whether b still increments.",
+  "step": "Each pass first checks a < 6. Only when that is true does ++b run. Every even value of b increments a. Track a, b and cnt until a reaches the limit."
+ },
+ "g_gate_numeric3_0055": {
+  "nudge": "C evaluates a chained comparison left to right, so each step yields 0 or 1 before the next.",
+  "step": "Evaluate the inner comparison first. Its result, 0 or 1, is then compared with the outer operand. Do this for both parts, then add them."
+ },
+ "g_gate_numeric3_0056": {
+  "nudge": "Relational operators are left-associative, so the first comparison gives a number, not a true or false value.",
+  "step": "Compute the first comparison, which gives 1 or 0. Then compare that result with the third value. The answer is the result of the second comparison."
+ },
+ "g_gate_numeric3_0057": {
+  "nudge": "If the left side of || is true, the right side is not evaluated at all.",
+  "step": "Check x > 0 first. It is true, so the increment on y is skipped. Compute r from that result, then the final sum with y unchanged."
+ },
+ "g_gate_numeric3_0058": {
+  "nudge": "Watch which side of each logical operator runs. A zero left side of && skips its right side.",
+  "step": "Evaluate a && ++b first. Because a is zero, ++b does not run. The || then evaluates its right side, which does run ++c. Compute r, then the total."
+ },
+ "g_gate_numeric3_0059": {
+  "nudge": "&& binds tighter than ||, and a nonzero left operand of || skips everything after it.",
+  "step": "Group the expression by precedence. Check whether the first operand of || is nonzero. If it is, no increment in the right part happens."
+ },
+ "g_gate_numeric3_0060": {
+  "nudge": "Short-circuiting decides which increments run. Check each operand in order.",
+  "step": "The first ! operand is zero, so the next && is skipped. Evaluate b++ and ++a in order on the remaining term, tracking each new value."
+ },
+ "g_gate_numeric3_0061": {
+  "nudge": "&& binds tighter than ||. Track which increments happen and which are skipped.",
+  "step": "Group the expression as (--a && ++b) followed by || (++c && b++). Evaluate left to right, and skip any part once the result is decided. Record all four final values."
+ },
+ "g_gate_numeric3_0062": {
+  "nudge": "A post-decrement tests the old value, but the variable keeps the new value.",
+  "step": "The a-- test uses the old value of a, then lowers it. Decide whether the right side of || runs. Then record a, b and c after the last step."
+ },
+ "g_gate_numeric3_0063": {
+  "nudge": "Comparison operators bind tighter than equality, and || skips its right side when the left is true.",
+  "step": "Evaluate x > y first, then compare that result with 1. If it is true, ++z makes the left side of || true, so y-- does not run. Track z and y."
+ },
+ "g_gate_numeric3_0064": {
+  "nudge": "Each position is equally likely, so the average is the mean of the comparison counts.",
+  "step": "A key at position k needs k comparisons. Average those counts over all 27 positions. The sum of the first n integers has a closed form."
+ },
+ "g_gate_numeric3_0065": {
+  "nudge": "For a key that is always present, the expected count is the mean of 1 through n.",
+  "step": "With uniform probability, the expected count is the mean position. Use the closed form for the sum of 1 through n, then divide by n."
+ },
+ "g_gate_numeric3_0066": {
+  "nudge": "The best case is found at the first element and the worst case at the last one.",
+  "step": "The best case stops at the first element and the worst at the last. For the sum over all successful positions, use the sum of 1 through n. Add the three quantities."
+ },
+ "g_gate_numeric3_0067": {
+  "nudge": "The expected value mixes two cases, each weighted by its probability.",
+  "step": "Split the search into the present case and the absent case. Find the expected count for each, weight each by its probability, and add."
+ },
+ "g_gate_numeric3_0068": {
+  "nudge": "Weight each case by its probability and add the two parts.",
+  "step": "Present case: the average position count, weighted by one half. Absent case: n comparisons, weighted by one half. Add the two weighted parts."
+ },
+ "g_gate_numeric3_0069": {
+  "nudge": "A key between two entries stops at the first entry that is not smaller than it.",
+  "step": "List which keys stop at each index. Count the comparisons for each key. Add the counts over all keys in the range, then divide by the number of keys."
+ },
+ "g_gate_numeric3_0070": {
+  "nudge": "Each element has its own probability, so weight each count by that probability.",
+  "step": "Element i takes i comparisons and is searched with probability i over 10. Add the products over all elements, using the closed form for the sum of squares."
+ },
+ "g_gate_numeric3_0071": {
+  "nudge": "Weight each position's comparison count by its query probability.",
+  "step": "Position i is queried with probability (11 minus i) over 55. Multiply i by that probability and add over all positions."
+ },
+ "g_gate_numeric3_0072": {
+  "nudge": "The sum of i over 2 to the power i has a known closed form.",
+  "step": "Add the weighted terms for i from 1 to 5, then add the last position's term. Simplify the partial sum, then reduce the final fraction."
+ },
+ "g_gate_numeric3_0073": {
+  "nudge": "Count the leaves of the decision tree, which equals the number of possible orderings.",
+  "step": "The leaves must cover every permutation of the elements. Find the smallest height h where 2 to the power h reaches that count."
+ },
+ "g_gate_numeric3_0074": {
+  "nudge": "The leaves must cover every permutation, so the factorial sets the minimum leaf count.",
+  "step": "Compute the factorial of 6. Find the smallest height h where 2 to the power h reaches that count. That height is the lower bound."
+ },
+ "g_gate_numeric3_0075": {
+  "nudge": "Unused slots are the gap between the leaf capacity and the number of permutations.",
+  "step": "Compute 5 factorial. Find the smallest height h with 2 to the power h at least that count. Subtract the factorial from 2 to the power h."
+ },
+ "g_gate_numeric3_0076": {
+  "nudge": "Find the powers of two that bracket 9 factorial.",
+  "step": "Compute 9 factorial. Compare it with consecutive powers of two until you find the first one at least as large. Its exponent is the answer."
+ },
+ "g_gate_numeric3_0077": {
+  "nudge": "Fixing the relative order of some elements divides the number of permutations by a factorial.",
+  "step": "Count the orderings left after fixing the three elements. Find the smallest height h where 2 to the power h reaches that count."
+ },
+ "g_gate_numeric3_0078": {
+  "nudge": "Interleavings of two sorted lists are counted by a binomial coefficient.",
+  "step": "Compute the binomial coefficient for choosing positions in the merged list. Find the smallest height h where 2 to the power h reaches that count."
+ },
+ "g_gate_numeric3_0079": {
+  "nudge": "Use powers of two to bracket the factorial of 12.",
+  "step": "Compute 12 factorial. Find the first power of two that is at least that value. Its exponent is the lower bound."
+ },
+ "g_gate_numeric3_0080": {
+  "nudge": "Consistent orders of sorted blocks divide the factorial by the factorials of the block sizes.",
+  "step": "Divide 10 factorial by the factorials of the three block sizes. Find the smallest height h with 2 to the power h at least that count."
+ },
+ "g_gate_numeric3_0081": {
+  "nudge": "Find the largest n whose factorial still fits within the bound.",
+  "step": "Compare n factorial with 2 to the power 16 for increasing n. Keep the largest n that still fits."
+ },
+ "g_gate_numeric3_0082": {
+  "nudge": "Check each row of the truth table for both parts of the conjunction.",
+  "step": "Evaluate the biconditional and the disjunction in each of the four rows. Count the rows where both parts are true."
+ },
+ "g_gate_numeric3_0083": {
+  "nudge": "Build a truth table and check whether every row is true.",
+  "step": "Check each of the four rows for both implications and their biconditional. A formula true in every row is a tautology."
+ },
+ "g_gate_numeric3_0084": {
+  "nudge": "Count the rows where both implications hold together.",
+  "step": "For each of the eight rows, evaluate both implications. Count the rows where both are true."
+ },
+ "g_gate_numeric3_0085": {
+  "nudge": "Check every row of the eight, since the formula is an implication.",
+  "step": "For each row, evaluate the antecedent and the consequent. Count the rows where the whole implication is true."
+ },
+ "g_gate_numeric3_0086": {
+  "nudge": "Check each truth assignment of p, q and r against both sides.",
+  "step": "Evaluate the inner implication and the conjunction in each row. Then check the outer implication. Count the rows where it is true."
+ },
+ "g_gate_numeric3_0087": {
+  "nudge": "Compare the two sides of the biconditional on all rows.",
+  "step": "Evaluate both sides of the biconditional on each of the eight rows. Count the rows where they agree."
+ },
+ "g_gate_numeric3_0088": {
+  "nudge": "Count rows over four variables that make both implications true.",
+  "step": "Evaluate both implications in each of the sixteen rows. Count the rows where both are true."
+ },
+ "g_gate_numeric3_0089": {
+  "nudge": "An implication fails only when its antecedent is true and its consequent false.",
+  "step": "For each row, find where the antecedent is true and the consequent is false. Count those failing rows, then subtract from sixteen."
+ },
+ "g_gate_numeric3_0090": {
+  "nudge": "Exclusive or is true when exactly one of its two sides is true.",
+  "step": "Evaluate both sides in each of the sixteen rows. Count the rows where exactly one of the two sides is true."
+ },
+ "g_gate_numeric3_0091": {
+  "nudge": "The order of an element in a cyclic group is n divided by the gcd of the element and n.",
+  "step": "Compute the gcd of the element with the group order. Divide the group order by that gcd."
+ },
+ "g_gate_numeric3_0092": {
+  "nudge": "Generators of a cyclic group are counted by Euler's totient.",
+  "step": "Count the elements a with gcd(a, 18) equal to 1. That count is the totient of 18. Match it to the options."
+ },
+ "g_gate_numeric3_0093": {
+  "nudge": "Two separate counts are needed: the order of one element and the number of generators.",
+  "step": "The order of the element is the group order over the gcd of the element and the group order. The number of generators is the totient of the group order. Add the two values."
+ },
+ "g_gate_numeric3_0094": {
+  "nudge": "Each divisor d of n gives phi(d) elements of order d in a cyclic group.",
+  "step": "Check that 15 divides 45. Then count the generators of the unique subgroup of order 15 using Euler's totient."
+ },
+ "g_gate_numeric3_0095": {
+  "nudge": "The subgroup is cyclic, so count its generators with the totient of its order.",
+  "step": "Find the order of 6 in the group of order 36. The subgroup it generates is cyclic with that order. Count its generators with the totient."
+ },
+ "g_gate_numeric3_0096": {
+  "nudge": "Count the generators of the group with Euler's totient.",
+  "step": "Factor 60 into prime powers. Apply the product formula for the totient over each prime power, then multiply the results."
+ },
+ "g_gate_numeric3_0097": {
+  "nudge": "Elements of a given order in a cyclic group are counted by the totient of that order.",
+  "step": "Count the elements of order 14 and of order 21 separately, each with the totient of its order. The two sets are disjoint, so add the counts."
+ },
+ "g_gate_numeric3_0098": {
+  "nudge": "The order of a direct product element is the least common multiple of its component orders.",
+  "step": "Find the order of each component in its own cyclic group. Take the least common multiple of the two orders."
+ },
+ "g_gate_numeric3_0099": {
+  "nudge": "Subgroups of a cyclic group correspond to the divisors of its order.",
+  "step": "Count the divisors of 48 for the number of subgroups. Count the generators with the totient of 48. Add the two counts."
+ },
+ "g_gate_numeric3_0100": {
+  "nudge": "Track each deque operation at its end, and keep the order from front to back.",
+  "step": "Apply the operations in sequence, adding at the front or back as stated. A pop removes the front element. Then compute the weighted sum by position."
+ }
+}
