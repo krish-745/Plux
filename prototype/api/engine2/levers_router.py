@@ -4,35 +4,63 @@ POST /api/engine2/{sid}/levers/{kind}   {value, ...}  -> the change card and the
 GET  /api/engine2/{sid}/plan-or-blocked [?goal=G-ID]  -> the plan, "no plan yet" with a first step, or 409 + blocked
 
 The blocked body is 04h section 2: {"error": "blocked", "detail": {blocked_by, rule_text, nearest}}. No model is
-involved. The planner's database is a dependency (`planner_session`), so tests hand it a throwaway one.
+involved. The planner's database is a dependency (`planner_session`), so tests hand it a throwaway one. If the
+prototype's database has no planner tables the routes answer 503 instead of creating them.
 """
 
 from __future__ import annotations
 
 from collections.abc import Iterator
+from functools import lru_cache
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
-from sqlalchemy import select
+from sqlalchemy import Engine, create_engine, inspect, select
 from sqlalchemy.orm import Session
 
-from app.db import session_factory
+from app.db import make_engine
 from app.domain import PlanRequest
 from app.graph.store import GraphStore
-from app.models import Plan, Student
+from app.models import Base, Plan, Student
 from app.planner import cases
 from app.planner.problem import build_problem
 from app.planner.transcript import grades_of, study_plan
+from prototype.api.config import get_p1_settings
 
 router = APIRouter(prefix="/api/engine2", tags=["engine2"])
 
 KINDS = ("study_time", "credits", "offering", "skill_score", "goal")
 
 
+NOT_WIRED = "planner store not wired into the prototype yet"
+
+
+@lru_cache(maxsize=2)
+def _engine(url: str) -> Engine:
+    if url.startswith("postgresql"):  # a database that is down must answer 503 fast, not hang the request
+        return create_engine(url, future=True, connect_args={"connect_timeout": 3})
+    return make_engine(url)
+
+
+def planner_store_url() -> str:
+    """The database the prototype runs on, as SQLAlchemy writes it (the psycopg 3 driver)."""
+    url = get_p1_settings().database_url
+    return url.replace("postgresql://", "postgresql+psycopg://", 1) if url.startswith("postgresql://") else url
+
+
 def planner_session() -> Iterator[Session]:
-    session = session_factory()()
+    """A session on the prototype's own database, read-only in effect. If the planner's tables are not there,
+    the answer is 503: this route never creates tables in a shared database."""
+    engine = _engine(planner_store_url())
+    try:
+        present = set(inspect(engine).get_table_names())
+    except Exception as exc:  # unreachable database, unknown driver
+        raise HTTPException(503, NOT_WIRED) from exc
+    if not set(Base.metadata.tables) <= present:
+        raise HTTPException(503, NOT_WIRED)
+    session = Session(engine, expire_on_commit=False)
     try:
         yield session
     finally:

@@ -97,3 +97,37 @@ def test_plan_or_blocked_when_nothing_fits(api: TestClient, session: Session, gr
     assert r.status_code == 409
     blocked_shape(r.json())
     assert "items" not in r.json() and r.json()["detail"]["nearest"]
+
+
+# --- the real prototype app, on the database it really uses --------------------------------------------------
+
+
+def _real_store_without_planner_tables() -> bool:
+    try:
+        from sqlalchemy import inspect
+
+        from app.models import Base
+        engine = levers_router._engine(levers_router.planner_store_url())
+        return not set(Base.metadata.tables) <= set(inspect(engine).get_table_names())
+    except Exception:
+        return False  # database down: the other test below still covers the unreachable case
+
+
+def test_real_app_says_503_when_the_planner_store_is_not_wired() -> None:
+    """Read-only against the prototype's own DATABASE_URL: nothing is created or written."""
+    if not _real_store_without_planner_tables():
+        pytest.skip("Postgres is down, or the planner tables are wired in (then the sqlite-backed tests cover it)")
+    from prototype.api.main import app
+    client = TestClient(app)  # no lifespan: the route does not need the engine's world
+    get = client.get("/api/engine2/S026/plan-or-blocked")
+    post = client.post("/api/engine2/S026/levers/study_time", json={"value": 0.5})
+    for r in (get, post):
+        assert r.status_code == 503 and r.json() == {"detail": levers_router.NOT_WIRED}
+
+
+def test_503_when_the_database_cannot_be_reached(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(levers_router, "planner_store_url", lambda: "postgresql+psycopg://x:y@127.0.0.1:1/none")
+    app = FastAPI()
+    app.include_router(levers_router.router)
+    r = TestClient(app).get("/api/engine2/S026/plan-or-blocked")
+    assert r.status_code == 503 and r.json() == {"detail": levers_router.NOT_WIRED}
