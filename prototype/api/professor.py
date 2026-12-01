@@ -301,6 +301,12 @@ def route(t: Turn) -> None:
     if (TYPED_YES.search(t.text) or TYPED_NO.search(t.text)) and t.mode == "main" and t.modality != "speech":
         t.intent, t.route_source = ("approve_change" if TYPED_YES.search(t.text) else "decline_change"), "rules"
         return  # 6.4: a typed yes / no answers the open change card; handle() checks one is open
+    if t.mode == "main" and len(t.text.split()) <= 6 and _asked_which_goal(t):
+        from prototype.api.engine import world
+
+        if goals_named(world(), t.text):  # the answer to "which goal?": a plan change, by rules
+            t.intent, t.route_source = "plan_request", "rules"
+            return
     for name, pat in RULES:
         if pat.search(t.text):
             t.intent, t.route_source = name, "rules"
@@ -784,12 +790,50 @@ def hours_change(w: World, t: Turn, v: float, unit: str | None) -> dict:
     return change_reply(w, t, "set_hours", {"hours_per_week": week}, f"set your weekly hours to {_fmt(week)}{said}")
 
 
+# 6.4 (1 Dec, lab: "wanna become a product guy" got "not on file"): the words students use for each goal, beside the
+# goal's own name and id. Whole words only. A message naming more than one goal gets a choice, never a guess.
+GOAL_WORDS = {
+    "GOAL_SDE": r"software|sde|swe|developer|dev|coder|coding|programmer|backend|frontend|full[- ]?stack|placements?",
+    "GOAL_FOUNDER": r"product|pm|apm|product manager|founder|start[- ]?up|entrepreneur\w*|business|own (company|venture)",
+    "GOAL_AI": r"ai|ml|machine learning|data scien\w*|deep learning|llm|data analyst",
+    "GOAL_DESIGNER": r"design\w*|ux|ui|ui/ux|figma|visual",
+    "GOAL_HIGHER_STUDIES": r"higher stud\w*|masters|ms|m\.?tech|phd|gre|gate|research|abroad",
+    "GOAL_FINANCE": r"finance|financial|consult\w*|mba|banking|investment|ib|cfa|quant",
+    "GOAL_CIVIL_SERVICES": r"civil services?|upsc|ias|ips|ifs|government|govt|cse exam",
+}
+
+
+ASKED_GOAL = re.compile(r"which goal you'd switch to|which of these do you mean|these are the ones i can plan for|"
+                        r"i can switch you to|which of these sounds closest", re.I)
+
+
+def _asked_which_goal(t: Turn) -> bool:
+    """The Professor's last main-line reply asked the student to pick a goal."""
+    try:
+        last = next((r for r in reversed(recent_turns(t.sid, 2)) if r["role"] == "professor"), None)
+    except Exception:  # noqa: BLE001
+        return False
+    return bool(last and ASKED_GOAL.search(last["text"] or ""))
+
+
+def goals_named(w: World, text: str) -> list[str]:
+    """Goal ids the message names, by the goal's name, its id or the everyday words for it (GOAL_WORDS)."""
+    out = []
+    for g in w.kg.goals.values():
+        pat = rf"\b({re.escape(g.name)}|{re.escape(g.id.split('_', 1)[1].replace('_', ' '))}"
+        pat += (f"|{GOAL_WORDS[g.id]}" if g.id in GOAL_WORDS else "") + r")\b"
+        if re.search(pat, text, re.I):
+            out.append(g.id)
+    return out
+
+
 def plan_request(w: World, t: Turn, ctx: dict) -> dict:
     code = re.search(r"\b[A-Z]{2,3}\d{2,3}\b", t.text)
     switching = SWITCH_GOAL.search(t.text) is not None  # 6.4: naming a goal ("less time for SDE") is not a switch
-    goal = next((g for g in w.kg.goals.values()
-                 if re.search(rf"\b({re.escape(g.name)}|{re.escape(g.id.split('_', 1)[1])})\b", t.text, re.I)),
-                None) if switching else None
+    if not switching and len(t.text.split()) <= 6 and _asked_which_goal(t):
+        switching = True  # 6.4 (1 Dec, lab): "product or founder" as the answer to "which goal?" is the switch
+    matches = goals_named(w, t.text) if switching else []
+    goal = w.kg.goals[matches[0]] if len(matches) == 1 else None
     hc = hours_claim(t.text)
     hours = _hours_asked(t.text)
     option = re.search(r"\boption\s+([ab])\b", t.text, re.I)
@@ -809,10 +853,15 @@ def plan_request(w: World, t: Turn, ctx: dict) -> dict:
             return reply("words", f"{goal.name} is already your goal.", intent=t.intent)
         return change_reply(w, t, "change_goal", {"goal_id": goal.id},
                             f"switch your goal to {goal.name}; what you've proven carries over")
-    if switching and re.search(r"\bgoal\b", t.text, re.I):  # a switch to a goal that isn't on file: say which are
-        return reply("words", "That isn't one of the goals I have on file. I can switch you to "
-                     + ", ".join(g.name for g in w.kg.goals.values() if g.id != ctx["student"]["goal_id"])
-                     + ". Which one?", intent=t.intent)
+    if switching and (matches or re.search(r"\bgoal\b", t.text, re.I)):  # unclear or not on file: one tap to pick
+        mine = ctx["student"]["goal_id"]
+        offer = [g for g in w.kg.goals.values() if g.id != mine and (not matches or g.id in matches)]
+        said = ("Which of these do you mean? " if len(matches) > 1 else
+                "I don't have that goal on file. These are the ones I can plan for: ")
+        return reply("words", said + ", ".join(g.name for g in offer) + ". Tap one and I'll show you the change first.",
+                     intent=t.intent,
+                     actions=[{"type": "ask", "label": g.name, "payload": {"text": f"switch my goal to {g.name}"}}
+                              for g in offer])
     if hc is not None:
         return hours_change(w, t, *hc)
     if hours is not None and re.search(r"\b(hours?|hrs?)\b", t.text, re.I):

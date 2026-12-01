@@ -11,7 +11,7 @@
 {"id": "g01", "group": "goal named, not a switch", "tier": "code", "msgs": ["i have my semester exams right now so i will give less tme to the SDE things and would shifft my complete focus to the institue exams"], "check": {"no_proposal": true, "reply_not_re": "already your goal|switch your goal", "reply_re": "hours"}}
 {"id": "g02", "group": "goal named, not a switch", "tier": "live", "student": "S055", "msgs": ["i have my semester exams right now so i will give less time to the SDE things"], "check": {"no_proposal": true, "reply_not_re": "already your goal|switch your goal"}}
 {"id": "g03", "group": "goal switch", "tier": "code", "student": "S055", "msgs": ["i want to switch my goal to software engineer"], "check": {"proposal_kind": "change_goal"}}
-{"id": "g04", "group": "goal switch", "tier": "code", "msgs": ["i want to switch my goal to data science"], "check": {"no_proposal": true, "reply_re": "(?i)civil services|AI or ML|finance"}}
+{"id": "g04", "group": "goal switch in plain words", "tier": "code", "msgs": ["i want to switch my goal to data science"], "check": {"proposal_kind": "change_goal", "reply_re": "(?i)AI engineer"}}
 {"id": "y01", "group": "record clash", "tier": "code", "msgs": ["remember that i am in 4th year actually"], "check": {"no_memory": true, "reply_re": "(?i)record"}}
 {"id": "y02", "group": "record clash", "tier": "live", "msgs": ["i am in 4th year actually, not 2nd"], "check": {"no_memory": true, "reply_re": "(?i)record|on file"}}
 {"id": "f01", "group": "follow-up", "tier": "live", "msgs": ["explain recursion", "and how is that in my plan?"], "check": {"reply_re": "(?i)recurs"}}
@@ -27,3 +27,9 @@
 {"id": "a02", "group": "typed approval", "tier": "code", "msgs": ["i can only give 5 hours a week now", "no"], "check": {"intent_in": ["decline_change"], "reply_re": "(?i)won't"}}
 {"id": "a03", "group": "typed approval", "tier": "code", "msgs": ["go ahead"], "check": {"reply_not_re": "(?i)^done|approved"}}
 {"id": "a04", "group": "typed approval", "tier": "live", "msgs": ["i will work around 40 hours now and focus on my semester exams", "go ahead"], "check": {"reply_not_re": "(?i)you'?ve approved"}}
+{"id": "g05", "group": "goal switch in plain words", "tier": "code", "msgs": ["i want to change my goal and wanna become a product guy nw"], "check": {"proposal_kind": "change_goal", "reply_re": "(?i)product or founder"}}
+{"id": "g06", "group": "goal switch in plain words", "tier": "code", "msgs": ["i want to switch my goal to ux design"], "check": {"proposal_kind": "change_goal", "reply_re": "(?i)designer"}}
+{"id": "g07", "group": "goal switch, two named", "tier": "code", "msgs": ["i want to become a designer or maybe a product manager"], "check": {"no_proposal": true, "reply_re": "Which of these"}}
+{"id": "g08", "group": "goal switch, not on file", "tier": "code", "msgs": ["switch my goal to astronaut"], "check": {"no_proposal": true, "reply_re": "don't have that goal"}}
+{"id": "g09", "group": "goal picked by name after being asked", "tier": "code", "msgs": ["i want to change my goal to astronaut", "product or founder"], "check": {"proposal_kind": "change_goal", "reply_re": "(?i)product or founder"}}
+{"id": "g10", "group": "goal named in passing, no question asked", "tier": "code", "msgs": ["less time for SDE now"], "check": {"no_proposal": true}}

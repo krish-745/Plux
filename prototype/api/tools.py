@@ -46,7 +46,8 @@ TIER = {"search_notes": "read", "look_up": "read", "recall": "read", "check_chan
         "list_open": "read", "request_decision": "propose"}  # the last two only on speech turns (Part 5 v3 §5.7)
 
 _PAYLOAD = {"type": "object", "description": "reject_course: {code}; choose_option: {choice: A|B, topic}; "
-            "set_hours: {hours_per_week}; change_goal: {goal_id}"}
+            "set_hours: {hours_per_week}; change_goal: {goal_id}, one of GOAL_SDE, GOAL_FOUNDER (product or founder), "
+            "GOAL_AI, GOAL_DESIGNER, GOAL_HIGHER_STUDIES, GOAL_FINANCE, GOAL_CIVIL_SERVICES"}
 
 DEFINITIONS = sorted([
     {"name": "check_change", "description": "Dry-run a plan change on a copy of the student: is it allowed, what would "
@@ -187,6 +188,22 @@ def run(ctx: Ctx, name: str, args: dict) -> dict:
     return out
 
 
+def _goal_payload(ctx: Ctx, kind: str, payload: dict | None) -> dict:
+    """6.4 (1 Dec, lab): the model sent change_goal {goal_id: "GOAL_PRODUCT_OR_FOUNDER"}, an id it made up from the
+    name, and then told the student the goal didn't exist. A goal given by its name, or an id that names one goal,
+    becomes the real id; anything else is passed on and refused by the preview as before."""
+    payload = dict(payload or {})
+    gid = str(payload.get("goal_id") or "")
+    if kind != "change_goal" or not gid or gid in ctx.w.kg.goals:
+        return payload
+    from prototype.api.professor import goals_named
+
+    named = goals_named(ctx.w, gid.replace("GOAL_", "").replace("_", " "))
+    if len(named) == 1:
+        payload["goal_id"] = named[0]
+    return payload
+
+
 class _Impl:
     @staticmethod
     def search_notes(ctx: Ctx, query: str) -> dict:
@@ -246,6 +263,7 @@ class _Impl:
 
         if kind not in KINDS:
             return {"error": f"kind must be one of {KINDS}"}
+        payload = _goal_payload(ctx, kind, payload)
         pv = ctx.w.preview(ctx.sid, kind, payload or {})
         if not pv["valid"]:
             return {"valid": False, "blocked_by": pv.get("blocked_by"), "nearest": pv.get("nearest")}
@@ -259,6 +277,7 @@ class _Impl:
 
         if kind not in KINDS:
             return {"error": f"kind must be one of {KINDS}"}
+        payload = _goal_payload(ctx, kind, payload)
         out = proposals.create(ctx.w, ctx.sid, kind, payload or {}, origin=ctx.origin, reason=str(reason)[:200],
                                thread_id=(ctx.thread or {}).get("id"), request_text=ctx.request_text,
                                untrusted=ctx.untrusted)
