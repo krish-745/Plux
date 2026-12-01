@@ -2800,6 +2800,41 @@
         }
       }
     },
+    "generated": {
+      "total": 126,
+      "passing": 126,
+      "failing": 0,
+      "rules": {
+        "schema": {
+          "count": 0,
+          "ids": []
+        },
+        "mcq_options": {
+          "count": 0,
+          "ids": []
+        },
+        "mcq_key": {
+          "count": 0,
+          "ids": []
+        },
+        "msq_key": {
+          "count": 0,
+          "ids": []
+        },
+        "numeric_answer": {
+          "count": 0,
+          "ids": []
+        },
+        "needs_figure": {
+          "count": 0,
+          "ids": []
+        },
+        "answer_in_text": {
+          "count": 0,
+          "ids": []
+        }
+      }
+    },
     "pyq": {
       "total": 666,
       "passing": 238,
