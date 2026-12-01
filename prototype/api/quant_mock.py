@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import time
+from contextlib import contextmanager
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import cache, cached_property
@@ -97,9 +98,14 @@ def _now() -> float:
     return time.time()
 
 
-def _check_student(sid: str) -> None:
-    if sid not in world().student_ids:
-        raise HTTPException(404, f"unknown student {sid}")
+@contextmanager
+def _student(sid: str):
+    w = world()
+    # Reset removes some students and clears their attempts under this same lock.
+    with w.lock:
+        if sid not in w.student_ids:
+            raise HTTPException(404, f"unknown student {sid}")
+        yield
 
 
 def _section_summary(section: dict, scenario: dict) -> dict:
@@ -229,16 +235,15 @@ def _validate_action(form: Form, action: Step) -> None:
 @router.get("")
 def form_list(sid: str) -> list[dict]:
     """List the available reported-format forms."""
-    _check_student(sid)
-    return [{"id": form_id, **_state(_form(form_id), None, 0)} for form_id in ("1", "2", "3")]
+    with _student(sid):
+        return [{"id": form_id, **_state(_form(form_id), None, 0)} for form_id in ("1", "2", "3")]
 
 
 @router.get("/{form_id}")
 def get_attempt(sid: str, form_id: FormId) -> dict:
     """Read an attempt without starting the sprint or advancing its saved progress."""
-    _check_student(sid)
     form = _form(form_id)
-    with db.cursor() as cur:
+    with _student(sid), db.cursor() as cur:
         cur.execute("SELECT started_at, form_fingerprint, actions FROM p1_quant_mock WHERE student_id = %s AND form_id = %s",
                     (sid, int(form_id)))
         attempt = cur.fetchone()
@@ -248,9 +253,8 @@ def get_attempt(sid: str, form_id: FormId) -> dict:
 @router.post("/{form_id}")
 def start_attempt(sid: str, form_id: FormId) -> dict:
     """Start once. Repeating the request resumes the same attempt and clock."""
-    _check_student(sid)
     form = _form(form_id)
-    with db.connect(autocommit=False) as conn:
+    with _student(sid), db.connect(autocommit=False) as conn:
         conn.execute(
             "INSERT INTO p1_quant_mock (student_id, form_id, started_at, form_fingerprint) "
             "VALUES (%s, %s, %s, %s) ON CONFLICT DO NOTHING",
@@ -266,12 +270,11 @@ def start_attempt(sid: str, form_id: FormId) -> dict:
 @router.post("/{form_id}/action")
 def submit(sid: str, form_id: FormId, action: Step) -> dict:
     """Accept one answer, skip or quote for the current step. Identical retries return the saved state."""
-    _check_student(sid)
     form = _form(form_id)
     params = (sid, int(form_id))
     entry = action.model_dump()
     # Serialise concurrent requests for this attempt. A failed validation rolls back without advancing.
-    with db.connect(autocommit=False) as conn:
+    with _student(sid), db.connect(autocommit=False) as conn:
         attempt = conn.execute(
             "SELECT started_at, form_fingerprint, actions FROM p1_quant_mock WHERE student_id = %s AND form_id = %s FOR UPDATE", params,
         ).fetchone()

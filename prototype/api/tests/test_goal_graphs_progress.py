@@ -89,19 +89,26 @@ def test_a_submit_reports_what_it_earned_and_the_same_question_never_pays_twice(
     week = client.get("/api/students/S028/plan/week").json()
     for b in [b for b in week["blocks"] if b["assessed"]][:6]:
         d = client.get(f"/api/students/S028/blocks/{b['topic']}").json()
-        right = [q for q in d["questions"] if kg_read.key_for(kg_read.question_id(q["item_id"]))]
-        if not right:
+        q = next((q for q in d["questions"] if q["gradable"] and not q["done"]), None)
+        if q is None:
             continue
-        q = right[0]
-        key = str(kg_read.key_for(kg_read.question_id(q["item_id"]))[1]["answer"])
-        ans = {"answers": [{"item_id": q["item_id"], "response": key, "seconds": 30}]}
-        first = client.post(f"/api/students/S028/blocks/{b['topic']}/answers", json=ans).json()
-        if first["results"][0]["correct"]:
-            assert first["progress"]["earned"] > 0
-            again = client.post(f"/api/students/S028/blocks/{b['topic']}/answers", json=ans)
-            if again.status_code == 200:
-                assert again.json()["progress"]["earned"] == 0
-            return
+        key = kg_read.key_for(q["question_id"])[0]
+        if key.format == "mcq":
+            response = min(key.correct)
+        elif key.format == "msq":
+            response = sorted(key.correct)
+        else:
+            response = str(key.correct)
+        ans = {"answers": [{"item_id": q["item_id"], "response": response, "seconds": 30}]}
+        path = f"/api/students/S028/blocks/{b['topic']}/answers"
+        first = client.post(path, json=ans).raise_for_status().json()
+        assert first["results"][0]["correct"] is True
+        assert first["progress"]["earned"] > 0
+        again = client.post(path, json=ans)
+        assert again.status_code in (200, 400, 409), again.text
+        if again.status_code == 200:
+            assert again.json()["progress"]["earned"] == 0
+        return
     raise AssertionError("no question answered right in the first blocks")
 
 
