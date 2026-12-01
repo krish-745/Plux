@@ -250,7 +250,7 @@ def t3_holds(kg: KnowledgeGraph, states: dict[str, SkillKTState], needed: list[s
     return {k: sorted(w) for k, w in waiting.items() if w}
 
 
-def bridge(micro: str, kg: KnowledgeGraph, s: SkillKTState) -> dict:
+def bridge(micro: str, kg: KnowledgeGraph, s: SkillKTState, fresh: bool = False) -> dict:
     """T3: a check of as many separate questions as checks are left (up to three), answered in one sitting.
 
     Questions come in the catalogue's order (quick formats first on real data) and rotate by the checks already
@@ -265,7 +265,10 @@ def bridge(micro: str, kg: KnowledgeGraph, s: SkillKTState) -> dict:
     # checks ask quick formats only (MCQ, short; product call 2026-11-14); a topic with none falls back to the rest
     quiz = [r for r in quiz if r.format in CHECK_FORMATS] or quiz
     start = s.assessments_taken % len(quiz) if quiz else 0
-    pick = (quiz[start:] + quiz[:start])[:left]
+    pick = quiz[start:] + quiz[:start]
+    if fresh:  # a review (I-502 #4): questions not yet passed on this topic first, then the rest in the same order
+        pick = [r for r in pick if r.id not in s.passed_items] + [r for r in pick if r.id in s.passed_items]
+    pick = pick[:left]
     items = [
         {"id": r.id, "activity": r.activity, "minutes": r.minutes, "passive": False, "format": r.format, "time_basis": r.time_basis}
         for r in pick
@@ -391,7 +394,7 @@ def build_week(
             if st.proficiency_demonstrated and st.next_review_day is not None and st.next_review_day <= today and k in kg.micro
         )
         for _, k in due[: settings.REVIEW_CAP_PER_WEEK]:
-            if add(k, bridge(k, kg, states[k])):
+            if add(k, bridge(k, kg, states[k], fresh=settings.ACTIVE["review_pick"] == "fresh")):
                 reviews.append(k)
     # 1. checks first: nothing may wait on a check that is not in the week. With current courses, each course's
     # checks come inside that course's own share (step 4), ahead of its lessons

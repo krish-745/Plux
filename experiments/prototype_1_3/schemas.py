@@ -54,6 +54,9 @@ class SkillKTState(BaseModel):
     ever_run: bool = False  # has the student ever had three right in a row on this topic
     review_k: int = 0  # steps up the review ladder
     next_review_day: float | None = None  # when a proven topic is next due a check
+    # the app's P1_BELIEF=p2 mode: tech-2's prototype 2 SkillState (IRT ability + FSRS-6 memory) for this topic, as a
+    # dict (prototype/api/mastery_p2.py). None under the engine's own belief, and for a topic never answered.
+    p2: dict | None = None
 
 
 class StudentProfile(BaseModel):
@@ -63,6 +66,10 @@ class StudentProfile(BaseModel):
     cgpa: float
     cgpa_known: bool = True  # False when the student did not disclose it and cgpa is a placeholder
     consecutive_low_cpi_semesters: int = 0  # earlier semesters that ended with a CPI under 5.0 (12.1(a))
+    approved_overloads: dict[int, str] = {}  # recorded academic approval: semester -> extra course code
+    failed_courses: dict[str, int] = {}  # course code -> most recent failed regular semester
+    # Announced options by the regular semester immediately before summer.
+    summer_recovery: dict[int, dict[str, Literal["repeat", "supplementary_exam"]]] = {}
     goal_id: str
     completed_courses: dict[str, float] = {}  # course code -> grade in [0, 1]
     self_declared_skills: dict[str, float] = {}  # micro id -> claimed level in [0, 1]

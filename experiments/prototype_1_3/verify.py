@@ -5,6 +5,7 @@ It re-checks every rule from the catalogue and the profile alone. An empty list 
 
 from __future__ import annotations
 
+from experiments.prototype_1_3.backlog import Recovery
 from experiments.prototype_1_3.graph import KnowledgeGraph, fixed_load
 from experiments.prototype_1_3.schemas import SkillKTState, StudentProfile
 
@@ -26,10 +27,36 @@ def _runs_in(course, sem: int, current: int) -> bool:
 
 
 def verify_plan(
-    plan: dict, profile: StudentProfile, kg: KnowledgeGraph, states: dict[str, SkillKTState], rules: dict
+    plan: dict, profile: StudentProfile, kg: KnowledgeGraph, states: dict[str, SkillKTState], rules: dict,
 ) -> list[str]:
     v: list[str] = []
     sems = {int(s): cs for s, cs in plan.get("semesters", {}).items()}
+    from experiments.prototype_1_3.ordinance import overload_status
+
+    recovery = Recovery(profile, kg)
+    summer_repeats = plan.get("programme", {}).get("backlog_recovery", {}).get("summer", {})
+    available_repeats = recovery.summer_repeats(profile, kg)
+    for code, term in summer_repeats.items():
+        if available_repeats.get(code) != term:
+            v.append(f"{code} has no available summer repeat after semester {term}")
+    if "programme" in plan:
+        for code in available_repeats.keys() - summer_repeats.keys():
+            v.append(f"backlog {code} must use the available summer repeat")
+    recovery_courses = recovery.pending | recovery.affected.keys()
+    own = _own_courses(profile, kg, recovery.affected)
+
+    compulsory = _compulsory(profile, kg) | recovery.pending
+    overload_policy = rules.get("course_overload") and kg.follows_programme(profile.programme)
+    regular = set()
+    if overload_policy:
+        regular = compulsory.copy()
+        for options in kg.slots().values():
+            if not any(code in profile.completed_courses for code in options):
+                regular.update(options)
+
+    def approved_extra(code, semester):
+        return overload_policy and code not in regular and code == overload_status(profile, semester)["approved_course"]
+
     placed: dict[str, int] = {}
     v += _ide_violations(sems, kg)
     if profile.registered_courses and "semesters" in plan:  # no change to a registered semester until it ends
@@ -43,7 +70,6 @@ def verify_plan(
         if not profile.current_semester <= s <= profile.last_semester:
             v.append(f"semester {s} is outside the student's remaining semesters")
         credits = 0
-        own = _own_courses(profile, kg)
         for c in cs:
             if c not in kg.courses:
                 v.append(f"unknown course {c}")
@@ -52,14 +78,21 @@ def verify_plan(
                 v.append(f"{c} planned twice")
             placed[c] = s
             course = kg.courses[c]
-            credits += 0 if c in own else course.credits  # the programme's own courses do not use the extra headroom
-            if not _runs_in(course, s, profile.current_semester):
+            if overload_policy and c not in regular and not approved_extra(c, s):
+                v.append(f"semester {s}: {c} requires overload eligibility and course-specific approval (8.4(c))")
+            credits += 0 if c in own or approved_extra(c, s) else course.credits  # the programme's own courses do not use the extra headroom
+            offered = (s in recovery.regular_offerings(course, profile)
+                       if c in recovery_courses or course.offered_semesters is not None
+                       else _runs_in(course, s, profile.current_semester))
+            if not offered:
                 v.append(f"{c} is not offered in semester {s} (programme semester {course.semester})")
             if profile.cgpa < course.min_cgpa:
                 v.append(f"{c} needs CGPA {course.min_cgpa}")
             if c in profile.completed_courses:
                 v.append(f"{c} already completed")
-            if c in profile.locked_out_nodes:
+            if c in summer_repeats:
+                v.append(f"{c} is already planned for summer recovery")
+            if c in profile.locked_out_nodes and c not in compulsory:
                 v.append(f"{c} was rejected by the student")
         cap = profile.next_sem_credit_headroom if s == profile.current_semester else rules.get("max_credits_per_sem", 8)
         if cap is not None and credits > cap:
@@ -67,8 +100,9 @@ def verify_plan(
     tot_cap, hrs_cap = rules.get("max_total_credits_per_sem"), rules.get("max_contact_hours_per_sem")
     planned_anywhere = {c for cs in sems.values() for c in cs}  # a course moved to another term is not fixed load here
     for s, cs in sorted(sems.items()):
-        fx_cr, fx_hr = fixed_load(kg, profile.completed_courses, s, planned_anywhere)
-        known = [kg.courses[c] for c in cs if c in kg.courses]
+        fx_cr, fx_hr = fixed_load(kg, profile.completed_courses, s,
+                                  planned_anywhere | recovery.affected.keys() | summer_repeats.keys())
+        known = [kg.courses[c] for c in cs if c in kg.courses and not approved_extra(c, s)]
         load_cr, load_hr = fx_cr + sum(c.credits for c in known), fx_hr + sum(c.weekly_workload_hrs for c in known)
         if tot_cap is not None and load_cr > tot_cap + 1e-9:
             v.append(f"semester {s}: {load_cr} credits in total over the cap of {tot_cap}")
@@ -77,15 +111,20 @@ def verify_plan(
     for c, s in placed.items():
         if c not in kg.courses:
             continue
-        for p in kg.courses[c].prereqs:
+        for p in recovery.prerequisites[c]:
             if p in profile.completed_courses:
                 continue
-            if p not in placed or placed[p] >= s:
+            if summer_repeats.get(p, placed.get(p, s)) >= s:
                 v.append(f"{c} in semester {s} needs {p} first")
-    v += _programme_violations(plan, profile, kg, placed)
-    own = _own_courses(profile, kg)
+    v += _programme_violations(plan, profile, kg, placed, recovery.affected, summer_repeats)
+    if "programme" in plan:
+        declared = plan["programme"].get("not_placed", {})
+        for code in recovery.pending:
+            if code not in placed and code not in summer_repeats and code not in declared:
+                v.append(f"backlog {code} has no recovery plan")
     electives = sum(
         1 for c in placed if c in kg.courses and kg.courses[c].course_type == "Open_Elective" and c not in own
+        and not (c in recovery.pending and kg.courses[c].elective_slot)
     )
     if electives > profile.remaining_open_electives:
         v.append(f"{electives} open electives, only {profile.remaining_open_electives} slots")
@@ -95,7 +134,8 @@ def verify_plan(
             by_slot.setdefault(kg.courses[c].elective_slot, []).append(c)
     for slot, cs in sorted(by_slot.items()):
         # a DE the student already completed uses the slot; their past is not the plan's fault, so only new courses count
-        done = sorted(k for k in profile.completed_courses if k in kg.courses and kg.courses[k].elective_slot == slot)
+        done = sorted(k for k in profile.completed_courses.keys() | summer_repeats.keys()
+                      if k in kg.courses and kg.courses[k].elective_slot == slot)
         if len(cs) + len(done) > 1:
             v.append(f"{slot} allows one course, but {', '.join(done + cs)} are taken or planned")
     pairs = {tuple(sorted(p)) for p in list(profile.mutex_course_pairs) + kg.mutex}
@@ -156,7 +196,7 @@ def verify_plan(
     return sorted(set(v))
 
 
-def _own_courses(profile: StudentProfile, kg: KnowledgeGraph) -> set[str]:
+def _own_courses(profile: StudentProfile, kg: KnowledgeGraph, affected) -> set[str]:
     """The programme's compulsory courses and slot options from the current semester on (empty for another programme)."""
     if not kg.follows_programme(profile.programme):
         return set()
@@ -164,7 +204,8 @@ def _own_courses(profile: StudentProfile, kg: KnowledgeGraph) -> set[str]:
     return {
         c.code
         for c in kg.courses.values()
-        if c.semester is not None and cur <= c.semester <= last and (c.course_type == "Core" or c.elective_slot)
+        if c.semester is not None and c.semester <= last and (c.semester >= cur or c.code in affected)
+        and (c.course_type == "Core" or c.elective_slot)
     }
 
 
@@ -185,26 +226,40 @@ def _ide_violations(sems: dict[int, list[str]], kg: KnowledgeGraph) -> list[str]
     return out
 
 
-def _programme_violations(plan: dict, profile: StudentProfile, kg: KnowledgeGraph, placed: dict[str, int]) -> list[str]:
+def _compulsory(profile: StudentProfile, kg: KnowledgeGraph) -> set[str]:
+    """Every compulsory course of the student's own programme not yet completed, past semesters included."""
+    if not kg.follows_programme(profile.programme):
+        return set()
+    return {
+        c.code for c in kg.courses.values()
+        if c.course_type == "Core" and c.semester is not None and c.code not in profile.completed_courses
+    }
+
+
+def _programme_violations(plan, profile, kg, placed, affected, summer_repeats) -> list[str]:
     """Re-derived here, not taken from the solver: every compulsory course still ahead is planned in its semester, and
     every elective slot still ahead (and not used by a completed course) holds exactly one course. A gap is allowed
     only when the plan names it with a reason, and a rejected-options reason is checked."""
     if not kg.follows_programme(profile.programme):
         return []
-    cur, last, done = profile.current_semester, profile.last_semester, profile.completed_courses
+    cur, last = profile.current_semester, profile.last_semester
+    done = profile.completed_courses.keys() | summer_repeats.keys()
     declared = plan.get("programme", {}).get("not_placed", {})
     v = []
     for c in sorted(kg.courses.values(), key=lambda c: c.code):
-        if c.course_type == "Core" and c.semester is not None and cur <= c.semester <= last and c.code not in done:
+        if (c.course_type == "Core" and c.semester is not None and c.semester <= last
+                and (c.semester >= cur or c.code in affected) and c.code not in done):
             if c.code not in placed and c.code not in declared:
                 v.append(f"compulsory {c.code} (semester {c.semester}) is not planned")
+            elif c.code not in placed and declared.get(c.code) == "REJECTED_BY_STUDENT":
+                v.append(f"compulsory {c.code} cannot be dropped because the student rejected it")
     slots: dict[str, list[str]] = {}
     for c in kg.courses.values():
         if c.elective_slot:
             slots.setdefault(c.elective_slot, []).append(c.code)
     for slot, opts in sorted(slots.items()):
         sem = kg.courses[opts[0]].semester
-        if sem is None or not cur <= sem <= last or any(o in done for o in opts):
+        if sem is None or sem > last or (sem < cur and not any(o in affected for o in opts)) or any(o in done for o in opts):
             continue
         n = sum(1 for o in opts if o in placed)
         if n == 0 and slot not in declared:

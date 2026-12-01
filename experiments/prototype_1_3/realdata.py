@@ -230,7 +230,9 @@ def load_external(graph_dir: str = "cs") -> dict:
         elif "ref" not in n:
             skills[n["id"]] = {"id": n["id"], "name": n["name"], "area": parent, "requires": list(n.get("requires", []))}
 
-    for f in sorted((root / "ext" / "courses").glob("area_*.json")):
+    # graph 4de3343 named these area_*.json; graph fa769de names them x_l1_*.json (same shape)
+    skill_files = sorted({*(root / "ext" / "courses").glob("area_*.json"), *(root / "ext" / "courses").glob("x_l1_*.json")})
+    for f in skill_files:
         for t in json.loads(f.read_text(encoding="utf-8"))["topics"]:
             walk(t, t.get("name", ""))
     learning = []
@@ -312,6 +314,7 @@ def build_seed(
                 course_type=COURSE_TYPE.get(c["course_type"], "Open_Elective"),
                 min_cgpa=0.0,
                 semester=c["semester"],
+                offered_semesters=c.get("offered_semesters"),
                 weekly_workload_hrs=hours,
                 elective_slot=slots.get(code),
                 prereqs=sorted(
@@ -443,11 +446,16 @@ def profile_dict(p: dict, kg: KnowledgeGraph, c2l: dict[str, list[str]], aliases
     c = p["constraints"]
     aliases = load_aliases() if aliases is None else aliases
     done = {}
+    failed = {aliases.get(code, code): semester for code, semester in p.get("failed_courses", {}).items()}
     for x in p["courses_completed"]:
         code = aliases.get(x["code"], x["code"])
         if code in kg.courses:
             gp = x.get("grade_point")
             if gp is not None and gp < O.PASS_GRADE_POINT:
+                if gp == 0:
+                    semester = x.get("semester") or kg.courses[code].semester
+                    if semester is not None:
+                        failed[code] = max(failed.get(code, 0), semester)
                 continue  # an F is not a completed course (ordinance 13.2)
             done[code] = round(gp / 10.0, 3) if gp is not None else UNKNOWN_GRADE
     claims: dict[str, float] = {}
@@ -461,8 +469,14 @@ def profile_dict(p: dict, kg: KnowledgeGraph, c2l: dict[str, list[str]], aliases
         year=p["year"],
         cgpa=float(cg) if cg is not None else 0.0,  # not disclosed
         cgpa_known=cg is not None,
+        approved_overloads=p.get("approved_overloads", {}),
         goal_id=TYPE_GOAL[p["goal"]["type"]],
         completed_courses=done,
+        failed_courses=failed,
+        summer_recovery={
+            semester: {aliases.get(code, code): kind for code, kind in options.items()}
+            for semester, options in p.get("summer_recovery", {}).items()
+        },
         self_declared_skills=claims,
         remaining_open_electives=int(c["open_elective_slots_left"]["value"]),
         next_sem_credit_headroom=int(c["credit_headroom_next_sem"]["value"]),

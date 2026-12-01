@@ -7,6 +7,8 @@ import re
 
 from prototype.api import strength
 
+FLOOR = 0.30  # kt_variants Config.floor (V7) = mastery_p2.FLOOR
+
 
 def _answer_a_block(client, sid):
     t = client.get(f"/api/students/{sid}/today").json()
@@ -34,7 +36,12 @@ def test_a_bar_is_lower_after_12_days_with_no_answers(client):
     lower = [t for t in before if after[t]["value"] < before[t]["value"]]
     higher = [t for t in before if after[t]["value"] > before[t]["value"]]
     print(f"S3: {len(lower)} of {len(before)} bars lower after 12 days, {len(higher)} higher")
-    assert lower and not higher
+    # a topic can only fade down to the retained floor (V7's, and prototype 2's under P1_BELIEF=p2): a bar already at
+    # or under it ("Needs a refresh") stays; every bar above it must fade
+    above = [t for t in before if before[t]["value"] > FLOOR + 0.004]
+    assert not higher
+    assert set(above) <= set(lower), (above, lower)
+    assert above or all(before[t]["band"] == "refresh" for t in before)
     assert all(after[t]["faded"] for t in lower)
     assert all(after[t]["at_last_check"] == before[t]["at_last_check"] for t in before)  # the stored belief is unchanged
 

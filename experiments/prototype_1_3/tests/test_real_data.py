@@ -272,6 +272,37 @@ def test_verifier_requires_compulsory_courses_and_filled_slots_and_compulsory_ca
     assert new != pick and kg.courses[new].elective_slot == "DE-I"
 
 
+
+def test_no_path_removes_a_compulsory_course():
+    """The guard lives in the planner and the verifier, not only in the reject command."""
+    kg, c2l = _real_world()
+    p = R.profile_dict(R.read_student("S028")[0], kg, c2l)
+    st = Store(kg, Calibration())
+    st.reset_all([p])
+    b = Buddy(st)
+    b.initial_plan("S028")
+    from experiments.prototype_1_3.verify import verify_plan
+
+    backlog = st.latest_plan("S028")[1]["programme"]["backlog_cores"]
+    assert backlog, "S028 is expected to have a backlog compulsory course"
+    with pytest.raises(ValueError, match="backlog"):
+        b.reject_course("S028", backlog[0])
+    # a rejection written straight into the profile (an admin edit, an import) does not drop a compulsory course
+    prof = st.profile("S028")
+    prof.locked_out_nodes = set(prof.locked_out_nodes) | {"CSX20"}
+    st.update_profile(prof)
+    b.change_goal("S028", "GOAL_AI")
+    plan = st.latest_plan("S028")[1]
+    assert any("CSX20" in cs for cs in plan["semesters"].values())
+    assert "CSX20" not in plan["programme"]["not_placed"]
+    assert verify_plan(plan, st.profile("S028"), kg, st.planning_states("S028"), {}) == []
+    # and a plan that drops it with the reason "rejected" is refused by the verifier
+    broken = copy.deepcopy(plan)
+    broken["semesters"] = {s: [c for c in cs if c != "CSX20"] for s, cs in broken["semesters"].items()}
+    broken["programme"]["not_placed"]["CSX20"] = "REJECTED_BY_STUDENT"
+    out = verify_plan(broken, st.profile("S028"), kg, st.planning_states("S028"), {})
+    assert any("compulsory CSX20 cannot be dropped" in x for x in out), out
+
 def _first_week(sid):
     kg, c2l = _real_world()
     p = R.profile_dict(R.read_student(sid)[0], kg, c2l)

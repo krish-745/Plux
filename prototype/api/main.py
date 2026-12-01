@@ -39,6 +39,7 @@ from prototype.api import (
     flags,
     jobs,
     nudges,
+    p2_jobs,  # tech-2 integration: prototype 2's nightly learning jobs and the engine status route
     planlog,
     proposals,
     professor,
@@ -71,6 +72,8 @@ async def lifespan(app: FastAPI):
     memory_store.load_seed()
     vectors.backfill()  # memory v2: rows lacking a vector for the current model (a no-op while vectors are off)
     jobs.enqueue("spoken_cleanup", "daily", delay_s=3600)  # Part 5: spoken lines live a day
+    if config.get_p1_settings().belief == "p2":
+        p2_jobs.enqueue_nightly()  # tech-2's calibrate, tune and prior fit, once a night
     from prototype.api.speech import config as speech_cfg
 
     threading.Thread(target=speech_cfg.startup_check, daemon=True).start()  # v4 §5.3: Indus asked for but not there
@@ -86,6 +89,7 @@ app.include_router(behaviour.router)  # p1.1 C2
 app.include_router(strength.router)  # B3 S2
 app.include_router(feedback.router)  # B3 S5
 app.include_router(flags.router)  # B3 S6 (the flag route moved here)
+app.include_router(p2_jobs.router)  # tech-2 integration: which belief engine is live; re-learn now
 app.include_router(admin.router)  # p1.1 C1: the /admin console
 app.include_router(timemachine.router)  # p1.1 D1: /api/admin/time
 app.include_router(digest.router)  # p1.1 C1: admin summaries, worded by a cheap model, checked by code

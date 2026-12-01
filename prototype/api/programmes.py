@@ -76,8 +76,8 @@ def install() -> None:
     req = macro.requirements
 
     @functools.wraps(req)
-    def requirements(profile, kg):
-        return req(profile, view(kg, profile.programme))
+    def requirements(profile, kg, *a, **kw):  # tech-2's backlog recovery (967ccc89) passes a Recovery as well
+        return req(profile, view(kg, profile.programme), *a, **kw)
 
     vp = verify.verify_plan
 
