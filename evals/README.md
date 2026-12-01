@@ -26,6 +26,10 @@ Run `python -m evals.adobe` from the repository root with the prototype's develo
 
 The command forces fake model mode and prints a pass, fail or blocked result for each of the eight cases. `--json` writes the report to stdout with persisted state digests, change reasons and verifier findings. Pytest diagnostics go to stderr. Exit 1 means a check failed. Use `--require-all` to get exit 2 when acceptance is blocked by missing inputs or coverage.
 
+## Loaded bank readiness
+
+Run `python -m evals.bank_readiness` with `DATABASE_URL` pointing to a seeded prototype database. It reads one PostgreSQL snapshot and counts distinct machine-checked or higher, gradable quiz questions per Software and AI route in each covered programme. It uses the planner's quick-format definition and also reports a count across all gradable quiz formats so numeric coverage is visible. A route with no mapped targets reports null coverage. This checks the running catalogue alongside the broader release manifest in `kg/releases/`.
+
 ## The simulator (sim-1)
 
 - **Answers:** `P(correct) = 0.2 + 0.75 * Phi((mastery - difficulty) / 0.15)`, which gives a guessing floor of 0.2 and a slip rate of 0.05. A hint closes 30% of the gap to certain.
