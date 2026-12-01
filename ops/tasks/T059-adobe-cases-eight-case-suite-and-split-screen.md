@@ -49,3 +49,11 @@ Adobe's eight evaluation use cases are the evaluator's own list. The single tabl
 | 6 Stronger evidence | Same inputs as 5 except score/responses, same assisted status; stronger evidence doesn't worsen target estimate; crossing a boundary changes next action, non-crossing control may not. Strong aggregate can prompt test-out, not mint item passes; trusted unseen item case exercises approved proof rule separately. |
 | 7 Goal | A→B→A same learner, no intervening events. Evidence and transcript digest unchanged; overlapping proof/rejections kept; new template cannot import a different persona's history. Higher studies runway and dates only if sourced. |
 | 8 None/infeasible | `previous_plan=null` with valid first plan and with genuine constraint conflict. Check distinct typed missing-source and timeout controls; only valid nearest options offered, no invalid replacement or silent success. |
+
+## Score correction replay, 2026-12-01
+
+Runtime `099f4dc9` adds `prototype/api/tests/test_assessment_score_replay.py`. It records a real graded response to a trusted item for a synthetic learner, then uses the admin API to correct the same answer to 10 or 95 from identical snapshots. Each arm is repeated after a seed reset. The test reopens the SQLite ledger to verify that just the score changed, checks that retries preserve the ledger and plan version, and checks that the independent verifier rejects an over-budget control.
+
+The 10 correction updates the target estimate without changing the valid plan. The 95 correction changes only the weekly plan and records one passed item with a change reason. The single item is below the proof threshold. Guided support at the intervention threshold and the stronger arm's dependent-card move still need their own fixtures before cases 5 and 6 can pass.
+
+In a separate exploratory replay, the learner answered nine questions on the same skill and passed two distinct trusted items. The next weekly plan offered one quiz item for that skill, which the learner had already passed. This fixture could not exercise a third unseen pass through the normal weekly-plan route.
