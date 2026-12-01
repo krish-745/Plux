@@ -1,0 +1,162 @@
+{
+  "q_hsx39_tutorial_2f130a_5": {
+    "nudge": "The MGF of a sum of independent random variables equals the product of their individual MGFs, and the MGF uniquely identifies the distribution.",
+    "step": "Write M_X(s) = (p e^s + 1 - p)^m and M_Y(s) = (p e^s + 1 - p)^n, multiply them via M_{X+Y}(s) = M_X(s) M_Y(s), and match the exponent m + n to Binomial(m + n, p)."
+  },
+  "q_hsx40_assignment_23d09b_1": {
+    "nudge": "In WITS, query Country = India with Partner = World across the latest five available years to extract total merchandise exports and imports.",
+    "step": "Select Trade Flow = Export and Import separately in US$ thousands, record the 5-year annual series, and compute year-on-year growth or trade balance."
+  },
+  "q_hsx40_assignment_23d09b_2": {
+    "nudge": "Filter WITS by Reporter = India and Partner = All Countries for the latest year, then sort descending by trade value.",
+    "step": "Pull partner-level Export and Import tables separately, exclude aggregate 'World' or 'Unspecified' rows, and list the top 5 destination and origin countries with their shares."
+  },
+  "q_hsx40_assignment_23d09b_3": {
+    "nudge": "Use WITS product-group or HS 2-digit/chapter breakdowns for India to rank the largest export and import categories by value.",
+    "step": "Select Product = All HS Chapters (or WITS standard product groups) for India's latest year, sort exports and imports separately, and report the top 5 categories."
+  },
+  "q_hsx40_assignment_23d09b_4": {
+    "nudge": "Repeat the partner and product-category rankings in WITS for each of the five European/North American reporters, then compare composition against India.",
+    "step": "Tabulate top 5 partners and top 5 product groups for USA, UK, France, Switzerland, and Germany, and contrast their high-value manufacturing/pharma/machinery share with India's refined petroleum, gems, and engineering exports."
+  },
+  "q_hsx40_assignment_23d09b_5": {
+    "nudge": "Extract 5-year total exports, total imports, and top 5 product categories in WITS for SAARC, selected Asian peers, and BRICS.",
+    "step": "Group the countries by bloc, identify the largest overall exporter and importer across the sample, and compare India's export/import scale and product mix against each group."
+  },
+  "q_hsx40_assignment_4cc18c_1": {
+    "nudge": "Pair World Bank GDP per capita (constant 2015 US$) with UNDP Human Development Index (HDI) across the eight South Asian nations and check rank-order mismatches.",
+    "step": "Tabulate both indicators side-by-side, rank countries on each, and look for anomalies where a country achieves higher HDI despite lower GDP per capita (or vice versa) due to health/education investments."
+  },
+  "q_hsx40_assignment_4cc18c_2": {
+    "nudge": "Split 2018-2022 mortality data into pre-pandemic (2018-2019), pandemic (2020-2021), and post-pandemic (2022) phases to compare spikes and recovery.",
+    "step": "Compute period averages or year-by-year changes in crude/adult/under-5 mortality rates for all eight South Asian countries, and compare India's pandemic-era spike and rebound against neighbors."
+  },
+  "q_hsx40_assignment_4cc18c_3": {
+    "nudge": "Compute Pearson's correlation coefficient r between the eight countries' HDI values and Infant Mortality Rates (IMR).",
+    "step": "Tabulate (x_i = HDI, y_i = IMR) for the 8 countries, compute sample means, deviations, Cov(x, y), and SDs to evaluate r, expecting a strong negative association."
+  },
+  "q_hsx40_assignment_4cc18c_4": {
+    "nudge": "Estimate OLS regression IMR_i = beta_0 + beta_1 * GDPpc_i (or log GDPpc_i) across the South Asian sample to quantify how income relates to infant mortality.",
+    "step": "Calculate slope beta_1_hat = S_xy / S_xx and intercept beta_0_hat = Y_bar - beta_1_hat X_bar, plus R^2 and p-value/SE, and interpret the sign and magnitude of beta_1_hat."
+  },
+  "q_hsx40_assignment_6fc4a1_1": {
+    "nudge": "In the WIPO IP Statistics Data Centre, query 'Total patent applications by office' globally over time to rank leading patent offices and locate India.",
+    "step": "Filter by Indicator = Total patent applications (direct and PCT national phase entries), sort offices by latest annual filings, note top filers, and record India's global rank and trend."
+  },
+  "q_hsx40_assignment_6fc4a1_2": {
+    "nudge": "Compare both latest-year patent filing totals and 10-year percentage (or CAGR) growth across India, USA, UK, France, Switzerland, and Germany.",
+    "step": "Extract 10-year-ago and latest-year patent application counts for all six offices, compute [(Final/Initial) - 1] * 100% (or CAGR), and identify which country grew fastest."
+  },
+  "q_hsx40_assignment_6fc4a1_3": {
+    "nudge": "Pull 10-year patent application series from WIPO for SAARC and the five East/Southeast Asian peers to benchmark India's regional standing.",
+    "step": "Compare India's cumulative/latest filings and growth rate against SAARC neighbors (where India leads) and East Asian leaders (Japan, South Korea, Singapore, Thailand, Vietnam)."
+  },
+  "q_hsx40_assignment_6fc4a1_4": {
+    "nudge": "Benchmark India's 10-year patent application trajectory against Brazil, Russia, China, and South Africa using WIPO office totals.",
+    "step": "Tabulate annual filings and 10-year growth across the five BRICS economies to show China's dominant scale and India's rank and growth relative to Brazil, Russia, and South Africa."
+  },
+  "q_hsx40_assignment_6fc4a1_5": {
+    "nudge": "Consult the WIPO Global Innovation Index (GII) 2025 report to list the top 10 overall economies and check India's rank.",
+    "step": "Record ranks 1 through 10 from the 2025 GII headline table, note India's overall position, and briefly mention its income-group standing."
+  },
+  "q_hsx40_assignment_7c9cc2_1": {
+    "nudge": "The Multidimensional Poverty Index (MPI) equals headcount ratio H times intensity A, so lower MPI values indicate less multidimensional poverty.",
+    "step": "Retrieve UNDP/OPHI global MPI values for India, China, Brazil, Mexico, Indonesia, and Thailand, compare headcount and MPI scores, and identify the lowest-MPI country."
+  },
+  "q_hsx40_assignment_7c9cc2_2": {
+    "nudge": "Break down the MPI into its 10 component indicators across Health, Education, and Living Standards to spot where India converges or diverges.",
+    "step": "Compare censored headcount ratios for nutrition, child mortality, years of schooling, sanitation, cooking fuel, and housing across the peer group to highlight similarities and sharp contrasts."
+  },
+  "q_hsx40_assignment_7c9cc2_3": {
+    "nudge": "The UNDP Gender Inequality Index (GII) spans three dimensions—reproductive health, empowerment, and labor market—measured by five indicators.",
+    "step": "List maternal mortality ratio and adolescent birth rate (Health), female/male secondary education and parliamentary seats (Empowerment), and female/male labor force participation (Labor Market)."
+  },
+  "q_hsx40_assignment_7c9cc2_4": {
+    "nudge": "Compare GII scores (where 0 = full equality and higher values = greater inequality) across India and the six benchmark economies.",
+    "step": "Tabulate the latest UNDP GII values and ranks for India, China, USA, Japan, Singapore, UK, and Germany, and identify which GII indicators drive India's gap."
+  },
+  "q_hsx40_assignment_7c9cc2_5": {
+    "nudge": "Benchmark India's GII score and its five underlying indicators against the other seven SAARC economies.",
+    "step": "Compare maternal mortality, adolescent birth rate, women's education, parliamentary representation, and female labor force participation across South Asia to pinpoint India's strengths and lags."
+  },
+  "q_hsx40_assignment_901ff6_1": {
+    "nudge": "Use WTO merchandise trade statistics to rank the top 10 global exporters and importers and examine regional and income concentration.",
+    "step": "Extract the top 10 exporting and importing countries in US$ billions from WTO tables, and note patterns such as Asia-Europe-North America concentration and re-export hubs."
+  },
+  "q_hsx40_assignment_901ff6_2": {
+    "nudge": "Examine 10-year export/import growth in WTO data for the six countries and compare sector leaders across Agriculture, Fuels & Mining, and Manufactures.",
+    "step": "Compute 10-year percentage growth for total exports and imports across all six economies, then rank the latest-year sectoral export values in the three WTO product categories."
+  },
+  "q_hsx40_assignment_901ff6_3": {
+    "nudge": "Organize the WTO sectoral export comparison across SAARC, East/Southeast Asian peers, and BRICS separately for Agriculture, Fuels & Mining, and Manufactures.",
+    "step": "Compare India's sectoral export totals against regional peers in each bloc, highlighting which country leads each of the three product categories overall and within each group."
+  },
+  "q_hsx40_assignment_987ab8_5": {
+    "nudge": "Test causality between IP filings (patents, trademarks, industrial designs) and GII scores using panel/time-series methods or Granger causality rather than simple correlation.",
+    "step": "Specify your empirical framework (e.g., lagged regression or Granger causality test controlling for reverse causality), report F-stats/p-values for each IP type, and discuss bidirectional links."
+  },
+  "q_hsx40_ese_579e8f_1_a": {
+    "nudge": "The inverted-U inequality curve plots income inequality (e.g., Gini) against per-capita income, rising during early industrialization and falling in mature economies.",
+    "step": "Draw per-capita income on the horizontal axis and inequality on the vertical axis, sketch the inverted-U curve, and explain the three phases (agrarian equality, rural-urban transition, mature redistribution)."
+  },
+  "q_hsx40_ese_579e8f_1_b": {
+    "nudge": "Modern tax and wealth data show inequality rising again since the 1980s in many rich economies whenever the return on capital exceeds economic growth (r > g).",
+    "step": "Contrast the mid-20th-century compression (driven by wars, shocks, and progressive taxation) with recent top-1% wealth concentration driven by r > g and inherited capital."
+  },
+  "q_hsx40_ese_579e8f_1_c": {
+    "nudge": "Flattening the inequality curve at high incomes requires combining pre-distribution (human capital) with progressive fiscal redistribution.",
+    "step": "Discuss progressive income/wealth taxation, universal education and health access, labor-market protections/minimum wages, and anti-monopoly competition policy."
+  },
+  "q_hsx40_ese_579e8f_2_a": {
+    "nudge": "In the dual-sector model, the turning point occurs when the modern industrial sector absorbs all rural surplus labor and the horizontal labor supply curve bends upward.",
+    "step": "Plot labor on the x-axis and wage/MPL on the y-axis, show the flat subsistence-wage segment (W_0) where surplus labor exists, and mark the kink where real wages begin rising."
+  },
+  "q_hsx40_ese_579e8f_2_b": {
+    "nudge": "While surplus labor persists, modern-sector wages stay anchored at a fixed premium above subsistence, allowing capitalists to reinvest high profits and raise productivity.",
+    "step": "Explain why rural marginal productivity is near zero (or below subsistence wage), keeping modern wages flat while capital accumulation shifts labor-demand curves rightward until surplus labor vanishes."
+  },
+  "q_hsx40_ese_579e8f_2_c": {
+    "nudge": "In many developing countries, rural migrants enter low-productivity urban informal jobs rather than formal industry, delaying or distorting the classic turning point.",
+    "step": "Evaluate four limitations: capital-intensive/labor-saving technology, urban informal absorption, premature wage/union rigidities, and neglecting agricultural productivity growth."
+  },
+  "q_hsx40_ese_579e8f_3_1a": {
+    "nudge": "Contrast the optimistic view that early growth inequality self-corrects with the critique that r > g and weak redistribution can entrench top-1% concentration.",
+    "step": "Apply the inverted-U argument to policymakers' 'temporary phase' claim, then use r > g and stagnant informal wages from Case 1 to evaluate whether inequality will automatically decline."
+  },
+  "q_hsx40_ese_579e8f_3_1b": {
+    "nudge": "Structural transformation shifts workers from low-wage agriculture into higher-productivity modern sectors, widening the wage gap before surplus labor is exhausted.",
+    "step": "Explain how dual-sector profit reinvestment concentrates capital income among modern-sector owners while elastic labor supply holds down informal/unskilled wages."
+  },
+  "q_hsx40_ese_579e8f_3_1c": {
+    "nudge": "Inclusive growth policies pair productivity-enhancing investment with targeted support for informal workers and progressive fiscal transfers.",
+    "step": "Recommend skill training and MSME credit for informal workers, portable social security, labor-absorbing manufacturing/services, and progressive taxation without choking investment."
+  },
+  "q_hsx40_ese_579e8f_3_2a": {
+    "nudge": "Institutions are the formal rules and informal norms shaping economic incentives; weak institutions raise transaction costs and uncertainty.",
+    "step": "Explain how weak contract enforcement, corruption, and unpredictable rules deter long-term investment, trap firms in informality, and misallocate resources."
+  },
+  "q_hsx40_ese_579e8f_3_2b": {
+    "nudge": "Secure property rights assure investors that they can capture future returns from capital, land, and innovation—and use assets as collateral for credit.",
+    "step": "Connect insecure property rights in Case 2 to fear of expropriation, inability to pledge collateral for formal bank loans, and short-termism in business decisions."
+  },
+  "q_hsx40_ese_579e8f_3_2c": {
+    "nudge": "Simplifying registration, lowering compliance costs, and improving legal enforcement reduce the penalty of operating formally while unlocking credit and scale economies.",
+    "step": "Evaluate how transparent, streamlined regulation lowers entry barriers for the 70% informal workforce, enabling access to formal finance, contracts, and higher productivity."
+  },
+  "q_hsx40_ese_579e8f_4_b": {
+    "nudge": "In the exogenous neoclassical growth model, diminishing returns to capital force per-capita output growth to zero in the steady state unless exogenous technology grows.",
+    "step": "Explain why saving rate changes only yield temporary level effects, why long-run growth depends on an unexplained 'black box' TFP term, and why convergence predictions often fail empirically."
+  },
+  "q_hsx40_ese_579e8f_4_c": {
+    "nudge": "Endogenous growth models generate sustained per-capita growth internally by offsetting diminishing returns through human capital, R&D innovation, and non-rival knowledge spillovers.",
+    "step": "Explain how intentional R&D investment, learning-by-doing, and increasing returns to non-rival ideas keep the marginal product of broad capital from falling to zero."
+  },
+  "q_hsx40_ese_579e8f_4_d": {
+    "nudge": "Structure the comparison across the three requested dimensions: what drives long-run growth, how technology enters, and what governments can do.",
+    "step": "Contrast exogenous TFP vs. internal R&D/human capital (source), exogenous 'manna' vs. purposeful profit-driven innovation (technology), and level-only effects vs. permanent growth effects of education/R&D subsidies (policy)."
+  },
+  "q_hsx40_ese_579e8f_4_e": {
+    "nudge": "Developing economies benefit from physical capital catch-up (exogenous dynamics) alongside digital skill formation, R&D adoption, and knowledge spillovers (endogenous dynamics).",
+    "step": "Assess how India's digital public infrastructure, IT/services human capital, and technology absorption via FDI align closely with endogenous growth, while physical infrastructure catch-up still reflects exogenous convergence."
+  }
+}
