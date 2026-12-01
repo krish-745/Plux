@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import threading
 import time
 
 from pydantic import BaseModel
@@ -19,6 +20,7 @@ from kb import db, retrieve
 
 log = logging.getLogger("kb.ground")
 SKILLS = 10      # skills handed to passages and the caller
+EMBED_WAIT_S = 0.6  # ground's own wait for the query vector: word search takes up to ~0.5 s on the full seed, so 0.6 keeps 1.2 s (R-260)
 VEC_NEAR = 10    # a top node with no word match must be this high in the vector list, else low_rank
 
 
@@ -51,12 +53,39 @@ def neighbourhood(graphs: list[str], frontier: list[str]) -> list[str]:
         return [r["id"] for r in cur.fetchall()]
 
 
-def ground(graphs: str | list[str], text: str, frontier: list[str] | None = None, k: int = 5) -> Grounding:
+def _embed(text: str):
+    """The query vector, or False after EMBED_WAIT_S. Only the network call runs on a daemon thread (providers ignore
+    cancellation, so a hung call is left to finish and its answer dropped); the database checks stay on the caller's
+    thread, because an app that keeps one connection per thread would otherwise open one per turn."""
+    from kb import vectors
+    model = vectors.model_key()
+    if not model or not (text or "").strip() or model in vectors.building:
+        return False
+    with db.cursor() as cur:  # the same test as retrieve.question_vector: are there vectors for this model yet
+        cur.execute("SELECT EXISTS (SELECT 1 FROM kg_vectors WHERE model = %s) AS x", (model,))
+        if not cur.fetchone()["x"]:
+            return False
+    out = []
+    t = threading.Thread(target=lambda: out.append(vectors.query_vector(text)), daemon=True)
+    t.start()
+    t.join(EMBED_WAIT_S)
+    return (out[0] if out else None) or False
+
+
+def _store_event(query_sha: str, graphs: list[str], reason: str, ms: dict, turn_id: int | None) -> None:
+    with db.cursor() as cur, cur.connection.transaction():  # a savepoint: a failed insert leaves the caller's transaction usable
+        cur.execute("INSERT INTO retrieval_events (turn_id, query_sha, graphs, reason, ms) VALUES (%s, %s, %s, %s, %s)",
+                    (turn_id, query_sha, graphs, reason, json.dumps(ms)))
+
+
+def ground(graphs: str | list[str], text: str, frontier: list[str] | None = None, k: int = 5,
+           turn_id: int | None = None) -> Grounding:
     """Nodes, skills and cited passages for the student's words. `graphs`: the graphs the student may see.
-    `frontier`: their frontier skill ids, best first; a node both searched for and on the frontier rises."""
+    `frontier`: their frontier skill ids, best first; a node both searched for and on the frontier rises.
+    `turn_id`: stored with a fallback event so the trace can join it to the turn."""
     graphs = [graphs] if isinstance(graphs, str) else list(graphs)
     marks = [time.perf_counter()]
-    qv = retrieve.question_vector(text or "") or False
+    qv = _embed(text)
     marks.append(time.perf_counter())
     found = retrieve.find_nodes(graphs, text, retrieve.POOL, qv=qv, lists=True)
     words, vec, nodes = found["words"], found["vec"], found["hits"]
@@ -75,9 +104,12 @@ def ground(graphs: str | list[str], text: str, frontier: list[str] | None = None
     marks.append(time.perf_counter())
     if not reason and not qv:
         reason = "no_vector"
+    ms = {name: round(1000 * (b - a)) for name, a, b in zip(("embed", "nodes", "passages"), marks, marks[1:])}
     if reason:
-        log.info("retrieval_fallback %s", json.dumps(
-            {"query_sha": hashlib.sha256((text or "").encode("utf-8")).hexdigest(), "graphs": graphs, "reason": reason}))
-    return Grounding(nodes=nodes, skills=skills, passages=passages, fallback=reason,
-                     ms={name: round(1000 * (b - a))
-                         for name, a, b in zip(("embed", "nodes", "passages"), marks, marks[1:])})
+        sha = hashlib.sha256((text or "").encode("utf-8")).hexdigest()
+        log.info("retrieval_fallback %s", json.dumps({"query_sha": sha, "graphs": graphs, "reason": reason}))
+        try:
+            _store_event(sha, graphs, reason, ms, turn_id)
+        except Exception:  # noqa: BLE001  a lost trace row never costs the student their answer
+            log.warning("retrieval_events write failed", exc_info=True)
+    return Grounding(nodes=nodes, skills=skills, passages=passages, fallback=reason, ms=ms)
