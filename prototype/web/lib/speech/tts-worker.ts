@@ -18,6 +18,7 @@ env.allowLocalModels = true
 env.allowRemoteModels = false
 env.localModelPath = "/speech/models/"
 env.useBrowserCache = true
+// onnxruntime's own thread count (at most 4) is kept on purpose: 8 threads measured slower here (2026-11-30)
 if (env.backends.onnx.wasm) env.backends.onnx.wasm.wasmPaths = "/speech/ort/"
 
 const realFetch = self.fetch.bind(self)

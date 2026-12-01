@@ -143,6 +143,14 @@ export function useSpeech(
     return player.current
   }, [cfg])
 
+  /** Start loading the Kokoro voice now, not on the reply's first line (2026-11-30, e2e/voice-gaps.mjs: loading on
+   *  the first line added about 3 s of silence before the first word). Called when the student starts talking: the
+   *  model's reply takes seconds anyway. Only once speech is on, so it is never a page-load download. */
+  const warmVoice = React.useCallback(() => {
+    if (!cfg || cfg.tts.engine !== "kokoro" || !voiceOk || !prefs?.speech_on) return
+    void loadVoice(cfg).catch(() => setVoiceOk(false))
+  }, [cfg, voiceOk, prefs])
+
   const load = React.useCallback(async () => {
     if (!cfg || loaded) return
     setProgress(0)
@@ -207,6 +215,7 @@ export function useSpeech(
 
   const startHold = React.useCallback(async () => {
     voicingRef.current?.("press")
+    warmVoice()
     getPlayer().unlock()
     if (getPlayer().playing) {
       barged.current = true
@@ -242,7 +251,7 @@ export function useSpeech(
       void c.stop().then((audio) => heardAudio(audio, false, true))
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ensureMic, getPlayer, heardAudio, load])
+  }, [ensureMic, getPlayer, heardAudio, load, warmVoice])
 
   /** The level meter for the button's bars, and the auto-stop for tap mode. One animation frame loop while open. */
   function startMeter(stream: MediaStream) {
@@ -436,6 +445,7 @@ export function useSpeech(
         return savePrefs({ voice_mode: "hold" })
       }
       let stream: MediaStream
+      warmVoice()
       try {
         await load()
         stream = await ensureMic()
@@ -492,7 +502,7 @@ export function useSpeech(
       await savePrefs({ voice_mode: "hands_free" })
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [cfg, ensureMic, heardAudio, load, savePrefs]
+    [cfg, ensureMic, heardAudio, load, savePrefs, warmVoice]
   )
 
   React.useEffect(() => {

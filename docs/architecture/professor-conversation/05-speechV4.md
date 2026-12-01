@@ -311,3 +311,31 @@ The user reported that in onboarding (`/start`) "the voice doesn't work and we c
 - `web/e2e/onboarding-voice.mjs` goes through all of onboarding by voice and passes 17 of 17. It covers consent, name, semester, goal, a claim, the whole check by "I don't know" and "next", hours, tone, "build my plan", and the speech choice carrying over.
 - `api/tests/test_onboarding_voice.py`: refs resolve only for their own draft, and finish skips taken ids.
 - `tests/onboard-voice.test.mjs` has 9 cases.
+
+## 5.16 Spoken replies that stalled after two sentences (2026-11-30)
+
+The user reported that a 5–6 sentence spoken reply said two sentences, went quiet, then said the rest. Measured with `web/e2e/voice-gaps.mjs`: the player's own per-line timings, recorded only with the `funda.debug.voice` flag, and a real spoken turn through the fake mic.
+
+**Cause.**
+- The player prepared only one line ahead, and only at the moment a line started (`Player.next`). A line that arrived while another was playing, or a burst of lines arriving together (the tool-loop path sends a reply's sentences all at once), was only made when its turn came.
+- Kokoro makes each line all at once, at about real time on this laptop, so that meant seconds of silence.
+- Before: two lines queued 2 ms apart, then **4.7 s** of silence between them.
+
+**Fix** (`web/lib/speech/player.ts`, `voice-split.ts`, `use-speech.ts`):
+
+| Change | Effect |
+| --- | --- |
+| Every queued line is handed to the voice worker as soon as it arrives, up to 6 ahead, in queue order. The worker still makes one at a time, so there's no extra load | the worker never idles while there's text to say |
+| Each line goes to the voice in pieces of at most about 50 characters, cut at commas, semicolons and dashes, then before "and/but/because/so". The stored text and its refs are unchanged | the first piece sounds sooner; any silence that remains falls between sentences, not inside one |
+| The voice model starts loading when the student presses the mic or turns on hands-free, not on the reply's first line | first sound went from 7.2 s to 3.3 s on a 6-line reply |
+
+**After, on this machine:**
+- The 4.7 s stall is gone.
+- A 6-line, roughly 52 s answer plays with 0–1.5 s between sentences.
+- The voice runs at 1.13× real time in headless Chrome, so some silence between sentences is unavoidable here. The probe's bar is 300 ms when the device is faster than real time, and otherwise 2 s, to guard against the old stall.
+
+**Tried and rejected:**
+- 8 WASM threads for the voice. That measured slower (1.88×) than onnxruntime's default of 4.
+- 40-character pieces. No better, because each call has a fixed cost.
+
+**The next step** if this isn't enough: Kokoro on WebGPU (fp32 build, about 326 MB), or Indus on the server.

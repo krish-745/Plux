@@ -7,10 +7,22 @@
 // Queueing, stop() (barge-in) and the `played` count are the same for both. A line that fails stays a caption.
 import type { SpeechConfig } from "@/lib/speech/client"
 import { cancelVoice, loadVoice, synthesise } from "@/lib/speech/tts"
+import { splitForVoice } from "@/lib/speech/voice-split"
 
 const RATE = 24000
+const LOOKAHEAD = 6 // lines made ahead of the one playing
 
 export type Line = { ref: string; sid: string | null }
+
+// Timings per line, only with this browser's `funda.debug.voice` flag (e2e/voice-gaps.mjs reads them): when the line
+// was queued, its text came back, its audio was made, and when its sound started and ended. Off, it costs nothing.
+type Mark = "queued" | "text" | "made" | "start" | "end"
+const debugOn = () => typeof window !== "undefined" && window.localStorage?.getItem("funda.debug.voice") === "1"
+export function mark(ref: string, what: Mark, extra: Record<string, number> = {}) {
+  if (!debugOn()) return
+  const w = window as unknown as { __fundaVoiceLog?: Record<string, unknown>[] }
+  ;(w.__fundaVoiceLog ??= []).push({ ref, what, t: Math.round(performance.now()), ...extra })
+}
 
 /** Hands audio to `play` as it becomes available; resolves when the line's audio has all been handed over. */
 export interface Source {
@@ -51,22 +63,36 @@ export class IndusSource implements Source {
 }
 
 export class KokoroSource implements Source {
-  private pending = new Map<string, Promise<Float32Array | null>>()
+  // per line, its pieces' audio, each a promise (made in the worker, one at a time, in queue order)
+  private pending = new Map<string, Promise<Promise<Float32Array>[]>>()
+  // lines are handed to the worker in the order they were queued, even if their text comes back out of order
+  private order: Promise<unknown> = Promise.resolve()
   constructor(private cfg: SpeechConfig) {}
 
   private key(l: Line) {
     return `${l.sid ?? ""}|${l.ref}`
   }
 
-  private make(line: Line): Promise<Float32Array | null> {
-    return (async () => {
+  private make(line: Line): Promise<Promise<Float32Array>[]> {
+    const text = (async () => {
       const r = await fetch(lineUrl("say", line), { cache: "no-store" })
       if (!r.ok) throw new Error(`say ${r.status}`)
-      const { say, lang } = (await r.json()) as { say: string; lang: string }
-      if (lang === "hi") return null // never feed Hindi to an English phonemiser: the line stays a caption (§5.5 step 7)
-      await loadVoice(this.cfg)
-      return synthesise(say)
+      const got = (await r.json()) as { say: string; lang: string }
+      mark(line.ref, "text", { chars: got.say.length })
+      return got
     })()
+    const turn = this.order.then(() => text).then(async ({ say, lang }) => {
+      if (lang === "hi") return [] // never feed Hindi to an English phonemiser: the line stays a caption (§5.5 step 7)
+      await loadVoice(this.cfg)
+      // shorter pieces: the first sound comes sooner and each next piece is ready sooner (voice-split.ts)
+      return splitForVoice(say).map((piece) => {
+        const p = synthesise(piece)
+        p.catch(() => {})
+        return p
+      })
+    })
+    this.order = turn.catch(() => {})
+    return turn
   }
 
   private get(line: Line) {
@@ -85,10 +111,16 @@ export class KokoroSource implements Source {
   }
 
   async audio(line: Line, signal: AbortSignal, play: (pcm: Float32Array) => void) {
-    const p = this.get(line)
     try {
-      const pcm = await p
-      if (pcm && !signal.aborted) play(pcm)
+      const pieces = await this.get(line)
+      let ms = 0
+      for (const piece of pieces) {
+        const pcm = await piece
+        if (signal.aborted) return
+        ms += (pcm.length / RATE) * 1000
+        play(pcm) // pieces play back to back: Player.schedule queues each after the last
+      }
+      mark(line.ref, "made", { audio_ms: Math.round(ms) })
     } finally {
       this.pending.delete(this.key(line))
     }
@@ -96,6 +128,7 @@ export class KokoroSource implements Source {
 
   cancel() {
     this.pending.clear()
+    this.order = Promise.resolve()
     cancelVoice()
   }
 }
@@ -123,8 +156,17 @@ export class Player {
   }
 
   enqueue(lines: Line[]) {
+    for (const l of lines) mark(l.ref, "queued")
     this.queue.push(...lines)
     if (!this.busy) void this.next()
+    this.lookahead()
+  }
+
+  /** Start making the next few lines now, not when each one's turn comes (2026-11-30: a line that arrived while
+   *  another played used to wait for its turn, then for its audio: seconds of silence). The worker makes them one
+   *  at a time in order, so this only removes idle time. */
+  private lookahead() {
+    for (const l of this.queue.slice(0, LOOKAHEAD)) this.source.prefetch?.(l)
   }
 
   stop() {
@@ -141,6 +183,8 @@ export class Player {
     this.onState(false)
   }
 
+  private current: string | null = null
+
   private schedule(pcm: Float32Array) {
     const ctx = this.ctx!
     const buf = ctx.createBuffer(1, pcm.length, RATE)
@@ -150,6 +194,11 @@ export class Player {
     src.connect(ctx.destination)
     const at = Math.max(ctx.currentTime, this.endAt)
     src.start(at)
+    if (this.current) {
+      const now = performance.now()
+      mark(this.current, "start", { t_audio: Math.round(now + (at - ctx.currentTime) * 1000) })
+      mark(this.current, "end", { t_audio: Math.round(now + (at + buf.duration - ctx.currentTime) * 1000) })
+    }
     this.endAt = at + buf.duration
     this.sources.push(src)
   }
@@ -166,10 +215,11 @@ export class Player {
     this.unlock()
     const ctx = this.ctx!
     const abort = (this.abort = new AbortController())
+    this.current = line.ref
     try {
       this.endAt = Math.max(ctx.currentTime + 0.05, this.endAt)
       const audio = this.source.audio(line, abort.signal, (pcm) => this.schedule(pcm))
-      if (this.queue[0]) this.source.prefetch?.(this.queue[0]) // line n+1 is made while line n plays
+      this.lookahead() // the lines after this one are made while it plays
       await audio
       const wait = Math.max(0, (this.endAt - ctx.currentTime) * 1000)
       await new Promise((res) => window.setTimeout(res, wait))
