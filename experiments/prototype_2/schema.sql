@@ -121,3 +121,63 @@ CREATE TABLE IF NOT EXISTS p2_item_param (
     n_answers   integer NOT NULL,
     PRIMARY KEY (version, question_id)
 );
+
+CREATE TABLE IF NOT EXISTS p2_evidence_factors (
+    evidence_id bigint PRIMARY KEY REFERENCES p2_answer_log(id) ON DELETE CASCADE,
+    w_source double precision NOT NULL,
+    w_mode double precision NOT NULL,
+    hints integer NOT NULL,
+    f_time double precision NOT NULL,
+    f_conf double precision NOT NULL,
+    t_skill double precision NOT NULL,
+    w double precision NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS p2_unit_state (
+    student_id text NOT NULL REFERENCES p2_student(student_id) ON DELETE CASCADE,
+    unit_id text NOT NULL,
+    theta double precision NOT NULL,
+    var double precision NOT NULL,
+    b_ref double precision NOT NULL,
+    fsrs_s double precision,
+    fsrs_d double precision,
+    last_review_at timestamptz,
+    passed_items text[] NOT NULL,
+    last_was_miss boolean NOT NULL,
+    n_answers integer NOT NULL,
+    status text NOT NULL,
+    due_at timestamptz,
+    prior_source text NOT NULL,
+    updated_at timestamptz NOT NULL,
+    engine_version text NOT NULL,
+    config_version integer NOT NULL REFERENCES p2_config(version),
+    PRIMARY KEY (student_id, unit_id)
+);
+
+CREATE TABLE IF NOT EXISTS p2_shadow_verdicts (
+    student_id text NOT NULL,
+    unit_id text NOT NULL,
+    at timestamptz NOT NULL,
+    rule text NOT NULL,
+    proven boolean NOT NULL,
+    detail jsonb NOT NULL,
+    PRIMARY KEY (student_id, unit_id, at, rule)
+);
+
+CREATE TABLE IF NOT EXISTS p2_trigger_log (
+    id bigserial PRIMARY KEY,
+    student_id text NOT NULL,
+    trigger text NOT NULL,
+    unit_id text NOT NULL,
+    inputs jsonb NOT NULL,
+    fired_at timestamptz,
+    action text
+);
+
+CREATE TABLE IF NOT EXISTS p2_review_shadow (
+    review_id bigint PRIMARY KEY,
+    rung integer,
+    ladder_recall double precision,
+    fsrs_r double precision,
+    passed boolean
+);
