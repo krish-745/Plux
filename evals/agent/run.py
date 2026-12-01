@@ -15,6 +15,7 @@ CASES = Path(__file__).resolve().parent / "cases"
 OUT = CASES.parents[1] / "out" / "agent"
 CASE_NOTE = "Cases are synthetic, draft, and unreviewed."
 STATUSES = ("PASS", "FAIL", "NOT_BUILT", "SKIPPED")
+MAX_FAILURE_EXAMPLES = 3
 
 
 def _load_cases(source: str) -> list[dict]:
@@ -68,6 +69,7 @@ def _repeat(case: dict, pair: bool) -> str | None:
 
 def run_row(row: Row, case_dir: Path) -> dict:
     required = row.case_count if row.minimum_passes is None else row.minimum_passes
+    examples = []
     result = {
         "row": row.name,
         "description": row.description,
@@ -76,10 +78,13 @@ def run_row(row: Row, case_dir: Path) -> dict:
         "cases": 0,
         "pass^1": None,
         "pass^3": None,
-        "failing_repeat": None,
+        "failing_repeat": examples,
     }
-    if row.needs_grader and not grader.configured():
-        return {**result, "status": "SKIPPED", "summary": "T089_GRADER is unset"}
+    if row.needs_grader:
+        if not grader.configured():
+            return {**result, "status": "SKIPPED", "summary": "T089_GRADER is unset"}
+        if not grader.calibrated():
+            return {**result, "status": "SKIPPED", "summary": "uncalibrated"}
     if row.stub:
         return {**result, "status": "NOT_BUILT", "summary": "Reserved row"}
     try:
@@ -96,16 +101,19 @@ def run_row(row: Row, case_dir: Path) -> dict:
     try:
         for case in cases:
             passed = 0
+            example = None
             for n in range(1, RUNS + 1):
                 why = _repeat(case, row.pair)
                 if why is None:
                     passed += 1
-                elif result["failing_repeat"] is None:
-                    result["failing_repeat"] = {"case_id": case["id"], "run": n, "why": why}
+                elif example is None and len(examples) < MAX_FAILURE_EXAMPLES:
+                    example = {"case_id": case["id"], "run": n, "why": why}
+            if example is not None:
+                examples.append(example)
             passed_runs += passed
             passed_cases += passed == RUNS
     except port.NotBuilt:
-        return {**result, "failing_repeat": None, "status": "NOT_BUILT", "summary": "Plux turn port unavailable"}
+        return {**result, "failing_repeat": [], "status": "NOT_BUILT", "summary": "Plux turn port unavailable"}
 
     summary = f"{passed_cases}/{len(cases)} passed all {RUNS} repeats"
     correct_count = len(cases) == row.case_count
@@ -121,7 +129,8 @@ def run_row(row: Row, case_dir: Path) -> dict:
 
 
 def _markdown(report: dict) -> str:
-    lines = [
+    lines = ["BLOCKED", ""] if report["verdict"] == "BLOCKED" else []
+    lines.extend([
         "# T089 mechanisms",
         "",
         report["case_note"],
@@ -132,7 +141,7 @@ def _markdown(report: dict) -> str:
         "",
         "| Row | Status | Blocking | Bar | Cases | pass^1 | pass^3 | Summary |",
         "| --- | --- | --- | --- | ---: | ---: | ---: | --- |",
-    ]
+    ])
     failures = []
     for row in report["rows"]:
         rates = ["—" if row[key] is None else f"{row[key]:.1%}" for key in ("pass^1", "pass^3")]
@@ -141,21 +150,23 @@ def _markdown(report: dict) -> str:
             f"| {row['row']} | {row['status']} | {blocking} | {row['bar'] or '—'} | {row['cases']} | "
             f"{rates[0]} | {rates[1]} | {row['description']}. {row['summary']} |"
         )
-        example = row["failing_repeat"]
-        if example:
+        for example in row["failing_repeat"]:
             case_id = " ".join(example["case_id"].splitlines())
             failures.append(f"- **{row['row']}**, {case_id}, run {example['run']} of {RUNS} — {example['why']}.")
     if failures:
-        lines.extend(["", "## First failing repeat per row", "", *failures])
+        lines.extend(["", "## First failing repeat per case (up to three per row)", "", *failures])
     return "\n".join(lines) + "\n"
 
 
 def run(*, case_dir: Path | None = None, out_dir: Path | None = None) -> dict:
     rows = [run_row(row, CASES if case_dir is None else case_dir) for row in ROWS]
     counts = {status: sum(row["status"] == status for row in rows) for status in STATUSES}
+    status = "PASS" if counts["PASS"] == len(rows) else "FAIL"
+    blocking_failure = any(row["blocking"] and row["status"] == "FAIL" for row in rows)
     report = {
         "suite": "mechanisms",
-        "status": "PASS" if counts["PASS"] == len(rows) else "FAIL",
+        "status": status,
+        "verdict": "BLOCKED" if blocking_failure else status,
         "case_note": CASE_NOTE,
         "repeats": RUNS,
         "counts": counts,
@@ -165,4 +176,4 @@ def run(*, case_dir: Path | None = None, out_dir: Path | None = None) -> dict:
     output.mkdir(parents=True, exist_ok=True)
     (output / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     (output / "report.md").write_text(_markdown(report), encoding="utf-8")
-    return {"status": report["status"], "summary": ", ".join(f"{n} {s}" for s, n in counts.items())}
+    return {"status": status, "verdict": report["verdict"], "summary": ", ".join(f"{n} {s}" for s, n in counts.items())}
