@@ -137,11 +137,13 @@ def _paired_summary(
     }
 
 
-def _summarize_calibration(cals: Sequence[CalibrationResult], seeds: Sequence[int]) -> dict:
+def _summarize_calibration(
+    cals: Sequence[CalibrationResult], seeds: Sequence[int], grid_j: Sequence[int] = SCALE_GRID_J
+) -> dict:
     n = len(cals)
     scales = np.array([c.fitted_scale for c in cals], dtype=np.float64)
-    j_counts = {str(j): sum(1 for c in cals if c.best_j == j) for j in SCALE_GRID_J}
-    j_min, j_max = SCALE_GRID_J[0], SCALE_GRID_J[-1]
+    j_counts = {str(j): sum(1 for c in cals if c.best_j == j) for j in grid_j}
+    j_min, j_max = grid_j[0], grid_j[-1]
     at_low = sum(1 for c in cals if c.best_j == j_min)
     at_high = sum(1 for c in cals if c.best_j == j_max)
     cal_bins_total = {b: sum(c.gaps_by_bin[b] for c in cals) for b in GAP_BIN_NAMES}
@@ -179,9 +181,13 @@ def aggregate_results(
     arms: Sequence[str] = ARM_NAMES,
     revision_share: float = 0.10,
     unlimited: bool = False,
+    grid_min: int = -6,
 ) -> dict:
     """Aggregate scored rows into frozen JSON structure (no raw student IDs)."""
-    is_post_hoc = bool(unlimited or not math.isclose(revision_share, 0.10, rel_tol=0.0, abs_tol=1e-12))
+    grid_j = tuple(range(int(grid_min), 7))
+    cap_changed = bool(unlimited or not math.isclose(revision_share, 0.10, rel_tol=0.0, abs_tol=1e-12))
+    grid_changed = int(grid_min) != -6
+    is_post_hoc = cap_changed or grid_changed
     slow_pace_set, fast_pace_set = map(set, split_pace_halves(profiles))
     all_ids = [p.anon_idx for p in profiles]
 
@@ -252,21 +258,39 @@ def aggregate_results(
             "per_seed": per_seed_p,
         }
 
+    mode_parts: list[str] = []
+    if unlimited:
+        mode_parts.append("unlimited")
+    elif not math.isclose(revision_share, 0.10, rel_tol=0.0, abs_tol=1e-12):
+        mode_parts.append(f"revision_share={revision_share:.2f}")
+    else:
+        mode_parts.append("revision_share=0.10")
+    if grid_changed:
+        mode_parts.append(f"grid_j=[{grid_j[0]},{grid_j[-1]}]")
+
+    reason_parts: list[str] = []
+    if grid_changed:
+        reason_parts.append(
+            f"Widened personal scale grid to j in [{grid_j[0]}, +{grid_j[-1]}] after seeing 25% of fits "
+            "sit at the frozen grid floor j=-6."
+        )
+    if cap_changed:
+        reason_parts.append(
+            "Relaxed per-day capacity after seeing all arms budget-bound in the frozen main table "
+            "(1,200-2,100 overdue card-days out of 4,032); daily attendance misses (0.15) and 14-day holiday still apply."
+        )
+
     post_hoc_block = (
         {
             "is_post_hoc": True,
-            "mode": "unlimited" if unlimited else f"revision_share={revision_share:.2f}",
-            "reason": (
-                "POST-HOC sensitivity added after seeing the frozen main table, because all arms "
-                "were budget-bound (1,200-2,100 overdue card-days out of 4,032). "
-                "Daily attendance misses (0.15) and 14-day holiday still apply."
-            ),
+            "mode": ", ".join(mode_parts),
+            "reason": "POST-HOC sensitivity: " + " ".join(reason_parts),
         }
         if is_post_hoc
         else {
             "is_post_hoc": False,
             "mode": "frozen_main_run",
-            "reason": "Frozen SPEC.md protocol (revision_share=0.10, capped weekly slots).",
+            "reason": "Frozen SPEC.md protocol (revision_share=0.10, capped weekly slots, grid j=-6..+6).",
         }
     )
 
@@ -310,7 +334,7 @@ def aggregate_results(
                 "ladder_days": list(LADDER_DAYS),
                 "fsrs_retention": FSRS_RETENTION,
                 "fsrs_default_weights": list(FSRS_DEFAULT_WEIGHTS),
-                "scale_grid_j": list(SCALE_GRID_J),
+                "scale_grid_j": list(grid_j),
                 "scale_prior_sd": PRIOR_SD,
             },
         },
@@ -321,7 +345,7 @@ def aggregate_results(
             "scored_rows": len(exp.rows),
             "total_card_days": sum(r.card_days_total for r in exp.rows),
         },
-        "calibration": _summarize_calibration(exp.calibrations, seeds),
+        "calibration": _summarize_calibration(exp.calibrations, seeds, grid_j=grid_j),
         "arms": arms_summary,
         "paired_differences": paired_diffs,
     }
@@ -472,17 +496,18 @@ def render_table_md(results: dict) -> str:
             f"| `{arm}` (scored actual) | {gb['1-7']:,} | {gb['8-21']:,} | {gb['22-27']:,} | {gb['>=28']:,} |"
         )
 
+    grid_j = proto["policies"]["scale_grid_j"]
     lines.extend([
         "",
         "## Personal Scale `s` Fit Distribution (Simulated Students)",
         "",
         f"- Mean `s`: {sd['mean']:.3f}, Median: {sd['median']:.3f}, IQR: [{sd['p25']:.3f}, {sd['p75']:.3f}], Range: [{sd['min']:.3f}, {sd['max']:.3f}]",
-        f"- Fraction at grid endpoints (`j in {{-6, +6}}`): {_pct(sd['fraction_at_endpoints'])} (min: {_pct(sd['fraction_at_min_endpoint'])}, max: {_pct(sd['fraction_at_max_endpoint'])})",
+        f"- Fraction at grid endpoints (`j in {{{grid_j[0]}, +{grid_j[-1]}}}`): {_pct(sd['fraction_at_endpoints'])} (floor `j={grid_j[0]}`: {_pct(sd['fraction_at_min_endpoint'])}, ceiling `j=+{grid_j[-1]}`: {_pct(sd['fraction_at_max_endpoint'])})",
         "",
         "| j | s = 2^(j/4) | Count |",
         "| ---: | ---: | ---: |",
     ])
-    for j in SCALE_GRID_J:
+    for j in grid_j:
         lines.append(f"| {j} | {2.0 ** (j / 4.0):.4f} | {sd['counts_by_j'][str(j)]} |")
 
     lines.append("")

@@ -143,7 +143,9 @@ class CalibrationResult:
     histories: tuple[tuple[int, tuple[tuple[int, bool], ...]], ...]
 
 
-def run_calibration(profile: StudentProfile, seed: int, student_h: float) -> CalibrationResult:
+def run_calibration(
+    profile: StudentProfile, seed: int, student_h: float, grid_min: int = -6
+) -> CalibrationResult:
     """Run the prescheduled 24-card x 3-review calibration protocol before day 0."""
     card_hs = draw_card_half_lives(profile.anon_idx, seed, PHASE_CALIBRATION, student_h, N_CAL_CARDS)
     perm_rng = make_rng(seed, profile.anon_idx, PHASE_CALIBRATION, DRAW_CAL_PERM)
@@ -181,7 +183,7 @@ def run_calibration(profile: StudentProfile, seed: int, student_h: float) -> Cal
 
         histories.append((CAL_START_DAY, tuple(events)))
 
-    best_j, fitted_scale, _losses = fit_personal_scale(histories)
+    best_j, fitted_scale, _losses = fit_personal_scale(histories, grid_min=grid_min)
     return CalibrationResult(
         anon_idx=profile.anon_idx,
         seed=seed,
@@ -367,10 +369,11 @@ def run_student_seed_job(
     arms: Sequence[str] = ARM_NAMES,
     revision_share: float = 0.10,
     unlimited: bool = False,
+    grid_min: int = -6,
 ) -> StudentSeedResult:
     """Run one (student, seed) job: calibration fit once, then all requested arms."""
     student_h = draw_student_half_life(profile, seed)
-    cal = run_calibration(profile, seed, student_h)
+    cal = run_calibration(profile, seed, student_h, grid_min=grid_min)
     eval_card_hs = draw_card_half_lives(profile.anon_idx, seed, PHASE_EVAL, student_h, N_EVAL_CARDS)
     _hol_start, _is_missed, avail_slots, nominal_slots = build_calendar(
         profile, seed, EVAL_DAYS, revision_share=revision_share, unlimited=unlimited
@@ -403,9 +406,11 @@ def _worker_init() -> None:
     os.environ["NUMEXPR_NUM_THREADS"] = "1"
 
 
-def _worker_job(args: tuple[StudentProfile, int, tuple[str, ...], float, bool]) -> StudentSeedResult:
-    profile, seed, arms, revision_share, unlimited = args
-    return run_student_seed_job(profile, seed, arms, revision_share=revision_share, unlimited=unlimited)
+def _worker_job(args: tuple[StudentProfile, int, tuple[str, ...], float, bool, int]) -> StudentSeedResult:
+    profile, seed, arms, revision_share, unlimited, grid_min = args
+    return run_student_seed_job(
+        profile, seed, arms, revision_share=revision_share, unlimited=unlimited, grid_min=grid_min
+    )
 
 
 @dataclass(frozen=True)
@@ -424,11 +429,16 @@ def run_experiment(
     workers: int = 8,
     revision_share: float = 0.10,
     unlimited: bool = False,
+    grid_min: int = -6,
 ) -> ExperimentResult:
     """Run all len(profiles) * len(seeds) jobs across `workers` processes."""
     t0 = time.perf_counter()
     arms_tuple = tuple(arms)
-    jobs = [(p, int(s), arms_tuple, float(revision_share), bool(unlimited)) for s in seeds for p in profiles]
+    jobs = [
+        (p, int(s), arms_tuple, float(revision_share), bool(unlimited), int(grid_min))
+        for s in seeds
+        for p in profiles
+    ]
 
     if workers <= 1 or len(jobs) <= 1:
         _worker_init()

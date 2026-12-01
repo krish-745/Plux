@@ -151,8 +151,10 @@ class Fsrs6:
 def fit_personal_scale(
     card_histories: Sequence[tuple[int, Sequence[tuple[int, bool]]]],
     weights: Sequence[float] = FSRS_DEFAULT_WEIGHTS,
+    grid_min: int = -6,
+    grid_max: int = 6,
 ) -> tuple[int, float, dict[int, float]]:
-    """Fit personal stability scale s = 2^(j/4) for j in -6..6 on one student's calibration log.
+    """Fit personal stability scale s = 2^(j/4) for j in grid_min..grid_max on one student's calibration log.
 
     Minimizes summed Bernoulli NLL with pass probability 0.25 + 0.70 * FSRS recall
     before each observed answer (excluding day -180 initial assessments), plus
@@ -164,7 +166,7 @@ def fit_personal_scale(
     best_s = 1.0
     inv_2var = 1.0 / (2.0 * PRIOR_SD * PRIOR_SD)
 
-    for j in SCALE_GRID_J:
+    for j in range(grid_min, grid_max + 1):
         s = 2.0 ** (j / 4.0)
         fsrs = Fsrs6(weights=weights, retention=FSRS_RETENTION, scale=s)
         nll = 0.0

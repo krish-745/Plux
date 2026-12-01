@@ -473,3 +473,12 @@ def test_post_hoc_capacity_flags():
     )
     assert res_u.reviews_completed == 24
 
+    # Widened grid j=-16..+6 includes 23 grid points and matches default on j=-6..+6
+    all_fail = [(-180, [(-179, False), (-178, False), (-177, False)]) for _ in range(10)]
+    j_def, _s_def, losses_def = fit_personal_scale(all_fail, grid_min=-6)
+    j_wide, _s_wide, losses_wide = fit_personal_scale(all_fail, grid_min=-16)
+    assert len(losses_def) == 13 and len(losses_wide) == 23
+    assert j_wide <= j_def
+    for j in range(-6, 7):
+        assert math.isclose(losses_def[j], losses_wide[j], rel_tol=1e-12)
+

@@ -59,6 +59,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="POST-HOC sensitivity: remove per-day capacity cap (attendance misses and holiday still apply).",
     )
+    parser.add_argument(
+        "--grid-min",
+        type=int,
+        default=-6,
+        help="Minimum j for personal scale grid s = 2^(j/4) (frozen SPEC.md default: -6; max is +6).",
+    )
     return parser.parse_args(argv)
 
 
@@ -69,6 +75,8 @@ def main(argv: list[str] | None = None) -> int:
         raise ValueError("At least one seed must be provided.")
     if args.revision_share <= 0:
         raise ValueError("--revision-share must be > 0.")
+    if args.grid_min > 6:
+        raise ValueError("--grid-min must be <= 6.")
 
     profiles = load_dev_profiles(args.cohort_root)
     if args.limit_students > 0:
@@ -81,6 +89,7 @@ def main(argv: list[str] | None = None) -> int:
         workers=args.workers,
         revision_share=args.revision_share,
         unlimited=args.unlimited,
+        grid_min=args.grid_min,
     )
     results = aggregate_results(
         exp=exp,
@@ -89,6 +98,7 @@ def main(argv: list[str] | None = None) -> int:
         arms=ARM_NAMES,
         revision_share=args.revision_share,
         unlimited=args.unlimited,
+        grid_min=args.grid_min,
     )
     table_md = render_table_md(results)
 
