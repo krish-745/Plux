@@ -695,8 +695,8 @@ sources:
   open_market_data:
     title: "Open figures for market sizing and Fermi reference values (World Bank Open Data, data.gov.in under GODL-India)"
     publisher: World Bank; Government of India
-    url: https://data.worldbank.org/
-    licence: "World Bank CC BY 4.0 (reported); GODL-India for data.gov.in (reported)"
+    url: https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators
+    licence: "WDI catalog lists CC BY 4.0 with the World Bank's additional terms; GODL-India for data.gov.in (reported)"
     status: verify
     verified_by: search
     format: CSV / API
@@ -706,7 +706,7 @@ sources:
     method: F
     effort_h: 3
     risk: med
-    note: "Each sizing or estimation item stores the figure, its table and year, so code can score within a tolerance band."
+    note: "On 2026-12-01 the WDI catalog licence and publisher terms were checked, and the World Bank API confirmed that all ten indicator IDs in the authored estimation notes belong to WDI. The notes record upstream providers. Provider-specific terms and the proposed data.gov.in collection are still pending. Publisher terms: https://datacatalog.worldbank.org/public-licenses#cc. Each sizing item stores the figure, its table and year for tolerance-based scoring."
 
   # ---------- UPSC ----------
   upsc_question_papers:
