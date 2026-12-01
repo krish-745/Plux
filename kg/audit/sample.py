@@ -68,9 +68,8 @@ def build():
             row = row.copy()
             row['item_id'] = f'audit-{len(rows)+1:04d}'
             rows.append(row)
-    cards = ROOT / 'evals/students/cards.yaml'
-    if cards.exists():
-        raise ValueError('Frozen skill cards exist; inspect their schema before sampling them')
+    # evals/students/cards.yaml (37 journey cards: id -> name, domain, journeys) has no graph ids, so it is not a
+    # stratum here; report.py counts `frozen_skill` rows only if a separate sheet adds them (tech-1, 2026-12-01).
     with (HERE / 'sheet.csv').open('w', encoding='utf-8', newline='') as f:
         writer = csv.DictWriter(f, FIELDS, lineterminator='\n')
         writer.writeheader()
