@@ -52,20 +52,18 @@ GOALS = ("GOAL_SDE", "GOAL_AI")
 # ------------------------------------------------------------------ world
 
 @lru_cache(maxsize=1)
-def load_graph():
-    from experiments.kg import kglib
-
-    ref = os.environ.get("E12_GRAPH_REF")
+def load_graph(ref=None):
     if ref:
         return json.loads(subprocess.check_output(
             ["git", "-C", str(REPO), "show", f"{ref}:kg/cs/cse/out/graph.json"]
         ))
+    from experiments.kg import kglib
+
     return kglib.load("cse")
 
 
 @lru_cache(maxsize=2)
-def make_world(pad: int):
-    from experiments.kg import kglib
+def make_world(pad: int, *, graph_ref=None):
     from experiments.prototype_1 import realdata as R
     from experiments.prototype_1.graph import KnowledgeGraph
 
@@ -97,7 +95,7 @@ def make_world(pad: int):
                 self._simulation_prereqs[micro] = super().prereqs(micro)
             return list(self._simulation_prereqs[micro])
 
-    g = load_graph()
+    g = load_graph(graph_ref or os.environ.get("E12_GRAPH_REF"))
     cards = R.load_cards()
     idx = R.GraphIndex(g)
     c2l = R.card_leaves(cards, idx)

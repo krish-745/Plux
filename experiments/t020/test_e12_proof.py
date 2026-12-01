@@ -3,9 +3,18 @@ different questions, and the aggregate counts what it says. Run with HARNESS_PAT
     python -m pytest experiments/t020/test_e12_proof.py -q
 """
 import hashlib
+import os
+
+import pytest
 
 from experiments.prototype_1 import real_run as RR
 from experiments.t020 import e12_proof as E
+from experiments.t020.common import GRAPH_REF
+
+
+@pytest.fixture
+def graph_ref():
+    return os.environ.get("E12_GRAPH_REF", GRAPH_REF)
 
 
 def test_difficulty_unchanged_for_real_items_and_spread_for_synthetic():
@@ -15,19 +24,19 @@ def test_difficulty_unchanged_for_real_items_and_spread_for_synthetic():
     assert d == sorted(d) and 0.3 < d[0] < d[2] < 0.7 and abs(d[1] - 0.5) < 1e-9
 
 
-def test_padding_gives_every_leaf_three_questions_and_never_touches_real_ones():
-    kg0, _ = E.make_world(0)
-    kg3, _ = E.make_world(3)
+def test_padding_gives_every_leaf_three_questions_and_never_touches_real_ones(graph_ref):
+    kg0, _ = E.make_world(0, graph_ref=graph_ref)
+    kg3, _ = E.make_world(3, graph_ref=graph_ref)
     for lf in list(kg0.micro)[:200]:
         assert E.qcount(kg3, lf) == max(3, E.qcount(kg0, lf))
         assert {r.id for r in kg0.resources_for(lf)} <= {r.id for r in kg3.resources_for(lf)}
     assert sum(1 for lf in kg0.micro if E.qcount(kg0, lf) < 3) > 0
 
 
-def test_simulation_graph_preserves_planner_queries():
+def test_simulation_graph_preserves_planner_queries(graph_ref):
     from experiments.prototype_1.graph import KnowledgeGraph
 
-    indexed, _ = E.make_world(0)
+    indexed, _ = E.make_world(0, graph_ref=graph_ref)
     baseline = KnowledgeGraph(indexed.seed)
     assert indexed.topo_micro() == baseline.topo_micro()
     for node in list(indexed.micro)[::50]:

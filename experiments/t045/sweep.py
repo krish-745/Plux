@@ -11,6 +11,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import asdict
 from pathlib import Path
 
+from experiments.t020.common import GRAPH_REF
 from experiments.t045.cohort import Cohort, adapt_profile, dev_path
 from experiments.t045.offline import offline
 from experiments.t045.watchers import (
@@ -18,7 +19,6 @@ from experiments.t045.watchers import (
     Crossing, SweepWatcher, coverage, summarise,
 )
 
-GRAPH_REF = "1d32a5d"
 FULL_SEEDS = (0, 1, 2)
 DEFINITIONS = {
     "false_proven": f"First proof with post-answer hidden simulated leaf mastery strictly below {FALSE_PROVEN:.2f}.",

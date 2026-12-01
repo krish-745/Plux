@@ -31,7 +31,7 @@ def test_all_dev_profiles_adapt():
     from experiments.prototype_1.realdata import leaf_truth
 
     cohort = Cohort(Path(os.environ["E12_STUDENTS_ROOT"]))
-    kg, card_leaves = make_world(0)
+    kg, card_leaves = make_world(0, graph_ref=os.environ.get("E12_GRAPH_REF", sweep.GRAPH_REF))
     leaves = sorted(kg.micro)
     failures = 0
     for sid in cohort.ids:

@@ -13,6 +13,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "experiments" / "t020" / "out"
+GRAPH_REF = "1d32a5d"  # Graph snapshot used in the paired e12 cohort run.
 GOAL_LEVEL = 0.70  # a card's goal level (master plan §0: "the goal's 0.70")
 HARNESS_BAR = 0.80  # the harness's stricter bar, reported beside it
 
