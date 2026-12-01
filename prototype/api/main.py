@@ -62,9 +62,17 @@ def _warm_search() -> None:
     connection and the first search warms Postgres; measured cold, they took 2.5 s and 7 s, so the first student's
     question fell back to word match. Never raises; costs one embedding call."""
     try:
-        from prototype.api import retrieval_port
+        import time as _time
+
+        from prototype.api import db, retrieval_port
         from prototype.api.engine import world
 
+        for _ in range(60):  # the vectors load in the background (about 45 s on a fresh start): kb skips the
+            with db.cursor() as cur:  # question's embedding until they exist, which would warm nothing
+                cur.execute("SELECT EXISTS (SELECT 1 FROM kg_vectors) AS x")
+                if cur.fetchone()["x"]:
+                    break
+            _time.sleep(5)
         w = world()
         sid = next(iter(w.student_ids), None)
         if sid is not None:
