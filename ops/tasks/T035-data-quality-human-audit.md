@@ -23,3 +23,17 @@ updated: 2026-11-29
 - DQ-08's κ is computed.
 
 Due before the submission push (6 Dec).
+
+## PRD v2 delivery check
+
+**Human rule census and edge labelling**
+
+**Rows:** R-348. **Owner:** product-lead; tech-pm samples and records aggregates, tech-1/3 supply candidates.
+- Goal/boundary: distinguish source correctness from automated agreement; draw and score by code, reviewers independently check clauses and edges. Reuse T035's sampling plan, not model-only audits.
+- Paths/base: T035's approved label and report paths; inputs T033/T034 exact release seed; no identifiable student data or raw material in chat.
+- Check H→S: run DQ-06 census (all hard values checked) and script the DQ-07 stratified ≈150 edges plus anchors. Report Wilson lower bound ≥0.85 for edges, DQ-08 κ ≥0.6 for tagger; an intentionally bad edge/rule and missing label don't become passes. Keep source-role provenance of labels.
+- Handoff: Data. Masked records/aggregate report to T037; fallback lock strata and dual-review instructions before private inputs arrive.
+
+## v34 reviewer handoff
+
+The candidate has 150 sampled links and zero labels from either reviewer. The frozen-card input lacked graph IDs, so the sampler emitted zero frozen-card rows. Match the frozen card IDs to their graph evidence with T034 and check the sample lists those cards before review. Preserve the existing stratification and record the candidate SHA, primary and independent secondary labels, Wilson interval, tagger agreement and quoted rule evidence. The release-specific item review in T057 measures wrong keys, ambiguity and missing context.

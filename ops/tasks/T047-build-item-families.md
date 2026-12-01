@@ -11,7 +11,7 @@ updated: 2026-12-01
 ---
 # T047: Build the question-bank item families (templates that make fresh questions with computed answers)
 
-**Why:** PRD v2 describes item families (QB-01, `04` §4.3; mechanism in `04f` §2) but marks them [new], so none is built. They are how the bank grows without giving up the "code decides" rule: a template plus a small program makes unlimited unseen variants and code works out the key. The bank today has about 4,900 questions, all `proposed`, none person-checked, and most topics a goal needs have fewer than the 2 to 3 questions the proof rule asks for (`04` §4.3, D019).
+**Why:** PRD v2 describes item families (QB-01, `04` §4.3; mechanism in `04f` §2) and introduces them as new work. They are how the bank grows without giving up the "code decides" rule: a template plus a small program makes unlimited unseen variants and code works out the key. Existing families are in `bank/families/`. The v34 audit found that 71 of the 119 Software and AI priority goal-unit entries had fewer than three machine-checked questions (`04` §4.3, D019).
 
 **Spec, not copied here:** `04f` §2 gives the `Family` interface (`generate`, `render`, `solve`, `distractors`, `check`), `04f` §1 says why family variants may go live, and R-264 in `05c` gives the acceptance check.
 
@@ -30,3 +30,26 @@ updated: 2026-12-01
 - Tech-pm adds the planted-fault tests for families to the gates fixture (`04f`); the owner does not need to.
 
 **Not in scope:** generated hints (T048), person review of the bank (G8), questions Plux writes in conversation (practice only, weight 0.3).
+
+## PRD v2 delivery check
+
+**Item families and prerequisite-signalling variants**
+
+**Rows:** R-132 R-240 R-264 R-265. **Owner:** tech-1; tech-2 consumes graph/evidence contract.
+- Goal/boundary: fresh variants with code keys, collect/generate where verified resource gaps matter. Reuse `bank/families/*`; don't treat a second variant after a visible solution as independent transfer. Code generation/check is local and seeded, human audits suspicious families.
+- Paths/base: graph reconciliation branch and T057 release loader; T034 edges and T041 source permissions; no runtime planner writes.
+- Check B→S: 20 pinned seeds, solve vs independently implemented check on 1,000; independent tiny enumeration or planted wrong solver; no family can call network; priority queue reproducible by goal weight × direct dependents, signal references rejected if not direct. On a real released question select a planted distractor and log the misconception; teach-back on a proposed edge stays gated.
+- Handoff: Data/Mastery. Family IDs, fixed bands, check receipts and item release/version to T052/T070; fallback complete purely synthetic families before source data.
+
+## First v34 coverage batch
+
+Build on the v34 seed at `2086d6b0`. Fix the candidate's goal membership for the comparison and target ten previously unchecked units per route at goal weight ≥0.7. Preserve the short sourced lesson and worked example alongside the exercises. Use local deterministic keys, separate solution checks and distinct scenarios. Count a unit only when at least three eligible items reach the versioned bank. Keep the standard family difficulty spread and report level coverage independently.
+
+- **Software** — HTTP/HTTPS, ACID, trie, Kadane's algorithm, memoization and tabulation, JavaScript closures, Python generators, subsets, processes and threads, promises.
+- **AI** — k-nearest neighbours, naive Bayes, logistic classification, dropout, early stopping, PCA, boosting, matrix-factorisation embeddings, feature selection and named-entity recognition.
+
+Baseline is 18/61 Software and 30/58 AI priority units at three machine-checked items. First target is 28/61 and 40/58 on those same denominators. The v34 recount found 70 distinct thin units, 63 with zero tags. The other seven had no structurally clean unchecked objective question. Keep the rest of the fixed priority list in the generation queue. T034 owns past-paper recovery and T057 owns the audited release.
+
+## v35 first-batch result
+
+Added 120 original deterministic exercises and 20 cited lessons. Each of the 20 target skills gained two exercises in each difficulty band. Audited Software at 28/61 and AI at 40/58 priority units with at least three machine-checked questions. Reproduce the packaged checks with `python -m kg.package_generated priority_software priority_ai --check` and `python -m kg.course_notes --check`. Both families use fixed authored cases. The broader seeded family interface and its 20-seed, 1,000-seed and sandbox gates remain open under R-264.
