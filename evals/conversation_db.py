@@ -9,7 +9,7 @@ import tempfile
 DEFAULT_DB = "postgresql://funda:funda@127.0.0.1:5433/funda"
 
 
-def setup(real: bool = False):
+def setup(real: bool = False, fake: bool = False):
     """Point the app at funda_conv, start it in-process, and return a TestClient (with the app's lifespan)."""
     import psycopg
 
@@ -23,7 +23,7 @@ def setup(real: bool = False):
     os.environ["P1_JOBS_WORKER"] = "0"  # the eval runs jobs itself, so every fold is counted
     if not real:
         os.environ["LLM_MODEL"] = ""
-        os.environ["LLM_FAKE"] = ""
+        os.environ["LLM_FAKE"] = "1" if fake else ""  # fake: the fake model and embedder, no key spent
     from fastapi.testclient import TestClient
 
     from prototype.api.main import app

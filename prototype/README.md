@@ -14,7 +14,17 @@ The plan is `docs/architecture/PrototypePlan_v1.md`.
 
 ## Run it
 
-You need Docker, and `prototype/.env` with `LLM_MODEL` and `LLM_API_KEY` (the block is in the plan, section 1). Tested with `LLM_MODEL=openrouter/openai/gpt-6-luna`; any LiteLLM model works (the door drops parameters a model rejects). `EMBEDDING_MODEL` (optional, for vector search) works with the same key, e.g. `openrouter/openai/text-embedding-3-small`. Model calls can be faked offline with `LLM_FAKE=1`.
+You need Docker, and `prototype/.env`: copy `prototype/.env.example` and fill in `LLM_API_KEY`. Every model and embedding call goes through LiteLLM, and the provider is OpenRouter.
+
+**The models it was tuned on:**
+
+| Setting | Value |
+| --- | --- |
+| `LLM_MODEL` | `openrouter/openai/gpt-5.6-terra` |
+| `EMBEDDING_MODEL` | `openrouter/openai/text-embedding-3-large` |
+| `EMBEDDING_DIMENSIONS` | `768` |
+
+The graph's vectors at that size ship in `seed_data/vectors/`, so a first start embeds nothing. The search floors in `prototype/api/retrieval_floors.json` were measured on that model. Another LiteLLM model works (the door drops parameters a model rejects), but the floors must then be measured again (`python -m evals.retrieval_port --write`). Model calls can be faked offline with `LLM_FAKE=1`.
 
 ```sh
 docker compose up --build   # at the repo root: the PS's single command (it includes prototype/compose.yaml)
@@ -122,7 +132,7 @@ Code decides what goes into each call. The model never fetches its own context, 
 | `chat_summarize` | After a reply, when old turns pile up (never while the student waits) | The summary so far and the turns being folded, 1,500 characters each | About 1,500 |
 | `admin_digest` | The admin console's summary of one student | Facts from code and the allowed next steps | Under 1,500 |
 | `rerank` | Only with `RERANK=llm` (off: on 38 gold rows it got 27 right against 30 without it) | The question and up to 10 passage snippets of 300 characters | About 1,000 in, 50 out |
-| embeddings | Once per turn; memory rows in background jobs | The student's message, used by both memory and note search | One call, at most `EMBED_TIMEOUT_MS` 1,200 ms, then word match only |
+| embeddings | Once per turn; memory rows in background jobs | The student's message, used by both memory and note search | One call, at most `EMBED_TIMEOUT_MS` 2,500 ms, then word match only |
 
 Note passages come from tech-1's search (`kb/src/kb/retrieve.py`: word match, note vectors and note-part vectors fused by RRF within the skills the question names) through `prototype/api/retrieval_port.py`. On 86 gold questions the right note or link is in the top 3 for 69, and 1 of 60 off-topic questions gets a passage (a live Bitcoin price question, answered with the blockchain notes). The gold set and its bars are in `evals/retrieval_port/README.md`. The port drops passages below a cosine floor and puts the open question's own notes first. Each floor belongs to one embedding model and is kept in `prototype/api/retrieval_floors.json`, measured by `python -m evals.retrieval_port --write`. An embedding model with no measured floors uses a word-match off-topic rule instead.
 

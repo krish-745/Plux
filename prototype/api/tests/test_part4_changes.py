@@ -233,9 +233,11 @@ def test_tools_refuse_non_read_calls_on_untrusted_turns_and_never_raise(client):
 
 
 def test_with_tools_unsupported_the_reply_is_todays(client, monkeypatch):
-    from prototype.api import professor
+    from prototype.api import llm, professor
 
     monkeypatch.setattr(professor, "tools_on", lambda llm: False)
+    monkeypatch.delenv("LLM_FAKE", raising=False)  # "today's reply" is the template: no model, not the fake one
+    monkeypatch.setattr(llm, "_llm", None)
     sid = _sid(83)
     r = client.post("/api/professor/turn", json={"student_id": sid,
                                                  "text": "if I drop a course can I still graduate on time?"}).json()

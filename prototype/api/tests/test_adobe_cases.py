@@ -19,6 +19,22 @@ def test_an_infeasible_limit_is_refused_and_leaves_the_student_usable(client):
     assert ok.status_code == 200
 
 
+def test_an_impossible_credit_limit_comes_with_the_best_valid_one(client):
+    """PS rubric (Adaptation): say a request is not possible, and offer the best valid option."""
+    import re
+
+    sid = "S004"
+    v0 = _sem(client, sid)["version"]
+    r = client.post(f"/api/students/{sid}/profile", json={"credit_headroom": 0})
+    m = re.search(r"lowest credit limit that gives a valid plan is (\d+)", r.json()["detail"])
+    assert r.status_code == 422 and m, r.json()["detail"]
+    assert _sem(client, sid)["version"] == v0  # the search ran on copies only
+    near = int(m.group(1))
+    assert client.post(f"/api/students/{sid}/profile", json={"credit_headroom": near}).status_code == 200
+    if near > 1:
+        assert client.post(f"/api/students/{sid}/profile", json={"credit_headroom": near - 1}).status_code == 422
+
+
 def test_weak_and_strong_scores_from_the_same_snapshot(client):
     sid = "S028"
     wk = client.get(f"/api/students/{sid}/plan/week").json()

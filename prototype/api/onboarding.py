@@ -753,7 +753,7 @@ class ProfileUpdate(BaseModel):
     hours_per_week: float | None = Field(None, ge=1, le=40)
 
 
-def profile_update(w: World, sid: str, body: ProfileUpdate) -> dict:
+def profile_update(w: World, sid: str, body: ProfileUpdate, offer: bool = True) -> dict:
     """Stage B (ONB-12..14): grades for passed courses, the credit cap, courses not to take together, the CGPA.
     The starting beliefs are rebuilt from the new grades (replay), then the plan is rebuilt, as a student change."""
     with w.lock:
@@ -786,13 +786,44 @@ def profile_update(w: World, sid: str, body: ProfileUpdate) -> dict:
         try:
             out = w.buddy._replan_macro(sid, triggers.T5, "you added your grades and limits")
         except RuntimeError as e:  # PlanInvalid, or the planner's "rules alone are infeasible"
-            from prototype.api.engine import infeasible_words
+            from prototype.api.engine import infeasible_groups, infeasible_words
 
             w.store.update_profile(before)
             w.store.replay(sid)
-            raise HTTPException(422, infeasible_words(e) or f"That can't be planned ({str(e)[:160]}). Nothing was "
-                                "changed.") from None
+            said = infeasible_words(e) or f"That can't be planned ({str(e)[:160]}). Nothing was changed."
+            if offer and body.credit_headroom is not None and any(g.startswith("CREDIT_CAP") for g in infeasible_groups(e)):
+                near = nearest_headroom(w, sid, body)  # PS rubric: say it's not possible and offer the best valid option
+                if near is not None:
+                    said += f" The lowest credit limit that gives a valid plan is {near}; you can set that instead."
+            raise HTTPException(422, said) from None
         return {**out, "delta": out["delta"].model_dump() if hasattr(out.get("delta"), "model_dump") else out.get("delta")}
+
+
+def nearest_headroom(w: World, sid: str, body: ProfileUpdate) -> int | None:
+    """The smallest credit limit above the one asked for that still has a valid plan, with the rest of the update as
+    sent. Tried on a copy of the student (never the student), by halving, since more credits never make fewer plans
+    possible. None if even the most the form allows has no plan."""
+    lo, hi = int(body.credit_headroom) + 1, 40
+    cid = w.copy(sid, "cap")
+    try:
+        def fits(h: int) -> bool:
+            try:
+                profile_update(w, cid, body.model_copy(update={"credit_headroom": h}), offer=False)
+                return True
+            except HTTPException:
+                return False
+
+        if not fits(hi):
+            return None
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if fits(mid):
+                hi = mid
+            else:
+                lo = mid + 1
+        return hi
+    finally:
+        w.drop(cid)
 
 
 # ---------------- Part 4 §4.4: the guide beside the form ----------------

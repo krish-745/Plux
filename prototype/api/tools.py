@@ -55,10 +55,12 @@ DEFINITIONS = sorted([
      "input_schema": {"type": "object", "properties": {"kind": {"type": "string", "enum": KINDS}, "payload": _PAYLOAD},
                       "required": ["kind", "payload"]}},
     {"name": "look_up", "description": "Read a record: a course by code, this week's plan, the semester plan, the "
-     "plan's change log, readiness for the goal, or one change by version number.",
+     "plan's change log, readiness for the goal, one change by version number, the goals a student can choose "
+     "(with ids and the everyday words for each), or the student's profile on record (year, semester, CGPA, hours, "
+     "credit and elective limits).",
      "input_schema": {"type": "object", "properties": {
          "what": {"type": "string", "enum": ["course", "plan_week", "plan_semester", "plan_history", "readiness",
-                                             "change"]},
+                                             "change", "goals", "profile"]},
          "id": {"type": "string", "description": "course code, or plan version for 'change'"}},
          "required": ["what"]}},
     {"name": "propose_change", "description": "Put one checked plan change in front of the student as a Change card. "
@@ -188,6 +190,40 @@ def run(ctx: Ctx, name: str, args: dict) -> dict:
     return out
 
 
+# What each goal covers, in students' words: shown to the model by look_up("goals") so it can map "a product guy" or
+# "data science" itself, and confirm when unsure. Descriptions, not routing rules.
+GOAL_HINTS = {
+    "GOAL_SDE": "software developer, SDE, coding roles, placements",
+    "GOAL_FOUNDER": "product manager, PM, APM, startups, entrepreneur, business roles",
+    "GOAL_AI": "AI/ML engineer, data scientist, data analyst, deep learning",
+    "GOAL_DESIGNER": "UX/UI or product design, portfolio roles",
+    "GOAL_HIGHER_STUDIES": "MS, M.Tech, PhD, GATE, research abroad",
+    "GOAL_FINANCE": "finance, consulting, MBA, banking, quant",
+    "GOAL_CIVIL_SERVICES": "UPSC, IAS/IPS, government service",
+}
+
+
+def _limits_check(ctx: Ctx, kind: str, payload: dict) -> dict | None:
+    """A change that can't be right, refused with the reason and what would work, so the model can talk it through
+    (PS §7: say clearly when a request is not possible and offer the best valid option)."""
+    if kind == "set_hours":
+        try:
+            h = float(payload.get("hours_per_week"))
+        except (TypeError, ValueError):
+            return {"valid": False, "blocked_by": "hours_per_week must be a number", "valid_range": [1, 40]}
+        if h > 168:
+            return {"valid": False, "blocked_by": f"a week has only 168 hours, so {h:g} can't be right",
+                    "valid_range": [1, 40], "ask": "how many hours a week they really have"}
+        if not 1 <= h <= 40:
+            return {"valid": False, "blocked_by": f"the planner plans 1 to 40 hours a week; {h:g} is outside that",
+                    "valid_range": [1, 40], "nearest": 40 if h > 40 else 1}
+    if kind == "change_goal" and payload.get("goal_id") not in ctx.w.kg.goals:
+        return {"valid": False, "blocked_by": f"no goal {payload.get('goal_id')!r} on file",
+                "goals": [{"goal_id": g.id, "name": g.name, "also_called": GOAL_HINTS.get(g.id, "")}
+                          for g in ctx.w.kg.goals.values()]}
+    return None
+
+
 def _goal_payload(ctx: Ctx, kind: str, payload: dict | None) -> dict:
     """6.4 (1 Dec, lab): the model sent change_goal {goal_id: "GOAL_PRODUCT_OR_FOUNDER"}, an id it made up from the
     name, and then told the student the goal didn't exist. A goal given by its name, or an id that names one goal,
@@ -244,6 +280,16 @@ class _Impl:
                                 for e in planlog.view(w, sid, limit=6)["entries"]]}
         if what == "readiness":
             return views.readiness(w, sid)
+        if what == "goals":  # 6.4: the model picks a goal from this list; it never makes an id up
+            mine = w.profile(sid).goal_id
+            return {"current": mine, "goals": [
+                {"goal_id": g.id, "name": g.name, "also_called": GOAL_HINTS.get(g.id, ""), "is_current": g.id == mine,
+                 "plans_course_topics": bool(g.targets)} for g in w.kg.goals.values()]}
+        if what == "profile":  # what the record holds; what the student says is checked against it
+            card = views.student_card(w, sid)
+            return {k: card.get(k) for k in ("programme", "year", "semester", "cgpa", "goal", "weekly_hours",
+                                             "remaining_open_electives", "credit_headroom", "preferences",
+                                             "completed_courses")} | {"limits": {"weekly_hours": [1, 40]}}
         if what == "change":
             try:
                 return views.change_card(w, sid, int(id or 0)) or {"error": f"no plan version {id}"}
@@ -264,12 +310,18 @@ class _Impl:
         if kind not in KINDS:
             return {"error": f"kind must be one of {KINDS}"}
         payload = _goal_payload(ctx, kind, payload)
+        if (bad := _limits_check(ctx, kind, payload)) is not None:
+            return bad
         pv = ctx.w.preview(ctx.sid, kind, payload or {})
         if not pv["valid"]:
-            return {"valid": False, "blocked_by": pv.get("blocked_by"), "nearest": pv.get("nearest")}
+            return {"valid": False, "blocked_by": pv.get("blocked_by"), "nearest": pv.get("nearest"),
+                    "say": "explain why in plain words and offer the nearest valid option, or ask what they'd accept"}
         ctl, found = control.decide(kind, ctx.origin, ctx.request_text, payload, pv)
         return {"valid": True, "preview": control.preview_summary(pv.get("delta"), proposals._name),
-                "control": ctl, "surprise": control.surprise_words(kind, payload, found, proposals._name)}
+                "control": ctl, "surprise": control.surprise_words(kind, payload, found, proposals._name),
+                # 6.4: "control: ask" read as "not allowed" ("I can't raise that card, only you can change your goal")
+                "next": "If this is what the student wants, call propose_change now with this kind and payload: it "
+                        "shows them a card, and the change happens only when they press Accept."}
 
     @staticmethod
     def propose_change(ctx: Ctx, kind: str, payload: dict, reason: str) -> dict:
@@ -278,6 +330,8 @@ class _Impl:
         if kind not in KINDS:
             return {"error": f"kind must be one of {KINDS}"}
         payload = _goal_payload(ctx, kind, payload)
+        if (bad := _limits_check(ctx, kind, payload)) is not None:
+            return bad
         out = proposals.create(ctx.w, ctx.sid, kind, payload or {}, origin=ctx.origin, reason=str(reason)[:200],
                                thread_id=(ctx.thread or {}).get("id"), request_text=ctx.request_text,
                                untrusted=ctx.untrusted)

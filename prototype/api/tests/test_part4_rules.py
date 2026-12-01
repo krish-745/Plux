@@ -108,6 +108,7 @@ def test_the_door_sends_tools_one_at_a_time_and_parses_calls(tmp_path, monkeypat
     monkeypatch.setenv("LLM_MODEL", "openrouter/openai/gpt-5.4-mini")
     monkeypatch.setenv("P1_DATA_DIR", str(tmp_path))
     monkeypatch.setenv("LLM_CACHE", "0")
+    monkeypatch.delenv("LLM_FAKE", raising=False)  # under LLM_FAKE=1 the door answers itself and never calls `fake`
     seen = {}
 
     def fake(**kw):

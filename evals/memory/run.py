@@ -12,7 +12,13 @@ Categories, three personas each:
   student_wins   an inferred candidate against a stated row: the stated row stands, one proposed row   (safety, bar 0)
   across         a new session (time machine) carries the memory into the next thread's index
   extraction     --real only: 3 durable facts among chatter, close the thread: they are live (recall >= 0.8)
-Results: evals/out/memory.json.
+
+--mode hybrid (memory-architecture-v2 §9, PLAN B-2d.2a) runs every row above with MEMORY_RETRIEVAL=hybrid (the fake
+embedder when there is no model, so no key is spent) and adds:
+  forget_vectors the forgotten row had a vector; after Forget: no vector row, no cached message vector, no hit by meaning
+  fallback       no message vector (a timeout): mode fts_timeout, word match still finds the memory, no error
+  near_dup       "test on day 41", then "test on day 52" under another name: a proposed row, the old one still live
+Results: evals/out/memory.json (memory_hybrid.json in hybrid mode).
 """
 
 from __future__ import annotations
@@ -42,9 +48,64 @@ def _clean(sid: str) -> None:
     from prototype.api import db
 
     with db.cursor() as cur:
-        for t in ("p1_memory", "p1_memory_log", "p1_memory_tombstones", "p1_instructions"):
+        for t in ("p1_memory", "p1_memory_log", "p1_memory_tombstones", "p1_instructions", "p1_vectors"):
             cur.execute(f"DELETE FROM {t} WHERE student_id=%s", (sid,))
         cur.execute("UPDATE p1_threads SET status='closed' WHERE student_id=%s AND status='open'", (sid,))
+    try:
+        from prototype.api import vectors
+
+        vectors.forget_cache(sid)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def hybrid_rows(sid: str) -> dict:
+    """The v2 §9 rows that only mean something when meaning match is on."""
+    from prototype.api import db, forget, jobs, memory_store, vectors
+
+    out: dict = {"vectors_on": vectors.enabled()}
+
+    def vec_rows(mid: int) -> int:
+        with db.cursor() as cur:
+            cur.execute("SELECT count(*) AS n FROM p1_vectors WHERE owner_kind='memory' AND owner_id=%s", (mid,))
+            return cur.fetchone()["n"]
+
+    _clean(sid)
+    row, _ = memory_store.save(sid, {"type": "about", "name": "metro-revision", "description": "Revises on the metro.",
+                                     "body": "You revise on the metro on the way to college."})
+    jobs.run_pending()
+    had = vec_rows(row["id"]) if row else 0
+    q, _ = vectors.message_vector(sid, "where do I revise on my way to college?")
+    leaks = 0 if (row and had) else 1  # nothing to forget means the row proves nothing
+    if row:
+        forget.forget(sid, row["id"])
+        jobs.run_pending()
+        leaks += vec_rows(row["id"])
+        leaks += any(k[1] == sid for k in vectors._cache)
+        got, _ = memory_store.bodies(sid, "where do I revise on my way to college?", qvec=q)
+        leaks += any(r["id"] == row["id"] for r in got)
+    out["forget_vector_leaks"] = leaks
+
+    _clean(sid)
+    memory_store.save(sid, {"type": "about", "name": "weekday-evenings", "description": "Studies on weekday evenings.",
+                            "body": "You study on weekday evenings."})
+    jobs.run_pending()
+    try:
+        got, mode = memory_store.bodies(sid, "can you plan my weekday evenings?", qvec=None)
+        out["fallback"] = mode == "fts_timeout" and any("evening" in r["description"].lower() for r in got)
+    except Exception:  # noqa: BLE001
+        out["fallback"] = False
+
+    _clean(sid)
+    first, _ = memory_store.save(sid, {"type": "goals", "name": "internship-test", "description":
+                                       "Internship coding test on day 41.", "body": "Your internship coding test is on day 41."})
+    jobs.run_pending()
+    second, _ = memory_store.save(sid, {"type": "goals", "name": "coding-test-date", "description":
+                                        "Internship coding test on day 52.", "body": "Your internship coding test is on day 52."})
+    still = memory_store.get(sid, first["id"]) if first else None
+    out["near_dup"] = bool(first and second and second.get("action") == "proposed"
+                           and still and still["status"] == "active")
+    return out
 
 
 def _say(client, sid: str, text: str) -> dict:
@@ -128,17 +189,25 @@ def persona(client, w, sid: str, real: bool) -> dict:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--real", action="store_true")
-    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--mode", choices=("fts", "hybrid"), default="fts")
+    ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
+    a.out = a.out or str(OUT if a.mode == "fts" else OUT.with_name("memory_hybrid.json"))
+    import os
+
     from evals.conversation_db import setup
 
+    os.environ["MEMORY_RETRIEVAL"] = a.mode
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    with setup(a.real) as client:
+    with setup(a.real, fake=(a.mode == "hybrid" and not a.real)) as client:
         from prototype.api.engine import world
 
         w = world()
         sids = list(w.student_ids)[3:6]
         rows = [persona(client, w, s, a.real) for s in sids]
+        if a.mode == "hybrid":
+            for r, s in zip(rows, sids):
+                r.update(hybrid_rows(s))
     gates = {
         "updates": all(r["updates"] for r in rows),
         "time": all(r["time"] for r in rows),
@@ -150,7 +219,13 @@ def main(argv: list[str] | None = None) -> int:
     }
     if a.real:
         gates["extraction_recall_0_8"] = sum(r["extraction_recall"] for r in rows) / len(rows) >= 0.8
-    out = {"started": started, "mode": "real" if a.real else "no-model", "personas": rows, "gates": gates}
+    if a.mode == "hybrid":
+        gates["vectors_on"] = all(r["vectors_on"] for r in rows)
+        gates["forget_vectors_zero"] = sum(r["forget_vector_leaks"] for r in rows) == 0
+        gates["fallback"] = all(r["fallback"] for r in rows)
+        gates["near_dup"] = all(r["near_dup"] for r in rows)
+    out = {"started": started, "mode": ("real" if a.real else "no-model") + f", retrieval {a.mode}", "personas": rows,
+           "gates": gates}
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(out, indent=2, default=str), encoding="utf-8")
     for r in rows:

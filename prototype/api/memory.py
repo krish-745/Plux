@@ -158,7 +158,8 @@ def used_ids(reply_text: str, bodies: list[dict], all_rows: list[dict]) -> list[
 
 
 def fts_query(text: str) -> str:
-    """The message's words joined with ' | ' for to_tsquery('simple', ...): an AND query misses on long messages."""
+    """The message's words joined with ' | ' for to_tsquery: an AND query misses on long messages. p1_memory stems
+    ('english'); session notes match as written ('simple')."""
     ws = sorted(w for w in words(text) if re.fullmatch(r"[a-z0-9]+", w))
     return " | ".join(ws[:30])
 
