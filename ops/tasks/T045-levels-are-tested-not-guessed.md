@@ -2,7 +2,7 @@
 id: T045
 type: task
 owner: tech-2
-status: open
+status: doing
 stream: 5
 feeds: [2, 1]
 assigned_by: tech-pm
@@ -28,3 +28,17 @@ updated: 2026-12-01
 **Done when:** the sweep results are in an insight, the two PRD files agree, and each chosen number has a measured reason or is marked untested with the reason.
 
 **Note:** the question that prompted this assumed Beginner needs one pass. It needs two different passes.
+
+**Note (tech-2, 2026-12-01):** sweep done on simulated students, see `ops/insights/I-507-level-rules-sweep.md` (branch `wbs/5.3-t045-level-sweep`). Advanced untestable on today's bank (1,323 of 1,587 topics have under 2 hard questions); proposal for the leads in the insight. Waiting on the leads to settle the Advanced conflict before the PRD files are corrected.
+
+## PRD v2 delivery check
+
+**Delivery prerequisites and decisions** — [T057](T057-adobe-cases-data-behind-the-plan.md) bands and approval of level/proof rules
+
+**Resolve and test level rules**
+
+**Rows:** R-024. **Owner:** tech-2; both leads approve Advanced and point conflicting PRD rows to one rule.
+- Goal/boundary: a level means demonstrated performance, not decorative difficulty. Reuse T045/e12/T020 test design; code evaluates once per item/family, model proposes teaching only.
+- Paths/base: `experiments/*`, stream 5 unit/policy code; T052 candidate and approved bands from T057. Advanced one hard + timed vs two hard (one timed/mixed) is unresolved.
+- Check B→S: on locked dev cohorts and three seeds compare the prescribed pass-count and band sweeps; report false Proven/Advanced against M-27, checks and attainable coverage. A one-hard-only, assisted, repeated and sparse-band case must not be promoted without policy evidence. Show each level and goal requirement from the active policy; keep held-out sealed.
+- Handoff: Mastery. Signed rule and explicit remaining untested bars; fallback run the comparison without switching live behavior.
