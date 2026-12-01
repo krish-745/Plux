@@ -123,6 +123,47 @@ def _refuse(sid: str, kind: str, payload: dict, origin: str, reason: str, why: s
     return {"status": "refused", "id": pid, "blocked_by": why}
 
 
+UNTRUSTED_WHY = "not available on this turn: the message contains pasted text"
+GOAL_WHY = "only you can change your goal; I can raise it, not propose it"
+LIMIT_WHY = "two suggestions in one conversation is the limit"
+WAITING_WHY = "a change of this kind is already waiting for you"
+
+
+def dry_create(w, sid: str, kind: str, payload: dict, *, origin: str, reason: str = "", thread_id: str | None = None,
+               turn_id: int | None = None, request_text: str = "", untrusted: bool = False,
+               modality: str = "text") -> dict:
+    """What `create` would return, with nothing written (LLM v2 step 5: the tool loop tells the model this, and the
+    real create runs only when the turn commits). Same checks in the same order; proposals `expire` would stale are
+    left out of the "already waiting" check. Returns {status, blocked_by?, nearest?, control?}."""
+    if untrusted:
+        return {"status": "refused", "blocked_by": UNTRUSTED_WHY}
+    if origin == "professor" and kind == "change_goal":
+        return {"status": "refused", "blocked_by": GOAL_WHY}
+    run_kind, run_payload = kind, payload
+    if kind == "revert":
+        ik, ip = planlog.inverse_of(sid, int(payload["version"]))
+        if ik is None:
+            return {"status": "invalid", "blocked_by": ip}
+        run_kind, run_payload = ik, ip
+    v, day = w.latest(sid)[0], w.clock(sid)
+    with db.cursor() as cur:
+        if origin == "professor" and thread_id:
+            cur.execute("SELECT count(*) AS n FROM p1_proposals WHERE student_id=%s AND thread_id=%s AND "
+                        "origin='professor' AND day >= %s", (sid, thread_id, day - 1))
+            if cur.fetchone()["n"] >= PROFESSOR_PER_THREAD_PER_DAY:
+                return {"status": "refused", "blocked_by": LIMIT_WHY}
+        cur.execute("SELECT id FROM p1_proposals WHERE student_id=%s AND kind=%s AND status='proposed' "
+                    "AND base_version = %s AND coalesce(day, 0) >= %s - %s", (sid, kind, v, day, STALE_DAYS))
+        if cur.fetchone() is not None and origin == "professor":
+            return {"status": "refused", "blocked_by": WAITING_WHY}
+    pv = w.preview(sid, run_kind, run_payload)
+    if not pv["valid"]:
+        return {"status": "invalid", "blocked_by": pv.get("blocked_by"), "nearest": pv.get("nearest")}
+    ctl, _ = control.decide("revert" if kind == "revert" else kind, "revert" if kind == "revert" else origin,
+                            request_text, run_payload, pv, _aliases(w), effect_kind=run_kind, modality=modality)
+    return {"status": "applied" if ctl == "apply_undo" else "proposed", "control": ctl}
+
+
 def create(w, sid: str, kind: str, payload: dict, *, origin: str, reason: str = "", thread_id: str | None = None,
            turn_id: int | None = None, request_text: str = "", untrusted: bool = False,
            modality: str = "text") -> dict:
@@ -131,11 +172,9 @@ def create(w, sid: str, kind: str, payload: dict, *, origin: str, reason: str = 
     expire(w, sid)
     base_version, day = w.latest(sid)[0], w.clock(sid)
     if untrusted:
-        return _refuse(sid, kind, payload, origin, reason, "not available on this turn: the message contains pasted "
-                       "text", thread_id, turn_id, base_version, day)
+        return _refuse(sid, kind, payload, origin, reason, UNTRUSTED_WHY, thread_id, turn_id, base_version, day)
     if origin == "professor" and kind == "change_goal":
-        return _refuse(sid, kind, payload, origin, reason, "only you can change your goal; I can raise it, not "
-                       "propose it", thread_id, turn_id, base_version, day)
+        return _refuse(sid, kind, payload, origin, reason, GOAL_WHY, thread_id, turn_id, base_version, day)
     run_kind, run_payload, tier = kind, payload, control.TIER.get(kind, 2)
     if kind == "revert":
         ik, ip = planlog.inverse_of(sid, int(payload["version"]))
@@ -150,13 +189,13 @@ def create(w, sid: str, kind: str, payload: dict, *, origin: str, reason: str = 
             cur.execute("SELECT count(*) AS n FROM p1_proposals WHERE student_id=%s AND thread_id=%s AND "
                         "origin='professor' AND day >= %s", (sid, thread_id, day - 1))
             if cur.fetchone()["n"] >= PROFESSOR_PER_THREAD_PER_DAY:
-                return {"status": "refused", "blocked_by": "two suggestions in one conversation is the limit"}
+                return {"status": "refused", "blocked_by": LIMIT_WHY}
         cur.execute("SELECT id, origin FROM p1_proposals WHERE student_id=%s AND kind=%s AND status='proposed'",
                     (sid, kind))
         same = cur.fetchone()
         if same is not None:
             if origin == "professor":
-                return {"status": "refused", "blocked_by": "a change of this kind is already waiting for you"}
+                return {"status": "refused", "blocked_by": WAITING_WHY}
             cur.execute("UPDATE p1_proposals SET status='stale', decided_at=now() WHERE id=%s", (same["id"],))
     pv = w.preview(sid, run_kind, run_payload)
     check = {"valid": pv["valid"], "blocked_by": pv.get("blocked_by"), "nearest": pv.get("nearest")}

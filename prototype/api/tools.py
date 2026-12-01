@@ -11,6 +11,7 @@ Each definition keeps MCP's shape (name, description, JSON Schema input), so an 
 
 from __future__ import annotations
 
+import logging
 import json
 import time
 from dataclasses import dataclass, field
@@ -22,6 +23,8 @@ from prototype.api import copilot, db
 
 RESULT_TOKENS = 1500
 TAB_LABEL = {"week": "See this week", "semester": "See your semesters", "history": "See plan history"}
+log = logging.getLogger(__name__)
+
 KINDS = ["change_goal", "choose_option", "reject_course", "set_hours"]
 
 SCHEMA = """
@@ -130,6 +133,8 @@ class Ctx:
     focused: dict | None = None
     voice: dict | None = None  # a pending decision request_decision made
     available: list = field(default_factory=list)  # Part 9 §9.3: the moves the screen declared, checked
+    staged: list = field(default_factory=list)  # LLM v2 step 5: (tool name, write) run once, when the turn commits
+    committed: list = field(default_factory=list)  # (tool name, what the real write returned)
 
 
 def allowed(name: str, ctx: Ctx) -> str | None:
@@ -185,6 +190,28 @@ def run(ctx: Ctx, name: str, args: dict) -> dict:
         pass
     ctx.results.setdefault(name, []).append(out)
     return out
+
+
+def commit(ctx: Ctx) -> list[str]:
+    """Run the turn's staged writes in order (llm_v2_a §2 "Ledger"). Each write is checked by code on its own terms
+    as it runs; one that fails is logged and the rest still run. Returns the names of the tools whose writes ran."""
+    done = []
+    staged, ctx.staged = ctx.staged, []
+    for name, write in staged:
+        try:
+            ctx.committed.append((name, write()))
+        except Exception as e:  # noqa: BLE001 - a failed write never breaks the reply
+            log.warning("staged %s failed at commit: %s", name, type(e).__name__)
+            ctx.committed.append((name, {"error": f"{type(e).__name__}"}))
+        done.append(name)
+    return done
+
+
+def discard(ctx: Ctx) -> list[str]:
+    """Drop the turn's staged writes: the turn failed before its final round. Returns the names dropped."""
+    dropped = [name for name, _ in ctx.staged]
+    ctx.staged = []
+    return dropped
 
 
 class _Impl:
@@ -259,22 +286,35 @@ class _Impl:
 
         if kind not in KINDS:
             return {"error": f"kind must be one of {KINDS}"}
-        out = proposals.create(ctx.w, ctx.sid, kind, payload or {}, origin=ctx.origin, reason=str(reason)[:200],
-                               thread_id=(ctx.thread or {}).get("id"), request_text=ctx.request_text,
-                               untrusted=ctx.untrusted)
-        ctx.proposal = out
-        ctx.ended = out["status"] in ("proposed", "applied")
-        return {k: v for k, v in out.items() if k in ("status", "id", "blocked_by", "nearest", "version")}
+        kw = dict(origin=ctx.origin, reason=str(reason)[:200], thread_id=(ctx.thread or {}).get("id"),
+                  request_text=ctx.request_text, untrusted=ctx.untrusted)
+        dry = proposals.dry_create(ctx.w, ctx.sid, kind, payload or {}, **kw)
+
+        def write() -> dict:  # step 5: the real create, when the turn commits; the reply's card reads ctx.proposal
+            ctx.proposal = proposals.create(ctx.w, ctx.sid, kind, payload or {}, **kw)
+            return ctx.proposal
+
+        ctx.staged.append(("propose_change", write))
+        ctx.ended = dry["status"] in ("proposed", "applied")
+        return {**{k: v for k, v in dry.items() if k in ("status", "blocked_by", "nearest")}, "staged": True}
 
     @staticmethod
     def remember(ctx: Ctx, type: str, name: str, description: str, body: str) -> dict:  # noqa: A002
         from prototype.api import memory_store
 
-        row, why = memory_store.save(ctx.sid, {"type": type, "name": name, "description": description, "body": body},
-                                     origin="inferred", actor="professor", thread_id=(ctx.thread or {}).get("id"))
-        if row is None:
+        cand = {"type": type, "name": name, "description": description, "body": body}
+        why = memory_store.precheck(ctx.sid, cand)
+        if why is not None:
             return {"status": "refused", "why": why}
-        return {"status": "proposed" if row["action"] == "proposed" else "saved", "id": row["id"]}
+
+        def write() -> dict:  # step 5: saved when the turn commits; the gate runs again in full there
+            row, why_not = memory_store.save(ctx.sid, cand, origin="inferred", actor="professor",
+                                             thread_id=(ctx.thread or {}).get("id"))
+            return {"status": "refused", "why": why_not} if row is None else \
+                {"status": "proposed" if row["action"] == "proposed" else "saved", "id": row["id"]}
+
+        ctx.staged.append(("remember", write))
+        return {"status": "staged", "note": "kept when this reply finishes"}
 
     @staticmethod
     def list_open(ctx: Ctx) -> dict:

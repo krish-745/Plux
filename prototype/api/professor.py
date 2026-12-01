@@ -783,12 +783,12 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
     thought: list[str] = []
     last_call = None
     yield ("status", "checking_plan")
-    timed_out = False
+    timed_out = failed = False  # failed: the turn broke before its final round, so its staged writes are dropped
     for round_ in range(LOOP_MAX_CALLS):
         dl = current_deadline()
         if round_ and dl is not None and not dl.may_start_round():  # llm_v2_a §2: no new round past the cutoff
             llm.note_fallback("turn", "round_cutoff")
-            timed_out = True
+            timed_out = failed = True
             break
         last = round_ == LOOP_MAX_CALLS - 1 or calls_made >= LOOP_MAX_TOOLS or ctx.ended
         with call_meta(sections=about["sections"], thread_id=t.thread["id"], turn_id=t.client_turn_id,
@@ -808,6 +808,7 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
         if not r.ok:
             llm.note_fallback("turn", r.error_kind or "error")
             timed_out = r.error_kind == "timeout"
+            failed = True
             break
         if not calls:
             text = r.text or ""
@@ -824,6 +825,13 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
             msgs.append({"role": "tool", "tool_call_id": c["id"], "content": json.dumps(res, default=str)[:6000]})
         if ctx.ended:
             break
+    # Step 5 (llm_v2_a §2 "Ledger"): the writes the model asked for land together, or not at all.
+    if failed:
+        dropped = tools.discard(ctx)
+        if dropped:
+            t.about = {**(t.about or {}), "discarded_writes": dropped}
+    else:
+        tools.commit(ctx)
     merged = {**facts, "tools": ctx.results}
     if ctx.voice is not None:  # request_decision ended the turn: the read-back (or the refusal) is the reply
         from prototype.api.speech import lines

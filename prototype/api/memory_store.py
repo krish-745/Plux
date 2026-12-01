@@ -170,6 +170,22 @@ def _expires(cand: dict) -> float | None:
     return None
 
 
+def precheck(sid: str, cand: dict) -> str | None:
+    """The cheap part of save's gate, writing nothing: paused memory, the content check and a tombstone. Why not, or
+    None. The tool loop answers the model with it before the turn commits (LLM v2 step 5); save runs the full gate."""
+    if paused(sid):
+        return "memory is paused on your You page"
+    clean, why = mem.check(cand.get("type", ""), cand.get("name", ""), cand.get("description", ""),
+                           cand.get("body", ""))
+    if clean is None:
+        return why
+    with db.cursor() as cur:
+        cur.execute("SELECT 1 FROM p1_memory_tombstones WHERE student_id=%s AND name=%s", (sid, clean["name"]))
+        if cur.fetchone():
+            return "you asked me to forget that, so I won't learn it again"
+    return None
+
+
 def save(sid: str, cand: dict, *, origin: str = "stated", actor: str = "student", thread_id: str | None = None,
          turn_id: int | None = None, untrusted: bool = False, pasted: bool = False,
          op_hint: str | None = None) -> tuple[dict | None, str | None]:
