@@ -36,6 +36,7 @@ def main(argv: list[str] | None = None) -> int:
     import os
 
     os.environ["MEMORY_RETRIEVAL"] = "hybrid"
+    from prototype.api import main as _app  # noqa: F401  (registers every job handler, embed_rows included)
     from prototype.api import db, jobs, memory_store, vectors
     from prototype.api.llm import get_llm
 
