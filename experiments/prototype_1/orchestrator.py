@@ -302,7 +302,17 @@ class Buddy:
             raise ValueError(f"{code} is compulsory in the student's programme ({when}) and cannot be rejected")
         p.locked_out_nodes = set(p.locked_out_nodes) | {code}
         self.store.update_profile(p)
-        return self._replan_macro(sid, triggers.T5, f"student rejected {code}")
+        out = self._replan_macro(sid, triggers.T5, f"student rejected {code}")
+        # R-050 (for tech-2 review): when the solver finds no replacement, the delta must say so
+        # and what it costs, instead of leaving added_courses silently empty.
+        d = out.get("delta")
+        if d is not None and not d.added_courses:
+            d.no_swap = {
+                "reason": f"No other eligible course fits this semester after dropping {code}: "
+                "the remaining electives either have prerequisites not yet met or no free credits.",
+                "cost": f"The slot {code} held is left empty, so this semester carries fewer credits.",
+            }
+        return out
 
     def request_placement(self, sid: str, requests: list[macro.Request]) -> dict:
         return self._replan_macro(sid, triggers.T5, "student asked for a placement", requests=requests)
