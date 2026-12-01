@@ -18,7 +18,7 @@ HARNESS_BAR = 0.80  # the harness's stricter bar, reported beside it
 
 
 @lru_cache(maxsize=None)
-def harness():
+def harness(*, include_hidden=True):
     hp = os.environ.get("HARNESS_PATH")
     if not hp or not (Path(hp) / "evals").is_dir():
         sys.exit("set HARNESS_PATH to a checkout of wbs/2.2-harness")
@@ -35,7 +35,7 @@ def harness():
     from evals.sim.items import bank
     from evals.sim.validity import load_hidden
     return types.SimpleNamespace(
-        path=hp, model=model, bank=bank(), hidden=load_hidden(), SimStudent=model.SimStudent,
+        path=hp, model=model, bank=bank(), hidden=load_hidden() if include_hidden else [], SimStudent=model.SimStudent,
         to_elo=model.to_elo, from_elo=model.from_elo, version=model.VERSION,
         T=importlib.import_module("engine.types"), D=importlib.import_module("engine.diagnose"))
 

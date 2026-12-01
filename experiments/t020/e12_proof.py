@@ -10,6 +10,8 @@ Arms (parameters fixed before the first run, written to the results json):
   b  CARD-09 bar (engine.cards.card_state, via t020 models.PrdBar) + Elo >= 0.85, steady K = 0.4 (BarPlusElo).
   c  CARD-09 bar + Elo >= 0.85 with the fast-K schedule of t020_plus (k * (2 / (1 + 0.15 n) + 0.5)).
 `run` is paired: one simulation per student-seed (arm a's closed loop) and arms b and c watch the same answers.
+`run --students-root <dev evals/students>` uses the T045 manifest, watches arm d and the level settings,
+and runs all 132 simulated students across seeds 0, 1 and 2.
 `closed` makes b or c drive the plan (their Proven replaces the V7 flag the planner reads), seed 0 only.
 Elo difficulty b = to_elo(item difficulty), the same convention as the T020 loop. Quiz items are checks (strong when
 passed on a question the student has not seen); active exercises are practice (medium). The prototype has no hints, so
@@ -26,6 +28,9 @@ import statistics
 import subprocess
 import sys
 from collections import defaultdict
+from contextlib import ExitStack
+from functools import lru_cache
+from unittest.mock import patch
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -46,15 +51,61 @@ GOALS = ("GOAL_SDE", "GOAL_AI")
 
 # ------------------------------------------------------------------ world
 
+@lru_cache(maxsize=1)
+def load_graph():
+    from experiments.kg import kglib
+
+    ref = os.environ.get("E12_GRAPH_REF")
+    if ref:
+        return json.loads(subprocess.check_output(
+            ["git", "-C", str(REPO), "show", f"{ref}:kg/cs/cse/out/graph.json"]
+        ))
+    return kglib.load("cse")
+
+
+@lru_cache(maxsize=2)
 def make_world(pad: int):
     from experiments.kg import kglib
     from experiments.prototype_1 import realdata as R
     from experiments.prototype_1.graph import KnowledgeGraph
-    g = kglib.load("cse")
+
+    class SimulationGraph(KnowledgeGraph):
+        """Index immutable catalogue queries repeated on every e12 replan."""
+
+        def rebuild(self):
+            super().rebuild()
+            self._resources_by_topic = defaultdict(list)
+            for resource in sorted(self.resources.values(), key=lambda r: r.id):
+                self._resources_by_topic[resource.micro].append(resource)
+            self._simulation_topo = super().topo_micro() if self._topo_pos else None
+            self._simulation_descendants = {}
+            self._simulation_prereqs = {}
+
+        def resources_for(self, micro):
+            return list(self._resources_by_topic.get(micro, ()))
+
+        def topo_micro(self):
+            return list(self._simulation_topo) if self._simulation_topo is not None else super().topo_micro()
+
+        def descendants(self, micro):
+            if micro not in self._simulation_descendants:
+                self._simulation_descendants[micro] = super().descendants(micro)
+            return set(self._simulation_descendants[micro])
+
+        def prereqs(self, micro):
+            if micro not in self._simulation_prereqs:
+                self._simulation_prereqs[micro] = super().prereqs(micro)
+            return list(self._simulation_prereqs[micro])
+
+    g = load_graph()
     cards = R.load_cards()
     idx = R.GraphIndex(g)
     c2l = R.card_leaves(cards, idx)
     seed = R.build_seed(g, cards, "kg")
+    if os.environ.get("E12_STUDENTS_ROOT"):
+        from experiments.t045.cohort import add_goals
+
+        add_goals(seed)
     if pad:
         have = defaultdict(set)
         for r in seed["resources"]:
@@ -67,7 +118,7 @@ def make_world(pad: int):
                 nn = f"{n:02d}"
                 seed["resources"].append(dict(id=f"syn:{lf}:{nn}", micro=lf, activity="quiz_item", minutes=3,
                                               source=f"syn:{lf}:{nn}", passive=False, format="mcq", time_basis="default"))
-    return KnowledgeGraph(seed), c2l
+    return SimulationGraph(seed), c2l
 
 
 def qcount(kg, leaf) -> int:
@@ -76,125 +127,126 @@ def qcount(kg, leaf) -> int:
 
 # ------------------------------------------------------------------ watching the answer stream
 
-W = {}  # per worker process: kg, trackers, seen, closed
+@lru_cache(maxsize=1)
+def _fast_tracker():
+    from evals import t020_plus as TP
+
+    return TP.bar_plus(fastk=True)
 
 
 def _tracker(arm, leaf):
     from experiments.t020 import common as C
     from experiments.t020 import models as M
-    from evals import t020_plus as TP
-    ctx = C.harness()
-    if arm == "b":
-        return M.BarPlusElo(ctx, leaf, threshold=THRESH)
-    return TP.bar_plus(fastk=True)(ctx, leaf, threshold=THRESH)
+
+    tracker = M.BarPlusElo if arm == "b" else _fast_tracker()
+    return tracker(C.harness(include_hidden=False), leaf, threshold=THRESH)
 
 
-def _install_store_patch():
-    from experiments.prototype_1.event_store import Store
-    from experiments.prototype_1 import kt_engine as kt
-    from experiments.t020 import models as M
-    from experiments.t020 import common as C
-    if getattr(Store, "_e12", False):
-        return
-    orig = Store.append_event
-    H = C.harness()
+def padded_difficulty(item_id, original):
+    if item_id.startswith("syn:"):
+        from experiments.prototype_1.real_run import DIFFICULTY_RANGE
 
-    def append_event(self, e):
-        e2, prev, new = orig(self, e)
-        if not W.get("on"):
-            return e2, prev, new
-        if e.signal_type not in ("diagnostic_quiz", "active_exercise"):
-            return e2, prev, new
-        sid, node = e.student_id, e.node_id
-        res = W["kg"].resources.get(e.item_id)
-        q = res.source if res else e.item_id
-        seen = W["seen"].setdefault(sid, set())
-        right = e.raw_score >= 50.0
-        from experiments.prototype_1.real_run import difficulty_of
-        o = M.Obs(q, H.to_elo(difficulty_of(e.item_id)), right, False, q not in seen,
-                  "check" if e.signal_type == "diagnostic_quiz" else "practice", e.timestamp_days)
-        seen.add(q)
-        for arm in ("b", "c"):
-            t = W["trk"].setdefault((sid, node, arm), _tracker(arm, node))
-            t.observe(o)
-        W["stat"].setdefault((sid, node), dict(answers=0, checks=0, qs=set()))
-        st = W["stat"][(sid, node)]
-        st["answers"] += 1
-        st["checks"] += e.signal_type == "diagnostic_quiz"
-        st["qs"].add(q)
-        if W.get("closed"):
-            new = new.model_copy(update={"proficiency_demonstrated": bool(W["trk"][(sid, node, W["closed"])].proven)})
-            self._write_states(sid, {node: new})
-            self.db.commit()
-        return e2, prev, new
-
-    Store.append_event = append_event
-    Store._e12 = True
+        lo, hi = DIFFICULTY_RANGE
+        return lo + (hi - lo) * (2 * int(item_id.rsplit(":", 1)[1]) - 1) / 6
+    return original(item_id)
 
 
-def run_job(job):
+def run_job(job, *, student_reader=None, profile_adapter=None, extra_watcher=None):
     sid, seed, pad, mode, weeks = job
-    import random  # noqa: F401
     from experiments.prototype_1 import kt_engine as kt
     from experiments.prototype_1 import kt_variants as V
+    from experiments.prototype_1 import real_run as RR
     from experiments.prototype_1 import realdata as R
     from experiments.prototype_1.event_store import Store
     from experiments.prototype_1.orchestrator import Buddy
-    from experiments.prototype_1.real_run import run_student
     from experiments.prototype_1.rules import REAL_RULES
     from experiments.prototype_1.schemas import Calibration
+    from experiments.t020 import common as C
+    from experiments.t020 import models as M
+
     kg, c2l = make_world(pad)
-    leaves = sorted(kg.micro)
-    p, h = R.read_student(sid)
-    prof = R.profile_dict(p, kg, c2l)
-    truth = R.leaf_truth(h, c2l, leaves, seed)
+    p, h = (student_reader or R.read_student)(sid)
+    prof = (profile_adapter or R.profile_dict)(p, kg, c2l)
+    truth = R.leaf_truth(h, c2l, sorted(kg.micro), seed)
+    harness = C.harness(include_hidden=False)
+    watcher = extra_watcher(kg, prof) if extra_watcher else None
     closed = None if mode == "open" else mode[-1]
-    W.clear()
-    W.update(on=True, kg=kg, trk={}, seen={}, stat={}, closed=closed, first={})
-    _install_store_patch()
+    arms = ("b", "c") if closed else ("a", "b", "c")
+    trackers, stats, seen = {}, {}, set()
 
-    def on_answer(sid_, micro, it, right, truth_after, day, buddy):
-        key = (sid_, micro)
-        st = W["stat"].get(key)
-        if st is None:
-            return
-        for arm in ("a", "b", "c"):
-            if (arm in W["first"].get(key, {})) or (arm == "a" and closed):
-                continue
-            if arm == "a":
-                ok = buddy.store.state(sid_, micro).proficiency_demonstrated
-            else:
-                ok = W["trk"][(sid_, micro, arm)].proven
-            if ok:
-                W["first"].setdefault(key, {})[arm] = dict(answers=st["answers"], checks=st["checks"], truth=truth_after,
-                                                           day=day, qs=len(st["qs"]))
+    class WatchedStore(Store):
+        def append_event(self, event):
+            e, prev, new = super().append_event(event)
+            if e.signal_type not in ("diagnostic_quiz", "active_exercise"):
+                return e, prev, new
+            node = e.node_id
+            resource = kg.resources[e.item_id]
+            question = resource.source
+            right = e.raw_score >= 50
+            check = e.signal_type == "diagnostic_quiz"
+            obs = M.Obs(question, harness.to_elo(RR.difficulty_of(e.item_id)), right, False,
+                        question not in seen, "check" if check else "practice", e.timestamp_days)
+            seen.add(question)
+            if node not in trackers:
+                trackers[node] = {arm: _tracker(arm, node) for arm in ("b", "c")}
+                stats[node] = dict(answers=0, checks=0, qs=set(), first={})
+            for tracker in trackers[node].values():
+                tracker.observe(obs)
+            st = stats[node]
+            st["answers"] += 1
+            st["checks"] += check
+            st["qs"].add(question)
+            # real_run updates simulated truth before it submits each answer. Mirror that update for scoring.
+            truth[node] += (1.0 - truth[node]) * RR.LEARN * (1.0 if right else 0.4)
+            first = st["first"]
+            for arm in arms:
+                if arm not in first and (new.proficiency_demonstrated if arm == "a" else trackers[node][arm].proven):
+                    first[arm] = dict(answers=st["answers"], checks=st["checks"], truth=truth[node],
+                                      day=obs.day, qs=len(st["qs"]))
+            if watcher:
+                watcher.observe(node, resource, obs, st["checks"], truth[node], trackers[node]["c"])
+            if closed:
+                new = new.model_copy(update={"proficiency_demonstrated": bool(trackers[node][closed].proven)})
+                self._write_states(sid, {node: new})
+                self.db.commit()
+            return e, prev, new
 
-    with V.installed(V.VARIANTS["V7_floor_decay"]):
+    with ExitStack() as stack:
+        stack.enter_context(V.installed(V.VARIANTS["V7_floor_decay"]))
+        if pad:
+            original = RR.difficulty_of
+            stack.enter_context(patch.object(RR, "difficulty_of", lambda item: padded_difficulty(item, original)))
         if closed:
-            _f = kt.project_state_at
-            kt.project_state_at = lambda s, d, c: _proj(_f, s, d, c)
-        buddy = Buddy(Store(kg, Calibration()), rules=dict(REAL_RULES))
-        buddy.store.reset_all([prof])
-        log = run_student(buddy, sid, dict(truth), weeks, seed, 0.0, None, on_answer)
+            project = kt.project_state_at
+            stack.enter_context(patch.object(kt, "project_state_at", lambda s, d, c: _proj(project, s, d, c)))
+        store = WatchedStore(kg, Calibration())
+        stack.callback(store.db.close)
+        buddy = Buddy(store, rules=dict(REAL_RULES))
+        store.reset_all([prof])
+        log = RR.run_student(buddy, sid, dict(truth), weeks, seed, replan="answer")
+
     end, states = log["_truth"], log["_states"]
+    if any(end[node] != truth[node] for node in truth):
+        raise RuntimeError("watcher ground truth diverged from the simulator")
     goal_id = prof["goal_id"]
     targets = sorted(kg.goals[goal_id].targets)
-    arms = ("b", "c") if closed else ("a", "b", "c")
     topics = {}
-    for (s_, node), st in W["stat"].items():
+    for node, st in stats.items():
         rec = dict(answers=st["answers"], checks=st["checks"], seen=len(st["qs"]), qcount=qcount(kg, node),
-                   end_truth=end[node], first=W["first"].get((s_, node), {}))
-        for arm in ("b", "c"):
-            t = W["trk"][(s_, node, arm)]
-            rec[f"belief_{arm}"] = t.belief()
-            rec[f"bar_{arm}"] = bool(t.bar.proven)
-            rec[f"elo_{arm}"] = t.belief() >= THRESH
+                   end_truth=end[node], first=st["first"])
+        for arm, tracker in trackers[node].items():
+            rec[f"belief_{arm}"] = tracker.belief()
+            rec[f"bar_{arm}"] = bool(tracker.bar.proven)
+            rec[f"elo_{arm}"] = tracker.belief() >= THRESH
         if node in states:
             rec["belief_a"] = states[node].predicted_mean
             rec["v7_end"] = bool(states[node].proficiency_demonstrated)
         topics[node] = rec
-    return dict(sid=sid, seed=seed, pad=pad, mode=mode, goal=goal_id, arms=list(arms), topics=topics,
-                targets={t: end[t] for t in targets}, events=log["events"], invalid=log["invalid"])
+    result = dict(sid=sid, seed=seed, pad=pad, mode=mode, goal=goal_id, arms=list(arms), topics=topics,
+                  targets={t: end[t] for t in targets}, events=log["events"], invalid=log["invalid"])
+    if watcher:
+        result["watcher"] = watcher.result()
+    return result
 
 
 def _proj(orig, state, day, calib):
@@ -277,16 +329,24 @@ def main():
     ap.add_argument("cmd", choices=("run", "closed", "coverage", "report"))
     ap.add_argument("--out", default=str(REPO / "experiments/t020/out/e12"))
     ap.add_argument("--pad", type=int, default=0)
-    ap.add_argument("--students", default=DEFAULT_STUDENTS)
+    ap.add_argument("--students")
+    ap.add_argument("--students-root", type=Path, help="use the full T045 dev cohort in paired run mode")
     ap.add_argument("--weeks", type=int, default=WEEKS)
     ap.add_argument("--procs", type=int, default=4)
     ap.add_argument("--seeds", default="0,1,2")
     a = ap.parse_args()
     out = Path(a.out)
+    if a.students_root:
+        from experiments.t045.sweep import GRAPH_REF, run
+
+        if a.cmd != "run" or a.students is not None or a.seeds != "0,1,2" or a.pad != 0 or not HP:
+            ap.error("the dev cohort uses run mode, the full manifest, seeds 0,1,2, the unpadded bank and HARNESS_PATH")
+        run(a.students_root, Path(HP), os.environ.get("E12_GRAPH_REF", GRAPH_REF), out, "run", a.weeks, a.procs)
+        return
     out.mkdir(parents=True, exist_ok=True)
     tag = f"pad{a.pad}"
     if a.cmd in ("run", "closed"):
-        sids = a.students.split(",")
+        sids = (a.students or DEFAULT_STUDENTS).split(",")
         seeds = [int(x) for x in a.seeds.split(",")] if a.cmd == "run" else [0]
         modes = ["open"] if a.cmd == "run" else ["closed_b", "closed_c"]
         jobs = [(s, sd, a.pad, m, a.weeks) for m in modes for sd in seeds for s in sids]

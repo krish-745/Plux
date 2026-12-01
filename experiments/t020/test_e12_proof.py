@@ -11,7 +11,7 @@ from experiments.t020 import e12_proof as E
 def test_difficulty_unchanged_for_real_items_and_spread_for_synthetic():
     u = int(hashlib.sha256(b"quiz_x__y").hexdigest()[:8], 16) / 2**32
     assert abs(RR.difficulty_of("quiz_x__y") - (0.3 + 0.4 * u)) < 1e-12
-    d = [RR.difficulty_of(f"syn:leaf:{n:02d}") for n in (1, 2, 3)]
+    d = [E.padded_difficulty(f"syn:leaf:{n:02d}", RR.difficulty_of) for n in (1, 2, 3)]
     assert d == sorted(d) and 0.3 < d[0] < d[2] < 0.7 and abs(d[1] - 0.5) < 1e-9
 
 
@@ -22,6 +22,18 @@ def test_padding_gives_every_leaf_three_questions_and_never_touches_real_ones():
         assert E.qcount(kg3, lf) == max(3, E.qcount(kg0, lf))
         assert {r.id for r in kg0.resources_for(lf)} <= {r.id for r in kg3.resources_for(lf)}
     assert sum(1 for lf in kg0.micro if E.qcount(kg0, lf) < 3) > 0
+
+
+def test_simulation_graph_preserves_planner_queries():
+    from experiments.prototype_1.graph import KnowledgeGraph
+
+    indexed, _ = E.make_world(0)
+    baseline = KnowledgeGraph(indexed.seed)
+    assert indexed.topo_micro() == baseline.topo_micro()
+    for node in list(indexed.micro)[::50]:
+        assert indexed.resources_for(node) == baseline.resources_for(node)
+        assert indexed.prereqs(node) == baseline.prereqs(node)
+        assert indexed.descendants(node) == baseline.descendants(node)
 
 
 def test_bar_needs_two_different_questions_and_a_high_elo():
