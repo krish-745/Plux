@@ -1,0 +1,19 @@
+# Scripted fixture IDs only. The support flags apply to this example grid.
+call_types: [reply, explain, route, hint, side_question, admin_digest]
+cell_budget:
+  max_tokens: 12000
+  max_cost_usd: 0.12
+run_cap_usd: 1.44
+cells:
+  - {model: placeholder/alpha, effort: low, supported: true}
+  - {model: placeholder/alpha, effort: medium, supported: true}
+  - {model: placeholder/alpha, effort: high, supported: true}
+  - {model: placeholder/beta, effort: low, supported: true}
+  - {model: placeholder/beta, effort: medium, supported: true}
+  - {model: placeholder/beta, effort: high, supported: true}
+  - {model: placeholder/gamma, effort: low, supported: true}
+  - {model: placeholder/gamma, effort: medium, supported: true}
+  - {model: placeholder/gamma, effort: high, supported: false}
+  - {model: placeholder/delta, effort: low, supported: true}
+  - {model: placeholder/delta, effort: medium, supported: true}
+  - {model: placeholder/delta, effort: high, supported: false}

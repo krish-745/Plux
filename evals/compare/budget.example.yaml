@@ -1,0 +1,6 @@
+# Example only. A live run requires a separate budget.approved.yaml from the tech lead.
+# List every supported pair in the chosen grid with its exact approved model ID.
+approver_role: tech lead
+per_run_cap_usd: 0.12
+approved_cells:
+  - {model: placeholder/example, effort: low}
