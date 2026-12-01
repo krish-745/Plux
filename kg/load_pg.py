@@ -94,24 +94,26 @@ def bank_items():
 NOTES = HERE.parent / "bank" / "notes"
 
 
-def bank_notes():
+def bank_notes(graph=None):
     """Our own notes (bank/notes/<card>/*.md: front matter id, title, graph, covers, sources) of the active graph, as
     (sources, {path: [note]}, {id: text}). Each note is its own source document (sha256 of the file, LF), so it loads
     and seeds like any other note."""
     import hashlib
     import yaml
+    graph = graph or GRAPH
     srcs, files, texts = [], {}, {}
     for p in sorted(NOTES.glob("*/*.md")):
         raw = p.read_text(encoding="utf-8").replace("\r\n", "\n")
         _, front, body = raw.split("---\n", 2)
         meta = yaml.safe_load(front)
-        if meta.get("graph") != GRAPH:
+        if meta.get("graph") != graph:
             continue
+        course = meta.get("course_code")
         sha = hashlib.sha256(raw.encode("utf-8")).hexdigest()
         sid = f"bsrc_{sha[:12]}"
-        srcs.append({"id": sid, "sha256": sha, "kind": "project_note", "course_id": None, "label": meta["title"], "pages": None})
+        srcs.append({"id": sid, "sha256": sha, "kind": "project_note", "course_id": course, "label": meta["title"], "pages": None})
         files[p.relative_to(HERE.parent).as_posix()] = [{
-            "id": meta["id"], "course_id": None, "from_source": sid, "title": meta["title"], "pages": [],
+            "id": meta["id"], "course_id": course, "from_source": sid, "title": meta["title"], "pages": [],
             "covers": meta["covers"], "review": {"status": "proposed", "tagged_by": "bank"}}]
         texts[meta["id"]] = body.strip()
     return srcs, files, texts
@@ -474,6 +476,63 @@ def load_seed(conn, path=SEED, reset=False, only=None):
     return counts
 
 
+def load_new_course_notes(conn, path=SEED):
+    """Add packaged CS course notes to an initialized graph while preserving existing rows."""
+    folder = path / "cs"
+    documents = {r["sha256"]: r for r in _json(folder / "documents.json")
+                 if r["doc_type"] == "project_note" and r["course_code"]}
+    candidates = {r["id"]: r for r in _json(folder / "kg_notes.json") if r["sha256"] in documents}
+    if not candidates:
+        return 0
+    conn.execute("SELECT pg_advisory_xact_lock(hashtext('funda:course-note-seed'))")
+    present = {r[0] for r in conn.execute("SELECT id FROM kg_nodes WHERE id = ANY(%s)", (list(candidates),))}
+    pending = candidates.keys() - present
+    if not pending:
+        return 0
+    hashes = {candidates[note_id]["sha256"] for note_id in pending}
+    rows = {
+        "documents": [documents[sha] for sha in sorted(hashes)],
+        "kg_nodes": [r for r in _json(folder / "kg_nodes.json") if r["id"] in pending],
+        "kg_notes": [candidates[note_id] for note_id in sorted(pending)],
+        "kg_edges": [r for r in _json(folder / "kg_edges.json") if r["src"] in pending and r["type"] == "covers"],
+    }
+    sections = [(table, cols.split(", "), json.dumps(rows[table]), len(rows[table]))
+                for table, _, cols in SEED_TABLES if table in rows]
+    _load_block(conn, sections)
+    return len(pending)
+
+
+
+def apply_g3_quarantine(conn):
+    """Upgrade v33's question metadata in place. v34 changes trust policy only."""
+    import release
+
+    old, new = 33, 34
+    previous = _json(release.OUT / f"bank_v{old}.json")
+    current = _json(release.OUT / f"bank_v{new}.json")
+    pending = current.get("g3_receipts", {}).get("quarantined_item_ids", [])
+    if not pending:
+        return
+    conn.execute(
+        """UPDATE kg_questions SET trust = 'proposed'
+           WHERE id = ANY(%s) AND trust = 'machine-checked'
+             AND (bank_version IS NULL OR bank_version < %s)""",
+        (pending, new),
+    )
+    if conn.execute("""SELECT 1 FROM bank_releases WHERE version = %s AND sha = %s
+                       AND EXISTS (SELECT 1 FROM kg_questions WHERE bank_version = %s)""",
+                    (old, previous["bank_sha"], old)).fetchone():
+        conn.execute("UPDATE kg_questions SET bank_version = %s WHERE bank_version = %s", (new, old))
+        record_bank_release(conn, new, current)
+
+
+def record_bank_release(conn, version, manifest):
+    conn.execute("""INSERT INTO bank_releases (version, sha, manifest) VALUES (%s, %s, %s)
+                    ON CONFLICT (version) DO UPDATE SET sha = EXCLUDED.sha, manifest = EXCLUDED.manifest, loaded_at = now()""",
+                 (version, manifest["bank_sha"], json.dumps(manifest)))
+
+
+
 def stamp(conn, graphs, path=SEED):
     """Bank trust (R-026, R-039, kb/migrations/019), worked out from the seed files and the gates, never stored in the
     seed. bank_version is set only when the seed is the one the latest release was cut from."""
@@ -490,9 +549,7 @@ def stamp(conn, graphs, path=SEED):
         cur.executemany("UPDATE kg_questions SET trust = %s, needs_figure = %s, bank_version = %s, raw_difficulty = %s"
                         " WHERE id = %s", found)
     if version is not None:
-        conn.execute("INSERT INTO bank_releases (version, sha, manifest) VALUES (%s, %s, %s) ON CONFLICT (version)"
-                     " DO UPDATE SET sha = EXCLUDED.sha, manifest = EXCLUDED.manifest, loaded_at = now()",
-                     (version, m["bank_sha"], json.dumps(m)))
+        record_bank_release(conn, version, m)
 
 
 def _clear_uploads(conn, graphs):

@@ -171,7 +171,16 @@ def ensure_ready() -> dict:
     """Load every graph that isn't in the database yet (common first). Returns {graph: {table: rows}}."""
     migrate()
     missing = [g for g in GRAPHS if not graph_loaded(g)]
-    return load_graphs(missing) if missing else {}
+    counts = load_graphs(missing) if missing else {}
+    if len(missing) != len(GRAPHS):
+        loader = _load_pg("cs")
+        with psycopg.connect(get_p1_settings().database_url, autocommit=False) as conn:
+            loader.apply_g3_quarantine(conn)
+            # A fresh CS graph receives the authored notes through load_seed.
+            added = loader.load_new_course_notes(conn, SEED) if "cs" not in missing else 0
+        if added:
+            counts["cs"] = {"kg_notes": added}
+    return counts
 
 
 def reset_p1_tables() -> None:

@@ -234,11 +234,13 @@ def passages(graph: str | list[str], question: str, k: int = 5, budget_tokens: i
         if len(out) >= k or (out and used + cost > budget):
             break
         out.append({"id": f"{nid}#{ci}", "text": ch if cost <= budget else ch[: budget * 4], "note_id": nid,
-                    "graph": n["graph"], "pages": [int(p) for p in (n["pages"] or [])], "rank": float(n["rank"])})
+                    "graph": n["graph"], "rank": float(n["rank"])})
         used += cost
     srcs = sources.sources_of([p["note_id"] for p in out]) if out else {}
     for p in out:
-        p["sources"] = [srcs[p["note_id"]]] if p["note_id"] in srcs else []
+        source = srcs.get(p["note_id"])
+        p["sources"] = [source] if source else []
+        p["pages"] = source["pages"] if source else []
     return out
 
 

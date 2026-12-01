@@ -156,7 +156,7 @@ def skill_materials(graph: str, skill: str, notes: int = 3, resources: int = 3, 
         names: dict[str, dict] = {}
         if ids:
             cur.execute(
-                """SELECT n.id, n.name, n.pages, left(n.note_text, %s) AS text FROM kg_notes n WHERE n.id = ANY(%s)""",
+                """SELECT n.id, n.name, left(n.note_text, %s) AS text FROM kg_notes n WHERE n.id = ANY(%s)""",
                 (max(text_chars, 0), ids))
             names.update({r["id"]: dict(r) for r in cur.fetchall()})
             cur.execute("SELECT id, name, url, licence, role FROM kg_resources WHERE id = ANY(%s)", (ids,))
@@ -167,7 +167,7 @@ def skill_materials(graph: str, skill: str, notes: int = 3, resources: int = 3, 
         d = {**names.get(r["id"], {"id": r["id"]}), "rank": float(r["w"] or 0.0), "graph": r["graph"],
              "sources": [srcs[r["id"]]]}
         if r["kind"] == "note":
-            d["pages"] = [int(p) for p in (d.get("pages") or [])]
+            d["pages"] = srcs[r["id"]]["pages"]
             if not text_chars:
                 d.pop("text", None)
             out["notes"].append(d)

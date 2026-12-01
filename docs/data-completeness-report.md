@@ -2,7 +2,24 @@
 
 **1 December 2026 · Release status incomplete**
 
-## Scorecard
+## Verification and fixes in the follow-up candidate
+
+The follow-up package contains **4,950 notes**, including six original study notes for Operating Systems, Computer Networks and Computer Architecture. Each of those courses gains two notes, with worked examples and citations. CSE now has notes tied to **22/129** courses and AI & DS has **23/126**. The prototype retrieves all six with their project-note source labels. The PostgreSQL upgrade adds the new notes without overwriting existing notes. The original campus transcript batch remains pending.
+
+| Check run on the package | Result |
+| --- | --- |
+| Question structure | **10,830** questions checked. **8,754** pass and **2,076** fail. |
+| Recorded two-solver answer evidence | **2,060** legacy receipts matched the current answer field. **2,041** also matched the prompt, stem and options from the package that first recorded the receipt. The other **19**, including **14 PYQs**, return to proposed. |
+| Computed answer evidence | **4,317** packaged generated keys and options match the source-family outputs. The family recomputation passed. |
+| Source metadata | All **4,950** notes resolve to documents. **4,897** page locators fit their source page counts, **26** source page counts are unknown, **26** project notes cite their Markdown document, and **one** imported locator conflicts with the recorded page count. The API suppresses the contradictory page claim. All **2,301** page-level parts have resolving parent locators. |
+| Sourced question metadata | All **4,531** source rows have a resolving document, an exam type and an item number. **1,282** PYQs still lack a year. |
+| Duplicate and figure checks | Exact stored prompt, stem, format and options identify **33** repeat groups. The duplicate rate at the required cosine threshold is still unmeasured. The API now blocks flagged items through direct student item and hint routes while retaining historical citations. |
+
+Bank v34 records **6,346/10,830** machine-checked items and **190/3,268** machine-checked PYQs. The 19 edited items now need new independent verdicts. The reported review queue identifies **126** objective PYQs with structurally valid stored keys, including **six recorded disputes**, **422** questions whose only structural failure is the key, and **698** flagged for missing figures or context. The JSON gives exact item IDs for those queues. The human audit remains open. `kg/releases/bank_v34.json`, `kg/gates/keygates.py`, `evals/data_quality.py`. Rebuild the 2,060 Git-derived pins with `python -m kg.gates.g3_legacy_pins`.
+
+The original CSE transcript import needs the approved text-by-ID export and source-use evidence. Official or independently derived answer evidence is needed for unresolved PYQs. The 150-edge human accuracy audit, dated policy rows and the judged live build remain open.
+
+## Baseline scorecard
 
 | Area | What the tested seed contains | Main gap |
 | --- | --- | --- |
