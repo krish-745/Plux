@@ -13,7 +13,7 @@
   },
   "q_csx02_mse_e20239_14": {
     "nudge": "Distinguish assignment from equality comparison.",
-    "step": "The expression assigns a value to $x$ and yields that value. C treats a nonzero condition as true."
+    "step": "The expression assigns a value to $x$ and yields that value. Decide how C reads that value as a condition."
   },
   "q_csx02_mse_e20239_15": {
     "nudge": "Consider the return value of printf.",

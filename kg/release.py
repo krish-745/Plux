@@ -29,16 +29,16 @@ sys.path.insert(0, str(HERE / "gates"))
 from g1_shape import check as g1  # noqa: E402
 
 
-def read(graph, name):
-    p = SEED / graph / f"{name}.json"
+def read(graph, name, seed=SEED):
+    p = seed / graph / f"{name}.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
 
 
-def bank_sha(graphs):
+def bank_sha(graphs, seed=SEED):
     h = hashlib.sha256()
     for g in graphs:
         for name in BANK_FILES:
-            p = SEED / g / f"{name}.json"
+            p = seed / g / f"{name}.json"
             if p.exists():
                 h.update(f"{g}/{name}\n".encode())
                 h.update(p.read_bytes().replace(b"\r\n", b"\n"))
@@ -57,32 +57,38 @@ def g3_keys(graph):
     return set(json.loads(p.read_text(encoding="utf-8"))) if p.exists() else set()
 
 
+def judge(g, seed=SEED):
+    """Every question of a graph with its gate results and trust tier, for the manifest and for load_pg.stamp."""
+    qs, by_q = read(g, "kg_questions", seed), {a["question_id"]: a for a in read(g, "kg_answers", seed)}
+    grading = {r["question_id"]: r for r in read(g, "kg_answer_grading", seed)}
+    stems = {q["id"]: q for q in qs}
+    agreed = g3_keys(g)
+    for q in sorted(qs, key=lambda x: x["id"]):
+        if q["kind"] != "question":
+            continue
+        fails = g1(q, by_q.get(q["id"]), stems.get(q.get("stem_id")))
+        code_key = q["source"] == "generated" and grading.get(q["id"], {}).get("checked_by") not in (None, "anchor")
+        tier = "machine-checked" if not fails and q["format"] in OBJECTIVE and (code_key or q["id"] in agreed) else "proposed"
+        yield q, fails, code_key, q["id"] in agreed, tier
+
+
 def manifest(version):
     graphs = sorted(p.name for p in SEED.iterdir() if p.is_dir())
     counts, gates, bands = {}, defaultdict(Counter), {}
     machine = set()
     goals = []
     for g in graphs:
-        qs, by_q = read(g, "kg_questions"), {a["question_id"]: a for a in read(g, "kg_answers")}
-        grading = {r["question_id"]: r for r in read(g, "kg_answer_grading")}
-        stems = {q["id"]: q for q in qs}
-        agreed = g3_keys(g)
         dp = HERE / g / "keys_disputed.json"  # both blind solves agree against the stored key: a person decides
         disputed = set(json.loads(dp.read_text(encoding="utf-8"))) if dp.exists() else set()
         c = Counter()
-        for q in sorted(qs, key=lambda x: x["id"]):
-            if q["kind"] != "question":
-                continue
-            fails = g1(q, by_q.get(q["id"]), stems.get(q.get("stem_id")))
+        for q, fails, code_key, agreed, tier in judge(g):
             gates["G1"]["pass" if not fails else "fail"] += 1
-            code_key = q["source"] == "generated" and grading.get(q["id"], {}).get("checked_by") not in (None, "anchor")
             if q["source"] == "generated":
                 gates["G4"]["pass" if code_key else "not run (hand-anchored key)"] += 1
-            if q["id"] in agreed:
+            if agreed:
                 gates["G3"]["pass"] += 1
             elif q["id"] in disputed:
                 gates["G3"]["fail (both solvers against the key)"] += 1
-            tier = "machine-checked" if not fails and q["format"] in OBJECTIVE and (code_key or q["id"] in agreed) else "proposed"
             if tier == "machine-checked":
                 machine.add(q["id"])
             c[(q["source"], q["format"] or "none", tier)] += 1
