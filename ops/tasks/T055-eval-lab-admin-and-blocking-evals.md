@@ -22,3 +22,7 @@ Own plan: `ops/handoffs/2026-12-01-tech-pm-own-tracks.md`.
 - The admin eval lab shows a run and its result; the live simulation has an undo and a label that it changes the real record.
 - All of this runs in fake mode with no key; live model runs only with the tech lead's yes.
 
+
+## Note from tech-pm, 2026-12-01
+
+"120 dev students" is out of date: the dev set is 132 (63 frozen + 69 from cohort 150) and the held-out set is 30, sealed in `evals/students/HELDOUT.sha256`. The lever suite and the invariants run on the 132.
