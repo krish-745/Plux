@@ -1,0 +1,202 @@
+{
+ "g_gate_numeric2_0051": {
+  "nudge": "Pointer arithmetic indexes the array, so p plus k refers to the element k places away.",
+  "step": "Find which index p points to, then the index of each dereference. Combine the values with their signs."
+ },
+ "g_gate_numeric2_0052": {
+  "nudge": "Pointer arithmetic indexes the array, so p plus k refers to the element k places away.",
+  "step": "Find which index p points to, then the index of each dereference. Combine the values with their signs."
+ },
+ "g_gate_numeric2_0053": {
+  "nudge": "Pointer arithmetic indexes the array, so p plus k refers to the element k places away.",
+  "step": "Find which index p points to, then the index of each dereference. Combine the values with their signs."
+ },
+ "g_gate_numeric2_0054": {
+  "nudge": "Pointer arithmetic indexes the array, so p plus k refers to the element k places away.",
+  "step": "Find which index p points to, then the index of each dereference. Combine the values with their signs."
+ },
+ "g_gate_numeric2_0055": {
+  "nudge": "Evaluate multiplication and addition before comparisons, then combine with logical operators.",
+  "step": "Compute bitwise and shift operations first. Then evaluate comparisons and combine the truth values."
+ },
+ "g_gate_numeric2_0056": {
+  "nudge": "Evaluate multiplication and addition before comparisons, then combine with logical operators.",
+  "step": "Compute bitwise and shift operations first. Then evaluate comparisons and combine the truth values."
+ },
+ "g_gate_numeric2_0057": {
+  "nudge": "Evaluate multiplication and addition before comparisons, then combine with logical operators.",
+  "step": "Compute bitwise and shift operations first. Then evaluate comparisons and combine the truth values."
+ },
+ "g_gate_numeric2_0058": {
+  "nudge": "Evaluate multiplication and addition before comparisons, then combine with logical operators.",
+  "step": "Compute bitwise and shift operations first. Then evaluate comparisons and combine the truth values."
+ },
+ "g_gate_numeric2_0059": {
+  "nudge": "Evaluate multiplication and addition before comparisons, then combine with logical operators.",
+  "step": "Compute bitwise and shift operations first. Then evaluate comparisons and combine the truth values."
+ },
+ "g_gate_numeric2_0060": {
+  "nudge": "Evaluate multiplication and addition before comparisons, then combine with logical operators.",
+  "step": "Compute bitwise and shift operations first. Then evaluate comparisons and combine the truth values."
+ },
+ "g_gate_numeric2_0061": {
+  "nudge": "Execution starts at the matching case and falls through until a break.",
+  "step": "Start at the matching case and add the statements of each following case until a break."
+ },
+ "g_gate_numeric2_0062": {
+  "nudge": "Execution starts at the matching case and falls through until a break.",
+  "step": "Start at the matching case and add the statements of each following case until a break."
+ },
+ "g_gate_numeric2_0063": {
+  "nudge": "Execution starts at the matching case and falls through until a break.",
+  "step": "Start at the matching case and add the statements of each following case until a break."
+ },
+ "g_gate_numeric2_0064": {
+  "nudge": "Execution starts at the matching case and falls through until a break.",
+  "step": "Start at the matching case and add the statements of each following case until a break."
+ },
+ "g_gate_numeric2_0065": {
+  "nudge": "Execution starts at the matching case and falls through until a break.",
+  "step": "Start at the matching case and add the statements of each following case until a break."
+ },
+ "g_gate_numeric2_0066": {
+  "nudge": "Execution starts at the matching case and falls through until a break.",
+  "step": "Start at the matching case and add the statements of each following case until a break."
+ },
+ "g_gate_numeric2_0067": {
+  "nudge": "Advance the index modulo the queue size for each operation.",
+  "step": "Track front and rear indices. Each enqueue advances rear and each dequeue advances front, both wrapping around."
+ },
+ "g_gate_numeric2_0068": {
+  "nudge": "Advance the index modulo the queue size for each operation.",
+  "step": "Track front and rear indices. Each enqueue advances rear and each dequeue advances front, both wrapping around."
+ },
+ "g_gate_numeric2_0069": {
+  "nudge": "Advance the index modulo the queue size for each operation.",
+  "step": "Track front and rear indices. Each enqueue advances rear and each dequeue advances front, both wrapping around."
+ },
+ "g_gate_numeric2_0070": {
+  "nudge": "Advance the index modulo the queue size for each operation.",
+  "step": "Track front and rear indices. Each enqueue advances rear and each dequeue advances front, both wrapping around."
+ },
+ "g_gate_numeric2_0071": {
+  "nudge": "Advance the index modulo the queue size for each operation.",
+  "step": "Track front and rear indices. Each enqueue advances rear and each dequeue advances front, both wrapping around."
+ },
+ "g_gate_numeric2_0072": {
+  "nudge": "Advance the index modulo the queue size for each operation.",
+  "step": "Track front and rear indices. Each enqueue advances rear and each dequeue advances front, both wrapping around."
+ },
+ "g_gate_numeric2_0073": {
+  "nudge": "A minimal DFA merges states that behave the same on every input string.",
+  "step": "Check which states are reachable and which ones are distinguishable by accepting behaviour. Count the classes."
+ },
+ "g_gate_numeric2_0074": {
+  "nudge": "A minimal DFA merges states that behave the same on every input string.",
+  "step": "Check which states are reachable and which ones are distinguishable by accepting behaviour. Count the classes."
+ },
+ "g_gate_numeric2_0075": {
+  "nudge": "A minimal DFA merges states that behave the same on every input string.",
+  "step": "Check which states are reachable and which ones are distinguishable by accepting behaviour. Count the classes."
+ },
+ "g_gate_numeric2_0076": {
+  "nudge": "A minimal DFA merges states that behave the same on every input string.",
+  "step": "Check which states are reachable and which ones are distinguishable by accepting behaviour. Count the classes."
+ },
+ "g_gate_numeric2_0077": {
+  "nudge": "A minimal DFA merges states that behave the same on every input string.",
+  "step": "Check which states are reachable and which ones are distinguishable by accepting behaviour. Count the classes."
+ },
+ "g_gate_numeric2_0078": {
+  "nudge": "A minimal DFA merges states that behave the same on every input string.",
+  "step": "Check which states are reachable and which ones are distinguishable by accepting behaviour. Count the classes."
+ },
+ "g_gate_numeric2_0079": {
+  "nudge": "The matrix satisfies its own characteristic equation.",
+  "step": "Write the characteristic polynomial from trace and determinant. Use it to rewrite the square of the matrix entry."
+ },
+ "g_gate_numeric2_0080": {
+  "nudge": "The matrix satisfies its own characteristic equation.",
+  "step": "Write the characteristic polynomial from trace and determinant. Use it to rewrite the square of the matrix entry."
+ },
+ "g_gate_numeric2_0081": {
+  "nudge": "The matrix satisfies its own characteristic equation.",
+  "step": "Write the characteristic polynomial from trace and determinant. Use it to rewrite the square of the matrix entry."
+ },
+ "g_gate_numeric2_0082": {
+  "nudge": "The matrix satisfies its own characteristic equation.",
+  "step": "Write the characteristic polynomial from trace and determinant. Use it to rewrite the square of the matrix entry."
+ },
+ "g_gate_numeric2_0083": {
+  "nudge": "The matrix satisfies its own characteristic equation.",
+  "step": "Write the characteristic polynomial from trace and determinant. Use it to rewrite the square of the matrix entry."
+ },
+ "g_gate_numeric2_0084": {
+  "nudge": "The matrix satisfies its own characteristic equation.",
+  "step": "Write the characteristic polynomial from trace and determinant. Use it to rewrite the square of the matrix entry."
+ },
+ "g_gate_numeric2_0085": {
+  "nudge": "The mean is the sum of the observations divided by how many there are.",
+  "step": "Add the observations and divide by their count."
+ },
+ "g_gate_numeric2_0086": {
+  "nudge": "The mean is the sum of the observations divided by how many there are.",
+  "step": "Add the observations and divide by their count."
+ },
+ "g_gate_numeric2_0087": {
+  "nudge": "The median is the middle value of the sorted data.",
+  "step": "Sort the observations. Take the middle one, or the average of the two middle ones if n is even."
+ },
+ "g_gate_numeric2_0088": {
+  "nudge": "The median is the middle value of the sorted data.",
+  "step": "Sort the observations. Take the middle one, or the average of the two middle ones if n is even."
+ },
+ "g_gate_numeric2_0089": {
+  "nudge": "Population variance is the mean of the squared deviations from the mean.",
+  "step": "Find the mean, the squared deviations, then divide their sum by n."
+ },
+ "g_gate_numeric2_0090": {
+  "nudge": "Population variance is the mean of the squared deviations from the mean.",
+  "step": "Find the mean, the squared deviations, then divide their sum by n."
+ },
+ "g_gate_numeric2_0091": {
+  "nudge": "Transmission time is the packet size in bits divided by the link rate.",
+  "step": "Divide the bits by bits per second, then convert seconds to milliseconds."
+ },
+ "g_gate_numeric2_0092": {
+  "nudge": "Transmission time is the packet size in bits divided by the link rate.",
+  "step": "Divide the bits by bits per second, then convert seconds to milliseconds."
+ },
+ "g_gate_numeric2_0093": {
+  "nudge": "Propagation time is the distance divided by the propagation speed.",
+  "step": "Divide the distance by the speed, then convert seconds to milliseconds."
+ },
+ "g_gate_numeric2_0094": {
+  "nudge": "Propagation time is the distance divided by the propagation speed.",
+  "step": "Divide the distance by the speed, then convert seconds to milliseconds."
+ },
+ "g_gate_numeric2_0095": {
+  "nudge": "Propagation time is the distance divided by the propagation speed.",
+  "step": "Divide the distance by the speed, then convert seconds to milliseconds."
+ },
+ "g_gate_numeric2_0096": {
+  "nudge": "Propagation time is the distance divided by the propagation speed.",
+  "step": "Divide the distance by the speed, then convert seconds to milliseconds."
+ },
+ "g_gate_numeric2_0097": {
+  "nudge": "Take the minimum over the direct route and each neighbour's link cost plus its advertised cost.",
+  "step": "Add each link cost to the neighbour's advertised cost. Choose the smallest candidate."
+ },
+ "g_gate_numeric2_0098": {
+  "nudge": "Take the minimum over the direct route and each neighbour's link cost plus its advertised cost.",
+  "step": "Add each link cost to the neighbour's advertised cost. Choose the smallest candidate."
+ },
+ "g_gate_numeric2_0099": {
+  "nudge": "Take the minimum over the direct route and each neighbour's link cost plus its advertised cost.",
+  "step": "Add each link cost to the neighbour's advertised cost. Choose the smallest candidate."
+ },
+ "g_gate_numeric2_0100": {
+  "nudge": "Take the minimum over the direct route and each neighbour's link cost plus its advertised cost.",
+  "step": "Add each link cost to the neighbour's advertised cost. Choose the smallest candidate."
+ }
+}
