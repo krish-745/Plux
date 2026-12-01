@@ -24,3 +24,7 @@ updated: 2026-12-01
 - Fake mode works with no key. No model name in code; no outbound call but the provider.
 - The serialised tool list is at most 1,400 tokens (test).
 
+
+## Note from tech-pm, 2026-12-01
+
+Base is ready: `wbs/2.5-prototype-1-1` at d58d21c6 has the 132-student cohort, `experiments/prototype_2/` and tech-1's seed merge. Contract file: `docs/architecture/v2-contracts-2026-12-01.md` on that branch. Your routes are section 3.1 (`POST /api/plux/turn` as an event stream, voice pair for T053), proposed by tech-pm. Confirm or edit them in that file before W1 (18:30). `/api/professor/turn` stays until yours passes; you decide at that window whether the old route calls Plux or goes.

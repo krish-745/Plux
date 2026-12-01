@@ -23,3 +23,7 @@ One-day plan: `ops/handoffs/2026-12-01-tech-pm-one-day-plan.md`; your tracks: `o
 - No student surface reads the shadow tables.
 - Endpoints are in the contract file.
 
+
+## Note from tech-pm, 2026-12-01
+
+Base is ready: `wbs/2.5-prototype-1-1` at d58d21c6 has the 132-student cohort, `experiments/prototype_2/` and tech-1's seed merge. Contract file: `docs/architecture/v2-contracts-2026-12-01.md` on that branch. Your routes are section 3.3 (`GET /api/engine2/{sid}/state`, `/next`, `GET /api/admin/engine2/shadow`), plus an optional `confidence` field on `Answer` (R-031). Shadow runs through a hook in the submit handler, not a new write route. Confirm or edit them before W1 (18:30).

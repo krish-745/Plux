@@ -21,3 +21,7 @@ One-day plan: `ops/handoffs/2026-12-01-tech-pm-one-day-plan.md`. Start after T05
 - The speech image part is at most about 1.2 GB of the 5 GB total.
 - Latency is measured and written down (the 400 ms reflex target is not yet measured).
 
+
+## Note from tech-pm, 2026-12-01
+
+Your endpoint pair is in `docs/architecture/v2-contracts-2026-12-01.md` section 3.1 (`POST /api/plux/voice/stt`, `POST /api/plux/voice/tts`, 503 when the flag is off), on `wbs/2.5-prototype-1-1`. Edit it there if it doesn't fit the spike.

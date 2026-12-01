@@ -2,7 +2,7 @@
 id: T054
 type: task
 owner: tech-pm
-status: open
+status: doing
 stream: 2
 feeds: [4, 5, 6]
 assigned_by: tech-pm

@@ -22,3 +22,7 @@ One-day plan: `ops/handoffs/2026-12-01-tech-pm-one-day-plan.md`; your tracks: `o
 - Recall is measured at 768 dimensions on the 50-row gold set and posted as a trail finding; the 92.9 and 88.1 bars (measured at 256) are not used.
 - The signature and endpoints are in the contract file and tech-3 can call them.
 
+
+## Note from tech-pm, 2026-12-01
+
+Base is ready: `wbs/2.5-prototype-1-1` at d58d21c6 has the 132-student cohort, `experiments/prototype_2/` and tech-1's seed merge. Contract file: `docs/architecture/v2-contracts-2026-12-01.md` on that branch. Your routes are section 3.2 (`POST /api/ground`, `GET /api/ground/events`), for the eval lab only; the agent calls `ground()` in-process. Confirm or edit them before W1 (18:30).
