@@ -1,0 +1,127 @@
+# PRD v2 data completeness and verification
+
+**1 December 2026 · Release status incomplete**
+
+## Scorecard
+
+| Area | What the tested seed contains | Main gap |
+| --- | --- | --- |
+| Course notes | 4,944 text chunks across the seed. CSE has a direct note source for 19 of 129 catalogue entries. | The newer CSE transcript import is outside the tested package. OS, Networks and Architecture still have no course notes in that import. |
+| Past-year questions (PYQs) | 3,268 extracted items from 284 distinct source hashes. 1,801 have answer text and 1,761 have solution text. | 204 items (6.2%) are machine-checked. 1,282 have no recorded exam year. |
+| Practice bank | 10,830 questions. 6,365 (58.8%) are machine-checked, 4,465 are proposed. | The bank records no person-checked or calibrated items. Open questions and figures need separate review. |
+| Curriculum and policy | Four programme catalogues, 343 resolving programme-slot links and partial syllabus trees. | No verified load of the four academic rule kinds. Course-level factual review is pending. |
+| Goal materials | Six seeded goal routes, three passing Quant forms, a separately tested opt-in GATE draft, seven documented learning-source gaps. | The released GATE forms fail their format/quality check. Designer, Founder, UPSC and MS-abroad still have journey-level gaps. |
+| Traceability and human review | Every note and existing question-source reference resolves to a document hash. Twenty authored notes were replayed with citations. | Source dates, claim-level provenance and distribution rights are incomplete. The 150-row human review sheet has no recorded labels. |
+
+The tested data baseline is `dbbbe257`. Rebuilding manifest v33 from its inputs reproduced the committed manifest and bank SHA (`b2b66648…`). The newer data branch is `34112da9`, including the transcript import `fc87791a`. Shared `main` checked at `7f63cdc4` contains the reviewed task batch. The source-map follow-up is `c747e954`. The baseline evidence comes from Git exports and the disposable-PostgreSQL receipts in delivery tracker `5ef7c9ab`. Live deployment coverage remains unverified.
+
+## Course materials and assessments
+
+A note chunk is a stored piece of text. A course counts under **notes** when at least one chunk joins to a source document for that course. A skill counts under **linked notes** when a visible note has a `covers` edge to it, including shared and project-authored notes where applicable. A PYQ count refers to extracted items or subparts. Paper counts deduplicate SHA-256 source hashes that yielded those items. The denominator is the programme's catalogue entries, including common courses and electives. Programmes share material, so their rows overlap.
+
+### Tested seed `dbbbe257`
+
+| Programme | Entries | Courses with notes | Skills linked to notes | Courses with PYQs | PYQ items / source hashes | Tutorial items | Assignment items |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CSE | 129 | 19 | 357/1,583 | 29 | 2,014 / 133 | 183 | 175 |
+| AI & DS | 126 | 21 | 370/1,512 | 30 | 2,022 / 134 | 183 | 175 |
+| Mechanical | 111 | 26 | 644/1,431 | 27 | 2,044 / 182 | 365 | 409 |
+| Economics | 108 | 20 | 422/1,503 | 21 | 1,764 / 122 | 325 | 522 |
+
+The seed tables hold 1,218 common, 941 CS, 2,304 Mechanical, 476 Economics and 5 Design note chunks. Founder has 236 linked resource records and zero packaged note chunks. The baseline CSE graph export has 344 linked skills. The 357 above comes from the packaged note edges, including visible authored material. A tested follow-up loads the Economics seed at startup and serves source-backed notes and PYQs from the Economics and common graphs. Full Economics onboarding and planning remain open. `dbbbe257:seed_data/kg`, `kg/*/*/out/coverage.json`, `45a9823b`.
+
+### Newer graph `34112da9`
+
+| Programme | Courses with notes | Core notes / PYQ courses (of 33) | Department electives with notes / PYQs | Interdisciplinary electives with notes / PYQs | Skills with linked notes | Courses with neither notes nor academic questions |
+| --- | ---: | ---: | --- | --- | ---: | ---: |
+| CSE | 24/129 | 22 / 22 | 2 / 7 of 33 | 0 / 0 of 63 | 488/1,583 | 95 |
+| AI & DS | 25/126 | 23 / 23 | 2 / 7 of 30 | 0 / 0 of 63 | 507/1,512 | 91 |
+| Mechanical | 26/111 | 24 / 25 | 1 / 0 of 15 | 1 / 2 of 63 | 676/1,431 | 83 |
+| Economics | 20/108 | 19 / 19 | 0 / 0 of 23 | 1 / 2 of 52 | 454/1,503 | 85 |
+
+- **CSE and AI & DS.** The Dec 1 graph import processed 124 transcript files and produced metadata and skill links for 1,471 chunks across CS and common material. Five CSE courses gain entries, including Machine Learning (22) and Compiler (133), which still have zero directly sourced academic questions in that export. Operating Systems has 57 PYQ items and zero notes. Networks has 81 PYQ items and zero notes. Architecture has 13 PYQ items and zero notes. Cyber Security and IoT have zero of both. The import commit tracks IDs, source hashes, pages and skill links. The text lives in an ignored extraction file absent from the available worktrees, and the redistribution evidence is pending. Repackaging from a clean checkout can also drop older derived answer bodies. `fc87791a`, `34112da9:kg/cs/cse/out`, `e4adeb07:ops/handoffs/2026-12-01-tech-1-to-tech-pm-merge-and-state.md`.
+- **Mechanical.** Semester 3 has material for one of four core courses. Dynamics, Thermodynamics and Engineering Materials have neither notes nor academic questions. Fifteen Mechanical departmental electives have zero PYQs. `34112da9:kg/me/me/out`.
+- **Economics.** Semesters 5–8 have twelve core catalogue entries with neither notes nor academic questions. One departmental elective has assignments, and the 23 departmental electives have zero notes and PYQs. Semesters 7–8 in all four programmes list projects or internships, where project briefs, rubrics and guidance are the relevant completion evidence. `34112da9:kg/econ/econ/out`.
+
+## What has been verified
+
+**Machine-checked** is v33's PRD fast-lane tier. An objective question passed the structural check and has a code-computed key or a key agreed on by two blind solvers. **Proposed** means the item has yet to earn that tier. **Person-checked** and **calibrated** require further evidence. Several later bank gates remain outside v33. The counts below use the v33 manifest and exclude shared stems from the question denominator. `dbbbe257:kg/releases/bank_v33.json`, `kg/release.py`. [PRD bank trust model](prd_v2/04f-question-bank-pipeline.md)
+
+| Item source | Present | Machine-checked | Proposed | Share checked |
+| --- | ---: | ---: | ---: | ---: |
+| Past papers | 3,268 | 204 | 3,064 | 6.2% |
+| Tutorials | 507 | 23 | 484 | 4.5% |
+| Assignments | 756 | 6 | 750 | 0.8% |
+| Derived items | 1,635 | 1,482 | 153 | 90.6% |
+| Generated items | 4,664 | 4,650 | 14 | 99.7% |
+| **Total** | **10,830** | **6,365** | **4,465** | **58.8%** |
+
+- **Answer evidence.** 8,534 bank items have an answer row, 8,223 have a populated solution field, and all 10,830 have a stored nudge and step. Field presence is counted independently of correctness. G1 passed 8,754 and failed 2,076. It flagged 1,093 items as requiring missing figure or context, including 698 PYQs. G3 recorded 2,060 agreements and nine disputes. G4 lists 4,317 code checks and 347 hand-anchored generated keys outside that check. `dbbbe257:kg/releases/bank_v33.json`, `kg/gates/g1_shape.py`, `seed_data/kg`.
+- **Note evidence.** All 4,944 packaged chunks have nonempty text and a resolving source hash. Twenty authored chunks passed a retrieval and citation replay. The reviewed programme exports still label their note-to-skill tags proposed, and human note-text accuracy is unmeasured. `dbbbe257:seed_data/kg`, `34112da9:kg/*/notes`, `5ef7c9ab`.
+- **Human evidence.** The stratified sheet has 150 edge samples and zero recorded first- or second-review labels. The 35 frozen-skill IDs are missing from that sheet. The latest agent review alone judged 48/50 CSE, 49/50 AI & DS, 48/50 Mechanical and 48/50 Economics prerequisite edges sensible. Human confirmation, the rule census, the confidence interval and reviewer agreement are open. `dbbbe257:kg/audit/REPORT.md`, `kg/gates/G_EDGE_REPORT.md`. [Human audit task](../ops/tasks/T035-data-quality-human-audit.md)
+
+## Goal material, proof and mocks
+
+| Goal | Seeded skills or units | Units with a linked note or teach/video resource | Units with ≥3 machine-checked items | Format and proof evidence |
+| --- | ---: | ---: | ---: | --- |
+| Software engineer | 253 | 209 | 47 (19%) | Thin checked-item coverage. Journey-level proof remains open. |
+| AI engineer | 316 | 257 | 69 (22%) | Thin checked-item coverage. Mechanical-to-AI uses this goal map. |
+| GATE CS | 738 | 484 | 330 (45%) | All three baseline forms fail the format/quality checker. Three disjoint 65-item, 100-mark, 180-minute original drafts passed opt-in API replay. |
+| Quant | 240 | 160 | 151 (63%) | Three forms pass the format checker. API replay ran all 165 steps, including a 60-turn market-making scenario. Two learning-source gaps remain. |
+| Designer | 83 | 77 | 52 (63%) | Prototype can grade an offered outside-study return check. Goal-wide mock and complete portfolio/rubric evidence remain open. |
+| Founder | 72 | 59 | 44 (61%) | Prototype can grade an offered return check. Investor-round material and realistic mock remain open. |
+| UPSC | No separate seeded route | 2/4 card mappings have partial learning sources | Unmeasured | CSAT and interview material are open. Source and rights clearance is pending. |
+| MS abroad | No separate seeded route | 2/3 card mappings have sources | Unmeasured | GRE has 100 machine-checked items. Six SOP and four paper-summary prompts exist. Research/SOP learning material, skill links and human review are open. |
+
+The ≥3 item column uses v33's readiness proxy and its graph-specific query. For DQ-11, the audit uses each goal's visible graph, including shared courses for CS, and counts units with at least two machine-checked items. Software has **47/253**, AI **70/316**, GATE **376/738**, Quant **159/240**, Designer **52/83** and Founder **44/72** by that measure. A linked learning resource may have availability or rights restrictions. The newer source map has 72 registry rows and 35 of 42 cards without a flagged learning-source gap. Seven flagged gaps cover Quant linear algebra and mental arithmetic, Designer laws of UX, the Founder investor round, UPSC CSAT and interview, and MS-abroad research/SOP. The source-only OCW collection contains 593 exercises, with 390 complete, 70 partial and 133 absent answers. `dbbbe257:kg/releases/bank_v33.json`, `bank/mocks/out`, `c747e954:docs/sources/deep-goals`, `d7f472e0`, `5ef7c9ab`. [Depth criteria](prd_v2/02-scope-and-students.md)
+
+## Catalogue, policies, sources and profiles
+
+| Dataset | Observed coverage | Remaining evidence |
+| --- | --- | --- |
+| Syllabus and courses | Core entries with topic trees are CSE 28/33, AI & DS 28/33, Mechanical 29/33 and Economics 29/33. Department electives are 33/33, 30/30, 15/15 and 16/23 respectively. All package course codes are unique and 343 slots resolve. | Structured objectives, course-level prerequisites, offering parity, delivery mode and an effective date. Cross-check each declared programme against the curriculum and course pages. |
+| Academic rules and minors | Zero verified typed tables for the four required rule kinds. The archive extraction found one deduplicated ordinance and 36 candidates, including six credit-limit candidates and one prerequisite candidate. | Programme attribution, clause verification, minor cutoffs and approved online-credit/course offerings. Required statuses for credit limits, minor eligibility, online credit and prerequisites remain unfilled. |
+| External and campus materials | 14,715 packaged external resource rows have a URL and licence label, and 10,363 have a linked document hash. The seed has legacy synthetic calendar and milestone examples. | Confirm rights and date for each published source. Source typed campus deadlines, clubs, projects and research or career opportunities for declared release flows. |
+| Archive and citations | 8,687 payload PDFs plus 8,687 metadata sidecars. The 96-PDF intake sample found 15 sparse/empty text extractions and 15 exact existing SHA matches. The seed has 11,302 document rows with 11,169 unique hashes. 4,944/4,944 note rows and 4,531/4,531 question-source rows resolve to a document hash. | Current `as_of` and claim-level page/row coverage, approved distribution status and a release `sources.csv`. Existing note-part page arrays and question-number fields provide partial evidence. The archive is upstream inventory. |
+| Synthetic profiles and survey | 132 checked-in dev profiles (63 frozen, 69 newer), 21 twins and 12 scripted non-twin goal changes. 112/132 meet the fixture's expanded route/fallback criterion. Survey has 90 consented usable responses of 95 and 30 qualitative interviews. | The held-out 30 are defined by a private generator and were outside this audit. A full runtime plannability measure, missing AI & DS fixture representation, survey alignment and remaining privacy checks are open. |
+
+Sources include the programme course JSON and seed tables on `dbbbe257`, the delivery tracker `5ef7c9ab` and the shared Dec 1 task batch `7f63cdc4`. [Rules intake](../ops/tasks/T033-minors-rules-online-credit.md) · [KG and campus tasks](../ops/tasks/T034-kg-kb-endterm.md) · [Profile task](../ops/tasks/T037-profiles-multi-semester.md)
+
+## PRD v2 release checks
+
+| Check | Required evidence | Baseline status |
+| --- | --- | --- |
+| DQ-01 validity | 100% course, rule and minor rows pass schema. | Open. Typed rule and minor rows are missing. |
+| DQ-02 integrity | Zero duplicate codes or unresolved prerequisites and slots. | Partially checked. 623 unique package codes, 343 resolving slots, zero dangling packaged graph endpoints. Sourced course prerequisites remain open. |
+| DQ-03 prerequisite cycles | Zero cycles in academic prerequisites. | Partially checked. The four skill graphs are acyclic. Sourced course-prerequisite data remains open. |
+| DQ-04 cross-source consistency | 100% title, credit and semester agreement, with exceptions listed. | Open. Reconciled source rows are missing. |
+| DQ-05 term consistency | 100% of prerequisites offered earlier or with compatible parity, or listed exceptions. | Open. Verified offerings and prerequisites are missing. |
+| DQ-06 rule accuracy | 100% human verification against quoted clauses. | Open. Clause census pending. |
+| DQ-07 skill accuracy | 150 stratified edges and 35 frozen skills. Wilson lower bound ≥0.85. | Open. Zero primary labels. |
+| DQ-08 tagger agreement | Cohen's κ ≥0.6 with human labels. | Open. Zero paired labels. |
+| DQ-09 answer keys | ≥95% agreement from two blind solvers on released items. | Partially checked. 2,060 agreements out of 2,069 verdicts in the bank. Full intended release denominator unverified. |
+| DQ-10 catalogue completeness | ≥95% core with syllabus, objectives, credits, prerequisites and type. Report electives. | Below bar on the topic-tree proxy in all four programmes. Remaining structured fields are missing. |
+| DQ-11 practice coverage | Report goal skills with ≥2 gradable released questions. | Measured for the six seeded goals, with the bank hash and denominators checked. There is no required coverage percentage for this reporting check. |
+| DQ-12 required rules | Four rule kinds each sourced or marked not published. | 0/4 in the policy handoff. |
+| DQ-13 currentness | 100% of sources dated and current-term catalogue confirmed. | Open. Zero package document rows have an `as_of` field populated. |
+| DQ-14 traceability | 100% of facts tied to source and page or row. | Hash joins checked. Release claim locators and source manifest are incomplete. |
+| DQ-15 bank hygiene | <2% near duplicates at the specified threshold and no missing-figure items released. | The separate G6 run used a different cutoff and caught one of ten planted paraphrases. Figure filtering is implemented on the checked prototype routes. Release-wide bar unverified. |
+| DQ-16 profiles | PS cases with ≥2 profiles, ≥80% plannable, re-identification and survey marginals within bounds. | Partial. Fixture route/fallback criterion is 84.8%. Full runtime feasibility and remaining checks are open. |
+
+The runnable audit covers the available evidence and returns a failing release exit while any check is failed, partial or blocked. The full R-347 suite still needs its remaining validators and the Croissant and Croissant-RAI manifests. [PRD data-quality definitions and thresholds](prd_v2/06-measures-and-evals.md#610-the-data-quality-report-new-2026-11-29)
+
+## Open work by owner
+
+| Priority | Work | Existing owner and task |
+| --- | --- | --- |
+| 1 | Package the reviewed CS transcript import with its provenance and measure retrieval on a fresh seed. Cover OS, Networks and Architecture notes, then core courses that have zero of both notes and practice. | Tech-1 with source owner tech-3 · T034, T051 |
+| 2 | Prioritize missing-figure PYQs and unsupported keys by core course and exam recency. Verify source year, solution and rights on each released set. | Tech-1 · T047, T057, T071 |
+| 3 | Complete typed academic sources with clause/page, status and effective date. Publish the masked source manifest and run the human rule census and edge audit. | Tech-3, product lead and tech-pm · T033, T035 |
+| 4 | Complete the learning-source gaps and realistic proof/mock coverage. Verify the exact package and document declared depth. | Tech-3, tech-1 and tech-pm · T040, T041, T057 |
+| 5 | Complete the release evidence checks on the runtime seed, wire Economics onboarding and planning, and verify the judged `/mvp` build. | Tech-pm, runtime and tech-1 · T037, T051, T062 |
+
+## Reproduction and changelog
+
+- Run `python -m evals data_quality --out-dir /tmp/funda-data-quality` from the integrated candidate. It writes a Markdown gate summary and JSON inventory with each course's note, PYQ, tutorial and assignment counts plus its machine-checked, undated and figure-dependent PYQ counts. The current candidate exits 1 with reports written. To compare the bank independently, run `kg/release.py::manifest(33)` against `dbbbe257`. Programme totals use the catalogue projection in `kg/*/*/out/graph.json`.
+- Compare the import with `git diff a4caa35f 34112da9 -- seed_data` and the graph coverage JSONs. The former has no seed changes. The latter records the note import and shared-note rebuild. Compare the source-map checker on `c747e954` and the run receipts on `5ef7c9ab` for goal evidence.
+- **Nov 13** — the tech-pm audit recorded thin CSE course coverage. **Dec 1** — v33 packaged the reconciled bank, the newer graph gained CS transcript material, and disposable-DB checks verified the 20 authored citations. This audit adds exact package counts and records open release checks. [Original CSE audit](../ops/insights/I-404-cse-data-quality.md)

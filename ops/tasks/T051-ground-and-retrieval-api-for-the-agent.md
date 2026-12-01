@@ -22,3 +22,8 @@ One-day plan: `ops/handoffs/2026-12-01-tech-pm-one-day-plan.md`; your tracks: `o
 - Recall is measured at 768 dimensions on the 50-row gold set and posted as a trail finding; the 92.9 and 88.1 bars (measured at 256) are not used.
 - The signature and endpoints are in the contract file and tech-3 can call them.
 
+
+## Economics retrieval checkpoint
+
+- The prototype starts with the Economics graph and gives Economics profiles Economics and common material. A fresh PostgreSQL regression retrieves cited Economics notes and past papers. The same check passes on a database first seeded by the older app.
+- This covers retrieval. Economics onboarding and planning still need programme and offering integration. [Baseline report](../../docs/data-completeness-report.md)
