@@ -143,9 +143,9 @@ def week(w: World, sid: str) -> dict:
     graphs = retrieve.graphs_for(profile)  # R1 hook (A3)
     outside_steps = pts.outside_steps(wk, sid, w.clock(sid))
     if profile.goal_id in outside.CHECK_GOALS:
-        targets = w.kg.ext_goal_targets.get(profile.goal_id, {})
+        available = outside.available_skills(w, sid, outside_steps)
         for step in outside_steps:
-            step["check_available"] = step["skill"] in targets
+            step["check_available"] = step["skill"] in available
     blocks = [_block_view(w, b, graphs) for b in wk.get("blocks", [])]
     return {
         "version": v,

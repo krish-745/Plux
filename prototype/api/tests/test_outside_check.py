@@ -112,7 +112,8 @@ def test_uncovered_and_unoffered_steps_fail_closed(client):
     _set_goal(client, "S028", "GOAL_FOUNDER")
     skill = "fnd_a_first_version_iterating"
     outside = _ok(client.get(f"{base}/plan/week"))["outside"]
-    assert skill in {step["skill"] for step in outside}
+    offered_step = next(step for step in outside if step["skill"] == skill)
+    assert not offered_step["check_available"]
     assert _ok(client.post(f"{base}/outside/{skill}/check")) == {"status": "unavailable"}
     step = next(s for s in _ok(client.get(f"{base}/today"))["outside"] if s["skill"] == skill)
     assert step["claimed"] and not step["checked"]
@@ -183,3 +184,34 @@ def test_mechanical_software_priority_uses_active_bank(client):
     assert world().store.events(sid) == before
     unoffered = next(iter(sorted(priority - offered.keys())))
     assert client.post(f"{base}/outside/{unoffered}/check").status_code == 404
+
+
+def test_mechanical_ai_offers_and_grades_a_return_check(client):
+    _ok(client.post("/api/admin/reset"))
+    sid = "N01"
+    base = f"/api/students/{sid}"
+    learner = world()
+    profile_before = learner.profile(sid)
+    previous_registration = profile_before.registered_courses
+    _set_goal(client, sid, "GOAL_AI")
+    profile = learner.profile(sid)
+    assert profile.programme == profile_before.programme
+    assert profile.registered_courses == previous_registration
+    assert retrieve.graphs_for(profile) == ["me", "cs"]
+
+    steps = _ok(client.get(f"{base}/plan/week"))["outside"]
+    skill = next(step["skill"] for step in steps if step["check_available"])
+    route = f"{base}/outside/{skill}/check"
+    before = learner.store.events(sid)
+    issued = _ok(client.post(route))
+    assert issued["status"] == "question"
+    item = _attempt(issued["attempt_id"])["item_id"]
+    assert item in {q["id"] for q in retrieve.questions_for("cs", skill, return_check=True, limit=200)}
+    _, right = _answers(issued["attempt_id"], issued["question"]["options"])
+    payload = {"attempt_id": issued["attempt_id"], "response": right}
+    assert _ok(client.post(f"{route}/answer", json=payload))["checked"]
+    step = next(s for s in _ok(client.get(f"{base}/today"))["outside"] if s["skill"] == skill)
+    assert step["checked"] and step["check_available"]
+    assert learner.store.events(sid) == before
+    _set_goal(client, sid, "GOAL_DESIGNER")
+    assert client.post(f"{route}/answer", json=payload).status_code == 404

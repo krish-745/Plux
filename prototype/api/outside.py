@@ -17,7 +17,7 @@ from prototype.api import db, flags, grading, kg_read, progress, retrieve
 from prototype.api.engine import World, world
 
 router = APIRouter()
-CHECK_GOALS = {"GOAL_FOUNDER": "founder", "GOAL_DESIGNER": "design", "GOAL_SDE": "cs"}
+CHECK_GOALS = {"GOAL_FOUNDER": "founder", "GOAL_DESIGNER": "design", "GOAL_SDE": "cs", "GOAL_AI": "cs"}
 CANDIDATE_LIMIT = 40
 
 SCHEMA = """
@@ -107,14 +107,20 @@ def _attempts(sid: str, skill: str) -> Iterator[tuple[World, str, Cursor]]:
 CheckItem = tuple[CheckQuestion, grading.Key, str]
 
 
+def check_key(key: grading.Key) -> bool:
+    return key.gradable and (key.format != "numeric" or (
+        isinstance(key.correct, float) and math.isfinite(key.correct)
+    ))
+
+
 def _item(item_id: str) -> CheckItem | None:
-    pub = kg_read.item_public(item_id)
     stored = kg_read.key_for(item_id)
-    if not pub or not stored or not stored[0].gradable:
+    if not stored or not check_key(stored[0]):
+        return None
+    pub = kg_read.item_public(item_id)
+    if not pub:
         return None
     key, row = stored
-    if key.format == "numeric" and not (isinstance(key.correct, float) and math.isfinite(key.correct)):
-        return None
     # The response excludes underlying IDs accepted by the practice hint and reveal routes.
     question = CheckQuestion(**pub)
     item_hash = hashlib.sha256(json.dumps(
@@ -140,6 +146,41 @@ def _active_item(graph: str, skill: str, sid: str, row: dict) -> CheckItem | Non
             return None
     item = _item(item_id) if _eligible(graph, skill, sid, item_id=item_id) else None
     return item if item and item[2] == row["item_hash"] else None
+
+
+def available_skills(w: World, sid: str, steps: list[dict]) -> set[str]:
+    """Return the offered steps for which the check endpoint can currently serve a result."""
+    goal = w.profile(sid).goal_id
+    graph = CHECK_GOALS.get(goal)
+    targets = w.kg.ext_goal_targets.get(goal, {})
+    skills = [step["skill"] for step in steps if step["skill"] in targets]
+    if not skills or graph is None or graph != retrieve.goal_graph(goal):
+        return set()
+
+    with db.cursor() as cur:
+        cur.execute(
+            "SELECT skill, item_id, item_hash, correct FROM p1_outside_checks WHERE student_id = %s", (sid,),
+        )
+        attempts = cur.fetchall()
+        cur.execute("SELECT question_id FROM p1_shown WHERE student_id = %s", (sid,))
+        shown = {row["question_id"] for row in cur.fetchall()}
+    used = {row["item_id"] for row in attempts}
+    active = {row["skill"]: row for row in attempts if row["correct"] is not False}
+    available = set()
+    for skill in skills:
+        current = active.get(skill)
+        if current and (current["correct"] or _active_item(graph, skill, sid, current)):
+            available.add(skill)
+            continue
+        # Starting a replacement first deletes the stale pending attempt.
+        excluded = used - {current["item_id"]} if current else used
+        if any(
+            check_key(stored[0])
+            for candidate in _eligible(graph, skill, sid, exclude=excluded | shown)
+            if (stored := kg_read.key_for(candidate["id"])) is not None
+        ):
+            available.add(skill)
+    return available
 
 
 def _result(row: dict) -> CheckResult:

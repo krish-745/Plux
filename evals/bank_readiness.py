@@ -1,4 +1,4 @@
-"""Report trusted, gradable quiz coverage in the loaded planner graph."""
+"""Report trusted planner quiz coverage and active outside return-check supply."""
 from __future__ import annotations
 
 import json
@@ -8,7 +8,7 @@ import psycopg
 from psycopg.rows import dict_row
 
 from experiments.prototype_1.realdata import QUICK_FORMATS
-from prototype.api import kg_read, pg_graph
+from prototype.api import kg_read, outside, pg_graph
 from prototype.api.config import get_p1_settings
 from prototype.api.engine import PROOF_TRUST
 from prototype.api.grading import parse_key
@@ -16,11 +16,52 @@ from prototype.api.grading import parse_key
 GOALS = {
     "cse": ("GOAL_SDE", "GOAL_AI"),
     "aids": ("GOAL_SDE", "GOAL_AI"),
-    "me": ("GOAL_SDE",),
+    "me": ("GOAL_SDE", "GOAL_AI"),
 }
 REQUIRED_QUESTIONS = 3
 COVERAGE_TARGET = 0.60
 CORE_WEIGHT = 0.7
+
+
+def outside_coverage(conn, kg) -> list[dict]:
+    """Count eligible return-check supply for resource-backed outside targets."""
+    rows = conn.execute(
+        """
+        SELECT e.dst AS skill, q.id, n.graph, q.format, a.answer, a.options
+        FROM kg_edges e JOIN kg_questions q ON q.id = e.src
+        JOIN kg_nodes n ON n.id = q.id AND n.kind = 'question'
+        JOIN kg_nodes skill ON skill.id = e.dst AND skill.kind = 'skill' AND skill.graph = n.graph
+        JOIN kg_answers a ON a.question_id = q.id
+        WHERE e.type = 'tests' AND q.kind = 'question' AND NOT q.needs_figure
+          AND (q.difficulty IS NULL OR q.difficulty BETWEEN 0 AND 10)
+          AND q.bank_version = (SELECT max(version) FROM bank_releases)
+          AND q.format IN ('mcq', 'msq', 'numeric') AND q.trust = ANY(%s)
+          AND NOT EXISTS (SELECT 1 FROM p1_retired_questions r WHERE r.question_id = q.id)
+        """,
+        (sorted(PROOF_TRUST),),
+    )
+    eligible = defaultdict(set)
+    for row in rows:
+        if outside.check_key(parse_key(row["format"], row["answer"], row["options"])):
+            eligible[row["graph"], row["skill"]].add(row["id"])
+
+    results = []
+    for goal, graph in sorted(outside.CHECK_GOALS.items()):
+        targets = kg.ext_goal_targets.get(goal, {})
+        with_resources = [skill for skill in targets if kg.learning.get(skill)]
+        priority = [skill for skill in with_resources if targets[skill] >= CORE_WEIGHT]
+        for scope, skills in (("with_resources", with_resources), ("with_resources_weight_at_least_0.7", priority)):
+            counts = {skill: len(eligible[graph, skill]) for skill in sorted(skills)}
+            results.append({
+                "goal": goal,
+                "graph": graph,
+                "scope": scope,
+                "targets": len(skills),
+                "with_a_return_check": sum(count > 0 for count in counts.values()),
+                "with_three_return_checks": sum(count >= REQUIRED_QUESTIONS for count in counts.values()),
+                "without_return_check": [skill for skill, count in counts.items() if count == 0],
+            })
+    return results
 
 
 def coverage(conn) -> dict:
@@ -30,14 +71,18 @@ def coverage(conn) -> dict:
         FROM kg_questions q JOIN kg_answers a ON a.question_id = q.id
         WHERE q.kind = 'question' AND q.trust = ANY(%s) AND NOT q.needs_figure
           AND a.answer IS NOT NULL
+          AND NOT EXISTS (SELECT 1 FROM p1_retired_questions r WHERE r.question_id = q.id)
         """,
         (sorted(PROOF_TRUST),),
     ).fetchall()
     gradable = {row["id"] for row in rows if parse_key(row["format"], row["answer"], row["options"]).gradable}
     results = []
+    outside_routes = []
     for programme, goal_ids in GOALS.items():
         # A route should only get credit for quizzes in its own programme view.
         kg, _ = pg_graph.make_world(programme, conn=conn, also=())
+        if programme == "cse":
+            outside_routes = outside_coverage(conn, kg)
         quick_quizzes = defaultdict(set)
         all_quizzes = defaultdict(set)
         for resource in kg.resources.values():
@@ -72,6 +117,8 @@ def coverage(conn) -> dict:
         "required_questions": REQUIRED_QUESTIONS,
         "target": COVERAGE_TARGET,
         "routes": results,
+        "outside_source": "active bank and directly tested goal skills with learning resources",
+        "outside_routes": outside_routes,
     }
 
 
