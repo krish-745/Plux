@@ -17,6 +17,9 @@ ROOT = Path(__file__).resolve().parents[2]
 INTEGER = re.compile(r"-?[0-9]+")
 KEYPAD_NUMBER = re.compile(r"-?[0-9]+(?:\.[0-9]+)?")
 
+# These TCP questions omit the segment count their answer keys assume.
+REVIEW_EXCLUSIONS = {"g_cs_core2_0040", "g_cs_core2_0046", "g_cs_core2_0047", "g_cs_core2_0048"}
+
 
 def normalize(text):
     return " ".join(text.split()).casefold()
@@ -41,7 +44,7 @@ def build_drafts():
 
     def eligible(item):
         item_id = item["id"]
-        if item_id not in release:
+        if item_id not in release or item_id in REVIEW_EXCLUSIONS:
             return False
         q, errors, code_key, agreed, tier = release[item_id]
         text = q["question_text"] + "\n" + questions.get(q.get("stem_id"), {}).get("question_text", "")

@@ -57,6 +57,9 @@ class CandidateTest(unittest.TestCase):
         self.assertEqual(first, build_drafts())
         self.assertEqual(gate.FORM_QUOTAS, original)
         self.assertEqual(len(first), 3)
+        included = {item["id"] for form in first for section in form["sections"] for item in section["items"]}
+        ambiguous_tcp = {"g_cs_core2_0040", "g_cs_core2_0046", "g_cs_core2_0047", "g_cs_core2_0048"}
+        self.assertTrue(ambiguous_tcp.isdisjoint(included))
 
 
 if __name__ == "__main__":
