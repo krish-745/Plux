@@ -17,7 +17,7 @@ from prototype.api import db, flags, grading, kg_read, progress, retrieve
 from prototype.api.engine import World, world
 
 router = APIRouter()
-CHECK_GRAPHS = {"founder", "design"}
+CHECK_GOALS = {"GOAL_FOUNDER": "founder", "GOAL_DESIGNER": "design", "GOAL_SDE": "cs"}
 CANDIDATE_LIMIT = 40
 
 SCHEMA = """
@@ -88,7 +88,7 @@ def offered_graph(w: World, sid: str, skill: str) -> str:
     graph = retrieve.goal_graph(goal)
     _, plan = w.latest(sid)
     offered = plan["week"].get("self_study", [])
-    if (graph not in CHECK_GRAPHS or skill not in w.kg.ext_goal_targets.get(goal, {})
+    if (graph is None or graph != CHECK_GOALS.get(goal) or skill not in w.kg.ext_goal_targets.get(goal, {})
             or not any(s["skill"] == skill for s in offered)):
         raise HTTPException(404, "that isn't an outside step in your plan")
     return graph

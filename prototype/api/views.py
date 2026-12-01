@@ -6,7 +6,7 @@ from experiments.prototype_1 import settings as engine_settings
 from experiments.prototype_1.kt_engine import GATE_N
 from experiments.prototype_1.stats import sigmoid
 
-from prototype.api import db, feedback, kg_read, reasons, retrieve, sources, strength
+from prototype.api import db, feedback, kg_read, outside, reasons, retrieve, sources, strength
 from prototype.api import progress as pts
 from prototype.api.engine import World
 from prototype.api.explain import cached, goal_name, humanize, template_for, topic_name
@@ -139,7 +139,13 @@ def _block_view(w: World, b: dict, graphs: list[str]) -> dict:
 def week(w: World, sid: str) -> dict:
     v, plan = w.latest(sid)
     wk = plan.get("week", {})
-    graphs = retrieve.graphs_for(w.profile(sid))  # R1 hook (A3)
+    profile = w.profile(sid)
+    graphs = retrieve.graphs_for(profile)  # R1 hook (A3)
+    outside_steps = pts.outside_steps(wk, sid, w.clock(sid))
+    if profile.goal_id in outside.CHECK_GOALS:
+        targets = w.kg.ext_goal_targets.get(profile.goal_id, {})
+        for step in outside_steps:
+            step["check_available"] = step["skill"] in targets
     blocks = [_block_view(w, b, graphs) for b in wk.get("blocks", [])]
     return {
         "version": v,
@@ -150,7 +156,7 @@ def week(w: World, sid: str) -> dict:
         "no_material": [{"topic": t, "name": topic_name(t)} for t in (wk.get("no_material") or [])][:50],
         "no_material_count": len(wk.get("no_material") or []),
         "deferred": wk.get("deferred", []),
-        "outside": pts.outside_steps(wk, sid, w.clock(sid)),
+        "outside": outside_steps,
     }
 
 

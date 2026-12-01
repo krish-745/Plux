@@ -275,6 +275,12 @@ def test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snap
     assert weak["snapshot_sha256"] == strong["snapshot_sha256"]
     assert not weak["proven"] and strong["proven"] and weak["mastery"] < strong["mastery"]
     assert SKILL in weak["week_topics"] and SKILL not in strong["week_topics"]
-    assert dependent in strong["week_topics"] and dependent not in weak["week_topics"]
+    weak_topics, strong_topics = weak["week_topics"], strong["week_topics"]
+    # The weak plan can fit both cards when it schedules the prerequisite first.
+    weak_position = len(weak_topics)
+    if dependent in weak_topics:
+        weak_position = weak_topics.index(dependent)
+        assert weak_topics.index(SKILL) < weak_position
+    assert strong_topics.index(dependent) < weak_position
     record_property("adobe_5", weak)
     record_property("adobe_6", strong)

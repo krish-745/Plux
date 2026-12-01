@@ -871,6 +871,45 @@ def _coverage(w: World) -> dict:
     return {"rows": rows, "gaps": gaps, "n": len(ids)}
 
 
+def _mechanical_software_readiness(w: World) -> dict:
+    """Count active quick checks accessible through the Mechanical Software programme or goal."""
+    from prototype.api.engine2.picker import TRUSTED
+
+    outside = w.kg.ext_goal_targets.get("GOAL_SDE", {})
+    resources = _question_counts(w)
+    with db.cursor() as cur:
+        cur.execute(
+            """WITH priority AS (
+                 SELECT dst AS skill FROM kg_edges
+                 WHERE src = 'goal_software_engineer' AND type = 'needs' AND w >= 0.7::real
+               ), eligible AS (
+                 SELECT tests.dst AS skill, q.id, n.graph
+                 FROM kg_edges tests JOIN kg_questions q ON q.id = tests.src
+                 JOIN kg_nodes n ON n.id = q.id
+                 WHERE tests.type = 'tests' AND q.kind = 'question' AND NOT q.needs_figure
+                   AND q.format IN ('mcq', 'msq', 'numeric') AND q.trust = ANY(%s)
+                   AND q.bank_version = (SELECT max(version) FROM bank_releases)
+                   AND NOT EXISTS (SELECT 1 FROM p1_retired_questions r WHERE r.question_id = q.id)
+               )
+               SELECT p.skill, e.id, e.graph
+               FROM priority p LEFT JOIN eligible e ON e.skill = p.skill
+               ORDER BY p.skill, e.id""",
+            (sorted(TRUSTED),),
+        )
+        questions = {}
+        for row in cur.fetchall():
+            skill, item_id, graph = row["skill"], row["id"], row["graph"]
+            visible = graph == "cs" if skill in outside else item_id in resources.get(skill, ())
+            ids = questions.setdefault(skill, set())
+            if item_id and visible:
+                ids.add(item_id)
+    counts = [{"skill": skill, "name": topic_name(skill), "questions": len(ids),
+               "path": "outside" if skill in outside else "practice"}
+              for skill, ids in questions.items()]
+    return {"programme": "Mechanical", "goal": "Software Engineering", "priority_units": len(counts),
+            "ready_units": sum(row["questions"] >= 3 for row in counts), "skills": counts}
+
+
 @router.get("/coverage")
 def coverage_grid() -> dict:
     """V5. Programme by goal: students, plans made, and how many topics have 0, 1, 2 or 3 or more questions."""
@@ -889,6 +928,7 @@ def coverage_grid() -> dict:
             "topics": {"count": topics, "no_questions": zero, "fewer_than_3": thin},
             "rows": rows, "gaps": {"count": len(c["gaps"]), "rows": c["gaps"][:200]},
             "export": "/api/admin/coverage.csv",
+            "mechanical_software": _mechanical_software_readiness(w),
             "empty": None if rows else "The catalogue has no goals."}
 
 

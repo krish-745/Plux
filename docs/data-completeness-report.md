@@ -2,6 +2,10 @@
 
 **2 December 2026 · Release status incomplete**
 
+## Reconciled bank v37
+
+The combined package has **4,978 notes** with populated text and source documents, including 20 additional priority notes. It covers **30/129 CSE courses** and **30/126 AI & DS courses** under the same course-level definition used below. Bank v37 has **6,733/11,129 machine-checked questions** (60.5%), including **278/3,268 past-paper questions** (8.5%). The PYQ queues contain 43 objective items with an unverified stored key, 418 with key-only structural failures and 688 with missing context. The graph and source audit below records the earlier archive snapshot. [Bank v37 manifest](../kg/releases/bank_v37.json)
+
 ## What the source archive adds
 
 The full source scan hashed **231,682 ZIP payload files** after ignoring archive directory entries and operating-system metadata. The campus manifest identifies **2,304 distinct course files** and **13 institute files**. All 2,317 hashes match actual archive bytes. Six match at a different path than the manifest records. **141 of the campus files** have material in the seed by exact source hash.
@@ -60,7 +64,7 @@ One populated note or assessment item is enough to count a course in this table.
 | Sourced question metadata | All **4,531** source rows have a resolving document, an exam type and an item number. **1,282** PYQs still lack a year. |
 | Duplicate and figure checks | Exact stored prompt, stem, format and options identify **33** repeat groups. The duplicate rate at the required cosine threshold is still unmeasured. The API now blocks flagged items through direct student item and hint routes while retaining historical citations. |
 
-Bank v35 records **6,434/10,830** machine-checked questions (59.4%) and **278/3,268** machine-checked PYQs (8.5%). Two independent blind passes reviewed all **126** PYQs in v34's structurally valid key queue. **88** agreed with the stored key and passed prompt review, **6** agreed against the key, **24** returned no verdict and **8** need prompt or grading-format repairs. Two of the six disagreements already had a dispute record. The remaining queue has **38** structurally valid keys awaiting resolution, **423** items with a key-only structural failure and **688** items with a missing-context flag. The key-only queue gained one item after review confirmed its input tableau was already present. The 19 edited items identified in v34 still require matching receipts where unresolved. [Bank v35 manifest](../kg/releases/bank_v35.json)
+The archive-audit bank v35 at `787b61a4` records **6,434/10,830** machine-checked questions (59.4%) and **278/3,268** machine-checked PYQs (8.5%). Two independent blind passes reviewed all **126** PYQs in v34's structurally valid key queue. **88** agreed with the stored key and passed prompt review, **6** agreed against the key, **24** returned no verdict and **8** need prompt or grading-format repairs. Two of the six disagreements already had a dispute record. The remaining queue has **38** structurally valid keys awaiting resolution, **423** items with a key-only structural failure and **688** items with a missing-context flag. The key-only queue gained one item after review confirmed its input tableau was already present. The 19 edited items identified in v34 still require matching receipts where unresolved. The review was carried forward into [bank v36](../kg/releases/bank_v36.json).
 
 The local archive contains exact source files for **286** questions in the v34 review queues. That covers **87/126** structurally valid keys, **133/422** key-only items and **66/698** context flags. Unique text matches suggest physical pages for **81** of those questions. Direct PDF review cleared **ten** context flags, covering nine questions that ask students to produce a diagram and one with a complete input tableau. One of the diagram prompts contained unrelated material from the extraction. Its text now ends at the original question boundary. It also confirmed **32** physical pages for an Algorithms lecture, validating **11** existing note locators. The remaining Physics locator came from stale seed page-count metadata and its source PDF is still missing. [Reviewed context and source hashes](../kg/gates/pyq_context_review.json)
 
@@ -111,7 +115,7 @@ The seed tables hold 1,218 common, 941 CS, 2,304 Mechanical, 476 Economics and 5
 
 ## What has been verified
 
-**Machine-checked** is the bank's PRD fast-lane tier. An objective question passed the structural check and has a code-computed key or a key agreed on by two blind solvers. **Proposed** means the item has yet to earn that tier. **Person-checked** and **calibrated** require further evidence. Several later bank gates remain outside v33. The counts below use the v35 manifest and exclude shared stems from the question denominator. `kg/releases/bank_v35.json`, `kg/release.py`. [PRD bank trust model](prd_v2/04f-question-bank-pipeline.md)
+**Machine-checked** is the bank's PRD fast-lane tier. An objective question passed the structural check and has a code-computed key or a key agreed on by two blind solvers. **Proposed** means the item has yet to earn that tier. **Person-checked** and **calibrated** require further evidence. Several later bank gates remain outside v33. The counts below describe the archive-audit bank v35 at `787b61a4` and exclude shared stems from the question denominator. [PRD bank trust model](prd_v2/04f-question-bank-pipeline.md)
 
 | Item source | Present | Machine-checked | Proposed | Share checked |
 | --- | ---: | ---: | ---: | ---: |

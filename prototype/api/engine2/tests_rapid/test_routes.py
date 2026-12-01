@@ -40,15 +40,18 @@ def _drive(client, sid: str, right_every: int = 0) -> tuple[list[str], dict]:
 def test_fit_band_drops_from_cse_to_mechanical_and_the_plan_gains_outside_steps(client):
     w = world()
     cse = client.get(f"/api/engine2/{DEV}/fit-band").json()
-    assert cse["band"] == 1.0 and cse["outside_steps"] == [] and cse["extra_hours"] == 0
+    # The packaged Software goal includes outside skills even for a CS learner.
+    assert 0 < cse["band"] < 1 and cse["outside_steps"] and cse["extra_hours"] > 0
     old = w.store.profile(DEV)
     try:
         w.store.update_profile(old.model_copy(update={"programme": "B.Tech Mechanical Engineering"}))
         me = client.get(f"/api/engine2/{DEV}/fit-band").json()
     finally:
         w.store.update_profile(old)
+    assert me["total_n"] == cse["total_n"] and me["covered_n"] < cse["covered_n"]
     assert me["band"] < cse["band"] and me["band"] < 0.5
-    assert me["outside_steps"] and me["extra_hours"] > 0 and f"{me['percent']}%" in me["words"]
+    assert len(me["outside_steps"]) + me["outside_more"] > len(cse["outside_steps"]) + cse["outside_more"]
+    assert me["extra_hours"] > cse["extra_hours"] and f"{me['percent']}%" in me["words"]
     assert "extra hours" in me["words"]
 
 

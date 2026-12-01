@@ -176,12 +176,16 @@ def ensure_ready() -> dict:
         loader = _load_pg("cs")
         with psycopg.connect(get_p1_settings().database_url, autocommit=False) as conn:
             loader.apply_g3_quarantine(conn)
-            loader.apply_pyq_review(conn, SEED)
-            loader.fill_verified_page_counts(conn)
             # A fresh CS graph receives the authored notes through load_seed.
-            added = loader.load_new_course_notes(conn, SEED) if "cs" not in missing else 0
-        if added:
-            counts["cs"] = {"kg_notes": added}
+            added_notes = loader.load_new_course_notes(conn, SEED) if "cs" not in missing else 0
+            added_questions = loader.load_priority_bank_batch(conn, SEED)
+            added_questions += loader.apply_pyq_review(conn, SEED)
+            added_questions += loader.load_priority_bank_batch(conn, SEED, version=37)
+            loader.fill_verified_source_metadata(conn)
+        if added_notes or added_questions:
+            cs_counts = counts.setdefault("cs", {})
+            cs_counts["kg_notes"] = cs_counts.get("kg_notes", 0) + added_notes
+            cs_counts["kg_questions"] = cs_counts.get("kg_questions", 0) + added_questions
     return counts
 
 

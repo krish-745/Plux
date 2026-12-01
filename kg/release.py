@@ -51,7 +51,8 @@ def bank_sha(graphs, seed=SEED):
                 h.update(f"{g}/{name}\n".encode())
                 h.update(k.read_bytes().replace(b"\r\n", b"\n"))
     # Changes to structural checks or the rules that grant trust also change the release.
-    for policy in ("gates/g1_shape.py", "gates/pyq_context_review.json", "gates/keygates.py",
+    for policy in ("gates/g1_shape.py", "gates/pyq_context_review.json",
+                   "gates/pyq_source_metadata.json", "gates/pyq_key_normalizations.json", "gates/keygates.py",
                    "gates/g3_legacy_pins.json", "release.py"):
         h.update(f"{policy}\n".encode())
         h.update((HERE / policy).read_bytes().replace(b"\r\n", b"\n"))

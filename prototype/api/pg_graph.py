@@ -21,6 +21,8 @@ from collections import defaultdict
 from decimal import Decimal
 
 from prototype.api import db
+from prototype.api.config import ROOT
+from prototype.api.engine2.picker import TRUSTED
 
 PROGRAMMES = {  # program.json minus semesters and electives (not in Postgres)
     "cse": ("B.Tech in Computer Science and Engineering", "Computer Science and Engineering", "cs"),
@@ -114,19 +116,30 @@ def load(programme: str, conn=None) -> dict:
         cid = r["course_id"] or (min(up(i)) if up(i) else None)
         nodes.append({"id": i, "name": r["name"], "source": r["source"], "course_id": cid, "is_leaf": r["leaf"]})
 
-    # questions and notes of the programme's courses: a document's course_code names the course; a derived question
-    # takes its note's
+    # Authored questions can join a course through a direct test of one of its skill leaves.
+    generated_course = {}
+    for edge in raw:
+        skill = skill_rows.get(edge["dst"])
+        if edge["type"] == "tests" and edge["dst"] in seen and skill and skill["leaf"]:
+            generated_course.setdefault(edge["src"], skill["course_id"])
+
+    # A paper belongs to its source document's course, and a derived question to its note's course.
     for q in _rows(
         conn,
-        "SELECT q.id, q.source, q.format, s.marks, COALESCE(d.course_code, dn.course_code) AS course_id "
+        "SELECT q.id, q.source, q.format, q.trust, s.marks, COALESCE(d.course_code, dn.course_code) AS course_id, "
+        "q.bank_version = (SELECT max(version) FROM bank_releases) AS active_bank "
         "FROM kg_questions q JOIN kg_nodes n ON n.id = q.id "
         "LEFT JOIN kg_question_sources s ON s.question_id = q.id LEFT JOIN documents d ON d.id = s.document_id "
         "LEFT JOIN kg_edges de ON de.src = q.id AND de.type = 'derived_from' "
         "LEFT JOIN kg_notes nn ON nn.id = de.dst LEFT JOIN documents dn ON dn.id = nn.document_id "
         # a question that needs a missing figure never enters the engine's item pool (R-039)
         "WHERE q.kind = 'question' AND NOT q.needs_figure AND n.graph = ANY(%s) ORDER BY q.id", (graphs,)):
-        if q["course_id"] in wanted:
-            nodes.append({"id": q["id"], "type": "question", "course_id": q["course_id"], "source_kind": q["source"],
+        course = q["course_id"]
+        if (course is None and q["source"] == "generated" and q["trust"] in TRUSTED
+                and q["format"] in ("mcq", "msq", "numeric") and q["active_bank"]):
+            course = generated_course.get(q["id"])
+        if course in wanted:
+            nodes.append({"id": q["id"], "type": "question", "course_id": course, "source_kind": q["source"],
                           "format": q["format"], "marks": _num(q["marks"])})
     for n in _rows(
         conn,
@@ -221,7 +234,7 @@ def make_world(program: str = "cse", goals_from: str = "kg", conn=None, also=ALS
     cards = R.load_cards()
     idx = R.GraphIndex(g)
     c2l = R.card_leaves(cards, idx)
-    seed = R.build_seed(g, cards, goals_from, slots=slots)
+    seed = R.build_seed(g, cards, goals_from, slots=slots, external_root=ROOT / "kg" / "cs")
     if also:
         seed["course_programmes"] = course_programmes(conn)
         seed["programmes_loaded"] = [program, *also]

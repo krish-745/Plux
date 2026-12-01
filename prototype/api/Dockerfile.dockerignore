@@ -11,6 +11,9 @@
 !bank/out/mental_maths_sprint.jsonl
 !bank/out/probability.jsonl
 !bank/out/sequences.jsonl
+!bank/out/priority_software.jsonl
+!bank/out/priority_ai.jsonl
+!bank/out/priority_remaining.jsonl
 !bank/games/market_making/engine.py
 !bank/games/market_making/scenarios.json
 !prototype/__init__.py
