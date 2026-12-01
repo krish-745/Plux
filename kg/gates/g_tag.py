@@ -1,4 +1,4 @@
-"""G-TAG (PRD v2 03e §4): spot-check the `tests` tags of 20 questions; 18 right passes. Half the sample tests more than
+"""G-TAG (PRD v2 03e §4): spot-check the `tests` tags of 20 past-paper or derived questions; 18 right passes. Half the sample tests more than
 one skill, so the same check covers multi-skill `tests` weights (DAT-04).
 
 python kg/gates/g_tag.py sample   writes kg/gates/g_tag.csv (seeded; keeps verdicts already written)
@@ -30,7 +30,8 @@ def sample():
             continue
         read = lambda name: json.loads((folder / f"kg_{name}.json").read_text(encoding="utf-8"))
         names = {s["id"]: s["name"] for s in read("skills")}
-        text = {q["id"]: q["question_text"] for q in read("questions") if q["kind"] == "question"}
+        # past-paper and derived questions only: a model tagged those, and new item families leave the sample alone
+        text = {q["id"]: q["question_text"] for q in read("questions") if q["kind"] == "question" and q["source"] != "generated"}
         tags = defaultdict(list)
         for e in read("edges"):
             if e["type"] == "tests" and e["src"] in text:
