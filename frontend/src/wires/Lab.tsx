@@ -17,8 +17,11 @@ import { arenaRoom } from './screens/arena-room'
 import { arenaReport } from './screens/arena-report'
 import { notebook } from './screens/notebook'
 import { you } from './screens/you'
+import { onboarding } from './screens/onboarding'
+import { board } from './screens/board'
+import { admin } from './screens/admin'
 
-const SCREENS: Screen[] = [today, plan, agent, arenaHome, arenaRoom, arenaReport, notebook, you]
+const SCREENS: Screen[] = [onboarding, today, plan, board, agent, arenaHome, arenaRoom, arenaReport, notebook, you, admin]
 const FRAMES: FrameKind[] = ['pill', 'rail', 'tabs']
 const FRAME_WORD: Record<FrameKind, string> = { pill: 'Icon pill', rail: 'Side rail', tabs: 'Word tabs', none: 'None' }
 
