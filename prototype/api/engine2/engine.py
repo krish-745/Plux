@@ -12,7 +12,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass, replace
+from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime
 
 import psycopg
@@ -90,6 +90,37 @@ class Core:
         pre = [s.theta for p in self.kg.prereqs(skill) if (s := get_state(p)) is not None and s.n_answers > 0]
         p = prior.initial(b, mine, pre, at, self.cfg)
         return SkillState(student, skill, p.theta, p.var, b, prior_source=p.source, updated_at=at)
+
+    def unit_inputs(self, e: Event) -> list[dict]:
+        by_unit = {}
+        for obs in self.observations(e):
+            unit = self.kg.units().get(obs.skill_id)
+            if unit is None:
+                continue
+            b_ref = item_params.b_ref([self.items.b(q) for q in unit.item_ids], [])
+            last, _ = by_unit.get(unit.id, (None, b_ref))
+            factors = obs.factors
+            if last is not None:
+                factors = replace(factors, t_skill=factors.t_skill + last.factors.t_skill)
+            b = b_ref if not isinstance(e, AnswerEvent) and e.difficulty is None else obs.b
+            by_unit[unit.id] = replace(obs, skill_id=unit.id, b=b, w=factors.weight(self.cfg), factors=factors), b_ref
+        return [{"observation": asdict(obs), "b_ref": b_ref} for _, (obs, b_ref) in sorted(by_unit.items())]
+
+    def apply_units(self, e: Event, inputs: list[dict], get_state: Callable[[str], SkillState | None],
+                    scale: float) -> list[tuple[SkillState, dict]]:
+        at = utc(e.at)
+        fsrs = Fsrs(self.weights, scale)
+        updates = []
+        for item in inputs:
+            raw, b = item["observation"], item["b_ref"]
+            obs = Observation(**{**raw, "factors": evidence.Factors(**raw["factors"])})
+            before = get_state(obs.skill_id)
+            if before is None:
+                before = SkillState(e.student_id, obs.skill_id, b, self.cfg.var_max, b)
+            elif at < before.updated_at:
+                raise ValueError("unit events must arrive in time order")
+            updates.append(self.step(before, obs, at, isinstance(e, AnswerEvent), fsrs))
+        return updates
 
     # -- one observation ---------------------------------------------------------------------------------------
     def step(self, s: SkillState, o: Observation, at: datetime, single: bool, fsrs: Fsrs) -> tuple[SkillState, dict]:
@@ -196,12 +227,16 @@ class Engine:
 
     def on_event(self, e: Event) -> list[SkillState]:
         """Apply one event. An event id already in the log is ignored (safe to resend)."""
+        states, _ = self.record(e)
+        return states
+
+    def record(self, e: Event) -> tuple[list[SkillState], list[tuple[SkillState, dict]]]:
         conn = self.conn
         with conn.transaction():
             store.ensure_student(conn, e.student_id)
             store.lock_student(conn, e.student_id)
             if store.event_logged(conn, e.event_id):
-                return []
+                return [], []
             grades = store.grades(conn, e.student_id)
             scale = store.student_scale(conn, e.student_id)
             cache: dict[str, SkillState | None] = {}
@@ -212,13 +247,20 @@ class Engine:
                 return cache[skill]
 
             states, rows = self.core.apply(e, grades, get_state, scale)
+            inputs = self.core.unit_inputs(e)
+            ids = [item["observation"]["skill_id"] for item in inputs]
+            current = store.load_states(conn, e.student_id, ids, unit=True) if ids else {}
+            unit_updates = self.core.apply_units(e, inputs, current.get, scale)
             for s, row in zip(states, rows, strict=True):
                 cache[s.skill_id] = s
                 store.save_state(conn, s, ENGINE_VERSION, self.config_version)
+                row["event"]["unit_inputs"] = inputs
                 log_id = store.append_log(conn, {**row, "config_version": self.config_version,
                                                 "fsrs_version": self.fsrs_version})
                 store.save_factors(conn, log_id, row["factors"], row["weight"])
-            return states
+            for s, _ in unit_updates:
+                store.save_state(conn, s, ENGINE_VERSION, self.config_version, unit=True)
+            return states, unit_updates
 
     def read(self, student_id: str, skill_id: str, now: datetime) -> View:
         """The skill as of `now`. A skill never answered shows its prior (nothing is written)."""
@@ -235,7 +277,7 @@ class Engine:
         return [self.core.view(s, now, scale) for s in store.load_states(self.conn, student_id).values()]
 
 
-def replay(conn: psycopg.Connection, student_id: str) -> dict[str, SkillState]:
+def replay(conn: psycopg.Connection, student_id: str, *, unit: bool = False) -> dict[str, SkillState]:
     """Rebuild a student's states from p2_answer_log and p2_course_grade alone, each event with the config, FSRS
     weights, student scale and question difficulties it was applied with. Writes nothing."""
     kg = store.KG(conn)
@@ -248,7 +290,11 @@ def replay(conn: psycopg.Connection, student_id: str) -> dict[str, SkillState]:
             cfg = store.config_version(conn, cv)
             items = item_bank(conn, kg, iv, cfg, False)
             core = cores[(cv, fv, iv)] = Core(kg, cfg, store.fsrs_version(conn, fv), items)
-        new, _ = core.apply(evidence.event_from_json(raw), grades, states.get, scale)
+        event = evidence.event_from_json(raw)
+        if unit:
+            new = [s for s, _ in core.apply_units(event, raw.get("unit_inputs", []), states.get, scale)]
+        else:
+            new, _ = core.apply(event, grades, states.get, scale)
         for s in new:
             states[s.skill_id] = s
     return states

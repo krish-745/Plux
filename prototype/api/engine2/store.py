@@ -14,6 +14,7 @@ from pathlib import Path
 
 import psycopg
 
+from prototype.api.engine2 import units
 from prototype.api.engine2.config import Config
 from prototype.api.engine2.evidence import Factors
 from prototype.api.engine2.mastery import SkillState
@@ -152,6 +153,7 @@ class KG:
         self._canon: dict[str, str] | None = None
         self._courses: dict[str, frozenset[str]] | None = None
         self._memo: dict = {}
+        self._units: dict[str, units.Unit] | None = None
 
     def _q(self, sql: str, args: tuple = ()) -> list[tuple]:
         return self.conn.execute(sql, args).fetchall()
@@ -162,6 +164,26 @@ class KG:
         if skill_id not in self._canon:
             raise KeyError(f"unknown skill {skill_id!r}")
         return self._canon[skill_id]
+
+    def units(self) -> dict[str, units.Unit]:
+        if self._units is None:
+            skills = self._q("""SELECT DISTINCT ON (s.id) s.id, COALESCE(t.id, s.id),
+                                       COALESCE(t.name, s.name), s.name
+                                FROM kg_skills s JOIN kg_skill_canonical k ON k.skill = s.id AND k.canonical = s.id
+                                LEFT JOIN LATERAL (
+                                    SELECT topic.id, topic.name FROM kg_edges e
+                                    JOIN kg_topics topic ON topic.id = e.dst
+                                    JOIN kg_node_courses c ON c.node_id = topic.id AND c.course_id = s.course_id
+                                    WHERE e.type = 'part_of' AND e.src = s.id ORDER BY topic.id LIMIT 1
+                                ) t ON true ORDER BY s.id""")
+            questions = self._q("""SELECT DISTINCT k.canonical, q.id FROM kg_edges e
+                                   JOIN kg_skill_canonical k ON k.skill = e.dst
+                                   JOIN kg_questions q ON q.id = e.src AND q.kind = 'question'
+                                   JOIN kg_answers a ON a.question_id = q.id AND a.answer <> ''
+                                   WHERE e.type = 'tests' AND COALESCE(e.w, 1) > 0
+                                     AND q.format IN ('mcq', 'msq', 'numeric')""")
+            self._units = units.build(skills, questions)
+        return self._units
 
     @_memo
     def question(self, question_id: str) -> tuple[float | None, str | None, int | None]:
@@ -269,22 +291,27 @@ def _state(row: tuple) -> SkillState:
 
 
 def load_states(conn: psycopg.Connection, student_id: str, skills: list[str] | None = None,
-                lock: bool = False) -> dict[str, SkillState]:
-    sql = f"SELECT {STATE_COLS} FROM p2_topic_state WHERE student_id = %s"
+                lock: bool = False, *, unit: bool = False) -> dict[str, SkillState]:
+    table, key = ("p2_unit_state", "unit_id") if unit else ("p2_topic_state", "skill_id")
+    cols = STATE_COLS.replace("skill_id", key)
+    sql = f"SELECT {cols} FROM {table} WHERE student_id = %s"
     args: tuple = (student_id,)
     if skills is not None:
-        sql += " AND skill_id = ANY(%s)"
+        sql += f" AND {key} = ANY(%s)"
         args += (list(skills),)
-    sql += " ORDER BY skill_id" + (" FOR UPDATE" if lock else "")
+    sql += f" ORDER BY {key}" + (" FOR UPDATE" if lock else "")
     return {r[1]: _state(r) for r in conn.execute(sql, args).fetchall()}
 
 
-def save_state(conn: psycopg.Connection, s: SkillState, engine_version: str, config_version: int) -> None:
+def save_state(conn: psycopg.Connection, s: SkillState, engine_version: str, config_version: int,
+               *, unit: bool = False) -> None:
+    table, key = ("p2_unit_state", "unit_id") if unit else ("p2_topic_state", "skill_id")
+    cols = STATE_COLS.replace("skill_id", key)
     m = s.memory
     conn.execute(
-        f"""INSERT INTO p2_topic_state ({STATE_COLS}, engine_version, config_version)
+        f"""INSERT INTO {table} ({cols}, engine_version, config_version)
             VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-            ON CONFLICT (student_id, skill_id) DO UPDATE SET theta = EXCLUDED.theta, var = EXCLUDED.var,
+            ON CONFLICT (student_id, {key}) DO UPDATE SET theta = EXCLUDED.theta, var = EXCLUDED.var,
               b_ref = EXCLUDED.b_ref, fsrs_s = EXCLUDED.fsrs_s, fsrs_d = EXCLUDED.fsrs_d,
               last_review_at = EXCLUDED.last_review_at, passed_items = EXCLUDED.passed_items,
               last_was_miss = EXCLUDED.last_was_miss, n_answers = EXCLUDED.n_answers, status = EXCLUDED.status,
