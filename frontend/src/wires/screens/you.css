@@ -1,73 +1,267 @@
-/* You, round 2: the motion and states that the kit doesn't carry. Greys only; every curve is the kit's --ease. */
+/* You, round 3. Greys on the kit's tokens; colour only where it is the content (the chalk sticks). */
 
-/* A day you can scrub: cells and bars light on hover/focus, the selected one keeps a ring */
-.wf .yu-cell { display: block; border: 0; padding: 0; cursor: pointer; transition: transform 120ms var(--ease), box-shadow 120ms; }
-.wf .yu-cell[data-sel] { box-shadow: 0 0 0 2px var(--w-bg), 0 0 0 3.5px var(--w-text); }
-@media (hover: hover) { .wf .yu-cell:hover { transform: scale(1.12); } }
+.wf .yo { display: flex; flex-direction: column; gap: var(--s7); }
+.wf .yo-sec { display: flex; flex-direction: column; gap: var(--s4); }
+.wf .yo-avatar { width: 56px; height: 56px; border-radius: 18px; background: var(--w-3); display: grid; place-items: center; font-size: 22px; font-weight: 760; color: var(--w-soft); flex: none; }
+.wf .yo-input { height: 36px; padding: 0 12px; border-radius: 10px; border: 0; background: var(--w-1); box-shadow: inset 0 0 0 1px var(--w-line-2); }
+.wf .yo-input:focus { outline: 2px solid var(--w-hi); outline-offset: 1px; }
 
-.wf .yu-hist { display: flex; align-items: flex-end; gap: 4px; height: 96px; }
-.wf .yu-hist > button { flex: 1; min-width: 0; height: 100%; display: flex; align-items: flex-end; padding: 0; border: 0; background: none; cursor: pointer; }
-.wf .yu-hist > button > i { display: block; width: 100%; border-radius: 4px; background: var(--w-4); transition: background 120ms, transform 160ms var(--ease); transform-origin: bottom; }
-.wf .yu-hist > button[data-zero] > i { background: var(--w-2); }
-.wf .yu-hist > button[data-sel] > i { background: var(--w-text); }
-@media (hover: hover) { .wf .yu-hist > button:hover > i { background: #8a8a8a; } .wf .yu-hist > button[data-sel]:hover > i { background: var(--w-text); } }
+/* wallet */
+.wf .yo-wallet { display: flex; align-items: center; gap: var(--s5); }
+.wf .yo-wallet.compact { gap: var(--s4); }
+.wf .yo-wallet.compact .stat { font-size: 13px; }
+.wf .yo-coin { width: 14px; height: 14px; border-radius: 50%; background: var(--w-4); box-shadow: inset 0 0 0 2px var(--w-3); }
+.wf .yo-chalk-dot { width: 14px; height: 6px; border-radius: 3px; }
 
-/* A readout swaps in place when the scrubbed day changes: short, so a fast scrub never lags */
-@media (prefers-reduced-motion: no-preference) {
-  .wf .yu-swap { animation: yu-swap 180ms var(--ease) both; }
-}
-@keyframes yu-swap { from { opacity: 0; transform: translateY(4px); filter: blur(2px); } }
+/* proof words: one grey step per state, never colour */
+.wf .yo-pword { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--w-3); color: var(--w-soft); }
+.wf .yo-pword[data-p='proven'] { background: var(--w-hi); color: var(--w-hi-ink); }
+.wf .yo-pword[data-p='shaky'] { background: none; box-shadow: inset 0 0 0 1px var(--w-line-2); color: var(--w-text); }
+.wf .yo-pword[data-p='new'] { background: none; color: var(--w-faint); box-shadow: inset 0 0 0 1px var(--w-line); }
 
-/* A belief row: actions are always there, quiet until the row is hovered or focused */
-.wf .yu-acts { display: inline-flex; gap: 2px; opacity: 0.55; transition: opacity 150ms; }
-.wf .yu-row:hover .yu-acts, .wf .yu-row:focus-within .yu-acts { opacity: 1; }
-.wf .yu-row[data-gone] .yu-val { text-decoration: line-through; text-decoration-color: var(--w-faint); color: var(--w-faint); }
-.wf .yu-input { width: 100%; height: 36px; padding: 0 10px; border-radius: 10px; border: 0; background: var(--w-1); box-shadow: inset 0 0 0 1px var(--w-line-2); font-size: 14px; }
-.wf .yu-input:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--w-text); }
+/* heatmap: 12 weeks of columns */
+.wf .yo-heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, var(--cell)); grid-auto-columns: var(--cell); gap: 3px; }
+.wf .yo-heat.fill { grid-template-rows: repeat(7, auto); grid-auto-columns: minmax(0, 1fr); gap: 4px; max-width: 470px; }
+.wf .yo-heat.fill > i { aspect-ratio: 1; border-radius: 4px; }
+.wf .yo-heat > i { border-radius: 3px; background: var(--w-2); transition: transform 120ms var(--ease), background 160ms; }
+.wf .yo-heat > i[data-v='1'] { background: var(--w-3); }
+.wf .yo-heat > i[data-v='2'] { background: var(--w-4); }
+.wf .yo-heat > i[data-v='3'] { background: #6a6a6a; }
+.wf .yo-heat > i[data-v='4'] { background: var(--w-text); }
+.wf .yo-heat > i[data-hover] { transform: scale(1.25); box-shadow: 0 0 0 2px var(--w-bg), 0 0 0 3px var(--w-text); }
 
-/* The contest panel opens from the card it's about (transform-origin at the top of the card) */
-@media (prefers-reduced-motion: no-preference) {
-  .wf .yu-pop { animation: yu-pop 220ms var(--ease) both; transform-origin: top center; }
-}
-@keyframes yu-pop { from { opacity: 0; transform: scale(0.96) translateY(-4px); filter: blur(3px); } }
+/* branch bars: one segment per card, filled by its proof */
+.wf .yo-bbar { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 8px 10px; margin: -8px -10px; border-radius: 12px; transition: background 140ms; }
+.wf .yo-bbar.on { background: var(--w-2); }
+@media (hover: hover) { .wf .yo-bbar:hover { background: var(--w-2); } }
+.wf .yo-bbar-track { display: flex; gap: 3px; }
+.wf .yo-bbar-track > i { flex: 1; height: 8px; border-radius: 4px; background: var(--w-2); }
+.wf .yo-bbar-track > i[data-p='progress'] { background: var(--w-4); }
+.wf .yo-bbar-track > i[data-p='shaky'] { background: var(--w-3); box-shadow: inset 0 0 0 1px var(--w-line-2); }
+.wf .yo-bbar-track > i[data-p='proven'] { background: var(--w-text); }
 
-/* Still true?: a stack you work through. The top card leaves the way you sent it */
-.wf .yu-stack { position: relative; height: 252px; }
-.wf .yu-stack > .yu-sc { position: absolute; inset: 0 0 auto 0; height: 220px; border-radius: var(--r-l); background: var(--w-3); padding: 22px; display: flex; flex-direction: column; gap: 8px;
-  transition: transform 260ms var(--ease), opacity 200ms var(--ease), filter 200ms; }
-.wf .yu-stack > .yu-sc[data-depth='1'] { transform: translateY(14px) scale(0.95); background: var(--w-2); }
-.wf .yu-stack > .yu-sc[data-depth='2'] { transform: translateY(28px) scale(0.9); background: var(--w-2); opacity: 0.6; }
-.wf .yu-stack > .yu-sc[data-depth='hidden'] { transform: translateY(28px) scale(0.9); opacity: 0; }
-.wf .yu-stack > .yu-sc[data-out='keep'] { transform: translateX(-24px) rotate(-3deg); opacity: 0; filter: blur(2px); }
-.wf .yu-stack > .yu-sc[data-out='forget'] { transform: translateY(24px) scale(0.96); opacity: 0; filter: blur(2px); }
-.wf .yu-stack > .yu-sc[data-out='fix'] { transform: translateX(24px) rotate(3deg); opacity: 0; filter: blur(2px); }
-@media (prefers-reduced-motion: reduce) { .wf .yu-stack > .yu-sc { transition: opacity 150ms; transform: none !important; } }
+/* belief cards: objects, not rows */
+.wf .yo-beliefs { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: var(--s3); }
+.wf .yo-beliefs.compact { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+.wf .yo-belief { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: var(--r-m); background: var(--w-2); }
+.wf .yo-belief[data-p='proven'] { background: var(--w-3); }
+.wf .yo-belief-art { height: 56px; border-radius: 10px; background: var(--w-3); }
+.wf .yo-belief[data-p='proven'] .yo-belief-art { background: var(--w-4); }
+.wf .yo-belief[data-p='new'] .yo-belief-art { background: none; border: 1px dashed var(--w-line-2); }
+.wf .yo-belief.compact .yo-belief-art { height: 36px; }
+.wf .yo-belief .btn { align-self: flex-start; }
 
-/* A deck per branch: cards overlap, and fan open on hover so each is readable */
-.wf .yu-deck { display: flex; flex-direction: column; }
-.wf .yu-deck > * + * { margin-top: -150px; transition: margin-top 260ms var(--ease); }
-.wf .yu-deck:hover > * + *, .wf .yu-deck:focus-within > * + * { margin-top: 8px; }
-@media (prefers-reduced-motion: reduce) { .wf .yu-deck > * + * { transition: none; } }
+.wf .yo-claim { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: 14px 16px; border-radius: var(--r-m); background: var(--w-3); }
+.wf .yo-claim.done { display: block; background: none; padding: 0; }
+.wf .yo-obs { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: var(--r-m); background: var(--w-1); }
 
-/* Specimen: leader lines from each label to the card */
-.wf .yu-spec { position: relative; height: 640px; }
-.wf .yu-spec > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.wf .yu-spec > svg line { stroke: var(--w-line-2); stroke-width: 1; stroke-dasharray: 3 4; transition: stroke 150ms; }
-.wf .yu-spec > svg line[data-on] { stroke: var(--w-text); stroke-dasharray: none; }
-.wf .yu-call { position: absolute; width: 288px; padding: 14px 16px; border-radius: var(--r-m); transition: background 150ms; }
-.wf .yu-call:hover, .wf .yu-call:focus-within { background: var(--w-2); }
+/* the 60-second check */
+.wf .yo-scrim { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgb(0 0 0 / 0.55); animation: yo-fade 160ms ease-out both; }
+.wf .yo-check { width: 520px; display: flex; flex-direction: column; gap: var(--s4); box-shadow: 0 24px 64px rgb(0 0 0 / 0.5); animation: wf-in 260ms var(--ease) both; }
+.wf .yo-check-dots { display: flex; gap: 6px; }
+.wf .yo-check-dots > i { flex: 1; height: 4px; border-radius: 2px; background: var(--w-4); }
+.wf .yo-check-dots > i[data-on] { background: var(--w-text); }
+.wf .yo-check-dots > i[data-now] { background: var(--w-soft); }
+.wf .yo-opt { text-align: left; padding: 12px 16px; border-radius: 12px; background: var(--w-2); transition: background 140ms, transform 120ms var(--ease); }
+.wf .yo-opt:active { transform: scale(0.98); }
+.wf .yo-opt.ok { background: var(--w-hi); color: var(--w-hi-ink); }
+.wf .yo-opt.no { box-shadow: inset 0 0 0 1.5px var(--w-soft); }
+@media (hover: hover) { .wf .yo-opt:hover { background: var(--w-4); } .wf .yo-opt.ok:hover { background: var(--w-hi); } }
+@keyframes yo-fade { from { opacity: 0; } }
 
-/* Mirror: the gutter verdict between what you said and what Plux saw */
-.wf .yu-mirror { display: grid; grid-template-columns: minmax(0, 1fr) 168px minmax(0, 1fr); column-gap: 24px; }
-.wf .yu-verdict { justify-self: center; align-self: start; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 640; white-space: nowrap; background: var(--w-2); color: var(--w-soft); }
-.wf .yu-verdict[data-k='match'] { background: var(--w-3); color: var(--w-text); }
-.wf .yu-verdict[data-k='clash'] { background: var(--w-hi); color: var(--w-hi-ink); }
-.wf .yu-verdict[data-k='none'] { background: none; box-shadow: inset 0 0 0 1px var(--w-line-2); }
-.wf .yu-mrow { padding: 20px 0; border-top: 1px solid var(--w-line); transition: background 150ms; }
+/* what changed */
+.wf .yo-changes { display: flex; flex-direction: column; gap: var(--s3); }
+.wf .yo-change { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--w-1); }
+.wf .yo-change.new { background: var(--w-2); animation: wf-in 320ms var(--ease) both; }
 
-/* A small card in a branch column: title, strength, its proof line. Proven ones are lit, untested ones are an outline */
-.wf .yu-mini { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; background: var(--w-3); text-align: start; transition: transform 150ms var(--ease), background 150ms; }
-.wf .yu-mini[data-state='new'] { background: none; box-shadow: inset 0 0 0 1px var(--w-line-2); }
-.wf .yu-mini[data-state='fading'] { box-shadow: inset 0 0 0 1.5px var(--w-line-2); }
-.wf .yu-mini:active { transform: scale(0.97); }
-@media (hover: hover) { .wf .yu-mini:hover { background: var(--w-4); } .wf .yu-mini[data-state='new']:hover { background: var(--w-2); } }
+/* chalk box: eleven sticks, the next one filling */
+.wf .yo-chalkbox { display: flex; align-items: center; gap: var(--s4); }
+.wf .yo-sticks { display: flex; align-items: flex-end; gap: 4px; padding: 8px 10px; border-radius: 12px; background: var(--w-1); flex: none; }
+.wf .yo-sticks > i { position: relative; width: 8px; height: 40px; border-radius: 3px; background: var(--w-3); overflow: hidden; }
+.wf .yo-sticks > i::after { content: ''; position: absolute; inset: auto 0 0 0; height: calc(var(--p) * 100%); background: var(--c); border-radius: inherit; transition: height 600ms var(--ease); }
+.wf .yo-sticks > i[data-next] { box-shadow: 0 0 0 1px var(--w-line-2); }
+.wf .yo-sticks > i[data-next]::after { opacity: 0.35; }
+.wf .yo-chalkbox.big .yo-sticks > i { width: 12px; height: 64px; }
+
+/* stamp book */
+.wf .yo-stamps { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--s3); }
+.wf .yo-stamp { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: var(--r-m); text-align: center; transition: background 140ms; }
+.wf .yo-stamp.on { background: var(--w-2); }
+@media (hover: hover) { .wf .yo-stamp:hover { background: var(--w-2); } .wf .yo-stamp:hover .yo-seal { transform: rotate(0deg) scale(1.06); } }
+.wf .yo-seal { position: relative; width: 56px; height: 56px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--w-soft), inset 0 0 0 6px var(--w-2), inset 0 0 0 7px var(--w-soft); transform: rotate(var(--rot)); transition: transform 200ms var(--ease-pop); display: grid; place-items: center; }
+.wf .yo-seal > i { width: 18px; height: 18px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--w-soft); }
+.wf .yo-seal > b { position: absolute; right: -6px; bottom: -4px; padding: 1px 6px; border-radius: 999px; background: var(--w-hi); color: var(--w-hi-ink); font-size: 11px; }
+.wf .yo-stamp.empty .yo-seal { box-shadow: inset 0 0 0 1.5px var(--w-line-2); }
+.wf .yo-stamp.empty .yo-seal > i { opacity: 0.3; }
+.wf .yo-stamp-why { padding: 8px 12px; border-radius: 10px; background: var(--w-1); }
+
+/* shop */
+.wf .yo-shop.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+.wf .yo-shop.list { display: flex; flex-direction: column; gap: var(--s2); }
+.wf .yo-item { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: var(--r-m); background: var(--w-2); }
+.wf .yo-shop.list .yo-item { display: grid; grid-template-columns: 36px 1fr auto; column-gap: 12px; row-gap: 2px; align-items: center; padding: 10px 12px; }
+.wf .yo-shop.list .yo-item-art { grid-row: span 2; }
+.wf .yo-shop.list .yo-item > .row { grid-column: 3; grid-row: 1 / span 2; gap: 10px; }
+.wf .yo-shop.list .yo-why, .wf .yo-shop.list .yo-has { grid-column: 2 / -1; }
+.wf .yo-item-art { width: 36px; height: 36px; border-radius: 10px; background: var(--w-3); display: grid; place-items: center; }
+.wf .yo-item-art > i { width: 14px; height: 14px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--w-soft); }
+.wf .yo-item.no { background: var(--w-1); }
+.wf .yo-item.no b { color: var(--w-soft); }
+.wf .yo-why { color: var(--w-text); }
+.wf .yo-has { color: var(--w-text); }
+.wf .yo-danger { box-shadow: inset 0 0 0 1px var(--w-soft); }
+
+/* where buys took effect */
+.wf .yo-effects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+.wf .yo-eff { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: var(--r-m); background: var(--w-1); box-shadow: inset 0 0 0 1px var(--w-line); min-height: 120px; }
+.wf .yo-pack { width: 28px; height: 38px; border-radius: 6px; background: var(--w-4); animation: wf-in 380ms var(--ease-pop) both; }
+.wf .yo-board-mini { display: flex; gap: 4px; padding: 6px; border-radius: 8px; background: var(--w-2); }
+.wf .yo-board-mini > i { height: 4px; flex: 1; border-radius: 2px; background: var(--w-4); }
+.wf .yo-eff.slate .yo-board-mini { background: #2b3138; }
+.wf .yo-eff.slate .yo-board-mini > i { background: #8fa2b4; }
+.wf .yo-keep .yo-kept + .yo-kept { margin-top: 0; }
+.wf .yo-side .yo-effects, .wf .yo-ci .yo-effects, .wf .yo-term-grid .yo-effects, .wf .yo-side-drawer .yo-effects, .wf .yo-leaf .yo-effects { grid-template-columns: 1fr; }
+.wf .yo-side-drawer .yo-eff, .wf .yo-leaf .yo-eff, .wf .yo-ci .yo-eff, .wf .yo-term-grid .yo-eff { min-height: 0; }
+
+/* segmented controls */
+.wf .yo-seg { display: flex; flex-direction: column; gap: 6px; }
+.wf .yo-seg-track { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--w-1); align-self: flex-start; }
+.wf .yo-seg-track > button { height: 30px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--w-soft); transition: background 140ms, color 140ms; }
+.wf .yo-seg-track > button[data-on] { background: var(--w-4); color: var(--w-text); }
+.wf .yo-say { display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 14px; background: var(--w-2); }
+
+/* what Plux keeps */
+.wf .yo-keep { columns: 2; column-gap: var(--s5); }
+.wf .yo-keep > * { break-inside: avoid; margin-bottom: var(--s5); }
+.wf .yo-keep.flat { columns: 3; }
+.wf .yo-kept { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: var(--r-m); background: var(--w-2); }
+.wf .yo-kept.proposed { background: none; border: 1px dashed var(--w-soft); }
+.wf .yo-incoming { text-align: left; padding: 10px 14px; border-radius: 12px; border: 1px dashed var(--w-line-2); transition: background 140ms; }
+@media (hover: hover) { .wf .yo-incoming:hover { background: var(--w-1); } }
+.wf .yo-incoming.done { border: 0; padding: 0; }
+
+/* still true? the stack */
+.wf .yo-stack { position: relative; padding-top: 16px; }
+.wf .yo-stack-card { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 10px; min-height: 196px; padding: 22px; border-radius: var(--r-l); background: var(--w-3); box-shadow: 0 12px 32px rgb(0 0 0 / 0.35); animation: yo-deal 320ms var(--ease) both; }
+.wf .yo-stack-card.behind { position: absolute; inset: 16px 0 auto 0; z-index: 1; height: 196px; transform: translateY(calc(var(--k) * -8px)) scale(calc(1 - var(--k) * 0.04)); background: var(--w-2); box-shadow: none; animation: none; }
+.wf .yo-stack-card .row { margin-top: auto; }
+.wf .yo-stack-card .row.between { margin-top: 0; }
+.wf .yo-stack-done { padding: 22px; border-radius: var(--r-l); background: var(--w-1); }
+@keyframes yo-deal { from { opacity: 0; transform: translateY(10px) rotate(-1.5deg); } }
+
+/* history */
+.wf .yo-override { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: var(--r-m); background: var(--w-2); }
+.wf .yo-hist { display: flex; flex-direction: column; }
+.wf .yo-hist-row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 4px; text-align: left; border-bottom: 1px solid var(--w-line); }
+.wf .yo-hist-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--w-4); flex: none; }
+.wf .yo-hist-dot[data-size='Medium'] { width: 12px; height: 12px; background: var(--w-soft); }
+.wf .yo-hist-dot[data-size='Large'] { width: 14px; height: 14px; background: var(--w-text); }
+.wf .yo-hist-why { display: grid; grid-template-columns: 84px 1fr; gap: 4px 12px; padding: 10px 4px 14px 26px; animation: wf-in 220ms var(--ease) both; }
+.wf .yo-hist-why dd { margin: 0; }
+
+/* one pages */
+.wf .yo-sheets.sheets { display: flex; gap: var(--s4); }
+.wf .yo-sheets.list { display: flex; flex-direction: column; gap: var(--s2); }
+.wf .yo-sheet { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 14px; border-radius: 8px; background: var(--w-text); color: var(--w-hi-ink); transition: transform 200ms var(--ease); }
+.wf .yo-sheet .c { color: #555; }
+.wf .yo-sheets.sheets .yo-sheet { width: 180px; aspect-ratio: 1 / 1.3; transform: rotate(calc((var(--k) - 1) * 2deg)); }
+.wf .yo-sheets.sheets .yo-sheet.on { transform: translateY(-6px); }
+@media (hover: hover) { .wf .yo-sheets.sheets .yo-sheet:hover { transform: translateY(-6px) rotate(0deg); } }
+.wf .yo-sheets.list .yo-sheet { background: var(--w-2); color: var(--w-text); border-radius: var(--r-m); }
+.wf .yo-sheets.list .yo-sheet .c { color: var(--w-soft); }
+.wf .yo-sheet-lines { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+.wf .yo-sheet-lines > i { height: 4px; border-radius: 2px; background: #c9c9c9; }
+.wf .yo-sheet-lines > i:nth-child(2) { width: 70%; }
+.wf .yo-sheet-lines > i:nth-child(4) { width: 50%; }
+.wf .yo-sheet .tag { background: #d9d9d9; color: #333; align-self: flex-start; }
+.wf .yo-sheets.list .yo-sheet .tag { background: var(--w-3); color: var(--w-soft); }
+.wf .yo-sheet-open { display: flex; flex-direction: column; gap: var(--s3); animation: wf-in 260ms var(--ease) both; }
+
+/* points ledger */
+.wf .yo-ledger { display: flex; align-items: flex-end; gap: 4px; height: 72px; }
+.wf .yo-ledger > i { flex: 1; height: calc(var(--h) * 100%); border-radius: 4px 4px 2px 2px; background: var(--w-4); }
+.wf .yo-ledger > i:last-child { background: var(--w-text); }
+
+/* drawers of tabs (Ledger, Check-in) */
+.wf .yo-drawer { display: flex; flex-direction: column; gap: var(--s5); padding: var(--s6); border-radius: var(--r-xl); background: var(--w-1); }
+.wf .yo-drawer-body { animation: wf-in 260ms var(--ease) both; }
+
+/* 1. Ledger */
+.wf .yo-ledger-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--s7); align-items: start; }
+
+/* 2. Specimen */
+.wf .yo-spec { min-height: 100dvh; }
+.wf .yo-spec-table { position: relative; height: 640px; }
+.wf .yo-spec-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wf .yo-spec-lines line { stroke: var(--w-line-2); stroke-width: 1; stroke-dasharray: 3 4; transition: stroke 160ms; }
+.wf .yo-spec-lines line[data-on] { stroke: var(--w-text); stroke-dasharray: none; }
+.wf .yo-specimen { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 340px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px 24px; border-radius: 28px; background: var(--w-3); text-align: center; box-shadow: 0 0 0 2px var(--w-bg), 0 0 0 4px var(--chalk), 0 24px 60px rgb(0 0 0 / 0.45); }
+.wf .yo-spec-art { width: 100%; height: 120px; border-radius: 18px; background: var(--w-2); display: grid; place-items: center; }
+.wf .yo-spec-heat { display: grid; grid-template-columns: repeat(14, 1fr); gap: 3px; width: 100%; }
+.wf .yo-spec-heat > i { aspect-ratio: 1; border-radius: 2px; background: var(--w-2); }
+.wf .yo-spec-heat > i[data-v='2'] { background: var(--w-4); }
+.wf .yo-spec-heat > i[data-v='3'], .wf .yo-spec-heat > i[data-v='4'] { background: var(--w-text); }
+.wf .yo-label { position: absolute; width: 25%; }
+.wf .yo-label.l { left: 0; text-align: right; }
+.wf .yo-label.r { right: 0; }
+.wf .yo-label > button { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 10px 14px; border-radius: 14px; text-align: inherit; transition: background 160ms; }
+.wf .yo-label.l > button { align-items: flex-end; }
+.wf .yo-label.on > button { background: var(--w-2); }
+@media (hover: hover) { .wf .yo-label > button:hover { background: var(--w-2); } }
+.wf .yo-side-drawer { position: fixed; top: 72px; right: 0; bottom: 0; z-index: 30; width: 560px; padding: var(--s6); overflow-y: auto; display: flex; flex-direction: column; gap: var(--s5); background: var(--w-1); box-shadow: -24px 0 48px rgb(0 0 0 / 0.4); transform: translateX(104%); transition: transform 320ms var(--ease); }
+.wf .yo-side-drawer.open { transform: none; }
+.wf .yo-side-drawer-body { animation: wf-in 240ms var(--ease) both; }
+.wf .yo-spec .yo-spec-table { transition: transform 360ms var(--ease); transform-origin: left center; }
+.wf .yo-spec.drawer-open .yo-spec-table { transform: translateX(-120px) scale(0.72); }
+.wf .yo-spec-last { width: 100%; padding: 8px 10px; border-radius: 10px; background: var(--w-2); text-align: left; animation: wf-in 300ms var(--ease) both; }
+.wf .yo-side-drawer .yo-changes { padding-top: var(--s5); border-top: 1px solid var(--w-line); }
+
+/* 3. Check-in */
+.wf .yo-ci { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 344px; gap: var(--s7); align-items: start; }
+.wf .yo-bubble { position: relative; padding: 12px 16px; border-radius: 4px 18px 18px 18px; background: var(--w-2); max-width: 46ch; }
+
+/* 4. Passport */
+.wf .yo-pass-page { align-items: center; }
+.wf .yo-pass { position: relative; width: 1120px; display: flex; flex-direction: column; gap: var(--s4); }
+.wf .yo-pass-tabs { position: absolute; right: -76px; top: 40px; display: flex; flex-direction: column; gap: 6px; }
+.wf .yo-pass-tabs > button { width: 84px; height: 40px; padding-left: 16px; text-align: left; border-radius: 0 12px 12px 0; background: var(--w-2); font-size: 13px; font-weight: 600; color: var(--w-soft); transition: transform 160ms var(--ease), background 160ms; }
+.wf .yo-pass-tabs > button[data-on] { background: var(--w-3); color: var(--w-text); transform: translateX(6px); }
+.wf .yo-book { display: grid; grid-template-columns: 1fr 1fr; min-height: 640px; border-radius: 18px; background: var(--w-2); box-shadow: 0 30px 70px rgb(0 0 0 / 0.5); perspective: 1800px; }
+.wf .yo-leaf { position: relative; display: flex; flex-direction: column; gap: var(--s4); padding: 40px 44px 56px; min-width: 0; }
+.wf .yo-leaf.l { border-right: 1px solid var(--w-line-2); box-shadow: inset -24px 0 32px -24px rgb(0 0 0 / 0.5); }
+.wf .yo-leaf.r { box-shadow: inset 24px 0 32px -24px rgb(0 0 0 / 0.5); transform-origin: left center; animation: yo-turn 420ms var(--ease) both; }
+.wf .yo-book[data-dir='back'] .yo-leaf.r { animation: none; }
+.wf .yo-book[data-dir='back'] .yo-leaf.l { transform-origin: right center; animation: yo-turn-back 420ms var(--ease) both; }
+.wf .yo-leaf-t { font-size: 13px; }
+.wf .yo-folio { position: absolute; bottom: 20px; }
+.wf .yo-leaf.l .yo-folio { left: 44px; }
+.wf .yo-leaf.r .yo-folio { right: 44px; }
+.wf .yo-pass-foot { padding: 0 8px; }
+.wf .yo-photo { width: 120px; height: 150px; border-radius: 14px; background: var(--w-3); display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--chalk); flex: none; }
+.wf .yo-id { display: grid; grid-template-columns: 1fr; gap: 2px; margin: 0; }
+.wf .yo-id dd { margin: 0 0 8px; }
+@keyframes yo-turn { from { transform: rotateY(-70deg); opacity: 0.2; } }
+@keyframes yo-turn-back { from { transform: rotateY(70deg); opacity: 0.2; } }
+
+/* 5. Term */
+.wf .yo-term { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: var(--s5); padding: var(--s5); border-radius: var(--r-xl); background: var(--w-1); }
+.wf .yo-term-rows { display: grid; grid-template-columns: 96px minmax(0, 1fr); row-gap: 6px; align-items: center; }
+.wf .yo-term-track { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+.wf .yo-term-wk { height: 72px; display: flex; align-items: flex-end; padding: 4px; border-radius: 10px; transition: background 140ms; }
+.wf .yo-term-wk.on { background: var(--w-3); }
+@media (hover: hover) { .wf .yo-term-wk:hover { background: var(--w-2); } }
+.wf .yo-term-bar { width: 100%; height: calc(var(--h) * 100%); min-height: 3px; border-radius: 4px; background: var(--w-4); }
+.wf .yo-term-wk.on .yo-term-bar { background: var(--w-text); }
+.wf .yo-term-cell { height: 24px; display: flex; align-items: center; justify-content: center; gap: 3px; border-radius: 6px; }
+.wf .yo-term-cell.on { background: var(--w-2); }
+.wf .yo-mini-seal { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--w-soft); }
+.wf .yo-mini-pin { width: 8px; height: 8px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--w-soft); }
+.wf .yo-mini-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--w-4); }
+.wf .yo-mini-dot[data-size='Large'] { width: 12px; height: 12px; background: var(--w-text); }
+.wf .yo-term-date { text-align: left; font-size: 11px; }
+.wf .yo-term-ahead { display: flex; flex-direction: column; gap: var(--s2); padding-left: var(--s5); border-left: 1px dashed var(--w-line-2); }
+.wf .yo-exam { display: flex; flex-direction: column; padding: 10px 12px; border-radius: 12px; background: var(--w-2); }
+.wf .yo-week { display: flex; flex-direction: column; gap: var(--s4); animation: wf-in 260ms var(--ease) both; }
+.wf .yo-week-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5); }
+.wf .yo-term-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 340px; gap: var(--s7); align-items: start; }
+.wf .yo-term-grid .yo-keep, .wf .yo-side-drawer .yo-keep, .wf .yo-leaf .yo-keep.flat { columns: 1; }
