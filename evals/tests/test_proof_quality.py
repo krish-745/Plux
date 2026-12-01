@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from evals.proof_quality import FirstProofs, summarize
+from evals.proof_quality import FirstProofs, _verdict, summarize
 
 
 def test_first_proof_counts_once_at_the_transition():
@@ -44,3 +44,12 @@ def test_summary_preserves_zero_denominators_and_rejects_duplicate_rows():
     assert not report["complete_development_protocol"]
     with pytest.raises(ValueError, match="Duplicate replay"):
         summarize([row, row])
+
+
+def test_development_verdict_uses_strict_live_bar_and_excludes_undefined_rates():
+    live = {"arm": "c", "false_proven_rate": 0.05, "blocked": 0, "unscored_proofs": 0}
+    shadow = {**live, "arm": "d"}
+    assert _verdict(False, [live, shadow]) == "incomplete"
+    assert _verdict(True, [live, shadow]) == "fail"
+    assert _verdict(True, [{**live, "false_proven_rate": None}, shadow]) == "inconclusive"
+    assert _verdict(True, [{**live, "false_proven_rate": 0.04}, shadow]) == "pass"

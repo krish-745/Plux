@@ -246,6 +246,20 @@ def _group_metrics(group, arm):
     }
 
 
+def _verdict(complete, results):
+    if not complete:
+        return "incomplete"
+    rates = [(row["arm"], row["false_proven_rate"]) for row in results if row["false_proven_rate"] is not None]
+    if any(rate > FALSE_PROVEN_LIMIT or (arm == "c" and rate == FALSE_PROVEN_LIMIT) for arm, rate in rates):
+        return "fail"
+    if any(
+        row["false_proven_rate"] is None or row["blocked"] or row["unscored_proofs"]
+        for row in results
+    ):
+        return "inconclusive"
+    return "pass"
+
+
 def summarize(rows):
     groups = defaultdict(list)
     seen = set()
@@ -280,6 +294,11 @@ def summarize(rows):
         "split": "development",
         "weeks": weeks.pop(),
         "complete_development_protocol": complete,
+        "development_accuracy_verdict": _verdict(complete, results),
+        "checks_per_proof_scope": {
+            "c": "submitted diagnostics before first proof of each scored topic",
+            "d": "diagnostics with positive evidence weight before first proof of each scored unit",
+        },
         "proof_rules": {"c": "trusted_fast_elo", "d": "engine2 unit shadow"},
         "shadow_truth": "mean simulated mastery over all mapped unit members, at first proof",
         "true_mastery_bar": TRUE_MASTERY_BAR,
