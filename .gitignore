@@ -21,3 +21,6 @@ External Scrapped Data (source archives)/
 
 # private source manifests: real institute-named hosts and snapshots (brain constraints.data.institute)
 docs/sources/private/
+
+# Local voice test audio (generated with macOS say; never commit audio)
+prototype/web/e2e/*.wav
