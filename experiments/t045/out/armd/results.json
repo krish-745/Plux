@@ -1,0 +1,86 @@
+{
+  "status": "complete",
+  "population": "simulated students",
+  "mode": "run",
+  "students": 132,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "weeks": 8,
+  "provenance": {
+    "graph": "1d32a5de1bfd94aab9d77d4f07a981a04a7d3a18",
+    "harness": "9286167f39bcda6d0ac24e2ffe05edc146d6e64e",
+    "cohort": "9286167f39bcda6d0ac24e2ffe05edc146d6e64e",
+    "worktree": "d6b905f3a1059e48e6bdeb12f5f10cc027c13cb1"
+  },
+  "manifest": {
+    "file": "manifest.json",
+    "count": 132,
+    "sha256": "c5183ef837f96a31178f4c5e366601200758517a0bb67b734488b5cf93794c31"
+  },
+  "definitions": {
+    "false_proven": "First proof with post-answer hidden simulated leaf mastery strictly below 0.80.",
+    "false_rate": "False first crossings divided by all first crossings for the same rule or setting. Null for zero crossings. Compare to 5% (M-27).",
+    "checks_to_level": "Cumulative diagnostic quizzes on this student-seed-topic through the first crossing, including failures and repeats. Mean over topics that cross. Practice can affect proof but is excluded from this count.",
+    "proof_arms": {
+      "d": "Prototype-2 Core.step with stock FSRS-6 and default config. The answered leaf gets its graph tests weight. Item difficulty uses the generating item's e12 difficulty on the logit scale, with the median across distinct question sources as b_ref (quiz copy preferred). Source repeats are retries for the student. Hints are zero and equal simulated actual and expected minutes are forwarded in seconds. Visible grades are dated at simulation start. Option counts are unavailable."
+    }
+  },
+  "elapsed_seconds": 726.28,
+  "pooled": {
+    "runs": 396,
+    "proof": {
+      "d": {
+        "topics": 358,
+        "mean_checks": 2.751,
+        "false": 164,
+        "false_rate": 0.4581005586592179
+      }
+    },
+    "events": 116187,
+    "invalid_plans": 0
+  },
+  "per_seed": {
+    "0": {
+      "runs": 132,
+      "proof": {
+        "d": {
+          "topics": 119,
+          "mean_checks": 2.849,
+          "false": 51,
+          "false_rate": 0.42857142857142855
+        }
+      },
+      "events": 38683,
+      "invalid_plans": 0
+    },
+    "1": {
+      "runs": 132,
+      "proof": {
+        "d": {
+          "topics": 115,
+          "mean_checks": 2.635,
+          "false": 57,
+          "false_rate": 0.4956521739130435
+        }
+      },
+      "events": 38705,
+      "invalid_plans": 0
+    },
+    "2": {
+      "runs": 132,
+      "proof": {
+        "d": {
+          "topics": 124,
+          "mean_checks": 2.766,
+          "false": 56,
+          "false_rate": 0.45161290322580644
+        }
+      },
+      "events": 38799,
+      "invalid_plans": 0
+    }
+  }
+}
