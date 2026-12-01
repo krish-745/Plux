@@ -31,6 +31,7 @@ class Course:
     elective_slot: str | None = None  # DE-I..DE-VI: a student takes at most one course per slot; None = no slot
     prereqs: list[str] = field(default_factory=list)
     teaches: dict[str, float] = field(default_factory=dict)  # micro -> coverage depth
+    offered_semesters: list[int] | None = None  # confirmed regular offerings when the timetable is available
 
 
 @dataclass

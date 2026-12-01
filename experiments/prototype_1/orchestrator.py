@@ -16,6 +16,7 @@ from collections import Counter
 import copy
 
 from experiments.prototype_1 import coverage, divergence, macro, micro, ordinance, settings, triggers
+from experiments.prototype_1.backlog import Recovery
 from experiments.prototype_1.event_store import Store
 from experiments.prototype_1.graph import Course, KnowledgeGraph
 from experiments.prototype_1.narrate import narrate
@@ -62,9 +63,10 @@ class Buddy:
             rules=self.rules,
         )
 
-    @staticmethod
-    def _kept_macro(old: dict) -> macro.MacroResult:
-        """The semester plan as it stands: micro triggers do not re-solve it."""
+    def _kept_macro(self, sid: str, old: dict) -> macro.MacroResult:
+        """Keep the semester plan on micro triggers, upgrading plans saved under the old backlog rule."""
+        if "summer_alternatives" in old.get("programme", {}).get("backlog_recovery", {}):
+            return self._macro(sid)
         return macro.MacroResult(
             "OK",
             {int(s): cs for s, cs in old["semesters"].items()},
@@ -82,6 +84,8 @@ class Buddy:
         return {
             "goal_id": p.goal_id,
             "coverage": coverage.coverage(goal, self.kg, p, mres.semesters, mres.excluded),
+            **({"course_overload": ordinance.overload_status(p, p.current_semester)}
+               if self.rules.get("course_overload") else {}),
             "standing": ordinance.standing(p.cgpa if p.cgpa_known else None, p.consecutive_low_cpi_semesters),
             "semesters": {str(s): cs for s, cs in mres.semesters.items()},
             "programme": mres.programme,
@@ -199,7 +203,7 @@ class Buddy:
                 remediation[t.node] = micro.remediation_path(t.node, self.kg, states, self.method)["path"]
         # T1, T3 and T4 need nothing here: the week, the holds and the offers are derived in _compose.
         # The semester plan is kept; T4 changes it only if the student picks an option.
-        plan = self._compose(sid, self._kept_macro(old), remediation, old.get("decisions", {}))
+        plan = self._compose(sid, self._kept_macro(sid, old), remediation, old.get("decisions", {}))
         top = found[0] if found else None
         out = self._finish(
             sid,
@@ -234,7 +238,7 @@ class Buddy:
         for t in found_all:
             if t.code == triggers.T2 and not states[t.node].proficiency_demonstrated:
                 remediation[t.node] = micro.remediation_path(t.node, self.kg, states, self.method)["path"]
-        plan = self._compose(sid, self._kept_macro(old), remediation, old.get("decisions", {}))
+        plan = self._compose(sid, self._kept_macro(sid, old), remediation, old.get("decisions", {}))
         codes = sorted({t.code for t in found_all}, key=triggers.PRIORITY.index)
         top = next((t for c in codes for t in found_all if t.code == c), None)
         out = self._finish(
@@ -268,7 +272,7 @@ class Buddy:
         if choice == divergence.A:
             states = self.store.planning_states(sid)
             remediation = _prune_remediation(old.get("remediation", {}), states)
-            plan = self._compose(sid, self._kept_macro(old), remediation, decisions)
+            plan = self._compose(sid, self._kept_macro(sid, old), remediation, decisions)
             path = ", ".join(open_offers[topic]["A_close_gap"]["path"])
             reason = (
                 f"student chose option A for {topic}: close the gap by working through {path} "
@@ -297,6 +301,8 @@ class Buddy:
     def reject_course(self, sid: str, code: str) -> dict:
         p = self.store.profile(sid)
         req = macro.requirements(p, self.kg)
+        if code in Recovery(p, self.kg).pending:
+            raise ValueError(f"{code} is a backlog and must be repeated")
         if code in req.cores or code in req.backlog_cores:
             when = "a backlog from an earlier semester" if code in req.backlog_cores else "still ahead"
             raise ValueError(f"{code} is compulsory in the student's programme ({when}) and cannot be rejected")

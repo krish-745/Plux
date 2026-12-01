@@ -212,3 +212,33 @@ def test_the_verifier_rejects_a_wrong_standing():
     assert not [v for v in verify_plan(plan, profile, b.kg, S, DEFAULT_RULES) if "standing" in v]
     plan = {**plan, "standing": {"level": "ok", "cpi": 5.2, "line": 5.0}}
     assert any("standing" in v for v in verify_plan(plan, profile, b.kg, S, DEFAULT_RULES))
+
+
+@pytest.mark.parametrize(("semester", "cpi", "known", "status"), [
+    (4, 9.0, True, "ineligible_semester"), (5, 7.99, True, "ineligible_cpi"),
+    (5, 8.0, True, "eligible_to_apply"), (5, 0.0, False, "cpi_required"),
+])
+def test_overload_application_boundary(semester, cpi, known, status):
+    _, profile, *_ = _world()
+    profile = profile.model_copy(update=dict(current_semester=semester, cgpa=cpi, cgpa_known=known))
+    assert O.overload_status(profile, semester)["status"] == status
+
+
+def test_overload_requires_approval_for_exact_course_and_ignores_load():
+    from experiments.prototype_1 import macro
+
+    kg, profile, *_ = _world()
+    kg.programme = profile.programme
+    codes = [c.code for c in kg.courses.values() if c.semester_offered in ("Both", "Odd")
+             and not c.prereqs and not c.elective_slot][:2]
+    a, b = codes
+    profile = profile.model_copy(update=dict(current_semester=5, last_semester=5, cgpa=8.0,
+        completed_courses={}, next_sem_credit_headroom=0, approved_overloads={5: a}))
+    rules = {**REAL_RULES, "max_total_credits_per_sem": 0, "max_contact_hours_per_sem": 0}
+    goal = kg.goals[profile.goal_id]
+    from experiments.prototype_1.schemas import SkillKTState
+    states = {t: SkillKTState(skill_id=t, alpha=1, beta=1, p_mastery=0.5) for t in kg.micro}
+    result = macro.solve_macro(profile, goal, kg, states, [macro.Request(a, 5), macro.Request(b, 5)], rules)
+    assert result.semesters[5] == [a]
+    assert not verify_plan({"semesters": {"5": [a]}}, profile, kg, states, rules)
+    assert any("overload" in v for v in verify_plan({"semesters": {"5": [b]}}, profile, kg, states, rules))

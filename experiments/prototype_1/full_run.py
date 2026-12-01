@@ -124,8 +124,31 @@ def report_student(kg, st: Store, sid: str, out: Path, weeks: int, notes: list[s
         L += [f"- compulsory courses still ahead: {len(pg['required'])}", "", "| Slot | Course | Why this one |", "| --- | --- | --- |"]
         L += [f"| {s} | {_course(kg, x['course'])} | {x['pick']} |" for s, x in sorted(pg["slots"].items())]
         L += [""] + [f"- not placed: {k}: {why}" for k, why in sorted(pg["not_placed"].items())]
-        L += [f"- backlog (semester passed, not completed, not forced): {', '.join(pg['backlog_cores']) or 'none'}"]
+        L += [f"- missing compulsory courses from earlier semesters: {', '.join(pg['backlog_cores']) or 'none'}"]
         L += [f"- slots missed in past semesters: {', '.join(pg['missed_slots']) or 'none'}"]
+        recovery = pg.get("backlog_recovery")
+        if recovery:
+            L += ["", "## Backlog recovery", ""]
+            for code, semester in recovery.get("summer", {}).items():
+                L.append(f"- {code} repeats in summer after semester {semester}.")
+            for code, semester in recovery["regular"].items():
+                if semester is None:
+                    L.append(f"- {code} has no placement. {pg['not_placed'][code]}.")
+                elif recovery["regular_timing"][code] == "catalogue_pattern":
+                    L.append(f"- {code} in semester {semester}, subject to the confirmed timetable.")
+                else:
+                    L.append(f"- {code} in semester {semester}.")
+            for course, dependencies in recovery["conditional_courses"].items():
+                L.append(f"- {course} requires a pass in {', '.join(dependencies)}.")
+            for option in recovery.get("summer_alternatives", []):
+                method = option["kind"].replace("_", " ")
+                L += ["", f"### {option['course']} summer {method} after semester {option['after_semester']}", ""]
+                L += _sem_table(kg, option)
+                L += [""] + [
+                    f"- {course} requires a pass in {', '.join(dependencies)}."
+                    for course, dependencies in option["conditional_courses"].items()
+                ]
+                L += [f"- {course} has no placement. {reason}." for course, reason in option["not_placed"].items()]
     L += ["", "## Every version where the semester plan changed", ""]
     changes = 0
     for a, b in zip(vs, vs[1:]):

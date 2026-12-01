@@ -63,6 +63,10 @@ class StudentProfile(BaseModel):
     cgpa: float
     cgpa_known: bool = True  # False when the student did not disclose it and cgpa is a placeholder
     consecutive_low_cpi_semesters: int = 0  # earlier semesters that ended with a CPI under 5.0 (12.1(a))
+    approved_overloads: dict[int, str] = {}  # recorded academic approval: semester -> extra course code
+    failed_courses: dict[str, int] = {}  # course code -> most recent failed regular semester
+    # Announced options by the regular semester immediately before summer.
+    summer_recovery: dict[int, dict[str, Literal["repeat", "supplementary_exam"]]] = {}
     goal_id: str
     completed_courses: dict[str, float] = {}  # course code -> grade in [0, 1]
     self_declared_skills: dict[str, float] = {}  # micro id -> claimed level in [0, 1]
