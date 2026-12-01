@@ -7,6 +7,8 @@ import * as React from "react"
 import { CalendarDaysIcon, CheckIcon, ExternalLinkIcon } from "lucide-react"
 import { toast } from "sonner"
 
+import { AnswerControl, answered, type AnswerValue } from "@/components/funda/answer-control"
+import { MathText } from "@/components/funda/math-text"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { dayLabel, post, type OutsideStep, type Points } from "@/lib/api"
@@ -112,6 +114,90 @@ const ROLE: Record<string, string> = {
   platform: "Try",
 }
 
+type IssuedCheck = {
+  status: "question"
+  attempt_id: string
+  question: { format: "mcq" | "msq" | "numeric"; text: string; stem: string | null; options: string[] | null }
+}
+type OutsideCheckResponse = IssuedCheck | { status: "unavailable" | "checked" }
+type OutsideCheckResult = { checked: boolean }
+
+function OutsideCheck({ sid, step, onChange }: { sid: string; step: OutsideStep; onChange?: () => void }) {
+  const [issued, setIssued] = React.useState<IssuedCheck>()
+  const [value, setValue] = React.useState<AnswerValue>()
+  const [busy, setBusy] = React.useState(false)
+  const [checked, setChecked] = React.useState(false)
+  const [message, setMessage] = React.useState("")
+  const route = `students/${sid}/outside/${step.skill}/check`
+
+  async function start() {
+    setBusy(true)
+    setMessage("")
+    try {
+      const result = await post<OutsideCheckResponse>(route)
+      if (result.status === "question") {
+        setValue(undefined)
+        setIssued(result)
+      } else if (result.status === "checked") {
+        setChecked(true)
+        onChange?.()
+      } else {
+        setMessage("No unused check is available for this step.")
+        onChange?.()
+      }
+    } catch {
+      setMessage("The check couldn't open. Try again.")
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!issued || !answered(issued.question.format, value) || busy) return
+    setBusy(true)
+    setMessage("")
+    try {
+      const result = await post<OutsideCheckResult>(`${route}/answer`, { attempt_id: issued.attempt_id, response: value })
+      setIssued(undefined)
+      setChecked(result.checked)
+      if (!result.checked) setMessage("That answer didn't pass. You can try another question.")
+      onChange?.()
+    } catch {
+      setIssued(undefined)
+      setMessage("The answer couldn't be submitted. Reopen the check to try again.")
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  if (step.checked || checked) return <p className="text-sm font-medium" role="status">Check passed</p>
+  return (
+    <div className="mt-2 space-y-2">
+      {issued ? (
+        <form className="space-y-3" onSubmit={submit}>
+          {issued.question.stem && <MathText text={issued.question.stem} />}
+          <p className="text-sm"><MathText text={issued.question.text} /></p>
+          <AnswerControl
+            q={{ ...issued.question, item_id: issued.attempt_id }}
+            value={value}
+            onChange={setValue}
+            disabled={busy}
+          />
+          <Button size="sm" type="submit" disabled={busy || !answered(issued.question.format, value)}>
+            Submit answer
+          </Button>
+        </form>
+      ) : (
+        <Button size="sm" type="button" variant="outline" disabled={busy} onClick={start}>
+          {busy ? "Opening check…" : "Start check"}
+        </Button>
+      )}
+      {message && <p className="text-sm text-muted-foreground" role="status">{message}</p>}
+    </div>
+  )
+}
+
 export function OutsideSteps({
   sid,
   steps,
@@ -197,6 +283,7 @@ export function OutsideSteps({
                     </li>
                   ))}
                 </ul>
+                {s.check_available && <OutsideCheck key={sid} sid={sid} step={s} onChange={onChange} />}
               </div>
             </div>
           </li>

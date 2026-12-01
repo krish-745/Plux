@@ -63,6 +63,7 @@ export function CoverageView() {
       !q ||
       `${g.goal_name} ${g.topic_name}`.toLowerCase().includes(q.toLowerCase())
   )
+  const mechanical = data.mechanical_software
   return (
     <>
       <PageHead title="Question coverage" line={data.line} tag={data.tag} />
@@ -82,6 +83,34 @@ export function CoverageView() {
           sub="repeats come fast here"
         />
       </div>
+      {mechanical && (
+        <Section title={`${mechanical.programme} → ${mechanical.goal}`}>
+          <p className="text-sm">
+            {mechanical.ready_units} of {mechanical.priority_units} priority skills have at least three checked questions.
+          </p>
+          <details className="text-sm">
+            <summary className="cursor-pointer">View skill coverage</summary>
+            <TableBox>
+              <thead>
+                <tr>
+                  <th className={th}>Skill</th>
+                  <th className={th}>Where to practise</th>
+                  <th className={th}>Questions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {mechanical.skills.map((skill) => (
+                  <tr key={skill.skill}>
+                    <td className={td}>{skill.name}</td>
+                    <td className={td}>{skill.path === "outside" ? "Outside check" : "Study plan"}</td>
+                    <td className={td}>{skill.questions}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </TableBox>
+          </details>
+        </Section>
+      )}
       <Section
         title="By programme and goal"
         hint="Each bar splits a goal's topics by how many questions they have."

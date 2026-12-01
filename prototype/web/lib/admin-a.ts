@@ -267,6 +267,13 @@ export type Coverage = {
   tag: Tag
   topics: { count: number; no_questions: number; fewer_than_3: number }
   rows: CoverageRow[]
+  mechanical_software?: {
+    programme: string
+    goal: string
+    priority_units: number
+    ready_units: number
+    skills: { skill: string; name: string; questions: number; path: "practice" | "outside" }[]
+  }
   gaps: {
     count: number
     rows: { goal: string; goal_name: string; topic: string; topic_name: string; questions: number; students_on_goal: number }[]

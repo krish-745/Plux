@@ -34,6 +34,8 @@ export type OutsideStep = {
   area: string
   w: number
   done: boolean
+  checked?: boolean
+  check_available?: boolean
   due_day: number
   resources: { id: string; role: string; title: string; url: string; licence: string | null; course: string }[]
 }
