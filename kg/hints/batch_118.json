@@ -1,0 +1,202 @@
+{
+ "g_quant_numeric_0051": {
+  "nudge": "Solve the two centred normal equations for the first partial slope, using Cramer's rule.",
+  "step": "Write the two equations in the centred sums of squares and products. Use the determinant of the 2 by 2 system to find the first slope."
+ },
+ "g_quant_numeric_0052": {
+  "nudge": "Solve the centred system for both slopes, then use the means to get the intercept.",
+  "step": "Write the two centred normal equations and solve them for both slopes. Subtract the slope times each mean from the mean of y."
+ },
+ "g_quant_numeric_0053": {
+  "nudge": "Rescaling and shifting changes the slope by the ratio of the scale factors.",
+  "step": "Shifts leave the centred deviations unchanged. Multiply the old slope by the scale of v divided by the scale of u."
+ },
+ "g_quant_numeric_0054": {
+  "nudge": "Compute the slope and intercept from the summary sums, then evaluate the residual at the point.",
+  "step": "Compute the centred sums from the totals, then the slope and the intercept. Find the fitted value at the given x and subtract it from the observed y."
+ },
+ "g_quant_numeric_0055": {
+  "nudge": "Use R squared as one minus the ratio of the error sum of squares to the total.",
+  "step": "Divide the error sum of squares by the total sum of squares, then subtract from one."
+ },
+ "g_quant_numeric_0056": {
+  "nudge": "Evaluate the fitted line at the given x, then subtract it from the observed y.",
+  "step": "Compute the fitted value from the line. Subtract it from the observed value."
+ },
+ "g_quant_numeric_0057": {
+  "nudge": "Compute the residual for each point, then square and add them.",
+  "step": "Evaluate the candidate line at each x, subtract from the observed y, square each difference, and sum."
+ },
+ "g_quant_numeric_0058": {
+  "nudge": "R squared for simple regression is the squared correlation, built from the centred sums.",
+  "step": "Compute the centred sums of squares for x and y, and the centred cross-product. Square the cross-product and divide by the product of the two sums of squares."
+ },
+ "g_quant_numeric_0059": {
+  "nudge": "Adjusted R squared uses the mean squares, dividing each sum of squares by its degrees of freedom.",
+  "step": "Find the residual and total degrees of freedom from n and p. Divide the error sum of squares by its df and the total by its df, then compute one minus their ratio."
+ },
+ "g_quant_numeric_0060": {
+  "nudge": "The error sum of squares for simple regression is the total minus the slope times the cross-product.",
+  "step": "Compute the centred sums of squares and the cross-product, then the slope. Subtract the slope times the cross-product from the total sum of squares of y."
+ },
+ "g_quant_numeric_0061": {
+  "nudge": "Find the auxiliary R squared for one predictor on the other, then take the reciprocal of one minus it.",
+  "step": "Square the correlation between the predictors to get the auxiliary R squared. Compute the reciprocal of one minus it."
+ },
+ "g_quant_numeric_0062": {
+  "nudge": "Cook's distance combines the squared residual, the leverage and the mean squared error.",
+  "step": "Substitute the residual, the leverage and the mean squared error into the formula with the number of parameters."
+ },
+ "g_quant_numeric_0063": {
+  "nudge": "The overall F statistic uses the mean squares from the R squared values.",
+  "step": "Divide R squared by the number of predictors, and one minus R squared by the residual degrees of freedom. Take the ratio."
+ },
+ "g_quant_numeric_0064": {
+  "nudge": "Between-group sum of squares weights each group mean's squared deviation by the group size.",
+  "step": "Compute the grand mean from the group sizes and means. Multiply each group size by the squared difference of its mean from the grand mean, then add."
+ },
+ "g_quant_numeric_0065": {
+  "nudge": "The mean square between groups divides the between sum of squares by the number of groups minus one.",
+  "step": "Subtract one from the number of groups and divide the between sum of squares by that."
+ },
+ "g_quant_numeric_0066": {
+  "nudge": "The F statistic is the ratio of the mean squares between and within groups.",
+  "step": "Compute each mean square by dividing its sum of squares by its degrees of freedom. Divide the between mean square by the within mean square."
+ },
+ "g_quant_numeric_0067": {
+  "nudge": "Compute the between and within sums of squares from the group summaries, then divide each by its degrees of freedom.",
+  "step": "Find the grand mean from the group means and sizes. Compute the between sum of squares, and the within sum of squares from the group variances. Take the ratio of mean squares."
+ },
+ "g_quant_numeric_0068": {
+  "nudge": "Compute the group means and grand mean from the raw data, then the two sums of squares.",
+  "step": "Find each group mean and the grand mean. Compute the between and within sums of squares, divide each by its df, and take the ratio."
+ },
+ "g_quant_numeric_0069": {
+  "nudge": "Compute the group means and grand mean from the raw data, then the two sums of squares.",
+  "step": "Find each group mean and the grand mean. Compute the between and within sums of squares, divide each by its df, and take the ratio."
+ },
+ "g_quant_numeric_0070": {
+  "nudge": "Recover the within sum of squares from the F statistic and the between mean square.",
+  "step": "Divide the between sum of squares by its df to get the between mean square. Divide that by the F value to get the within mean square, then multiply by the within df."
+ },
+ "g_quant_numeric_0071": {
+  "nudge": "Compute the weighted grand mean, then the between sum of squares and the within sum of squares.",
+  "step": "Weight each group mean by its size to find the grand mean. Compute the between sum of squares, then the within sum of squares from the group variances and sizes. Take the ratio of mean squares."
+ },
+ "g_quant_numeric_0072": {
+  "nudge": "Use the sample sizes and group sums for the unequal groups, then the two sums of squares.",
+  "step": "Find each group mean and the grand mean. Compute the between and within sums of squares, divide each by its df, and take the ratio."
+ },
+ "g_quant_numeric_0073": {
+  "nudge": "For an AR(1) process, the lag-k autocorrelation is the parameter raised to the power k.",
+  "step": "Raise the autoregressive parameter to the power of the lag."
+ },
+ "g_quant_numeric_0074": {
+  "nudge": "For an AR(1) process, the lag-k autocorrelation is the parameter raised to the power k.",
+  "step": "Raise the autoregressive parameter to the power of the lag, keeping the sign."
+ },
+ "g_quant_numeric_0075": {
+  "nudge": "Centre the series, then divide the lag-one cross-products by the total sum of squares.",
+  "step": "Subtract the sample mean from each value. Sum the lag-one products of the deviations, and divide by the sum of squared deviations."
+ },
+ "g_quant_numeric_0076": {
+  "nudge": "Centre the series, then divide the lag-one cross-products by the total sum of squares.",
+  "step": "Subtract the sample mean from each value. Sum the lag-one products of the deviations, and divide by the sum of squared deviations."
+ },
+ "g_quant_numeric_0077": {
+  "nudge": "Centre the series, then divide the lag-two cross-products by the total sum of squares.",
+  "step": "Subtract the sample mean from each value. Sum the products of deviations two steps apart, and divide by the total sum of squares."
+ },
+ "g_quant_numeric_0078": {
+  "nudge": "The stationary variance of AR(1) is the innovation variance over one minus the squared parameter.",
+  "step": "Divide the innovation variance by one minus the square of the parameter. Multiply the result by the parameter to get the lag-one autocovariance."
+ },
+ "g_quant_numeric_0079": {
+  "nudge": "Use the Yule-Walker recursion to get the first autocorrelations, then apply the recursion for lag three.",
+  "step": "Compute rho at lag one from the first parameter and the second. Compute rho at lag two, then apply the recursion for lag three."
+ },
+ "g_quant_numeric_0080": {
+  "nudge": "The partial autocorrelation at lag two uses the autocorrelations at lags one and two.",
+  "step": "Substitute the two autocorrelations into the Durbin-Levinson formula for lag two, and simplify."
+ },
+ "g_quant_numeric_0081": {
+  "nudge": "Compute the sample autocorrelations at lags one and two, then apply the lag-two partial formula.",
+  "step": "Centre the series and compute the total sum of squares. Find the lag-one and lag-two autocorrelations, then substitute them into the partial autocorrelation formula."
+ },
+ "g_quant_numeric_0082": {
+  "nudge": "The two-step probability is a sum over the intermediate states of products of one-step probabilities.",
+  "step": "Multiply the transition matrix by itself. Read the entry from the first row and first column of the square."
+ },
+ "g_quant_numeric_0083": {
+  "nudge": "For a two-state chain, the stationary probability balances the flows between states.",
+  "step": "Use the balance equation between the two states and the fact that the probabilities sum to one."
+ },
+ "g_quant_numeric_0084": {
+  "nudge": "Propagate the initial distribution one step at a time through the transition matrix.",
+  "step": "Multiply the initial row vector by the matrix to get the distribution after one step. Multiply again and read the entry for the state asked."
+ },
+ "g_quant_numeric_0085": {
+  "nudge": "Compute the matrix square first, then multiply by the matrix once more.",
+  "step": "Multiply the matrix by itself, then multiply the result by the matrix. Read the entry for the state asked."
+ },
+ "g_quant_numeric_0086": {
+  "nudge": "The stationary distribution satisfies the balance equations and sums to one.",
+  "step": "Write the balance equations from the transition matrix, add the normalisation condition, and solve the linear system for the state asked."
+ },
+ "g_quant_numeric_0087": {
+  "nudge": "Solve the stationary equations with the normalisation condition by elimination.",
+  "step": "Write the balance equations, replace one of them with the sum-to-one condition, and solve for the state asked."
+ },
+ "g_quant_numeric_0088": {
+  "nudge": "Compute the square of the matrix, then combine the entries along the paths of length three.",
+  "step": "Find the square of the matrix, then combine its row with the column of the matrix for the state asked."
+ },
+ "g_quant_numeric_0089": {
+  "nudge": "For a symmetric birth-death chain, detailed balance gives each state's probability from its neighbours.",
+  "step": "Apply detailed balance between neighbouring states, then normalise the three probabilities to sum to one. Read the middle state."
+ },
+ "g_quant_numeric_0090": {
+  "nudge": "Propagate the initial row vector through the transition matrix for the required number of steps.",
+  "step": "Multiply the row vector by the matrix once per step. Read the entry for the state asked after the last step."
+ },
+ "g_quant_numeric_0091": {
+  "nudge": "Expand the variance of the linear combination using the variances and covariance.",
+  "step": "Square each coefficient times its variance, add twice the product of the coefficients times the covariance."
+ },
+ "g_quant_numeric_0092": {
+  "nudge": "Convert the correlation to a covariance first, then expand the variance of the combination.",
+  "step": "Multiply the correlation by the two standard deviations. Expand the variance using the squared coefficients and the covariance term with its sign."
+ },
+ "g_quant_numeric_0093": {
+  "nudge": "Use bilinearity of covariance, expanding each term in the two combinations.",
+  "step": "Multiply the coefficients pairwise and collect the variance and covariance terms. Substitute the given values."
+ },
+ "g_quant_numeric_0094": {
+  "nudge": "Evaluate the quadratic form of the covariance matrix with the given weights.",
+  "step": "Square each weight times its diagonal variance, and add twice the product of the weights times the covariance. Substitute the values."
+ },
+ "g_quant_numeric_0095": {
+  "nudge": "The covariance of a linear transform is the matrix times the covariance times the transpose.",
+  "step": "Take the first row of A and the second row, and compute the bilinear form with the covariance matrix."
+ },
+ "g_quant_numeric_0096": {
+  "nudge": "The variance of a weighted sum is the quadratic form of the covariance matrix with the weights.",
+  "step": "Sum the squared weights times the diagonal entries, and add twice each product of weights times the off-diagonal entry."
+ },
+ "g_quant_numeric_0097": {
+  "nudge": "The minimum variance over the weight is a closed-form expression in the variances and covariance.",
+  "step": "Find the weight that minimises the variance from its derivative. Substitute it back to get the minimum value."
+ },
+ "g_quant_numeric_0098": {
+  "nudge": "Correlation is covariance over the product of standard deviations, so compute the covariance with the combination first.",
+  "step": "Find the covariance of X with Z, and the variance of Z. Divide by the product of the standard deviations."
+ },
+ "g_quant_numeric_0099": {
+  "nudge": "The determinant of a transformed covariance matrix is the square of the transform's determinant times the original determinant.",
+  "step": "Compute the determinant of the transform matrix and the determinant of the covariance. Combine them with the square rule."
+ },
+ "g_quant_numeric_0100": {
+  "nudge": "For a bivariate normal, the conditional mean is linear in the conditioning value.",
+  "step": "Start from the mean of Y and add the correlation times the ratio of standard deviations times the deviation of x from its mean."
+ }
+}

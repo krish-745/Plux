@@ -1,0 +1,202 @@
+{
+ "g_quant_numeric_0001": {
+  "nudge": "Use the binomial theorem and pick out the term with the power of x asked for.",
+  "step": "Write the general term with the binomial coefficient, then the power of x and the power of the constant. Compute the coefficient for the power asked."
+ },
+ "g_quant_numeric_0002": {
+  "nudge": "Use the binomial theorem and pick out the term with the power of x asked for.",
+  "step": "Write the general term with the binomial coefficient, then the power of x and the power of the constant. Compute the coefficient for the power asked."
+ },
+ "g_quant_numeric_0003": {
+  "nudge": "Setting x equal to one gives the sum of all coefficients.",
+  "step": "Substitute x equal to one into the expression, then evaluate the bracket and raise it to the power."
+ },
+ "g_quant_numeric_0004": {
+  "nudge": "Find the value of k that makes the power of x zero in the general term.",
+  "step": "Write the general term, add the exponents of x, and set the total to zero. Compute the coefficient at that k."
+ },
+ "g_quant_numeric_0005": {
+  "nudge": "Recognise the sum as a binomial expansion with a specific base.",
+  "step": "Match the summand to the general term of a binomial expansion, then evaluate that expansion at the base."
+ },
+ "g_quant_numeric_0006": {
+  "nudge": "Differentiate the binomial expansion and set x equal to one.",
+  "step": "Multiply the expansion by x and differentiate with respect to x. Set x equal to one and evaluate with the power of two."
+ },
+ "g_quant_numeric_0007": {
+  "nudge": "Multiply the two expansions by adding the powers of x, then collect the term asked for.",
+  "step": "Pair each power from the first expansion with the complementary power from the second, and multiply their coefficients. Add the pairs."
+ },
+ "g_quant_numeric_0008": {
+  "nudge": "Write k squared as k times (k minus one) plus k, then use the standard sums.",
+  "step": "Split the sum into the two standard binomial sums. Evaluate each with the power of two and simplify."
+ },
+ "g_quant_numeric_0009": {
+  "nudge": "Find the number of factors of each term that gives a power of x of zero.",
+  "step": "Let j be the number of factors of the first term, then write the power of x as a linear function of j. Solve for the j that gives zero, then compute the coefficient."
+ },
+ "g_quant_numeric_0010": {
+  "nudge": "Use the binomial probability formula with the given parameters.",
+  "step": "Write the binomial coefficient, the success probability to the power of the count, and the failure probability to the remaining power. Multiply them."
+ },
+ "g_quant_numeric_0011": {
+  "nudge": "Standardise the value, then use the complement of the cumulative probability.",
+  "step": "Subtract the mean and divide by the standard deviation to get the z value. Use one minus the cumulative probability at that z."
+ },
+ "g_quant_numeric_0012": {
+  "nudge": "Use the Poisson probability formula for the count asked.",
+  "step": "Write the exponential term, the rate to the power of the count, and divide by the factorial of the count. Substitute the value of the exponential given."
+ },
+ "g_quant_numeric_0013": {
+  "nudge": "Use the complement of the probabilities of the small values.",
+  "step": "Find the probability of zero successes and of one success for the given parameters. Subtract their sum from one."
+ },
+ "g_quant_numeric_0014": {
+  "nudge": "Standardise both bounds, then use symmetry for the lower tail.",
+  "step": "Convert both endpoints to z values. Use the symmetry of the cumulative distribution to find the lower tail, then subtract."
+ },
+ "g_quant_numeric_0015": {
+  "nudge": "Use the complement of the probability of fewer than two events.",
+  "step": "Add the Poisson probabilities for zero and one events, then subtract the sum from one."
+ },
+ "g_quant_numeric_0016": {
+  "nudge": "Independent Poisson variables add their rates, so combine the rates first.",
+  "step": "Add the two rates to get the rate of the sum. Then sum the Poisson probabilities for the values up to the limit."
+ },
+ "g_quant_numeric_0017": {
+  "nudge": "Convert the two-sided deviation to a standard normal bound, then use the two tails.",
+  "step": "Divide the deviation by the standard deviation to get the z value. Double the upper tail beyond that z."
+ },
+ "g_quant_numeric_0018": {
+  "nudge": "Use the definition of conditional probability with the event for X at least one.",
+  "step": "Divide the probability of one by one minus the probability of zero. Use the given value of the exponential."
+ },
+ "g_quant_numeric_0019": {
+  "nudge": "Compute the standard error, then add the critical value times it to the sample mean.",
+  "step": "Divide the known standard deviation by the square root of the sample size. Multiply by the critical value and add to the mean."
+ },
+ "g_quant_numeric_0020": {
+  "nudge": "The margin of error is the critical value times the standard error.",
+  "step": "Divide the sample standard deviation by the square root of the sample size, then multiply by the t critical value."
+ },
+ "g_quant_numeric_0021": {
+  "nudge": "Compute the sample proportion and its standard error, then subtract the margin of error.",
+  "step": "Divide the successes by the trials. Find the standard error from the proportion and the sample size, multiply by the critical value, and subtract."
+ },
+ "g_quant_numeric_0022": {
+  "nudge": "Solve the margin of error inequality for the sample size, then round up.",
+  "step": "Rearrange z times sigma over the square root of n, at most E, for n. Square the bound, then round up to a whole number."
+ },
+ "g_quant_numeric_0023": {
+  "nudge": "Compute the sample mean and the sample standard deviation with denominator n minus one.",
+  "step": "Add the values and divide by the count for the mean. Compute the squared deviations, sum them, divide by one less than the count, and take the square root."
+ },
+ "g_quant_numeric_0024": {
+  "nudge": "Compute the two sample proportions and their standard error, then subtract the margin of error.",
+  "step": "Find each proportion from successes over trials. Find the standard error of the difference, multiply by the critical value, and subtract from the difference."
+ },
+ "g_quant_numeric_0025": {
+  "nudge": "Pool the variances, compute the standard error, then add the margin to the mean difference.",
+  "step": "Combine the two sample variances with weights equal to the degrees of freedom. Compute the standard error from the pooled variance and the sample sizes, then add the critical value times it."
+ },
+ "g_quant_numeric_0026": {
+  "nudge": "Compute the Wilson center and radius, then add the radius to the center.",
+  "step": "Find the center from the proportion and the squared critical value over the sample size. Find the radius from the square root term, then add it to the center."
+ },
+ "g_quant_numeric_0027": {
+  "nudge": "Scale the half-width of the first interval by the ratio of the critical values.",
+  "step": "Find the center from the endpoints, then the half-width. Multiply the half-width by the new critical value over the old one and add to the center."
+ },
+ "g_quant_numeric_0028": {
+  "nudge": "Compute the standard error and divide the difference from the null mean by it.",
+  "step": "Divide the known standard deviation by the square root of the sample size. Subtract the null mean from the sample mean and divide by the standard error."
+ },
+ "g_quant_numeric_0029": {
+  "nudge": "Use the null standard error for proportions in the test statistic.",
+  "step": "Find the sample proportion, then the standard error under the null value. Subtract the null proportion and divide by that standard error."
+ },
+ "g_quant_numeric_0030": {
+  "nudge": "Compute the z statistic, then compare its magnitude with the critical value.",
+  "step": "Divide the difference from the null mean by the standard error. Decide whether the magnitude exceeds the critical value, and enter the decision."
+ },
+ "g_quant_numeric_0031": {
+  "nudge": "Compute the combined standard error for two independent samples.",
+  "step": "Square each standard deviation over its sample size, add the two, and take the square root. Divide the difference of means by it."
+ },
+ "g_quant_numeric_0032": {
+  "nudge": "Find the sample mean that corresponds to the critical z value under the null.",
+  "step": "Compute the standard error under the null. Multiply the critical z value by it and add the null mean."
+ },
+ "g_quant_numeric_0033": {
+  "nudge": "Compute the z statistic and its two-sided p-value, then compare with alpha.",
+  "step": "Divide the difference from the null mean by the standard error. Find the two-sided p-value from the cumulative value, and compare it with the significance level."
+ },
+ "g_quant_numeric_0034": {
+  "nudge": "Find the boundary on the sample mean, then find the probability of exceeding it under the alternative.",
+  "step": "Compute the standard error and the rejection boundary from the critical z value. Standardise the boundary under the alternative mean and read the cumulative probability."
+ },
+ "g_quant_numeric_0035": {
+  "nudge": "Use the sample size formula for a one-sided z test with power.",
+  "step": "Add the two critical z values and multiply by sigma over the effect size. Square the result, then round up to a whole number."
+ },
+ "g_quant_numeric_0036": {
+  "nudge": "Compute the pooled proportion and its standard error for the two-proportion test.",
+  "step": "Add the successes and divide by the total trials for the pooled proportion. Find the standard error from it, then divide the difference of proportions by that standard error."
+ },
+ "g_quant_numeric_0037": {
+  "nudge": "For an upper-tailed test, the p value is the upper tail beyond the statistic.",
+  "step": "Subtract the cumulative value at the statistic from one."
+ },
+ "g_quant_numeric_0038": {
+  "nudge": "For a two-sided test, double the tail beyond the absolute value of the statistic.",
+  "step": "Take the absolute value of the statistic, find the upper tail, and double it."
+ },
+ "g_quant_numeric_0039": {
+  "nudge": "Compute the z statistic, then find the upper-tail p value.",
+  "step": "Divide the difference from the null mean by the standard error. Subtract the cumulative value at that z from one."
+ },
+ "g_quant_numeric_0040": {
+  "nudge": "Compute the z statistic, then double the tail beyond its absolute value.",
+  "step": "Divide the difference from the null mean by the standard error. Double the upper tail probability at the absolute value."
+ },
+ "g_quant_numeric_0041": {
+  "nudge": "Compute the z statistic for the proportion, then double the tail probability.",
+  "step": "Find the null standard error for the proportion. Divide the difference by it, then double the upper tail at the absolute value."
+ },
+ "g_quant_numeric_0042": {
+  "nudge": "For an exact binomial test, add the null probabilities of the outcomes at least as extreme.",
+  "step": "Compute the probability of each count at least as large as observed under the null. Add them up."
+ },
+ "g_quant_numeric_0043": {
+  "nudge": "Compute the z statistic from the difference of means and the combined standard error, then double the tail.",
+  "step": "Find the standard error of the difference, then divide the difference of means by it. Double the upper tail beyond the statistic."
+ },
+ "g_quant_numeric_0044": {
+  "nudge": "Adjust the single p value for the number of tests, capping at one.",
+  "step": "Find the unadjusted two-sided p value. Multiply by the number of tests, and cap the result at one."
+ },
+ "g_quant_numeric_0045": {
+  "nudge": "Find which outcomes are at least as far from the centre as the observed one, then add their probabilities.",
+  "step": "Identify the counts at least two away from the centre. Add their null binomial probabilities."
+ },
+ "g_quant_numeric_0046": {
+  "nudge": "Compute the centred sums of squares and cross-products, then take their ratio.",
+  "step": "Subtract the product of the sums over n from the cross-sum, and the square of the x sum over n from the x squared sum. Divide the first by the second."
+ },
+ "g_quant_numeric_0047": {
+  "nudge": "Find the slope first, then use the means to get the intercept.",
+  "step": "Compute the slope from the summary sums. Compute the means of x and y, then subtract the slope times the mean of x from the mean of y."
+ },
+ "g_quant_numeric_0048": {
+  "nudge": "Compute the slope and intercept from the data, then substitute the new x value.",
+  "step": "Compute the slope from the centred cross-products over the centred squared sums. Find the intercept from the means, then evaluate the line at the given x."
+ },
+ "g_quant_numeric_0049": {
+  "nudge": "Regression through the origin uses the sum of xy over the sum of x squared.",
+  "step": "Divide the cross-sum of x times y by the sum of x squared."
+ },
+ "g_quant_numeric_0050": {
+  "nudge": "The normal equations decouple when the regressors sum to zero, so each coefficient is found separately.",
+  "step": "Check that the regressors have zero sums and zero cross-products. Then compute each coefficient, and substitute the point asked for into the fitted equation."
+ }
+}

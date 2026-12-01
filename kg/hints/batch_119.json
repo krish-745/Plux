@@ -1,0 +1,202 @@
+{
+ "g_quant_numeric_0101": {
+  "nudge": "For a bivariate normal, the conditional variance is the marginal variance times one minus the squared correlation.",
+  "step": "Square the standard deviation of the target, and multiply by one minus the square of the correlation."
+ },
+ "g_quant_numeric_0102": {
+  "nudge": "The variance of a linear combination is the quadratic form of the covariance matrix with the weights.",
+  "step": "Square each weight times its variance, add the squared second weight times its variance, and add twice the product of the weights times the covariance."
+ },
+ "g_quant_numeric_0103": {
+  "nudge": "The conditional mean is the mean of Y plus the regression coefficient times the deviation of x.",
+  "step": "Divide the covariance by the variance of X to get the coefficient. Multiply by the deviation of x from its mean and add to the mean of Y."
+ },
+ "g_quant_numeric_0104": {
+  "nudge": "The conditional variance is the Schur complement: the variance of Y minus the squared covariance over the variance of X.",
+  "step": "Square the covariance, divide by the variance of X, and subtract from the variance of Y."
+ },
+ "g_quant_numeric_0105": {
+  "nudge": "The conditional distribution of Y given X is normal, with a mean and variance from the regression formulas.",
+  "step": "Compute the conditional mean and standard deviation at the given x. Standardise the threshold and take the upper tail from the cumulative value."
+ },
+ "g_quant_numeric_0106": {
+  "nudge": "The conditional mean of one variable given two others uses the regression weights from the covariance matrix.",
+  "step": "Solve the two-by-two covariance system for the weights on the conditioning variables. Add the weighted deviations of the conditioning variables to the mean."
+ },
+ "g_quant_numeric_0107": {
+  "nudge": "The conditional variance given two variables is the Schur complement of the covariance matrix.",
+  "step": "Solve the two-by-two covariance system for the weights, then subtract the weighted covariance from the diagonal entry."
+ },
+ "g_quant_numeric_0108": {
+  "nudge": "In the precision parameterisation, the conditional variance is the reciprocal of the diagonal precision entry.",
+  "step": "Read the diagonal entry for the target variable from the precision matrix, then take its reciprocal."
+ },
+ "g_quant_numeric_0109": {
+  "nudge": "Eigenvalues of a two-by-two symmetric matrix solve a quadratic built from its trace and determinant.",
+  "step": "Compute the trace and the determinant. Find the roots of the quadratic and take the larger one."
+ },
+ "g_quant_numeric_0110": {
+  "nudge": "The eigenvalues of a two-by-two symmetric matrix are half the trace plus or minus a root of the difference squared plus four times the off-diagonal squared.",
+  "step": "Compute the trace and the root term. Take the smaller of the two values."
+ },
+ "g_quant_numeric_0111": {
+  "nudge": "The eigenvector solves the homogeneous system with the matrix minus the eigenvalue times the identity.",
+  "step": "Find the larger eigenvalue from the trace and determinant, then solve the first row of the system for the ratio of the components."
+ },
+ "g_quant_numeric_0112": {
+  "nudge": "The spectral condition number is the ratio of the largest to the smallest eigenvalue.",
+  "step": "Find both eigenvalues from the trace and determinant, then divide the larger by the smaller."
+ },
+ "g_quant_numeric_0113": {
+  "nudge": "The eigenvalues of a two-by-two symmetric matrix are half the trace plus or minus a root of the discriminant.",
+  "step": "Compute the trace and determinant, then the discriminant. Take the larger root."
+ },
+ "g_quant_numeric_0114": {
+  "nudge": "The eigenvalues of a two-by-two symmetric matrix are the roots of its characteristic quadratic.",
+  "step": "Write the quadratic with the trace and determinant, then take the smaller root."
+ },
+ "g_quant_numeric_0115": {
+  "nudge": "The spectral decomposition of a symmetric matrix combines each eigenvalue with the outer product of its normalised eigenvector.",
+  "step": "Normalise the eigenvectors, then sum each eigenvalue times the square of the first component of its eigenvector."
+ },
+ "g_quant_numeric_0116": {
+  "nudge": "Eigenvalues of a polynomial in a matrix are the same polynomial applied to the eigenvalues.",
+  "step": "Find the eigenvalues of the base matrix, apply the polynomial to each, and take the largest."
+ },
+ "g_quant_numeric_0117": {
+  "nudge": "Write the matrix as a rank-one term plus a multiple of the identity, which shifts the eigenvalues.",
+  "step": "Identify the vector whose outer product gives the rank-one part, then find its squared length. Add the identity shift."
+ },
+ "g_quant_numeric_0118": {
+  "nudge": "Singular values are the square roots of the eigenvalues of the transpose times the matrix.",
+  "step": "Compute the transpose times the matrix. If the columns are orthogonal, the product is diagonal, so take square roots of the diagonal."
+ },
+ "g_quant_numeric_0119": {
+  "nudge": "Singular values are the square roots of the eigenvalues of the transpose times the matrix.",
+  "step": "Compute the transpose times the matrix. If the columns are orthogonal, the product is diagonal, so take square roots of the diagonal. Pick the smaller value."
+ },
+ "g_quant_numeric_0120": {
+  "nudge": "A rank-one matrix has a single singular value equal to the product of the norms of its factors.",
+  "step": "Factor the matrix into a column vector times a row vector. Multiply the lengths of the two vectors."
+ },
+ "g_quant_numeric_0121": {
+  "nudge": "The condition number is the square root of the ratio of the largest to the smallest eigenvalue of the transpose times the matrix.",
+  "step": "Form the transpose times the matrix, find its eigenvalues from the trace and determinant, then take the square root of their ratio."
+ },
+ "g_quant_numeric_0122": {
+  "nudge": "Singular values are the square roots of the eigenvalues of the transpose times the matrix.",
+  "step": "Form the transpose times the matrix, find its trace and determinant, and take the larger root. Take the square root."
+ },
+ "g_quant_numeric_0123": {
+  "nudge": "Singular values are the square roots of the eigenvalues of the transpose times the matrix.",
+  "step": "Form the transpose times the matrix, find its trace and determinant, and take the larger root. Take the square root."
+ },
+ "g_quant_numeric_0124": {
+  "nudge": "The best rank-one approximation error in the Frobenius norm is the second singular value.",
+  "step": "Form the transpose times the matrix, find the smaller eigenvalue, and take its square root."
+ },
+ "g_quant_numeric_0125": {
+  "nudge": "The nuclear norm is the sum of the singular values, and its square is the trace of the transpose product plus twice the absolute determinant.",
+  "step": "Compute the trace of the transpose times the matrix and the absolute determinant. Add the trace to twice the determinant, then take the square root."
+ },
+ "g_quant_numeric_0126": {
+  "nudge": "The spectral norm is the largest singular value, the square root of the largest eigenvalue of the matrix times its transpose.",
+  "step": "Form the product of the matrix with its transpose, find the larger eigenvalue, and take its square root."
+ },
+ "g_quant_numeric_0127": {
+  "nudge": "Constrained minimisation of a quadratic over a line uses the Lagrangian and the point nearest the origin.",
+  "step": "Write the stationarity conditions, which make the minimiser proportional to the constraint's coefficients. Substitute into the constraint and find the minimum value."
+ },
+ "g_quant_numeric_0128": {
+  "nudge": "Maximise the product under a linear budget by setting the gradient proportional to the constraint gradient.",
+  "step": "Write the proportionality conditions, then use the constraint to find the optimal variables. Compute the product at that point."
+ },
+ "g_quant_numeric_0129": {
+  "nudge": "The Lagrange multiplier comes from the stationarity condition on one of the variables.",
+  "step": "Differentiate the Lagrangian with respect to one variable, set it to zero, and use the constraint to solve for the multiplier."
+ },
+ "g_quant_numeric_0130": {
+  "nudge": "The KKT conditions give proportional relations between the variables, which the constraint then fixes.",
+  "step": "Write the stationarity conditions, eliminate the multiplier to get a relation between the variables, and combine with the constraint."
+ },
+ "g_quant_numeric_0131": {
+  "nudge": "The multiplier is the ratio of the gradient of the objective to the gradient of the constraint at the optimum.",
+  "step": "Write the stationarity conditions, substitute into the constraint, and solve for the multiplier."
+ },
+ "g_quant_numeric_0132": {
+  "nudge": "The minimum distance from the origin to a plane is the squared offset over the squared norm of the normal.",
+  "step": "Write the minimiser as a multiple of the normal vector, then substitute into the constraint."
+ },
+ "g_quant_numeric_0133": {
+  "nudge": "Maximise a linear function over a circle using the normal direction, which gives the norm of the coefficient vector times the radius.",
+  "step": "The optimum point is proportional to the coefficient vector, with length the radius. Multiply the length of the coefficient vector by the radius."
+ },
+ "g_quant_numeric_0134": {
+  "nudge": "Minimise a weighted quadratic under a linear sum constraint using stationarity in each variable.",
+  "step": "Write each variable as a multiple of the multiplier divided by its weight, sum to the constraint, and solve for the minimum value."
+ },
+ "g_quant_numeric_0135": {
+  "nudge": "Shift the coordinates so that the target is at the origin, then apply the same weighted formula.",
+  "step": "Substitute the shifted variables into the constraint, then compute the minimum from the squared offset and the weights."
+ },
+ "g_quant_numeric_0136": {
+  "nudge": "The bid sits half the spread below the fair value.",
+  "step": "Halve the spread, then subtract it from the fair value."
+ },
+ "g_quant_numeric_0137": {
+  "nudge": "The half-spread is half the gap between ask and bid.",
+  "step": "Subtract the bid from the ask and divide by two."
+ },
+ "g_quant_numeric_0138": {
+  "nudge": "Each round trip earns the full spread on each share.",
+  "step": "Subtract the bid from the ask to get the spread per share, then multiply by the number of shares."
+ },
+ "g_quant_numeric_0139": {
+  "nudge": "Net P&L is the gross spread capture minus the fees on both fills.",
+  "step": "Subtract the bid from the ask for the spread per share, subtract two times the fee, and multiply by the number of shares."
+ },
+ "g_quant_numeric_0140": {
+  "nudge": "The relative spread is the full spread divided by the mid-price, expressed in basis points.",
+  "step": "Find the mid-price as the average of bid and ask, then divide the full spread by it and multiply by ten thousand."
+ },
+ "g_quant_numeric_0141": {
+  "nudge": "Track the cash flows from both trades and then mark the remaining inventory at the new fair value.",
+  "step": "Compute the net cash from the two trades, then the remaining long position. Mark that position at the new fair value and add."
+ },
+ "g_quant_numeric_0142": {
+  "nudge": "Compare the half-spread earned with the adverse move in fair value after the trade.",
+  "step": "Compute the spread per share as half the total spread, subtract the move in fair value, and multiply by the number of shares."
+ },
+ "g_quant_numeric_0143": {
+  "nudge": "Expected P&L is the upfront half-spread minus the probability-weighted adverse move.",
+  "step": "Multiply the probability of informed trades by the adverse move. Subtract that from half the spread."
+ },
+ "g_quant_numeric_0144": {
+  "nudge": "Solve the expected P&L equation for the total spread.",
+  "step": "Set half the spread minus the adverse selection cost equal to the target P&L. Solve for the spread and double it."
+ },
+ "g_quant_numeric_0145": {
+  "nudge": "The skew shifts the reservation price by the inventory term, then the ask adds half the spread.",
+  "step": "Compute the reservation price from fair value minus the skew times inventory. Add half the spread."
+ },
+ "g_quant_numeric_0146": {
+  "nudge": "A short position raises the reservation price, and the bid subtracts half the spread.",
+  "step": "Compute the reservation price from fair value minus the skew times the negative inventory. Subtract half the spread."
+ },
+ "g_quant_numeric_0147": {
+  "nudge": "The reservation price shifts down by the skew times the inventory.",
+  "step": "Multiply the skew by the inventory and subtract it from fair value."
+ },
+ "g_quant_numeric_0148": {
+  "nudge": "Update the inventory after the trade, then recompute the reservation price at the new fair value.",
+  "step": "Subtract the units sold from the inventory. Compute the new reservation price, then subtract half the spread for the bid."
+ },
+ "g_quant_numeric_0149": {
+  "nudge": "The inventory shift is gamma times sigma squared times tau times the inventory, subtracted from fair value.",
+  "step": "Multiply the risk aversion, the variance, the time horizon, and the inventory. Subtract the result from fair value, then add half the spread for the ask."
+ },
+ "g_quant_numeric_0150": {
+  "nudge": "Track the two fills at the skewed prices, using the inventory after the first fill for the second.",
+  "step": "Compute the first ask from fair value, the skew times the starting inventory, and half the spread. Compute the second bid from the new inventory. Multiply the number of units by the difference of prices."
+ }
+}
