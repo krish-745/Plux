@@ -2,3 +2,9 @@
 !.gitignore
 !table.md
 !results.json
+!share020/
+!share020/table.md
+!share020/results.json
+!unlimited/
+!unlimited/table.md
+!unlimited/results.json

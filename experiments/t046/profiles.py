@@ -31,9 +31,11 @@ class StudentProfile:
     weekly_slots: int
 
 
-def compute_weekly_slots(real_hours_per_week: float, pace: float) -> int:
-    """B = floor(60 * hours * 0.10 * pace / 2)."""
-    return math.floor(60.0 * real_hours_per_week * 0.10 * pace / 2.0)
+def compute_weekly_slots(
+    real_hours_per_week: float, pace: float, revision_share: float = 0.10
+) -> int:
+    """B = floor(60 * hours * revision_share * pace / 2)."""
+    return math.floor(60.0 * real_hours_per_week * revision_share * pace / 2.0)
 
 
 def daily_slot_schedule(weekly_slots: int) -> tuple[int, ...]:

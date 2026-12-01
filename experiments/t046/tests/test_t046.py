@@ -438,3 +438,38 @@ def test_full_run_budget():
             arm_seed_rows = [r for r in exp.rows if r.seed == seed and r.arm == arm]
             assert len(arm_seed_rows) == 132
             assert sum(r.card_days_total for r in arm_seed_rows) == 532_224
+
+
+def test_post_hoc_capacity_flags():
+    """Verify --revision-share and --unlimited flags preserve holiday/miss rules
+    and leave the default 0.10 schedule unchanged."""
+    p = StudentProfile(anon_idx=0, half_life_days=14.0, pace=1.0, real_hours_per_week=7.0, weekly_slots=21)
+    h0, m0, a0, n0 = build_calendar(p, seed=46, revision_share=0.10, unlimited=False)
+    h20, m20, a20, n20 = build_calendar(p, seed=46, revision_share=0.20, unlimited=False)
+    hu, mu, au, nu = build_calendar(p, seed=46, revision_share=0.10, unlimited=True)
+
+    assert h0 == h20 == hu
+    assert m0 == m20 == mu
+    for d in range(1, 169):
+        if h0 <= d <= h0 + 13 or m0[d]:
+            assert a0[d] == 0 and a20[d] == 0 and au[d] == 0
+        else:
+            assert a0[d] == 3 and n0[d] == 3
+            assert a20[d] == 6 and n20[d] == 6
+            assert au[d] == -1 and nu[d] == -1
+
+    # In unlimited mode, all 24 cards due on day 1 are served on day 1 (when day 1 is active)
+    avail_u = {d: (-1 if d == 1 else 0) for d in range(1, 5)}
+    res_u = simulate_arm(
+        profile=p,
+        seed=46,
+        arm_name="ladder",
+        card_half_lives=np.full(24, 100.0),
+        avail_slots=avail_u,
+        nominal_slots=avail_u,
+        fitted_scale=1.0,
+        eval_days=4,
+        answer_override=lambda c, d: (0.0, 0.0),
+    )
+    assert res_u.reviews_completed == 24
+

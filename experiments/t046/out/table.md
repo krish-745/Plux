@@ -1,20 +1,21 @@
 # T046 Review-Timing Results (Simulated Students)
 
-> **Simulated students only.** All numbers below come from the frozen T046 two-trace memory simulation (`experiments/t046/SPEC.md`) on the 132 dev profiles. False Proven is not measured here.
+> **Simulated students only.** All numbers below come from the T046 two-trace memory simulation (`experiments/t046/SPEC.md`) on the 132 dev profiles. False Proven is not measured here.
 
 - **Seeds:** 46, 146, 246 (132 simulated students x 3 seeds = 396 jobs, 1980 scored rows, 7,983,360 card-days)
-- **Runtime:** 4.06 s wall time on 8 worker processes
+- **Capacity setting:** revision_share = 0.10
+- **Runtime:** 3.29 s wall time on 8 worker processes
 - **Calibration cost (common pre-day-0 exercise, reported separately):** 72 reviews/student (28,512 total across 396 student-seeds)
 
 ## Overall Summary — 3-Seed Mean (Simulated Students)
 
-| Arm | p >= 0.85 | p >= 0.70 | Reviews / student / week | Actual reviews / student | Overdue card-days / student | Capacity util. |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `ladder` | 33.98% | 53.44% | 9.56 | 229.5 | 2065.6 | 75.76% |
-| `fsrs_default` | 26.93% | 44.31% | 8.91 | 213.8 | 1225.6 | 70.55% |
-| `fsrs_fitted` | 28.28% | 45.84% | 9.26 | 222.2 | 1441.5 | 73.33% |
-| `guarded_mix` | 30.02% | 49.07% | 9.23 | 221.5 | 1603.9 | 73.11% |
-| `one_rung_limit` | 32.13% | 51.66% | 9.51 | 228.2 | 1833.8 | 75.32% |
+| Arm | p >= 0.85 | p >= 0.70 | Reviews / student / week | Actual reviews / student | Matched-load: p >= 0.85 per review (cd/rev) | Overdue card-days / student | Capacity util. |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `ladder` | 33.98% | 53.44% | 9.56 | 229.5 | 0.148% (5.97) | 2065.6 | 75.76% |
+| `fsrs_default` | 26.93% | 44.31% | 8.91 | 213.8 | 0.126% (5.08) | 1225.6 | 70.55% |
+| `fsrs_fitted` | 28.28% | 45.84% | 9.26 | 222.2 | 0.127% (5.14) | 1441.5 | 73.33% |
+| `guarded_mix` | 30.02% | 49.07% | 9.23 | 221.5 | 0.136% (5.47) | 1603.9 | 73.11% |
+| `one_rung_limit` | 32.13% | 51.66% | 9.51 | 228.2 | 0.141% (5.68) | 1833.8 | 75.32% |
 
 ## Per-Seed Breakdown (Simulated Students)
 

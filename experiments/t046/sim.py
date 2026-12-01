@@ -26,7 +26,7 @@ from experiments.t046.memory import (
     trace_review,
 )
 from experiments.t046.policies import ARM_NAMES, make_policy
-from experiments.t046.profiles import StudentProfile, daily_slot_schedule
+from experiments.t046.profiles import StudentProfile, compute_weekly_slots, daily_slot_schedule
 
 FROZEN_SEEDS: tuple[int, ...] = (46, 146, 246)
 N_CAL_CARDS = 24
@@ -93,14 +93,26 @@ def draw_card_half_lives(anon_idx: int, seed: int, phase: int, student_h: float,
 
 
 def build_calendar(
-    profile: StudentProfile, seed: int, eval_days: int = EVAL_DAYS
+    profile: StudentProfile,
+    seed: int,
+    eval_days: int = EVAL_DAYS,
+    revision_share: float = 0.10,
+    unlimited: bool = False,
 ) -> tuple[int, dict[int, bool], dict[int, int], dict[int, int]]:
-    """Build per-day attendance and slot schedule for days 1..eval_days."""
+    """Build per-day attendance and slot schedule for days 1..eval_days.
+
+    When `unlimited` is True, non-holiday/non-missed days use sentinel -1 (no capacity cap),
+    while holiday and missed days still get 0 slots.
+    """
     hol_rng = make_rng(seed, profile.anon_idx, PHASE_EVAL, DRAW_HOLIDAY)
     holiday_start = int(hol_rng.integers(HOLIDAY_START_MIN, HOLIDAY_START_MAX + 1))
     holiday_end = holiday_start + HOLIDAY_LENGTH - 1
 
-    week_sched = daily_slot_schedule(profile.weekly_slots)
+    if math.isclose(revision_share, 0.10, rel_tol=0.0, abs_tol=1e-12):
+        weekly_slots = profile.weekly_slots
+    else:
+        weekly_slots = compute_weekly_slots(profile.real_hours_per_week, profile.pace, revision_share)
+    week_sched = daily_slot_schedule(weekly_slots)
     is_missed: dict[int, bool] = {}
     avail_slots: dict[int, int] = {}
     nominal_slots: dict[int, int] = {}
@@ -109,7 +121,7 @@ def build_calendar(
         miss_rng = make_rng(seed, profile.anon_idx, PHASE_EVAL, DRAW_MISS, d)
         missed = bool(miss_rng.random() < MISS_PROB)
         is_missed[d] = missed
-        nom = week_sched[(d - 1) % 7]
+        nom = -1 if unlimited else week_sched[(d - 1) % 7]
         nominal_slots[d] = nom
         if (holiday_start <= d <= holiday_end) or missed:
             avail_slots[d] = 0
@@ -277,11 +289,14 @@ def simulate_arm(
             if d_due < day:
                 overdue_card_days += 1
 
-        # 2. Capacity
+        # 2. Capacity (avail == -1 means unlimited capacity on an active day)
         avail = avail_slots[day]
-        available_slots_total += avail
-        nominal_slots_total += nominal_slots[day]
-        if avail <= 0:
+        nom = nominal_slots[day]
+        if avail > 0:
+            available_slots_total += avail
+        if nom > 0:
+            nominal_slots_total += nom
+        if avail == 0:
             continue
 
         # 3. Due queue: oldest due date first, then card index
@@ -290,7 +305,8 @@ def simulate_arm(
             continue
         eligible.sort()
 
-        for due_before, c in eligible[:avail]:
+        to_serve = eligible if avail < 0 else eligible[:avail]
+        for due_before, c in to_serve:
             actual_gap = day - last_event_days[c]
             proposed_gap = due_before - last_event_days[c]
             actual_bins[gap_bin(actual_gap)] += 1
@@ -346,13 +362,19 @@ class StudentSeedResult:
 
 
 def run_student_seed_job(
-    profile: StudentProfile, seed: int, arms: Sequence[str] = ARM_NAMES
+    profile: StudentProfile,
+    seed: int,
+    arms: Sequence[str] = ARM_NAMES,
+    revision_share: float = 0.10,
+    unlimited: bool = False,
 ) -> StudentSeedResult:
     """Run one (student, seed) job: calibration fit once, then all requested arms."""
     student_h = draw_student_half_life(profile, seed)
     cal = run_calibration(profile, seed, student_h)
     eval_card_hs = draw_card_half_lives(profile.anon_idx, seed, PHASE_EVAL, student_h, N_EVAL_CARDS)
-    _hol_start, _is_missed, avail_slots, nominal_slots = build_calendar(profile, seed, EVAL_DAYS)
+    _hol_start, _is_missed, avail_slots, nominal_slots = build_calendar(
+        profile, seed, EVAL_DAYS, revision_share=revision_share, unlimited=unlimited
+    )
 
     answer_cache: dict[tuple[int, int], tuple[float, float]] = {}
     arm_results = tuple(
@@ -381,9 +403,9 @@ def _worker_init() -> None:
     os.environ["NUMEXPR_NUM_THREADS"] = "1"
 
 
-def _worker_job(args: tuple[StudentProfile, int, tuple[str, ...]]) -> StudentSeedResult:
-    profile, seed, arms = args
-    return run_student_seed_job(profile, seed, arms)
+def _worker_job(args: tuple[StudentProfile, int, tuple[str, ...], float, bool]) -> StudentSeedResult:
+    profile, seed, arms, revision_share, unlimited = args
+    return run_student_seed_job(profile, seed, arms, revision_share=revision_share, unlimited=unlimited)
 
 
 @dataclass(frozen=True)
@@ -400,11 +422,13 @@ def run_experiment(
     seeds: Sequence[int] = FROZEN_SEEDS,
     arms: Sequence[str] = ARM_NAMES,
     workers: int = 8,
+    revision_share: float = 0.10,
+    unlimited: bool = False,
 ) -> ExperimentResult:
     """Run all len(profiles) * len(seeds) jobs across `workers` processes."""
     t0 = time.perf_counter()
     arms_tuple = tuple(arms)
-    jobs = [(p, int(s), arms_tuple) for s in seeds for p in profiles]
+    jobs = [(p, int(s), arms_tuple, float(revision_share), bool(unlimited)) for s in seeds for p in profiles]
 
     if workers <= 1 or len(jobs) <= 1:
         _worker_init()

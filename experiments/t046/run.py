@@ -48,6 +48,17 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=0,
         help="Optional smoke-test limit on number of students (0 = all 132).",
     )
+    parser.add_argument(
+        "--revision-share",
+        type=float,
+        default=0.10,
+        help="Fraction of weekly hours allocated to revision (frozen SPEC.md default: 0.10).",
+    )
+    parser.add_argument(
+        "--unlimited",
+        action="store_true",
+        help="POST-HOC sensitivity: remove per-day capacity cap (attendance misses and holiday still apply).",
+    )
     return parser.parse_args(argv)
 
 
@@ -56,13 +67,29 @@ def main(argv: list[str] | None = None) -> int:
     seeds = tuple(int(tok.strip()) for tok in args.seeds.split(",") if tok.strip())
     if not seeds:
         raise ValueError("At least one seed must be provided.")
+    if args.revision_share <= 0:
+        raise ValueError("--revision-share must be > 0.")
 
     profiles = load_dev_profiles(args.cohort_root)
     if args.limit_students > 0:
         profiles = profiles[: args.limit_students]
 
-    exp = run_experiment(profiles=profiles, seeds=seeds, arms=ARM_NAMES, workers=args.workers)
-    results = aggregate_results(exp=exp, profiles=profiles, seeds=seeds, arms=ARM_NAMES)
+    exp = run_experiment(
+        profiles=profiles,
+        seeds=seeds,
+        arms=ARM_NAMES,
+        workers=args.workers,
+        revision_share=args.revision_share,
+        unlimited=args.unlimited,
+    )
+    results = aggregate_results(
+        exp=exp,
+        profiles=profiles,
+        seeds=seeds,
+        arms=ARM_NAMES,
+        revision_share=args.revision_share,
+        unlimited=args.unlimited,
+    )
     table_md = render_table_md(results)
 
     args.out.mkdir(parents=True, exist_ok=True)

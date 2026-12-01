@@ -58,18 +58,22 @@ def _summarize_rows(rows: Sequence[ArmJobResult]) -> dict:
     actual_bins = {b: sum(r.actual_gap_bins[b] for r in rows) for b in GAP_BIN_NAMES}
     proposed_bins = {b: sum(r.proposed_gap_bins[b] for r in rows) for b in GAP_BIN_NAMES}
 
+    recall_85 = cd_85 / cd_tot
+    revs_mean = revs_tot / n
     return {
         "n_students": n,
         "card_days_total": cd_tot,
-        "recall_ge_85": cd_85 / cd_tot,
+        "recall_ge_85": recall_85,
         "recall_ge_70": cd_70 / cd_tot,
         "reviews_per_student_week": float(np.mean([r.reviews_per_week for r in rows])),
-        "actual_reviews_mean": revs_tot / n,
+        "actual_reviews_mean": revs_mean,
         "actual_reviews_total": revs_tot,
+        "card_days_ge_85_per_review": cd_85 / revs_tot if revs_tot > 0 else 0.0,
+        "recall_ge_85_per_review": recall_85 / revs_mean if revs_mean > 0 else 0.0,
         "overdue_card_days_mean": overdue_tot / n,
         "overdue_card_days_total": overdue_tot,
-        "capacity_utilization": revs_tot / avail_tot if avail_tot > 0 else 0.0,
-        "nominal_utilization": revs_tot / nom_tot if nom_tot > 0 else 0.0,
+        "capacity_utilization": revs_tot / avail_tot if avail_tot > 0 else None,
+        "nominal_utilization": revs_tot / nom_tot if nom_tot > 0 else None,
         "actual_gap_bins": actual_bins,
         "proposed_gap_bins": proposed_bins,
     }
@@ -82,11 +86,16 @@ def _mean_across_seeds(per_seed_dicts: Sequence[dict]) -> dict:
         "recall_ge_70",
         "reviews_per_student_week",
         "actual_reviews_mean",
+        "card_days_ge_85_per_review",
+        "recall_ge_85_per_review",
         "overdue_card_days_mean",
-        "capacity_utilization",
-        "nominal_utilization",
     )
     out: dict = {key: sum(d[key] for d in per_seed_dicts) / k for key in scalar_keys}
+    for opt_key in ("capacity_utilization", "nominal_utilization"):
+        if all(d[opt_key] is not None for d in per_seed_dicts):
+            out[opt_key] = sum(d[opt_key] for d in per_seed_dicts) / k
+        else:
+            out[opt_key] = None
     out["card_days_per_seed"] = per_seed_dicts[0]["card_days_total"]
     out["actual_reviews_total_all_seeds"] = sum(d["actual_reviews_total"] for d in per_seed_dicts)
     out["overdue_card_days_total_all_seeds"] = sum(d["overdue_card_days_total"] for d in per_seed_dicts)
@@ -168,8 +177,11 @@ def aggregate_results(
     profiles: Sequence[StudentProfile],
     seeds: Sequence[int],
     arms: Sequence[str] = ARM_NAMES,
+    revision_share: float = 0.10,
+    unlimited: bool = False,
 ) -> dict:
     """Aggregate scored rows into frozen JSON structure (no raw student IDs)."""
+    is_post_hoc = bool(unlimited or not math.isclose(revision_share, 0.10, rel_tol=0.0, abs_tol=1e-12))
     slow_pace_set, fast_pace_set = map(set, split_pace_halves(profiles))
     all_ids = [p.anon_idx for p in profiles]
 
@@ -240,8 +252,30 @@ def aggregate_results(
             "per_seed": per_seed_p,
         }
 
+    post_hoc_block = (
+        {
+            "is_post_hoc": True,
+            "mode": "unlimited" if unlimited else f"revision_share={revision_share:.2f}",
+            "reason": (
+                "POST-HOC sensitivity added after seeing the frozen main table, because all arms "
+                "were budget-bound (1,200-2,100 overdue card-days out of 4,032). "
+                "Daily attendance misses (0.15) and 14-day holiday still apply."
+            ),
+        }
+        if is_post_hoc
+        else {
+            "is_post_hoc": False,
+            "mode": "frozen_main_run",
+            "reason": "Frozen SPEC.md protocol (revision_share=0.10, capped weekly slots).",
+        }
+    )
+
     return {
-        "note": "All results come from simulated students under the frozen T046 protocol (experiments/t046/SPEC.md). False Proven is unmeasured here.",
+        "note": (
+            "All results come from simulated students under the T046 protocol (experiments/t046/SPEC.md). "
+            "False Proven is unmeasured here."
+        ),
+        "post_hoc_sensitivity": post_hoc_block,
         "protocol": {
             "seeds": list(seeds),
             "arms": list(arms),
@@ -266,6 +300,8 @@ def aggregate_results(
                 "card_hl_log_sd": CARD_HL_LOG_SD,
             },
             "calendar": {
+                "revision_share": float(revision_share),
+                "unlimited_capacity": bool(unlimited),
                 "miss_prob": MISS_PROB,
                 "holiday_start_range": [HOLIDAY_START_MIN, HOLIDAY_START_MAX],
                 "holiday_length": HOLIDAY_LENGTH,
@@ -291,7 +327,9 @@ def aggregate_results(
     }
 
 
-def _pct(v: float) -> str:
+def _pct(v: float | None) -> str:
+    if v is None:
+        return "N/A (unlimited)"
     return f"{100.0 * v:.2f}%"
 
 
@@ -307,27 +345,50 @@ def render_table_md(results: dict) -> str:
     arms = proto["arms"]
     cal = results["calibration"]
     sd = cal["scale_distribution"]
+    ph = results.get("post_hoc_sensitivity", {})
+    is_post_hoc = bool(ph.get("is_post_hoc", False))
+
+    title = (
+        f"# T046 Review-Timing Results — POST-HOC Sensitivity ({ph.get('mode')}) (Simulated Students)"
+        if is_post_hoc
+        else "# T046 Review-Timing Results (Simulated Students)"
+    )
 
     lines: list[str] = [
-        "# T046 Review-Timing Results (Simulated Students)",
+        title,
         "",
-        "> **Simulated students only.** All numbers below come from the frozen T046 two-trace memory simulation (`experiments/t046/SPEC.md`) on the 132 dev profiles. False Proven is not measured here.",
+        "> **Simulated students only.** All numbers below come from the T046 two-trace memory simulation (`experiments/t046/SPEC.md`) on the 132 dev profiles. False Proven is not measured here.",
+    ]
+    if is_post_hoc:
+        lines.extend([
+            "",
+            f"> **POST-HOC SENSITIVITY ({ph.get('mode')}):** {ph.get('reason')}",
+        ])
+
+    cap_desc = (
+        "unlimited on active days (attendance misses & holiday still apply)"
+        if proto["calendar"]["unlimited_capacity"]
+        else f"revision_share = {proto['calendar']['revision_share']:.2f}"
+    )
+    lines.extend([
         "",
         f"- **Seeds:** {', '.join(str(s) for s in seeds)} ({proto['n_students']} simulated students x {len(seeds)} seeds = {rt['completed_jobs']} jobs, {rt['scored_rows']} scored rows, {rt['total_card_days']:,} card-days)",
+        f"- **Capacity setting:** {cap_desc}",
         f"- **Runtime:** {rt['elapsed_seconds']:.2f} s wall time on {rt['workers']} worker processes",
         f"- **Calibration cost (common pre-day-0 exercise, reported separately):** {cal['reviews_per_student']} reviews/student ({cal['total_calibration_reviews']:,} total across {cal['n_student_seeds']} student-seeds)",
         "",
         "## Overall Summary — 3-Seed Mean (Simulated Students)",
         "",
-        "| Arm | p >= 0.85 | p >= 0.70 | Reviews / student / week | Actual reviews / student | Overdue card-days / student | Capacity util. |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
-    ]
+        "| Arm | p >= 0.85 | p >= 0.70 | Reviews / student / week | Actual reviews / student | Matched-load: p >= 0.85 per review (cd/rev) | Overdue card-days / student | Capacity util. |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ])
 
     for arm in arms:
         m = results["arms"][arm]["overall"]["mean_across_seeds"]
         lines.append(
             f"| `{arm}` | {_pct(m['recall_ge_85'])} | {_pct(m['recall_ge_70'])} | "
             f"{m['reviews_per_student_week']:.2f} | {m['actual_reviews_mean']:.1f} | "
+            f"{100.0 * m['recall_ge_85_per_review']:.3f}% ({m['card_days_ge_85_per_review']:.2f}) | "
             f"{m['overdue_card_days_mean']:.1f} | {_pct(m['capacity_utilization'])} |"
         )
 
