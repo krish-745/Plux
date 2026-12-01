@@ -6,6 +6,7 @@ answering a block are pure code (NFR-01).
 
 from __future__ import annotations
 
+import os
 import threading
 import time
 import uuid
@@ -296,9 +297,11 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
                            "minutes": round(a.seconds / 60.0, 2)})
     out = w.submit_block(sid, topic, graded)
     try:
-        from prototype.api.engine2 import shadow
+        # T052: off by default until the hook leaves the request path (measured p95 1.2 s per submit).
+        if os.environ.get("ENGINE2_SHADOW") == "1":
+            from prototype.api.engine2 import shadow
 
-        shadow.record_submit(w, sid, topic, graded, body.answers, last_event, held_now)
+            shadow.record_submit(w, sid, topic, graded, body.answers, last_event, held_now)
     except Exception:
         import logging
 
