@@ -10,7 +10,8 @@
       {"ref": "graph_terminology"},
       {"ref": "graph_isomorphism"},
       {"id": "graph_types", "name": "Simple graphs, multigraphs, weighted and directed graphs", "source": "syllabus", "requires": ["graph_terminology"]},
-      {"ref": "graph_representation"},
+      {"ref": "adjacency_matrix"},
+      {"ref": "adjacency_list"},
       {"id": "incidence_matrix", "name": "Incidence matrix", "source": "syllabus", "requires": ["adjacency_matrix"]}
     ]},
     {"id": "gt_connectivity_colouring", "name": "Connectivity and colouring", "source": "syllabus", "children": [
@@ -28,7 +29,9 @@
       {"id": "graph_minors_wqo", "name": "Graph minors, the minor theorem and well-quasi-ordering", "source": "syllabus", "requires": ["kuratowski_wagner", "partial_orders"]}
     ]},
     {"id": "gt_shortest_paths", "name": "Shortest paths", "source": "syllabus", "children": [
-      {"ref": "shortest_paths"},
+      {"ref": "bfs_unweighted_shortest_path"},
+      {"ref": "dijkstra"},
+      {"ref": "bellman_ford"},
       {"ref": "floyd_warshall"}
     ]},
     {"id": "max_flow", "name": "Maximum flow", "source": "syllabus", "children": [

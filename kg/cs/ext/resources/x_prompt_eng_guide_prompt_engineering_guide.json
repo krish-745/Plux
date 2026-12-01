@@ -1,0 +1,1806 @@
+{
+ "course": {
+  "id": "x_prompt_eng_guide_prompt_engineering_guide",
+  "name": "Prompt Engineering Guide (DAIR.AI)",
+  "url": null,
+  "licence": null,
+  "item": "prompt_eng_guide:prompt-engineering-guide"
+ },
+ "resources": [
+  {
+   "id": "r_841313420e90",
+   "title": "agents.en",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/agents.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_841313420e90",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cec888a731f0",
+   "title": "components.en",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/agents/components.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_cec888a731f0",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.3
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da2f384387e1",
+   "title": "context engineering deep dive.en",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/agents/context-engineering-deep-dive.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_da2f384387e1",
+   "covers": [
+    {
+     "skill": "x_context_windows",
+     "w": 0.5
+    },
+    {
+     "skill": "x_system_prompts",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2600b74f59db",
+   "title": "context engineering.en",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/agents/context-engineering.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2600b74f59db",
+   "covers": [
+    {
+     "skill": "x_context_windows",
+     "w": 0.5
+    },
+    {
+     "skill": "x_system_prompts",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_08a8b7eece37",
+   "title": "deep agents.en",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/agents/deep-agents.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_08a8b7eece37",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.4
+    },
+    {
+     "skill": "x_agents_memory",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4368a429a4cf",
+   "title": "function calling.en",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/agents/function-calling.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_4368a429a4cf",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae51aeccec0a",
+   "title": "introduction.en",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/agents/introduction.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_ae51aeccec0a",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c773de9543de",
+   "title": "context caching.en",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/applications/context-caching.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_c773de9543de",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.5
+    },
+    {
+     "skill": "x_context_windows",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a21998ff32e6",
+   "title": "finetuning gpt4o.en",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/applications/finetuning-gpt4o.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_a21998ff32e6",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.6
+    },
+    {
+     "skill": "x_fine_tuning_sft",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_549d1808b334",
+   "title": "function calling.en",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/applications/function_calling.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_549d1808b334",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bafdc51c689a",
+   "title": "pf.en",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/applications/pf.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_bafdc51c689a",
+   "covers": [
+    {
+     "skill": "x_system_prompts",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13f2ba2fa694",
+   "title": "synthetic rag.en",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/applications/synthetic_rag.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_13f2ba2fa694",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4467927fce8e",
+   "title": "workplace casestudy.en",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/applications/workplace_casestudy.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_4467927fce8e",
+   "covers": [
+    {
+     "skill": "x_nlp_tasks_classification",
+     "w": 0.5
+    },
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_439159a24b7e",
+   "title": "4o image generation.en",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/guides/4o-image-generation.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_439159a24b7e",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_954e89b4a000",
+   "title": "context engineering guide.en",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/guides/context-engineering-guide.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_954e89b4a000",
+   "covers": [
+    {
+     "skill": "x_context_windows",
+     "w": 0.5
+    },
+    {
+     "skill": "x_system_prompts",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2d55b60ebbd4",
+   "title": "deep research.en",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/guides/deep-research.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2d55b60ebbd4",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    },
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5211b5055a2a",
+   "title": "optimizing prompts.en",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/guides/optimizing-prompts.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_5211b5055a2a",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.4
+    },
+    {
+     "skill": "x_system_prompts",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc14de726918",
+   "title": "reasoning llms.en",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/guides/reasoning-llms.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_cc14de726918",
+   "covers": [
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.5
+    },
+    {
+     "skill": "x_llm_as_judge",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ddfd4387a5eb",
+   "title": "introduction.en",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/introduction.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_ddfd4387a5eb",
+   "covers": [
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.4
+    },
+    {
+     "skill": "x_system_prompts",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d23b6ea6ddb",
+   "title": "basics.en",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/introduction/basics.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_6d23b6ea6ddb",
+   "covers": [
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.5
+    },
+    {
+     "skill": "x_system_prompts",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ce898b8ef2d",
+   "title": "elements.en",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/introduction/elements.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9ce898b8ef2d",
+   "covers": [
+    {
+     "skill": "x_system_prompts",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_076b88be2e83",
+   "title": "examples.en",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/introduction/examples.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_076b88be2e83",
+   "covers": [
+    {
+     "skill": "x_nlp_tasks_summarization",
+     "w": 0.3
+    },
+    {
+     "skill": "x_nlp_tasks_classification",
+     "w": 0.3
+    },
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1acbc783dc04",
+   "title": "settings.en",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/introduction/settings.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_1acbc783dc04",
+   "covers": [
+    {
+     "skill": "x_decoding_greedy_top_k_top_p_temperature",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_83a19982e27d",
+   "title": "tips.en",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/introduction/tips.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_83a19982e27d",
+   "covers": [
+    {
+     "skill": "x_system_prompts",
+     "w": 0.4
+    },
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95de3bf604c6",
+   "title": "chatgpt.en",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/models/chatgpt.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_95de3bf604c6",
+   "covers": [
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.4
+    },
+    {
+     "skill": "x_system_prompts",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_92f9add81997",
+   "title": "claude 3.en",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/models/claude-3.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_92f9add81997",
+   "covers": [
+    {
+     "skill": "x_model_choice",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_967f0b294179",
+   "title": "flan.en",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/models/flan.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_967f0b294179",
+   "covers": [
+    {
+     "skill": "x_instruction_tuning",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f303476fe4fa",
+   "title": "gemini pro.en",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/models/gemini-pro.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f303476fe4fa",
+   "covers": [
+    {
+     "skill": "x_context_windows",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a69df126f60",
+   "title": "gemini.en",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/models/gemini.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_8a69df126f60",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.4
+    },
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b66b48b7cde",
+   "title": "gemma.en",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/models/gemma.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9b66b48b7cde",
+   "covers": [
+    {
+     "skill": "positional_encoding",
+     "w": 0.3
+    },
+    {
+     "skill": "x_multi_head_attention",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_859d0eeecf4b",
+   "title": "gpt 4.en",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/models/gpt-4.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_859d0eeecf4b",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.3
+    },
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.3
+    },
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_83be216899b7",
+   "title": "kimi k2.5.en",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/models/kimi-k2.5.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_83be216899b7",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.5
+    },
+    {
+     "skill": "multimodal_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d8c02d4611c",
+   "title": "llama 3.en",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/models/llama-3.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_3d8c02d4611c",
+   "covers": [
+    {
+     "skill": "x_llm_fundamentals_pretraining",
+     "w": 0.4
+    },
+    {
+     "skill": "x_multi_head_attention",
+     "w": 0.3
+    },
+    {
+     "skill": "x_fine_tuning_dpo",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d52607f582a1",
+   "title": "llama.en",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/models/llama.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d52607f582a1",
+   "covers": [
+    {
+     "skill": "x_scaling_laws",
+     "w": 0.6
+    },
+    {
+     "skill": "x_llm_fundamentals_pretraining",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a22461f9b143",
+   "title": "mistral 7b.en",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/models/mistral-7b.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_a22461f9b143",
+   "covers": [
+    {
+     "skill": "x_llm_fundamentals_pretraining",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_58d23da1df5f",
+   "title": "mistral large.en",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/models/mistral-large.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_58d23da1df5f",
+   "covers": [
+    {
+     "skill": "x_context_windows",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_94f77f0244ef",
+   "title": "olmo.en",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/models/olmo.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_94f77f0244ef",
+   "covers": [
+    {
+     "skill": "x_llm_fundamentals_pretraining",
+     "w": 0.5
+    },
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f10d21c7de59",
+   "title": "phi 2.en",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/models/phi-2.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f10d21c7de59",
+   "covers": [
+    {
+     "skill": "x_llm_fundamentals_pretraining",
+     "w": 0.4
+    },
+    {
+     "skill": "x_scaling_laws",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb3d2bff79ff",
+   "title": "sora.en",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/models/sora.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_fb3d2bff79ff",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.5
+    },
+    {
+     "skill": "x_diffusion_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba015d2aa9e8",
+   "title": "notebooks.en",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/notebooks.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_ba015d2aa9e8",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a864528c1201",
+   "title": "jailbreaking llms.en",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/prompts/adversarial-prompting/jailbreaking-llms.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_a864528c1201",
+   "covers": [
+    {
+     "skill": "x_model_security",
+     "w": 0.5
+    },
+    {
+     "skill": "x_llm_evaluation_guardrails",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91df4e1d4625",
+   "title": "prompt injection.en",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/prompts/adversarial-prompting/prompt-injection.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_91df4e1d4625",
+   "covers": [
+    {
+     "skill": "x_prompt_injection",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb6fd205c935",
+   "title": "prompt leaking.en",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/prompts/adversarial-prompting/prompt-leaking.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_bb6fd205c935",
+   "covers": [
+    {
+     "skill": "x_prompt_injection",
+     "w": 0.6
+    },
+    {
+     "skill": "x_model_security",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d9533d13f7fd",
+   "title": "sentiment fewshot.en",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/prompts/classification/sentiment-fewshot.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d9533d13f7fd",
+   "covers": [
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_16ed7f65dfa9",
+   "title": "sentiment.en",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/prompts/classification/sentiment.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_16ed7f65dfa9",
+   "covers": [
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_07591d50f016",
+   "title": "infinite primes.en",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/prompts/creativity/infinite-primes.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_07591d50f016",
+   "covers": [
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02161045d416",
+   "title": "interdisciplinary.en",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/prompts/creativity/interdisciplinary.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_02161045d416",
+   "covers": [
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2af82c8e0930",
+   "title": "new words.en",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/prompts/creativity/new-words.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2af82c8e0930",
+   "covers": [
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5dbfc71a4a00",
+   "title": "rhymes.en",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/prompts/creativity/rhymes.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_5dbfc71a4a00",
+   "covers": [
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0486b79ffe5",
+   "title": "plato dialogue.en",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/prompts/evaluation/plato-dialogue.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f0486b79ffe5",
+   "covers": [
+    {
+     "skill": "x_llm_as_judge",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d05bc8ea243f",
+   "title": "extract models.en",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/prompts/information-extraction/extract-models.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d05bc8ea243f",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f0ff088c9b4",
+   "title": "composite functions.en",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/prompts/mathematics/composite-functions.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_4f0ff088c9b4",
+   "covers": [
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1abe91e55f7",
+   "title": "odd numbers.en",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/prompts/mathematics/odd-numbers.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d1abe91e55f7",
+   "covers": [
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da1e2ee215c4",
+   "title": "closed domain.en",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/prompts/question-answering/closed-domain.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_da1e2ee215c4",
+   "covers": [
+    {
+     "skill": "x_hallucination_detection",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90cdfbd1e63b",
+   "title": "open domain.en",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/prompts/question-answering/open-domain.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_90cdfbd1e63b",
+   "covers": [
+    {
+     "skill": "x_hallucination_detection",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d85f631e142",
+   "title": "science qa.en",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/prompts/question-answering/science-qa.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_1d85f631e142",
+   "covers": [
+    {
+     "skill": "question_answering",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd99a2cbc6af",
+   "title": "explain concept.en",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/prompts/text-summarization/explain-concept.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_cd99a2cbc6af",
+   "covers": [
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33e7e346cc7c",
+   "title": "identify hallucination.en",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/prompts/truthfulness/identify-hallucination.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_33e7e346cc7c",
+   "covers": [
+    {
+     "skill": "x_hallucination_detection",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8de82816526",
+   "title": "groq.en",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/research/groq.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f8de82816526",
+   "covers": [
+    {
+     "skill": "x_latency_vs_accuracy",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34cf93b88ea9",
+   "title": "guided cot.en",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/research/guided-cot.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_34cf93b88ea9",
+   "covers": [
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.6
+    },
+    {
+     "skill": "x_inference_optimization_distillation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_19a538bf7240",
+   "title": "infini attention.en",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/research/infini-attention.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_19a538bf7240",
+   "covers": [
+    {
+     "skill": "x_context_windows",
+     "w": 0.5
+    },
+    {
+     "skill": "x_self_attention",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c54a28bacc65",
+   "title": "llm agents.en",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/research/llm-agents.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_c54a28bacc65",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.4
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3dfe75f98edc",
+   "title": "llm reasoning.en",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/research/llm-reasoning.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_3dfe75f98edc",
+   "covers": [
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34798c9396d4",
+   "title": "llm recall.en",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/research/llm-recall.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_34798c9396d4",
+   "covers": [
+    {
+     "skill": "x_context_windows",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7cc7705db1c",
+   "title": "llm tokenization.en",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/research/llm-tokenization.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_a7cc7705db1c",
+   "covers": [
+    {
+     "skill": "x_tokenization_bpe_wordpiece",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f8f0da04554",
+   "title": "rag faithfulness.en",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/research/rag-faithfulness.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_8f8f0da04554",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.4
+    },
+    {
+     "skill": "x_hallucination_detection",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_101429f55372",
+   "title": "rag.en",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/research/rag.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_101429f55372",
+   "covers": [
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.7
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dcaa9d37c006",
+   "title": "rag hallucinations.en",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/research/rag_hallucinations.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_dcaa9d37c006",
+   "covers": [
+    {
+     "skill": "x_hallucination_detection",
+     "w": 0.4
+    },
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_111066f89add",
+   "title": "trustworthiness in llms.en",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/research/trustworthiness-in-llms.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_111066f89add",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_guardrails",
+     "w": 0.5
+    },
+    {
+     "skill": "x_hallucination_detection",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_146f0f68f9f2",
+   "title": "risks.en",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/risks.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_146f0f68f9f2",
+   "covers": [
+    {
+     "skill": "x_prompt_injection",
+     "w": 0.5
+    },
+    {
+     "skill": "x_model_security",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb0b0d58d87a",
+   "title": "adversarial.en",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/risks/adversarial.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_bb0b0d58d87a",
+   "covers": [
+    {
+     "skill": "x_prompt_injection",
+     "w": 0.7
+    },
+    {
+     "skill": "x_model_security",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be50959c9c41",
+   "title": "biases.en",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/risks/biases.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_be50959c9c41",
+   "covers": [
+    {
+     "skill": "x_bias_detection",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d10349421a4",
+   "title": "factuality.en",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/risks/factuality.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_1d10349421a4",
+   "covers": [
+    {
+     "skill": "x_hallucination_detection",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_161ffc024644",
+   "title": "activeprompt.en",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/techniques/activeprompt.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_161ffc024644",
+   "covers": [
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9d1ceb412fe",
+   "title": "art.en",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/techniques/art.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f9d1ceb412fe",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    },
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4d9d411f8c8",
+   "title": "consistency.en",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/techniques/consistency.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d4d9d411f8c8",
+   "covers": [
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_637d800c57e8",
+   "title": "cot.en",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/techniques/cot.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_637d800c57e8",
+   "covers": [
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_276aa1684459",
+   "title": "fewshot.en",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/techniques/fewshot.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_276aa1684459",
+   "covers": [
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4c49558d7495",
+   "title": "multimodalcot.en",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/techniques/multimodalcot.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_4c49558d7495",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.5
+    },
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a97f11c863e",
+   "title": "pal.en",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/techniques/pal.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_4a97f11c863e",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    },
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_26393f3a7700",
+   "title": "rag.en",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/techniques/rag.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_26393f3a7700",
+   "covers": [
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0f6bc67d6b4",
+   "title": "react.en",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/techniques/react.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e0f6bc67d6b4",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    },
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c62072a31922",
+   "title": "reflexion.en",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/techniques/reflexion.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_c62072a31922",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f80fe00f089",
+   "title": "tot.en",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/techniques/tot.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_1f80fe00f089",
+   "covers": [
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5c842f89cc8",
+   "title": "zeroshot.en",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/techniques/zeroshot.en.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f5c842f89cc8",
+   "covers": [
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

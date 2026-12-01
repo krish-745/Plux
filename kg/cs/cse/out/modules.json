@@ -403,15 +403,10 @@
     ],
     "sections": [
       {
-        "heading": "Conditional statements",
+        "heading": null,
         "micro": [
           "c_if_else",
-          "c_switch"
-        ]
-      },
-      {
-        "heading": "Loops",
-        "micro": [
+          "c_switch",
           "c_while_do_while",
           "c_for_loop",
           "c_break_continue",
@@ -768,12 +763,7 @@
         "micro": [
           "step_counting",
           "space_complexity",
-          "case_analysis"
-        ]
-      },
-      {
-        "heading": "Asymptotic notations",
-        "micro": [
+          "case_analysis",
           "big_o",
           "big_omega",
           "big_theta",
@@ -1066,24 +1056,14 @@
     ],
     "sections": [
       {
-        "heading": "Quadratic sorts",
+        "heading": null,
         "micro": [
           "bubble_sort",
           "selection_sort",
-          "insertion_sort"
-        ]
-      },
-      {
-        "heading": "n log n sorts",
-        "micro": [
+          "insertion_sort",
           "merge_sort",
           "quick_sort",
-          "heap_sort"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "heap_sort",
           "sort_properties"
         ]
       }
@@ -1113,12 +1093,7 @@
       {
         "heading": null,
         "micro": [
-          "graph_terminology"
-        ]
-      },
-      {
-        "heading": "Graph representations",
-        "micro": [
+          "graph_terminology",
           "adjacency_matrix",
           "adjacency_list"
         ]
@@ -1248,15 +1223,10 @@
     ],
     "sections": [
       {
-        "heading": "Binary search trees",
-        "micro": [
-          "bst_search_insert",
-          "bst_delete"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "bst_search_insert",
+          "bst_delete",
           "avl_rotations",
           "avl_insert_delete",
           "b_trees",
@@ -1357,16 +1327,11 @@
     ],
     "sections": [
       {
-        "heading": "Diodes",
+        "heading": null,
         "micro": [
           "pn_diode_zener",
           "rectifiers",
-          "clippers_clampers"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "clippers_clampers",
           "semiconductor_carriers"
         ]
       }
@@ -1468,20 +1433,10 @@
       {
         "heading": null,
         "micro": [
-          "base_conversion"
-        ]
-      },
-      {
-        "heading": "Combinational circuit design",
-        "micro": [
+          "base_conversion",
           "encoders_decoders",
           "mux_demux",
-          "combinational_design_process"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "combinational_design_process",
           "sequential_intro_ee"
         ]
       }
@@ -1581,20 +1536,10 @@
         "micro": [
           "lsrw_skills",
           "phonetics_sounds",
-          "rhythm_intonation"
-        ]
-      },
-      {
-        "heading": "Grammar",
-        "micro": [
+          "rhythm_intonation",
           "sentence_construction_agreement",
           "tenses",
-          "active_passive_voice"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "active_passive_voice",
           "advanced_vocabulary",
           "persuasion_negotiation"
         ]
@@ -1656,15 +1601,10 @@
     ],
     "sections": [
       {
-        "heading": "Listening and reading",
-        "micro": [
-          "active_listening",
-          "reading_comprehension"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "active_listening",
+          "reading_comprehension",
           "summarisation_precis",
           "business_letters",
           "cv_resume",
@@ -1731,7 +1671,7 @@
     "requires_micro": [],
     "sections": [
       {
-        "heading": "Limits and continuity of one-variable functions",
+        "heading": null,
         "micro": [
           "limit_epsilon_delta",
           "continuity_one_var"
@@ -1773,12 +1713,7 @@
           "tangent_plane_normal",
           "multivariable_chain_rule",
           "jacobians",
-          "taylor_two_var"
-        ]
-      },
-      {
-        "heading": "Extrema of functions of several variables",
-        "micro": [
+          "taylor_two_var",
           "critical_points_hessian_test",
           "lagrange_multipliers"
         ]
@@ -1849,12 +1784,7 @@
         "micro": [
           "vector_space_axioms",
           "span_linear_independence",
-          "basis_dimension"
-        ]
-      },
-      {
-        "heading": "Linear transformations",
-        "micro": [
+          "basis_dimension",
           "linear_map_definition",
           "range_null_space",
           "rank_nullity",
@@ -2083,20 +2013,10 @@
       {
         "heading": null,
         "micro": [
-          "sampling_distributions"
-        ]
-      },
-      {
-        "heading": "Parameter estimation",
-        "micro": [
+          "sampling_distributions",
           "point_estimation_unbiased",
           "maximum_likelihood",
-          "confidence_intervals"
-        ]
-      },
-      {
-        "heading": "Hypothesis testing",
-        "micro": [
+          "confidence_intervals",
           "hypotheses_errors",
           "test_normal_mean",
           "chi_square_tests"
@@ -2126,7 +2046,7 @@
     ],
     "sections": [
       {
-        "heading": "First-order ODEs",
+        "heading": null,
         "micro": [
           "separable_linear_first_order",
           "exact_equations_integrating_factor",
@@ -2223,15 +2143,10 @@
     ],
     "sections": [
       {
-        "heading": "Sheet metal working",
-        "micro": [
-          "sheet_development_cutting",
-          "soldering"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "sheet_development_cutting",
+          "soldering",
           "wood_pattern_making",
           "sand_moulding",
           "melting_pouring_solidification",
@@ -2289,15 +2204,10 @@
     "requires_micro": [],
     "sections": [
       {
-        "heading": "Conventional machining",
-        "micro": [
-          "lathe_operations",
-          "milling_indexing"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "lathe_operations",
+          "milling_indexing",
           "cnc_g_m_codes",
           "cnc_setup_offsets",
           "cnc_profile_job"
@@ -2439,12 +2349,7 @@
           "wedge_screw_friction",
           "belt_friction",
           "disk_bearing_friction",
-          "rolling_resistance"
-        ]
-      },
-      {
-        "heading": "Centroid and moment of inertia",
-        "micro": [
+          "rolling_resistance",
           "centroids",
           "area_moment_of_inertia"
         ]
@@ -2480,12 +2385,7 @@
         "micro": [
           "normal_shear_stress",
           "stress_strain_relation",
-          "cauchy_formula"
-        ]
-      },
-      {
-        "heading": "Axial loading and torsion",
-        "micro": [
+          "cauchy_formula",
           "axially_loaded_members",
           "torsion_circular_shafts"
         ]
@@ -2873,24 +2773,14 @@
     ],
     "sections": [
       {
-        "heading": "Role of algorithms in computing and elementary data structures",
+        "heading": null,
         "micro": [
           "algorithm_specification",
-          "loop_invariants"
-        ]
-      },
-      {
-        "heading": "Asymptotic notations",
-        "micro": [
+          "loop_invariants",
           "big_o",
           "big_omega",
           "big_theta",
-          "growth_rate_ordering"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "growth_rate_ordering",
           "amortized_analysis"
         ]
       }
@@ -2964,28 +2854,13 @@
     ],
     "sections": [
       {
-        "heading": "Searching",
+        "heading": null,
         "micro": [
           "linear_search",
-          "binary_search"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
-          "huffman_encoding"
-        ]
-      },
-      {
-        "heading": "Binary search trees",
-        "micro": [
+          "binary_search",
+          "huffman_encoding",
           "bst_search_insert",
-          "bst_delete"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "bst_delete",
           "subset_sum_recursive",
           "linear_time_selection",
           "m_way_search_trees"
@@ -3021,24 +2896,14 @@
     ],
     "sections": [
       {
-        "heading": "Quadratic sorts",
+        "heading": null,
         "micro": [
           "bubble_sort",
           "selection_sort",
-          "insertion_sort"
-        ]
-      },
-      {
-        "heading": "n log n sorts",
-        "micro": [
+          "insertion_sort",
           "merge_sort",
           "quick_sort",
-          "heap_sort"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "heap_sort",
           "sort_properties"
         ]
       }
@@ -3169,20 +3034,10 @@
       {
         "heading": null,
         "micro": [
-          "brute_force"
-        ]
-      },
-      {
-        "heading": "Greedy algorithms",
-        "micro": [
+          "brute_force",
           "greedy_choice_property",
           "activity_selection",
-          "fractional_knapsack"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "fractional_knapsack",
           "branch_and_bound"
         ]
       }
@@ -3322,12 +3177,7 @@
         "micro": [
           "graph_colouring",
           "vertex_cover",
-          "travelling_salesman"
-        ]
-      },
-      {
-        "heading": "All-pairs shortest paths",
-        "micro": [
+          "travelling_salesman",
           "floyd_warshall",
           "relation_closures"
         ]
@@ -3499,17 +3349,12 @@
     ],
     "sections": [
       {
-        "heading": "Randomized algorithms",
+        "heading": null,
         "micro": [
           "las_vegas_monte_carlo",
           "randomized_quicksort",
           "karger_min_cut",
-          "primality_testing"
-        ]
-      },
-      {
-        "heading": "Approximation algorithms",
-        "micro": [
+          "primality_testing",
           "approximation_ratio",
           "vertex_cover_2_approx",
           "metric_tsp_approx"
@@ -3970,25 +3815,10 @@
       {
         "heading": null,
         "micro": [
-          "data_collection"
-        ]
-      },
-      {
-        "heading": "Data pre-processing",
-        "micro": [
+          "data_collection",
           "missing_values_outliers",
-          "feature_scaling_encoding"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
-          "exploratory_data_analysis"
-        ]
-      },
-      {
-        "heading": "Model development and evaluation",
-        "micro": [
+          "feature_scaling_encoding",
+          "exploratory_data_analysis",
           "train_test_split_cv",
           "classification_metrics",
           "regression_metrics",
@@ -4028,20 +3858,10 @@
       {
         "heading": null,
         "micro": [
-          "supervised_vs_unsupervised"
-        ]
-      },
-      {
-        "heading": "Classification techniques",
-        "micro": [
+          "supervised_vs_unsupervised",
           "knn_classifier",
           "decision_tree_intro",
-          "logistic_regression_intro"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "logistic_regression_intro",
           "linear_regression_intro",
           "kmeans_intro",
           "feature_selection",
@@ -4105,16 +3925,11 @@
     "requires_micro": [],
     "sections": [
       {
-        "heading": "Propositional logic",
+        "heading": null,
         "micro": [
           "connectives_truth_tables",
           "logical_equivalence",
-          "rules_of_inference"
-        ]
-      },
-      {
-        "heading": "Predicates and quantifiers",
-        "micro": [
+          "rules_of_inference",
           "quantifiers",
           "nested_quantifiers"
         ]
@@ -4178,21 +3993,11 @@
       {
         "heading": null,
         "micro": [
-          "set_operations"
-        ]
-      },
-      {
-        "heading": "Relations",
-        "micro": [
+          "set_operations",
           "relation_properties",
           "equivalence_relations",
           "partial_orders",
-          "relation_closures"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "relation_closures",
           "functions_discrete",
           "countability"
         ]
@@ -4491,12 +4296,7 @@
           "lp_formulation",
           "convex_sets_geometry",
           "lp_graphical_method",
-          "lp_standard_form"
-        ]
-      },
-      {
-        "heading": "Simplex methods",
-        "micro": [
+          "lp_standard_form",
           "simplex_algorithm",
           "big_m_two_phase",
           "revised_simplex",
@@ -4535,12 +4335,7 @@
         "micro": [
           "primal_dual",
           "dual_simplex",
-          "sensitivity_analysis"
-        ]
-      },
-      {
-        "heading": "Network LP problems",
-        "micro": [
+          "sensitivity_analysis",
           "transportation_problem",
           "assignment_problem",
           "tsp_as_lp"
@@ -4794,15 +4589,10 @@
     ],
     "sections": [
       {
-        "heading": "Context-sensitive languages",
-        "micro": [
-          "csg",
-          "linear_bounded_automata"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "csg",
+          "linear_bounded_automata",
           "turing_machine_basics",
           "recognizable_decidable",
           "tm_variants",
@@ -4882,23 +4672,13 @@
       {
         "heading": null,
         "micro": [
-          "time_space_complexity_tm"
-        ]
-      },
-      {
-        "heading": "Reducibility: P, NP, NP-complete and NP-hard",
-        "micro": [
+          "time_space_complexity_tm",
           "class_p",
           "class_np",
           "polynomial_reductions",
           "np_complete",
           "np_hard",
-          "clique_problem"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "clique_problem",
           "pspace_tqbf"
         ]
       }
@@ -5154,16 +4934,11 @@
     ],
     "sections": [
       {
-        "heading": "Transactions",
+        "heading": null,
         "micro": [
           "acid_properties",
           "serializability",
-          "concurrency_control_locking"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "concurrency_control_locking",
           "backup_recovery",
           "db_security_users",
           "query_optimization"
@@ -5202,20 +4977,10 @@
         "heading": null,
         "micro": [
           "oltp_vs_olap",
-          "dw_architecture"
-        ]
-      },
-      {
-        "heading": "Dimensional modelling",
-        "micro": [
+          "dw_architecture",
           "fact_dimension_tables",
           "star_snowflake_schema",
-          "olap_operations"
-        ]
-      },
-      {
-        "heading": "ETL processes",
-        "micro": [
+          "olap_operations",
           "etl_pipeline",
           "data_cleaning_integration"
         ]
@@ -5246,15 +5011,10 @@
     ],
     "sections": [
       {
-        "heading": "Data mining and analytics",
-        "micro": [
-          "data_mining_overview",
-          "association_rules_intro"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "data_mining_overview",
+          "association_rules_intro",
           "big_data_warehousing",
           "cloud_data_warehouse",
           "data_governance_quality"
@@ -5361,12 +5121,7 @@
           "heuristic_design",
           "greedy_best_first",
           "a_star_search",
-          "hill_climbing"
-        ]
-      },
-      {
-        "heading": "Adversarial search",
-        "micro": [
+          "hill_climbing",
           "minimax",
           "alpha_beta_pruning"
         ]
@@ -5430,24 +5185,14 @@
     ],
     "sections": [
       {
-        "heading": "Propositional logic for knowledge bases",
+        "heading": null,
         "micro": [
           "entailment_model_checking",
           "resolution_propositional",
-          "forward_backward_chaining"
-        ]
-      },
-      {
-        "heading": "First-order logic",
-        "micro": [
+          "forward_backward_chaining",
           "fol_representation",
           "unification",
-          "fol_inference"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "fol_inference",
           "classical_planning"
         ]
       }
@@ -5672,12 +5417,7 @@
         "micro": [
           "android_databases_content_providers",
           "android_networking",
-          "android_shell_integration"
-        ]
-      },
-      {
-        "heading": "Project development and deployment",
-        "micro": [
+          "android_shell_integration",
           "android_testing_debugging",
           "android_app_deployment"
         ]
@@ -5807,12 +5547,7 @@
       {
         "heading": null,
         "micro": [
-          "pipeline_basics"
-        ]
-      },
-      {
-        "heading": "Pipeline hazards",
-        "micro": [
+          "pipeline_basics",
           "structural_hazards",
           "data_hazards_forwarding",
           "control_hazards_branch_prediction"
@@ -5961,21 +5696,11 @@
         "micro": [
           "process_concept",
           "context_switching",
-          "process_creation"
-        ]
-      },
-      {
-        "heading": "CPU scheduling algorithms",
-        "micro": [
+          "process_creation",
           "scheduling_criteria",
           "fcfs_sjf_srtf",
           "priority_round_robin",
-          "multilevel_queue_scheduling"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "multilevel_queue_scheduling",
           "ipc"
         ]
       }
@@ -6309,20 +6034,10 @@
         "micro": [
           "multiplexing_ports",
           "udp",
-          "reliable_data_transfer"
-        ]
-      },
-      {
-        "heading": "TCP",
-        "micro": [
+          "reliable_data_transfer",
           "tcp_connection_management",
           "tcp_flow_control",
-          "tcp_congestion_control"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "tcp_congestion_control",
           "sctp"
         ]
       }
@@ -6583,15 +6298,10 @@
     ],
     "sections": [
       {
-        "heading": "Understanding machine learning",
-        "micro": [
-          "ml_definition_tasks",
-          "semi_supervised_learning"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "ml_definition_tasks",
+          "semi_supervised_learning",
           "overfitting_underfitting",
           "bias_variance_decomposition",
           "regularization_l1_l2"
@@ -6626,21 +6336,11 @@
     ],
     "sections": [
       {
-        "heading": "Single and multivariate linear regression",
-        "micro": [
-          "least_squares_normal_equation",
-          "linear_regression_gradient_descent"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
-          "nonlinear_regression"
-        ]
-      },
-      {
-        "heading": "Logistic regression",
-        "micro": [
+          "least_squares_normal_equation",
+          "linear_regression_gradient_descent",
+          "nonlinear_regression",
           "sigmoid_log_loss",
           "softmax_multiclass"
         ]
@@ -6682,25 +6382,10 @@
         "heading": null,
         "micro": [
           "knn",
-          "bayes_classifier"
-        ]
-      },
-      {
-        "heading": "Decision trees",
-        "micro": [
+          "bayes_classifier",
           "split_criteria",
-          "tree_pruning"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
-          "random_forest"
-        ]
-      },
-      {
-        "heading": "Support vector machines",
-        "micro": [
+          "tree_pruning",
+          "random_forest",
           "max_margin_classifier",
           "soft_margin_svm",
           "kernel_trick"
@@ -6731,16 +6416,11 @@
     ],
     "sections": [
       {
-        "heading": "k-means and variants",
+        "heading": null,
         "micro": [
           "kmeans_algorithm",
           "kmeans_init_choosing_k",
-          "kmedoids"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "kmedoids",
           "hierarchical_clustering",
           "cluster_evaluation"
         ]
@@ -6775,16 +6455,11 @@
     ],
     "sections": [
       {
-        "heading": "Data reduction",
+        "heading": null,
         "micro": [
           "pca",
           "lda_fisher",
-          "feature_selection_methods"
-        ]
-      },
-      {
-        "heading": "Ensemble learning",
-        "micro": [
+          "feature_selection_methods",
           "bagging",
           "boosting",
           "stacking_voting"
@@ -6818,15 +6493,10 @@
     ],
     "sections": [
       {
-        "heading": "Introduction to compilers",
-        "micro": [
-          "compiler_vs_interpreter",
-          "compiler_phases"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "compiler_vs_interpreter",
+          "compiler_phases",
           "tokens_lexemes_patterns",
           "lexer_from_automata",
           "lexer_conflict_resolution",
@@ -7004,12 +6674,7 @@
         "micro": [
           "basic_blocks_cfg",
           "local_optimizations",
-          "loop_invariant_code_motion"
-        ]
-      },
-      {
-        "heading": "Data-flow analysis",
-        "micro": [
+          "loop_invariant_code_motion",
           "reaching_definitions",
           "liveness_analysis",
           "available_expressions",
@@ -7225,12 +6890,7 @@
           "firewalls_ids",
           "tls_vpn",
           "email_security",
-          "social_network_security"
-        ]
-      },
-      {
-        "heading": "Cyber system security",
-        "micro": [
+          "social_network_security",
           "hardware_security",
           "mobile_security"
         ]
@@ -7268,29 +6928,14 @@
     ],
     "sections": [
       {
-        "heading": "Introduction: the big-data problem and linear algebra review",
-        "micro": [
-          "big_data_motivation",
-          "tensors_vectorization"
-        ]
-      },
-      {
-        "heading": "Single and multivariate linear regression",
-        "micro": [
-          "least_squares_normal_equation",
-          "linear_regression_gradient_descent"
-        ]
-      },
-      {
-        "heading": "Logistic regression",
-        "micro": [
-          "sigmoid_log_loss",
-          "softmax_multiclass"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "big_data_motivation",
+          "tensors_vectorization",
+          "least_squares_normal_equation",
+          "linear_regression_gradient_descent",
+          "sigmoid_log_loss",
+          "softmax_multiclass",
           "feature_engineering"
         ]
       }
@@ -7536,20 +7181,10 @@
       {
         "heading": null,
         "micro": [
-          "autoencoders"
-        ]
-      },
-      {
-        "heading": "Transformer",
-        "micro": [
+          "autoencoders",
           "self_attention",
           "positional_encoding",
-          "transformer_blocks"
-        ]
-      },
-      {
-        "heading": "Deep reinforcement learning",
-        "micro": [
+          "transformer_blocks",
           "mdp_basics",
           "q_learning",
           "dqn"
@@ -7582,15 +7217,10 @@
     ],
     "sections": [
       {
-        "heading": "Introduction to IoT",
-        "micro": [
-          "iot_predecessors",
-          "iot_architecture_layers"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "iot_predecessors",
+          "iot_architecture_layers",
           "sensor_types",
           "actuator_types",
           "iot_processing_topologies",
@@ -7766,15 +7396,10 @@
     ],
     "sections": [
       {
-        "heading": "Introduction to object-oriented programming",
-        "micro": [
-          "procedural_vs_oop",
-          "classes_objects_methods"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "procedural_vs_oop",
+          "classes_objects_methods",
           "defining_classes",
           "constructors_destructors",
           "object_lifecycle_memory",
@@ -7808,15 +7433,10 @@
     ],
     "sections": [
       {
-        "heading": "Encapsulation and data hiding",
-        "micro": [
-          "access_modifiers",
-          "getters_setters_invariants"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "access_modifiers",
+          "getters_setters_invariants",
           "inheritance_basics",
           "method_overloading",
           "method_overriding",
@@ -7882,20 +7502,10 @@
       {
         "heading": null,
         "micro": [
-          "solid_principles"
-        ]
-      },
-      {
-        "heading": "Design patterns",
-        "micro": [
+          "solid_principles",
           "singleton_pattern",
           "factory_pattern",
-          "observer_pattern"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "observer_pattern",
           "uml_class_diagrams"
         ]
       }
@@ -7987,15 +7597,10 @@
     "requires_micro": [],
     "sections": [
       {
-        "heading": "Introduction to agile computing",
-        "micro": [
-          "agile_manifesto",
-          "agile_vs_waterfall"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "agile_manifesto",
+          "agile_vs_waterfall",
           "scrum_roles",
           "scrum_artifacts",
           "scrum_events"
@@ -8027,15 +7632,10 @@
     ],
     "sections": [
       {
-        "heading": "Lean and Kanban",
-        "micro": [
-          "lean_principles",
-          "kanban_boards_wip"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "lean_principles",
+          "kanban_boards_wip",
           "tdd",
           "pair_programming",
           "continuous_integration_refactoring"
@@ -8467,22 +8067,12 @@
       {
         "heading": null,
         "micro": [
-          "grid_approximation"
-        ]
-      },
-      {
-        "heading": "Markov chain Monte Carlo",
-        "micro": [
+          "grid_approximation",
           "markov_chains_basics",
           "metropolis_hastings",
           "gibbs_sampling",
           "hamiltonian_monte_carlo",
-          "mcmc_diagnostics"
-        ]
-      },
-      {
-        "heading": "Programming Bayesian models in R and Stan",
-        "micro": [
+          "mcmc_diagnostics",
           "bayes_in_r",
           "stan_programming"
         ]
@@ -8575,16 +8165,11 @@
     ],
     "sections": [
       {
-        "heading": "Dimensional modelling",
+        "heading": null,
         "micro": [
           "fact_dimension_tables",
           "star_snowflake_schema",
-          "olap_operations"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "olap_operations",
           "data_cube_computation"
         ]
       }
@@ -8686,15 +8271,10 @@
     ],
     "sections": [
       {
-        "heading": "Decision trees",
-        "micro": [
-          "split_criteria",
-          "tree_pruning"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "split_criteria",
+          "tree_pruning",
           "bayes_classifier",
           "rule_based_classification",
           "dm_prediction_regression"
@@ -8725,16 +8305,11 @@
     ],
     "sections": [
       {
-        "heading": "k-means and variants",
+        "heading": null,
         "micro": [
           "kmeans_algorithm",
           "kmeans_init_choosing_k",
-          "kmedoids"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "kmedoids",
           "hierarchical_clustering",
           "dbscan"
         ]
@@ -8767,15 +8342,10 @@
     ],
     "sections": [
       {
-        "heading": "Outlier analysis",
-        "micro": [
-          "statistical_outliers",
-          "distance_density_outliers"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "statistical_outliers",
+          "distance_density_outliers",
           "web_mining",
           "spatial_temporal_mining",
           "text_mining_intro",
@@ -8809,15 +8379,10 @@
     ],
     "sections": [
       {
-        "heading": "Introduction to information retrieval",
-        "micro": [
-          "ir_terminology",
-          "ir_vs_ie"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "ir_terminology",
+          "ir_vs_ie",
           "tokenization_normalization",
           "inverted_index",
           "zipf_heaps_laws",
@@ -8859,26 +8424,11 @@
       {
         "heading": null,
         "micro": [
-          "boolean_model"
-        ]
-      },
-      {
-        "heading": "Vector space model",
-        "micro": [
+          "boolean_model",
           "tf_idf",
-          "cosine_similarity_ranking"
-        ]
-      },
-      {
-        "heading": "Probabilistic models",
-        "micro": [
+          "cosine_similarity_ranking",
           "binary_independence_model",
-          "bm25"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "bm25",
           "query_likelihood_lm",
           "lsi"
         ]
@@ -8946,12 +8496,7 @@
           "rocchio_classification",
           "naive_bayes_text",
           "knn_text",
-          "svm_text"
-        ]
-      },
-      {
-        "heading": "Document clustering",
-        "micro": [
+          "svm_text",
           "kmeans_documents",
           "hierarchical_document_clustering"
         ]
@@ -9022,12 +8567,7 @@
         "micro": [
           "pr_system_design",
           "decision_boundaries",
-          "distance_metrics"
-        ]
-      },
-      {
-        "heading": "Pattern extraction and preprocessing",
-        "micro": [
+          "distance_metrics",
           "pattern_representation",
           "pr_normalization_noise"
         ]
@@ -9235,19 +8775,9 @@
         "heading": null,
         "micro": [
           "imperative_paradigm",
-          "oop_paradigm_pl"
-        ]
-      },
-      {
-        "heading": "Logic programming",
-        "micro": [
+          "oop_paradigm_pl",
           "prolog_facts_rules",
-          "prolog_unification_backtracking"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "prolog_unification_backtracking",
           "multiparadigm_languages"
         ]
       }
@@ -9455,22 +8985,12 @@
       {
         "heading": null,
         "micro": [
-          "degree_distributions"
-        ]
-      },
-      {
-        "heading": "Random graph models",
-        "micro": [
+          "degree_distributions",
           "erdos_renyi",
           "preferential_attachment",
           "small_world",
           "stochastic_block_model",
-          "kronecker_graphs"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "kronecker_graphs",
           "evolving_networks"
         ]
       }
@@ -9537,19 +9057,9 @@
       {
         "heading": null,
         "micro": [
-          "graph_kernels_classification"
-        ]
-      },
-      {
-        "heading": "Community detection",
-        "micro": [
+          "graph_kernels_classification",
           "modularity",
-          "louvain_girvan_newman"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "louvain_girvan_newman",
           "k_core_degeneracy",
           "graph_partitioning"
         ]
@@ -9618,15 +9128,10 @@
     ],
     "sections": [
       {
-        "heading": "Opinion analysis on social networks",
+        "heading": null,
         "micro": [
           "contagion_opinion_formation",
-          "coordination_cooperation"
-        ]
-      },
-      {
-        "heading": "Dynamic networks, link prediction and social learning",
-        "micro": [
+          "coordination_cooperation",
           "link_prediction",
           "social_learning"
         ]
@@ -9657,15 +9162,10 @@
     ],
     "sections": [
       {
-        "heading": "Introduction to multimedia systems and data types",
-        "micro": [
-          "mm_data_types",
-          "mm_system_components"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "mm_data_types",
+          "mm_system_components",
           "image_representation",
           "audio_representation",
           "video_representation"
@@ -9704,16 +9204,11 @@
     ],
     "sections": [
       {
-        "heading": "Lossless compression",
+        "heading": null,
         "micro": [
           "entropy_information",
           "run_length_lzw",
-          "arithmetic_coding"
-        ]
-      },
-      {
-        "heading": "Lossy compression",
-        "micro": [
+          "arithmetic_coding",
           "dct_transform_coding",
           "jpeg",
           "audio_compression_mp3",
@@ -9754,29 +9249,14 @@
     ],
     "sections": [
       {
-        "heading": "Multimedia storage and retrieval",
+        "heading": null,
         "micro": [
           "mm_storage_media",
-          "content_based_retrieval"
-        ]
-      },
-      {
-        "heading": "Multimedia networking and streaming",
-        "micro": [
+          "content_based_retrieval",
           "streaming_protocols",
-          "mm_qos"
-        ]
-      },
-      {
-        "heading": "Synchronisation and interactivity",
-        "micro": [
+          "mm_qos",
           "timecodes_sync",
-          "hypermedia_interactive"
-        ]
-      },
-      {
-        "heading": "Applications and trends: VR and AR",
-        "micro": [
+          "hypermedia_interactive",
           "vr_ar_basics",
           "mm_security"
         ]
@@ -9919,12 +9399,7 @@
         "heading": null,
         "micro": [
           "vv_strategies",
-          "testing_methodologies"
-        ]
-      },
-      {
-        "heading": "Formal verification",
-        "micro": [
+          "testing_methodologies",
           "hoare_logic",
           "model_checking_intro",
           "smt_solvers"
@@ -10007,12 +9482,7 @@
         "micro": [
           "graph_laplacian",
           "spectral_partitioning",
-          "spectral_clustering"
-        ]
-      },
-      {
-        "heading": "Machine learning on graphs",
-        "micro": [
+          "spectral_clustering",
           "graph_ml_tasks",
           "handcrafted_graph_features"
         ]
@@ -10048,15 +9518,10 @@
     ],
     "sections": [
       {
-        "heading": "Shallow embeddings",
+        "heading": null,
         "micro": [
           "matrix_factorization_embeddings",
-          "random_walk_embeddings"
-        ]
-      },
-      {
-        "heading": "Graph neural networks",
-        "micro": [
+          "random_walk_embeddings",
           "message_passing",
           "gcn",
           "graphsage",
@@ -10096,18 +9561,13 @@
     ],
     "sections": [
       {
-        "heading": "Random graph models",
+        "heading": null,
         "micro": [
           "erdos_renyi",
           "preferential_attachment",
           "small_world",
           "stochastic_block_model",
-          "kronecker_graphs"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "kronecker_graphs",
           "evolving_networks",
           "deep_graph_generative_models"
         ]
@@ -10201,20 +9661,10 @@
       {
         "heading": null,
         "micro": [
-          "scoring_matrices"
-        ]
-      },
-      {
-        "heading": "Pairwise alignment",
-        "micro": [
+          "scoring_matrices",
           "needleman_wunsch",
           "smith_waterman",
-          "blast_heuristics"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "blast_heuristics",
           "multiple_sequence_alignment",
           "sequence_motifs"
         ]
@@ -10321,20 +9771,10 @@
         "heading": null,
         "micro": [
           "population_vs_sample",
-          "central_tendency_variability"
-        ]
-      },
-      {
-        "heading": "Hypothesis testing",
-        "micro": [
+          "central_tendency_variability",
           "hypotheses_errors",
           "test_normal_mean",
-          "chi_square_tests"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "chi_square_tests",
           "anova"
         ]
       }
@@ -10369,20 +9809,10 @@
         "heading": null,
         "micro": [
           "ts_components_stationarity",
-          "acf_pacf"
-        ]
-      },
-      {
-        "heading": "ARIMA family",
-        "micro": [
+          "acf_pacf",
           "ar_ma_models",
           "arima",
-          "sarima"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "sarima",
           "exponential_smoothing",
           "box_jenkins"
         ]
@@ -10518,15 +9948,10 @@
     ],
     "sections": [
       {
-        "heading": "Multi-dimensional data formation",
-        "micro": [
-          "acquisition_systems",
-          "acquisition_challenges"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "acquisition_systems",
+          "acquisition_challenges",
           "probabilistic_data_models",
           "linear_inverse_problems",
           "l1_l2_regularized_inversion",
@@ -10629,12 +10054,7 @@
       {
         "heading": null,
         "micro": [
-          "fourier_transform_basics"
-        ]
-      },
-      {
-        "heading": "Data pre-processing",
-        "micro": [
+          "fourier_transform_basics",
           "missing_values_outliers",
           "feature_scaling_encoding"
         ]
@@ -10668,23 +10088,13 @@
     ],
     "sections": [
       {
-        "heading": "Introduction and history",
-        "micro": [
-          "blockchain_history",
-          "decentralization_trust"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "blockchain_history",
+          "decentralization_trust",
           "crypto_hash_properties",
           "merkle_trees",
-          "blocks_chaining"
-        ]
-      },
-      {
-        "heading": "Consensus",
-        "micro": [
+          "blocks_chaining",
           "proof_of_work",
           "proof_of_stake",
           "bft_consensus"
@@ -10859,19 +10269,9 @@
         "micro": [
           "graph_terminology",
           "graph_isomorphism",
-          "graph_types"
-        ]
-      },
-      {
-        "heading": "Graph representations",
-        "micro": [
+          "graph_types",
           "adjacency_matrix",
-          "adjacency_list"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "adjacency_list",
           "incidence_matrix"
         ]
       }
@@ -10975,16 +10375,11 @@
     ],
     "sections": [
       {
-        "heading": "Shortest distance",
+        "heading": null,
         "micro": [
           "bfs_unweighted_shortest_path",
           "dijkstra",
-          "bellman_ford"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "bellman_ford",
           "floyd_warshall"
         ]
       }
@@ -11293,15 +10688,10 @@
     ],
     "sections": [
       {
-        "heading": "Estimation of parameter vectors",
-        "micro": [
-          "mv_mle",
-          "confidence_regions"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "mv_mle",
+          "confidence_regions",
           "hotelling_test",
           "manova",
           "covariance_tests"
@@ -11536,12 +10926,7 @@
         "micro": [
           "prompt_engineering",
           "retrieval_augmented_generation",
-          "multimodal_models"
-        ]
-      },
-      {
-        "heading": "Ethical considerations",
-        "micro": [
+          "multimodal_models",
           "bias_fairness_accountability",
           "genai_privacy_security"
         ]
@@ -11997,20 +11382,10 @@
         "heading": null,
         "micro": [
           "cloud_principles",
-          "cloud_deployment_models"
-        ]
-      },
-      {
-        "heading": "System models and architectures",
-        "micro": [
+          "cloud_deployment_models",
           "client_server_p2p",
           "middleware_distributed_objects",
-          "failure_timing_models"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "failure_timing_models",
           "cloud_economics_tco"
         ]
       }
@@ -12367,15 +11742,10 @@
     ],
     "sections": [
       {
-        "heading": "Introduction to unmanned aerial systems",
-        "micro": [
-          "uas_history_components",
-          "drone_types_missions"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "uas_history_components",
+          "drone_types_missions",
           "drone_flight_dynamics",
           "drone_data_links",
           "drone_sensors_payloads"
@@ -12479,12 +11849,7 @@
         "micro": [
           "area_study_route_design",
           "sensor_calibration",
-          "flight_operations"
-        ]
-      },
-      {
-        "heading": "Applications and challenges",
-        "micro": [
+          "flight_operations",
           "drone_application_domains",
           "drone_challenges"
         ]
@@ -12516,15 +11881,10 @@
     ],
     "sections": [
       {
-        "heading": "Cloud limits and the move to edge computing",
-        "micro": [
-          "cloud_latency_rtt_limits",
-          "edge_innovation_waves"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "cloud_latency_rtt_limits",
+          "edge_innovation_waves",
           "edge_architecture_models",
           "mobile_edge_computing",
           "edge_user_applications"
@@ -12562,12 +11922,7 @@
         "micro": [
           "logical_clocks",
           "clock_synchronization",
-          "distributed_snapshots"
-        ]
-      },
-      {
-        "heading": "Edge data centres and lightweight edge clouds",
-        "micro": [
+          "distributed_snapshots",
           "edge_data_centers",
           "lightweight_edge_clouds"
         ]
@@ -12707,12 +12062,7 @@
         "heading": null,
         "micro": [
           "ssid_channels_beacons",
-          "scanning_association"
-        ]
-      },
-      {
-        "heading": "Wireless communication technology and the physical layer",
-        "micro": [
+          "scanning_association",
           "spread_spectrum",
           "cdma_ofdm"
         ]
@@ -12751,12 +12101,7 @@
           "mac_protocols",
           "collision_free_protocols",
           "dcf_pcf",
-          "mac_management_power"
-        ]
-      },
-      {
-        "heading": "802.11 frame structure and WLAN services",
-        "micro": [
+          "mac_management_power",
           "wifi_frame_structure",
           "wlan_services"
         ]
@@ -12897,12 +12242,7 @@
           "protection_mechanisms",
           "access_control_models",
           "access_control_lists_capabilities",
-          "password_authentication"
-        ]
-      },
-      {
-        "heading": "Network security",
-        "micro": [
+          "password_authentication",
           "network_attacks",
           "firewalls_ids"
         ]
@@ -12938,16 +12278,11 @@
     ],
     "sections": [
       {
-        "heading": "Cryptography basics",
+        "heading": null,
         "micro": [
           "symmetric_crypto_basics",
           "public_key_basics",
-          "hashes_macs_signatures"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "hashes_macs_signatures",
           "ipsec",
           "tls_handshake_detail",
           "internet_app_privacy"
@@ -12980,17 +12315,12 @@
     ],
     "sections": [
       {
-        "heading": "Modular arithmetic",
+        "heading": null,
         "micro": [
           "divisibility_gcd",
           "modular_arithmetic_ops",
           "modular_inverse_crt",
-          "fermat_euler"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "fermat_euler",
           "finite_fields",
           "elliptic_curves_finite_fields",
           "projective_coordinates"
@@ -13164,12 +12494,7 @@
         "micro": [
           "rsa_signatures",
           "dsa_ecdsa",
-          "pki_certificates"
-        ]
-      },
-      {
-        "heading": "Key exchange",
-        "micro": [
+          "pki_certificates",
           "diffie_hellman",
           "authenticated_key_agreement"
         ]
@@ -13200,15 +12525,10 @@
     ],
     "sections": [
       {
-        "heading": "Introduction to big data",
-        "micro": [
-          "five_vs",
-          "bigdata_vs_traditional"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "five_vs",
+          "bigdata_vs_traditional",
           "bigdata_stack_components",
           "hdfs_yarn",
           "flink_storm_overview"
@@ -13274,15 +12594,10 @@
     ],
     "sections": [
       {
-        "heading": "Data processing with Hadoop",
-        "micro": [
-          "mapreduce_jobs",
-          "pig_workflows"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "mapreduce_jobs",
+          "pig_workflows",
           "spark_core_rdds",
           "spark_sql_dataframes",
           "spark_streaming"
@@ -13460,12 +12775,7 @@
         "micro": [
           "storage_formats",
           "acquisition_methods_tools",
-          "acquisition_validation_hashing"
-        ]
-      },
-      {
-        "heading": "Processing crime and incident scenes",
-        "micro": [
+          "acquisition_validation_hashing",
           "identifying_digital_evidence",
           "seizing_storing_evidence"
         ]
@@ -13535,12 +12845,7 @@
         "micro": [
           "software_hardware_tools",
           "tool_validation",
-          "password_recovery"
-        ]
-      },
-      {
-        "heading": "Unknown file formats and graphics files",
-        "micro": [
+          "password_recovery",
           "file_signatures_carving",
           "graphics_recovery_copyright"
         ]
@@ -13781,21 +13086,11 @@
         "micro": [
           "primal_dual_method",
           "shortest_paths_lp",
-          "min_cost_perfect_matching"
-        ]
-      },
-      {
-        "heading": "Maximum flow",
-        "micro": [
+          "min_cost_perfect_matching",
           "flow_networks",
           "ford_fulkerson_edmonds_karp",
           "max_flow_min_cut",
-          "push_relabel"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "push_relabel",
           "total_unimodularity"
         ]
       }

@@ -1,0 +1,225 @@
+{
+ "course": {
+  "id": "x_owasp_llm_top10_www_project_top_10_for_large_language_model_applications",
+  "name": "OWASP Top 10 for LLM Applications (2025)",
+  "url": null,
+  "licence": null,
+  "item": "owasp_llm_top10:www-project-top-10-for-large-language-model-applications"
+ },
+ "resources": [
+  {
+   "id": "r_0b6c84e994ed",
+   "title": "LLM01 PromptInjection",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/99f4395589bdbd120ae961f9cd179e79d7f9b27f/2_0_vulns/LLM01_PromptInjection.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0b6c84e994ed",
+   "covers": [
+    {
+     "skill": "x_prompt_injection",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bdfa1bcba757",
+   "title": "LLM02 SensitiveInformationDisclosure",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/99f4395589bdbd120ae961f9cd179e79d7f9b27f/2_0_vulns/LLM02_SensitiveInformationDisclosure.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_bdfa1bcba757",
+   "covers": [
+    {
+     "skill": "x_data_privacy",
+     "w": 0.6
+    },
+    {
+     "skill": "x_model_security",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6290f02114a",
+   "title": "LLM03 SupplyChain",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/99f4395589bdbd120ae961f9cd179e79d7f9b27f/2_0_vulns/LLM03_SupplyChain.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c6290f02114a",
+   "covers": [
+    {
+     "skill": "x_model_security",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ac96988fe81",
+   "title": "LLM04 DataModelPoisoning",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/99f4395589bdbd120ae961f9cd179e79d7f9b27f/2_0_vulns/LLM04_DataModelPoisoning.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3ac96988fe81",
+   "covers": [
+    {
+     "skill": "x_model_security",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fd0c4c63ede6",
+   "title": "LLM05 ImproperOutputHandling",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/99f4395589bdbd120ae961f9cd179e79d7f9b27f/2_0_vulns/LLM05_ImproperOutputHandling.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_fd0c4c63ede6",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_guardrails",
+     "w": 0.6
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e96b52b5f47b",
+   "title": "LLM06 ExcessiveAgency",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/99f4395589bdbd120ae961f9cd179e79d7f9b27f/2_0_vulns/LLM06_ExcessiveAgency.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e96b52b5f47b",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    },
+    {
+     "skill": "x_model_security",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea4005836b04",
+   "title": "LLM07 SystemPromptLeakage",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/99f4395589bdbd120ae961f9cd179e79d7f9b27f/2_0_vulns/LLM07_SystemPromptLeakage.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ea4005836b04",
+   "covers": [
+    {
+     "skill": "x_system_prompts",
+     "w": 0.6
+    },
+    {
+     "skill": "x_prompt_injection",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be1bf57ee64f",
+   "title": "LLM08 VectorAndEmbeddingWeaknesses",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/99f4395589bdbd120ae961f9cd179e79d7f9b27f/2_0_vulns/LLM08_VectorAndEmbeddingWeaknesses.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_be1bf57ee64f",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_546fdec266aa",
+   "title": "LLM09 Misinformation",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/99f4395589bdbd120ae961f9cd179e79d7f9b27f/2_0_vulns/LLM09_Misinformation.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_546fdec266aa",
+   "covers": [
+    {
+     "skill": "x_hallucination_detection",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25f5e3b9c530",
+   "title": "LLM10 UnboundedConsumption",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/99f4395589bdbd120ae961f9cd179e79d7f9b27f/2_0_vulns/LLM10_UnboundedConsumption.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_25f5e3b9c530",
+   "covers": [
+    {
+     "skill": "x_cost_optimization",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rate_limiter",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -7959,6 +7959,128 @@
     "picard_iteration": [
       "n_max02_ea9bb3_aed6a399"
     ],
+    "melting_pouring_solidification": [
+      "n_mex03_2a8bf4_225f2d69",
+      "n_mex03_2a8bf4_5d78fed9",
+      "n_mex03_9706fc_6bffaa17",
+      "n_mex03_9706fc_e1ef331e",
+      "n_mex03_9706fc_b3914026",
+      "n_mex03_a5555b_7996eddb",
+      "n_mex03_a5555b_a4533e8a",
+      "n_mex03_a5555b_2bdb668b",
+      "n_mex03_a5555b_780cc1ad",
+      "n_mex03_a5555b_e9fb52e4",
+      "n_mex03_a5555b_7408bbe8",
+      "n_mex03_a5555b_f6a36b89",
+      "n_mex03_a5555b_b984caeb"
+    ],
+    "sand_moulding": [
+      "n_mex03_2a8bf4_6f15ee59",
+      "n_mex03_2a8bf4_becc38d6",
+      "n_mex03_2a8bf4_3499de01",
+      "n_mex03_2a8bf4_c56cc271",
+      "n_mex03_8e7a91_bbf0e6d7",
+      "n_mex03_8e7a91_eeb78e93",
+      "n_mex03_8e7a91_27cb7876",
+      "n_mex03_9706fc_afcdae97",
+      "n_mex03_9706fc_6bffaa17",
+      "n_mex03_9706fc_9ab166f6",
+      "n_mex03_9706fc_3c509c2f",
+      "n_mex03_9706fc_1feea77d",
+      "n_mex03_a5555b_e04137c7",
+      "n_mex03_a5555b_89b253be",
+      "n_mex03_a5555b_21851fc6",
+      "n_mex03_a5555b_3c42dc47",
+      "n_mex03_a5555b_00756ae3",
+      "n_mex03_a5555b_5f224fce",
+      "n_mex03_a5555b_338c3e94",
+      "n_mex03_a5555b_3c613788",
+      "n_mex03_a5555b_a2122b51",
+      "n_mex03_a5555b_fddc5a89",
+      "n_mex03_a5555b_d262ceb3",
+      "n_mex03_a5555b_e07e02b9"
+    ],
+    "wood_pattern_making": [
+      "n_mex03_2a8bf4_becc38d6",
+      "n_mex03_2a8bf4_113383f1",
+      "n_mex03_2a8bf4_5d78fed9",
+      "n_mex03_9706fc_dcf763e2"
+    ],
+    "lathe_operations": [
+      "n_mex03_3afeea_7204162b",
+      "n_mex03_3afeea_5945122a",
+      "n_mex03_3afeea_a86db68b",
+      "n_mex03_3afeea_b0f9b948",
+      "n_mex03_c3d666_e81b083a",
+      "n_mex03_c3d666_f3bd97c3"
+    ],
+    "sheet_development_cutting": [
+      "n_mex03_3db2e9_4f32f3e0",
+      "n_mex03_3db2e9_72f52f19",
+      "n_mex03_3db2e9_c06503fe",
+      "n_mex03_3db2e9_48c527c3",
+      "n_mex03_3db2e9_ca6bec49",
+      "n_mex03_3db2e9_ad39948a",
+      "n_mex03_808b9e_53332a3d",
+      "n_mex03_808b9e_78fc6c87"
+    ],
+    "soldering": [
+      "n_mex03_3db2e9_ad39948a",
+      "n_mex03_3db2e9_ab6d5483",
+      "n_mex03_3db2e9_b1b8015f",
+      "n_mex03_3db2e9_2221933b",
+      "n_mex03_808b9e_53332a3d",
+      "n_mex03_808b9e_78fc6c87"
+    ],
+    "cnc_setup_offsets": [
+      "n_mex03_4da032_ff01ca27",
+      "n_mex03_4da032_94c6d230",
+      "n_mex03_c50365_75df021f"
+    ],
+    "cnc_profile_job": [
+      "n_mex03_4da032_ff01ca27",
+      "n_mex03_c50365_9d2e6c28"
+    ],
+    "cnc_g_m_codes": [
+      "n_mex03_4da032_94c6d230",
+      "n_mex03_c50365_75df021f",
+      "n_mex03_c50365_5ccf8e13",
+      "n_mex03_c50365_9d2e6c28"
+    ],
+    "milling_indexing": [
+      "n_mex03_4f4cd7_e762df2d",
+      "n_mex03_c3d666_e81b083a",
+      "n_mex03_c3d666_9014f286"
+    ],
+    "weld_joint_types": [
+      "n_mex03_5bb4ea_7ca8a449",
+      "n_mex03_c48d2f_c0d28230",
+      "n_mex03_c48d2f_acf40eff"
+    ],
+    "casting_defects": [
+      "n_mex03_9706fc_b3914026",
+      "n_mex03_a5555b_d839020d",
+      "n_mex03_a5555b_e04137c7",
+      "n_mex03_a5555b_7996eddb",
+      "n_mex03_a5555b_a4533e8a",
+      "n_mex03_a5555b_89b253be",
+      "n_mex03_a5555b_2bdb668b",
+      "n_mex03_a5555b_21851fc6",
+      "n_mex03_a5555b_3c42dc47",
+      "n_mex03_a5555b_00756ae3",
+      "n_mex03_a5555b_780cc1ad",
+      "n_mex03_a5555b_5f224fce",
+      "n_mex03_a5555b_338c3e94",
+      "n_mex03_a5555b_3c613788",
+      "n_mex03_a5555b_a2122b51",
+      "n_mex03_a5555b_e9fb52e4",
+      "n_mex03_a5555b_7408bbe8",
+      "n_mex03_a5555b_f6a36b89",
+      "n_mex03_a5555b_fddc5a89",
+      "n_mex03_a5555b_d262ceb3",
+      "n_mex03_a5555b_e07e02b9",
+      "n_mex03_a5555b_b984caeb"
+    ],
     "force_vectors_moments": [
       "n_mex04_699a1f_ef3f23f0",
       "n_mex04_699a1f_6ff11553",
@@ -24150,8 +24272,11 @@
       "feature_scaling_encoding"
     ],
     "dataflow_framework": [
-      "data_flow_analysis",
-      "lattices_fixpoints"
+      "available_expressions",
+      "lattices_fixpoints",
+      "liveness_analysis",
+      "reaching_definitions",
+      "very_busy_expressions"
     ],
     "db_architecture": [
       "dbms_vs_files"
@@ -24354,7 +24479,8 @@
       "merge_sort"
     ],
     "dm_prediction_regression": [
-      "linear_regression"
+      "least_squares_normal_equation",
+      "linear_regression_gradient_descent"
     ],
     "dm_tasks_overview": [
       "data_mining_overview"
@@ -25795,8 +25921,10 @@
       "access_control_models"
     ],
     "model_checking_intro": [
+      "connectives_truth_tables",
       "dfa",
-      "propositional_logic"
+      "logical_equivalence",
+      "rules_of_inference"
     ],
     "model_comparison_waic_loo": [
       "posterior_predictive_checks",
@@ -25992,7 +26120,8 @@
     ],
     "nonparametric_regression": [
       "kernel_density_estimation",
-      "linear_regression"
+      "least_squares_normal_equation",
+      "linear_regression_gradient_descent"
     ],
     "nonverbal_communication": [
       "communication_types_forms"
@@ -26684,7 +26813,8 @@
       "nfa_to_dfa"
     ],
     "regularization_l1_l2": [
-      "linear_regression",
+      "least_squares_normal_equation",
+      "linear_regression_gradient_descent",
       "overfitting_underfitting"
     ],
     "relation_closures": [
@@ -26769,8 +26899,10 @@
       "impedance_admittance"
     ],
     "rna_seq_analysis": [
-      "hypothesis_testing",
-      "sequence_databases"
+      "chi_square_tests",
+      "hypotheses_errors",
+      "sequence_databases",
+      "test_normal_mean"
     ],
     "rnn_bptt": [
       "backpropagation",
@@ -27097,7 +27229,8 @@
     ],
     "spark_mllib": [
       "kmeans_algorithm",
-      "linear_regression",
+      "least_squares_normal_equation",
+      "linear_regression_gradient_descent",
       "spark_sql_dataframes"
     ],
     "spark_sql_dataframes": [
@@ -27313,7 +27446,9 @@
       "kirchhoff_laws"
     ],
     "superscalar": [
-      "pipeline_hazards"
+      "control_hazards_branch_prediction",
+      "data_hazards_forwarding",
+      "structural_hazards"
     ],
     "support_confidence_lift": [
       "association_rules_intro"

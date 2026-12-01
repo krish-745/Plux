@@ -33,7 +33,7 @@
     ]},
     {"id": "nonparametric_methods", "name": "Non-parametric methods", "source": "syllabus", "children": [
       {"id": "kernel_density_estimation", "name": "Kernel density estimation", "source": "syllabus", "requires": ["parametric_vs_nonparametric", "pmf_pdf"]},
-      {"id": "nonparametric_regression", "name": "Non-parametric regression: kernel smoothing and splines", "source": "syllabus", "requires": ["kernel_density_estimation", "linear_regression"]},
+      {"id": "nonparametric_regression", "name": "Non-parametric regression: kernel smoothing and splines", "source": "syllabus", "requires": ["kernel_density_estimation", "least_squares_normal_equation", "linear_regression_gradient_descent"]},
       {"id": "nonparametric_classification", "name": "Non-parametric classification", "source": "syllabus", "requires": ["knn", "kernel_density_estimation"]},
       {"id": "manifold_spectral_methods", "name": "Manifold and spectral methods: Isomap, LLE, spectral embedding", "source": "syllabus", "requires": ["pca", "eigenvalues_eigenvectors"]},
       {"id": "bootstrap_subsampling", "name": "Bootstrap and subsampling", "source": "syllabus", "requires": ["sampling_distributions"]},

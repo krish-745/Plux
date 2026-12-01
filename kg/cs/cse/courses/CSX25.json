@@ -36,10 +36,8 @@
       {"id": "tls_vpn", "name": "TLS and VPNs", "requires": ["pki_certificates", "tcp_connection_management"]},
       {"id": "email_security", "name": "Email security: spam, spoofing, PGP, SPF and DKIM", "source": "syllabus", "requires": ["email_protocols", "hashes_macs_signatures"]},
       {"id": "social_network_security", "name": "Social network security issues and countermeasures", "source": "syllabus", "requires": ["phishing"]},
-      {"id": "cyber_system_security", "name": "Cyber system security", "source": "syllabus", "children": [
-        {"id": "hardware_security", "name": "Hardware security: side channels, trusted execution, hardware trojans", "source": "syllabus", "requires": ["cache_basics"]},
-        {"id": "mobile_security", "name": "Mobile security: app permissions, sandboxing and malware", "source": "syllabus", "requires": ["access_control_models"]}
-      ]}
+      {"id": "hardware_security", "name": "Hardware security: side channels, trusted execution, hardware trojans", "source": "syllabus", "requires": ["cache_basics"]},
+      {"id": "mobile_security", "name": "Mobile security: app permissions, sandboxing and malware", "source": "syllabus", "requires": ["access_control_models"]}
     ]}
   ]
 }

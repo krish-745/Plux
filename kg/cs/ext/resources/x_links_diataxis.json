@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_diataxis",
+  "name": "diataxis (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:diataxis"
+ },
+ "resources": [
+  {
+   "id": "r_b117854c872a",
+   "title": "Diátaxis documentation framework",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://diataxis.fr/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_process_documentation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

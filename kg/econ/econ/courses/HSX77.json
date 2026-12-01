@@ -1,0 +1,267 @@
+{
+ "course_id": "HSX77",
+ "course_name": "Machine Learning & DS",
+ "course_type": "DE",
+ "semester": 8,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "supervised_classifiers",
+   "name": "Supervised learning: classifiers",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "decision_tree_splitting_impurity",
+     "name": "Decision tree splitting with entropy and Gini impurity",
+     "source": "syllabus"
+    },
+    {
+     "id": "decision_tree_pruning",
+     "name": "Overfitting and pruning in decision trees",
+     "source": "inferred",
+     "requires": [
+      "decision_tree_splitting_impurity"
+     ]
+    },
+    {
+     "ref": "dav_knn"
+    },
+    {
+     "id": "generative_classifier_bayes",
+     "name": "Generative classifiers: class-conditional densities and Bayes' rule",
+     "source": "syllabus",
+     "requires": [
+      "conditional_probability_bayes"
+     ]
+    },
+    {
+     "id": "naive_bayes_conditional_independence",
+     "name": "Naive Bayes and its conditional-independence assumption",
+     "source": "syllabus",
+     "requires": [
+      "generative_classifier_bayes"
+     ]
+    },
+    {
+     "id": "fisher_lda_classifier",
+     "name": "Linear discriminant analysis: Fisher criterion and decision boundary",
+     "source": "syllabus"
+    },
+    {
+     "id": "svm_maximum_margin",
+     "name": "Maximum-margin hyperplane and support vectors",
+     "source": "syllabus"
+    },
+    {
+     "id": "svm_soft_margin_kernel",
+     "name": "Soft margin and the kernel trick",
+     "source": "inferred",
+     "requires": [
+      "svm_maximum_margin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feature_selection_and_reduction",
+   "name": "Feature selection and dimensionality reduction",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "feature_filter_methods",
+     "name": "Filter methods: scoring features without a model",
+     "source": "syllabus"
+    },
+    {
+     "id": "feature_wrapper_methods",
+     "name": "Wrapper methods: searching feature subsets with a model",
+     "source": "syllabus"
+    },
+    {
+     "id": "feature_forward_selection",
+     "name": "Forward selection algorithm",
+     "source": "syllabus"
+    },
+    {
+     "id": "feature_backward_elimination",
+     "name": "Backward selection algorithm",
+     "source": "syllabus"
+    },
+    {
+     "ref": "pca_population_derivation"
+    },
+    {
+     "id": "lda_dimensionality_reduction",
+     "name": "LDA as a projection for dimensionality reduction",
+     "source": "syllabus",
+     "requires": [
+      "fisher_lda_classifier"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clustering_algorithms",
+   "name": "Unsupervised learning: clustering",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "distance_similarity_measures"
+    },
+    {
+     "id": "cluster_kmeans_lloyd",
+     "name": "K-means: objective function and Lloyd's iterations",
+     "source": "syllabus"
+    },
+    {
+     "id": "cluster_kmedoids",
+     "name": "K-medoids and robustness to outliers",
+     "source": "syllabus",
+     "requires": [
+      "cluster_kmeans_lloyd"
+     ]
+    },
+    {
+     "ref": "hierarchical_clustering_linkage"
+    },
+    {
+     "id": "cluster_dbscan_density",
+     "name": "DBSCAN: core points, density reachability and noise",
+     "source": "syllabus"
+    },
+    {
+     "id": "cluster_em_mixtures",
+     "name": "Expectation-maximisation for mixture models",
+     "source": "syllabus",
+     "requires": [
+      "maximum_likelihood"
+     ]
+    },
+    {
+     "id": "clustering_validity_index_measures",
+     "name": "Cluster validity indices",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "graphical_sequence_models",
+   "name": "Graphical models",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "graphical_models_directed_undirected",
+     "name": "Directed and undirected graphical models",
+     "source": "syllabus"
+    },
+    {
+     "id": "hmm_states_emissions",
+     "name": "Hidden Markov models: hidden states, emissions and transitions",
+     "source": "syllabus"
+    },
+    {
+     "id": "hmm_forward_algorithm",
+     "name": "HMM forward algorithm for sequence likelihood",
+     "source": "inferred",
+     "requires": [
+      "hmm_states_emissions"
+     ]
+    },
+    {
+     "id": "hmm_viterbi_decoding",
+     "name": "Viterbi decoding of the most likely state sequence",
+     "source": "inferred",
+     "requires": [
+      "hmm_forward_algorithm"
+     ]
+    },
+    {
+     "id": "hmm_baum_welch_training",
+     "name": "Baum-Welch training of HMM parameters",
+     "source": "inferred",
+     "requires": [
+      "hmm_forward_algorithm",
+      "cluster_em_mixtures"
+     ]
+    },
+    {
+     "id": "memm_label_bias",
+     "name": "Maximum-entropy Markov models and label bias",
+     "source": "syllabus"
+    },
+    {
+     "id": "crf_global_normalisation",
+     "name": "Conditional random fields and global normalisation",
+     "source": "syllabus",
+     "requires": [
+      "memm_label_bias"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "semi_supervised_active_topic_models",
+   "name": "Semi-supervised learning, active learning and topic modelling",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "semi_supervised_unlabelled_data",
+     "name": "Using unlabelled data in semi-supervised learning",
+     "source": "syllabus"
+    },
+    {
+     "id": "active_learning_query_strategies",
+     "name": "Active learning: choosing which points to label",
+     "source": "syllabus"
+    },
+    {
+     "id": "topic_model_lda_dirichlet",
+     "name": "Latent Dirichlet allocation: documents as topic mixtures",
+     "source": "syllabus"
+    },
+    {
+     "id": "topic_model_inference",
+     "name": "Inference for topic models",
+     "source": "inferred",
+     "requires": [
+      "topic_model_lda_dirichlet"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ml_paradigms_and_evaluation",
+   "name": "Learning paradigms and model evaluation",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "learning_paradigms_taxonomy",
+     "name": "Supervised, unsupervised, semi-supervised and reinforcement learning",
+     "source": "syllabus"
+    },
+    {
+     "id": "reinforcement_learning_basics",
+     "name": "Reinforcement learning: agents, rewards and policies",
+     "source": "syllabus"
+    },
+    {
+     "ref": "dav_evaluation"
+    },
+    {
+     "id": "bias_variance_tradeoff",
+     "name": "Bias-variance trade-off",
+     "source": "inferred"
+    },
+    {
+     "id": "cross_validation_model_selection",
+     "name": "Cross-validation for model selection",
+     "source": "inferred",
+     "requires": [
+      "bias_variance_tradeoff"
+     ]
+    }
+   ]
+  }
+ ]
+}

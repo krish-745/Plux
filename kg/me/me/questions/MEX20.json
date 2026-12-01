@@ -1,0 +1,146 @@
+{
+ "stems": [],
+ "questions": [
+  {
+   "id": "q_mex20_mse2025_d6dfc8_1",
+   "course_id": "MEX20",
+   "source_kind": "pyq",
+   "from_source": "src_d6dfc8058a5a",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "1",
+   "marks": 4,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "repeated_readings_statistics",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex20_mse2025_d6dfc8_2",
+   "course_id": "MEX20",
+   "source_kind": "pyq",
+   "from_source": "src_d6dfc8058a5a",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "2",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "strain_torque_gauge_bridge",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex20_mse2025_d6dfc8_3",
+   "course_id": "MEX20",
+   "source_kind": "pyq",
+   "from_source": "src_d6dfc8058a5a",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ramp_response_steady_error",
+     "w": 0.7
+    },
+    {
+     "skill": "first_order_time_constant",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex20_mse2025_d6dfc8_4",
+   "course_id": "MEX20",
+   "source_kind": "pyq",
+   "from_source": "src_d6dfc8058a5a",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "4",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "uncertainty_propagation_expression",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex20_mse2025_d6dfc8_5",
+   "course_id": "MEX20",
+   "source_kind": "pyq",
+   "from_source": "src_d6dfc8058a5a",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "repeated_readings_statistics",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex20_mse2025_d6dfc8_6",
+   "course_id": "MEX20",
+   "source_kind": "pyq",
+   "from_source": "src_d6dfc8058a5a",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "6",
+   "marks": 4,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 0.6
+    },
+    {
+     "skill": "magnification_amplitude_phase_plots",
+     "w": 0.4
+    }
+   ]
+  }
+ ],
+ "unmatched": []
+}

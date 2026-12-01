@@ -1,0 +1,277 @@
+{
+ "course_id": "HSX51",
+ "course_name": "Indian Financial System",
+ "course_type": "Core",
+ "semester": 6,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "introduction_to_money",
+   "name": "Introduction",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "money_meaning_functions_classification",
+     "name": "Meaning, functions and classification of money",
+     "source": "syllabus"
+    },
+    {
+     "id": "gresham_law_evolution_of_money",
+     "name": "Evolution of money and Gresham's law",
+     "source": "syllabus"
+    },
+    {
+     "id": "role_of_money_in_economy",
+     "name": "Role of money in the economy",
+     "source": "syllabus"
+    },
+    {
+     "id": "gold_standard_abandonment",
+     "name": "Monetary standards: the gold standard and its abandonment",
+     "source": "syllabus"
+    },
+    {
+     "id": "cost_of_holding_money",
+     "name": "Cost of holding money",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "inflation_theories_control",
+   "name": "Inflation",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "inflation_types_effects",
+     "name": "Meaning, types and effects of inflation",
+     "source": "syllabus"
+    },
+    {
+     "ref": "inflation_causes"
+    },
+    {
+     "ref": "quantity_theory_money"
+    },
+    {
+     "id": "inflation_control_measures",
+     "name": "Control measures for inflation",
+     "source": "syllabus"
+    },
+    {
+     "ref": "phillips_curve"
+    }
+   ]
+  },
+  {
+   "id": "demand_for_money_interest_rates",
+   "name": "Demand for money and interest rates",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "post_keynesian_demand_for_money",
+     "name": "Post-Keynesian theories of the demand for money",
+     "source": "syllabus",
+     "requires": [
+      "keynes_liquidity_preference"
+     ]
+    },
+    {
+     "ref": "keynes_liquidity_preference"
+    },
+    {
+     "id": "interest_rate_determination",
+     "name": "Determination and theories of interest rates",
+     "source": "syllabus",
+     "requires": [
+      "keynes_liquidity_preference"
+     ]
+    },
+    {
+     "id": "interest_rate_structure_india",
+     "name": "Interest rate structure in India and appropriate interest rate policy",
+     "source": "syllabus",
+     "requires": [
+      "interest_rate_determination"
+     ]
+    },
+    {
+     "id": "international_interest_rates",
+     "name": "International interest rates",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "banking_non_banking_institutions",
+   "name": "Banking and non-banking institutions",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "indian_commercial_cooperative_private_banks",
+     "name": "Commercial, cooperative and private sector banks in India",
+     "source": "syllabus"
+    },
+    {
+     "id": "development_banks_specialised_finance",
+     "name": "Development banks and specialised finance companies (lease, housing, infrastructure)",
+     "source": "syllabus"
+    },
+    {
+     "id": "mutual_funds_money_market_funds",
+     "name": "Mutual funds and money market mutual funds",
+     "source": "syllabus"
+    },
+    {
+     "id": "venture_capital_hedge_funds",
+     "name": "Venture capital funds and hedge funds",
+     "source": "syllabus"
+    },
+    {
+     "id": "insurance_companies",
+     "name": "Insurance companies",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "commercial_banks",
+   "name": "Commercial banks",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "bank_evolution_balance_sheet",
+     "name": "Evolution of banking and bank assets and liabilities",
+     "source": "syllabus"
+    },
+    {
+     "id": "credit_creation_multipliers",
+     "name": "Credit creation and the money, deposit and credit multipliers",
+     "source": "syllabus"
+    },
+    {
+     "id": "banker_customer_relationship",
+     "name": "The banker and customer relationship",
+     "source": "syllabus"
+    },
+    {
+     "id": "deposit_accounts_cheques",
+     "name": "Deposit accounts and cheques",
+     "source": "syllabus"
+    },
+    {
+     "id": "loans_and_advances",
+     "name": "Loans and advances by banks",
+     "source": "syllabus"
+    },
+    {
+     "id": "banking_reforms",
+     "name": "Banking reforms",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "central_banking",
+   "name": "Central banking",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "central_bank_role_functions",
+     "name": "Role and functions of the central bank",
+     "source": "syllabus"
+    },
+    {
+     "id": "central_bank_balance_sheet_money_supply",
+     "name": "Central bank balance sheet and measures of money supply",
+     "source": "syllabus"
+    },
+    {
+     "id": "monetary_policy_goals",
+     "name": "Goals of monetary policy",
+     "source": "syllabus"
+    },
+    {
+     "id": "monetary_policy_instruments",
+     "name": "Instruments of monetary policy",
+     "source": "syllabus",
+     "requires": [
+      "monetary_policy_goals"
+     ]
+    },
+    {
+     "id": "monetary_policy_effectiveness_india",
+     "name": "Effectiveness and limitations of monetary policy in India",
+     "source": "syllabus",
+     "requires": [
+      "monetary_policy_instruments",
+      "india_monetary_policy_rbi"
+     ]
+    },
+    {
+     "id": "government_bonds_securities",
+     "name": "Government bonds and securities",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "international_markets_instruments",
+   "name": "International markets and financial instruments",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "money_bond_equity_property_markets",
+     "name": "Money, bond, equity and property markets",
+     "source": "syllabus"
+    },
+    {
+     "id": "options_futures_derivatives",
+     "name": "Options, futures and other derivatives",
+     "source": "syllabus"
+    },
+    {
+     "id": "collective_investment_schemes",
+     "name": "Collective investment schemes",
+     "source": "syllabus"
+    },
+    {
+     "id": "overseas_markets",
+     "name": "Overseas markets",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "market_drivers_global_agencies_crises",
+   "name": "Economic influences, global agencies, contemporary issues and crisis of banking",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "economic_influences_investment_markets",
+     "name": "Economic influences on investment markets",
+     "source": "syllabus"
+    },
+    {
+     "id": "world_bank_imf_adb_role",
+     "name": "Role of the World Bank, IMF, Asian Development Bank and other agencies",
+     "source": "syllabus"
+    },
+    {
+     "id": "fii_fdi_gdr_idr",
+     "name": "Foreign investment (FII, FDI) and GDR/IDR listings",
+     "source": "syllabus"
+    },
+    {
+     "id": "banking_crises",
+     "name": "Causes and consequences of banking crises",
+     "source": "syllabus",
+     "requires": [
+      "credit_creation_multipliers"
+     ]
+    }
+   ]
+  }
+ ]
+}

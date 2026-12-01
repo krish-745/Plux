@@ -1,0 +1,213 @@
+{
+ "course": {
+  "id": "x_imbalanced_learn_docs_imbalanced_learn",
+  "name": "imbalanced-learn user guide",
+  "url": null,
+  "licence": null,
+  "item": "imbalanced_learn_docs:imbalanced-learn"
+ },
+ "resources": [
+  {
+   "id": "r_abe9d8702a0e",
+   "title": "combine",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/scikit-learn-contrib/imbalanced-learn/blob/8504e95f0160f61d1b617ca66f779646d2ee609e/doc/combine.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_abe9d8702a0e",
+   "covers": [
+    {
+     "skill": "x_data_imbalance_smote",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d976977d0eb7",
+   "title": "common pitfalls",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/scikit-learn-contrib/imbalanced-learn/blob/8504e95f0160f61d1b617ca66f779646d2ee609e/doc/common_pitfalls.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_d976977d0eb7",
+   "covers": [
+    {
+     "skill": "x_data_imbalance_smote",
+     "w": 0.4
+    },
+    {
+     "skill": "x_train_val_test_split",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_70cff799c7d9",
+   "title": "index",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/scikit-learn-contrib/imbalanced-learn/blob/8504e95f0160f61d1b617ca66f779646d2ee609e/doc/datasets/index.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_70cff799c7d9",
+   "covers": [
+    {
+     "skill": "x_data_imbalance_smote",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_64faa14c0188",
+   "title": "ensemble",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/scikit-learn-contrib/imbalanced-learn/blob/8504e95f0160f61d1b617ca66f779646d2ee609e/doc/ensemble.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_64faa14c0188",
+   "covers": [
+    {
+     "skill": "x_ensemble_methods_bagging",
+     "w": 0.6
+    },
+    {
+     "skill": "x_data_imbalance_smote",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_07502004bf49",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/scikit-learn-contrib/imbalanced-learn/blob/8504e95f0160f61d1b617ca66f779646d2ee609e/doc/introduction.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_07502004bf49",
+   "covers": [
+    {
+     "skill": "x_data_imbalance_smote",
+     "w": 0.5
+    },
+    {
+     "skill": "x_scikit_learn",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a63ed81eb169",
+   "title": "metrics",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/scikit-learn-contrib/imbalanced-learn/blob/8504e95f0160f61d1b617ca66f779646d2ee609e/doc/metrics.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_a63ed81eb169",
+   "covers": [
+    {
+     "skill": "x_precision_recall",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf17eca6ce63",
+   "title": "miscellaneous",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/scikit-learn-contrib/imbalanced-learn/blob/8504e95f0160f61d1b617ca66f779646d2ee609e/doc/miscellaneous.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_bf17eca6ce63",
+   "covers": [
+    {
+     "skill": "x_data_imbalance_smote",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_81f300e5f3dd",
+   "title": "model selection",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/scikit-learn-contrib/imbalanced-learn/blob/8504e95f0160f61d1b617ca66f779646d2ee609e/doc/model_selection.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_81f300e5f3dd",
+   "covers": [
+    {
+     "skill": "x_cross_validation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c3ea4989fad8",
+   "title": "over sampling",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/scikit-learn-contrib/imbalanced-learn/blob/8504e95f0160f61d1b617ca66f779646d2ee609e/doc/over_sampling.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_c3ea4989fad8",
+   "covers": [
+    {
+     "skill": "x_data_imbalance_smote",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f00c53b8796",
+   "title": "under sampling",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/scikit-learn-contrib/imbalanced-learn/blob/8504e95f0160f61d1b617ca66f779646d2ee609e/doc/under_sampling.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_3f00c53b8796",
+   "covers": [
+    {
+     "skill": "x_data_imbalance_smote",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

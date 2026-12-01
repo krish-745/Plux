@@ -1,0 +1,617 @@
+{
+ "course": {
+  "id": "x_gobyexample_gobyexample",
+  "name": "Go by Example",
+  "url": null,
+  "licence": null,
+  "item": "gobyexample:gobyexample"
+ },
+ "resources": [
+  {
+   "id": "r_77f8807f9aef",
+   "title": "atomic counters",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/atomic-counters/atomic-counters.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_77f8807f9aef",
+   "covers": [
+    {
+     "skill": "x_race_conditions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f79aec915ed",
+   "title": "channel buffering",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/channel-buffering/channel-buffering.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_6f79aec915ed",
+   "covers": [
+    {
+     "skill": "x_go_channels",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_57f24a91827b",
+   "title": "channel directions",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/channel-directions/channel-directions.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_57f24a91827b",
+   "covers": [
+    {
+     "skill": "x_go_channels",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b2722c1b400",
+   "title": "channel synchronization",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/channel-synchronization/channel-synchronization.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_2b2722c1b400",
+   "covers": [
+    {
+     "skill": "x_go_channels",
+     "w": 0.6
+    },
+    {
+     "skill": "x_go_goroutines",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9e529e8e51a",
+   "title": "channels",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/channels/channels.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_e9e529e8e51a",
+   "covers": [
+    {
+     "skill": "x_go_channels",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b2ddb4aa5bce",
+   "title": "closing channels",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/closing-channels/closing-channels.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_b2ddb4aa5bce",
+   "covers": [
+    {
+     "skill": "x_go_channels",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f2810ab24f1",
+   "title": "closures",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/closures/closures.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_0f2810ab24f1",
+   "covers": [
+    {
+     "skill": "x_javascript_typescript_closures",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d749420f9ca",
+   "title": "directories",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/directories/directories.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_3d749420f9ca",
+   "covers": [
+    {
+     "skill": "unix_filesystem_basics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf68541d4768",
+   "title": "execing processes",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/execing-processes/execing-processes.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_bf68541d4768",
+   "covers": [
+    {
+     "skill": "x_linux_and_shell_processes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c36d61ae8a80",
+   "title": "file paths",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/file-paths/file-paths.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_c36d61ae8a80",
+   "covers": [
+    {
+     "skill": "unix_filesystem_basics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5340052f4894",
+   "title": "goroutines",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/goroutines/goroutines.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_5340052f4894",
+   "covers": [
+    {
+     "skill": "x_go_goroutines",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4815c48a78b9",
+   "title": "http client",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/http-client/http-client.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_4815c48a78b9",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_836772974848",
+   "title": "http server",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/http-server/http-server.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_836772974848",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87e2b22c1f64",
+   "title": "interfaces",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/interfaces/interfaces.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_87e2b22c1f64",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7c2043beb55",
+   "title": "logging",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/logging/logging.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_a7c2043beb55",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5f6887155df",
+   "title": "maps",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/maps/maps.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_b5f6887155df",
+   "covers": [
+    {
+     "skill": "x_hashmap_hashset",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_288acf44044d",
+   "title": "mutexes",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/mutexes/mutexes.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_288acf44044d",
+   "covers": [
+    {
+     "skill": "x_locks_and_mutexes",
+     "w": 0.8
+    },
+    {
+     "skill": "x_race_conditions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a00893632b9",
+   "title": "non blocking channel operations",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/non-blocking-channel-operations/non-blocking-channel-operations.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_6a00893632b9",
+   "covers": [
+    {
+     "skill": "x_go_channels",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6eb2e7177ce7",
+   "title": "pointers",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/pointers/pointers.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_6eb2e7177ce7",
+   "covers": [
+    {
+     "skill": "x_pointers_and_memory",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_28b0c821c5ab",
+   "title": "range over channels",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/range-over-channels/range-over-channels.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_28b0c821c5ab",
+   "covers": [
+    {
+     "skill": "x_go_channels",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7595f131cf5a",
+   "title": "rate limiting",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/rate-limiting/rate-limiting.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_7595f131cf5a",
+   "covers": [
+    {
+     "skill": "x_rate_limiter",
+     "w": 0.7
+    },
+    {
+     "skill": "x_go_channels",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_525fca561d39",
+   "title": "select",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/select/select.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_525fca561d39",
+   "covers": [
+    {
+     "skill": "x_go_channels",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_757a285bc845",
+   "title": "sha256 hashes",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/sha256-hashes/sha256-hashes.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_757a285bc845",
+   "covers": [
+    {
+     "skill": "x_cryptography_hashing",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_928e2a97150e",
+   "title": "spawning processes",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/spawning-processes/spawning-processes.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_928e2a97150e",
+   "covers": [
+    {
+     "skill": "x_linux_and_shell_processes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dace8ea7873b",
+   "title": "stateful goroutines",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/stateful-goroutines/stateful-goroutines.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_dace8ea7873b",
+   "covers": [
+    {
+     "skill": "x_go_channels",
+     "w": 0.5
+    },
+    {
+     "skill": "x_go_goroutines",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_07d7f4491bd2",
+   "title": "tcp server",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/tcp-server/tcp-server.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_07d7f4491bd2",
+   "covers": [
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.6
+    },
+    {
+     "skill": "x_go_goroutines",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4070ecf5d264",
+   "title": "main test",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/testing-and-benchmarking/main_test.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_4070ecf5d264",
+   "covers": [
+    {
+     "skill": "x_testing_unit",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3670d030f98c",
+   "title": "timeouts",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/timeouts/timeouts.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_3670d030f98c",
+   "covers": [
+    {
+     "skill": "x_go_channels",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_40ab445a5916",
+   "title": "waitgroups",
+   "role": "teach",
+   "ord": 163,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/waitgroups/waitgroups.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_40ab445a5916",
+   "covers": [
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.7
+    },
+    {
+     "skill": "x_go_goroutines",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_071e498c4d99",
+   "title": "worker pools",
+   "role": "teach",
+   "ord": 165,
+   "url": "https://github.com/mmcgrana/gobyexample/blob/5d9b1f14cef8efbe5de247553c1acb9826134c1c/examples/worker-pools/worker-pools.go",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_071e498c4d99",
+   "covers": [
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.4
+    },
+    {
+     "skill": "x_go_channels",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

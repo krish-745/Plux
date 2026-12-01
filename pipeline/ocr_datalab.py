@@ -59,9 +59,12 @@ PAIRED = {"CH1101": "CH1201", "PH1201": "PH1101", "EE1201": "EE1101", "CE1201": 
           "ME1101": "ME1201",
           "old:CS102": "CS1201"}  # old code: its one new file is slides on trees (Data Structure)
 ASSESS_KINDS = {"pyq", "solution", "tutorial", "assignment", "lab"}
-# Per graph: department code prefix, inventory branches that belong to it, kinds left out (T015, D014: ME has no labs).
-GRAPHS = {"cs": {"dept": "CS", "branch": r"cse|aids", "skip": {"book"}},
-          "me": {"dept": "ME", "branch": r"\bme\b", "skip": {"book", "lab"}}}
+# Per graph: department code prefix, inventory branches that belong to it, kinds left out, kinds read as notes.
+# ME labs (manuals and reports) are notes since 2026-11-18 (the user's call), not papers: they explain experiments.
+GRAPHS = {"cs": {"dept": "CS", "branch": r"cse|aids", "skip": {"book"}, "as_notes": {"lab"}},  # new labs only: done files keep their kind
+          "me": {"dept": "ME", "branch": r"\bme\b", "skip": {"book"}, "as_notes": {"lab"}},
+          # econ: only its own HS courses; the HSS/IDE pool and old 3-digit codes stay out (user, 2026-11-18)
+          "econ": {"dept": "HS", "branch": r"^econ$", "skip": {"book"}, "as_notes": set(), "own_only": True}}
 # Catalogue types that must reach the OCR plan when the inventory is new-style (has catalog_sha12).
 SCOPE_TYPES = {"pyq", "notes", "tutorials", "assignments", "solutions", "slides", "misc"}  # misc: a model sorts it
 # OCR of dataset images (ME3101 casting-defect set) and students' own reports (names inside): never course material
@@ -80,10 +83,21 @@ def old_code_map():
 
 def in_scope(r, dept):
     """A catalogue row the graph needs: this department's B.Tech course, an original of a kept type
-    or an OCR text file of a kept kind (ocr_kind)."""
+    or an OCR text file of a kept kind (ocr_kind). A graph marked own_only keeps only the codes of its own course files."""
     kind = r.get("ocr_kind", "") if r["type"] == "ocr" else r["type"]
+    own = own_codes(dept)
     return (r["dept"] == dept and r["course_code"][2:3] in ("1", "2", "3", "4") and kind in SCOPE_TYPES
-            and not JUNK.search(r["path"]))
+            and not JUNK.search(r["path"]) and (own is None or r["course_code"] in own))
+
+
+def own_codes(dept):
+    """Real codes of the active graph's own course files when its GRAPHS entry (for this dept) is own_only, else None."""
+    from paths import GRAPH
+    cfg = GRAPHS.get(GRAPH, {})
+    if cfg.get("dept") != dept or not cfg.get("own_only"):
+        return None
+    from codes import to_real
+    return {to_real(json.loads(f.read_text(encoding="utf-8"))["course_id"]) for f in KG.glob("*/courses/*.json")}
 
 
 def unjoined(catalog_rows, by12, dept):
@@ -143,9 +157,10 @@ def plan():
             code = PAIRED.get(r["course"], r["course"])
             code = old.get(code, code)
             dept = code.startswith((cfg["dept"], "old:" + cfg["dept"])) and re.search(cfg["branch"], r["branch"])
-            if r["kind"] in cfg["skip"] or not (dept or to_alias(code) in progs) or not re.search(cfg["branch"] + "|common", r["branch"]):
+            if r["kind"] in cfg["skip"] or not (dept or to_alias(code) in progs) or not re.search(cfg["branch"] + "|common", r["branch"]) \
+                    or (cfg.get("own_only") and not dept):  # own_only: first-year and pool files belong to cs's run
                 continue
-            sc, kind, folder, hint = (GRAPH if dept else "common"), ("assessment" if r["kind"] in ASSESS_KINDS else "notes"), p.parent.name, code
+            sc, kind, folder, hint = (GRAPH if dept else "common"), ("assessment" if r["kind"] in ASSESS_KINDS - cfg["as_notes"] else "notes"), p.parent.name, code
         seen.add(sha)
         listed.add(row["path"])
         f = {"path": p, "folder": folder, "hint": hint, "sha": sha, "scope": sc, "kind": kind, "pages": pages(p)}

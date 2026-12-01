@@ -202,7 +202,7 @@ All LLM calls go through the LiteLLM wrapper (PS §5) with caching; batch by cou
 - `questions.json`: the app format, `parent_node_id` derived;
 - `coverage.json`: skills with no questions or no notes, and items that matched no skill (gaps in the skill graph).
 
-It then loads Postgres: `kg_edges` + `edge_evidence` (plan_kbv1 §3), notes into `chunks`, and rebuilds the AGE view.
+It then loads Postgres: `kg_edges` + `edge_evidence` (plan_kbv1 §3), notes into `chunks`.
 
 **⑧ Index.** Embed (§6), build FTS, build the RAPTOR tree per course (§7.2).
 
@@ -299,7 +299,7 @@ kg/                        committed, reviewed truth
   sources.json
   cse/courses/  cse/questions/  cse/notes/
   build.py  test_build.py  →  cse/out/ (graph.json, index.json, questions.json, coverage.json)
-Postgres                   chunks + FTS + pgvector, kg_edges, edge_evidence, raptor_*, AGE view
+Postgres                   chunks + FTS + pgvector, kg_edges, edge_evidence, raptor_*
 ```
 
 Whether question, answer and notes **text** goes into git, or only IDs, is §12 Q2.

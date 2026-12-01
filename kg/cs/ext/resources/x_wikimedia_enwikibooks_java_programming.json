@@ -1,0 +1,579 @@
+{
+ "course": {
+  "id": "x_wikimedia_enwikibooks_java_programming",
+  "name": "Wikibooks: Java Programming",
+  "url": null,
+  "licence": null,
+  "item": "wikimedia:enwikibooks/Java_Programming"
+ },
+ "resources": [
+  {
+   "id": "r_6d53b8cc6ecd",
+   "title": "Java Programming/Design Patterns",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Design_Patterns",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_6d53b8cc6ecd",
+   "covers": [
+    {
+     "skill": "factory_pattern",
+     "w": 0.2
+    },
+    {
+     "skill": "observer_pattern",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_df59ef5b3ef8",
+   "title": "Java Programming/The Java Platform",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/The_Java_Platform",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_df59ef5b3ef8",
+   "covers": [
+    {
+     "skill": "x_jvm_and_gc",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3840f8146bbb",
+   "title": "Java Programming/Compilation",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Compilation",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_3840f8146bbb",
+   "covers": [
+    {
+     "skill": "x_jvm_and_gc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_72ded255299a",
+   "title": "Java Programming/Defining Classes",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Defining_Classes",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_72ded255299a",
+   "covers": [
+    {
+     "skill": "x_oop_principles_encapsulation",
+     "w": 0.4
+    },
+    {
+     "skill": "x_oop_principles_abstraction",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_55915a8350a2",
+   "title": "Java Programming/Arrays",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Arrays",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_55915a8350a2",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c96033cc257f",
+   "title": "Java Programming/Aggregate",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Aggregate",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c96033cc257f",
+   "covers": [
+    {
+     "skill": "x_java_collections",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_026182ab5cda",
+   "title": "Java Programming/Collection",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Collection",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_026182ab5cda",
+   "covers": [
+    {
+     "skill": "x_java_collections",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f7c57135e2b",
+   "title": "Java Programming/Object Lifecycle",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Object_Lifecycle",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_9f7c57135e2b",
+   "covers": [
+    {
+     "skill": "x_jvm_and_gc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_memory_management",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4276b5a12c11",
+   "title": "Java Programming/Keywords/abstract",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Keywords/abstract",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4276b5a12c11",
+   "covers": [
+    {
+     "skill": "x_oop_principles_abstraction",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3fb2bf826432",
+   "title": "Java Programming/Keywords/extends",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Keywords/extends",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_3fb2bf826432",
+   "covers": [
+    {
+     "skill": "x_oop_principles_inheritance",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b8bf02615682",
+   "title": "Java Programming/Keywords/super",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Keywords/super",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_b8bf02615682",
+   "covers": [
+    {
+     "skill": "x_oop_principles_inheritance",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dda06027a55a",
+   "title": "Java Programming/Keywords/synchronized",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Keywords/synchronized",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_dda06027a55a",
+   "covers": [
+    {
+     "skill": "x_locks_and_mutexes",
+     "w": 0.7
+    },
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d55f7db79f69",
+   "title": "Java Programming/Keywords/volatile",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Keywords/volatile",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_d55f7db79f69",
+   "covers": [
+    {
+     "skill": "x_race_conditions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b588bea9f1c",
+   "title": "Java Programming/Threads and Runnables",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Threads_and_Runnables",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_1b588bea9f1c",
+   "covers": [
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.6
+    },
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1982567de9a4",
+   "title": "Java Programming/Generics",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Generics",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1982567de9a4",
+   "covers": [
+    {
+     "skill": "x_java_generics",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c329bc0412f",
+   "title": "Java Programming/Basic Synchronization",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Basic_Synchronization",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_0c329bc0412f",
+   "covers": [
+    {
+     "skill": "x_locks_and_mutexes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_race_conditions",
+     "w": 0.3
+    },
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be6293e2a0eb",
+   "title": "Java Programming/Networking",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Networking",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_be6293e2a0eb",
+   "covers": [
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1e3526bb9b1",
+   "title": "Java Programming/Byte Code",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Byte_Code",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c1e3526bb9b1",
+   "covers": [
+    {
+     "skill": "x_jvm_and_gc",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_26b254d26080",
+   "title": "Java Programming/Concurrent Programming",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Concurrent_Programming",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_26b254d26080",
+   "covers": [
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.7
+    },
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bba577674697",
+   "title": "Java Programming/Variables",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Variables",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_bba577674697",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc6a531d1587",
+   "title": "Java Programming/Networking/Basics",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Networking/Basics",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_dc6a531d1587",
+   "covers": [
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5784cf999593",
+   "title": "Java Programming/Conventions",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Conventions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5784cf999593",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25d5ba7ce900",
+   "title": "Java Programming/ArrayList",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/ArrayList",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_25d5ba7ce900",
+   "covers": [
+    {
+     "skill": "x_java_collections",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_513baa6d15db",
+   "title": "Java Programming/Inheritance",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Inheritance",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_513baa6d15db",
+   "covers": [
+    {
+     "skill": "x_oop_principles_inheritance",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f805b9960b6f",
+   "title": "Java Programming/Map",
+   "role": "teach",
+   "ord": 161,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Map",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f805b9960b6f",
+   "covers": [
+    {
+     "skill": "x_java_collections",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7de6f0cf069d",
+   "title": "Java Programming/Coding conventions",
+   "role": "teach",
+   "ord": 162,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Coding_conventions",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7de6f0cf069d",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ccb550fa9b5",
+   "title": "Java Programming/Keywords/MVC",
+   "role": "teach",
+   "ord": 165,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Keywords/MVC",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_6ccb550fa9b5",
+   "covers": [
+    {
+     "skill": "x_spring_boot",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac6ae7b82ab4",
+   "title": "Java Programming/Lambda expressions",
+   "role": "teach",
+   "ord": 168,
+   "url": "https://en.wikibooks.org/wiki/Java_Programming/Lambda_expressions",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ac6ae7b82ab4",
+   "covers": [
+    {
+     "skill": "x_java_streams",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

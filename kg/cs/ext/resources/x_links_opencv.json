@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_links_opencv",
+  "name": "opencv (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:opencv"
+ },
+ "resources": [
+  {
+   "id": "r_fd6cedfc23b0",
+   "title": "OpenCV documentation and tutorials",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://docs.opencv.org/4.13.0/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_image_processing_opencv",
+     "w": 0.5
+    },
+    {
+     "skill": "x_image_processing_filters",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

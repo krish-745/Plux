@@ -1,0 +1,1106 @@
+{
+ "course": {
+  "id": "x_ms_recommenders_recommenders",
+  "name": "Microsoft Recommenders (examples)",
+  "url": null,
+  "licence": null,
+  "item": "ms_recommenders:recommenders"
+ },
+ "resources": [
+  {
+   "id": "r_32ca9349d937",
+   "title": "als movielens",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/00_quick_start/als_movielens.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_32ca9349d937",
+   "covers": [
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.5
+    },
+    {
+     "skill": "matrix_factorization_embeddings",
+     "w": 0.3
+    },
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b1dca034c280",
+   "title": "embdotbias movielens",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/00_quick_start/embdotbias_movielens.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_b1dca034c280",
+   "covers": [
+    {
+     "skill": "matrix_factorization_embeddings",
+     "w": 0.6
+    },
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e95ef856ca08",
+   "title": "geoimc movielens",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/00_quick_start/geoimc_movielens.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_e95ef856ca08",
+   "covers": [
+    {
+     "skill": "matrix_factorization_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_950afd423456",
+   "title": "lightgbm movielens",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/00_quick_start/lightgbm_movielens.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_950afd423456",
+   "covers": [
+    {
+     "skill": "x_recommender_systems_ranking",
+     "w": 0.5
+    },
+    {
+     "skill": "x_ml_libraries_lightgbm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_830a4b222350",
+   "title": "lightgbm tinycriteo",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/00_quick_start/lightgbm_tinycriteo.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_830a4b222350",
+   "covers": [
+    {
+     "skill": "x_ml_libraries_lightgbm",
+     "w": 0.6
+    },
+    {
+     "skill": "x_ad_click_prediction",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3621bb776f20",
+   "title": "naml MIND",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/00_quick_start/naml_MIND.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_3621bb776f20",
+   "covers": [
+    {
+     "skill": "x_multi_head_attention",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d194cee1464c",
+   "title": "ncf movielens",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/00_quick_start/ncf_movielens.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_d194cee1464c",
+   "covers": [
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.6
+    },
+    {
+     "skill": "matrix_factorization_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4df77b21252",
+   "title": "npa MIND",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/00_quick_start/npa_MIND.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_f4df77b21252",
+   "covers": [
+    {
+     "skill": "x_multi_head_attention",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_76cdcd7bde0c",
+   "title": "nrms MIND",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/00_quick_start/nrms_MIND.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_76cdcd7bde0c",
+   "covers": [
+    {
+     "skill": "x_multi_head_attention",
+     "w": 0.6
+    },
+    {
+     "skill": "x_self_attention",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ea4494fdda6",
+   "title": "rbm movielens",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/00_quick_start/rbm_movielens.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_8ea4494fdda6",
+   "covers": [
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2705ff1f7bac",
+   "title": "rlrmc movielens",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/00_quick_start/rlrmc_movielens.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_2705ff1f7bac",
+   "covers": [
+    {
+     "skill": "matrix_factorization_embeddings",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_26762731de33",
+   "title": "sar movielens",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/00_quick_start/sar_movielens.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_26762731de33",
+   "covers": [
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63e3c9752503",
+   "title": "sar movielens with azureml",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/00_quick_start/sar_movielens_with_azureml.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_63e3c9752503",
+   "covers": [
+    {
+     "skill": "x_azure_ml",
+     "w": 0.5
+    },
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_12614a280dc4",
+   "title": "sar movieratings with azureml designer",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/00_quick_start/sar_movieratings_with_azureml_designer.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_12614a280dc4",
+   "covers": [
+    {
+     "skill": "x_azure_ml",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e7c2da99ad0",
+   "title": "sasrec amazon",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/00_quick_start/sasrec_amazon.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_9e7c2da99ad0",
+   "covers": [
+    {
+     "skill": "x_self_attention",
+     "w": 0.6
+    },
+    {
+     "skill": "x_recommender_systems_ranking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_55e091340650",
+   "title": "tfidf covid",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/00_quick_start/tfidf_covid.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_55e091340650",
+   "covers": [
+    {
+     "skill": "x_tf_idf",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3fbc0d393c57",
+   "title": "wide deep movielens",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/00_quick_start/wide_deep_movielens.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_3fbc0d393c57",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.4
+    },
+    {
+     "skill": "x_recommender_systems_ranking",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_006aa882ef49",
+   "title": "xdeepfm criteo",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/00_quick_start/xdeepfm_criteo.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_006aa882ef49",
+   "covers": [
+    {
+     "skill": "x_feature_crosses",
+     "w": 0.6
+    },
+    {
+     "skill": "x_recommender_systems_ranking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b4ecf190a277",
+   "title": "data split",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/01_prepare_data/data_split.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_b4ecf190a277",
+   "covers": [
+    {
+     "skill": "x_train_val_test_split",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4243d8d4aa9",
+   "title": "data transform",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/01_prepare_data/data_transform.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_f4243d8d4aa9",
+   "covers": [
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cbbbdde5c470",
+   "title": "mind utils",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/01_prepare_data/mind_utils.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_cbbbdde5c470",
+   "covers": [
+    {
+     "skill": "x_tokenization_bpe_wordpiece",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6b8ae205a1df",
+   "title": "als deep dive",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/02_model_collaborative_filtering/als_deep_dive.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_6b8ae205a1df",
+   "covers": [
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.5
+    },
+    {
+     "skill": "matrix_factorization_embeddings",
+     "w": 0.3
+    },
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d6f4a72743fd",
+   "title": "baseline deep dive",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/02_model_collaborative_filtering/baseline_deep_dive.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_d6f4a72743fd",
+   "covers": [
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32c847a73d97",
+   "title": "cornac bivae deep dive",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/02_model_collaborative_filtering/cornac_bivae_deep_dive.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_32c847a73d97",
+   "covers": [
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.5
+    },
+    {
+     "skill": "x_generative_models_vaes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac2f19758d54",
+   "title": "cornac bpr deep dive",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/02_model_collaborative_filtering/cornac_bpr_deep_dive.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_ac2f19758d54",
+   "covers": [
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.5
+    },
+    {
+     "skill": "x_recommender_systems_ranking",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_factorization_embeddings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_18b6d7faa4dc",
+   "title": "fm deep dive",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/02_model_collaborative_filtering/fm_deep_dive.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_18b6d7faa4dc",
+   "covers": [
+    {
+     "skill": "matrix_factorization_embeddings",
+     "w": 0.4
+    },
+    {
+     "skill": "x_feature_crosses",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce5a5a3e00c1",
+   "title": "lightfm deep dive",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/02_model_collaborative_filtering/lightfm_deep_dive.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_ce5a5a3e00c1",
+   "covers": [
+    {
+     "skill": "matrix_factorization_embeddings",
+     "w": 0.5
+    },
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d9b3030beed6",
+   "title": "multi vae deep dive",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/02_model_collaborative_filtering/multi_vae_deep_dive.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_d9b3030beed6",
+   "covers": [
+    {
+     "skill": "x_generative_models_vaes",
+     "w": 0.4
+    },
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d5a88774e81d",
+   "title": "ncf deep dive",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/02_model_collaborative_filtering/ncf_deep_dive.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_d5a88774e81d",
+   "covers": [
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.6
+    },
+    {
+     "skill": "matrix_factorization_embeddings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_befef04cfde9",
+   "title": "rbm deep dive",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/02_model_collaborative_filtering/rbm_deep_dive.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_befef04cfde9",
+   "covers": [
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4612cb9605eb",
+   "title": "sar deep dive",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/02_model_collaborative_filtering/sar_deep_dive.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_4612cb9605eb",
+   "covers": [
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cafe460b155d",
+   "title": "standard vae deep dive",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/02_model_collaborative_filtering/standard_vae_deep_dive.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_cafe460b155d",
+   "covers": [
+    {
+     "skill": "x_generative_models_vaes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7cc0520d6772",
+   "title": "surprise svd deep dive",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/02_model_collaborative_filtering/surprise_svd_deep_dive.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_7cc0520d6772",
+   "covers": [
+    {
+     "skill": "matrix_factorization_embeddings",
+     "w": 0.5
+    },
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dab3ee70fe57",
+   "title": "mmlspark lightgbm criteo",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/02_model_content_based_filtering/mmlspark_lightgbm_criteo.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_dab3ee70fe57",
+   "covers": [
+    {
+     "skill": "x_ml_libraries_lightgbm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.3
+    },
+    {
+     "skill": "x_ad_click_prediction",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1f2846027e0",
+   "title": "vowpal wabbit deep dive",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/02_model_content_based_filtering/vowpal_wabbit_deep_dive.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_d1f2846027e0",
+   "covers": [
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.5
+    },
+    {
+     "skill": "x_ad_click_prediction",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_58a3ba16a4f7",
+   "title": "README",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/03_evaluate/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_58a3ba16a4f7",
+   "covers": [
+    {
+     "skill": "x_rmse_mae",
+     "w": 0.5
+    },
+    {
+     "skill": "x_precision_recall",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_15c0725236c7",
+   "title": "evaluation",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/03_evaluate/evaluation.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_15c0725236c7",
+   "covers": [
+    {
+     "skill": "x_precision_recall",
+     "w": 0.4
+    },
+    {
+     "skill": "x_rmse_mae",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_76a013434250",
+   "title": "README",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/04_model_select_and_optimize/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_76a013434250",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f02d7cbf9782",
+   "title": "azureml hyperdrive surprise svd",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/04_model_select_and_optimize/azureml_hyperdrive_surprise_svd.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_f02d7cbf9782",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.5
+    },
+    {
+     "skill": "x_azure_ml",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_factorization_embeddings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5580508b738f",
+   "title": "nni ncf",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/04_model_select_and_optimize/nni_ncf.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_5580508b738f",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.6
+    },
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d85f8d0b0ee",
+   "title": "nni surprise svd",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/04_model_select_and_optimize/nni_surprise_svd.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_7d85f8d0b0ee",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.6
+    },
+    {
+     "skill": "matrix_factorization_embeddings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_258facc79d12",
+   "title": "tuning spark als",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/04_model_select_and_optimize/tuning_spark_als.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_258facc79d12",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.5
+    },
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.3
+    },
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d7429b55059",
+   "title": "aks locust load test",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/05_operationalize/aks_locust_load_test.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_4d7429b55059",
+   "covers": [
+    {
+     "skill": "x_model_serving_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9f231baac8f",
+   "title": "als movie o16n",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/05_operationalize/als_movie_o16n.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_e9f231baac8f",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    },
+    {
+     "skill": "x_azure_ml",
+     "w": 0.3
+    },
+    {
+     "skill": "x_batch_vs_real_time_inference",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69f16b776b3b",
+   "title": "lightgbm criteo o16n",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/05_operationalize/lightgbm_criteo_o16n.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_69f16b776b3b",
+   "covers": [
+    {
+     "skill": "x_batch_vs_real_time_inference",
+     "w": 0.4
+    },
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.3
+    },
+    {
+     "skill": "x_ad_click_prediction",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_14e196b38d3a",
+   "title": "movielens",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/06_benchmarks/movielens.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_14e196b38d3a",
+   "covers": [
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.4
+    },
+    {
+     "skill": "x_precision_recall",
+     "w": 0.3
+    },
+    {
+     "skill": "x_rmse_mae",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48b5fba7fde6",
+   "title": "pandas subgraph local samples",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/07_tutorials/KDD2020-tutorial/pandas-subgraph-local-samples.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_48b5fba7fde6",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_pandas",
+     "w": 0.5
+    },
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.3
+    },
+    {
+     "skill": "x_visualization_seaborn",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_431d8e403294",
+   "title": "step2 pretraining embeddings",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/07_tutorials/KDD2020-tutorial/step2_pretraining-embeddings.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_431d8e403294",
+   "covers": [
+    {
+     "skill": "x_embeddings_word2vec",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_30fe6ad96bce",
+   "title": "run notebook on azureml",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/recommenders-team/recommenders/blob/cc47866b0599721f8544d1cc850a5a1db091acb3/examples/run_notebook_on_azureml.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_30fe6ad96bce",
+   "covers": [
+    {
+     "skill": "x_azure_ml",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

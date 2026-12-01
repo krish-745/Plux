@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_kotlin",
+  "name": "kotlin (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:kotlin"
+ },
+ "resources": [
+  {
+   "id": "r_23c5c953a21d",
+   "title": "Kotlin documentation",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://kotlinlang.org/docs/home.html",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -7,10 +7,8 @@
   "credits": 3,
   "topics": [
     {"id": "binary_ga", "name": "Binary-coded genetic algorithm", "source": "syllabus", "children": [
-      {"id": "ec_intro", "name": "Introduction to evolutionary computation", "source": "syllabus", "children": [
-        {"id": "ec_principles_types", "name": "Evolutionary computation: principles and types", "source": "syllabus", "requires": ["hill_climbing"]},
-        {"id": "fitness_population", "name": "Fitness functions, populations and generations", "requires": ["ec_principles_types"]}
-      ]},
+      {"id": "ec_principles_types", "name": "Evolutionary computation: principles and types", "source": "syllabus", "requires": ["hill_climbing"]},
+      {"id": "fitness_population", "name": "Fitness functions, populations and generations", "requires": ["ec_principles_types"]},
       {"id": "bga_representation", "name": "Binary encoding of solutions", "source": "syllabus", "requires": ["fitness_population", "base_conversion"]},
       {"id": "selection_operators", "name": "Selection: roulette wheel, tournament, rank", "source": "syllabus", "requires": ["fitness_population", "pmf_pdf"]},
       {"id": "bga_crossover_mutation", "name": "Crossover and mutation for binary genes", "source": "syllabus", "requires": ["bga_representation"]},

@@ -7,10 +7,8 @@
   "credits": 4.5,
   "topics": [
     {"id": "lexical_analysis", "name": "Lexical analysis", "source": "syllabus", "children": [
-      {"id": "compiler_intro", "name": "Introduction to compilers", "source": "syllabus", "children": [
-        {"id": "compiler_vs_interpreter", "name": "Interpreters vs. compilers and the role of translation", "source": "syllabus", "requires": ["programming_paradigms_overview"]},
-        {"id": "compiler_phases", "name": "Phases of a compiler, front end and back end", "source": "syllabus", "requires": ["compiler_vs_interpreter"]}
-      ]},
+      {"id": "compiler_vs_interpreter", "name": "Interpreters vs. compilers and the role of translation", "source": "syllabus", "requires": ["programming_paradigms_overview"]},
+      {"id": "compiler_phases", "name": "Phases of a compiler, front end and back end", "source": "syllabus", "requires": ["compiler_vs_interpreter"]},
       {"id": "tokens_lexemes_patterns", "name": "Tokens, lexemes and patterns", "requires": ["compiler_phases", "regular_expressions"]},
       {"id": "lexer_from_automata", "name": "Building a lexer from regular expressions via automata", "source": "syllabus", "requires": ["tokens_lexemes_patterns", "regex_automata_equivalence"]},
       {"id": "lexer_conflict_resolution", "name": "Longest match and rule priority", "source": "syllabus", "requires": ["lexer_from_automata"]},
@@ -45,12 +43,10 @@
       {"id": "basic_blocks_cfg", "name": "Basic blocks and control-flow graphs", "requires": ["three_address_code", "graph_terminology"]},
       {"id": "local_optimizations", "name": "Constant folding, constant propagation, common subexpressions, dead code", "source": "syllabus", "requires": ["basic_blocks_cfg"]},
       {"id": "loop_invariant_code_motion", "name": "Loop-invariant code motion", "source": "syllabus", "requires": ["basic_blocks_cfg"]},
-      {"id": "data_flow_analysis", "name": "Data-flow analysis", "source": "syllabus", "children": [
-        {"id": "reaching_definitions", "name": "Reaching definitions", "source": "syllabus", "requires": ["basic_blocks_cfg"]},
-        {"id": "liveness_analysis", "name": "Liveness analysis", "source": "syllabus", "requires": ["basic_blocks_cfg"]},
-        {"id": "available_expressions", "name": "Available expressions", "source": "syllabus", "requires": ["basic_blocks_cfg"]},
-        {"id": "very_busy_expressions", "name": "Very busy expressions", "source": "syllabus", "requires": ["available_expressions"]}
-      ]}
+      {"id": "reaching_definitions", "name": "Reaching definitions", "source": "syllabus", "requires": ["basic_blocks_cfg"]},
+      {"id": "liveness_analysis", "name": "Liveness analysis", "source": "syllabus", "requires": ["basic_blocks_cfg"]},
+      {"id": "available_expressions", "name": "Available expressions", "source": "syllabus", "requires": ["basic_blocks_cfg"]},
+      {"id": "very_busy_expressions", "name": "Very busy expressions", "source": "syllabus", "requires": ["available_expressions"]}
     ]},
     {"id": "code_generation", "name": "Code generation", "source": "syllabus", "children": [
       {"id": "runtime_environment", "name": "Run-time environments: activation records and the stack", "requires": ["recursion_call_stack", "mips_branches_procedures"]},

@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "des_x_links_apple",
+  "name": "apple (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:apple"
+ },
+ "resources": [
+  {
+   "id": "des_r_c7b2714d5c56",
+   "title": "Apple Human Interface Guidelines",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://developer.apple.com/design/human-interface-guidelines",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_material_design_and_apple_hig",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

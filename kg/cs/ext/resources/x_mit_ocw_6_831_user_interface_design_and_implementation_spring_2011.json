@@ -1,0 +1,248 @@
+{
+ "course": {
+  "id": "x_mit_ocw_6_831_user_interface_design_and_implementation_spring_2011",
+  "name": "User Interface Design and Implementation",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:6-831-user-interface-design-and-implementation-spring-2011"
+ },
+ "resources": [
+  {
+   "id": "r_4a4d1705e1cd",
+   "title": "Accessibility",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/accessibility/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4a4d1705e1cd",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ccfe1211f029",
+   "title": "Experiment Analysis",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/experiment-analysis/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ccfe1211f029",
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.6
+    },
+    {
+     "skill": "x_p_values",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b7d892709bf",
+   "title": "Input",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/input/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0b7d892709bf",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.7
+    },
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4e9eaec25925",
+   "title": "Input/Output Technology",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/inputoutput-technology/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4e9eaec25925",
+   "covers": [
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.6
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0e0388c10af",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_gr01/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f0e0388c10af",
+   "covers": [
+    {
+     "skill": "x_requirement_gathering",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2fddbd9a41c8",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_gr05/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2fddbd9a41c8",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e6212736e99",
+   "title": "Problem set 6",
+   "role": "practice",
+   "ord": 57,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_ps01/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0e6212736e99",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.5
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.3
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36f7dc7d1947",
+   "title": "Problem set 6",
+   "role": "practice",
+   "ord": 59,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_ps03/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_36f7dc7d1947",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.6
+    },
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a3ca562b2458",
+   "title": "Problem set 6",
+   "role": "practice",
+   "ord": 60,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_rs01/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a3ca562b2458",
+   "covers": [
+    {
+     "skill": "x_reproducing_results",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5f7b77d656b",
+   "title": "Problem set 6",
+   "role": "practice",
+   "ord": 61,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_rs02/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e5f7b77d656b",
+   "covers": [
+    {
+     "skill": "x_a_b_testing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f4240cff617",
+   "title": "Problem set 6",
+   "role": "practice",
+   "ord": 62,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_rs03/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7f4240cff617",
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.6
+    },
+    {
+     "skill": "x_p_values",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

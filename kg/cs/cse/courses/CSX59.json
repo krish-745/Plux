@@ -7,10 +7,8 @@
   "credits": 3,
   "topics": [
     {"id": "bigdata_architecture", "name": "Big data architecture and the Hadoop ecosystem", "source": "syllabus", "children": [
-      {"id": "bigdata_intro", "name": "Introduction to big data", "source": "syllabus", "children": [
-        {"id": "five_vs", "name": "Volume, velocity, variety, veracity and value", "source": "syllabus"},
-        {"id": "bigdata_vs_traditional", "name": "Big data vs. traditional data and industry applications", "source": "syllabus", "requires": ["five_vs", "oltp_vs_olap"]}
-      ]},
+      {"id": "five_vs", "name": "Volume, velocity, variety, veracity and value", "source": "syllabus"},
+      {"id": "bigdata_vs_traditional", "name": "Big data vs. traditional data and industry applications", "source": "syllabus", "requires": ["five_vs", "oltp_vs_olap"]},
       {"id": "bigdata_stack_components", "name": "Components of a big data architecture: lambda and kappa", "source": "syllabus", "requires": ["bigdata_vs_traditional"]},
       {"id": "hdfs_yarn", "name": "HDFS and YARN", "source": "syllabus", "requires": ["bigdata_stack_components", "file_allocation_methods"]},
       {"id": "flink_storm_overview", "name": "Other platforms: Flink and Storm", "source": "syllabus", "requires": ["bigdata_stack_components"]}
@@ -21,10 +19,8 @@
       {"id": "hive", "name": "Data warehousing on Hadoop with Hive", "source": "syllabus", "requires": ["hdfs_yarn", "sql_select_where"]}
     ]},
     {"id": "spark_processing", "name": "Data processing with Hadoop and Spark", "source": "syllabus", "children": [
-      {"id": "hadoop_processing", "name": "Data processing with Hadoop", "source": "syllabus", "children": [
-        {"id": "mapreduce_jobs", "name": "Writing and running MapReduce jobs: map, shuffle, reduce", "source": "syllabus", "requires": ["hdfs_yarn"]},
-        {"id": "pig_workflows", "name": "Data processing workflows with Apache Pig", "source": "syllabus", "requires": ["mapreduce_jobs"]}
-      ]},
+      {"id": "mapreduce_jobs", "name": "Writing and running MapReduce jobs: map, shuffle, reduce", "source": "syllabus", "requires": ["hdfs_yarn"]},
+      {"id": "pig_workflows", "name": "Data processing workflows with Apache Pig", "source": "syllabus", "requires": ["mapreduce_jobs"]},
       {"id": "spark_core_rdds", "name": "RDDs: transformations, actions and lineage", "source": "syllabus", "requires": ["mapreduce_jobs"]},
       {"id": "spark_sql_dataframes", "name": "SQL and DataFrames over distributed data", "source": "syllabus", "requires": ["spark_core_rdds", "sql_aggregation"]},
       {"id": "spark_streaming", "name": "Micro-batch stream processing", "source": "syllabus", "requires": ["spark_core_rdds"]}
@@ -35,7 +31,7 @@
       {"id": "python_viz_libraries", "name": "Visualising big data with Matplotlib and Seaborn", "source": "syllabus", "requires": ["exploratory_data_analysis"]}
     ]},
     {"id": "bigdata_ml", "name": "Machine learning on big data", "source": "syllabus", "children": [
-      {"id": "spark_mllib", "name": "Classification, regression and clustering with MLlib", "source": "syllabus", "requires": ["spark_sql_dataframes", "linear_regression", "kmeans_algorithm"]},
+      {"id": "spark_mllib", "name": "Classification, regression and clustering with MLlib", "source": "syllabus", "requires": ["spark_sql_dataframes", "least_squares_normal_equation", "linear_regression_gradient_descent", "kmeans_algorithm"]},
       {"id": "bigdata_time_series_text", "name": "Time-series forecasting and sentiment analysis at scale", "source": "syllabus", "requires": ["spark_mllib"]},
       {"id": "graph_processing_pregel", "name": "Graph analytics with Pregel, Giraph and GraphX", "source": "syllabus", "requires": ["spark_core_rdds", "bfs"]},
       {"id": "recommender_systems", "name": "Recommender systems: collaborative filtering and matrix factorisation", "source": "syllabus", "requires": ["spark_mllib", "matrix_operations"]},

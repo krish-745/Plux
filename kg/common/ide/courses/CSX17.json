@@ -18,14 +18,23 @@
       {"id": "scikit_learn_workflow", "name": "scikit-learn workflow: fit, predict, evaluate", "source": "syllabus", "requires": ["numpy_arrays"]}
     ]},
     {"id": "ds_probability_python", "name": "Python programming for statistics", "source": "syllabus", "children": [
-      {"ref": "random_variables"},
+      {"ref": "probability_axioms"},
+      {"ref": "conditional_probability_bayes"},
+      {"ref": "pmf_pdf"},
+      {"ref": "cdf"},
+      {"ref": "expectation_variance"},
+      {"ref": "probability_inequalities"},
       {"id": "simulating_distributions", "name": "Simulating probability distributions in Python", "source": "syllabus", "requires": ["numpy_arrays", "pmf_pdf"]},
       {"id": "central_limit_theorem", "name": "Central limit theorem", "source": "syllabus", "requires": ["simulating_distributions", "normal_distribution"]}
     ]},
     {"id": "ds_inferential_statistics", "name": "Inferential statistics", "source": "syllabus", "children": [
       {"id": "ds_population_sample", "name": "Population and sample", "source": "syllabus", "requires": ["central_limit_theorem"]},
-      {"ref": "estimation"},
-      {"ref": "hypothesis_testing"}
+      {"ref": "point_estimation_unbiased"},
+      {"ref": "maximum_likelihood"},
+      {"ref": "confidence_intervals"},
+      {"ref": "hypotheses_errors"},
+      {"ref": "test_normal_mean"},
+      {"ref": "chi_square_tests"}
     ]},
     {"id": "ds_supervised", "name": "Supervised learning", "source": "syllabus", "children": [
       {"id": "ds_linear_regression", "name": "Linear regression with scikit-learn", "source": "syllabus", "requires": ["scikit_learn_workflow", "matrix_operations"]},

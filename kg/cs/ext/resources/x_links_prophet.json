@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_prophet",
+  "name": "prophet (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:prophet"
+ },
+ "resources": [
+  {
+   "id": "r_a35761b5193c",
+   "title": "Prophet documentation",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://facebook.github.io/prophet/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_time_series_prophet",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

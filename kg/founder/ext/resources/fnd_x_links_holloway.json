@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "fnd_x_links_holloway",
+  "name": "holloway (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:holloway"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_440525300e8d",
+   "title": "Holloway Guide to Equity Compensation",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.holloway.com/g/equity-compensation/preview",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_term_sheets_vesting",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_term_sheets_dilution",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

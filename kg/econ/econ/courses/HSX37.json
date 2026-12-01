@@ -1,0 +1,292 @@
+{
+ "course_id": "HSX37",
+ "course_name": "Multivariate Analysis and Introductory Econometrics",
+ "course_type": "Core",
+ "semester": 3,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "multivariate_normal_distribution",
+   "name": "Multivariate Normal Distribution",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "mvn_density_contours",
+     "name": "Multivariate normal density and elliptical contours",
+     "source": "syllabus"
+    },
+    {
+     "id": "mvn_marginals_conditionals",
+     "name": "Marginal and conditional distributions of a normal vector",
+     "source": "inferred",
+     "requires": [
+      "mvn_density_contours"
+     ]
+    },
+    {
+     "id": "mvn_sample_mean_covariance",
+     "name": "Sample mean vector, covariance matrix and their sampling distributions",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "inference_mean_vector",
+   "name": "Inferences about Mean Vector",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "hotelling_t2_test",
+     "name": "Hotelling's T-squared test for a mean vector",
+     "source": "syllabus",
+     "requires": [
+      "mvn_sample_mean_covariance"
+     ]
+    },
+    {
+     "id": "t2_confidence_regions",
+     "name": "Confidence regions and simultaneous intervals for a mean vector",
+     "source": "inferred",
+     "requires": [
+      "hotelling_t2_test"
+     ]
+    },
+    {
+     "id": "t2_large_sample_paired",
+     "name": "Paired comparisons and large-sample inference for mean vectors",
+     "source": "inferred",
+     "requires": [
+      "hotelling_t2_test"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "manova_several_means",
+   "name": "Comparison of Several Multivariate Means (ANOVA, MANOVA)",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "univariate_anova_one_way",
+     "name": "One-way ANOVA: F test for equal group means",
+     "source": "syllabus"
+    },
+    {
+     "id": "manova_ssp_matrices",
+     "name": "Between- and within-group sum-of-squares-and-cross-products matrices",
+     "source": "syllabus",
+     "requires": [
+      "univariate_anova_one_way"
+     ]
+    },
+    {
+     "id": "manova_wilks_lambda_test",
+     "name": "Wilks' lambda test for equality of several mean vectors",
+     "source": "syllabus",
+     "requires": [
+      "manova_ssp_matrices",
+      "hotelling_t2_test"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regression_simple_multiple_multivariate",
+   "name": "Simple, Multiple and Multivariate Linear Regression Models",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "simple_regression_ols",
+     "name": "Simple regression model and least-squares fit",
+     "source": "syllabus"
+    },
+    {
+     "id": "simple_regression_inference",
+     "name": "Inference and prediction in simple regression",
+     "source": "inferred",
+     "requires": [
+      "simple_regression_ols"
+     ]
+    },
+    {
+     "id": "multiple_regression_matrix_fit",
+     "name": "Multiple regression coefficients by matrix least squares",
+     "source": "syllabus",
+     "requires": [
+      "simple_regression_ols"
+     ]
+    },
+    {
+     "id": "multiple_regression_partial_f",
+     "name": "t tests and partial F tests for regression coefficients",
+     "source": "inferred",
+     "requires": [
+      "multiple_regression_matrix_fit",
+      "simple_regression_inference"
+     ]
+    },
+    {
+     "id": "multiple_r2_multicollinearity",
+     "name": "R-squared, adjusted R-squared and multicollinearity",
+     "source": "inferred",
+     "requires": [
+      "multiple_regression_matrix_fit"
+     ]
+    },
+    {
+     "id": "multivariate_regression_coefficients",
+     "name": "Multivariate multiple regression: coefficient matrix and residual covariance",
+     "source": "syllabus",
+     "requires": [
+      "multiple_regression_matrix_fit"
+     ]
+    },
+    {
+     "id": "multivariate_regression_tests",
+     "name": "Hypothesis tests in the multivariate linear regression model",
+     "source": "inferred",
+     "requires": [
+      "multivariate_regression_coefficients",
+      "manova_wilks_lambda_test"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "principal_components",
+   "name": "Principal Components",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "pca_population_derivation",
+     "name": "Population principal components from eigenvectors of the covariance matrix",
+     "source": "syllabus"
+    },
+    {
+     "id": "pca_sample_components",
+     "name": "Sample principal components and the correlation matrix",
+     "source": "inferred",
+     "requires": [
+      "pca_population_derivation",
+      "mvn_sample_mean_covariance"
+     ]
+    },
+    {
+     "id": "pca_variance_loadings",
+     "name": "Variance explained, component scores and loadings",
+     "source": "inferred",
+     "requires": [
+      "pca_sample_components"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "factor_and_canonical_analysis",
+   "name": "Factor Analysis and Canonical Correlation Analysis",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fa_orthogonal_factor_model",
+     "name": "Orthogonal factor model and its covariance structure",
+     "source": "syllabus",
+     "requires": [
+      "mvn_sample_mean_covariance"
+     ]
+    },
+    {
+     "id": "fa_loading_estimation",
+     "name": "Estimating factor loadings by principal components and maximum likelihood",
+     "source": "inferred",
+     "requires": [
+      "fa_orthogonal_factor_model"
+     ]
+    },
+    {
+     "id": "fa_varimax_rotation",
+     "name": "Varimax rotation and interpreting factors",
+     "source": "inferred",
+     "requires": [
+      "fa_loading_estimation"
+     ]
+    },
+    {
+     "id": "cca_canonical_variates",
+     "name": "Canonical variates and canonical correlations",
+     "source": "syllabus"
+    },
+    {
+     "id": "cca_significance_interpretation",
+     "name": "Testing canonical correlations and interpreting canonical coefficients",
+     "source": "inferred",
+     "requires": [
+      "cca_canonical_variates"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "discrimination_classification",
+   "name": "Discrimination and Classification",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "discriminant_fisher_two_groups",
+     "name": "Fisher's linear discriminant for two groups",
+     "source": "syllabus",
+     "requires": [
+      "mvn_density_contours"
+     ]
+    },
+    {
+     "id": "classification_bayes_rule",
+     "name": "Classification rules: expected cost and Bayes' rule",
+     "source": "inferred",
+     "requires": [
+      "discriminant_fisher_two_groups"
+     ]
+    },
+    {
+     "id": "classification_error_rates",
+     "name": "Classification error rates: apparent error and cross-validation",
+     "source": "inferred",
+     "requires": [
+      "classification_bayes_rule"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clustering_distance_ordination",
+   "name": "Clustering, Distance Methods and Ordination",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "distance_similarity_measures",
+     "name": "Distance and similarity measures for multivariate data",
+     "source": "syllabus",
+     "requires": [
+      "mvn_sample_mean_covariance"
+     ]
+    },
+    {
+     "id": "hierarchical_clustering_linkage",
+     "name": "Hierarchical clustering and linkage methods",
+     "source": "syllabus",
+     "requires": [
+      "distance_similarity_measures"
+     ]
+    },
+    {
+     "id": "ordination_principal_coordinates",
+     "name": "Ordination by principal coordinates and nonmetric scaling",
+     "source": "syllabus",
+     "requires": [
+      "distance_similarity_measures"
+     ]
+    }
+   ]
+  }
+ ]
+}

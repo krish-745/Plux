@@ -1,0 +1,49 @@
+{
+ "course": {
+  "id": "x_links_csstricks",
+  "name": "csstricks (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:csstricks"
+ },
+ "resources": [
+  {
+   "id": "r_6a07645a44da",
+   "title": "CSS-Tricks: A Complete Guide to CSS Grid",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://css-tricks.com/complete-guide-css-grid-layout/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_css_flexbox_grid",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fe33a951c562",
+   "title": "CSS-Tricks: A Complete Guide to Flexbox",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_css_flexbox_grid",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

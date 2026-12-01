@@ -9,7 +9,9 @@
     {"id": "cloud_intro", "name": "Introduction to cloud computing", "source": "syllabus", "children": [
       {"id": "cloud_principles", "name": "Key principles: elasticity, on-demand provisioning, pay-as-you-go", "source": "syllabus", "requires": ["cloud_service_models"]},
       {"id": "cloud_deployment_models", "name": "Public, private, hybrid and community clouds", "source": "syllabus", "requires": ["cloud_service_models"]},
-      {"ref": "dc_architectures"},
+      {"ref": "client_server_p2p"},
+      {"ref": "middleware_distributed_objects"},
+      {"ref": "failure_timing_models"},
       {"id": "cloud_economics_tco", "name": "Cloud pricing models and total cost of ownership", "source": "syllabus", "requires": ["cloud_principles"]}
     ]},
     {"id": "cloud_storage_virtualization", "name": "Cloud storage and virtualisation", "source": "syllabus", "children": [

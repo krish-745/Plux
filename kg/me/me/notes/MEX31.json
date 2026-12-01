@@ -440,6 +440,860 @@
   }
  },
  {
+  "id": "n_mex31_091f27_a67d543c",
+  "course_id": "MEX31",
+  "from_source": "src_091f27d0a77b",
+  "title": "Reciprocating pump aim and theory",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "reciprocating_pump_slip_power",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_091f27_91b02e4f",
+  "course_id": "MEX31",
+  "from_source": "src_091f27d0a77b",
+  "title": "Reciprocating pump test equations and setup",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "reciprocating_pump_slip_power",
+    "w": 0.5
+   },
+   {
+    "skill": "pump_performance_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_091f27_b1122184",
+  "course_id": "MEX31",
+  "from_source": "src_091f27d0a77b",
+  "title": "Reciprocating pump test procedure and readings",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "pump_performance_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_091f27_d60b0ef2",
+  "course_id": "MEX31",
+  "from_source": "src_091f27d0a77b",
+  "title": "Reciprocating pump worked calculations and errors",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "reciprocating_pump_slip_power",
+    "w": 0.7
+   },
+   {
+    "skill": "pump_performance_test",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_0f9864_52c3a429",
+  "course_id": "MEX31",
+  "from_source": "src_0f9864b8c64e",
+  "title": "Four-stroke diesel cycle and disassembly steps",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "ic_engine_classification",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_0f9864_a59e1767",
+  "course_id": "MEX31",
+  "from_source": "src_0f9864b8c64e",
+  "title": "Engine dimensions and valve timing diagram",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_0f9864_59045af4",
+  "course_id": "MEX31",
+  "from_source": "src_0f9864b8c64e",
+  "title": "Engine component function questions",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.2
+   },
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_216e23_e9364669",
+  "course_id": "MEX31",
+  "from_source": "src_216e233c45c1",
+  "title": "Pelton turbine characteristic curve readings",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_37d802_d241481a",
+  "course_id": "MEX31",
+  "from_source": "src_37d802f4772a",
+  "title": "Centrifugal pump calculations and error sources",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "centrifugal_pump_head_power",
+    "w": 0.5
+   },
+   {
+    "skill": "pump_characteristic_curves",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_42844f_80e0106c",
+  "course_id": "MEX31",
+  "from_source": "src_42844fa6cf51",
+  "title": "Jet force derivation and test procedure",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "impact_of_jet_force",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_42844f_3c6f9ff4",
+  "course_id": "MEX31",
+  "from_source": "src_42844fa6cf51",
+  "title": "Vane force formulas and observation tables",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "impact_of_jet_force",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_42844f_7a2c0270",
+  "course_id": "MEX31",
+  "from_source": "src_42844fa6cf51",
+  "title": "Hemispherical vane worked force calculation",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "impact_of_jet_force",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_4ed797_e907e9ab",
+  "course_id": "MEX31",
+  "from_source": "src_4ed797526ee3",
+  "title": "Pelton turbine objective, equipment and theory",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "pelton_wheel_work",
+    "w": 0.6
+   },
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_4ed797_b2a92a97",
+  "course_id": "MEX31",
+  "from_source": "src_4ed797526ee3",
+  "title": "Pelton turbine procedure and constant head readings",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_4ed797_92671913",
+  "course_id": "MEX31",
+  "from_source": "src_4ed797526ee3",
+  "title": "Constant speed set and second reading calculations",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.4
+   },
+   {
+    "skill": "pelton_wheel_work",
+    "w": 0.3
+   },
+   {
+    "skill": "turbine_specific_speed",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_4ed797_14b8f80c",
+  "course_id": "MEX31",
+  "from_source": "src_4ed797526ee3",
+  "title": "Third and fourth reading worked calculations",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.5
+   },
+   {
+    "skill": "pelton_wheel_work",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_4ed797_f2b52485",
+  "course_id": "MEX31",
+  "from_source": "src_4ed797526ee3",
+  "title": "Pelton turbine characteristic curve readings",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_5a3460_6f29f69a",
+  "course_id": "MEX31",
+  "from_source": "src_5a34606b3138",
+  "title": "Centrifugal pump theory and head formulas",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "centrifugal_pump_head_power",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_5a3460_29159a43",
+  "course_id": "MEX31",
+  "from_source": "src_5a34606b3138",
+  "title": "Centrifugal pump manual setup and procedure",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "pump_performance_test",
+    "w": 0.7
+   },
+   {
+    "skill": "pump_characteristic_curves",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_6bedf0_a4fda0bc",
+  "course_id": "MEX31",
+  "from_source": "src_6bedf099f33e",
+  "title": "Pelton turbine theory and power formulas",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "pelton_wheel_work",
+    "w": 0.5
+   },
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_6bedf0_17d8313c",
+  "course_id": "MEX31",
+  "from_source": "src_6bedf099f33e",
+  "title": "Pelton turbine setup and procedure",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_6bedf0_94e791db",
+  "course_id": "MEX31",
+  "from_source": "src_6bedf099f33e",
+  "title": "Pelton turbine results and characteristics",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.5
+   },
+   {
+    "skill": "turbine_specific_speed",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_837d02_7b49acdd",
+  "course_id": "MEX31",
+  "from_source": "src_837d02351880",
+  "title": "Jet vane aim, theory and layout",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "impact_of_jet_force",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_837d02_0692ab48",
+  "course_id": "MEX31",
+  "from_source": "src_837d02351880",
+  "title": "Vane formulas, nomenclature and readings",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "impact_of_jet_force",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_837d02_819ce0d3",
+  "course_id": "MEX31",
+  "from_source": "src_837d02351880",
+  "title": "Hemispherical vane worked calculation",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "impact_of_jet_force",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_86e7ce_60cbdba6",
+  "course_id": "MEX31",
+  "from_source": "src_86e7ce475162",
+  "title": "IC engine strokes theory and aim",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "ic_engine_classification",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_86e7ce_c5157b71",
+  "course_id": "MEX31",
+  "from_source": "src_86e7ce475162",
+  "title": "Engine disassembly procedure and parts",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "ic_engine_classification",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_86e7ce_7fbe7cb6",
+  "course_id": "MEX31",
+  "from_source": "src_86e7ce475162",
+  "title": "Valve timing diagram and crank angles",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_86e7ce_974a5d0b",
+  "course_id": "MEX31",
+  "from_source": "src_86e7ce475162",
+  "title": "Diesel engine questions and answers",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.4
+   },
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_8afa80_12fa925f",
+  "course_id": "MEX31",
+  "from_source": "src_8afa8095f235",
+  "title": "Reciprocating pump aim, theory and description",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "reciprocating_pump_slip_power",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_8afa80_ca530089",
+  "course_id": "MEX31",
+  "from_source": "src_8afa8095f235",
+  "title": "Reciprocating pump procedure and calculation formulas",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "pump_performance_test",
+    "w": 0.5
+   },
+   {
+    "skill": "reciprocating_pump_slip_power",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_8afa80_45c68157",
+  "course_id": "MEX31",
+  "from_source": "src_8afa8095f235",
+  "title": "Reciprocating pump efficiencies and nomenclature",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "reciprocating_pump_slip_power",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_8afa80_41c047c7",
+  "course_id": "MEX31",
+  "from_source": "src_8afa8095f235",
+  "title": "Reciprocating pump rig layout and valves",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "pump_performance_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_9fd079_dd2fbc2f",
+  "course_id": "MEX31",
+  "from_source": "src_9fd079b92a9c",
+  "title": "Centrifugal pump performance graphs",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pump_characteristic_curves",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_bd4d6f_d9ee1ebf",
+  "course_id": "MEX31",
+  "from_source": "src_bd4d6ffb241e",
+  "title": "Centrifugal pump objective, theory and formulas",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "centrifugal_pump_head_power",
+    "w": 0.7
+   },
+   {
+    "skill": "pump_performance_test",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_bd4d6f_f5c877b1",
+  "course_id": "MEX31",
+  "from_source": "src_bd4d6ffb241e",
+  "title": "Centrifugal pump setup, procedure and readings",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "pump_performance_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_bd4d6f_95f5cf9d",
+  "course_id": "MEX31",
+  "from_source": "src_bd4d6ffb241e",
+  "title": "Centrifugal pump worked calculations and results",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "centrifugal_pump_head_power",
+    "w": 0.5
+   },
+   {
+    "skill": "pump_characteristic_curves",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_fdb696_b8744162",
+  "course_id": "MEX31",
+  "from_source": "src_fdb696735c0d",
+  "title": "Engine dimensions and valve timing diagram",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
   "id": "n_mex31_5fb16c_03195f6a",
   "course_id": "MEX31",
   "from_source": "src_5fb16cf3c215",

@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_django",
+  "name": "django (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:django"
+ },
+ "resources": [
+  {
+   "id": "r_8acf63efcbb9",
+   "title": "Django documentation",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://docs.djangoproject.com/en/6.1/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

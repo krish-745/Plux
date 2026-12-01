@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "fnd_x_digitalgov_digitalgov_gov",
+  "name": "Digital.gov resources (incl. usability.gov material)",
+  "url": null,
+  "licence": null,
+  "item": "digitalgov:digitalgov.gov"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_037e0cda13b4",
+   "title": "stakeholder user interview checklist",
+   "role": "teach",
+   "ord": 216,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/stakeholder-user-interview-checklist.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_037e0cda13b4",
+   "covers": [
+    {
+     "skill": "fnd_open_ended_questions",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_the_mom_test",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

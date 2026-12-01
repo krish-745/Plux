@@ -39,10 +39,8 @@
       {"id": "prompt_engineering", "name": "Prompt engineering: zero-shot, few-shot, chain of thought", "source": "syllabus", "requires": ["autoregressive_pretraining"]},
       {"id": "retrieval_augmented_generation", "name": "Retrieval-augmented and tool-using architectures", "source": "syllabus", "requires": ["prompt_engineering"]},
       {"id": "multimodal_models", "name": "Multimodal models joining text, image and audio", "source": "syllabus", "requires": ["latent_conditional_diffusion", "decoder_only_transformer"]},
-      {"id": "genai_ethics", "name": "Ethical considerations", "source": "syllabus", "children": [
-        {"id": "bias_fairness_accountability", "name": "Bias, fairness and accountability in generative models", "source": "syllabus", "requires": ["ai_ethics_societal"]},
-        {"id": "genai_privacy_security", "name": "Privacy, data security and misuse", "source": "syllabus", "requires": ["bias_fairness_accountability"]}
-      ]}
+      {"id": "bias_fairness_accountability", "name": "Bias, fairness and accountability in generative models", "source": "syllabus", "requires": ["ai_ethics_societal"]},
+      {"id": "genai_privacy_security", "name": "Privacy, data security and misuse", "source": "syllabus", "requires": ["bias_fairness_accountability"]}
     ]}
   ]
 }

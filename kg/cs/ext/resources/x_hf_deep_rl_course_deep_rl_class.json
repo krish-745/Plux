@@ -1,0 +1,1301 @@
+{
+ "course": {
+  "id": "x_hf_deep_rl_course_deep_rl_class",
+  "name": "Hugging Face Deep RL Course",
+  "url": null,
+  "licence": null,
+  "item": "hf_deep_rl_course:deep-rl-class"
+ },
+ "resources": [
+  {
+   "id": "r_4c3d13ff1027",
+   "title": "deep rl",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit1/deep-rl.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4c3d13ff1027",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.4
+    },
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4c878d289d2",
+   "title": "exp exp tradeoff",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit1/exp-exp-tradeoff.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f4c878d289d2",
+   "covers": [
+    {
+     "skill": "x_multi_armed_bandits",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9bae7641857",
+   "title": "glossary",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit1/glossary.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f9bae7641857",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aca7021aa745",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit1/introduction.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_aca7021aa745",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fe4182acb6ce",
+   "title": "quiz",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit1/quiz.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fe4182acb6ce",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_062ba3cd13e4",
+   "title": "rl framework",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit1/rl-framework.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_062ba3cd13e4",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_23dcc229d37d",
+   "title": "summary",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit1/summary.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_23dcc229d37d",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c1bb7e47934",
+   "title": "tasks",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit1/tasks.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7c1bb7e47934",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e33b4fdf9f6",
+   "title": "two methods",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit1/two-methods.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6e33b4fdf9f6",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.4
+    },
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2680c4b4fbc",
+   "title": "what is rl",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit1/what-is-rl.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a2680c4b4fbc",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa66182e4641",
+   "title": "bellman equation",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit2/bellman-equation.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fa66182e4641",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_45f0e6a79670",
+   "title": "conclusion",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit2/conclusion.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_45f0e6a79670",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d01d5f34255",
+   "title": "glossary",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit2/glossary.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9d01d5f34255",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.4
+    },
+    {
+     "skill": "q_learning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_566566be96ce",
+   "title": "hands on",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit2/hands-on.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_566566be96ce",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac80c8762e36",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit2/introduction.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ac80c8762e36",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a58990156915",
+   "title": "mid way quiz",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit2/mid-way-quiz.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a58990156915",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.5
+    },
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa00842ea3d3",
+   "title": "mid way recap",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit2/mid-way-recap.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fa00842ea3d3",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aae541efc592",
+   "title": "q learning example",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit2/q-learning-example.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_aae541efc592",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_12dce7616662",
+   "title": "q learning recap",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit2/q-learning-recap.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_12dce7616662",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8debba6d317d",
+   "title": "q learning",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit2/q-learning.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8debba6d317d",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d003f6cdd96",
+   "title": "quiz2",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit2/quiz2.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3d003f6cdd96",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0667674130ce",
+   "title": "two types value based methods",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit2/two-types-value-based-methods.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0667674130ce",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b62c8109c0b6",
+   "title": "what is rl",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit2/what-is-rl.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b62c8109c0b6",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2c8315d6ab79",
+   "title": "conclusion",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit3/conclusion.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2c8315d6ab79",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_405e1b2d8501",
+   "title": "deep q algorithm",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit3/deep-q-algorithm.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_405e1b2d8501",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_070e494df6fc",
+   "title": "deep q network",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit3/deep-q-network.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_070e494df6fc",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a45707625af7",
+   "title": "from q to dqn",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit3/from-q-to-dqn.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a45707625af7",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8aa2bd545fd1",
+   "title": "glossary",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit3/glossary.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8aa2bd545fd1",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7aebe93c0de3",
+   "title": "hands on",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit3/hands-on.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7aebe93c0de3",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ed4599edbd1d",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit3/introduction.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ed4599edbd1d",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00e9b0469ec9",
+   "title": "quiz",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit3/quiz.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_00e9b0469ec9",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a4b7c3cf180",
+   "title": "advantages disadvantages",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit4/advantages-disadvantages.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3a4b7c3cf180",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f2515784bc70",
+   "title": "conclusion",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit4/conclusion.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f2515784bc70",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_57a0dd30db47",
+   "title": "glossary",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit4/glossary.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_57a0dd30db47",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.6
+    },
+    {
+     "skill": "q_learning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d072582a8522",
+   "title": "hands on",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit4/hands-on.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d072582a8522",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_590d20069b12",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit4/introduction.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_590d20069b12",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8af0af3c7280",
+   "title": "pg theorem",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit4/pg-theorem.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8af0af3c7280",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad931722274c",
+   "title": "policy gradient",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit4/policy-gradient.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ad931722274c",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a5fcaac69327",
+   "title": "quiz",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit4/quiz.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a5fcaac69327",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c5dd06d1af4a",
+   "title": "what are policy based methods",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit4/what-are-policy-based-methods.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c5dd06d1af4a",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.6
+    },
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80d09028357a",
+   "title": "advantage actor critic",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit6/advantage-actor-critic.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_80d09028357a",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a9ae2642bd9",
+   "title": "conclusion",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit6/conclusion.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2a9ae2642bd9",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c7382e2c7d53",
+   "title": "hands on",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit6/hands-on.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c7382e2c7d53",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_08316d48febc",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit6/introduction.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_08316d48febc",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.7
+    },
+    {
+     "skill": "x_bias_variance_trade_off",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd8175bf720d",
+   "title": "quiz",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit6/quiz.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cd8175bf720d",
+   "covers": [
+    {
+     "skill": "x_bias_variance_trade_off",
+     "w": 0.6
+    },
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a4ffce44591",
+   "title": "variance problem",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit6/variance-problem.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7a4ffce44591",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.5
+    },
+    {
+     "skill": "x_bias_variance_trade_off",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_979b619101d1",
+   "title": "conclusion",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit7/conclusion.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_979b619101d1",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_28abe24519a0",
+   "title": "hands on",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit7/hands-on.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_28abe24519a0",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a188481b7750",
+   "title": "introduction to marl",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit7/introduction-to-marl.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a188481b7750",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6b0218fe122f",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit7/introduction.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6b0218fe122f",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_902ca8f032e0",
+   "title": "multi agent setting",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit7/multi-agent-setting.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_902ca8f032e0",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba880e2ffdd1",
+   "title": "quiz",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit7/quiz.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ba880e2ffdd1",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7178c26cacb5",
+   "title": "self play",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit7/self-play.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7178c26cacb5",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_45e23b85eff6",
+   "title": "clipped surrogate objective",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit8/clipped-surrogate-objective.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_45e23b85eff6",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_ppo",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f68202d57103",
+   "title": "conclusion sf",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit8/conclusion-sf.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f68202d57103",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_ppo",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_709e7244f63c",
+   "title": "conclusion",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit8/conclusion.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_709e7244f63c",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_ppo",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c3314018110",
+   "title": "hands on cleanrl",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit8/hands-on-cleanrl.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6c3314018110",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_ppo",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f139457a7c3",
+   "title": "hands on sf",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit8/hands-on-sf.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4f139457a7c3",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_ppo",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ceb7da468cc",
+   "title": "introduction sf",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit8/introduction-sf.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6ceb7da468cc",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_ppo",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ef692678e30",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit8/introduction.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7ef692678e30",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_ppo",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_842e6e26ea46",
+   "title": "intuition behind ppo",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit8/intuition-behind-ppo.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_842e6e26ea46",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_ppo",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b842992816dc",
+   "title": "visualize",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit8/visualize.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b842992816dc",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_ppo",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f77defd6efae",
+   "title": "hands on",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unitbonus2/hands-on.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f77defd6efae",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_45a03c726cd6",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unitbonus2/introduction.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_45a03c726cd6",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_576226573b31",
+   "title": "optuna",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unitbonus2/optuna.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_576226573b31",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9c6a3bb12b6",
+   "title": "rlhf",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unitbonus3/rlhf.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b9c6a3bb12b6",
+   "covers": [
+    {
+     "skill": "x_fine_tuning_rlhf",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,2053 @@
+[
+ {
+  "id": "n_mex19_99ffde_46cb19ac",
+  "course_id": "MEX19",
+  "from_source": "src_99ffde4ec1d8",
+  "title": "Beam reactions and bending stress setup",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.4
+   },
+   {
+    "skill": "sfd_bmd",
+    "w": 0.3
+   },
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_99ffde_0f8dafbe",
+  "course_id": "MEX19",
+  "from_source": "src_99ffde4ec1d8",
+  "title": "Beam reactions and moment equations",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.5
+   },
+   {
+    "skill": "sfd_bmd",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_99ffde_41c0414b",
+  "course_id": "MEX19",
+  "from_source": "src_99ffde4ec1d8",
+  "title": "Bending moment expressions and bending stress",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.4
+   },
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.3
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_99ffde_db55b237",
+  "course_id": "MEX19",
+  "from_source": "src_99ffde4ec1d8",
+  "title": "Free body moment balance and reactions",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.4
+   },
+   {
+    "skill": "sfd_bmd",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_99ffde_af6b9cd9",
+  "course_id": "MEX19",
+  "from_source": "src_99ffde4ec1d8",
+  "title": "Moment checks and allowable stress",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.3
+   },
+   {
+    "skill": "sfd_bmd",
+    "w": 0.3
+   },
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_99ffde_a43334da",
+  "course_id": "MEX19",
+  "from_source": "src_99ffde4ec1d8",
+  "title": "Shear stress from shear flow and reactions",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "shear_flow_shear_centre",
+    "w": 0.5
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_99ffde_06c96c68",
+  "course_id": "MEX19",
+  "from_source": "src_99ffde4ec1d8",
+  "title": "Tresca and von Mises stress checks",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.4
+   },
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.3
+   },
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_99ffde_391abcda",
+  "course_id": "MEX19",
+  "from_source": "src_99ffde4ec1d8",
+  "title": "Shear and moment for eccentric loads",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.4
+   },
+   {
+    "skill": "unsymmetrical_bending_stress",
+    "w": 0.3
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_99ffde_896b0c0c",
+  "course_id": "MEX19",
+  "from_source": "src_99ffde4ec1d8",
+  "title": "Three kinds of bending about two axes",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "unsymmetrical_bending_stress",
+    "w": 0.5
+   },
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_99ffde_be4db6c3",
+  "course_id": "MEX19",
+  "from_source": "src_99ffde4ec1d8",
+  "title": "Combined axial and bending stress at a section",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "unsymmetrical_bending_stress",
+    "w": 0.4
+   },
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.3
+   },
+   {
+    "skill": "axially_loaded_members",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_99ffde_a482f919",
+  "course_id": "MEX19",
+  "from_source": "src_99ffde4ec1d8",
+  "title": "Combined axial and bending in mixed materials",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.4
+   },
+   {
+    "skill": "unsymmetrical_bending_stress",
+    "w": 0.3
+   },
+   {
+    "skill": "axially_loaded_members",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_99ffde_b97b4994",
+  "course_id": "MEX19",
+  "from_source": "src_99ffde4ec1d8",
+  "title": "Transformed section for a bimetallic strip",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.8
+   },
+   {
+    "skill": "curved_beam_bending_stress",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_99ffde_5dd6ac03",
+  "course_id": "MEX19",
+  "from_source": "src_99ffde4ec1d8",
+  "title": "Composite beam stress with transformed inertia",
+  "pages": [
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.7
+   },
+   {
+    "skill": "area_moment_of_inertia",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_99ffde_4c09cab2",
+  "course_id": "MEX19",
+  "from_source": "src_99ffde4ec1d8",
+  "title": "Reinforced concrete neutral axis and steel rods",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_caf16c_feefb1b0",
+  "course_id": "MEX19",
+  "from_source": "src_caf16cc7fcf9",
+  "title": "Elastic versus plastic deformation at lattice level",
+  "pages": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "normal_shear_stress",
+    "w": 0.4
+   },
+   {
+    "skill": "slip_systems_crss",
+    "w": 0.3
+   },
+   {
+    "skill": "dislocation_edge_screw_burgers",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_caf16c_80dbb0a0",
+  "course_id": "MEX19",
+  "from_source": "src_caf16cc7fcf9",
+  "title": "Dislocation movement under applied strain",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "dislocation_edge_screw_burgers",
+    "w": 0.6
+   },
+   {
+    "skill": "stress_strain_relation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_caf16c_285993cc",
+  "course_id": "MEX19",
+  "from_source": "src_caf16cc7fcf9",
+  "title": "Tensile test setup and specimen types",
+  "pages": [
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "tensile_yield_uts_elongation",
+    "w": 0.8
+   },
+   {
+    "skill": "stress_strain_relation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_caf16c_f49564d7",
+  "course_id": "MEX19",
+  "from_source": "src_caf16cc7fcf9",
+  "title": "Force-elongation to stress-strain conversion",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "tensile_yield_uts_elongation",
+    "w": 0.6
+   },
+   {
+    "skill": "stress_strain_relation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_caf16c_17b743a9",
+  "course_id": "MEX19",
+  "from_source": "src_caf16cc7fcf9",
+  "title": "Stress-strain curve types and Luder bands",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "tensile_yield_uts_elongation",
+    "w": 0.7
+   },
+   {
+    "skill": "stress_strain_relation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_caf16c_fa6047d8",
+  "course_id": "MEX19",
+  "from_source": "src_caf16cc7fcf9",
+  "title": "Offset yield point for curves without a plateau",
+  "pages": [
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "tensile_yield_uts_elongation",
+    "w": 0.7
+   },
+   {
+    "skill": "stress_strain_relation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_caf16c_d010ec1c",
+  "course_id": "MEX19",
+  "from_source": "src_caf16cc7fcf9",
+  "title": "Strength ranges of common materials",
+  "pages": [
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "tensile_yield_uts_elongation",
+    "w": 0.6
+   },
+   {
+    "skill": "ductile_brittle_fracture_modes",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_caf16c_58538b4d",
+  "course_id": "MEX19",
+  "from_source": "src_caf16cc7fcf9",
+  "title": "Ductile versus brittle behaviour and toughness",
+  "pages": [
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "ductile_brittle_fracture_modes",
+    "w": 0.5
+   },
+   {
+    "skill": "tensile_yield_uts_elongation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_caf16c_1c6116da",
+  "course_id": "MEX19",
+  "from_source": "src_caf16cc7fcf9",
+  "title": "Necking and true versus engineering stress",
+  "pages": [
+   35,
+   36,
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "tensile_yield_uts_elongation",
+    "w": 0.5
+   },
+   {
+    "skill": "ductile_brittle_fracture_modes",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_caf16c_8e0731ce",
+  "course_id": "MEX19",
+  "from_source": "src_caf16cc7fcf9",
+  "title": "Constant volume and true strain",
+  "pages": [
+   39,
+   40,
+   41,
+   42,
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "tensile_yield_uts_elongation",
+    "w": 0.4
+   },
+   {
+    "skill": "stress_strain_relation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_caf16c_7f9b2f8b",
+  "course_id": "MEX19",
+  "from_source": "src_caf16cc7fcf9",
+  "title": "Temperature and strain-rate effects on curves",
+  "pages": [
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "tensile_yield_uts_elongation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_d67fe1_d9887836",
+  "course_id": "MEX19",
+  "from_source": "src_d67fe1542f0a",
+  "title": "Ductile versus brittle failure and fracture",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "ductile_brittle_fracture_modes",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_d67fe1_b4230f42",
+  "course_id": "MEX19",
+  "from_source": "src_d67fe1542f0a",
+  "title": "Brittle fracture paths and fracture surfaces",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "ductile_brittle_fracture_modes",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_d67fe1_9d4d4676",
+  "course_id": "MEX19",
+  "from_source": "src_d67fe1542f0a",
+  "title": "Fracture mechanics and uniaxial versus triaxial stress",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "principal_stresses_strains",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_d67fe1_975dea9f",
+  "course_id": "MEX19",
+  "from_source": "src_d67fe1542f0a",
+  "title": "Static failure theories and stress decomposition",
+  "pages": [
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "stress_strain_invariants",
+    "w": 0.4
+   },
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.3
+   },
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_d67fe1_5b7a6b9d",
+  "course_id": "MEX19",
+  "from_source": "src_d67fe1542f0a",
+  "title": "Deviatoric circles and maximum principal stress yield",
+  "pages": [
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "rankine_max_normal_stress",
+    "w": 0.6
+   },
+   {
+    "skill": "stress_strain_invariants",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_d67fe1_d405a2f7",
+  "course_id": "MEX19",
+  "from_source": "src_d67fe1542f0a",
+  "title": "Tresca and von Mises yield criteria compared",
+  "pages": [
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.5
+   },
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_d67fe1_a18efedc",
+  "course_id": "MEX19",
+  "from_source": "src_d67fe1542f0a",
+  "title": "Failure theories list and shear criterion intro",
+  "pages": [
+   31,
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.6
+   },
+   {
+    "skill": "rankine_max_normal_stress",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_d67fe1_405edb73",
+  "course_id": "MEX19",
+  "from_source": "src_d67fe1542f0a",
+  "title": "Maximum shear stress yield locus and safety factor",
+  "pages": [
+   35,
+   36,
+   37,
+   38,
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.7
+   },
+   {
+    "skill": "plane_stress_plane_strain",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_d67fe1_4c4aab6a",
+  "course_id": "MEX19",
+  "from_source": "src_d67fe1542f0a",
+  "title": "Distortion-energy criterion from strain energy",
+  "pages": [
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.6
+   },
+   {
+    "skill": "generalised_hookes_law_isotropic",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_d67fe1_81952ab7",
+  "course_id": "MEX19",
+  "from_source": "src_d67fe1542f0a",
+  "title": "Strain energy split into volume and shape",
+  "pages": [
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55
+  ],
+  "covers": [
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.6
+   },
+   {
+    "skill": "generalised_hookes_law_isotropic",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_d67fe1_c9c77c0b",
+  "course_id": "MEX19",
+  "from_source": "src_d67fe1542f0a",
+  "title": "von Mises effective stress and safety factor",
+  "pages": [
+   56,
+   57,
+   58
+  ],
+  "covers": [
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.7
+   },
+   {
+    "skill": "plane_stress_plane_strain",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_d67fe1_056c00cc",
+  "course_id": "MEX19",
+  "from_source": "src_d67fe1542f0a",
+  "title": "Distortion energy versus normal stress for ductile",
+  "pages": [
+   59,
+   60,
+   61
+  ],
+  "covers": [
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.5
+   },
+   {
+    "skill": "rankine_max_normal_stress",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_d67fe1_c29957c5",
+  "course_id": "MEX19",
+  "from_source": "src_d67fe1542f0a",
+  "title": "Brittle fracture and Coulomb-Mohr envelope",
+  "pages": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70
+  ],
+  "covers": [
+   {
+    "skill": "rankine_max_normal_stress",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_d67fe1_a398cff2",
+  "course_id": "MEX19",
+  "from_source": "src_d67fe1542f0a",
+  "title": "Coulomb-Mohr yield surface for brittle materials",
+  "pages": [
+   71,
+   72
+  ],
+  "covers": [
+   {
+    "skill": "rankine_max_normal_stress",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_36c445_2fa75ce1",
+  "course_id": "MEX19",
+  "from_source": "src_36c445ffe213",
+  "title": "Double refraction under stress",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "principal_stresses_strains",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_36c445_caa87526",
+  "course_id": "MEX19",
+  "from_source": "src_36c445ffe213",
+  "title": "Polarised light and Mohr's circle",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "principal_stresses_strains",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_36c445_5d5d80a8",
+  "course_id": "MEX19",
+  "from_source": "src_36c445ffe213",
+  "title": "Path difference and Brewster's law",
+  "pages": [
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "principal_stresses_strains",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_36c445_604f8790",
+  "course_id": "MEX19",
+  "from_source": "src_36c445ffe213",
+  "title": "Isochromate fringes and their orders",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "principal_stresses_strains",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_36c445_fefe894a",
+  "course_id": "MEX19",
+  "from_source": "src_36c445ffe213",
+  "title": "Isoclines and quarter-wave elimination",
+  "pages": [
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "principal_stresses_strains",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_36c445_db25d8b9",
+  "course_id": "MEX19",
+  "from_source": "src_36c445ffe213",
+  "title": "Isochromate experiment setup and reading",
+  "pages": [
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "principal_stresses_strains",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_36c445_ccda30fd",
+  "course_id": "MEX19",
+  "from_source": "src_36c445ffe213",
+  "title": "Dark strips and method limits",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "principal_stresses_strains",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_923455_61e20381",
+  "course_id": "MEX19",
+  "from_source": "src_9234552a3c84",
+  "title": "Beam deflection and bending moment basics",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.5
+   },
+   {
+    "skill": "beams_frames_loading",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_923455_b2605a20",
+  "course_id": "MEX19",
+  "from_source": "src_9234552a3c84",
+  "title": "Angle of twist and modulus from deflection",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "torsion_circular_shafts",
+    "w": 0.5
+   },
+   {
+    "skill": "generalised_hookes_law_isotropic",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_923455_4b1f7dbb",
+  "course_id": "MEX19",
+  "from_source": "src_9234552a3c84",
+  "title": "Bending test procedure for elastic modulus",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "generalised_hookes_law_isotropic",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_923455_65dae825",
+  "course_id": "MEX19",
+  "from_source": "src_9234552a3c84",
+  "title": "Torsion load lever and dial gauge geometry",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "torsion_circular_shafts",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_a0f7b9_db318862",
+  "course_id": "MEX19",
+  "from_source": "src_a0f7b9a4b900",
+  "title": "Test unit load and angle positions",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "torsion_circular_shafts",
+    "w": 0.3
+   },
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_a0f7b9_5f1c649d",
+  "course_id": "MEX19",
+  "from_source": "src_a0f7b9a4b900",
+  "title": "Stress failure hypotheses overview",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "rankine_max_normal_stress",
+    "w": 0.3
+   },
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.3
+   },
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_a0f7b9_767ce7e5",
+  "course_id": "MEX19",
+  "from_source": "src_a0f7b9a4b900",
+  "title": "Shear and distortion energy criteria",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.5
+   },
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_a0f7b9_b1ad5e55",
+  "course_id": "MEX19",
+  "from_source": "src_a0f7b9a4b900",
+  "title": "Mohr's circles for combined load",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "principal_stresses_strains",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_a0f7b9_2fa612fb",
+  "course_id": "MEX19",
+  "from_source": "src_a0f7b9a4b900",
+  "title": "Combined bending and torsion stress formulas",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.6
+   },
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_a0f7b9_75ed2f4f",
+  "course_id": "MEX19",
+  "from_source": "src_a0f7b9a4b900",
+  "title": "Yield load by criterion and angle",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "rankine_max_normal_stress",
+    "w": 0.3
+   },
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.3
+   },
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_a0f7b9_907e6e0d",
+  "course_id": "MEX19",
+  "from_source": "src_a0f7b9a4b900",
+  "title": "Measuring yield limit at several angles",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.4
+   },
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_a0f7b9_3cc8f6d5",
+  "course_id": "MEX19",
+  "from_source": "src_a0f7b9a4b900",
+  "title": "Evaluation of yield limit curves",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_a0f7b9_aa4c29bc",
+  "course_id": "MEX19",
+  "from_source": "src_a0f7b9a4b900",
+  "title": "Shear criterion check against pure bending",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.6
+   },
+   {
+    "skill": "rankine_max_normal_stress",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_e3387b77",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Toughness, plastic deformation and Poisson's ratio range",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "stress_strain_relation",
+    "w": 0.4
+   },
+   {
+    "skill": "generalised_hookes_law_isotropic",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_5912230d",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Poisson's effect and lateral strain under stress",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "generalised_hookes_law_isotropic",
+    "w": 0.6
+   },
+   {
+    "skill": "stress_strain_invariants",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_8d9d4bfe",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Plane stress versus plane strain assumptions",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "plane_stress_plane_strain",
+    "w": 0.7
+   },
+   {
+    "skill": "stress_tensor_cauchy",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_7280f70f",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Plane stress and plane strain compliance matrices",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "plane_stress_plane_strain",
+    "w": 0.5
+   },
+   {
+    "skill": "generalised_hookes_law_isotropic",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_c48e11cc",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Six-by-six Hooke's law matrix and heating",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "generalised_hookes_law_isotropic",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_4c82ecf1",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Worked example: strains and stresses from E and nu",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "generalised_hookes_law_isotropic",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_5f4d38b6",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Equilibrium equations with body forces",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "stress_equilibrium_equations",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_558a0f69",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Strain compatibility equations",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "strain_compatibility_relations",
+    "w": 0.6
+   },
+   {
+    "skill": "strain_tensor_components",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_c40e8cd5",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Deformation matrix as strain plus rotation",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "strain_tensor_components",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_160a88f0",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Traction on an oblique plane",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "cauchy_formula",
+    "w": 0.5
+   },
+   {
+    "skill": "stress_tensor_cauchy",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_06477ff3",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Uniaxial and equibiaxial stress transformation",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "normal_shear_stress",
+    "w": 0.4
+   },
+   {
+    "skill": "principal_stresses_strains",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_c24b40af",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Mohr circle for three principal planes",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "principal_stresses_strains",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_4bf1ea1e",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Maximum shear stress from a Mohr circle",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "principal_stresses_strains",
+    "w": 0.5
+   },
+   {
+    "skill": "normal_shear_stress",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_ee25631e",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Principal stresses from the characteristic equation",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "principal_stresses_strains",
+    "w": 0.5
+   },
+   {
+    "skill": "stress_strain_invariants",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_26014d4f",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Principal stress example with invariants",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "principal_stresses_strains",
+    "w": 0.5
+   },
+   {
+    "skill": "stress_strain_invariants",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_66bc9091",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Thin versus thick cylinder by D/t ratio",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "thin_walled_cylinder_stress",
+    "w": 0.4
+   },
+   {
+    "skill": "principal_stresses_strains",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_3bfb28ac",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Thin cylinder hoop and longitudinal stress",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "thin_walled_cylinder_stress",
+    "w": 0.7
+   },
+   {
+    "skill": "thick_cylinder_lame",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_8b30f707",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Curved beam bending stress derivation",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "curved_beam_bending_stress",
+    "w": 0.5
+   },
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.2
+   },
+   {
+    "skill": "thick_cylinder_lame",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_2b8a837b",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Bending stress from a moment diagram",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.5
+   },
+   {
+    "skill": "sfd_bmd",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_6cebbda2",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Composite I-section bending stress",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.5
+   },
+   {
+    "skill": "area_moment_of_inertia",
+    "w": 0.3
+   },
+   {
+    "skill": "sfd_bmd",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_50310d54",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Reactions and maximum moment, triangular load",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.6
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_6cae8d27",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Shifting forces to an equivalent system",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.6
+   },
+   {
+    "skill": "sfd_bmd",
+    "w": 0.2
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex19_f29d7b_8ca9c7e8",
+  "course_id": "MEX19",
+  "from_source": "src_f29d7bf33753",
+  "title": "Frame reactions and composite beam stresses",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.4
+   },
+   {
+    "skill": "centroids",
+    "w": 0.3
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

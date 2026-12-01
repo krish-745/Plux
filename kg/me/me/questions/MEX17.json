@@ -1,0 +1,2969 @@
+{
+ "stems": [
+  {
+   "id": "q_mex17_assignment_06c31a_s1",
+   "from_source": "src_06c31a241afb",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex17_assignment_06c31a_s2",
+   "from_source": "src_06c31a241afb",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex17_mse2019_1047e9_s1",
+   "from_source": "src_1047e9e3e2a7",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex17_quiz_3d950d_s1",
+   "from_source": "src_3d950d55698f",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex17_ese2024_438f8c_s1",
+   "from_source": "src_438f8c993dec",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex17_ese2023_8ce924_s1",
+   "from_source": "src_8ce924fad417",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex17_mse2018_58cf85_s1",
+   "from_source": "src_58cf85ccc9f6",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex17_other_df51cd_s1",
+   "from_source": "src_df51cd0540d8",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex17_quiz_f5635c_s1",
+   "from_source": "src_f5635c7b3ffb",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_mex17_assignment_06c31a_1_a",
+   "course_id": "MEX17",
+   "source_kind": "assignment",
+   "from_source": "src_06c31a241afb",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1(a)",
+   "marks": null,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_assignment_06c31a_s1",
+   "tests": [
+    {
+     "skill": "mobility_kutzbach_gruebler",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_assignment_06c31a_1_b",
+   "course_id": "MEX17",
+   "source_kind": "assignment",
+   "from_source": "src_06c31a241afb",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1(b)",
+   "marks": null,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_assignment_06c31a_s1",
+   "tests": [
+    {
+     "skill": "mobility_kutzbach_gruebler",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_assignment_06c31a_1_c",
+   "course_id": "MEX17",
+   "source_kind": "assignment",
+   "from_source": "src_06c31a241afb",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1(c)",
+   "marks": null,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_assignment_06c31a_s1",
+   "tests": [
+    {
+     "skill": "mobility_kutzbach_gruebler",
+     "w": 0.6
+    },
+    {
+     "skill": "kinematic_pair_types",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_assignment_06c31a_1_d",
+   "course_id": "MEX17",
+   "source_kind": "assignment",
+   "from_source": "src_06c31a241afb",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1(d)",
+   "marks": null,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_assignment_06c31a_s1",
+   "tests": [
+    {
+     "skill": "mobility_kutzbach_gruebler",
+     "w": 0.6
+    },
+    {
+     "skill": "kinematic_pair_types",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_assignment_06c31a_2_a",
+   "course_id": "MEX17",
+   "source_kind": "assignment",
+   "from_source": "src_06c31a241afb",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2(a)",
+   "marks": null,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_assignment_06c31a_s2",
+   "tests": [
+    {
+     "skill": "grashof_criterion_four_bar",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_assignment_06c31a_2_b",
+   "course_id": "MEX17",
+   "source_kind": "assignment",
+   "from_source": "src_06c31a241afb",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2(b)",
+   "marks": null,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_assignment_06c31a_s2",
+   "tests": [
+    {
+     "skill": "grashof_criterion_four_bar",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_assignment_06c31a_3",
+   "course_id": "MEX17",
+   "source_kind": "assignment",
+   "from_source": "src_06c31a241afb",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": 10,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mobility_kutzbach_gruebler",
+     "w": 0.6
+    },
+    {
+     "skill": "kinematic_pair_types",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2019_1047e9_1_i",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_1047e9e3e2a7",
+   "exam": "MSE",
+   "year": 2019,
+   "number": "1(i)",
+   "marks": null,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2019_1047e9_s1",
+   "tests": [
+    {
+     "skill": "kinematic_pair_types",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2019_1047e9_1_ii",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_1047e9e3e2a7",
+   "exam": "MSE",
+   "year": 2019,
+   "number": "1(ii)",
+   "marks": null,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2019_1047e9_s1",
+   "tests": [
+    {
+     "skill": "grashof_criterion_four_bar",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2019_1047e9_1_viii",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_1047e9e3e2a7",
+   "exam": "MSE",
+   "year": 2019,
+   "number": "1(viii)",
+   "marks": null,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2019_1047e9_s1",
+   "tests": [
+    {
+     "skill": "cam_classification",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2019_1047e9_1_ix",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_1047e9e3e2a7",
+   "exam": "MSE",
+   "year": 2019,
+   "number": "1(ix)",
+   "marks": null,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2019_1047e9_s1",
+   "tests": [
+    {
+     "skill": "cam_terminology",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2019_1047e9_1_x",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_1047e9e3e2a7",
+   "exam": "MSE",
+   "year": 2019,
+   "number": "1(x)",
+   "marks": null,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2019_1047e9_s1",
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2019_1047e9_2",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_1047e9e3e2a7",
+   "exam": "MSE",
+   "year": 2019,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "velocity_polygon_method",
+     "w": 0.35
+    },
+    {
+     "skill": "acceleration_polygon_method",
+     "w": 0.35
+    },
+    {
+     "skill": "relative_velocity_link_points",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2019_1047e9_3",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_1047e9e3e2a7",
+   "exam": "MSE",
+   "year": 2019,
+   "number": "3",
+   "marks": 6,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "reverted_gear_train",
+     "w": 0.7
+    },
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2019_1047e9_4",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_1047e9e3e2a7",
+   "exam": "MSE",
+   "year": 2019,
+   "number": "4",
+   "marks": 6,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2019_1047e9_5",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_1047e9e3e2a7",
+   "exam": "MSE",
+   "year": 2019,
+   "number": "5",
+   "marks": 8,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "follower_motion_types",
+     "w": 0.4
+    },
+    {
+     "skill": "graphical_cam_profile",
+     "w": 0.6
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_1",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simple_compound_gear_train_ratio",
+     "w": 0.7
+    },
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_2",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simple_compound_gear_train_ratio",
+     "w": 0.7
+    },
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_3",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 0.7
+    },
+    {
+     "skill": "simple_compound_gear_train_ratio",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_4",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 0.6
+    },
+    {
+     "skill": "simple_compound_gear_train_ratio",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_5",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 0.6
+    },
+    {
+     "skill": "simple_compound_gear_train_ratio",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_6",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_7",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_8",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_9",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.9",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_10",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.10",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_11",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.11",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_12",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.12",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_13",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.13",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simple_compound_gear_train_ratio",
+     "w": 0.6
+    },
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_14",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.14",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 0.7
+    },
+    {
+     "skill": "simple_compound_gear_train_ratio",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_15",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.15",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 0.7
+    },
+    {
+     "skill": "simple_compound_gear_train_ratio",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_16",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.16",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 0.7
+    },
+    {
+     "skill": "simple_compound_gear_train_ratio",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_17",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.17",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_18",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.18",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_19",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.19",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_20",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.20",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simple_compound_gear_train_ratio",
+     "w": 0.5
+    },
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_21",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.21",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_22",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.22",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_23",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.23",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_24",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.24",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_25",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.25",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_26",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.26",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_27",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.27",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_28",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.28",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_29",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.29",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_30",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.30",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_31",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.31",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_32",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.32",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_33",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.33",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_34",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.34",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_35",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.35",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_36",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.36",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_37",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.37",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_319fae_12_38",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_319faedd2ff0",
+   "exam": "Other",
+   "year": null,
+   "number": "12.38",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_quiz_3d950d_1_ii",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_3d950d55698f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1(ii)",
+   "marks": null,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_quiz_3d950d_s1",
+   "tests": [
+    {
+     "skill": "simple_compound_gear_train_ratio",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_quiz_3d950d_2",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_3d950d55698f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2",
+   "marks": 4,
+   "paper_marks": 10,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_quiz_3d950d_3",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_3d950d55698f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "3",
+   "marks": 3,
+   "paper_marks": 10,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "reverted_gear_train",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2024_438f8c_1_i",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_438f8c993dec",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "1(i)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_ese2024_438f8c_s1",
+   "tests": [
+    {
+     "skill": "cam_pressure_angle",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2024_438f8c_1_iii",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_438f8c993dec",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "1(iii)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_ese2024_438f8c_s1",
+   "tests": [
+    {
+     "skill": "dynamic_force_dalembert",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2024_438f8c_1_iv",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_438f8c993dec",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "1(iv)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_ese2024_438f8c_s1",
+   "tests": [
+    {
+     "skill": "static_force_analysis_linkage",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2024_438f8c_1_vi",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_438f8c993dec",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "1(vi)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_ese2024_438f8c_s1",
+   "tests": [
+    {
+     "skill": "static_force_analysis_linkage",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2024_438f8c_2",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_438f8c993dec",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": 60,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "graphical_cam_profile",
+     "w": 0.7
+    },
+    {
+     "skill": "cam_pressure_angle",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2024_438f8c_3",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_438f8c993dec",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "3",
+   "marks": 8,
+   "paper_marks": 60,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2024_438f8c_5",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_438f8c993dec",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "5",
+   "marks": 12,
+   "paper_marks": 60,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "static_force_analysis_linkage",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2024_438f8c_6",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_438f8c993dec",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "6",
+   "marks": 10,
+   "paper_marks": 60,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "static_force_analysis_linkage",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_assignment_442cb0_1",
+   "course_id": "MEX17",
+   "source_kind": "assignment",
+   "from_source": "src_442cb0bab685",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "analytical_velocity_acceleration",
+     "w": 0.6
+    },
+    {
+     "skill": "loop_closure_vector_equations",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_assignment_442cb0_2",
+   "course_id": "MEX17",
+   "source_kind": "assignment",
+   "from_source": "src_442cb0bab685",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "velocity_polygon_method",
+     "w": 0.5
+    },
+    {
+     "skill": "acceleration_polygon_method",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_assignment_442cb0_3",
+   "course_id": "MEX17",
+   "source_kind": "assignment",
+   "from_source": "src_442cb0bab685",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "acceleration_polygon_method",
+     "w": 0.6
+    },
+    {
+     "skill": "velocity_polygon_method",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2023_8ce924_1_ii",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_8ce924fad417",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "1(ii)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_ese2023_8ce924_s1",
+   "tests": [
+    {
+     "skill": "simple_compound_gear_train_ratio",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2023_8ce924_1_iii",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_8ce924fad417",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "1(iii)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_ese2023_8ce924_s1",
+   "tests": [
+    {
+     "skill": "gyroscopic_couple_vehicles",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2023_8ce924_1_iv",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_8ce924fad417",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "1(iv)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_ese2023_8ce924_s1",
+   "tests": [
+    {
+     "skill": "reciprocating_primary_shaking",
+     "w": 0.5
+    },
+    {
+     "skill": "reciprocating_secondary_shaking",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2023_8ce924_1_vi",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_8ce924fad417",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "1(vi)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_ese2023_8ce924_s1",
+   "tests": [
+    {
+     "skill": "static_force_analysis_linkage",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2023_8ce924_1_vii",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_8ce924fad417",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "1(vii)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_ese2023_8ce924_s1",
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2023_8ce924_2",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_8ce924fad417",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": 60,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "reverted_gear_train",
+     "w": 0.6
+    },
+    {
+     "skill": "simple_compound_gear_train_ratio",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2023_8ce924_4",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_8ce924fad417",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "4",
+   "marks": 10,
+   "paper_marks": 60,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rotating_mass_static_balance",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2023_8ce924_5",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_8ce924fad417",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "5",
+   "marks": 10,
+   "paper_marks": 60,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "static_force_analysis_linkage",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2023_8ce924_6",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_8ce924fad417",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "6",
+   "marks": 10,
+   "paper_marks": 60,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gyroscopic_motion",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2018_58cf85_1_i",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_58cf85ccc9f6",
+   "exam": "MSE",
+   "year": 2018,
+   "number": "1(i)",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2018_58cf85_s1",
+   "tests": [
+    {
+     "skill": "kinematic_pair_types",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2018_58cf85_1_ii",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_58cf85ccc9f6",
+   "exam": "MSE",
+   "year": 2018,
+   "number": "1(ii)",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2018_58cf85_s1",
+   "tests": [
+    {
+     "skill": "grashof_criterion_four_bar",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2018_58cf85_1_iii",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_58cf85ccc9f6",
+   "exam": "MSE",
+   "year": 2018,
+   "number": "1(iii)",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2018_58cf85_s1",
+   "tests": [
+    {
+     "skill": "instantaneous_centres_kennedy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2018_58cf85_1_iv",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_58cf85ccc9f6",
+   "exam": "MSE",
+   "year": 2018,
+   "number": "1(iv)",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2018_58cf85_s1",
+   "tests": [
+    {
+     "skill": "relative_velocity_link_points",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2018_58cf85_1_v",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_58cf85ccc9f6",
+   "exam": "MSE",
+   "year": 2018,
+   "number": "1(v)",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2018_58cf85_s1",
+   "tests": [
+    {
+     "skill": "instantaneous_centres_kennedy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2018_58cf85_1_vi",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_58cf85ccc9f6",
+   "exam": "MSE",
+   "year": 2018,
+   "number": "1(vi)",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2018_58cf85_s1",
+   "tests": [
+    {
+     "skill": "instantaneous_centres_kennedy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2018_58cf85_1_vii",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_58cf85ccc9f6",
+   "exam": "MSE",
+   "year": 2018,
+   "number": "1(vii)",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2018_58cf85_s1",
+   "tests": [
+    {
+     "skill": "instantaneous_centres_kennedy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2018_58cf85_1_viii",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_58cf85ccc9f6",
+   "exam": "MSE",
+   "year": 2018,
+   "number": "1(viii)",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2018_58cf85_s1",
+   "tests": [
+    {
+     "skill": "cam_terminology",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2018_58cf85_1_ix",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_58cf85ccc9f6",
+   "exam": "MSE",
+   "year": 2018,
+   "number": "1(ix)",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2018_58cf85_s1",
+   "tests": [
+    {
+     "skill": "cam_pressure_angle",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2018_58cf85_1_x",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_58cf85ccc9f6",
+   "exam": "MSE",
+   "year": 2018,
+   "number": "1(x)",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2018_58cf85_s1",
+   "tests": [
+    {
+     "skill": "cam_terminology",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2018_58cf85_2",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_58cf85ccc9f6",
+   "exam": "MSE",
+   "year": 2018,
+   "number": "2",
+   "marks": 8,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "velocity_polygon_method",
+     "w": 0.6
+    },
+    {
+     "skill": "instantaneous_centres_kennedy",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2018_58cf85_3",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_58cf85ccc9f6",
+   "exam": "MSE",
+   "year": 2018,
+   "number": "3",
+   "marks": 12,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "acceleration_polygon_method",
+     "w": 0.6
+    },
+    {
+     "skill": "velocity_polygon_method",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_mse2018_58cf85_4",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_58cf85ccc9f6",
+   "exam": "MSE",
+   "year": 2018,
+   "number": "4",
+   "marks": 10,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "follower_motion_types",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_assignment2024_b795f9_1",
+   "course_id": "MEX17",
+   "source_kind": "assignment",
+   "from_source": "src_b795f9b87215",
+   "exam": "Assignment",
+   "year": 2024,
+   "number": "1",
+   "marks": null,
+   "paper_marks": 10,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simple_compound_gear_train_ratio",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_assignment2024_b795f9_2",
+   "course_id": "MEX17",
+   "source_kind": "assignment",
+   "from_source": "src_b795f9b87215",
+   "exam": "Assignment",
+   "year": 2024,
+   "number": "2",
+   "marks": null,
+   "paper_marks": 10,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 0.6
+    },
+    {
+     "skill": "simple_compound_gear_train_ratio",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_assignment2024_b795f9_3",
+   "course_id": "MEX17",
+   "source_kind": "assignment",
+   "from_source": "src_b795f9b87215",
+   "exam": "Assignment",
+   "year": 2024,
+   "number": "3",
+   "marks": null,
+   "paper_marks": 10,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_speed_ratio_design",
+     "w": 0.5
+    },
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_quiz_c74f06_1",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_c74f06007776",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1",
+   "marks": 5,
+   "paper_marks": 10,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_quiz_c74f06_2",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_c74f06007776",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2",
+   "marks": 5,
+   "paper_marks": 10,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "static_force_analysis_linkage",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_df51cd_1_a",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_df51cd0540d8",
+   "exam": "Other",
+   "year": null,
+   "number": "1(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_other_df51cd_s1",
+   "tests": [
+    {
+     "skill": "velocity_polygon_method",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_df51cd_1_b",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_df51cd0540d8",
+   "exam": "Other",
+   "year": null,
+   "number": "1(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_other_df51cd_s1",
+   "tests": [
+    {
+     "skill": "acceleration_polygon_method",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_df51cd_1_c",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_df51cd0540d8",
+   "exam": "Other",
+   "year": null,
+   "number": "1(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_other_df51cd_s1",
+   "tests": [
+    {
+     "skill": "dynamic_force_dalembert",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_df51cd_1_d",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_df51cd0540d8",
+   "exam": "Other",
+   "year": null,
+   "number": "1(d)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_other_df51cd_s1",
+   "tests": [
+    {
+     "skill": "static_force_analysis_linkage",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_df51cd_2",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_df51cd0540d8",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "follower_motion_types",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_other_df51cd_3",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_df51cd0540d8",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "velocity_polygon_method",
+     "w": 0.5
+    },
+    {
+     "skill": "acceleration_polygon_method",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2025_ad1b36_1",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_ad1b36ae142c",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1",
+   "marks": 5,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "static_force_analysis_linkage",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2025_ad1b36_2",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_ad1b36ae142c",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "dynamic_force_dalembert",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2025_ad1b36_3",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_ad1b36ae142c",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "3",
+   "marks": 5,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "graphical_cam_profile",
+     "w": 0.6
+    },
+    {
+     "skill": "follower_motion_types",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2025_ad1b36_4",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_ad1b36ae142c",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "4",
+   "marks": 2.5,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "epicyclic_gear_train_tabular",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2025_ad1b36_5",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_ad1b36ae142c",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5",
+   "marks": 2.5,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rotating_mass_dynamic_balance",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2025_ad1b36_6",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_ad1b36ae142c",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "6",
+   "marks": 2.5,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gyroscopic_couple_vehicles",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2025_ad1b36_7",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_ad1b36ae142c",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "7",
+   "marks": 2.5,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cam_classification",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_ese2025_ad1b36_8",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_ad1b36ae142c",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "8",
+   "marks": 10,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "loop_closure_vector_equations",
+     "w": 0.5
+    },
+    {
+     "skill": "analytical_velocity_acceleration",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_quiz_f5635c_1_i",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_f5635c7b3ffb",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1(i)",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_quiz_f5635c_s1",
+   "tests": [
+    {
+     "skill": "grashof_criterion_four_bar",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_quiz_f5635c_1_ii",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_f5635c7b3ffb",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1(ii)",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_quiz_f5635c_s1",
+   "tests": [
+    {
+     "skill": "instantaneous_centres_kennedy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_quiz_f5635c_1_iii",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_f5635c7b3ffb",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1(iii)",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_quiz_f5635c_s1",
+   "tests": [
+    {
+     "skill": "instantaneous_centres_kennedy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex17_quiz_f5635c_2",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_f5635c7b3ffb",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2",
+   "marks": 7,
+   "paper_marks": 10,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "velocity_polygon_method",
+     "w": 0.5
+    },
+    {
+     "skill": "acceleration_polygon_method",
+     "w": 0.5
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_mex17_mse2019_1047e9_1_iii",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_1047e9e3e2a7",
+   "exam": "MSE",
+   "year": 2019,
+   "number": "1(iii)",
+   "marks": null,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2019_1047e9_s1",
+   "missing": "pantograph mechanism and its link count"
+  },
+  {
+   "id": "q_mex17_mse2019_1047e9_1_iv",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_1047e9e3e2a7",
+   "exam": "MSE",
+   "year": 2019,
+   "number": "1(iv)",
+   "marks": null,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2019_1047e9_s1",
+   "missing": "exact straight-line mechanisms (Watt, Scott-Russell, Chebychev, Grasshopper)"
+  },
+  {
+   "id": "q_mex17_mse2019_1047e9_1_v",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_1047e9e3e2a7",
+   "exam": "MSE",
+   "year": 2019,
+   "number": "1(v)",
+   "marks": null,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2019_1047e9_s1",
+   "missing": "Geneva mechanism for intermittent motion"
+  },
+  {
+   "id": "q_mex17_mse2019_1047e9_1_vi",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_1047e9e3e2a7",
+   "exam": "MSE",
+   "year": 2019,
+   "number": "1(vi)",
+   "marks": null,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2019_1047e9_s1",
+   "missing": "gear meshing conditions (module, pressure angle)"
+  },
+  {
+   "id": "q_mex17_mse2019_1047e9_1_vii",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_1047e9e3e2a7",
+   "exam": "MSE",
+   "year": 2019,
+   "number": "1(vii)",
+   "marks": null,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_mse2019_1047e9_s1",
+   "missing": "gear types for intersecting, parallel and skew shafts"
+  },
+  {
+   "id": "q_mex17_quiz_3d950d_1_i",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_3d950d55698f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1(i)",
+   "marks": null,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_quiz_3d950d_s1",
+   "missing": "gear types for intersecting shafts"
+  },
+  {
+   "id": "q_mex17_quiz_3d950d_1_iii",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_3d950d55698f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1(iii)",
+   "marks": null,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_quiz_3d950d_s1",
+   "missing": "centre distance of a gear pair"
+  },
+  {
+   "id": "q_mex17_ese2024_438f8c_1_ii",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_438f8c993dec",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "1(ii)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_ese2024_438f8c_s1",
+   "missing": "meshing condition for a gear pair"
+  },
+  {
+   "id": "q_mex17_ese2024_438f8c_1_v",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_438f8c993dec",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "1(v)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_ese2024_438f8c_s1",
+   "missing": "flywheel energy fluctuation and coefficient of fluctuation"
+  },
+  {
+   "id": "q_mex17_ese2024_438f8c_1_vii",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_438f8c993dec",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "1(vii)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_ese2024_438f8c_s1",
+   "missing": "gear tooth proportions (module, circular and diametral pitch)"
+  },
+  {
+   "id": "q_mex17_ese2024_438f8c_4",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_438f8c993dec",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "4",
+   "marks": 10,
+   "paper_marks": 60,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "flywheel sizing from speed fluctuation and motor power"
+  },
+  {
+   "id": "q_mex17_ese2023_8ce924_1_i",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_8ce924fad417",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "1(i)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_ese2023_8ce924_s1",
+   "missing": "gear types for non-parallel, non-intersecting shafts"
+  },
+  {
+   "id": "q_mex17_ese2023_8ce924_1_v",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_8ce924fad417",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "1(v)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex17_ese2023_8ce924_s1",
+   "missing": "flywheel mass from energy fluctuation and radius of gyration"
+  },
+  {
+   "id": "q_mex17_ese2023_8ce924_3",
+   "course_id": "MEX17",
+   "source_kind": "pyq",
+   "from_source": "src_8ce924fad417",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": 60,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "flywheel inertia from a crank-effort diagram"
+  }
+ ]
+}

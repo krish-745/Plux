@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_swift",
+  "name": "swift (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:swift"
+ },
+ "resources": [
+  {
+   "id": "r_c82c560a693b",
+   "title": "The Swift Programming Language",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_ios_swift",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

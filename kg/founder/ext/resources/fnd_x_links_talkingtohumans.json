@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "fnd_x_links_talkingtohumans",
+  "name": "talkingtohumans (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:talkingtohumans"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_005cbae4dbc9",
+   "title": "Talking to Humans (Giff Constable)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.talkingtohumans.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_the_mom_test",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_recruiting_interviewees",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_open_ended_questions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -30,6 +30,8 @@ For each row, in order, write exactly one JSON line, in one of three shapes:
 **Platforms.** A `platform` row is a practice site (LeetCode, Kaggle) or a channel. It is never junk for lacking a lesson. Tag it with the skills a student practises there.
 
 **Rematch rows.** In a rematch batch, a row's text is the skill it was found to need earlier. Match that need to the list, or write `missing` again.
+- A need that is a part, feature or sub-topic of a listed skill covers that skill: "Docker volumes" covers "Containers with Docker", "Java primitive types" covers "Java". Use a lower `w` (0.3 to 0.6) when it is only one part of the skill.
+- Write `missing` only when no listed skill contains the need.
 
 **Videos.** For a `video` row with a transcript excerpt, also add `"summary"`: one or two plain sentences, at most 60 words, on what the lecture teaches. Write it from the excerpt only.
 

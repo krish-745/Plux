@@ -38,6 +38,7 @@ def client(tmp_path_factory):
     os.environ["DATABASE_URL"] = TEST_URL
     os.environ["P1_DATA_DIR"] = str(tmp_path_factory.mktemp("p1data"))
     os.environ["LLM_MODEL"] = ""  # templates only; the egress test stubs litellm itself
+    os.environ["EMBEDDING_MODEL"] = ""  # no embedding thread or query embedding in tests: search runs on word match
     from fastapi.testclient import TestClient
 
     from prototype.api import engine, llm

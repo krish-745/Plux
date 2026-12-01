@@ -1,0 +1,2790 @@
+[
+ {
+  "id": "n_mex18_6c16d7_50e0d4e9",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Modes of heat transfer overview",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "conduction_fourier_law_1d",
+    "w": 0.3
+   },
+   {
+    "skill": "convection_newton_cooling",
+    "w": 0.3
+   },
+   {
+    "skill": "stefan_boltzmann_law",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_713ac13f",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Fourier's law and convection at a surface",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "conduction_fourier_law_1d",
+    "w": 0.4
+   },
+   {
+    "skill": "convection_newton_cooling",
+    "w": 0.3
+   },
+   {
+    "skill": "thermal_boundary_layer",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_200411b7",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Radiation exchange and radiation coefficient",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "stefan_boltzmann_law",
+    "w": 0.4
+   },
+   {
+    "skill": "radiant_exchange_black_surfaces",
+    "w": 0.3
+   },
+   {
+    "skill": "emissivity_absorptivity",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_5e98bb26",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Conduction mechanisms and material conductivities",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "conduction_fourier_law_1d",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_6619963b",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "General heat conduction equation in rectangular coordinates",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "conduction_fourier_law_1d",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_239fca84",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Heat conduction equation in cylindrical coordinates",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "conduction_fourier_law_1d",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_1f9ee23d",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "One-dimensional steady conduction and resistance analogy",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "conduction_fourier_law_1d",
+    "w": 0.4
+   },
+   {
+    "skill": "conduction_resistance_network",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_dc639f54",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Composite walls and parallel heat paths",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "conduction_resistance_network",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_3d16e216",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Series resistances, U-value and plane heat generation",
+  "pages": [
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "conduction_resistance_network",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_30e4d308",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Heat generation in cylinders and spheres",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "conduction_resistance_network",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_742da8b7",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Critical insulation thickness for cylinders and spheres",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "conduction_resistance_network",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_351c93a3",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Effective conductivity of porous media",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "conduction_resistance_network",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_093b836d",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Maxwell correlation and fin energy balance",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "fin_temperature_heat_loss",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_684a63b7",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Fin with convective tip: profile and heat loss",
+  "pages": [
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "fin_temperature_heat_loss",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_100c3d24",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Tutorial 2: composite cylinder, radiation and fin",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "conduction_resistance_network",
+    "w": 0.3
+   },
+   {
+    "skill": "fin_temperature_heat_loss",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_819c43db",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Fin effectiveness and fin efficiency",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "fin_efficiency_effectiveness",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_ee540974",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "2-D steady conduction: Laplace equation setup",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "conduction_shape_factor_2d3d",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_974341ba",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Fourier series solution for 2-D conduction",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "conduction_shape_factor_2d3d",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_17cab50d",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Analytical solution recap and FDM introduction",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "conduction_shape_factor_2d3d",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_25552b8c",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Lumped capacity: time constant and Biot number",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "lumped_capacitance_biot",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_12775fe6",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Lumped recap and 1-D transient plane wall",
+  "pages": [
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "lumped_capacitance_biot",
+    "w": 0.4
+   },
+   {
+    "skill": "transient_conduction_plane_wall",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_a8ef7a67",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Transient plane wall series and 2-D transient",
+  "pages": [
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "transient_conduction_plane_wall",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_5f56787c",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Semi-infinite solid: error-function solution",
+  "pages": [
+   35
+  ],
+  "covers": [
+   {
+    "skill": "semi_infinite_solid_surface_heating",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_035d888f",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Heisler charts for transient conduction",
+  "pages": [
+   36
+  ],
+  "covers": [
+   {
+    "skill": "transient_conduction_plane_wall",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_86df7875",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Heisler example and velocity boundary layer",
+  "pages": [
+   37
+  ],
+  "covers": [
+   {
+    "skill": "hydrodynamic_boundary_layer",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_38acbb79",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Thermal boundary layer and Prandtl number",
+  "pages": [
+   38
+  ],
+  "covers": [
+   {
+    "skill": "thermal_boundary_layer",
+    "w": 0.5
+   },
+   {
+    "skill": "convection_newton_cooling",
+    "w": 0.3
+   },
+   {
+    "skill": "convection_dimensionless_groups",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_b047e16a",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Continuity and laminar boundary layer equations",
+  "pages": [
+   39
+  ],
+  "covers": [
+   {
+    "skill": "prandtl_boundary_layer_equations",
+    "w": 0.7
+   },
+   {
+    "skill": "hydrodynamic_boundary_layer",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_d10a6c34",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Momentum and energy equations and similarity scaling",
+  "pages": [
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "prandtl_boundary_layer_equations",
+    "w": 0.5
+   },
+   {
+    "skill": "convection_dimensionless_groups",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_f49f0c68",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Reynolds-Colburn analogy introduction",
+  "pages": [
+   42
+  ],
+  "covers": [
+   {
+    "skill": "convection_dimensionless_groups",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_ccbe1d50",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Reynolds-Colburn analogy and von Karman integral",
+  "pages": [
+   43,
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_external",
+    "w": 0.6
+   },
+   {
+    "skill": "hydrodynamic_boundary_layer",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_445e79e9",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Laminar flat-plate profile and momentum integral",
+  "pages": [
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_external",
+    "w": 0.5
+   },
+   {
+    "skill": "hydrodynamic_boundary_layer",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_5521e956",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Integral energy equation for thermal layer",
+  "pages": [
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "thermal_boundary_layer",
+    "w": 0.6
+   },
+   {
+    "skill": "forced_convection_external",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_d2db5b32",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Thermal layer solution and Nusselt number",
+  "pages": [
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "thermal_boundary_layer",
+    "w": 0.4
+   },
+   {
+    "skill": "forced_convection_external",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_e52e27e5",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Forced convection classification and flat-plate tutorial",
+  "pages": [
+   52,
+   53
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_external",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_08c55a10",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Turbulent flat-plate boundary layer correlations",
+  "pages": [
+   54,
+   55,
+   56
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_external",
+    "w": 0.6
+   },
+   {
+    "skill": "convection_dimensionless_groups",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_32af3357",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Flat-plate correlations and Tutorial 5 example",
+  "pages": [
+   57,
+   58
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_external",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_5b0a98ad",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Unheated starting length correction",
+  "pages": [
+   59
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_external",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_a5e3cfae",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "External flow over curved surfaces and separation",
+  "pages": [
+   60
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_external",
+    "w": 0.4
+   },
+   {
+    "skill": "boundary_layer_separation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_4cbc73a6",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Crossflow over cylinders: Nusselt correlation table",
+  "pages": [
+   61
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_external",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_6c16d7_a9f0a2f5",
+  "course_id": "MEX18",
+  "from_source": "src_6c16d7cd5e93",
+  "title": "Cylinder example and internal-flow basics",
+  "pages": [
+   62
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_24d06a17",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Internal flow Nusselt correlations",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.7
+   },
+   {
+    "skill": "convection_dimensionless_groups",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_927170cd",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Laminar internal flow and energy balance",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_a6b05de0",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Bulk temperature and fully developed Nusselt number",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_2b7b28d2",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Dittus-Boelter and Chilton-Colburn correlations",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.5
+   },
+   {
+    "skill": "convection_dimensionless_groups",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_8ce37922",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Tutorial 6: LMTD and pipe heating",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.5
+   },
+   {
+    "skill": "hx_lmtd_method",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_20200711",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Tutorial 6 turbulent pipe; free convection start",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.6
+   },
+   {
+    "skill": "free_convection_grashof",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_0b94a96b",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Free convection governing equations",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "free_convection_grashof",
+    "w": 0.6
+   },
+   {
+    "skill": "prandtl_boundary_layer_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_f2ceaeb6",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Free convection energy equation and Grashof number",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "free_convection_grashof",
+    "w": 0.6
+   },
+   {
+    "skill": "convection_dimensionless_groups",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_f6ae7f89",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Free convection similarity solution and correlations",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "free_convection_grashof",
+    "w": 0.7
+   },
+   {
+    "skill": "convection_dimensionless_groups",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_da5782d0",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Free convection on slanted plates and cylinders",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "free_convection_grashof",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_6dc19625",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Tutorial 7: natural convection correlations",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "free_convection_grashof",
+    "w": 0.8
+   },
+   {
+    "skill": "convection_dimensionless_groups",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_22e4ec9d",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Mass transfer analogy and diffusion laws",
+  "pages": [
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "ficks_law_diffusion",
+    "w": 0.45
+   },
+   {
+    "skill": "species_diffusion_stagnant_film",
+    "w": 0.35
+   },
+   {
+    "skill": "heat_mass_transfer_analogy",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_316d8ea2",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Thermal radiation and Planck's law",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "planck_spectral_emission",
+    "w": 0.5
+   },
+   {
+    "skill": "stefan_boltzmann_law",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_189b39b0",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Radiosity terms and Stefan-Boltzmann constant",
+  "pages": [
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "stefan_boltzmann_law",
+    "w": 0.6
+   },
+   {
+    "skill": "emissivity_absorptivity",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_243c0e2b",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Wien's displacement law derivation",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "planck_spectral_emission",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_3f6cb47c",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Kirchhoff's law and radiation intensity",
+  "pages": [
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "kirchhoff_law_radiation",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_fce708f8",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Radiative exchange between two black surfaces",
+  "pages": [
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "radiant_exchange_black_surfaces",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_b50c8c29",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "View factor rules and crossed-string method",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "view_factor",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_b568134c",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "View factor worked examples",
+  "pages": [
+   34
+  ],
+  "covers": [
+   {
+    "skill": "view_factor",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_15c6d3a1",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Radiative exchange between gray surfaces",
+  "pages": [
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "radiation_network_analysis",
+    "w": 0.7
+   },
+   {
+    "skill": "emissivity_absorptivity",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_b660f8_ea1665f1",
+  "course_id": "MEX18",
+  "from_source": "src_b660f8a918a3",
+  "title": "Double-pipe exchanger aim, energy balance and procedure",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "lab_double_pipe_exchanger",
+    "w": 0.7
+   },
+   {
+    "skill": "hx_lmtd_method",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_b660f8_c29a59ea",
+  "course_id": "MEX18",
+  "from_source": "src_b660f8a918a3",
+  "title": "LMTD, overall coefficient and effectiveness formulas",
+  "pages": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "hx_lmtd_method",
+    "w": 0.4
+   },
+   {
+    "skill": "hx_overall_heat_transfer_coefficient",
+    "w": 0.4
+   },
+   {
+    "skill": "hx_effectiveness_ntu",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_b660f8_066a4126",
+  "course_id": "MEX18",
+  "from_source": "src_b660f8a918a3",
+  "title": "Parallel-flow first reading worked calculation",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.4
+   },
+   {
+    "skill": "hx_overall_heat_transfer_coefficient",
+    "w": 0.3
+   },
+   {
+    "skill": "lab_double_pipe_exchanger",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_b660f8_5fa88950",
+  "course_id": "MEX18",
+  "from_source": "src_b660f8a918a3",
+  "title": "Flow rate effects and counterflow efficiency discussion",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "lab_double_pipe_exchanger",
+    "w": 0.6
+   },
+   {
+    "skill": "hx_effectiveness_ntu",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_b660f8_d45d02a3",
+  "course_id": "MEX18",
+  "from_source": "src_b660f8a918a3",
+  "title": "Second parallel-flow reading and effectiveness calculation",
+  "pages": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.3
+   },
+   {
+    "skill": "hx_lmtd_method",
+    "w": 0.3
+   },
+   {
+    "skill": "hx_overall_heat_transfer_coefficient",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_b660f8_2407aefe",
+  "course_id": "MEX18",
+  "from_source": "src_b660f8a918a3",
+  "title": "Results on flow rate and turbulence",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "lab_double_pipe_exchanger",
+    "w": 0.7
+   },
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_b660f8_58347a5d",
+  "course_id": "MEX18",
+  "from_source": "src_b660f8a918a3",
+  "title": "Counterflow first reading observations and calculations",
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.3
+   },
+   {
+    "skill": "convection_dimensionless_groups",
+    "w": 0.3
+   },
+   {
+    "skill": "hx_overall_heat_transfer_coefficient",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_b660f8_dcf42361",
+  "course_id": "MEX18",
+  "from_source": "src_b660f8a918a3",
+  "title": "Counterflow results and error discussion",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "lab_double_pipe_exchanger",
+    "w": 0.6
+   },
+   {
+    "skill": "hx_overall_heat_transfer_coefficient",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_b660f8_490a7d8b",
+  "course_id": "MEX18",
+  "from_source": "src_b660f8a918a3",
+  "title": "Counterflow second reading calculations and conclusion",
+  "pages": [
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "hx_lmtd_method",
+    "w": 0.4
+   },
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.3
+   },
+   {
+    "skill": "hx_effectiveness_ntu",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_b660f8_80480b17",
+  "course_id": "MEX18",
+  "from_source": "src_b660f8a918a3",
+  "title": "Counterflow efficiency results and conclusion",
+  "pages": [
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "lab_double_pipe_exchanger",
+    "w": 0.6
+   },
+   {
+    "skill": "hx_lmtd_method",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bc2a38_40c5c0f3",
+  "course_id": "MEX18",
+  "from_source": "src_bc2a380c7f17",
+  "title": "Shell-and-tube objectives, theory and setup",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "lab_shell_tube_exchanger",
+    "w": 0.5
+   },
+   {
+    "skill": "hx_lmtd_method",
+    "w": 0.25
+   },
+   {
+    "skill": "hx_effectiveness_ntu",
+    "w": 0.25
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bc2a38_be9253f7",
+  "course_id": "MEX18",
+  "from_source": "src_bc2a380c7f17",
+  "title": "Shell-and-tube worked calculations and effectiveness",
+  "pages": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "hx_overall_heat_transfer_coefficient",
+    "w": 0.4
+   },
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.3
+   },
+   {
+    "skill": "hx_effectiveness_ntu",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bc2a38_bcd4ef54",
+  "course_id": "MEX18",
+  "from_source": "src_bc2a380c7f17",
+  "title": "Error sources, precautions and deviation conclusion",
+  "pages": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "lab_shell_tube_exchanger",
+    "w": 0.6
+   },
+   {
+    "skill": "hx_overall_heat_transfer_coefficient",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bc2a38_0f978531",
+  "course_id": "MEX18",
+  "from_source": "src_bc2a380c7f17",
+  "title": "Shell-side results, baffles and conclusions",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "lab_shell_tube_exchanger",
+    "w": 0.6
+   },
+   {
+    "skill": "hx_effectiveness_ntu",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_f08b61_0624bdb5",
+  "course_id": "MEX18",
+  "from_source": "src_f08b619c1dac",
+  "title": "Heat pipe principle, block diagram and setup",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "lab_conductivity_solids_liquids",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_f08b61_4aef3584",
+  "course_id": "MEX18",
+  "from_source": "src_f08b619c1dac",
+  "title": "Heater readings and heat input Q=VI",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "lab_conductivity_solids_liquids",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_f08b61_47482dfb",
+  "course_id": "MEX18",
+  "from_source": "src_f08b619c1dac",
+  "title": "Heat pipe versus copper and steel conclusions",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "lab_conductivity_solids_liquids",
+    "w": 0.6
+   },
+   {
+    "skill": "conduction_resistance_network",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_f08b61_fbad8883",
+  "course_id": "MEX18",
+  "from_source": "src_f08b619c1dac",
+  "title": "Results on heat pipe, copper and steel",
+  "pages": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "lab_conductivity_solids_liquids",
+    "w": 0.7
+   },
+   {
+    "skill": "conduction_resistance_network",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_f5213d_f9654885",
+  "course_id": "MEX18",
+  "from_source": "src_f5213db1a39c",
+  "title": "Critical heat flux aim, boiling regimes and procedure",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "lab_boiling_condensation",
+    "w": 0.4
+   },
+   {
+    "skill": "pool_boiling_regimes",
+    "w": 0.4
+   },
+   {
+    "skill": "critical_heat_flux",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_f5213d_9e5b2f45",
+  "course_id": "MEX18",
+  "from_source": "src_f5213db1a39c",
+  "title": "Critical heat flux calculation from readings",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "critical_heat_flux",
+    "w": 0.6
+   },
+   {
+    "skill": "lab_boiling_condensation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_f5213d_56a342c8",
+  "course_id": "MEX18",
+  "from_source": "src_f5213db1a39c",
+  "title": "Critical heat flux results, errors and conclusion",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "critical_heat_flux",
+    "w": 0.5
+   },
+   {
+    "skill": "pool_boiling_regimes",
+    "w": 0.3
+   },
+   {
+    "skill": "lab_boiling_condensation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_052dbe5b",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Radiation network for parallel infinite planes",
+  "pages": [
+   37
+  ],
+  "covers": [
+   {
+    "skill": "radiation_network_analysis",
+    "w": 0.6
+   },
+   {
+    "skill": "emissivity_absorptivity",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_7a468b0d",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Radiation shields between two surfaces",
+  "pages": [
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "radiation_network_analysis",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_5bab7965",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Real surfaces: specular and diffuse reflection",
+  "pages": [
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "emissivity_absorptivity",
+    "w": 0.5
+   },
+   {
+    "skill": "radiation_network_analysis",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_5eeb2fd5",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Solar constant and gas-layer attenuation",
+  "pages": [
+   42,
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "stefan_boltzmann_law",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_530121fe",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Boiling versus condensation and film setup",
+  "pages": [
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "filmwise_condensation",
+    "w": 0.5
+   },
+   {
+    "skill": "pool_boiling_regimes",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_09d9d571",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Film condensation correlations for vertical plates",
+  "pages": [
+   47
+  ],
+  "covers": [
+   {
+    "skill": "filmwise_condensation",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_801ea4_1d77a4ec",
+  "course_id": "MEX18",
+  "from_source": "src_801ea4f93fa1",
+  "title": "Pool boiling regimes and flow boiling",
+  "pages": [
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "pool_boiling_regimes",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_e1fed1f9",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Radiosity of real specular and diffuse surfaces",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "emissivity_absorptivity",
+    "w": 0.5
+   },
+   {
+    "skill": "kirchhoff_law_radiation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_92f494ba",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "View factor tutorial and solar flux",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "view_factor",
+    "w": 0.5
+   },
+   {
+    "skill": "stefan_boltzmann_law",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_85be7a1d",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Radiation network worked problem with view factors",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "radiation_network_analysis",
+    "w": 0.6
+   },
+   {
+    "skill": "view_factor",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_ce651a2a",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Nusselt laminar film condensation analysis",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "filmwise_condensation",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_2e9e088b",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Internal flow entry lengths and laminar profile",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_87182b20",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Turbulent friction factor and Colebrook correlation",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "pipe_head_loss_networks",
+    "w": 0.6
+   },
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_d3fea185",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Energy equation for constant wall heat flux",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_c580ade3",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Fully developed Nusselt number of 48/11",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.7
+   },
+   {
+    "skill": "convection_dimensionless_groups",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_18081984",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Turbulent Nusselt correlations and LMTD",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.5
+   },
+   {
+    "skill": "convection_dimensionless_groups",
+    "w": 0.3
+   },
+   {
+    "skill": "hx_lmtd_method",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_0757e5a6",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Worked internal flow test problems",
+  "pages": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_internal",
+    "w": 0.6
+   },
+   {
+    "skill": "hx_lmtd_method",
+    "w": 0.2
+   },
+   {
+    "skill": "pipe_head_loss_networks",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_a54d901d",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Natural convection governing equations and Boussinesq approximation",
+  "pages": [
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "prandtl_boundary_layer_equations",
+    "w": 0.4
+   },
+   {
+    "skill": "free_convection_grashof",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_69a1c4e1",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Nondimensional natural convection and Grashof number",
+  "pages": [
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "free_convection_grashof",
+    "w": 0.6
+   },
+   {
+    "skill": "convection_dimensionless_groups",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_4ea2cf38",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Free convection and ideal-gas expansion coefficient",
+  "pages": [
+   29
+  ],
+  "covers": [
+   {
+    "skill": "free_convection_grashof",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_72b4aecd",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Similarity solution for laminar natural convection",
+  "pages": [
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "free_convection_grashof",
+    "w": 0.5
+   },
+   {
+    "skill": "prandtl_boundary_layer_equations",
+    "w": 0.3
+   },
+   {
+    "skill": "stream_function",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_21b3306d",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Empirical correlations for free convection",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "free_convection_grashof",
+    "w": 0.7
+   },
+   {
+    "skill": "convection_dimensionless_groups",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_13ba9fdd",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Hot and cold plate correlations, tutorial 7",
+  "pages": [
+   34,
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "free_convection_grashof",
+    "w": 0.8
+   },
+   {
+    "skill": "convection_newton_cooling",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_2af06a8a",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Tutorial 7: radiation and cylinder convection",
+  "pages": [
+   38
+  ],
+  "covers": [
+   {
+    "skill": "forced_convection_external",
+    "w": 0.6
+   },
+   {
+    "skill": "stefan_boltzmann_law",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_a2f12c07",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Mass transfer boundary layers and evaporation",
+  "pages": [
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "heat_mass_transfer_analogy",
+    "w": 0.4
+   },
+   {
+    "skill": "ficks_law_diffusion",
+    "w": 0.3
+   },
+   {
+    "skill": "species_diffusion_stagnant_film",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_d771c303",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Thermal radiation basics and Planck's law",
+  "pages": [
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "stefan_boltzmann_law",
+    "w": 0.4
+   },
+   {
+    "skill": "planck_spectral_emission",
+    "w": 0.4
+   },
+   {
+    "skill": "emissivity_absorptivity",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_15e656c3",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Radiation terminology: emissive power and radiosity",
+  "pages": [
+   43
+  ],
+  "covers": [
+   {
+    "skill": "emissivity_absorptivity",
+    "w": 0.5
+   },
+   {
+    "skill": "radiation_network_analysis",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_1b6c4703",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Stefan-Boltzmann constant and Wien's law",
+  "pages": [
+   44,
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "stefan_boltzmann_law",
+    "w": 0.6
+   },
+   {
+    "skill": "planck_spectral_emission",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_7fab598b",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Kirchhoff's law and radiation intensity",
+  "pages": [
+   47,
+   48
+  ],
+  "covers": [
+   {
+    "skill": "kirchhoff_law_radiation",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_2478a4d4",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Heat exchange between two black surfaces",
+  "pages": [
+   49,
+   50
+  ],
+  "covers": [
+   {
+    "skill": "radiant_exchange_black_surfaces",
+    "w": 0.7
+   },
+   {
+    "skill": "view_factor",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_f31d556d",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "View factor summation, reciprocity and Hottel",
+  "pages": [
+   51,
+   52
+  ],
+  "covers": [
+   {
+    "skill": "view_factor",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_7a99c88a",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Tutorial 9: view factors for common shapes",
+  "pages": [
+   53,
+   54,
+   55
+  ],
+  "covers": [
+   {
+    "skill": "view_factor",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_6ab2d781",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Radiosity network for two grey surfaces",
+  "pages": [
+   56,
+   57
+  ],
+  "covers": [
+   {
+    "skill": "radiation_network_analysis",
+    "w": 0.8
+   },
+   {
+    "skill": "emissivity_absorptivity",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_2671763b",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Two grey plates worked example and heat loss",
+  "pages": [
+   58,
+   59
+  ],
+  "covers": [
+   {
+    "skill": "radiation_network_analysis",
+    "w": 0.7
+   },
+   {
+    "skill": "emissivity_absorptivity",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex18_bb24de_70eb0128",
+  "course_id": "MEX18",
+  "from_source": "src_bb24de4dc380",
+  "title": "Radiation shields and shield network resistance",
+  "pages": [
+   60,
+   61,
+   62
+  ],
+  "covers": [
+   {
+    "skill": "radiation_network_analysis",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

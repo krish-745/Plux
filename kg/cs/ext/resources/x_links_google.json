@@ -1,0 +1,99 @@
+{
+ "course": {
+  "id": "x_links_google",
+  "name": "google (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:google"
+ },
+ "resources": [
+  {
+   "id": "r_0fda86e5a417",
+   "title": "Google: Recommendation Systems course",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://developers.google.com/machine-learning/recommendation",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_recommender_systems_ranking",
+     "w": 0.4
+    },
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_factorization_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_885801988037",
+   "title": "Google Cloud Vertex AI documentation",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://cloud.google.com/vertex-ai/docs",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_gcp_vertex_ai",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf543877be93",
+   "title": "Google: Rules of Machine Learning",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://developers.google.com/machine-learning/guides/rules-of-ml",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_feature_pipeline",
+     "w": 0.5
+    },
+    {
+     "skill": "x_data_collection",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de916c2910fc",
+   "title": "Google Technical Writing courses",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://developers.google.com/tech-writing",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_process_documentation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

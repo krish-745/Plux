@@ -18,18 +18,16 @@
     ]},
     {"id": "sequence_analysis", "name": "Sequence alignment and mining", "source": "syllabus", "children": [
       {"id": "scoring_matrices", "name": "Scoring matrices: PAM and BLOSUM, gap penalties", "requires": ["molecular_biology_basics"]},
-      {"id": "pairwise_alignment", "name": "Pairwise alignment", "source": "syllabus", "children": [
-        {"id": "needleman_wunsch", "name": "Global alignment: Needleman-Wunsch", "requires": ["scoring_matrices", "memoization_vs_tabulation"]},
-        {"id": "smith_waterman", "name": "Local alignment: Smith-Waterman", "requires": ["needleman_wunsch"]},
-        {"id": "blast_heuristics", "name": "Heuristic search with BLAST", "requires": ["smith_waterman", "hash_functions"]}
-      ]},
+      {"id": "needleman_wunsch", "name": "Global alignment: Needleman-Wunsch", "requires": ["scoring_matrices", "memoization_vs_tabulation"]},
+      {"id": "smith_waterman", "name": "Local alignment: Smith-Waterman", "requires": ["needleman_wunsch"]},
+      {"id": "blast_heuristics", "name": "Heuristic search with BLAST", "requires": ["smith_waterman", "hash_functions"]},
       {"id": "multiple_sequence_alignment", "name": "Multiple sequence alignment", "source": "syllabus", "requires": ["needleman_wunsch"]},
       {"id": "sequence_motifs", "name": "Sequence and structure motif mining", "source": "syllabus", "requires": ["multiple_sequence_alignment"]}
     ]},
     {"id": "phylogenetics_genomics", "name": "Phylogenetics, genomics, transcriptomics and proteomics", "source": "inferred", "children": [
       {"id": "phylogenetic_trees", "name": "Phylogenetic trees: UPGMA and neighbour-joining", "source": "syllabus", "requires": ["multiple_sequence_alignment", "hierarchical_clustering"]},
       {"id": "genome_context_methods", "name": "Genome context methods for function prediction", "source": "syllabus", "requires": ["sequence_databases"]},
-      {"id": "rna_seq_analysis", "name": "RNA-seq and gene expression analysis", "source": "syllabus", "requires": ["sequence_databases", "hypothesis_testing"]},
+      {"id": "rna_seq_analysis", "name": "RNA-seq and gene expression analysis", "source": "syllabus", "requires": ["sequence_databases", "hypotheses_errors", "test_normal_mean", "chi_square_tests"]},
       {"id": "ms_basics", "name": "Mass spectrometry basics and peptide identification", "source": "syllabus", "requires": ["protein_structure_levels"]}
     ]},
     {"id": "structural_simulation", "name": "Docking, dynamics and big biological data", "source": "syllabus", "children": [

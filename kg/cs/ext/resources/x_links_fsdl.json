@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_fsdl",
+  "name": "fsdl (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:fsdl"
+ },
+ "resources": [
+  {
+   "id": "r_9cff6afa1061",
+   "title": "Full Stack Deep Learning",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://fullstackdeeplearning.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_ml_pipelines",
+     "w": 0.3
+    },
+    {
+     "skill": "x_ci_cd_for_ml",
+     "w": 0.2
+    },
+    {
+     "skill": "x_model_performance_monitoring",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

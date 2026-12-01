@@ -1,0 +1,367 @@
+{
+ "course_id": "HSX61",
+ "course_name": "Corporate Finance",
+ "course_type": "DE",
+ "semester": 7,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "time_value_of_money_spot",
+   "name": "Time value of money and spot concepts",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "future_value_compounding",
+     "name": "Future value and compounding",
+     "source": "syllabus"
+    },
+    {
+     "id": "present_value_discounting",
+     "name": "Present value and discounting cash flows",
+     "source": "syllabus"
+    },
+    {
+     "id": "interest_rates_compounding",
+     "name": "Interest rates and compounding frequency",
+     "source": "syllabus"
+    },
+    {
+     "id": "spot_rates_discount_factors",
+     "name": "Spot rates and discount factors",
+     "source": "syllabus",
+     "requires": [
+      "present_value_discounting"
+     ]
+    },
+    {
+     "id": "npv_investment_criteria",
+     "name": "Investment criteria: net present value and internal rate of return",
+     "source": "syllabus",
+     "requires": [
+      "present_value_discounting"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fixed_income_bonds_arbitrage",
+   "name": "Fixed income securities, arbitrage, bonds and the yield curve",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "bond_basics",
+     "name": "Bonds: face value, coupons and maturity",
+     "source": "syllabus",
+     "requires": [
+      "government_bonds_securities"
+     ]
+    },
+    {
+     "id": "law_of_one_price",
+     "name": "Arbitrage and the law of one price",
+     "source": "syllabus"
+    },
+    {
+     "id": "bond_pricing_spot_rates",
+     "name": "Pricing a bond from spot rates",
+     "source": "syllabus",
+     "requires": [
+      "bond_basics",
+      "spot_rates_discount_factors"
+     ]
+    },
+    {
+     "id": "yield_to_maturity",
+     "name": "Yield to maturity",
+     "source": "syllabus",
+     "requires": [
+      "bond_pricing_spot_rates"
+     ]
+    },
+    {
+     "id": "yield_curve",
+     "name": "The yield curve and the term structure of interest rates",
+     "source": "syllabus",
+     "requires": [
+      "yield_to_maturity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stock_valuation",
+   "name": "Valuation of stock",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "stock_returns_capital_gains",
+     "name": "Stock returns: dividends and capital gains",
+     "source": "syllabus"
+    },
+    {
+     "id": "stock_price_present_value_dividends",
+     "name": "Stock price as the present value of expected dividends",
+     "source": "syllabus",
+     "requires": [
+      "present_value_discounting"
+     ]
+    },
+    {
+     "id": "ddm_constant_growth",
+     "name": "Dividend discount model with constant growth",
+     "source": "syllabus",
+     "requires": [
+      "stock_price_present_value_dividends"
+     ]
+    },
+    {
+     "id": "payout_policy",
+     "name": "Payout policy: dividends versus share repurchases",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "risk_cost_of_capital_capm_apt",
+   "name": "Risk and the cost of capital, CAPM and APT",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "portfolio_analysis"
+    },
+    {
+     "id": "systematic_vs_diversifiable_risk",
+     "name": "Systematic and diversifiable risk",
+     "source": "inferred"
+    },
+    {
+     "id": "beta_as_risk_measure",
+     "name": "Beta as a measure of systematic risk",
+     "source": "inferred",
+     "requires": [
+      "simple_regression_ols",
+      "systematic_vs_diversifiable_risk"
+     ]
+    },
+    {
+     "id": "capm_expected_return",
+     "name": "The CAPM and the security market line",
+     "source": "syllabus",
+     "requires": [
+      "beta_as_risk_measure"
+     ]
+    },
+    {
+     "id": "apt_factor_models",
+     "name": "Arbitrage pricing theory and multi-factor models",
+     "source": "syllabus",
+     "requires": [
+      "law_of_one_price"
+     ]
+    },
+    {
+     "id": "cost_of_capital_wacc",
+     "name": "Cost of capital and the weighted average cost of capital",
+     "source": "syllabus",
+     "requires": [
+      "capm_expected_return"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "capital_structure_equity_debt",
+   "name": "Equity versus debt financing",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "mm_no_arbitrage_firm_value",
+     "name": "Modigliani-Miller I: leverage, arbitrage and firm value",
+     "source": "syllabus",
+     "requires": [
+      "law_of_one_price"
+     ]
+    },
+    {
+     "id": "mm_leverage_cost_of_capital",
+     "name": "Modigliani-Miller II: leverage, risk and the cost of capital",
+     "source": "syllabus",
+     "requires": [
+      "mm_no_arbitrage_firm_value",
+      "cost_of_capital_wacc"
+     ]
+    },
+    {
+     "id": "default_perfect_market",
+     "name": "Default and bankruptcy in a perfect market",
+     "source": "syllabus",
+     "requires": [
+      "mm_no_arbitrage_firm_value"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "capital_structure_tax_shield",
+   "name": "Taxes and the interest tax shield",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "interest_tax_deduction",
+     "name": "The interest tax deduction",
+     "source": "syllabus"
+    },
+    {
+     "id": "valuing_interest_tax_shield",
+     "name": "Valuing the interest tax shield",
+     "source": "syllabus",
+     "requires": [
+      "interest_tax_deduction"
+     ]
+    },
+    {
+     "id": "recapitalizing_tax_shield",
+     "name": "Recapitalizing to capture the tax shield",
+     "source": "syllabus",
+     "requires": [
+      "valuing_interest_tax_shield"
+     ]
+    },
+    {
+     "id": "personal_taxes",
+     "name": "Personal taxes and the value of debt",
+     "source": "syllabus",
+     "requires": [
+      "interest_tax_deduction"
+     ]
+    },
+    {
+     "id": "optimal_structure_with_taxes",
+     "name": "Optimal capital structure with taxes",
+     "source": "syllabus",
+     "requires": [
+      "valuing_interest_tax_shield",
+      "personal_taxes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "capital_structure_distress",
+   "name": "Financial distress and the trade-off theory",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "bankruptcy_costs",
+     "name": "The costs of bankruptcy and financial distress",
+     "source": "syllabus",
+     "requires": [
+      "default_perfect_market"
+     ]
+    },
+    {
+     "id": "distress_costs_firm_value",
+     "name": "Financial distress costs and firm value",
+     "source": "syllabus",
+     "requires": [
+      "bankruptcy_costs"
+     ]
+    },
+    {
+     "id": "tradeoff_theory",
+     "name": "Optimal capital structure: the trade-off theory",
+     "source": "syllabus",
+     "requires": [
+      "distress_costs_firm_value",
+      "optimal_structure_with_taxes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "risk_management_hedging",
+   "name": "Risk management: insurance, commodity, exchange rate and interest rate risk",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "insurance_risk_transfer",
+     "name": "Insurance as a way to transfer risk",
+     "source": "syllabus"
+    },
+    {
+     "id": "commodity_price_risk",
+     "name": "Hedging commodity price risk with futures",
+     "source": "syllabus",
+     "requires": [
+      "options_futures_derivatives"
+     ]
+    },
+    {
+     "id": "exchange_rate_risk",
+     "name": "Hedging exchange rate risk",
+     "source": "syllabus",
+     "requires": [
+      "foreign_exchange_demand_supply"
+     ]
+    },
+    {
+     "id": "interest_rate_risk",
+     "name": "Hedging interest rate risk",
+     "source": "syllabus",
+     "requires": [
+      "yield_to_maturity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "option_basics_and_pricing",
+   "name": "Option basics and option pricing",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "option_basics",
+     "name": "Call and put options: basic terms",
+     "source": "syllabus",
+     "requires": [
+      "options_futures_derivatives"
+     ]
+    },
+    {
+     "id": "option_payoffs_expiration",
+     "name": "Option payoffs at expiration",
+     "source": "syllabus",
+     "requires": [
+      "option_basics"
+     ]
+    },
+    {
+     "id": "convertible_securities",
+     "name": "Convertible securities",
+     "source": "syllabus",
+     "requires": [
+      "option_basics"
+     ]
+    },
+    {
+     "id": "binomial_option_pricing",
+     "name": "The binomial option pricing model",
+     "source": "syllabus",
+     "requires": [
+      "option_payoffs_expiration"
+     ]
+    },
+    {
+     "id": "black_scholes_model",
+     "name": "The Black-Scholes option pricing model",
+     "source": "syllabus",
+     "requires": [
+      "binomial_option_pricing",
+      "normal_distribution"
+     ]
+    }
+   ]
+  }
+ ]
+}

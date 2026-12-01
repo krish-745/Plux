@@ -1,0 +1,505 @@
+[
+ {
+  "id": "n_hsx43_2a5a2e_792f8154",
+  "course_id": "HSX43",
+  "from_source": "src_2a5a2e08d2a9",
+  "title": "Data types, panels and spurious regression",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "unbalanced_panels",
+    "w": 0.3
+   },
+   {
+    "skill": "stationary_processes",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_2a5a2e_2c0b5211",
+  "course_id": "HSX43",
+  "from_source": "src_2a5a2e08d2a9",
+  "title": "CLRM assumptions, omitted variables and functional form",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "clrm_assumptions",
+    "w": 0.4
+   },
+   {
+    "skill": "omitted_variable_bias",
+    "w": 0.3
+   },
+   {
+    "skill": "functional_form_misspecification",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_2a5a2e_c78da6cb",
+  "course_id": "HSX43",
+  "from_source": "src_2a5a2e08d2a9",
+  "title": "Log-log, semi-log and translog models",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "functional_form_misspecification",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_2a5a2e_a72679aa",
+  "course_id": "HSX43",
+  "from_source": "src_2a5a2e08d2a9",
+  "title": "Full rank, spherical errors and HP filter",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "clrm_assumptions",
+    "w": 0.6
+   },
+   {
+    "skill": "gls_spherical_disturbances",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_2a5a2e_a288485c",
+  "course_id": "HSX43",
+  "from_source": "src_2a5a2e08d2a9",
+  "title": "Rolling regression and autocorrelation problem",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "ac_consequences",
+    "w": 0.4
+   },
+   {
+    "skill": "ac_definition",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_2a5a2e_13f92d11",
+  "course_id": "HSX43",
+  "from_source": "src_2a5a2e08d2a9",
+  "title": "Durbin-Watson test for autocorrelation",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "durbin_watson_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_2a5a2e_64eb289a",
+  "course_id": "HSX43",
+  "from_source": "src_2a5a2e08d2a9",
+  "title": "Resolving autocorrelation with Cochrane-Orcutt and Prais-Winsten",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "ar1_error_model",
+    "w": 0.4
+   },
+   {
+    "skill": "fgls_estimator",
+    "w": 0.3
+   },
+   {
+    "skill": "ac_consequences",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_2a5a2e_5179764f",
+  "course_id": "HSX43",
+  "from_source": "src_2a5a2e08d2a9",
+  "title": "Stationarity, random walks and unit roots",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "stationary_processes",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_2a5a2e_0c568fd1",
+  "course_id": "HSX43",
+  "from_source": "src_2a5a2e08d2a9",
+  "title": "Multicollinearity, VIF and PCA",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "vif_diagnostic",
+    "w": 0.4
+   },
+   {
+    "skill": "multiple_r2_multicollinearity",
+    "w": 0.3
+   },
+   {
+    "skill": "pca_variance_loadings",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_2a5a2e_ee6edfc3",
+  "course_id": "HSX43",
+  "from_source": "src_2a5a2e08d2a9",
+  "title": "Portfolio risk and heteroskedasticity tests",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "hetero_consequences_ols",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_2a5a2e_7a8789c8",
+  "course_id": "HSX43",
+  "from_source": "src_2a5a2e08d2a9",
+  "title": "Heteroskedastic errors in matrix form and PACF",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "hetero_consequences_ols",
+    "w": 0.6
+   },
+   {
+    "skill": "vif_diagnostic",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_2a5a2e_08bb4db9",
+  "course_id": "HSX43",
+  "from_source": "src_2a5a2e08d2a9",
+  "title": "Chow test and multicollinearity inflation",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "multiple_r2_multicollinearity",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_2a5a2e_43db59c3",
+  "course_id": "HSX43",
+  "from_source": "src_2a5a2e08d2a9",
+  "title": "Dummy variable trap and Box-Cox transformation",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "dummy_variable_coding",
+    "w": 0.5
+   },
+   {
+    "skill": "dummy_interaction_terms",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_2a5a2e_134f55af",
+  "course_id": "HSX43",
+  "from_source": "src_2a5a2e08d2a9",
+  "title": "Generalised least squares and feasible GLS",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "gls_estimator",
+    "w": 0.5
+   },
+   {
+    "skill": "fgls_estimator",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_a4d601_f245358b",
+  "course_id": "HSX43",
+  "from_source": "src_a4d6012eecd1",
+  "title": "Realizations, ensembles and Phillips-Perron intro",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "stationary_processes",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_a4d601_403e2f42",
+  "course_id": "HSX43",
+  "from_source": "src_a4d6012eecd1",
+  "title": "Phillips-Perron and Perron unit root tests",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "stationary_processes",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_a4d601_d1cd4a99",
+  "course_id": "HSX43",
+  "from_source": "src_a4d6012eecd1",
+  "title": "Dummy seasonality and AR(2) autocorrelations",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "dummy_variable_coding",
+    "w": 0.3
+   },
+   {
+    "skill": "dummy_interaction_terms",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_a4d601_b81cc0c2",
+  "course_id": "HSX43",
+  "from_source": "src_a4d6012eecd1",
+  "title": "VAR assumptions and fourth moment",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "simultaneous_equations_bias",
+    "w": 0.4
+   },
+   {
+    "skill": "multivariate_regression_coefficients",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_a4d601_2135599c",
+  "course_id": "HSX43",
+  "from_source": "src_a4d6012eecd1",
+  "title": "VAR parameter counting and restrictions",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "multivariate_regression_coefficients",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_a4d601_d5698f5f",
+  "course_id": "HSX43",
+  "from_source": "src_a4d6012eecd1",
+  "title": "k-variable VAR parameter counting",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "multivariate_regression_coefficients",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_a4d601_9f3c8bfc",
+  "course_id": "HSX43",
+  "from_source": "src_a4d6012eecd1",
+  "title": "Cointegration and error correction models",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "functional_form_misspecification",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_b7f274_421d137b",
+  "course_id": "HSX43",
+  "from_source": "src_b7f274d3e6a2",
+  "title": "VAR error covariance and reduced-form errors",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "simultaneous_equations_bias",
+    "w": 0.4
+   },
+   {
+    "skill": "multivariate_regression_coefficients",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

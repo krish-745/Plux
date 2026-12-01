@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_openai",
+  "name": "openai (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:openai"
+ },
+ "resources": [
+  {
+   "id": "r_508508a2cb09",
+   "title": "OpenAI prompt engineering guide",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.3
+    },
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.3
+    },
+    {
+     "skill": "x_system_prompts",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

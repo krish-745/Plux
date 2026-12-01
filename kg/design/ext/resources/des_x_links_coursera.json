@@ -1,0 +1,57 @@
+{
+ "course": {
+  "id": "des_x_links_coursera",
+  "name": "coursera (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:coursera"
+ },
+ "resources": [
+  {
+   "id": "des_r_c867bd74e238",
+   "title": "Google UX Design Professional Certificate (Coursera)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.coursera.org/professional-certificates/google-ux-design",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_design_thinking",
+     "w": 0.4
+    },
+    {
+     "skill": "des_user_flows",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_d0b4e1ed837e",
+   "title": "Interaction Design Specialization (UC San Diego, Coursera)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.coursera.org/specializations/interaction-design",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_interactive_prototypes",
+     "w": 0.4
+    },
+    {
+     "skill": "des_testing_with_prototypes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

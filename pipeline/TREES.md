@@ -29,7 +29,7 @@ Copy `course_id`, `course_name`, `course_type`, `semester`, `ltpc` and `credits`
 | L2 | a top-level topic: one syllabus unit or heading, named as the syllabus names it | **3 to 8 micro-topics each.** Never 1. Never more than 8. |
 | L3 | a leaf skill (micro-topic): one idea a student learns in 20 to 60 minutes and can be tested on with 1 to 3 short questions | one node |
 
-- **Depth.** Most L2s hold leaves directly. Use a middle group (a topic inside a topic) only for a natural sub-heading: it shows as a heading, and its leaves still count toward its L2.
+- **Depth: exactly three levels.** Every L2's `children` are leaves or refs only, never a topic with its own `children` (`build.py` refuses one). A natural sub-heading with 3 or more ideas becomes its own L2.
 - **When a unit is too small or too big.**
   - A syllabus unit with fewer than 3 learnable ideas joins its nearest neighbour as one L2. Name the L2 for both.
   - A unit with more than 8 is split into two L2s, along the syllabus's own sub-headings.

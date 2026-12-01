@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_android",
+  "name": "android (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:android"
+ },
+ "resources": [
+  {
+   "id": "r_da8974ad69a2",
+   "title": "Android Developers courses",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://developer.android.com/courses",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

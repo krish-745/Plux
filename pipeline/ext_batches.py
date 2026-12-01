@@ -1,6 +1,6 @@
 """T019: write tagging batches of external files (pipeline/EXT_TAG.md) for one graph.
 
-Usage: FUNDA_GRAPH=cs|founder|design uv run pipeline/ext_batches.py [--rematch] [--goal sde]
+Usage: FUNDA_GRAPH=cs|founder|design uv run pipeline/ext_batches.py [--rematch] [--goal sde] [--only <keys.jsonl>]
 --goal keeps only rows with an area in that goal's list (pipeline/ext_areas.json "_goals").
 Reads work/ext/ledger.jsonl (pipeline/ext_prep.py) and the graph's skills. Writes work/<graph>/ext/in/match_<n>.md and
 a keys sidecar (k -> ledger key). Rows already tagged (covers or junk in out/) are skipped, so rerunning lists what is left.
@@ -59,6 +59,9 @@ def main(argv):
     lists, meta = skill_lists()
     areas_map = json.loads((REPO / "pipeline" / "ext_areas.json").read_text(encoding="utf-8")) if GRAPH == "cs" else {}
     goal = set(areas_map["_goals"][argv[argv.index("--goal") + 1]]) if "--goal" in argv else None
+    only = None  # --only <jsonl>: limit to the ledger keys listed there (e.g. work/cs/ext/missing_v5.jsonl)
+    if "--only" in argv:
+        only = {json.loads(l)["key"] for l in Path(argv[argv.index("--only") + 1]).read_text(encoding="utf-8").splitlines() if l.strip()}
     ext_areas = [cid for cid, c in meta.items() if c.get("origin") == "external" and cid in lists]
     done = results()
     rows = []
@@ -67,6 +70,8 @@ def main(argv):
         if not r["keep"] or GRAPH not in r["graphs"] or r["role"] == "discussion":
             continue
         if goal is not None and not set(r["areas"]) & goal:
+            continue
+        if only is not None and r["key"] not in only:
             continue
         prev = done.get(r["key"])
         if prev and ("covers" in prev or "junk" in prev or ("missing" in prev and not rematch)):

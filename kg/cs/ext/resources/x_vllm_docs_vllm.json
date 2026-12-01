@@ -1,0 +1,4000 @@
+{
+ "course": {
+  "id": "x_vllm_docs_vllm",
+  "name": "vLLM documentation",
+  "url": null,
+  "licence": null,
+  "item": "vllm_docs:vllm"
+ },
+ "resources": [
+  {
+   "id": "r_b4cea229c549",
+   "title": "README",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/README.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b4cea229c549",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a1ce7516368d",
+   "title": "README",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/benchmarking/README.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a1ce7516368d",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f24d39f05efb",
+   "title": "cli",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/benchmarking/cli.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f24d39f05efb",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_86ff0dfea518",
+   "title": "dashboard",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/benchmarking/dashboard.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_86ff0dfea518",
+   "covers": [
+    {
+     "skill": "x_ci_cd_for_ml",
+     "w": 0.4
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d04616c7fb90",
+   "title": "sweeps",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/benchmarking/sweeps.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d04616c7fb90",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.4
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_52bc049ca01e",
+   "title": "conserving memory",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/configuration/conserving_memory.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_52bc049ca01e",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_gpu_utilization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50b861a00336",
+   "title": "engine args",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/configuration/engine_args.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_50b861a00336",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4cd1d5bdec7b",
+   "title": "env vars",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/configuration/env_vars.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4cd1d5bdec7b",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5e455f909942",
+   "title": "model resolution",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/configuration/model_resolution.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5e455f909942",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_59e751196f05",
+   "title": "optimization",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/configuration/optimization.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_59e751196f05",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    },
+    {
+     "skill": "x_gpu_utilization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b463e3196f8c",
+   "title": "serve args",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/configuration/serve_args.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b463e3196f8c",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a49e9009b3bb",
+   "title": "docker",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/docker.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a49e9009b3bb",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6bd5ad7857b5",
+   "title": "anything llm",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/anything-llm.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6bd5ad7857b5",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49813b49c1d0",
+   "title": "autogen",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/autogen.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_49813b49c1d0",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.6
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8bdf5836a8a4",
+   "title": "bentoml",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/bentoml.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8bdf5836a8a4",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_385b1642a4f3",
+   "title": "cerebrium",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/cerebrium.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_385b1642a4f3",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8b7c7fe3ba65",
+   "title": "chatbox",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/chatbox.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8b7c7fe3ba65",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e032026aeef8",
+   "title": "crusoe",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/crusoe.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e032026aeef8",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48574b9d7337",
+   "title": "dify",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/dify.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_48574b9d7337",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_docker_compose",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b387d508e12",
+   "title": "dstack",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/dstack.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7b387d508e12",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.7
+    },
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3cb6a2237f4e",
+   "title": "haystack",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/haystack.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3cb6a2237f4e",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d196610c1daf",
+   "title": "helm",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/helm.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d196610c1daf",
+   "covers": [
+    {
+     "skill": "x_orchestration_helm",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4250da49a6a",
+   "title": "hf inference endpoints",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/hf_inference_endpoints.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d4250da49a6a",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_190fe68e8911",
+   "title": "litellm",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/litellm.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_190fe68e8911",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    },
+    {
+     "skill": "x_api_gateway",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a4374ba6d17a",
+   "title": "lobe chat",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/lobe-chat.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a4374ba6d17a",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_729c94be648e",
+   "title": "lws",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/lws.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_729c94be648e",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e600484a174a",
+   "title": "nebius",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/nebius.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e600484a174a",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc13605f1201",
+   "title": "open webui",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/open-webui.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dc13605f1201",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.7
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ce2addfe038",
+   "title": "retrieval augmented generation",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/retrieval_augmented_generation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9ce2addfe038",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    },
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.3
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e7f50ebbc5d",
+   "title": "runpod",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/runpod.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0e7f50ebbc5d",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    },
+    {
+     "skill": "x_http_https",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_83cd5b739d24",
+   "title": "skypilot",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/skypilot.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_83cd5b739d24",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b4a1f01cb04",
+   "title": "streamlit",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/frameworks/streamlit.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9b4a1f01cb04",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c76fbb833d7d",
+   "title": "dynamo",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/integrations/dynamo.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c76fbb833d7d",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_27b3c72d6449",
+   "title": "k8s aibom",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/integrations/k8s-aibom.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_27b3c72d6449",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    },
+    {
+     "skill": "x_model_registry",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1fc3bd06df7",
+   "title": "kaito",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/integrations/kaito.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d1fc3bd06df7",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61d53237670c",
+   "title": "kthena",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/integrations/kthena.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_61d53237670c",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af71bf2657a8",
+   "title": "kubeai",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/integrations/kubeai.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_af71bf2657a8",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca814f2da14c",
+   "title": "kuberay",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/integrations/kuberay.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ca814f2da14c",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8cef86a10bc7",
+   "title": "llamastack",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/integrations/llamastack.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8cef86a10bc7",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0d611399ec77",
+   "title": "llm d",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/integrations/llm-d.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0d611399ec77",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    },
+    {
+     "skill": "x_round_robin",
+     "w": 0.2
+    },
+    {
+     "skill": "x_kv_cache",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e7cb18308f86",
+   "title": "production stack",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/integrations/production-stack.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e7cb18308f86",
+   "covers": [
+    {
+     "skill": "x_orchestration_helm",
+     "w": 0.3
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.2
+    },
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a5bd850e2a0",
+   "title": "k8s",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/k8s.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6a5bd850e2a0",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    },
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_213b7c7c4455",
+   "title": "nginx",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/deployment/nginx.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_213b7c7c4455",
+   "covers": [
+    {
+     "skill": "x_round_robin",
+     "w": 0.4
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    },
+    {
+     "skill": "x_l4_vs_l7",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca277262903b",
+   "title": "arch overview",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/arch_overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ca277262903b",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68bde4269be0",
+   "title": "attention backends",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/attention_backends.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_68bde4269be0",
+   "covers": [
+    {
+     "skill": "x_multi_head_attention",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff649cad7d89",
+   "title": "cuda graphs",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/cuda_graphs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ff649cad7d89",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1152407ff733",
+   "title": "cuda graphs multimodal",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/cuda_graphs_multimodal.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1152407ff733",
+   "covers": [
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.4
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e4ae7fca67fd",
+   "title": "custom op",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/custom_op.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e4ae7fca67fd",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    },
+    {
+     "skill": "x_design_patterns_strategy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_72097694b477",
+   "title": "dbo",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/dbo.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_72097694b477",
+   "covers": [
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4cb923078e15",
+   "title": "debug vllm compile",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/debug_vllm_compile.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4cb923078e15",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_debugging_profilers",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c112199d00d",
+   "title": "endpoint plugins",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/endpoint_plugins.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1c112199d00d",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.4
+    },
+    {
+     "skill": "x_model_serving_fastapi",
+     "w": 0.3
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cebc919ed8ac",
+   "title": "fusions",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/fusions.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cebc919ed8ac",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d4213ba4e83",
+   "title": "hisparse",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/hisparse.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6d4213ba4e83",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.5
+    },
+    {
+     "skill": "x_memory_hierarchy",
+     "w": 0.3
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a1d49d8e66ec",
+   "title": "huggingface integration",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/huggingface_integration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a1d49d8e66ec",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f42303bb084b",
+   "title": "hybrid kv cache manager",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/hybrid_kv_cache_manager.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f42303bb084b",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.6
+    },
+    {
+     "skill": "x_memory_management",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e8bb70115d4",
+   "title": "io processor plugins",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/io_processor_plugins.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1e8bb70115d4",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5021358e3e20",
+   "title": "lora resolver plugins",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/lora_resolver_plugins.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5021358e3e20",
+   "covers": [
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.6
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d14d3792ee8b",
+   "title": "metrics",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/metrics.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d14d3792ee8b",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.6
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2681a131030",
+   "title": "mm processing",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/mm_processing.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a2681a131030",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5bb3b26d8797",
+   "title": "model runner v2",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/model_runner_v2.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5bb3b26d8797",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1959cb563a5d",
+   "title": "multiprocessing",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/multiprocessing.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1959cb563a5d",
+   "covers": [
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.6
+    },
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a6b40fef18a",
+   "title": "nixl kv cache lease",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/nixl_kv_cache_lease.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8a6b40fef18a",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.4
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    },
+    {
+     "skill": "x_ttl_and_eviction_lru",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f98611b4d805",
+   "title": "nixl kv push connector",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/nixl_kv_push_connector.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f98611b4d805",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.4
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_19b15e05c1bf",
+   "title": "optimization levels",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/optimization_levels.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_19b15e05c1bf",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.7
+    },
+    {
+     "skill": "x_latency_vs_accuracy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3a77c4330c2",
+   "title": "paged attention",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/paged_attention.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d3a77c4330c2",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.4
+    },
+    {
+     "skill": "x_kv_cache",
+     "w": 0.4
+    },
+    {
+     "skill": "x_memory_hierarchy",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67ee4e2b7bc2",
+   "title": "prefix caching",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/prefix_caching.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_67ee4e2b7bc2",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c54ca54674fe",
+   "title": "rocm octave",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/rocm_octave.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c54ca54674fe",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d786b839973",
+   "title": "shm tensor arena",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/shm_tensor_arena.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5d786b839973",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.3
+    },
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.3
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5079191a7c1c",
+   "title": "torch compile",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/torch_compile.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5079191a7c1c",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c22709b9b2b6",
+   "title": "torch compile multimodal",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/torch_compile_multimodal.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c22709b9b2b6",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.4
+    },
+    {
+     "skill": "multimodal_models",
+     "w": 0.3
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ad803c6d592",
+   "title": "vllm ir",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/design/vllm_ir.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7ad803c6d592",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_589e52c06bac",
+   "title": "automatic prefix caching",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/automatic_prefix_caching.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_589e52c06bac",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_623e4ead57c7",
+   "title": "batch invariance",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/batch_invariance.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_623e4ead57c7",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_batching",
+     "w": 0.5
+    },
+    {
+     "skill": "x_reproducing_results",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3dc4a086bb02",
+   "title": "context extension",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/context_extension.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3dc4a086bb02",
+   "covers": [
+    {
+     "skill": "x_context_windows",
+     "w": 0.6
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d626737a3430",
+   "title": "cross encoder cache",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/cross_encoder_cache.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d626737a3430",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    },
+    {
+     "skill": "x_cache_aside",
+     "w": 0.3
+    },
+    {
+     "skill": "multimodal_models",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ddab2f7d102",
+   "title": "custom arguments",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/custom_arguments.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2ddab2f7d102",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_526358572551",
+   "title": "custom logitsprocs",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/custom_logitsprocs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_526358572551",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.4
+    },
+    {
+     "skill": "x_decoding_greedy_top_k_top_p_temperature",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_54822c899f3c",
+   "title": "disagg encoder",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/disagg_encoder.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_54822c899f3c",
+   "covers": [
+    {
+     "skill": "x_encoder_decoder",
+     "w": 0.4
+    },
+    {
+     "skill": "multimodal_models",
+     "w": 0.3
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b16cfc47bcb",
+   "title": "disagg prefill",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/disagg_prefill.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1b16cfc47bcb",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_latency_vs_accuracy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9523bb180ac4",
+   "title": "ec cpu connector",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/ec_cpu_connector.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9523bb180ac4",
+   "covers": [
+    {
+     "skill": "x_memory_hierarchy",
+     "w": 0.4
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae5e7aa1f6f6",
+   "title": "engram",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/engram.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ae5e7aa1f6f6",
+   "covers": [
+    {
+     "skill": "x_n_grams",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e58020a9679b",
+   "title": "index cache",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/index_cache.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e58020a9679b",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    },
+    {
+     "skill": "x_multi_head_attention",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cdb9bafa0f1a",
+   "title": "initialized snapshots",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/initialized_snapshots.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cdb9bafa0f1a",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    },
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_592f52ddb9dd",
+   "title": "interleaved thinking",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/interleaved_thinking.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_592f52ddb9dd",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    },
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e92b9667867a",
+   "title": "kv offloading usage",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/kv_offloading_usage.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e92b9667867a",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.5
+    },
+    {
+     "skill": "x_memory_hierarchy",
+     "w": 0.3
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_990b564b6b7d",
+   "title": "lora",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/lora.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_990b564b6b7d",
+   "covers": [
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.7
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d1bb14ac15e",
+   "title": "mooncake connector usage",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/mooncake_connector_usage.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6d1bb14ac15e",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.4
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_53a5ff562841",
+   "title": "mooncake ec connector usage",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/mooncake_ec_connector_usage.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_53a5ff562841",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.3
+    },
+    {
+     "skill": "x_encoder_decoder",
+     "w": 0.3
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f321bab33f4a",
+   "title": "mooncake store connector usage",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/mooncake_store_connector_usage.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f321bab33f4a",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.5
+    },
+    {
+     "skill": "x_memory_hierarchy",
+     "w": 0.2
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_75bc23dcbd51",
+   "title": "moriio connector usage",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/moriio_connector_usage.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_75bc23dcbd51",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c886c37de869",
+   "title": "multimodal inputs",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/multimodal_inputs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c886c37de869",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce01866c2dde",
+   "title": "nixl connector compatibility",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/nixl_connector_compatibility.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ce01866c2dde",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c60b4b8d4849",
+   "title": "nixl connector usage",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/nixl_connector_usage.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c60b4b8d4849",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_877b85c6ccc7",
+   "title": "per request metrics",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/per_request_metrics.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_877b85c6ccc7",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.6
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ae84715ab51",
+   "title": "prompt embeds",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/prompt_embeds.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9ae84715ab51",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5bc910e66910",
+   "title": "README",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/quantization/README.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5bc910e66910",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1fc388274ef",
+   "title": "auto awq",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/quantization/auto_awq.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c1fc388274ef",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e06cbe28cb0",
+   "title": "b12x",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/quantization/b12x.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1e06cbe28cb0",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.4
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8c3e9256e81d",
+   "title": "bnb",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/quantization/bnb.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8c3e9256e81d",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_097aa92b28e5",
+   "title": "fp8 vit attn",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/quantization/fp8_vit_attn.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_097aa92b28e5",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.4
+    },
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d2de9c92ead4",
+   "title": "gguf",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/quantization/gguf.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d2de9c92ead4",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_692edefe3ddd",
+   "title": "gptqmodel",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/quantization/gptqmodel.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_692edefe3ddd",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8b5fd155550b",
+   "title": "inc",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/quantization/inc.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8b5fd155550b",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc18d35d8d00",
+   "title": "README",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/quantization/llm_compressor/README.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cc18d35d8d00",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_591db6faab3f",
+   "title": "fp8",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/quantization/llm_compressor/fp8.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_591db6faab3f",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1dc7656c9b78",
+   "title": "int4",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/quantization/llm_compressor/int4.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1dc7656c9b78",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fe0b50a902e7",
+   "title": "int8 w4a8",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/quantization/llm_compressor/int8_w4a8.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fe0b50a902e7",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_05f407950c06",
+   "title": "int8 w8a8",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/quantization/llm_compressor/int8_w8a8.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_05f407950c06",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5688ee118585",
+   "title": "modelopt",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/quantization/modelopt.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5688ee118585",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c56bdf44678f",
+   "title": "online",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/quantization/online.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c56bdf44678f",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a50b2017bbf",
+   "title": "quantized kvcache",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/quantization/quantized_kvcache.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9a50b2017bbf",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_efc5301b00b2",
+   "title": "quark",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/quantization/quark.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_efc5301b00b2",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be37c7fed493",
+   "title": "torchao",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/quantization/torchao.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_be37c7fed493",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.7
+    },
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11e2b597140f",
+   "title": "reasoning outputs",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/reasoning_outputs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_11e2b597140f",
+   "covers": [
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3c4c446ba68d",
+   "title": "sleep mode",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/sleep_mode.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3c4c446ba68d",
+   "covers": [
+    {
+     "skill": "x_gpu_utilization",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_98b40ec02e21",
+   "title": "README",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/speculative_decoding/README.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_98b40ec02e21",
+   "covers": [
+    {
+     "skill": "x_speculative_decoding",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6fa2cdba2d99",
+   "title": "acceptance metrics",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/speculative_decoding/acceptance_metrics.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6fa2cdba2d99",
+   "covers": [
+    {
+     "skill": "x_speculative_decoding",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_28a86db6e366",
+   "title": "adaptive verification",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/speculative_decoding/adaptive_verification.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_28a86db6e366",
+   "covers": [
+    {
+     "skill": "x_speculative_decoding",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4365fc57ee61",
+   "title": "draft model",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/speculative_decoding/draft_model.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4365fc57ee61",
+   "covers": [
+    {
+     "skill": "x_speculative_decoding",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_453caed638c3",
+   "title": "dynamic speculative decoding",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/speculative_decoding/dynamic_speculative_decoding.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_453caed638c3",
+   "covers": [
+    {
+     "skill": "x_speculative_decoding",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f32129cf364d",
+   "title": "eagle",
+   "role": "teach",
+   "ord": 135,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/speculative_decoding/eagle.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f32129cf364d",
+   "covers": [
+    {
+     "skill": "x_speculative_decoding",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_381923f15317",
+   "title": "extract hidden states",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/speculative_decoding/extract_hidden_states.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_381923f15317",
+   "covers": [
+    {
+     "skill": "x_speculative_decoding",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69e3427a3df4",
+   "title": "fly",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/speculative_decoding/fly.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_69e3427a3df4",
+   "covers": [
+    {
+     "skill": "x_speculative_decoding",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50bc4cb0f377",
+   "title": "lilicorr",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/speculative_decoding/lilicorr.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_50bc4cb0f377",
+   "covers": [
+    {
+     "skill": "x_speculative_decoding",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d45eaafb928d",
+   "title": "mtp",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/speculative_decoding/mtp.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d45eaafb928d",
+   "covers": [
+    {
+     "skill": "x_speculative_decoding",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8615abea345",
+   "title": "n gram",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/speculative_decoding/n_gram.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a8615abea345",
+   "covers": [
+    {
+     "skill": "x_speculative_decoding",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b464a31ca7ae",
+   "title": "speculators",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/speculative_decoding/speculators.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b464a31ca7ae",
+   "covers": [
+    {
+     "skill": "x_speculative_decoding",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2bfc3f289577",
+   "title": "suffix",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/speculative_decoding/suffix.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2bfc3f289577",
+   "covers": [
+    {
+     "skill": "x_speculative_decoding",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_19956c98977f",
+   "title": "structured outputs",
+   "role": "teach",
+   "ord": 143,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/structured_outputs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_19956c98977f",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2df92603bf9b",
+   "title": "tool calling",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/tool_calling.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2df92603bf9b",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36ea6d752ed9",
+   "title": "umbp store connector usage",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/features/umbp_store_connector_usage.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_36ea6d752ed9",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc7a7b0d79f1",
+   "title": "README",
+   "role": "teach",
+   "ord": 147,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/getting_started/installation/README.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dc7a7b0d79f1",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00e3ec14d5de",
+   "title": "cpu.apple.inc",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/getting_started/installation/cpu.apple.inc.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_00e3ec14d5de",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1096553957ed",
+   "title": "cpu.arm.inc",
+   "role": "teach",
+   "ord": 149,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/getting_started/installation/cpu.arm.inc.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1096553957ed",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f02689d4c79b",
+   "title": "cpu.s390x.inc",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/getting_started/installation/cpu.s390x.inc.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f02689d4c79b",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3eac6539b3b2",
+   "title": "cpu.x86.inc",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/getting_started/installation/cpu.x86.inc.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3eac6539b3b2",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d8e3bbaadedd",
+   "title": "gpu.apple.inc",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/getting_started/installation/gpu.apple.inc.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d8e3bbaadedd",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9829c6e72d25",
+   "title": "gpu.cuda.inc",
+   "role": "teach",
+   "ord": 155,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/getting_started/installation/gpu.cuda.inc.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9829c6e72d25",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bede08731957",
+   "title": "gpu.rocm.inc",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/getting_started/installation/gpu.rocm.inc.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bede08731957",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8b071c0a24f5",
+   "title": "gpu.xpu.inc",
+   "role": "teach",
+   "ord": 158,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/getting_started/installation/gpu.xpu.inc.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8b071c0a24f5",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93e8d32dc1f1",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/getting_started/quickstart.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_93e8d32dc1f1",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1aa26cd32943",
+   "title": "generative models",
+   "role": "teach",
+   "ord": 165,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/models/generative_models.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1aa26cd32943",
+   "covers": [
+    {
+     "skill": "x_decoding_greedy_top_k_top_p_temperature",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a605c25b354",
+   "title": "cpu",
+   "role": "teach",
+   "ord": 166,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/models/hardware_supported_models/cpu.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9a605c25b354",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc7f89cff10d",
+   "title": "hy4",
+   "role": "teach",
+   "ord": 168,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/models/hy4.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bc7f89cff10d",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e447a761bb63",
+   "title": "README",
+   "role": "teach",
+   "ord": 169,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/models/pooling_models/README.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e447a761bb63",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d567545ecdce",
+   "title": "classify",
+   "role": "teach",
+   "ord": 170,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/models/pooling_models/classify.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d567545ecdce",
+   "covers": [
+    {
+     "skill": "x_nlp_tasks_classification",
+     "w": 0.6
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90ac3ab47fcf",
+   "title": "embed",
+   "role": "teach",
+   "ord": 171,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/models/pooling_models/embed.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_90ac3ab47fcf",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.6
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_577d78450c58",
+   "title": "reward",
+   "role": "teach",
+   "ord": 172,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/models/pooling_models/reward.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_577d78450c58",
+   "covers": [
+    {
+     "skill": "x_fine_tuning_rlhf",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69676269555c",
+   "title": "scoring",
+   "role": "teach",
+   "ord": 173,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/models/pooling_models/scoring.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_69676269555c",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.6
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5559a2dc2958",
+   "title": "specific models",
+   "role": "teach",
+   "ord": 174,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/models/pooling_models/specific_models.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5559a2dc2958",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b8cb4d50945d",
+   "title": "token classify",
+   "role": "teach",
+   "ord": 175,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/models/pooling_models/token_classify.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b8cb4d50945d",
+   "covers": [
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e91694c0855c",
+   "title": "token embed",
+   "role": "teach",
+   "ord": 176,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/models/pooling_models/token_embed.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e91694c0855c",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.4
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0fd73b792694",
+   "title": "supported models",
+   "role": "teach",
+   "ord": 178,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/models/supported_models.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0fd73b792694",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a72ab68bb325",
+   "title": "data parallel deployment",
+   "role": "teach",
+   "ord": 180,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/serving/data_parallel_deployment.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a72ab68bb325",
+   "covers": [
+    {
+     "skill": "x_horizontal_vs_vertical_scaling",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_256bdc415e85",
+   "title": "distributed troubleshooting",
+   "role": "teach",
+   "ord": 181,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/serving/distributed_troubleshooting.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_256bdc415e85",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a94d2da9331e",
+   "title": "claude code",
+   "role": "teach",
+   "ord": 183,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/serving/integrations/claude_code.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a94d2da9331e",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fdeb82b04457",
+   "title": "codex",
+   "role": "teach",
+   "ord": 184,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/serving/integrations/codex.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fdeb82b04457",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_440f1449e592",
+   "title": "langchain",
+   "role": "teach",
+   "ord": 185,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/serving/integrations/langchain.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_440f1449e592",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_632469927696",
+   "title": "llamaindex",
+   "role": "teach",
+   "ord": 186,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/serving/integrations/llamaindex.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_632469927696",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22e4c935eabe",
+   "title": "offline inference",
+   "role": "teach",
+   "ord": 187,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/serving/offline_inference.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_22e4c935eabe",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_824fdfcb5bea",
+   "title": "README",
+   "role": "teach",
+   "ord": 188,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/serving/online_serving/README.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_824fdfcb5bea",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.7
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3efc8fa1f628",
+   "title": "derenderer",
+   "role": "teach",
+   "ord": 189,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/serving/online_serving/derenderer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3efc8fa1f628",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f39ff27dca58",
+   "title": "generative scoring",
+   "role": "teach",
+   "ord": 190,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/serving/online_serving/generative_scoring.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f39ff27dca58",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8d1db569f83",
+   "title": "openai compatible server",
+   "role": "teach",
+   "ord": 191,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/serving/online_serving/openai_compatible_server.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f8d1db569f83",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_token_security",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_806b0a1b95e5",
+   "title": "renderer",
+   "role": "teach",
+   "ord": 192,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/serving/online_serving/renderer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_806b0a1b95e5",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b380068c5cc3",
+   "title": "speech to text",
+   "role": "teach",
+   "ord": 193,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/serving/online_serving/speech_to_text.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b380068c5cc3",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.4
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_680bc04fda7e",
+   "title": "token in token out",
+   "role": "teach",
+   "ord": 194,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/serving/online_serving/token_in_token_out.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_680bc04fda7e",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95f7471be904",
+   "title": "trace replay",
+   "role": "teach",
+   "ord": 195,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/serving/online_serving/trace_replay.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_95f7471be904",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_reproducing_results",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_203ba5e178e7",
+   "title": "parallelism scaling",
+   "role": "teach",
+   "ord": 196,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/serving/parallelism_scaling.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_203ba5e178e7",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_horizontal_vs_vertical_scaling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb9b3b0ee983",
+   "title": "async rl",
+   "role": "teach",
+   "ord": 197,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/training/async_rl.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fb9b3b0ee983",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.5
+    },
+    {
+     "skill": "x_reinforcement_learning_ppo",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_213b82fa3302",
+   "title": "prompt token id logprobs",
+   "role": "teach",
+   "ord": 199,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/training/prompt_token_id_logprobs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_213b82fa3302",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_distillation",
+     "w": 0.6
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_56d2f446eb98",
+   "title": "rlhf",
+   "role": "teach",
+   "ord": 200,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/training/rlhf.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_56d2f446eb98",
+   "covers": [
+    {
+     "skill": "x_fine_tuning_rlhf",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cb9818291173",
+   "title": "sampling mask",
+   "role": "teach",
+   "ord": 202,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/training/sampling_mask.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cb9818291173",
+   "covers": [
+    {
+     "skill": "x_decoding_greedy_top_k_top_p_temperature",
+     "w": 0.6
+    },
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c94c0e006404",
+   "title": "trl",
+   "role": "teach",
+   "ord": 203,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/training/trl.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c94c0e006404",
+   "covers": [
+    {
+     "skill": "x_fine_tuning_rlhf",
+     "w": 0.4
+    },
+    {
+     "skill": "x_fine_tuning_sft",
+     "w": 0.3
+    },
+    {
+     "skill": "x_fine_tuning_dpo",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_befc4b02a983",
+   "title": "base",
+   "role": "teach",
+   "ord": 206,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/training/weight_transfer/base.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_befc4b02a983",
+   "covers": [
+    {
+     "skill": "factory_pattern",
+     "w": 0.4
+    },
+    {
+     "skill": "x_design_patterns_strategy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c158fe7883ca",
+   "title": "m2n",
+   "role": "teach",
+   "ord": 208,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/training/weight_transfer/m2n.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c158fe7883ca",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41b416cf2876",
+   "title": "modelexpress",
+   "role": "teach",
+   "ord": 209,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/training/weight_transfer/modelexpress.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_41b416cf2876",
+   "covers": [
+    {
+     "skill": "x_model_registry",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77d0819865ea",
+   "title": "nccl",
+   "role": "teach",
+   "ord": 210,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/training/weight_transfer/nccl.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_77d0819865ea",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc0fe41b0861",
+   "title": "faq",
+   "role": "teach",
+   "ord": 213,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/usage/faq.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dc0fe41b0861",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9ccdc825687",
+   "title": "metrics",
+   "role": "teach",
+   "ord": 214,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/usage/metrics.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e9ccdc825687",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.6
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51ffc15353c0",
+   "title": "reproducibility",
+   "role": "teach",
+   "ord": 215,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/usage/reproducibility.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_51ffc15353c0",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_reproducibility",
+     "w": 0.7
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ee90549fe42",
+   "title": "troubleshooting",
+   "role": "teach",
+   "ord": 217,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/usage/troubleshooting.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3ee90549fe42",
+   "covers": [
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.4
+    },
+    {
+     "skill": "x_log_analysis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_611e89f02823",
+   "title": "v1 guide",
+   "role": "teach",
+   "ord": 219,
+   "url": "https://github.com/vllm-project/vllm/blob/261042baa696a1412816508e6189587606bc64a7/docs/usage/v1_guide.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_611e89f02823",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

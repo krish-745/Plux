@@ -1,0 +1,377 @@
+{
+ "course": {
+  "id": "x_otel_docs_opentelemetry_io",
+  "name": "OpenTelemetry documentation (concepts)",
+  "url": null,
+  "licence": null,
+  "item": "otel_docs:opentelemetry.io"
+ },
+ "resources": [
+  {
+   "id": "r_414f2614ade4",
+   "title": "components",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/open-telemetry/opentelemetry.io/blob/fe9ed7ba61fa6b54041f5173db20d11ce780a1e2/content/en/docs/concepts/components.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_414f2614ade4",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_10a7f9df9bfa",
+   "title": "index",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/open-telemetry/opentelemetry.io/blob/fe9ed7ba61fa6b54041f5173db20d11ce780a1e2/content/en/docs/concepts/context-propagation/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_10a7f9df9bfa",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_641f0d4f4c2d",
+   "title": "glossary",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/open-telemetry/opentelemetry.io/blob/fe9ed7ba61fa6b54041f5173db20d11ce780a1e2/content/en/docs/concepts/glossary.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_641f0d4f4c2d",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.3
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8643c20a1046",
+   "title": "index",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/open-telemetry/opentelemetry.io/blob/fe9ed7ba61fa6b54041f5173db20d11ce780a1e2/content/en/docs/concepts/instrumentation-scope/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8643c20a1046",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_54b298356a33",
+   "title": " index",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/open-telemetry/opentelemetry.io/blob/fe9ed7ba61fa6b54041f5173db20d11ce780a1e2/content/en/docs/concepts/instrumentation/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_54b298356a33",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_73df1da94d24",
+   "title": "code based",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/open-telemetry/opentelemetry.io/blob/fe9ed7ba61fa6b54041f5173db20d11ce780a1e2/content/en/docs/concepts/instrumentation/code-based.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_73df1da94d24",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_23361a196188",
+   "title": "libraries",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/open-telemetry/opentelemetry.io/blob/fe9ed7ba61fa6b54041f5173db20d11ce780a1e2/content/en/docs/concepts/instrumentation/libraries.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_23361a196188",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e82d5850541e",
+   "title": "index",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/open-telemetry/opentelemetry.io/blob/fe9ed7ba61fa6b54041f5173db20d11ce780a1e2/content/en/docs/concepts/instrumentation/zero-code/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e82d5850541e",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc03eacab8e5",
+   "title": "observability primer",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/open-telemetry/opentelemetry.io/blob/fe9ed7ba61fa6b54041f5173db20d11ce780a1e2/content/en/docs/concepts/observability-primer.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dc03eacab8e5",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.3
+    },
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.3
+    },
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba13b69edc06",
+   "title": "index",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/open-telemetry/opentelemetry.io/blob/fe9ed7ba61fa6b54041f5173db20d11ce780a1e2/content/en/docs/concepts/resources/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ba13b69edc06",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff53d7d99bd5",
+   "title": "index",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/open-telemetry/opentelemetry.io/blob/fe9ed7ba61fa6b54041f5173db20d11ce780a1e2/content/en/docs/concepts/sampling/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ff53d7d99bd5",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ebbe90a376fb",
+   "title": "semantic conventions",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/open-telemetry/opentelemetry.io/blob/fe9ed7ba61fa6b54041f5173db20d11ce780a1e2/content/en/docs/concepts/semantic-conventions.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ebbe90a376fb",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.4
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bbe4edb682c7",
+   "title": " index",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/open-telemetry/opentelemetry.io/blob/fe9ed7ba61fa6b54041f5173db20d11ce780a1e2/content/en/docs/concepts/signals/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bbe4edb682c7",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.3
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.3
+    },
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_26dbd43c5506",
+   "title": "baggage",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/open-telemetry/opentelemetry.io/blob/fe9ed7ba61fa6b54041f5173db20d11ce780a1e2/content/en/docs/concepts/signals/baggage.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_26dbd43c5506",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_20950feea860",
+   "title": "logs",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/open-telemetry/opentelemetry.io/blob/fe9ed7ba61fa6b54041f5173db20d11ce780a1e2/content/en/docs/concepts/signals/logs.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_20950feea860",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_891112f4c818",
+   "title": "metrics",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/open-telemetry/opentelemetry.io/blob/fe9ed7ba61fa6b54041f5173db20d11ce780a1e2/content/en/docs/concepts/signals/metrics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_891112f4c818",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7bf8500aa560",
+   "title": "profiles",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/open-telemetry/opentelemetry.io/blob/fe9ed7ba61fa6b54041f5173db20d11ce780a1e2/content/en/docs/concepts/signals/profiles.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7bf8500aa560",
+   "covers": [
+    {
+     "skill": "x_debugging_profilers",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e114163e1eec",
+   "title": "traces",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/open-telemetry/opentelemetry.io/blob/fe9ed7ba61fa6b54041f5173db20d11ce780a1e2/content/en/docs/concepts/signals/traces.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e114163e1eec",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

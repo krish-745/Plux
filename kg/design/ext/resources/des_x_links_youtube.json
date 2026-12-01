@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "des_x_links_youtube",
+  "name": "youtube (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:youtube"
+ },
+ "resources": [
+  {
+   "id": "des_r_9e52ad811205",
+   "title": "Figma YouTube channel",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://www.youtube.com/@Figma",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_figma_frames",
+     "w": 0.3
+    },
+    {
+     "skill": "des_auto_layout",
+     "w": 0.3
+    },
+    {
+     "skill": "des_components_and_variants",
+     "w": 0.2
+    },
+    {
+     "skill": "des_interactive_prototypes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

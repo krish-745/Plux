@@ -47,11 +47,9 @@
       {"id": "schema_design_practice", "name": "Designing and creating a database in an RDBMS", "source": "syllabus", "requires": ["er_to_relational", "normal_forms_1nf_3nf", "integrity_constraints"]}
     ]},
     {"id": "db_administration", "name": "Database management and administration", "source": "syllabus", "children": [
-      {"id": "transactions", "name": "Transactions", "children": [
-        {"id": "acid_properties", "name": "ACID properties", "requires": ["sql_dml"]},
-        {"id": "serializability", "name": "Schedules and conflict serialisability", "requires": ["acid_properties"]},
-        {"id": "concurrency_control_locking", "name": "Two-phase locking and deadlocks", "requires": ["serializability"]}
-      ]},
+      {"id": "acid_properties", "name": "ACID properties", "requires": ["sql_dml"]},
+      {"id": "serializability", "name": "Schedules and conflict serialisability", "requires": ["acid_properties"]},
+      {"id": "concurrency_control_locking", "name": "Two-phase locking and deadlocks", "requires": ["serializability"]},
       {"id": "backup_recovery", "name": "Backup, logging and recovery", "source": "syllabus", "requires": ["acid_properties"]},
       {"id": "db_security_users", "name": "User management, GRANT and REVOKE", "source": "syllabus", "requires": ["sql_ddl"]},
       {"id": "query_optimization", "name": "Performance tuning and query plans", "source": "syllabus", "requires": ["sql_indexing", "sql_joins"]}
@@ -59,21 +57,15 @@
     {"id": "data_warehousing", "name": "Data warehousing", "source": "syllabus", "children": [
       {"id": "oltp_vs_olap", "name": "Data warehouse vs. operational database: OLTP vs. OLAP", "source": "syllabus", "requires": ["db_architecture"]},
       {"id": "dw_architecture", "name": "Data warehouse architecture and data marts", "source": "syllabus", "requires": ["oltp_vs_olap"]},
-      {"id": "dimensional_modeling", "name": "Dimensional modelling", "source": "syllabus", "children": [
-        {"id": "fact_dimension_tables", "name": "Fact and dimension tables", "requires": ["relations_keys", "oltp_vs_olap"]},
-        {"id": "star_snowflake_schema", "name": "Star and snowflake schemas", "requires": ["fact_dimension_tables", "denormalization"]},
-        {"id": "olap_operations", "name": "OLAP cubes: roll-up, drill-down, slice and dice", "requires": ["star_snowflake_schema", "sql_aggregation"]}
-      ]},
-      {"id": "etl", "name": "ETL processes", "source": "syllabus", "children": [
-        {"id": "etl_pipeline", "name": "Extract, transform and load steps", "source": "syllabus", "requires": ["dw_architecture"]},
-        {"id": "data_cleaning_integration", "name": "Data cleaning and integration", "source": "syllabus", "requires": ["etl_pipeline"]}
-      ]}
+      {"id": "fact_dimension_tables", "name": "Fact and dimension tables", "requires": ["relations_keys", "oltp_vs_olap"]},
+      {"id": "star_snowflake_schema", "name": "Star and snowflake schemas", "requires": ["fact_dimension_tables", "denormalization"]},
+      {"id": "olap_operations", "name": "OLAP cubes: roll-up, drill-down, slice and dice", "requires": ["star_snowflake_schema", "sql_aggregation"]},
+      {"id": "etl_pipeline", "name": "Extract, transform and load steps", "source": "syllabus", "requires": ["dw_architecture"]},
+      {"id": "data_cleaning_integration", "name": "Data cleaning and integration", "source": "syllabus", "requires": ["etl_pipeline"]}
     ]},
     {"id": "dw_advanced", "name": "Advanced topics in data warehousing", "source": "syllabus", "children": [
-      {"id": "db_data_mining", "name": "Data mining and analytics", "source": "syllabus", "children": [
-        {"id": "data_mining_overview", "name": "What data mining is: tasks and applications", "source": "syllabus"},
-        {"id": "association_rules_intro", "name": "Frequent itemsets and association rules", "source": "syllabus", "requires": ["data_mining_overview"]}
-      ]},
+      {"id": "data_mining_overview", "name": "What data mining is: tasks and applications", "source": "syllabus"},
+      {"id": "association_rules_intro", "name": "Frequent itemsets and association rules", "source": "syllabus", "requires": ["data_mining_overview"]},
       {"id": "big_data_warehousing", "name": "Big data and data warehousing", "source": "syllabus", "requires": ["dw_architecture"]},
       {"id": "cloud_data_warehouse", "name": "Cloud data warehouses", "source": "syllabus", "requires": ["dw_architecture"]},
       {"id": "data_governance_quality", "name": "Data governance and data quality", "source": "syllabus", "requires": ["data_cleaning_integration"]}
