@@ -30,6 +30,12 @@ The command forces fake model mode and prints a pass, fail or blocked result for
 
 Run `python -m evals.bank_readiness` with `DATABASE_URL` pointing to a seeded prototype database. It reads one PostgreSQL snapshot and counts distinct machine-checked or higher, gradable quiz questions per Software and AI route in each covered programme. It uses the planner's quick-format definition and also reports a count across all gradable quiz formats so numeric coverage is visible. A route with no mapped targets reports null coverage. This checks the running catalogue alongside the broader release manifest in `kg/releases/`.
 
+## False-Proven replay
+
+Set `DATABASE_URL` to a dedicated, disposable prototype PostgreSQL database named `funda_test_<suffix>`. Run `python -m evals.proof_quality > dev.jsonl` with the prototype dependencies. The replay forces fake mode and uses temporary SQLite state. Its defaults cover all 132 development profiles, sim-1 and T020's difficulty-blind sim1b, three seeds and eight simulated weeks. `--students`, `--seeds` and `--weeks` allow a smoke run. For parallel runs use `--shard INDEX COUNT` with its own PostgreSQL database per shard. `python -m evals.proof_quality --report dev*.jsonl` reports the per-seed and pooled metrics and checks whether the full development protocol ran.
+
+Arm c drives the live plan. Arm d applies Engine 2's shadow unit transition on the same persisted answers in the same order. The test counts only the first time a topic or unit becomes Proven. A proof is false below 0.80 simulated mastery immediately after its triggering answer. For grouped shadow units, the score uses the mean of all mapped members and reports proofs with missing member truth separately. Zero proofs produce a null rate. The replay uses gradable items from the plan issued at the start of each week and the live post-grade submission path. The evaluation reads only development profiles and keeps the held-out set sealed.
+
 ## The simulator (sim-1)
 
 - **Answers:** `P(correct) = 0.2 + 0.75 * Phi((mastery - difficulty) / 0.15)`, which gives a guessing floor of 0.2 and a slip rate of 0.05. A hint closes 30% of the gap to certain.
