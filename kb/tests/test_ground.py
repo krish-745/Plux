@@ -155,3 +155,62 @@ def test_search_stays_word_only_while_vectors_embed_in_the_background(fake_model
     assert retrieve.question_vector(QUERY) is not None
     with psycopg.connect(test_dsn) as c:
         assert vectors.missing(c, "fake@64") == []
+
+
+# ---- T051: the 1.2 s budget with a hanging embedder, and retrieval_events (04d section 2, 04h section 5) ----
+BUDGET_S = 1.2
+
+
+def test_ground_answers_inside_the_budget_when_the_embedder_hangs(fake_model, monkeypatch):
+    """Not a missing model (that returns at once): an embedder that ignores every timeout and sleeps 5 s."""
+    import threading
+    release = threading.Event()
+    monkeypatch.setattr(vectors, "_query_embed", None)
+    monkeypatch.setattr(vectors, "_query_vector", lambda model, text: release.wait(5) and None)
+    with db.cursor() as cur:
+        cur.execute("ANALYZE")  # a fresh load has no planner statistics and word search then seq-scans for seconds
+    try:
+        start = time.monotonic()
+        r = g.ground("cs", QUERY)
+        elapsed = time.monotonic() - start
+    finally:
+        release.set()
+    assert elapsed < BUDGET_S, f"ground() took {elapsed:.2f}s"
+    assert r.fallback == "no_vector" and r.nodes and r.passages
+
+
+EVENT_COLUMNS = {"id", "turn_id", "query_sha", "graphs", "reason", "ms", "at"}
+
+
+def _events():
+    with db.cursor() as cur:
+        cur.execute("SELECT * FROM retrieval_events ORDER BY id")
+        return cur.fetchall()
+
+
+def test_a_fallback_is_stored_as_a_hash_and_never_the_text(no_model):
+    with db.cursor() as cur:
+        cur.execute("DELETE FROM retrieval_events")
+    secret = "my private worry about exam failure xyzzy"
+    r = g.ground("cs", secret, turn_id=7)
+    rows = _events()
+    assert len(rows) == 1 and set(rows[0]) == EVENT_COLUMNS
+    row = rows[0]
+    assert row["reason"] == r.fallback and row["turn_id"] == 7 and row["graphs"] == ["cs"]
+    assert row["query_sha"] == __import__("hashlib").sha256(secret.encode("utf-8")).hexdigest()
+    assert set(row["ms"]) == {"embed", "nodes", "passages"}
+    assert "xyzzy" not in json.dumps({k: str(v) for k, v in row.items()})
+
+
+def test_a_clean_grounding_stores_no_event(fake_model):
+    with db.cursor() as cur:
+        cur.execute("DELETE FROM retrieval_events")
+    assert g.ground("cs", QUERY).fallback is None
+    assert _events() == []
+
+
+def test_a_failing_event_write_never_breaks_the_turn(no_model, monkeypatch):
+    def broken(*args, **kwargs):
+        raise RuntimeError("db down")
+    monkeypatch.setattr(g, "_store_event", broken)
+    assert g.ground("cs", QUERY).fallback == "no_vector"
