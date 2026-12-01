@@ -13,6 +13,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
+# callers that load this file by path (prototype/api/db.py) need kg/ for the later imports; appended, so nothing is shadowed
+sys.path.append(str(Path(__file__).resolve().parent))
 try:
     from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
 except ImportError:  # a seed-only copy (build.py --load-seed) ships kg/ without pipeline/; text then comes from the seed
