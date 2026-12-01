@@ -5,6 +5,7 @@ import sqlite3
 from contextlib import closing
 from types import SimpleNamespace as NS
 
+from evals.adobe import receipt
 from experiments.prototype_1 import verify
 from experiments.prototype_1.schemas import StudentProfile
 from prototype.api import goal_graphs, progress
@@ -27,7 +28,7 @@ def test_pick_n_keeps_only_the_heaviest_members_of_a_group():
     assert goal_graphs.pick_n(rows, {"g": 1}) == {"a": 1.0, "d": 0.2}
 
 
-def test_goal_round_trip_preserves_the_learner_record(client, monkeypatch):
+def test_goal_round_trip_preserves_the_learner_record(client, monkeypatch, record_property):
     monkeypatch.setenv("ENGINE2_SHADOW", "0")
     sid, original, alternate = "S026", "GOAL_AI", "GOAL_SDE"
 
@@ -60,14 +61,20 @@ def test_goal_round_trip_preserves_the_learner_record(client, monkeypatch):
             assert new_profile == profile.model_copy(update={"goal_id": next_goal})
             assert new_ledger == ledger and new_states == states and w.clock(sid) == clock
             assert saved_version == version and plan["goal_id"] == next_goal
-            assert not verify.verify_plan(plan, new_profile, w.kg, w.states(sid), w.buddy.rules)
+            violations = verify.verify_plan(plan, new_profile, w.kg, w.states(sid), w.buddy.rules)
+            assert violations == [] and w.buddy.llm is None
             card = client.get(f"/api/students/{sid}/changes/{version}").raise_for_status().json()
             assert card["reason"] == f"goal changed from {w.kg.goals[prior_goal].name} to {w.kg.goals[next_goal].name}"
             plans.append((plan, card["reason"]))
         assert plans[-1][0] == starting_plan
         return baseline, plans
 
-    assert replay() == replay()
+    baseline, plans = replay()
+    assert (baseline, plans) == replay()
+    record_property("adobe_7", receipt(
+        baseline, plans, plans[0][1], return_reason=plans[1][1], verifier_violations=[],
+        scope="AI engineer and software engineer. Higher-studies runway and dates need sourced inputs.",
+    ))
 
 
 def _world(events, clock=10.0, weights=None):

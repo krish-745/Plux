@@ -6,7 +6,7 @@ GET  /api/engine2/{sid}/plan-or-blocked               -> the student's current p
 Every lever is tried on a throwaway copy of the student (the same copy the admin twins use), so the real student's
 plan and clock never move. The same snapshot and the same edit give the same answer (the engine is deterministic).
 No model is involved. The blocked body is 04h section 2: {"error": "blocked", "detail": {blocked_by, rule_text,
-nearest}}. A lever that needs data the prototype does not hold yet answers 503 and says so.
+nearest}}. A lever that needs data the prototype does not hold yet answers 503 with the same blocked shape.
 """
 
 from __future__ import annotations
@@ -183,7 +183,7 @@ def pull_lever(sid: str, kind: str, body: LeverBody) -> Any:
         raise HTTPException(404, f"unknown lever {kind}; one of {', '.join(KINDS)}")
     w = _known(sid)
     if kind == "credits":
-        raise HTTPException(503, CREDITS_NOT_WIRED)
+        return JSONResponse(status_code=503, content=blocked_answer("missing_source", CREDITS_NOT_WIRED, None))
     with w.lock:
         before_v, before = w.latest(sid)
         cid = admin._copy(w, sid, "lv")

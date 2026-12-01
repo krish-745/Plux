@@ -20,6 +20,12 @@ Results print to the terminal and go to `evals/out/results.json` (gitignored) so
 | `scorecard.py`, `plans/scorecard.yaml` | Picks a winner among an experiment's arms: gates, weights per PS line, seed-noise ties, veto, simplest-arm tie-break, ±10 weight sensitivity. **Proposed**, see `plans/4c-engine-master-plan.md` §14. `python -m evals.scorecard <results.json>` | T010 reports |
 | `tracing.py`, `langfuse/` | Optional Langfuse traces of every run (dev only). Tests in `tests/test_tracing.py` | Every stream, once each opts in |
 
+## Adobe backend cases
+
+Run `python -m evals.adobe` from the repository root with the prototype's development dependencies and disposable PostgreSQL instance. The suite resets its database between replay arms and defaults to `funda_test_adobe`. Set `P1_TEST_DB_ADMIN` if PostgreSQL is outside the prototype's default Compose setup. For parallel runs use separate disposable `P1_TEST_DB` names starting with `funda_test_`.
+
+The command forces fake model mode and prints a pass, fail or blocked result for each of the eight cases. `--json` writes the report to stdout with persisted state digests, change reasons and verifier findings. Pytest diagnostics go to stderr. Exit 1 means a check failed. Use `--require-all` to get exit 2 when acceptance is blocked by missing inputs or coverage.
+
 ## The simulator (sim-1)
 
 - **Answers:** `P(correct) = 0.2 + 0.75 * Phi((mastery - difficulty) / 0.15)`, which gives a guessing floor of 0.2 and a slip rate of 0.05. A hint closes 30% of the gap to certain.

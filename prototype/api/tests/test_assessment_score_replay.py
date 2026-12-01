@@ -5,6 +5,7 @@ import sqlite3
 from contextlib import closing
 from copy import deepcopy
 
+from evals.adobe import receipt
 from experiments.prototype_1 import verify
 from experiments.prototype_1.schemas import EvidenceEvent
 from prototype.api import db, kg_read
@@ -215,7 +216,9 @@ def test_d019_rebuilds_existing_state_without_assigning_trust_to_old_events(clie
     }
 
 
-def test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snapshot(client, monkeypatch):
+def test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snapshot(
+    client, monkeypatch, record_property,
+):
     monkeypatch.setenv("ENGINE2_SHADOW", "0")
     dependent = "cache_basics"
     route = f"/api/students/{LEARNER}/blocks/{SKILL}"
@@ -239,8 +242,8 @@ def test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snap
         edit_path = "/api/admin/edit/score"
         edit = {"student_id": LEARNER, "event_id": event.event_id}
         assert client.post(edit_path, json={**edit, "score": 50}).status_code == 200
-        baseline = _read_stored_result(w.path)
         profile, clock = w.profile(LEARNER), w.clock(LEARNER)
+        baseline = (_read_stored_result(w.path), profile, clock, w.states(LEARNER))
         result = client.post(edit_path, json={**edit, "score": score}).raise_for_status().json()
         assert f"50 to {score}" in result["audit"]["what"]
 
@@ -248,7 +251,11 @@ def test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snap
         assert stored[:-1] == events[:-1] and stored[-1] == event.model_copy(update={"raw_score": score})
         assert w.profile(LEARNER) == profile and w.clock(LEARNER) == clock
         states = w.states(LEARNER)
-        assert not verify.verify_plan(plan, profile, w.kg, states, w.buddy.rules)
+        assert {key for key in states if states[key] != baseline[3][key]} == {SKILL}
+        initial_plan = baseline[0][1][1]
+        assert {key for key in initial_plan if initial_plan[key] != plan[key]} <= {"week"}
+        violations = verify.verify_plan(plan, profile, w.kg, states, w.buddy.rules)
+        assert violations == [] and w.buddy.llm is None
         card = client.get(f"/api/students/{LEARNER}/changes/{version}").raise_for_status().json()
         assert f"event {event.event_id} to {score}" in card["reason"]
         assert client.post(edit_path, json={**edit, "score": score}).status_code == 422
@@ -257,10 +264,17 @@ def test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snap
             practice = client.get(route).raise_for_status().json()
             assert practice["support"] == "guided" and practice["reason_words"]
         topics = [block["micro"] for block in plan["week"]["blocks"]]
-        return baseline, states[SKILL].proficiency_demonstrated, topics
+        state = states[SKILL]
+        return receipt(
+            baseline, (stored, version, plan, state), card["reason"], verifier_violations=violations,
+            score=score, proven=state.proficiency_demonstrated, mastery=state.p_mastery, week_topics=topics,
+        )
 
     weak, strong = replay(10), replay(95)
-    assert weak[0] == strong[0]
-    assert not weak[1] and strong[1]
-    assert SKILL in weak[2] and SKILL not in strong[2]
-    assert dependent in strong[2] and dependent not in weak[2]
+    assert weak == replay(10) and strong == replay(95)
+    assert weak["snapshot_sha256"] == strong["snapshot_sha256"]
+    assert not weak["proven"] and strong["proven"] and weak["mastery"] < strong["mastery"]
+    assert SKILL in weak["week_topics"] and SKILL not in strong["week_topics"]
+    assert dependent in strong["week_topics"] and dependent not in weak["week_topics"]
+    record_property("adobe_5", weak)
+    record_property("adobe_6", strong)

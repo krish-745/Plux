@@ -3,10 +3,15 @@ Seed students only (S-ids from evals/students/profiles); the hidden truth is nev
 
 from __future__ import annotations
 
+import json
+import sqlite3
+from contextlib import closing
+
 import pytest
 from ortools.sat.python import cp_model
 
 from app.planner.transcript_config import CONFIG
+from evals.adobe import receipt
 from experiments.prototype_1 import transcript_rules as tr, verify
 from prototype.api import admin
 from prototype.api.engine import world
@@ -116,78 +121,135 @@ def test_score_lever_low_then_stronger_evidence(client) -> None:
     assert bad.status_code == 422
 
 
-def test_offering_lever_valid_and_blocked(client) -> None:
-    w = world()
-    sem = w.profile(SID).current_semester
-    ok = client.post(f"/api/engine2/{SID}/levers/offering", json={"course": DEPENDANT, "value": sem})
-    assert ok.status_code == 200 and f"{DEPENDANT} placed in semester {sem}" in ok.json()["card"]
-    r = client.post(f"/api/engine2/{SID}/levers/offering", json={"course": DEPENDANT, "value": 99})
-    assert r.status_code == 409
-    body = r.json()
-    assert body["error"] == "blocked" and set(body["detail"]) == {"blocked_by", "rule_text", "nearest"}
-    assert "items" not in body and "plan" not in body  # never a plan
-    assert client.post(f"/api/engine2/{SID}/levers/offering", json={"course": "NOPE", "value": 5}).status_code == 422
-
-
-def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkeypatch) -> None:
-    assert client.post("/api/admin/reset").status_code == 200
-    w = world()
-    profile = w.profile(SID)
-    semester = profile.current_semester
-    assert DEPENDANT in profile.registered_courses and semester < profile.last_semester
-    path = f"/api/engine2/{SID}"
-
-    with w.lock:
-        w.store.db.execute("DELETE FROM plan_versions WHERE student_id = ?", (SID,))
-        w.store.db.commit()
-    empty = client.get(f"{path}/plan-or-blocked").raise_for_status().json()
-    assert empty["status"] == "no_plan_yet" and empty["first_step"]["action"] == "choose_goal"
-    assert "plan" not in empty and w.store.latest_plan(SID) is None
-
-    goal_path = f"/api/students/{SID}/goal"
-    alternate = "GOAL_SDE" if profile.goal_id == "GOAL_AI" else "GOAL_AI"
-    with monkeypatch.context() as fixture:
-        fixture.setitem(w.buddy.rules, "max_total_credits_per_sem", 1)
-        blocked = client.post(goal_path, json={"goal_id": alternate})
+def test_offering_lever_valid_and_blocked(client, record_property) -> None:
+    def replay():
+        assert client.post("/api/admin/reset").status_code == 200
+        w = world()
+        sem = w.profile(SID).current_semester
+        before = w.latest(SID)
+        path = f"/api/engine2/{SID}/levers/offering"
+        placed = client.post(path, json={"course": DEPENDANT, "value": sem}).raise_for_status().json()
+        assert f"{DEPENDANT} placed in semester {sem}" in placed["card"]
+        blocked = client.post(path, json={"course": DEPENDANT, "value": 99})
         assert blocked.status_code == 409
         body = blocked.json()
-        assert body["error"] == "blocked" and set(body) == {"error", "detail"}
-        assert "TOTAL_CREDIT_CAP_S" in body["detail"]["blocked_by"]
-        assert body["detail"]["nearest"] is None
-        assert w.profile(SID) == profile and w.store.latest_plan(SID) is None
+        assert body["error"] == "blocked" and set(body["detail"]) == {"blocked_by", "rule_text", "nearest"}
+        assert set(body) == {"error", "detail"}
+        assert client.post(path, json={"course": "NOPE", "value": 5}).status_code == 422
+        plan = placed["plan"]
+        violations = verify.verify_plan(plan, w.profile(SID), w.kg, w.states(SID), w.buddy.rules)
+        assert violations == [] and w.latest(SID) == before
+        return receipt(
+            before, (plan, body), placed["card"], verifier_violations=violations,
+            scope="One learner's placement trial and rejected out-of-range semester.",
+        )
 
-    with monkeypatch.context() as fixture:
-        fixture.setattr(cp_model.CpSolver, "Solve", lambda self, model: cp_model.UNKNOWN)
-        timed_out = client.post(goal_path, json={"goal_id": alternate})
-        assert timed_out.status_code == 503
-        body = timed_out.json()
-        assert body["error"] == "blocked" and set(body) == {"error", "detail"}
-        assert body["detail"]["blocked_by"] == "planning_timeout" and body["detail"]["nearest"] is None
-        assert w.profile(SID) == profile and w.store.latest_plan(SID) is None
+    first = replay()
+    assert first == replay()
+    record_property("adobe_4", first)
 
-    first = client.post(goal_path, json={"goal_id": profile.goal_id})
-    assert first.status_code == 200, first.text
-    ready = client.get(f"{path}/plan-or-blocked").raise_for_status().json()
-    version, plan = w.latest(SID)
-    assert ready["status"] == "plan" and (ready["version"], ready["plan"]) == (version, plan)
-    assert not verify.verify_plan(plan, profile, w.kg, w.states(SID), w.buddy.rules)
 
-    def move_registered_course():
-        return client.post(f"{path}/levers/offering", json={"course": DEPENDANT, "value": semester + 1})
-
-    refused = move_registered_course()
-    assert refused.status_code == 409
-    body = refused.json()
+def _missing_credit_source(client):
+    response = client.post(f"/api/engine2/{SID}/levers/credits", json={"value": 2, "elective_slots": 0})
+    assert response.status_code == 503
+    body = response.json()
     assert body["error"] == "blocked" and set(body) == {"error", "detail"}
-    assert body["detail"]["blocked_by"] and str(semester + 1) in body["detail"]["rule_text"]
-    assert body["detail"]["nearest"] == f"{DEPENDANT} stays in semester {semester}"
-    assert DEPENDANT in plan["semesters"][str(semester)] and w.latest(SID) == (version, plan)
-    assert move_registered_course().json() == body
+    assert body["detail"]["blocked_by"] == "missing_source"
+    assert "T033" in body["detail"]["rule_text"] and body["detail"]["nearest"] is None
+    return body
 
 
-def test_credits_lever_needs_the_rule_rows(client) -> None:
-    r = client.post(f"/api/engine2/{SID}/levers/credits", json={"value": 10})
-    assert r.status_code == 503 and "T033" in r.json()["detail"]
+def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkeypatch, record_property) -> None:
+    def persisted(w):
+        with closing(sqlite3.connect(w.path)) as conn:
+            (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id=?", (SID,)).fetchone()
+            ledger = conn.execute(
+                "SELECT payload_json FROM evidence_log WHERE student_id=? ORDER BY event_id", (SID,),
+            ).fetchall()
+            plan = conn.execute(
+                "SELECT version,plan_json FROM plan_versions WHERE student_id=? ORDER BY version DESC LIMIT 1", (SID,),
+            ).fetchone()
+        return profile, ledger, (plan[0], json.loads(plan[1])) if plan else None
+
+    def replay():
+        assert client.post("/api/admin/reset").status_code == 200
+        w = world()
+        profile = w.profile(SID)
+        semester = profile.current_semester
+        assert DEPENDANT in profile.registered_courses and semester < profile.last_semester
+        path = f"/api/engine2/{SID}"
+
+        with w.lock:
+            w.store.db.execute("DELETE FROM plan_versions WHERE student_id = ?", (SID,))
+            w.store.db.commit()
+        empty = client.get(f"{path}/plan-or-blocked").raise_for_status().json()
+        assert empty["status"] == "no_plan_yet" and empty["first_step"]["action"] == "choose_goal"
+        baseline = persisted(w)
+        assert "plan" not in empty and baseline[-1] is None
+
+        goal_path = f"/api/students/{SID}/goal"
+        alternate = "GOAL_SDE" if profile.goal_id == "GOAL_AI" else "GOAL_AI"
+        with monkeypatch.context() as fixture:
+            fixture.setitem(w.buddy.rules, "max_total_credits_per_sem", 1)
+            blocked = client.post(goal_path, json={"goal_id": alternate})
+            assert blocked.status_code == 409
+            conflict = blocked.json()
+            assert conflict["error"] == "blocked" and set(conflict) == {"error", "detail"}
+            assert "TOTAL_CREDIT_CAP_S" in conflict["detail"]["blocked_by"]
+            assert conflict["detail"]["nearest"] is None
+            assert persisted(w) == baseline
+
+        with monkeypatch.context() as fixture:
+            fixture.setattr(cp_model.CpSolver, "Solve", lambda self, model: cp_model.UNKNOWN)
+            timed_out = client.post(goal_path, json={"goal_id": alternate})
+            assert timed_out.status_code == 503
+            timeout = timed_out.json()
+            assert timeout["error"] == "blocked" and set(timeout) == {"error", "detail"}
+            assert timeout["detail"]["blocked_by"] == "planning_timeout" and timeout["detail"]["nearest"] is None
+            assert persisted(w) == baseline
+
+        missing = _missing_credit_source(client)
+        assert persisted(w) == baseline
+        first = client.post(goal_path, json={"goal_id": profile.goal_id})
+        assert first.status_code == 200, first.text
+        ready = client.get(f"{path}/plan-or-blocked").raise_for_status().json()
+        stored = persisted(w)
+        version, plan = stored[-1]
+        assert stored[:-1] == baseline[:-1]
+        assert ready["status"] == "plan" and (ready["version"], ready["plan"]) == (version, plan)
+        violations = verify.verify_plan(plan, profile, w.kg, w.states(SID), w.buddy.rules)
+        assert violations == [] and w.buddy.llm is None
+
+        def move_registered_course():
+            return client.post(f"{path}/levers/offering", json={"course": DEPENDANT, "value": semester + 1})
+
+        refused = move_registered_course()
+        assert refused.status_code == 409
+        placement = refused.json()
+        assert placement["error"] == "blocked" and set(placement) == {"error", "detail"}
+        assert placement["detail"]["blocked_by"] and str(semester + 1) in placement["detail"]["rule_text"]
+        assert placement["detail"]["nearest"] == f"{DEPENDANT} stays in semester {semester}"
+        assert DEPENDANT in plan["semesters"][str(semester)]
+        assert move_registered_course().json() == placement and persisted(w) == stored
+        return receipt(
+            baseline, (stored, empty, conflict, timeout, missing, placement), conflict["detail"]["rule_text"],
+            verifier_violations=violations, missing_source=missing["detail"], conflict=conflict["detail"],
+            timeout=timeout["detail"], nearest=placement["detail"]["nearest"],
+            scope="Synthetic conflicting cap, injected timeout and the runtime’s missing-source response.",
+        )
+
+    first = replay()
+    assert first == replay()
+    record_property("adobe_8", first)
+
+
+def test_credits_lever_needs_the_rule_rows(client, record_property) -> None:
+    w = world()
+    before = (w.profile(SID), w.latest(SID))
+    body = _missing_credit_source(client)
+    assert _missing_credit_source(client) == body
+    assert (w.profile(SID), w.latest(SID)) == before
+    record_property("adobe_2", receipt(before, body, body["detail"]["rule_text"]))
 
 
 def test_errors_and_the_plan_route(client) -> None:
