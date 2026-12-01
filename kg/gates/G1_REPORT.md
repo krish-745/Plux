@@ -10,7 +10,7 @@ Read-only checks of every question and stem. Stems may have no format; objective
 | common | tutorial | 183 | 84 | 99 | 0 | 0 | 0 | 0 | 30 | 77 | 0 |
 | common | unspecified | 185 | 100 | 85 | 0 | 0 | 0 | 0 | 0 | 85 | 0 |
 | cs | derived | 908 | 905 | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
-| cs | generated | 1874 | 1873 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| cs | generated | 1999 | 1998 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | cs | pyq | 838 | 655 | 183 | 0 | 64 | 41 | 3 | 85 | 36 | 0 |
 | cs | unspecified | 145 | 144 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | design | generated | 299 | 298 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
@@ -19,7 +19,7 @@ Read-only checks of every question and stem. Stems may have no format; objective
 | econ | pyq | 386 | 292 | 94 | 0 | 58 | 54 | 1 | 22 | 16 | 0 |
 | econ | tutorial | 142 | 114 | 28 | 0 | 0 | 0 | 0 | 8 | 20 | 0 |
 | econ | unspecified | 154 | 144 | 10 | 6 | 0 | 0 | 0 | 0 | 4 | 0 |
-| founder | generated | 122 | 122 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| founder | generated | 203 | 203 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | me | assignment | 234 | 101 | 133 | 0 | 0 | 0 | 0 | 77 | 69 | 0 |
 | me | generated | 270 | 270 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | me | pyq | 666 | 239 | 427 | 0 | 16 | 11 | 1 | 268 | 233 | 0 |

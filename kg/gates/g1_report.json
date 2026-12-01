@@ -1814,8 +1814,8 @@
       }
     },
     "generated": {
-      "total": 1874,
-      "passing": 1873,
+      "total": 1999,
+      "passing": 1998,
       "failing": 1,
       "rules": {
         "schema": {
@@ -2618,8 +2618,8 @@
   },
   "founder": {
     "generated": {
-      "total": 122,
-      "passing": 122,
+      "total": 203,
+      "passing": 203,
       "failing": 0,
       "rules": {
         "schema": {
