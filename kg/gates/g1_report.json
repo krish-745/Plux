@@ -1814,9 +1814,9 @@
       }
     },
     "generated": {
-      "total": 1118,
-      "passing": 1118,
-      "failing": 0,
+      "total": 1244,
+      "passing": 1243,
+      "failing": 1,
       "rules": {
         "schema": {
           "count": 0,
@@ -1843,8 +1843,10 @@
           "ids": []
         },
         "answer_in_text": {
-          "count": 0,
-          "ids": []
+          "count": 1,
+          "ids": [
+            "g_gate_numeric_0126"
+          ]
         }
       }
     },
