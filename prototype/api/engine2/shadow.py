@@ -20,17 +20,14 @@ def connect():
 
 
 def ensure_ready(conn) -> None:
-    ready = conn.execute(
-        """SELECT EXISTS (SELECT 1 FROM pg_attribute WHERE attrelid = to_regclass('p2_student')
-                          AND attname = 'live_epoch' AND NOT attisdropped)"""
-    ).fetchone()[0]
+    ready = conn.execute("SELECT to_regclass('p2_shadow_verdicts_at') IS NOT NULL").fetchone()[0]
     if not ready:
         store.migrate(conn)
 
 
-def open_engine(conn) -> Engine:
+def open_engine(conn, *, read_only: bool = False) -> Engine:
     ensure_ready(conn)
-    return Engine(conn, migrate=False, seed_all=False)
+    return Engine(conn, migrate=False, seed_all=False, read_only=read_only)
 
 
 def live_at(day: float) -> datetime:
@@ -85,6 +82,8 @@ def _bind_live_epoch(conn, sid, epoch):
     (previous,) = conn.execute("SELECT live_epoch FROM p2_student WHERE student_id = %s", (sid,)).fetchone()
     if previous == epoch:
         return
+    if previous is not None and previous > epoch:
+        raise RuntimeError("live evidence belongs to an older reset")
     if previous is not None:
         conn.execute("""DELETE FROM p2_review_shadow WHERE review_id IN
                         (SELECT id FROM p2_answer_log WHERE student_id = %s)""", (sid,))

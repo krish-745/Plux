@@ -141,13 +141,13 @@ class Core:
         after = replace(s, theta=upd.theta, var=upd.var, memory=mem, passed_items=passed,
                         last_was_miss=(o.y < 0.5) if (counted and single) else s.last_was_miss,
                         n_answers=s.n_answers + (1 if counted else 0), updated_at=at)
-        status, clear = mastery.next_status(s, after, at, single, o.passed, counted, upd.var, cfg,
+        status, clear = mastery.next_status(s, after, at, single, o.y >= .5, counted, upd.var, cfg,
                                             proof_eligible=o.proof_eligible)
         if clear:
             after = mastery.cleared(after)
         if status != PROVEN or mem is None:
             due = None
-        elif s.status != PROVEN or review:
+        elif s.status != PROVEN or (review and o.proof_eligible):
             due = fsrs.due_at(mem, cfg.desired_retention)
         else:
             due = s.due_at
@@ -213,17 +213,20 @@ class Engine:
     The config, FSRS weights and question difficulties are the versions active when the Engine is built; a new
     version from a nightly job is picked up by building a new Engine."""
 
-    def __init__(self, conn: psycopg.Connection, *, migrate: bool = True, seed_all: bool = True):
+    def __init__(self, conn: psycopg.Connection, *, migrate: bool = True, seed_all: bool = True,
+                 read_only: bool = False):
         self.conn = conn
         if migrate:
             store.migrate(conn)
-        self.config_version, self.cfg = store.active_config(conn)
-        self.fsrs_version, weights = store.active_fsrs(conn)
-        if seed_all:
-            store.seed_items(conn, self.cfg)
-        self.item_version = store.active_items(conn)
-        self.kg = store.KG(conn)
-        self.core = Core(self.kg, self.cfg, weights, item_bank(conn, self.kg, self.item_version, self.cfg, True))
+        with conn.transaction():
+            self.config_version, self.cfg = store.active_config(conn)
+            self.fsrs_version, weights = store.active_fsrs(conn)
+            if seed_all:
+                store.seed_items(conn, self.cfg)
+            self.item_version = store.active_items(conn)
+            self.kg = store.KG(conn)
+            items = item_bank(conn, self.kg, self.item_version, self.cfg, seed_missing=not read_only)
+            self.core = Core(self.kg, self.cfg, weights, items)
 
     def set_grades(self, student_id: str, grades: list[prior.CourseGrade]) -> None:
         with self.conn.transaction():
@@ -237,10 +240,13 @@ class Engine:
     def record(self, e: Event, trigger_inputs: dict | None = None) -> tuple[list[SkillState], list[tuple[SkillState, dict]]]:
         conn = self.conn
         with conn.transaction():
+            conn.execute("LOCK TABLE p2_answer_log IN ROW EXCLUSIVE MODE")
             store.ensure_student(conn, e.student_id)
             store.lock_student(conn, e.student_id)
             if store.event_logged(conn, e.event_id):
                 return [], []
+            if isinstance(e, AnswerEvent) and e.first_attempt and not e.legacy_weight:
+                e = replace(e, first_attempt=not store.has_answered(conn, e.student_id, e.question_id))
             grades = store.grades(conn, e.student_id)
             scale = store.student_scale(conn, e.student_id)
             cache: dict[str, SkillState | None] = {}

@@ -49,7 +49,7 @@ def state(sid: str):
     goal = world.kg.goals[world.profile(sid).goal_id]
     now = shadow.live_at(world.clock(sid))
     with shadow.connect() as conn:
-        engine = shadow.open_engine(conn)
+        engine = shadow.open_engine(conn, read_only=True)
         catalog = engine.kg.units(engine.cfg.practice_units)
         saved = store.load_states(conn, sid, unit=True)
         ordered = _ordered_units(catalog, [b["micro"] for b in plan["week"]["blocks"]] + sorted(goal.targets))
@@ -83,7 +83,7 @@ def next_item(sid: str):
     _, plan = world.latest(sid)
     now = shadow.live_at(world.clock(sid))
     with shadow.connect() as conn:
-        engine = shadow.open_engine(conn)
+        engine = shadow.open_engine(conn, read_only=True)
         catalog = engine.kg.units(engine.cfg.practice_units)
         units = _ordered_units(catalog, [block["micro"] for block in plan["week"]["blocks"]])
         saved = store.load_states(conn, sid, unit=True)
@@ -106,7 +106,8 @@ def next_item(sid: str):
             theta = s.theta if s else item_params.b_ref([engine.core.items.b(q) for q in unit.item_ids], [])
             candidates = [picker.Candidate(q, engine.cfg.a_default, engine.core.items.b(q),
                                            item_params.guess_floor(row["format"], row["options"], engine.cfg),
-                                           row["trust"], row["version"] or version, row["needs_figure"], _band(row["raw"]))
+                                           row["trust"], row["version"] if row["version"] is not None else version,
+                                           row["needs_figure"], _band(row["raw"]))
                           for q in unit.item_ids if (row := bank.get(q)) and q not in held and q not in retired]
             reviewing = s is not None and mastery.status_at(s, now) == mastery.DUE
             item, reason = picker.pick(sid, unit.id, theta, candidates, version, now, seen=seen,
@@ -134,5 +135,6 @@ def verdicts(limit: int = 100):
     agree = sum(r["agree"] for r in rows)
     v2_proven = sum(r["v2"] for r in rows)
     discordant_proven = sum(r["v2"] and not r["v1"] for r in rows)
+    # The shadow table compares with v1. The e12 harness supplies independent truth labels.
     return {"rows": rows, "agree_rate": agree / len(rows) if rows else 0.0,
             "false_proven_rate": discordant_proven / v2_proven if v2_proven else 0.0}

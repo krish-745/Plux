@@ -74,6 +74,14 @@ def anchor(rows: dict[str, tuple[float, float, int]], seeds: dict[str, float]) -
 
 def run(conn: psycopg.Connection) -> dict:
     store.migrate(conn)
+    with conn.transaction():
+        # Wait for answer writers before choosing the watermark. Serialize nightly runs in this schema.
+        conn.execute("SELECT pg_advisory_xact_lock(hashtext('funda.engine2.calibration:' || current_schema()))")
+        conn.execute("LOCK TABLE p2_answer_log IN SHARE MODE")
+        return _calibrate(conn)
+
+
+def _calibrate(conn: psycopg.Connection) -> dict:
     cfg = store.active_config(conn)[1]
     store.seed_items(conn, cfg)
     version = store.active_items(conn)

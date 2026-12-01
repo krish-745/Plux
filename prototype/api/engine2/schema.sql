@@ -94,6 +94,8 @@ CREATE TABLE IF NOT EXISTS p2_answer_log (
     item_version   integer NOT NULL
 );
 CREATE INDEX IF NOT EXISTS p2_answer_log_student ON p2_answer_log (student_id, id);
+CREATE INDEX IF NOT EXISTS p2_answer_log_student_item ON p2_answer_log (student_id, question_id);
+CREATE INDEX IF NOT EXISTS p2_answer_log_student_item ON p2_answer_log (student_id, question_id);
 CREATE UNIQUE INDEX IF NOT EXISTS p2_answer_log_event_skill ON p2_answer_log (event_id, skill_id);
 
 -- Question difficulty (ARCHITECTURE.md section 12). The seed is the starting guess, written once per question from
@@ -168,6 +170,8 @@ CREATE TABLE IF NOT EXISTS p2_shadow_verdicts (
     detail jsonb NOT NULL,
     PRIMARY KEY (student_id, unit_id, at, rule)
 );
+CREATE INDEX IF NOT EXISTS p2_shadow_verdicts_at ON p2_shadow_verdicts (at DESC) WHERE rule = 'v2';
+CREATE INDEX IF NOT EXISTS p2_shadow_verdicts_at ON p2_shadow_verdicts (at DESC) WHERE rule = 'v2';
 
 CREATE TABLE IF NOT EXISTS p2_trigger_log (
     id bigserial PRIMARY KEY,

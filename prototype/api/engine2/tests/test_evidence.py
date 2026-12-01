@@ -34,3 +34,14 @@ def test_live_conversation_question_w_le_0_3_never_proves(shadow_db):
                                     passed_items=("already-1", "already-2"), status=mastery.PRACTISING)
         after, _ = engine.core.step(before, obs, event.at, True, memory.Fsrs(memory.DEFAULT_WEIGHTS))
         assert after.status == mastery.PRACTISING
+
+
+def test_a_later_pass_cannot_add_a_missed_item_to_proof(shadow_db):
+    engine = Engine(shadow_db)
+    event = answer_events(shadow_db)[0]
+    engine.on_event(replace(event, correct=False))
+    skills, units = engine.record(replace(event, event_id="later-pass"))
+    assert skills and units
+    for state in skills + [s for s, _ in units]:
+        assert state.n_answers == 2
+        assert event.question_id not in state.passed_items

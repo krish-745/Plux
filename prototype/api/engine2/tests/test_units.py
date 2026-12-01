@@ -6,6 +6,7 @@ import pytest
 from prototype.api.engine2 import store, units
 from prototype.api.engine2.engine import Engine, replay
 
+from .conftest import isolated_db
 from .test_replay import answer_events
 
 
@@ -30,3 +31,14 @@ def test_unit_state_updates_once_and_replays(shadow_db):
     assert state.n_answers == 1 and state.passed_items == (event.question_id,)
     assert state.b_ref == pytest.approx(engine.core.items.b(event.question_id))
     assert replay(shadow_db, event.student_id, unit=True) == live
+
+
+def test_single_skill_units_do_not_change_skill_updates(shadow_db):
+    with isolated_db() as other:
+        grouped, singleton = Engine(shadow_db), Engine(other)
+        singleton.core.cfg = replace(singleton.core.cfg, practice_units=False)
+        event = answer_events(shadow_db)[0]
+        assert grouped.on_event(event) == singleton.on_event(event)
+        live = store.load_states(other, event.student_id, unit=True)
+        assert set(live) == {units.unit_id((skill,)) for skill in singleton.kg.tags(event.question_id)}
+        assert replay(other, event.student_id, unit=True) == live

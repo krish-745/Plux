@@ -47,9 +47,9 @@ def active_config(conn: psycopg.Connection) -> tuple[int, Config]:
     """The active config; the defaults are inserted as version 1 the first time."""
     row = conn.execute('SELECT version, "values" FROM p2_config WHERE active').fetchone()
     if row is None:
-        row = conn.execute('INSERT INTO p2_config (active, note, "values") VALUES (true, %s, %s) '
-                           'RETURNING version, "values"', ("defaults", json.dumps(Config().to_json()))).fetchone()
-        conn.commit()
+        conn.execute('INSERT INTO p2_config (active, note, "values") VALUES (true, %s, %s) '
+                     'ON CONFLICT (active) WHERE active DO NOTHING', ("defaults", json.dumps(Config().to_json())))
+        row = conn.execute('SELECT version, "values" FROM p2_config WHERE active').fetchone()
     return row[0], Config.from_json(row[1])
 
 
@@ -57,10 +57,10 @@ def active_fsrs(conn: psycopg.Connection) -> tuple[int, tuple[float, ...]]:
     """The active FSRS-6 weights; the stock defaults (engine/fsrs.py) are inserted the first time."""
     row = conn.execute("SELECT version, weights FROM p2_fsrs_params WHERE active").fetchone()
     if row is None:
-        row = conn.execute("INSERT INTO p2_fsrs_params (active, weights, meta) VALUES (true, %s, %s) "
-                           "RETURNING version, weights",
-                           (list(DEFAULT_WEIGHTS), json.dumps({"source": "FSRS-6 stock defaults"}))).fetchone()
-        conn.commit()
+        conn.execute("INSERT INTO p2_fsrs_params (active, weights, meta) VALUES (true, %s, %s) "
+                     "ON CONFLICT (active) WHERE active DO NOTHING",
+                     (list(DEFAULT_WEIGHTS), json.dumps({"source": "FSRS-6 stock defaults"})))
+        row = conn.execute("SELECT version, weights FROM p2_fsrs_params WHERE active").fetchone()
     return row[0], tuple(row[1])
 
 
@@ -89,12 +89,11 @@ def adopt_items(conn: psycopg.Connection, rows: list[tuple[str, float, float, in
 def seed_items(conn: psycopg.Connection, cfg: Config) -> int:
     """Write down a starting difficulty for every question not seen before, from stream 4's 1 to 10 rank. Once written
     it never changes: the rank is relative and shifts when questions are added, so only real answers move it after."""
-    n = conn.execute("""INSERT INTO p2_item_seed (question_id, rank, prior_b)
-                        SELECT q.id, q.difficulty, COALESCE((q.difficulty - %s) / %s, 0)
-                        FROM kg_questions q JOIN kg_nodes n ON n.id = q.id AND n.kind = 'question'
-                        ON CONFLICT (question_id) DO NOTHING""", (cfg.diff_mid, cfg.diff_scale)).rowcount
-    conn.commit()
-    return n
+    return conn.execute("""INSERT INTO p2_item_seed (question_id, rank, prior_b)
+                           SELECT q.id, q.difficulty, COALESCE(((to_jsonb(q)->>'raw_difficulty')::double precision - 10) / 2,
+                                                              (q.difficulty - %s) / %s, 0)
+                           FROM kg_questions q JOIN kg_nodes n ON n.id = q.id AND n.kind = 'question'
+                           ON CONFLICT (question_id) DO NOTHING""", (cfg.diff_mid, cfg.diff_scale)).rowcount
 
 
 def item_seeds(conn: psycopg.Connection) -> dict[str, float]:
@@ -109,9 +108,10 @@ def active_items(conn: psycopg.Connection) -> int:
     """The active question-difficulty version. Version 1 is empty: every question at its seed."""
     row = conn.execute("SELECT version FROM p2_item_version WHERE active").fetchone()
     if row is None:
-        row = conn.execute("INSERT INTO p2_item_version (active, meta) VALUES (true, %s) RETURNING version",
-                           (json.dumps({"source": "seeds only", "through_log_id": 0}),)).fetchone()
-        conn.commit()
+        conn.execute("INSERT INTO p2_item_version (active, meta) VALUES (true, %s) "
+                     "ON CONFLICT (active) WHERE active DO NOTHING",
+                     (json.dumps({"source": "seeds only", "through_log_id": 0}),))
+        row = conn.execute("SELECT version FROM p2_item_version WHERE active").fetchone()
     return row[0]
 
 
@@ -367,6 +367,13 @@ def save_factors(conn: psycopg.Connection, evidence_id: int, f: Factors, weight:
 
 def event_logged(conn: psycopg.Connection, event_id: str) -> bool:
     return conn.execute("SELECT EXISTS (SELECT 1 FROM p2_answer_log WHERE event_id = %s)", (event_id,)).fetchone()[0]
+
+
+def has_answered(conn, student_id: str, question: str) -> bool:
+    return conn.execute(
+        """SELECT EXISTS (SELECT 1 FROM p2_answer_log WHERE student_id = %s AND question_id = %s
+                          AND (event->>'attempt')::int = 1)""", (student_id, question),
+    ).fetchone()[0]
 
 
 def log_events(conn: psycopg.Connection, student_id: str) -> list[tuple[dict, int, int, float, int]]:

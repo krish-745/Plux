@@ -37,6 +37,7 @@ class AnswerEvent:
     grader_validated: bool = False
     notebook_saved: bool = False
     legacy_weight: bool = False
+    first_attempt: bool = True
 
     kind = "answer"
 
@@ -53,13 +54,14 @@ class AggregateEvent:
     skills: dict[str, float] = field(default_factory=dict)  # skill -> its share of the paper (sums to 1)
     paper_weight: float = 1.0  # how much the whole paper counts, in answers
     difficulty: float | None = None  # the paper's median difficulty, 1 to 10; None: each skill's b_ref
+    legacy_weight: bool = False
 
     kind = "aggregate"
 
     def to_json(self) -> dict:
         return {"kind": self.kind, "event_id": self.event_id, "student_id": self.student_id, "at": self.at.isoformat(),
                 "score": self.score, "skills": self.skills, "paper_weight": self.paper_weight,
-                "difficulty": self.difficulty}
+                "difficulty": self.difficulty, "legacy_weight": self.legacy_weight}
 
 
 Event = AnswerEvent | AggregateEvent
@@ -73,7 +75,7 @@ def event_from_json(d: dict) -> Event:
         return AnswerEvent(**{**inputs, "at": at})
     if d["kind"] == "aggregate":
         return AggregateEvent(d["event_id"], d["student_id"], at, d["score"], d["skills"], d["paper_weight"],
-                              d["difficulty"])
+                              d["difficulty"], d.get("legacy_weight", True))
     raise ValueError(f"unknown event kind {d['kind']!r}")
 
 
@@ -158,7 +160,7 @@ def from_answer(e: AnswerEvent, item: ItemParams, tags: dict[str, float], cfg: C
         scaled = Factors(factors.w_source, factors.w_mode, factors.hints, factors.f_time, factors.f_conf, share)
         w = scaled.weight(cfg)
         rows.append(Observation(skill, float(e.correct), w, item.a, item.b, item.c, e.question_id,
-                                memory_event=w > 0, passed=e.correct and w > 0 and eligible,
+                                memory_event=w > 0, passed=e.correct and w > 0 and eligible and e.first_attempt,
                                 hinted_or_slow=e.hints > 0 or slow, fast=fast, note=note, factors=scaled,
                                 proof_eligible=eligible))
     return rows
@@ -174,5 +176,6 @@ def from_aggregate(e: AggregateEvent, b_of_skill: dict[str, float], c: float, cf
         b = (e.difficulty - cfg.diff_mid) / cfg.diff_scale if e.difficulty is not None else b_of_skill[skill]
         out.append(Observation(skill, y, e.paper_weight * share, cfg.a_default, b, c, None, memory_event=False,
                                passed=False, hinted_or_slow=False, fast=False, note="total score",
-                               factors=Factors(w_source=e.paper_weight, t_skill=share)))
+                               factors=Factors(w_source=e.paper_weight, t_skill=share),
+                               proof_eligible=e.legacy_weight))
     return out
