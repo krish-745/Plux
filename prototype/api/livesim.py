@@ -32,10 +32,12 @@ CREATE TABLE IF NOT EXISTS p1_sim_batches (
   pattern text NOT NULL,
   weeks int NOT NULL,
   before_event_id bigint NOT NULL,
+  after_event_id bigint,
   before_version int NOT NULL,
   before_clock double precision NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE p1_sim_batches ADD COLUMN IF NOT EXISTS after_event_id bigint;
 CREATE TABLE IF NOT EXISTS p1_week_log (
   id bigserial PRIMARY KEY,
   batch_id bigint NOT NULL,
@@ -178,6 +180,9 @@ def run(sid: str, body: LiveIn | None = None) -> dict:
                             (bid, sid, wk0 + i + 1, res["start_day"], q, res["version_from"], res["version_to"],
                              json.dumps(res["blocks"]), json.dumps(res["summary"])))
             weeks.append({"week": wk0 + i + 1, **{k: res[k] for k in ("quality", "version_from", "version_to", "summary")}})
+        after_ev = max((e.event_id for e in w.store.events(sid)), default=0)
+        with db.cursor() as cur:
+            cur.execute("UPDATE p1_sim_batches SET after_event_id=%s WHERE id=%s", (after_ev, bid))
     return {"student": sid, "batch": bid, "pattern": body.pattern, "weeks": weeks,
             "day": round(w.clock(sid), 2), "version": w.latest(sid)[0],
             "line": f"{body.weeks} week(s) written to {sid}'s own record. Their screens now show it; undo removes it."}
@@ -194,6 +199,11 @@ def undo(sid: str) -> dict:
     if not b:
         raise HTTPException(404, "no live run to undo for this student")
     with w.lock:
+        after_ev = b.get("after_event_id")
+        if after_ev is not None:
+            latest_ev = max((e.event_id for e in w.store.events(sid)), default=0)
+            if latest_ev > after_ev:
+                raise HTTPException(409, "the student answered after this run; undo would delete their answers")
         w.store.db.execute("DELETE FROM evidence_log WHERE student_id=? AND event_id>?", (sid, b["before_event_id"]))
         w.store.db.execute("DELETE FROM plan_versions WHERE student_id=? AND version>?", (sid, b["before_version"]))
         w.store.db.commit()

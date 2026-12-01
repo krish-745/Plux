@@ -1,0 +1,57 @@
+# R-050: Metamorphic lever relations (docs/prd_v2/06-measures-and-evals.md §6.3)
+# One relation per lever, checked in-process against prototype/api on all dev students.
+
+suite: metamorphic_levers
+requirement: R-050
+target_pass_rate: 1.0
+
+relations:
+  - id: fewer_hours
+    lever: weekly_hours_available
+    perturbation: >
+      Reduce weekly_hours_available below the student's current weekly load
+      (halve hours, or halve current load hours if load is already below half budget; floor 0.5h).
+    expected: >
+      Lower weekly load (week.minutes strictly decreases and stays within the new budget)
+      or a stated infeasibility with concrete options.
+    params:
+      scale: 0.5
+      min_hours: 0.5
+
+  - id: better_prerequisite_score
+    lever: prerequisite_evidence
+    perturbation: >
+      Submit strong passing scores on an unproven prerequisite of a planned, held,
+      or deferred dependent topic in the student's week.
+    expected: >
+      That prerequisite topic becomes proven (proficiency_demonstrated=True)
+      and the dependent topic moves earlier in the week plan (or is released from hold).
+    params:
+      max_answers: 24
+
+  - id: removed_course
+    lever: reject_course
+    perturbation: >
+      Reject one non-compulsory, non-registered planned course from the student's semester schedule.
+    expected: >
+      A valid replanned schedule without the removed course and a valid swap
+      (replacement course added) with a recorded trade-off in the plan delta.
+    params: {}
+
+  - id: goal_switch
+    lever: change_goal
+    perturbation: >
+      Ensure at least one skill is proven, then switch goal_id to a different supported goal
+      (GOAL_SDE <-> GOAL_AI).
+    expected: >
+      Readiness is recomputed for the new goal and every previously mastered (proven) skill is kept.
+    params: {}
+
+  - id: nearer_exam
+    lever: exam_date
+    perturbation: >
+      Move the next exam date nearer (within 10 days of today).
+    expected: >
+      The engine switches the weekly plan into sprint mode for the approaching exam.
+    params:
+      days_until_exam: 10

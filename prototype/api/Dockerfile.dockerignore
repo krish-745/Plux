@@ -9,6 +9,7 @@
 !kb/src/**
 !prototype/__init__.py
 !prototype/api/**
+!seed_data/**
 !evals/students/profiles/**
 !evals/students/named/**
 **/__pycache__
