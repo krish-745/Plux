@@ -8,7 +8,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_
 WORKDIR /srv
 
 COPY prototype/api/requirements.lock /tmp/requirements.lock
-RUN pip install -r /tmp/requirements.lock
+RUN pip install --require-hashes -r /tmp/requirements.lock
 # Dev-only Langfuse tracing (D015): only compose.tracing.yaml sets TRACING=1. The submitted image never has it,
 # and app/tracing.py is a no-op without the package.
 ARG TRACING=0
