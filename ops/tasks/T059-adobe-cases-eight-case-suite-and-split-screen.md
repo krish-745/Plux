@@ -58,6 +58,8 @@ The 10 correction updates the target estimate without changing the valid plan. T
 
 Runtime `9f9d64fe` closes the question-selection gap in that replay. For synthetic learner S026, the prerequisite check for `memory_hierarchy` used to repeat one of two passed questions even though a third trusted, gradable MCQ was in the catalogue. The API test now opens the check, submits the third question, and confirms three distinct passes and a valid plan in the persisted ledger. The current proof rule still requires stronger evidence to cross its threshold. The test leaves guided support and dependent-card movement open.
 
+Runtime `479802db` exercises the threshold and guided support through the assessment and score-edit APIs. S026 completes nine graded weekly checks across three simulated weeks, with three distinct trusted passes. From identical stored snapshots at 50, a correction to 10 puts `memory_hierarchy` in the week with guided support. A correction to 95 proves it and brings the dependent `cache_basics` into the week. Both plans pass the programme-scoped verifier. The histories name the score edit, and a retry preserves the ledger and plan version. This receipt covers the backend. T064 still owns the judged split screen and presets.
+
 ## Goal change replay, 2026-12-01
 
 Runtime `6dae39d3` replays AI engineer → Software engineer → AI engineer twice on the same seeded learner after a simulated week. Each request writes a new plan version and a change reason naming both goals. The replay reads the profile, evidence ledger, skill states and plans back from SQLite. Both plans pass the independent verifier, and the return to AI restores the original plan. The higher-studies runway and sourced dates still need a separate fixture.
