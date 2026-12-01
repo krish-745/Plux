@@ -5,6 +5,8 @@ import pytest
 import yaml
 
 from evals.compare import __main__ as cli
+from evals.compare.budget import Limits, live_provider, require_approval
+from evals.compare.cells import load_cells, load_mapping
 from evals.compare.run import ScriptedProvider
 
 
@@ -18,20 +20,28 @@ def test_live_refuses_missing_approval(tmp_path, monkeypatch, capsys):
 
 @pytest.mark.parametrize(("override", "message"), [
     ({}, "live provider wiring waits for the approved agent"),
+    ({"approved_cells": [{"model": "synthetic/test", "effort": "none"},
+                         {"model": "synthetic/test", "effort": "low"}]},
+     "live provider wiring waits for the approved agent"),
     ({"approver_role": "reviewer"}, "approver_role must be 'tech lead'"),
     ({"per_run_cap_usd": 0.01}, "exceeds the approved per_run_cap_usd"),
-    ({"approved_cells": [{"model": "placeholder/test", "effort": "high"}]}, "missing model/effort approval"),
+    ({"approved_cells": [{"model": "synthetic/test", "effort": "high"}]}, "missing model/effort approval"),
+    ({"approved_cells": [{"model": "placeholder/test", "effort": "low"}]}, "placeholder model IDs"),
+    ({"approved_cells": [{"model": "<exact-luna-model-id>", "effort": "low"}]}, "placeholder model IDs"),
 ])
 def test_live_validates_approval_before_entering_stub(tmp_path, monkeypatch, capsys, override, message):
     config = tmp_path / "grid.yaml"
     config.write_text(yaml.safe_dump({
-        "cells": [{"model": "placeholder/test", "effort": "low", "supported": True}],
+        "cells": [
+            {"model": "synthetic/test", "effort": "none", "supported": False},
+            {"model": "synthetic/test", "effort": "low", "supported": True},
+        ],
         "cell_budget": {"max_tokens": 1000, "max_cost_usd": 0.05},
         "run_cap_usd": 0.05,
     }), encoding="utf-8")
-    approval = tmp_path / "test-authorization.yaml"
+    approval = tmp_path / "budget.approved.yaml"
     approval.write_text(yaml.safe_dump({
-        "approved_cells": [{"model": "placeholder/test", "effort": "low"}],
+        "approved_cells": [{"model": "synthetic/test", "effort": "low"}],
         "approver_role": "tech lead",
         "per_run_cap_usd": 0.05,
     } | override), encoding="utf-8")
@@ -39,6 +49,31 @@ def test_live_validates_approval_before_entering_stub(tmp_path, monkeypatch, cap
     assert cli.main(["--live", "--config", str(config), "--out", str(tmp_path)]) == 1
     assert message in capsys.readouterr().err
     assert not (tmp_path / "report.json").exists()
+
+
+def test_budget_example_passes_validator_but_real_approval_refuses_placeholders(tmp_path):
+    config_path = cli.HERE / "compare.example.yaml"
+    example_path = cli.HERE / "budget.example.yaml"
+    cells = load_cells(config_path)
+    limits = Limits.from_config(load_mapping(config_path))
+
+    # The shipped example template must pass validation as-is.
+    require_approval(example_path, cells, limits)
+
+    # Copying the template verbatim into budget.approved.yaml must be refused.
+    real_approval = tmp_path / "budget.approved.yaml"
+    real_approval.write_text(example_path.read_text(encoding="utf-8"), encoding="utf-8")
+    with pytest.raises(ValueError, match="placeholder model IDs"):
+        require_approval(real_approval, cells, limits)
+
+
+def test_live_provider_docstring_notes_trace_switches_do_not_block_prompts():
+    doc = (live_provider.__doc__ or "").lower()
+    assert "trace" in doc and "telemetry" in doc
+    assert "do not stop prompts" in doc
+    assert "live" in doc and "provider" in doc
+    with pytest.raises(NotImplementedError):
+        live_provider()
 
 
 @pytest.mark.parametrize(("max_tokens", "max_cost", "run_cap", "breached", "call_count"), [

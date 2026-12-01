@@ -4,9 +4,11 @@ import sys
 from decimal import Decimal
 from types import SimpleNamespace
 
+import pytest
+
 from evals.compare.__main__ import HERE
 from evals.compare.budget import Limits
-from evals.compare.cells import CALL_TYPES, EFFORTS, load_cells
+from evals.compare.cells import CALL_TYPES, EFFORTS, load_cells, parse_cells
 from evals.compare.run import ScriptedProvider, run_grid
 
 
@@ -56,6 +58,25 @@ def test_unsupported_cell_never_calls_provider(monkeypatch):
     report = run_grid(cells, Limits(1000, Decimal(1), Decimal(1)), provider)
     assert [row["status"] for row in report["rows"]] == ["UNSUPPORTED"] * len(CALL_TYPES)
     assert all(row["arms"] == {} and row["lift"] is None for row in report["rows"])
+
+
+def test_none_effort_cell_valid_when_unsupported_and_reported_unsupported(monkeypatch):
+    cells = parse_cells({"cells": [{"model": "placeholder/alpha", "effort": "none", "supported": False}]})
+    assert cells == [{"model": "placeholder/alpha", "effort": "none", "supported": False}]
+    provider = ScriptedProvider()
+
+    def unexpected_completion(**kwargs):
+        raise AssertionError(f"unsupported none-effort cell invoked provider: {kwargs}")
+
+    monkeypatch.setattr(provider, "complete", unexpected_completion)
+    report = run_grid(cells, Limits(1000, Decimal(1), Decimal(1)), provider)
+    assert [row["status"] for row in report["rows"]] == ["UNSUPPORTED"] * len(CALL_TYPES)
+    assert all(row["effort"] == "none" and row["arms"] == {} and row["lift"] is None for row in report["rows"])
+
+
+def test_none_effort_cell_rejected_when_marked_supported():
+    with pytest.raises(ValueError, match="none"):
+        parse_cells({"cells": [{"model": "placeholder/alpha", "effort": "none", "supported": True}]})
 
 
 def test_judge_import_failure_keeps_deterministic_quality(monkeypatch):

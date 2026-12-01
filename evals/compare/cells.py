@@ -6,6 +6,7 @@ from typing import TypedDict
 import yaml
 
 EFFORTS = ("low", "medium", "high")  # prototype/api/config.py
+UNSUPPORTED_EFFORTS = ("none",)
 CALL_TYPES = ("reply", "explain", "route", "hint", "side_question", "admin_digest")
 
 
@@ -34,8 +35,12 @@ def parse_cells(config: dict) -> list[Cell]:
         model, effort, supported = (entry.get(key) for key in ("model", "effort", "supported"))
         if not isinstance(model, str) or not model.strip() or model != model.strip():
             raise ValueError("each cell needs a nonempty model ID with no surrounding whitespace")
-        if effort not in EFFORTS or type(supported) is not bool:
-            raise ValueError(f"{model}: expected low/medium/high effort and a boolean supported flag")
+        if type(supported) is not bool:
+            raise ValueError(f"{model}: expected a boolean supported flag")
+        if effort not in EFFORTS and not (effort in UNSUPPORTED_EFFORTS and not supported):
+            raise ValueError(
+                f"{model}: expected low/medium/high effort (or 'none' with supported=false)"
+            )
         if (model, effort) in seen:
             raise ValueError(f"duplicate cell: {model}/{effort}")
         seen.add((model, effort))
