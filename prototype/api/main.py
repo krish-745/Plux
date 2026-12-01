@@ -6,10 +6,12 @@ answering a block are pure code (NFR-01).
 
 from __future__ import annotations
 
+import os
 import threading
 import time
 import uuid
 from contextlib import asynccontextmanager
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
@@ -45,6 +47,8 @@ from prototype.api import (
 )
 from prototype.api.engine import world
 from prototype.api.ground import router as ground_router
+from prototype.api.engine2 import events_v2, levels_router, levers_router, loop_router
+from prototype.api.engine2.router import router as engine2_router
 from prototype.api.llm import get_llm, preflight
 
 
@@ -72,7 +76,11 @@ app.include_router(ground_router)  # T051 (tech-1): /api/ground for the eval lab
 app.include_router(timemachine.router)  # p1.1 D1: /api/admin/time
 app.include_router(livesim.router)  # live journey: simulated weeks on the real student
 app.include_router(quant_mock.router)  # R-363: compound Quant practice test
+app.include_router(levels_router.router)  # R-024 levels, R-031 evidence view
+app.include_router(loop_router.router)  # R-020 rapid fire, R-022 fit band
 app.include_router(digest.router)  # p1.1 C1: admin summaries, worded by a cheap model, checked by code
+app.include_router(engine2_router)  # T052: read-only shadow routes
+app.include_router(levers_router.router)  # T056: the Adobe-case levers and the blocked answer
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 
@@ -246,6 +254,7 @@ class Answer(BaseModel):
     hints: int = Field(0, ge=0, le=3)
     session: str | None = None  # p1.1 C2: web session id
     shown: bool = False  # "Just show me": no evidence for this item (decision F)
+    confidence: Literal[1, 2, 3] | None = None  # R-031: 1 not sure .. 3 sure; None = not asked (v2 contracts, 3.3)
 
 
 class BlockAnswers(BaseModel):
@@ -287,12 +296,23 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
         k = kg_read.key_for(qid)
         correct = None if (k is None or was_shown) else grading.grade(k[0], a.response)
         behaviour.record(sid, "answer_given", a.session, item=a.item_id, correct=correct, seconds=a.seconds, attempts=1, hints=a.hints, dont_know=False, shown=was_shown)  # p1.1 C2
+        events_v2.record_answer(sid, a, topic=topic, question_id=qid, correct=correct)  # R-030, never raises
         results.append({"item_id": a.item_id, "correct": correct, "shown": was_shown, "held": qid in held_now,
                         **kg_read.item_reveal(a.item_id)})
         if correct is not None:
             graded.append({"item": it, "correct": correct, "attempts": 1 + a.hints,
                            "minutes": round(a.seconds / 60.0, 2)})
     out = w.submit_block(sid, topic, graded)
+    try:
+        # T052: the shadow run goes to a one-worker queue, off the request path. ENGINE2_SHADOW=0 turns it off.
+        if os.environ.get("ENGINE2_SHADOW", "1") != "0":
+            from prototype.api.engine2 import shadow
+
+            shadow.record_submit_async(w, sid, topic, graded, body.answers, last_event, held_now)
+    except Exception:
+        import logging
+
+        logging.getLogger(__name__).warning("Engine v2 shadow submit failed", exc_info=True)
     card = views.change_card(w, sid, out["version"]) if out.get("changed") else None
     n_held = sum(1 for r in results if r["held"] and r["correct"] is not None)
     return {"results": results, "recorded": len(graded) - n_held, "changed": out.get("changed", False),
@@ -452,6 +472,7 @@ def mock_submit(sid: str, body: MockAnswers) -> dict:
         seen.add(qid)
         topic, it = topic_of[a.item_id]
         graded.append({"micro": topic, "item": it, "correct": correct, "minutes": round(a.seconds / 60.0, 2)})
+        events_v2.record_answer(sid, a, topic=topic, question_id=qid, correct=correct, modality="mock")  # R-030
         results.append({"item_id": a.item_id, "topic": topic, "topic_name": explain.topic_name(topic),
                         "correct": correct, **kg_read.item_reveal(a.item_id)})
     within = body.seconds <= mock.MINUTES * 60 + 30
