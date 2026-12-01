@@ -159,7 +159,16 @@ class Buddy:
 
     def initial_plan(self, student_id: str) -> dict:
         plan = self._compose(student_id, self._macro(student_id), {}, {})
-        return self._finish(student_id, plan, "INIT", "first plan", None, {}, [])
+        out = self._finish(student_id, plan, "INIT", "first plan", None, {}, [])
+        self.register(student_id)
+        return out
+
+    def register(self, sid: str) -> None:
+        """Fix the current semester's courses as the student's registration (electives and IDE included)."""
+        p = self.store.profile(sid)
+        p.registered_courses = sorted(self._current(sid)["semesters"].get(str(p.current_semester), [])
+                                      or self._current(sid)["semesters"].get(p.current_semester, []))
+        self.store.update_profile(p)
 
     def _current(self, student_id: str) -> dict:
         latest = self.store.latest_plan(student_id)
@@ -300,6 +309,8 @@ class Buddy:
         if code in req.cores or code in req.backlog_cores:
             when = "a backlog from an earlier semester" if code in req.backlog_cores else "still ahead"
             raise ValueError(f"{code} is compulsory in the student's programme ({when}) and cannot be rejected")
+        if code in p.registered_courses:
+            raise ValueError(f"{code} is registered for this semester and cannot be changed until it ends")
         p.locked_out_nodes = set(p.locked_out_nodes) | {code}
         self.store.update_profile(p)
         out = self._replan_macro(sid, triggers.T5, f"student rejected {code}")
