@@ -193,7 +193,7 @@
   },
   "q_csx17_mse2024_8bff22_5": {
     "nudge": "An outlier can be far from a typical value.",
-    "step": "A z-score measures the distance from the mean in standard-deviation units. Compare it with the other techniques."
+    "step": "Recall what each listed technique is for, then pick the one that measures how far a point lies from the mean."
   },
   "q_csx17_mse2024_8bff22_6": {
     "nudge": "Consider the scale of numerical features.",
