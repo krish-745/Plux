@@ -92,6 +92,8 @@ class Problem:
     role: dict[str, str] = field(default_factory=dict)  # candidate code -> why it is a candidate
     pruned: dict[str, str] = field(default_factory=dict)  # code -> why it was pruned
     core_required: list[str] = field(default_factory=list)
+    credit_budget: int | None = None  # most credits to plan over the window (the credits lever, T056 case 2)
+    elective_budget: int | None = None  # most elective slots to use over the window
     floor: float = CONFIG.cgpa_floor  # the CGPA floor the headroom rule measures from (CAL-07: the student's own)
 
     @property
@@ -138,7 +140,10 @@ def load_rules(session: Session, student_id: str, extra: list[RuleSpec]) -> list
     rows = session.scalars(
         select(Rule).where(or_(Rule.scope == "institute", Rule.student_id == student_id)).order_by(Rule.id)
     )
-    rules = [RuleInst(r.id, RuleSpec.from_rule(r.kind, r.params), r.scope, r.description, r.source) for r in rows]
+    # Rows of a kind the solver has no group for are lever limits (levers.py reads them), not planning rules.
+    kinds = {k.value for k in RuleKind}
+    rules = [RuleInst(r.id, RuleSpec.from_rule(r.kind, r.params), r.scope, r.description, r.source)
+             for r in rows if r.kind in kinds]
     seen = {r.spec for r in rules}
     for spec in sorted(set(extra), key=_rule_id):
         if spec not in seen:

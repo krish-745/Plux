@@ -219,9 +219,32 @@ def headroom_groups(p: Problem) -> list[Group]:
     ]
 
 
+def budget_groups(p: Problem) -> list[Group]:
+    """The credits lever: a ceiling on credits and on elective slots over the whole window."""
+    groups = []
+    if p.credit_budget is not None:
+        n = p.credit_budget
+
+        def credits_cap(b: Built, lit: Any) -> None:
+            b.model.Add(sum(p.courses[c].credits * v for (c, _), v in sorted(b.x.items())) <= n).OnlyEnforceIf(lit)
+
+        groups.append(Group("budget:credits", "budget", f"At most {n} credits in the window", True,
+                            {"value": n}, credits_cap))
+    if p.elective_budget is not None:
+        m = p.elective_budget
+
+        def elective_cap(b: Built, lit: Any) -> None:
+            b.model.Add(sum(v for (c, _), v in sorted(b.x.items()) if not p.courses[c].is_core) <= m
+                        ).OnlyEnforceIf(lit)
+
+        groups.append(Group("budget:electives", "budget", f"At most {m} elective slots in the window", True,
+                            {"value": m}, elective_cap))
+    return groups
+
+
 def all_groups(p: Problem) -> list[Group]:
     return [*(rule_group(p, r) for r in p.rules), hours_cap_group(p), *core_groups(p), *prereq_groups(p),
-            *milestone_groups(p), *keep_groups(p), *headroom_groups(p)]
+            *milestone_groups(p), *keep_groups(p), *headroom_groups(p), *budget_groups(p)]
 
 
 # --- build ---------------------------------------------------------------------------------------
