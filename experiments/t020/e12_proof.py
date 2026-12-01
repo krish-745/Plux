@@ -149,7 +149,7 @@ def padded_difficulty(item_id, original):
     return original(item_id)
 
 
-def run_job(job, *, student_reader=None, profile_adapter=None, extra_watcher=None):
+def run_job(job, *, student_reader=None, profile_adapter=None, extra_watcher=None, watch_proof=True):
     sid, seed, pad, mode, weeks = job
     from experiments.prototype_1 import kt_engine as kt
     from experiments.prototype_1 import kt_variants as V
@@ -169,7 +169,8 @@ def run_job(job, *, student_reader=None, profile_adapter=None, extra_watcher=Non
     harness = C.harness(include_hidden=False)
     watcher = extra_watcher(kg, prof) if extra_watcher else None
     closed = None if mode == "open" else mode[-1]
-    arms = ("b", "c") if closed else ("a", "b", "c")
+    proof_watchers = ("b", "c") if watch_proof else ()
+    arms = (("a",) if not closed and watch_proof else ()) + proof_watchers
     trackers, stats, seen = {}, {}, set()
 
     class WatchedStore(Store):
@@ -213,7 +214,7 @@ def run_job(job, *, student_reader=None, profile_adapter=None, extra_watcher=Non
                         question not in seen, "check" if check else "practice", e.timestamp_days)
             seen.add(question)
             if node not in trackers:
-                trackers[node] = {arm: _tracker(arm, node) for arm in ("b", "c")}
+                trackers[node] = {arm: _tracker(arm, node) for arm in proof_watchers}
                 stats[node] = dict(answers=0, checks=0, qs=set(), first={})
             for tracker in trackers[node].values():
                 tracker.observe(obs)
@@ -229,7 +230,7 @@ def run_job(job, *, student_reader=None, profile_adapter=None, extra_watcher=Non
                     first[arm] = dict(answers=st["answers"], checks=st["checks"], truth=truth[node],
                                       day=obs.day, qs=len(st["qs"]))
             if watcher:
-                watcher.observe(node, resource, obs, st["checks"], truth[node], trackers[node]["c"])
+                watcher.observe(node, resource, obs, st["checks"], truth[node], trackers[node].get("c"), e)
             if closed:
                 new = new.model_copy(update={"proficiency_demonstrated": bool(trackers[node][closed].proven)})
                 self._write_states(sid, {node: new})

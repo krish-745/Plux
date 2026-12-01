@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+import os
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 from functools import lru_cache
 from itertools import product
@@ -89,11 +90,23 @@ def coverage(kg):
             for name, (easy, medium) in BANDS.items()}
 
 
+@lru_cache(maxsize=1)
+def _tag_weights(graph_ref):
+    from experiments.t020.e12_proof import load_graph
+
+    weights = defaultdict(float)
+    for edge in load_graph(graph_ref)["edges"]:
+        if edge["type"] == "tests":
+            weights[(f"kg:{edge['from']}", edge["to"])] += edge.get("w", 1.0)
+    return dict(weights)
+
+
 class Prototype2:
     """Use the production prototype's pure event update on the selected leaf of each paired answer."""
 
     def __init__(self, kg, profile):
         from engine.fsrs import DEFAULT_WEIGHTS
+        from experiments.t020.common import harness
         from experiments.prototype_2.config import Config
         from experiments.prototype_2.engine import Core
         from experiments.prototype_2.memory import Fsrs
@@ -102,47 +115,64 @@ class Prototype2:
         self.cfg = Config()
         self.core = Core(None, self.cfg, DEFAULT_WEIGHTS, None)
         self.fsrs = Fsrs(DEFAULT_WEIGHTS)
+        self.tag_weights = _tag_weights(os.environ.get("E12_GRAPH_REF"))
+        self.to_elo = harness(include_hidden=False).to_elo
         self.states = {}
-        self.attempts = set()
 
-    def observe(self, node, resource, obs):
+    def observe(self, node, resource, obs, source_event):
+        from experiments.prototype_1.real_run import difficulty_of
         from experiments.prototype_2 import evidence, item_params, mastery, prior
 
         at = EPOCH + timedelta(days=obs.day)
         q = resource.source
-        item = item_params.item_params(q, 1 + 9 * (question_score(q) - 4) / 12, resource.format, None, self.cfg)
+        item = replace(item_params.item_params(q, None, resource.format, None, self.cfg), b=obs.b)
         state = self.states.get(node)
         if state is None:
             course_ids = self.kg.courses_teaching(node)
             grades = [prior.CourseGrade(c, self.profile["completed_courses"][c], EPOCH)
                       for c in course_ids if c in self.profile["completed_courses"]]
             prereqs = [self.states[n].theta for n in self.kg.micro[node]["requires"] if n in self.states]
-            rank = lambda r: item_params.to_b(1 + 9 * (question_score(r.source) - 4) / 12, self.cfg)
-            b_ref = item_params.b_ref([rank(r) for r in self.kg.resources_for(node) if r.activity == "quiz_item"], [])
+            questions = {}
+            for r in self.kg.resources_for(node):
+                if not r.passive and (r.activity == "quiz_item" or r.source not in questions):
+                    # A source that appears as both an exercise and a quiz uses its quiz copy for the reference.
+                    questions[r.source] = self.to_elo(difficulty_of(r.id))
+            b_ref = item_params.b_ref(list(questions.values()), [])
             start = prior.initial(b_ref, grades, prereqs, at, self.cfg)
             state = mastery.SkillState(self.profile["student_id"], node, start.theta, start.var, b_ref)
-        key = (node, q)
-        event = evidence.AnswerEvent("paired", state.student_id, q, obs.correct, at,
-                                     attempt=2 if key in self.attempts else 1)
-        self.attempts.add(key)
-        observation, = evidence.from_answer(event, item, {node: 1.0}, self.cfg)
+        event = evidence.AnswerEvent(str(source_event.event_id), state.student_id, q, obs.correct, at, hints=0,
+                                     attempt=1 if obs.unseen else 2,
+                                     time_spent_s=60 * source_event.time_spent_mins,
+                                     expected_time_s=60 * source_event.expected_time_mins)
+        observation, = evidence.from_answer(event, item, {node: self.tag_weights[(q, node)]}, self.cfg)
         state, _ = self.core.step(state, observation, at, True, self.fsrs)
         self.states[node] = state
         return state.status == mastery.PROVEN
 
 
-class SweepWatcher:
+class ProofDWatcher:
     def __init__(self, kg, profile):
         self.prototype2 = Prototype2(kg, profile)
+        self.proof_d = {}
+
+    def observe(self, node, resource, obs, checks, truth, fast_k, source_event):
+        if node not in self.proof_d and self.prototype2.observe(node, resource, obs, source_event):
+            self.proof_d[node] = Crossing(checks, truth)
+
+    def result(self):
+        return {}, self.proof_d
+
+
+class SweepWatcher(ProofDWatcher):
+    def __init__(self, kg, profile):
+        super().__init__(kg, profile)
         self.passes = defaultdict(dict)
         self.strong = defaultdict(set)
         self.levels = {s.key: {level: {} for level in LEVELS} for s in SETTINGS}
-        self.proof_d = {}
 
-    def observe(self, node, resource, obs, checks, truth, fast_k):
+    def observe(self, node, resource, obs, checks, truth, fast_k, source_event):
+        super().observe(node, resource, obs, checks, truth, fast_k, source_event)
         crossing = Crossing(checks, truth)
-        if self.prototype2.observe(node, resource, obs):
-            self.proof_d.setdefault(node, crossing)
         passes = self.passes[node]
         if obs.kind == "check" and obs.correct:
             passes[resource.source] = (obs.day, question_score(resource.source), resource.minutes >= TIMED_PROXY_MINUTES)

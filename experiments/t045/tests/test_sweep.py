@@ -2,13 +2,14 @@ import json
 import os
 import socket
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from experiments.t045 import sweep
 from experiments.t045.cohort import Cohort, adapt_profile, dev_path
 from experiments.t045.offline import API_KEYS, OfflineViolation, clear_credentials, offline
-from experiments.t045.watchers import Crossing, advanced, summarise
+from experiments.t045.watchers import Crossing, ProofDWatcher, Prototype2, advanced, summarise
 
 
 def test_real_manifest():
@@ -86,3 +87,58 @@ def test_false_rates_and_check_counts_use_first_crossing():
     summary = summarise([Crossing(4, 0.79), Crossing(9, 0.80)], 0.80)
     assert summary == {"topics": 2, "false": 1, "false_rate": 0.5, "mean_checks": 6.5}
     assert summarise([], 0.8)["false_rate"] is None
+
+
+def test_arm_d_carries_paired_difficulty_timing_and_tag_weight(monkeypatch):
+    from experiments.t020.common import harness
+
+    harness(include_hidden=False)  # Load the pure engine modules without app database dependencies.
+    from experiments.prototype_2 import evidence, mastery
+    from experiments.prototype_2.config import Config
+
+    watcher = Prototype2.__new__(Prototype2)
+    watcher.cfg = Config()
+    watcher.states = {"leaf": mastery.SkillState("sim", "leaf", 0, 1, 0)}
+    watcher.tag_weights = {("kg:q", "leaf"): 0.4}
+    watcher.fsrs = None
+    captured = []
+    original = evidence.from_answer
+
+    def normalise(event, item, tags, config):
+        captured.append(event)
+        return original(event, item, tags, config)
+
+    def step(state, observation, at, single, fsrs):
+        captured.append(observation)
+        assert single
+        return state, {}
+
+    watcher.core = SimpleNamespace(step=step)
+    monkeypatch.setattr(evidence, "from_answer", normalise)
+    resource = SimpleNamespace(source="kg:q", format="mcq")
+    event = SimpleNamespace(event_id=7, time_spent_mins=2, expected_time_mins=2)
+    for unseen in (True, False):
+        obs = SimpleNamespace(day=2, b=-0.42, correct=True, unseen=unseen)
+        watcher.observe("leaf", resource, obs, event)
+    first, observation, retry, ignored = captured
+    assert (first.event_id, first.question_id, first.hints, first.correct) == ("7", "kg:q", 0, True)
+    assert (first.time_spent_s, first.expected_time_s) == (120, 120)
+    assert (observation.b, observation.w, observation.passed) == (-0.42, 0.4, True)
+    assert (retry.attempt, ignored.w, ignored.passed) == (2, 0, False)
+
+
+def test_arm_d_only_dispatch(monkeypatch):
+    from experiments.t020 import e12_proof
+
+    def run_job(job, **kwargs):
+        assert kwargs["extra_watcher"] is ProofDWatcher
+        assert kwargs["watch_proof"] is False
+        return {"seed": 0, "watcher": ({}, {"leaf": Crossing(4, 0.79)}), "arms": [], "events": 10, "invalid": 0}
+
+    monkeypatch.setattr(sweep, "_cohort", SimpleNamespace(read=None))
+    monkeypatch.setattr(e12_proof, "run_job", run_job)
+    row = sweep._run_one(("sim", 0, 0, "open", 8), "d")
+    summary = sweep.aggregate([row], "d")
+    assert set(summary["proof"]) == {"d"}
+    assert summary["proof"]["d"]["false"] == 1
+    assert "levels" not in summary
