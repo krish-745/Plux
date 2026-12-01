@@ -54,3 +54,9 @@ On disposable PostgreSQL, tests verified fresh seeding, in-place v34 upgrade, pr
 ## v37 local verification
 
 The v37 audit recorded 11,129 questions and 6,733 machine-checked. The original Software and AI priority lists reached 61/61 and 58/58. The current release audit remains incomplete. Draw the pinned 10% human sample with `python -m kg.audit.bank_sample --out <new-review.csv>`. Reviewers record wrong key, ambiguity and missing context independently. The sample contains 1,113 questions. Transfer into the admin review queue and human verdicts remain open, alongside the full PRD gate receipts and the Mechanical-to-Software route checks.
+
+## Mechanical Software route and R-047 review
+
+Admin Coverage shows the Mechanical Software priority route against the active bank, including direct tests from the study plan and outside checks. A Mechanical learner can answer an offered Software outside step from the normal plan. The attempt is scoped to that student, skill and current goal.
+
+R-047 reviewers can draw the release sheet with `python -m kg.audit.bank_sample --out <new-sample.csv>` and resolve sampled prompts and keys locally with `python -m kg.audit.bank_sample --review-packet --out <new-packet.jsonl>`. Keep the packet local. Use `yes`, `no` or `unsure` for each defect and enter the reviewer ID. Score the completed or in-progress sheet with `python -m kg.audit.bank_sample --reviews <sample.csv> --out <new-results.json>`. The results show assessed counts and defect rates by department or graph and question format. M-31 uses the live trusted subset and caps wrong keys at 3%. The sample contains 1,113 items, of which 663 are trusted. Human verdicts and admin queue integration remain open.
