@@ -83,3 +83,7 @@ Runtime `105f16cb` adds `python -m evals.adobe --json`. Two fake-mode PostgreSQL
 | 8 | **Pass.** The first plan passes the verifier. The runtime reports distinct credit-conflict, timeout and missing-source outcomes. Retrying the blocked course move leaves the verified plan in place. The credit conflict uses a synthetic cap and the timeout uses an injected solver result. |
 
 T064 can consume the matched case 5 and 6 receipts and the typed case 8 samples. The judged split screen and presets remain with T064.
+
+## Deferred study cost, 2026-12-02
+
+Runtime `2dd50704` stores each deferred topic and its previously scheduled study minutes in the plan delta. The change-card API returns the same numbers and renders them from code. The 3h → 1.5h fixture deferred nine topics containing 94 minutes of previously scheduled work. The persisted week went from 179 to 89 minutes and passed independent verification. All seven executable Adobe checks passed. The legacy planner suite passed 67 tests in a separate process. The 8h → 5h mandatory and exam-load fixture and its residual shortfall remain open.

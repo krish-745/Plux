@@ -68,6 +68,9 @@ The combined prototype candidate `7bb35d8f` was replayed against disposable Post
 - R-027 and D019 bank readiness. Runtime `2904cc38` adds the read-only `python -m evals.bank_readiness` report for the loaded bank. Two reports matched byte for byte. Temporarily demoting a question inside a rolled-back transaction reduced the readiness count and rollback restored it. All five sampled programme and goal routes fall below 60% for three trusted, gradable quick quizzes per unit. [T047 records the counts](../tasks/T047-build-item-families.md#loaded-bank-readiness-2026-12-01).
 - T055 development cohort. `python -B evals/students/check_cohort150.py` passed for 132 development profiles, 69 from cohort150 and 63 from the frozen set. The R-025 outcome still needs the current runtime’s e12-equivalent replay and false-Proven rate at the time of proof over the required seeds and cohorts.
 
+- Adobe case 1 follow-up, runtime `2dd50704`. The hours change card records nine deferred topics and the 94 minutes they previously occupied. The two study-hours checks, all seven executable Adobe checks and 67 legacy planner tests passed in their respective test processes. The weekly plan still needs a sourced mandatory and exam-work fixture and independent shortfall verification. [T059](../tasks/T059-adobe-cases-eight-case-suite-and-split-screen.md#deferred-study-cost-2026-12-02)
+- Integration and academic source decisions are recorded for the tech lead, tech-3 and tech-1. T054 records the candidate entry point, observed route surface, state stores, known identity gap and the evidence needed for Adobe cases 2–4. Runtime endorsement and the active academic source assignment await the leads. [T054](../tasks/T054-contracts-freeze-and-daily-integration.md#candidate-decision-for-the-tech-lead-and-runtime-owner)
+
 ## Requirement map
 
 | Closing ticket | Primary PRD v2 IDs |
