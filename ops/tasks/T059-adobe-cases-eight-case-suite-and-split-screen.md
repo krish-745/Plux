@@ -57,3 +57,7 @@ Runtime `099f4dc9` adds `prototype/api/tests/test_assessment_score_replay.py`. I
 The 10 correction updates the target estimate without changing the valid plan. The 95 correction changes only the weekly plan and records one passed item with a change reason. The single item is below the proof threshold. Guided support at the intervention threshold and the stronger arm's dependent-card move still need their own fixtures before cases 5 and 6 can pass.
 
 Runtime `9f9d64fe` closes the question-selection gap in that replay. For synthetic learner S026, the prerequisite check for `memory_hierarchy` used to repeat one of two passed questions even though a third trusted, gradable MCQ was in the catalogue. The API test now opens the check, submits the third question, and confirms three distinct passes and a valid plan in the persisted ledger. The current proof rule still requires stronger evidence to cross its threshold. The test leaves guided support and dependent-card movement open.
+
+## Goal change replay, 2026-12-01
+
+Runtime `6dae39d3` replays AI engineer → Software engineer → AI engineer twice on the same seeded learner after a simulated week. Each request writes a new plan version and a change reason naming both goals. The replay reads the profile, evidence ledger, skill states and plans back from SQLite. Both plans pass the independent verifier, and the return to AI restores the original plan. The higher-studies runway and sourced dates still need a separate fixture.
