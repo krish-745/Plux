@@ -1,10 +1,10 @@
 # PRD v2 delivery tracker recovery
 
-The tracker review covers the 264 distinct IDs in the four PRD v2 requirement registers at `e4adeb07`. The sizing table in 05c repeats 33 IDs. The 32 revisions retain each ticket's existing owner and status. T062–T093 are the 32 reviewed additions. Six have `owner: null` and an explicit decision to unblock them. A mapped requirement remains open until its ticket's acceptance check runs on the named candidate.
+The tracker review covers all 263 active requirement IDs in the four PRD v2 registers at `8aaff527`. The 264 IDs from `e4adeb07` are still present in the register, including R-124, which the product lead withdrew in `555b7928`. The sizing table in 05c repeats 33 IDs. The ticket revisions retain their existing owners and statuses. T062–T093 are the 32 reviewed additions. Six have `owner: null` and an explicit decision to unblock them. A mapped requirement remains open until its ticket's acceptance check runs on the named candidate.
 
 ## Integration order
 
-1. T054 records the active backend, planner, reset contract and exact API, bank and seed revisions. The integration base is `38d630cd`, the bank reconcile is `e9a6d702`, and the unified-backend comparison is `247c83ca`. The tech lead and runtime owner select the shared candidate.
+1. T054 records the active backend, planner, reset contract and exact API, bank and seed revisions. The integration base is `38d630cd`, the bank reconcile is `e9a6d702`, and the unified-backend comparison is `247c83ca`. The tech lead and runtime owner select the shared candidate. The product lead selected `frontend/` and `/mvp` for the judged app in `1d15af5d`.
 2. T056 and T059 start with Adobe case 1 using a single hours edit, persisted read-back and the independent verifier. Cases 2 and 3 require T033's sourced policy inputs. Cases 5 and 6 use twins from the same immutable baseline.
 3. T055 checks egress, privacy, deterministic replay and held-out integrity on that same candidate. T064 consumes those outcomes and the independent T059 receipts.
 4. Each owner reports the candidate and exact command, the observed pass or failure, the next dependency and any skip. Use the existing task and Entire trail for the stream. A shared branch tip or smoke pass has its own scope.
@@ -33,6 +33,19 @@ The combined prototype candidate `7bb35d8f` was replayed against disposable Post
 - R-152 and T069. `POST /api/students/{sid}/outside/{skill}/check` issues a trusted and gradable question for a current offered Designer or Founder step. Submit at `/check/answer` with its opaque attempt ID. A correct answer persists the step's checked status. Misses, stale questions and unoffered steps were exercised. Goal mastery remains governed by the engine's proof policy.
 - R-378. `bfd456a7` adds three attributed CC BY 4.0 learning notes covering design-tool practice, acquisition channels and pitching. The source-map check passes with ten remaining documented learning-source gaps.
 - Product integration. `/mvp` currently has no production API binding for these flows. T054 still needs a shared backend and learner-identity contract. Compose configuration validates locally. An image build and full Compose run require the Docker daemon.
+
+## Interrupted comparison and recovery
+
+| Candidate | Observed in the disposable PostgreSQL replay |
+| --- | --- |
+| Unified backend `247c83ca` | Health, Today, onboarding finish and study-hours editing were available. S026 went from 3 to 1.5 hours and 179 to 90 planned minutes. Reset restored 179 minutes. The sampled Quant, return-check, engine2 levels and lever routes were absent. |
+| Joined backend `a2de30c7` | All sampled routes were mounted. S026 went from 3 to 1.5 hours and 179 to 89 planned minutes. Reset restored 179 minutes. Prototype v1 remains the planner and engine2 remains in shadow. |
+| Recovered runtime `956a6c61` | 133 tests and nine subtests passed on disposable PostgreSQL 16.16 with seven seed profiles. The suite covered the GATE draft, Quant, retrieval, sources, bank, return checks, reset, Adobe case 1, engine2, planner levers and provider-stubbed API egress. The lever fixture now uses S014, a learner registered for the dependent course. |
+
+- GATE R-368, `f9079f0b`. All three 65-question, 100-mark original-only forms ran through the opt-in API. The test exercises a 180-minute server deadline, exact negative marking, persisted responses, concurrent submit, and invalidation if a form changes. The generator excludes four TCP variants whose keys assume a segment count their prompts omit. The drafts stay outside the release bank and require `GATE_DRAFT_FORMS_DIR` for local replay.
+- Retrieval, `f4bbc604`. Exact aliases outrank incidental word matches, and past-paper retrieval filters eligible sources before ranking. The seeded regression checks resolve `A star algorithm` to `a_star_search` and retain the document citation for the 2025 MSE recurrence question. In a combined test run, point `DATABASE_URL` and `P1_TEST_DB` at the same disposable database from startup so direct queries use the same records as the API fixture.
+- Product and release. The current Compose web service still builds `prototype/web`. `docker compose config --quiet` passed for the recovered runtime. An image build, digest and size accounting, and a judged `/mvp` startup remain open because the Docker daemon is unavailable and the frontend tree has yet to be integrated. Neither backend comparison declared an OpenAPI security scheme. T054 and T062 need a server-bound learner identity and an approved student/admin boundary before a live binding is accepted.
+- Academic rules. T033's extractors exist on the scraper and integration branches. The checked-in prototype rule table lacks verified clauses, applicability, masked locators and snapshot hashes. The credits lever returns an explicit T033 dependency. Recruit a verifier with access to the snapshots before using the rules in Adobe-case evidence.
 
 ## Requirement map
 
@@ -67,7 +80,7 @@ The combined prototype candidate `7bb35d8f` was replayed against disposable Post
 | [T058](../tasks/T058-adobe-cases-explanations-and-infeasible-reply.md) | R-011 |
 | [T062](../tasks/T062-boot-reset-and-measure-the-actual-image-set.md) | R-001, R-003, R-004, R-005, R-352, R-374, R-376 |
 | [T064](../tasks/T064-product-owned-presets-weak-strong-split-and-eval-lab.md) | R-053 |
-| [T065](../tasks/T065-student-surfaces-read-the-same-decisions.md) | R-014, R-124, R-187, R-188, R-189, R-190, R-198, R-205, R-227, R-229 |
+| [T065](../tasks/T065-student-surfaces-read-the-same-decisions.md) | R-014, R-187, R-188, R-189, R-190, R-198, R-205, R-227, R-229 |
 | [T066](../tasks/T066-short-diagnostic-and-restart-that-preserve-real-mastery.md) | R-020, R-021, R-022, R-028, R-029, R-048, R-127, R-137, R-197, R-221, R-222 |
 | [T067](../tasks/T067-daily-review-calibration-and-weak-to-checked-capture.md) | R-032, R-033, R-152, R-153, R-161, R-163 |
 | [T068](../tasks/T068-calendar-exam-windows-and-offline-bookings.md) | R-143, R-160, R-162, R-192, R-220, R-228 |
