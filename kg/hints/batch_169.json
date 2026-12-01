@@ -1,0 +1,162 @@
+{
+ "q_mex04_ese2024_491f16_2_a": {
+  "nudge": "Links BD and CE are two-force members, so their forces on link ABC act along the vertical link axes.",
+  "step": "Isolate rigid link ABC with the 20-kN load at A and vertical forces F_BD and F_CE at B and C, then apply sum(M_C) = 0 and sum(F_y) = 0."
+ },
+ "q_mex04_ese2024_491f16_2_b": {
+  "nudge": "In a pin-connected link under tension or compression, the minimum net cross-sectional area occurs at the pin hole: A_net = t * (w - d_pin).",
+  "step": "Compute the gross area (8 x 36 mm^2) and net area at the 16-mm pin hole (8 x (36 - 16) mm^2), then divide F_BD by the governing area and check its direction."
+ },
+ "q_mex04_ese2024_491f16_2_c": {
+  "nudge": "Divide the axial force F_CE by the governing cross-sectional area of link CE, accounting for the 16-mm pin hole if in tension.",
+  "step": "Check whether link CE is in tension (requiring net area 8*(36 - 16) mm^2) or compression (gross area 8*36 mm^2), then evaluate sigma = F_CE / A."
+ },
+ "q_mex04_ese2024_491f16_2_d": {
+  "nudge": "Average pin shear stress is tau = V / A_pin for single shear and tau = V / (2 * A_pin) for double shear, where A_pin = pi * d^2 / 4.",
+  "step": "Check how many shear planes cross the 16-mm pin at joint B between link BD and member ABC, compute A_pin = pi*(16 mm)^2 / 4, and divide F_BD by the shear area."
+ },
+ "q_mex04_ese2024_491f16_2_e": {
+  "nudge": "Average bearing stress at a pin joint is sigma_b = F / (t * d_pin), using the plate thickness t of the specific member.",
+  "step": "Divide F_BD by (8 mm * 16 mm) for member BD, and divide F_BD by (10 mm * 16 mm) for member ABC."
+ },
+ "q_mex04_ese2024_491f16_3_a": {
+  "nudge": "Shaft torque relates to transmitted power P and frequency f via T = P / (2 * pi * f).",
+  "step": "Convert 7.5 kW to 7500 W and use omega = 2 * pi * 30 rad/s to compute the motor-shaft torque T_AB."
+ },
+ "q_mex04_ese2024_491f16_3_b": {
+  "nudge": "Meshing gears transmit equal tangential tooth force, so torque scales with gear radius: T_driven / T_drive = r_driven / r_drive.",
+  "step": "Multiply T_AB by the first gear radius ratio (r_C / r_B = 150 / 60) from Fig. 3 to find torque T_CD."
+ },
+ "q_mex04_ese2024_491f16_3_c": {
+  "nudge": "Shaft EF receives torque from shaft CD through the second gear mesh between gear D and gear E.",
+  "step": "Multiply T_CD by the second gear radius ratio (r_E / r_D = 150 / 60) from Fig. 3 to find torque T_EF."
+ },
+ "q_mex04_ese2024_491f16_3_d": {
+  "nudge": "For a solid circular shaft under torsion, maximum shear stress is tau_max = 16 * T / (pi * d^3).",
+  "step": "Set tau_max <= 60 MPa with T_AB from part (a) and solve d_AB >= (16 * T_AB / (pi * 60e6))^(1/3), converting to mm."
+ },
+ "q_mex04_ese2024_491f16_3_e": {
+  "nudge": "The minimum diameter of shaft CD is governed by the allowable shear stress 60 MPa under torque T_CD.",
+  "step": "Use tau_allow = 16 * T_CD / (pi * d^3) with T_CD from part (b) to solve for d_CD in mm."
+ },
+ "q_mex04_ese2024_491f16_3_f": {
+  "nudge": "Size solid circular shaft EF using tau_allow = 60 MPa and torque T_EF.",
+  "step": "Substitute T_EF from part (c) into d = (16 * T_EF / (pi * 60e6))^(1/3) and convert from meters to millimeters."
+ },
+ "q_mex04_ese2024_491f16_3_g": {
+  "nudge": "With F fixed, gear E's rotation relative to F equals the angle of twist phi_EF = T_EF * L / (G * J_EF).",
+  "step": "Compute J_EF = (pi/32)*d_EF^4 using d_EF from part (f), evaluate phi_EF = T_EF * 0.5 / (77e9 * J_EF) in radians, and convert to degrees."
+ },
+ "q_mex04_ese2024_491f16_3_h": {
+  "nudge": "Gear D meshes with gear E (so r_D * theta_D = r_E * theta_E), and shaft CD twists on top of gear C/D's base rotation.",
+  "step": "Relate gear D's rotation to gear E's rotation via r_D * theta_D = r_E * theta_E (since F is fixed and D meshes with E)."
+ },
+ "q_mex04_ese2024_491f16_4_a": {
+  "nudge": "Isolate the rigid bottom plate by cutting the three vertical suspending wires A, B, and C.",
+  "step": "Draw the horizontal bottom plate with upward tensions F_A, F_B, and F_C at their respective attachment points and the downward load P."
+ },
+ "q_mex04_ese2024_491f16_4_b": {
+  "nudge": "Compare the number of unknown wire forces against the number of independent static equilibrium equations.",
+  "step": "Count the three vertical wire tensions (F_A, F_B, F_C) against the two usable 2D equations (sum(F_y)=0 and sum(M)=0) to see if the system is indeterminate."
+ },
+ "q_mex04_ese2024_491f16_4_c": {
+  "nudge": "Because the rigid plate translates vertically by the same amount and all wires have length L, all wires experience equal strain.",
+  "step": "Compute the allowable strain epsilon_allow = sigma_allow / E for both aluminum (98 MPa / 70 GPa) and steel (126 MPa / 200 GPa), and compare which is smaller."
+ },
+ "q_mex04_ese2024_491f16_4_d": {
+  "nudge": "Geometric compatibility forces the aluminum wires and steel wire to share the same axial strain, capped by the governing limit from part (c).",
+  "step": "Set the common strain in both aluminum and steel wires equal to the smaller allowable strain found in part (c)."
+ },
+ "q_mex04_ese2024_491f16_4_e": {
+  "nudge": "Once the common strain epsilon is known, each wire's force is F = E * epsilon * A.",
+  "step": "Compute cross-sectional areas A_Al = pi*(3 mm)^2/4 and A_St = pi*(2 mm)^2/4, then multiply by E_a * epsilon and E_s * epsilon."
+ },
+ "q_mex04_ese2024_491f16_4_f": {
+  "nudge": "Vertical equilibrium of the bottom plate equates the maximum safe load P to the sum of all three wire forces.",
+  "step": "Add the forces in the two aluminum wires (2 * F_Al) and the single steel wire (F_St) from part (e)."
+ },
+ "q_mex04_ese2024_e8dd3c_1_a": {
+  "nudge": "Isolate the beam from its supports at A and B and show all external loads, dimensions, and support reaction vectors.",
+  "step": "Draw the 5-m beam AB with the 60-kN point load at x = 2 m, the 25-kN/m UDL from x = 3 m to 5 m, and unknown reactions at A and B."
+ },
+ "q_mex04_ese2024_e8dd3c_1_b": {
+  "nudge": "Determine support reactions at A and B using sum(M_A) = 0 and sum(F_y) = 0.",
+  "step": "Lump the 25-kN/m UDL on the 2-m segment DB into a 50-kN resultant at x = 4 m, take moments about A for R_B, and use vertical equilibrium for R_A."
+ },
+ "q_mex04_ese2024_e8dd3c_1_c": {
+  "nudge": "Construct the SFD by tracking step jumps at concentrated loads and a constant negative slope -25 kN/m over the distributed load DB.",
+  "step": "Evaluate V just right of A, before and after C (dropping by 60 kN), at D, and at B, then plot and label all four characteristic points."
+ },
+ "q_mex04_ese2024_e8dd3c_1_d": {
+  "nudge": "Integrate the SFD from left to right to obtain the BMD; constant shear gives linear moment and linear shear gives a parabolic curve.",
+  "step": "Start at M(A) = 0, add the rectangular SFD areas over AC and CD, and add the trapezoidal/triangular area over DB noting the parabolic curve."
+ },
+ "q_mex04_ese2024_e8dd3c_1_e": {
+  "nudge": "Locate max |V| from the SFD peaks and max M at the x-coordinate where V(x) crosses zero.",
+  "step": "Read the largest magnitude of shear across AC, CD, and DB, then identify the zero-shear point and compute M there."
+ },
+ "q_mex04_ese2024_e8dd3c_1_f": {
+  "nudge": "Concentrating the 25-kN/m load on DB into a 50-kN point load at midpoint E replaces the ramped SFD on DB with a step drop at E.",
+  "step": "Keep V constant from D to E, drop by 50 kN at E (x = 4 m), and hold constant to B, labeling coordinates at A, C, D, E, and B."
+ },
+ "q_mex04_ese2024_e8dd3c_2_a": {
+  "nudge": "Treat links BD and CE as two-force members carrying axial forces along their vertical lines of action.",
+  "step": "Sketch link ABC with the 20-kN load at A and vertical forces at B and C, then solve sum(M_C) = 0 and sum(F_y) = 0."
+ },
+ "q_mex04_ese2024_e8dd3c_2_b": {
+  "nudge": "Maximum average normal stress in a pinned link occurs at the reduced net section through the pin hole if the link is in tension.",
+  "step": "Check whether link BD is in tension or compression, use A_net = 8*(36 - 16) mm^2 (or gross 8*36 mm^2 if in compression), and divide F_BD by A."
+ },
+ "q_mex04_ese2024_e8dd3c_2_c": {
+  "nudge": "Evaluate sigma = F_CE / A for link CE, using gross area 8 x 36 mm^2 in compression or net area at the 16-mm pin hole in tension.",
+  "step": "Use the force F_CE and its tension/compression state from part (a), select the matching area, and compute the stress in MPa."
+ },
+ "q_mex04_ese2024_e8dd3c_2_d": {
+  "nudge": "Check the joint geometry at B to decide between single shear (1 plane) and double shear (2 planes) on the 16-mm pin.",
+  "step": "Compute the circular pin area A = pi*(16 mm)^2 / 4, determine the number of shear planes carrying F_BD, and evaluate tau = F_BD / (n * A)."
+ },
+ "q_mex04_ese2024_e8dd3c_2_e": {
+  "nudge": "Bearing stress acts over the projected rectangular contact area t * d_pin between the pin and each connected member.",
+  "step": "Divide F_BD by (8 mm * 16 mm) for link BD, and divide F_BD by (10 mm * 16 mm) for member ABC."
+ },
+ "q_mex04_ese2024_e8dd3c_3_a": {
+  "nudge": "Convert transmitted power P = 7.5 kW and shaft frequency f = 30 Hz into torque via T = P / (2*pi*f).",
+  "step": "Calculate angular speed omega = 2 * pi * 30 rad/s and divide 7500 W by omega to get T_AB in N-m."
+ },
+ "q_mex04_ese2024_e8dd3c_3_b": {
+  "nudge": "Across a meshing gear pair, torque multiplies by the driven-to-driving gear radius ratio.",
+  "step": "Multiply T_AB by (150 mm / 60 mm) from the gear radii in Fig. 3 to obtain T_CD."
+ },
+ "q_mex04_ese2024_e8dd3c_3_c": {
+  "nudge": "The second gear pair steps up torque again by the ratio of gear E's radius to gear D's radius.",
+  "step": "Multiply T_CD by (150 mm / 60 mm) to find the torque T_EF in shaft EF."
+ },
+ "q_mex04_ese2024_e8dd3c_3_d": {
+  "nudge": "Equate maximum torsional shear stress 16*T/(pi*d^3) to the 60-MPa allowable limit to size shaft AB.",
+  "step": "Solve d_AB = (16 * T_AB / (pi * 60e6))^(1/3) in meters and convert to mm."
+ },
+ "q_mex04_ese2024_e8dd3c_3_e": {
+  "nudge": "Use the 60-MPa allowable shear stress with torque T_CD in the solid-shaft torsion formula.",
+  "step": "Plug T_CD into d_CD = (16 * T_CD / (pi * 60e6))^(1/3) and convert to millimeters."
+ },
+ "q_mex04_ese2024_e8dd3c_3_f": {
+  "nudge": "Apply tau_allow = 16*T_EF/(pi*d_EF^3) with tau_allow = 60 MPa to find the required diameter of shaft EF.",
+  "step": "Compute d_EF = (16 * T_EF / (pi * 60e6))^(1/3) using T_EF from part (c), and express the result in mm."
+ },
+ "q_mex04_ese2024_e8dd3c_3_g": {
+  "nudge": "Since end F is fixed, gear E rotates by the elastic twist angle phi_EF = T_EF * L / (G * J_EF).",
+  "step": "Evaluate J_EF = (pi/32)*d_EF^4, compute phi_EF = T_EF * 0.5 / (77e9 * J_EF) in radians, and multiply by 180/pi for degrees."
+ },
+ "q_mex04_ese2024_e8dd3c_3_h": {
+  "nudge": "Gear D meshes with gear E, so their pitch-circle arc displacements match: r_D * theta_D = r_E * theta_E.",
+  "step": "Multiply gear E's rotation angle from part (g) by the gear ratio (r_E / r_D = 150 / 60) to find gear D's rotation relative to F."
+ },
+ "q_mex04_ese2024_e8dd3c_4_a": {
+  "nudge": "Draw the bottom plate isolated from the three vertical wires, showing all three wire tensions pulling upward and P pulling downward.",
+  "step": "Label upward forces F_A, F_B, and F_C at the left, middle, and right wire positions and the downward load P."
+ },
+ "q_mex04_ese2024_e8dd3c_4_b": {
+  "nudge": "A system is statically indeterminate when the number of unknown reaction/internal forces exceeds the independent equilibrium equations.",
+  "step": "Compare the 3 unknown vertical wire forces (F_A, F_B, F_C) against the 2 available equilibrium equations (sum(F_y)=0 and sum(M)=0)."
+ }
+}

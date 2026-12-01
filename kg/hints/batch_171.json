@@ -1,0 +1,162 @@
+{
+ "q_mex04_ese2025_db20cc_2_c": {
+  "nudge": "Because link BD is pinned at both ends with no intermediate load, it acts as a two-force member with force directed along line BD.",
+  "step": "Use member ABC's equilibrium (sum(M_C) = 0, sum(F_x) = 0, sum(F_y) = 0) with F_BD directed along BD to solve for F_BD, then find pin B and D resultants."
+ },
+ "q_mex04_ese2025_db20cc_2_d": {
+  "nudge": "A pin experiences single shear if one member plates against one ear, and double shear if a central member sits between two clevis ears.",
+  "step": "Inspect the top and side views of Fig. 2 at pins B, C, and D to count how many cross-sectional planes of each pin transmit the force."
+ },
+ "q_mex04_ese2025_db20cc_2_e": {
+  "nudge": "Average pin shear stress is tau = R_pin / (n_planes * pi * d^2 / 4), using 6 mm at C and 10 mm at B and D.",
+  "step": "Compute the resultant force R on each pin from part (c), divide by pi*(d^2)/4 (or 2*pi*(d^2)/4 for double shear), and convert N/mm^2 to MPa."
+ },
+ "q_mex04_ese2025_db20cc_2_f": {
+  "nudge": "Maximum average normal stress in link BD occurs across the net section at the 10-mm pin hole if BD is in tension, or gross section if in compression.",
+  "step": "Check whether F_BD is tensile or compressive, compute A_net = 6*(18 - 10) mm^2 (or gross 6*18 mm^2), and divide F_BD by A."
+ },
+ "q_mex04_ese2025_db20cc_2_g": {
+  "nudge": "Allowable stress equals ultimate stress divided by the factor of safety (3.0); the component reaching its allowable limit at the smallest load P fails first.",
+  "step": "Compute tau_allow = 150 / 3.0 MPa and sigma_allow = 400 / 3.0 MPa, then scale the ratios of actual stress to allowable stress for each pin and link BD."
+ },
+ "q_mex04_ese2025_db20cc_3_a": {
+  "nudge": "Make an imaginary cut through segment AB and balance external torque T_A = 800 N-m at free end A.",
+  "step": "Draw the free end A with T_A = 800 N-m and the cut face in AB with internal resisting torque T_AB, then apply sum(T_x) = 0."
+ },
+ "q_mex04_ese2025_db20cc_3_b": {
+  "nudge": "Cut through segment BC so the free body includes both T_A = 800 N-m at A and T_B = 1600 N-m at B.",
+  "step": "Sketch portion ABC with T_A and T_B (noting their relative directions in Fig. 3), and solve sum(T_x) = 0 for internal torque T_BC."
+ },
+ "q_mex04_ese2025_db20cc_3_c": {
+  "nudge": "A cut through hollow brass segment CD exposes the internal torque balancing the combined external torques at A and B.",
+  "step": "Draw the FBD from A to the cut in CD showing T_A and T_B, and apply axial torque equilibrium to find T_CD."
+ },
+ "q_mex04_ese2025_db20cc_3_d": {
+  "nudge": "For solid aluminum shaft AB (d = 36 mm, G = 27 GPa, L = 400 mm), use phi = T*L/(G*J) and tau = T*c/J.",
+  "step": "Compute J_AB = (pi/32)*(0.036)^4 m^4, evaluate phi_A/B = T_AB * 0.4 / (27e9 * J_AB) in degrees, and compute tau_AB = 16*T_AB/(pi*d^3)."
+ },
+ "q_mex04_ese2025_db20cc_3_e": {
+  "nudge": "Hollow brass segment CD has outer diameter 60 mm and inner diameter 40 mm, so J_CD = (pi/32)*(d_o^4 - d_i^4).",
+  "step": "Calculate J_CD using 60 mm and 40 mm, then compute phi_C/D = T_CD * 0.25 / (39e9 * J_CD) in degrees and tau_CD = T_CD * (0.030) / J_CD."
+ },
+ "q_mex04_ese2025_db20cc_3_f": {
+  "nudge": "Total twist angle phi_A/D is the algebraic sum of the relative twists across segments AB, BC, and CD.",
+  "step": "Compute phi_B/C for solid brass segment BC (d = 60 mm, L = 375 mm, G = 39 GPa) and sum phi_A/B + phi_B/C + phi_C/D with consistent signs."
+ },
+ "q_mex04_ese2025_db20cc_3_g": {
+  "nudge": "Fixing end A introduces an unknown wall reaction torque T_A' at A, so cuts in AB, BC, and CD depend on T_A' and T_B.",
+  "step": "Draw the three section FBDs from A rightward: AB carries T_A', while BC and CD carry T_A' combined with T_B = 1600 N-m."
+ },
+ "q_mex04_ese2025_db20cc_3_h": {
+  "nudge": "With both ends A and D fixed, total twist from A to D must vanish: phi_A/B + phi_B/C + phi_C/D = 0.",
+  "step": "Write each segment's twist T_i * L_i / (G_i * J_i) in terms of T_A' and T_B = 1600 N-m, sum to zero, and solve for T_A'."
+ },
+ "q_mex04_ese2025_db20cc_3_i": {
+  "nudge": "Once reaction torque T_A' at A is known, global axial torque equilibrium of the entire shaft gives T_D'.",
+  "step": "Apply sum(T_x) = 0 for the whole rod AD using T_A', applied torque T_B = 1600 N-m, and T_D' (or read T_CD directly)."
+ },
+ "q_mex04_ese2025_db20cc_4_a": {
+  "nudge": "First find constants k = b/a^2 and c = b/a^2 from the intersection at (a, b), then integrate I_x = (1/3)*int (y_top^3 - y_bot^3) dx.",
+  "step": "Determine k and c so both curves pass through (a, b), then write dI_x for a vertical strip from y_bot = kx^2 to y_top = 2b - cx^2 and integrate 0 to a."
+ },
+ "q_mex04_ese2025_db20cc_4_b": {
+  "nudge": "Using a vertical strip of width dx and height (y_top - y_bot), every point on the strip is at distance x from the y-axis.",
+  "step": "Set up I_y = int_0^a x^2 * (y_top - y_bot) dx using y_top = 2b - cx^2 and y_bot = kx^2."
+ },
+ "q_mex04_ese2025_db20cc_4_c": {
+  "nudge": "For a vertical strip between y_bot and y_top, the strip centroid is at (x, (y_top + y_bot)/2) and area (y_top - y_bot) dx.",
+  "step": "Use dI_xy = x * ((y_top + y_bot)/2) * (y_top - y_bot) dx = (1/2) * x * (y_top^2 - y_bot^2) dx and integrate from 0 to a."
+ },
+ "q_mex04_ese2025_db20cc_4_d": {
+  "nudge": "The maximum product of inertia over all rotated axes at O equals the radius R of Mohr's circle of inertia.",
+  "step": "Evaluate I_x, I_y, and I_xy at a = 2 m, b = 3 m, then compute R = sqrt(((I_x - I_y)/2)^2 + I_xy^2)."
+ },
+ "q_mex04_ese2025_db20cc_4_e": {
+  "nudge": "Principal axes Oa and Ob correspond to the horizontal diameter of Mohr's circle, rotated by 2*theta_m from point X(I_x, I_xy).",
+  "step": "Calculate 2*theta_m from tan(2*theta_m) = -2*I_xy / (I_x - I_y), halve it to get theta_m, and draw Oa, Ob on the x-y sketch."
+ },
+ "q_mex04_ese2025_db20cc_4_f": {
+  "nudge": "Track which direction (clockwise or counterclockwise) rotates point X(I_x, I_xy) on Mohr's circle to the rightmost principal point I_max = C + R.",
+  "step": "Check whether the rotation from X to (C + R, 0) on Mohr's circle matches axis Oa or axis Ob in your diagram."
+ },
+ "q_mex04_ese2025_db20cc_4_g": {
+  "nudge": "The maximum and minimum principal moments of inertia are C + R and C - R on Mohr's circle, where C = (I_x + I_y)/2.",
+  "step": "Compute center C = (I_x + I_y)/2 and add/subtract the radius R found in part (d)."
+ },
+ "q_mex04_ese2025_db20cc_4_h": {
+  "nudge": "Rotating axes 45 degrees counterclockwise corresponds to rotating diameter XY by 90 degrees on Mohr's circle.",
+  "step": "Start from X(I_x, I_xy) on Mohr's circle, rotate 90 degrees in the matching sense, and read the new coordinates (I_x', I_x'y') and (I_y', -I_x'y')."
+ },
+ "q_mex04_ese2026_6f28c4_1_a_i": {
+  "nudge": "To raise block A, block A tends to slide upward along the vertical wall and relative to wedge B, so friction opposes upward slip.",
+  "step": "Draw block A with the 13-kN downward load, wall normal N_1 with downward wall friction, and wedge normal N_2 with friction opposing A's rightward/upward relative slip."
+ },
+ "q_mex04_ese2026_6f28c4_1_a_ii": {
+  "nudge": "Wedge B slides leftward under force P, so floor friction points right and the interface reaction from A is equal and opposite to A's FBD.",
+  "step": "Draw wedge B with applied force P, floor normal N_3 and rightward friction mu_s*N_3, plus the opposite interface normal N_2 and friction at theta = 45 deg."
+ },
+ "q_mex04_ese2026_6f28c4_1_a_iii": {
+  "nudge": "At impending upward motion, all friction forces reach mu_s * N (friction angle phi_s = arctan(0.25)).",
+  "step": "Solve sum(F_x) = 0 and sum(F_y) = 0 on block A with F_1 = 0.25*N_1 and F_2 = 0.25*N_2 to find N_2, then solve equilibrium of wedge B for P."
+ },
+ "q_mex04_ese2026_6f28c4_1_b_i": {
+  "nudge": "To find the minimum force P to prevent block A from sliding down, impending motion reverses, flipping every friction arrow.",
+  "step": "Redraw block A with upward wall friction and reversed interface friction, and wedge B with leftward floor friction opposing rightward wedge slip."
+ },
+ "q_mex04_ese2026_6f28c4_1_b_ii": {
+  "nudge": "With reversed friction directions (impending downward slip of A), apply sum(F_x)=0 and sum(F_y)=0 to block A and then wedge B.",
+  "step": "Find the new interface normal N_2 from block A's equilibrium with F_1 = 0.25*N_1 upward, then compute minimum P from wedge B's horizontal equilibrium."
+ },
+ "q_mex04_ese2026_6f28c4_1_c_i": {
+  "nudge": "With P = 0 kN, wedge B tends to be pushed rightward out from under block A while block A tends to slide downward.",
+  "step": "Draw block A and wedge B with P removed, showing upward wall friction on A, leftward floor friction on B, and interface friction at unknown angle theta."
+ },
+ "q_mex04_ese2026_6f28c4_1_c_ii": {
+  "nudge": "With P = 0, wedge B is a two-force-like equilibrium between floor reaction (inclined at phi_s) and interface reaction (inclined at theta - phi_s).",
+  "step": "Apply sum(F_x) = 0 and sum(F_y) = 0 on wedge B with P = 0 and mu_s = 0.25 (or use friction angle phi_s = arctan(0.25)) to solve for theta."
+ },
+ "q_mex04_ese2026_6f28c4_1_c_iii": {
+  "nudge": "The net force exerted by the vertical wall on block A is the vector resultant of normal force N_1 and friction force F_1 = 0.25*N_1.",
+  "step": "Find N_1 from block A's equilibrium at the critical angle theta from part (ii), then compute R_wall = sqrt(N_1^2 + (0.25*N_1)^2)."
+ },
+ "q_mex04_ese2026_6f28c4_2_a": {
+  "nudge": "The rigid left disk receives applied torque T_0 and resisting torques T_1 (from the aluminum tube) and T_2 (from the steel shaft).",
+  "step": "Sketch the 76-mm rigid disk showing external torque T_0 in one sense and reacting torques T_1 and T_2 in the opposite sense."
+ },
+ "q_mex04_ese2026_6f28c4_2_b": {
+  "nudge": "Isolate the 50-mm solid steel shaft between the rigid disk and the fixed right wall.",
+  "step": "Draw the 500-mm steel shaft with torque T_2 exerted by the disk at the left end and an equal opposite wall reaction T_2 at the right end."
+ },
+ "q_mex04_ese2026_6f28c4_2_c": {
+  "nudge": "Isolate the hollow aluminum tube (outer diameter 76 mm, thickness 8 mm) between the disk and fixed right wall.",
+  "step": "Draw the 500-mm aluminum tube showing torque T_1 from the rigid disk at the left end and the balancing wall reaction T_1 at the right end."
+ },
+ "q_mex04_ese2026_6f28c4_2_d": {
+  "nudge": "For a solid shaft J = (pi/32)*d^4, and for a hollow tube of outer diameter d_o and inner diameter d_i = d_o - 2*t, J = (pi/32)*(d_o^4 - d_i^4).",
+  "step": "Compute d_i = 76 - 2*8 = 60 mm for the aluminum tube to find J_1, and use d = 50 mm for the steel shaft to find J_2."
+ },
+ "q_mex04_ese2026_6f28c4_2_e": {
+  "nudge": "Equal angle of twist phi_1 = phi_2 with equal lengths L gives T_1 / (G_1 * J_1) = T_2 / (G_2 * J_2).",
+  "step": "Substitute G_1 = 27 GPa, G_2 = 77 GPa, and J_1, J_2 from part (d) to find the numerical ratio T_1 / T_2."
+ },
+ "q_mex04_ese2026_6f28c4_2_f": {
+  "nudge": "Using T_0 = T_1 + T_2 and the stiffness ratio from part (e), check which member hits its allowable shear stress first.",
+  "step": "Compute the max torque T_1_max = tau_1 * J_1 / r_1 in aluminum (70 MPa) and T_2_max = tau_2 * J_2 / r_2 in steel (120 MPa), then find the smaller resulting T_0."
+ },
+ "q_mex04_ese2026_6f28c4_3": {
+  "nudge": "A complete overall FBD detaches the frame/structure from every external support and replaces pins, rollers, and cables with reaction components.",
+  "step": "Sketch the entire assembly in Fig. 3, draw all external applied loads and dimensions, and label every support reaction component clearly."
+ },
+ "q_mex04_ese2026_6f28c4_4_a": {
+  "nudge": "Treat the entire structure in Fig. 4 as a single rigid body cut free from supports A and D.",
+  "step": "Draw the combined assembly with applied load P, dimensions, and pin/support reactions at A and D."
+ },
+ "q_mex04_ese2026_6f28c4_4_b": {
+  "nudge": "Separate the structure at pin B into member ABC and two-force link BD, showing equal-and-opposite interaction forces at B.",
+  "step": "Draw member ABC with load P, reactions at A, and pin force from BD at B; draw link BD with axial forces at B and D."
+ },
+ "q_mex04_ese2026_6f28c4_4_c": {
+  "nudge": "Because link BD is a two-force member, its force F_BD acts along line BD, leaving 3 unknowns on member ABC.",
+  "step": "Take moments about pin A on member ABC (sum(M_A) = 0) to solve for F_BD first, then use sum(F_x) = 0 and sum(F_y) = 0 for R_A."
+ }
+}

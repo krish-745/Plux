@@ -1,0 +1,162 @@
+{
+ "q_mex04_assignment_53ea14_2_32": {
+  "nudge": "Sum the x and y components of the 80-N, 120-N, and 150-N forces from Problem 2.24 to form R_x i + R_y j.",
+  "step": "Add the three F_x values to get R_x and the three F_y values to get R_y, then compute R = sqrt(R_x^2 + R_y^2) and angle arctan(|R_y / R_x|)."
+ },
+ "q_mex04_assignment_53ea14_2_33": {
+  "nudge": "The resultant of the 40-lb, 50-lb, and 60-lb forces has scalar components R_x = sum(F_x) and R_y = sum(F_y).",
+  "step": "Total the x and y components found in Problem 2.23, then use Pythagoras for R and inverse tangent for its quadrant angle."
+ },
+ "q_mex04_assignment_53ea14_2_34": {
+  "nudge": "Combine the three rectangular components from Problem 2.21 into R_x and R_y before finding magnitude and angle.",
+  "step": "Sum the x-components (+640, -224, +192) and y-components (+480, -360, -360), then evaluate sqrt(R_x^2 + R_y^2) and arctan(|R_y/R_x|)."
+ },
+ "q_mex04_assignment_53ea14_2_35": {
+  "nudge": "With alpha = 35 degrees, resolve the 100-N, 150-N (at 35 + 30 = 65 deg), and 200-N forces into x and y components.",
+  "step": "Compute F_x and F_y for each of the three forces with alpha = 35 deg, sum to R_x and R_y, and convert to magnitude and direction."
+ },
+ "q_mex04_assignment_53ea14_2_36": {
+  "nudge": "Use the 840-800-1160 cable geometry and the 3-4-5 and 5-12-13 slope triangles to resolve all three forces at B.",
+  "step": "Compute F_x and F_y for the 725-N cable tension, 500-N force, and 780-N force, then sum to get R_x, R_y, and resultant R."
+ },
+ "q_mex04_assignment_53ea14_2_37": {
+  "nudge": "Measure each force's angle from the positive x-axis using the 20-deg incline and alpha = 40 deg before summing components.",
+  "step": "Find the angles of the 60-lb, 80-lb, and 120-lb forces relative to horizontal x, compute their cos/sin components, and total R_x and R_y."
+ },
+ "q_mex04_assignment_53ea14_2_38": {
+  "nudge": "Setting alpha = 75 degrees shifts the 80-lb and 120-lb forces relative to the 20-degree incline.",
+  "step": "Compute the new angles of the 80-lb (95 deg) and 120-lb (-5 deg) forces with the x-axis, then sum F_x and F_y for all three forces."
+ },
+ "q_mex04_assignment_53ea14_2_39": {
+  "nudge": "For the resultant of the three collar forces to be vertical, its horizontal component R_x must equal zero.",
+  "step": "Write R_x = 100*cos(alpha) + 150*cos(alpha + 30 deg) - 200*cos(alpha) = 0, expand cos(alpha + 30 deg) to solve for tan(alpha), then evaluate |R_y|."
+ },
+ "q_mex04_assignment_53ea14_2_4": {
+  "nudge": "Graphical addition lays out the 2-kN and 3-kN forces to scale at 40 and 60 degrees from the vertical.",
+  "step": "Draw the 2-kN and 3-kN vectors from B using a ruler and protractor, complete the parallelogram or tip-to-tail triangle, and measure R and its angle."
+ },
+ "q_mex04_assignment_53ea14_2_40": {
+  "nudge": "A vertical resultant at point B requires R_x = sum(F_x) = 0.",
+  "step": "Write R_x in terms of unknown T_BC plus the x-components of the 780-N and 500-N loads, set R_x = 0 to find T_BC, then evaluate |R_y|."
+ },
+ "q_mex04_assignment_53ea14_2_41": {
+  "nudge": "Align the x-axis along boom BC so that a resultant directed along BC has perpendicular component R_y = 0.",
+  "step": "Resolve T_AC, 50 lb, and 75 lb onto axes parallel (x) and perpendicular (y) to BC, set R_y = 0 to find T_AC, then compute R_x."
+ },
+ "q_mex04_assignment_53ea14_2_42": {
+  "nudge": "Choosing the x-axis along incline aa' makes a resultant parallel to the incline satisfy R_y = 0.",
+  "step": "Write R_y = 80*sin(alpha) - 120*cos(alpha) = 0 to solve for alpha via tan(alpha), then substitute alpha into R_x."
+ },
+ "q_mex04_assignment_53ea14_2_43": {
+  "nudge": "Particle equilibrium at C with alpha = 20 deg and weight W = 200 * 9.81 N forms a closed force triangle.",
+  "step": "Convert 200 kg to weight in newtons, find the three angles of the force triangle from 40 deg and 20 deg, and apply the law of sines."
+ },
+ "q_mex04_assignment_53ea14_2_44": {
+  "nudge": "At joint C, tensions T_AC, T_BC, and the horizontal 500-N force form a closed equilibrium triangle.",
+  "step": "Use the 50-deg and 30-deg directions to find the interior angles (40, 60, and 80 deg) of the force triangle, then apply the law of sines."
+ },
+ "q_mex04_assignment_53ea14_2_45": {
+  "nudge": "With P = 500 N and alpha = 60 deg, construct the closed force triangle of T_AC, T_BC, and P at joint C.",
+  "step": "Determine the three interior angles of the force triangle from 45 deg, 25 deg, and 60 deg, then solve for T_AC and T_BC using the law of sines."
+ },
+ "q_mex04_assignment_53ea14_2_46": {
+  "nudge": "Convert the 200-kg mass to weight W = mg, then balance it against T_AC and T_BC in a closed force triangle.",
+  "step": "Use the 15-deg and 75-deg cable inclinations to find the interior triangle angles (15, 105, and 60 deg) and apply the law of sines."
+ },
+ "q_mex04_assignment_53ea14_2_47": {
+  "nudge": "With alpha = 20 deg, T_AC (at 5 deg), T_BC (at 20 deg), and the 1200-lb vertical load form an equilibrium force triangle.",
+  "step": "Draw the FBD of C, find the interior angles of the force triangle (5, 110, and 65 deg), and solve for T_AC and T_BC via the law of sines."
+ },
+ "q_mex04_assignment_53ea14_2_48": {
+  "nudge": "Boom AC pushes along AC while cable BC pulls at alpha = 55 deg, balancing the 300-lb load at pin C.",
+  "step": "Construct the force triangle with F_AC, T_BC, and 300 lb using angles 30, 20, and 55 deg, then apply the law of sines."
+ },
+ "q_mex04_assignment_53ea14_2_49": {
+  "nudge": "Write sum(F_y) = 0 and sum(F_x) = 0 at the aircraft connection with P = 500 lb and Q = 650 lb.",
+  "step": "Notice only F_A has a vertical component, so solve sum(F_y) = 0 for F_A first, then substitute into sum(F_x) = 0 for F_B."
+ },
+ "q_mex04_assignment_53ea14_2_5": {
+  "nudge": "Form a closed force triangle with the 300-lb resultant and its two components along lines a-a' (240 lb) and b-b'.",
+  "step": "Apply the law of sines with the 60-deg angle opposite 300 lb to find the angle opposite 240 lb, then deduce alpha and F_bb'."
+ },
+ "q_mex04_assignment_53ea14_2_50": {
+  "nudge": "With F_A = 750 lb and F_B = 400 lb known, the x-equilibrium equation contains only Q as an unknown.",
+  "step": "Resolve all four forces into x and y components, solve sum(F_x) = 0 for Q first, then solve sum(F_y) = 0 for P."
+ },
+ "q_mex04_assignment_53ea14_2_51": {
+  "nudge": "Resolve F_A and F_B using the 3-4-5 slope triangle, then enforce sum(F_x) = 0 and sum(F_y) = 0.",
+  "step": "Substitute F_A = 8 kN and F_B = 16 kN into the x-equilibrium equation for F_C and the y-equilibrium equation for F_D."
+ },
+ "q_mex04_assignment_53ea14_2_52": {
+  "nudge": "Only F_A and F_B contribute vertical components to balance F_D = 6 kN in sum(F_y) = 0.",
+  "step": "Solve the y-equilibrium equation with F_A = 5 kN and F_D = 6 kN for F_B first, then use sum(F_x) = 0 for F_C."
+ },
+ "q_mex04_assignment_53ea14_2_53": {
+  "nudge": "Rotate coordinate axes to align with cable BC (x-axis) and cable AC (y-axis), since AC and BC are perpendicular.",
+  "step": "With x along CB and y along CA, solve sum(F_y) = 0 directly for T_CA and sum(F_x) = 0 directly for T_CB."
+ },
+ "q_mex04_assignment_53ea14_2_54": {
+  "nudge": "Express both cable tensions T_AC and T_BC in terms of Q, then enforce T_AC <= 60 lb and T_BC <= 60 lb.",
+  "step": "Use the rotated equilibrium equations T_BC = 75 - Q*cos(60) and T_AC = Q*sin(60) to find the lower and upper bounds on Q."
+ },
+ "q_mex04_assignment_53ea14_2_55": {
+  "nudge": "Because the pulley rolls freely on support cable ACB, both segments AC and BC carry the same tension T_ACB.",
+  "step": "Write sum(F_x) = 0 and sum(F_y) = 0 at pulley C with alpha = 30 deg, beta = 10 deg, and W = 900 N, then solve for T_ACB and T_CD."
+ },
+ "q_mex04_assignment_53ea14_2_56": {
+  "nudge": "With T_CD = 80 N and equal tension T_ACB on both sides of the rolling pulley, sum(F_x) = 0 contains only T_ACB.",
+  "step": "Solve horizontal equilibrium at C with alpha = 25 deg and beta = 15 deg for T_ACB first, then use vertical equilibrium for weight W."
+ },
+ "q_mex04_assignment_53ea14_2_57": {
+  "nudge": "The maximum force P occurs when both cables reach their allowable limits simultaneously (T_AC = 600 N and T_BC = 750 N).",
+  "step": "Form the force triangle with sides 600 N and 750 N and included angle 25 + 45 = 70 deg, then apply the laws of cosines and sines."
+ },
+ "q_mex04_assignment_53ea14_2_58": {
+  "nudge": "The smallest rope tension T_BC needed to balance the 1200-lb load and T_AC (fixed at 5 deg) is perpendicular to T_AC.",
+  "step": "Draw a right force triangle with hypotenuse 1200 lb and angle 5 deg, setting T_BC perpendicular to T_AC to find alpha and T_BC."
+ },
+ "q_mex04_assignment_53ea14_2_59": {
+  "nudge": "Minimum cable tension T_BC occurs when cable BC is perpendicular to the known line of action of boom force F_AC.",
+  "step": "Form a right force triangle with hypotenuse 300 lb, set T_BC perpendicular to F_AC to get alpha = 90 - 30 deg, and compute T_BC = 300*sin(50 deg)."
+ },
+ "q_mex04_assignment_53ea14_2_6": {
+  "nudge": "Form a triangle from the 300-lb force and its components along a-a' and b-b' (120 lb) with the 60-deg angle.",
+  "step": "Apply the law of sines with 120 lb and 300 lb to find alpha, deduce the third angle beta, and solve for F_aa'."
+ },
+ "q_mex04_assignment_53ea14_2_60": {
+  "nudge": "Symmetry (AC = BC) gives equal vertical tension components T_y = 600 N in each half of the cable, while total T <= 870 N.",
+  "step": "Find the minimum horizontal component T_x = sqrt(870^2 - 600^2) at max tension, then use similar triangles with half-span 2.1 m to find BC."
+ },
+ "q_mex04_assignment_53ea14_2_61": {
+  "nudge": "With equal max tensions of 800 N in both AC and BC, the equilibrium force triangle is isosceles.",
+  "step": "Find the included angle between AC and BC (85 deg), compute the base angles beta = (180 - 85)/2, and solve for P and alpha."
+ },
+ "q_mex04_assignment_53ea14_2_62": {
+  "nudge": "When T_AC = 1200 N and T_BC = 600 N simultaneously, the force triangle has sides 1200 N, 600 N, and P with included angle 85 deg.",
+  "step": "Apply the law of cosines to compute P, then use the law of sines to find the angle and deduce alpha."
+ },
+ "q_mex04_assignment_53ea14_2_63": {
+  "nudge": "At frictionless collar A, the rod normal force N is vertical, so P balances only the horizontal component of the 50-lb rope tension.",
+  "step": "Find the rope hypotenuse sqrt(x^2 + 20^2) for each x, then use similar force/geometry triangles P / x = 50 lb / hypotenuse."
+ },
+ "q_mex04_assignment_53ea14_2_64": {
+  "nudge": "With horizontal force P = 48 lb and rope tension 50 lb, the vertical component N follows from Pythagoras in the force triangle.",
+  "step": "Compute N = sqrt(50^2 - 48^2), then equate similar triangles x / 20 in. = 48 / N to solve for x."
+ },
+ "q_mex04_assignment_53ea14_2_65": {
+  "nudge": "A continuous rope over a frictionless pulley carries the same tension P on all three segments attached to pulley A.",
+  "step": "Write sum(F_x) = 0 at pulley A with beta = 20 deg to find cos(alpha) directly (since P cancels), then solve sum(F_y) = 0 for P."
+ },
+ "q_mex04_assignment_53ea14_2_66": {
+  "nudge": "Because the same rope wraps around pulley A, all three segments have tension P, so P cancels out of sum(F_x) = 0.",
+  "step": "Solve 2*sin(beta) - cos(40 deg) = 0 for beta first, then substitute beta into sum(F_y) = 0 with W = 160*9.81 N to find P."
+ },
+ "q_mex04_assignment_53ea14_2_67": {
+  "nudge": "A continuous rope over ideal pulleys has uniform tension T throughout; count how many vertical rope segments support the lower pulley/crate.",
+  "step": "Draw an FBD around the crate and attached lower pulley(s) for each arrangement (a)-(e), count n upward T segments, and set n*T = 600 lb."
+ },
+ "q_mex04_assignment_53ea14_2_68": {
+  "nudge": "Attaching the free end of the rope directly to the crate adds one more upward tension segment T to the crate-pulley FBD.",
+  "step": "Count the upward rope segments supporting the combined crate-and-pulley free body in (b) and (d), then solve n*T = 600 lb."
+ }
+}
