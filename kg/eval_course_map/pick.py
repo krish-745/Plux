@@ -24,7 +24,7 @@ def cand_line(P, i, ctx):
     s = P.ids[i]; v = retr.D["skills"][s]; al = ", ".join(v.get("aliases") or [])
     line = f"{s} | {v['name']}" + (f" ({al})" if al else "")
     if ctx:
-        ts = [retr.D["topics"][t]["name"] for t in retr.D["skill_topics"][s] if t in retr.D["topics"]][:2]
+        ts = [retr.D["topics"][t]["name"] for t in retr.D["skill_topics"][s] if t in retr.D["topics"] and t not in P.drop][:2]
         if ts: line += f"  [under: {'; '.join(ts)}]"
     return line
 

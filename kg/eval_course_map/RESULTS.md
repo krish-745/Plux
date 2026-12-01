@@ -17,3 +17,42 @@
 - Top-down boosts shared skills (.69 to .74 against .61 to .68) but hurts overall recall; a union with flat search is
   the thing to test next.
 - Recall at 20 is only about .69 and at 50 about .85: a bare topic name does not name all of its skills.
+
+## Stage 2: the model picks from the shortlist (tune half)
+
+Metric: strict precision/recall against the topic's own real skills in the seed. "Course precision" also counts a pick
+as right when it belongs to another topic of the same course. A pick of the same idea defined in another course
+("Frequent itemsets and association rules" for "Association rule mining") counts as wrong in both, so both are lower
+bounds. Settings tried, best F0.5 per row (n = picks kept per topic, min = model score kept, 3 is "clearly taught"):
+
+| Setting | Best row | P | R | F0.5 |
+| --- | --- | --- | --- | --- |
+| K=20, topic only | n5 min3 | .723 | .338 | .589 |
+| K=30, topic only | n3 min1 | .663 | .411 | .590 |
+| K=30 plus 10 top-down | n5 min3 | .724 | .343 | .592 |
+| K=50, topic only | n5 min3 | .714 | .373 | .604 |
+| K=30, parent topics shown to the model (leak-free) | n5 min3 | .724 | .404 | .625 |
+| K=50, parent topics shown | n5 min3 | .740 | .406 | .635 |
+| K=30, parent topics shown, effort medium | n5 min3 | .729 | .409 | .630 |
+
+(A first run of "parent topics shown" scored .72 because it showed the held-out topic's own name; fixed and rerun.)
+
+- Showing each candidate's existing parent topics helps (+.035). Top-down, keyword fusion and sibling topics don't.
+- K=50 and effort medium gain under .01: inside noise, so K=30 and the default low effort.
+- The model almost never answers "none" (98% of topics linked), so a gate is needed. Cosine of the best skill to the
+  topic: real topics (names) median .65, reworded .58, off-subject .34. Gate at .45 keeps 100% / 98% of real topics and
+  blocks 85% of off-subject topics; with the model's min score 3 the false-link rate on off-subject topics is 2.8%.
+- Without a model, cosine only (top 3 above .55) gets F0.5 .37: a last resort, not a plan.
+
+## Chosen settings (picked on the tune half)
+
+K = 30 shortlist from embedding search (query "course: topic. description", name-and-alias skill vectors), parent
+topics shown to the model, up to 5 picks per topic, keep model score 3 only, gate at best cosine .45, effort low.
+
+## Targets for the report half, written before the run
+
+| Set | Target |
+| --- | --- |
+| D0 real names | F0.5 >= .55, strict precision >= .65, topic hit >= .85 |
+| D1 reworded | F0.5 >= .52, strict precision >= .65 |
+| D2 off-subject | false-link rate <= 8% of topics |

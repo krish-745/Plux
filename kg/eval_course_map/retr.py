@@ -20,7 +20,7 @@ class Pool:
     def __init__(self, graph, course):
         self.graph, self.course = graph, course
         self.ids = pool_of(graph); self.ix = {s: i for i, s in enumerate(self.ids)}
-        drop = set(D["course_topics"][course])
+        drop = self.drop = set(D["course_topics"].get(course, []))
         self.V_name = emb.embed([sk_text_name(s) for s in self.ids])
         over = [s for s in self.ids if drop & set(D["skill_topics"][s])]
         ov = emb.embed([ctx_text(s, drop) for s in over]) if over else []
@@ -65,3 +65,9 @@ def queries(c, t, variant, sets_d):
     sib = [sets_d["topic_name"][x] for x in sets_d["topic_order"] if x != t]
     return {"name": tn, "course": f"{cn}: {tn}", "sib": f"{cn}: {tn}. Other topics in this course: " + "; ".join(sib),
             "desc": f"{tn}. {desc}".strip(), "cdesc": f"{cn}: {tn}. {desc}".strip()}[variant]
+
+def union_shortlist(P, qv, qtext, K, K2, lam=0.3):
+    """Flat embedding top-K (name vectors) plus the top-K2 of the top-down variant (context vectors) that are not already in."""
+    a, s = shortlist(P, qv, qtext, "flat", K, vecs="name")
+    b, _ = shortlist(P, qv, qtext, "hier", K2, lam, vecs="ctx")
+    return a + [i for i in b if i not in set(a)], s

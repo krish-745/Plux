@@ -1,0 +1,1635 @@
+[
+  {
+    "id": "CSX33",
+    "graph": "cs",
+    "name": "Knowledge Discovery from Data",
+    "topics": [
+      {
+        "id": "association_rule_mining",
+        "name": "Finding associations in data",
+        "desc": "Discover relationships among items by identifying patterns that occur together in datasets."
+      },
+      {
+        "id": "dm_advanced",
+        "name": "Specialized mining and responsible practice",
+        "desc": "Explore mining of web, spatial, temporal and textual data alongside privacy and ethical concerns."
+      },
+      {
+        "id": "dm_classification",
+        "name": "Predictive categorization",
+        "desc": "Study methods that assign categories and predict outcomes from observed data patterns."
+      },
+      {
+        "id": "dm_clustering",
+        "name": "Grouping similar observations",
+        "desc": "Study how observations are grouped according to similarities without predefined category labels."
+      },
+      {
+        "id": "dm_preprocessing",
+        "name": "Preparing datasets",
+        "desc": "Prepare raw data for analysis through the steps required before mining begins."
+      },
+      {
+        "id": "dm_warehousing",
+        "name": "Warehouses, cubes and OLAP",
+        "desc": "Study data warehouses, multidimensional cubes and OLAP for organizing and examining information."
+      }
+    ]
+  },
+  {
+    "id": "CSX52",
+    "graph": "cs",
+    "name": "Computing in the Cloud",
+    "topics": [
+      {
+        "id": "cloud_advanced",
+        "name": "Further cloud concepts",
+        "desc": "Examine advanced subjects in cloud computing and their place within the field."
+      },
+      {
+        "id": "cloud_distributed_algorithms",
+        "name": "Algorithms across cloud systems",
+        "desc": "Study algorithms designed to operate across distributed components of cloud computing systems."
+      },
+      {
+        "id": "cloud_intro",
+        "name": "Cloud fundamentals",
+        "desc": "Introduce the fundamental ideas and characteristics of computing delivered through the cloud."
+      },
+      {
+        "id": "cloud_platforms",
+        "name": "Commercial cloud environments",
+        "desc": "Survey industry systems and platforms used to provide cloud computing capabilities in this course."
+      },
+      {
+        "id": "cloud_storage_virtualization",
+        "name": "Virtualized storage in the cloud",
+        "desc": "Examine cloud storage alongside virtualization and their roles in cloud computing environments."
+      }
+    ]
+  },
+  {
+    "id": "CSX48",
+    "graph": "cs",
+    "name": "Analysis of Multiple Variables",
+    "topics": [
+      {
+        "id": "multivariate_normal",
+        "name": "Theory of jointly normal variables",
+        "desc": "Study the theoretical properties of normal distributions involving more than one variable."
+      },
+      {
+        "id": "mv_correlation_regression",
+        "name": "Relationships and prediction",
+        "desc": "Analyze correlation and regression to understand relationships and predict outcomes from variables."
+      },
+      {
+        "id": "mv_discriminant",
+        "name": "Discrimination and classification",
+        "desc": "Study classification theory and discriminant methods for distinguishing observations among different groups."
+      },
+      {
+        "id": "mv_hypothesis_testing",
+        "name": "Tests concerning parameter vectors",
+        "desc": "Examine statistical hypothesis tests involving vectors of parameters in multivariate settings in this course."
+      },
+      {
+        "id": "mv_sampling_distributions",
+        "name": "Sampling laws for multiple variables",
+        "desc": "Study sampling distributions that arise when statistical analysis involves several variables together."
+      }
+    ]
+  },
+  {
+    "id": "CSX08",
+    "graph": "cs",
+    "name": "Foundations of Intelligent Systems",
+    "topics": [
+      {
+        "id": "ai_foundations",
+        "name": "AI history and branches",
+        "desc": "Trace the historical development of AI, its central concepts and its component fields."
+      },
+      {
+        "id": "data_science_pipeline",
+        "name": "The data science process",
+        "desc": "Examine the successive stages involved in carrying out a data science project."
+      },
+      {
+        "id": "dl_intro",
+        "name": "Learning with deep networks",
+        "desc": "Introduce deep learning as a field concerned with learning through layered models."
+      },
+      {
+        "id": "ml_intro",
+        "name": "Computational learning methods",
+        "desc": "Introduce machine learning and its role in learning patterns from available data."
+      }
+    ]
+  },
+  {
+    "id": "CSX26",
+    "graph": "cs",
+    "name": "Learning with Deep Neural Models",
+    "topics": [
+      {
+        "id": "cnn",
+        "name": "Convolution-based networks",
+        "desc": "Study neural architectures using convolutions as a basis for learning representations from data."
+      },
+      {
+        "id": "dl_advanced",
+        "name": "Further deep learning subjects",
+        "desc": "Explore advanced subjects that extend the foundational ideas of deep learning systems."
+      },
+      {
+        "id": "dl_ml_basics",
+        "name": "Features and learning fundamentals",
+        "desc": "Review fundamental machine learning concepts alongside the engineering of features for models."
+      },
+      {
+        "id": "dl_optimization",
+        "name": "Methods for optimization",
+        "desc": "Examine optimization methods used to improve the training of deep learning models."
+      },
+      {
+        "id": "dl_regularization",
+        "name": "Controlling model complexity",
+        "desc": "Study regularization approaches for controlling complexity in models trained using deep learning."
+      },
+      {
+        "id": "feedforward_networks",
+        "name": "Layered feedforward models",
+        "desc": "Examine deep networks that pass information forward through successive layers of computation."
+      },
+      {
+        "id": "gradient_learning",
+        "name": "Learning through gradients",
+        "desc": "Study how gradients guide the adjustment of model parameters during the learning process."
+      },
+      {
+        "id": "rnn",
+        "name": "Networks with recurrence",
+        "desc": "Examine neural architectures that use recurrent connections when learning from data sequences."
+      }
+    ]
+  },
+  {
+    "id": "CSX27",
+    "graph": "cs",
+    "name": "Connected Devices and Systems",
+    "topics": [
+      {
+        "id": "iot_applications",
+        "name": "Uses of connected devices",
+        "desc": "Survey applications of the Internet of Things across systems of connected devices."
+      },
+      {
+        "id": "iot_cloud_fog",
+        "name": "Cloud and fog for connected devices",
+        "desc": "Examine how cloud and fog computing support Internet of Things systems and applications."
+      },
+      {
+        "id": "iot_comm_tech",
+        "name": "Technologies for device communication",
+        "desc": "Study communication technologies that connect devices within the Internet of Things in this course."
+      },
+      {
+        "id": "iot_hardware",
+        "name": "Device sensing and control hardware",
+        "desc": "Examine sensors, actuators and processors as hardware components of connected device systems."
+      },
+      {
+        "id": "iot_protocols",
+        "name": "Protocols for connected devices",
+        "desc": "Study communication protocols used by devices in Internet of Things systems in this course."
+      }
+    ]
+  },
+  {
+    "id": "CSX10",
+    "graph": "cs",
+    "name": "Methods of Mathematical Optimization",
+    "topics": [
+      {
+        "id": "duality_theory",
+        "name": "Principles of duality",
+        "desc": "Study duality and the relationships between optimization problems and their associated dual formulations."
+      },
+      {
+        "id": "game_theory",
+        "name": "Strategic game analysis",
+        "desc": "Examine game theory as a framework for analyzing decisions made by interacting participants."
+      },
+      {
+        "id": "integer_programming",
+        "name": "Optimization with integer variables",
+        "desc": "Study programming formulations in which decision variables are constrained to take integer values."
+      },
+      {
+        "id": "linear_programming",
+        "name": "Linear optimization problems",
+        "desc": "Examine problems formulated using linear objectives and constraints in mathematical programming in this course."
+      },
+      {
+        "id": "optimization_for_ml",
+        "name": "Optimization foundations for intelligent learning",
+        "desc": "Introduce optimization principles relevant to artificial intelligence and machine learning methods in this course."
+      }
+    ]
+  },
+  {
+    "id": "CSX43",
+    "graph": "cs",
+    "name": "Computing for Data Analysis",
+    "topics": [
+      {
+        "id": "cda_compression",
+        "name": "Compressing information",
+        "desc": "Study methods for reducing the amount of data needed to represent information."
+      },
+      {
+        "id": "cda_interpretation",
+        "name": "Interpreting datasets",
+        "desc": "Examine how analytical results are interpreted to understand the information contained in data."
+      },
+      {
+        "id": "cda_models",
+        "name": "Models of data generation and analysis",
+        "desc": "Study mathematical models used to describe data formation and support its analysis."
+      },
+      {
+        "id": "cda_statistical_signal",
+        "name": "Statistics, signals and learning preparation",
+        "desc": "Examine statistical models, preprocessing for machine learning and the processing of signals."
+      }
+    ]
+  },
+  {
+    "id": "CSX49",
+    "graph": "cs",
+    "name": "Artificial Intelligence for Generation",
+    "topics": [
+      {
+        "id": "diffusion_attention",
+        "name": "Attention and diffusion in generation",
+        "desc": "Study diffusion approaches and attention mechanisms as components of generative models in this course."
+      },
+      {
+        "id": "gans",
+        "name": "Adversarial generation and DCGAN",
+        "desc": "Examine generative adversarial networks and DCGAN as approaches to generating data in this course."
+      },
+      {
+        "id": "genai_intro",
+        "name": "Fundamentals of generative systems",
+        "desc": "Introduce generative artificial intelligence and the central ideas behind systems that generate content."
+      },
+      {
+        "id": "gpt_basics",
+        "name": "Pretrained generative transformer models",
+        "desc": "Study generative pretrained transformers and their role in artificial intelligence systems in this course."
+      },
+      {
+        "id": "prompt_multimodal",
+        "name": "Multimodal generation and prompting",
+        "desc": "Examine prompt engineering alongside generative AI systems that work across multiple modalities."
+      },
+      {
+        "id": "vaes",
+        "name": "Variational encoding and decoding",
+        "desc": "Study variational autoencoders as a model family for generating data through learned representations."
+      }
+    ]
+  },
+  {
+    "id": "CSX54",
+    "graph": "cs",
+    "name": "Processing Information from Drones",
+    "topics": [
+      {
+        "id": "conops_risk",
+        "name": "Operational concepts and assessing risk",
+        "desc": "Examine concepts of operations and methods for assessing risks associated with drone activities."
+      },
+      {
+        "id": "drone_design_comms",
+        "name": "Drone systems and communications",
+        "desc": "Study the design of drones alongside the systems they use for communication."
+      },
+      {
+        "id": "drone_mission_planning",
+        "name": "Planning and controlling missions",
+        "desc": "Examine how drone missions are planned and controlled during their execution in this course."
+      },
+      {
+        "id": "geospatial_photogrammetry",
+        "name": "Photogrammetry and geographic information",
+        "desc": "Study geospatial data and photogrammetry in the context of processing drone information."
+      }
+    ]
+  },
+  {
+    "id": "CSX34",
+    "graph": "cs",
+    "name": "Searching for Information",
+    "topics": [
+      {
+        "id": "ir_advanced",
+        "name": "Advanced search and ranking",
+        "desc": "Study search, feedback, ranking and query expansion as advanced information retrieval topics."
+      },
+      {
+        "id": "ir_evaluation",
+        "name": "Evaluating retrieval effectiveness",
+        "desc": "Examine how the performance of information retrieval systems can be evaluated in this course."
+      },
+      {
+        "id": "ir_indexing",
+        "name": "Building search indexes",
+        "desc": "Study indexing as a way to organize information for subsequent retrieval in this course."
+      },
+      {
+        "id": "ir_models",
+        "name": "Core retrieval models",
+        "desc": "Examine fundamental models used to represent and retrieve information in search systems."
+      },
+      {
+        "id": "text_classification_ir",
+        "name": "Classifying textual documents",
+        "desc": "Study the assignment of text to categories within information retrieval contexts in this course."
+      }
+    ]
+  },
+  {
+    "id": "CSX21",
+    "graph": "cs",
+    "name": "Methods for Learning from Data",
+    "topics": [
+      {
+        "id": "classification",
+        "name": "Categorical prediction",
+        "desc": "This topic covers learning methods that assign observations to categories using available examples and features."
+      },
+      {
+        "id": "data_reduction_ensembles",
+        "name": "Reduction and combined learners",
+        "desc": "This topic covers reducing data and combining multiple learners to improve the learning process."
+      },
+      {
+        "id": "generalization",
+        "name": "Learning beyond examples",
+        "desc": "This topic covers how learned models generalise from observed examples to previously unseen cases."
+      },
+      {
+        "id": "regression",
+        "name": "Predicting continuous outcomes",
+        "desc": "This topic covers regression methods for learning relationships and predicting continuous values from data."
+      },
+      {
+        "id": "unsupervised_learning",
+        "name": "Learning without labels",
+        "desc": "This topic covers methods that discover patterns in data without relying on labelled examples."
+      }
+    ]
+  },
+  {
+    "id": "CSX57",
+    "graph": "cs",
+    "name": "Principles of Computing Security",
+    "topics": [
+      {
+        "id": "application_security_privacy",
+        "name": "Protecting applications and personal information",
+        "desc": "This topic covers security concerns in applications alongside the protection of personal information and privacy."
+      },
+      {
+        "id": "csec_intro",
+        "name": "Foundations of digital protection",
+        "desc": "This topic introduces fundamental concepts in computer security and privacy and their relationship to computing."
+      },
+      {
+        "id": "os_security",
+        "name": "Securing operating environments",
+        "desc": "This topic covers the security of operating systems and the protection of their computing environments."
+      },
+      {
+        "id": "program_security",
+        "name": "Protecting software",
+        "desc": "This topic covers security issues associated with computer programs and their protection against threats."
+      }
+    ]
+  },
+  {
+    "id": "CSX50",
+    "graph": "cs",
+    "name": "Statistical Approaches to Learning",
+    "topics": [
+      {
+        "id": "convexity_optimization",
+        "name": "Convexity in optimization",
+        "desc": "This topic covers convexity and its role in optimization methods used for statistical learning."
+      },
+      {
+        "id": "nonparametric_methods",
+        "name": "Distribution free approaches",
+        "desc": "This topic covers non-parametric methods that avoid relying on a fixed parametric model form."
+      },
+      {
+        "id": "other_learning_methods",
+        "name": "Additional learning approaches",
+        "desc": "This topic surveys other methods for learning from data within a statistical learning framework."
+      },
+      {
+        "id": "parametric_methods",
+        "name": "Model based approaches",
+        "desc": "This topic covers parametric methods that represent learning problems using models with specified parameters."
+      },
+      {
+        "id": "sparsity",
+        "name": "Sparse structures and many variables",
+        "desc": "This topic covers sparsity and the challenges presented by data with a high number of dimensions."
+      },
+      {
+        "id": "statistical_theory",
+        "name": "Foundations of statistics",
+        "desc": "This topic covers statistical theory that provides a foundation for methods of learning from data."
+      }
+    ]
+  },
+  {
+    "id": "CSX45",
+    "graph": "cs",
+    "name": "Evolutionary Search Methods",
+    "topics": [
+      {
+        "id": "binary_ga",
+        "name": "Genetic search using binary codes",
+        "desc": "This topic covers genetic algorithms that represent candidate solutions using binary coded structures during evolutionary search."
+      },
+      {
+        "id": "differential_evolution",
+        "name": "Evolution by differences",
+        "desc": "This topic covers differential evolution as an evolutionary approach to searching for solutions to problems."
+      },
+      {
+        "id": "ec_pso",
+        "name": "Swarm based search",
+        "desc": "This topic covers particle swarm optimization and its use of interacting particles to search for solutions."
+      },
+      {
+        "id": "real_coded_ga",
+        "name": "Genetic search using real values",
+        "desc": "This topic covers genetic algorithms that represent candidate solutions using real values during evolutionary search."
+      }
+    ]
+  },
+  {
+    "id": "CSX60",
+    "graph": "cs",
+    "name": "Investigation of Digital Evidence",
+    "topics": [
+      {
+        "id": "data_acquisition",
+        "name": "Acquiring digital data",
+        "desc": "This topic covers obtaining data for digital forensic investigation while preserving its value as evidence."
+      },
+      {
+        "id": "forensic_file_systems",
+        "name": "File systems across operating systems",
+        "desc": "This topic covers the file systems used by Windows and Linux in digital forensic investigations."
+      },
+      {
+        "id": "forensics_analysis_validation",
+        "name": "Examining and verifying evidence",
+        "desc": "This topic covers analysis of digital evidence and validation of the findings produced during investigation."
+      },
+      {
+        "id": "forensics_fundamentals",
+        "name": "Foundations of digital investigation",
+        "desc": "This topic introduces the fundamental concepts and practices involved in investigating digital evidence forensically."
+      },
+      {
+        "id": "forensics_tools",
+        "name": "Tools for digital investigation",
+        "desc": "This topic covers tools used to support the collection and examination of digital forensic evidence."
+      },
+      {
+        "id": "specialized_forensics",
+        "name": "Forensics across platforms",
+        "desc": "This topic covers forensic investigation of email, social media, mobile devices, cloud services and memory."
+      }
+    ]
+  },
+  {
+    "id": "CSX38",
+    "graph": "cs",
+    "name": "Multimedia Computing",
+    "topics": [
+      {
+        "id": "mm_compression",
+        "name": "Coding for compact storage",
+        "desc": "This topic covers compression methods used to reduce the amount of multimedia data requiring representation."
+      },
+      {
+        "id": "mm_delivery",
+        "name": "Storage and interactive delivery",
+        "desc": "This topic covers multimedia storage, networking and interactivity in the delivery and use of media."
+      },
+      {
+        "id": "mm_representation",
+        "name": "Representing media data",
+        "desc": "This topic covers ways in which multimedia data can be represented within computer based systems."
+      }
+    ]
+  },
+  {
+    "id": "CSX37",
+    "graph": "cs",
+    "name": "Analysis of Social Networks",
+    "topics": [
+      {
+        "id": "information_diffusion",
+        "name": "Spread of information",
+        "desc": "This topic covers how information diffuses through connections among members of a social network."
+      },
+      {
+        "id": "network_models",
+        "name": "Random networks and connectivity",
+        "desc": "This topic covers random graph models and the distributions describing the degrees of their nodes."
+      },
+      {
+        "id": "sn_intro",
+        "name": "Foundations of social networks",
+        "desc": "This topic introduces social networks and their representation as connections among people or other participants."
+      },
+      {
+        "id": "sn_node_metrics",
+        "name": "Measures and displays of nodes",
+        "desc": "This topic covers node metrics, ranking methods and visualisation techniques for examining social networks."
+      },
+      {
+        "id": "sn_processing",
+        "name": "Exploring and processing networks",
+        "desc": "This topic covers approaches to exploring social networks and processing their network data for analysis."
+      },
+      {
+        "id": "social_dynamics",
+        "name": "Changing opinions and connections",
+        "desc": "This topic covers opinion dynamics, evolving networks and the prediction of links between network members."
+      }
+    ]
+  },
+  {
+    "id": "CSX16",
+    "graph": "cs",
+    "name": "Organization of Computer Systems",
+    "topics": [
+      {
+        "id": "advanced_architectures",
+        "name": "Architectural advances",
+        "desc": "This topic covers advanced computer architectures and their organization beyond basic computer system designs."
+      },
+      {
+        "id": "arch_foundations",
+        "name": "Computing systems and instruction styles",
+        "desc": "This topic covers types of computers, RISC and CISC approaches, and basic system components."
+      },
+      {
+        "id": "arch_memory",
+        "name": "Memory caches and input output",
+        "desc": "This topic covers cache memory and the input and output subsystems used in computer architecture."
+      },
+      {
+        "id": "cpu_design",
+        "name": "Processor data paths and control",
+        "desc": "This topic covers the design of CPU datapaths and control units in computer systems."
+      },
+      {
+        "id": "mips_isa",
+        "name": "Programming with MIPS instructions",
+        "desc": "This topic covers assembly language programming using the MIPS instruction set and its computing model."
+      },
+      {
+        "id": "pipelining",
+        "name": "Instruction pipelines",
+        "desc": "This topic covers pipelining as a method of organizing instruction execution in computer architectures."
+      }
+    ]
+  },
+  {
+    "id": "CSX23",
+    "graph": "cs",
+    "name": "Computational Language Analysis",
+    "topics": [
+      {
+        "id": "information_extraction_tasks",
+        "name": "Extracting information from documents",
+        "desc": "This topic covers information extraction tasks and tasks concerned with the processing of documents."
+      },
+      {
+        "id": "nlp_basics",
+        "name": "Text processing foundations",
+        "desc": "This topic introduces natural language processing and the basic techniques used to process text."
+      },
+      {
+        "id": "nlp_generation_tasks",
+        "name": "Language generation and translation",
+        "desc": "This topic covers machine translation, question answering and the generation of natural language text."
+      },
+      {
+        "id": "semantics",
+        "name": "Meaning and latent themes",
+        "desc": "This topic covers semantics and topic models as approaches to representing meaning and themes in text."
+      },
+      {
+        "id": "sequence_tagging",
+        "name": "Tagging and sequence modelling",
+        "desc": "This topic covers POS tagging, NER and sequence models for analysing sequences of language tokens."
+      },
+      {
+        "id": "transformers_llm",
+        "name": "Neural models and transformers",
+        "desc": "This topic covers transformers and neural language models for learning patterns in natural language."
+      },
+      {
+        "id": "word_vectors",
+        "name": "Vector representations of words",
+        "desc": "This topic covers representing words as vectors for use in computational analysis of language."
+      }
+    ]
+  },
+  {
+    "id": "CSX14",
+    "graph": "cs",
+    "name": "Practical Computing Workshop",
+    "topics": [
+      {
+        "id": "android_advanced",
+        "name": "Further Android capabilities",
+        "desc": "This topic covers advanced features available when developing applications for the Android platform."
+      },
+      {
+        "id": "android_apps",
+        "name": "Creating Android apps",
+        "desc": "This topic covers the construction of applications for Android using its programming environment and features."
+      },
+      {
+        "id": "android_intro",
+        "name": "Getting started with Android",
+        "desc": "This topic introduces programming for Android and the basic concepts involved in Android development."
+      },
+      {
+        "id": "shell_advanced",
+        "name": "Advanced scripting for shells",
+        "desc": "This topic covers advanced shell scripting techniques for working with commands in a shell environment."
+      },
+      {
+        "id": "shell_intro",
+        "name": "Shell scripting foundations",
+        "desc": "This topic introduces shell scripting and the basics of writing scripts that run shell commands."
+      },
+      {
+        "id": "shell_practical",
+        "name": "Shell scripts in practice",
+        "desc": "This topic covers practical work writing and using shell scripts to perform tasks in a shell."
+      }
+    ]
+  },
+  {
+    "id": "CSX32",
+    "graph": "cs",
+    "name": "Statistical Analysis with Bayesian Methods",
+    "topics": [
+      {
+        "id": "bayesian_computation",
+        "name": "Computing for Bayesian inference",
+        "desc": "This topic covers computational methods used to carry out Bayesian analysis and obtain inferential results."
+      },
+      {
+        "id": "bayesian_foundations",
+        "name": "Probability and inference foundations",
+        "desc": "This topic covers basic probability concepts and inference as foundations for Bayesian data analysis."
+      },
+      {
+        "id": "hierarchical_models",
+        "name": "Models with hierarchical structure",
+        "desc": "This topic covers hierarchical models and their use in representing data across multiple levels."
+      },
+      {
+        "id": "model_checking_evaluation",
+        "name": "Assessing and checking models",
+        "desc": "This topic covers checking models and evaluating their performance in the context of Bayesian analysis."
+      },
+      {
+        "id": "multiparameter_models",
+        "name": "Models with multiple parameters",
+        "desc": "This topic covers Bayesian models involving multiple parameters and inference about those parameters from data."
+      },
+      {
+        "id": "single_parameter_models",
+        "name": "Models with one parameter",
+        "desc": "This topic covers Bayesian models involving a single parameter and inference about that parameter from data."
+      }
+    ]
+  },
+  {
+    "id": "CSX15",
+    "graph": "cs",
+    "name": "Data Analysis and Visual Communication",
+    "topics": [
+      {
+        "id": "analytics_lifecycle",
+        "name": "Analytics workflow",
+        "desc": "This topic covers the stages of a data analytics lifecycle from beginning to end."
+      },
+      {
+        "id": "da_clustering",
+        "name": "Discovering groups without labels",
+        "desc": "This topic covers unsupervised learning and clustering methods for finding groups in data."
+      },
+      {
+        "id": "da_eda_etl",
+        "name": "Exploration and data preparation",
+        "desc": "This topic covers exploratory analysis and ETL processes for preparing and examining data."
+      },
+      {
+        "id": "da_regression",
+        "name": "Modelling relationships by regression",
+        "desc": "This topic covers regression modelling for analysing relationships between variables in a dataset."
+      },
+      {
+        "id": "da_text_analytics",
+        "name": "Analysing written data",
+        "desc": "This topic covers text analytics and the analysis of information contained in textual data."
+      },
+      {
+        "id": "da_time_series",
+        "name": "Analysing observations over time",
+        "desc": "This topic covers time series analysis and methods for studying observations recorded over time."
+      },
+      {
+        "id": "da_visualization",
+        "name": "Visual tools and methods",
+        "desc": "This topic covers tools and techniques for visualising data and communicating analytical results."
+      }
+    ]
+  },
+  {
+    "id": "CSX40",
+    "graph": "cs",
+    "name": "Learning on Networks",
+    "topics": [
+      {
+        "id": "gml_generative",
+        "name": "Random and evolving graphs",
+        "desc": "This topic covers random networks, graph evolution and generative models of network structure."
+      },
+      {
+        "id": "gml_network_analysis",
+        "name": "Network measures and foundations",
+        "desc": "This topic covers graph fundamentals and metrics used to analyse the structure of networks."
+      },
+      {
+        "id": "graph_representation_learning",
+        "name": "Learning representations of graphs",
+        "desc": "This topic covers representation learning for individual nodes and whole graphs in network data."
+      },
+      {
+        "id": "spectral_graph_analysis",
+        "name": "Graph spectra",
+        "desc": "This topic covers spectral analysis of graphs and the information encoded in their spectra."
+      }
+    ]
+  },
+  {
+    "id": "MEX52",
+    "graph": "me",
+    "name": "Engineering Materials Failure Investigation",
+    "topics": [
+      {
+        "id": "analysis_failure_causes",
+        "name": "Investigating causes of breakdown",
+        "desc": "This topic covers analysis of the causes that lead engineering materials and components to fail."
+      },
+      {
+        "id": "applying_fracture_mechanics",
+        "name": "Using fracture mechanics to investigate failures",
+        "desc": "This topic covers applying fracture mechanics to the analysis of failures in engineering materials."
+      },
+      {
+        "id": "case_studies",
+        "name": "Examples of failure investigations",
+        "desc": "This topic covers case studies illustrating the analysis of failures in engineering materials and components."
+      },
+      {
+        "id": "common_practices_failure_analysis",
+        "name": "Failure investigation practices",
+        "desc": "This topic covers common practices used to analyse failures in engineering materials and components."
+      },
+      {
+        "id": "examination_fractured_components",
+        "name": "Inspecting broken parts",
+        "desc": "This topic covers examination of fractured components as part of an engineering failure investigation."
+      },
+      {
+        "id": "identification_failure_modes",
+        "name": "Recognising ways materials fail",
+        "desc": "This topic covers identification of failure modes in engineering materials and their associated components."
+      },
+      {
+        "id": "key_sources_of_failure",
+        "name": "Major origins of failure",
+        "desc": "This topic covers key sources of failure in engineering materials and their associated components."
+      },
+      {
+        "id": "tools_for_failure_analysis",
+        "name": "Investigation instruments",
+        "desc": "This topic covers tools used to investigate and analyse failures in engineering materials and components."
+      }
+    ]
+  },
+  {
+    "id": "MEX47",
+    "graph": "me",
+    "name": "Composite Materials: Mechanics and Manufacture",
+    "topics": [
+      {
+        "id": "composite_closed_mould_recycling_hybrids",
+        "name": "Closed mould manufacture and reuse",
+        "desc": "This topic covers closed mould manufacturing processes, recycling and hybrids in composite materials production."
+      },
+      {
+        "id": "composite_constituent_materials",
+        "name": "Constituents of composites",
+        "desc": "This topic covers the basic constituent materials used to form composite materials and their combinations."
+      },
+      {
+        "id": "composite_introduction_definitions",
+        "name": "Foundations of composites",
+        "desc": "This topic introduces composite materials and the definitions used to describe their basic characteristics."
+      },
+      {
+        "id": "composite_laminae_mechanics",
+        "name": "Lamina mechanics",
+        "desc": "This topic covers the mechanical behaviour of individual laminae used in composite material structures."
+      },
+      {
+        "id": "composite_laminated_plates",
+        "name": "Mechanics of composite laminates",
+        "desc": "This topic covers the mechanics governing laminated composites and their behaviour under applied loads."
+      },
+      {
+        "id": "composite_micromechanics",
+        "name": "Small scale composite mechanics",
+        "desc": "This topic covers micromechanics as a way to study behaviour at the constituent material scale."
+      },
+      {
+        "id": "composite_open_mould_curing",
+        "name": "Open mould manufacture and curing",
+        "desc": "This topic covers open mould manufacturing processes and curing in the production of composite materials."
+      },
+      {
+        "id": "composite_strength_failure",
+        "name": "Strength and criteria for failure",
+        "desc": "This topic covers theories describing the strength and failure of composite materials under loading."
+      }
+    ]
+  },
+  {
+    "id": "MEX40",
+    "graph": "me",
+    "name": "Introduction to Numerical Fluid Flow",
+    "topics": [
+      {
+        "id": "cfd_concepts_governing_equations",
+        "name": "Foundations of numerical fluid modelling",
+        "desc": "This topic introduces the concept of computational fluid dynamics and its use in studying fluid flow."
+      },
+      {
+        "id": "fdm_method",
+        "name": "Difference based discretisation",
+        "desc": "This topic covers the finite difference method as an approach used in computational fluid dynamics."
+      },
+      {
+        "id": "fvm_method",
+        "name": "Volume based discretisation",
+        "desc": "This topic covers the finite volume method as an approach used in computational fluid dynamics."
+      }
+    ]
+  },
+  {
+    "id": "MEX05",
+    "graph": "me",
+    "name": "Motion and Forces",
+    "topics": [
+      {
+        "id": "centre_of_gravity_moment_of_inertia",
+        "name": "Gravity centre and inertia",
+        "desc": "This topic covers the centre of gravity and moment of inertia of bodies in mechanics."
+      },
+      {
+        "id": "conservation_euler_eulerian_angles",
+        "name": "Energy conservation and Euler motion",
+        "desc": "This topic covers potential energy, conservation principles, Euler equations of motion and Eulerian angles."
+      },
+      {
+        "id": "kinematics_of_particles",
+        "name": "Particle motion",
+        "desc": "This topic covers the kinematics of particles, describing their motion without considering its causes."
+      },
+      {
+        "id": "kinetics_of_particles",
+        "name": "Forces and particle motion",
+        "desc": "This topic covers the kinetics of particles and the relationship between forces and motion."
+      },
+      {
+        "id": "kinetics_of_particle_system",
+        "name": "Dynamics of particle groups",
+        "desc": "This topic covers the kinetics of a system of particles and its collective motion."
+      },
+      {
+        "id": "spring_mass_dashpot_vibration",
+        "name": "Single degree vibration",
+        "desc": "This topic covers vibration of a single system consisting of a spring, mass and dashpot."
+      },
+      {
+        "id": "variational_lagrange_hamilton",
+        "name": "Variational mechanics",
+        "desc": "This topic covers variational principles, Lagrange's equation and Hamilton's principle in mechanics."
+      }
+    ]
+  },
+  {
+    "id": "MEX51",
+    "graph": "me",
+    "name": "Variational and Energy Approaches to Mechanics",
+    "topics": [
+      {
+        "id": "energy_methods_dynamics",
+        "name": "Energy based dynamic analysis",
+        "desc": "This topic covers energy methods used to analyse dynamic behaviour in problems of applied mechanics."
+      },
+      {
+        "id": "energy_methods_static_analysis",
+        "name": "Energy based static analysis",
+        "desc": "This topic covers energy methods used to analyse static behaviour in problems of applied mechanics."
+      },
+      {
+        "id": "fundamentals_energy_methods",
+        "name": "Foundations of energy approaches",
+        "desc": "This topic covers the fundamental concepts underlying the use of energy methods in applied mechanics."
+      },
+      {
+        "id": "introduction_mathematical_preliminaries",
+        "name": "Mathematical foundations",
+        "desc": "This topic introduces the mathematical preliminaries needed to study energy methods and variational principles."
+      },
+      {
+        "id": "variational_calculus",
+        "name": "Calculus of variations",
+        "desc": "This topic introduces variational calculus and its role in the study of applied mechanics."
+      }
+    ]
+  },
+  {
+    "id": "MEX26",
+    "graph": "me",
+    "name": "Engineering Computation Methods",
+    "topics": [
+      {
+        "id": "algebraic_equations_roots",
+        "name": "Solving algebraic equations",
+        "desc": "This topic covers numerical methods for solving algebraic equations and finding their roots in engineering."
+      },
+      {
+        "id": "approximation_and_errors",
+        "name": "Approximation and error",
+        "desc": "This topic introduces numerical approximation and the errors that arise in engineering calculations."
+      },
+      {
+        "id": "direct_linear_systems",
+        "name": "Direct solution of linear systems",
+        "desc": "This topic covers direct numerical methods for solving systems of linear equations in engineering."
+      },
+      {
+        "id": "iterative_linear_systems",
+        "name": "Iterative solution of linear systems",
+        "desc": "This topic covers iterative numerical methods for solving systems of linear equations in engineering."
+      },
+      {
+        "id": "numerical_differentiation_integration",
+        "name": "Numerical integration and differentiation",
+        "desc": "This topic covers numerical approaches to differentiation and integration for engineering analysis and computation."
+      },
+      {
+        "id": "ode_boundary_value_problems",
+        "name": "Boundary conditions for differential equations",
+        "desc": "This topic covers numerical solutions of ordinary differential equations formulated as boundary value problems."
+      },
+      {
+        "id": "ode_initial_value_problems",
+        "name": "Initial conditions for differential equations",
+        "desc": "This topic covers numerical solutions of ordinary differential equations formulated as initial value problems."
+      },
+      {
+        "id": "regression_interpolation",
+        "name": "Fitting and interpolating data",
+        "desc": "This topic covers regression, interpolation and curve fitting methods for representing relationships in data."
+      }
+    ]
+  },
+  {
+    "id": "MEX12",
+    "graph": "me",
+    "name": "Principles of Thermal Systems",
+    "topics": [
+      {
+        "id": "carnot_entropy_second_law",
+        "name": "Entropy and the Carnot cycle",
+        "desc": "This topic covers the second law through the Carnot cycle and the concept of entropy."
+      },
+      {
+        "id": "first_law",
+        "name": "Energy conservation in thermodynamics",
+        "desc": "This topic covers the first law of thermodynamics and its formulation of energy conservation."
+      },
+      {
+        "id": "ideal_gas_mixtures",
+        "name": "Ideal gas mixture properties",
+        "desc": "This topic covers the properties of mixtures composed of ideal gases in thermodynamic systems."
+      },
+      {
+        "id": "psychrometry",
+        "name": "Moist air properties",
+        "desc": "This topic introduces psychrometry and the study of the properties of moist air."
+      },
+      {
+        "id": "pure_substance_steam",
+        "name": "Pure substances including steam",
+        "desc": "This topic covers the properties of pure substances, including steam, in thermodynamic analysis."
+      },
+      {
+        "id": "second_law_applications",
+        "name": "Second law applications",
+        "desc": "This topic covers applications of the second law to the analysis of thermodynamic systems."
+      },
+      {
+        "id": "thermo_relations_third_law",
+        "name": "Third law and thermal relationships",
+        "desc": "This topic covers thermodynamic relations together with the third law and its implications."
+      },
+      {
+        "id": "thermo_systems_zeroth_law",
+        "name": "Systems and thermal equilibrium",
+        "desc": "This topic covers thermodynamic systems and the zeroth law governing the concept of thermal equilibrium."
+      }
+    ]
+  },
+  {
+    "id": "MEX42",
+    "graph": "me",
+    "name": "Vehicle Motion and Handling",
+    "topics": [
+      {
+        "id": "aerodynamic_effects",
+        "name": "Airflow effects on vehicles",
+        "desc": "This topic covers aerodynamic effects acting on a vehicle as it moves through air."
+      },
+      {
+        "id": "braking_performance",
+        "name": "Stopping performance",
+        "desc": "This topic covers vehicle braking performance and the behaviour involved in slowing a vehicle."
+      },
+      {
+        "id": "introduction_vehicle_dynamics",
+        "name": "Foundations of vehicle motion",
+        "desc": "This topic introduces vehicle dynamics and the principles used to study vehicle motion."
+      },
+      {
+        "id": "rider_excitation_comfort",
+        "name": "Rider inputs and comfort",
+        "desc": "This topic covers vehicle rider excitation and its relationship to the comfort of the rider."
+      },
+      {
+        "id": "rollover",
+        "name": "Vehicle rollover",
+        "desc": "This topic covers rollover behaviour of vehicles and its place in vehicle dynamics."
+      },
+      {
+        "id": "steering_cornering",
+        "name": "Cornering and steering",
+        "desc": "This topic covers steering systems and the behaviour of vehicles while negotiating corners."
+      },
+      {
+        "id": "suspension_ride",
+        "name": "Ride and suspension",
+        "desc": "This topic covers vehicle suspension and its relationship to ride behaviour during vehicle motion."
+      },
+      {
+        "id": "tire_models",
+        "name": "Models of tyres",
+        "desc": "This topic covers tire models used to represent tyre behaviour in vehicle dynamics analysis."
+      }
+    ]
+  },
+  {
+    "id": "MEX39",
+    "graph": "me",
+    "name": "Surface Interactions and Tribology",
+    "topics": [
+      {
+        "id": "friction_mechanisms",
+        "name": "Frictional behaviour",
+        "desc": "This topic covers friction and its role in the interaction between contacting surfaces."
+      },
+      {
+        "id": "lubrication_and_lubricants",
+        "name": "Lubricants and their use",
+        "desc": "This topic covers lubrication and the lubricants used to affect interactions between surfaces."
+      },
+      {
+        "id": "surface_characteristics",
+        "name": "Properties of surfaces",
+        "desc": "This topic covers surface characteristics relevant to the study of tribology and surface engineering."
+      },
+      {
+        "id": "tribology_applications",
+        "name": "Practical examples and uses",
+        "desc": "This topic covers applications and case studies in tribology and surface engineering practice."
+      },
+      {
+        "id": "tribology_introduction",
+        "name": "Tribology foundations",
+        "desc": "This topic introduces tribology and the study of interacting surfaces in relative motion."
+      },
+      {
+        "id": "wear_modes",
+        "name": "Material wear",
+        "desc": "This topic covers wear and the loss of material from surfaces during interaction."
+      }
+    ]
+  },
+  {
+    "id": "MEX46",
+    "graph": "me",
+    "name": "Cooling and Low Temperature Engineering",
+    "topics": [
+      {
+        "id": "capacity_control_techniques",
+        "name": "Controlling cooling capacity",
+        "desc": "This topic covers techniques for controlling the capacity of systems used for refrigeration."
+      },
+      {
+        "id": "cryocoolers",
+        "name": "Cryocooler fundamentals",
+        "desc": "This topic introduces cryocoolers and their role in achieving very low temperatures."
+      },
+      {
+        "id": "cryogenic_insulation_vacuum",
+        "name": "Insulation and vacuum at low temperatures",
+        "desc": "This topic covers cryogenic insulation and vacuum technology used in low temperature systems."
+      },
+      {
+        "id": "cryogenics_introduction_properties",
+        "name": "Cryogenics and cryogen properties",
+        "desc": "This topic introduces cryogenics and the properties of cryogens used at very low temperatures."
+      },
+      {
+        "id": "gas_liquefaction_systems",
+        "name": "Liquefying gases",
+        "desc": "This topic covers systems that liquefy gases as part of low temperature engineering."
+      },
+      {
+        "id": "gas_separation_storage_transport",
+        "name": "Separating and handling gases",
+        "desc": "This topic covers gas separation, storage and transportation in the context of cryogenic engineering."
+      },
+      {
+        "id": "refrigerants_overview",
+        "name": "Working fluids for refrigeration",
+        "desc": "This topic covers refrigerants and their role as working fluids in refrigeration applications."
+      },
+      {
+        "id": "refrigeration_systems",
+        "name": "Cooling system arrangements",
+        "desc": "This topic covers refrigeration systems and their use in producing cooling for applications."
+      }
+    ]
+  },
+  {
+    "id": "HSX67",
+    "graph": "econ",
+    "name": "Economics of Institutions",
+    "topics": [
+      {
+        "id": "inst_agri_contracts_welfare",
+        "name": "Agricultural contracts and welfare",
+        "desc": "This topic covers transaction costs and contracts in agriculture together with the welfare state."
+      },
+      {
+        "id": "inst_empirical",
+        "name": "Evidence on institutions",
+        "desc": "This topic covers empirical approaches to institutional economics and the study of institutions."
+      },
+      {
+        "id": "inst_firm_boundaries",
+        "name": "Origins and boundaries of firms",
+        "desc": "This topic covers why firms exist, including transaction costs, technology and strategic considerations."
+      },
+      {
+        "id": "inst_law_organization",
+        "name": "Legal and economic organisation",
+        "desc": "This topic covers relationships among law, economics and the organisation of economic activity."
+      },
+      {
+        "id": "inst_nie_property_rights",
+        "name": "New institutional thought and ownership",
+        "desc": "This topic covers the New Institutional Economics and the role of property rights within it."
+      },
+      {
+        "id": "inst_norms_contracts",
+        "name": "Contracts and social norms",
+        "desc": "This topic covers norms and contracts as institutions shaping relationships among economic actors."
+      },
+      {
+        "id": "inst_organization_bureaucracy_state",
+        "name": "Bureaucracy, state and economic organisation",
+        "desc": "This topic covers economic organisation, bureaucracy and the role of the state in institutions."
+      },
+      {
+        "id": "inst_regulation",
+        "name": "Regulatory institutions",
+        "desc": "This topic covers regulation as an institutional aspect of economic activity and organisation."
+      }
+    ]
+  },
+  {
+    "id": "HSX71",
+    "graph": "econ",
+    "name": "Designing Economic Mechanisms",
+    "topics": [
+      {
+        "id": "mech_gibbard_satterthwaite",
+        "name": "Voting impossibility and restricted domains",
+        "desc": "This topic covers the Gibbard-Satterthwaite theorem and the role of restricting the domain."
+      },
+      {
+        "id": "mech_intro_social_choice",
+        "name": "Social choice and mechanism foundations",
+        "desc": "This topic introduces mechanism design and social choice as approaches to collective decisions."
+      },
+      {
+        "id": "mech_optimal_multi_agent",
+        "name": "Optimal mechanisms across agent counts",
+        "desc": "This topic covers optimal mechanisms involving one agent and mechanisms involving many agents."
+      },
+      {
+        "id": "mech_optimal_single_object",
+        "name": "Single object allocation and affine maximizers",
+        "desc": "This topic covers affine maximizers and optimal mechanisms for allocating a single object."
+      },
+      {
+        "id": "mech_transfers_task_sharing",
+        "name": "Sharing tasks and transfers",
+        "desc": "This topic covers task sharing, the uniform rule and mechanisms that use transfers."
+      },
+      {
+        "id": "mech_vcg",
+        "name": "Applications of VCG",
+        "desc": "This topic covers the VCG mechanism and its applications in the design of mechanisms."
+      }
+    ]
+  },
+  {
+    "id": "HSX52",
+    "graph": "econ",
+    "name": "Economics of Health and Care",
+    "topics": [
+      {
+        "id": "health_demand_for_care",
+        "name": "Seeking medical care",
+        "desc": "This topic covers the demand for health care and factors associated with seeking care."
+      },
+      {
+        "id": "health_economics_overview",
+        "name": "Health economics foundations",
+        "desc": "This topic surveys health economics and its application to health and medical care."
+      },
+      {
+        "id": "health_epidemiology_morbidity",
+        "name": "Disease patterns and morbidity change",
+        "desc": "This topic covers epidemiology and the transition in patterns of morbidity over time."
+      },
+      {
+        "id": "health_gender_and_health",
+        "name": "Health and gender",
+        "desc": "This topic covers the relationship between gender and health within the study of health economics."
+      },
+      {
+        "id": "health_indian_health_market",
+        "name": "Health and markets in India",
+        "desc": "This topic covers India's experience with health status and the market for health care."
+      },
+      {
+        "id": "health_insurance",
+        "name": "Insurance and uncertainty",
+        "desc": "This topic covers uncertainty, moral hazard and social insurance in the context of health insurance."
+      },
+      {
+        "id": "health_providers_of_care",
+        "name": "Medical care suppliers",
+        "desc": "This topic covers providers of medical care and their role in the health system."
+      },
+      {
+        "id": "health_provision_public_private",
+        "name": "Private and public care delivery",
+        "desc": "This topic covers the provision of health care by public and private providers."
+      }
+    ]
+  },
+  {
+    "id": "HSX53",
+    "graph": "econ",
+    "name": "Strategic Interaction",
+    "topics": [
+      {
+        "id": "extensive_form_solution_concepts",
+        "name": "Solving games in extensive form",
+        "desc": "This topic covers solution concepts used to analyse games represented in extensive form."
+      },
+      {
+        "id": "imperfect_information_equilibrium_concepts",
+        "name": "Equilibria under imperfect information",
+        "desc": "This topic covers equilibrium concepts for games in which players have imperfect information."
+      },
+      {
+        "id": "incomplete_information_asymmetric_information",
+        "name": "Asymmetric and incomplete information",
+        "desc": "This topic covers games with incomplete information and the role of asymmetric information."
+      },
+      {
+        "id": "repeated_games_reputation",
+        "name": "Repeated interaction and reputation",
+        "desc": "This topic covers repeated games, bargaining and the formation of reputation through repeated interaction."
+      },
+      {
+        "id": "static_games_complete_information",
+        "name": "Static games with complete information",
+        "desc": "This topic covers solution concepts for static games where players have complete information."
+      },
+      {
+        "id": "static_games_incomplete_information",
+        "name": "Static games with incomplete information",
+        "desc": "This topic covers solution concepts for static games where players have incomplete information."
+      }
+    ]
+  },
+  {
+    "id": "HSX72",
+    "graph": "econ",
+    "name": "Financial Markets and Derivatives",
+    "topics": [
+      {
+        "id": "black_scholes_valuation",
+        "name": "Valuation using Black-Scholes",
+        "desc": "This topic covers the Black-Scholes approach to the valuation of financial derivatives and options."
+      },
+      {
+        "id": "derivative_market_intro",
+        "name": "Foundations of derivatives markets",
+        "desc": "This topic introduces markets for derivatives and the basic concepts used to describe them."
+      },
+      {
+        "id": "discounting_time_value",
+        "name": "Money across time",
+        "desc": "This topic covers discounting and the time value of money in financial decisions."
+      },
+      {
+        "id": "forward_futures_markets",
+        "name": "Markets for forwards and futures",
+        "desc": "This topic covers forward and futures markets and the contracts traded within them."
+      },
+      {
+        "id": "greeks_and_dynamic_hedging",
+        "name": "Dynamic hedging and sensitivities",
+        "desc": "This topic covers the Greeks and dynamic hedging in the management of derivative positions."
+      },
+      {
+        "id": "interest_rate_swaps",
+        "name": "Swaps based on interest rates",
+        "desc": "This topic covers interest rate swaps and related topics in financial derivative markets."
+      },
+      {
+        "id": "plain_vanilla_options_strategies",
+        "name": "Basic options and strategies",
+        "desc": "This topic covers plain vanilla options and basic strategies involving those options in markets."
+      }
+    ]
+  },
+  {
+    "id": "HSX37",
+    "graph": "econ",
+    "name": "Multivariate Statistics and Econometric Foundations",
+    "topics": [
+      {
+        "id": "clustering_distance_ordination",
+        "name": "Groups, distances and ordination",
+        "desc": "This topic covers clustering, distance based methods and ordination in multivariate data analysis."
+      },
+      {
+        "id": "discrimination_classification",
+        "name": "Classification and discrimination",
+        "desc": "This topic covers discrimination and classification as methods for assigning multivariate observations to groups."
+      },
+      {
+        "id": "factor_and_canonical_analysis",
+        "name": "Factors and canonical relationships",
+        "desc": "This topic covers factor analysis and canonical correlation analysis for investigating multivariate relationships."
+      },
+      {
+        "id": "inference_mean_vector",
+        "name": "Inference for a mean vector",
+        "desc": "This topic covers statistical inferences about a mean vector in multivariate data analysis."
+      },
+      {
+        "id": "manova_several_means",
+        "name": "Comparing multivariate means",
+        "desc": "This topic covers comparison of several multivariate means using ANOVA and MANOVA methods."
+      },
+      {
+        "id": "multivariate_normal_distribution",
+        "name": "Normal distributions in multiple dimensions",
+        "desc": "This topic covers the multivariate normal distribution and its use in multivariate statistical analysis."
+      },
+      {
+        "id": "principal_components",
+        "name": "Principal component methods",
+        "desc": "This topic covers principal components as a method for analysing structure in multivariate data."
+      },
+      {
+        "id": "regression_simple_multiple_multivariate",
+        "name": "Linear regression across settings",
+        "desc": "This topic covers simple, multiple and multivariate linear regression models for studying relationships among variables."
+      }
+    ]
+  },
+  {
+    "id": "HSX57",
+    "graph": "econ",
+    "name": "Macroeconomic Theory: Advanced Topics",
+    "topics": [
+      {
+        "id": "dynamic_economies_dynamic_programming_growth",
+        "name": "Growth and dynamic programming",
+        "desc": "This topic covers dynamic programming and growth as tools for studying dynamic economies."
+      },
+      {
+        "id": "dynamic_economies_search_efficiency_wages",
+        "name": "Efficiency wages and search",
+        "desc": "This topic covers search and efficiency wages as tools for studying dynamic economies."
+      },
+      {
+        "id": "equilibrium_unemployment_theory",
+        "name": "Unemployment in equilibrium",
+        "desc": "This topic covers equilibrium unemployment theory and its treatment of unemployment in the economy."
+      },
+      {
+        "id": "inequality_in_macroeconomy",
+        "name": "Macroeconomic inequality",
+        "desc": "This topic covers inequality in the macroeconomy and its place in macroeconomic analysis."
+      },
+      {
+        "id": "self_insurance_incomplete_markets",
+        "name": "Incomplete markets and self insurance",
+        "desc": "This topic covers self insurance and incomplete markets in the analysis of the macroeconomy."
+      }
+    ]
+  },
+  {
+    "id": "HSX50",
+    "graph": "econ",
+    "name": "Economic Literature and Seminar Practice",
+    "topics": [
+      {
+        "id": "econ_empirical_reading",
+        "name": "Reading empirical research",
+        "desc": "This topic covers how to read empirical economics and interpret evidence presented in economic research."
+      },
+      {
+        "id": "econ_group_meaning_making",
+        "name": "Collective discussion and meaning",
+        "desc": "This topic covers group discussion and the development of shared meaning in a seminar."
+      },
+      {
+        "id": "econ_higher_order_thinking",
+        "name": "Applying, analysing and creating",
+        "desc": "This topic covers analysis, application and creation as higher order activities in economic learning."
+      },
+      {
+        "id": "econ_model_reading",
+        "name": "Interpreting economic models",
+        "desc": "This topic covers reading economic models and understanding their role in economic analysis."
+      },
+      {
+        "id": "econ_reflective_learning",
+        "name": "Reflection on seminar learning",
+        "desc": "This topic covers reflecting on the learning experience and progress made during the seminar."
+      },
+      {
+        "id": "econ_seminal_works_critique",
+        "name": "Assessing influential works",
+        "desc": "This topic covers critical evaluation of seminal works in economics and their contributions."
+      },
+      {
+        "id": "econ_seminar_leadership",
+        "name": "Guiding a seminar",
+        "desc": "This topic covers leading a seminar and guiding discussion of economic ideas with participants."
+      },
+      {
+        "id": "econ_seminar_writing",
+        "name": "Economic writing",
+        "desc": "This topic covers writing about economics and communicating economic ideas in written form."
+      }
+    ]
+  },
+  {
+    "id": "HSX44",
+    "graph": "econ",
+    "name": "Time Series Econometrics",
+    "topics": [
+      {
+        "id": "arma_box_jenkins_model_selection",
+        "name": "ARIMA and selecting models",
+        "desc": "This topic covers AR and MA models, Box-Jenkins ARIMA, and AIC and SBI selection criteria."
+      },
+      {
+        "id": "difference_differential_realizations",
+        "name": "Equations and stochastic realisations",
+        "desc": "This topic covers difference and differential equations together with realisations and ensembles of processes."
+      },
+      {
+        "id": "granger_cointegration_ecm",
+        "name": "Causality and error correction",
+        "desc": "This topic covers Granger causality, cointegration and ECM in the analysis of time series."
+      },
+      {
+        "id": "stationarity_unit_root_tests",
+        "name": "Stationarity, breaks and tests",
+        "desc": "This topic covers stationarity, unit root tests, structural breaks and the PP test."
+      },
+      {
+        "id": "var_impulse_response",
+        "name": "Vector autoregression and responses",
+        "desc": "This topic covers the VAR model and impulse response functions in time series analysis."
+      },
+      {
+        "id": "volatility_arch_garch",
+        "name": "Modelling changing volatility",
+        "desc": "This topic covers volatility models including ARCH, GARCH and their variants for time series."
+      }
+    ]
+  },
+  {
+    "id": "HSX56",
+    "graph": "econ",
+    "name": "Economic Analysis of Business Law",
+    "topics": [
+      {
+        "id": "contract_economics",
+        "name": "Contracts in economic theory",
+        "desc": "This topic covers an economic theory of contracts and the role of agreements in economic activity."
+      },
+      {
+        "id": "crime_punishment_economics",
+        "name": "Economics of offences and penalties",
+        "desc": "This topic covers crime and punishment from the perspective of economic analysis and incentives."
+      },
+      {
+        "id": "law_econ_introduction",
+        "name": "Foundations of economic legal analysis",
+        "desc": "This topic introduces the relationship between law and economics and the economic analysis of legal issues."
+      },
+      {
+        "id": "legal_institutions_rules",
+        "name": "Legal rules and vocabulary",
+        "desc": "This topic covers legal institutions, rules and terminology used in the study of law."
+      },
+      {
+        "id": "legal_process_why_sue",
+        "name": "Litigation and legal procedure",
+        "desc": "This topic covers why parties sue and the legal process through which disputes proceed."
+      },
+      {
+        "id": "property_economics",
+        "name": "Ownership in economic theory",
+        "desc": "This topic covers an economic theory of property and the role of ownership in economic activity."
+      },
+      {
+        "id": "tort_economics",
+        "name": "Economics of civil wrongs",
+        "desc": "This topic covers an economic theory of tort law and its treatment of civil wrongs."
+      }
+    ]
+  }
+]
