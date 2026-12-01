@@ -21,7 +21,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SEED = ROOT / "seed_data" / "kg"
 OUT = HERE / "releases"
-BANK_FILES = ("kg_questions", "kg_answers", "kg_answer_grading")
+# hints are part of a version, so a replay uses the hints a student saw (T048)
+BANK_FILES = ("kg_questions", "kg_answers", "kg_answer_grading", "kg_hints")
 OBJECTIVE = ("mcq", "msq", "numeric")
 NOT_BUILT = ["G2", "G5", "G6", "G7", "G8", "G9"]
 
@@ -161,14 +162,20 @@ def write():
     m = manifest(n + 1)
     if last and json.loads(last.read_text(encoding="utf-8"))["bank_sha"] == m["bank_sha"]:
         print(f"bank unchanged since {last.name}: no new release")
+        readiness(m)
         return 0
     OUT.mkdir(exist_ok=True)
     p = OUT / f"bank_v{n + 1}.json"
     p.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"{p.relative_to(ROOT)}: {m['tiers']}, gates {json.dumps({k: v for k, v in m['gates'].items() if isinstance(v, dict)})}")
+    readiness(m)
+    return 0
+
+
+def readiness(m):
+    """R-027: per goal, how many of its units have 3 or more machine-checked questions."""
     for gl in m["go_no_go"]["goals"]:
         print(f"  {gl['goal']}: {gl['units_with_3_machine_checked']}/{gl['units']} units ready ({gl['share']:.0%})")
-    return 0
 
 
 if __name__ == "__main__":
