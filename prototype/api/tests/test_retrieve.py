@@ -191,9 +191,11 @@ def test_find_skill_matches_words_not_substrings():
     assert retrieve.find_skill(["cs"], "verilog how do i test my module") is not None
     assert retrieve.find_skill(["cs"], "") is None
     assert retrieve.find_skill(["cs"], "zzzqqq") is None
-    sk = _q("SELECT s.id, s.aliases FROM kg_skills s JOIN kg_nodes n ON n.id = s.id AND n.graph = 'cs' "
-            "WHERE cardinality(s.aliases) > 0 ORDER BY s.id LIMIT 1")[0]
-    assert sk["id"] in {r["id"] for r in retrieve.find_skills(["cs"], sk["aliases"][0], 5)}  # an alias finds its skill
+    assert retrieve.find_skill(["cs"], "verilognotaword") is None
+    assert retrieve.find_skills(["cs"], "verilognotaword") == []
+    # This real alias must win over the many skills whose titles merely contain "algorithm".
+    assert retrieve.find_skills(["cs"], "A star algorithm", 1)[0]["id"] == "a_star_search"
+    assert retrieve.find_skill(["cs"], "  A STAR ALGORITHM  ") == "a_star_search"
 
 
 # ---- L6: course facts ----
@@ -212,13 +214,11 @@ def test_course_facts_come_from_kg_courses_with_the_course_as_source():
 # ---- L8: past papers ----
 
 def test_past_questions_carry_exam_and_year_sources():
-    skill = _q("""SELECT e.dst FROM kg_edges e JOIN kg_questions q ON q.id = e.src AND q.source = 'pyq'
-                  JOIN kg_question_sources s ON s.question_id = q.id AND s.year IS NOT NULL AND s.exam IN ('ESE', 'MSE')
-                  JOIN kg_nodes n ON n.id = e.dst AND n.graph = 'cs' WHERE e.type = 'tests' LIMIT 1""")[0]["dst"]
-    qs = retrieve.past_questions(["cs"], skill, 5)
+    # This skill has cited past papers below many higher-ranked generated practice questions.
+    qs = retrieve.past_questions(["cs"], "recurrence_from_code", 5)
     assert qs and all(q["source"] in ("pyq", "tutorial", "assignment") for q in qs)
-    assert all(q["sources"][0]["recorded"] and q["sources"][0]["number"] for q in qs)
-    assert any(q["sources"][0]["exam"] in ("ESE", "MSE") and q["sources"][0]["year"] for q in qs)
+    assert all(q["sources"][0]["recorded"] and q["sources"][0]["number"] and q["sources"][0]["doc_sha"] for q in qs)
+    assert ("MSE", 2025, "3") in {(s["exam"], s["year"], s["number"]) for q in qs for s in q["sources"]}
     assert retrieve.asks_past_questions("any past papers on binary trees?")
     assert not retrieve.asks_past_questions("what is a binary tree")
 
