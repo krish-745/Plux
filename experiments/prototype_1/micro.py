@@ -266,7 +266,7 @@ def bridge(micro: str, kg: KnowledgeGraph, s: SkillKTState, fresh: bool = False)
     quiz = [r for r in quiz if r.format in CHECK_FORMATS] or quiz
     start = s.assessments_taken % len(quiz) if quiz else 0
     pick = quiz[start:] + quiz[:start]
-    if fresh:  # a review (I-502 #4): questions not yet passed on this topic first, then the rest in the same order
+    if fresh:  # prerequisite checks and fresh reviews prefer unpassed items within the same rotation
         pick = [r for r in pick if r.id not in s.passed_items] + [r for r in pick if r.id in s.passed_items]
     pick = pick[:left]
     items = [
@@ -380,7 +380,7 @@ def build_week(
                 held.append({"micro": k, "waiting_on": waiting[k]})
                 continue
             due = bridge_due(states[k])
-            b = bridge(k, kg, states[k]) if due else bundle(k, kg, profile, reason)
+            b = bridge(k, kg, states[k], fresh=True) if due else bundle(k, kg, profile, reason)
             if reason == "COURSE_PATH":
                 b["course"] = serves[k]
                 if not due:  # T043: the prerequisites' grades change the time, never the check
@@ -403,7 +403,7 @@ def build_week(
     # checks come inside that course's own share (step 4), ahead of its lessons
     for k in [] if own else goal_needed:
         if bridge_due(states[k]) and k not in on_a_path and k not in behind_a_fix:
-            add(k, bridge(k, kg, states[k]))
+            add(k, bridge(k, kg, states[k], fresh=True))
     # 2. and 3. prescribed paths are sequences of their own, so their blocks are not held by T3
     def repair(side_paths: list[tuple[str, list[str]]], cap: int, course_of=None) -> None:
         """Repair paths in order while they stay under cap; a path cut short continues next week."""

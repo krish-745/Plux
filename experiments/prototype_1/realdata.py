@@ -211,13 +211,13 @@ def question_minutes(node: dict, medians: dict[str, float]) -> tuple[int, str]:
     return max(MIN_QUESTION_MINUTES, round(marks * MINUTES_PER_MARK)), basis
 
 
-def load_external(graph_dir: str = "cs") -> dict:
+def load_external(graph_dir: str = "cs", *, root: Path | None = None) -> dict:
     """External material (stream 4, D016): `<graph>/ext/`. Returns learning resources (by skill), the skills only the
     external areas define (with their prerequisites), and each goal's external targets from `goals.json`.
     Empty when the graph has no `ext/` folder."""
     from experiments.kg import kglib
 
-    root = kglib.BASE / graph_dir
+    root = root if root is not None else kglib.BASE / graph_dir
     if not (root / "ext").is_dir():
         return {"learning": [], "ext_skills": [], "ext_goal_targets": {}}
     skills: dict[str, dict] = {}
@@ -265,6 +265,7 @@ def build_seed(
     goals_from: str = "kg",
     slots: dict[str, str] | None = None,
     external: bool = True,
+    external_root: Path | None = None,
 ) -> dict:
     """A full prototype seed from stream 4's graph: leaves, courses, resources and journey goals.
 
@@ -394,7 +395,7 @@ def build_seed(
         goals.append(
             dict(id=gid, name=GOAL_NAMES[gid], targets={lf: GOAL_LEVEL for lf in wts}, weights=dict(wts), milestones=[])
         )
-    ext = load_external() if external else {"learning": [], "ext_skills": [], "ext_goal_targets": {}}
+    ext = load_external(root=external_root) if external else {"learning": [], "ext_skills": [], "ext_goal_targets": {}}
     # a learning resource for a skill the graph knows (a CSE leaf or an external skill); anything else is dropped
     known = leafset | {s["id"] for s in ext["ext_skills"]}
     ext["learning"] = [r for r in ext["learning"] if r["skill"] in known]

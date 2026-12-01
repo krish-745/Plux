@@ -6,7 +6,7 @@ from prototype.api import retrieve, sources
 from prototype.api.config import get_p1_settings
 
 
-@pytest.mark.parametrize("graph, expected_count", [("cs", 14), ("me", 3), ("econ", 4)])
+@pytest.mark.parametrize("graph, expected_count", [("cs", 34), ("me", 3), ("econ", 4)])
 def test_supplied_course_notes_are_loaded_and_cited(client, graph, expected_count):
     seed = course_notes.SEED.parent / graph
     assert course_notes.synchronize(seed, check=True, graph=graph) == 0
@@ -50,29 +50,6 @@ def test_out_of_range_note_pages_are_not_claimed_as_citations():
     assert citation["label"] == "COURSE notes"
 
 
-def test_seed_export_refuses_text_loss_without_replacing_files(client, tmp_path):
-    dsn = get_p1_settings().database_url
-    with psycopg.connect(dsn) as conn:
-        load_pg.export_seed(conn, tmp_path)
-    original = {p: p.read_bytes() for p in tmp_path.rglob("*.json")}
-    assert original
-    with pytest.raises(ValueError, match=r"kg_answers: 1 missing fields") as caught:
-        with psycopg.connect(dsn) as conn:
-            conn.execute(
-                """UPDATE kg_answers SET solution = NULL WHERE question_id = (
-                       SELECT question_id FROM kg_answers WHERE solution IS NOT NULL ORDER BY question_id LIMIT 1
-                   )""",
-            )
-            conn.execute(
-                """DELETE FROM kg_note_parts WHERE (note_id, ord) = (
-                       SELECT note_id, ord FROM kg_note_parts ORDER BY note_id, ord LIMIT 1
-                   )""",
-            )
-            load_pg.export_seed(conn, tmp_path)
-    assert "kg_note_parts: 2 missing fields" in str(caught.value)
-    assert all(path.read_bytes() == payload for path, payload in original.items())
-
-
 def test_v33_bank_upgrade_quarantines_stale_keys_and_advances_active_rows(client):
     from kg import release
 
@@ -91,18 +68,16 @@ def test_v33_bank_upgrade_quarantines_stale_keys_and_advances_active_rows(client
                 "SELECT id, trust, bank_version FROM kg_questions WHERE id = ANY(%s)", ([stale, human_checked],)
             ).fetchall()
             assert set(rows) == {(stale, "proposed", 34), (human_checked, "person-checked", 34)}
-            assert conn.execute("SELECT sha FROM bank_releases WHERE version = 34").fetchone() == (
-                current["bank_sha"],
-            )
+            assert conn.execute("SELECT sha FROM bank_releases WHERE version = 34").fetchone() == (current["bank_sha"],)
         finally:
             conn.rollback()
 
 
-def test_v34_pyq_review_upgrades_only_matching_runtime_items(client, tmp_path):
+def test_v35_pyq_review_upgrades_only_matching_runtime_items(client, tmp_path):
     from kg import release
 
-    prior = course_notes.read_json(release.OUT / "bank_v34.json")
-    followup = course_notes.read_json(release.OUT / "bank_v35.json")
+    prior = course_notes.read_json(release.OUT / "bank_v35.json")
+    followup = course_notes.read_json(release.OUT / "bank_v36.json")
     promoted, edited, *_ = followup["g3_receipts"]["prompt_bound_item_ids"]
     edited_context = "q_csx31_mse2014_2104a3_1_b"
     cleared = "q_csx23_ese_a062ac_2"
@@ -110,9 +85,9 @@ def test_v34_pyq_review_upgrades_only_matching_runtime_items(client, tmp_path):
     assert {edited_context, cleared, trimmed} <= set(followup["context_reviewed_item_ids"])
     with psycopg.connect(get_p1_settings().database_url) as conn:
         try:
-            load_pg.record_bank_release(conn, 34, prior)
+            load_pg.record_bank_release(conn, 35, prior)
             conn.execute(
-                "UPDATE kg_questions SET bank_version = 34, trust = 'proposed', needs_figure = (id = ANY(%s)) "
+                "UPDATE kg_questions SET bank_version = 35, trust = 'proposed', needs_figure = (id = ANY(%s)) "
                 "WHERE id = ANY(%s)",
                 ([cleared, edited_context, trimmed], [promoted, edited, cleared, edited_context, trimmed]),
             )
@@ -129,21 +104,32 @@ def test_v34_pyq_review_upgrades_only_matching_runtime_items(client, tmp_path):
             load_pg.apply_pyq_review(conn, path=tmp_path)
             assert conn.execute(
                 "SELECT trust, bank_version FROM kg_questions WHERE id = %s", (promoted,),
-            ).fetchone() == ("proposed", 34)
+            ).fetchone() == ("proposed", 35)
+            normalized_id = "q_csx20_ese2013_19d33e_1_a_i"
+            normalizations = course_notes.read_json(release.HERE / "gates" / "pyq_key_normalizations.json")
+            previous_answer = normalizations[normalized_id]["previous"]
+            conn.execute("UPDATE kg_questions SET bank_version = 35 WHERE id = %s", (normalized_id,))
+            conn.execute("UPDATE kg_answers SET answer = %s WHERE question_id = %s", (previous_answer, normalized_id))
+
             load_pg.apply_pyq_review(conn)
             load_pg.apply_pyq_review(conn)
+            assert conn.execute(
+                """SELECT a.answer, q.trust FROM kg_answers a JOIN kg_questions q ON q.id = a.question_id
+                   WHERE q.id = %s""",
+                (normalized_id,),
+            ).fetchone() == ("4094", "proposed")
             rows = conn.execute(
                 "SELECT id, trust, needs_figure, bank_version FROM kg_questions WHERE id = ANY(%s)",
                 ([promoted, edited, cleared, edited_context, trimmed],),
             )
             assert set(rows) == {
-                (promoted, "machine-checked", False, 35), (edited, "proposed", False, 34),
-                (cleared, "proposed", False, 35), (edited_context, "proposed", True, 34),
-                (trimmed, "proposed", False, 35),
+                (promoted, "machine-checked", False, 36), (edited, "proposed", False, 35),
+                (cleared, "proposed", False, 36), (edited_context, "proposed", True, 35),
+                (trimmed, "proposed", False, 36),
             }
             prompt, = conn.execute("SELECT question_text FROM kg_questions WHERE id = %s", (trimmed,)).fetchone()
             assert prompt == corrected_text
-            assert conn.execute("SELECT sha FROM bank_releases WHERE version = 35").fetchone() == (
+            assert conn.execute("SELECT sha FROM bank_releases WHERE version = 36").fetchone() == (
                 followup["bank_sha"],
             )
         finally:

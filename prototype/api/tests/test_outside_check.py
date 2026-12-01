@@ -154,3 +154,32 @@ def test_pending_check_cannot_be_graded_after_question_becomes_ineligible(client
         with db.cursor() as cur:
             cur.execute("UPDATE kg_questions SET trust = %s, needs_figure = %s WHERE id = %s",
                         (old["trust"], old["needs_figure"], item_id))
+
+
+def test_mechanical_software_priority_uses_active_bank(client):
+    sid = "N01"
+    base = f"/api/students/{sid}"
+    _set_goal(client, sid, "GOAL_SDE")
+    me_plan = _ok(client.get(f"{base}/plan/week"))
+    assert retrieve.graphs_for(world().profile(sid)) == ["me", "cs"]
+    coverage = _ok(client.get("/api/admin/coverage"))["mechanical_software"]
+    assert coverage["ready_units"] == coverage["priority_units"] == 61, [
+        row for row in coverage["skills"] if row["questions"] < 3
+    ]
+    assert sum(row["path"] == "outside" for row in coverage["skills"]) == 47
+    offered = {step["skill"]: step for step in me_plan["outside"]}
+    priority = {row["skill"] for row in coverage["skills"] if row["path"] == "outside"}
+    skill = next(iter(sorted(offered.keys() & priority)))
+    assert offered[skill]["check_available"]
+    outside_week = f"{base}/outside/{skill}/check"
+    before = world().store.events(sid)
+    issued = _ok(client.post(outside_week))
+    assert issued["status"] == "question"
+    _, right = _answers(issued["attempt_id"], issued["question"]["options"])
+    result = _ok(client.post(f"{outside_week}/answer", json={"attempt_id": issued["attempt_id"], "response": right}))
+    assert result["checked"]
+    refreshed = _ok(client.get(f"{base}/plan/week"))["outside"]
+    assert next(step for step in refreshed if step["skill"] == skill)["checked"]
+    assert world().store.events(sid) == before
+    unoffered = next(iter(sorted(priority - offered.keys())))
+    assert client.post(f"{base}/outside/{unoffered}/check").status_code == 404

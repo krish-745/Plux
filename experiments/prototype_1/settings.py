@@ -55,6 +55,8 @@ PRESETS: dict[str, dict] = {
     },
 }
 
+PRESETS["d019"] = {**PRESETS["d017"], "proof_rule": "trusted_fast_elo"}
+
 ACTIVE: dict = dict(PRESETS["baseline"])
 
 ELO_K = 0.4  # the engine's own K (engine/), as in T020 A1-c

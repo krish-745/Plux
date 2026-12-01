@@ -1,8 +1,10 @@
 """Adobe case 1: a persisted study-hours-only edit at the engine and HTTP boundaries."""
 
+import json
 import sqlite3
 from contextlib import closing
 
+from evals.adobe import receipt
 from experiments.prototype_1 import verify
 from experiments.prototype_1.graph import KnowledgeGraph, mock_seed
 from experiments.prototype_1.narrate import template
@@ -67,38 +69,76 @@ def test_reducing_study_time_replans_only_the_week(monkeypatch, tmp_path):
     assert replay(tmp_path / "first") == replay(tmp_path / "second")
 
 
-def test_study_hours_only_admin_edit_is_visible_in_the_plan_and_change_card(client):
+def test_study_hours_only_admin_edit_is_visible_in_the_plan_and_change_card(client, record_property):
     sid = "S026"
-    assert client.post("/api/admin/reset").status_code == 200
-    w = engine.world()
-    initial_version, before = w.latest(sid)
-    old_hours = w.profile(sid).weekly_hours_available
-    new_hours = old_hours / 2
 
-    edit = client.patch(f"/api/admin/edit/student/{sid}", json={"weekly_hours_available": new_hours})
-    assert edit.status_code == 200, edit.text
-    audit = edit.json()["audit"]
-    assert audit["before"] == {"weekly_hours_available": old_hours}
-    assert audit["after"] == {"weekly_hours_available": new_hours}
+    def persisted(w):
+        with closing(sqlite3.connect(w.path)) as conn:
+            (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id=?", (sid,)).fetchone()
+            ledger = conn.execute(
+                "SELECT payload_json FROM evidence_log WHERE student_id=? ORDER BY event_id", (sid,),
+            ).fetchall()
+            states = conn.execute(
+                "SELECT state_json FROM student_skill_state WHERE student_id=? ORDER BY skill_id", (sid,),
+            ).fetchall()
+            version, plan = conn.execute(
+                "SELECT version, plan_json FROM plan_versions WHERE student_id=? ORDER BY version DESC LIMIT 1", (sid,),
+            ).fetchone()
+        return StudentProfile.model_validate_json(profile), ledger, states, version, json.loads(plan)
 
-    student = next(student for student in client.get("/api/students").json() if student["id"] == sid)
-    assert student["weekly_hours"] == new_hours
-    version, after = w.latest(sid)
-    assert version == initial_version + 1
-    assert {key for key in before if before[key] != after[key]} == {"week"}
-    week = client.get(f"/api/students/{sid}/plan/week").json()
-    assert week["budget_minutes"] == int(new_hours * 60)
-    assert week["minutes"] == after["week"]["minutes"] < before["week"]["minutes"]
-    assert week["minutes"] <= week["budget_minutes"]
-    assert {block["micro"] for block in before["week"]["blocks"]} & set(week["deferred"])
-    assert verify.verify_plan(after, w.profile(sid), w.kg, w.states(sid), w.buddy.rules) == []
+    def replay():
+        assert client.post("/api/admin/reset").status_code == 200
+        w = engine.world()
+        before = persisted(w)
+        profile, ledger, states, initial_version, initial_plan = before
+        old_hours = profile.weekly_hours_available
+        new_hours = old_hours / 2
 
-    card = client.get(f"/api/students/{sid}/changes/{version}")
-    assert card.status_code == 200, card.text
-    reason = f"weekly study time from {old_hours:g} to {new_hours:g} hours"
-    change = card.json()
-    assert reason in change["reason"]
-    assert reason in change["text"]
-    assert change["why"] == "An admin edit prompted a plan refresh."
-    assert "the catalogue changed" not in change["text"]
-    assert "weekly_hours_available" not in change["text"]
+        edit = client.patch(f"/api/admin/edit/student/{sid}", json={"weekly_hours_available": new_hours})
+        assert edit.status_code == 200, edit.text
+        audit = edit.json()["audit"]
+        assert audit["before"] == {"weekly_hours_available": old_hours}
+        assert audit["after"] == {"weekly_hours_available": new_hours}
+
+        student = next(student for student in client.get("/api/students").json() if student["id"] == sid)
+        assert student["weekly_hours"] == new_hours
+        result = persisted(w)
+        new_profile, new_ledger, new_states, version, after = result
+        assert new_profile == profile.model_copy(update={"weekly_hours_available": new_hours})
+        assert (new_ledger, new_states) == (ledger, states)
+        assert version == initial_version + 1
+        assert {key for key in initial_plan if initial_plan[key] != after[key]} == {"week"}
+        week = client.get(f"/api/students/{sid}/plan/week").raise_for_status().json()
+        assert week["budget_minutes"] == int(new_hours * 60)
+        assert week["minutes"] == after["week"]["minutes"] < initial_plan["week"]["minutes"]
+        assert week["minutes"] <= week["budget_minutes"]
+        old_topics = {block["micro"] for block in initial_plan["week"]["blocks"]}
+        removed = sorted(old_topics - {block["micro"] for block in after["week"]["blocks"]})
+        assert removed and set(removed) <= set(week["deferred"])
+        violations = verify.verify_plan(after, new_profile, w.kg, w.states(sid), w.buddy.rules)
+        assert violations == [] and w.buddy.llm is None
+
+        change = client.get(f"/api/students/{sid}/changes/{version}").raise_for_status().json()
+        reason = f"weekly study time from {old_hours:g} to {new_hours:g} hours"
+        assert reason in change["reason"]
+        assert reason in change["text"]
+        assert change["why"] == "An admin edit prompted a plan refresh."
+        costs = {
+            block["micro"]: sum(item["minutes"] for item in block["items"])
+            for block in initial_plan["week"]["blocks"] if block["micro"] in removed
+        }
+        saved_delta = w.store.plan_history(sid)[-1]["delta"]
+        assert change["deferred_study"] == saved_delta["deferred_study"]
+        assert {row["micro"]: row["minutes"] for row in change["deferred_study"]} == costs
+        assert all(f"({minutes:g} min)" in change["text"] for minutes in costs.values())
+        assert "the catalogue changed" not in change["text"]
+        assert "weekly_hours_available" not in change["text"]
+        return receipt(
+            before, result, change["reason"], verifier_violations=violations,
+            planned_minutes=[initial_plan["week"]["minutes"], week["minutes"]], deferred=removed,
+            deferred_study=change["deferred_study"],
+        )
+
+    first = replay()
+    assert first == replay()
+    record_property("adobe_1", first)

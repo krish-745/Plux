@@ -6,7 +6,7 @@ GET  /api/engine2/{sid}/plan-or-blocked               -> the student's current p
 Every lever is tried on a throwaway copy of the student (the same copy the admin twins use), so the real student's
 plan and clock never move. The same snapshot and the same edit give the same answer (the engine is deterministic).
 No model is involved. The blocked body is 04h section 2: {"error": "blocked", "detail": {blocked_by, rule_text,
-nearest}}. A lever that needs data the prototype does not hold yet answers 503 and says so.
+nearest}}. A lever that needs data the prototype does not hold yet answers 503 with the same blocked shape.
 """
 
 from __future__ import annotations
@@ -48,6 +48,15 @@ def blocked_answer(blocked_by: str, rule_text: str, nearest: str | None) -> dict
 
 def _blocked(body: dict[str, Any]) -> JSONResponse:
     return JSONResponse(status_code=409, content=body)
+
+
+def planning_blocked(error: macro.RulesInfeasible | macro.PlanningTimeout) -> JSONResponse:
+    if isinstance(error, macro.PlanningTimeout):
+        body = blocked_answer("planning_timeout", "The planner ran out of time. Try again.", None)
+        return JSONResponse(status_code=503, content=body)
+    return _blocked(blocked_answer(
+        ", ".join(error.rules) or "academic_rules", "The academic rules conflict for this request.", None,
+    ))
 
 
 def _known(sid: str) -> World:
@@ -174,7 +183,7 @@ def pull_lever(sid: str, kind: str, body: LeverBody) -> Any:
         raise HTTPException(404, f"unknown lever {kind}; one of {', '.join(KINDS)}")
     w = _known(sid)
     if kind == "credits":
-        raise HTTPException(503, CREDITS_NOT_WIRED)
+        return JSONResponse(status_code=503, content=blocked_answer("missing_source", CREDITS_NOT_WIRED, None))
     with w.lock:
         before_v, before = w.latest(sid)
         cid = admin._copy(w, sid, "lv")
@@ -182,6 +191,8 @@ def pull_lever(sid: str, kind: str, body: LeverBody) -> Any:
             base = w.latest(cid)[1]
             try:
                 words = _apply(w, cid, kind, body)
+            except (macro.RulesInfeasible, macro.PlanningTimeout) as error:
+                return planning_blocked(error)
             except PlanInvalid as e:
                 return _blocked(blocked_answer("plan_invalid", str(e)[:300], None))
             except _Unplaceable as e:

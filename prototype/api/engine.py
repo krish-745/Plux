@@ -1,8 +1,8 @@
-"""The seam over tech-2's engine (experiments/prototype_1, unchanged): one Buddy, one Store, one clock per student.
+"""The seam over tech-2's engine (experiments/prototype_1): one Buddy, one Store, one clock per student.
 
 Everything here mirrors how the engine's own runs drive it (full_run.py, real_run.py):
 - the world is real_run.make_world() on the CSE graph, with belief variant V7 installed for the process;
-- the D017 preset (proof rule, wheel-spin, review ladder, one re-plan per block);
+- the D019 preset (trusted fast-K proof, D017's wheel-spin and review ladder, one re-plan per block);
 - answers become EvidenceEvents the way real_run.run_student builds them.
 The Buddy is built with llm=None, so a re-plan never waits on a model (NFR-01). The model words the change later,
 in explain.py, through the LiteLLM wrapper.
@@ -23,12 +23,14 @@ from experiments.prototype_1.event_store import TABLES, Store
 from experiments.prototype_1.orchestrator import Buddy, PlanInvalid
 from experiments.prototype_1.real_run import ACTIVITY_SIGNAL, DAYS_PER_WEEK, make_world
 from experiments.prototype_1.rules import REAL_RULES
-from experiments.prototype_1.schemas import Calibration, EvidenceEvent, StudentProfile
+from experiments.prototype_1.schemas import AssessmentProof, Calibration, EvidenceEvent, StudentProfile
 
 from prototype.api import db, kg_read, pg_graph
 from prototype.api.config import get_p1_settings
 
 BELIEF_VARIANT = "V7_floor_decay"  # the variant tech-2's full runs use
+PROOF_TRUST = {"machine-checked", "person-checked", "calibrated"}
+PROOF_STATE_VERSION = 1
 DEMO = ("S028", "S026", "S013")  # software engineer, AI engineer, designer (no topic map)
 
 
@@ -137,7 +139,42 @@ class P1Store(Store):
         self.db.commit()
         return states
 
+    def _assessment_proof(self, e: EvidenceEvent) -> AssessmentProof:
+        question = kg_read.question_id(e.item_id)
+        with db.cursor() as cur:
+            cur.execute("SELECT trust, needs_figure FROM kg_questions WHERE id = %s", (question,))
+            row = cur.fetchone()
+            trust = row["trust"] if row else None
+            key = kg_read.key_for(question) if trust in PROOF_TRUST else None
+            eligible = bool(key and key[0].gradable and not row["needs_figure"])
+            if not eligible:
+                return AssessmentProof(question_id=question, trust=trust, eligible=False, strong=False, unseen=False)
+            cur.execute(
+                "SELECT EXISTS (SELECT 1 FROM p1_shown WHERE student_id = %s AND question_id = %s) AS revealed, "
+                "MAX(data->>'rung') AS rung FROM p1_events WHERE student_id = %s AND kind = 'hint_given' "
+                "AND data->>'item' = ANY(%s)",
+                (e.student_id, question, e.student_id,
+                 [question, f"quiz_{question}__{e.node_id}", f"ex_{question}__{e.node_id}"]),
+            )
+            exposure = cur.fetchone()
+        prior_answers = self.db.execute(
+            "SELECT json_extract(payload_json, '$.item_id'), json_extract(payload_json, '$.timestamp_days') "
+            "FROM evidence_log WHERE student_id = ?",
+            (e.student_id,),
+        )
+        seen_days = [day for item, day in prior_answers if item and kg_read.question_id(item) == question]
+        revealed = exposure["revealed"] or exposure["rung"] == "3"
+        unseen = not (exposure["rung"] or revealed or seen_days)
+        this_week = e.timestamp_days // DAYS_PER_WEEK
+        eligible = not revealed and not any(day is None or day // DAYS_PER_WEEK == this_week for day in seen_days)
+        strong = (e.signal_type in {"diagnostic_quiz", "final_exam"} and e.attempts == 1
+                  and unseen)
+        return AssessmentProof(question_id=question, trust=trust, eligible=eligible, strong=strong, unseen=unseen)
+
     def append_event(self, e):
+        if (engine_settings.ACTIVE["proof_rule"] == "trusted_fast_elo" and e.proof is None
+                and e.item_id and e.signal_type != "module_completion"):
+            e = e.model_copy(update={"proof": self._assessment_proof(e)})
         e, prev, new = super().append_event(e)
         if self._held(e.student_id):  # a held answer must not move beliefs; rebuild so the next answer builds on that
             new = self.replay(e.student_id)[e.node_id]
@@ -178,6 +215,7 @@ class World:
         s = get_p1_settings()
         self.lock = threading.RLock()
         self._stack = ExitStack()
+        self.preset = s.preset
         engine_settings.use(s.preset)
         self._stack.enter_context(V.installed(V.VARIANTS[BELIEF_VARIANT]))
         from prototype.api import programmes
@@ -211,6 +249,26 @@ class World:
             self.reset()
         else:
             self._event_id = self._max_event_id()
+        if s.preset == "d019":
+            self._upgrade_proof_states()
+
+    def _upgrade_proof_states(self) -> None:
+        """Replay derived states once. Legacy evidence stays available for practice without assumed trust."""
+        from experiments.prototype_1 import triggers
+
+        if self.store.db.execute("PRAGMA user_version").fetchone()[0] >= PROOF_STATE_VERSION:
+            return
+        students = self.store.db.execute(
+            "SELECT DISTINCT evidence_log.student_id FROM evidence_log JOIN students USING (student_id) "
+            "ORDER BY evidence_log.student_id"
+        ).fetchall()
+        for (sid,) in students:
+            self._at(sid)
+            self.store.replay(sid)
+            if self.store.latest_plan(sid) is not None:
+                self.buddy._replan_macro(sid, triggers.T7, "replayed evidence under the D019 proof rule")
+        self.store.db.execute(f"PRAGMA user_version = {PROOF_STATE_VERSION}")
+        self.store.db.commit()
 
     @property
     def student_ids(self) -> list[str]:
@@ -351,7 +409,8 @@ class World:
             now = self._at(sid)
             events = []
             for k, g in enumerate(graded):
-                ev = self._event(sid, g["micro"], g["item"], 100.0 if g["correct"] else 0.0, 1, g["minutes"],
+                ev = self._event(sid, g["micro"], g["item"], 100.0 if g["correct"] else 0.0,
+                                 g.get("attempts", 1), g["minutes"],
                                  now + 0.01 * (k + 1))
                 events.append(ev.model_copy(update={"signal_type": "final_exam"}) if exam else ev)
             if not events:

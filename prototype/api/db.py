@@ -176,14 +176,19 @@ def ensure_ready() -> dict:
         loader = _load_pg("cs")
         with psycopg.connect(get_p1_settings().database_url, autocommit=False) as conn:
             loader.apply_g3_quarantine(conn)
-            loader.apply_pyq_review(conn, SEED)
-            loader.fill_verified_page_counts(conn)
             # Fresh graphs receive the authored notes through load_seed.
             for graph in ("cs", "me", "econ"):
                 if graph not in missing:
-                    added = loader.load_new_course_notes(conn, SEED, graph=graph)
-                    if added:
-                        counts[graph] = {"kg_notes": added}
+                    added_notes = loader.load_new_course_notes(conn, SEED, graph=graph)
+                    if added_notes:
+                        counts.setdefault(graph, {})["kg_notes"] = added_notes
+            added_questions = loader.load_priority_bank_batch(conn, SEED)
+            added_questions += loader.apply_pyq_review(conn, SEED)
+            added_questions += loader.load_priority_bank_batch(conn, SEED, version=37)
+            loader.fill_verified_source_metadata(conn)
+        if added_questions:
+            cs_counts = counts.setdefault("cs", {})
+            cs_counts["kg_questions"] = cs_counts.get("kg_questions", 0) + added_questions
     return counts
 
 
