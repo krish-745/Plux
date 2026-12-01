@@ -1,0 +1,202 @@
+{
+ "g_quant_numeric2_0051": {
+  "nudge": "Count ordered pairs by splitting into even-even and odd-odd cases.",
+  "step": "Count the even and odd values in the range. Count ordered pairs of each parity, then subtract the cases where i equals j."
+ },
+ "g_quant_numeric2_0052": {
+  "nudge": "Split by the last digit, since divisibility by 5 fixes it.",
+  "step": "Handle units digit 0 and units digit 5 separately. For each, count the choices for the leading digit and the middle digits without repeats, then add."
+ },
+ "g_quant_numeric2_0053": {
+  "nudge": "Count all assignments, then subtract those that break the rule.",
+  "step": "Count all ordered assignments of three distinct members. Subtract the assignments where both Lead and Presenter are analysts."
+ },
+ "g_quant_numeric2_0054": {
+  "nudge": "Symmetry splits the even and odd sums, and a complement handles the at-least-one-six condition.",
+  "step": "Count outcomes with an even sum by symmetry. Subtract the even-sum outcomes that use only faces 1 to 5."
+ },
+ "g_quant_numeric2_0055": {
+  "nudge": "Markov's inequality bounds the tail by the mean over the threshold.",
+  "step": "Divide the mean by the threshold. Round to 3 decimal places."
+ },
+ "g_quant_numeric2_0056": {
+  "nudge": "Chebyshev bounds a deviation by the variance over the squared deviation.",
+  "step": "Divide the variance by the squared deviation. Match the result to the options."
+ },
+ "g_quant_numeric2_0057": {
+  "nudge": "Express the deviation in standard deviations, then apply Chebyshev to the complement.",
+  "step": "Count how many standard deviations the deviation is. Bound the tail with one over that count squared, then take the complement."
+ },
+ "g_quant_numeric2_0058": {
+  "nudge": "Compare the two bounds and keep the smaller one.",
+  "step": "Compute Markov's bound from the mean and threshold. Compute Chebyshev's bound from the deviation from the mean. Take the minimum."
+ },
+ "g_quant_numeric2_0059": {
+  "nudge": "The variance of a sample mean is the variance divided by the sample size.",
+  "step": "Divide the variance by the sample size. Divide that by the squared deviation. Round to 4 decimal places."
+ },
+ "g_quant_numeric2_0060": {
+  "nudge": "Chebyshev gives a sample size by solving a variance-over-n inequality.",
+  "step": "Set variance over n times the squared tolerance at most the allowed probability. Solve for n and round up."
+ },
+ "g_quant_numeric2_0061": {
+  "nudge": "Compute the variance from the second moment, then apply both bounds.",
+  "step": "Find the variance from the second moment and the mean. Compare Markov's bound with Chebyshev's bound and keep the smaller."
+ },
+ "g_quant_numeric2_0062": {
+  "nudge": "The sum of dice has a known mean and variance, so apply Chebyshev to its deviation.",
+  "step": "Find the mean and variance of the sum of 72 dice. Bound the tail with variance over the squared distance from the mean."
+ },
+ "g_quant_numeric2_0063": {
+  "nudge": "Replace the unknown variance with its worst case, then solve for the sample size.",
+  "step": "Use the worst-case variance bound for the sample proportion. Solve the Chebyshev inequality for n and give an integer."
+ },
+ "g_quant_numeric2_0064": {
+  "nudge": "Multiply the polynomials and track the coefficient of the fourth power.",
+  "step": "Expand the squared quadratic and multiply by the fourth power binomial. Read the coefficient of x to the fourth."
+ },
+ "g_quant_numeric2_0065": {
+  "nudge": "Count the coin combinations by fixing the number of the largest coin.",
+  "step": "Try each count of 5-cent coins. For each, count the ways to make the rest using 1 and 2 cent coins."
+ },
+ "g_quant_numeric2_0066": {
+  "nudge": "Use the negative binomial coefficient formula.",
+  "step": "Compute the binomial coefficient of k plus m minus 1 choose m minus 1. Plug in k and m."
+ },
+ "g_quant_numeric2_0067": {
+  "nudge": "Split the numerator and use the negative binomial coefficient on each part.",
+  "step": "Write the series as two terms. Find the coefficient of x to the 7 and of x to the 3 in the negative binomial series, and subtract."
+ },
+ "g_quant_numeric2_0068": {
+  "nudge": "Count solutions by fixing the number of 5-cent coins.",
+  "step": "Try each number of 5-cent coins. For each, count ways to make the remainder with 2 and 3 cent coins."
+ },
+ "g_quant_numeric2_0069": {
+  "nudge": "Factor out the lowest power of x, then use inclusion-exclusion on the remaining series.",
+  "step": "Pull out x cubed. Expand the remaining factor with inclusion-exclusion and read the coefficient."
+ },
+ "g_quant_numeric2_0070": {
+  "nudge": "Split the count by whether the 10-cent coin is used.",
+  "step": "Count ways to make 22 cents with 1, 2 and 5 cent coins. Count ways to make 12 cents with the same coins, then add the two."
+ },
+ "g_quant_numeric2_0071": {
+  "nudge": "A geometric sum view gives the coefficient.",
+  "step": "Write each factor as a geometric series. Combine them into one sum over powers and evaluate with the geometric sum formula."
+ },
+ "g_quant_numeric2_0072": {
+  "nudge": "Count solutions with bounded variables by direct enumeration.",
+  "step": "Enumerate valid x1 and x2 values. For each pair, count the x3 value that completes the sum to 8 within its bound."
+ },
+ "g_quant_numeric2_0073": {
+  "nudge": "Iterate the recurrence term by term.",
+  "step": "Compute each term from the two before it, starting from the given initial values, up to index 6."
+ },
+ "g_quant_numeric2_0074": {
+  "nudge": "Find the closed form by solving for the constants from the initial terms.",
+  "step": "Substitute n equal to 0 and 1 into the closed form to get two equations. Solve for A."
+ },
+ "g_quant_numeric2_0075": {
+  "nudge": "A repeated root gives a term multiplied by n.",
+  "step": "Write the general form with the repeated root. Use the first two terms to find the constants, then evaluate at index 6."
+ },
+ "g_quant_numeric2_0076": {
+  "nudge": "With a repeated root, the first term fixes one constant and the second term fixes the other.",
+  "step": "Set n equal to 0 to find the first constant. Set n equal to 1 and solve for the second constant."
+ },
+ "g_quant_numeric2_0077": {
+  "nudge": "Factor the characteristic polynomial, then fit the constants.",
+  "step": "Factor the characteristic polynomial. Write the general solution with two roots, fit both constants, and evaluate at index 7."
+ },
+ "g_quant_numeric2_0078": {
+  "nudge": "The dominant root decides the growth, and its constant sets the coefficient.",
+  "step": "Write the characteristic roots and the closed form. Read the coefficient for the second root and evaluate at index 5."
+ },
+ "g_quant_numeric2_0079": {
+  "nudge": "Find the recurrence coefficients from the given terms, then iterate.",
+  "step": "Use the four given terms to write two equations for the recurrence coefficients. Solve them, then extend the recurrence to index 6."
+ },
+ "g_quant_numeric2_0080": {
+  "nudge": "The limit ratio is the dominant characteristic root.",
+  "step": "Find the two characteristic roots. Pick the one with the larger absolute value, which dominates the limit."
+ },
+ "g_quant_numeric2_0081": {
+  "nudge": "Complex roots have a polar form, which makes the powers easy to compute.",
+  "step": "Find the characteristic roots. Write them in polar form and use the modulus and angle to evaluate the sequence at index 6, or iterate directly."
+ },
+ "g_quant_numeric2_0082": {
+  "nudge": "Pigeonhole: one extra item after filling every category forces a repeat.",
+  "step": "Count the number of categories. Add one to that count, since one extra item must repeat a category."
+ },
+ "g_quant_numeric2_0083": {
+  "nudge": "Worst case: each bin holds the most items allowed below the threshold.",
+  "step": "Find the largest total that keeps every bin below the threshold. Add one to force the threshold."
+ },
+ "g_quant_numeric2_0084": {
+  "nudge": "Generalized pigeonhole: each remainder can hold a fixed number of items without reaching the threshold.",
+  "step": "Count the remainders. Each can hold one fewer than the threshold, and one more item forces the threshold."
+ },
+ "g_quant_numeric2_0085": {
+  "nudge": "Pair numbers that sum to the target, then apply pigeonhole to the pairs.",
+  "step": "Pair numbers from 1 to 50 that add to 51. Count the pairs and add one."
+ },
+ "g_quant_numeric2_0086": {
+  "nudge": "Group numbers by their odd part; each odd part gives one group.",
+  "step": "Count the odd numbers up to 50. Each group is a chain by powers of two. Add one to the group count."
+ },
+ "g_quant_numeric2_0087": {
+  "nudge": "Divide the square into equal cells and apply pigeonhole.",
+  "step": "Count the sub-squares. Add one to that count."
+ },
+ "g_quant_numeric2_0088": {
+  "nudge": "The worst case avoids all thresholds; sum the largest safe counts and add one.",
+  "step": "Find the largest counts per colour that avoid each threshold. Sum them and add one."
+ },
+ "g_quant_numeric2_0089": {
+  "nudge": "The product rule gives the number of slots, then apply the generalized pigeonhole formula.",
+  "step": "Count the room and time pairs. Use the formula: slots times one fewer than the target, plus one."
+ },
+ "g_quant_numeric2_0090": {
+  "nudge": "Split the integers into chains where consecutive members differ by 3.",
+  "step": "Split 1 to 18 into chains by residue modulo 3. In each chain, find the largest set with no two differing by 3. Sum over chains and add one if needed."
+ },
+ "g_quant_numeric2_0091": {
+  "nudge": "Compute the derivative twice, then substitute the point.",
+  "step": "Differentiate f twice. Substitute x equal to 1 into the second derivative."
+ },
+ "g_quant_numeric2_0092": {
+  "nudge": "A function is convex where its second derivative is nonnegative.",
+  "step": "Find the second derivative. Solve for the x where it is at least zero, and read the boundary."
+ },
+ "g_quant_numeric2_0093": {
+  "nudge": "The Jensen gap compares the average of function values with the function at the average.",
+  "step": "Evaluate f at the two endpoints and at their midpoint. Average the endpoint values and subtract the midpoint value."
+ },
+ "g_quant_numeric2_0094": {
+  "nudge": "A positive semidefinite 2 by 2 matrix needs a nonnegative determinant.",
+  "step": "Write the Hessian of f. Use its diagonal and off-diagonal entries. Require the determinant to be nonnegative and solve for c."
+ },
+ "g_quant_numeric2_0095": {
+  "nudge": "The Hessian determinant of a quadratic is a constant.",
+  "step": "Compute the second partial derivatives, then the determinant of the 2 by 2 matrix they form."
+ },
+ "g_quant_numeric2_0096": {
+  "nudge": "The smallest eigenvalue of a 2 by 2 symmetric matrix comes from its trace and determinant.",
+  "step": "Write the Hessian. Compute its trace and determinant. Solve the characteristic quadratic and take the smaller root."
+ },
+ "g_quant_numeric2_0097": {
+  "nudge": "The condition number is the ratio of the largest to the smallest eigenvalue.",
+  "step": "Write the Hessian of f. Find its two eigenvalues from trace and determinant. Divide the larger by the smaller."
+ },
+ "g_quant_numeric2_0098": {
+  "nudge": "Leading principal minors test positive definiteness of a 3 by 3 matrix.",
+  "step": "Compute the 2 by 2 leading minor, then the full determinant with c. Require the determinant to be nonnegative and solve for c."
+ },
+ "g_quant_numeric2_0099": {
+  "nudge": "Subtracting a multiple of the identity shifts all eigenvalues by the same amount.",
+  "step": "Find the smallest eigenvalue of the Hessian of the first quadratic. The shift by alpha must not exceed it."
+ },
+ "g_quant_numeric2_0100": {
+  "nudge": "Set the derivative to zero and solve the linear equation.",
+  "step": "Differentiate f once. Set the derivative equal to zero and solve for x."
+ }
+}
