@@ -1591,5 +1591,800 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_csx44_955603_fbd0a8bd",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Security goals and cryptography definition",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "cia_triad",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_819ef05c",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Plaintext, ciphertext and key terms",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "symmetric_crypto_basics",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_407cc4f4",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Hash functions: fingerprints, determinism and toy example",
+  "pages": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "crypto_hash_properties",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_77fc3aff",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Hash security properties: preimage, collision, avalanche",
+  "pages": [
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "crypto_hash_properties",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_bbba7e73",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Hashes do not provide confidentiality",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "crypto_hash_properties",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_9cae411c",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Hashing blocks and hash pointers",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "blocks_chaining",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_96ed05b0",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Hash commitments",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "crypto_hash_properties",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_961ad18e",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Nonces, salts and cryptographic randomness",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "hashes_macs_signatures",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_93ad2d27",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Knowledge check: hash properties",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "crypto_hash_properties",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_98a713c0",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Symmetric encryption and shared-key limits",
+  "pages": [
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "symmetric_crypto_basics",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_d101f7af",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Message authentication codes",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "hashes_macs_signatures",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_7f143d62",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Asymmetric keys compared with symmetric",
+  "pages": [
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "public_key_basics",
+    "w": 0.7
+   },
+   {
+    "skill": "symmetric_crypto_basics",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_2c5f9ab4",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Public keys need identity binding",
+  "pages": [
+   29
+  ],
+  "covers": [
+   {
+    "skill": "pki_certificates",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_d5f38be6",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Digital signatures: purpose and signing workflow",
+  "pages": [
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "hashes_macs_signatures",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_fdae077c",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "What a valid signature proves",
+  "pages": [
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "hashes_macs_signatures",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_6aa89e01",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Transaction signing example",
+  "pages": [
+   35
+  ],
+  "covers": [
+   {
+    "skill": "hashes_macs_signatures",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_b4948c65",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Public keys and blockchain addresses",
+  "pages": [
+   37
+  ],
+  "covers": [
+   {
+    "skill": "wallets_keys",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_162b08e5",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Elliptic-curve signature schemes",
+  "pages": [
+   38
+  ],
+  "covers": [
+   {
+    "skill": "hashes_macs_signatures",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_0c658dac",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Signature nonce reuse",
+  "pages": [
+   39
+  ],
+  "covers": [
+   {
+    "skill": "hashes_macs_signatures",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_c796f252",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Wallets, custody, seed phrases and multisig",
+  "pages": [
+   40,
+   41,
+   42,
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "wallets_keys",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_cb9571d4",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Knowledge check: signature claims",
+  "pages": [
+   45
+  ],
+  "covers": [
+   {
+    "skill": "hashes_macs_signatures",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_ade6c125",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Merkle trees: construction and inclusion proofs",
+  "pages": [
+   46,
+   47,
+   48,
+   49,
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "merkle_trees",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_c1df8ef0",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Odd leaves, Merkle versus blockchain, authenticated structures",
+  "pages": [
+   52,
+   53,
+   54
+  ],
+  "covers": [
+   {
+    "skill": "merkle_trees",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_f4c530fc",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Privacy of data on public ledgers",
+  "pages": [
+   55
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_privacy",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_426c785f",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Cryptography limits: bad input, mistakes, threat models",
+  "pages": [
+   56,
+   57,
+   58
+  ],
+  "covers": [
+   {
+    "skill": "cia_triad",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_3cbce8c9",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Certificate and invoice verification case studies",
+  "pages": [
+   59,
+   60
+  ],
+  "covers": [
+   {
+    "skill": "pki_certificates",
+    "w": 0.5
+   },
+   {
+    "skill": "hashes_macs_signatures",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_42f560f7",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "MCQ: hash function properties",
+  "pages": [
+   61,
+   62
+  ],
+  "covers": [
+   {
+    "skill": "crypto_hash_properties",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_4bfc009b",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "MCQ: what signature verification proves",
+  "pages": [
+   63,
+   64
+  ],
+  "covers": [
+   {
+    "skill": "hashes_macs_signatures",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_05deee75",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "MCQ: Merkle proof size",
+  "pages": [
+   65,
+   66
+  ],
+  "covers": [
+   {
+    "skill": "merkle_trees",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_d6fdc9c9",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Consortium hospital reports design discussion",
+  "pages": [
+   67
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_privacy",
+    "w": 0.6
+   },
+   {
+    "skill": "blockchain_types",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_dab7bfae",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Benefits, limits and misconceptions",
+  "pages": [
+   69,
+   70
+  ],
+  "covers": [
+   {
+    "skill": "crypto_hash_properties",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_8906c911",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Chapter summary: hashing and integrity",
+  "pages": [
+   71
+  ],
+  "covers": [
+   {
+    "skill": "crypto_hash_properties",
+    "w": 0.5
+   },
+   {
+    "skill": "blocks_chaining",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_06141c7a",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Chapter 2 summary and key terms",
+  "pages": [
+   72,
+   73,
+   74
+  ],
+  "covers": [
+   {
+    "skill": "merkle_trees",
+    "w": 0.3
+   },
+   {
+    "skill": "crypto_hash_properties",
+    "w": 0.3
+   },
+   {
+    "skill": "hashes_macs_signatures",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_45dba6d1",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Revision questions on cryptography basics",
+  "pages": [
+   75
+  ],
+  "covers": [
+   {
+    "skill": "crypto_hash_properties",
+    "w": 0.3
+   },
+   {
+    "skill": "hashes_macs_signatures",
+    "w": 0.3
+   },
+   {
+    "skill": "merkle_trees",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_f7bc1832",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Classroom discussion on keys and trust",
+  "pages": [
+   76
+  ],
+  "covers": [
+   {
+    "skill": "wallets_keys",
+    "w": 0.5
+   },
+   {
+    "skill": "blockchain_types",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_955603_42c60161",
+  "course_id": "CSX44",
+  "from_source": "src_9556035a0477",
+  "title": "Transition to chapter 3 data structures",
+  "pages": [
+   77
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transactions_utxo",
+    "w": 0.4
+   },
+   {
+    "skill": "blocks_chaining",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

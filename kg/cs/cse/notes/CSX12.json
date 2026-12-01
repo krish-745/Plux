@@ -101,5 +101,1637 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_csx12_59d993_12087699",
+  "course_id": "CSX12",
+  "from_source": "src_59d993fb5316",
+  "title": "Integrity constraints definition and checking",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "integrity_constraints",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_59d993_b3afd7cb",
+  "course_id": "CSX12",
+  "from_source": "src_59d993fb5316",
+  "title": "Primary and candidate keys in SQL",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "relations_keys",
+    "w": 0.6
+   },
+   {
+    "skill": "integrity_constraints",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_59d993_6cf02a7f",
+  "course_id": "CSX12",
+  "from_source": "src_59d993fb5316",
+  "title": "Foreign keys and referential integrity",
+  "pages": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "integrity_constraints",
+    "w": 0.7
+   },
+   {
+    "skill": "relations_keys",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_59d993_cc8ed6c2",
+  "course_id": "CSX12",
+  "from_source": "src_59d993fb5316",
+  "title": "Where integrity constraints come from",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "integrity_constraints",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_59d993_192be5b5",
+  "course_id": "CSX12",
+  "from_source": "src_59d993fb5316",
+  "title": "Mapping entity and relationship sets",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "er_to_relational",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_59d993_9699653d",
+  "course_id": "CSX12",
+  "from_source": "src_59d993fb5316",
+  "title": "Key constraints when translating relationships",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "er_relationships_cardinality",
+    "w": 0.5
+   },
+   {
+    "skill": "er_to_relational",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_59d993_febc5346",
+  "course_id": "CSX12",
+  "from_source": "src_59d993fb5316",
+  "title": "Participation constraints and NOT NULL",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "er_relationships_cardinality",
+    "w": 0.6
+   },
+   {
+    "skill": "integrity_constraints",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_59d993_bdfedef0",
+  "course_id": "CSX12",
+  "from_source": "src_59d993fb5316",
+  "title": "Weak entities and ISA hierarchy translation",
+  "pages": [
+   16,
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "er_weak_entities_specialization",
+    "w": 0.6
+   },
+   {
+    "skill": "er_to_relational",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_59d993_e434b58d",
+  "course_id": "CSX12",
+  "from_source": "src_59d993fb5316",
+  "title": "Binary versus ternary relationship design",
+  "pages": [
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "er_relationships_cardinality",
+    "w": 0.7
+   },
+   {
+    "skill": "er_to_relational",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_59d993_013f56c8",
+  "course_id": "CSX12",
+  "from_source": "src_59d993fb5316",
+  "title": "Views and hiding data",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "sql_views",
+    "w": 0.8
+   },
+   {
+    "skill": "db_security_users",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_59d993_ec9b41f2",
+  "course_id": "CSX12",
+  "from_source": "src_59d993fb5316",
+  "title": "Relational model summary",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "database_models",
+    "w": 0.5
+   },
+   {
+    "skill": "relations_keys",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_5e0bb3_35fc23c9",
+  "course_id": "CSX12",
+  "from_source": "src_5e0bb3380c90",
+  "title": "SQL history and sublanguages",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "sql_ddl",
+    "w": 0.3
+   },
+   {
+    "skill": "sql_dml",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_5e0bb3_220b22ec",
+  "course_id": "CSX12",
+  "from_source": "src_5e0bb3380c90",
+  "title": "SELECT FROM WHERE query structure",
+  "pages": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "sql_select_where",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_5e0bb3_0d194ddb",
+  "course_id": "CSX12",
+  "from_source": "src_5e0bb3380c90",
+  "title": "ORDER BY sorting results",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "sql_select_where",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_5e0bb3_6a2b5e5e",
+  "course_id": "CSX12",
+  "from_source": "src_5e0bb3380c90",
+  "title": "Aggregates, GROUP BY and HAVING",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "sql_aggregation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_5e0bb3_3b4fe339",
+  "course_id": "CSX12",
+  "from_source": "src_5e0bb3380c90",
+  "title": "Inner and outer joins in SQL",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "sql_joins",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_5e0bb3_783b724c",
+  "course_id": "CSX12",
+  "from_source": "src_5e0bb3380c90",
+  "title": "Nested and correlated subqueries",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "sql_subqueries",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_5e0bb3_26021ba0",
+  "course_id": "CSX12",
+  "from_source": "src_5e0bb3380c90",
+  "title": "UNION, INTERSECT and EXCEPT",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "relational_algebra",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_5e0bb3_7d49fa05",
+  "course_id": "CSX12",
+  "from_source": "src_5e0bb3380c90",
+  "title": "INSERT, UPDATE and DELETE statements",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "sql_dml",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_5e0bb3_2c47aa6e",
+  "course_id": "CSX12",
+  "from_source": "src_5e0bb3380c90",
+  "title": "SQL constraints: keys and foreign keys",
+  "pages": [
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "integrity_constraints",
+    "w": 0.7
+   },
+   {
+    "skill": "relations_keys",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_5e0bb3_0d4b338b",
+  "course_id": "CSX12",
+  "from_source": "src_5e0bb3380c90",
+  "title": "CHECK constraints and views",
+  "pages": [
+   25,
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "integrity_constraints",
+    "w": 0.6
+   },
+   {
+    "skill": "sql_views",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_8798f1_779088d8",
+  "course_id": "CSX12",
+  "from_source": "src_8798f12b84af",
+  "title": "Relational model objectives and features",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "database_models",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_8798f1_2ce9e291",
+  "course_id": "CSX12",
+  "from_source": "src_8798f12b84af",
+  "title": "Relation schema, instance and domains",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "relations_keys",
+    "w": 0.4
+   },
+   {
+    "skill": "integrity_constraints",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_8798f1_c6085616",
+  "course_id": "CSX12",
+  "from_source": "src_8798f12b84af",
+  "title": "Superkeys, candidate keys and choosing primary keys",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "relations_keys",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_8798f1_74361f44",
+  "course_id": "CSX12",
+  "from_source": "src_8798f12b84af",
+  "title": "Integrity constraints and referential integrity",
+  "pages": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "integrity_constraints",
+    "w": 0.8
+   },
+   {
+    "skill": "relations_keys",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_8798f1_7afa4916",
+  "course_id": "CSX12",
+  "from_source": "src_8798f12b84af",
+  "title": "Referential actions and user-defined constraints",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "integrity_constraints",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_8798f1_1ec536be",
+  "course_id": "CSX12",
+  "from_source": "src_8798f12b84af",
+  "title": "Relational algebra: select, project, union, product",
+  "pages": [
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "relational_algebra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_8798f1_f0f4d2cf",
+  "course_id": "CSX12",
+  "from_source": "src_8798f12b84af",
+  "title": "Natural, theta and outer joins",
+  "pages": [
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "relational_algebra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_8798f1_d4fc8178",
+  "course_id": "CSX12",
+  "from_source": "src_8798f12b84af",
+  "title": "Division, assignment and aggregate operators",
+  "pages": [
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "relational_algebra",
+    "w": 0.7
+   },
+   {
+    "skill": "sql_aggregation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_cec6ee_88ef06b5",
+  "course_id": "CSX12",
+  "from_source": "src_cec6ee667764",
+  "title": "ER model basics: entities and attributes",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "er_entities_attributes",
+    "w": 0.6
+   },
+   {
+    "skill": "er_relationships_cardinality",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_cec6ee_b9d4a1ba",
+  "course_id": "CSX12",
+  "from_source": "src_cec6ee667764",
+  "title": "Entity sets, weak entities and attribute types",
+  "pages": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "er_entities_attributes",
+    "w": 0.8
+   },
+   {
+    "skill": "er_weak_entities_specialization",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_cec6ee_f63de306",
+  "course_id": "CSX12",
+  "from_source": "src_cec6ee667764",
+  "title": "Single, multivalued, derived and null attributes",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "er_entities_attributes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_cec6ee_ab95a776",
+  "course_id": "CSX12",
+  "from_source": "src_cec6ee667764",
+  "title": "Super, candidate and primary keys",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "relations_keys",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_cec6ee_e218da56",
+  "course_id": "CSX12",
+  "from_source": "src_cec6ee667764",
+  "title": "Relationships and relationship sets",
+  "pages": [
+   17,
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "er_relationships_cardinality",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_cec6ee_9a581d21",
+  "course_id": "CSX12",
+  "from_source": "src_cec6ee667764",
+  "title": "One-to-one, one-to-many, many-to-many",
+  "pages": [
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "er_relationships_cardinality",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_cec6ee_b049bd8c",
+  "course_id": "CSX12",
+  "from_source": "src_cec6ee667764",
+  "title": "Participation constraints and weak entities",
+  "pages": [
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "er_relationships_cardinality",
+    "w": 0.5
+   },
+   {
+    "skill": "er_weak_entities_specialization",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_cec6ee_d0cf6acb",
+  "course_id": "CSX12",
+  "from_source": "src_cec6ee667764",
+  "title": "ER diagram notation summary",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "er_entities_attributes",
+    "w": 0.4
+   },
+   {
+    "skill": "er_relationships_cardinality",
+    "w": 0.3
+   },
+   {
+    "skill": "er_weak_entities_specialization",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_cec6ee_3c32a86f",
+  "course_id": "CSX12",
+  "from_source": "src_cec6ee667764",
+  "title": "ER design principles and common pitfalls",
+  "pages": [
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "er_entities_attributes",
+    "w": 0.5
+   },
+   {
+    "skill": "er_relationships_cardinality",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_cec6ee_f9f862d8",
+  "course_id": "CSX12",
+  "from_source": "src_cec6ee667764",
+  "title": "University ER case study: entities and relationships",
+  "pages": [
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "er_relationships_cardinality",
+    "w": 0.5
+   },
+   {
+    "skill": "er_entities_attributes",
+    "w": 0.3
+   },
+   {
+    "skill": "er_weak_entities_specialization",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_cec6ee_ef7a651a",
+  "course_id": "CSX12",
+  "from_source": "src_cec6ee667764",
+  "title": "Specialization, generalization and its types",
+  "pages": [
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "er_weak_entities_specialization",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_cec6ee_950d804c",
+  "course_id": "CSX12",
+  "from_source": "src_cec6ee667764",
+  "title": "Aggregation of relationships",
+  "pages": [
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "er_relationships_cardinality",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_cec6ee_790cf67b",
+  "course_id": "CSX12",
+  "from_source": "src_cec6ee667764",
+  "title": "Designing names and addresses in India",
+  "pages": [
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "er_entities_attributes",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_cec6ee_18305e0e",
+  "course_id": "CSX12",
+  "from_source": "src_cec6ee667764",
+  "title": "Hospital case study and ER-to-table mapping",
+  "pages": [
+   40,
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "er_to_relational",
+    "w": 0.5
+   },
+   {
+    "skill": "er_entities_attributes",
+    "w": 0.3
+   },
+   {
+    "skill": "er_weak_entities_specialization",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_d668c9_309a636b",
+  "course_id": "CSX12",
+  "from_source": "src_d668c969387a",
+  "title": "Query languages and their formal basis",
+  "pages": [
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "relational_algebra",
+    "w": 0.5
+   },
+   {
+    "skill": "relational_calculus",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_d668c9_12752ecc",
+  "course_id": "CSX12",
+  "from_source": "src_d668c969387a",
+  "title": "Example relations and basic operators",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "relational_algebra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_d668c9_bbaf2249",
+  "course_id": "CSX12",
+  "from_source": "src_d668c969387a",
+  "title": "Projection operator and duplicates",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "relational_algebra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_d668c9_94fa9338",
+  "course_id": "CSX12",
+  "from_source": "src_d668c969387a",
+  "title": "Selection operator",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "relational_algebra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_d668c9_ed9db120",
+  "course_id": "CSX12",
+  "from_source": "src_d668c969387a",
+  "title": "Union, intersection and set difference",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "relational_algebra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_d668c9_2011f6ed",
+  "course_id": "CSX12",
+  "from_source": "src_d668c969387a",
+  "title": "Cross-product and renaming",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "relational_algebra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_d668c9_94b72370",
+  "course_id": "CSX12",
+  "from_source": "src_d668c969387a",
+  "title": "Joins: condition and equi-join",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "relational_algebra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_d668c9_b05475e9",
+  "course_id": "CSX12",
+  "from_source": "src_d668c969387a",
+  "title": "Division for all-of queries",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "relational_algebra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_d668c9_8cd440f0",
+  "course_id": "CSX12",
+  "from_source": "src_d668c969387a",
+  "title": "Expressing division with basic operators",
+  "pages": [
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "relational_algebra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_d668c9_d0a6f4e2",
+  "course_id": "CSX12",
+  "from_source": "src_d668c969387a",
+  "title": "Division query: sailors reserving all boats",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "relational_algebra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_d668c9_365a0a17",
+  "course_id": "CSX12",
+  "from_source": "src_d668c969387a",
+  "title": "Relational algebra summary",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "relational_algebra",
+    "w": 0.6
+   },
+   {
+    "skill": "query_optimization",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_dab26a_ba184cde",
+  "course_id": "CSX12",
+  "from_source": "src_dab26aa02ace",
+  "title": "Database and DBMS definitions",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "dbms_vs_files",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_dab26a_9ff8c301",
+  "course_id": "CSX12",
+  "from_source": "src_dab26aa02ace",
+  "title": "File-system problems: redundancy and inconsistency",
+  "pages": [
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "dbms_vs_files",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_dab26a_24c9a67d",
+  "course_id": "CSX12",
+  "from_source": "src_dab26aa02ace",
+  "title": "File-system problems: access, integrity, concurrency",
+  "pages": [
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "dbms_vs_files",
+    "w": 0.5
+   },
+   {
+    "skill": "integrity_constraints",
+    "w": 0.25
+   },
+   {
+    "skill": "concurrency_control_locking",
+    "w": 0.25
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_dab26a_ec7e1cd2",
+  "course_id": "CSX12",
+  "from_source": "src_dab26aa02ace",
+  "title": "Advantages of DBMS and data independence",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "db_architecture",
+    "w": 0.7
+   },
+   {
+    "skill": "dbms_vs_files",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_dab26a_2655a575",
+  "course_id": "CSX12",
+  "from_source": "src_dab26aa02ace",
+  "title": "Three-schema architecture",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "db_architecture",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_dab26a_44441652",
+  "course_id": "CSX12",
+  "from_source": "src_dab26aa02ace",
+  "title": "DBMS software components",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "database_models",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_dab26a_4829317e",
+  "course_id": "CSX12",
+  "from_source": "src_dab26aa02ace",
+  "title": "Relational model: relations, tuples, keys",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "relations_keys",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_dab26a_9c11e06a",
+  "course_id": "CSX12",
+  "from_source": "src_dab26aa02ace",
+  "title": "Entity-relationship model basics",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "er_entities_attributes",
+    "w": 0.5
+   },
+   {
+    "skill": "er_relationships_cardinality",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_dab26a_830c5188",
+  "course_id": "CSX12",
+  "from_source": "src_dab26aa02ace",
+  "title": "Database design stages and the DBA role",
+  "pages": [
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "er_to_relational",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_dab26a_80672421",
+  "course_id": "CSX12",
+  "from_source": "src_dab26aa02ace",
+  "title": "Database users, ACID and storage manager",
+  "pages": [
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "acid_properties",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_dab26a_68805375",
+  "course_id": "CSX12",
+  "from_source": "src_dab26aa02ace",
+  "title": "Query processing steps",
+  "pages": [
+   29
+  ],
+  "covers": [
+   {
+    "skill": "query_optimization",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_dab26a_9dad9ddb",
+  "course_id": "CSX12",
+  "from_source": "src_dab26aa02ace",
+  "title": "When not to use a DBMS",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "dbms_vs_files",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_dab26a_3f2cef19",
+  "course_id": "CSX12",
+  "from_source": "src_dab26aa02ace",
+  "title": "Aadhaar and UPI as large-scale databases",
+  "pages": [
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "acid_properties",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_dab26a_50e80257",
+  "course_id": "CSX12",
+  "from_source": "src_dab26aa02ace",
+  "title": "Types of databases and careers",
+  "pages": [
+   36,
+   37,
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "database_models",
+    "w": 0.7
+   },
+   {
+    "skill": "big_data_warehousing",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_dab26a_32d4d3d9",
+  "course_id": "CSX12",
+  "from_source": "src_dab26aa02ace",
+  "title": "Common database myths",
+  "pages": [
+   40
+  ],
+  "covers": [
+   {
+    "skill": "dbms_vs_files",
+    "w": 0.5
+   },
+   {
+    "skill": "database_models",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_dab26a_302bcee5",
+  "course_id": "CSX12",
+  "from_source": "src_dab26aa02ace",
+  "title": "Library database design exercise",
+  "pages": [
+   41
+  ],
+  "covers": [
+   {
+    "skill": "schema_design_practice",
+    "w": 0.6
+   },
+   {
+    "skill": "er_entities_attributes",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

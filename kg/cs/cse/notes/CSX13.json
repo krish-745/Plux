@@ -90,5 +90,1662 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_csx13_157b8d_9a133a20",
+  "course_id": "CSX13",
+  "from_source": "src_157b8da1a178",
+  "title": "Neurons, sigmoid activation and a worked example",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_157b8d_20947712",
+  "course_id": "CSX13",
+  "from_source": "src_157b8da1a178",
+  "title": "Tanh and ReLU activation functions",
+  "pages": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_157b8d_00b1b0c3",
+  "course_id": "CSX13",
+  "from_source": "src_157b8da1a178",
+  "title": "Combining neurons into an MLP",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_157b8d_4fb81eb3",
+  "course_id": "CSX13",
+  "from_source": "src_157b8da1a178",
+  "title": "Hidden layer computation in an MLP",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_157b8d_8d93c6e5",
+  "course_id": "CSX13",
+  "from_source": "src_157b8da1a178",
+  "title": "Activation functions in hidden layers",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_157b8d_a7e98cdc",
+  "course_id": "CSX13",
+  "from_source": "src_157b8da1a178",
+  "title": "Forward propagation and feedforward example",
+  "pages": [
+   21,
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_157b8d_977e5e20",
+  "course_id": "CSX13",
+  "from_source": "src_157b8da1a178",
+  "title": "Mean squared error loss and example",
+  "pages": [
+   27,
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "regression_metrics",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_157b8d_1266c7da",
+  "course_id": "CSX13",
+  "from_source": "src_157b8da1a178",
+  "title": "Backpropagation and partial derivatives",
+  "pages": [
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_5b06a45d",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "Search algorithms: purpose and search problem",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "problem_formulation",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_e509143e",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "Search properties and uninformed vs informed search",
+  "pages": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "problem_formulation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_b91b5f70",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "BFS traversal and duplicate node handling",
+  "pages": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "bfs_search_ai",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_bf066311",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "BFS properties and complexity",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "bfs_search_ai",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_957bdacd",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "DFS traversal using a stack",
+  "pages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_ef765b92",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "DFS on undirected graphs and spanning trees",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_7514637f",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "DFS complexity worked example",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.5
+   },
+   {
+    "skill": "bfs_search_ai",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_5a209920",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "BFS and DFS on infinite graphs",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "bfs_search_ai",
+    "w": 0.4
+   },
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_cb92890a",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "Depth-limited search with worked traces",
+  "pages": [
+   25,
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_c1028d86",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "Depth-limited search properties",
+  "pages": [
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_cd0531f6",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "Iterative deepening DFS: idea and steps",
+  "pages": [
+   31,
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_94bec7e7",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "IDDFS trace with depth limit zero",
+  "pages": [
+   35
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_f02ab879",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "IDDFS trace with depth limit one",
+  "pages": [
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_f0a1fedc",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "IDDFS trace with depth limit three",
+  "pages": [
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_57083124",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "IDDFS properties and complexity",
+  "pages": [
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_b8343b9b",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "Traversal question and solution",
+  "pages": [
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.6
+   },
+   {
+    "skill": "bfs_search_ai",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_6e77c834",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "Uniform-cost search algorithm steps",
+  "pages": [
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "uniform_cost_search",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_4d64ab89",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "UCS trace on a weighted graph",
+  "pages": [
+   46,
+   47,
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "uniform_cost_search",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_c2a37a17",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "UCS trace with OPEN and CLOSED lists",
+  "pages": [
+   50,
+   51,
+   52
+  ],
+  "covers": [
+   {
+    "skill": "uniform_cost_search",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_ff72a6f6",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "UCS trace continued",
+  "pages": [
+   53
+  ],
+  "covers": [
+   {
+    "skill": "uniform_cost_search",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_e2db5a39",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "UCS trace with goal found",
+  "pages": [
+   54,
+   55
+  ],
+  "covers": [
+   {
+    "skill": "uniform_cost_search",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_64e5c4_7ff38cbd",
+  "course_id": "CSX13",
+  "from_source": "src_64e5c4c1dc22",
+  "title": "UCS practice question and solution",
+  "pages": [
+   56,
+   57,
+   58
+  ],
+  "covers": [
+   {
+    "skill": "uniform_cost_search",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_6715dd_45ea4e5c",
+  "course_id": "CSX13",
+  "from_source": "src_6715dd892988",
+  "title": "What artificial intelligence means",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "ai_definitions",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_6715dd_fce6d475",
+  "course_id": "CSX13",
+  "from_source": "src_6715dd892988",
+  "title": "Why AI: goals and industries",
+  "pages": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.5
+   },
+   {
+    "skill": "ai_application_case_studies",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_6715dd_ef8ddacb",
+  "course_id": "CSX13",
+  "from_source": "src_6715dd892988",
+  "title": "Subfields of AI: ML, NN, DL",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "ai_ml_dl_ds_relations",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_6715dd_ea036015",
+  "course_id": "CSX13",
+  "from_source": "src_6715dd892988",
+  "title": "Types of machine learning",
+  "pages": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "supervised_vs_unsupervised",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_6715dd_d6a7abd0",
+  "course_id": "CSX13",
+  "from_source": "src_6715dd892988",
+  "title": "Neural networks inspired by the brain",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_6715dd_aa07cbf8",
+  "course_id": "CSX13",
+  "from_source": "src_6715dd892988",
+  "title": "Neural network layers and deep learning",
+  "pages": [
+   16,
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_6715dd_878c6a40",
+  "course_id": "CSX13",
+  "from_source": "src_6715dd892988",
+  "title": "Deep learning: RNN and CNN",
+  "pages": [
+   20,
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.3
+   },
+   {
+    "skill": "rnn_intro",
+    "w": 0.3
+   },
+   {
+    "skill": "cnn_intro",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_6715dd_3956ac6c",
+  "course_id": "CSX13",
+  "from_source": "src_6715dd892988",
+  "title": "AI transforming industries",
+  "pages": [
+   26,
+   27,
+   28,
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "ai_application_case_studies",
+    "w": 0.6
+   },
+   {
+    "skill": "ai_applications",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_6715dd_9ce3bd5f",
+  "course_id": "CSX13",
+  "from_source": "src_6715dd892988",
+  "title": "AI in industries and software systems",
+  "pages": [
+   32,
+   33,
+   34,
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.5
+   },
+   {
+    "skill": "ai_application_case_studies",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_6715dd_58079143",
+  "course_id": "CSX13",
+  "from_source": "src_6715dd892988",
+  "title": "Applications and future of AI",
+  "pages": [
+   38,
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_6715dd_357085ec",
+  "course_id": "CSX13",
+  "from_source": "src_6715dd892988",
+  "title": "Concerns: jobs, privacy and bias",
+  "pages": [
+   41,
+   42,
+   43,
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "ai_ethics_societal",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_6715dd_6a298a4a",
+  "course_id": "CSX13",
+  "from_source": "src_6715dd892988",
+  "title": "AI risks: autonomous weapons and ethics",
+  "pages": [
+   46,
+   47,
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "ai_ethics_societal",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_7f40f8_61ffd6be",
+  "course_id": "CSX13",
+  "from_source": "src_7f40f8db4f07",
+  "title": "DFS on undirected graph with stack trace",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.7
+   },
+   {
+    "skill": "dfs",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_7f40f8_b85db80a",
+  "course_id": "CSX13",
+  "from_source": "src_7f40f8db4f07",
+  "title": "DFS properties and BFS comparison table",
+  "pages": [
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.5
+   },
+   {
+    "skill": "bfs_search_ai",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_7f40f8_4c48871d",
+  "course_id": "CSX13",
+  "from_source": "src_7f40f8db4f07",
+  "title": "BFS and DFS complexity and completeness examples",
+  "pages": [
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.4
+   },
+   {
+    "skill": "bfs_search_ai",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_7f40f8_98093a31",
+  "course_id": "CSX13",
+  "from_source": "src_7f40f8db4f07",
+  "title": "Depth-limited search: definition and depth-1 trace",
+  "pages": [
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_7f40f8_781c16f6",
+  "course_id": "CSX13",
+  "from_source": "src_7f40f8db4f07",
+  "title": "Depth-limited search with depth limit 2",
+  "pages": [
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_7f40f8_6a0946b1",
+  "course_id": "CSX13",
+  "from_source": "src_7f40f8db4f07",
+  "title": "Iterative deepening DFS: idea and steps",
+  "pages": [
+   31,
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_7f40f8_57ec9001",
+  "course_id": "CSX13",
+  "from_source": "src_7f40f8db4f07",
+  "title": "IDDFS properties and complexity",
+  "pages": [
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_8939bf_9ca496b0",
+  "course_id": "CSX13",
+  "from_source": "src_8939bfe2996c",
+  "title": "AI agents: definition and types",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "agent_types",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_8939bf_f97eca28",
+  "course_id": "CSX13",
+  "from_source": "src_8939bfe2996c",
+  "title": "Simple and model-based reflex agents",
+  "pages": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "agent_types",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_8939bf_a8afc0fe",
+  "course_id": "CSX13",
+  "from_source": "src_8939bfe2996c",
+  "title": "Goal-based and utility-based agents",
+  "pages": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "agent_types",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_8939bf_e6d45071",
+  "course_id": "CSX13",
+  "from_source": "src_8939bfe2996c",
+  "title": "Learning agents and their components",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "agent_types",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_8939bf_89796122",
+  "course_id": "CSX13",
+  "from_source": "src_8939bfe2996c",
+  "title": "Environments in AI: introduction",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "environment_properties",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_8939bf_67ebfc32",
+  "course_id": "CSX13",
+  "from_source": "src_8939bfe2996c",
+  "title": "Environment property classes",
+  "pages": [
+   20,
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "environment_properties",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_d9f31a_3204f026",
+  "course_id": "CSX13",
+  "from_source": "src_d9f31a9ba0a4",
+  "title": "History of AI: introduction",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "ai_history",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_d9f31a_eae06e8d",
+  "course_id": "CSX13",
+  "from_source": "src_d9f31a9ba0a4",
+  "title": "AI timeline and McCulloch-Pitts neuron",
+  "pages": [
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "ai_history",
+    "w": 0.5
+   },
+   {
+    "skill": "neural_network_intro",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_d9f31a_226b492f",
+  "course_id": "CSX13",
+  "from_source": "src_d9f31a9ba0a4",
+  "title": "M-P neuron threshold logic",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_d9f31a_d156e479",
+  "course_id": "CSX13",
+  "from_source": "src_d9f31a9ba0a4",
+  "title": "M-P neuron: AND and OR functions",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_d9f31a_d6e67d2c",
+  "course_id": "CSX13",
+  "from_source": "src_d9f31a9ba0a4",
+  "title": "M-P neuron: NOR, NOT, inhibitory inputs",
+  "pages": [
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_d9f31a_216df2ad",
+  "course_id": "CSX13",
+  "from_source": "src_d9f31a9ba0a4",
+  "title": "M-P neuron: AND-NOT and perceptron limits",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_d9f31a_78688931",
+  "course_id": "CSX13",
+  "from_source": "src_d9f31a9ba0a4",
+  "title": "NOR truth table and M-P analysis",
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_d9f31a_0c78836d",
+  "course_id": "CSX13",
+  "from_source": "src_d9f31a9ba0a4",
+  "title": "Turing, birth of AI and Dartmouth",
+  "pages": [
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "ai_history",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_d9f31a_2a014691",
+  "course_id": "CSX13",
+  "from_source": "src_d9f31a9ba0a4",
+  "title": "Golden years and first AI winter",
+  "pages": [
+   26,
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "ai_history",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_d9f31a_61acbc3f",
+  "course_id": "CSX13",
+  "from_source": "src_d9f31a9ba0a4",
+  "title": "Boom years and second AI winter",
+  "pages": [
+   30,
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "ai_history",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_f4415c_260381ae",
+  "course_id": "CSX13",
+  "from_source": "src_f4415ca27ba3",
+  "title": "Convolution process, boundaries and padding",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "cnn_intro",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_f4415c_8619e95e",
+  "course_id": "CSX13",
+  "from_source": "src_f4415ca27ba3",
+  "title": "Convolution over colour channels",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "cnn_intro",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_f4415c_2ff28894",
+  "course_id": "CSX13",
+  "from_source": "src_f4415ca27ba3",
+  "title": "CNN layers and output size formulas",
+  "pages": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "cnn_intro",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_f4415c_2d6be47b",
+  "course_id": "CSX13",
+  "from_source": "src_f4415ca27ba3",
+  "title": "Convolution over volumes and multiple filters",
+  "pages": [
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "cnn_intro",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_f4415c_f9f06e84",
+  "course_id": "CSX13",
+  "from_source": "src_f4415ca27ba3",
+  "title": "One conv layer and parameter count",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "cnn_intro",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_f4415c_f2ab7b06",
+  "course_id": "CSX13",
+  "from_source": "src_f4415ca27ba3",
+  "title": "Simple CNN architecture example",
+  "pages": [
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "cnn_intro",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_f4415c_1c00c183",
+  "course_id": "CSX13",
+  "from_source": "src_f4415ca27ba3",
+  "title": "Pooling layers and CNN example",
+  "pages": [
+   23,
+   24,
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "cnn_intro",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

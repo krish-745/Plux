@@ -1,0 +1,1477 @@
+[
+ {
+  "id": "n_csx35_4fc899_ba80a715",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Classification task definition and examples",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "ml_definition_tasks",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_396a8108",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Worked decision tree on refund data",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "decision_tree_intro",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_73b2414d",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Decision tree task with training and test sets",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "decision_tree_intro",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_dc1f1a5f",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Applying a decision tree to test records",
+  "pages": [
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "decision_tree_intro",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_574a7d28",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Assigning a class to a test record",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "decision_tree_intro",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_b1231ce6",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Tree induction algorithms and Hunt's algorithm",
+  "pages": [
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "decision_tree_intro",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_201fa472",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Limitations of Hunt's algorithm",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "tree_pruning",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_0d45dfa9",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Greedy induction and attribute test conditions",
+  "pages": [
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "decision_tree_intro",
+    "w": 0.5
+   },
+   {
+    "skill": "split_criteria",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_10521613",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Splitting on continuous attributes",
+  "pages": [
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "decision_tree_intro",
+    "w": 0.4
+   },
+   {
+    "skill": "split_criteria",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_24b03b6c",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Best split and impurity measures",
+  "pages": [
+   27,
+   28,
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "split_criteria",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_669cd6ca",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Computing Gini for each attribute type",
+  "pages": [
+   32,
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "split_criteria",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_dd913321",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Gini for continuous attributes by sorting",
+  "pages": [
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "split_criteria",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_d9f639e5",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Entropy, information gain and gain ratio",
+  "pages": [
+   38,
+   39,
+   40,
+   41,
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "split_criteria",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_c6da1797",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Classification error versus Gini",
+  "pages": [
+   44,
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "split_criteria",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_6aa3a12b",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Stopping criteria and underfitting",
+  "pages": [
+   47,
+   48,
+   49,
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "tree_pruning",
+    "w": 0.4
+   },
+   {
+    "skill": "overfitting_underfitting",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_ec6520fd",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Overfitting from noise and few examples",
+  "pages": [
+   52,
+   53
+  ],
+  "covers": [
+   {
+    "skill": "overfitting_underfitting",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_a2aa313e",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Generalisation error estimates and pruning",
+  "pages": [
+   54,
+   55,
+   56,
+   57,
+   58,
+   59
+  ],
+  "covers": [
+   {
+    "skill": "tree_pruning",
+    "w": 0.5
+   },
+   {
+    "skill": "overfitting_underfitting",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_a464e707",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Post-pruning examples under three estimates",
+  "pages": [
+   60
+  ],
+  "covers": [
+   {
+    "skill": "tree_pruning",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_609fdcce",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Missing values in impurity computation",
+  "pages": [
+   61,
+   62
+  ],
+  "covers": [
+   {
+    "skill": "split_criteria",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_535988fb",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Distributing and classifying with missing values",
+  "pages": [
+   63,
+   64
+  ],
+  "covers": [
+   {
+    "skill": "decision_tree_intro",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_c3e1b645",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Fragmentation, search and expressiveness limits",
+  "pages": [
+   65,
+   66,
+   67,
+   68
+  ],
+  "covers": [
+   {
+    "skill": "decision_tree_intro",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_a949ca4f",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Decision boundaries and oblique trees",
+  "pages": [
+   69,
+   70
+  ],
+  "covers": [
+   {
+    "skill": "decision_tree_intro",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_91fd385c",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Tree replication of repeated subtrees",
+  "pages": [
+   71
+  ],
+  "covers": [
+   {
+    "skill": "decision_tree_intro",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_15634c34",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Confusion matrix, accuracy and its limits",
+  "pages": [
+   72,
+   73,
+   74,
+   75,
+   76
+  ],
+  "covers": [
+   {
+    "skill": "classification_metrics",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_fe6fbd6a",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Cost matrix and cost-sensitive measures",
+  "pages": [
+   77,
+   78,
+   79,
+   80
+  ],
+  "covers": [
+   {
+    "skill": "classification_metrics",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_4fc899_cc6f68dc",
+  "course_id": "CSX35",
+  "from_source": "src_4fc8990f441b",
+  "title": "Holdout, cross-validation and bootstrap",
+  "pages": [
+   81,
+   82,
+   83,
+   84,
+   85
+  ],
+  "covers": [
+   {
+    "skill": "train_test_split_cv",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_737fd8_2816798e",
+  "course_id": "CSX35",
+  "from_source": "src_737fd8c19e13",
+  "title": "Introduction to AI and its growth",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_737fd8_eac1dde2",
+  "course_id": "CSX35",
+  "from_source": "src_737fd8c19e13",
+  "title": "Why study AI: application examples",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_737fd8_d0524838",
+  "course_id": "CSX35",
+  "from_source": "src_737fd8c19e13",
+  "title": "Question answering and AI at Google",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_737fd8_9ce54cbd",
+  "course_id": "CSX35",
+  "from_source": "src_737fd8c19e13",
+  "title": "Finding canonical images by image search",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_737fd8_e710daaf",
+  "course_id": "CSX35",
+  "from_source": "src_737fd8c19e13",
+  "title": "Image similarity and induced graphs",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "pattern_representation",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_737fd8_87f0bca0",
+  "course_id": "CSX35",
+  "from_source": "src_737fd8c19e13",
+  "title": "Route finding and COVID trend examples",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_737fd8_49d962e7",
+  "course_id": "CSX35",
+  "from_source": "src_737fd8c19e13",
+  "title": "AI subfields and state-of-the-art systems",
+  "pages": [
+   16,
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_737fd8_470e50a4",
+  "course_id": "CSX35",
+  "from_source": "src_737fd8c19e13",
+  "title": "Defining data and big data",
+  "pages": [
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "data_collection",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_737fd8_bd5e49c9",
+  "course_id": "CSX35",
+  "from_source": "src_737fd8c19e13",
+  "title": "Learning types: supervised, unsupervised, reinforcement",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "pr_system_design",
+    "w": 0.5
+   },
+   {
+    "skill": "supervised_vs_unsupervised",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_737fd8_0ecf70f5",
+  "course_id": "CSX35",
+  "from_source": "src_737fd8c19e13",
+  "title": "AI and ML history and future",
+  "pages": [
+   34,
+   35,
+   36,
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "ai_history",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_b7686b_8f5f69ef",
+  "course_id": "CSX35",
+  "from_source": "src_b7686bd09e51",
+  "title": "Why ensembles: single classifier drawbacks",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "stacking_voting",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_b7686b_33f61029",
+  "course_id": "CSX35",
+  "from_source": "src_b7686bd09e51",
+  "title": "Independent ensemble construction methods",
+  "pages": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "bagging",
+    "w": 0.4
+   },
+   {
+    "skill": "feature_selection_methods",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_b7686b_f70ab65e",
+  "course_id": "CSX35",
+  "from_source": "src_b7686bd09e51",
+  "title": "Bagging limits and the boosting idea",
+  "pages": [
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "boosting",
+    "w": 0.7
+   },
+   {
+    "skill": "bagging",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_b7686b_af14acf4",
+  "course_id": "CSX35",
+  "from_source": "src_b7686bd09e51",
+  "title": "AdaBoost algorithm, strengths and weaknesses",
+  "pages": [
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "boosting",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_b7686b_2fea212a",
+  "course_id": "CSX35",
+  "from_source": "src_b7686bd09e51",
+  "title": "Stacking: meta-learner over base classifiers",
+  "pages": [
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "stacking_voting",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_b7686b_b9e05dbe",
+  "course_id": "CSX35",
+  "from_source": "src_b7686bd09e51",
+  "title": "Stacking training scheme and practical advice",
+  "pages": [
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "stacking_voting",
+    "w": 0.5
+   },
+   {
+    "skill": "bagging",
+    "w": 0.2
+   },
+   {
+    "skill": "boosting",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_b7686b_9ff2c471",
+  "course_id": "CSX35",
+  "from_source": "src_b7686bd09e51",
+  "title": "Genetic algorithms and weighted-vote setup",
+  "pages": [
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "genetic_algorithm_basics",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_b7686b_e1e1413c",
+  "course_id": "CSX35",
+  "from_source": "src_b7686bd09e51",
+  "title": "GA fitness, selection and termination",
+  "pages": [
+   39,
+   40,
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "genetic_algorithm_basics",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_b7686b_dce88d7d",
+  "course_id": "CSX35",
+  "from_source": "src_b7686bd09e51",
+  "title": "Named entity recognition and its features",
+  "pages": [
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50
+  ],
+  "covers": [
+   {
+    "skill": "pattern_representation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_b7686b_176facf9",
+  "course_id": "CSX35",
+  "from_source": "src_b7686bd09e51",
+  "title": "NER datasets, tagset and experiments",
+  "pages": [
+   51,
+   52,
+   53,
+   54,
+   55
+  ],
+  "covers": [
+   {
+    "skill": "train_test_split_cv",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_b7686b_14b85ad2",
+  "course_id": "CSX35",
+  "from_source": "src_b7686bd09e51",
+  "title": "NER results across five corpora",
+  "pages": [
+   56,
+   57,
+   58,
+   59,
+   60,
+   61
+  ],
+  "covers": [
+   {
+    "skill": "classification_metrics",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_b7686b_1ae98749",
+  "course_id": "CSX35",
+  "from_source": "src_b7686bd09e51",
+  "title": "Stacked ensemble with GA feature selection",
+  "pages": [
+   62,
+   63,
+   64,
+   65,
+   66
+  ],
+  "covers": [
+   {
+    "skill": "stacking_voting",
+    "w": 0.4
+   },
+   {
+    "skill": "genetic_algorithm_basics",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_c7b86d_8c386619",
+  "course_id": "CSX35",
+  "from_source": "src_c7b86dd416c5",
+  "title": "Machine learning types and supervised learning",
+  "pages": [
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "supervised_vs_unsupervised",
+    "w": 0.5
+   },
+   {
+    "skill": "ml_definition_tasks",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_c7b86d_f1ad8888",
+  "course_id": "CSX35",
+  "from_source": "src_c7b86dd416c5",
+  "title": "Learning cycle, held-out data and overfitting",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "train_test_split_cv",
+    "w": 0.5
+   },
+   {
+    "skill": "overfitting_underfitting",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_c7b86d_03dcbaa9",
+  "course_id": "CSX35",
+  "from_source": "src_c7b86dd416c5",
+  "title": "Text classification: task, examples and methods",
+  "pages": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "bayes_classifier",
+    "w": 0.3
+   },
+   {
+    "skill": "knn_classifier",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_c7b86d_204e859f",
+  "course_id": "CSX35",
+  "from_source": "src_c7b86dd416c5",
+  "title": "Bayes rule and the naive independence assumption",
+  "pages": [
+   15,
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "bayes_decision_theory",
+    "w": 0.4
+   },
+   {
+    "skill": "bayes_classifier",
+    "w": 0.4
+   },
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_c7b86d_8615b19e",
+  "course_id": "CSX35",
+  "from_source": "src_c7b86dd416c5",
+  "title": "Learning naive Bayes: estimates, smoothing, overfitting",
+  "pages": [
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "bayes_classifier",
+    "w": 0.5
+   },
+   {
+    "skill": "maximum_likelihood",
+    "w": 0.3
+   },
+   {
+    "skill": "overfitting_underfitting",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_c7b86d_ce2ba60e",
+  "course_id": "CSX35",
+  "from_source": "src_c7b86dd416c5",
+  "title": "Bernoulli and multinomial naive Bayes models",
+  "pages": [
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "bayes_classifier",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_c7b86d_725ad6b9",
+  "course_id": "CSX35",
+  "from_source": "src_c7b86dd416c5",
+  "title": "Multinomial naive Bayes: learning and classifying",
+  "pages": [
+   27,
+   28,
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "bayes_classifier",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_c7b86d_03aacbdb",
+  "course_id": "CSX35",
+  "from_source": "src_c7b86dd416c5",
+  "title": "Worked Chinese-Japan naive Bayes example",
+  "pages": [
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "bayes_classifier",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_c7b86d_b1263ddc",
+  "course_id": "CSX35",
+  "from_source": "src_c7b86dd416c5",
+  "title": "Log-space scoring to avoid underflow",
+  "pages": [
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "bayes_classifier",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_c7b86d_23429b7e",
+  "course_id": "CSX35",
+  "from_source": "src_c7b86dd416c5",
+  "title": "Bernoulli algorithm and when naive Bayes works",
+  "pages": [
+   37,
+   38,
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "bayes_classifier",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_f218cd_e266ff23",
+  "course_id": "CSX35",
+  "from_source": "src_f218cd5a3117",
+  "title": "Markov chains and sequence probability",
+  "pages": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_f218cd_85626332",
+  "course_id": "CSX35",
+  "from_source": "src_f218cd5a3117",
+  "title": "Evaluation problem: forward-backward recursion",
+  "pages": [
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "dp_principles",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_f218cd_a17a898d",
+  "course_id": "CSX35",
+  "from_source": "src_f218cd5a3117",
+  "title": "Decoding with the Viterbi algorithm",
+  "pages": [
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "dp_principles",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_f218cd_da2af5f5",
+  "course_id": "CSX35",
+  "from_source": "src_f218cd5a3117",
+  "title": "Learning HMM parameters with Baum-Welch",
+  "pages": [
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "maximum_likelihood",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]
