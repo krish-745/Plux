@@ -417,6 +417,8 @@ def _subjects_to_check(w: World, facts: dict) -> list[D.Subject]:
     ibm = items_by_micro(w)
     v2 = _version() == 2
     out = []
+    if not rows and passed:  # 6.4 (1 Dec, the journey run): a goal with no course topics (founder, designer) checked
+        return _passed_cores_to_check(w, facts, passed, ibm, v2)  # nothing; its passed cores are checked instead
     for r in (first + then)[: D.MAX_SUBJECTS]:
         c = w.kg.courses[r["code"]]
         topics = sorted(m for m, d in c.teaches.items() if d >= 0.5 and m in goal_targets)
@@ -424,6 +426,32 @@ def _subjects_to_check(w: World, facts: dict) -> list[D.Subject]:
         sub = D.Subject(code=r["code"], name=r["name"], basis=basis, items=[i for m in topics for i in ibm.get(m, [])])
         if v2:
             sub.prior_mu = _grade_prior_mu(w, facts, r["code"])
+            sub.chain = _chain(w, topics)
+        out.append(sub)
+    return out
+
+
+def _passed_cores_to_check(w: World, facts: dict, passed: set, ibm: dict, v2: bool) -> list[D.Subject]:
+    """The check for a goal with no course topics: up to four passed courses, each on its own topics, the ones with the
+    most auto-gradable questions first (same bar as `subjects`: 3+ questions on 2+ topics). Completing a course is not
+    the same as being able to do it (PS 2.4), and the plan's core courses still build on them."""
+    names = kg_read.course_names()
+    rows = []
+    for code in sorted(passed):
+        c = w.kg.courses.get(code)
+        if c is None:
+            continue
+        topics = sorted(m for m, d in c.teaches.items() if d >= 0.5 and ibm.get(m))
+        n_q = len({i.question_id for m in topics for i in ibm[m]})
+        if n_q >= 3 and len(topics) >= 2:
+            rows.append((n_q, code, topics))
+    rows.sort(key=lambda r: (-r[0], r[1]))
+    out = []
+    for _, code, topics in rows[: D.MAX_SUBJECTS]:
+        sub = D.Subject(code=code, name=(names.get(code) or {}).get("name") or w.kg.courses[code].title, basis="passed",
+                        items=[i for m in topics for i in ibm.get(m, [])])
+        if v2:
+            sub.prior_mu = _grade_prior_mu(w, facts, code)
             sub.chain = _chain(w, topics)
         out.append(sub)
     return out

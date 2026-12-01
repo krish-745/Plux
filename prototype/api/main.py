@@ -475,7 +475,7 @@ def goals() -> list[dict]:
 def mock_test(sid: str) -> dict:
     """PS 2.4: a timed mock test across this week's topics (mock.py)."""
     w = world()
-    return mock.build(w, _sid(sid))
+    return mock.public(mock.build(w, _sid(sid)))
 
 
 class MockAnswers(BaseModel):
@@ -488,12 +488,12 @@ def mock_submit(sid: str, body: MockAnswers) -> dict:
     """Grade the mock on the server; exam-strength evidence; one re-plan. Readiness before and after is returned."""
     w = world()
     _sid(sid)
-    wk = views.week(w, sid)
-    topic_of = {it["id"]: (b["topic"], it) for b in wk["blocks"] for it in b["items"]}
     served = mock.build(w, sid)
     if not served["ready"]:
         raise HTTPException(409, served["why"])
-    allowed = {q["item_id"] for q in served["questions"]}  # only what the test showed: no exam weight for other items
+    # only what the test showed (a week item or, 6.4, a bank question on a practised topic): no exam weight for others
+    topic_of = {q["item_id"]: (q["topic"], q["_item"]) for q in served["questions"]}
+    allowed = set(topic_of)
     before = views.readiness(w, sid)
     proven_before = views.proven_set(w, sid)
     last_event = w._event_id
