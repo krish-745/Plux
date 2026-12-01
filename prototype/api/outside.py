@@ -17,7 +17,14 @@ from prototype.api import db, flags, grading, kg_read, progress, retrieve
 from prototype.api.engine import World, world
 
 router = APIRouter()
-CHECK_GOALS = {"GOAL_FOUNDER": "founder", "GOAL_DESIGNER": "design", "GOAL_SDE": "cs", "GOAL_AI": "cs"}
+CHECK_GOALS = {
+    "GOAL_FOUNDER": "founder",
+    "GOAL_DESIGNER": "design",
+    "GOAL_SDE": "cs",
+    "GOAL_AI": "cs",
+    "GOAL_GATE_CS": "cs",
+    "GOAL_QUANT": "cs",
+}
 CANDIDATE_LIMIT = 40
 
 SCHEMA = """

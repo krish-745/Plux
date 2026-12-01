@@ -66,6 +66,8 @@ GOAL_NAMES = {
     "GOAL_AI": "AI engineer",
     "GOAL_DESIGNER": "Designer",
     "GOAL_HIGHER_STUDIES": "Higher studies",
+    "GOAL_GATE_CS": "GATE Computer Science",
+    "GOAL_QUANT": "Quantitative trading and research",
     "GOAL_FINANCE": "Finance or consulting",
     "GOAL_CIVIL_SERVICES": "Civil services",
 }
@@ -166,7 +168,12 @@ def _journey_weights(
     return out
 
 
-KG_GOAL = {"goal_software_engineer": "GOAL_SDE", "goal_ai_engineer": "GOAL_AI"}  # stream 4's goal nodes
+KG_GOAL = {  # stream 4's goal nodes
+    "goal_software_engineer": "GOAL_SDE",
+    "goal_ai_engineer": "GOAL_AI",
+    "goal_gate_cs": "GOAL_GATE_CS",
+    "goal_quant": "GOAL_QUANT",
+}
 
 
 def kg_goal_weights(graph: dict, leafset: set[str]) -> dict[str, dict[str, float]]:
@@ -256,7 +263,7 @@ def load_external(graph_dir: str = "cs", *, root: Path | None = None) -> dict:
     return {"learning": learning, "ext_skills": list(skills.values()), "ext_goal_targets": targets}
 
 
-EXT_GOAL = {"goal_software_engineer": "GOAL_SDE", "goal_ai_engineer": "GOAL_AI"}
+EXT_GOAL = KG_GOAL
 
 
 def build_seed(

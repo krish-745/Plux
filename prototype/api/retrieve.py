@@ -42,7 +42,8 @@ _ECON = re.compile(r"\beconomics\b|^\s*econ\s*$", re.I)
 
 
 ENGINE_GOALS = {"GOAL_SDE": "goal_software_engineer", "GOAL_AI": "goal_ai_engineer", "GOAL_FOUNDER": "goal_founder",
-                "GOAL_DESIGNER": "goal_designer"}  # the engine's goal ids -> the graph's goal nodes
+                "GOAL_DESIGNER": "goal_designer", "GOAL_GATE_CS": "goal_gate_cs",
+                "GOAL_QUANT": "goal_quant"}  # the engine's goal ids -> the graph's goal nodes
 
 
 @lru_cache(maxsize=64)

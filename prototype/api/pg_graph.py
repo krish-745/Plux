@@ -28,6 +28,7 @@ PROGRAMMES = {  # program.json minus semesters and electives (not in Postgres)
     "cse": ("B.Tech in Computer Science and Engineering", "Computer Science and Engineering", "cs"),
     "aids": ("B.Tech in Artificial Intelligence and Data Science", "Computer Science and Engineering", "cs"),
     "me": ("B.Tech in Mechanical Engineering", "Mechanical Engineering", "me"),
+    "econ": ("BS in Economics", "Humanities and Social Sciences", "econ"),
 }
 SHARED = "common"
 WEIGHTED = ("tests", "covers", "needs")  # the edge types whose graph.json edge carries `w`
@@ -178,7 +179,9 @@ def elective_slots(programme: str, conn=None) -> dict[str, str]:
             rows = cur.fetchall()
     else:
         rows = _rows(conn, sql, (programme,))
-    return {r["course_id"]: r["slot"] for r in rows}
+    # Economics specialisations span terms and can share courses. A single required elective
+    # slot cannot represent them until the source rules say what a learner must choose.
+    return {r["course_id"]: r["slot"] for r in rows if not (programme == "econ" and r["slot"].startswith("Spec-"))}
 
 
 def base_source(conn=None) -> dict:
@@ -193,7 +196,7 @@ def base_source(conn=None) -> dict:
     return {"commit": "postgres", "ref": "kg_* tables", "nodes": {r["graph"]: r["n"] for r in rows}}
 
 
-ALSO = ("me",)  # programmes merged into the planner graph beside the main one, each student held to its own (programmes.py)
+ALSO = ("me", "aids", "econ")  # programmes merged into the planner graph beside the main one, each student held to its own (programmes.py)
 
 
 def merge(main: dict, other: dict) -> dict:
@@ -226,6 +229,7 @@ def make_world(program: str = "cse", goals_from: str = "kg", conn=None, also=ALS
     from experiments.prototype_1.graph import KnowledgeGraph
     from prototype.api import goal_graphs
 
+    also = tuple(p for p in dict.fromkeys(also) if p != program)
     g = load(program, conn)
     slots = elective_slots(program, conn)
     for p in also:

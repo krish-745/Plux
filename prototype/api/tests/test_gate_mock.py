@@ -65,9 +65,13 @@ def test_default_and_tracked_baseline_are_unavailable(gate, monkeypatch):
     client, root, _, _ = gate
     monkeypatch.delenv("GATE_DRAFT_FORMS_DIR")
     assert client.get(root).status_code == 404
+    pivot = next(goal for goal in client.get("/api/goals").json() if goal["id"] == "GOAL_GATE_CS")
+    assert not pivot["mock"]["available"]
     assert client.post(f"{root}/1").status_code == 404
     monkeypatch.setenv("GATE_DRAFT_FORMS_DIR", str(regenerate.ROOT / "bank/mocks/out"))
     assert client.get(root).status_code == 503
+    pivot = next(goal for goal in client.get("/api/goals").json() if goal["id"] == "GOAL_GATE_CS")
+    assert not pivot["mock"]["available"]
 
 
 def test_three_regenerated_forms_score_100_and_never_expose_keys(gate, monkeypatch):
@@ -75,6 +79,8 @@ def test_three_regenerated_forms_score_100_and_never_expose_keys(gate, monkeypat
     monkeypatch.setattr(gate_mock, "_now", lambda: 1000.0)
     response = client.get(root)
     assert response.status_code == 200, response.text
+    pivot = next(goal for goal in client.get("/api/goals").json() if goal["id"] == "GOAL_GATE_CS")
+    assert pivot["mock"]["available"]
     forms = response.json()
     assert [form["id"] for form in forms] == ["1", "2", "3"]
     all_ids = set()

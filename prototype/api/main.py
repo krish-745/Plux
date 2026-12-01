@@ -31,6 +31,7 @@ from prototype.api import (
     db,
     explain,
     gate_mock,
+    goal_graphs,
     grading,
     kg_read,
     livesim,
@@ -439,8 +440,7 @@ def profile_update(sid: str, body: onboarding.ProfileUpdate) -> dict:
 @app.get("/api/goals")
 def goals() -> list[dict]:
     kg = world().kg  # a goal is mapped when the graph gives it topics to check or outside steps to take
-    return [{"id": g.id, "name": g.name, "mapped": bool(g.targets or kg.ext_goal_targets.get(g.id))}
-            for g in kg.goals.values()]
+    return [goal_graphs.plan_scope(kg, gid) for gid in kg.goals]
 
 
 @app.get("/api/students/{sid}/mock")

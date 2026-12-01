@@ -92,7 +92,13 @@ class P1Store(Store):
         key = self._gen.get(student_id, 0)
         hit = self._raw_cache.get(student_id)
         if hit is None or hit[0] != key:
-            hit = (key, super().states(student_id))
+            raw = super().states(student_id)
+            missing = self.kg.micro.keys() - raw.keys()
+            if missing:
+                # A catalogue upgrade can add skills after a learner's first plan.
+                priors = self.priors(self.profile(student_id))
+                raw.update((skill, priors[skill]) for skill in missing)
+            hit = (key, raw)
             self._raw_cache[student_id] = hit
         return dict(hit[1])
 

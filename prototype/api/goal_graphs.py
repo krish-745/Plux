@@ -80,3 +80,42 @@ def merge_into(seed: dict, graphs=tuple(GOAL_GRAPHS)) -> dict:
         seed.setdefault("learning", []).extend(part["learning"])
         seed.setdefault("ext_goal_targets", {}).update(part["ext_goal_targets"])
     return seed
+
+
+
+# External links only, checked against docs/sources/deep-goals/source-map.yaml.
+GUIDANCE_LINKS = {
+    "GOAL_HIGHER_STUDIES": (
+        ("ETS GRE preparation", "https://www.ets.org/gre/test-takers/general-test/prepare.html"),
+        ("OpenStax Writing Guide", "https://openstax.org/books/writing-guide/pages/preface"),
+    ),
+    "GOAL_CIVIL_SERVICES": (
+        ("UPSC previous question papers", "https://www.upsc.gov.in/exam-documents/question-papers/"),
+        ("NCERT textbooks", "https://ncert.nic.in/textbook.php"),
+    ),
+    "GOAL_FINANCE": (
+        ("MIT OpenCourseWare Finance Theory I", "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/"),
+    ),
+}
+
+
+def plan_scope(kg, goal_id: str) -> dict:
+    """Describe the goal plan and the timed practice a learner can actually reach."""
+    goal = kg.goals[goal_id]
+    outside = bool(kg.ext_goal_targets.get(goal_id))
+    mode = "weekly" if goal.targets else "outside" if outside else "guidance"
+    mock = None
+    if goal_id == "GOAL_QUANT":
+        mock = {"id": "quant", "available": True}
+        if mode == "guidance":
+            mode = "timed_mock"
+    elif goal_id in {"GOAL_GATE_CS", "GOAL_HIGHER_STUDIES"}:
+        from prototype.api import gate_mock
+
+        enabled = gate_mock.available()
+        mock = {"id": "gate", "available": enabled, "draft": True}
+        if enabled and goal_id == "GOAL_GATE_CS" and mode == "guidance":
+            mode = "timed_mock"
+    return {"id": goal.id, "name": goal.name, "mapped": bool(goal.targets or outside),
+            "plan_mode": mode, "mock": mock,
+            "resources": [{"title": title, "url": url} for title, url in GUIDANCE_LINKS.get(goal_id, ())]}

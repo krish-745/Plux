@@ -161,14 +161,17 @@ def week(w: World, sid: str) -> dict:
 
 
 def semester(w: World, sid: str) -> dict:
+    from prototype.api import goal_graphs, programmes
+
     v, plan = w.latest(sid)
     names = kg_read.course_names()
     p = w.profile(sid)
+    programme_courses = programmes.view(w.kg, p.programme).courses
     sems = []
     for s, codes in sorted(plan["semesters"].items(), key=lambda x: int(x[0])):
         rows = []
         for c in codes:
-            course = w.kg.courses.get(c)
+            course = programme_courses.get(c) or w.kg.courses.get(c)
             kc = names.get(c) or {}
             rows.append({
                 "code": c,
@@ -182,16 +185,25 @@ def semester(w: World, sid: str) -> dict:
         sems.append({"semester": int(s), "courses": rows, "credits": sum(r["credits"] or 0 for r in rows),
                      "current": int(s) == p.current_semester})
     cov = plan.get("coverage") or {}
+    programme_coverage = programmes.scope(w.kg, p.programme)
+    programme_note = {
+        "shared_btech": "Your branch is outside the knowledge graph. This plan uses the shared first year and open electives.",
+        "goal_only": "This programme is outside the knowledge graph. The plan starts with your goal.",
+    }.get(programme_coverage)
+    if programme_coverage == "programme" and programmes.key(p.programme) == "econ":
+        programme_note = "Economics specialisation choices still need verified requirements."
     return {
         "version": v,
         "goal_id": plan.get("goal_id"),
         "goal": goal_name(plan.get("goal_id", "")),
         "semesters": sems,
+        "goal_scope": goal_graphs.plan_scope(w.kg, p.goal_id),
         "completed": sorted(p.completed_courses),
         "completed_named": [{"code": c, "name": _course(c)["name"]} for c in sorted(p.completed_courses)],
         "excluded": plan.get("excluded"),
         "coverage": {"level": cov.get("level"), "no_topic_map": cov.get("no_topic_map"),
-                     "outside_catalogue": cov.get("outside_catalogue"), "limits": cov.get("limits")},
+                     "outside_catalogue": cov.get("outside_catalogue"), "limits": cov.get("limits"),
+                     "programme_scope": programme_coverage, "programme_note": programme_note},
         "standing": plan.get("standing"),
         "options": plan.get("options", {}),
     }
@@ -361,15 +373,18 @@ GOAL_ELECTIVES = {"GOAL_CIVIL_SERVICES": ("HS%", "IDE")}
 def coverage(w: World, sid: str, n_blocks: int, n_outside: int) -> dict:
     """PRN-02 and the rubric's "say when it isn't possible": what this build can't plan for this student, in words,
     and what it can still offer. `covered` is false only when the week has nothing to check and nothing outside."""
+    from prototype.api import goal_graphs
+
     p = w.profile(sid)
     g = w.kg.goals[p.goal_id]
-    covered = bool(n_blocks or n_outside)
-    out = {"covered": covered, "goal": g.name, "electives": []}
-    if covered:
-        return out
-    out["missing"] = (f"There's no skill map for {g.name.lower()} in the knowledge base yet, and no courses on file "
-                      "for your programme, so there's nothing to schedule or check for you this week.")
-    rule = GOAL_ELECTIVES.get(p.goal_id)
+    goal_scope = goal_graphs.plan_scope(w.kg, p.goal_id)
+    covered = bool(n_blocks or n_outside or (goal_scope["mock"] or {}).get("available"))
+    out = {"covered": covered, "goal": g.name, "electives": [], "goal_scope": goal_scope}
+    if goal_scope["plan_mode"] == "guidance":
+        out["missing"] = f"The knowledge base has no weekly skill plan for {g.name.lower()} yet."
+    elif not covered and goal_scope["plan_mode"] != "timed_mock":
+        out["missing"] = "No study or outside activity fits this week with the available material."
+    rule = GOAL_ELECTIVES.get(p.goal_id) if not covered else None
     if rule:
         with db.cursor() as cur:
             cur.execute("SELECT id, name, credits FROM kg_courses WHERE id LIKE %s AND course_type = %s ORDER BY id LIMIT 8",

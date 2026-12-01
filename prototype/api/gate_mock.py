@@ -188,6 +188,14 @@ def _forms() -> dict[FormId, Form]:
         raise HTTPException(503, "GATE draft artifacts are unavailable or invalid") from exc
 
 
+
+def available() -> bool:
+    try:
+        return bool(_forms())
+    except HTTPException:
+        return False
+
+
 class AttemptRef(BaseModel):
     model_config = ConfigDict(extra="forbid")
     attempt_id: UUID

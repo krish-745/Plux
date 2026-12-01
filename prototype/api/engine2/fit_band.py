@@ -75,5 +75,5 @@ def for_student(w, profile) -> dict:
         s["name"] = topic_name(s["skill"])
     gname = goal_name(profile.goal_id)
     r.update(goal_id=profile.goal_id, goal=gname, programme=profile.programme, programme_on_file=known,
-             words=words(r, gname) + ("" if known else " Your programme's catalogue isn't on file, so this uses the main one."))
+             words=words(r, gname) + ("" if known else " The fit estimate uses the curriculum available for your route."))
     return r

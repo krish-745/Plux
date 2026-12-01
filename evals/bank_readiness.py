@@ -13,11 +13,7 @@ from prototype.api.config import get_p1_settings
 from prototype.api.engine import PROOF_TRUST
 from prototype.api.grading import parse_key
 
-GOALS = {
-    "cse": ("GOAL_SDE", "GOAL_AI"),
-    "aids": ("GOAL_SDE", "GOAL_AI"),
-    "me": ("GOAL_SDE", "GOAL_AI"),
-}
+GOALS = ("GOAL_SDE", "GOAL_AI", "GOAL_GATE_CS", "GOAL_QUANT")
 REQUIRED_QUESTIONS = 3
 COVERAGE_TARGET = 0.60
 CORE_WEIGHT = 0.7
@@ -78,7 +74,7 @@ def coverage(conn) -> dict:
     gradable = {row["id"] for row in rows if parse_key(row["format"], row["answer"], row["options"]).gradable}
     results = []
     outside_routes = []
-    for programme, goal_ids in GOALS.items():
+    for programme in pg_graph.PROGRAMMES:
         # A route should only get credit for quizzes in its own programme view.
         kg, _ = pg_graph.make_world(programme, conn=conn, also=())
         if programme == "cse":
@@ -92,7 +88,7 @@ def coverage(conn) -> dict:
             all_quizzes[resource.micro].add(question_id)
             if resource.format in QUICK_FORMATS:
                 quick_quizzes[resource.micro].add(question_id)
-        for gid in goal_ids:
+        for gid in GOALS:
             goal = kg.goals[gid]
             high_weight = [topic for topic in goal.targets if goal.weights.get(topic, 0) >= CORE_WEIGHT]
             for scope, topics in (("all_targets", goal.targets), ("weight_at_least_0.7", high_weight)):

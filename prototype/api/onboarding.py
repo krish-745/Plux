@@ -27,7 +27,7 @@ from experiments.prototype_1 import triggers
 from experiments.prototype_1.schemas import StudentProfile
 
 from prototype.api.config import get_p1_settings
-from prototype.api import behaviour, db, diagnostic as D, grading, kg_read, views
+from prototype.api import behaviour, db, diagnostic as D, goal_graphs, grading, kg_read, pg_graph, programmes, views
 from prototype.api.engine import World, world
 from prototype.api.explain import goal_name, topic_name
 
@@ -71,13 +71,8 @@ def items_by_micro(w: World) -> dict[str, list[D.Item]]:
     return _items_by_micro(id(w.kg))
 
 
-COVERED = ("B.Tech in Computer Science and Engineering", "B.Tech in Mechanical Engineering")  # curricula in the KB
-
-
 def _courses(w: World, programme: str | None):
-    """The student's own programme's catalogue (programmes.view): the planner graph holds CSE and Mechanical."""
-    from prototype.api import programmes
-
+    """The student's degree courses and shared fallback courses, where available."""
     return programmes.view(w.kg, programme or w.kg.programme).courses
 
 
@@ -128,11 +123,20 @@ def past_cores(w: World, semester: int, programme: str | None = None) -> list[di
 def options(semester: int | None = None, goal_id: str | None = None, programme: str | None = None) -> dict:
     """What the onboarding screens offer. `semester` adds the earlier core courses; `goal_id` adds its subjects."""
     w = world()
-    goals = [{"id": g.id, "name": g.name, "mapped": bool(g.targets)} for g in w.kg.goals.values()]  # checkable
-    mapped = [g for g in goals if g["mapped"]]
+    goals = [goal_graphs.plan_scope(w.kg, gid) for gid in w.kg.goals]
+    mapped = [g for g in goals if g["plan_mode"] != "guidance"]
     out = {
-        "programmes": [{"name": n, "covered": True} for n in COVERED],
-        "programmes_note": "Funda plans these two programmes in depth for now. Others are coming.",
+        "programmes": [
+            {"name": pg_graph.PROGRAMMES[code][0], "covered": code != "econ"}
+            for code in w.kg.seed.get("programmes_loaded", (programmes.MAIN,))
+        ] + [
+            {"name": name, "covered": False}
+            for name in (programmes.CHEMICAL, programmes.OTHER_BTECH, programmes.MTECH)
+            if name == programmes.MTECH or programmes.scope(w.kg, name) == "shared_btech"
+        ],
+        "programmes_note": ("Economics covers the published curriculum outside the specialisation requirements. "
+                            "Other B.Tech branches use the shared first year and open electives. "
+                            "M.Tech starts with a goal plan."),
         "semesters": list(range(1, 9)),
         "goals": goals,
         "mapped_goals": mapped,
@@ -236,7 +240,7 @@ class Who(BaseModel):
 
 
 class Background(BaseModel):
-    programme: str
+    programme: str = Field(min_length=1, max_length=80)
     semester: int = Field(ge=1, le=8)
     not_passed: list[str] = Field(default_factory=list, max_length=40)  # earlier cores the student unticked
     # optional, v2 (P1_ONBOARDING_V=2): a grade point (0 to 10) per earlier core, and the CGPA. They set the prior.
@@ -279,8 +283,10 @@ def _value(step: str, raw: dict, facts: dict, w: World) -> tuple[dict, str]:
             return {"name": Who(**raw).name}, "you_said"
         if step == "background":
             v = Background(**raw)
-            if v.programme not in COVERED:
-                raise HTTPException(422, f"only {' and '.join(COVERED)} are covered for now")
+            v.programme = " ".join(v.programme.split())
+            scope = programmes.scope(w.kg, v.programme)
+            if scope == "goal_only" and v.programme != programmes.MTECH:
+                raise HTTPException(422, "choose an offered programme or enter a B.Tech branch")
             allowed = {c["code"] for c in past_cores(w, v.semester, v.programme)}
             bad = sorted(set(v.not_passed) - allowed)
             if bad:
@@ -295,12 +301,12 @@ def _value(step: str, raw: dict, facts: dict, w: World) -> tuple[dict, str]:
             if v.lead != "not_sure" and v.lead not in ids:
                 raise HTTPException(422, f"unknown goal {v.lead!r}")
             others = [g for g in dict.fromkeys(v.others) if g in ids and g != v.lead]
-            lead_mapped = v.lead != "not_sure" and bool(w.kg.goals[v.lead].targets)
+            lead_mapped = v.lead != "not_sure" and goal_graphs.plan_scope(w.kg, v.lead)["plan_mode"] != "guidance"
             return {"lead": v.lead, "others": others, "lead_mapped": lead_mapped}, "you_said"
         if step == "sharpen":
             v = Sharpen(**raw)
             g = (facts.get("goals") or {}).get("value") or {}
-            mapped = {gid for gid, goal in w.kg.goals.items() if goal.targets}
+            mapped = {gid for gid in w.kg.goals if goal_graphs.plan_scope(w.kg, gid)["plan_mode"] != "guidance"}
             if v.choice == "keep" and g.get("lead") not in (None, "not_sure"):
                 return {"choice": "keep", "plan_goal": g["lead"]}, "you_said"
             if v.choice not in mapped:
