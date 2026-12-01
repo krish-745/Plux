@@ -220,7 +220,7 @@ def _run_suite(name, out):
         res = {"status": "SKIP", "summary": f"{type(e).__name__}: {str(e)[:160]}"}
     print(f"  {res['status']:9} {res['summary']}")
     out.setdefault("suites", {})[name] = res
-    return res["status"] != "FAIL"
+    return res["status"] == "PASS" if name == "mechanisms" else res["status"] != "FAIL"
 
 
 def main():

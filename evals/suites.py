@@ -78,6 +78,12 @@ def metamorphic(**_) -> dict:
     return run()
 
 
+def mechanisms(**_) -> dict:
+    from evals.agent.run import run
+
+    return run()
+
+
 SUITES = {
     "invariants": invariants,
     "metamorphic": metamorphic,
@@ -87,5 +93,6 @@ SUITES = {
     "side_questions": side_questions,
     "injection": injection,
     "cost_latency": cost_latency,  # p1.1 V8: route p95, cost per session, cache hits, same plan on re-runs
+    "mechanisms": mechanisms,
 }
 QUICK = ("injection",)  # plus the harness's own students and events checks, run in evals/__main__.py
