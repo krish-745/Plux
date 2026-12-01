@@ -15,7 +15,7 @@ links: [T046, T052, D017, D019, I-502, I-505, M-27, Q-ENGINE]
 - **Short gaps only.** The FSRS fits were trained on ladder histories with only short gaps.
 - **Scoring after review.** Card-days were scored after each review, which rewards the arm that reviews more.
 
-A third model (Antigravity) built the new simulator from that spec. The new simulator differs in four ways:
+A third model (Antigravity) built the new simulator from that spec. The new simulator differs in five ways:
 
 - **Different memory model.** It uses a two-trace memory that neither scheduler shares.
 - **Varied forgetting.** Forgetting speeds vary by student and by card.
@@ -37,9 +37,10 @@ Share of card-days with hidden recall at 0.85 or above (and at 0.70 or above), a
 
 - **The ladder keeps the most card-days above the bar at every budget.** It also does so per review spent (0.148% of card-days per review against 0.127% for fitted FSRS). With no cap, fitted FSRS spends more reviews than the ladder (13.6 a week against 12.7) and still trails by 7 points.
 - **Fast against slow learners (by profile pace) and fast against slow forgetters (by half-life) keep the same order.** The ladder's lead is largest for slow forgetters (49.7% against 38.1% for fitted FSRS). For fast forgetters every arm is within about 1 point (17 to 18%).
-- **Limiting FSRS to one rung (T046 step 4) costs about 2 points against the ladder and saves under 1%** of reviews. With a two-rung limit, the cost doubles.
+- **Reviews per week, slow against fast learners (by profile pace):** ladder 8.3 and 10.9; one-rung 8.2 and 10.9; guarded mix 7.9 and 10.6; fitted FSRS 7.8 and 10.7; FSRS defaults 7.6 and 10.2. Fast learners get more reviews under every arm because pace raises their weekly review slots in the simulator.
+- **The one-rung limit (T046 step 4).** Against unconstrained fitted FSRS it gains about 3.9 points of recall for 0.25 more reviews a week. Against the ladder it costs about 2 points and saves under 1% of reviews. A two-rung limit doubles that cost.
 - **The fit was not starved by its search grid.** A quarter of fits sat at the grid's lower edge. Widening the grid (post-hoc) moved every number by under 0.1 point.
-- **The absolute levels are low because these simulated students forget fast.** No arm keeps half its card-days above 0.85. Read the order of the arms, not the levels.
+- **Every scheduler under-reviews these students.** No arm keeps half its card-days above 0.85, but reviewing every card on every attended day keeps 99.95% above it (20 students, one seed, audit). So the low levels are a timing loss that all five arms share, partly from aiming at 0.90 recall at the due date rather than every day in between. Read the order of the arms; the levels say a 0.85-every-day bar costs far more reviews than any arm spends.
 
 ## Proof: fast-K holds the bar, prototype 2's rule does not
 
@@ -52,14 +53,16 @@ e12 harness, first Proven per student, seed and topic. False Proven is hidden ma
 | d: prototype 2's rule, corrected adapter | 358 | 2.8 | 164 (45.8%) |
 | d: same, no grade or prerequisite prior (post-hoc) | 1 | 11.0 | 0 |
 
-- **The first arm d run showed 45.5% false**, and its adapter had three wiring faults (`experiments/t045/ARM_D_CHECK.md`). After the fix, the rate stayed at 45.8% on every seed (43%, 50%, 45%). So the rate comes from the rule, not from the wiring.
-- **Prototype 2's rule proves after about 2.8 checks.** Its gate is a cautious bound of 0.80 or more, two different passes, and the last answer a pass. With an informed starting estimate, two passes are enough. With the grade and prerequisite prior removed, the rule proved **1 topic in all 396 runs**. So its fast proofs, true and false, are carried by the starting estimate from course grades. In effect a grade is doing the proving, which `PRN-01` forbids.
+- **The first arm d run showed 45.5% false**, and its adapter had three wiring faults (`experiments/t045/ARM_D_CHECK.md`). After the fix, the rate stayed at 45.8% on every seed (43%, 50%, 45%). So the rate survives the wiring fix.
+- **Prototype 2's rule proves after about 2.8 checks.** Its gate is a cautious bound of 0.80 or more, two different passes, and the last answer a pass. With an informed starting estimate, two passes are enough. With the grade and prerequisite priors both removed, the rule proved **1 topic in all 396 runs**. So its fast proofs, true and false, are carried by the starting estimate. The grade and prerequisite terms are not yet separated (two runs pending). A likely mechanism: a grade of 0.9 starts the skill at 82.5% expected success with variance 0.55, about 0.3 logits under the 0.80 bound, so two passes close it. That points to an overconfident grade prior (`experiments/prototype_2/config.py`: `var_grade`), which would also break `PRN-01` (a grade is a hint, never proof). One mismatch is not ruled out: prototype 2 assumes a guessing floor by question format, while e12 generates answers from one shared curve.
 
 ## Recommendation for the tech lead (Q-ENGINE, D017's owner tech-pm)
 
 1. **Reviews:** keep the fixed ladder (D017) as the scheduler. FSRS-6 keeps logging only, as `04e` §1 already says. Neither FSRS arm nor the guarded mix beat the ladder under a simulator built to give FSRS a fair chance.
 2. **Proof:** fast-K bar + Elo stays (3.2% false, under the 5% bar). Prototype 2's rule fails the switch condition in `04e` §1 (5% or less false Proven) by a factor of 9. Keep it in shadow (T052 logs its verdicts) and do not switch.
 3. **Before anyone retries prototype 2's rule:** its gate must not lean on the prior. One option: count only evidence since the start toward the cautious bound, or require the bound with the prior variance reset. Re-run arm d both ways. That is a stream 5 change to propose, not a decision made here.
+
+**Audit.** A separate reviewer (a Sonnet subagent) checked the timing simulator against `SPEC.md`: ladder rungs and reset, FSRS-6 intervals identical to `prototype_2/memory.py`, scoring before reviews over 4,032 card-days, overdue only from missed days and the holiday, calibration gaps, seeds, clip bounds and fit grid. All passed (`experiments/t046/audit_checks.py`).
 
 Nothing in `engine/review.py`, `engine/cards.py` or the live proof rule was changed.
 
