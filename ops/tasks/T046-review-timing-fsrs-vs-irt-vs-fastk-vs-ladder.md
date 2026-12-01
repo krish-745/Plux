@@ -29,4 +29,4 @@ updated: 2026-12-01
 
 **Done when:** a table of all arms with the numbers above is in an `ops/insights/` file, with held-out students untouched, a plain-words recommendation, and a clear statement that results are from simulated students.
 
-**Note (tech-2, 2026-12-01):** table, recommendation and limits in `ops/insights/I-506-review-timing-and-proof-arms.md` (branches `wbs/5.3-t046-review-timing`, `wbs/5.3-t045-level-sweep`). Simulated students only. Recommendation for the tech lead: keep the ladder and fast-K; prototype 2's rule stays in shadow (45.8% false Proven, carried by its starting prior; grade and prerequisite terms being separated).
+**Note (tech-2, 2026-12-01):** table, recommendation and limits in `ops/insights/I-506-review-timing-and-proof-arms.md` (branches `wbs/5.3-t046-review-timing`, `wbs/5.3-t045-level-sweep`). Simulated students only. Recommendation for the tech lead: keep the ladder and fast-K; prototype 2's rule stays in shadow (45.8% false Proven, carried by an overconfident course-grade prior: grade prior alone gives 48.1% false).
