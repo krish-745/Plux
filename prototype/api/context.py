@@ -28,6 +28,8 @@ import logging
 import math
 import re
 from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 from prototype.api import db, jobs, threads
@@ -42,7 +44,7 @@ MSG_OVERHEAD = 4  # tokens per message for role and framing
 # Section caps in estimated tokens (§2.5). H and passages come from settings.
 CAPS = {"S0": 1200, "S1": 250, "S2": 350, "S2_frontier": 150, "S3_index": 600, "S3_notes": 200, "S4": 450, "gap": 200,
         "V_plan": 500, "V_page": 150, "V_focus": 250, "V_memory": 400, "V_message": 400}
-NEVER_CUT = ("S0", "S1", "S2", "S2_frontier", "V_plan", "V_page", "V_message")
+NEVER_CUT = ("S0", "S0_persona", "S1", "S2", "S2_frontier", "V_plan", "V_page", "V_message")
 PASSAGE_FLOOR = 600
 SUMMARY_SHRUNK = 250
 H_FLOOR_TURNS = 4
@@ -271,6 +273,7 @@ class Inputs:
     message: str = ""
     mode: str = "main"  # main | aside
     instruction: str = ""
+    persona: str = ""  # LLM v2 step 13: block 1b, persona()'s text
     frontier: list[str] = field(default_factory=list)  # LLM v2 step 11: frontier_of() lines, already capped
 
 
@@ -314,6 +317,7 @@ def build(inp: Inputs, *, target: int, ratio: float = 1.0, min_level: int = 0) -
     s = get_chat_settings()
     sec: dict[str, Any] = {}
     sec["S0"] = S0
+    sec["S0_persona"] = inp.persona
     sec["S1"] = _cut_to(("How to talk: " + inp.tone) if inp.tone else "", CAPS["S1"], ratio)
     sec["S2"] = "Student card: " + _dumps(fit_json(inp.card, CAPS["S2"] - 5, ratio))
     sec["S2_frontier"] = render_frontier(inp.frontier)
@@ -369,7 +373,7 @@ def build(inp: Inputs, *, target: int, ratio: float = 1.0, min_level: int = 0) -
     gap_on = True
 
     def render() -> tuple[list[dict], dict[str, int]]:
-        system = [(k, sec[k]) for k in ("S0", "S1", "S2", "S2_frontier", "S3_index", "S3_notes", "S4") if sec[k]]
+        system = [(k, sec[k]) for k in ("S0", "S0_persona", "S1", "S2", "S2_frontier", "S3_index", "S3_notes", "S4") if sec[k]]
         msgs: list[dict] = [{"role": "system",
                              "content": [{"type": "text", "text": t, "section": k} for k, t in system]}]
         chat: list[dict] = []
@@ -426,6 +430,7 @@ def build(inp: Inputs, *, target: int, ratio: float = 1.0, min_level: int = 0) -
     about = {"target": target, "tokens": total(counts, msgs), "level": level, "sections": counts,
              "turns_shown": len(window), "turns_in_gap": len(gap) if gap_on else 0,
              "has_summary": bool(sec["S4"]), "mode": inp.mode,
+             "persona_hash": persona_hash(sec["S0_persona"]) if sec["S0_persona"] else None,
              "frontier_hash": hashlib.sha1(sec["S2_frontier"].encode()).hexdigest()[:12] if sec["S2_frontier"] else None}
     return msgs, about
 
@@ -607,6 +612,41 @@ def plan_of(w, sid: str) -> dict:
                                  "day": round(float(e.timestamp_days), 1)} for e in reversed(evs)]}
 
 
+# ---------------- the persona block, block 1b (LLM v2 step 13; PRD v2 04c §5, AGT-04) ----------------
+# The text is the product's call and lives in git, so a change shows in review and in each turn's persona_hash.
+# It sits right after S0: S0 + persona + tool schemas are the cached prefix. Until the human approves the text, the
+# file is absent and the section is empty.
+
+PERSONA_PATH = Path(__file__).resolve().parent / "persona" / "plux.md"
+PERSONA_CAP = 600  # tokens, 04c §5 [untested]
+CACHE_FLOOR = 1024  # tokens: OpenAI caches a prompt prefix only from this length
+
+
+def persona_hash(text: str) -> str:
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
+
+
+@lru_cache(maxsize=1)
+def persona() -> tuple[str, str | None]:
+    """(text, hash) of the persona file, read once per process; ("", None) when there is none."""
+    try:
+        text = PERSONA_PATH.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        return "", None
+    return text, (persona_hash(text) if text else None)
+
+
+def exact_tokens(text: str, model: str | None = None) -> int:
+    """A real token count (litellm.token_counter; litellm ships its tokenizer files, so this never downloads).
+    For budget checks; the assembler keeps its cheap estimate."""
+    import os
+
+    os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")  # as the image sets it: no cost-map download
+    import litellm
+
+    return litellm.token_counter(model=model or get_door_settings().llm_model or "gpt-4o", text=text or "")
+
+
 # ---------------- the frontier block (LLM v2 step 11; PRD v2 04c §4) ----------------
 # Decided 2026-12-01: goal skills from the graph (the engine's topic ids are kg_skills ids); proof words mapped from
 # views.proof_state with misses; its own section after S2, 150 tokens, never cut. Topic state is read only through
@@ -701,7 +741,7 @@ def gather(w, thread: dict, *, message: str, page: dict | None = None, mode: str
         turns=unsummarised(thread), plan=plan_of(w, sid), page=page or {}, facts=facts or {},
         passages=passages or [], asides=recent_asides(thread["id"]) if mode == "aside" else [],
         memory_bodies=memory_bodies or [], message=message, mode=mode, instruction=instruction,
-        focus=focus or {}, frontier=frontier_of(w, sid, page))
+        focus=focus or {}, persona=persona()[0], frontier=frontier_of(w, sid, page))
 
 
 def ratio_for(model: str | None) -> float:
