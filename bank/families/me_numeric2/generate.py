@@ -211,7 +211,7 @@ def t_sdof_forced_transfer_function(level, variant, rng):
     val = dec(1 / math.sqrt((1 - r * r) ** 2 + (2 * z * r) ** 2))
     check = dec(_resp(r, z))
     stem = (f"A damped single-degree-of-freedom system is driven at frequency ratio $r = {r}$ with damping ratio "
-            f"$\\zeta = {z}$. Find the magnitude of the amplitude ratio $|H(r)|$ = X/(F_0/k), rounded to 3 decimal places.")
+            f"$\\zeta = {z}$. Find the magnitude of the amplitude ratio $|H(r)|$ = X/(F_0/k).")
     mistakes = [(dec(1 / (1 - r * r)) if r != 1 else F(1), "left out the damping term"),
                 (dec(1 / (1 + r * r)), "used a plus sign in the denominator"), (dec(r), "used the frequency ratio itself")]
     solution = "Use M = 1/sqrt((1 - r^2)^2 + (2 zeta r)^2). The magnitude of 1/(1 - r^2 + 2i zeta r) gives the same value."
@@ -228,7 +228,7 @@ def t_forced_harmonic_response(level, variant, rng):
         val = dec(float(F0k) * mag)
         check = dec(float(F0k) / math.sqrt((1 - r * r) ** 2 + (2 * z * r) ** 2))
         stem = (f"A damped system with static deflection $F_0/k = {fmt(F0k)}$ mm is driven at frequency ratio "
-                f"$r = {r}$ with damping ratio $\\zeta = {z}$. Find the steady-state amplitude $X$ in mm, rounded to 3 decimal places.")
+                f"$r = {r}$ with damping ratio $\\zeta = {z}$. Find the steady-state amplitude $X$ in mm.")
         mistakes = [(F0k, "reported the static deflection"), (dec(float(F0k) * mag * mag), "squared the amplitude ratio"),
                     (dec(float(F0k) * (1 - r * r)), "used the stiffness term only")]
         solution = "Amplitude X equals static deflection times the amplitude ratio."
@@ -241,7 +241,7 @@ def t_forced_harmonic_response(level, variant, rng):
             alt += 180
         check = dec(alt)
         stem = (f"A damped system with damping ratio $\\zeta = {z}$ is driven at frequency ratio $r = {r}$. "
-                f"Find the phase lag $\\phi$ of the response relative to the force, in degrees, rounded to 3 decimal places.")
+                f"Find the phase lag $\\phi$ of the response relative to the force, in degrees.")
         mistakes = [(dec(180 - phi), "reported the supplement of the phase"), (dec(math.degrees(math.atan(2 * z * r))), "left out the stiffness term"),
                     (dec(-phi), "reported the phase with the wrong sign")]
         solution = "Phase lag is atan2(2 zeta r, 1 - r^2), in degrees. For r above one the lag passes 90 degrees."
@@ -261,7 +261,7 @@ def t_free_vibration_damping(level, variant, rng):
         val = dec(wd)
         check = dec(math.sqrt(wn * wn - (c / (2 * m)) ** 2))
         stem = (f"A free vibration system has $m = {m}$ kg, $k = {k}$ N/m and $c = {c:.3f}$ N$\\cdot$s/m. "
-                f"Find the damped natural frequency $\\omega_d$ in rad/s, rounded to 3 decimal places.")
+                f"Find the damped natural frequency $\\omega_d$ in rad/s.")
         mistakes = [(dec(wn), "reported the undamped frequency"), (dec(wd / (2 * math.pi)), "gave the cycle frequency"),
                     (dec(wn * (1 - z)), "used a linear damping correction")]
         solution = "Damped frequency is wn times sqrt(1 - zeta^2), or sqrt(wn^2 - (c/2m)^2)."
@@ -270,7 +270,7 @@ def t_free_vibration_damping(level, variant, rng):
         peak = math.exp(-delta)
         check = dec(-math.log(peak))
         stem = (f"A free vibration system has $m = {m}$ kg, $k = {k}$ N/m and $c = {c:.3f}$ N$\\cdot$s/m. "
-                f"Find the logarithmic decrement $\\delta$, rounded to 3 decimal places.")
+                f"Find the logarithmic decrement $\\delta$.")
         mistakes = [(dec(2 * math.pi * z), "left out the square-root term"), (dec(delta / 2), "halved the decrement"),
                     (dec(z), "reported the damping ratio")]
         solution = "Logarithmic decrement is 2 pi zeta over sqrt(1 - zeta^2), the log of the ratio of successive peaks."
@@ -281,7 +281,7 @@ def t_free_vibration_damping(level, variant, rng):
         peak1 = float(x0) * math.exp(-delta)
         check = dec(float(x0) * (peak1 / float(x0)) ** n)
         stem = (f"A free vibration system has logarithmic decrement $\\delta = {dec(delta)}$. The first peak is "
-                f"${fmt(x0)}$ mm. Find the amplitude after ${n}$ cycles, in mm, rounded to 3 decimal places.")
+                f"${fmt(x0)}$ mm. Find the amplitude after ${n}$ cycles, in mm.")
         mistakes = [(dec(float(x0) * math.exp(-delta)), "used one cycle instead of n"),
                     (dec(float(x0) * (1 - n * delta)), "used a linear decay"), (x0, "left the amplitude unchanged")]
         solution = "Each cycle multiplies the amplitude by exp(-delta), so after n cycles it is x0 times exp(-n delta)."
@@ -407,7 +407,7 @@ def t_first_law_control_volume(level, variant, rng):
         value = dec(c2)
         check = dec(math.sqrt(c1 * c1 + 2000.0 * dh))
         stem = (f"Steam flows steadily through a nozzle with inlet speed ${c1}$ m/s and an enthalpy drop of "
-                f"${dh}$ kJ/kg. Neglect heat transfer and potential energy. Find the outlet speed in m/s, rounded to 3 decimal places.")
+                f"${dh}$ kJ/kg. Neglect heat transfer and potential energy. Find the outlet speed in m/s.")
         mistakes = [(dec(2 * math.sqrt(2000.0 * dh)), "doubled the velocity term"),
                     (dec(c2 * c2), "reported the squared speed"), (dec(c2 - c1), "subtracted the inlet speed")]
         solution = "Steady-flow energy: c2 squared equals c1 squared plus twice the enthalpy drop in J/kg."
@@ -514,21 +514,21 @@ def t_plane_stress_plane_strain(level, variant, rng):
     if level == 0:
         value, check = s1, r1
         stem = (f"A plane stress state has $\\sigma_x = {sx}$ MPa, $\\sigma_y = {sy}$ MPa and $\\tau_{{xy}} = {tau}$ MPa. "
-                f"Find the maximum principal stress in MPa, rounded to 3 decimal places.")
+                f"Find the maximum principal stress in MPa.")
         mistakes = [(dec(float(avg)), "reported the average normal stress"), (dec(R), "reported the maximum shear"),
                     (dec(float(avg) + tau), "added the shear directly")]
         solution = "Principal stresses are the average plus or minus the Mohr radius. The larger is the maximum."
     elif level == 1:
         value, check = s2, r2
         stem = (f"A plane stress state has $\\sigma_x = {sx}$ MPa, $\\sigma_y = {sy}$ MPa and $\\tau_{{xy}} = {tau}$ MPa. "
-                f"Find the minimum principal stress in MPa, rounded to 3 decimal places.")
+                f"Find the minimum principal stress in MPa.")
         mistakes = [(dec(float(avg)), "reported the average normal stress"), (-tmax, "reported the negative shear radius"),
                     (dec(float(avg) - tau), "subtracted the shear directly")]
         solution = "The minimum principal stress is the average minus the Mohr radius."
     else:
         value, check = tmax, dec((float(s1) - float(s2)) / 2)
         stem = (f"A plane stress state has $\\sigma_x = {sx}$ MPa, $\\sigma_y = {sy}$ MPa and $\\tau_{{xy}} = {tau}$ MPa. "
-                f"Find the maximum in-plane shear stress in MPa, rounded to 3 decimal places.")
+                f"Find the maximum in-plane shear stress in MPa.")
         mistakes = [(dec(float(avg)), "reported the average normal stress"), (s1, "reported the maximum principal stress"),
                     (dec(2 * R), "doubled the Mohr radius")]
         solution = "Maximum in-plane shear equals the Mohr radius, half the difference of the principal stresses."
@@ -544,7 +544,7 @@ def t_sn_curve_endurance_limit(level, variant, rng):
         check = dec(se_prime * math.exp(math.log(ka) + math.log(kb) + math.log(kc) + math.log(kd) + math.log(ke)))
         stem = (f"A steel part has a rotating-beam endurance limit $S_e' = {se_prime}$ MPa. Marin factors are "
                 f"$k_a = 0.8$ (surface), $k_b = 0.9$ (size), $k_c = 1.0$ (load), $k_d = 0.9$ (temperature) and "
-                f"$k_e = 0.814$ (reliability). Find the corrected endurance limit $S_e$ in MPa, rounded to 3 decimal places.")
+                f"$k_e = 0.814$ (reliability). Find the corrected endurance limit $S_e$ in MPa.")
         mistakes = [(dec(se_prime), "left out the Marin factors"), (dec(se_prime * ka), "used only the surface factor"),
                     (dec(se_prime * ka * kb), "left out the temperature and reliability factors")]
         solution = "Corrected endurance limit is the rotating-beam limit times the product of the Marin factors."
@@ -568,7 +568,7 @@ def t_sn_curve_endurance_limit(level, variant, rng):
         value = dec(sf * (2 * n) ** float(b))
         check = dec(sf * math.exp(float(b) * math.log(2 * n)))
         stem = (f"A material follows Basquin's law $\\sigma_a = \\sigma_f' (2N)^b$ with $\\sigma_f' = {sf}$ MPa and "
-                f"$b = -0.1$. Find the stress amplitude that gives $N = {n}$ cycles, in MPa, rounded to 3 decimal places.")
+                f"$b = -0.1$. Find the stress amplitude that gives $N = {n}$ cycles, in MPa.")
         mistakes = [(dec(sf * (n) ** float(b)), "left out the factor of two"), (dec(sf * (2 * n) ** 0.1), "flipped the exponent sign"),
                     (F(sf), "reported the strength coefficient")]
         solution = "Substitute N into sigma_a = sigma_f' (2N)^b and evaluate the power."
@@ -671,9 +671,9 @@ def build(skill, level, variant, seed):
     item["difficulty_raw"] = sum(parts.values())
     if fmt_ == "numeric":
         if value.denominator != 1 and 1000 % value.denominator != 0:
-            item["question_text"] += " Give an exact fraction, or a decimal rounded to 3 decimal places."
+            item["question_text"] += " Give an exact fraction, or a decimal."
         elif value.denominator != 1:
-            item["question_text"] += " Give a decimal rounded to 3 decimal places."
+            item["question_text"] += " Give a decimal."
         item["answer"] = fmt(value)
         item["answer_value"] = float(value)
         item["tolerance"] = 0.0 if value.denominator == 1 else 0.0005

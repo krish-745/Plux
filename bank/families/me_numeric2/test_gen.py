@@ -72,3 +72,11 @@ def test_difficulty_sums_and_bands():
         assert sum(it["difficulty_parts"].values()) == it["difficulty_raw"]
         counts[band(it["difficulty_raw"])] += 1
     assert all(counts[b] > 0 for b in counts)
+
+
+def test_rounding_instruction_stated_once():
+    for it in g.generate(0):
+        text = it["question_text"]
+        assert text.count("decimal place") <= 1, it["id"]
+        assert text.count("rounded to") <= 1, it["id"]
+        assert text.count("Give a") <= 1, it["id"]
