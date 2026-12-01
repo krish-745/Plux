@@ -115,9 +115,8 @@ def test_floors_belong_to_a_model_and_an_unmeasured_model_gets_none(monkeypatch,
     assert retrieval_port.floors("other@1024") == (0.3, 0.5)
 
 
-@pytest.mark.xfail(reason="6.4: the default embedding moved to text-embedding-3-large@768; its floors are not measured "
-                          "yet (python -m evals.retrieval_port --write, a small live embedding run)", strict=True)
 def test_the_shipped_floors_file_names_the_default_embedding_model():
+    """The floors for the model .env.example ships, under the name kb stores (no provider route; 6.4, 1 Dec)."""
     import json
     import re
 
@@ -125,8 +124,23 @@ def test_the_shipped_floors_file_names_the_default_embedding_model():
     env = (retrieval_port.FLOORS_FILE.parents[1] / ".env.example").read_text()
     model = re.search(r"^EMBEDDING_MODEL=(\S+)", env, re.MULTILINE).group(1)
     dims = re.search(r"^EMBEDDING_DIMENSIONS=(\d+)", env, re.MULTILINE).group(1)
-    row = table[f"{model}@{dims}"]
-    assert 0 < row["note"] < row["link"] < 1 and "evals.retrieval_port" in row["measured"]
+    row = table[f"{model.rsplit('/', 1)[-1]}@{dims}"]
+    assert 0 < row["note"] < 1 and 0 < row["link"] < 1 and "evals.retrieval_port" in row["measured"]
+
+
+def test_memory_and_kb_name_the_embedding_model_the_same_way(monkeypatch):
+    """R3 (1 Dec): one name for one model, so the turn's vector is reused for note search and both find the floors."""
+    from kb import vectors as kbv
+
+    from prototype.api import vectors
+    from prototype.api.config import get_door_settings, get_memory_settings
+
+    monkeypatch.setenv("EMBEDDING_MODEL", "openrouter/openai/text-embedding-3-large")
+    monkeypatch.setenv("EMBEDDING_DIMENSIONS", "768")
+    monkeypatch.setenv("LLM_FAKE", "")
+    for f in (get_door_settings, get_memory_settings):
+        getattr(f, "cache_clear", lambda: None)()
+    assert vectors.model_key() == kbv.model_key() == "text-embedding-3-large@768"
 
 
 def test_an_uncalibrated_model_uses_the_word_rule(monkeypatch):

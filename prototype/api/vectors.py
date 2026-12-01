@@ -95,7 +95,12 @@ def model_key() -> str | None:
     if get_door_settings().llm_fake:
         return "fake@256"
     ms = get_memory_settings()
-    return f"{ms.embedding_model}@{ms.embedding_dim}" if ms.embedding_model else None
+    if not ms.embedding_model:
+        return None
+    # 6.4 (1 Dec, R3): the same name kb stores in kg_vectors.model, the model without its provider route
+    # (text-embedding-3-large@768 by OpenRouter or OpenAI alike), so the turn's message vector is reused for note
+    # search and both sides look up the same similarity floors. A different model still gets a different name.
+    return f"{ms.embedding_model.rsplit('/', 1)[-1]}@{ms.embedding_dim}"
 
 
 def _lit(v: list[float]) -> str:

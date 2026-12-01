@@ -57,6 +57,22 @@ from prototype.api.modeldoor import effort_override
 log = logging.getLogger("funda.api")
 
 
+def _warm_search() -> None:
+    """One throwaway note search at start-up (6.4, 1 Dec). The first embedding after a start opens the provider
+    connection and the first search warms Postgres; measured cold, they took 2.5 s and 7 s, so the first student's
+    question fell back to word match. Never raises; costs one embedding call."""
+    try:
+        from prototype.api import retrieval_port
+        from prototype.api.engine import world
+
+        w = world()
+        sid = next(iter(w.student_ids), None)
+        if sid is not None:
+            retrieval_port.passages(w.profile(sid), "what is recursion", 3)
+    except Exception:  # noqa: BLE001 - a warm-up must never stop the app
+        log.info("search warm-up skipped", exc_info=True)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     db.ensure_ready()
@@ -73,6 +89,7 @@ async def lifespan(app: FastAPI):
     vectors.backfill()  # memory v2: rows lacking a vector for the current model (a no-op while vectors are off)
     jobs.enqueue("spoken_cleanup", "daily", delay_s=3600)  # Part 5: spoken lines live a day
     jobs.enqueue("idle_sweep", "every", delay_s=60)  # 04i §2: close idle chats about every 10 minutes
+    threading.Thread(target=_warm_search, daemon=True).start()  # 6.4, 1 Dec: the first student's search isn't the cold one
     from prototype.api.speech import config as speech_cfg
 
     threading.Thread(target=speech_cfg.startup_check, daemon=True).start()  # v4 §5.3: Indus asked for but not there

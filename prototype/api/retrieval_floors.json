@@ -4,5 +4,10 @@
     "note": 0.43,
     "link": 0.59,
     "measured": "2026-11-30 by evals.retrieval_port: 38 gold rows, 30 off-topic; note by margin, link by sweep; hits 30, leaks 0, declined 4"
+  },
+  "text-embedding-3-large@768": {
+    "note": 0.4,
+    "link": 0.49,
+    "measured": "2026-12-01 by evals.retrieval_port with EMBED_TIMEOUT_MS=10000 (every row embedded): 86 gold rows, 60 off-topic. Link 0.49 by sweep. Note 0.40 by margin, set by hand: the highest off-topic note cosine is 0.376, and the sweep's 0.50 declined real notes that score 0.40-0.44 as whole notes (recursion, part vectors not embedded yet). At 0.40/0.49: hits@3 69/86, leaks 1, declined 4. The one leak, o01 'who won the cricket world cup', is a real resource titled 'World cup01' (a ThinkBayes notebook, no summary, cos 0.57): a data fix for that resource, not a floor one. Re-measure after the parts are embedded"
   }
 }
