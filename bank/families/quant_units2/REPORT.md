@@ -1,6 +1,6 @@
 # quant_units2: code-keyed questions
 
-Items: 144 (12 skills ? 12).
+Items: 144 (12 skills x 12).
 
 | Skill | Easy | Medium | Hard | Total |
 |---|---:|---:|---:|---:|
@@ -15,23 +15,33 @@ Items: 144 (12 skills ? 12).
 | `laplacian_properties` | 4 | 4 | 4 | 12 |
 | `minimax` | 4 | 4 | 4 | 12 |
 | `nonconvex_optimization` | 4 | 4 | 4 | 12 |
-| `x_cost_optimization` | 4 | 4 | 4 | 12 |
+| `groups` | 4 | 4 | 4 | 12 |
 
-## Formulas and checks
+## Computations and question shapes
 
-- `centrality_measures`: normalized closeness from cycle distances.
-- `cascades_threshold_models`: simultaneous threshold activation from active-neighbour fractions.
-- `degree_correlations`: mean neighbouring degree at incident edges of selected degree class.
-- `degree_distributions`: frequency of a degree in a network degree list.
-- `graph_eigenvalues`: largest adjacency eigenvalue of a complete graph.
-- `graph_laplacian`: second-smallest eigenvalue of K_n Laplacian.
-- `incidence_matrix`: nonzero signed entries from oriented edge columns.
-- `lagrangian_duality`: LP dual optimum and matching primal value.
-- `laplacian_properties`: trace(L)=sum degrees=2|E|.
-- `minimax`: pure-strategy maximin payoff from row minima.
-- `nonconvex_optimization`: global minimizer count by finite objective evaluation.
-- `x_cost_optimization`: EOQ quantity sqrt(2DK/h).
+- `centrality_measures`: normalized closeness from cycle distances; alternate shape sums the distances.
+- `cascades_threshold_models`: simultaneous threshold updates; alternate shape encodes newly active nodes as a bitmask.
+- `degree_correlations`: mean opposite-endpoint degree conditional on degree class; alternate shape counts equal-degree edges.
+- `degree_distributions`: infer a power-law exponent from counts at k=1,2; alternate shape predicts N(3).
+- `graph_eigenvalues`: largest eigenvalue of K_n adjacency; alternate shape finds its repeated eigenvalue.
+- `graph_laplacian`: algebraic connectivity of K_n; alternate shape finds the multiplicity of the nonzero eigenvalue.
+- `incidence_matrix`: count signed nonzero incidence entries; alternate shape uses rank n minus connected components.
+- `lagrangian_duality`: solve the LP dual objective; alternate shape identifies the dual-optimal endpoint.
+- `laplacian_properties`: trace from degree sum; alternate shape uses nullity to count connected components.
+- `minimax`: pure-strategy maximin from row minima; alternate shape computes pure-strategy minimax from column maxima.
+- `nonconvex_optimization`: differentiate a quartic and find the smallest global minimizer; alternate shape compares stationary-point objective values.
+- `groups`: order of a generated subgroup in Z_n; alternate shape computes its index using Lagrange theorem.
+
+## Difficulty by band
+
+Cycle sizes, complete-graph sizes, and LP inputs grow by band. The degree-correlation graphs grow from 4 to 7 to 10 nodes. Power-law exponents range from 1-2, 1-3, and 1-4 respectively.
+
+## Reviewer changes
+
+- Rewrote `degree_distributions` to infer and apply a power-law degree distribution.
+- Rewrote `nonconvex_optimization` as continuous quartic optimization using stationary points and global value comparison.
+- Removed `x_cost_optimization`: the KG leaf is only named "Cost optimization"; EOQ is too narrow to claim as a representative question for that leaf.
 
 ## Skills skipped
 
-No skill assigned to this family was skipped. The three-family batch covers 36 listed skills, exceeding the brief?s 35-skill target. The remaining listed skills were left outside this batch to keep the deliverable within scope; they were not classified as recall-only or opinion-only.
+`x_cost_optimization` was removed for the reason above. No other assigned skill was skipped. Other entries in the task list were outside this 36-skill batch; they were not classified as recall-only or opinion-only.
