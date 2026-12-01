@@ -145,23 +145,44 @@ def _memo(fn):
     return wrapper
 
 
+_SHARED: dict = {}
+
+
+def _shared_for(conn: psycopg.Connection) -> dict:
+    """The process-wide cache for the graph this connection sees. The key changes when any graph table gains,
+    loses or rewrites a row (row count plus the newest writing transaction), so an edit starts a fresh cache."""
+    parts = [conn.execute("SELECT current_schemas(false)::text").fetchone()[0]]
+    for table in ("kg_nodes", "kg_edges", "kg_skills", "kg_questions", "kg_answers"):
+        n, newest = conn.execute(f"SELECT count(*), max(xmin::text::bigint) FROM {table}").fetchone()
+        parts.append((table, n, newest))
+    key = tuple(map(str, parts))
+    shared = _SHARED.get(key)
+    if shared is None:
+        _SHARED.clear()
+        shared = _SHARED[key] = {"memo": {}}
+    return shared
+
+
 class KG:
     """Read-only view of stream 4's graph, cached per instance. Skills are always canonical ids."""
 
     def __init__(self, conn: psycopg.Connection):
         self.conn = conn
-        self._canon: dict[str, str] | None = None
-        self._courses: dict[str, frozenset[str]] | None = None
-        self._memo: dict = {}
-        self._units: dict[str, units.Unit] | None = None
-        self._singletons: dict[str, units.Unit] | None = None
+        # What the graph tables say does not change between engines, and rebuilding it cost ~0.7 s per shadow job
+        # (units, courses). One cache per process, dropped whenever the graph tables are written.
+        self._shared = _shared_for(conn)
+        self._canon: dict[str, str] | None = self._shared.get("canon")
+        self._courses: dict[str, frozenset[str]] | None = self._shared.get("courses")
+        self._memo: dict = self._shared["memo"]
+        self._units: dict[str, units.Unit] | None = self._shared.get("units")
+        self._singletons: dict[str, units.Unit] | None = self._shared.get("singletons")
 
     def _q(self, sql: str, args: tuple = ()) -> list[tuple]:
         return self.conn.execute(sql, args).fetchall()
 
     def canonical(self, skill_id: str) -> str:
         if self._canon is None:
-            self._canon = dict(self._q("SELECT skill, canonical FROM kg_skill_canonical"))
+            self._canon = self._shared["canon"] = dict(self._q("SELECT skill, canonical FROM kg_skill_canonical"))
         if skill_id not in self._canon:
             raise KeyError(f"unknown skill {skill_id!r}")
         return self._canon[skill_id]
@@ -192,6 +213,7 @@ class KG:
                          if parse_key(fmt, key, options).gradable]
             self._units = units.build(skills, questions)
             self._singletons = units.build([(skill, skill, name, name) for skill, _, _, name in skills], questions)
+            self._shared["units"], self._shared["singletons"] = self._units, self._singletons
         return self._units if grouped else self._singletons
 
     @_memo
@@ -251,7 +273,7 @@ class KG:
             for skill, course in self._q("""SELECT DISTINCT k.canonical, c.course_id FROM kg_skill_canonical k
                                             JOIN kg_node_courses c ON c.node_id = k.skill"""):
                 by.setdefault(skill, set()).add(course)
-            self._courses = {k: frozenset(v) for k, v in by.items()}
+            self._courses = self._shared["courses"] = {k: frozenset(v) for k, v in by.items()}
         return self._courses.get(skill_id, frozenset())
 
     @_memo

@@ -1,10 +1,14 @@
 """Observe the live block's recorded events in an independent Postgres transaction."""
 
+import logging
+import queue
+import threading
 from datetime import UTC, datetime, timedelta
 
 from psycopg.rows import tuple_row
 from psycopg.types.json import Jsonb
 
+from experiments.prototype_1 import kt_engine as kt
 from prototype.api import db, kg_read
 from prototype.api.engine2 import mastery, store
 from prototype.api.engine2.engine import Engine
@@ -34,15 +38,31 @@ def live_at(day: float) -> datetime:
     return LIVE_EPOCH + timedelta(days=day)
 
 
-def _v1_events(world, sid, topic, graded, since, held):
+def _topic_prior(store_, profile, topic):
+    """The live store's prior for one topic. store.priors(profile) builds every skill's prior (about 60% of the old
+    hook's time) and only this one is read; the body is the same loop step, and a test pins the two together."""
+    kg = store_.kg
+    pairs = [
+        (g, kg.courses[c].teaches[topic])
+        for c, g in sorted(profile.completed_courses.items())
+        if c in kg.courses and kg.courses[c].teaches.get(topic, 0) >= 0.5
+    ]
+    grade = kt.combine_grades(pairs) if pairs else None
+    st = kt.init_skill(topic, store_.calib, profile, course_grade=grade)
+    st.module_completed = grade is not None
+    return st
+
+
+def _v1_events(world, sid, topic, graded, since, held, plan=None):
     """Replay the live rule in memory to obtain verdicts at individual event boundaries."""
     with world.lock:
         epoch = world.store.db.execute("PRAGMA schema_version").fetchone()[0]
         events = [e for e in world.store.events(sid) if e.node_id == topic]
         profile = world.profile(sid)
-        initial = world.store.priors(profile)[topic]
+        initial = _topic_prior(world.store, profile, topic)
         calib = world.store.calib
-        _, plan = world.latest(sid)
+        if plan is None:
+            _, plan = world.latest(sid)
     signatures = [(g["item"]["id"], 100.0 if g["correct"] else 0.0, g["attempts"], g["minutes"]) for g in graded]
     group = []
     for index, candidate in enumerate(events):
@@ -104,10 +124,10 @@ def _record_verdict(conn, sid, unit_state, at, event_id, v1, row):
         )
 
 
-def record_submit(world, sid, topic, graded, answers, since, held):
+def record_submit(world, sid, topic, graded, answers, since, held, plan=None):
     if not graded:
         return
-    epoch, events, plan = _v1_events(world, sid, topic, graded, since, held)
+    epoch, events, plan = _v1_events(world, sid, topic, graded, since, held, plan)
     if not events:
         return
     by_item = {answer.item_id: answer for answer in reversed(answers)}
@@ -137,3 +157,44 @@ def record_submit(world, sid, topic, graded, answers, since, held):
                            SELECT min(id), %s, %s, %s, %s FROM p2_answer_log WHERE event_id = %s""",
                         (rung, recall, units[0][1]["recall_before"], event.correct, event.event_id),
                     )
+
+
+# One worker, one queue: submits are recorded in the order they arrived, so replay stays deterministic, and the
+# request never waits for Postgres. A full queue drops the job and logs it; the live answer is never affected.
+_jobs: queue.Queue = queue.Queue(maxsize=1000)
+_worker: threading.Thread | None = None
+_worker_lock = threading.Lock()
+_log = logging.getLogger(__name__)
+
+
+def _work() -> None:
+    while True:
+        job = _jobs.get()
+        try:
+            record_submit(*job)
+        except Exception:
+            _log.warning("Engine v2 shadow submit failed", exc_info=True)
+        finally:
+            _jobs.task_done()
+
+
+def record_submit_async(world, sid, topic, graded, answers, since, held):
+    """Hand the block to the shadow worker. Takes a snapshot of the plan now, so the result does not depend on when
+    the worker gets to it."""
+    global _worker
+    if not graded:
+        return
+    _, plan = world.latest(sid)
+    with _worker_lock:
+        if _worker is None or not _worker.is_alive():
+            _worker = threading.Thread(target=_work, name="engine2-shadow", daemon=True)
+            _worker.start()
+    try:
+        _jobs.put_nowait((world, sid, topic, graded, answers, since, held, plan))
+    except queue.Full:
+        _log.warning("Engine v2 shadow queue is full; dropped a submit for %s", sid)
+
+
+def flush() -> None:
+    """Wait until every queued submit is recorded (tests and the bench)."""
+    _jobs.join()

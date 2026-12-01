@@ -4,7 +4,8 @@
         python -m prototype.api.engine2.bench_hook [--submits 200]
 
 Runs real block submits through the app on dev students (one block per student, round robin), and times only
-`shadow.record_submit`, the work the hook adds. Prints median and p95 in ms and flags p95 above 50 ms.
+`shadow.record_submit_async`, the work the hook adds to the request (the job itself runs on the worker; its time is
+printed too, and the bench waits for the queue before it ends). Prints median and p95 in ms; flags p95 above 50 ms.
 It refuses the shared dev database: point it at a throwaway one (the same kind prototype/api/tests uses).
 """
 
@@ -50,12 +51,13 @@ def main() -> int:
     from prototype.api.main import app
 
     engine._world = None
-    hook_ms: list[float] = []
+    hook_ms: list[float] = []  # added to the request: the enqueue call
+    job_ms: list[float] = []  # on the worker: one record_submit
     total_ms: list[float] = []
     failures = 0
-    original = shadow.record_submit
+    original, original_async = shadow.record_submit, shadow.record_submit_async
 
-    def timed(*a, **kw):
+    def timed_job(*a, **kw):
         nonlocal failures
         start = time.perf_counter()
         try:
@@ -64,9 +66,16 @@ def main() -> int:
             failures += 1
             raise
         finally:
+            job_ms.append((time.perf_counter() - start) * 1000)
+
+    def timed(*a, **kw):
+        start = time.perf_counter()
+        try:
+            return original_async(*a, **kw)
+        finally:
             hook_ms.append((time.perf_counter() - start) * 1000)
 
-    shadow.record_submit = timed
+    shadow.record_submit, shadow.record_submit_async = timed_job, timed
     try:
         with TestClient(app) as client:
             client.post("/api/admin/reset").raise_for_status()
@@ -90,15 +99,18 @@ def main() -> int:
                 total_ms.append((time.perf_counter() - start) * 1000)
                 r.raise_for_status()
                 done += 1
+        shadow.flush()
     finally:
-        shadow.record_submit = original
+        shadow.record_submit, shadow.record_submit_async = original, original_async
 
     if not hook_ms:
         print("no submit reached the hook", file=sys.stderr)
         return 1
     median, p95 = statistics.median(hook_ms), _percentile(hook_ms, 0.95)
-    print(f"submits {len(hook_ms)}  hook failures {failures}")
-    print(f"hook added time: median {median:.1f} ms  p95 {p95:.1f} ms  max {max(hook_ms):.1f} ms")
+    print(f"submits {len(hook_ms)}  jobs run {len(job_ms)}  hook failures {failures}")
+    if job_ms:
+        print(f"worker job:      median {statistics.median(job_ms):.1f} ms  p95 {_percentile(job_ms, 0.95):.1f} ms")
+    print(f"added to request: median {median:.1f} ms  p95 {p95:.1f} ms  max {max(hook_ms):.1f} ms")
     print(f"whole submit:    median {statistics.median(total_ms):.1f} ms  p95 {_percentile(total_ms, 0.95):.1f} ms")
     if p95 > BUDGET_P95_MS:
         print(f"FLAG: p95 {p95:.1f} ms is over the {BUDGET_P95_MS:.0f} ms budget")

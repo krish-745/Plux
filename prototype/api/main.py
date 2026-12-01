@@ -297,11 +297,11 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
                            "minutes": round(a.seconds / 60.0, 2)})
     out = w.submit_block(sid, topic, graded)
     try:
-        # T052: off by default until the hook leaves the request path (measured p95 1.2 s per submit).
-        if os.environ.get("ENGINE2_SHADOW") == "1":
+        # T052: the shadow run goes to a one-worker queue, off the request path. ENGINE2_SHADOW=0 turns it off.
+        if os.environ.get("ENGINE2_SHADOW", "1") != "0":
             from prototype.api.engine2 import shadow
 
-            shadow.record_submit(w, sid, topic, graded, body.answers, last_event, held_now)
+            shadow.record_submit_async(w, sid, topic, graded, body.answers, last_event, held_now)
     except Exception:
         import logging
 
