@@ -330,16 +330,11 @@ TARGET_HINT = ("Look only at the rows that share the requested category.", "Add 
 
 
 def build(seed=0):
-    import bank.families.cs_automata.gen as harness
-    old = harness.QUOTA
-    harness.QUOTA = 2
-    try:
-        hints = {(skill, kind): HINTS[skill] for skill, (_, kinds) in SKILLS.items() for kind in kinds}
-        # one-hot's numeric kinds ask for target encoding, so they need their own method
-        hints.update({("x_encoding_one_hot_target", kind): TARGET_HINT for kind in KINDS if kind.endswith("_num")})
-        return run_family(FAMILY, SKILLS, seed, hints)
-    finally:
-        harness.QUOTA = old
+    # two items per band: six level/style kinds give the required mix
+    hints = {(skill, kind): HINTS[skill] for skill, (_, kinds) in SKILLS.items() for kind in kinds}
+    # one-hot's numeric kinds ask for target encoding, so they need their own method
+    hints.update({("x_encoding_one_hot_target", kind): TARGET_HINT for kind in KINDS if kind.endswith("_num")})
+    return run_family(FAMILY, SKILLS, seed, hints, quota=2)
 
 
 def generate(seed=0):

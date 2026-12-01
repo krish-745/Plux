@@ -272,15 +272,9 @@ HINTS = {
 
 
 def build(seed=0):
-    # The shared harness accepts two items per band; six level/style kinds give the required mix.
-    import bank.families.cs_automata.gen as harness
-    old = harness.QUOTA
-    harness.QUOTA = 2
-    try:
-        hints = {(skill, kind): HINTS[skill] for skill, (_, kinds) in SKILLS.items() for kind in kinds}
-        return run_family(FAMILY, SKILLS, seed, hints)
-    finally:
-        harness.QUOTA = old
+    # two items per band: six level/style kinds give the required mix
+    hints = {(skill, kind): HINTS[skill] for skill, (_, kinds) in SKILLS.items() for kind in kinds}
+    return run_family(FAMILY, SKILLS, seed, hints, quota=2)
 
 
 def generate(seed=0):
