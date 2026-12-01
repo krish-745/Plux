@@ -64,7 +64,23 @@ def cost_latency(**_) -> dict:
     return cl.run_suite()
 
 
+def invariants(**_) -> dict:
+    """R-013 re-run same on every student, R-008 style twins identical, R-051 held-out seal unchanged."""
+    from evals.invariants.run import run
+
+    return run()
+
+
+def metamorphic(**_) -> dict:
+    """R-050: each lever moves the plan the right way, on every dev student (about 7 minutes)."""
+    from evals.metamorphic.run import run
+
+    return run()
+
+
 SUITES = {
+    "invariants": invariants,
+    "metamorphic": metamorphic,
     "onboarding": onboarding,
     "professor_gold": _slot("professor_gold", "the Professor gold set (E4)"),
     "sources": sources,
