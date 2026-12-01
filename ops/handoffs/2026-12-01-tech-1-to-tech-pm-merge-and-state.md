@@ -33,3 +33,18 @@ Merge it as the stream 4 merge in the order of the plan (data and docs first).
 - T051: `ground()` is done and tested; its note is in `ops/tasks/T051-ground-and-retrieval-api-for-the-agent.md`. The embedding wait is 0.6 s, not the 1 s in R-262, because word search takes up to about 0.5 s on the full seed. A lead can overturn it.
 - Four more GATE families (OS, networks, maths and logic, architecture: 330 questions) are on branches `wbs/4.1-gate-os`, `-net`, `-math`, `-arch`. They are not in 4.1 or the seed yet. They are not needed for the base.
 - A regen from a clean worktree loses the derived questions' answers; it only works from the main checkout that holds the closed session's work. Do not regenerate the seed from another checkout.
+
+## Skip review (2026-12-01)
+
+The recorded `kg` and `bank` run skipped the 1,000-seed sweep for each family because `FUNDA_SLOW` was not set. Ten inspected cases were `ai_numeric`, `ai_numeric2`, `cs_automata`, `cs_core2`, `cs_logic`, `cs_numeric`, `cs_systems`, `design_cases`, `design_mcq`, and `design_numeric`; all use the same `test_thousand_seeds` skip condition in `bank/test_families.py`. The run reported 401 passed and 43 skipped.
+
+## Update (2026-12-01, about 23:20)
+
+**GATE families: do not merge `wbs/4.1-gate-os`, `-net`, `-math` or `-arch` one by one.** This corrects the "Four more GATE families" line above.
+
+- `gate-net`: the Go-Back-N keys are wrong (for example window 6, delay 1 is keyed 0.857; it is 1.0).
+- `gate-net`, `gate-os` and `gate-arch` reuse generic hints across their skills. The rest of their keys are not fully checked.
+- `origin/wbs/4.1-gate-math` still has 5 skills whose answer never changes.
+- Use `wbs/4.1-families-v2` instead (check it is on origin). It is 4.1 plus `cs_gate_ds`, `cs_gate_math` without those 5 skills, the G-TAG first pass, and `ai_units1` and `ai_units2` (24 AI skills, 144 questions). `kg` and `bank` on it: 424 passed, 47 skipped. The 1,000-seed sweep did not finish on this branch. The seed is not rebuilt.
+
+**Prototype real-database run on `e9a6d702`: not complete.** It was stopped at about 91% because the machine ran low on memory: 220 passed, 5 failed. `test_c1_edits::test_year_edit_moves_her_semester_and_replans` also fails on the base. The other four are not diagnosed and not compared with the base: `test_goal_graphs_progress::test_a_submit_reports_what_it_earned_and_the_same_question_never_pays_twice`, `test_onboarding::test_options_offer_goals_cores_and_checkable_subjects`, `test_pg_graph::test_an_admin_edit_to_credits_changes_the_next_plan`, `test_retrieve::test_past_questions_carry_exam_and_year_sources`. `DATABASE_URL` pointed at an older local database whose seed version was not checked.
