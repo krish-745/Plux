@@ -62,6 +62,8 @@ The combined prototype candidate `7bb35d8f` was replayed against disposable Post
 - Adobe case 8, first plan and infeasible requests. `3b14a825` builds a valid plan after an empty-plan goal selection. A conflicting synthetic credit cap returns a typed `409`, while a forced solver timeout returns a `503`. A blocked course-move request names its current valid placement as the nearest option. These fixtures exercise planner behavior and leave the sourced credits and CGPA rules to T033.
 - Planner and API fixture isolation. All 49 file-backed planner tests passed in a separate run. Adding their optional `experiments/kg/base` snapshot to the API checkout brings external targets into the fit-band denominator. The S028 test then reported 0.112 against its 1.000 expectation. The snapshot can enter the API image through the `experiments/kg` copy. Verify and pin the release graph inputs under T054 and T062.
 
+- T059 Adobe backend runner, runtime `105f16cb`. `python -m evals.adobe --json` twice against disposable PostgreSQL 16.16 returned byte-identical [results](2026-12-01-adobe-backend-results.json). Cases 5–8 pass for the covered backend paths. Cases 1–4 report blocked with the exact missing coverage or source. The credits lever emits `503 missing_source` with the same structured response fields as planner conflicts and timeouts. The held-out cohort, higher-studies dates and runway, and T064 presentation remain open.
+
 ## Requirement map
 
 | Closing ticket | Primary PRD v2 IDs |

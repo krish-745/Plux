@@ -67,3 +67,19 @@ Runtime `6dae39d3` replays AI engineer → Software engineer → AI engineer twi
 ## First-plan and infeasible request replay, 2026-12-01
 
 Runtime `3b14a825` exercises the empty-plan route for a synthetic learner with an existing profile. Choosing a goal after the API offers that first step writes a plan that passes the independent verifier. A synthetic one-credit cap conflicting with existing registration produces a typed `409` with the cap identifier. An injected solver timeout produces a distinct `503`. Both preserve the profile and empty plan state. A repeat request to move the registered course returns the same `409` and names its verified current placement as the nearest option.
+
+## Eight-case backend replay, 2026-12-01
+
+Runtime `105f16cb` adds `python -m evals.adobe --json`. Two fake-mode PostgreSQL 16.16 runs returned identical [case results](../handoffs/2026-12-01-adobe-backend-results.json). The report contains snapshot and result hashes, stored change reasons and independent verifier findings. All seven selected tests passed in both runs. An unavailable database reports blocked. A deliberately failed assertion reports fail and exits 1. `--require-all` exited 2 for the four acceptance dependencies.
+
+| Case | Backend result |
+| --- | --- |
+| 1 | **Blocked.** The hours-only PATCH persisted a cut from 3 to 1.5 hours. The plan went from 179 to 89 minutes with nine topics deferred. The verifier accepted the plan and the stored goal and proof were preserved. The 8h → 5h required-load fixture, exam protection, residual shortfall and per-card cost remain open. |
+| 2 | **Blocked.** The runtime returns a typed `503 missing_source`. Verified T033 credit and elective-slot limits are pending. |
+| 3 | **Blocked.** T033 still needs an authoritative threshold with verified programme applicability, comparator and effective term. |
+| 4 | **Blocked.** One learner’s placement trial and invalid-semester response replayed. Actual offerings and a persisted update across affected learners are still required. |
+| 5 and 6 | **Pass.** The two score corrections start from the same persisted learner snapshot. A score of 10 schedules guided `memory_hierarchy`. A score of 95 proves it and moves `cache_basics` into the week. Both plans pass the verifier and retry preserves the version and ledger. |
+| 7 | **Pass.** AI engineer → Software engineer → AI engineer preserves the learner record and restores the original plan. Higher-studies runway and dates await sourced inputs. |
+| 8 | **Pass.** The first plan passes the verifier. The runtime reports distinct credit-conflict, timeout and missing-source outcomes. Retrying the blocked course move leaves the verified plan in place. The credit conflict uses a synthetic cap and the timeout uses an injected solver result. |
+
+T064 can consume the matched case 5 and 6 receipts and the typed case 8 samples. The judged split screen and presets remain with T064.
