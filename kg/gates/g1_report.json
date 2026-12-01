@@ -1814,17 +1814,19 @@
       }
     },
     "generated": {
-      "total": 1397,
-      "passing": 1397,
-      "failing": 0,
+      "total": 1523,
+      "passing": 1522,
+      "failing": 1,
       "rules": {
         "schema": {
           "count": 0,
           "ids": []
         },
         "mcq_options": {
-          "count": 0,
-          "ids": []
+          "count": 1,
+          "ids": [
+            "g_gate_numeric3_0026"
+          ]
         },
         "mcq_key": {
           "count": 0,
