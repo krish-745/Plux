@@ -2,7 +2,7 @@
 id: T044
 type: task
 owner: tech-2
-status: open
+status: blocked
 stream: 5
 feeds: [2, 1]
 assigned_by: tech-pm
@@ -27,3 +27,5 @@ updated: 2026-12-01
 - With a seats row present, two students of different CPI get different seat odds. With no seats data, the plan says "not published".
 - No credit cap or CPI figure is a constant in the planner code (a grep test).
 - Blocked on T033's `rule` and `minor` tables; mark `blocked` if they aren't in the seed when you start.
+
+**Blocked (tech-2, 2026-12-01):** no `minor` or `rule` table (cgpa_min, seats, credit limits) in the seed on main, the base or any 3.x or 4.x branch. Waits on T033. Test rows (7.5 as test data only) can be built meanwhile.
