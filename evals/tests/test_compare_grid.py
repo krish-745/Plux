@@ -87,7 +87,7 @@ def test_none_effort_cell_valid_when_supported_and_when_unsupported(monkeypatch)
 
 def test_cli_labels_flag_and_report_judge_kappa_n(tmp_path, monkeypatch):
     labels_file = tmp_path / "labels.jsonl"
-    labels = [{"human_label": str(i % 2), "model_label": str(i % 2)} for i in range(50)]
+    labels = [{"reply_id": f"r{i}", "human_label": str(i % 2), "model_label": str(i % 2)} for i in range(50)]
     labels_file.write_text("\n".join(json.dumps(row) for row in labels) + "\n", encoding="utf-8")
 
     custom_order = list(reversed(CALL_TYPES))
@@ -132,7 +132,7 @@ def test_judge_import_failure_keeps_deterministic_quality(monkeypatch):
 
 def test_judge_runs_only_after_calibration_and_a_hard_check_pass(monkeypatch):
     calls = []
-    labels = [{"human_label": str(i % 2), "model_label": str(i % 2)} for i in range(50)]
+    labels = [{"reply_id": f"r{i}", "human_label": str(i % 2), "model_label": str(i % 2)} for i in range(50)]
     gate = SimpleNamespace(available=False, kappa=0.5, n=50, reason="fixture calibration")
 
     def judge_status(provided, min_kappa, min_n):

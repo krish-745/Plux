@@ -11,7 +11,7 @@ We are asking the **tech lead** to approve an **$8.00 per-run spend cap** for on
   - **Terra:** $2.00 in / $12.00 out
   - **Sol:** $4.00 in / $20.00 out
 - **Grid:** {Luna, Terra, Sol} × {`none`, `low`, `medium`, `high`} = 12 cells (`R-173`). Default ask runs **11 cells** (excludes `Sol / high` per §6.4).
-- **Note on `none`:** `prototype/api/config.py` and `evals/compare/cells.py` currently accept `low`, `medium`, `high`. Step 0 probes every cell in scope first (1 probe per cell); any rejected `(model, effort)` pair — including `none` where unsupported — is marked `supported: false` and reported, never silently swapped.
+- **Note on `none`:** `evals/compare/cells.py` accepts `none`, `low`, `medium`, `high`; the door (`prototype/api/config.py`, EFFORTS) knows only low/medium/high, so `none` means no effort is sent. Step 0 probes every cell in scope first (1 probe per cell); any rejected `(model, effort)` pair — including `none` where unsupported — is marked `supported: false` and reported, never silently swapped.
 - **Call types (6):** `explain` (plan-change explanation), `hint` (first-step hint), `route` (chat intent router), `reply` (Plux chat turn), `side_question` (note-grounded Q&A), and `admin_digest` (cohort summary).
 - **Systems compared per case:** our guided system + plain-model baseline (2 live calls per case). The no-model baseline makes 0 model calls ($0).
 
