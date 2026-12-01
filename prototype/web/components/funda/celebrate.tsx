@@ -53,8 +53,8 @@ export function ProvenNow({ topics }: { topics: { id: string; name: string }[] }
           </p>
           <p className="text-lg leading-snug font-semibold">{topics.map((t) => t.name).join(", ")}</p>
           <p className="text-sm text-muted-foreground">
-            Your answers met the bar, so the plan stops re-teaching this and moves you on. It comes back once as a quick
-            review so it sticks.
+            Your answers met the bar, so the plan moves you on. It stays proven until a review is due, when a fresh
+            question checks it still holds.
           </p>
         </div>
       </div>
@@ -85,7 +85,7 @@ export function proofLeft(p: ProofProgress): string {
   if (p.distinct_passes < p.passes_needed)
     left.push(`${p.passes_needed - p.distinct_passes} more different question${p.passes_needed - p.distinct_passes > 1 ? "s" : ""} right`)
   if (p.ability < p.ability_needed) left.push("a few steady right answers in a row")
-  if (!left.length) return "Every condition is met."
+  if (!left.length) return "Your checks are in. One clear right answer moves this to Proven."
   return `Left to prove: ${left.join(", ")}.`
 }
 

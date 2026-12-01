@@ -68,14 +68,19 @@ function TopicCard({ t }: { t: TopicRow }) {
         <CardContent className="flex flex-col gap-2">
           {t.state === "proven" ? (
             <p className="flex items-center gap-1.5 text-sm text-[var(--proof-proven)]">
-              <CheckIcon className="size-4" /> Proven by your answers. It comes back once as a quick review.
+              <CheckIcon className="size-4" /> Proven by your answers. It stays proven until a review is due, with a
+              fresh question to check it holds.
+            </p>
+          ) : t.state === "review_due" ? (
+            <p className="text-sm text-muted-foreground">
+              Still proven. Pass one fresh question to keep it there; otherwise it moves back to Practising.
             </p>
           ) : (
             <ProofRoad p={p} />
           )}
           {p.last_missed && t.state === "practising" && (
             <p className="text-xs text-muted-foreground sm:col-span-3">
-              Your last answer here was a miss, so proof waits for the next one right.
+              Your last answer here didn&apos;t land, so proof waits for a right one.
             </p>
           )}
         </CardContent>
@@ -112,8 +117,9 @@ export default function YouPage() {
             What you know
           </h1>
           <p className="text-sm text-muted-foreground">
-            Built from your answers. A topic is proven when you&apos;ve taken enough checks, got different
-            ones right, and your ability estimate clears the bar.
+            Built from your answers. A topic is proven once you&apos;ve taken enough checks, got different ones
+            right, and cleared the bar. It stays proven until a review is due; if that review doesn&apos;t hold, it
+            moves back to Practising.
           </p>
         </div>
         <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">

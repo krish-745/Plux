@@ -101,7 +101,8 @@ def on_answers(sid: str, topic: str, graded: list[dict], out: dict) -> list[dict
     trig = out.get("triggers") or []
     if any(str(x).startswith("T2") for x in trig):
         n = _raise(sid, "evidence", {"topic": topic, "trigger": "T2"},
-                   f"{topic_name(topic)} is taking a few tries. There's a shorter step for it in your week now.")
+                   f"A few topics in this course, including {topic_name(topic)}, are taking extra tries. "
+                   "I added a shorter step to your week.")
         made += [n] if n else []
     elif any(g.get("correct") and int(g.get("attempts") or 1) == 1 for g in graded):
         with db.cursor() as cur:

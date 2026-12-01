@@ -329,7 +329,7 @@ export default function PractisePage() {
           <EmptyTitle>{data.questions.length ? "You've answered these this week" : "No questions on file yet"}</EmptyTitle>
           <EmptyDescription>
             {data.questions.length
-              ? `${data.topic_name} is done for this week. The engine may ask again later, to check it stuck.`
+              ? `${data.topic_name} is done for this week. When a review is due, you'll get a fresh question to check it still holds.`
               : `${data.topic_name} has reading but no questions in the graph so far.`}
           </EmptyDescription>
         </EmptyHeader>

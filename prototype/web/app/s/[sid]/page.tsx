@@ -191,7 +191,7 @@ function ReadinessCard({ r }: { r: Readiness }) {
             </p>
             <p className="text-center text-xs text-muted-foreground">
               {r.has_topic_map
-                ? "Proven means your answers met the bar. It takes a few checks, so it grows steadily."
+                ? "Proven means your answers met the bar. Topics stay proven until a review is due, and move back to Practising if a review doesn't hold."
                 : "These are ticked by you, so they count as “you said so” until a check exists for them."}
             </p>
           </>
@@ -475,7 +475,7 @@ export default function TodayPage() {
                 <RotateCcwIcon className="size-4" aria-hidden /> Reviews due
               </CardTitle>
               <CardDescription>
-                Proven before; worth a quick check that it still holds.
+                Still proven, and due for a fresh question. Pass to keep it proven; otherwise it moves back to Practising.
               </CardDescription>
             </CardHeader>
             <CardContent>
