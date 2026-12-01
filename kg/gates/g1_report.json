@@ -1814,8 +1814,8 @@
       }
     },
     "generated": {
-      "total": 1999,
-      "passing": 1998,
+      "total": 2053,
+      "passing": 2052,
       "failing": 1,
       "rules": {
         "schema": {
