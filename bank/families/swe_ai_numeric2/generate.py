@@ -16,8 +16,8 @@ PAIRS = [
 ]
 
 
-def problem(kind, level, variant, rng):
-    a, b = rng.randint(2, 6), rng.randint(2, 5)
+def problem(kind, level, variant, rng, wide=False):
+    a, b = rng.randint(2, 30 if wide else 6), rng.randint(2, 5)
     n = level + 2
     if kind == 0:
         # Repeated calls mutate the same instance; a second instance is untouched.
@@ -113,8 +113,10 @@ def generate(seed=0):
             for variant in range(2):
                 rng=random.Random(f'{seed}:{kind}:{level}:{variant}')
                 # Redraw if named mistakes collide with one another or the answer.
-                for attempt in range(1000):
-                    stem, value, wrong, solution=problem(kind, level, variant, rng)
+                # Some kinds have few distinct stems (kind 5 has 7 across all levels); a seed that uses them up
+                # draws `a` from a wider range, so seed 0's items stay as they are.
+                for attempt in range(2000):
+                    stem, value, wrong, solution=problem(kind, level, variant, rng, wide=attempt >= 1000)
                     if stem not in seen and len({value, *(v for v, _ in wrong)}) == 4:
                         break
                 else:

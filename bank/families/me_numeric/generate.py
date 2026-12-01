@@ -1927,12 +1927,13 @@ def build(skill, level, variant, seed, item_num, key_positions, rng_opts):
         opt_dp = dp if dp > 0 else 0
         key_flt = float(val)
         chosen = []
-        seen = {round(key_flt, 8)}
+        seen = [key_flt]
         for w_val, reason in p["mistakes"]:
             w_flt = float(w_val)
-            if round(w_flt, 8) not in seen:
+            # a mistake within 0.1% of the key or another option is not a distinguishable distractor
+            if all(abs(w_flt - x) > 1e-3 * max(1.0, abs(x)) for x in seen):
                 chosen.append((w_val, reason))
-                seen.add(round(w_flt, 8))
+                seen.append(w_flt)
             if len(chosen) == 3:
                 break
         if len(chosen) < 3:
@@ -1971,11 +1972,15 @@ def generate(seed: int = 0) -> list[dict]:
     for skill in SKILLS:
         for level in range(3):
             for variant in range(3):
-                salt_seed = seed
-                item = build(skill, level, variant, salt_seed, item_num, key_positions, rng_opts)
-                while item["question_text"] in seen_stems:
-                    salt_seed += 1000003
-                    item = build(skill, level, variant, salt_seed, item_num, key_positions, rng_opts)
+                salt_seed, item = seed, None
+                while item is None or item["question_text"] in seen_stems:
+                    if item is not None:
+                        salt_seed += 1000003
+                    try:  # build raises before it touches rng_opts or key_positions, so a retry is clean
+                        item = build(skill, level, variant, salt_seed, item_num, key_positions, rng_opts)
+                    except RuntimeError:  # this draw's mistakes collapsed onto the key; draw again
+                        salt_seed += 1000003
+                        item = None
                 seen_stems.add(item["question_text"])
                 items.append(item)
                 item_num += 1

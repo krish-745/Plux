@@ -3771,7 +3771,10 @@ def problem(skill, level, variant, seed=0):
     fn = TEMPLATES[skill]
     for salt in range(80):
         rng = random.Random(f"gate_numeric:{seed}:{skill}:{level}:{variant}:{salt}")
-        res = fn(level, variant, rng)
+        try:
+            res = fn(level, variant, rng)
+        except IndexError:  # a draw left nothing to choose from (e.g. no vertex at distance 2); redraw
+            continue
         if res is None:
             continue
         if str(res["value"]) != str(res["check"]):
@@ -3788,7 +3791,10 @@ def problem(skill, level, variant, seed=0):
 def _build_item(skill, level, variant, seed, idx, key_positions, rng):
     """Turn a verified problem into a bank item (numeric or MCQ)."""
     for attempt in range(40):
-        p = problem(skill, level, variant, seed + attempt * 100003)
+        try:
+            p = problem(skill, level, variant, seed + attempt * 100003)
+        except RuntimeError:  # this seed's 80 salts found no valid draw; try the next attempt
+            continue
         is_mcq = bool(p.get("force_mcq")) or (variant == 1 and len(p.get("mistakes", [])) >= 3)
         if is_mcq:
             ans_str = str(p["value"])

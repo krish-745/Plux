@@ -125,6 +125,18 @@ def hints():
     return out
 
 
+def frozen_ranks(raw):
+    """R-133 (PRD v2 04f §5): an item keeps the 1 to 10 band the latest bank release gave it, so adding items never
+    moves an existing item's band; only items new since that release are ranked (against everything, by
+    difficulty_ranks). FUNDA_REBAND=1 re-ranks everything, for a deliberate re-banding in a new release."""
+    fresh = difficulty_ranks(raw)
+    rel = sorted((HERE / "releases").glob("bank_v*.json"), key=lambda p: int(p.stem.split("_v")[1]))
+    if os.environ.get("FUNDA_REBAND") or not rel:
+        return fresh
+    prev = json.loads(rel[-1].read_text(encoding="utf-8"))["bands"]
+    return {k: prev.get(k, v) for k, v in fresh.items()}
+
+
 def ratings():
     # kg/common items are rated once, on the cs side (tech-1, 2026-11-16); the graph's own ratings win
     shared = _json(WORK.parent / "cs" / "10_difficulty" / "ratings.json") if GRAPH in ("me", "econ") else {}
@@ -178,7 +190,7 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
     bank = bank_items()
     hint = hints()
     # generated items carry their raw score on the same 4-part rubric as the model ratings, so they rank on one scale
-    diff = difficulty_ranks({**ratings(), **{it["id"]: it["difficulty_raw"] for it in bank}})
+    diff = frozen_ranks({**ratings(), **{it["id"]: it["difficulty_raw"] for it in bank}})
     aliases = skill_aliases()
 
     # origin (D016): internal or external on every node except skills and goals (None)

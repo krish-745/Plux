@@ -541,8 +541,8 @@ def items_view(view, qfiles, nfiles, sources, modules, goals=()):
     for e in edges:
         if e["type"] == "requires":
             index["skill_to_prereqs"].setdefault(e["from"], []).append(e["to"])
-    from load_pg import difficulty_ranks, ratings  # the same 1 to 10 rank the database gets, as a 0 to 1 weight
-    diff = difficulty_ranks(ratings())
+    from load_pg import frozen_ranks, ratings  # the same 1 to 10 rank the database gets, as a 0 to 1 weight
+    diff = frozen_ranks(ratings())
     questions = []
     for q, _ in qs:
         sk = [t["skill"] for t in q["tests"]]
