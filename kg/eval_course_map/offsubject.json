@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "OFF_cs_1",
+    "graph": "cs",
+    "kind": "clear",
+    "name": "Textile Weaving",
+    "topics": [
+      {
+        "id": "OFF_cs_1_t1",
+        "name": "Warp preparation",
+        "desc": "Arrange lengthwise threads on a loom before beginning a woven cloth in relevant examples."
+      },
+      {
+        "id": "OFF_cs_1_t2",
+        "name": "Weft insertion",
+        "desc": "Pass crosswise yarn through the shed to build a textile surface in relevant examples."
+      },
+      {
+        "id": "OFF_cs_1_t3",
+        "name": "Selvedge finishing",
+        "desc": "Maintain tidy cloth edges while changing yarns and advancing the woven fabric."
+      },
+      {
+        "id": "OFF_cs_1_t4",
+        "name": "Pattern traditions",
+        "desc": "Examine regional woven motifs through surviving garments and their cultural histories in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_cs_2",
+    "graph": "cs",
+    "kind": "clear",
+    "name": "Choral Singing",
+    "topics": [
+      {
+        "id": "OFF_cs_2_t1",
+        "name": "Vocal blending",
+        "desc": "Match vowel shapes and tone with neighboring singers throughout a choral passage."
+      },
+      {
+        "id": "OFF_cs_2_t2",
+        "name": "Breath phrasing",
+        "desc": "Plan shared breaths that preserve the musical line across a long phrase."
+      },
+      {
+        "id": "OFF_cs_2_t3",
+        "name": "Diction practice",
+        "desc": "Shape consonants clearly while sustaining vowels in a group singing performance in relevant examples."
+      },
+      {
+        "id": "OFF_cs_2_t4",
+        "name": "Rehearsal etiquette",
+        "desc": "Follow the conductor and listen attentively to other sections during rehearsal in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_cs_3",
+    "graph": "cs",
+    "kind": "clear",
+    "name": "Ornithology Fieldwork",
+    "topics": [
+      {
+        "id": "OFF_cs_3_t1",
+        "name": "Bird identification",
+        "desc": "Recognize local bird species using plumage, calls, silhouettes, and observed behavior in relevant examples."
+      },
+      {
+        "id": "OFF_cs_3_t2",
+        "name": "Nesting observations",
+        "desc": "Record nesting locations and parental activity without disturbing birds or their young."
+      },
+      {
+        "id": "OFF_cs_3_t3",
+        "name": "Migration seasons",
+        "desc": "Describe seasonal movements of birds between breeding grounds and winter habitats in relevant examples."
+      },
+      {
+        "id": "OFF_cs_3_t4",
+        "name": "Habitat notes",
+        "desc": "Document vegetation and feeding sites associated with birds observed in the field."
+      }
+    ]
+  },
+  {
+    "id": "OFF_cs_4",
+    "graph": "cs",
+    "kind": "clear",
+    "name": "Estate Law",
+    "topics": [
+      {
+        "id": "OFF_cs_4_t1",
+        "name": "Wills",
+        "desc": "Interpret testamentary language governing gifts to beneficiaries after a person dies in relevant examples."
+      },
+      {
+        "id": "OFF_cs_4_t2",
+        "name": "Probate",
+        "desc": "Describe the court process for administering a deceased person's estate in relevant examples."
+      },
+      {
+        "id": "OFF_cs_4_t3",
+        "name": "Intestacy",
+        "desc": "Identify heirs when a person dies without leaving a valid will in relevant examples."
+      },
+      {
+        "id": "OFF_cs_4_t4",
+        "name": "Executors",
+        "desc": "Explain an executor's duties to collect assets and settle estate obligations in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_cs_5",
+    "graph": "cs",
+    "kind": "clear",
+    "name": "Theatre Costume History",
+    "topics": [
+      {
+        "id": "OFF_cs_5_t1",
+        "name": "Court dress",
+        "desc": "Examine garments worn at European courts and their influence on stage costume."
+      },
+      {
+        "id": "OFF_cs_5_t2",
+        "name": "Costume symbolism",
+        "desc": "Interpret how garment choices communicate character and social position in theatrical productions."
+      },
+      {
+        "id": "OFF_cs_5_t3",
+        "name": "Period silhouettes",
+        "desc": "Identify changing garment silhouettes represented in surviving paintings and stage designs in relevant examples."
+      },
+      {
+        "id": "OFF_cs_5_t4",
+        "name": "Wardrobe archives",
+        "desc": "Study historical costume collections using provenance records and careful visual observation in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_cs_6",
+    "graph": "cs",
+    "kind": "clear",
+    "name": "Fencing Practice",
+    "topics": [
+      {
+        "id": "OFF_cs_6_t1",
+        "name": "Footwork",
+        "desc": "Practice advancing and retreating while maintaining balance and a stable fencing stance."
+      },
+      {
+        "id": "OFF_cs_6_t2",
+        "name": "Parries",
+        "desc": "Deflect an opponent's blade using controlled defensive movements during paired drills in relevant examples."
+      },
+      {
+        "id": "OFF_cs_6_t3",
+        "name": "Lunges",
+        "desc": "Extend toward a target with coordinated arm and leg movement during practice."
+      },
+      {
+        "id": "OFF_cs_6_t4",
+        "name": "Bout etiquette",
+        "desc": "Observe referee instructions and customary salutes before and after a fencing bout."
+      }
+    ]
+  },
+  {
+    "id": "OFF_cs_7",
+    "graph": "cs",
+    "kind": "near",
+    "name": "Plant Taxonomy",
+    "topics": [
+      {
+        "id": "OFF_cs_7_t1",
+        "name": "Leaf morphology",
+        "desc": "Distinguish plant groups by observing leaf arrangement, margins, venation, and shape in relevant examples."
+      },
+      {
+        "id": "OFF_cs_7_t2",
+        "name": "Flower structures",
+        "desc": "Identify sepals, petals, stamens, and carpels when examining flowering specimens in relevant examples."
+      },
+      {
+        "id": "OFF_cs_7_t3",
+        "name": "Herbarium specimens",
+        "desc": "Prepare pressed plant specimens with collection details for a botanical reference collection."
+      },
+      {
+        "id": "OFF_cs_7_t4",
+        "name": "Plant families",
+        "desc": "Recognize diagnostic characteristics that distinguish several major families of flowering plants in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_cs_8",
+    "graph": "cs",
+    "kind": "near",
+    "name": "Sedimentary Geology",
+    "topics": [
+      {
+        "id": "OFF_cs_8_t1",
+        "name": "Depositional environments",
+        "desc": "Describe sediments formed in rivers, deltas, deserts, and shallow marine settings in relevant examples."
+      },
+      {
+        "id": "OFF_cs_8_t2",
+        "name": "Stratigraphic layers",
+        "desc": "Interpret the relative sequence of sedimentary layers exposed in a rock outcrop."
+      },
+      {
+        "id": "OFF_cs_8_t3",
+        "name": "Grain texture",
+        "desc": "Classify sediment grains by their visible size, sorting, rounding, and composition in relevant examples."
+      },
+      {
+        "id": "OFF_cs_8_t4",
+        "name": "Fossil assemblages",
+        "desc": "Use preserved organisms to describe the ancient environments of sedimentary deposits in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_cs_9",
+    "graph": "cs",
+    "kind": "near",
+    "name": "Vertebrate Anatomy",
+    "topics": [
+      {
+        "id": "OFF_cs_9_t1",
+        "name": "Skeletal landmarks",
+        "desc": "Identify major bones and anatomical landmarks in representative vertebrate skeletal specimens in relevant examples."
+      },
+      {
+        "id": "OFF_cs_9_t2",
+        "name": "Muscle groups",
+        "desc": "Describe the positions and attachments of major muscles in a vertebrate limb."
+      },
+      {
+        "id": "OFF_cs_9_t3",
+        "name": "Organ comparison",
+        "desc": "Compare the arrangement of internal organs across several groups of vertebrate animals."
+      },
+      {
+        "id": "OFF_cs_9_t4",
+        "name": "Anatomical terminology",
+        "desc": "Use directional terms consistently when describing structures in preserved animal specimens in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_cs_10",
+    "graph": "cs",
+    "kind": "near",
+    "name": "Mineral Identification",
+    "topics": [
+      {
+        "id": "OFF_cs_10_t1",
+        "name": "Crystal habit",
+        "desc": "Describe recurring external crystal shapes in hand specimens from a mineral collection."
+      },
+      {
+        "id": "OFF_cs_10_t2",
+        "name": "Streak testing",
+        "desc": "Observe the color of powdered mineral left on an unglazed streak plate."
+      },
+      {
+        "id": "OFF_cs_10_t3",
+        "name": "Cleavage",
+        "desc": "Recognize characteristic breakage surfaces when inspecting mineral specimens under suitable lighting in relevant examples."
+      },
+      {
+        "id": "OFF_cs_10_t4",
+        "name": "Luster",
+        "desc": "Distinguish metallic and nonmetallic appearances using visual observations of mineral surfaces in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_cs_11",
+    "graph": "cs",
+    "kind": "near",
+    "name": "Avian Ecology",
+    "topics": [
+      {
+        "id": "OFF_cs_11_t1",
+        "name": "Foraging behavior",
+        "desc": "Observe how different bird species search for food in their natural habitats."
+      },
+      {
+        "id": "OFF_cs_11_t2",
+        "name": "Territorial displays",
+        "desc": "Describe visual and vocal displays used by birds to defend breeding territories."
+      },
+      {
+        "id": "OFF_cs_11_t3",
+        "name": "Habitat selection",
+        "desc": "Compare nesting and feeding habitats occupied by birds in neighboring landscape types."
+      },
+      {
+        "id": "OFF_cs_11_t4",
+        "name": "Seasonal plumage",
+        "desc": "Recognize changes in bird plumage associated with breeding and seasonal molt in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_cs_12",
+    "graph": "cs",
+    "kind": "near",
+    "name": "Marine Invertebrate Zoology",
+    "topics": [
+      {
+        "id": "OFF_cs_12_t1",
+        "name": "Mollusc body plans",
+        "desc": "Identify characteristic anatomical features of representative snails, bivalves, and other molluscs in relevant examples."
+      },
+      {
+        "id": "OFF_cs_12_t2",
+        "name": "Coral colonies",
+        "desc": "Describe colony structure and feeding behavior in reef building coral animals in relevant examples."
+      },
+      {
+        "id": "OFF_cs_12_t3",
+        "name": "Echinoderm anatomy",
+        "desc": "Recognize characteristic external structures of sea stars, sea urchins, and relatives in relevant examples."
+      },
+      {
+        "id": "OFF_cs_12_t4",
+        "name": "Tidal zonation",
+        "desc": "Observe where common invertebrates occur across exposed and sheltered rocky shores in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_me_1",
+    "graph": "me",
+    "kind": "clear",
+    "name": "Poetry Interpretation",
+    "topics": [
+      {
+        "id": "OFF_me_1_t1",
+        "name": "Imagery",
+        "desc": "Interpret sensory images and their contribution to meaning in a selected poem."
+      },
+      {
+        "id": "OFF_me_1_t2",
+        "name": "Voice",
+        "desc": "Describe the relationship between a poem's speaker and its implied audience in relevant examples."
+      },
+      {
+        "id": "OFF_me_1_t3",
+        "name": "Stanza",
+        "desc": "Examine how stanza breaks shape emphasis and the movement of a poem."
+      },
+      {
+        "id": "OFF_me_1_t4",
+        "name": "Figurative language",
+        "desc": "Discuss the effects of metaphor and simile in close readings of verse."
+      }
+    ]
+  },
+  {
+    "id": "OFF_me_2",
+    "graph": "me",
+    "kind": "clear",
+    "name": "Family Law",
+    "topics": [
+      {
+        "id": "OFF_me_2_t1",
+        "name": "Marriage",
+        "desc": "Describe legal requirements governing the formation and recognition of a marriage in relevant examples."
+      },
+      {
+        "id": "OFF_me_2_t2",
+        "name": "Child custody",
+        "desc": "Explain how courts consider a child's welfare in custody disputes in relevant examples."
+      },
+      {
+        "id": "OFF_me_2_t3",
+        "name": "Adoption",
+        "desc": "Outline the legal steps that establish a parent child relationship through adoption."
+      },
+      {
+        "id": "OFF_me_2_t4",
+        "name": "Maintenance",
+        "desc": "Identify considerations relevant to support obligations following a family separation in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_me_3",
+    "graph": "me",
+    "kind": "clear",
+    "name": "Ballet Repertoire",
+    "topics": [
+      {
+        "id": "OFF_me_3_t1",
+        "name": "Port de bras",
+        "desc": "Practice coordinated arm movements and expressive carriage in a classical ballet phrase."
+      },
+      {
+        "id": "OFF_me_3_t2",
+        "name": "Adagio",
+        "desc": "Develop controlled balances and sustained movement through a short partnered adagio sequence."
+      },
+      {
+        "id": "OFF_me_3_t3",
+        "name": "Stage presence",
+        "desc": "Use focus and facial expression to communicate character during a ballet performance."
+      },
+      {
+        "id": "OFF_me_3_t4",
+        "name": "Repertoire study",
+        "desc": "Learn a selected ballet variation with attention to its established performance traditions."
+      }
+    ]
+  },
+  {
+    "id": "OFF_me_4",
+    "graph": "me",
+    "kind": "clear",
+    "name": "Ancient Greek Literature",
+    "topics": [
+      {
+        "id": "OFF_me_4_t1",
+        "name": "Epic conventions",
+        "desc": "Identify recurring narrative conventions in selected passages from ancient Greek epic poetry."
+      },
+      {
+        "id": "OFF_me_4_t2",
+        "name": "Tragic dialogue",
+        "desc": "Interpret conflicts expressed through dialogue in a surviving ancient Greek tragedy in relevant examples."
+      },
+      {
+        "id": "OFF_me_4_t3",
+        "name": "Mythic characters",
+        "desc": "Discuss the roles of gods and heroes in selected ancient literary works."
+      },
+      {
+        "id": "OFF_me_4_t4",
+        "name": "Literary context",
+        "desc": "Relate a selected Greek text to the cultural setting of its performance."
+      }
+    ]
+  },
+  {
+    "id": "OFF_me_5",
+    "graph": "me",
+    "kind": "clear",
+    "name": "Basketry Traditions",
+    "topics": [
+      {
+        "id": "OFF_me_5_t1",
+        "name": "Fiber gathering",
+        "desc": "Select suitable natural fibers and prepare them for a traditional basketry project."
+      },
+      {
+        "id": "OFF_me_5_t2",
+        "name": "Coiling",
+        "desc": "Build a basket form by stitching successive coils into a continuous structure."
+      },
+      {
+        "id": "OFF_me_5_t3",
+        "name": "Twining",
+        "desc": "Cross flexible strands around upright elements to create a woven basket surface."
+      },
+      {
+        "id": "OFF_me_5_t4",
+        "name": "Cultural context",
+        "desc": "Study how regional basket forms reflect local materials and community traditions in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_me_6",
+    "graph": "me",
+    "kind": "clear",
+    "name": "Equestrian Horsemanship",
+    "topics": [
+      {
+        "id": "OFF_me_6_t1",
+        "name": "Grooming",
+        "desc": "Clean a horse's coat and hooves while practicing calm and respectful handling."
+      },
+      {
+        "id": "OFF_me_6_t2",
+        "name": "Leading",
+        "desc": "Guide a horse safely on the ground using a halter and lead rope."
+      },
+      {
+        "id": "OFF_me_6_t3",
+        "name": "Riding posture",
+        "desc": "Maintain a balanced seated posture while walking a horse in an arena."
+      },
+      {
+        "id": "OFF_me_6_t4",
+        "name": "Horse behavior",
+        "desc": "Recognize common signs of relaxation, discomfort, and alertness in a horse in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_me_7",
+    "graph": "me",
+    "kind": "near",
+    "name": "Constitutional Economics",
+    "topics": [
+      {
+        "id": "OFF_me_7_t1",
+        "name": "Fiscal constitutions",
+        "desc": "Examine rules that constrain public spending and taxation within a constitutional framework."
+      },
+      {
+        "id": "OFF_me_7_t2",
+        "name": "Collective choice",
+        "desc": "Describe how voting rules shape choices made by members of a political community."
+      },
+      {
+        "id": "OFF_me_7_t3",
+        "name": "Public choice",
+        "desc": "Study incentives facing elected officials and voters when public decisions are made."
+      },
+      {
+        "id": "OFF_me_7_t4",
+        "name": "Constitutional exchange",
+        "desc": "Interpret constitutional agreements as arrangements governing future political decisions among citizens in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_me_8",
+    "graph": "me",
+    "kind": "near",
+    "name": "Development Economics",
+    "topics": [
+      {
+        "id": "OFF_me_8_t1",
+        "name": "Poverty",
+        "desc": "Describe how poverty affects household choices in low income communities and regions."
+      },
+      {
+        "id": "OFF_me_8_t2",
+        "name": "Land tenure",
+        "desc": "Examine how land rights shape livelihoods and investment decisions among rural households."
+      },
+      {
+        "id": "OFF_me_8_t3",
+        "name": "Informal work",
+        "desc": "Discuss the role of informal employment in developing economies and household welfare."
+      },
+      {
+        "id": "OFF_me_8_t4",
+        "name": "Education access",
+        "desc": "Explain barriers to schooling experienced by children in low income communities in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_me_9",
+    "graph": "me",
+    "kind": "near",
+    "name": "Programming Language Semantics",
+    "topics": [
+      {
+        "id": "OFF_me_9_t1",
+        "name": "Operational semantics",
+        "desc": "Describe how individual program expressions evolve through specified evaluation steps in a language."
+      },
+      {
+        "id": "OFF_me_9_t2",
+        "name": "Lexical scope",
+        "desc": "Determine which declaration a variable refers to within nested program expressions in relevant examples."
+      },
+      {
+        "id": "OFF_me_9_t3",
+        "name": "Type judgments",
+        "desc": "Read formal judgments that assign types to expressions in a programming language."
+      },
+      {
+        "id": "OFF_me_9_t4",
+        "name": "Evaluation order",
+        "desc": "Compare the observable consequences of evaluating function arguments before or after substitution."
+      }
+    ]
+  },
+  {
+    "id": "OFF_me_10",
+    "graph": "me",
+    "kind": "near",
+    "name": "Compiler Construction",
+    "topics": [
+      {
+        "id": "OFF_me_10_t1",
+        "name": "Lexical analysis",
+        "desc": "Recognize tokens in source text using rules for keywords, identifiers, and punctuation."
+      },
+      {
+        "id": "OFF_me_10_t2",
+        "name": "Parsing",
+        "desc": "Construct syntax trees from token sequences according to a programming language grammar."
+      },
+      {
+        "id": "OFF_me_10_t3",
+        "name": "Name resolution",
+        "desc": "Associate identifier occurrences with their declarations in a program's lexical scopes in relevant examples."
+      },
+      {
+        "id": "OFF_me_10_t4",
+        "name": "Code generation",
+        "desc": "Translate intermediate program representations into instructions for a chosen target architecture in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_me_11",
+    "graph": "me",
+    "kind": "near",
+    "name": "Database Systems",
+    "topics": [
+      {
+        "id": "OFF_me_11_t1",
+        "name": "Relational tables",
+        "desc": "Organize records into relations with named attributes and clearly defined keys in relevant examples."
+      },
+      {
+        "id": "OFF_me_11_t2",
+        "name": "SQL queries",
+        "desc": "Retrieve and combine relational records using selection, joins, and aggregation clauses in relevant examples."
+      },
+      {
+        "id": "OFF_me_11_t3",
+        "name": "Transactions",
+        "desc": "Explain how transaction boundaries preserve consistent database updates when operations fail in relevant examples."
+      },
+      {
+        "id": "OFF_me_11_t4",
+        "name": "Normalization",
+        "desc": "Separate relations to reduce update anomalies caused by redundant stored facts in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_me_12",
+    "graph": "me",
+    "kind": "near",
+    "name": "Macroeconomic Policy",
+    "topics": [
+      {
+        "id": "OFF_me_12_t1",
+        "name": "Inflation",
+        "desc": "Explain persistent changes in the general price level and their economic consequences."
+      },
+      {
+        "id": "OFF_me_12_t2",
+        "name": "Fiscal policy",
+        "desc": "Discuss government spending and taxation choices during periods of economic contraction in relevant examples."
+      },
+      {
+        "id": "OFF_me_12_t3",
+        "name": "Monetary policy",
+        "desc": "Describe how central bank decisions influence borrowing conditions and aggregate economic activity."
+      },
+      {
+        "id": "OFF_me_12_t4",
+        "name": "Unemployment",
+        "desc": "Distinguish major forms of unemployment and their implications for national economic performance."
+      }
+    ]
+  },
+  {
+    "id": "OFF_econ_1",
+    "graph": "econ",
+    "kind": "clear",
+    "name": "Watercolor Painting",
+    "topics": [
+      {
+        "id": "OFF_econ_1_t1",
+        "name": "Washes",
+        "desc": "Apply diluted pigment across paper to create a smooth transparent watercolor wash."
+      },
+      {
+        "id": "OFF_econ_1_t2",
+        "name": "Layering",
+        "desc": "Build color gradually by allowing successive transparent pigment layers to dry in relevant examples."
+      },
+      {
+        "id": "OFF_econ_1_t3",
+        "name": "Brush marks",
+        "desc": "Practice varied brush strokes to depict foliage, water, and textured surfaces in relevant examples."
+      },
+      {
+        "id": "OFF_econ_1_t4",
+        "name": "Composition",
+        "desc": "Arrange painted shapes and empty space to guide attention through an image."
+      }
+    ]
+  },
+  {
+    "id": "OFF_econ_2",
+    "graph": "econ",
+    "kind": "clear",
+    "name": "Criminal Procedure",
+    "topics": [
+      {
+        "id": "OFF_econ_2_t1",
+        "name": "Arrest",
+        "desc": "Describe legal requirements governing an arrest and the rights of an arrested person."
+      },
+      {
+        "id": "OFF_econ_2_t2",
+        "name": "Arraignment",
+        "desc": "Explain the court proceedings in which criminal charges are formally presented in relevant examples."
+      },
+      {
+        "id": "OFF_econ_2_t3",
+        "name": "Evidence exclusion",
+        "desc": "Discuss circumstances in which a court may exclude improperly obtained evidence in relevant examples."
+      },
+      {
+        "id": "OFF_econ_2_t4",
+        "name": "Jury trial",
+        "desc": "Outline the roles of judge, jury, prosecution, and defense during trial in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_econ_3",
+    "graph": "econ",
+    "kind": "clear",
+    "name": "Mycology Field Study",
+    "topics": [
+      {
+        "id": "OFF_econ_3_t1",
+        "name": "Mushroom anatomy",
+        "desc": "Identify caps, gills, stems, and other visible structures of collected mushrooms in relevant examples."
+      },
+      {
+        "id": "OFF_econ_3_t2",
+        "name": "Fungal habitats",
+        "desc": "Observe fungi growing on soil, wood, and leaf litter in local habitats."
+      },
+      {
+        "id": "OFF_econ_3_t3",
+        "name": "Spore prints",
+        "desc": "Prepare a spore print to observe the deposited color of mushroom spores."
+      },
+      {
+        "id": "OFF_econ_3_t4",
+        "name": "Field records",
+        "desc": "Document collection locations and visible characteristics without consuming unidentified wild fungi in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_econ_4",
+    "graph": "econ",
+    "kind": "clear",
+    "name": "Japanese Calligraphy",
+    "topics": [
+      {
+        "id": "OFF_econ_4_t1",
+        "name": "Brush handling",
+        "desc": "Practice holding and moving a calligraphy brush with steady control and attention."
+      },
+      {
+        "id": "OFF_econ_4_t2",
+        "name": "Stroke order",
+        "desc": "Follow conventional stroke sequences while writing selected Japanese characters with ink in relevant examples."
+      },
+      {
+        "id": "OFF_econ_4_t3",
+        "name": "Ink preparation",
+        "desc": "Prepare ink and arrange paper, brush, and inkstone for a writing session."
+      },
+      {
+        "id": "OFF_econ_4_t4",
+        "name": "Character balance",
+        "desc": "Arrange strokes within a character to create a balanced and expressive written form."
+      }
+    ]
+  },
+  {
+    "id": "OFF_econ_5",
+    "graph": "econ",
+    "kind": "clear",
+    "name": "Shakespearean Drama",
+    "topics": [
+      {
+        "id": "OFF_econ_5_t1",
+        "name": "Soliloquies",
+        "desc": "Interpret how a character's private speech reveals conflict and intention on stage."
+      },
+      {
+        "id": "OFF_econ_5_t2",
+        "name": "Dramatic irony",
+        "desc": "Identify moments when the audience knows more than characters in a scene."
+      },
+      {
+        "id": "OFF_econ_5_t3",
+        "name": "Comic scenes",
+        "desc": "Explore misunderstandings and disguise in selected scenes from Shakespearean comedy plays in relevant examples."
+      },
+      {
+        "id": "OFF_econ_5_t4",
+        "name": "Performance choices",
+        "desc": "Compare interpretations of a dramatic scene through voice, gesture, and movement in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_econ_6",
+    "graph": "econ",
+    "kind": "clear",
+    "name": "Volleyball Practice",
+    "topics": [
+      {
+        "id": "OFF_econ_6_t1",
+        "name": "Serving",
+        "desc": "Practice a consistent overhand serve directed toward designated areas of the court."
+      },
+      {
+        "id": "OFF_econ_6_t2",
+        "name": "Passing",
+        "desc": "Receive a served ball with a stable forearm platform and controlled posture."
+      },
+      {
+        "id": "OFF_econ_6_t3",
+        "name": "Setting",
+        "desc": "Direct the ball to an attacking teammate using a controlled overhead touch."
+      },
+      {
+        "id": "OFF_econ_6_t4",
+        "name": "Court rotation",
+        "desc": "Follow player rotation rules and assigned positions during a practice volleyball match."
+      }
+    ]
+  },
+  {
+    "id": "OFF_econ_7",
+    "graph": "econ",
+    "kind": "near",
+    "name": "Metamorphic Petrology",
+    "topics": [
+      {
+        "id": "OFF_econ_7_t1",
+        "name": "Metamorphic textures",
+        "desc": "Identify foliated and nonfoliated textures in representative metamorphic rock hand specimens in relevant examples."
+      },
+      {
+        "id": "OFF_econ_7_t2",
+        "name": "Index minerals",
+        "desc": "Recognize minerals used to distinguish metamorphic zones in regional rock collections in relevant examples."
+      },
+      {
+        "id": "OFF_econ_7_t3",
+        "name": "Contact metamorphism",
+        "desc": "Describe rock changes around an intrusion using observable mineral and texture associations."
+      },
+      {
+        "id": "OFF_econ_7_t4",
+        "name": "Facies recognition",
+        "desc": "Classify metamorphic specimens using characteristic mineral assemblages observed in thin sections in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_econ_8",
+    "graph": "econ",
+    "kind": "near",
+    "name": "Machine Tool Practice",
+    "topics": [
+      {
+        "id": "OFF_econ_8_t1",
+        "name": "Lathe operations",
+        "desc": "Set up and perform basic facing and turning operations on a metal workpiece."
+      },
+      {
+        "id": "OFF_econ_8_t2",
+        "name": "Milling operations",
+        "desc": "Prepare a workpiece and select suitable cutters for basic milling operations in relevant examples."
+      },
+      {
+        "id": "OFF_econ_8_t3",
+        "name": "Workholding",
+        "desc": "Secure workpieces in appropriate fixtures before carrying out a machining operation in relevant examples."
+      },
+      {
+        "id": "OFF_econ_8_t4",
+        "name": "Shop safety",
+        "desc": "Follow guarding and protective equipment procedures when operating workshop machine tools in relevant examples."
+      }
+    ]
+  },
+  {
+    "id": "OFF_econ_9",
+    "graph": "econ",
+    "kind": "near",
+    "name": "Operating Systems",
+    "topics": [
+      {
+        "id": "OFF_econ_9_t1",
+        "name": "Process scheduling",
+        "desc": "Describe how an operating system selects runnable processes for access to a processor."
+      },
+      {
+        "id": "OFF_econ_9_t2",
+        "name": "Virtual memory",
+        "desc": "Explain how address spaces separate process memory from underlying physical storage in relevant examples."
+      },
+      {
+        "id": "OFF_econ_9_t3",
+        "name": "File systems",
+        "desc": "Describe directories, file metadata, and the operations used to manage stored files."
+      },
+      {
+        "id": "OFF_econ_9_t4",
+        "name": "Concurrency",
+        "desc": "Explain how synchronization primitives coordinate access to shared resources among executing threads."
+      }
+    ]
+  },
+  {
+    "id": "OFF_econ_10",
+    "graph": "econ",
+    "kind": "near",
+    "name": "Structural Mechanics",
+    "topics": [
+      {
+        "id": "OFF_econ_10_t1",
+        "name": "Beam bending",
+        "desc": "Describe bending stresses and deflections in beams under specified transverse loads in relevant examples."
+      },
+      {
+        "id": "OFF_econ_10_t2",
+        "name": "Truss analysis",
+        "desc": "Determine member forces in a pin jointed truss under applied loads in relevant examples."
+      },
+      {
+        "id": "OFF_econ_10_t3",
+        "name": "Buckling",
+        "desc": "Explain how slender columns lose stability under increasing axial compressive loads in relevant examples."
+      },
+      {
+        "id": "OFF_econ_10_t4",
+        "name": "Stress transformation",
+        "desc": "Relate normal and shear stresses on differently oriented planes within a loaded solid."
+      }
+    ]
+  },
+  {
+    "id": "OFF_econ_11",
+    "graph": "econ",
+    "kind": "near",
+    "name": "Fluid Machinery",
+    "topics": [
+      {
+        "id": "OFF_econ_11_t1",
+        "name": "Centrifugal pumps",
+        "desc": "Describe flow through a centrifugal pump and interpret its operating characteristic curves."
+      },
+      {
+        "id": "OFF_econ_11_t2",
+        "name": "Hydraulic turbines",
+        "desc": "Identify the principal components and operating behavior of common hydraulic turbine types."
+      },
+      {
+        "id": "OFF_econ_11_t3",
+        "name": "Pump selection",
+        "desc": "Choose a pump operating point using a system curve and pump characteristic."
+      },
+      {
+        "id": "OFF_econ_11_t4",
+        "name": "Cavitation",
+        "desc": "Explain how vapor formation and collapse can damage hydraulic machinery during operation."
+      }
+    ]
+  },
+  {
+    "id": "OFF_econ_12",
+    "graph": "econ",
+    "kind": "near",
+    "name": "Compiler Design",
+    "topics": [
+      {
+        "id": "OFF_econ_12_t1",
+        "name": "Tokenization",
+        "desc": "Identify lexical tokens in a source program using rules for its language."
+      },
+      {
+        "id": "OFF_econ_12_t2",
+        "name": "Syntax trees",
+        "desc": "Construct a tree representing the grammatical structure of a small program in relevant examples."
+      },
+      {
+        "id": "OFF_econ_12_t3",
+        "name": "Semantic analysis",
+        "desc": "Check declarations and type consistency after a source program has been parsed."
+      },
+      {
+        "id": "OFF_econ_12_t4",
+        "name": "Code emission",
+        "desc": "Translate a compiled intermediate representation into instructions for a target machine in relevant examples."
+      }
+    ]
+  }
+]

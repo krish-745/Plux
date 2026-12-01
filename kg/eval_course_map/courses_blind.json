@@ -1,0 +1,1370 @@
+[
+ {
+  "id": "CSX33",
+  "graph": "cs",
+  "name": "Data Mining",
+  "topics": [
+   {
+    "id": "association_rule_mining",
+    "name": "Association rule mining"
+   },
+   {
+    "id": "dm_advanced",
+    "name": "Web, spatial, temporal and text mining; privacy and ethics"
+   },
+   {
+    "id": "dm_classification",
+    "name": "Classification and prediction"
+   },
+   {
+    "id": "dm_clustering",
+    "name": "Clustering"
+   },
+   {
+    "id": "dm_preprocessing",
+    "name": "Data preprocessing"
+   },
+   {
+    "id": "dm_warehousing",
+    "name": "Data warehousing, OLAP and data cubes"
+   }
+  ]
+ },
+ {
+  "id": "CSX52",
+  "graph": "cs",
+  "name": "Cloud Computing",
+  "topics": [
+   {
+    "id": "cloud_advanced",
+    "name": "Advanced topics"
+   },
+   {
+    "id": "cloud_distributed_algorithms",
+    "name": "Distributed algorithms in the cloud"
+   },
+   {
+    "id": "cloud_intro",
+    "name": "Introduction to cloud computing"
+   },
+   {
+    "id": "cloud_platforms",
+    "name": "Industry systems and cloud platforms"
+   },
+   {
+    "id": "cloud_storage_virtualization",
+    "name": "Cloud storage and virtualisation"
+   }
+  ]
+ },
+ {
+  "id": "CSX48",
+  "graph": "cs",
+  "name": "Multivariate Analysis",
+  "topics": [
+   {
+    "id": "multivariate_normal",
+    "name": "Multivariate normal distribution theory"
+   },
+   {
+    "id": "mv_correlation_regression",
+    "name": "Correlation analysis, regression and prediction"
+   },
+   {
+    "id": "mv_discriminant",
+    "name": "Discriminant analysis and classification theory"
+   },
+   {
+    "id": "mv_hypothesis_testing",
+    "name": "Hypothesis testing for parameter vectors"
+   },
+   {
+    "id": "mv_sampling_distributions",
+    "name": "Multivariate sampling distributions"
+   }
+  ]
+ },
+ {
+  "id": "CSX08",
+  "graph": "cs",
+  "name": "Artificial Intelligence Concepts",
+  "topics": [
+   {
+    "id": "ai_foundations",
+    "name": "Historical evolution, concepts and subfields of AI"
+   },
+   {
+    "id": "data_science_pipeline",
+    "name": "Stages of data science"
+   },
+   {
+    "id": "dl_intro",
+    "name": "Deep learning"
+   },
+   {
+    "id": "ml_intro",
+    "name": "Machine learning"
+   }
+  ]
+ },
+ {
+  "id": "CSX26",
+  "graph": "cs",
+  "name": "Deep Learning",
+  "topics": [
+   {
+    "id": "cnn",
+    "name": "Convolutional neural networks"
+   },
+   {
+    "id": "dl_advanced",
+    "name": "Advanced topics"
+   },
+   {
+    "id": "dl_ml_basics",
+    "name": "Feature engineering and ML basics"
+   },
+   {
+    "id": "dl_optimization",
+    "name": "Optimisation"
+   },
+   {
+    "id": "dl_regularization",
+    "name": "Regularisation"
+   },
+   {
+    "id": "feedforward_networks",
+    "name": "Deep feed-forward networks"
+   },
+   {
+    "id": "gradient_learning",
+    "name": "Gradient-based learning"
+   },
+   {
+    "id": "rnn",
+    "name": "Recurrent neural networks"
+   }
+  ]
+ },
+ {
+  "id": "CSX27",
+  "graph": "cs",
+  "name": "Internet of Things",
+  "topics": [
+   {
+    "id": "iot_applications",
+    "name": "IoT applications"
+   },
+   {
+    "id": "iot_cloud_fog",
+    "name": "Cloud and fog computing for IoT"
+   },
+   {
+    "id": "iot_comm_tech",
+    "name": "IoT communication technologies"
+   },
+   {
+    "id": "iot_hardware",
+    "name": "Sensors, actuators and processors"
+   },
+   {
+    "id": "iot_protocols",
+    "name": "IoT communication protocols"
+   }
+  ]
+ },
+ {
+  "id": "CSX10",
+  "graph": "cs",
+  "name": "Optimization Techniques",
+  "topics": [
+   {
+    "id": "duality_theory",
+    "name": "Duality theory"
+   },
+   {
+    "id": "game_theory",
+    "name": "Theory of games"
+   },
+   {
+    "id": "integer_programming",
+    "name": "Integer programming"
+   },
+   {
+    "id": "linear_programming",
+    "name": "Linear programming problems"
+   },
+   {
+    "id": "optimization_for_ml",
+    "name": "Optimisation basics for AI and ML"
+   }
+  ]
+ },
+ {
+  "id": "CSX43",
+  "graph": "cs",
+  "name": "Computational Data Analysis",
+  "topics": [
+   {
+    "id": "cda_compression",
+    "name": "Data compression"
+   },
+   {
+    "id": "cda_interpretation",
+    "name": "Data interpretation"
+   },
+   {
+    "id": "cda_models",
+    "name": "Mathematical models for data formation and analysis"
+   },
+   {
+    "id": "cda_statistical_signal",
+    "name": "Statistical models, ML preprocessing and signal processing"
+   }
+  ]
+ },
+ {
+  "id": "CSX49",
+  "graph": "cs",
+  "name": "Generative AI",
+  "topics": [
+   {
+    "id": "diffusion_attention",
+    "name": "Diffusion models and attention in generative models"
+   },
+   {
+    "id": "gans",
+    "name": "GANs and DCGAN"
+   },
+   {
+    "id": "genai_intro",
+    "name": "Introduction to generative AI"
+   },
+   {
+    "id": "gpt_basics",
+    "name": "Generative pre-trained transformers"
+   },
+   {
+    "id": "prompt_multimodal",
+    "name": "Prompt engineering and multimodal generative AI"
+   },
+   {
+    "id": "vaes",
+    "name": "Variational autoencoders"
+   }
+  ]
+ },
+ {
+  "id": "CSX54",
+  "graph": "cs",
+  "name": "Drone Data Processing",
+  "topics": [
+   {
+    "id": "conops_risk",
+    "name": "Concepts of operations and risk assessment"
+   },
+   {
+    "id": "drone_design_comms",
+    "name": "Drone design and communication systems"
+   },
+   {
+    "id": "drone_mission_planning",
+    "name": "Mission planning and control"
+   },
+   {
+    "id": "geospatial_photogrammetry",
+    "name": "Geospatial data and photogrammetry"
+   }
+  ]
+ },
+ {
+  "id": "CSX34",
+  "graph": "cs",
+  "name": "Information Retrieval",
+  "topics": [
+   {
+    "id": "ir_advanced",
+    "name": "Advanced topics: search, feedback, ranking and query expansion"
+   },
+   {
+    "id": "ir_evaluation",
+    "name": "Performance evaluation"
+   },
+   {
+    "id": "ir_indexing",
+    "name": "Indexing"
+   },
+   {
+    "id": "ir_models",
+    "name": "Fundamental IR models"
+   },
+   {
+    "id": "text_classification_ir",
+    "name": "Text classification"
+   }
+  ]
+ },
+ {
+  "id": "CSX21",
+  "graph": "cs",
+  "name": "Machine Learning",
+  "topics": [
+   {
+    "id": "classification",
+    "name": "Classification"
+   },
+   {
+    "id": "data_reduction_ensembles",
+    "name": "Data reduction and ensemble learning"
+   },
+   {
+    "id": "generalization",
+    "name": "Learning to generalise"
+   },
+   {
+    "id": "regression",
+    "name": "Regression"
+   },
+   {
+    "id": "unsupervised_learning",
+    "name": "Unsupervised learning"
+   }
+  ]
+ },
+ {
+  "id": "CSX57",
+  "graph": "cs",
+  "name": "Computer Security",
+  "topics": [
+   {
+    "id": "application_security_privacy",
+    "name": "Application security and privacy"
+   },
+   {
+    "id": "csec_intro",
+    "name": "Introduction to computer security and privacy"
+   },
+   {
+    "id": "os_security",
+    "name": "Operating system security"
+   },
+   {
+    "id": "program_security",
+    "name": "Program security"
+   }
+  ]
+ },
+ {
+  "id": "CSX50",
+  "graph": "cs",
+  "name": "Statistical Machine Learning",
+  "topics": [
+   {
+    "id": "convexity_optimization",
+    "name": "Convexity and optimisation"
+   },
+   {
+    "id": "nonparametric_methods",
+    "name": "Non-parametric methods"
+   },
+   {
+    "id": "other_learning_methods",
+    "name": "Other learning methods"
+   },
+   {
+    "id": "parametric_methods",
+    "name": "Parametric methods"
+   },
+   {
+    "id": "sparsity",
+    "name": "Sparsity and high-dimensional data"
+   },
+   {
+    "id": "statistical_theory",
+    "name": "Statistical theory"
+   }
+  ]
+ },
+ {
+  "id": "CSX45",
+  "graph": "cs",
+  "name": "Evolutionary Computing",
+  "topics": [
+   {
+    "id": "binary_ga",
+    "name": "Binary-coded genetic algorithm"
+   },
+   {
+    "id": "differential_evolution",
+    "name": "Differential evolution"
+   },
+   {
+    "id": "ec_pso",
+    "name": "Particle swarm optimisation"
+   },
+   {
+    "id": "real_coded_ga",
+    "name": "Real-coded genetic algorithm"
+   }
+  ]
+ },
+ {
+  "id": "CSX60",
+  "graph": "cs",
+  "name": "Computer Forensics",
+  "topics": [
+   {
+    "id": "data_acquisition",
+    "name": "Data acquisition"
+   },
+   {
+    "id": "forensic_file_systems",
+    "name": "Windows and Linux file systems"
+   },
+   {
+    "id": "forensics_analysis_validation",
+    "name": "Analysis and validation"
+   },
+   {
+    "id": "forensics_fundamentals",
+    "name": "Digital forensics fundamentals"
+   },
+   {
+    "id": "forensics_tools",
+    "name": "Forensics tools"
+   },
+   {
+    "id": "specialized_forensics",
+    "name": "Email, social media, mobile, cloud and memory forensics"
+   }
+  ]
+ },
+ {
+  "id": "CSX38",
+  "graph": "cs",
+  "name": "Multimedia System",
+  "topics": [
+   {
+    "id": "mm_compression",
+    "name": "Compression"
+   },
+   {
+    "id": "mm_delivery",
+    "name": "Multimedia storage, networking and interactivity"
+   },
+   {
+    "id": "mm_representation",
+    "name": "Multimedia data representation"
+   }
+  ]
+ },
+ {
+  "id": "CSX37",
+  "graph": "cs",
+  "name": "Social Networks",
+  "topics": [
+   {
+    "id": "information_diffusion",
+    "name": "Information diffusion"
+   },
+   {
+    "id": "network_models",
+    "name": "Random graph models and degree distributions"
+   },
+   {
+    "id": "sn_intro",
+    "name": "Introduction to social networks"
+   },
+   {
+    "id": "sn_node_metrics",
+    "name": "Node metrics, ranking and visualisation"
+   },
+   {
+    "id": "sn_processing",
+    "name": "Social network exploration and processing"
+   },
+   {
+    "id": "social_dynamics",
+    "name": "Opinion dynamics, dynamic networks and link prediction"
+   }
+  ]
+ },
+ {
+  "id": "CSX16",
+  "graph": "cs",
+  "name": "Computer Architecture",
+  "topics": [
+   {
+    "id": "advanced_architectures",
+    "name": "Advanced architectures"
+   },
+   {
+    "id": "arch_foundations",
+    "name": "Computer types, RISC and CISC, basic components"
+   },
+   {
+    "id": "arch_memory",
+    "name": "Cache memory and I/O subsystems"
+   },
+   {
+    "id": "cpu_design",
+    "name": "CPU datapath and control unit design"
+   },
+   {
+    "id": "mips_isa",
+    "name": "MIPS assembly language programming"
+   },
+   {
+    "id": "pipelining",
+    "name": "Pipelining"
+   }
+  ]
+ },
+ {
+  "id": "CSX23",
+  "graph": "cs",
+  "name": "Natural Language Processing",
+  "topics": [
+   {
+    "id": "information_extraction_tasks",
+    "name": "Information extraction and document tasks"
+   },
+   {
+    "id": "nlp_basics",
+    "name": "Introduction and basic text processing"
+   },
+   {
+    "id": "nlp_generation_tasks",
+    "name": "Machine translation, question answering and generation"
+   },
+   {
+    "id": "semantics",
+    "name": "Semantics and topic models"
+   },
+   {
+    "id": "sequence_tagging",
+    "name": "POS tagging, NER and sequence models"
+   },
+   {
+    "id": "transformers_llm",
+    "name": "Transformers and neural language models"
+   },
+   {
+    "id": "word_vectors",
+    "name": "Word vector representations"
+   }
+  ]
+ },
+ {
+  "id": "CSX14",
+  "graph": "cs",
+  "name": "IT Workshop",
+  "topics": [
+   {
+    "id": "android_advanced",
+    "name": "Advanced Android features"
+   },
+   {
+    "id": "android_apps",
+    "name": "Building Android applications"
+   },
+   {
+    "id": "android_intro",
+    "name": "Introduction to Android programming"
+   },
+   {
+    "id": "shell_advanced",
+    "name": "Advanced shell scripting"
+   },
+   {
+    "id": "shell_intro",
+    "name": "Introduction to shell scripting"
+   },
+   {
+    "id": "shell_practical",
+    "name": "Practical shell scripting"
+   }
+  ]
+ },
+ {
+  "id": "CSX32",
+  "graph": "cs",
+  "name": "Bayesian Data Analysis",
+  "topics": [
+   {
+    "id": "bayesian_computation",
+    "name": "Bayesian computation"
+   },
+   {
+    "id": "bayesian_foundations",
+    "name": "Basics of probability and inference"
+   },
+   {
+    "id": "hierarchical_models",
+    "name": "Hierarchical models"
+   },
+   {
+    "id": "model_checking_evaluation",
+    "name": "Model checking and evaluation"
+   },
+   {
+    "id": "multiparameter_models",
+    "name": "Multiparameter models"
+   },
+   {
+    "id": "single_parameter_models",
+    "name": "Single-parameter models"
+   }
+  ]
+ },
+ {
+  "id": "CSX15",
+  "graph": "cs",
+  "name": "Data Analytics and Visualization",
+  "topics": [
+   {
+    "id": "analytics_lifecycle",
+    "name": "Data analytics lifecycle"
+   },
+   {
+    "id": "da_clustering",
+    "name": "Unsupervised learning and clustering"
+   },
+   {
+    "id": "da_eda_etl",
+    "name": "Exploratory analysis and ETL"
+   },
+   {
+    "id": "da_regression",
+    "name": "Regression modelling"
+   },
+   {
+    "id": "da_text_analytics",
+    "name": "Text analytics"
+   },
+   {
+    "id": "da_time_series",
+    "name": "Time series analysis"
+   },
+   {
+    "id": "da_visualization",
+    "name": "Visualisation tools and techniques"
+   }
+  ]
+ },
+ {
+  "id": "CSX40",
+  "graph": "cs",
+  "name": "Graph Machine Learning",
+  "topics": [
+   {
+    "id": "gml_generative",
+    "name": "Random networks, graph evolution and generative models"
+   },
+   {
+    "id": "gml_network_analysis",
+    "name": "Graph background and network analysis metrics"
+   },
+   {
+    "id": "graph_representation_learning",
+    "name": "Node and graph representation learning"
+   },
+   {
+    "id": "spectral_graph_analysis",
+    "name": "Spectral analysis of graphs"
+   }
+  ]
+ },
+ {
+  "id": "MEX52",
+  "graph": "me",
+  "name": "Failure Analysis of Engineering Materials",
+  "topics": [
+   {
+    "id": "analysis_failure_causes",
+    "name": "Analysis of Failure Causes"
+   },
+   {
+    "id": "applying_fracture_mechanics",
+    "name": "Applying Fracture Mechanics in Failure Analysis"
+   },
+   {
+    "id": "case_studies",
+    "name": "Case Studies"
+   },
+   {
+    "id": "common_practices_failure_analysis",
+    "name": "Common Practices in Failure Analysis"
+   },
+   {
+    "id": "examination_fractured_components",
+    "name": "Examination of Fractured Components"
+   },
+   {
+    "id": "identification_failure_modes",
+    "name": "Identification of failure modes"
+   },
+   {
+    "id": "key_sources_of_failure",
+    "name": "Key Sources of Failure"
+   },
+   {
+    "id": "tools_for_failure_analysis",
+    "name": "Tools for Failure Analysis"
+   }
+  ]
+ },
+ {
+  "id": "MEX47",
+  "graph": "me",
+  "name": "Mechanics, Processing and failure of Composite Materials",
+  "topics": [
+   {
+    "id": "composite_closed_mould_recycling_hybrids",
+    "name": "Manufacturing Processes (closed moulds, recycling and hybrids)"
+   },
+   {
+    "id": "composite_constituent_materials",
+    "name": "Basic constituent materials in Composites"
+   },
+   {
+    "id": "composite_introduction_definitions",
+    "name": "Introduction to Composites"
+   },
+   {
+    "id": "composite_laminae_mechanics",
+    "name": "Mechanics of Laminae"
+   },
+   {
+    "id": "composite_laminated_plates",
+    "name": "Mechanics of Laminated Composites"
+   },
+   {
+    "id": "composite_micromechanics",
+    "name": "Micromechanics"
+   },
+   {
+    "id": "composite_open_mould_curing",
+    "name": "Manufacturing Processes (open moulds and curing)"
+   },
+   {
+    "id": "composite_strength_failure",
+    "name": "Strength and Failure theories"
+   }
+  ]
+ },
+ {
+  "id": "MEX40",
+  "graph": "me",
+  "name": "Basics of Computational Fluid Dynamics",
+  "topics": [
+   {
+    "id": "cfd_concepts_governing_equations",
+    "name": "Concept of Computational Fluid Dynamics"
+   },
+   {
+    "id": "fdm_method",
+    "name": "Finite Difference Method (FDM)"
+   },
+   {
+    "id": "fvm_method",
+    "name": "Finite Volume Method (FVM)"
+   }
+  ]
+ },
+ {
+  "id": "MEX05",
+  "graph": "me",
+  "name": "Dynamics",
+  "topics": [
+   {
+    "id": "centre_of_gravity_moment_of_inertia",
+    "name": "Center of gravity and moment of inertia"
+   },
+   {
+    "id": "conservation_euler_eulerian_angles",
+    "name": "Potential energy, conservation principles, Euler equations of motion and Eulerian angles"
+   },
+   {
+    "id": "kinematics_of_particles",
+    "name": "Kinematics of particles"
+   },
+   {
+    "id": "kinetics_of_particles",
+    "name": "Kinetics of particles"
+   },
+   {
+    "id": "kinetics_of_particle_system",
+    "name": "Kinetics of a system of particles"
+   },
+   {
+    "id": "spring_mass_dashpot_vibration",
+    "name": "Vibration of a single spring-mass-dashpot system"
+   },
+   {
+    "id": "variational_lagrange_hamilton",
+    "name": "Variational principles, Lagrange's equation and Hamilton's principle"
+   }
+  ]
+ },
+ {
+  "id": "MEX51",
+  "graph": "me",
+  "name": "Energy Methods and Variational Principles in Applied Mechanics",
+  "topics": [
+   {
+    "id": "energy_methods_dynamics",
+    "name": "Energy Methods for the Dynamics Analysis"
+   },
+   {
+    "id": "energy_methods_static_analysis",
+    "name": "Energy Methods for the Static Analysis"
+   },
+   {
+    "id": "fundamentals_energy_methods",
+    "name": "Fundamentals of Energy Methods"
+   },
+   {
+    "id": "introduction_mathematical_preliminaries",
+    "name": "Introduction and Mathematical Preliminaries"
+   },
+   {
+    "id": "variational_calculus",
+    "name": "Introduction to Variational Calculus"
+   }
+  ]
+ },
+ {
+  "id": "MEX26",
+  "graph": "me",
+  "name": "Numerical Methods for Engineers",
+  "topics": [
+   {
+    "id": "algebraic_equations_roots",
+    "name": "Algebraic equations"
+   },
+   {
+    "id": "approximation_and_errors",
+    "name": "Introduction and approximation"
+   },
+   {
+    "id": "direct_linear_systems",
+    "name": "Linear systems: direct methods"
+   },
+   {
+    "id": "iterative_linear_systems",
+    "name": "Linear systems: indirect methods"
+   },
+   {
+    "id": "numerical_differentiation_integration",
+    "name": "Numerical differentiation and integration"
+   },
+   {
+    "id": "ode_boundary_value_problems",
+    "name": "ODEs: boundary value problems"
+   },
+   {
+    "id": "ode_initial_value_problems",
+    "name": "ODEs: initial value problems"
+   },
+   {
+    "id": "regression_interpolation",
+    "name": "Regression, interpolation and curve fitting"
+   }
+  ]
+ },
+ {
+  "id": "MEX12",
+  "graph": "me",
+  "name": "Thermodynamics",
+  "topics": [
+   {
+    "id": "carnot_entropy_second_law",
+    "name": "Second law of thermodynamics: Carnot cycle and entropy"
+   },
+   {
+    "id": "first_law",
+    "name": "First law of thermodynamics"
+   },
+   {
+    "id": "ideal_gas_mixtures",
+    "name": "Properties of mixtures of ideal gases"
+   },
+   {
+    "id": "psychrometry",
+    "name": "Introduction to psychrometry"
+   },
+   {
+    "id": "pure_substance_steam",
+    "name": "Properties of pure substances and steam"
+   },
+   {
+    "id": "second_law_applications",
+    "name": "Applications of the second law"
+   },
+   {
+    "id": "thermo_relations_third_law",
+    "name": "Thermodynamic relations and the third law"
+   },
+   {
+    "id": "thermo_systems_zeroth_law",
+    "name": "Thermodynamic systems and the zeroth law"
+   }
+  ]
+ },
+ {
+  "id": "MEX42",
+  "graph": "me",
+  "name": "Vehicle Dynamics",
+  "topics": [
+   {
+    "id": "aerodynamic_effects",
+    "name": "Aerodynamic effects on a vehicle"
+   },
+   {
+    "id": "braking_performance",
+    "name": "Braking performance"
+   },
+   {
+    "id": "introduction_vehicle_dynamics",
+    "name": "Introduction to vehicle dynamics"
+   },
+   {
+    "id": "rider_excitation_comfort",
+    "name": "Vehicle rider excitation and comfort"
+   },
+   {
+    "id": "rollover",
+    "name": "Roll-over"
+   },
+   {
+    "id": "steering_cornering",
+    "name": "Steering systems and cornering"
+   },
+   {
+    "id": "suspension_ride",
+    "name": "Suspension and ride"
+   },
+   {
+    "id": "tire_models",
+    "name": "Tire models"
+   }
+  ]
+ },
+ {
+  "id": "MEX39",
+  "graph": "me",
+  "name": "Tribology and Surface Engineering",
+  "topics": [
+   {
+    "id": "friction_mechanisms",
+    "name": "Friction"
+   },
+   {
+    "id": "lubrication_and_lubricants",
+    "name": "Lubrication and lubricants"
+   },
+   {
+    "id": "surface_characteristics",
+    "name": "Surface characteristics"
+   },
+   {
+    "id": "tribology_applications",
+    "name": "Applications and case studies"
+   },
+   {
+    "id": "tribology_introduction",
+    "name": "Introduction"
+   },
+   {
+    "id": "wear_modes",
+    "name": "Wear"
+   }
+  ]
+ },
+ {
+  "id": "MEX46",
+  "graph": "me",
+  "name": "Refrigeration and Cryogenics",
+  "topics": [
+   {
+    "id": "capacity_control_techniques",
+    "name": "Capacity control techniques"
+   },
+   {
+    "id": "cryocoolers",
+    "name": "Introduction to cryocoolers"
+   },
+   {
+    "id": "cryogenic_insulation_vacuum",
+    "name": "Cryogenic insulations and vacuum technology"
+   },
+   {
+    "id": "cryogenics_introduction_properties",
+    "name": "Introduction to cryogenics and properties of cryogens"
+   },
+   {
+    "id": "gas_liquefaction_systems",
+    "name": "Gas liquefaction systems"
+   },
+   {
+    "id": "gas_separation_storage_transport",
+    "name": "Gas separation, storage and transportation"
+   },
+   {
+    "id": "refrigerants_overview",
+    "name": "Refrigerants"
+   },
+   {
+    "id": "refrigeration_systems",
+    "name": "Refrigeration systems"
+   }
+  ]
+ },
+ {
+  "id": "HSX67",
+  "graph": "econ",
+  "name": "Institutional Economics",
+  "topics": [
+   {
+    "id": "inst_agri_contracts_welfare",
+    "name": "Transaction costs and contracts in agriculture, and the welfare state"
+   },
+   {
+    "id": "inst_empirical",
+    "name": "Empirical institutional economics"
+   },
+   {
+    "id": "inst_firm_boundaries",
+    "name": "Why firms exist: transaction costs, technology and strategy"
+   },
+   {
+    "id": "inst_law_organization",
+    "name": "Law, economics and organization"
+   },
+   {
+    "id": "inst_nie_property_rights",
+    "name": "The New Institutional Economics and property rights"
+   },
+   {
+    "id": "inst_norms_contracts",
+    "name": "Norms and contracts"
+   },
+   {
+    "id": "inst_organization_bureaucracy_state",
+    "name": "Economic organization, bureaucracy and the state"
+   },
+   {
+    "id": "inst_regulation",
+    "name": "Regulation"
+   }
+  ]
+ },
+ {
+  "id": "HSX71",
+  "graph": "econ",
+  "name": "Mechanism Design",
+  "topics": [
+   {
+    "id": "mech_gibbard_satterthwaite",
+    "name": "Gibbard-Satterthwaite theorem and domain restriction"
+   },
+   {
+    "id": "mech_intro_social_choice",
+    "name": "Introduction to mechanism design and social choice"
+   },
+   {
+    "id": "mech_optimal_multi_agent",
+    "name": "Optimal mechanisms with one and many agents"
+   },
+   {
+    "id": "mech_optimal_single_object",
+    "name": "Affine maximizers and optimal single-object mechanisms"
+   },
+   {
+    "id": "mech_transfers_task_sharing",
+    "name": "Task sharing, uniform rule and mechanisms with transfers"
+   },
+   {
+    "id": "mech_vcg",
+    "name": "VCG mechanism and its applications"
+   }
+  ]
+ },
+ {
+  "id": "HSX52",
+  "graph": "econ",
+  "name": "Health Economics",
+  "topics": [
+   {
+    "id": "health_demand_for_care",
+    "name": "Demand for health care"
+   },
+   {
+    "id": "health_economics_overview",
+    "name": "Overview of health economics"
+   },
+   {
+    "id": "health_epidemiology_morbidity",
+    "name": "Epidemiology and morbidity transition"
+   },
+   {
+    "id": "health_gender_and_health",
+    "name": "Gender and health"
+   },
+   {
+    "id": "health_indian_health_market",
+    "name": "India's experience in health status and the health market"
+   },
+   {
+    "id": "health_insurance",
+    "name": "Insurance: uncertainty, moral hazard and social insurance"
+   },
+   {
+    "id": "health_providers_of_care",
+    "name": "Providers of medical care"
+   },
+   {
+    "id": "health_provision_public_private",
+    "name": "Provision of public and private health care"
+   }
+  ]
+ },
+ {
+  "id": "HSX53",
+  "graph": "econ",
+  "name": "Game Theory",
+  "topics": [
+   {
+    "id": "extensive_form_solution_concepts",
+    "name": "Solution Concepts for Extensive-form Games"
+   },
+   {
+    "id": "imperfect_information_equilibrium_concepts",
+    "name": "Equilibrium Concepts for Games with Imperfect Information"
+   },
+   {
+    "id": "incomplete_information_asymmetric_information",
+    "name": "Games of Incomplete Information; Asymmetric Information"
+   },
+   {
+    "id": "repeated_games_reputation",
+    "name": "Repeated Games: Bargaining; Reputation Formation"
+   },
+   {
+    "id": "static_games_complete_information",
+    "name": "Solution Concepts for Static Games: Complete information"
+   },
+   {
+    "id": "static_games_incomplete_information",
+    "name": "Solution Concepts for Static Games: Incomplete information"
+   }
+  ]
+ },
+ {
+  "id": "HSX72",
+  "graph": "econ",
+  "name": "Financial Market and Derivative",
+  "topics": [
+   {
+    "id": "black_scholes_valuation",
+    "name": "Black-Scholes valuation"
+   },
+   {
+    "id": "derivative_market_intro",
+    "name": "Introduction to derivative markets"
+   },
+   {
+    "id": "discounting_time_value",
+    "name": "Discounting and the time value of money"
+   },
+   {
+    "id": "forward_futures_markets",
+    "name": "Forward and futures markets"
+   },
+   {
+    "id": "greeks_and_dynamic_hedging",
+    "name": "The Greeks and dynamic hedging"
+   },
+   {
+    "id": "interest_rate_swaps",
+    "name": "Interest rate swaps and related topics"
+   },
+   {
+    "id": "plain_vanilla_options_strategies",
+    "name": "Plain vanilla options and basic strategies"
+   }
+  ]
+ },
+ {
+  "id": "HSX37",
+  "graph": "econ",
+  "name": "Multivariate Analysis and Introductory Econometrics",
+  "topics": [
+   {
+    "id": "clustering_distance_ordination",
+    "name": "Clustering, Distance Methods and Ordination"
+   },
+   {
+    "id": "discrimination_classification",
+    "name": "Discrimination and Classification"
+   },
+   {
+    "id": "factor_and_canonical_analysis",
+    "name": "Factor Analysis and Canonical Correlation Analysis"
+   },
+   {
+    "id": "inference_mean_vector",
+    "name": "Inferences about Mean Vector"
+   },
+   {
+    "id": "manova_several_means",
+    "name": "Comparison of Several Multivariate Means (ANOVA, MANOVA)"
+   },
+   {
+    "id": "multivariate_normal_distribution",
+    "name": "Multivariate Normal Distribution"
+   },
+   {
+    "id": "principal_components",
+    "name": "Principal Components"
+   },
+   {
+    "id": "regression_simple_multiple_multivariate",
+    "name": "Simple, Multiple and Multivariate Linear Regression Models"
+   }
+  ]
+ },
+ {
+  "id": "HSX57",
+  "graph": "econ",
+  "name": "Advanced Macroeconomics",
+  "topics": [
+   {
+    "id": "dynamic_economies_dynamic_programming_growth",
+    "name": "Tools for Studying Dynamic Economies: Dynamic Programming and Growth"
+   },
+   {
+    "id": "dynamic_economies_search_efficiency_wages",
+    "name": "Tools for Studying Dynamic Economies: Search and Efficiency Wages"
+   },
+   {
+    "id": "equilibrium_unemployment_theory",
+    "name": "Equilibrium Unemployment Theory"
+   },
+   {
+    "id": "inequality_in_macroeconomy",
+    "name": "Inequality in the Macroeconomy"
+   },
+   {
+    "id": "self_insurance_incomplete_markets",
+    "name": "Self Insurance and Incomplete Markets"
+   }
+  ]
+ },
+ {
+  "id": "HSX50",
+  "graph": "econ",
+  "name": "Critical Economic Reading and Seminar",
+  "topics": [
+   {
+    "id": "econ_empirical_reading",
+    "name": "Reading empirical economics"
+   },
+   {
+    "id": "econ_group_meaning_making",
+    "name": "Group discussion and shared meaning"
+   },
+   {
+    "id": "econ_higher_order_thinking",
+    "name": "Analysis, application and creation"
+   },
+   {
+    "id": "econ_model_reading",
+    "name": "Reading economic models"
+   },
+   {
+    "id": "econ_reflective_learning",
+    "name": "Reflecting on learning in the seminar"
+   },
+   {
+    "id": "econ_seminal_works_critique",
+    "name": "Critical evaluation of seminal works"
+   },
+   {
+    "id": "econ_seminar_leadership",
+    "name": "Leading a seminar"
+   },
+   {
+    "id": "econ_seminar_writing",
+    "name": "Writing about economics"
+   }
+  ]
+ },
+ {
+  "id": "HSX44",
+  "graph": "econ",
+  "name": "Econometrics - II",
+  "topics": [
+   {
+    "id": "arma_box_jenkins_model_selection",
+    "name": "AR and MA models, Box-Jenkins ARIMA model, AIC and SBI criteria of model selection"
+   },
+   {
+    "id": "difference_differential_realizations",
+    "name": "Notion of difference and differential equations; realizations and ensembles"
+   },
+   {
+    "id": "granger_cointegration_ecm",
+    "name": "Granger causality, cointegration and ECM"
+   },
+   {
+    "id": "stationarity_unit_root_tests",
+    "name": "Stationarity and unit root tests; structural break and PP test"
+   },
+   {
+    "id": "var_impulse_response",
+    "name": "VAR model and impulse response function"
+   },
+   {
+    "id": "volatility_arch_garch",
+    "name": "Volatility models: ARCH, GARCH and their variants"
+   }
+  ]
+ },
+ {
+  "id": "HSX56",
+  "graph": "econ",
+  "name": "Business Law and Economics",
+  "topics": [
+   {
+    "id": "contract_economics",
+    "name": "An Economic Theory of Contract"
+   },
+   {
+    "id": "crime_punishment_economics",
+    "name": "Crime and Punishment"
+   },
+   {
+    "id": "law_econ_introduction",
+    "name": "Introduction to Law and Economics"
+   },
+   {
+    "id": "legal_institutions_rules",
+    "name": "Legal Institutions, Rules and Terminology"
+   },
+   {
+    "id": "legal_process_why_sue",
+    "name": "Why Sue: The Legal Process"
+   },
+   {
+    "id": "property_economics",
+    "name": "An Economic Theory of Property"
+   },
+   {
+    "id": "tort_economics",
+    "name": "An Economic Theory of Tort Law"
+   }
+  ]
+ }
+]
