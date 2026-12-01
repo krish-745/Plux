@@ -89,8 +89,9 @@ def test_a_stream_that_runs_past_the_turn_stops_and_keeps_what_arrived(settings,
         holder["dl"] = dl
         cs = door.stream_messages(call_type="reply", messages=MSGS, use_cache=False)
         got = list(cs)
-    assert got == ["First part. ", "Second "]
-    assert cs.result.ok and cs.result.finish_reason == "deadline" and cs.result.text == "First part. Second "
+    # the reader thread may run ahead of the clock check, so "Second " may or may not have been read in time
+    assert got[0] == "First part. " and "never read." not in got
+    assert cs.result.ok and cs.result.finish_reason == "deadline" and cs.result.text == "".join(got)
 
 
 # ---------------- a whole turn ----------------
@@ -193,3 +194,60 @@ def test_the_tool_loop_starts_no_round_after_the_cutoff(client, monkeypatch):
     assert stub.tool_rounds == 1 and stub.text_calls == 0
     assert r["source"] == "template"
     assert any(a.get("type") == "ask" and a["payload"]["text"] == text for a in r["actions"])
+
+
+# ---------------- a hard wall clock, whatever the network does (2026-12-01: an 18 s route call on a slow link) ----
+
+def _tight(settings, first=0.3, turn=1.0):  # noqa: F811
+    return replace(settings, first_chunk_by_effort={"low": first}, turn_deadline_by_effort={"low": turn},
+                   round_cutoff_by_effort={"low": turn})
+
+
+def test_a_call_that_hangs_past_its_limit_is_cut_on_the_clock(settings, store):  # noqa: F811
+    import time as _t
+
+    def slow(**kw):
+        _t.sleep(1.5)  # a provider that ignores the timeout it was given
+        return response("late")
+
+    door, _, _ = door_with(settings, store)
+    door._completion = slow
+    t0 = _t.monotonic()
+    with turn_deadline(_tight(settings)):
+        r = door.complete_text(call_type="reply", system="s", user="u", use_cache=False)
+        tr, calls = door.complete_tools(call_type="turn", messages=MSGS, tools=[], use_cache=False)
+    assert _t.monotonic() - t0 < 1.4  # both calls gave up on the clock, well before the sleeps ended
+    assert not r.ok and r.error_kind == "timeout" and not tr.ok and tr.error_kind == "timeout"
+
+
+def test_a_stream_whose_first_piece_never_comes_is_cut_on_the_clock(settings, store):  # noqa: F811
+    import time as _t
+
+    def stalls():
+        _t.sleep(1.5)
+        yield chunk("late")
+
+    door, _, _ = door_with(settings, store, stalls())
+    t0 = _t.monotonic()
+    with turn_deadline(_tight(settings)):
+        cs = door.stream_messages(call_type="reply", messages=MSGS, use_cache=False)
+        got = list(cs)
+    assert _t.monotonic() - t0 < 1.0 and got == []
+    assert not cs.result.ok and cs.result.error_kind == "timeout"
+
+
+def test_a_stream_that_stalls_mid_reply_keeps_what_arrived(settings, store):  # noqa: F811
+    import time as _t
+
+    def stalls():
+        yield chunk("First part. ")
+        _t.sleep(2.0)
+        yield chunk("never read.")
+
+    door, _, _ = door_with(settings, store, stalls())
+    t0 = _t.monotonic()
+    with turn_deadline(_tight(settings, first=0.5, turn=0.8)):
+        cs = door.stream_messages(call_type="reply", messages=MSGS, use_cache=False)
+        got = list(cs)
+    assert _t.monotonic() - t0 < 1.5 and got == ["First part. "]
+    assert cs.result.ok and cs.result.finish_reason == "deadline"

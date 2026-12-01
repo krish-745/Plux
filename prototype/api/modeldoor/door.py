@@ -86,6 +86,76 @@ def current_deadline() -> Deadline | None:
     return _turn_deadline.get()
 
 
+class DeadlineTimeout(Exception):
+    """A call outlived its share of the turn's clock. LiteLLM's own timeout bounds each network step, not the whole
+    call, so on a crawling link a call can run far past it (2026-12-01: an 18 s route call against an 8 s limit).
+    Named with "Timeout" so the log's error_kind says timeout; not in RETRYABLE, so it is never retried."""
+
+
+_SENTINEL = object()
+
+
+def bounded_call(fn: Callable[..., Any], kwargs: dict, limit: float) -> Any:
+    """Run one provider call in a daemon thread and wait at most `limit` seconds of wall clock. Past it the caller
+    gets DeadlineTimeout and the thread's late result is dropped."""
+    box: dict[str, Any] = {}
+
+    def run() -> None:
+        try:
+            box["r"] = fn(**kwargs)
+        except BaseException as e:  # noqa: BLE001 - handed back to the caller's thread
+            box["e"] = e
+
+    th = threading.Thread(target=run, daemon=True, name="door-call")
+    th.start()
+    th.join(limit)
+    if th.is_alive():
+        raise DeadlineTimeout(f"the call took more than {limit:.1f} s of the turn's clock")
+    if "e" in box:
+        raise box["e"]
+    return box["r"]
+
+
+class BoundedStream:
+    """Chunks of a streamed provider call, read in a daemon thread. The first chunk must come within `first_s`; later
+    chunks only while the turn has time. `stalled` is True when the turn's clock ended the stream early."""
+
+    def __init__(self, fn: Callable[..., Any], kwargs: dict, dl: Deadline) -> None:
+        import queue
+
+        self.q: "queue.Queue[Any]" = queue.Queue()
+        self.dl, self.stalled = dl, False
+        self._empty = queue.Empty
+
+        def run() -> None:
+            try:
+                for chunk in fn(**kwargs):
+                    self.q.put(("chunk", chunk))
+                self.q.put(("end", None))
+            except BaseException as e:  # noqa: BLE001
+                self.q.put(("error", e))
+
+        threading.Thread(target=run, daemon=True, name="door-stream").start()
+
+    def __iter__(self):
+        first = True
+        while True:
+            wait = min(self.dl.first_chunk_s, self.dl.remaining()) if first else self.dl.remaining()
+            try:
+                kind, item = self.q.get(timeout=max(0.0, wait))
+            except self._empty:
+                if first:
+                    raise DeadlineTimeout(f"no reply within {wait:.1f} s") from None
+                self.stalled = True
+                return
+            if kind == "end":
+                return
+            if kind == "error":
+                raise item
+            first = False
+            yield item
+
+
 @contextmanager
 def turn_deadline(settings: DoorSettings | None = None) -> Iterator[Deadline]:
     """Start the turn's clock at the effort this request runs at (the student's switch, else LLM_REASONING_EFFORT).
@@ -298,7 +368,7 @@ class ModelDoor:
         while True:
             attempts += 1
             try:
-                resp = completion(**kwargs)
+                resp = self._call_once(completion, kwargs)
             except Exception as e:  # noqa: BLE001
                 last_error = f"{type(e).__name__}: {str(e)[:300]}"
                 if type(e).__name__ in RETRYABLE and retries < self.s.llm_max_retries \
@@ -327,11 +397,14 @@ class ModelDoor:
                          None, False, False, attempts, None, note), []
 
     def stream_messages(self, *, call_type: str, messages: list[dict], model: str | None = None,
-                        use_cache: bool | None = None, fake: bool | None = None) -> "StreamCall":
+                        use_cache: bool | None = None, fake: bool | None = None, schema: dict | None = None,
+                        name: str | None = None) -> "StreamCall":
         """Text pieces as they arrive; `.result` holds the logged call once the iteration ends (also if the caller
         stops early). Retries only before the first piece. A cache hit yields the stored text once; fake mode yields
-        a fixed reply in three pieces."""
-        return StreamCall(self, call_type, messages, model, self.s.llm_cache if use_cache is None else use_cache, fake)
+        a fixed reply in three pieces. With a schema the pieces are the raw JSON as the model writes it (LLM v2 step
+        2b: side answers), sent as strict json_schema with a json_object fallback, as the non-streamed path does."""
+        return StreamCall(self, call_type, messages, model, self.s.llm_cache if use_cache is None else use_cache, fake,
+                          schema, name)
 
     def embed(self, texts: list[str], call_type: str = "embed_rows", student_id: str | None = None,
               timeout_s: float = 10.0) -> "EmbedResult | None":
@@ -507,6 +580,12 @@ class ModelDoor:
         dl = _turn_deadline.get()
         return dl is None or delay + MIN_CALL_S < dl.remaining()
 
+    def _call_once(self, completion: Callable[..., Any], kwargs: dict) -> Any:
+        """One provider call; inside a turn, held to the call's timeout on the wall clock (bounded_call)."""
+        if _turn_deadline.get() is None:
+            return completion(**kwargs)
+        return bounded_call(completion, kwargs, float(kwargs.get("timeout") or MIN_CALL_S))
+
     def call_timeout(self, effort: str) -> float:
         """The provider timeout: the effort's, cut to the first-chunk limit and the turn's time left inside a turn.
         For a stream LiteLLM applies it to each read, so it bounds the wait for the first piece too."""
@@ -526,7 +605,7 @@ class ModelDoor:
         while True:
             attempts += 1
             try:
-                resp = completion(**kwargs)
+                resp = self._call_once(completion, kwargs)
             except Exception as e:  # noqa: BLE001 - every provider failure becomes a logged result
                 if schema is not None and type(e).__name__ == "BadRequestError" \
                         and kwargs["response_format"].get("type") == "json_schema":
@@ -784,9 +863,10 @@ class StreamCall:
     arrive; `result` is the logged CallResult afterwards. Use one or the other, once."""
 
     def __init__(self, door: "ModelDoor", call_type: str, messages: list[dict], model: str | None, use_cache: bool,
-                 fake: bool | None) -> None:
+                 fake: bool | None, schema: dict | None = None, name: str | None = None) -> None:
         self.door, self.call_type, self.messages, self.model = door, call_type, messages, model
         self.use_cache, self.fake = use_cache, fake
+        self.schema, self.name = schema, name
         self.result: CallResult | None = None
         self._gen = self._run()
 
@@ -814,7 +894,7 @@ class StreamCall:
                                       f"Model '{chosen}' isn't in the allowed list (LLM_MODEL / LLM_MODELS).", note)
                 return
         chosen = chosen or "fake"
-        key = cache_key_messages(chosen, self.messages, None, use_fake, effort)
+        key = cache_key_messages(chosen, self.messages, self.name, use_fake, effort)
         if self.use_cache:
             hit = d.store.cache_get(key)
             if hit:
@@ -830,9 +910,14 @@ class StreamCall:
             thinking = FAKE_THINKING if effort in ("medium", "high") else None
             if thinking:
                 yield ("thinking", thinking)
-            for piece in FAKE_STREAM:
+            fake_pieces = FAKE_STREAM
+            if self.schema is not None:
+                raw = fake_json_dict(self.schema)
+                third = max(1, len(raw) // 3)
+                fake_pieces = (raw[:third], raw[third:2 * third], raw[2 * third:])
+            for piece in fake_pieces:
                 yield ("text", piece)
-            text = "".join(FAKE_STREAM)
+            text = "".join(fake_pieces)
             if self.use_cache:
                 d.store.cache_put(key, chosen, text, len((system + user).split()), len(text.split()), 0.0, thinking,
                                   None, _student_of_call())
@@ -848,7 +933,7 @@ class StreamCall:
 
     def _real(self, model: str, effort: str, system: str, user: str, key: str, note: str | None):
         d = self.door
-        kwargs = d._kwargs(model, system, user, None, None, effort, messages=self.messages)
+        kwargs = d._kwargs(model, system, user, self.schema, self.name, effort, messages=self.messages)
         kwargs.update(stream=True, stream_options={"include_usage": True})
         completion = d._completion or _litellm_completion()
         started = time.monotonic()
@@ -861,7 +946,8 @@ class StreamCall:
             while True:
                 attempts += 1
                 try:
-                    for chunk in completion(**kwargs):
+                    source = BoundedStream(completion, kwargs, dl) if dl is not None else completion(**kwargs)
+                    for chunk in source:
                         chunks.append(chunk)
                         think = _delta_thinking(chunk)
                         if think:
@@ -876,6 +962,14 @@ class StreamCall:
                 except GeneratorExit:
                     raise
                 except Exception as e:  # noqa: BLE001
+                    if self.schema is not None and not parts and type(e).__name__ == "BadRequestError" \
+                            and (kwargs.get("response_format") or {}).get("type") == "json_schema":
+                        # no json_schema on this provider: JSON mode with the schema in the prompt (not a retry)
+                        kwargs = d._kwargs(model, system, user, self.schema, self.name, effort, json_mode=True,
+                                           messages=self.messages)
+                        kwargs.update(stream=True, stream_options={"include_usage": True})
+                        chunks = []
+                        continue
                     last_error = f"{type(e).__name__}: {str(e)[:300]}"
                     if not parts and type(e).__name__ in RETRYABLE and retries < d.s.llm_max_retries \
                             and d.retry_fits(retry_delay(e, retries)):
@@ -885,6 +979,8 @@ class StreamCall:
                         continue
                     break
                 else:
+                    if getattr(source, "stalled", False):  # the clock ended a stream that went quiet mid-reply
+                        cut = True
                     if cut and not parts:
                         last_error = f"Timeout: the turn's {dl.turn_s:g} s deadline passed before the reply started."
                         break

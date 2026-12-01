@@ -93,6 +93,13 @@ class P1LLM:
         `.result`."""
         return _CountedStream(self, kind, self.door.stream_messages(call_type=kind, messages=messages, model=model))
 
+    def stream_json(self, kind: str, messages: list[dict], *, schema: dict, name: str,
+                    model: str | None = None):
+        """A streamed call whose pieces are raw JSON matching `schema` (LLM v2 step 2b). Read it with
+        jsonstream.TextFieldStream; `.result` holds the logged call afterwards."""
+        return _CountedStream(self, kind, self.door.stream_messages(call_type=kind, messages=messages, model=model,
+                                                                    schema=schema, name=name))
+
     def note_fallback(self, kind: str, why: str) -> None:
         with self._lock:
             self.fallbacks[f"{kind}:{why}"] += 1
