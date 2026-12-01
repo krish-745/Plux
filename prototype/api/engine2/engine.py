@@ -65,8 +65,9 @@ class Core:
         cached)."""
         if skill not in self._b_ref:
             b = self.items.b
-            self._b_ref[skill] = item_params.b_ref([b(q) for q in self.kg.skill_questions(skill)],
-                                                   [b(q) for q in self.kg.course_questions(skill)])
+            skill_items = [b(q) for q in self.kg.skill_questions(skill)]
+            course_items = [] if skill_items else [b(q) for q in self.kg.course_questions(skill)]
+            self._b_ref[skill] = item_params.b_ref(skill_items, course_items)
         return self._b_ref[skill]
 
     def observations(self, e: Event) -> list[Observation]:
@@ -211,9 +212,10 @@ class Engine:
     The config, FSRS weights and question difficulties are the versions active when the Engine is built; a new
     version from a nightly job is picked up by building a new Engine."""
 
-    def __init__(self, conn: psycopg.Connection):
+    def __init__(self, conn: psycopg.Connection, *, migrate: bool = True):
         self.conn = conn
-        store.migrate(conn)
+        if migrate:
+            store.migrate(conn)
         self.config_version, self.cfg = store.active_config(conn)
         self.fsrs_version, weights = store.active_fsrs(conn)
         store.seed_items(conn, self.cfg)

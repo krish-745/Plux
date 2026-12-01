@@ -287,6 +287,14 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
             graded.append({"item": it, "correct": correct, "attempts": 1 + a.hints,
                            "minutes": round(a.seconds / 60.0, 2)})
     out = w.submit_block(sid, topic, graded)
+    try:
+        from prototype.api.engine2 import shadow
+
+        shadow.record_submit(w, sid, topic, graded, body.answers, last_event, held_now)
+    except Exception:
+        import logging
+
+        logging.getLogger(__name__).warning("Engine v2 shadow submit failed")
     card = views.change_card(w, sid, out["version"]) if out.get("changed") else None
     n_held = sum(1 for r in results if r["held"] and r["correct"] is not None)
     return {"results": results, "recorded": len(graded) - n_held, "changed": out.get("changed", False),

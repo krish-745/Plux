@@ -171,20 +171,24 @@ class KG:
                                     SELECT e.src, topic.id, topic.name FROM kg_edges e
                                     JOIN kg_topics topic ON topic.id = e.dst
                                     JOIN kg_skills s ON s.id = e.src
-                                    JOIN kg_node_courses c ON c.node_id = topic.id AND c.course_id = s.course_id
+                                    JOIN kg_node_courses c ON c.node_id = topic.id
+                                      AND c.course_id = COALESCE(to_jsonb(s)->>'course_id', c.course_id)
                                     WHERE e.type = 'part_of'
                                 )
                                 SELECT DISTINCT ON (s.id) s.id, COALESCE(t.id, s.id),
                                        COALESCE(t.name, s.name), s.name
                                 FROM kg_skills s JOIN kg_skill_canonical k ON k.skill = s.id AND k.canonical = s.id
                                 LEFT JOIN home_topics t ON t.src = s.id ORDER BY s.id, t.id""")
-            questions = self._q("""SELECT DISTINCT k.canonical, q.id FROM kg_edges e
+            from prototype.api.grading import parse_key
+
+            candidates = self._q("""SELECT DISTINCT k.canonical, q.id, q.format, a.answer, a.options FROM kg_edges e
                                    JOIN kg_skill_canonical k ON k.skill = e.dst
                                    JOIN kg_questions q ON q.id = e.src AND q.kind = 'question'
                                    JOIN kg_answers a ON a.question_id = q.id AND a.answer <> ''
                                    WHERE e.type = 'tests' AND COALESCE(e.w, 1) > 0
                                      AND q.format IN ('mcq', 'msq', 'numeric')""")
-            self._units = units.build(skills, questions)
+            self._units = units.build(skills, [(skill, item) for skill, item, fmt, key, options in candidates
+                                               if parse_key(fmt, key, options).gradable])
         return self._units
 
     @_memo
@@ -196,6 +200,14 @@ class KG:
         if not rows:
             raise KeyError(f"unknown question {question_id!r}")
         return rows[0]
+
+    @_memo
+    def source(self, question_id: str) -> str:
+        source, trust = self._q("""SELECT source, to_jsonb(q)->>'trust' FROM kg_questions q WHERE id = %s""",
+                                (question_id,))[0]
+        if trust in {"machine-checked", "person-checked", "calibrated"}:
+            return "bank"
+        return "generated" if source == "derived" else "proposed"
 
     @_memo
     def tags(self, question_id: str) -> dict[str, float]:
@@ -217,11 +229,11 @@ class KG:
     @_memo
     def course_questions(self, skill_id: str) -> tuple[str, ...]:
         """Every question on the skills defined by the same course as this skill."""
-        return tuple(r[0] for r in self._q("""SELECT DISTINCT e.src FROM kg_skills s
-                                              JOIN kg_skills t ON t.course_id = s.course_id
-                                              JOIN kg_edges e ON e.dst = t.id AND e.type = 'tests'
+        return tuple(r[0] for r in self._q("""SELECT DISTINCT e.src FROM kg_node_courses s
+                                              JOIN kg_node_courses t ON t.course_id = s.course_id
+                                              JOIN kg_edges e ON e.dst = t.node_id AND e.type = 'tests'
                                               JOIN kg_nodes n ON n.id = e.src AND n.kind = 'question'
-                                              WHERE s.id = %s ORDER BY 1""", (skill_id,)))
+                                              WHERE s.node_id = %s ORDER BY 1""", (skill_id,)))
 
     def courses(self, skill_id: str) -> frozenset[str]:
         """Every course that teaches the skill or a duplicate of it (walks part_of up). kg_node_courses is a

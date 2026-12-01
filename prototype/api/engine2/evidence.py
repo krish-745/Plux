@@ -115,7 +115,7 @@ def time_ratio(e: AnswerEvent) -> float | None:
 
 
 def answer_factors(e: AnswerEvent, cfg: Config) -> tuple[Factors, str]:
-    source = {"bank": 1.0, "generated": .5, "calibrated": 1.0, "conversation": .3,
+    source = {"bank": 1.0, "generated": .5, "proposed": .5, "calibrated": 1.0, "conversation": .3,
               "family": 1.0 if e.family_answers >= 10 else .5}.get(e.source, 0.0)
     mode = 1.0 if e.mode in {"M1", "M2", "M3", "M4", "M10", "M11"} else 0.0
     if e.mode in {"M5", "M6", "M7", "M8"}:

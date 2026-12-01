@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS p2_student (
     fsrs_scale  double precision NOT NULL DEFAULT 1.0 CHECK (fsrs_scale > 0),
     created_at  timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE p2_student ADD COLUMN IF NOT EXISTS live_epoch integer;
 
 -- Inputs to the prior: one row per course the student has finished.
 CREATE TABLE IF NOT EXISTS p2_course_grade (
