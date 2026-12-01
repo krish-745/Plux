@@ -27,6 +27,7 @@ from prototype.api import (
     admin_edit,
     digest,
     behaviour,
+    checks,  # tech-2 integration: start_check (04c tool 3) sessions and their answers
     db,
     explain,
     grading,
@@ -89,6 +90,7 @@ app.include_router(behaviour.router)  # p1.1 C2
 app.include_router(strength.router)  # B3 S2
 app.include_router(feedback.router)  # B3 S5
 app.include_router(flags.router)  # B3 S6 (the flag route moved here)
+app.include_router(checks.router)  # start_check: a check's questions and answers
 app.include_router(p2_jobs.router)  # tech-2 integration: which belief engine is live; re-learn now
 app.include_router(admin.router)  # p1.1 C1: the /admin console
 app.include_router(timemachine.router)  # p1.1 D1: /api/admin/time
