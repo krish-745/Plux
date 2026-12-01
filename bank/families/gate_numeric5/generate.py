@@ -26,7 +26,7 @@ def problem(kind, level, variant):
         stem = (f'A binary tree has nodes numbered 1 through {n}. Node i has left child 2i '
                 f'and right child 2i+1 when the child number is at most {n}. '
                 f'In an inorder traversal, what is the label of the {rank}th visited node? '
-                'Give the exact integer label, without rounding.')
+                'Give the label.')
         value = order[rank - 1]
         solution = f'Visit each left subtree, then its root, then its right subtree.\nThe inorder sequence is {order}; position {rank} contains {value}.'
     elif kind == 1:
@@ -37,7 +37,7 @@ def problem(kind, level, variant):
         value = sum(all(p.index(a) < p.index(b) for a, b in edges) for p in itertools.permutations(vertices))
         stem = (f'A directed acyclic graph has vertices {vertices} and edges {edges}; '
                 'there are no other edges. How many topological orders does it have? '
-                'Give the exact integer count, without rounding.')
+                'Give the count.')
         solution = f'The first {chain} vertices must occur in the stated chain order.\n'
         solution += f'Choose their positions and permute the other vertices; the count is {value}.'
     elif kind in (2, 3):
@@ -56,7 +56,7 @@ def problem(kind, level, variant):
             db.close()
         stem = (f'Tables L(id,k) = {left} and R(k,v) = {right} contain exactly the listed rows, '
                 f'including duplicates if shown. Evaluate `{query}` using SQL bag semantics. '
-                'Give the exact integer result, without rounding.')
+                'Give the result.')
         solution = ('Match every pair of rows whose k values agree.\n'
                     f'{"Count the resulting pairs" if kind == 2 else "Keep even L.id values and sum their matched R.v values"}; the result is {value}.')
     elif kind == 4:
@@ -76,7 +76,7 @@ def problem(kind, level, variant):
         stem = (f'Apply one Lomuto partition to {values}, using the last element as pivot. '
                 'Scan left to right and swap every value at most the pivot into the prefix, '
                 'then swap the pivot into place. What is its final zero-based index? '
-                'Give the exact integer index, without rounding.')
+                'Give the index.')
         solution = f'The pivot is {pivot}; partition the other entries around it.\nThe array becomes {a}, with the pivot at index {value}.'
     elif kind == 5:
         bursts = [((i * 3 + variant) % 5) + 1 for i in range(level + 3)]
@@ -96,7 +96,7 @@ def problem(kind, level, variant):
         stem = (f'Processes arrive at time zero in the listed round-robin order, with CPU bursts '
                 f'{bursts} milliseconds. The quantum is {quantum} milliseconds and switches cost zero. '
                 'What is the average waiting time of the processes, in milliseconds? '
-                'Give an exact integer or fraction, without rounding.')
+                'Give an exact integer or fraction.')
         solution = f'Round-robin completion times in the given order are {finish} ms.\nSubtract each burst from its completion time and average to get {value} ms.'
     elif kind == 6:
         maximum = [i + 2 for i in range(level + 3)]
@@ -117,7 +117,7 @@ def problem(kind, level, variant):
                 f'current allocations are {allocated}, and {available} units are available. '
                 'Each remaining need is maximum minus allocation. A process may finish when its need '
                 'is available, after which it releases its allocation. Does a safe sequence exist? '
-                'Enter the exact integer 1 for yes or 0 for no; do not round.')
+                'Enter 1 for yes or 0 for no.')
         solution = f'Test remaining needs against the available work and release each finishing allocation.\nThe selected process indices are {done}; the answer is {value}.'
     elif kind == 7:
         vertices = list(range(level + 4))
@@ -136,7 +136,7 @@ def problem(kind, level, variant):
                 chosen.append((a, b, w))
         value = sum(e[2] for e in chosen)
         stem = (f'An undirected graph has vertices {vertices} and weighted edges {edges}, written (u,v,weight). '
-                'What is the weight of a minimum spanning tree? Give the exact integer weight, without rounding.')
+                'What is the weight of a minimum spanning tree? Give the total weight.')
         solution = f'Add edges in increasing weight when they join different components.\nThe selected edges are {chosen}; their total weight is {value}.'
     elif kind == 8:
         a = ('ABACABACAB')[:n]
@@ -147,7 +147,7 @@ def problem(kind, level, variant):
                 dp[i][j] = dp[i-1][j-1]+1 if x == y else max(dp[i-1][j], dp[i][j-1])
         value = dp[-1][-1]
         stem = (f'Find the length of a longest common subsequence of strings `{a}` and `{b}`. '
-                'A subsequence need not be contiguous. Give the exact integer number of characters, without rounding.')
+                'A subsequence need not be contiguous. Give the number of characters.')
         solution = f'Build the prefix LCS table, using a diagonal increment for matching characters and otherwise the larger adjacent entry.\nThe final table entry is {value} characters.'
     elif kind == 9:
         values = list(range(1, n+1))
@@ -160,7 +160,7 @@ def problem(kind, level, variant):
         value = result[rank-1]
         stem = (f'A linked list contains {values}. Reverse each consecutive complete group of {k} nodes; '
                 f'leave any final shorter group unchanged. What is the value at one-based position {rank} '
-                'afterward? Give the exact integer node value, without rounding.')
+                'afterward? Give the node value.')
         solution = f'Reverse the complete blocks in order and retain any incomplete suffix.\nThe resulting list is {result}; position {rank} contains {value}.'
     elif kind == 10:
         vertices = list(range(level+4))
@@ -175,7 +175,7 @@ def problem(kind, level, variant):
         value = dist[-1]
         stem = (f'A directed graph has vertices {vertices} and edges {edges}, written (source,destination,weight). '
                 f'Find the shortest path distance from 0 to {vertices[-1]}. '
-                'Give the exact integer distance, without rounding.')
+                'Give the distance.')
         solution = f'Settle the nearest unsettled vertex and relax its outgoing edges.\nThe final distance labels are {dist}; the target distance is {value}.'
     elif kind == 11:
         vertices = list(range(level+4))
@@ -195,7 +195,7 @@ def problem(kind, level, variant):
         stem = (f'Run depth-first search on the directed graph with vertices {vertices} and edges {edges}. '
                 'Start new DFS trees in ascending vertex order, and scan outgoing neighbours in ascending order. '
                 'Count edges to vertices currently on the recursion stack, including self-loops. '
-                'Give the exact integer number of back edges, without rounding.')
+                'Give the number of back edges.')
         solution = f'Mark a vertex active on entry and finished on return; edges to active vertices are back edges.\nThe back edges are {back}, so the count is {value}.'
     elif kind == 12:
         stages = 4 + level
@@ -204,7 +204,7 @@ def problem(kind, level, variant):
         stem = (f'An initially empty {stages}-stage pipeline processes {n} instructions in order. '
                 f'Without stalls it takes stages + instructions - 1 cycles. Two hazards add {stalls} '
                 'whole stall cycles, with no overlap between them. How many cycles elapse through '
-                'completion of the last instruction? Give the exact integer number of cycles, without rounding.')
+                'completion of the last instruction? Give the number of cycles.')
         solution = f'The ideal pipeline takes {stages}+{n}-1 = {stages+n-1} cycles.\nAdd the nonoverlapping stalls {stalls} to obtain {value} cycles.'
     elif kind == 13:
         values = list(range(2, 2*n+1, 2)); target = values[variant+n//3]
@@ -218,7 +218,7 @@ def problem(kind, level, variant):
         stem = (f'Binary search for {target} in the sorted array {values}. Use inclusive bounds, '
                 'mid = floor((low+high)/2), and compare the target to the middle element once per iteration. '
                 'How many element comparisons occur until the target is found? '
-                'Give the exact integer count, without rounding.')
+                'Give the count.')
         solution = f'Each comparison halves the remaining inclusive interval.\nTracing the specified midpoint rule finds {target} in {value} comparisons.'
     elif kind == 14:
         vertices = list(range(level+5))
@@ -235,14 +235,14 @@ def problem(kind, level, variant):
         stem = (f'Run breadth-first search from vertex 0 on the undirected graph with vertices {vertices} '
                 f'and edges {edges}. Visit neighbours in ascending numeric order and mark them when enqueued. '
                 f'What is the vertex at one-based position {rank} in the BFS order? '
-                'Give the exact integer vertex label, without rounding.')
+                'Give the vertex label.')
         solution = f'Enqueue each unvisited neighbour in ascending order.\nThe BFS order is {order}; position {rank} contains vertex {value}.'
     else:
         miss = n
         value = 1 + miss
         stem = (f'A cache lookup takes 1 ns. The local miss rate is {miss}%, and each miss adds '
                 'a 100 ns penalty after the lookup. What is the average memory access time in ns? '
-                'Give the exact integer number of ns, without rounding.')
+                'Give the time in ns.')
         solution = f'The expected miss penalty is ({miss}/100) × 100 = {miss} ns.\nAdd the 1 ns lookup to obtain {value} ns.'
     return stem, value, solution
 
