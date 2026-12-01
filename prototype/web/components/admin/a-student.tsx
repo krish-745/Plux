@@ -14,6 +14,7 @@ import { ErrorState, Loading } from "@/components/funda/states"
 import { ColumnChart, LineChart, StatTile, fmt } from "@/components/admin/charts"
 import { DigestCard, Empty, PageHead, Section, Tip } from "@/components/admin/a-shared"
 import { EditTab } from "@/components/admin/a-edit"
+import { LiveJourney } from "@/components/admin/a-live"
 import { dayPoints, hourBins } from "@/components/admin/a-students"
 import {
   NOT_LOGGED,
@@ -97,9 +98,9 @@ function FastForwardBox({ sid }: { sid: string }) {
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={run} disabled={busy}>
           {busy ? <Spinner data-icon="inline-start" /> : <FastForwardIcon data-icon="inline-start" />}
-          Fast-forward 7 days
+          Dry run 7 days
         </Button>
-        <span className="text-xs text-muted-foreground">Runs on a copy; the student is not changed.</span>
+        <span className="text-xs text-muted-foreground">Nothing is saved; the copy is thrown away after.</span>
       </div>
       {err && (
         <p role="alert" className="text-sm text-destructive">
@@ -140,8 +141,14 @@ function FastForwardBox({ sid }: { sid: string }) {
 function Journey_({ sid, j }: { sid: string; j: Journey }) {
   return (
     <div className="flex flex-col gap-4">
-      <Section title="What happened, in order" hint={j.line}>
+      <LiveJourney sid={sid} />
+      <Section
+        title="Dry run on a copy: the student doesn't change"
+        hint="Lives 7 days on a throwaway copy to preview what the plan would do. The student app stays as it is."
+      >
         <FastForwardBox sid={sid} />
+      </Section>
+      <Section title="What happened, in order" hint={j.line}>
         {j.timeline.length === 0 ? (
           <Empty>Nothing yet: no answers and no plan changes.</Empty>
         ) : (

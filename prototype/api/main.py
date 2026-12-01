@@ -27,6 +27,7 @@ from prototype.api import (
     explain,
     grading,
     kg_read,
+    livesim,
     onboarding,
     progress,
     mock,
@@ -62,6 +63,7 @@ app.include_router(feedback.router)  # B3 S5
 app.include_router(flags.router)  # B3 S6 (the flag route moved here)
 app.include_router(admin.router)  # p1.1 C1: the /admin console
 app.include_router(timemachine.router)  # p1.1 D1: /api/admin/time
+app.include_router(livesim.router)  # live journey: simulated weeks on the real student
 app.include_router(digest.router)  # p1.1 C1: admin summaries, worded by a cheap model, checked by code
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
@@ -142,6 +144,12 @@ def today(sid: str, minutes: int = Query(30, ge=5, le=600)) -> dict:
 @app.get("/api/students/{sid}/plan/semester")
 def plan_semester(sid: str) -> dict:
     return views.semester(world(), _sid(sid))
+
+
+@app.get("/api/students/{sid}/plan/past")
+def plan_past(sid: str) -> dict:
+    """Finished weeks with each task's outcome (done, failed, missed), newest first."""
+    return {"weeks": livesim.past_weeks(_sid(sid))}
 
 
 @app.get("/api/students/{sid}/plan/week")

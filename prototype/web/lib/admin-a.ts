@@ -1,3 +1,5 @@
+import type { WeekSummary } from "@/lib/api"
+
 // Types for the console views FE-A builds (Look and Change). Mirrors prototype/api/admin.py, patterns.py, digest.py
 // and admin_edit.py. Every payload carries a plain `line` and a `tag` (Simulated / Session / Onboarded / Mixed).
 
@@ -205,6 +207,19 @@ export type FastForward = {
   copy_deleted: boolean
 }
 
+// Live journey (prototype/api livesim.py): simulated weeks written onto the REAL student.
+export type LivePattern = "strong" | "mixed" | "weak" | "varied" | "slipping" | "recovering"
+export type LiveWeek = {
+  week: number
+  quality: "strong" | "mixed" | "weak" | string
+  version_from: number
+  version_to: number
+  summary: WeekSummary
+}
+export type LiveRun = { student: string; batch: number; pattern: LivePattern; day: number; version: number; line?: string; weeks: LiveWeek[] }
+export type LiveUndo = { student: string; undone: number; day: number; version: number }
+export type LiveStatus = { student: string; batches: { id: number; pattern: LivePattern; weeks: number; created_at: string }[]; patterns: LivePattern[] }
+
 export type FunnelRow = {
   step: string
   label: string
@@ -301,7 +316,7 @@ export type FullStatus = {
 
 export const NEXT_LABEL: Record<string, string> = {
   open_journey: "Open the journey",
-  fast_forward: "Fast-forward a week on a copy",
+  fast_forward: "Dry run a week on a copy",
   run_twins: "Run the plan-reacts checks",
   review_flags: "Review the held questions",
   check_bank: "Check the question bank",

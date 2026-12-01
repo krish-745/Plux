@@ -415,3 +415,24 @@ export function dayLabel(day: number) {
   const d = Math.floor(day % 7) + 1
   return `Week ${week}, day ${d}`
 }
+
+// A finished week on the student's own clock (prototype/api livesim.past_weeks). No quality label on purpose.
+export type PastItemStatus = "done" | "failed" | "missed"
+export type PastBlockStatus = "done" | "partial" | "failed" | "missed"
+export type PastItem = { id: string; activity: string; minutes: number; assessed: boolean; status: PastItemStatus }
+export type PastBlock = {
+  topic: string
+  name: string
+  reason: string | null
+  minutes: number
+  status: PastBlockStatus
+  items: PastItem[]
+}
+export type WeekSummary = {
+  items: Record<PastItemStatus, number>
+  blocks: Record<PastBlockStatus, number>
+  triggers?: string[]
+  why: string[]
+}
+export type PastWeek = { week: number; start_day: number; version_from: number; version_to: number; blocks: PastBlock[]; summary: WeekSummary }
+export type PastWeeks = { weeks: PastWeek[] }
