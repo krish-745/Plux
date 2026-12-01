@@ -89,8 +89,16 @@ messaged by an agent. Existing task ids (T0xx in `ops/tasks/`) are kept where a 
 
 | Id | Task | Files | Waits on | Done when |
 | --- | --- | --- | --- | --- |
-| B-2d.1 | Memory calibration on `text-embedding-3-large@768` [N4]: `evals.memory_switch --door` (add the option), set `MEMORY_SIM_FLOOR`, `MEMORY_DUP_COS` | `evals/memory_switch/`, `.env.example` | B-0.2 | Values written with the model key; switch-on rule result in the report |
-| B-2d.2 | Turn on `MEMORY_RETRIEVAL=hybrid`; run `evals.memory` in hybrid mode (safety rows stay 0) | `config.py`, compose | B-2d.1 | Gates pass in both modes |
+| B-2d.1 | **Memory search: meaning + stemmed word match (DECISIONS N10, §6 2 Dec).** Steps 1a-2d below, in order | | | 2d done |
+| B-2d.1a | Commit stemmed word match and the offline test (B-0.2 g) | `memory_store.py`, `memory.py`, `evals/memory_switch/` | B-0.1 | Committed; the stemming test passes |
+| B-2d.1b | Add `--door` to `evals.memory_switch`: embed through the model door on `text-embedding-3-large@768`. Widen the sweeps: floor 0.20 to 0.80, duplicate cut 0.70 to 0.95 (the local models' clean cuts sat below the v2 §9 range) | `evals/memory_switch/run.py` | 1a | Runs with the fake model; no key spent yet |
+| B-2d.1c | Calibration run on the production model [N4; tell the tech lead before the key is used]. About 100 embeddings, under a cent | `.env.example` | 1b | `MEMORY_SIM_FLOOR` and `MEMORY_DUP_COS` written with the model key they were tuned on; numbers in the report |
+| B-2d.1d | Switch-on check on the production numbers: reworded + Hinglish recall ≥ 0.15 over today's word match, no drop on same-words messages, off-topic noise under 1 memory. Also report the gain over stemmed word match alone (local models: +0.07 to +0.10) | report | 1c | Pass, or **fallback: stemmed word match ships as the default and meaning match stays an option** (DECISIONS §6 row) |
+| B-2d.2a | `evals.memory` runs in both modes (`MEMORY_RETRIEVAL=fts` and `=hybrid`). Add the v2 §9 rows it lacks: fallback parity (timeout, no model), forget reaches vectors, dated near-duplicates | `evals/memory/` | 1d | Forget, privacy and poisoning stay 0 in both modes; new rows pass |
+| B-2d.2b | Latency: extra p95 turn time from meaning match, cache cold | `evals/` or the lab | 1d | Under 150 ms (v2 §9), or a §6 row on what ships |
+| B-2d.2c | Turn it on: `MEMORY_RETRIEVAL=hybrid` default in `config.py`, compose and `.env.example` | `config.py`, compose, `.env.example` | 2a, 2b | Clean `docker compose up` embeds the seeded memories at start; reset re-embeds; a turn records `retrieval_mode=hybrid` |
+| B-2d.2d | Docs follow: report, ARCHITECTURE memory row, v2 §10 settings table | `docs/` | 2c | Values and mode match the code |
+| B-2d.2e | **Open (tech lead):** a harder test set before 1c. Floors tuned on half the messages and scored on the other half; 10 fully-Hindi messages (today 9 of 10 Hinglish ones carry an English keyword). About 2 hours, no key | `evals/memory_switch/cases.py` | — | Decide yes or no; if yes, before 1c |
 | B-2d.3 | LiteLLM tune plan [N4]: per call type, effort and token cap; measure quality, latency, cost; set `LLM_EFFORT_BY_CALL`, caps, `EMBED_TIMEOUT_MS`; turn latency p50/p95 for the cut-over gate | `.env.example`, `docs/backend/` | B-2a.1 | A table per call type; budget spent ≤ $5 |
 | B-2d.4 | Context blocks 6 (recalled past chat on "earlier / you said") and 7 (extra context by question type) | `context.py` | B-2a.8 | Tests: refer-back adds dated turns; Learn adds notes and past misses |
 | B-2d.5 | Plan and "why" answers can cite notes (R7) | `plux/`, `retrieval_port.py` | B-2b.2 | A why-answer shows a source |
