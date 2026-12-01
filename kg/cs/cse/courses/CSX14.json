@@ -35,10 +35,8 @@
       {"id": "android_databases_content_providers", "name": "SQLite/Room databases and content providers", "source": "syllabus", "requires": ["intents_data_passing", "sql_basic"]},
       {"id": "android_networking", "name": "Networking and web services in Android", "source": "syllabus", "requires": ["intents_data_passing"]},
       {"id": "android_shell_integration", "name": "Running shell commands from an Android app", "source": "syllabus", "requires": ["android_networking", "first_shell_script"]},
-      {"id": "android_project", "name": "Project development and deployment", "source": "syllabus", "children": [
-        {"id": "android_testing_debugging", "name": "Testing and debugging Android apps", "source": "syllabus", "requires": ["activity_lifecycle_events"]},
-        {"id": "android_app_deployment", "name": "Building and releasing a complete app", "source": "syllabus", "requires": ["android_testing_debugging"]}
-      ]}
+      {"id": "android_testing_debugging", "name": "Testing and debugging Android apps", "source": "syllabus", "requires": ["activity_lifecycle_events"]},
+      {"id": "android_app_deployment", "name": "Building and releasing a complete app", "source": "syllabus", "requires": ["android_testing_debugging"]}
     ]}
   ]
 }

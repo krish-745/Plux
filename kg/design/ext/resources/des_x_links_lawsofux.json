@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "des_x_links_lawsofux",
+  "name": "lawsofux (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:lawsofux"
+ },
+ "resources": [
+  {
+   "id": "des_r_f35768e6e5a5",
+   "title": "Laws of UX",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://lawsofux.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_fitts_s_law",
+     "w": 0.3
+    },
+    {
+     "skill": "des_hick_s_law",
+     "w": 0.3
+    },
+    {
+     "skill": "des_jakob_s_law",
+     "w": 0.2
+    },
+    {
+     "skill": "des_miller_s_law",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

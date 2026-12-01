@@ -7,59 +7,43 @@
   "credits": 4.5,
   "topics": [
     {"id": "generalization", "name": "Learning to generalise", "source": "syllabus", "children": [
-      {"id": "ml_fundamentals", "name": "Understanding machine learning", "source": "syllabus", "children": [
-        {"id": "ml_definition_tasks", "name": "Definition and tasks: classification, regression, prediction, clustering", "source": "syllabus", "requires": ["supervised_vs_unsupervised"]},
-        {"id": "semi_supervised_learning", "name": "Semi-supervised learning", "source": "syllabus", "requires": ["ml_definition_tasks"]}
-      ]},
+      {"id": "ml_definition_tasks", "name": "Definition and tasks: classification, regression, prediction, clustering", "source": "syllabus", "requires": ["supervised_vs_unsupervised"]},
+      {"id": "semi_supervised_learning", "name": "Semi-supervised learning", "source": "syllabus", "requires": ["ml_definition_tasks"]},
       {"ref": "overfitting_underfitting"},
       {"id": "bias_variance_decomposition", "name": "Bias-variance decomposition of expected error", "source": "syllabus", "requires": ["overfitting_underfitting", "expectation_variance"]},
-      {"id": "regularization_l1_l2", "name": "Regularisation: ridge (L2) and lasso (L1)", "source": "syllabus", "requires": ["overfitting_underfitting", "linear_regression"]}
+      {"id": "regularization_l1_l2", "name": "Regularisation: ridge (L2) and lasso (L1)", "source": "syllabus", "requires": ["overfitting_underfitting", "least_squares_normal_equation", "linear_regression_gradient_descent"]}
     ]},
     {"id": "regression", "name": "Regression", "source": "syllabus", "children": [
-      {"id": "linear_regression", "name": "Single and multivariate linear regression", "source": "syllabus", "children": [
-        {"id": "least_squares_normal_equation", "name": "Least squares and the normal equation", "requires": ["linear_regression_intro", "matrix_inverse"]},
-        {"id": "linear_regression_gradient_descent", "name": "Fitting linear regression by gradient descent", "requires": ["linear_regression_intro", "gradient_descent"]}
-      ]},
+      {"id": "least_squares_normal_equation", "name": "Least squares and the normal equation", "requires": ["linear_regression_intro", "matrix_inverse"]},
+      {"id": "linear_regression_gradient_descent", "name": "Fitting linear regression by gradient descent", "requires": ["linear_regression_intro", "gradient_descent"]},
       {"id": "nonlinear_regression", "name": "Non-linear and polynomial regression with basis functions", "source": "syllabus", "requires": ["least_squares_normal_equation"]},
-      {"id": "logistic_regression", "name": "Logistic regression", "source": "syllabus", "children": [
-        {"id": "sigmoid_log_loss", "name": "Sigmoid, log-loss and maximum likelihood", "requires": ["logistic_regression_intro", "maximum_likelihood"]},
-        {"id": "softmax_multiclass", "name": "Multiclass logistic regression with softmax", "requires": ["sigmoid_log_loss"]}
-      ]}
+      {"id": "sigmoid_log_loss", "name": "Sigmoid, log-loss and maximum likelihood", "requires": ["logistic_regression_intro", "maximum_likelihood"]},
+      {"id": "softmax_multiclass", "name": "Multiclass logistic regression with softmax", "requires": ["sigmoid_log_loss"]}
     ]},
     {"id": "classification", "name": "Classification", "source": "syllabus", "children": [
       {"id": "knn", "name": "k-nearest neighbours: distance metrics and choosing k", "source": "syllabus", "requires": ["knn_classifier"]},
       {"id": "bayes_classifier", "name": "Bayes optimal and naive Bayes classifiers", "source": "syllabus", "requires": ["naive_bayes_ai", "pmf_pdf"]},
-      {"id": "decision_trees", "name": "Decision trees", "source": "syllabus", "children": [
-        {"id": "split_criteria", "name": "Split criteria: entropy, information gain, Gini", "requires": ["decision_tree_id3"]},
-        {"id": "tree_pruning", "name": "Pruning and stopping criteria", "requires": ["split_criteria", "overfitting_underfitting"]}
-      ]},
+      {"id": "split_criteria", "name": "Split criteria: entropy, information gain, Gini", "requires": ["decision_tree_id3"]},
+      {"id": "tree_pruning", "name": "Pruning and stopping criteria", "requires": ["split_criteria", "overfitting_underfitting"]},
       {"id": "random_forest", "name": "Random forests", "source": "syllabus", "requires": ["tree_pruning", "bagging"]},
-      {"id": "svm", "name": "Support vector machines", "source": "syllabus", "children": [
-        {"id": "max_margin_classifier", "name": "Maximum-margin classifier and hard-margin SVM", "requires": ["constrained_optimization_kkt"]},
-        {"id": "soft_margin_svm", "name": "Soft-margin SVM and hinge loss", "requires": ["max_margin_classifier"]},
-        {"id": "kernel_trick", "name": "Kernels and the kernel trick", "requires": ["soft_margin_svm"]}
-      ]}
+      {"id": "max_margin_classifier", "name": "Maximum-margin classifier and hard-margin SVM", "requires": ["constrained_optimization_kkt"]},
+      {"id": "soft_margin_svm", "name": "Soft-margin SVM and hinge loss", "requires": ["max_margin_classifier"]},
+      {"id": "kernel_trick", "name": "Kernels and the kernel trick", "requires": ["soft_margin_svm"]}
     ]},
     {"id": "unsupervised_learning", "name": "Unsupervised learning", "source": "syllabus", "children": [
-      {"id": "kmeans_variants", "name": "k-means and variants", "source": "syllabus", "children": [
-        {"id": "kmeans_algorithm", "name": "Lloyd's algorithm and the k-means objective", "requires": ["kmeans_intro"]},
-        {"id": "kmeans_init_choosing_k", "name": "k-means++ initialisation and choosing k", "requires": ["kmeans_algorithm"]},
-        {"id": "kmedoids", "name": "k-medoids", "requires": ["kmeans_algorithm"]}
-      ]},
+      {"id": "kmeans_algorithm", "name": "Lloyd's algorithm and the k-means objective", "requires": ["kmeans_intro"]},
+      {"id": "kmeans_init_choosing_k", "name": "k-means++ initialisation and choosing k", "requires": ["kmeans_algorithm"]},
+      {"id": "kmedoids", "name": "k-medoids", "requires": ["kmeans_algorithm"]},
       {"id": "hierarchical_clustering", "name": "Agglomerative and divisive clustering, linkage criteria", "source": "syllabus", "requires": ["kmeans_algorithm"]},
       {"id": "cluster_evaluation", "name": "Evaluating clusters: silhouette score", "requires": ["kmeans_algorithm"]}
     ]},
     {"id": "data_reduction_ensembles", "name": "Data reduction and ensemble learning", "source": "syllabus", "children": [
-      {"id": "data_reduction", "name": "Data reduction", "source": "syllabus", "children": [
-        {"id": "pca", "name": "Principal component analysis", "requires": ["dimensionality_reduction_intro", "diagonalization"]},
-        {"id": "lda_fisher", "name": "Fisher's linear discriminant analysis", "requires": ["pca"]},
-        {"id": "feature_selection_methods", "name": "Filter, wrapper and embedded feature selection", "requires": ["feature_selection"]}
-      ]},
-      {"id": "ensemble_learning", "name": "Ensemble learning", "source": "syllabus", "children": [
-        {"id": "bagging", "name": "Bagging and bootstrap samples", "requires": ["decision_tree_id3", "sampling_distributions"]},
-        {"id": "boosting", "name": "Boosting: AdaBoost and gradient boosting", "requires": ["bagging"]},
-        {"id": "stacking_voting", "name": "Voting and stacking", "requires": ["bagging"]}
-      ]}
+      {"id": "pca", "name": "Principal component analysis", "requires": ["dimensionality_reduction_intro", "diagonalization"]},
+      {"id": "lda_fisher", "name": "Fisher's linear discriminant analysis", "requires": ["pca"]},
+      {"id": "feature_selection_methods", "name": "Filter, wrapper and embedded feature selection", "requires": ["feature_selection"]},
+      {"id": "bagging", "name": "Bagging and bootstrap samples", "requires": ["decision_tree_id3", "sampling_distributions"]},
+      {"id": "boosting", "name": "Boosting: AdaBoost and gradient boosting", "requires": ["bagging"]},
+      {"id": "stacking_voting", "name": "Voting and stacking", "requires": ["bagging"]}
     ]}
   ]
 }

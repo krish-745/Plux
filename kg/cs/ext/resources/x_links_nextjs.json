@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_nextjs",
+  "name": "nextjs (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:nextjs"
+ },
+ "resources": [
+  {
+   "id": "r_d2b9cb24f764",
+   "title": "Next.js Learn",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://nextjs.org/learn",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_react_next_js_routing",
+     "w": 0.4
+    },
+    {
+     "skill": "x_ssr_ssg",
+     "w": 0.4
+    },
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

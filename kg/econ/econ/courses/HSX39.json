@@ -1,0 +1,343 @@
+{
+ "course_id": "HSX39",
+ "course_name": "Probability and Stochastic Processes",
+ "course_type": "Core",
+ "semester": 3,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "axiomatic_probability_independence",
+   "name": "Axiomatic probability, independence and conditional probability",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "probability_axioms"
+    },
+    {
+     "ref": "conditional_probability_bayes"
+    },
+    {
+     "id": "independence_of_events_and_variables",
+     "name": "Independence of events and of random variables",
+     "source": "syllabus",
+     "requires": [
+      "conditional_probability_bayes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "random_variables_functions",
+   "name": "Random variables and functions of random variables",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "pmf_pdf"
+    },
+    {
+     "ref": "cdf"
+    },
+    {
+     "id": "quantiles_median",
+     "name": "Quantiles, percentiles and the median",
+     "source": "syllabus",
+     "requires": [
+      "cdf"
+     ]
+    },
+    {
+     "id": "transformed_random_variable",
+     "name": "Distribution of g(X) by the CDF and change-of-variable methods",
+     "source": "syllabus",
+     "requires": [
+      "cdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "standard_univariate_distributions",
+   "name": "Standard univariate distributions",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "binomial_distribution"
+    },
+    {
+     "ref": "poisson_distribution"
+    },
+    {
+     "ref": "geometric_negative_binomial"
+    },
+    {
+     "ref": "uniform_exponential"
+    },
+    {
+     "ref": "beta_gamma"
+    },
+    {
+     "ref": "normal_distribution"
+    }
+   ]
+  },
+  {
+   "id": "expectation_moments_transforms",
+   "name": "Expectations, moments and transforms",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "expectation_variance"
+    },
+    {
+     "id": "moments_mgf",
+     "name": "Raw and central moments and the moment generating function",
+     "source": "syllabus",
+     "requires": [
+      "expectation_variance"
+     ]
+    },
+    {
+     "id": "characteristic_function",
+     "name": "Characteristic function and its properties",
+     "source": "syllabus",
+     "requires": [
+      "moments_mgf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "random_vectors_multivariate",
+   "name": "Random vectors and multivariate distributions",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "joint_pmf_pdf_vector",
+     "name": "Joint PMF and PDF of a random vector",
+     "source": "syllabus"
+    },
+    {
+     "id": "marginal_conditional_distributions",
+     "name": "Marginal and conditional distributions",
+     "source": "syllabus",
+     "requires": [
+      "joint_pmf_pdf_vector"
+     ]
+    },
+    {
+     "ref": "correlation_covariance"
+    },
+    {
+     "id": "conditional_expectation",
+     "name": "Conditional expectation E[X | Y] and its properties",
+     "source": "syllabus",
+     "requires": [
+      "marginal_conditional_distributions"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "convergence_limit_theorems",
+   "name": "Convergence and limit theorems",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "modes_of_convergence",
+     "name": "Convergence in probability, almost surely and in distribution",
+     "source": "syllabus"
+    },
+    {
+     "id": "laws_of_large_numbers",
+     "name": "Weak and strong laws of large numbers",
+     "source": "syllabus",
+     "requires": [
+      "modes_of_convergence"
+     ]
+    },
+    {
+     "id": "lindeberg_levy_clt",
+     "name": "Lindeberg-Lévy central limit theorem",
+     "source": "syllabus",
+     "requires": [
+      "modes_of_convergence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "random_processes_classification",
+   "name": "Random processes and their classification",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "random_process_classification",
+     "name": "Definition and classification of random processes",
+     "source": "syllabus"
+    },
+    {
+     "id": "stationary_processes",
+     "name": "Strict-sense and wide-sense stationary processes",
+     "source": "syllabus",
+     "requires": [
+      "random_process_classification"
+     ]
+    },
+    {
+     "id": "gaussian_process",
+     "name": "Gaussian process and its finite-dimensional distributions",
+     "source": "syllabus"
+    },
+    {
+     "id": "brownian_motion",
+     "name": "Brownian motion: definition and independent Gaussian increments",
+     "source": "syllabus",
+     "requires": [
+      "gaussian_process"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "discrete_time_markov_chains",
+   "name": "Discrete-time Markov chains",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "dtmc_transition_matrix",
+     "name": "Markov property, transition matrix and n-step probabilities",
+     "source": "syllabus"
+    },
+    {
+     "id": "communicating_classes_recurrence",
+     "name": "Communicating classes, recurrence and transience",
+     "source": "inferred",
+     "requires": [
+      "dtmc_transition_matrix"
+     ]
+    },
+    {
+     "id": "dtmc_stationary_distribution",
+     "name": "Stationary distribution of a Markov chain",
+     "source": "inferred",
+     "requires": [
+      "communicating_classes_recurrence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "poisson_process",
+   "name": "Poisson process",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "poisson_process_definition",
+     "name": "Poisson process: definition and counting distribution",
+     "source": "syllabus"
+    },
+    {
+     "id": "exponential_interarrival_times",
+     "name": "Exponential inter-arrival times and waiting times",
+     "source": "inferred",
+     "requires": [
+      "poisson_process_definition"
+     ]
+    },
+    {
+     "id": "poisson_superposition_thinning",
+     "name": "Superposition and thinning of Poisson processes",
+     "source": "inferred",
+     "requires": [
+      "poisson_process_definition"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "continuous_time_markov_chains",
+   "name": "Continuous-time Markov chains",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "ctmc_generator_rates",
+     "name": "Transition rates and the infinitesimal generator",
+     "source": "syllabus"
+    },
+    {
+     "id": "kolmogorov_equations",
+     "name": "Kolmogorov forward and backward equations",
+     "source": "inferred",
+     "requires": [
+      "ctmc_generator_rates"
+     ]
+    },
+    {
+     "id": "ctmc_stationary_birth_death",
+     "name": "Stationary distribution and birth-death processes",
+     "source": "inferred",
+     "requires": [
+      "kolmogorov_equations"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "renewal_semi_markov_processes",
+   "name": "Renewal and semi-Markov processes",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "renewal_process",
+     "name": "Renewal process and inter-renewal times",
+     "source": "syllabus"
+    },
+    {
+     "id": "renewal_function",
+     "name": "Renewal function and the elementary renewal theorem",
+     "source": "inferred",
+     "requires": [
+      "renewal_process"
+     ]
+    },
+    {
+     "id": "semi_markov_processes",
+     "name": "Semi-Markov processes and their sojourn times",
+     "source": "syllabus",
+     "requires": [
+      "renewal_process"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "martingales_optimal_stopping",
+   "name": "Filtrations, martingales and optimal stopping",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "filtrations_martingales",
+     "name": "Filtrations, adapted processes and martingales",
+     "source": "syllabus"
+    },
+    {
+     "id": "stopping_times",
+     "name": "Stopping times and their sigma-algebras",
+     "source": "syllabus",
+     "requires": [
+      "filtrations_martingales"
+     ]
+    },
+    {
+     "id": "optimal_stopping",
+     "name": "Optimal stopping and the one-step look-ahead rule",
+     "source": "syllabus",
+     "requires": [
+      "stopping_times"
+     ]
+    }
+   ]
+  }
+ ]
+}

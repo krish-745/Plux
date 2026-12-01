@@ -1,0 +1,271 @@
+{
+ "course": {
+  "id": "x_hf_diffusion_course_diffusion_models_class",
+  "name": "Hugging Face Diffusion Models Class",
+  "url": null,
+  "licence": null,
+  "item": "hf_diffusion_course:diffusion-models-class"
+ },
+ "resources": [
+  {
+   "id": "r_3a9a7a6d3e9d",
+   "title": "README",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/huggingface/diffusion-models-class/blob/72bf3dd739da641075dcff0ee54ce28e7a38a8ab/README.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3a9a7a6d3e9d",
+   "covers": [
+    {
+     "skill": "forward_reverse_diffusion",
+     "w": 0.4
+    },
+    {
+     "skill": "ddpm_training_sampling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4ae0e6e1482",
+   "title": "01 introduction to diffusers",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/huggingface/diffusion-models-class/blob/72bf3dd739da641075dcff0ee54ce28e7a38a8ab/unit1/01_introduction_to_diffusers.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d4ae0e6e1482",
+   "covers": [
+    {
+     "skill": "ddpm_training_sampling",
+     "w": 0.5
+    },
+    {
+     "skill": "forward_reverse_diffusion",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9939f837fad9",
+   "title": "02 diffusion models from scratch",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/huggingface/diffusion-models-class/blob/72bf3dd739da641075dcff0ee54ce28e7a38a8ab/unit1/02_diffusion_models_from_scratch.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9939f837fad9",
+   "covers": [
+    {
+     "skill": "forward_reverse_diffusion",
+     "w": 0.4
+    },
+    {
+     "skill": "ddpm_training_sampling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1697d89276d2",
+   "title": "README",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/huggingface/diffusion-models-class/blob/72bf3dd739da641075dcff0ee54ce28e7a38a8ab/unit1/README.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1697d89276d2",
+   "covers": [
+    {
+     "skill": "forward_reverse_diffusion",
+     "w": 0.4
+    },
+    {
+     "skill": "ddpm_training_sampling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ae664504c2e",
+   "title": "01 finetuning and guidance",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/huggingface/diffusion-models-class/blob/72bf3dd739da641075dcff0ee54ce28e7a38a8ab/unit2/01_finetuning_and_guidance.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3ae664504c2e",
+   "covers": [
+    {
+     "skill": "ddpm_training_sampling",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a43bd8cababf",
+   "title": "02 class conditioned diffusion model example",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/huggingface/diffusion-models-class/blob/72bf3dd739da641075dcff0ee54ce28e7a38a8ab/unit2/02_class_conditioned_diffusion_model_example.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a43bd8cababf",
+   "covers": [
+    {
+     "skill": "latent_conditional_diffusion",
+     "w": 0.4
+    },
+    {
+     "skill": "ddpm_training_sampling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0dff32bfaaa",
+   "title": "README",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/huggingface/diffusion-models-class/blob/72bf3dd739da641075dcff0ee54ce28e7a38a8ab/unit2/README.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e0dff32bfaaa",
+   "covers": [
+    {
+     "skill": "latent_conditional_diffusion",
+     "w": 0.4
+    },
+    {
+     "skill": "ddpm_training_sampling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2583a90a3687",
+   "title": "01 stable diffusion introduction",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/huggingface/diffusion-models-class/blob/72bf3dd739da641075dcff0ee54ce28e7a38a8ab/unit3/01_stable_diffusion_introduction.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2583a90a3687",
+   "covers": [
+    {
+     "skill": "latent_conditional_diffusion",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da98b5af9810",
+   "title": "README",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/huggingface/diffusion-models-class/blob/72bf3dd739da641075dcff0ee54ce28e7a38a8ab/unit3/README.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_da98b5af9810",
+   "covers": [
+    {
+     "skill": "latent_conditional_diffusion",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f54eefd2363",
+   "title": "01 ddim inversion",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/huggingface/diffusion-models-class/blob/72bf3dd739da641075dcff0ee54ce28e7a38a8ab/unit4/01_ddim_inversion.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8f54eefd2363",
+   "covers": [
+    {
+     "skill": "ddpm_training_sampling",
+     "w": 0.5
+    },
+    {
+     "skill": "latent_conditional_diffusion",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_57db4e8b88fc",
+   "title": "02 diffusion for audio",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/huggingface/diffusion-models-class/blob/72bf3dd739da641075dcff0ee54ce28e7a38a8ab/unit4/02_diffusion_for_audio.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_57db4e8b88fc",
+   "covers": [
+    {
+     "skill": "x_diffusion_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2262fe71ea51",
+   "title": "README",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/huggingface/diffusion-models-class/blob/72bf3dd739da641075dcff0ee54ce28e7a38a8ab/unit4/README.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2262fe71ea51",
+   "covers": [
+    {
+     "skill": "ddpm_training_sampling",
+     "w": 0.3
+    },
+    {
+     "skill": "latent_conditional_diffusion",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

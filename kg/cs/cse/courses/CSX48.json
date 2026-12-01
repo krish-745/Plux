@@ -26,10 +26,8 @@
       {"id": "mv_probability_inequalities", "name": "Multivariate probability inequalities", "source": "syllabus", "requires": ["probability_inequalities", "random_vectors_covariance"]}
     ]},
     {"id": "mv_hypothesis_testing", "name": "Hypothesis testing for parameter vectors", "source": "syllabus", "children": [
-      {"id": "mv_estimation", "name": "Estimation of parameter vectors", "source": "syllabus", "children": [
-        {"id": "mv_mle", "name": "Maximum likelihood for the mean vector and covariance", "requires": ["maximum_likelihood", "mvn_joint_marginal_conditional"]},
-        {"id": "confidence_regions", "name": "Elliptical and rectangular confidence regions", "source": "syllabus", "requires": ["hotelling_t2", "mv_probability_inequalities"]}
-      ]},
+      {"id": "mv_mle", "name": "Maximum likelihood for the mean vector and covariance", "requires": ["maximum_likelihood", "mvn_joint_marginal_conditional"]},
+      {"id": "confidence_regions", "name": "Elliptical and rectangular confidence regions", "source": "syllabus", "requires": ["hotelling_t2", "mv_probability_inequalities"]},
       {"id": "hotelling_test", "name": "Testing mean vectors with Hotelling's T-squared", "source": "syllabus", "requires": ["hotelling_t2", "test_normal_mean"]},
       {"id": "manova", "name": "MANOVA", "requires": ["hotelling_test", "sum_of_squares_partition"]},
       {"id": "covariance_tests", "name": "Testing covariance structure", "requires": ["wishart_distribution", "hypotheses_errors"]}

@@ -1,0 +1,992 @@
+{
+ "course": {
+  "id": "des_x_a11y_project_a11yproject_com",
+  "name": "The A11Y Project",
+  "url": null,
+  "licence": null,
+  "item": "a11y_project:a11yproject.com"
+ },
+ "resources": [
+  {
+   "id": "des_r_93e22930fb05",
+   "title": "a guide to troublesome ui components",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/a-guide-to-troublesome-ui-components.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_93e22930fb05",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.6
+    },
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_61f57889dbc9",
+   "title": "accessibility is blind people",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/accessibility-is-blind-people.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_61f57889dbc9",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_400834a9cf7f",
+   "title": "accessible data tables",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/accessible-data-tables.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_400834a9cf7f",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.5
+    },
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_2b2afda8002e",
+   "title": "alt text",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/alt-text.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2b2afda8002e",
+   "covers": [
+    {
+     "skill": "des_alt_text",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_e8d25336cfcd",
+   "title": "alternate text and automation",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/alternate-text-and-automation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e8d25336cfcd",
+   "covers": [
+    {
+     "skill": "des_alt_text",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_61a694603bca",
+   "title": "are you making these five mistakes when writing alt text",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/are-you-making-these-five-mistakes-when-writing-alt-text.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_61a694603bca",
+   "covers": [
+    {
+     "skill": "des_alt_text",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_013e5ba7b54f",
+   "title": "automated tools can ensure full accessibility compliance",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/automated-tools-can-ensure-full-accessibility-compliance.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_013e5ba7b54f",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_ba47beeaf6e5",
+   "title": "blind people need to be considered more when making data visualizations",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/blind-people-need-to-be-considered-more-when-making-data-visualizations.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ba47beeaf6e5",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.5
+    },
+    {
+     "skill": "des_screen_readers",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_0e1847a6d36e",
+   "title": "check contrast with mobile device",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/check-contrast-with-mobile-device.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0e1847a6d36e",
+   "covers": [
+    {
+     "skill": "des_wcag_contrast_ratios",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_2606eeb7b8b8",
+   "title": "creating valid and accessible links",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/creating-valid-and-accessible-links.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2606eeb7b8b8",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.4
+    },
+    {
+     "skill": "des_keyboard_navigation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_c38a5f0635cb",
+   "title": "design accessible animation",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/design-accessible-animation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c38a5f0635cb",
+   "covers": [
+    {
+     "skill": "des_micro_interactions",
+     "w": 0.6
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_fa57a4a3565e",
+   "title": "dyslexia fonts",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/dyslexia-fonts.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fa57a4a3565e",
+   "covers": [
+    {
+     "skill": "des_typography_readability",
+     "w": 0.6
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_e0b9238760b1",
+   "title": "everyday accessibility",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/everyday-accessibility.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e0b9238760b1",
+   "covers": [
+    {
+     "skill": "des_alt_text",
+     "w": 0.4
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_ef629114cebe",
+   "title": "fixing contrast issues on your own site and elsewhere",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/fixing-contrast-issues-on-your-own-site-and-elsewhere.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ef629114cebe",
+   "covers": [
+    {
+     "skill": "des_wcag_contrast_ratios",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_60bbf5dc9155",
+   "title": "getting started talkback",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/getting-started-talkback.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_60bbf5dc9155",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_c4d384a47b7d",
+   "title": "getting started with nvda",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/getting-started-with-nvda.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c4d384a47b7d",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_7233b48ad513",
+   "title": "getting started with orca",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/getting-started-with-orca.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7233b48ad513",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_0c127c5f8074",
+   "title": "getting started with voiceover ios",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/getting-started-with-voiceover-ios.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0c127c5f8074",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_62453c1d9ee0",
+   "title": "getting started with voiceover",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/getting-started-with-voiceover.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_62453c1d9ee0",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_f8f80b409a75",
+   "title": "how i deal with colorblindness as a digital product designer",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/how-i-deal-with-colorblindness-as-a-digital-product-designer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f8f80b409a75",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.5
+    },
+    {
+     "skill": "des_colour_theory",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_a47601b392c4",
+   "title": "how to accessible heading structure",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/how-to-accessible-heading-structure.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a47601b392c4",
+   "covers": [
+    {
+     "skill": "des_hierarchy_with_type",
+     "w": 0.4
+    },
+    {
+     "skill": "des_screen_readers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_9331adcde445",
+   "title": "how to hide content",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/how-to-hide-content.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9331adcde445",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_84cab79e73cd",
+   "title": "how to use application role",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/how-to-use-application-role.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_84cab79e73cd",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_9fc4cac5eed1",
+   "title": "how to use the tabindex attribute",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/how-to-use-the-tabindex-attribute.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9fc4cac5eed1",
+   "covers": [
+    {
+     "skill": "des_keyboard_navigation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_82a798c88262",
+   "title": "introduction to wai",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/introduction-to-wai.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_82a798c88262",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_6c2f5d2cc581",
+   "title": "large touch targets",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/large-touch-targets.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6c2f5d2cc581",
+   "covers": [
+    {
+     "skill": "des_fitts_s_law",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_856c88f86b4f",
+   "title": "learning common keyboard shortcuts for screen readers",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/learning-common-keyboard-shortcuts-for-screen-readers.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_856c88f86b4f",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.6
+    },
+    {
+     "skill": "des_keyboard_navigation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_f637abf28bd7",
+   "title": "lets say the word disability",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/lets-say-the-word-disability.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f637abf28bd7",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_21535ba2c389",
+   "title": "macos browser keyboard navigation",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/macos-browser-keyboard-navigation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_21535ba2c389",
+   "covers": [
+    {
+     "skill": "des_keyboard_navigation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_49ac48b4704a",
+   "title": "navigate using just your keyboard",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/navigate-using-just-your-keyboard.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_49ac48b4704a",
+   "covers": [
+    {
+     "skill": "des_keyboard_navigation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_2c499c71845c",
+   "title": "never remove css outlines",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/never-remove-css-outlines.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2c499c71845c",
+   "covers": [
+    {
+     "skill": "des_keyboard_navigation",
+     "w": 0.6
+    },
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_d3c65616b9ce",
+   "title": "never use maximum scale",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/never-use-maximum-scale.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d3c65616b9ce",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.4
+    },
+    {
+     "skill": "des_responsive_layouts",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_9b2e276d3422",
+   "title": "no mouse days",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/no-mouse-days.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9b2e276d3422",
+   "covers": [
+    {
+     "skill": "des_keyboard_navigation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_e81a1d6f57d6",
+   "title": "operating system and browser accessibility display modes",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/operating-system-and-browser-accessibility-display-modes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e81a1d6f57d6",
+   "covers": [
+    {
+     "skill": "des_dark_mode",
+     "w": 0.4
+    },
+    {
+     "skill": "des_semantic_colours",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_e3f7d04571ae",
+   "title": "people who use screen readers dont use javascript",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/people-who-use-screen-readers-dont-use-javascript.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e3f7d04571ae",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.5
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_213fef238268",
+   "title": "resize text",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/resize-text.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_213fef238268",
+   "covers": [
+    {
+     "skill": "des_responsive_layouts",
+     "w": 0.4
+    },
+    {
+     "skill": "des_typography_readability",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_48361683a7c8",
+   "title": "reviewing a design for accessibility",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/reviewing-a-design-for-accessibility.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_48361683a7c8",
+   "covers": [
+    {
+     "skill": "des_design_critique_round_iterating",
+     "w": 0.5
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_b40cae00a0cc",
+   "title": "skip nav links",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/skip-nav-links.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b40cae00a0cc",
+   "covers": [
+    {
+     "skill": "des_keyboard_navigation",
+     "w": 0.6
+    },
+    {
+     "skill": "des_information_architecture",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_762b83221b4f",
+   "title": "starting a design with accessibility",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/starting-a-design-with-accessibility.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_762b83221b4f",
+   "covers": [
+    {
+     "skill": "des_content_first_design",
+     "w": 0.6
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_769c028bc4f9",
+   "title": "text resizing in ios and android",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/text-resizing-in-ios-and-android.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_769c028bc4f9",
+   "covers": [
+    {
+     "skill": "des_responsive_layouts",
+     "w": 0.5
+    },
+    {
+     "skill": "des_typography_readability",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_29410e564b83",
+   "title": "title attributes",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/title-attributes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_29410e564b83",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_d253dd43907c",
+   "title": "understanding colourblindness",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/understanding-colourblindness.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d253dd43907c",
+   "covers": [
+    {
+     "skill": "des_colour_theory",
+     "w": 0.5
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_666a1bae0c1b",
+   "title": "understanding vestibular disorders",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/understanding-vestibular-disorders.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_666a1bae0c1b",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_9896738953a1",
+   "title": "understanding visual impairment",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/understanding-visual-impairment.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9896738953a1",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_0e3f4a9e94a0",
+   "title": "wcag2 documents",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/wcag2-documents.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0e3f4a9e94a0",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_c9fc38959924",
+   "title": "what is color contrast",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/what-is-color-contrast.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c9fc38959924",
+   "covers": [
+    {
+     "skill": "des_wcag_contrast_ratios",
+     "w": 0.5
+    },
+    {
+     "skill": "des_visual_hierarchy_contrast",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_5ac5eddc197a",
+   "title": "what is wai",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/what-is-wai.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5ac5eddc197a",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.5
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

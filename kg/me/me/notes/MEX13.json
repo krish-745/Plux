@@ -1,0 +1,3294 @@
+[
+ {
+  "id": "n_mex13_0acdd8_f21935b6",
+  "course_id": "MEX13",
+  "from_source": "src_0acdd8bd2362",
+  "title": "Moody chart and pipe roughness values",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pipe_head_loss_networks",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_17b610c8",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Lagrangian and Eulerian descriptions of motion",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "lagrangian_eulerian",
+    "w": 0.6
+   },
+   {
+    "skill": "integral_energy_equation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_8d930a53",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Stagnation point and particle acceleration",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "material_derivative_acceleration",
+    "w": 0.8
+   },
+   {
+    "skill": "flow_lines_motion_features",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_fdddd5d5",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Differential mass conservation from RTT",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "differential_mass_momentum",
+    "w": 0.6
+   },
+   {
+    "skill": "reynolds_transport_mass",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_c2068aed",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Continuity equation and special cases",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "differential_mass_momentum",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_9e61c3aa",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Continuity from volumetric strain rate",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "differential_mass_momentum",
+    "w": 0.6
+   },
+   {
+    "skill": "material_derivative_acceleration",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_55f296e8",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Body and surface forces, stress components",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "cauchy_formula",
+    "w": 0.5
+   },
+   {
+    "skill": "differential_mass_momentum",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_4cd2e52d",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Cauchy equations and Navier-Stokes derivation",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "differential_mass_momentum",
+    "w": 0.7
+   },
+   {
+    "skill": "cauchy_formula",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_ad164491",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Pressure field from momentum at an interface",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "differential_mass_momentum",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_de01ff05",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Couette flow between plates",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "couette_flow",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_956f0e7e",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Plane Poiseuille flow and rotating cylinder",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "plane_poiseuille_flow",
+    "w": 0.8
+   },
+   {
+    "skill": "couette_flow",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_311a6525",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Laminar falling film on a vertical wall",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "differential_mass_momentum",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_4dfb83a1",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Hagen-Poiseuille velocity profile and flow rate",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "hagen_poiseuille_flow",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_8284ee72",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Wall shear stress and flow classification",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "hagen_poiseuille_flow",
+    "w": 0.5
+   },
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_23cf2ac3",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Ideal versus real flow and boundary layer",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "prandtl_boundary_layer_equations",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_fc87da5f",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Boundary layer regimes and Reynolds number",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "prandtl_boundary_layer_equations",
+    "w": 0.5
+   },
+   {
+    "skill": "turbulent_boundary_layer_anatomy",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_a589f05e",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Order-of-magnitude boundary layer equations",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "prandtl_boundary_layer_equations",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_26db0bb2",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Blasius similarity solution and wall shear",
+  "pages": [
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "blasius_flat_plate_solution",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_ba99077d",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Flat plate skin friction and drag",
+  "pages": [
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "blasius_flat_plate_solution",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_9e90fc25",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Power of a fish swimming and plate drag",
+  "pages": [
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "blasius_flat_plate_solution",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_50ce9f25",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Displacement and momentum thickness",
+  "pages": [
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "von_karman_momentum_integral",
+    "w": 0.4
+   },
+   {
+    "skill": "blasius_flat_plate_solution",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_9a75501a",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Momentum integral method with assumed profile",
+  "pages": [
+   35,
+   36,
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "von_karman_momentum_integral",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_8f9d871b",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Local and friction drag from momentum method",
+  "pages": [
+   39
+  ],
+  "covers": [
+   {
+    "skill": "von_karman_momentum_integral",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_2e399dca",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Turbulent flat plate boundary layer",
+  "pages": [
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "turbulent_boundary_layer_anatomy",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_09f37762",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Rotating blade power from turbulent skin friction",
+  "pages": [
+   42
+  ],
+  "covers": [
+   {
+    "skill": "turbulent_boundary_layer_anatomy",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_b6652aca",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Pressure gradient effect on separation",
+  "pages": [
+   43
+  ],
+  "covers": [
+   {
+    "skill": "boundary_layer_separation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_e7780d68",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Diffuser flow and separation point",
+  "pages": [
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "boundary_layer_separation",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_b9138d26",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Pressure and friction drag on bodies",
+  "pages": [
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "boundary_layer_separation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_298ce9ea",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Drag coefficient of sphere and cylinder",
+  "pages": [
+   48
+  ],
+  "covers": [
+   {
+    "skill": "boundary_layer_separation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_2b88d7b9",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Pipe flow regimes and entrance length",
+  "pages": [
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "hagen_poiseuille_flow",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_ade6e634",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Pipe pressure drop and head loss",
+  "pages": [
+   52,
+   53,
+   54,
+   55
+  ],
+  "covers": [
+   {
+    "skill": "pipe_head_loss_networks",
+    "w": 0.7
+   },
+   {
+    "skill": "hagen_poiseuille_flow",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_542b874b",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Hydraulic diameter and noncircular duct friction",
+  "pages": [
+   56
+  ],
+  "covers": [
+   {
+    "skill": "pipe_head_loss_networks",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_37db787b",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Fanning friction factor and Moody chart",
+  "pages": [
+   57
+  ],
+  "covers": [
+   {
+    "skill": "pipe_head_loss_networks",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_083eca7d",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Pipe flow problem types and minor losses",
+  "pages": [
+   58,
+   59,
+   60
+  ],
+  "covers": [
+   {
+    "skill": "pipe_head_loss_networks",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_e9249c33",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Pipe inlet and exit losses",
+  "pages": [
+   61
+  ],
+  "covers": [
+   {
+    "skill": "pipe_head_loss_networks",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_2fb5fa12",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Sudden expansion, contraction, elbow and valve losses",
+  "pages": [
+   62,
+   63,
+   64
+  ],
+  "covers": [
+   {
+    "skill": "pipe_head_loss_networks",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_42f38f_09308182",
+  "course_id": "MEX13",
+  "from_source": "src_42f38ff2cb15",
+  "title": "Pipe networks in series and parallel",
+  "pages": [
+   65,
+   66
+  ],
+  "covers": [
+   {
+    "skill": "pipe_head_loss_networks",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_487d43_5b28228b",
+  "course_id": "MEX13",
+  "from_source": "src_487d4371a480",
+  "title": "Differential linear momentum equation",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "differential_mass_momentum",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_487d43_4f5a3f31",
+  "course_id": "MEX13",
+  "from_source": "src_487d4371a480",
+  "title": "Stress components and body or surface forces",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "cauchy_formula",
+    "w": 0.5
+   },
+   {
+    "skill": "normal_shear_stress",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_487d43_eaf23330",
+  "course_id": "MEX13",
+  "from_source": "src_487d4371a480",
+  "title": "Stress tensor symmetry and Cauchy traction",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "cauchy_formula",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_487d43_ed57322b",
+  "course_id": "MEX13",
+  "from_source": "src_487d4371a480",
+  "title": "Pressure as isotropic normal stress",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "pascal_pressure_variation",
+    "w": 0.7
+   },
+   {
+    "skill": "cauchy_formula",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_487d43_521b2c87",
+  "course_id": "MEX13",
+  "from_source": "src_487d4371a480",
+  "title": "Cauchy equations and viscous stress relations",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "differential_mass_momentum",
+    "w": 0.6
+   },
+   {
+    "skill": "cauchy_formula",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_487d43_4ea0d148",
+  "course_id": "MEX13",
+  "from_source": "src_487d4371a480",
+  "title": "Navier-Stokes equation derivation",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "differential_mass_momentum",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_487d43_7f6c477f",
+  "course_id": "MEX13",
+  "from_source": "src_487d4371a480",
+  "title": "Navier-Stokes in Cartesian and cylindrical coordinates",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "differential_mass_momentum",
+    "w": 0.7
+   },
+   {
+    "skill": "orthogonal_coordinates",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_66af7b_49bb5880",
+  "course_id": "MEX13",
+  "from_source": "src_66af7bf6c4f3",
+  "title": "Why dimensional analysis reduces experiments",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "buckingham_pi_count",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_66af7b_7464bb45",
+  "course_id": "MEX13",
+  "from_source": "src_66af7bf6c4f3",
+  "title": "Buckingham Pi theorem statement",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "buckingham_pi_count",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_66af7b_cb3f19f1",
+  "course_id": "MEX13",
+  "from_source": "src_66af7bf6c4f3",
+  "title": "Steps to determine pi groups",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "pi_groups_repeating_variables",
+    "w": 0.8
+   },
+   {
+    "skill": "buckingham_pi_count",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_66af7b_24eaa876",
+  "course_id": "MEX13",
+  "from_source": "src_66af7bf6c4f3",
+  "title": "Pi groups for pipe pressure drop",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "pi_groups_repeating_variables",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_66af7b_656cdb17",
+  "course_id": "MEX13",
+  "from_source": "src_66af7bf6c4f3",
+  "title": "Dimensionless groups from force ratios",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "similitude_geometric_kinematic_dynamic",
+    "w": 0.6
+   },
+   {
+    "skill": "mach_number_regimes",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_66af7b_7b244130",
+  "course_id": "MEX13",
+  "from_source": "src_66af7bf6c4f3",
+  "title": "Model similarity for a plate drag",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "similitude_geometric_kinematic_dynamic",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_66af7b_b5ccdb8d",
+  "course_id": "MEX13",
+  "from_source": "src_66af7bf6c4f3",
+  "title": "Geometric, kinematic and dynamic similarity",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "similitude_geometric_kinematic_dynamic",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_66af7b_121a9978",
+  "course_id": "MEX13",
+  "from_source": "src_66af7bf6c4f3",
+  "title": "Bridge model shedding frequency example",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "similitude_geometric_kinematic_dynamic",
+    "w": 0.7
+   },
+   {
+    "skill": "pi_groups_repeating_variables",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_66af7b_00531f49",
+  "course_id": "MEX13",
+  "from_source": "src_66af7bf6c4f3",
+  "title": "Distorted models and Froude versus Reynolds",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "similitude_geometric_kinematic_dynamic",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_7a53c7_aa6cab30",
+  "course_id": "MEX13",
+  "from_source": "src_7a53c7f21b5d",
+  "title": "Lagrangian and Eulerian field descriptions",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "lagrangian_eulerian",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_7a53c7_56124566",
+  "course_id": "MEX13",
+  "from_source": "src_7a53c7f21b5d",
+  "title": "Stagnation point in a steady velocity field",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "flow_lines_motion_features",
+    "w": 0.5
+   },
+   {
+    "skill": "lagrangian_eulerian",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_7a53c7_dab8a854",
+  "course_id": "MEX13",
+  "from_source": "src_7a53c7f21b5d",
+  "title": "Total acceleration: local and advective terms",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "material_derivative_acceleration",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_7a53c7_675c6d9b",
+  "course_id": "MEX13",
+  "from_source": "src_7a53c7f21b5d",
+  "title": "Material derivative operator",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "material_derivative_acceleration",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_7a53c7_14c12ca9",
+  "course_id": "MEX13",
+  "from_source": "src_7a53c7f21b5d",
+  "title": "Material derivative of a fluid property",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "material_derivative_acceleration",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_7a53c7_927662ae",
+  "course_id": "MEX13",
+  "from_source": "src_7a53c7f21b5d",
+  "title": "Acceleration in a steady flow example",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "material_derivative_acceleration",
+    "w": 0.7
+   },
+   {
+    "skill": "flow_lines_motion_features",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_bdb5db_b160df70",
+  "course_id": "MEX13",
+  "from_source": "src_bdb5dbf91fef",
+  "title": "Vector calculus recall: gradient and divergence",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "gradient_divergence_curl",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_bdb5db_154e2c06",
+  "course_id": "MEX13",
+  "from_source": "src_bdb5dbf91fef",
+  "title": "Differential continuity from a control volume",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "differential_mass_momentum",
+    "w": 0.7
+   },
+   {
+    "skill": "reynolds_transport_mass",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_bdb5db_2b6e9cac",
+  "course_id": "MEX13",
+  "from_source": "src_bdb5dbf91fef",
+  "title": "Continuity in cylindrical coordinates",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "orthogonal_coordinates",
+    "w": 0.6
+   },
+   {
+    "skill": "differential_mass_momentum",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_bdb5db_a1056ae9",
+  "course_id": "MEX13",
+  "from_source": "src_bdb5dbf91fef",
+  "title": "Alternative continuity form and special cases",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "differential_mass_momentum",
+    "w": 0.6
+   },
+   {
+    "skill": "material_derivative_acceleration",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_bdb5db_e6e62fa1",
+  "course_id": "MEX13",
+  "from_source": "src_bdb5dbf91fef",
+  "title": "Missing velocity component and incompressibility",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "differential_mass_momentum",
+    "w": 0.7
+   },
+   {
+    "skill": "incompressible_limit",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_0ab4ab_f680d4a5",
+  "course_id": "MEX13",
+  "from_source": "src_0ab4ab62799d",
+  "title": "Notch experiment aim, setup and procedure",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_0ab4ab_08c517b1",
+  "course_id": "MEX13",
+  "from_source": "src_0ab4ab62799d",
+  "title": "Triangular notch discharge calculation",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_0ab4ab_e2ec8080",
+  "course_id": "MEX13",
+  "from_source": "src_0ab4ab62799d",
+  "title": "Notch coefficient versus head and curve fit",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_0ab4ab_e8215a94",
+  "course_id": "MEX13",
+  "from_source": "src_0ab4ab62799d",
+  "title": "Notch error sources and conclusion",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_1b251e_12bc3c4a",
+  "course_id": "MEX13",
+  "from_source": "src_1b251e793afb",
+  "title": "Flow rate and Reynolds number check",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "hagen_poiseuille_flow",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_1d010c_72e9257b",
+  "course_id": "MEX13",
+  "from_source": "src_1d010c92523c",
+  "title": "Bernoulli experiment aim and procedure",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_1d010c_1e4df247",
+  "course_id": "MEX13",
+  "from_source": "src_1d010c92523c",
+  "title": "Bernoulli results, plots and error sources",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_46b39d_88607596",
+  "course_id": "MEX13",
+  "from_source": "src_46b39d00e68c",
+  "title": "Bernoulli energy calculation for one reading",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.7
+   },
+   {
+    "skill": "reynolds_transport_mass",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_46b39d_a7e55c47",
+  "course_id": "MEX13",
+  "from_source": "src_46b39d00e68c",
+  "title": "Bernoulli results, plots and error sources",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_4f5b1c_565541e9",
+  "course_id": "MEX13",
+  "from_source": "src_4f5b1c3b1f96",
+  "title": "Section 1 velocity and total head",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.7
+   },
+   {
+    "skill": "reynolds_transport_mass",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_4f5b1c_d444af58",
+  "course_id": "MEX13",
+  "from_source": "src_4f5b1c3b1f96",
+  "title": "Sections 2 to 7 total head",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.7
+   },
+   {
+    "skill": "reynolds_transport_mass",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_56357c_bc0ee928",
+  "course_id": "MEX13",
+  "from_source": "src_56357c0cdd0a",
+  "title": "Centre of pressure aim and setup",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "centre_of_pressure_measurement",
+    "w": 0.6
+   },
+   {
+    "skill": "plane_surface_centre_of_pressure",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_56357c_99911e9e",
+  "course_id": "MEX13",
+  "from_source": "src_56357c0cdd0a",
+  "title": "Centre of pressure force and torque calculations",
+  "pages": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "plane_surface_centre_of_pressure",
+    "w": 0.4
+   },
+   {
+    "skill": "area_moment_of_inertia",
+    "w": 0.2
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_56357c_e1e03062",
+  "course_id": "MEX13",
+  "from_source": "src_56357c0cdd0a",
+  "title": "Signed calculation sheet and torque force",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "centre_of_pressure_measurement",
+    "w": 0.5
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_5f8cce_c6c47218",
+  "course_id": "MEX13",
+  "from_source": "src_5f8cce7e8c78",
+  "title": "Venturimeter and orificemeter theory and setup",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.7
+   },
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_5f8cce_495bed3b",
+  "course_id": "MEX13",
+  "from_source": "src_5f8cce7e8c78",
+  "title": "Venturi calculation table and first Cd",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.6
+   },
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_5f8cce_316f79db",
+  "course_id": "MEX13",
+  "from_source": "src_5f8cce7e8c78",
+  "title": "Venturi manometer table and Cd",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_5f8cce_83c7390b",
+  "course_id": "MEX13",
+  "from_source": "src_5f8cce7e8c78",
+  "title": "Cd, Re and flow graphs with curve fit",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_5f8cce_0ae412ad",
+  "course_id": "MEX13",
+  "from_source": "src_5f8cce7e8c78",
+  "title": "Venturi sources of error and conclusion",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_89e07d_d0b76e29",
+  "course_id": "MEX13",
+  "from_source": "src_89e07d3a6f4c",
+  "title": "Pitot tube aim, setup and procedure",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_89e07d_78b7bf11",
+  "course_id": "MEX13",
+  "from_source": "src_89e07d3a6f4c",
+  "title": "Pitot coefficient of velocity calculation",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.4
+   },
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_89e07d_46a4a7ec",
+  "course_id": "MEX13",
+  "from_source": "src_89e07d3a6f4c",
+  "title": "Pitot velocity versus knob position plots",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_89e07d_94b7d00c",
+  "course_id": "MEX13",
+  "from_source": "src_89e07d3a6f4c",
+  "title": "Student velocity plots across knob positions",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_89e07d_934c2529",
+  "course_id": "MEX13",
+  "from_source": "src_89e07d3a6f4c",
+  "title": "Pitot measurement error sources",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "newton_viscosity",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_8a133d_466b7000",
+  "course_id": "MEX13",
+  "from_source": "src_8a133df9b3bc",
+  "title": "Wind tunnel general and pitot procedure",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_8a133d_76b6fefa",
+  "course_id": "MEX13",
+  "from_source": "src_8a133df9b3bc",
+  "title": "Wind tunnel Bernoulli venturi exercise",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.7
+   },
+   {
+    "skill": "reynolds_transport_mass",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_8a133d_83acb34c",
+  "course_id": "MEX13",
+  "from_source": "src_8a133df9b3bc",
+  "title": "Flat plate boundary layer development",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "blasius_flat_plate_solution",
+    "w": 0.5
+   },
+   {
+    "skill": "turbulence_character",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_8a133d_249122d0",
+  "course_id": "MEX13",
+  "from_source": "src_8a133df9b3bc",
+  "title": "Lift and drag on airfoil",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "boundary_layer_separation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_8a72c9_9fa39fb2",
+  "course_id": "MEX13",
+  "from_source": "src_8a72c989ef4d",
+  "title": "Bernoulli experiment aim and setup",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_8a72c9_130b2b87",
+  "course_id": "MEX13",
+  "from_source": "src_8a72c989ef4d",
+  "title": "Bernoulli flow rate and section heads",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.7
+   },
+   {
+    "skill": "reynolds_transport_mass",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_8a72c9_db8187a8",
+  "course_id": "MEX13",
+  "from_source": "src_8a72c989ef4d",
+  "title": "Velocity and pressure head versus height",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_8a72c9_1a4c4bb6",
+  "course_id": "MEX13",
+  "from_source": "src_8a72c989ef4d",
+  "title": "Total head comparison across stations",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_8a72c9_dabbd58e",
+  "course_id": "MEX13",
+  "from_source": "src_8a72c989ef4d",
+  "title": "Total head plot across stations",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_8a72c9_3e9b6a1a",
+  "course_id": "MEX13",
+  "from_source": "src_8a72c989ef4d",
+  "title": "Bernoulli conclusion on friction losses",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.4
+   },
+   {
+    "skill": "pipe_head_loss_networks",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_8ccc66_468b7765",
+  "course_id": "MEX13",
+  "from_source": "src_8ccc667ec6ec",
+  "title": "Notch theory and discharge formulas",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_8ccc66_5f9f6117",
+  "course_id": "MEX13",
+  "from_source": "src_8ccc667ec6ec",
+  "title": "Notch procedure and observation template",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_962678_7500d55b",
+  "course_id": "MEX13",
+  "from_source": "src_96267852c440",
+  "title": "Centre of pressure theory and cases",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "plane_surface_centre_of_pressure",
+    "w": 0.5
+   },
+   {
+    "skill": "centre_of_pressure_measurement",
+    "w": 0.3
+   },
+   {
+    "skill": "area_moment_of_inertia",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_962678_f82273a3",
+  "course_id": "MEX13",
+  "from_source": "src_96267852c440",
+  "title": "Hydrostatic thrust apparatus description and procedure",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "centre_of_pressure_measurement",
+    "w": 0.6
+   },
+   {
+    "skill": "plane_surface_centre_of_pressure",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_962678_8aadd95f",
+  "course_id": "MEX13",
+  "from_source": "src_96267852c440",
+  "title": "Thrust and centre formulas with symbols",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "plane_surface_centre_of_pressure",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_9863e9_2d0e66e6",
+  "course_id": "MEX13",
+  "from_source": "src_9863e9160945",
+  "title": "Wind tunnel aim and airfoil theory",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "boundary_layer_separation",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_9863e9_ad1265fd",
+  "course_id": "MEX13",
+  "from_source": "src_9863e9160945",
+  "title": "Wind tunnel procedure and sphere observations",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "boundary_layer_separation",
+    "w": 0.5
+   },
+   {
+    "skill": "turbulence_character",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_9863e9_aff61d88",
+  "course_id": "MEX13",
+  "from_source": "src_9863e9160945",
+  "title": "Airfoil pressure distribution by manometer",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.4
+   },
+   {
+    "skill": "boundary_layer_separation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_9863e9_1b89fd05",
+  "course_id": "MEX13",
+  "from_source": "src_9863e9160945",
+  "title": "Conclusion on lift, stall and drag",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "boundary_layer_separation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_9889c7_d2917514",
+  "course_id": "MEX13",
+  "from_source": "src_9889c75a1d40",
+  "title": "EX05 velocity profile sample calculation",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.6
+   },
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_9889c7_c18be1ef",
+  "course_id": "MEX13",
+  "from_source": "src_9889c75a1d40",
+  "title": "Coefficient of velocity and velocity profile",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "bernoulli_streamline_energy",
+    "w": 0.5
+   },
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_ac9f2b_a798d81a",
+  "course_id": "MEX13",
+  "from_source": "src_ac9f2b6aa6ce",
+  "title": "Notch and weir discharge theory and readings",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_ac9f2b_8d464ae8",
+  "course_id": "MEX13",
+  "from_source": "src_ac9f2b6aa6ce",
+  "title": "Discharge coefficient calculation table",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_ac9f2b_a262081d",
+  "course_id": "MEX13",
+  "from_source": "src_ac9f2b6aa6ce",
+  "title": "Planned plots and log-log curve fit",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_ae5ee0_ceb0999e",
+  "course_id": "MEX13",
+  "from_source": "src_ae5ee0cba5cb",
+  "title": "Floating body aim and setup",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "metacentric_height_measurement",
+    "w": 0.6
+   },
+   {
+    "skill": "buoyancy_floating_stability",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_ae5ee0_f0258e3b",
+  "course_id": "MEX13",
+  "from_source": "src_ae5ee0cba5cb",
+  "title": "GM theory and experimental procedure",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "metacentric_height_measurement",
+    "w": 0.6
+   },
+   {
+    "skill": "buoyancy_floating_stability",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_ae5ee0_b2abbe5f",
+  "course_id": "MEX13",
+  "from_source": "src_ae5ee0cba5cb",
+  "title": "Theoretical and experimental GM calculation",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "buoyancy_floating_stability",
+    "w": 0.5
+   },
+   {
+    "skill": "metacentric_height_measurement",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_ae5ee0_70ea2f15",
+  "course_id": "MEX13",
+  "from_source": "src_ae5ee0cba5cb",
+  "title": "Percentage deviation and GM tables",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "metacentric_height_measurement",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_ae5ee0_d2b365ba",
+  "course_id": "MEX13",
+  "from_source": "src_ae5ee0cba5cb",
+  "title": "GM and error plots against position",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "metacentric_height_measurement",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_ae5ee0_84512e86",
+  "course_id": "MEX13",
+  "from_source": "src_ae5ee0cba5cb",
+  "title": "Metacentric height in ship design",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "buoyancy_floating_stability",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_b99320_e4c05ac5",
+  "course_id": "MEX13",
+  "from_source": "src_b9932008f0f9",
+  "title": "Buoyancy and Archimedes principle",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "buoyancy_floating_stability",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_b99320_824a7a80",
+  "course_id": "MEX13",
+  "from_source": "src_b9932008f0f9",
+  "title": "Metacentre points K, B, G, M",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "buoyancy_floating_stability",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_b99320_aea8e80c",
+  "course_id": "MEX13",
+  "from_source": "src_b9932008f0f9",
+  "title": "Stable, neutral and unstable equilibrium",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "buoyancy_floating_stability",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_b99320_d6e345ba",
+  "course_id": "MEX13",
+  "from_source": "src_b9932008f0f9",
+  "title": "GM from tilt theory and setup",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "metacentric_height_measurement",
+    "w": 0.6
+   },
+   {
+    "skill": "buoyancy_floating_stability",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_b99320_c9f3e018",
+  "course_id": "MEX13",
+  "from_source": "src_b9932008f0f9",
+  "title": "GM and deviation calculation table",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "metacentric_height_measurement",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_b99320_334e71fd",
+  "course_id": "MEX13",
+  "from_source": "src_b9932008f0f9",
+  "title": "Virtual simulator steps and screens",
+  "pages": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "metacentric_height_measurement",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_b99320_ba70d61b",
+  "course_id": "MEX13",
+  "from_source": "src_b9932008f0f9",
+  "title": "Spreadsheet GM formulas for tilt",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "metacentric_height_measurement",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_b99320_31245d93",
+  "course_id": "MEX13",
+  "from_source": "src_b9932008f0f9",
+  "title": "Results: GM and pontoon weight",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "buoyancy_floating_stability",
+    "w": 0.5
+   },
+   {
+    "skill": "metacentric_height_measurement",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_d001f2_7323314f",
+  "course_id": "MEX13",
+  "from_source": "src_d001f289e45a",
+  "title": "Impact of jet on vanes theory",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "integral_momentum_equation",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_d001f2_ea6ad59c",
+  "course_id": "MEX13",
+  "from_source": "src_d001f289e45a",
+  "title": "Jet impact formulas and blank tables",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "integral_momentum_equation",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_d001f2_9f455ca9",
+  "course_id": "MEX13",
+  "from_source": "src_d001f289e45a",
+  "title": "Pelton setup, procedure and formulas",
+  "pages": [
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_d001f2_25eb22b3",
+  "course_id": "MEX13",
+  "from_source": "src_d001f289e45a",
+  "title": "Francis graphs, formulas and efficiency",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_d001f2_9f11f2fc",
+  "course_id": "MEX13",
+  "from_source": "src_d001f289e45a",
+  "title": "Kaplan turbine description and formulas",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_d001f2_5f15581c",
+  "course_id": "MEX13",
+  "from_source": "src_d001f289e45a",
+  "title": "Pipe friction and minor loss theory",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "pipe_head_loss_networks",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_d001f2_46bdf0c6",
+  "course_id": "MEX13",
+  "from_source": "src_d001f289e45a",
+  "title": "Pipe discharge and minor loss formulas",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "pipe_head_loss_networks",
+    "w": 0.6
+   },
+   {
+    "skill": "reynolds_transport_mass",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_d001f2_5a3651f8",
+  "course_id": "MEX13",
+  "from_source": "src_d001f289e45a",
+  "title": "Centrifugal pump theory and description",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "integral_energy_equation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_d001f2_fd9ec1a4",
+  "course_id": "MEX13",
+  "from_source": "src_d001f289e45a",
+  "title": "Centrifugal pump procedure and efficiency calculations",
+  "pages": [
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "integral_energy_equation",
+    "w": 0.4
+   },
+   {
+    "skill": "reynolds_transport_mass",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_d001f2_0c6ad22d",
+  "course_id": "MEX13",
+  "from_source": "src_d001f289e45a",
+  "title": "Reciprocating pump procedure and efficiency calculations",
+  "pages": [
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "integral_energy_equation",
+    "w": 0.4
+   },
+   {
+    "skill": "reynolds_transport_mass",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_d3edad_620ed280",
+  "course_id": "MEX13",
+  "from_source": "src_d3edad46aae3",
+  "title": "Orifice discharge coefficient calculations",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_f0cb34_6844e103",
+  "course_id": "MEX13",
+  "from_source": "src_f0cb34a85c0f",
+  "title": "Centre of pressure apparatus and observations",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "plane_surface_centre_of_pressure",
+    "w": 0.4
+   },
+   {
+    "skill": "centre_of_pressure_measurement",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_f0cb34_94b2c7c4",
+  "course_id": "MEX13",
+  "from_source": "src_f0cb34a85c0f",
+  "title": "Hydrostatic force and torque calculations with results",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "plane_surface_centre_of_pressure",
+    "w": 0.6
+   },
+   {
+    "skill": "centre_of_pressure_measurement",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_eadae6_4c5f7f94",
+  "course_id": "MEX13",
+  "from_source": "src_eadae6f30d5a",
+  "title": "Navier-Stokes Cartesian equations and pressure example",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "differential_mass_momentum",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_eadae6_2f976929",
+  "course_id": "MEX13",
+  "from_source": "src_eadae6f30d5a",
+  "title": "Couette flow velocity and pressure fields",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "couette_flow",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_eadae6_902e46c0",
+  "course_id": "MEX13",
+  "from_source": "src_eadae6f30d5a",
+  "title": "Couette flow wall shear and stress tensor",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "couette_flow",
+    "w": 0.8
+   },
+   {
+    "skill": "newton_viscosity",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_eadae6_cd8a1c77",
+  "course_id": "MEX13",
+  "from_source": "src_eadae6f30d5a",
+  "title": "Rotational viscometer viscosity from torque",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "newton_viscosity",
+    "w": 0.5
+   },
+   {
+    "skill": "couette_flow",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_eadae6_4d1f872e",
+  "course_id": "MEX13",
+  "from_source": "src_eadae6f30d5a",
+  "title": "Plane Poiseuille velocity profile derivation",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "plane_poiseuille_flow",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_eadae6_4ce78d67",
+  "course_id": "MEX13",
+  "from_source": "src_eadae6f30d5a",
+  "title": "Plane Poiseuille flow rate and wall shear",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "plane_poiseuille_flow",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_eadae6_c09c8d73",
+  "course_id": "MEX13",
+  "from_source": "src_eadae6f30d5a",
+  "title": "Oil film falling down a vertical wall",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "differential_mass_momentum",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_eadae6_82b2c26b",
+  "course_id": "MEX13",
+  "from_source": "src_eadae6f30d5a",
+  "title": "Hagen-Poiseuille pipe velocity profile derivation",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "hagen_poiseuille_flow",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex13_eadae6_703292e3",
+  "course_id": "MEX13",
+  "from_source": "src_eadae6f30d5a",
+  "title": "Hagen-Poiseuille flow rate and capillary viscometer",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "hagen_poiseuille_flow",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

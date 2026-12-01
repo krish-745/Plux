@@ -7,15 +7,11 @@
   "credits": 3,
   "topics": [
     {"id": "logic_and_proofs", "name": "Logic and proofs", "source": "syllabus", "children": [
-      {"id": "propositional_logic", "name": "Propositional logic", "children": [
-        {"id": "connectives_truth_tables", "name": "Connectives and truth tables"},
-        {"id": "logical_equivalence", "name": "Laws of logic and logical equivalence", "source": "syllabus", "requires": ["connectives_truth_tables"]},
-        {"id": "rules_of_inference", "name": "Rules of inference", "source": "syllabus", "requires": ["logical_equivalence"]}
-      ]},
-      {"id": "predicate_logic", "name": "Predicates and quantifiers", "source": "syllabus", "children": [
-        {"id": "quantifiers", "name": "Universal and existential quantifiers, negating them", "source": "syllabus", "requires": ["logical_equivalence"]},
-        {"id": "nested_quantifiers", "name": "Nested quantifiers", "requires": ["quantifiers"]}
-      ]}
+      {"id": "connectives_truth_tables", "name": "Connectives and truth tables"},
+      {"id": "logical_equivalence", "name": "Laws of logic and logical equivalence", "source": "syllabus", "requires": ["connectives_truth_tables"]},
+      {"id": "rules_of_inference", "name": "Rules of inference", "source": "syllabus", "requires": ["logical_equivalence"]},
+      {"id": "quantifiers", "name": "Universal and existential quantifiers, negating them", "source": "syllabus", "requires": ["logical_equivalence"]},
+      {"id": "nested_quantifiers", "name": "Nested quantifiers", "requires": ["quantifiers"]}
     ]},
     {"id": "proof_techniques", "name": "Proof techniques", "source": "syllabus", "children": [
       {"id": "direct_contrapositive_proof", "name": "Direct proof and proof by contrapositive", "requires": ["rules_of_inference"]},
@@ -25,12 +21,10 @@
     ]},
     {"id": "sets_relations_functions", "name": "Sets, relations and functions", "source": "syllabus", "children": [
       {"id": "set_operations", "name": "Sets, set operations and Venn diagrams", "source": "syllabus"},
-      {"id": "relations", "name": "Relations", "source": "syllabus", "children": [
-        {"id": "relation_properties", "name": "Reflexive, symmetric, antisymmetric and transitive relations", "requires": ["set_operations"]},
-        {"id": "equivalence_relations", "name": "Equivalence relations and partitions", "requires": ["relation_properties"]},
-        {"id": "partial_orders", "name": "Partial orders, Hasse diagrams and lattices", "requires": ["relation_properties"]},
-        {"id": "relation_closures", "name": "Closures of relations and Warshall's algorithm", "requires": ["relation_properties"]}
-      ]},
+      {"id": "relation_properties", "name": "Reflexive, symmetric, antisymmetric and transitive relations", "requires": ["set_operations"]},
+      {"id": "equivalence_relations", "name": "Equivalence relations and partitions", "requires": ["relation_properties"]},
+      {"id": "partial_orders", "name": "Partial orders, Hasse diagrams and lattices", "requires": ["relation_properties"]},
+      {"id": "relation_closures", "name": "Closures of relations and Warshall's algorithm", "requires": ["relation_properties"]},
       {"id": "functions_discrete", "name": "Injective, surjective, bijective functions and composition", "source": "syllabus", "requires": ["set_operations"]},
       {"id": "countability", "name": "Countable and uncountable sets", "requires": ["functions_discrete"]}
     ]},

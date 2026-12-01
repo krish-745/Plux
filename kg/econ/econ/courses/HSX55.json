@@ -1,0 +1,360 @@
+{
+ "course_id": "HSX55",
+ "course_name": "Labour Economics",
+ "course_type": "DE",
+ "semester": 7,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "labour_employment_unemployment",
+   "name": "Employment and unemployment",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "unemployment_definition"
+    },
+    {
+     "id": "labour_force_participation_rate",
+     "name": "Labour force participation and the employment rate",
+     "source": "syllabus"
+    },
+    {
+     "ref": "unemployment_stylised_facts"
+    }
+   ]
+  },
+  {
+   "id": "labour_demand_marshall_rule",
+   "name": "Labour demand: Marshall's rule",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "labour_derived_demand",
+     "name": "Derived demand for labour",
+     "source": "syllabus",
+     "requires": [
+      "diminishing_marginal_product"
+     ]
+    },
+    {
+     "id": "marshall_rules_derived_demand",
+     "name": "Marshall's rules of derived demand",
+     "source": "syllabus",
+     "requires": [
+      "labour_derived_demand"
+     ]
+    },
+    {
+     "ref": "diminishing_marginal_product"
+    }
+   ]
+  },
+  {
+   "id": "labour_supply_theory",
+   "name": "Labour supply",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "neoclassical_labour_supply_choice",
+     "name": "Consumption-leisure choice under preferences and a time budget constraint",
+     "source": "syllabus",
+     "requires": [
+      "budget_constraint",
+      "utility_maximisation_choice"
+     ]
+    },
+    {
+     "id": "labour_supply_extensive_intensive_margins",
+     "name": "Extensive and intensive margins of labour supply",
+     "source": "syllabus",
+     "requires": [
+      "neoclassical_labour_supply_choice"
+     ]
+    },
+    {
+     "id": "labour_supply_elasticity_estimation",
+     "name": "Estimating the labour supply elasticity",
+     "source": "syllabus",
+     "requires": [
+      "simple_regression_ols",
+      "omitted_variable_bias"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "labour_competitive_and_imperfect_markets",
+   "name": "The competitive labour market and imperfect market structures",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "competitive_labour_market_equilibrium",
+     "name": "Wage and employment in the competitive labour market",
+     "source": "syllabus",
+     "requires": [
+      "perfect_competition_price_taking",
+      "market_equilibrium"
+     ]
+    },
+    {
+     "id": "monopsony_wage_employment",
+     "name": "Monopsony: wages and employment under a single buyer",
+     "source": "syllabus",
+     "requires": [
+      "monopsony_power"
+     ]
+    },
+    {
+     "id": "labour_demand_monopoly_product",
+     "name": "Labour demand of a firm with monopoly power in the product market",
+     "source": "syllabus",
+     "requires": [
+      "monopoly_profit_maximisation"
+     ]
+    },
+    {
+     "id": "union_behaviour_model",
+     "name": "Union behaviour: wage and employment choices",
+     "source": "syllabus",
+     "requires": [
+      "labour_derived_demand",
+      "monopoly_profit_maximisation"
+     ]
+    },
+    {
+     "id": "collective_bargaining_role",
+     "name": "Role of collective bargaining in the labour market",
+     "source": "syllabus",
+     "requires": [
+      "union_behaviour_model"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "labour_human_capital_skill_formation",
+   "name": "Investment in human capital and skill formation",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "education_training_investment",
+     "name": "Investment in education and training",
+     "source": "syllabus"
+    },
+    {
+     "id": "education_signalling_debate",
+     "name": "The signalling debate: education as a signal or as human capital",
+     "source": "syllabus",
+     "requires": [
+      "education_training_investment"
+     ]
+    },
+    {
+     "id": "skill_upgradation_decent_work",
+     "name": "Skill upgradation for decent work and globalisation",
+     "source": "syllabus",
+     "requires": [
+      "education_training_investment"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "labour_wage_dispersion_segmentation",
+   "name": "Wage dispersion, segmented labour markets and efficiency wages",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "wage_dispersion_sources",
+     "name": "Sources of wage dispersion across workers and jobs",
+     "source": "syllabus",
+     "requires": [
+      "education_training_investment"
+     ]
+    },
+    {
+     "id": "dual_labour_market_theory",
+     "name": "Segmented (dual) labour markets",
+     "source": "syllabus"
+    },
+    {
+     "id": "wage_inequality_trends",
+     "name": "Trends in wage inequality",
+     "source": "syllabus",
+     "requires": [
+      "gini_inequality_measure"
+     ]
+    },
+    {
+     "ref": "efficiency_wage_theory"
+    }
+   ]
+  },
+  {
+   "id": "labour_women_discrimination",
+   "name": "Women's participation and discrimination",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "female_participation_trends",
+     "name": "Women's participation in the labour force: trends",
+     "source": "syllabus"
+    },
+    {
+     "id": "female_participation_determinants",
+     "name": "Determinants of women's labour force participation",
+     "source": "syllabus",
+     "requires": [
+      "labour_supply_extensive_intensive_margins"
+     ]
+    },
+    {
+     "id": "taste_based_discrimination",
+     "name": "Taste-based discrimination and its wage effects",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "labour_migration_child_labour",
+   "name": "Labour migration and child labour",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "todaro_migration_model"
+    },
+    {
+     "ref": "migration_networks"
+    },
+    {
+     "id": "child_labour_credit_constraints",
+     "name": "Child labour and credit constraints on families",
+     "source": "syllabus",
+     "requires": [
+      "credit_market_imperfections"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "labour_indian_labour_force",
+   "name": "Characteristics of the Indian labour force",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "india_labour_force_composition",
+     "name": "Composition of the Indian labour force",
+     "source": "syllabus",
+     "requires": [
+      "india_demographic_trends"
+     ]
+    },
+    {
+     "ref": "india_employment_quality"
+    },
+    {
+     "id": "plfs_wage_rate_data",
+     "name": "Wage and wage-rate data from the PLFS",
+     "source": "syllabus",
+     "requires": [
+      "india_unemployment_measurement"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "labour_sector_wages_employment",
+   "name": "Wages and employment in agriculture, industry and services",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "india_structural_change"
+    },
+    {
+     "id": "labour_agriculture_wages_employment",
+     "name": "Wages and employment in agriculture",
+     "source": "syllabus",
+     "requires": [
+      "lewis_dual_economy"
+     ]
+    },
+    {
+     "id": "labour_industry_services_wages_employment",
+     "name": "Wages and employment in industry and services",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "labour_informal_sector",
+   "name": "Importance of the informal sector",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "informal_economy_size_causes"
+    },
+    {
+     "ref": "india_informal_labour_market"
+    },
+    {
+     "ref": "informal_sector_barriers"
+    }
+   ]
+  },
+  {
+   "id": "labour_welfare_policy",
+   "name": "Employment and labour welfare policy",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "price_ceilings_floors"
+    },
+    {
+     "id": "payroll_tax_incidence",
+     "name": "Payroll taxes and their incidence on wages and employment",
+     "source": "syllabus",
+     "requires": [
+      "market_equilibrium"
+     ]
+    },
+    {
+     "id": "social_security_coverage",
+     "name": "Social security in the labour market",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "labour_globalisation_reforms_gig",
+   "name": "Globalisation, labour market reforms and the gig economy",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "globalisation_skill_wage_effects",
+     "name": "Globalisation and the wages of skilled and unskilled labour",
+     "source": "syllabus",
+     "requires": [
+      "stolper_samuelson_effect"
+     ]
+    },
+    {
+     "id": "india_labour_market_reforms",
+     "name": "Labour market reforms and the New Labour Codes",
+     "source": "syllabus",
+     "requires": [
+      "india_1991_reforms"
+     ]
+    },
+    {
+     "id": "gig_economy_platform_work",
+     "name": "The gig economy and platform work",
+     "source": "syllabus",
+     "requires": [
+      "outsourcing_incomplete_contracts"
+     ]
+    }
+   ]
+  }
+ ]
+}

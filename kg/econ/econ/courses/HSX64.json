@@ -1,0 +1,202 @@
+{
+ "course_id": "HSX64",
+ "course_name": "Big Data Analytics",
+ "course_type": "DE",
+ "semester": 7,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "what_is_big_data_preprocessing",
+   "name": "What is Big Data?; Data Pre-processing and Data Visualization",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "big_data_definition",
+     "name": "What makes data big: volume, velocity and variety",
+     "source": "syllabus"
+    },
+    {
+     "id": "open_data_sources",
+     "name": "Open data as a source for economic research",
+     "source": "syllabus"
+    },
+    {
+     "id": "administrative_data_sources",
+     "name": "Administrative data as a source for economic research",
+     "source": "syllabus"
+    },
+    {
+     "id": "real_time_data_sources",
+     "name": "Real-time data streams and their uses",
+     "source": "syllabus"
+    },
+    {
+     "ref": "dav_preprocessing_tasks"
+    },
+    {
+     "ref": "dav_missing_values"
+    },
+    {
+     "ref": "chart_choice_principles"
+    }
+   ]
+  },
+  {
+   "id": "big_data_io_finance_hft",
+   "name": "New Insights into IO, Finance and High-Frequency Trading",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "io_big_data_insights",
+     "name": "Using big data to study industrial organisation",
+     "source": "syllabus"
+    },
+    {
+     "id": "finance_big_data_insights",
+     "name": "Using big data in finance research",
+     "source": "syllabus"
+    },
+    {
+     "id": "high_frequency_trading_data",
+     "name": "High-frequency trading data and its properties",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "big_data_prediction_policy_limits",
+   "name": "Using Big Data for Prediction and Public Policy; Limitations and Concerns",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "big_data_prediction",
+     "name": "Predicting economic outcomes with big data",
+     "source": "syllabus"
+    },
+    {
+     "id": "policy_effectiveness_big_data",
+     "name": "Evaluating economic policy effectiveness with big data",
+     "source": "syllabus"
+    },
+    {
+     "id": "big_data_limitations_concerns",
+     "name": "Limitations and concerns of big data analysis",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "regularization_dimensionality_reduction",
+   "name": "Regularization (LASSO and Ridge Regression); Dimensionality Reduction Techniques",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "ridge_regression_shrinkage",
+     "name": "Ridge regression and coefficient shrinkage",
+     "source": "syllabus",
+     "requires": [
+      "multiple_regression_matrix_fit"
+     ]
+    },
+    {
+     "id": "lasso_variable_selection",
+     "name": "LASSO regression and variable selection",
+     "source": "syllabus",
+     "requires": [
+      "multiple_regression_matrix_fit"
+     ]
+    },
+    {
+     "id": "sparse_models_art_of_sparsity",
+     "name": "The art of sparsity: models that set coefficients to zero",
+     "source": "syllabus",
+     "requires": [
+      "lasso_variable_selection"
+     ]
+    },
+    {
+     "ref": "penalty_choice_cross_validation"
+    },
+    {
+     "ref": "pca_sample_components"
+    }
+   ]
+  },
+  {
+   "id": "forecasting_smoothing_accuracy",
+   "name": "Additive and Multiplicative Models; Exponential Smoothing; Forecasting Accuracy",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "additive_multiplicative_models",
+     "name": "Additive and multiplicative time-series models",
+     "source": "syllabus"
+    },
+    {
+     "id": "exponential_smoothing_methods",
+     "name": "Exponential smoothing techniques",
+     "source": "syllabus"
+    },
+    {
+     "id": "forecast_accuracy_measures",
+     "name": "Forecasting accuracy measures",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "arma_arch_garch_risk",
+   "name": "Auto-regressive and Moving Average Models, ARCH, GARCH; Risk Analysis",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "ar_process"
+    },
+    {
+     "ref": "ma_process"
+    },
+    {
+     "ref": "arch_model"
+    },
+    {
+     "ref": "garch_model"
+    },
+    {
+     "id": "risk_analysis_volatility_forecasts",
+     "name": "Risk analysis from volatility forecasts",
+     "source": "inferred",
+     "requires": [
+      "garch_model"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "supervised_unsupervised_learning",
+   "name": "Supervised Machine Learning; Unsupervised Learning",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "supervised_learning_framework",
+     "name": "Supervised learning: features, labels and predictive models",
+     "source": "syllabus"
+    },
+    {
+     "ref": "ds_gmm"
+    },
+    {
+     "ref": "hierarchical_clustering_linkage"
+    },
+    {
+     "ref": "ds_kmeans"
+    },
+    {
+     "id": "unsupervised_learning_overview",
+     "name": "Unsupervised learning: finding groups without labels",
+     "source": "syllabus"
+    }
+   ]
+  }
+ ]
+}

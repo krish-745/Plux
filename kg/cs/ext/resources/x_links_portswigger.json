@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_portswigger",
+  "name": "portswigger (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:portswigger"
+ },
+ "resources": [
+  {
+   "id": "r_a5fd83d13a49",
+   "title": "PortSwigger Web Security Academy",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://portswigger.net/web-security",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_web_security_xss",
+     "w": 0.3
+    },
+    {
+     "skill": "x_web_security_csrf",
+     "w": 0.3
+    },
+    {
+     "skill": "x_sql_injection",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

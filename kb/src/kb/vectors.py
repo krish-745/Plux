@@ -1,0 +1,208 @@
+"""Vectors for kind B retrieval (kg-retrieval-plan step 6; kb/migrations/013_vectors.sql).
+
+- Every model call goes through LiteLLM, configured only by env vars: EMBEDDING_MODEL (e.g.
+  openrouter/openai/text-embedding-3-large), optional EMBEDDING_DIMENSIONS (cuts the vector, e.g. 1024), and the
+  provider key LLM_API_KEY / LLM_API_BASE. No model names in code.
+- The vectors are made at build time and written as plain JSON to seed_data/vectors/<model>/, apart from the graph
+  seed, so a graph edit doesn't rewrite megabytes of vectors. At runtime only the student's question is embedded.
+- ensure() runs at start-up: it loads the vectors seed for the current model if there is one, then embeds whatever is
+  still missing or stale (its row text changed), in batches committed one at a time, keyed by (model, item, text hash),
+  so a crash or restart carries on where it stopped. Kind A never waits on it; hybrid search uses word match alone until
+  the vectors are there.
+
+Usage: uv run --project kb python -m kb.vectors [--export]   embed what's missing for EMBEDDING_MODEL, then (--export)
+write the vectors seed.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+import os
+import re
+from collections.abc import Callable
+from functools import lru_cache
+from pathlib import Path
+
+log = logging.getLogger("kb.vectors")
+SEED_DIR = Path(__file__).resolve().parents[3] / "seed_data" / "vectors"
+MAX_CHARS = 24_000  # about 6k tokens: under text-embedding-3's 8k input (the longest note is about 11k characters)
+Embed = Callable[[list[str]], list[list[float]]]
+
+
+def model_key(model: str | None = None, dims: int | None = None) -> str:
+    """The name stored in kg_vectors.model: the model without its provider route, and its size, e.g.
+    text-embedding-3-large@768 for openrouter/openai/text-embedding-3-large or openai/text-embedding-3-large. The same
+    model gives the same vectors by any route, so a judge on OpenAI directly finds the seed we made through OpenRouter.
+    shortcut: assumes the last path segment names the model; a provider that renames it (an Azure deployment) misses
+    the seed and embeds at start."""
+    model = model if model is not None else os.environ.get("EMBEDDING_MODEL", "")
+    dims = dims if dims is not None else int(os.environ.get("EMBEDDING_DIMENSIONS") or 0)
+    model = model.rsplit("/", 1)[-1]
+    return f"{model}@{dims}" if model and dims else model
+
+
+def litellm_embed(model: str | None = None, dims: int | None = None) -> Embed:
+    """An Embed that calls EMBEDDING_MODEL through LiteLLM with the LLM_* provider settings."""
+    model = model if model is not None else os.environ.get("EMBEDDING_MODEL", "")
+    dims = dims if dims is not None else int(os.environ.get("EMBEDDING_DIMENSIONS") or 0)
+    if not model:
+        raise RuntimeError("EMBEDDING_MODEL is not set")
+    os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")  # no fetch of the price list (PS section 5)
+
+    def embed(texts: list[str]) -> list[list[float]]:
+        import litellm
+        kw = {"model": model, "input": texts}
+        if dims:
+            kw["dimensions"] = dims
+        if os.environ.get("LLM_API_KEY"):
+            kw["api_key"] = os.environ["LLM_API_KEY"]
+        if os.environ.get("LLM_API_BASE"):
+            kw["api_base"] = os.environ["LLM_API_BASE"]
+        resp = litellm.embedding(**kw)
+        embed.tokens += int(getattr(getattr(resp, "usage", None), "prompt_tokens", 0) or 0)
+        return [d["embedding"] for d in resp.data]
+
+    embed.tokens = 0
+    return embed
+
+
+def sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def to_halfvec(v) -> str:
+    return "[" + ",".join(f"{x:.6g}" for x in v) + "]"
+
+
+def missing(conn, model: str) -> list[tuple[str, str, str]]:
+    """(item_id, text_sha, text) for every searchable item with no vector for `model`, or a stale one."""
+    rows = conn.execute("""SELECT r.item_id, r.row_text, v.text_sha FROM kg_search_rows r
+                           LEFT JOIN kg_vectors v ON v.item_id = r.item_id AND v.model = %s
+                           ORDER BY r.item_id""", (model,)).fetchall()
+    out = []
+    for item, text, have in rows:
+        text = (text or "")[:MAX_CHARS]
+        if text.strip() and have != sha(text):
+            out.append((item, sha(text), text))
+    return out
+
+
+def embed_missing(conn, model: str, embed: Embed, batch: int = 64, stop: Callable[[], bool] | None = None) -> int:
+    """Embed every missing or stale item, `batch` texts per call, committing after each batch. Returns items embedded."""
+    todo = missing(conn, model)
+    done = 0
+    for i in range(0, len(todo), batch):
+        if stop and stop():
+            break
+        part = todo[i:i + batch]
+        vecs = embed([t for _, _, t in part])
+        with conn.cursor() as cur:
+            cur.executemany("""INSERT INTO kg_vectors (model, item_id, text_sha, embedding) VALUES (%s, %s, %s, %s::halfvec)
+                               ON CONFLICT (model, item_id) DO UPDATE SET text_sha = EXCLUDED.text_sha,
+                               embedding = EXCLUDED.embedding""",
+                            [(model, item, s, to_halfvec(v)) for (item, s, _), v in zip(part, vecs, strict=True)])
+        conn.commit()
+        done += len(part)
+        log.info("embedded %d of %d (%s, %s tokens so far)", done, len(todo), model, getattr(embed, "tokens", "?"))
+    return done
+
+
+# --- the vectors seed, plain JSON (PS section 6): seed_data/vectors/<model>/meta.json names the model and how it was
+# made; part-NNN.json files hold rows {"item_id", "text_sha", "embedding": [numbers]}, one row per line, PART rows a file
+# (each file stays far under GitHub's 100 MB). Numbers are written to 5 significant digits, enough to give back the
+# same 2-byte halfvec on load.
+PART = 4000
+
+
+def seed_path(model: str) -> Path:
+    return SEED_DIR / re.sub(r"[^A-Za-z0-9.@-]+", "_", model)
+
+
+def export(conn, model: str, path: Path | None = None) -> int:
+    path = path or seed_path(model)
+    rows = conn.execute("SELECT item_id, text_sha, embedding::text FROM kg_vectors WHERE model = %s ORDER BY item_id",
+                        (model,)).fetchall()
+    path.mkdir(parents=True, exist_ok=True)
+    for old in path.glob("part-*.json"):  # a smaller export leaves no stale part behind
+        old.unlink()
+    for n, i in enumerate(range(0, len(rows), PART)):
+        lines = [f'{{"item_id":{json.dumps(item)},"text_sha":"{s}","embedding":['
+                 + ",".join(f"{float(x):.5g}" for x in emb.strip("[]").split(",")) + "]}"
+                 for item, s, emb in rows[i:i + PART]]
+        (path / f"part-{n:03d}.json").write_bytes(("[\n" + ",\n".join(lines) + "\n]\n").encode("utf-8"))
+    dims = len(rows[0][2].split(",")) if rows else 0
+    meta = {"model": model, "dimensions": dims, "rows": len(rows),
+            "made_by": "uv run --project kb python -m kb.vectors --export (kb/src/kb/vectors.py), EMBEDDING_MODEL and"
+                       " EMBEDDING_DIMENSIONS set, through LiteLLM"}
+    (path / "meta.json").write_bytes((json.dumps(meta, indent=1) + "\n").encode("utf-8"))
+    return len(rows)
+
+
+def load(conn, model: str, path: Path | None = None) -> int:
+    """Load the vectors seed for `model` (only items still in the graph). Returns rows loaded; 0 if there is none."""
+    path = path or seed_path(model)
+    if not (path / "meta.json").exists():
+        return 0
+    if json.loads((path / "meta.json").read_text(encoding="utf-8"))["model"] != model:
+        raise ValueError(f"{path} is not for {model}")
+    rows = [(model, r["item_id"], r["text_sha"], to_halfvec(r["embedding"]))
+            for p in sorted(path.glob("part-*.json")) for r in json.loads(p.read_text(encoding="utf-8"))]
+    with conn.cursor() as cur:
+        cur.execute("CREATE TEMP TABLE _vec (model text, item_id text, text_sha text, embedding text) ON COMMIT DROP")
+        with cur.copy("COPY _vec FROM STDIN") as cp:
+            for r in rows:
+                cp.write_row(r)
+        cur.execute("""INSERT INTO kg_vectors SELECT v.model, v.item_id, v.text_sha, v.embedding::halfvec FROM _vec v
+                       JOIN kg_nodes n ON n.id = v.item_id ON CONFLICT (model, item_id) DO NOTHING""")
+        n = cur.rowcount
+    conn.commit()
+    return n
+
+
+def ensure(conn, embed: Embed | None = None, model: str | None = None, stop: Callable[[], bool] | None = None) -> dict:
+    """Start-up: load the vectors seed for the current model when the table has none for it, then embed what's missing.
+    A judge running the model we tested never embeds anything here: the seed already holds its vectors."""
+    model = model or model_key()
+    if not model:
+        return {"model": None, "loaded": 0, "embedded": 0}
+    have = conn.execute("SELECT EXISTS (SELECT 1 FROM kg_vectors WHERE model = %s)", (model,)).fetchone()[0]
+    loaded = 0 if have else load(conn, model)
+    embedded = embed_missing(conn, model, embed or litellm_embed(), stop=stop)
+    return {"model": model, "loaded": loaded, "embedded": embedded}
+
+
+@lru_cache(maxsize=512)
+def _query_vector(model: str, text: str) -> str | None:
+    return to_halfvec(litellm_embed()([text])[0])
+
+
+_query_embed: Embed | None = None  # tests set a fake
+
+
+def query_vector(text: str) -> tuple[str, str] | None:
+    """(model, vector) for a student's question, or None when there is no embedding model or the call fails. The
+    caller checks that kg_vectors holds this model before using it."""
+    model = model_key()
+    if not model or not text.strip():
+        return None
+    if _query_embed is not None:
+        return model, to_halfvec(_query_embed([text])[0])
+    try:
+        return model, _query_vector(model, text)
+    except Exception:  # noqa: BLE001  the provider is down or over its cap: word match carries on alone
+        log.warning("query embedding failed; word match only", exc_info=True)
+        return None
+
+
+if __name__ == "__main__":
+    import sys
+
+    from kb.db import connect, migrate
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    with connect() as c:
+        migrate(c)
+        print(ensure(c))
+        if "--export" in sys.argv:
+            print("exported", export(c, model_key()), "->", seed_path(model_key()))

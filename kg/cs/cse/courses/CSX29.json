@@ -7,20 +7,16 @@
   "credits": 3,
   "topics": [
     {"id": "oop_classes_objects", "name": "Classes and objects", "source": "syllabus", "children": [
-      {"id": "oop_intro", "name": "Introduction to object-oriented programming", "source": "syllabus", "children": [
-        {"id": "procedural_vs_oop", "name": "Programming paradigms and the benefits of OOP", "source": "syllabus", "requires": ["programming_paradigms_overview"]},
-        {"id": "classes_objects_methods", "name": "Classes, objects and methods", "source": "syllabus", "requires": ["procedural_vs_oop", "c_struct_basics"]}
-      ]},
+      {"id": "procedural_vs_oop", "name": "Programming paradigms and the benefits of OOP", "source": "syllabus", "requires": ["programming_paradigms_overview"]},
+      {"id": "classes_objects_methods", "name": "Classes, objects and methods", "source": "syllabus", "requires": ["procedural_vs_oop", "c_struct_basics"]},
       {"id": "defining_classes", "name": "Defining classes: fields, methods and this", "source": "syllabus", "requires": ["classes_objects_methods"]},
       {"id": "constructors_destructors", "name": "Constructors and destructors", "source": "syllabus", "requires": ["defining_classes"]},
       {"id": "object_lifecycle_memory", "name": "Object lifecycle, heap allocation and garbage collection", "source": "syllabus", "requires": ["constructors_destructors", "c_free_and_leaks"]},
       {"id": "static_members", "name": "Static vs. instance members", "requires": ["defining_classes"]}
     ]},
     {"id": "inheritance_polymorphism", "name": "Inheritance and polymorphism", "source": "syllabus", "children": [
-      {"id": "encapsulation", "name": "Encapsulation and data hiding", "source": "syllabus", "children": [
-        {"id": "access_modifiers", "name": "Access modifiers: public, private, protected", "source": "syllabus", "requires": ["defining_classes"]},
-        {"id": "getters_setters_invariants", "name": "Getters, setters and keeping data valid", "source": "syllabus", "requires": ["access_modifiers"]}
-      ]},
+      {"id": "access_modifiers", "name": "Access modifiers: public, private, protected", "source": "syllabus", "requires": ["defining_classes"]},
+      {"id": "getters_setters_invariants", "name": "Getters, setters and keeping data valid", "source": "syllabus", "requires": ["access_modifiers"]},
       {"id": "inheritance_basics", "name": "Base and derived classes, super calls", "source": "syllabus", "requires": ["access_modifiers", "constructors_destructors"]},
       {"id": "method_overloading", "name": "Method overloading", "source": "syllabus", "requires": ["defining_classes"]},
       {"id": "method_overriding", "name": "Method overriding", "source": "syllabus", "requires": ["inheritance_basics"]},
@@ -33,11 +29,9 @@
     ]},
     {"id": "oo_design", "name": "Object-oriented design principles", "source": "syllabus", "children": [
       {"id": "solid_principles", "name": "SOLID principles", "source": "syllabus", "requires": ["interfaces"]},
-      {"id": "design_patterns", "name": "Design patterns", "source": "syllabus", "children": [
-        {"id": "singleton_pattern", "name": "Singleton", "source": "syllabus", "requires": ["static_members"]},
-        {"id": "factory_pattern", "name": "Factory", "source": "syllabus", "requires": ["interfaces"]},
-        {"id": "observer_pattern", "name": "Observer", "source": "syllabus", "requires": ["interfaces"]}
-      ]},
+      {"id": "singleton_pattern", "name": "Singleton", "source": "syllabus", "requires": ["static_members"]},
+      {"id": "factory_pattern", "name": "Factory", "source": "syllabus", "requires": ["interfaces"]},
+      {"id": "observer_pattern", "name": "Observer", "source": "syllabus", "requires": ["interfaces"]},
       {"id": "uml_class_diagrams", "name": "UML class and sequence diagrams", "source": "syllabus", "requires": ["inheritance_basics"]}
     ]},
     {"id": "oop_exceptions_io", "name": "Exception handling and file I/O", "source": "syllabus", "children": [

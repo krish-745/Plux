@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent  # the code; the graphs are in its subfolders
-GRAPHS = ("cs", "me", "founder", "design", "common")  # founder and design: standalone goal graphs (D016)
+GRAPHS = ("cs", "me", "econ", "founder", "design", "common")  # founder and design: standalone goal graphs (D016)
 # common: kg/common alone, as its own Postgres graph that cs and me load on top of (load it first)
 ROOT = HERE / os.environ.get("FUNDA_GRAPH", "cs")  # the active graph; --graph sets it on the command line
 COMMON = HERE / "common"  # the first year and the IDE/HSS pool: one copy that cs and me both read
@@ -22,7 +22,7 @@ ID = re.compile(r"^[a-z0-9_]+$")
 
 def roots(root=None):
     root = root or ROOT
-    return [root, COMMON] if root.name in ("cs", "me") else [root]
+    return [root, COMMON] if root.name in ("cs", "me", "econ") else [root]
 
 
 def graph_files(pattern, root=None):
@@ -68,6 +68,11 @@ def build(courses):
         for r in n["requires"]:
             if r not in nodes:
                 errors.append(f"{n['id']}: requires unknown node '{r}'")
+    for cid, ts in tops.items():  # course > topic > skill only (tech-1, 2026-11-17: no middle layer)
+        for t in ts:
+            for k in nodes.get(t, {}).get("children", []):
+                if k != t and nodes.get(k, {}).get("children"):  # k == t is a part_of cycle, reported below
+                    errors.append(f"{cid}: '{k}' is a topic inside topic '{t}' (only course > topic > skill)")
     if errors:
         return None, None, None, errors
 
@@ -227,8 +232,8 @@ def program_view(program, graph, ontology, modules):
 def levels(course_ids, graph, modules):
     """The student's three levels: L1 course -> L2 topic (a top-level topic) -> L3 micro-topic (a leaf skill).
 
-    Storage stays the free-depth tree; this is a view of it. Middle groups become section headings inside
-    their L2. A micro-topic shared with another course is one node: its home_course says where it is defined.
+    Storage is the same three levels: build() refuses a topic inside a topic (tech-1, 2026-11-17), so every
+    section heading is null. A micro-topic shared with another course is one node: its home_course says where it is defined.
     Stub courses (no topics) are listed with an empty topics list, so they stay plannable.
     """
     node = {n["id"]: n for n in graph["nodes"]}
@@ -564,6 +569,16 @@ def db_conn():
 
 def main(argv):
     global ROOT
+    if "--load-seed" in argv:  # no JSON, work/ or pipeline needed: seed_data/kg/ holds every graph as plain JSON
+        only = [argv[argv.index("--graph") + 1]] if "--graph" in argv else None  # --graph g: that graph only
+        if only:
+            os.environ["FUNDA_GRAPH"] = only[0]
+        from load_pg import load_seed
+        with db_conn() as conn:
+            counts = load_seed(conn, reset="--reset" in argv, only=only)
+        for g, c in counts.items():
+            print(f"loaded seed {g}: " + ", ".join(f"{k} {v}" for k, v in c.items()))
+        return 0
     if "--graph" not in argv or argv.index("--graph") + 1 >= len(argv) or argv[argv.index("--graph") + 1] not in GRAPHS:
         print(f"--graph {'|'.join(GRAPHS)} is required: each graph builds on its own (D014)", file=sys.stderr)
         return 2
@@ -571,18 +586,11 @@ def main(argv):
     gname, argv = argv[i + 1], argv[:i] + argv[i + 2:]
     os.environ["FUNDA_GRAPH"] = gname  # load_pg (imported below) and pipeline/paths.py read it at import
     ROOT = HERE / gname
-    load_db, reset, export, from_seed = ("--load" in argv, "--reset" in argv, "--export-seed" in argv, "--load-seed" in argv)
-    argv = [a for a in argv if a not in ("--load", "--reset", "--export-seed", "--load-seed")]
-    if reset and not (load_db or from_seed):
+    load_db, reset, export = ("--load" in argv, "--reset" in argv, "--export-seed" in argv)
+    argv = [a for a in argv if a not in ("--load", "--reset", "--export-seed")]
+    if reset and not load_db:
         print("--reset only goes with --load or --load-seed", file=sys.stderr)
         return 2
-    if from_seed:  # no JSON, work/ or pipeline needed: kg/seed/kg.seed.gz holds the whole graph
-        conn = db_conn()
-        from load_pg import load_seed
-        with conn:
-            counts = load_seed(conn, reset=reset)
-        print("loaded seed: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
-        return 0
     courses = [json.loads(p.read_text(encoding="utf-8")) for p in graph_files("*/courses/*.json").values()]
     graph, ontology, modules, errors = build(courses)
     programs = [(p.parent, json.loads(p.read_text(encoding="utf-8"))) for p in sorted(ROOT.glob("*/program.json"))]
@@ -644,12 +652,12 @@ def main(argv):
         with db_conn() as conn:
             counts = load(conn, data, sources + xsources, reset)
         print("loaded: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
-    if export:  # after a load: write kg/seed/kg.seed.gz from the database
+    if export:  # after a load: write seed_data/kg/ (every loaded graph, plain JSON) from the database
         from load_pg import SEED, export_seed
         with db_conn() as conn:
             counts = export_seed(conn)
-        print(f"seed: {SEED.relative_to(HERE.parent)} ({SEED.stat().st_size / 1e6:.1f} MB): "
-              + ", ".join(f"{k} {v}" for k, v in counts.items()))
+        print(f"seed: {SEED.relative_to(HERE.parent)} ({sum(p.stat().st_size for p in SEED.rglob('*.json')) / 1e6:.1f} MB): "
+              + "; ".join(f"{g} {c['kg_nodes']} nodes, {c['kg_edges']} edges" for g, c in counts.items()))
     return 0
 
 

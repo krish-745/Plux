@@ -1,0 +1,57 @@
+{
+ "course": {
+  "id": "x_annotated_transformer_annotated_transformer",
+  "name": "The Annotated Transformer (Harvard NLP)",
+  "url": null,
+  "licence": null,
+  "item": "annotated_transformer:annotated-transformer"
+ },
+ "resources": [
+  {
+   "id": "r_f253666294cb",
+   "title": "README",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/harvardnlp/annotated-transformer/blob/debc9fd747bb2123160a98046ad1c2d4da44a567/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f253666294cb",
+   "covers": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.5
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9562df56fc29",
+   "title": "the annotated transformer",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/harvardnlp/annotated-transformer/blob/debc9fd747bb2123160a98046ad1c2d4da44a567/the_annotated_transformer.py",
+   "licence": "MIT",
+   "from_source": "xsrc_9562df56fc29",
+   "covers": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.6
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

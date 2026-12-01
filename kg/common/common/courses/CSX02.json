@@ -20,16 +20,12 @@
       {"id": "c_type_conversion", "name": "Implicit type conversion and explicit casts", "requires": ["c_data_types"]}
     ]},
     {"id": "c_control_flow", "name": "Control and iterative statements", "source": "syllabus", "children": [
-      {"id": "c_conditionals", "name": "Conditional statements", "children": [
-        {"id": "c_if_else", "name": "if, else-if and nested if", "requires": ["c_relational_logical_operators"]},
-        {"id": "c_switch", "name": "switch-case and fall-through", "requires": ["c_if_else"]}
-      ]},
-      {"id": "c_loops", "name": "Loops", "children": [
-        {"id": "c_while_do_while", "name": "while and do-while loops", "requires": ["c_relational_logical_operators"]},
-        {"id": "c_for_loop", "name": "for loops", "requires": ["c_while_do_while"]},
-        {"id": "c_break_continue", "name": "break and continue", "requires": ["c_for_loop"]},
-        {"id": "c_nested_loops", "name": "Nested loops", "requires": ["c_for_loop"]}
-      ]}
+      {"id": "c_if_else", "name": "if, else-if and nested if", "requires": ["c_relational_logical_operators"]},
+      {"id": "c_switch", "name": "switch-case and fall-through", "requires": ["c_if_else"]},
+      {"id": "c_while_do_while", "name": "while and do-while loops", "requires": ["c_relational_logical_operators"]},
+      {"id": "c_for_loop", "name": "for loops", "requires": ["c_while_do_while"]},
+      {"id": "c_break_continue", "name": "break and continue", "requires": ["c_for_loop"]},
+      {"id": "c_nested_loops", "name": "Nested loops", "requires": ["c_for_loop"]}
     ]},
     {"id": "c_functions", "name": "Functions", "source": "syllabus", "children": [
       {"id": "c_function_definition_call", "name": "Function prototype, definition, call and return", "requires": ["c_program_structure"]},

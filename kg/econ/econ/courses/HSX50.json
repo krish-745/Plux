@@ -1,0 +1,321 @@
+{
+ "course_id": "HSX50",
+ "course_name": "Critical Economic Reading and Seminar",
+ "course_type": "Core",
+ "semester": 6,
+ "ltpc": "3-3-0-6",
+ "credits": 6,
+ "topics": [
+  {
+   "id": "econ_seminal_works_critique",
+   "name": "Critical evaluation of seminal works",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "seminal_central_question",
+     "name": "Identifying the central question and claim of an economics paper",
+     "source": "inferred",
+     "requires": [
+      "reading_comprehension"
+     ]
+    },
+    {
+     "id": "seminal_argument_structure",
+     "name": "Mapping a paper's premises, evidence and conclusion",
+     "source": "inferred",
+     "requires": [
+      "seminal_central_question"
+     ]
+    },
+    {
+     "id": "seminal_historical_context",
+     "name": "Placing a paper in the debate of its time",
+     "source": "inferred"
+    },
+    {
+     "id": "seminal_critical_evaluation",
+     "name": "Critical evaluation of a seminal economics work",
+     "source": "syllabus",
+     "requires": [
+      "seminal_argument_structure"
+     ]
+    },
+    {
+     "id": "seminal_counter_argument",
+     "name": "Stating the strongest counter-argument to a paper",
+     "source": "inferred",
+     "requires": [
+      "seminal_argument_structure"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "econ_empirical_reading",
+   "name": "Reading empirical economics",
+   "source": "inferred",
+   "children": [
+    {
+     "id": "empirical_regression_table",
+     "name": "Reading a regression table: coefficients and standard errors",
+     "source": "inferred",
+     "requires": [
+      "confidence_intervals"
+     ]
+    },
+    {
+     "id": "empirical_hypothesis_tests",
+     "name": "Judging whether a published estimate is statistically significant",
+     "source": "inferred",
+     "requires": [
+      "hypotheses_errors"
+     ]
+    },
+    {
+     "id": "empirical_identification_strategy",
+     "name": "Identification strategy: what makes a comparison causal",
+     "source": "inferred",
+     "requires": [
+      "empirical_regression_table"
+     ]
+    },
+    {
+     "id": "empirical_omitted_variable_bias",
+     "name": "Recognising omitted-variable bias in a paper",
+     "source": "inferred",
+     "requires": [
+      "empirical_identification_strategy"
+     ]
+    },
+    {
+     "id": "empirical_robustness_checks",
+     "name": "Assessing whether robustness checks answer the main worry",
+     "source": "inferred",
+     "requires": [
+      "empirical_identification_strategy"
+     ]
+    },
+    {
+     "id": "empirical_data_sample",
+     "name": "Checking a paper's data and sample construction",
+     "source": "inferred"
+    },
+    {
+     "id": "empirical_evidence_strength",
+     "name": "Judging the strength of empirical evidence and its limits",
+     "source": "inferred",
+     "requires": [
+      "empirical_robustness_checks"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "econ_model_reading",
+   "name": "Reading economic models",
+   "source": "inferred",
+   "children": [
+    {
+     "id": "model_assumptions_scope",
+     "name": "Reading a model's assumptions and what they rule out",
+     "source": "inferred"
+    },
+    {
+     "id": "model_optimisation_first_order",
+     "name": "First-order conditions of a constrained optimisation problem",
+     "source": "inferred",
+     "requires": [
+      "lagrange_multipliers"
+     ]
+    },
+    {
+     "id": "model_comparative_statics",
+     "name": "Comparative statics: how an equilibrium shifts when a parameter changes",
+     "source": "inferred",
+     "requires": [
+      "partial_derivatives",
+      "model_optimisation_first_order"
+     ]
+    },
+    {
+     "id": "model_testable_predictions",
+     "name": "Turning a model's prediction into a testable claim",
+     "source": "inferred",
+     "requires": [
+      "model_comparative_statics"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "econ_seminar_leadership",
+   "name": "Leading a seminar",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "seminar_plan_session",
+     "name": "Planning a seminar session around one reading",
+     "source": "syllabus"
+    },
+    {
+     "id": "seminar_facilitate_participation",
+     "name": "Facilitating discussion so every student takes part",
+     "source": "syllabus",
+     "requires": [
+      "active_listening"
+     ]
+    },
+    {
+     "id": "seminar_probing_questions",
+     "name": "Asking probing follow-up questions",
+     "source": "inferred"
+    },
+    {
+     "id": "seminar_summarise_debate",
+     "name": "Summarising a debate and naming its open questions",
+     "source": "inferred",
+     "requires": [
+      "summarisation_precis"
+     ]
+    },
+    {
+     "ref": "presentations"
+    }
+   ]
+  },
+  {
+   "id": "econ_group_meaning_making",
+   "name": "Group discussion and shared meaning",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "group_discussions"
+    },
+    {
+     "id": "group_shared_purpose",
+     "name": "Building a shared purpose for a seminar group",
+     "source": "syllabus"
+    },
+    {
+     "id": "group_evidence_disagreement",
+     "name": "Disagreeing with a peer on the evidence, not the person",
+     "source": "inferred",
+     "requires": [
+      "empirical_evidence_strength"
+     ]
+    },
+    {
+     "id": "group_counter_example",
+     "name": "Answering a peer's claim with a specific counter-example",
+     "source": "inferred"
+    },
+    {
+     "id": "group_peer_feedback",
+     "name": "Giving peer feedback on an argument",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "econ_higher_order_thinking",
+   "name": "Analysis, application and creation",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "hot_analyse_argument",
+     "name": "Analysing an economic argument into its parts",
+     "source": "syllabus",
+     "requires": [
+      "seminal_argument_structure"
+     ]
+    },
+    {
+     "id": "hot_apply_concept",
+     "name": "Applying an economic idea to a new case",
+     "source": "syllabus",
+     "requires": [
+      "hot_analyse_argument"
+     ]
+    },
+    {
+     "id": "hot_create_question",
+     "name": "Creating an original research question from a reading",
+     "source": "syllabus",
+     "requires": [
+      "seminal_central_question"
+     ]
+    },
+    {
+     "id": "hot_compare_papers",
+     "name": "Comparing two papers that answer the same question",
+     "source": "inferred",
+     "requires": [
+      "hot_analyse_argument"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "econ_seminar_writing",
+   "name": "Writing about economics",
+   "source": "inferred",
+   "children": [
+    {
+     "id": "writing_literature_review",
+     "name": "Writing a literature review",
+     "source": "inferred",
+     "requires": [
+      "research_proposals_abstracts",
+      "hot_compare_papers"
+     ]
+    },
+    {
+     "id": "writing_paper_critique",
+     "name": "Writing a one-page critique of a paper",
+     "source": "inferred",
+     "requires": [
+      "seminal_critical_evaluation"
+     ]
+    },
+    {
+     "id": "writing_paper_abstract",
+     "name": "Writing an abstract of an economics paper",
+     "source": "inferred",
+     "requires": [
+      "research_proposals_abstracts"
+     ]
+    },
+    {
+     "id": "writing_evidence_vs_opinion",
+     "name": "Separating evidence from opinion in one's own writing",
+     "source": "inferred",
+     "requires": [
+      "empirical_evidence_strength"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "econ_reflective_learning",
+   "name": "Reflecting on learning in the seminar",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "reflect_unsettled_assumptions",
+     "name": "Noticing when a reading unsettles an old assumption",
+     "source": "syllabus"
+    },
+    {
+     "id": "reflect_learning_journal",
+     "name": "Tracking one's own reading progress across weeks",
+     "source": "inferred"
+    },
+    {
+     "id": "reflect_course_design_feedback",
+     "name": "Giving structured feedback on a course design",
+     "source": "syllabus"
+    }
+   ]
+  }
+ ]
+}

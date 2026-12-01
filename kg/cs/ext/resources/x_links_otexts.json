@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_links_otexts",
+  "name": "otexts (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:otexts"
+ },
+ "resources": [
+  {
+   "id": "r_a5c6b25b3131",
+   "title": "Forecasting: Principles and Practice, 3rd ed.",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://otexts.com/fpp3/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_time_series_arima",
+     "w": 0.4
+    },
+    {
+     "skill": "x_time_series_seasonality",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

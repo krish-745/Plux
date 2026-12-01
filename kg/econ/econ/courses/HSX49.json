@@ -1,0 +1,252 @@
+{
+ "course_id": "HSX49",
+ "course_name": "Environmental Economics",
+ "course_type": "Core",
+ "semester": 6,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "climate_change_theories_env_econ",
+   "name": "Climate change and the theories of environmental economics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "climate_change_international_issue",
+     "name": "Climate change as an international issue",
+     "source": "syllabus"
+    },
+    {
+     "id": "climate_change_national_issue",
+     "name": "Climate change as a national issue",
+     "source": "syllabus"
+    },
+    {
+     "id": "env_goods_demand_supply",
+     "name": "Demand and supply of environmental goods",
+     "source": "syllabus",
+     "requires": [
+      "demand_curve",
+      "supply_curve"
+     ]
+    },
+    {
+     "ref": "market_failure_causes"
+    },
+    {
+     "ref": "externalities_inefficiency"
+    }
+   ]
+  },
+  {
+   "id": "climate_policy_cooperation",
+   "name": "Climate policy cooperation",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "noncooperative_games_definition"
+    },
+    {
+     "id": "prisoners_dilemma_climate",
+     "name": "Prisoner's dilemma in climate agreements",
+     "source": "syllabus",
+     "requires": [
+      "nash_equilibrium",
+      "collusion_prisoners_dilemma"
+     ]
+    },
+    {
+     "id": "free_riding_climate",
+     "name": "Free-riding on climate abatement",
+     "source": "syllabus",
+     "requires": [
+      "public_goods_nonrival_nonexcludable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "climate_efficiency_social_cost",
+   "name": "Economic efficiency, abatement costs and the social cost of carbon",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "economic_efficiency_climate",
+     "name": "Economic efficiency of climate policy",
+     "source": "syllabus",
+     "requires": [
+      "pareto_efficiency",
+      "social_optimum_concept"
+     ]
+    },
+    {
+     "id": "carbon_abatement_cost",
+     "name": "Carbon abatement costs",
+     "source": "syllabus",
+     "requires": [
+      "cost_concepts"
+     ]
+    },
+    {
+     "id": "social_cost_of_carbon",
+     "name": "Social cost of carbon",
+     "source": "syllabus",
+     "requires": [
+      "externalities_inefficiency",
+      "carbon_abatement_cost"
+     ]
+    },
+    {
+     "id": "discounting_climate",
+     "name": "Discounting future costs and benefits",
+     "source": "syllabus",
+     "requires": [
+      "social_cost_of_carbon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "climate_policy_process",
+   "name": "Climate change policy process",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "cc_policy_process_elements",
+     "name": "Elements of the climate change policy process",
+     "source": "syllabus"
+    },
+    {
+     "id": "non_state_actors",
+     "name": "Non-state actors in climate policy",
+     "source": "syllabus",
+     "requires": [
+      "cc_policy_process_elements"
+     ]
+    },
+    {
+     "id": "policy_agenda_climate",
+     "name": "Getting climate change on the policy agenda",
+     "source": "syllabus",
+     "requires": [
+      "cc_policy_process_elements"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "climate_impacts_equity",
+   "name": "Economic impacts, compensation and environmental equity",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "loss_damage_compensation",
+     "name": "Compensation for loss and damage",
+     "source": "syllabus"
+    },
+    {
+     "id": "economic_impacts_climate",
+     "name": "Economic impacts of climate change",
+     "source": "syllabus"
+    },
+    {
+     "id": "economic_incidence",
+     "name": "Economic incidence of climate policy",
+     "source": "syllabus",
+     "requires": [
+      "price_elasticity_demand",
+      "supply_curve"
+     ]
+    },
+    {
+     "id": "environmental_justice",
+     "name": "Environmental justice",
+     "source": "syllabus"
+    },
+    {
+     "id": "residential_sorting",
+     "name": "Residential sorting by income and environmental quality",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "climate_policy_instruments",
+   "name": "Policy instruments: carbon tax, cap-and-trade and induced innovation",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "cost_effectiveness_policy",
+     "name": "Cost-effectiveness of climate policies",
+     "source": "syllabus",
+     "requires": [
+      "cost_concepts"
+     ]
+    },
+    {
+     "id": "pigouvian_tax_externality",
+     "name": "Pigouvian tax set at the external damage",
+     "source": "inferred",
+     "requires": [
+      "externalities_inefficiency"
+     ]
+    },
+    {
+     "id": "carbon_tax",
+     "name": "Carbon tax",
+     "source": "syllabus",
+     "requires": [
+      "pigouvian_tax_externality",
+      "comparative_statics"
+     ]
+    },
+    {
+     "id": "cap_and_trade",
+     "name": "Cap-and-trade permit markets",
+     "source": "syllabus",
+     "requires": [
+      "market_equilibrium"
+     ]
+    },
+    {
+     "id": "induced_innovation",
+     "name": "Induced innovation under climate policy",
+     "source": "syllabus",
+     "requires": [
+      "carbon_tax"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "climate_regulation_policy_failure",
+   "name": "Regulations and why climate policies fail",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "command_and_control_vs_market",
+     "name": "Command-and-control regulation versus market-based instruments",
+     "source": "syllabus",
+     "requires": [
+      "government_and_markets"
+     ]
+    },
+    {
+     "id": "cop24_outcomes",
+     "name": "COP-24 climate outcomes",
+     "source": "syllabus"
+    },
+    {
+     "id": "green_credit",
+     "name": "Green credit",
+     "source": "syllabus"
+    },
+    {
+     "id": "why_climate_policies_fail",
+     "name": "Why climate policies fail",
+     "source": "syllabus"
+    }
+   ]
+  }
+ ]
+}

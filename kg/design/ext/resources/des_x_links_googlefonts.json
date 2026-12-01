@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "des_x_links_googlefonts",
+  "name": "googlefonts (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:googlefonts"
+ },
+ "resources": [
+  {
+   "id": "des_r_cac4df7666bc",
+   "title": "Google Fonts Knowledge",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://fonts.google.com/knowledge",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_font_pairing",
+     "w": 0.4
+    },
+    {
+     "skill": "des_typography_readability",
+     "w": 0.3
+    },
+    {
+     "skill": "des_type_scale",
+     "w": 0.2
+    },
+    {
+     "skill": "des_size_and_weight",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

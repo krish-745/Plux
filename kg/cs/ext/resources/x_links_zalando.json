@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_links_zalando",
+  "name": "zalando (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:zalando"
+ },
+ "resources": [
+  {
+   "id": "r_266b9898fad6",
+   "title": "Zalando RESTful API Guidelines",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://opensource.zalando.com/restful-api-guidelines/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    },
+    {
+     "skill": "x_api_versioning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

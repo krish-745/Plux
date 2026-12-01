@@ -396,12 +396,12 @@
      "w": 0.3
     },
     {
-     "skill": "des_screen_readers",
-     "w": 0.2
-    },
-    {
      "skill": "des_wcag_guidelines",
      "w": 0.3
+    },
+    {
+     "skill": "des_screen_readers",
+     "w": 0.2
     }
    ],
    "review": {

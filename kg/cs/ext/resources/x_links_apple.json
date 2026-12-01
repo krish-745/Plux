@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_apple",
+  "name": "apple (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:apple"
+ },
+ "resources": [
+  {
+   "id": "r_ad0dee3e0bd9",
+   "title": "Apple SwiftUI tutorials",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://developer.apple.com/tutorials/swiftui",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_ios_swift",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

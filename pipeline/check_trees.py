@@ -89,7 +89,7 @@ def main(argv):
     except Exception as e:
         print(f"FAIL build crashed with these trees ({', '.join(cands)}): {type(e).__name__}: {e}")
         return 1
-    known = {norm(n["name"]): n["id"] for n in graph["nodes"] if n["is_leaf"]}
+    known = {norm(n["name"]): n["id"] for n in graph["nodes"] if n["is_leaf"]} if graph else {}  # build errors: no graph
     others = other_graph_ids()
     ok = []
     for cid, c in cands.items():

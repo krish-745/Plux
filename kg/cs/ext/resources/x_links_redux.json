@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_redux",
+  "name": "redux (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:redux"
+ },
+ "resources": [
+  {
+   "id": "r_365d51f0c2c7",
+   "title": "Redux documentation",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://redux.js.org/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_state_management_redux",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_links_udlbook",
+  "name": "udlbook (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:udlbook"
+ },
+ "resources": [
+  {
+   "id": "r_89f1dc0f03a7",
+   "title": "Understanding Deep Learning (Simon Prince)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://udlbook.github.io/udlbook/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.4
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from functools import lru_cache
 
 from prototype.api import db, sources
@@ -250,9 +251,15 @@ def find_skills(graph: str | list[str], text: str, limit: int = 5, config: str |
         return [{**dict(r), "rank": float(r["rank"])} for r in cur.fetchall()]
 
 
-def find_skill(graph: str | list[str], text: str) -> str | None:
-    rows = find_skills(graph, text, 1)
-    return rows[0]["id"] if rows else None
+# ---------------- Search over all three levels: the kb version ----------------
+# find_nodes, resolve, skills_under and find_skill live in kb/src/kb/retrieve.py (one copy): L1/L2/L3 rows from the
+# kg_search_rows view (kb/migrations/013_vectors.sql), keyword + vectors fused by RRF once vectors exist. kb reads
+# through the prototype's per-thread cursor (kb.db.use_cursor), so both use the prototype's database.
+sys.path.insert(0, str(ROOT / "kb" / "src"))
+from kb import db as _kb_db, retrieve as _kb  # noqa: E402
+
+_kb_db.use_cursor(db.cursor)
+find_nodes, resolve, skills_under, find_skill = _kb.find_nodes, _kb.resolve, _kb.skills_under, _kb.find_skill
 
 
 # ---------------- L6: course facts ----------------
@@ -343,10 +350,12 @@ def asks_past_questions(text: str) -> bool:
     return bool(_PAST.search(text or ""))
 
 
-def past_questions(graph: str | list[str], skill: str, limit: int = 6) -> list[dict]:
-    """Past papers on a skill: pyq, tutorial and assignment questions only, each with its exam and year as a Source."""
+def past_questions(graph: str | list[str], skill: str | list[str], limit: int = 6) -> list[dict]:
+    """Past papers on a skill, or on several (a topic's): pyq, tutorial and assignment questions only, each with its
+    exam and year as a Source."""
     graphs = [graph] if isinstance(graph, str) else list(graph)
-    rows = merge([questions_for(g, skill, limit=limit * 3) for g in graphs])
+    skills = [skill] if isinstance(skill, str) else list(skill)
+    rows = merge([questions_for(g, s, limit=limit * 3) for g in graphs for s in skills])
     keep = [r for r in rows if r["source"] in ("pyq", "tutorial", "assignment")]
     return keep[:limit]
 
@@ -358,17 +367,17 @@ def fact_answer(student, text: str) -> dict | None:
     Code only: no model words these. {'intent', 'text', 'sources', 'cites'}."""
     graphs = graphs_for(student)
     if asks_past_questions(text):
-        hit = find_skills(graphs, re.sub(_PAST, " ", text), 1)
-        if not hit:
+        hit = resolve(graphs, re.sub(_PAST, " ", text))  # a topic's name gives questions on all its skills
+        if not hit or not hit["skills"]:
             return {"intent": "past_questions", "sources": [], "cites": [],
                     "text": "I can't tell which topic you mean, so I won't guess. Name the topic and I'll look for past questions."}
-        qs = past_questions(graphs, hit[0]["id"], 5)
+        qs = past_questions(graphs, hit["skills"], 5)
         if not qs:
             return {"intent": "past_questions", "sources": [], "cites": [],
-                    "text": f"I don't have past-paper questions on {hit[0]['name']} on file."}
+                    "text": f"I don't have past-paper questions on {hit['name']} on file."}
         srcs = sources.flatten([s for q in qs for s in q["sources"]])
         return {"intent": "past_questions", "sources": srcs, "cites": [],
-                "text": f"Past questions on {hit[0]['name']}: " + "; ".join(s["label"] for s in srcs) + ". Open the topic page to try them."}
+                "text": f"Past questions on {hit['name']}: " + "; ".join(s["label"] for s in srcs) + ". Open the topic page to try them."}
     cf = course_facts(graphs, text)
     if cf:
         return {"intent": "course_facts", "text": cf["text"], "sources": cf["sources"], "cites": [cf["course"]["course_code"]]}
@@ -396,3 +405,26 @@ def skill_graph(skill: str) -> str | None:
         cur.execute("SELECT graph FROM kg_nodes WHERE id = %s AND kind = 'skill'", (skill,))
         r = cur.fetchone()
     return r["graph"] if r else None
+
+
+def embed_on_start() -> dict:
+    """First start, in a background thread: load the vectors seed for EMBEDDING_MODEL (seed_data/vectors/<model>/), then
+    embed only the rows it lacks (an admin rename, a new skill) through LiteLLM. Search runs on word match alone until
+    vectors exist, so nothing waits on this; with no EMBEDDING_MODEL it does nothing. A failure is logged, never raised."""
+    import logging
+
+    import psycopg
+
+    from kb import vectors
+    from prototype.api.config import get_p1_settings
+
+    if not vectors.model_key():
+        return {"model": None}
+    try:
+        with psycopg.connect(get_p1_settings().database_url) as conn:  # tuple rows: kb.vectors reads r[0]
+            out = vectors.ensure(conn)
+        logging.getLogger(__name__).info("vectors ready: %s", out)
+        return out
+    except Exception:  # noqa: BLE001  no key, provider down, over the cap: word match carries on
+        logging.getLogger(__name__).warning("embedding on start failed; search stays on word match", exc_info=True)
+        return {"model": vectors.model_key(), "error": True}

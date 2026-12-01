@@ -1,0 +1,788 @@
+[
+ {
+  "id": "n_hsx36_abe33d_92e4521b",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Economics basics, utility and indifference curves",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "positive_normative_economics",
+    "w": 0.3
+   },
+   {
+    "skill": "utility_function",
+    "w": 0.4
+   },
+   {
+    "skill": "marginal_utility",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_3d84ed06",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Utility maximisation with a Lagrangian",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "utility_maximisation_choice",
+    "w": 0.6
+   },
+   {
+    "skill": "demand_curve",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_b5d03306",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Cobb-Douglas demand from the Lagrangian",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "utility_maximisation_choice",
+    "w": 0.6
+   },
+   {
+    "skill": "shift_vs_movement_demand",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_1df3f4d4",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Perfect substitutes and perfect complements",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "utility_function",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_47b89b4f",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Concave and convex functions, Hessian tests",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_3192097e",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Bordered Hessian for constrained optimisation",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "utility_maximisation_choice",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_5880e6a7",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Quasi-concavity of utility functions",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "utility_function",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_84a3379f",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Elasticity of demand and its measures",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "price_elasticity_demand",
+    "w": 0.5
+   },
+   {
+    "skill": "normal_inferior_goods",
+    "w": 0.25
+   },
+   {
+    "skill": "demand_determinants",
+    "w": 0.25
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_375dc6d5",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Kinked budget line under a subsidy",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "budget_constraint",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_a3f361ca",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Compensated demand from expenditure minimisation",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "demand_curve",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_14f1d34c",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Cash subsidy and income offer curves",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "normal_inferior_goods",
+    "w": 0.455
+   },
+   {
+    "skill": "budget_constraint",
+    "w": 0.273
+   },
+   {
+    "skill": "income_elasticity_demand",
+    "w": 0.273
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_ef3b0abd",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Weak axiom of revealed preference",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "revealed_preference_warp",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_11ced03a",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Hicks substitution and income effects",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "consumer_surplus",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_b940af3a",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Opportunity cost and non-crossing indifference curves",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "budget_constraint",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_c0e68509",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Special preferences: quasi-linear and Cobb-Douglas",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "utility_function",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_e493eaa2",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Homothetic preferences, Giffen goods and substitutes",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "normal_inferior_goods",
+    "w": 0.4
+   },
+   {
+    "skill": "demand_determinants",
+    "w": 0.3
+   },
+   {
+    "skill": "revealed_preference_warp",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_e4585eba",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Mathematical form of revealed preference",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "revealed_preference_warp",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_fd71d2a2",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Price consumption curve and market equilibrium",
+  "pages": [
+   29
+  ],
+  "covers": [
+   {
+    "skill": "market_equilibrium",
+    "w": 0.4
+   },
+   {
+    "skill": "normal_inferior_goods",
+    "w": 0.2
+   },
+   {
+    "skill": "production_function",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_00ca9c18",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Law of variable proportions: total, average, marginal product",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "diminishing_marginal_product",
+    "w": 0.6
+   },
+   {
+    "skill": "production_function",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_b77f4346",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Short-run cost curves and returns to scale",
+  "pages": [
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "cost_concepts",
+    "w": 0.5
+   },
+   {
+    "skill": "u_shaped_cost_curves",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_16e1662c",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Market structures and monopoly profit maximisation",
+  "pages": [
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "profit_maximisation_rule",
+    "w": 0.4
+   },
+   {
+    "skill": "producer_surplus",
+    "w": 0.3
+   },
+   {
+    "skill": "supply_curve",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_414a08a9",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Monopoly MR equals MC and elasticity",
+  "pages": [
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "profit_maximisation_rule",
+    "w": 0.5
+   },
+   {
+    "skill": "price_elasticity_demand",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_6d6b1c54",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Deadweight loss from monopoly",
+  "pages": [
+   37
+  ],
+  "covers": [
+   {
+    "skill": "consumer_surplus",
+    "w": 0.3
+   },
+   {
+    "skill": "producer_surplus",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_3eb31a1f",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Price discrimination and marginal revenue elasticity",
+  "pages": [
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "elasticity_total_revenue",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_0e25d76f",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Isoquants, MRTS and stages of production",
+  "pages": [
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "production_function",
+    "w": 0.4
+   },
+   {
+    "skill": "diminishing_marginal_product",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_7bf1e6e5",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Constrained output and cost optimisation",
+  "pages": [
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "profit_maximisation_rule",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_22b0e96c",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Cost functions and perfect competition assumptions",
+  "pages": [
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "cost_concepts",
+    "w": 0.4
+   },
+   {
+    "skill": "profit_maximisation_rule",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_cd4a9651",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Price-taking firm: AR, MR and profit",
+  "pages": [
+   46
+  ],
+  "covers": [
+   {
+    "skill": "profit_maximisation_rule",
+    "w": 0.4
+   },
+   {
+    "skill": "cost_concepts",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_cd526f5f",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Barriers to entry and natural monopoly",
+  "pages": [
+   47
+  ],
+  "covers": [
+   {
+    "skill": "price_elasticity_demand",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_f9b5d320",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Isoquant properties and cost curve example",
+  "pages": [
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "production_function",
+    "w": 0.3
+   },
+   {
+    "skill": "cost_concepts",
+    "w": 0.3
+   },
+   {
+    "skill": "u_shaped_cost_curves",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_52bebfd2",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Giffen and Veblen goods, elasticity",
+  "pages": [
+   50
+  ],
+  "covers": [
+   {
+    "skill": "normal_inferior_goods",
+    "w": 0.3
+   },
+   {
+    "skill": "price_elasticity_demand",
+    "w": 0.3
+   },
+   {
+    "skill": "revealed_preference_warp",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_c9121863",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Monopoly short-run profit regions",
+  "pages": [
+   51
+  ],
+  "covers": [
+   {
+    "skill": "profit_maximisation_rule",
+    "w": 0.6
+   },
+   {
+    "skill": "cost_concepts",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_ba0569bf",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Competitive firm short-run price and output",
+  "pages": [
+   52
+  ],
+  "covers": [
+   {
+    "skill": "profit_maximisation_rule",
+    "w": 0.4
+   },
+   {
+    "skill": "market_equilibrium",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

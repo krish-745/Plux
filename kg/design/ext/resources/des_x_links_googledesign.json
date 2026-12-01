@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "des_x_links_googledesign",
+  "name": "googledesign (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:googledesign"
+ },
+ "resources": [
+  {
+   "id": "des_r_0aba70af5993",
+   "title": "Google Design library",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://design.google/library",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_decisions_and_trade_offs",
+     "w": 0.5
+    },
+    {
+     "skill": "des_design_thinking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

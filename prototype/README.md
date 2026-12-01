@@ -14,7 +14,7 @@ The plan is `docs/architecture/PrototypePlan_v1.md`.
 
 ## Run it
 
-You need Docker, and `prototype/.env` with `LLM_MODEL` and `LLM_API_KEY` (the block is in the plan, section 1). Tested with `LLM_MODEL=openrouter/openai/gpt-6-luna`; any LiteLLM model works (the door drops parameters a model rejects). `EMBEDDING_MODEL` (optional, for vector search) works with the same key, e.g. `openrouter/openai/text-embedding-3-small`. Model calls can be faked offline with `LLM_FAKE=1`.
+You need Docker, and `prototype/.env` with `LLM_MODEL` and `LLM_API_KEY` (the block is in the plan, section 1). Tested with `LLM_MODEL=openrouter/openai/gpt-6-luna`; any LiteLLM model works (the door drops parameters a model rejects). `EMBEDDING_MODEL=openrouter/openai/text-embedding-3-large` with `EMBEDDING_DIMENSIONS=768` (optional, for vector search) works with the same key: the vectors for that model ship as plain JSON in `seed_data/vectors/text-embedding-3-large@768/` and load on first start (`openai/text-embedding-3-large` finds them too), so only rows added or renamed since then are embedded. Without it, search runs on word match alone. Model calls can be faked offline with `LLM_FAKE=1`.
 
 ```sh
 docker compose up --build   # at the repo root: the PS's single command (it includes prototype/compose.yaml)

@@ -30,7 +30,10 @@
       {"id": "primal_dual_method", "name": "Primal-dual method for exact and approximation algorithms", "source": "syllabus", "requires": ["complementary_slackness", "approximation_ratio"]},
       {"id": "shortest_paths_lp", "name": "Shortest paths through LP duality", "source": "syllabus", "requires": ["dijkstra", "weak_strong_duality"]},
       {"id": "min_cost_perfect_matching", "name": "Minimum-cost perfect matching", "source": "syllabus", "requires": ["assignment_problem", "primal_dual_method"]},
-      {"ref": "max_flow"},
+      {"ref": "flow_networks"},
+      {"ref": "ford_fulkerson_edmonds_karp"},
+      {"ref": "max_flow_min_cut"},
+      {"ref": "push_relabel"},
       {"id": "total_unimodularity", "name": "Totally unimodular matrices and integral polyhedra", "source": "syllabus", "requires": ["extreme_points_bfs", "determinants"]}
     ]},
     {"id": "co_additional", "name": "Additional topics", "source": "syllabus", "children": [

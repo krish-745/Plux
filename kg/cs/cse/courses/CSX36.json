@@ -14,10 +14,8 @@
     {"id": "pl_paradigms", "name": "Programming paradigms", "source": "syllabus", "children": [
       {"id": "imperative_paradigm", "name": "Imperative programming: state, assignment, control flow", "source": "syllabus", "requires": ["c_control_flow"]},
       {"id": "oop_paradigm_pl", "name": "Object-oriented languages: Java, C++, Scala", "source": "syllabus", "requires": ["c_struct_pointers"]},
-      {"id": "logic_paradigm", "name": "Logic programming", "source": "syllabus", "children": [
-        {"id": "prolog_facts_rules", "name": "Prolog facts, rules and queries", "requires": ["rules_of_inference"]},
-        {"id": "prolog_unification_backtracking", "name": "Unification and backtracking in Prolog", "requires": ["prolog_facts_rules", "state_space_tree"]}
-      ]},
+      {"id": "prolog_facts_rules", "name": "Prolog facts, rules and queries", "requires": ["rules_of_inference"]},
+      {"id": "prolog_unification_backtracking", "name": "Unification and backtracking in Prolog", "requires": ["prolog_facts_rules", "state_space_tree"]},
       {"id": "multiparadigm_languages", "name": "Multiparadigm languages: Python, modern C++", "source": "syllabus", "requires": ["higher_order_functions", "oop_paradigm_pl"]}
     ]},
     {"id": "functional_paradigm", "name": "Functional programming", "source": "syllabus", "children": [

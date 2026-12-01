@@ -1,0 +1,1486 @@
+{
+ "course": {
+  "id": "x_label_studio_docs_label_studio",
+  "name": "Label Studio guide",
+  "url": null,
+  "licence": null,
+  "item": "label_studio_docs:label-studio"
+ },
+ "resources": [
+  {
+   "id": "r_8dced379ad93",
+   "title": "access tokens",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/access_tokens.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8dced379ad93",
+   "covers": [
+    {
+     "skill": "x_token_security",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_552fa67ed85a",
+   "title": "active learning",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/active_learning.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_552fa67ed85a",
+   "covers": [
+    {
+     "skill": "active_learning",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e12a5f9e508c",
+   "title": "admin auth",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/admin_auth.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e12a5f9e508c",
+   "covers": [
+    {
+     "skill": "x_auth_sso",
+     "w": 0.6
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_47a8383e5bfb",
+   "title": "admin manage lse",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/admin_manage_lse.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_47a8383e5bfb",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_12d39ead722e",
+   "title": "admin permissions",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/admin_permissions.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_12d39ead722e",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00014f212ac8",
+   "title": "admin roles",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/admin_roles.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_00014f212ac8",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fbe09aa05957",
+   "title": "agreement metrics",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/agreement_metrics.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fbe09aa05957",
+   "covers": [
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a3670ab6edc0",
+   "title": "api",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/api.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a3670ab6edc0",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b366e6d54926",
+   "title": "auth ldap",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/auth_ldap.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b366e6d54926",
+   "covers": [
+    {
+     "skill": "x_auth_sso",
+     "w": 0.5
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e41552e91923",
+   "title": "auth setup",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/auth_setup.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e41552e91923",
+   "covers": [
+    {
+     "skill": "x_auth_sso",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b03a911c4bd",
+   "title": "custom metric",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/custom_metric.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0b03a911c4bd",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7353c947e0e0",
+   "title": "dashboard distribution",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/dashboard_distribution.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7353c947e0e0",
+   "covers": [
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d7f546460cac",
+   "title": "google saml",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/google_saml.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d7f546460cac",
+   "covers": [
+    {
+     "skill": "x_auth_sso",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b99708f75773",
+   "title": "ground truths",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ground_truths.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b99708f75773",
+   "covers": [
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02459b9633ff",
+   "title": "helm values",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/helm_values.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_02459b9633ff",
+   "covers": [
+    {
+     "skill": "x_orchestration_helm",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_679b037d09aa",
+   "title": "ingress config",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ingress_config.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_679b037d09aa",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_l4_vs_l7",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3b86a66a5e0",
+   "title": "install",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/install.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b3b86a66a5e0",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_05ae533b83c6",
+   "title": "install enterprise docker",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/install_enterprise_docker.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_05ae533b83c6",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_477d9a017cf9",
+   "title": "install enterprise k8s",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/install_enterprise_k8s.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_477d9a017cf9",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    },
+    {
+     "skill": "x_orchestration_helm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_15e71d61a41b",
+   "title": "install k8s",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/install_k8s.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_15e71d61a41b",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_helm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_27503b95d76f",
+   "title": "install k8s airgapped",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/install_k8s_airgapped.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_27503b95d76f",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8648d8852815",
+   "title": "install prompts",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/install_prompts.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8648d8852815",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bdca419e1411",
+   "title": "ml",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bdca419e1411",
+   "covers": [
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c728cb5e18e",
+   "title": "ml create",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_create.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9c728cb5e18e",
+   "covers": [
+    {
+     "skill": "x_model_serving_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a89e4cf6fbd",
+   "title": "bert classifier",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/bert_classifier.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7a89e4cf6fbd",
+   "covers": [
+    {
+     "skill": "x_pretrained_models_bert",
+     "w": 0.5
+    },
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d511f956265",
+   "title": "dummy model",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/dummy_model.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5d511f956265",
+   "covers": [
+    {
+     "skill": "x_model_serving_fastapi",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3bcae3b618fa",
+   "title": "easyocr",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/easyocr.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3bcae3b618fa",
+   "covers": [
+    {
+     "skill": "x_multimodal_ocr",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_605533b934d7",
+   "title": "flair",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/flair.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_605533b934d7",
+   "covers": [
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61d1cb6cd51a",
+   "title": "gliner",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/gliner.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_61d1cb6cd51a",
+   "covers": [
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 0.5
+    },
+    {
+     "skill": "x_pretrained_models_bert",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_759ac122c6c6",
+   "title": "gpt",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/gpt.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_759ac122c6c6",
+   "covers": [
+    {
+     "skill": "x_pretrained_models_gpt",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d928d1377ee1",
+   "title": "grounding dino",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/grounding_dino.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d928d1377ee1",
+   "covers": [
+    {
+     "skill": "x_object_detection_yolo_faster_r_cnn",
+     "w": 0.4
+    },
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b15a6c2e2025",
+   "title": "grounding sam",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/grounding_sam.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b15a6c2e2025",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.4
+    },
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2c68136e8d13",
+   "title": "huggingface llm",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/huggingface_llm.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2c68136e8d13",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_53623c17001b",
+   "title": "huggingface ner",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/huggingface_ner.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_53623c17001b",
+   "covers": [
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 0.6
+    },
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a11410527418",
+   "title": "interactive substring matching",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/interactive_substring_matching.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a11410527418",
+   "covers": [
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5096213a6739",
+   "title": "langchain search agent",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/langchain_search_agent.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5096213a6739",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    },
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0fa5df25a2ac",
+   "title": "llm interactive",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/llm_interactive.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0fa5df25a2ac",
+   "covers": [
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.5
+    },
+    {
+     "skill": "x_system_prompts",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_439301c1bbbc",
+   "title": "mmdetection 3",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/mmdetection-3.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_439301c1bbbc",
+   "covers": [
+    {
+     "skill": "x_object_detection_yolo_faster_r_cnn",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ad4f3b0a3ea",
+   "title": "object detector",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/object-detector.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7ad4f3b0a3ea",
+   "covers": [
+    {
+     "skill": "x_object_detection_yolo_faster_r_cnn",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a3c22627cbe8",
+   "title": "pytorch image transfer learning",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/pytorch-image-transfer-learning.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a3c22627cbe8",
+   "covers": [
+    {
+     "skill": "x_transfer_learning",
+     "w": 0.6
+    },
+    {
+     "skill": "x_cnns_resnet",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f964fe88fce7",
+   "title": "segment anything 2 image",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/segment_anything_2_image.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f964fe88fce7",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a59a0fe83970",
+   "title": "segment anything 2 video",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/segment_anything_2_video.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a59a0fe83970",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c4378647de53",
+   "title": "segment anything model",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/segment_anything_model.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c4378647de53",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d66afc9446eb",
+   "title": "sklearn text classifier",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/sklearn-text-classifier.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d66afc9446eb",
+   "covers": [
+    {
+     "skill": "x_nlp_tasks_classification",
+     "w": 0.5
+    },
+    {
+     "skill": "x_scikit_learn",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17474e24d86f",
+   "title": "sklearn text classifier",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/sklearn_text_classifier.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_17474e24d86f",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.4
+    },
+    {
+     "skill": "x_nlp_tasks_classification",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d7c35bafa112",
+   "title": "spacy",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/spacy.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d7c35bafa112",
+   "covers": [
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc29324830cd",
+   "title": "tesseract",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/tesseract.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bc29324830cd",
+   "covers": [
+    {
+     "skill": "x_multimodal_ocr",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ade720c0dd7",
+   "title": "timeseries segmenter",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/timeseries_segmenter.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4ade720c0dd7",
+   "covers": [
+    {
+     "skill": "lstm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b80b25bc4902",
+   "title": "yolo",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/yolo.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b80b25bc4902",
+   "covers": [
+    {
+     "skill": "x_object_detection_yolo_faster_r_cnn",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_30489c88a277",
+   "title": "yolo timeline labels",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/ml_tutorials/yolo_timeline_labels.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_30489c88a277",
+   "covers": [
+    {
+     "skill": "lstm",
+     "w": 0.4
+    },
+    {
+     "skill": "x_object_detection_yolo_faster_r_cnn",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ece93dd4a815",
+   "title": "onboarding annotator",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/onboarding_annotator.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ece93dd4a815",
+   "covers": [
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0069c2031652",
+   "title": "onboarding reviewer",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/onboarding_reviewer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0069c2031652",
+   "covers": [
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_88f4fc782593",
+   "title": "pingone",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/pingone.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_88f4fc782593",
+   "covers": [
+    {
+     "skill": "x_auth_sso",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b86d9dfa3e1",
+   "title": "prompts draft",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/prompts_draft.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9b86d9dfa3e1",
+   "covers": [
+    {
+     "skill": "x_system_prompts",
+     "w": 0.4
+    },
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_005ec97b1507",
+   "title": "prompts examples",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/prompts_examples.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_005ec97b1507",
+   "covers": [
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.4
+    },
+    {
+     "skill": "x_nlp_tasks_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_15854f24790e",
+   "title": "quality",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/quality.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_15854f24790e",
+   "covers": [
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_81eee89a228f",
+   "title": "scim setup",
+   "role": "teach",
+   "ord": 215,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/scim_setup.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_81eee89a228f",
+   "covers": [
+    {
+     "skill": "x_auth_sso",
+     "w": 0.7
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e3d6d9eba84",
+   "title": "scim workflow",
+   "role": "teach",
+   "ord": 216,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/scim_workflow.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0e3d6d9eba84",
+   "covers": [
+    {
+     "skill": "x_auth_sso",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0036e9028bf9",
+   "title": "sdk",
+   "role": "teach",
+   "ord": 217,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/sdk.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0036e9028bf9",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62aff61f15b3",
+   "title": "service accounts",
+   "role": "teach",
+   "ord": 219,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/service-accounts.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_62aff61f15b3",
+   "covers": [
+    {
+     "skill": "x_token_security",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9242f3e7f029",
+   "title": "setup",
+   "role": "teach",
+   "ord": 220,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/setup.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9242f3e7f029",
+   "covers": [
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_39641753b6c6",
+   "title": "setup project",
+   "role": "teach",
+   "ord": 221,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/setup_project.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_39641753b6c6",
+   "covers": [
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1033f66fbf16",
+   "title": "signup",
+   "role": "teach",
+   "ord": 222,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/signup.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1033f66fbf16",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f995c9740108",
+   "title": "skip",
+   "role": "teach",
+   "ord": 223,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/skip.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f995c9740108",
+   "covers": [
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b4f6b918d7b1",
+   "title": "stats",
+   "role": "teach",
+   "ord": 225,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/stats.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b4f6b918d7b1",
+   "covers": [
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ef7a31e9cb7a",
+   "title": "storage",
+   "role": "teach",
+   "ord": 226,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/storage.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ef7a31e9cb7a",
+   "covers": [
+    {
+     "skill": "x_cloud_s3",
+     "w": 0.3
+    },
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_473e8024f8ba",
+   "title": "storage gcp",
+   "role": "teach",
+   "ord": 229,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/storage_gcp.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_473e8024f8ba",
+   "covers": [
+    {
+     "skill": "x_cloud_iam",
+     "w": 0.4
+    },
+    {
+     "skill": "x_cloud_s3",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93663684fb06",
+   "title": "storage redis",
+   "role": "teach",
+   "ord": 231,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/storage_redis.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_93663684fb06",
+   "covers": [
+    {
+     "skill": "x_nosql_redis",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d06266a42b5",
+   "title": "storage s3",
+   "role": "teach",
+   "ord": 232,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/storage_s3.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7d06266a42b5",
+   "covers": [
+    {
+     "skill": "x_cloud_s3",
+     "w": 0.8
+    },
+    {
+     "skill": "x_cloud_iam",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9a39358244d",
+   "title": "storedata",
+   "role": "teach",
+   "ord": 233,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/storedata.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b9a39358244d",
+   "covers": [
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_800bf037ba4e",
+   "title": "support reports",
+   "role": "teach",
+   "ord": 234,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/support_reports.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_800bf037ba4e",
+   "covers": [
+    {
+     "skill": "x_log_analysis",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e6bc9e2a93e7",
+   "title": "tasks",
+   "role": "teach",
+   "ord": 236,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/tasks.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e6bc9e2a93e7",
+   "covers": [
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e1338f24bf9",
+   "title": "troubleshooting",
+   "role": "teach",
+   "ord": 237,
+   "url": "https://github.com/HumanSignal/label-studio/blob/8831d8b9eb507ebb3ce29ab0021e494bc1893a16/docs/source/guide/troubleshooting.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9e1338f24bf9",
+   "covers": [
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

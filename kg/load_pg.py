@@ -21,7 +21,7 @@ except ImportError:  # a seed-only copy (build.py --load-seed) ships kg/ without
 HERE = Path(__file__).resolve().parent
 GRAPH = os.environ.get("FUNDA_GRAPH", "cs")  # the active graph (D014); build.py --graph sets it
 ROOT = HERE / GRAPH
-assert GRAPH in ("cs", "me", "founder", "design", "common"), GRAPH  # also guards the graph name pasted into the seed queries
+assert GRAPH in ("cs", "me", "econ", "founder", "design", "common"), GRAPH  # also guards the graph name pasted into the seed queries
 TEXT = WORK / "06_text"
 
 
@@ -73,13 +73,13 @@ def _json(p):
 
 def ratings():
     # kg/common items are rated once, on the cs side (tech-1, 2026-11-16); the graph's own ratings win
-    shared = _json(WORK.parent / "cs" / "10_difficulty" / "ratings.json") if GRAPH == "me" else {}
+    shared = _json(WORK.parent / "cs" / "10_difficulty" / "ratings.json") if GRAPH in ("me", "econ") else {}
     return {**shared, **_json(WORK / "10_difficulty" / "ratings.json")}
 
 
 def skill_aliases():
     # kg/common skills are aliased once, in kg/cs/skill_aliases.json (tech-1, 2026-11-16)
-    shared = {k: v for k, v in _json(HERE / "cs" / "skill_aliases.json").items() if k != "_review"} if GRAPH in ("me", "common") else {}
+    shared = {k: v for k, v in _json(HERE / "cs" / "skill_aliases.json").items() if k != "_review"} if GRAPH in ("me", "econ", "common") else {}
     return {**shared, **_json(ROOT / "skill_aliases.json")}
 
 
@@ -227,18 +227,20 @@ def _loaded(conn, *graphs):
     return conn.execute("SELECT EXISTS (SELECT 1 FROM kg_nodes WHERE graph = ANY(%s))", (list(graphs),)).fetchone()[0]
 
 
-def _clear(conn, reset):
-    """Refuse or empty this graph before a load. cs and me sit on the common graph (kg/common, loaded once): they need
-    it first, and common is never emptied under them, since that would cascade away their edges into it."""
-    if GRAPH in ("cs", "me") and not _loaded(conn, "common"):
-        raise SystemExit(f"load the common graph first (build.py --graph common --load or --load-seed): {GRAPH} sits on it")
-    if _loaded(conn, GRAPH):
+def _clear(conn, reset, graph=None):
+    """Refuse or empty a graph (default: the active one) before a load. cs, me and econ sit on the common graph (kg/common,
+    loaded once): they need it first, and common is never emptied under them, since that would cascade away their edges
+    into it."""
+    graph = graph or GRAPH
+    if graph in ("cs", "me", "econ") and not _loaded(conn, "common"):
+        raise SystemExit(f"load the common graph first (build.py --graph common --load or --load-seed): {graph} sits on it")
+    if _loaded(conn, graph):
         if not reset:
-            raise SystemExit(f"the {GRAPH} graph is already loaded: refusing to overwrite admin edits (use --reset to reload)")
-        if GRAPH == "common" and _loaded(conn, "cs", "me"):
+            raise SystemExit(f"the {graph} graph is already loaded: refusing to overwrite admin edits (use --reset to reload)")
+        if graph == "common" and _loaded(conn, "cs", "me", "econ"):
             raise SystemExit("cs or me is loaded on top of common: delete their nodes first, then reset common and reload them")
-        conn.execute("DELETE FROM kg_programme_slots WHERE graph = %s", (GRAPH,))  # cs's also point at common courses
-        conn.execute("DELETE FROM kg_nodes WHERE graph = %s", (GRAPH,))  # cascades to its kg_* rows and edges; other graphs stay
+        conn.execute("DELETE FROM kg_programme_slots WHERE graph = %s", (graph,))  # cs's also point at common courses
+        conn.execute("DELETE FROM kg_nodes WHERE graph = %s", (graph,))  # cascades to its kg_* rows and edges; other graphs stay
 
 
 def load(conn, data, sources, reset=False):
@@ -246,7 +248,7 @@ def load(conn, data, sources, reset=False):
     cs and me leave out what the common graph already holds: its nodes, and edges with both ends in it. What stays
     of a kg/common item is theirs (the few first-year questions that test only a CS skill, links to their own skills)."""
     _clear(conn, reset)
-    if GRAPH in ("cs", "me"):
+    if GRAPH in ("cs", "me", "econ"):
         have = {r[0] for r in conn.execute("SELECT id FROM kg_nodes WHERE graph = 'common'")}
         data = {k: v if k in ("documents", "slots") else [r for r in v if not (r[0] in have and r[1] in have)] if k == "edges"
                 else [r for r in v if r[0] not in have] for k, v in data.items()}
@@ -281,17 +283,22 @@ def load(conn, data, sources, reset=False):
     copy("kg_resources", ("id", "name", "role", "ord", "url", "licence", "document_id", "solution_sha256", "summary", "duration_s"),
          [(*r[:6], by_sha.get(r[6]), *r[7:]) for r in data.get("resources", [])])
     copy("kg_edges", ("src", "dst", "type", "w"), data["edges"])
+    if WORK.parent.is_dir():  # page-level parts of grouped notes (kg/note_parts.py), from the pipeline's chunk folders
+        from note_parts import fill
+        fill(conn, WORK.parent, [GRAPH])
     conn.commit()
     return {k: len(v) for k, v in data.items()}
 
 
-# --- The seed: one whole graph in one file (kg/<graph>/seed/), so anyone can fill a database without kg/ JSON, work/ or the
-# pipeline. Each graph exports and reloads only its own nodes (kg_nodes.graph), so all graphs share a database; the
-# common seed loads first, cs and me load on top of it.
-# Format: gzip of sections "\. <table> <col,col,...>" followed by that table's rows in Postgres COPY text format.
+# --- The seed: every graph as plain JSON (seed_data/kg/<graph>/<table>.json), so anyone can fill a database without kg/
+# JSON, work/ or the pipeline (PS section 6 and the endterm guidelines: seed data as plain CSV / JSON files in seed_data/).
+# Graphs load in SEED_ORDER (common first, cs, me and econ sit on it); each graph's folder holds only that graph's nodes
+# (kg_nodes.graph) and edges (kg_edges.graph, kb/migrations/010).
+# Each file is a JSON array of row objects, one row per line, keyed by column name, in a fixed order (same graphs, same bytes).
 # Rows that point at a document carry its sha256, not its uuid, so the seed loads into a database whose documents table
 # already has other rows (stream 3). documents rows leave out dev_path and course_raw (raw paths and codes).
-SEED = ROOT / "seed" / "kg.seed.gz"
+SEED = HERE.parent / "seed_data" / "kg"
+SEED_ORDER = ("common", "cs", "me", "econ", "founder", "design")
 SEED_TABLES = [  # (table, export query, columns on import); order respects the foreign keys
     ("documents", "SELECT sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"
                   " FROM documents WHERE id IN (SELECT document_id FROM kg_notes WHERE id IN {own}"
@@ -319,75 +326,74 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
      "question_id, options, answer, solution"),
     ("kg_notes", "SELECT n.id, n.name, d.sha256, n.pages, n.note_text FROM kg_notes n"
                  " JOIN documents d ON d.id = n.document_id WHERE n.id IN {own} ORDER BY 1", "id, name, sha256, pages, note_text"),
+    ("kg_note_parts", "SELECT note_id, ord, pages, part_text FROM kg_note_parts WHERE note_id IN {own} ORDER BY 1, 2",
+     "note_id, ord, pages, part_text"),
     ("kg_resources", "SELECT r.id, r.name, d.sha256, r.role, r.ord, r.url, r.licence, r.solution_sha256, r.summary, r.duration_s"
                      " FROM kg_resources r LEFT JOIN documents d ON d.id = r.document_id WHERE r.id IN {own} ORDER BY 1",
      "id, name, sha256, role, ord, url, licence, solution_sha256, summary, duration_s"),
-    ("kg_edges", "SELECT src, dst, type, w FROM kg_edges WHERE {edges} ORDER BY type, src, dst", "src, dst, type, w"),
+    ("kg_edges", "SELECT src, dst, type, w FROM kg_edges WHERE graph = '{g}' ORDER BY type, src, dst", "src, dst, type, w"),
 ]
 BY_SHA = {"kg_question_sources": "document_id", "kg_notes": "document_id", "kg_resources": "document_id"}  # sha256 column -> uuid on import
-MARK = "\\. "  # starts a section; a COPY data line can never start with backslash-dot (COPY escapes a backslash)
 
 
 def export_seed(conn, path=SEED):
-    """Write the loaded graph to `path`. Returns {table: rows}."""
-    import gzip
-    path.parent.mkdir(parents=True, exist_ok=True)
+    """Write every loaded graph to `path`/<graph>/<table>.json, in SEED_ORDER. Returns {graph: {table: rows}}."""
     counts = {}
-    with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=9, mtime=0) as out:  # same graph, same bytes
-        for table, query, cols in SEED_TABLES:
-            own = f"(SELECT id FROM kg_nodes WHERE graph = '{GRAPH}')"  # this graph only
-            # an edge belongs to the graph of its non-common end; common keeps only edges inside itself
-            edges = f"src IN {own} AND dst IN {own}" if GRAPH == "common" else f"(src IN {own} OR dst IN {own})"
-            query = query.format(g=GRAPH, own=own, edges=edges)
-            out.write(f"{MARK}{table} {cols.replace(' ', '')}\n".encode())
-            n = 0
-            with conn.cursor().copy(f"COPY ({query}) TO STDOUT") as cp:
-                for chunk in cp:
-                    out.write(bytes(chunk))
-            n = conn.execute(f"SELECT count(*) FROM ({query}) t").fetchone()[0]
-            counts[table] = n
+    for g in SEED_ORDER:
+        if not _loaded(conn, g):
+            continue
+        (path / g).mkdir(parents=True, exist_ok=True)
+        counts[g] = {}
+        for table, query, _ in SEED_TABLES:
+            query = query.format(g=g, own=f"(SELECT id FROM kg_nodes WHERE graph = '{g}')")
+            rws = [r for (r,) in conn.execute(f"SELECT row_to_json(t)::text FROM ({query}) t")]
+            text = "[\n" + ",\n".join(rws) + "\n]\n" if rws else "[]\n"
+            (path / g / f"{table}.json").write_bytes(text.encode("utf-8"))  # bytes: no CRLF on Windows
+            counts[g][table] = len(rws)
     return counts
 
 
-def load_seed(conn, path=SEED, reset=False):
-    """Fill an empty database (or, with reset, replace the graph) from the seed, in one transaction. Returns {table: rows}."""
-    import gzip
-    _clear(conn, reset)
-    sections, cur = [], None
-    with gzip.open(path, "rb") as f:
-        for line in f:
-            if line.startswith(MARK.encode()):
-                _, table, cols = line.decode().split()
-                cur = (table, cols.split(","), [])
-                sections.append(cur)
-            else:
-                cur[2].append(line)
+def read_seed(path=SEED):
+    """{graph: [(table, cols, rows as JSON text, row count)]} for the graphs in `path`, in SEED_ORDER."""
+    graphs = {}
+    for g in SEED_ORDER:
+        if (path / g).is_dir():
+            graphs[g] = []
+            for table, _, cols in SEED_TABLES:
+                text = (path / g / f"{table}.json").read_text(encoding="utf-8")
+                graphs[g].append((table, cols.split(", "), text, len(json.loads(text))))
+    return graphs
+
+
+def load_seed(conn, path=SEED, reset=False, only=None):
+    """Fill the database from the seed in one transaction: every graph in it, or those named in `only`. Without reset a
+    graph already loaded is refused (admin edits); with reset it is replaced. Returns {graph: {table: rows}}."""
+    blocks = read_seed(path)
+    graphs = [g for g in SEED_ORDER if g in blocks and (only is None or g in only)]
+    if reset:
+        for g in reversed(graphs):  # cs and me go before the common they sit on
+            _clear(conn, True, g)
     counts = {}
-    for table, cols, lines in sections:
-        if table == "documents" or table in BY_SHA:
-            tmp = f"_seed_{table}"
-            types = ", ".join(f"{c} text" for c in cols)
-            conn.execute(f"CREATE TEMP TABLE {tmp} ({types}) ON COMMIT DROP")
-            target = tmp
-        else:
-            target = table
-        with conn.cursor().copy(f"COPY {target} ({', '.join(cols)}) FROM STDIN") as cp:
-            for l in lines:
-                cp.write(l)
-        if table == "documents":  # add only the missing ones, never change an existing row (stream 3 owns the table)
-            conn.execute(f"""INSERT INTO documents ({', '.join(cols)})
-                             SELECT sha256, title, doc_type, bucket, department, course_code, exam_year::int, semester,
-                                    exam_kind, page_count::int FROM {tmp} ON CONFLICT (sha256) DO NOTHING""")
-        elif table in BY_SHA:
-            rest = [c for c in cols if c != "sha256"]
-            sel = ", ".join(f"t.{c}" for c in rest)
-            casts = {"kg_question_sources": {"year": "int", "marks": "numeric", "paper_marks": "numeric"},
-                     "kg_notes": {"pages": "int[]"}, "kg_resources": {"ord": "int", "duration_s": "int"}}[table]
-            sel = ", ".join(f"t.{c}::{casts[c]}" if c in casts else f"t.{c}" for c in rest)
-            ins = ", ".join(rest[:1] + ["document_id"] + rest[1:])
-            first, others = sel.split(", ", 1)
-            conn.execute(f"INSERT INTO {table} ({ins}) SELECT {first}, d.id, {others} FROM {tmp} t"
-                         f" LEFT JOIN documents d ON d.sha256 = t.sha256")
-        counts[table] = len(lines)
+    for g in graphs:
+        _clear(conn, False, g)
+        counts[g] = _load_block(conn, blocks[g])
     conn.commit()
+    return counts
+
+
+def _load_block(conn, sections):
+    counts = {}
+    for table, cols, text, n in sections:
+        # Postgres casts each JSON value to the column's own type (json_populate_record over the table's row type)
+        if table in BY_SHA:  # the file names the document by sha256; the table holds its uuid
+            rest = [c for c in cols if c != "sha256"]
+            conn.execute(f"INSERT INTO {table} ({', '.join(rest)}, document_id)"
+                         f" SELECT {', '.join(f'r.{c}' for c in rest)}, d.id FROM json_array_elements(%s::json) e"
+                         f" CROSS JOIN LATERAL json_populate_record(NULL::{table}, e) r"
+                         f" LEFT JOIN documents d ON d.sha256 = e->>'sha256'", (text,))
+        else:
+            conflict = " ON CONFLICT (sha256) DO NOTHING" if table == "documents" else ""  # never change a stream-3 row
+            conn.execute(f"INSERT INTO {table} ({', '.join(cols)}) SELECT {', '.join(cols)}"
+                         f" FROM json_populate_recordset(NULL::{table}, %s::json){conflict}", (text,))
+        counts[table] = n
     return counts

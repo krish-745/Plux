@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "des_x_links_atlassian",
+  "name": "atlassian (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:atlassian"
+ },
+ "resources": [
+  {
+   "id": "des_r_b0831d1f3e1e",
+   "title": "Atlassian Design System",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://atlassian.design/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.5
+    },
+    {
+     "skill": "des_design_tokens",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

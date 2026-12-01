@@ -9,7 +9,7 @@ from pathlib import Path
 from paths import GRAPH, KG, WORK  # noqa: E402  kg/<graph>/ and work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
-PROG = {"cs": "cse", "me": "me"}[GRAPH]  # the programme folder whose own items are sampled
+PROG = {"cs": "cse", "me": "me", "econ": "econ"}[GRAPH]  # the programme folder whose own items are sampled
 
 
 def main(seed):

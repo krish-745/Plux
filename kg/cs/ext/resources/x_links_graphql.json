@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_graphql",
+  "name": "graphql (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:graphql"
+ },
+ "resources": [
+  {
+   "id": "r_975cd80a4e64",
+   "title": "GraphQL: Learn",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://graphql.org/learn/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_apis_graphql",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

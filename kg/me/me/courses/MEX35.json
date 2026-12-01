@@ -1,183 +1,40 @@
 {
- "course_id": "MEX35",
- "course_name": "Technical Writing and Presentations",
- "course_type": "Core",
- "semester": 6,
- "ltpc": "0-0-4-2",
- "credits": 2,
- "topics": [
-  {
-   "id": "technical_writing_abstracts",
-   "name": "Writing an abstract and an extended abstract",
-   "source": "syllabus",
-   "children": [
-    {
-     "id": "abstract_extended_formats_templates",
-     "name": "Standard formats and templates for abstracts and extended abstracts",
-     "source": "syllabus"
-    },
-    {
-     "id": "technical_title_writing",
-     "name": "Writing effective titles",
-     "source": "syllabus"
-    },
-    {
-     "id": "technical_intro_conclusion_writing",
-     "name": "Writing effective introductions and conclusions",
-     "source": "syllabus"
-    },
-    {
-     "id": "technical_heading_organization",
-     "name": "Organizing content with headings and subheadings",
-     "source": "syllabus"
-    }
-   ]
-  },
-  {
-   "id": "technical_writing_craft",
-   "name": "Referencing, drafting and editing technical writing",
-   "source": "syllabus",
-   "children": [
-    {
-     "id": "citation_referencing_standards",
-     "name": "Referencing and citation standards",
-     "source": "syllabus"
-    },
-    {
-     "id": "technical_draft_revision",
-     "name": "Writing and revising drafts",
-     "source": "syllabus"
-    },
-    {
-     "id": "clear_concise_writing_pitfalls",
-     "name": "Writing clearly and concisely, and avoiding common pitfalls",
-     "source": "syllabus"
-    },
-    {
-     "id": "technical_grammar_style_editing",
-     "name": "Editing for grammar, style and accuracy",
-     "source": "syllabus",
-     "requires": [
-      "sentence_construction_agreement"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "technical_presentations",
-   "name": "Technical Presentations",
-   "source": "syllabus",
-   "children": [
-    {
-     "id": "technical_presentation_prep",
-     "name": "Preparing for Technical Presentations",
-     "source": "syllabus",
-     "children": [
-      {
-       "id": "audience_analysis_technical",
-       "name": "Analysing the audience for a technical talk",
-       "source": "syllabus"
-      },
-      {
-       "id": "technical_talk_structure",
-       "name": "Structuring a technical presentation",
-       "source": "syllabus"
-      },
-      {
-       "id": "technical_slide_design",
-       "name": "Designing effective presentation slides",
-       "source": "syllabus",
-       "requires": [
-        "technical_talk_structure"
-       ]
-      }
-     ]
-    },
-    {
-     "id": "technical_presentation_delivery",
-     "name": "Presentation Delivery",
-     "source": "syllabus",
-     "children": [
-      {
-       "id": "public_speaking_technical",
-       "name": "Public speaking skills for technical talks",
-       "source": "syllabus",
-       "requires": [
-        "nonverbal_communication"
-       ]
-      },
-      {
-       "id": "handling_questions_feedback",
-       "name": "Handling questions and feedback",
-       "source": "syllabus"
-      },
-      {
-       "id": "audience_engagement_strategies",
-       "name": "Engaging the audience during a talk",
-       "source": "syllabus"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "technical_writing_specialized_topic",
-   "name": "Technical writing on a specialized scientific topic",
-   "source": "syllabus",
-   "children": [
-    {
-     "id": "specialized_topic_scoping",
-     "name": "Scoping a focused specialized scientific topic",
-     "source": "inferred"
-    },
-    {
-     "id": "specialized_abstract_extended_writing",
-     "name": "Writing an abstract and extended abstract on one topic",
-     "source": "syllabus",
-     "requires": [
-      "specialized_topic_scoping"
-     ]
-    },
-    {
-     "id": "specialized_writeup_revision",
-     "name": "Revising a write-up from evaluator comments",
-     "source": "syllabus",
-     "requires": [
-      "specialized_abstract_extended_writing"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "technical_presentation_specialized_topic",
-   "name": "Technical presentation on a specialized scientific topic",
-   "source": "syllabus",
-   "children": [
-    {
-     "id": "specialized_talk_structure",
-     "name": "Structuring a talk on a specialized scientific topic",
-     "source": "syllabus",
-     "requires": [
-      "technical_talk_structure"
-     ]
-    },
-    {
-     "id": "specialized_talk_delivery",
-     "name": "Delivering a specialized talk to an audience",
-     "source": "syllabus",
-     "requires": [
-      "specialized_talk_structure"
-     ]
-    },
-    {
-     "id": "specialized_talk_feedback_revision",
-     "name": "Acting on evaluation to improve slides and delivery",
-     "source": "syllabus",
-     "requires": [
-      "specialized_talk_delivery"
-     ]
-    }
-   ]
-  }
- ]
+  "course_id": "MEX35",
+  "course_name": "Technical Writing and Presentations",
+  "course_type": "Core",
+  "semester": 6,
+  "ltpc": "0-0-4-2",
+  "credits": 2,
+  "topics": [
+    {"id": "technical_writing_abstracts", "name": "Writing an abstract and an extended abstract", "source": "syllabus", "children": [
+      {"id": "abstract_extended_formats_templates", "name": "Standard formats and templates for abstracts and extended abstracts", "source": "syllabus"},
+      {"id": "technical_title_writing", "name": "Writing effective titles", "source": "syllabus"},
+      {"id": "technical_intro_conclusion_writing", "name": "Writing effective introductions and conclusions", "source": "syllabus"},
+      {"id": "technical_heading_organization", "name": "Organizing content with headings and subheadings", "source": "syllabus"}
+    ]},
+    {"id": "technical_writing_craft", "name": "Referencing, drafting and editing technical writing", "source": "syllabus", "children": [
+      {"id": "citation_referencing_standards", "name": "Referencing and citation standards", "source": "syllabus"},
+      {"id": "technical_draft_revision", "name": "Writing and revising drafts", "source": "syllabus"},
+      {"id": "clear_concise_writing_pitfalls", "name": "Writing clearly and concisely, and avoiding common pitfalls", "source": "syllabus"},
+      {"id": "technical_grammar_style_editing", "name": "Editing for grammar, style and accuracy", "source": "syllabus", "requires": ["sentence_construction_agreement"]}
+    ]},
+    {"id": "technical_presentations", "name": "Technical Presentations", "source": "syllabus", "children": [
+      {"id": "audience_analysis_technical", "name": "Analysing the audience for a technical talk", "source": "syllabus"},
+      {"id": "technical_talk_structure", "name": "Structuring a technical presentation", "source": "syllabus"},
+      {"id": "technical_slide_design", "name": "Designing effective presentation slides", "source": "syllabus", "requires": ["technical_talk_structure"]},
+      {"id": "public_speaking_technical", "name": "Public speaking skills for technical talks", "source": "syllabus", "requires": ["nonverbal_communication"]},
+      {"id": "handling_questions_feedback", "name": "Handling questions and feedback", "source": "syllabus"},
+      {"id": "audience_engagement_strategies", "name": "Engaging the audience during a talk", "source": "syllabus"}
+    ]},
+    {"id": "technical_writing_specialized_topic", "name": "Technical writing on a specialized scientific topic", "source": "syllabus", "children": [
+      {"id": "specialized_topic_scoping", "name": "Scoping a focused specialized scientific topic", "source": "inferred"},
+      {"id": "specialized_abstract_extended_writing", "name": "Writing an abstract and extended abstract on one topic", "source": "syllabus", "requires": ["specialized_topic_scoping"]},
+      {"id": "specialized_writeup_revision", "name": "Revising a write-up from evaluator comments", "source": "syllabus", "requires": ["specialized_abstract_extended_writing"]}
+    ]},
+    {"id": "technical_presentation_specialized_topic", "name": "Technical presentation on a specialized scientific topic", "source": "syllabus", "children": [
+      {"id": "specialized_talk_structure", "name": "Structuring a talk on a specialized scientific topic", "source": "syllabus", "requires": ["technical_talk_structure"]},
+      {"id": "specialized_talk_delivery", "name": "Delivering a specialized talk to an audience", "source": "syllabus", "requires": ["specialized_talk_structure"]},
+      {"id": "specialized_talk_feedback_revision", "name": "Acting on evaluation to improve slides and delivery", "source": "syllabus", "requires": ["specialized_talk_delivery"]}
+    ]}
+  ]
 }

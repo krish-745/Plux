@@ -1,0 +1,1245 @@
+{
+ "stems": [
+  {
+   "id": "q_hsx43_ese2026_3aab7c_s1",
+   "from_source": "src_3aab7c836abc",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_s2",
+   "from_source": "src_3aab7c836abc",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_s3",
+   "from_source": "src_3aab7c836abc",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_s4",
+   "from_source": "src_3aab7c836abc",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_s5",
+   "from_source": "src_3aab7c836abc",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_s1",
+   "from_source": "src_a04de19c0c18",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_s2",
+   "from_source": "src_a04de19c0c18",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_s3",
+   "from_source": "src_a04de19c0c18",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_s4",
+   "from_source": "src_a04de19c0c18",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_s5",
+   "from_source": "src_a04de19c0c18",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx43_quiz_b76e80_s1",
+   "from_source": "src_b76e8022dce9",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx43_quiz_b76e80_s2",
+   "from_source": "src_b76e8022dce9",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx43_quiz_b76e80_s3",
+   "from_source": "src_b76e8022dce9",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_hsx43_quiz2026_1812fb_1",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_1812fb4b627a",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "1",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stationary_processes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_quiz2026_1812fb_2",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_1812fb4b627a",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "2",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ac_definition",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_quiz2026_1812fb_3",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_1812fb4b627a",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "3",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ols_gauss_markov",
+     "w": 0.6
+    },
+    {
+     "skill": "multiple_r2_multicollinearity",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_quiz2026_1812fb_4",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_1812fb4b627a",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "4",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "durbin_watson_test",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_quiz2026_1812fb_5",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_1812fb4b627a",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "5",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "multiple_r2_multicollinearity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_quiz2026_1812fb_6",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_1812fb4b627a",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "6",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vif_diagnostic",
+     "w": 0.5
+    },
+    {
+     "skill": "multiple_r2_multicollinearity",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_quiz2026_1812fb_7",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_1812fb4b627a",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "7",
+   "marks": 2,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hetero_consequences_ols",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_1_a",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_3aab7c836abc",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "1(a)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_ese2026_3aab7c_s1",
+   "tests": [
+    {
+     "skill": "stationary_processes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_2_a",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_3aab7c836abc",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "2(a)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_ese2026_3aab7c_s2",
+   "tests": [
+    {
+     "skill": "conditional_expectation",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_2_c",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_3aab7c836abc",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "2(c)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_ese2026_3aab7c_s2",
+   "tests": [
+    {
+     "skill": "hetero_consequences_ols",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_4_a",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_3aab7c836abc",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "4(a)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_ese2026_3aab7c_s4",
+   "tests": [
+    {
+     "skill": "multiple_regression_matrix_fit",
+     "w": 0.6
+    },
+    {
+     "skill": "clrm_assumptions",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_4_b",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_3aab7c836abc",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "4(b)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_ese2026_3aab7c_s4",
+   "tests": [
+    {
+     "skill": "limited_dependent_panel",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_4_c",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_3aab7c836abc",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "4(c)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_ese2026_3aab7c_s4",
+   "tests": [
+    {
+     "skill": "dummy_variable_coding",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_4_d",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_3aab7c836abc",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "4(d)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_ese2026_3aab7c_s4",
+   "tests": [
+    {
+     "skill": "vif_diagnostic",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_5_a",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_3aab7c836abc",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "5(a)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_ese2026_3aab7c_s5",
+   "tests": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_5_c",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_3aab7c836abc",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "5(c)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_ese2026_3aab7c_s5",
+   "tests": [
+    {
+     "skill": "hetero_consequences_ols",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_5_d",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_3aab7c836abc",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "5(d)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_ese2026_3aab7c_s5",
+   "tests": [
+    {
+     "skill": "durbin_watson_test",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_1_a",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_a04de19c0c18",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "1(a)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_mse2026_a04de1_s1",
+   "tests": [
+    {
+     "skill": "limited_dependent_panel",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_1_b",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_a04de19c0c18",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "1(b)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_mse2026_a04de1_s1",
+   "tests": [
+    {
+     "skill": "limited_dependent_panel",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_1_c",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_a04de19c0c18",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "1(c)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_mse2026_a04de1_s1",
+   "tests": [
+    {
+     "skill": "multiple_r2_multicollinearity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_2_a",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_a04de19c0c18",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "2(a)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_mse2026_a04de1_s2",
+   "tests": [
+    {
+     "skill": "simple_regression_inference",
+     "w": 0.6
+    },
+    {
+     "skill": "simple_regression_ols",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_2_b",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_a04de19c0c18",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "2(b)",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_mse2026_a04de1_s2",
+   "tests": [
+    {
+     "skill": "multiple_regression_matrix_fit",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_2_c",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_a04de19c0c18",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "2(c)",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_mse2026_a04de1_s2",
+   "tests": [
+    {
+     "skill": "gls_estimator",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_3_a",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_a04de19c0c18",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "3(a)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_mse2026_a04de1_s3",
+   "tests": [
+    {
+     "skill": "stationary_processes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_3_b",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_a04de19c0c18",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "3(b)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_mse2026_a04de1_s3",
+   "tests": [
+    {
+     "skill": "stationary_processes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_3_c",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_a04de19c0c18",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "3(c)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_mse2026_a04de1_s3",
+   "tests": [
+    {
+     "skill": "ar1_error_model",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_4_b",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_a04de19c0c18",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4(b)",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_mse2026_a04de1_s4",
+   "tests": [
+    {
+     "skill": "hetero_consequences_ols",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_5_b",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_a04de19c0c18",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "5(b)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_mse2026_a04de1_s5",
+   "tests": [
+    {
+     "skill": "pca_population_derivation",
+     "w": 0.6
+    },
+    {
+     "skill": "pca_variance_loadings",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_5_c",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_a04de19c0c18",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "5(c)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_mse2026_a04de1_s5",
+   "tests": [
+    {
+     "skill": "simple_regression_ols",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_quiz2026_c15f9b_1",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_c15f9b0e8aad",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "correlation_covariance",
+     "w": 0.5
+    },
+    {
+     "skill": "stationary_processes",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_quiz2026_c15f9b_4",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_c15f9b0e8aad",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hetero_consequences_ols",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_quiz_b76e80_1_a",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_b76e8022dce9",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1(a)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_quiz_b76e80_s1",
+   "tests": [
+    {
+     "skill": "durbin_watson_test",
+     "w": 0.6
+    },
+    {
+     "skill": "ac_definition",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_quiz_b76e80_1_b",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_b76e8022dce9",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1(b)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_quiz_b76e80_s1",
+   "tests": [
+    {
+     "skill": "multiple_r2_multicollinearity",
+     "w": 0.4
+    },
+    {
+     "skill": "chi_square_degrees_of_freedom",
+     "w": 0.3
+    },
+    {
+     "skill": "t_and_f_distributions",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_quiz_b76e80_2_a",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_b76e8022dce9",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2(a)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_quiz_b76e80_s2",
+   "tests": [
+    {
+     "skill": "chi_square_tests",
+     "w": 0.6
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_quiz_b76e80_2_b",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_b76e8022dce9",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2(b)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_quiz_b76e80_s2",
+   "tests": [
+    {
+     "skill": "binomial_distribution",
+     "w": 0.6
+    },
+    {
+     "skill": "moments_mgf",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_quiz_b76e80_3_a",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_b76e8022dce9",
+   "exam": "Quiz",
+   "year": null,
+   "number": "3(a)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_quiz_b76e80_s3",
+   "tests": [
+    {
+     "skill": "ols_ml_equivalence",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_quiz_b76e80_3_b",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_b76e8022dce9",
+   "exam": "Quiz",
+   "year": null,
+   "number": "3(b)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_quiz_b76e80_s3",
+   "tests": [
+    {
+     "skill": "normal_distribution",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx43_quiz_b76e80_4",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_b76e8022dce9",
+   "exam": "Quiz",
+   "year": null,
+   "number": "4",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lindeberg_levy_clt",
+     "w": 0.4
+    },
+    {
+     "skill": "vif_diagnostic",
+     "w": 0.6
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_hsx43_quiz2026_1812fb_8",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_1812fb4b627a",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "8",
+   "marks": 2,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "time series components and the Hodrick-Prescott filter"
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_1_b",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_3aab7c836abc",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "1(b)",
+   "marks": 4,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_ese2026_3aab7c_s1",
+   "missing": "Yule-Walker equations and the ACF of an AR(p) model"
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_1_c",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_3aab7c836abc",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "1(c)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_ese2026_3aab7c_s1",
+   "missing": "non-linear time series models (LSTAR, bilinear)"
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_2_b",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_3aab7c836abc",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "2(b)",
+   "marks": 4,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_ese2026_3aab7c_s2",
+   "missing": "leverage effect and the EGARCH volatility model"
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_3_a",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_3aab7c836abc",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "3(a)",
+   "marks": 4,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_ese2026_3aab7c_s3",
+   "missing": "VAR models and impulse response functions"
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_3_b",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_3aab7c836abc",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "3(b)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_ese2026_3aab7c_s3",
+   "missing": "Granger causality test"
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_3_c",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_3aab7c836abc",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "3(c)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_ese2026_3aab7c_s3",
+   "missing": "error correction model and cointegration"
+  },
+  {
+   "id": "q_hsx43_ese2026_3aab7c_5_b",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_3aab7c836abc",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "5(b)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_ese2026_3aab7c_s5",
+   "missing": "Chow test for a known structural break"
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_4_a",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_a04de19c0c18",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4(a)",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_mse2026_a04de1_s4",
+   "missing": "Chow test for a structural break"
+  },
+  {
+   "id": "q_hsx43_mse2026_a04de1_5_a",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_a04de19c0c18",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "5(a)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx43_mse2026_a04de1_s5",
+   "missing": "Box-Cox transformation"
+  },
+  {
+   "id": "q_hsx43_quiz2026_c15f9b_2",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_c15f9b0e8aad",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "ACF of an ARMA(1,1) model"
+  },
+  {
+   "id": "q_hsx43_quiz2026_c15f9b_3",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_c15f9b0e8aad",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "Box-Pierce Q statistic for residual autocorrelation"
+  },
+  {
+   "id": "q_hsx43_quiz2026_c15f9b_5",
+   "course_id": "HSX43",
+   "source_kind": "pyq",
+   "from_source": "src_c15f9b0e8aad",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "Box-Jenkins identification step for ARIMA models"
+  }
+ ]
+}

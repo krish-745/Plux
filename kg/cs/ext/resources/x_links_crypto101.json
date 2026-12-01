@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_links_crypto101",
+  "name": "crypto101 (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:crypto101"
+ },
+ "resources": [
+  {
+   "id": "r_4dd73803994d",
+   "title": "Crypto 101",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.crypto101.io/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_cryptography_hashing",
+     "w": 0.4
+    },
+    {
+     "skill": "x_symmetric_asymmetric_encryption",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

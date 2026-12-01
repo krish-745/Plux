@@ -1,0 +1,245 @@
+{
+ "course": {
+  "id": "des_x_mit_ocw_6_831_user_interface_design_and_implementation_spring_2011",
+  "name": "User Interface Design and Implementation",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:6-831-user-interface-design-and-implementation-spring-2011"
+ },
+ "resources": [
+  {
+   "id": "des_r_4a4d1705e1cd",
+   "title": "Accessibility",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/accessibility/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4a4d1705e1cd",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.6
+    },
+    {
+     "skill": "des_alt_text",
+     "w": 0.2
+    },
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_97a68086a40c",
+   "title": "Color Design and Typography",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/color-design-and-typography/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_97a68086a40c",
+   "covers": [
+    {
+     "skill": "des_colour_theory",
+     "w": 0.3
+    },
+    {
+     "skill": "des_visual_hierarchy_contrast",
+     "w": 0.2
+    },
+    {
+     "skill": "des_wcag_contrast_ratios",
+     "w": 0.2
+    },
+    {
+     "skill": "des_typography_readability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_5c069be3ed70",
+   "title": "Generating Designs",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/generating-designs/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5c069be3ed70",
+   "covers": [
+    {
+     "skill": "des_low_fidelity_sketches",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_8f221ee58a94",
+   "title": "Graphic Design",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/graphic-design/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8f221ee58a94",
+   "covers": [
+    {
+     "skill": "des_gestalt_principles",
+     "w": 0.4
+    },
+    {
+     "skill": "des_visual_hierarchy_contrast",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_5d83387d4e9e",
+   "title": "Prototyping",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/prototyping/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5d83387d4e9e",
+   "covers": [
+    {
+     "skill": "des_low_fidelity_sketches",
+     "w": 0.6
+    },
+    {
+     "skill": "des_testing_with_prototypes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_f0e0388c10af",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_gr01/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f0e0388c10af",
+   "covers": [
+    {
+     "skill": "des_problem_statements",
+     "w": 0.4
+    },
+    {
+     "skill": "des_design_thinking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_c5f6a29d5f4e",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_gr02/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c5f6a29d5f4e",
+   "covers": [
+    {
+     "skill": "des_low_fidelity_sketches",
+     "w": 0.4
+    },
+    {
+     "skill": "des_user_flows",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_f4bba7e46a87",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_gr03/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f4bba7e46a87",
+   "covers": [
+    {
+     "skill": "des_low_fidelity_sketches",
+     "w": 0.6
+    },
+    {
+     "skill": "des_testing_with_prototypes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_b83ca24f44a7",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_gr04/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b83ca24f44a7",
+   "covers": [
+    {
+     "skill": "des_interactive_prototypes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_436673b3c0af",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_gr06/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_436673b3c0af",
+   "covers": [
+    {
+     "skill": "des_testing_with_prototypes",
+     "w": 0.5
+    },
+    {
+     "skill": "des_test_scripts",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

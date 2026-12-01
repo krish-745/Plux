@@ -21338,6 +21338,928 @@
     "difficulty_weight": 0.2
   },
   {
+    "question_id": "q_csx17_ese2019_bf22ce_1_a",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_linear_regression"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_1_b",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_linear_regression"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_1_c",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "test_normal_mean",
+      "ds_linear_regression"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_1_d",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_2_a",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_linear_regression",
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_2_d",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "ds_linear_regression",
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_3_a",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "conditional_probability_bayes"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_3_b",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_naive_bayes",
+      "conditional_probability_bayes"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_3_c",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "proof",
+    "tested_micro_skills": [
+      "pmf_pdf",
+      "conditional_probability_bayes"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_3_d",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "maximum_likelihood",
+      "expectation_variance"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_3_e",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_3_f",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_a",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_linear_regression"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_b",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "probability_axioms"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_c",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "expectation_variance"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_d",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "pmf_pdf"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_e",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "pmf_pdf"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_f",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_linear_regression"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_h",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "pmf_pdf"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_j",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_decision_trees"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_k",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_l",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "point_estimation_unbiased"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_m",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "confidence_intervals"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_n",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "cdf"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_2_a",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "central_limit_theorem"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_2_b",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "test_normal_mean",
+      "hypotheses_errors"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_2_c",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_kmeans"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_2_d",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "confidence_intervals"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_1",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "cdf"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_2",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "cdf"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_3",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "test_normal_mean"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_4",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "chi_square_tests",
+      "hypotheses_errors"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_5",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "confidence_intervals"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_6",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_naive_bayes"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_8_a",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_linear_regression"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_8_b",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_linear_regression"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_9_a",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_decision_trees"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_9_b",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_decision_trees"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_10",
+    "parent_node_id": "MAX01_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "eigenvalues_eigenvectors"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_12_a",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_kmeans"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_12_b",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_kmeans"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_12_c",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_kmeans"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_13",
+    "parent_node_id": "CSX03_M11",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "adjacency_matrix",
+      "graph_terminology"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_14",
+    "parent_node_id": "MAX01_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "eigenvalues_eigenvectors"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q2",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_gmm"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q3",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_gmm",
+      "ds_kmeans"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q5",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_pca"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q6",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_pca"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q7",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_kmeans"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q10",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_dbscan"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q13",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_gmm",
+      "maximum_likelihood"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q14",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "expectation_variance"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q15",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_knn"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q16",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_decision_trees"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q17",
+    "parent_node_id": "CSX17_M1",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "python_basics"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q18",
+    "parent_node_id": "CSX17_M1",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "python_basics"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q19",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_knn"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q20",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "probability_axioms"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_21",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_gmm"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_22",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_pca"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_23",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_pca"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_24",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_kmeans"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_25",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_26",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "ds_decision_trees"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_27",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "ds_linear_regression"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_28",
+    "parent_node_id": "CSX17_M1",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "data_science_process"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_1",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "probability_axioms"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_2",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "probability_axioms"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_3",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "probability_axioms"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_4",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "pmf_pdf"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_5",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "probability_axioms"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_6",
+    "parent_node_id": "CSX17_M2",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "data_cleaning_pandas"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_7",
+    "parent_node_id": "CSX17_M2",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "data_cleaning_pandas"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_8",
+    "parent_node_id": "CSX17_M2",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "data_cleaning_pandas"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_9",
+    "parent_node_id": "CSX17_M2",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "data_cleaning_pandas"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_11",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_population_sample"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_12",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_population_sample"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_13",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_population_sample"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_14",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_population_sample"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_15",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_population_sample"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_16",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "central_limit_theorem"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_17",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "central_limit_theorem"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_18",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "central_limit_theorem"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_19",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "central_limit_theorem"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_20",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "central_limit_theorem"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_22",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "expectation_variance"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_6",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "pmf_pdf",
+      "probability_axioms"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_7",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "msq",
+    "tested_micro_skills": [
+      "pmf_pdf"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_8",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "expectation_variance",
+      "probability_axioms"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_9",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "pmf_pdf"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_10",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "msq",
+    "tested_micro_skills": [
+      "pmf_pdf"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_13",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "expectation_variance"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_14",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "pmf_pdf"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_20",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_knn"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_21",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_knn"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_22",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_decision_trees"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_23",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_decision_trees"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_25",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_decision_trees"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_26",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_27",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_28",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
     "question_id": "q_csx17_mse2024_b1f467_1",
     "parent_node_id": "CSX17_M1",
     "question_type": "mcq",
@@ -22063,6 +22985,2633 @@
       "illumination_models"
     ],
     "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex13_tutorial_1579d3_1_a",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "plane_surface_centre_of_pressure"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex13_tutorial_1579d3_1_b",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "plane_surface_centre_of_pressure"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex13_tutorial_1579d3_1_c",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "plane_surface_centre_of_pressure"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_tutorial_1579d3_2",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "plane_surface_centre_of_pressure"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex13_tutorial_1579d3_3",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "plane_surface_centre_of_pressure"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_tutorial_1579d3_4",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "plane_surface_centre_of_pressure"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_tutorial_1579d3_5",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "pascal_pressure_variation",
+      "plane_surface_centre_of_pressure"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex13_tutorial_1579d3_6",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "plane_surface_centre_of_pressure"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex13_tutorial_1579d3_7",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "buoyancy_floating_stability"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex13_tutorial_1579d3_8",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "plane_surface_centre_of_pressure",
+      "buoyancy_floating_stability"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_tutorial_200409_1",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "pascal_pressure_variation"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_tutorial_200409_2",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "pascal_pressure_variation"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_tutorial_200409_3_a",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "pascal_pressure_variation"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_tutorial_200409_3_b",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "pascal_pressure_variation"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_tutorial_200409_4",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "pascal_pressure_variation"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex13_tutorial_200409_5",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "pascal_pressure_variation"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_tutorial_200409_6",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "pascal_pressure_variation"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex13_tutorial_200409_7",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "pascal_pressure_variation"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex13_quiz2022_20d92a_1",
+    "parent_node_id": "MEX13_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "pipe_head_loss_networks"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex13_quiz2022_20d92a_2",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "bernoulli_streamline_energy",
+      "pipe_head_loss_networks"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex13_quiz2022_20d92a_3",
+    "parent_node_id": "MEX13_M7",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "pipe_head_loss_networks"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_quiz2022_20d92a_4",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "integral_momentum_equation"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex13_mse2017_32f115_1",
+    "parent_node_id": "MEX13_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "couette_flow"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex13_mse2017_32f115_2",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "pascal_pressure_variation"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_mse2017_32f115_3",
+    "parent_node_id": "MEX13_M4",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "flow_lines_motion_features"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_mse2017_32f115_4",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "reynolds_transport_mass"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex13_mse2017_32f115_5",
+    "parent_node_id": "MEX13_M4",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "material_derivative_acceleration"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex13_mse2017_32f115_6",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "buoyancy_floating_stability"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex13_mse2017_32f115_7",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "plane_surface_centre_of_pressure",
+      "buoyancy_floating_stability"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_mse2017_32f115_8",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "rigid_body_motion_pressure"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex13_ese2023_461503_1",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "integral_momentum_equation",
+      "bernoulli_streamline_energy"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex13_ese2023_461503_2",
+    "parent_node_id": "MEX13_M10",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "mach_number_regimes"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex13_ese2023_461503_3",
+    "parent_node_id": "MEX13_M5",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "basic_flows_superposition",
+      "stream_function"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex13_ese2023_461503_4",
+    "parent_node_id": "MEX13_M4",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "material_derivative_acceleration",
+      "differential_mass_momentum"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_ese2023_461503_5",
+    "parent_node_id": "MEX13_M7",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "couette_flow"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex13_ese2023_461503_6",
+    "parent_node_id": "MEX13_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "pipe_head_loss_networks"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex13_ese2023_461503_7",
+    "parent_node_id": "MEX13_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "von_karman_momentum_integral"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex13_ese2023_461503_8",
+    "parent_node_id": "MEX13_M8",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "boundary_layer_separation"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_mex13_ese2022_8f8513_1",
+    "parent_node_id": "MEX13_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "von_karman_momentum_integral",
+      "blasius_flat_plate_solution"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex13_ese2022_8f8513_2",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "integral_momentum_equation"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex13_ese2022_8f8513_3",
+    "parent_node_id": "MEX13_M8",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "blasius_flat_plate_solution"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_ese2022_8f8513_4",
+    "parent_node_id": "MEX13_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "pi_groups_repeating_variables",
+      "buckingham_pi_count"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex13_ese2022_8f8513_5",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "differential_mass_momentum",
+      "bernoulli_streamline_energy"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex13_ese2022_8f8513_6",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "pipe_head_loss_networks",
+      "bernoulli_streamline_energy"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex13_ese2022_8f8513_7",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "integral_energy_equation"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex13_ese2022_8f8513_8",
+    "parent_node_id": "MEX13_M10",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "mach_number_regimes",
+      "speed_of_sound_compressibility"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex13_ese2022_8f8513_9",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "proof",
+    "tested_micro_skills": [
+      "integral_momentum_equation",
+      "mach_number_regimes"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex13_other_9c3c7b_1",
+    "parent_node_id": "MEX13_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "von_karman_momentum_integral"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex13_mse2023_9e30e5_1_a",
+    "parent_node_id": "MEX13_M2",
+    "question_type": "proof",
+    "tested_micro_skills": [
+      "buckingham_pi_count",
+      "pi_groups_repeating_variables"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_mse2023_9e30e5_1_b",
+    "parent_node_id": "MEX13_M2",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "similitude_geometric_kinematic_dynamic"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex13_mse2023_9e30e5_2",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "pascal_pressure_variation"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex13_mse2023_9e30e5_3",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "buoyancy_floating_stability"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex13_mse2023_9e30e5_4",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "plane_surface_centre_of_pressure",
+      "buoyancy_floating_stability"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex13_mse2023_9e30e5_5",
+    "parent_node_id": "MEX13_M4",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "differential_mass_momentum",
+      "material_derivative_acceleration"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex13_tutorial_aca8f5_1",
+    "parent_node_id": "MEX13_M4",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "material_derivative_acceleration"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex13_tutorial_aca8f5_2",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "differential_mass_momentum"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex13_tutorial_aca8f5_5_a",
+    "parent_node_id": "MEX13_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "differential_mass_momentum",
+      "velocity_potential"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex13_tutorial_aca8f5_5_b",
+    "parent_node_id": "MEX13_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "differential_mass_momentum",
+      "velocity_potential"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex13_tutorial_aca8f5_5_c",
+    "parent_node_id": "MEX13_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "differential_mass_momentum",
+      "velocity_potential"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex13_tutorial_aca8f5_6",
+    "parent_node_id": "MEX13_M4",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "flow_lines_motion_features",
+      "differential_mass_momentum"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex13_tutorial_aca8f5_8",
+    "parent_node_id": "MEX13_M5",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "velocity_potential"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex13_tutorial_aca8f5_10",
+    "parent_node_id": "MEX13_M5",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "stream_function",
+      "velocity_potential"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex13_tutorial_aca8f5_11",
+    "parent_node_id": "MEX13_M5",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "stream_function",
+      "velocity_potential"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex13_tutorial_aca8f5_12",
+    "parent_node_id": "MEX13_M5",
+    "question_type": "proof",
+    "tested_micro_skills": [
+      "velocity_potential"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_mex13_tutorial_aca8f5_13",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "differential_mass_momentum"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex13_tutorial_aca8f5_14",
+    "parent_node_id": "MEX13_M5",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "stream_function"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex13_tutorial_aca8f5_qs",
+    "parent_node_id": "MEX13_M5",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "cylinder_doublet_circulation",
+      "differential_mass_momentum"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex13_mse2022_b1b3d1_1",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "rigid_body_motion_pressure"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex13_mse2022_b1b3d1_2",
+    "parent_node_id": "MEX13_M5",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "stream_function"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex13_mse2022_b1b3d1_3",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "proof",
+    "tested_micro_skills": [
+      "rigid_body_motion_pressure"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex13_mse2022_b1b3d1_4",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "plane_surface_centre_of_pressure"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex13_mse2022_b1b3d1_5",
+    "parent_node_id": "MEX13_M5",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "cylinder_doublet_circulation",
+      "bernoulli_streamline_energy"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex13_mse2022_b1b3d1_6",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "proof",
+    "tested_micro_skills": [
+      "reynolds_transport_mass"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex13_tutorial_ccce1c_1",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "integral_momentum_equation"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex13_tutorial_ccce1c_2",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "integral_momentum_equation"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex13_tutorial_ccce1c_3",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "integral_momentum_equation"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex13_tutorial_ccce1c_4",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "integral_momentum_equation",
+      "bernoulli_streamline_energy"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex13_tutorial_ccce1c_5",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "reynolds_transport_mass"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_tutorial_ccce1c_6",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "integral_energy_equation"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex13_tutorial_ce8fd1_1",
+    "parent_node_id": "MEX13_M1",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "fluid_density_specific_weight"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex13_tutorial_ce8fd1_2",
+    "parent_node_id": "MEX13_M1",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "fluid_density_specific_weight"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_tutorial_ce8fd1_3",
+    "parent_node_id": "MEX13_M1",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "newton_viscosity"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_tutorial_ce8fd1_4",
+    "parent_node_id": "MEX13_M1",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "newton_viscosity",
+      "similitude_geometric_kinematic_dynamic"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex13_tutorial_ce8fd1_5",
+    "parent_node_id": "MEX13_M1",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "newton_viscosity"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_tutorial_ce8fd1_6",
+    "parent_node_id": "MEX13_M1",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "newton_viscosity"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_tutorial_ce8fd1_8",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "pascal_pressure_variation"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_mse2024_e0f2c5_1_a",
+    "parent_node_id": "MEX13_M2",
+    "question_type": "proof",
+    "tested_micro_skills": [
+      "buckingham_pi_count",
+      "pi_groups_repeating_variables"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_mse2024_e0f2c5_1_b",
+    "parent_node_id": "MEX13_M2",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "similitude_geometric_kinematic_dynamic"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex13_mse2024_e0f2c5_2",
+    "parent_node_id": "MEX13_M1",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "pascal_pressure_variation",
+      "fluid_density_specific_weight"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex13_mse2024_e0f2c5_3",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "buoyancy_floating_stability"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex13_mse2024_e0f2c5_4",
+    "parent_node_id": "MEX13_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "plane_surface_centre_of_pressure"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_mse2024_e0f2c5_5",
+    "parent_node_id": "MEX13_M6",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "differential_mass_momentum"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex13_tutorial_f8c63e_1_a",
+    "parent_node_id": "MEX13_M2",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "similitude_geometric_kinematic_dynamic",
+      "pi_groups_repeating_variables"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex13_tutorial_f8c63e_2",
+    "parent_node_id": "MEX13_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "pi_groups_repeating_variables",
+      "buckingham_pi_count"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex13_tutorial_f8c63e_3",
+    "parent_node_id": "MEX13_M2",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "buckingham_pi_count",
+      "pi_groups_repeating_variables"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex13_tutorial_f8c63e_4",
+    "parent_node_id": "MEX13_M2",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "buckingham_pi_count",
+      "pi_groups_repeating_variables"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex13_tutorial_f8c63e_5_a",
+    "parent_node_id": "MEX13_M2",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "buckingham_pi_count",
+      "pi_groups_repeating_variables"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex13_tutorial_f8c63e_5_b",
+    "parent_node_id": "MEX13_M2",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "pi_groups_repeating_variables"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex13_tutorial_f8c63e_6",
+    "parent_node_id": "MEX13_M2",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "pi_groups_repeating_variables",
+      "buckingham_pi_count"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex17_assignment_06c31a_1_a",
+    "parent_node_id": "MEX17_M1",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "mobility_kutzbach_gruebler"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_mex17_assignment_06c31a_1_b",
+    "parent_node_id": "MEX17_M1",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "mobility_kutzbach_gruebler"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_mex17_assignment_06c31a_1_c",
+    "parent_node_id": "MEX17_M1",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "mobility_kutzbach_gruebler",
+      "kinematic_pair_types"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex17_assignment_06c31a_1_d",
+    "parent_node_id": "MEX17_M1",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "mobility_kutzbach_gruebler",
+      "kinematic_pair_types"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex17_assignment_06c31a_2_a",
+    "parent_node_id": "MEX17_M1",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "grashof_criterion_four_bar"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex17_assignment_06c31a_2_b",
+    "parent_node_id": "MEX17_M1",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "grashof_criterion_four_bar"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex17_assignment_06c31a_3",
+    "parent_node_id": "MEX17_M1",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "mobility_kutzbach_gruebler",
+      "kinematic_pair_types"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex17_mse2019_1047e9_1_i",
+    "parent_node_id": "MEX17_M1",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "kinematic_pair_types"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex17_mse2019_1047e9_1_ii",
+    "parent_node_id": "MEX17_M1",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "grashof_criterion_four_bar"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex17_mse2019_1047e9_1_viii",
+    "parent_node_id": "MEX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "cam_classification"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex17_mse2019_1047e9_1_ix",
+    "parent_node_id": "MEX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "cam_terminology"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex17_mse2019_1047e9_1_x",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex17_mse2019_1047e9_2",
+    "parent_node_id": "MEX17_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "velocity_polygon_method",
+      "acceleration_polygon_method",
+      "relative_velocity_link_points"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_mse2019_1047e9_3",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "reverted_gear_train",
+      "gearbox_speed_ratio_design"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_mse2019_1047e9_4",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_mse2019_1047e9_5",
+    "parent_node_id": "MEX17_M6",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "follower_motion_types",
+      "graphical_cam_profile"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_1",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "simple_compound_gear_train_ratio",
+      "gearbox_speed_ratio_design"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_2",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "simple_compound_gear_train_ratio",
+      "gearbox_speed_ratio_design"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_3",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design",
+      "simple_compound_gear_train_ratio"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_4",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design",
+      "simple_compound_gear_train_ratio"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_5",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design",
+      "simple_compound_gear_train_ratio"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_6",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_7",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_8",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_9",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_10",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_11",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_12",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_13",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "simple_compound_gear_train_ratio",
+      "gearbox_speed_ratio_design"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_14",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design",
+      "simple_compound_gear_train_ratio"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_15",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design",
+      "simple_compound_gear_train_ratio"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_16",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design",
+      "simple_compound_gear_train_ratio"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_17",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_18",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_19",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_20",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "simple_compound_gear_train_ratio",
+      "gearbox_speed_ratio_design"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_21",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_22",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_23",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_24",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_25",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_26",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_27",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_28",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_29",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_30",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_31",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_32",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_33",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_34",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_35",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_36",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_37",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex17_other_319fae_12_38",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_quiz_3d950d_1_ii",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "simple_compound_gear_train_ratio"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex17_quiz_3d950d_2",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex17_quiz_3d950d_3",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "reverted_gear_train"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex17_ese2024_438f8c_1_i",
+    "parent_node_id": "MEX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "cam_pressure_angle"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex17_ese2024_438f8c_1_iii",
+    "parent_node_id": "MEX17_M8",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "dynamic_force_dalembert"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_mex17_ese2024_438f8c_1_iv",
+    "parent_node_id": "MEX17_M8",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "static_force_analysis_linkage"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex17_ese2024_438f8c_1_vi",
+    "parent_node_id": "MEX17_M8",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "static_force_analysis_linkage"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex17_ese2024_438f8c_2",
+    "parent_node_id": "MEX17_M6",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "graphical_cam_profile",
+      "cam_pressure_angle"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex17_ese2024_438f8c_3",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex17_ese2024_438f8c_5",
+    "parent_node_id": "MEX17_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "static_force_analysis_linkage"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex17_ese2024_438f8c_6",
+    "parent_node_id": "MEX17_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "static_force_analysis_linkage"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_assignment_442cb0_1",
+    "parent_node_id": "MEX17_M3",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "analytical_velocity_acceleration",
+      "loop_closure_vector_equations"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex17_assignment_442cb0_2",
+    "parent_node_id": "MEX17_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "velocity_polygon_method",
+      "acceleration_polygon_method"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex17_assignment_442cb0_3",
+    "parent_node_id": "MEX17_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "acceleration_polygon_method",
+      "velocity_polygon_method"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex17_ese2023_8ce924_1_ii",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "simple_compound_gear_train_ratio"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex17_ese2023_8ce924_1_iii",
+    "parent_node_id": "MEX17_M9",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "gyroscopic_couple_vehicles"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_mex17_ese2023_8ce924_1_iv",
+    "parent_node_id": "MEX17_M9",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "reciprocating_primary_shaking",
+      "reciprocating_secondary_shaking"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex17_ese2023_8ce924_1_vi",
+    "parent_node_id": "MEX17_M8",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "static_force_analysis_linkage"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex17_ese2023_8ce924_1_vii",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex17_ese2023_8ce924_2",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "reverted_gear_train",
+      "simple_compound_gear_train_ratio"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex17_ese2023_8ce924_4",
+    "parent_node_id": "MEX17_M9",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "rotating_mass_static_balance"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex17_ese2023_8ce924_5",
+    "parent_node_id": "MEX17_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "static_force_analysis_linkage"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex17_ese2023_8ce924_6",
+    "parent_node_id": "MEX17_M9",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "gyroscopic_motion"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_mse2018_58cf85_1_i",
+    "parent_node_id": "MEX17_M1",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "kinematic_pair_types"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex17_mse2018_58cf85_1_ii",
+    "parent_node_id": "MEX17_M1",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "grashof_criterion_four_bar"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_mex17_mse2018_58cf85_1_iii",
+    "parent_node_id": "MEX17_M2",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "instantaneous_centres_kennedy"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex17_mse2018_58cf85_1_iv",
+    "parent_node_id": "MEX17_M2",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "relative_velocity_link_points"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex17_mse2018_58cf85_1_v",
+    "parent_node_id": "MEX17_M2",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "instantaneous_centres_kennedy"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex17_mse2018_58cf85_1_vi",
+    "parent_node_id": "MEX17_M2",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "instantaneous_centres_kennedy"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_mex17_mse2018_58cf85_1_vii",
+    "parent_node_id": "MEX17_M2",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "instantaneous_centres_kennedy"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_mex17_mse2018_58cf85_1_viii",
+    "parent_node_id": "MEX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "cam_terminology"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex17_mse2018_58cf85_1_ix",
+    "parent_node_id": "MEX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "cam_pressure_angle"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex17_mse2018_58cf85_1_x",
+    "parent_node_id": "MEX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "cam_terminology"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex17_mse2018_58cf85_2",
+    "parent_node_id": "MEX17_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "velocity_polygon_method",
+      "instantaneous_centres_kennedy"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_mse2018_58cf85_3",
+    "parent_node_id": "MEX17_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "acceleration_polygon_method",
+      "velocity_polygon_method"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex17_mse2018_58cf85_4",
+    "parent_node_id": "MEX17_M6",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "follower_motion_types"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex17_assignment2024_b795f9_1",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "simple_compound_gear_train_ratio"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex17_assignment2024_b795f9_2",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design",
+      "simple_compound_gear_train_ratio"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex17_assignment2024_b795f9_3",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "gearbox_speed_ratio_design",
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex17_quiz_c74f06_1",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_quiz_c74f06_2",
+    "parent_node_id": "MEX17_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "static_force_analysis_linkage"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_other_df51cd_1_a",
+    "parent_node_id": "MEX17_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "velocity_polygon_method"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_other_df51cd_1_b",
+    "parent_node_id": "MEX17_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "acceleration_polygon_method"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex17_other_df51cd_1_c",
+    "parent_node_id": "MEX17_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "dynamic_force_dalembert"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex17_other_df51cd_1_d",
+    "parent_node_id": "MEX17_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "static_force_analysis_linkage"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_other_df51cd_2",
+    "parent_node_id": "MEX17_M6",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "follower_motion_types"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex17_other_df51cd_3",
+    "parent_node_id": "MEX17_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "velocity_polygon_method",
+      "acceleration_polygon_method"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex17_ese2025_ad1b36_1",
+    "parent_node_id": "MEX17_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "static_force_analysis_linkage"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex17_ese2025_ad1b36_2",
+    "parent_node_id": "MEX17_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "dynamic_force_dalembert"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex17_ese2025_ad1b36_3",
+    "parent_node_id": "MEX17_M6",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "graphical_cam_profile",
+      "follower_motion_types"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex17_ese2025_ad1b36_4",
+    "parent_node_id": "MEX17_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "epicyclic_gear_train_tabular"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex17_ese2025_ad1b36_5",
+    "parent_node_id": "MEX17_M9",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "rotating_mass_dynamic_balance"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex17_ese2025_ad1b36_6",
+    "parent_node_id": "MEX17_M9",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "gyroscopic_couple_vehicles"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex17_ese2025_ad1b36_7",
+    "parent_node_id": "MEX17_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "cam_classification"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex17_ese2025_ad1b36_8",
+    "parent_node_id": "MEX17_M3",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "loop_closure_vector_equations",
+      "analytical_velocity_acceleration"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex17_quiz_f5635c_1_i",
+    "parent_node_id": "MEX17_M1",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "grashof_criterion_four_bar"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_mex17_quiz_f5635c_1_ii",
+    "parent_node_id": "MEX17_M2",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "instantaneous_centres_kennedy"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex17_quiz_f5635c_1_iii",
+    "parent_node_id": "MEX17_M2",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "instantaneous_centres_kennedy"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_mex17_quiz_f5635c_2",
+    "parent_node_id": "MEX17_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "velocity_polygon_method",
+      "acceleration_polygon_method"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex18_ese2025_85e5d4_1",
+    "parent_node_id": "MEX18_M4",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "radiation_network_analysis"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex18_ese2025_85e5d4_2",
+    "parent_node_id": "MEX18_M4",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "radiation_network_analysis",
+      "view_factor"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex18_ese2025_85e5d4_3",
+    "parent_node_id": "MEX18_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "free_convection_grashof",
+      "stefan_boltzmann_law"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex18_ese2025_85e5d4_4",
+    "parent_node_id": "MEX18_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "forced_convection_internal",
+      "convection_newton_cooling"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex18_ese2025_85e5d4_5",
+    "parent_node_id": "MEX18_M3",
+    "question_type": "proof",
+    "tested_micro_skills": [
+      "hx_effectiveness_ntu"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex18_tutorial_d3d1e6_1",
+    "parent_node_id": "MEX18_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "forced_convection_internal"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex18_tutorial_d3d1e6_2",
+    "parent_node_id": "MEX18_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "forced_convection_internal"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex18_tutorial_d3d1e6_3",
+    "parent_node_id": "MEX18_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "forced_convection_internal"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex18_tutorial_df2a08_1",
+    "parent_node_id": "MEX18_M4",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "view_factor"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex18_tutorial_df2a08_2",
+    "parent_node_id": "MEX18_M4",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "stefan_boltzmann_law"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex18_tutorial_df2a08_3",
+    "parent_node_id": "MEX18_M4",
+    "question_type": "proof",
+    "tested_micro_skills": [
+      "view_factor"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex18_tutorial_df2a08_4",
+    "parent_node_id": "MEX18_M4",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "radiation_network_analysis",
+      "radiant_exchange_black_surfaces"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex18_tutorial_f02db0_2",
+    "parent_node_id": "MEX18_M1",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "conduction_fourier_law_1d"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex18_tutorial_f02db0_3",
+    "parent_node_id": "MEX18_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "convection_newton_cooling",
+      "stefan_boltzmann_law"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex18_tutorial_fe6c7e_1",
+    "parent_node_id": "MEX18_M1",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "conduction_resistance_network",
+      "convection_newton_cooling"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex18_tutorial_fe6c7e_2",
+    "parent_node_id": "MEX18_M1",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "conduction_resistance_network",
+      "convection_newton_cooling"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex18_tutorial_fe6c7e_3",
+    "parent_node_id": "MEX18_M1",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "fin_temperature_heat_loss"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex18_tutorial_fe6c7e_4",
+    "parent_node_id": "MEX18_M1",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "fin_temperature_heat_loss"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex19_mse2019_0fbdce_1_a",
+    "parent_node_id": "MEX19_M4",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "rotating_disks_cylinders_stress"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex19_mse2019_0fbdce_1_b",
+    "parent_node_id": "MEX19_M4",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "rotating_disks_cylinders_stress"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex19_mse2019_0fbdce_2_a",
+    "parent_node_id": "MEX19_M1",
+    "question_type": "proof",
+    "tested_micro_skills": [
+      "strain_compatibility_relations",
+      "stress_equilibrium_equations",
+      "plane_stress_plane_strain"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex19_mse2019_0fbdce_2_b",
+    "parent_node_id": "MEX19_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "airy_stress_function"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex19_other_3fe1ec_1",
+    "parent_node_id": "MEX19_M1",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "strain_tensor_components",
+      "principal_stresses_strains"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex19_other_3fe1ec_2",
+    "parent_node_id": "MEX19_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "rankine_max_normal_stress",
+      "tresca_max_shear_theory",
+      "von_mises_distortion_energy"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex19_other_3fe1ec_3",
+    "parent_node_id": "MEX19_M5",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "hollow_thin_tube_torsion"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex19_other_3fe1ec_4",
+    "parent_node_id": "MEX19_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "thin_walled_cylinder_stress",
+      "principal_stresses_strains"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex19_other_3fe1ec_5",
+    "parent_node_id": "MEX19_M3",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "principal_stresses_strains"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex19_tutorial2025_563c0d_1",
+    "parent_node_id": "MEX19_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "flexure_composite_pure_bending"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex19_other_5e12e5_sp_3_5",
+    "parent_node_id": "MEX19_M5",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "torsion_circular_shafts"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex19_quiz2023_7da01c_1",
+    "parent_node_id": "MEX19_M1",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "stress_tensor_cauchy"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex19_quiz2023_7da01c_2",
+    "parent_node_id": "MEX19_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "principal_stresses_strains",
+      "plane_stress_plane_strain"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex19_quiz2023_7da01c_3",
+    "parent_node_id": "MEX19_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "rankine_max_normal_stress"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex19_quiz2024_924413_1",
+    "parent_node_id": "MEX19_M1",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "stress_tensor_cauchy"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex19_quiz2024_924413_2",
+    "parent_node_id": "MEX19_M1",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "strain_tensor_components"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex19_ese2023_a05042_1",
+    "parent_node_id": "MEX19_M5",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "torsion_circular_shafts"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex19_ese2023_a05042_2",
+    "parent_node_id": "MEX19_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "castigliano_reciprocity"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex19_ese2023_a05042_3",
+    "parent_node_id": "MEX19_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "strain_energy_bending",
+      "strain_energy_axial_torsion"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex19_ese2023_a05042_4",
+    "parent_node_id": "MEX19_M6",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "unsymmetrical_bending_stress"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex19_ese2023_a05042_5",
+    "parent_node_id": "MEX19_M7",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "euler_column_buckling"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex19_ese2023_a05042_6",
+    "parent_node_id": "MEX19_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "principal_stresses_strains"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex19_ese2023_a05042_7",
+    "parent_node_id": "MEX19_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "thick_cylinder_lame",
+      "stress_strain_invariants"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex19_ese2023_a05042_8_a",
+    "parent_node_id": "MEX19_M2",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "generalised_hookes_law_isotropic"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_mex19_ese2023_a05042_8_b",
+    "parent_node_id": "MEX19_M2",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "von_mises_distortion_energy",
+      "tresca_max_shear_theory"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex19_ese_a27e37_2_a",
+    "parent_node_id": "MEX19_M2",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "generalised_hookes_law_isotropic",
+      "flexure_composite_pure_bending"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex19_ese_a27e37_2_b",
+    "parent_node_id": "MEX19_M2",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "generalised_hookes_law_isotropic",
+      "flexure_composite_pure_bending"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex19_ese_a27e37_3_b",
+    "parent_node_id": "MEX19_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "euler_column_buckling"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_mex19_ese_a27e37_4",
+    "parent_node_id": "MEX19_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "castigliano_reciprocity",
+      "strain_energy_bending"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex19_ese_a27e37_5",
+    "parent_node_id": "MEX19_M2",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "rankine_max_normal_stress",
+      "tresca_max_shear_theory",
+      "von_mises_distortion_energy"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex19_ese_a27e37_6",
+    "parent_node_id": "MEX19_M2",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "generalised_hookes_law_isotropic",
+      "von_mises_distortion_energy"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex19_ese_a27e37_7",
+    "parent_node_id": "MEX19_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "castigliano_reciprocity",
+      "strain_energy_bending"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex19_ese_d698a9_1",
+    "parent_node_id": "MEX19_M1",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "stress_tensor_cauchy"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex19_ese_d698a9_2",
+    "parent_node_id": "MEX19_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "principal_stresses_strains",
+      "stress_strain_invariants"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex19_ese_d698a9_3",
+    "parent_node_id": "MEX19_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "torsion_circular_shafts",
+      "tresca_max_shear_theory"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex19_ese_d698a9_4",
+    "parent_node_id": "MEX19_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "castigliano_reciprocity",
+      "strain_energy_bending"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex19_ese_d698a9_5",
+    "parent_node_id": "MEX19_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "castigliano_reciprocity",
+      "strain_energy_bending"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex19_ese_d698a9_6",
+    "parent_node_id": "MEX19_M6",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "flexure_composite_pure_bending"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex19_quiz2023_f69094_1",
+    "parent_node_id": "MEX19_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "flexure_composite_pure_bending"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_mex19_quiz2023_f69094_2",
+    "parent_node_id": "MEX19_M6",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "flexure_composite_pure_bending"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex19_tutorial2025_fd7082_1",
+    "parent_node_id": "MEX19_M1",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "strain_tensor_components",
+      "principal_stresses_strains"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex19_other_b3f0d7_11_83",
+    "parent_node_id": "MEX19_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "castigliano_reciprocity",
+      "strain_energy_bending"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_mex19_other_b3f0d7_11_71",
+    "parent_node_id": "MEX19_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "strain_energy_axial_torsion"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex19_other_b3f0d7_11_72",
+    "parent_node_id": "MEX19_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "strain_energy_axial_torsion"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_mex19_other_b3f0d7_q4",
+    "parent_node_id": "MEX19_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "strain_energy_bending",
+      "strain_energy_axial_torsion"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex20_mse2025_d6dfc8_1",
+    "parent_node_id": "MEX20_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "repeated_readings_statistics"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex20_mse2025_d6dfc8_2",
+    "parent_node_id": "MEX20_M7",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "strain_torque_gauge_bridge"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_mex20_mse2025_d6dfc8_3",
+    "parent_node_id": "MEX20_M3",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "ramp_response_steady_error",
+      "first_order_time_constant"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_mex20_mse2025_d6dfc8_4",
+    "parent_node_id": "MEX20_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "uncertainty_propagation_expression"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_mex20_mse2025_d6dfc8_5",
+    "parent_node_id": "MEX20_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "repeated_readings_statistics"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_mex20_mse2025_d6dfc8_6",
+    "parent_node_id": "MEX20_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "second_order_natural_damping",
+      "magnification_amplitude_phase_plots"
+    ],
+    "difficulty_weight": 0.5
   },
   {
     "question_id": "q_mex22_tutorial2025_00da3f_1_a",

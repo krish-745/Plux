@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "x_links_refactoringguru",
+  "name": "refactoringguru (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:refactoringguru"
+ },
+ "resources": [
+  {
+   "id": "r_0c6239b3efe5",
+   "title": "Refactoring.Guru: Design Patterns",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://refactoring.guru/design-patterns",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "factory_pattern",
+     "w": 0.3
+    },
+    {
+     "skill": "observer_pattern",
+     "w": 0.2
+    },
+    {
+     "skill": "x_design_patterns_strategy",
+     "w": 0.2
+    },
+    {
+     "skill": "x_design_patterns_decorator",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

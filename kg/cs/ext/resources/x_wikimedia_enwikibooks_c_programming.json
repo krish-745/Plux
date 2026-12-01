@@ -1,0 +1,1157 @@
+{
+ "course": {
+  "id": "x_wikimedia_enwikibooks_c_programming",
+  "name": "Wikibooks: C++ Programming",
+  "url": null,
+  "licence": null,
+  "item": "wikimedia:enwikibooks/C___Programming"
+ },
+ "resources": [
+  {
+   "id": "r_c3ee30fd8afb",
+   "title": "C++ Programming/Classes/Member Functions",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Classes/Member_Functions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c3ee30fd8afb",
+   "covers": [
+    {
+     "skill": "x_oop_principles_encapsulation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_302335d91d1c",
+   "title": "C++ Programming/UML",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/UML",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_302335d91d1c",
+   "covers": [
+    {
+     "skill": "x_class_uml_design_relationships",
+     "w": 0.4
+    },
+    {
+     "skill": "x_class_diagrams",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1cd7256fb9e9",
+   "title": "C++ Programming/STL",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/STL",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1cd7256fb9e9",
+   "covers": [
+    {
+     "skill": "x_cpp_stl",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84c105faa593",
+   "title": "C++ Programming/Programming Languages/C++/Code/Statements/Variables/Type/Data Types",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Programming_Languages/C++/Code/Statements/Variables/Type/Data_Types",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_84c105faa593",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_18fcbb299131",
+   "title": "C++ Programming/Structures",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Structures",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_18fcbb299131",
+   "covers": [
+    {
+     "skill": "x_class_design",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f675dd9be70",
+   "title": "C++ Programming/Unions",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Unions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7f675dd9be70",
+   "covers": [
+    {
+     "skill": "x_pointers_and_memory",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd2d29a04e68",
+   "title": "C++ Programming/RTTI",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/RTTI",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_cd2d29a04e68",
+   "covers": [
+    {
+     "skill": "x_oop_principles_polymorphism",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b80adc65f640",
+   "title": "C++ Programming/Templates",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Templates",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b80adc65f640",
+   "covers": [
+    {
+     "skill": "x_cpp_templates",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3516cdeb2443",
+   "title": "C++ Programming/Programming Languages/C++/Code/Statements/Variables/Type",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Programming_Languages/C++/Code/Statements/Variables/Type",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3516cdeb2443",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90ac2d2f9443",
+   "title": "C++ Programming/Programming Languages/C++/Code/Statements/Variables/Type Casting",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Programming_Languages/C++/Code/Statements/Variables/Type_Casting",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_90ac2d2f9443",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aae9f56a1d7e",
+   "title": "C++ Programming/Operators/Operator Overloading",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Operators/Operator_Overloading",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_aae9f56a1d7e",
+   "covers": [
+    {
+     "skill": "x_oop_principles_polymorphism",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74572a6676fa",
+   "title": "C++ Programming/Classes/Polymorphism",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Classes/Polymorphism",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_74572a6676fa",
+   "covers": [
+    {
+     "skill": "x_oop_principles_polymorphism",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a4bd0213527",
+   "title": "C++ Programming/Classes/Abstract Classes/Pure Abstract Classes",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Classes/Abstract_Classes/Pure_Abstract_Classes",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_1a4bd0213527",
+   "covers": [
+    {
+     "skill": "x_oop_principles_abstraction",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22e97caec412",
+   "title": "C++ Programming/Threading",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Threading",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_22e97caec412",
+   "covers": [
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.5
+    },
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e27727f7ce5",
+   "title": "C++ Programming/Exercises/Variables and types/Pages",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Exercises/Variables_and_types/Pages",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3e27727f7ce5",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50487e752ea2",
+   "title": "C++ Programming/Exercises/Iterations",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Exercises/Iterations",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_50487e752ea2",
+   "covers": [
+    {
+     "skill": "x_pointers_and_memory",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e1de6bdc4cc0",
+   "title": "C++ Programming/Exercises/Static arrays",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Exercises/Static_arrays",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e1de6bdc4cc0",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ed705573567",
+   "title": "C++ Programming/Memory Management Techniques",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Memory_Management_Techniques",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_9ed705573567",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.6
+    },
+    {
+     "skill": "x_pointers_and_memory",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_188313ad255c",
+   "title": "C++ Programming/Programming Languages/C++/Code/Debugging",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Programming_Languages/C++/Code/Debugging",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_188313ad255c",
+   "covers": [
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49da87286907",
+   "title": "C++ Programming/Classes/Abstract Classes",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Classes/Abstract_Classes",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_49da87286907",
+   "covers": [
+    {
+     "skill": "x_oop_principles_abstraction",
+     "w": 0.8
+    },
+    {
+     "skill": "x_oop_principles_polymorphism",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_662f0c40c7ad",
+   "title": "C++ Programming/Operators/Arrays",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Operators/Arrays",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_662f0c40c7ad",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3cd1d9648c80",
+   "title": "C++ Programming/Classes",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Classes",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3cd1d9648c80",
+   "covers": [
+    {
+     "skill": "x_oop_principles_encapsulation",
+     "w": 0.6
+    },
+    {
+     "skill": "x_oop_principles_abstraction",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_feab1b2046f3",
+   "title": "C++ Programming/Examples/Using A Class",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Examples/Using_A_Class",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_feab1b2046f3",
+   "covers": [
+    {
+     "skill": "x_oop_principles_encapsulation",
+     "w": 0.4
+    },
+    {
+     "skill": "x_pointers_and_memory",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a38031304c42",
+   "title": "C++ Programming/Programming Languages/C++/Code/Style Conventions",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Programming_Languages/C++/Code/Style_Conventions",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a38031304c42",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_293966036ca7",
+   "title": "C++ Programming/Classes/Inheritance",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Classes/Inheritance",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_293966036ca7",
+   "covers": [
+    {
+     "skill": "x_oop_principles_inheritance",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea06899c4f4c",
+   "title": "C++ Programming/Programming Languages/Paradigms/Inheritance",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Programming_Languages/Paradigms/Inheritance",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ea06899c4f4c",
+   "covers": [
+    {
+     "skill": "x_oop_principles_inheritance",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87a9fbdbd668",
+   "title": "C++ Programming/Programming Languages/Paradigms/Polymorphism",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Programming_Languages/Paradigms/Polymorphism",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_87a9fbdbd668",
+   "covers": [
+    {
+     "skill": "x_oop_principles_polymorphism",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad0a67785bf4",
+   "title": "C++ Programming/Programming Languages/C++/Code/Style Conventions/Documentation",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Programming_Languages/C++/Code/Style_Conventions/Documentation",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ad0a67785bf4",
+   "covers": [
+    {
+     "skill": "x_process_documentation",
+     "w": 0.6
+    },
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d8925e164c6a",
+   "title": "C++ Programming/Memory Management",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Memory_Management",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d8925e164c6a",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.5
+    },
+    {
+     "skill": "x_cpp_raii",
+     "w": 0.3
+    },
+    {
+     "skill": "x_pointers_and_memory",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a10462293ecf",
+   "title": "C++ Programming/Templates/Template Meta-Programming",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Templates/Template_Meta-Programming",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a10462293ecf",
+   "covers": [
+    {
+     "skill": "x_cpp_templates",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e4d8747da2d5",
+   "title": "C++ Programming/Code/Style Conventions/Comments",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Code/Style_Conventions/Comments",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e4d8747da2d5",
+   "covers": [
+    {
+     "skill": "x_process_documentation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02be12fc4c5a",
+   "title": "C++ Programming/RAII",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/RAII",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_02be12fc4c5a",
+   "covers": [
+    {
+     "skill": "x_cpp_raii",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1ce9b1474da",
+   "title": "C++ Programming/Scope/Examples/Program Average1",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Scope/Examples/Program_Average1",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_d1ce9b1474da",
+   "covers": [
+    {
+     "skill": "x_oop_principles_encapsulation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ccdc9c8ad755",
+   "title": "C++ Programming/Operators/Pointers",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Operators/Pointers",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ccdc9c8ad755",
+   "covers": [
+    {
+     "skill": "x_pointers_and_memory",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_332995eb1962",
+   "title": "C++ Programming/Operators/Pointers/To Functions",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Operators/Pointers/To_Functions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_332995eb1962",
+   "covers": [
+    {
+     "skill": "x_pointers_and_memory",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f8fa2e86557",
+   "title": "C++ Programming/Optimization",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Optimization",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5f8fa2e86557",
+   "covers": [
+    {
+     "skill": "x_debugging_profilers",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff1eac65186c",
+   "title": "C++ Programming/Programming Languages/Paradigms/Encapsulation",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Programming_Languages/Paradigms/Encapsulation",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ff1eac65186c",
+   "covers": [
+    {
+     "skill": "x_oop_principles_encapsulation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7ae94c50adf",
+   "title": "C++ Programming/Code/Design Patterns/Structural Patterns",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Code/Design_Patterns/Structural_Patterns",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a7ae94c50adf",
+   "covers": [
+    {
+     "skill": "x_design_patterns_adapter",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6246552e692a",
+   "title": "C++ Programming/Code/Design Patterns/Creational Patterns",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Code/Design_Patterns/Creational_Patterns",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_6246552e692a",
+   "covers": [
+    {
+     "skill": "factory_pattern",
+     "w": 0.5
+    },
+    {
+     "skill": "singleton_pattern",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f6ab6d68a2fc",
+   "title": "C++ Programming/Compiler/Linker/Libraries/Garbage Collection",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Compiler/Linker/Libraries/Garbage_Collection",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_f6ab6d68a2fc",
+   "covers": [
+    {
+     "skill": "x_jvm_and_gc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c273304e3c21",
+   "title": "C++ Programming/Classes/this",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Classes/this",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c273304e3c21",
+   "covers": [
+    {
+     "skill": "x_pointers_and_memory",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbe3ae248913",
+   "title": "C++ Programming/Code/Standard C Library/String & Character",
+   "role": "teach",
+   "ord": 190,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Code/Standard_C_Library/String_&_Character",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_dbe3ae248913",
+   "covers": [
+    {
+     "skill": "x_pointers_and_memory",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc5ff61289d3",
+   "title": "C++ Programming/Code/Standard C Library/Functions/memchr",
+   "role": "teach",
+   "ord": 208,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Code/Standard_C_Library/Functions/memchr",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_dc5ff61289d3",
+   "covers": [
+    {
+     "skill": "x_pointers_and_memory",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee9d07fbf88c",
+   "title": "C++ Programming/Code/Standard C Library/Functions/memcmp",
+   "role": "teach",
+   "ord": 209,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Code/Standard_C_Library/Functions/memcmp",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ee9d07fbf88c",
+   "covers": [
+    {
+     "skill": "x_pointers_and_memory",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a0aa2f21194",
+   "title": "C++ Programming/Code/Standard C Library/Functions/memcpy",
+   "role": "teach",
+   "ord": 210,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Code/Standard_C_Library/Functions/memcpy",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_6a0aa2f21194",
+   "covers": [
+    {
+     "skill": "x_pointers_and_memory",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_71d389af0170",
+   "title": "C++ Programming/Code/Standard C Library/Functions/memset",
+   "role": "teach",
+   "ord": 216,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Code/Standard_C_Library/Functions/memset",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_71d389af0170",
+   "covers": [
+    {
+     "skill": "x_pointers_and_memory",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af82c838c8a4",
+   "title": "C++ Programming/Operators/Pointers/Smart Pointers",
+   "role": "teach",
+   "ord": 271,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Operators/Pointers/Smart_Pointers",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_af82c838c8a4",
+   "covers": [
+    {
+     "skill": "x_cpp_raii",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c330778d09cc",
+   "title": "C++ Programming/Code/Standard C Library/Functions/bsearch",
+   "role": "teach",
+   "ord": 273,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Code/Standard_C_Library/Functions/bsearch",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c330778d09cc",
+   "covers": [
+    {
+     "skill": "x_binary_search",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fcb454066d16",
+   "title": "C++ Programming/Code/Standard C Library/Functions/qsort",
+   "role": "teach",
+   "ord": 274,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Code/Standard_C_Library/Functions/qsort",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_fcb454066d16",
+   "covers": [
+    {
+     "skill": "x_quick_sort",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9259df90e148",
+   "title": "C++ Programming/Code/Standard C Library/Functions/calloc",
+   "role": "teach",
+   "ord": 277,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Code/Standard_C_Library/Functions/calloc",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_9259df90e148",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e956e3db7bd",
+   "title": "C++ Programming/Code/Standard C Library/Functions/malloc",
+   "role": "teach",
+   "ord": 278,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Code/Standard_C_Library/Functions/malloc",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7e956e3db7bd",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0218c9f83a15",
+   "title": "C++ Programming/Code/Standard C Library/Functions/realloc",
+   "role": "teach",
+   "ord": 279,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Code/Standard_C_Library/Functions/realloc",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_0218c9f83a15",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2f3a2cfb7942",
+   "title": "C++ Programming/Programming Languages/C++/Code/Style Conventions/Naming Identifiers",
+   "role": "teach",
+   "ord": 286,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Programming_Languages/C++/Code/Style_Conventions/Naming_Identifiers",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_2f3a2cfb7942",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2298871ea80e",
+   "title": "C++ Programming/STL/Algorithms",
+   "role": "teach",
+   "ord": 290,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/STL/Algorithms",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_2298871ea80e",
+   "covers": [
+    {
+     "skill": "x_cpp_stl",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_564ff0f10b71",
+   "title": "C++ Programming/Programming Languages/C++/Code/Keywords/dynamic cast",
+   "role": "teach",
+   "ord": 297,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Programming_Languages/C++/Code/Keywords/dynamic_cast",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_564ff0f10b71",
+   "covers": [
+    {
+     "skill": "x_oop_principles_polymorphism",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dcfe4906ae93",
+   "title": "C++ Programming/Programming Languages/Paradigms/Inheritance/Multiple Inheritance",
+   "role": "teach",
+   "ord": 313,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Programming_Languages/Paradigms/Inheritance/Multiple_Inheritance",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_dcfe4906ae93",
+   "covers": [
+    {
+     "skill": "x_oop_principles_inheritance",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d721e63a660d",
+   "title": "C++ Programming/Examples/Using Vector",
+   "role": "teach",
+   "ord": 319,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Examples/Using_Vector",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_d721e63a660d",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.5
+    },
+    {
+     "skill": "x_cpp_stl",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e88ca322f9bd",
+   "title": "C++ Programming/Programming Languages/C++/Code/Keywords/and eq",
+   "role": "teach",
+   "ord": 323,
+   "url": "https://en.wikibooks.org/wiki/C++_Programming/Programming_Languages/C++/Code/Keywords/and_eq",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e88ca322f9bd",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

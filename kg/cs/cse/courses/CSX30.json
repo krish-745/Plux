@@ -7,19 +7,15 @@
   "credits": 3,
   "topics": [
     {"id": "scrum", "name": "Scrum", "source": "syllabus", "children": [
-      {"id": "agile_intro", "name": "Introduction to agile computing", "source": "syllabus", "children": [
-        {"id": "agile_manifesto", "name": "Agile manifesto and principles", "source": "syllabus"},
-        {"id": "agile_vs_waterfall", "name": "Agile vs. plan-driven development", "requires": ["agile_manifesto"]}
-      ]},
+      {"id": "agile_manifesto", "name": "Agile manifesto and principles", "source": "syllabus"},
+      {"id": "agile_vs_waterfall", "name": "Agile vs. plan-driven development", "requires": ["agile_manifesto"]},
       {"id": "scrum_roles", "name": "Scrum roles: product owner, scrum master, team", "source": "syllabus", "requires": ["agile_manifesto"]},
       {"id": "scrum_artifacts", "name": "Scrum artifacts: product backlog, sprint backlog, increment", "source": "syllabus", "requires": ["scrum_roles"]},
       {"id": "scrum_events", "name": "Scrum events: sprint, planning, daily scrum, review, retrospective", "source": "syllabus", "requires": ["scrum_artifacts"]}
     ]},
     {"id": "extreme_programming", "name": "Extreme Programming", "source": "syllabus", "children": [
-      {"id": "lean_kanban", "name": "Lean and Kanban", "source": "syllabus", "children": [
-        {"id": "lean_principles", "name": "Lean principles and eliminating waste", "source": "syllabus", "requires": ["agile_manifesto"]},
-        {"id": "kanban_boards_wip", "name": "Kanban boards, WIP limits and flow", "source": "syllabus", "requires": ["lean_principles"]}
-      ]},
+      {"id": "lean_principles", "name": "Lean principles and eliminating waste", "source": "syllabus", "requires": ["agile_manifesto"]},
+      {"id": "kanban_boards_wip", "name": "Kanban boards, WIP limits and flow", "source": "syllabus", "requires": ["lean_principles"]},
       {"id": "tdd", "name": "Test-driven development", "source": "syllabus", "requires": ["c_function_definition_call"]},
       {"id": "pair_programming", "name": "Pair programming", "source": "syllabus"},
       {"id": "continuous_integration_refactoring", "name": "Continuous integration and refactoring", "requires": ["tdd"]}

@@ -1,0 +1,160 @@
+{
+ "course": {
+  "id": "x_shap_docs_shap",
+  "name": "SHAP documentation",
+  "url": null,
+  "licence": null,
+  "item": "shap_docs:shap"
+ },
+ "resources": [
+  {
+   "id": "r_1f49836f8e90",
+   "title": "image examples",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/shap/shap/blob/b1db09572ebd4072a8a6e9285cc19bd763c42c11/docs/image_examples.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_1f49836f8e90",
+   "covers": [
+    {
+     "skill": "x_explainability_shap",
+     "w": 0.5
+    },
+    {
+     "skill": "x_image_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_700fc96a5833",
+   "title": "index",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/shap/shap/blob/b1db09572ebd4072a8a6e9285cc19bd763c42c11/docs/index.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_700fc96a5833",
+   "covers": [
+    {
+     "skill": "x_explainability_shap",
+     "w": 0.6
+    },
+    {
+     "skill": "x_feature_importance",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_92a683f54167",
+   "title": "tabular examples",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/shap/shap/blob/b1db09572ebd4072a8a6e9285cc19bd763c42c11/docs/tabular_examples.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_92a683f54167",
+   "covers": [
+    {
+     "skill": "x_explainability_shap",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dcf95d45938e",
+   "title": "text examples",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/shap/shap/blob/b1db09572ebd4072a8a6e9285cc19bd763c42c11/docs/text_examples.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_dcf95d45938e",
+   "covers": [
+    {
+     "skill": "x_explainability_shap",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d21128075bb0",
+   "title": "An introduction to explainable AI with Shapley values",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/shap/shap/blob/b1db09572ebd4072a8a6e9285cc19bd763c42c11/notebooks/overviews/An introduction to explainable AI with Shapley values.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_d21128075bb0",
+   "covers": [
+    {
+     "skill": "x_explainability_shap",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4aeb6d595e4",
+   "title": "Be careful when interpreting predictive models in search of causal insights",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/shap/shap/blob/b1db09572ebd4072a8a6e9285cc19bd763c42c11/notebooks/overviews/Be careful when interpreting predictive models in search of causal insights.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_d4aeb6d595e4",
+   "covers": [
+    {
+     "skill": "x_feature_importance",
+     "w": 0.5
+    },
+    {
+     "skill": "x_explainability_shap",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ded426598a16",
+   "title": "Explaining quantitative measures of fairness",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/shap/shap/blob/b1db09572ebd4072a8a6e9285cc19bd763c42c11/notebooks/overviews/Explaining quantitative measures of fairness.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_ded426598a16",
+   "covers": [
+    {
+     "skill": "x_fairness_metrics",
+     "w": 0.6
+    },
+    {
+     "skill": "x_explainability_shap",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

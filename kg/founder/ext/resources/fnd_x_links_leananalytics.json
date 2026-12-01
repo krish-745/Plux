@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "fnd_x_links_leananalytics",
+  "name": "leananalytics (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:leananalytics"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_29b508e6bc73",
+   "title": "Lean Analytics (Croll & Yoskovitz)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://leananalyticsbook.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_north_star_metric",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_vanity_vs_actionable_metrics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

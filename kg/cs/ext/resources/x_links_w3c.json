@@ -1,0 +1,57 @@
+{
+ "course": {
+  "id": "x_links_w3c",
+  "name": "w3c (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:w3c"
+ },
+ "resources": [
+  {
+   "id": "r_3c277a57259e",
+   "title": "W3C WAI tutorials",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.w3.org/WAI/tutorials/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.4
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f59fb28cacd1",
+   "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.w3.org/TR/WCAG22/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.4
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

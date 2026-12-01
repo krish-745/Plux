@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "des_x_links_microsoft",
+  "name": "microsoft (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:microsoft"
+ },
+ "resources": [
+  {
+   "id": "des_r_332d4dfe0ac0",
+   "title": "Microsoft Inclusive Design",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://inclusive.microsoft.design/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

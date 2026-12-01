@@ -36,6 +36,7 @@ from prototype.api import (
     flags,
     professor,
     reasons,
+    retrieve,
     strength,
     timemachine,
     views,
@@ -51,6 +52,7 @@ async def lifespan(app: FastAPI):
     world()
     admin_edit.sync(world(), force=True)  # C1: re-apply retired questions and pick up Adminer edits made while down
     threading.Thread(target=preflight, daemon=True).start()  # the status page shows it; nothing waits on it
+    threading.Thread(target=retrieve.embed_on_start, daemon=True).start()  # vectors seed + missing rows; search is word-only until then
     yield
     tracing.flush()
 

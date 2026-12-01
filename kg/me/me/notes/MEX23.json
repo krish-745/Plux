@@ -666,6 +666,308 @@
   }
  },
  {
+  "id": "n_mex23_1babef_6a5c4749",
+  "course_id": "MEX23",
+  "from_source": "src_1babefd6c5a7",
+  "title": "Gearbox parts SolidWorks model and assembly",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "gearbox_subassembly_design",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_3b787e_9c46aadc",
+  "course_id": "MEX23",
+  "from_source": "src_3b787e3789f0",
+  "title": "Wear theory: Holm-Archard and junction growth",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "tribology_friction_wear_test",
+    "w": 0.6
+   },
+   {
+    "skill": "dry_friction",
+    "w": 0.2
+   },
+   {
+    "skill": "principal_stresses_strains",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_3b787e_35a9267f",
+  "course_id": "MEX23",
+  "from_source": "src_3b787e3789f0",
+  "title": "Pin-on-disk machine and operating steps",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "tribology_friction_wear_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_3b787e_87f81ce6",
+  "course_id": "MEX23",
+  "from_source": "src_3b787e3789f0",
+  "title": "Wear rate, sliding velocity and contact stress",
+  "pages": [
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "tribology_friction_wear_test",
+    "w": 0.6
+   },
+   {
+    "skill": "dry_friction",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_3b787e_7cc53a5f",
+  "course_id": "MEX23",
+  "from_source": "src_3b787e3789f0",
+  "title": "Measured wear results and trend plots",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "tribology_friction_wear_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_a2de38_d225ef79",
+  "course_id": "MEX23",
+  "from_source": "src_a2de38084a34",
+  "title": "Brake dynamometer chassis, drive and inertia",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "tribology_friction_wear_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_a2de38_c801f44f",
+  "course_id": "MEX23",
+  "from_source": "src_a2de38084a34",
+  "title": "Brake mounting, actuation, speed and wet test",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "tribology_friction_wear_test",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_a2de38_d9f3ecec",
+  "course_id": "MEX23",
+  "from_source": "src_a2de38084a34",
+  "title": "Hydraulic brake, cooling and control software",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "tribology_friction_wear_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_a2de38_d1125e58",
+  "course_id": "MEX23",
+  "from_source": "src_a2de38084a34",
+  "title": "Rig technical specs and brake test schedule",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "tribology_friction_wear_test",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_a2de38_606dd229",
+  "course_id": "MEX23",
+  "from_source": "src_a2de38084a34",
+  "title": "Disk brake principle and annular pad theory",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "friction_clutch_torque_capacity",
+    "w": 0.4
+   },
+   {
+    "skill": "clutch_uniform_pressure_uniform_wear",
+    "w": 0.3
+   },
+   {
+    "skill": "brake_heat_generation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_a2de38_205bb0d3",
+  "course_id": "MEX23",
+  "from_source": "src_a2de38084a34",
+  "title": "Disk brake torque and pad worked examples",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "friction_clutch_torque_capacity",
+    "w": 0.5
+   },
+   {
+    "skill": "clutch_uniform_pressure_uniform_wear",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_f42b52_06e8cef1",
+  "course_id": "MEX23",
+  "from_source": "src_f42b5288c36d",
+  "title": "Gear and shaft assembly SolidWorks drawing",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "gearbox_subassembly_design",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_fe2e7a_7ceafc56",
+  "course_id": "MEX23",
+  "from_source": "src_fe2e7a30fa99",
+  "title": "Screw jack assembly parts and drawing",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "screw_jack_design",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
   "id": "n_mex23_73143f_e5bf999f",
   "course_id": "MEX23",
   "from_source": "src_73143f3ed218",

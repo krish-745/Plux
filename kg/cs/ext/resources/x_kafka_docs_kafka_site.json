@@ -1,0 +1,1470 @@
+{
+ "course": {
+  "id": "x_kafka_docs_kafka_site",
+  "name": "Apache Kafka documentation (4.4)",
+  "url": null,
+  "licence": null,
+  "item": "kafka_docs:kafka-site"
+ },
+ "resources": [
+  {
+   "id": "r_06b80520b6d5",
+   "title": "internal api checker",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/apis/internal-api-checker.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_06b80520b6d5",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d8e0ee475d5e",
+   "title": " index",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/configuration/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d8e0ee475d5e",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11bd4205361c",
+   "title": "admin configs",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/configuration/admin-configs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_11bd4205361c",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f3a907b54ea",
+   "title": "broker configs",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/configuration/broker-configs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0f3a907b54ea",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_695556847c80",
+   "title": "configuration providers",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/configuration/configuration-providers.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_695556847c80",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_03f06caa02f1",
+   "title": "consumer configs",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/configuration/consumer-configs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_03f06caa02f1",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_892d10588d5c",
+   "title": "group configs",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/configuration/group-configs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_892d10588d5c",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc284e5848fb",
+   "title": "kafka connect configs",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/configuration/kafka-connect-configs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bc284e5848fb",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bff97ba530d8",
+   "title": "kafka streams configs",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/configuration/kafka-streams-configs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bff97ba530d8",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5eec7b915f33",
+   "title": "mirrormaker configs",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/configuration/mirrormaker-configs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5eec7b915f33",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b14676d8e8c",
+   "title": "producer configs",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/configuration/producer-configs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7b14676d8e8c",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1ce149e16535",
+   "title": "system properties",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/configuration/system-properties.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1ce149e16535",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0dfb7d4d0d9e",
+   "title": "tiered storage configs",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/configuration/tiered-storage-configs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0dfb7d4d0d9e",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_721b47b922be",
+   "title": "topic configs",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/configuration/topic-configs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_721b47b922be",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4585c51888c7",
+   "title": "design",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/design/design.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4585c51888c7",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b906f08000b5",
+   "title": "protocol",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/design/protocol.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b906f08000b5",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11b7708a2435",
+   "title": " index",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/getting-started/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_11b7708a2435",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d3829a6a902",
+   "title": "compatibility",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/getting-started/compatibility.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3d3829a6a902",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba7874209d58",
+   "title": "docker",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/getting-started/docker.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ba7874209d58",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    },
+    {
+     "skill": "kafka",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f752f589b707",
+   "title": "ecosystem",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/getting-started/ecosystem.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f752f589b707",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d1e96446434",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/getting-started/introduction.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4d1e96446434",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.7
+    },
+    {
+     "skill": "x_pub_sub",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d0685f0546a",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/getting-started/quickstart.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6d0685f0546a",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ab8257027cf",
+   "title": "upgrade",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/getting-started/upgrade.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3ab8257027cf",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41c26ac73570",
+   "title": "uses",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/getting-started/uses.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_41c26ac73570",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    },
+    {
+     "skill": "x_pub_sub",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b708eff18b2",
+   "title": "zk2kraft",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/getting-started/zk2kraft.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3b708eff18b2",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    },
+    {
+     "skill": "x_consensus_raft_paxos",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a5a1f00b67d4",
+   "title": "distribution",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/implementation/distribution.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a5a1f00b67d4",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a22e5eab19e7",
+   "title": "log",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/implementation/log.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a22e5eab19e7",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d6ed60af87c6",
+   "title": "message format",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/implementation/message-format.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d6ed60af87c6",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a71a80ccffa",
+   "title": "messages",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/implementation/messages.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9a71a80ccffa",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d46b34a11454",
+   "title": "network layer",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/implementation/network-layer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d46b34a11454",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.4
+    },
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6cd38bbdb980",
+   "title": "administration",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/kafka-connect/administration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6cd38bbdb980",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3942065ee94f",
+   "title": "connector development guide",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/kafka-connect/connector-development-guide.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3942065ee94f",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a19f69fde94f",
+   "title": "overview",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/kafka-connect/overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a19f69fde94f",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_def7bccd8ed9",
+   "title": "user guide",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/kafka-connect/user-guide.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_def7bccd8ed9",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_81b2b5961736",
+   "title": "basic kafka operations",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/operations/basic-kafka-operations.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_81b2b5961736",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9695cb016fa4",
+   "title": "consumer rebalance protocol",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/operations/consumer-rebalance-protocol.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9695cb016fa4",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cb2c90f43122",
+   "title": "datacenters",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/operations/datacenters.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cb2c90f43122",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    },
+    {
+     "skill": "x_data_distribution_replication",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68eee5ae2dbb",
+   "title": "eligible leader replicas",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/operations/eligible-leader-replicas.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_68eee5ae2dbb",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.4
+    },
+    {
+     "skill": "x_data_distribution_replication",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_19a55ee6ebe0",
+   "title": "geo replication (cross cluster data mirroring)",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/operations/geo-replication-(cross-cluster-data-mirroring).md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_19a55ee6ebe0",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    },
+    {
+     "skill": "x_data_distribution_replication",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_85231550acf4",
+   "title": "hardware and os",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/operations/hardware-and-os.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_85231550acf4",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.4
+    },
+    {
+     "skill": "unix_filesystem_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b54dc5dc9d8f",
+   "title": "java version",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/operations/java-version.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b54dc5dc9d8f",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7bcd77fe0249",
+   "title": "kraft",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/operations/kraft.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7bcd77fe0249",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    },
+    {
+     "skill": "x_consensus_raft_paxos",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0de19448304a",
+   "title": "monitoring",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/operations/monitoring.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0de19448304a",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.4
+    },
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_35e17b7f4fd0",
+   "title": "multi tenancy",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/operations/multi-tenancy.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_35e17b7f4fd0",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74305e687567",
+   "title": "tiered storage",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/operations/tiered-storage.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_74305e687567",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50312cac99d7",
+   "title": "transaction protocol",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/operations/transaction-protocol.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_50312cac99d7",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    },
+    {
+     "skill": "acid_properties",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33dba3af0565",
+   "title": "authentication using sasl",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/security/authentication-using-sasl.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_33dba3af0565",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80da5bb4748a",
+   "title": "authorization and acls",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/security/authorization-and-acls.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_80da5bb4748a",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.5
+    },
+    {
+     "skill": "kafka",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5537ed07d15a",
+   "title": "encryption and authentication using ssl",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/security/encryption-and-authentication-using-ssl.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5537ed07d15a",
+   "covers": [
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.5
+    },
+    {
+     "skill": "kafka",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_430bafff5be4",
+   "title": "incorporating security features in a running cluster",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/security/incorporating-security-features-in-a-running-cluster.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_430bafff5be4",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1ee500a76d86",
+   "title": "listener configuration",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/security/listener-configuration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1ee500a76d86",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b06916080f7",
+   "title": "architecture",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/architecture.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5b06916080f7",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    },
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ab24ead2982",
+   "title": "core concepts",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/core-concepts.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4ab24ead2982",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6140fff33303",
+   "title": "app reset tool",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/developer-guide/app-reset-tool.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6140fff33303",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a1770a99a663",
+   "title": "config streams",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/developer-guide/config-streams.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a1770a99a663",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87c70a0fd7fc",
+   "title": "datatypes",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/developer-guide/datatypes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_87c70a0fd7fc",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_548e7caab0bd",
+   "title": "dsl api",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/developer-guide/dsl-api.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_548e7caab0bd",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b792a10c823f",
+   "title": "dsl topology naming",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/developer-guide/dsl-topology-naming.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b792a10c823f",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3227935980df",
+   "title": "interactive queries",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/developer-guide/interactive-queries.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3227935980df",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b94096a05fc",
+   "title": "kafka streams group sh",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/developer-guide/kafka-streams-group-sh.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9b94096a05fc",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_23e49ce1dc32",
+   "title": "manage topics",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/developer-guide/manage-topics.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_23e49ce1dc32",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1eaec26a8cad",
+   "title": "memory mgmt",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/developer-guide/memory-mgmt.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1eaec26a8cad",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    },
+    {
+     "skill": "x_memory_management",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_94e5b8232412",
+   "title": "processor api",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/developer-guide/processor-api.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_94e5b8232412",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c0249ca46a1",
+   "title": "running app",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/developer-guide/running-app.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1c0249ca46a1",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13c94888ff25",
+   "title": "scala migration",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/developer-guide/scala-migration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_13c94888ff25",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_07cf24ba6f9d",
+   "title": "streams rebalance protocol",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/developer-guide/streams-rebalance-protocol.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_07cf24ba6f9d",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c6770dca8d8",
+   "title": "testing",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/developer-guide/testing.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6c6770dca8d8",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    },
+    {
+     "skill": "x_testing_unit",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74c748a37872",
+   "title": "topology description plugin",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/developer-guide/topology-description-plugin.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_74c748a37872",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4fc7be09fb37",
+   "title": "write streams app",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/developer-guide/write-streams-app.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4fc7be09fb37",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d1cc6789cdc",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/introduction.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4d1cc6789cdc",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_876adb96fcc5",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/quickstart.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_876adb96fcc5",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_05bb7107fb33",
+   "title": "tutorial",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/tutorial.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_05bb7107fb33",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e00b03a2975a",
+   "title": "upgrade guide",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/streams/upgrade-guide.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e00b03a2975a",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

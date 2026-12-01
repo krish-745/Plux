@@ -403,15 +403,10 @@
     ],
     "sections": [
       {
-        "heading": "Conditional statements",
+        "heading": null,
         "micro": [
           "c_if_else",
-          "c_switch"
-        ]
-      },
-      {
-        "heading": "Loops",
-        "micro": [
+          "c_switch",
           "c_while_do_while",
           "c_for_loop",
           "c_break_continue",
@@ -768,12 +763,7 @@
         "micro": [
           "step_counting",
           "space_complexity",
-          "case_analysis"
-        ]
-      },
-      {
-        "heading": "Asymptotic notations",
-        "micro": [
+          "case_analysis",
           "big_o",
           "big_omega",
           "big_theta",
@@ -1066,24 +1056,14 @@
     ],
     "sections": [
       {
-        "heading": "Quadratic sorts",
+        "heading": null,
         "micro": [
           "bubble_sort",
           "selection_sort",
-          "insertion_sort"
-        ]
-      },
-      {
-        "heading": "n log n sorts",
-        "micro": [
+          "insertion_sort",
           "merge_sort",
           "quick_sort",
-          "heap_sort"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "heap_sort",
           "sort_properties"
         ]
       }
@@ -1113,12 +1093,7 @@
       {
         "heading": null,
         "micro": [
-          "graph_terminology"
-        ]
-      },
-      {
-        "heading": "Graph representations",
-        "micro": [
+          "graph_terminology",
           "adjacency_matrix",
           "adjacency_list"
         ]
@@ -1248,15 +1223,10 @@
     ],
     "sections": [
       {
-        "heading": "Binary search trees",
-        "micro": [
-          "bst_search_insert",
-          "bst_delete"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "bst_search_insert",
+          "bst_delete",
           "avl_rotations",
           "avl_insert_delete",
           "b_trees",
@@ -1357,16 +1327,11 @@
     ],
     "sections": [
       {
-        "heading": "Diodes",
+        "heading": null,
         "micro": [
           "pn_diode_zener",
           "rectifiers",
-          "clippers_clampers"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "clippers_clampers",
           "semiconductor_carriers"
         ]
       }
@@ -1468,20 +1433,10 @@
       {
         "heading": null,
         "micro": [
-          "base_conversion"
-        ]
-      },
-      {
-        "heading": "Combinational circuit design",
-        "micro": [
+          "base_conversion",
           "encoders_decoders",
           "mux_demux",
-          "combinational_design_process"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "combinational_design_process",
           "sequential_intro_ee"
         ]
       }
@@ -1581,20 +1536,10 @@
         "micro": [
           "lsrw_skills",
           "phonetics_sounds",
-          "rhythm_intonation"
-        ]
-      },
-      {
-        "heading": "Grammar",
-        "micro": [
+          "rhythm_intonation",
           "sentence_construction_agreement",
           "tenses",
-          "active_passive_voice"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "active_passive_voice",
           "advanced_vocabulary",
           "persuasion_negotiation"
         ]
@@ -1656,15 +1601,10 @@
     ],
     "sections": [
       {
-        "heading": "Listening and reading",
-        "micro": [
-          "active_listening",
-          "reading_comprehension"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "active_listening",
+          "reading_comprehension",
           "summarisation_precis",
           "business_letters",
           "cv_resume",
@@ -1731,7 +1671,7 @@
     "requires_micro": [],
     "sections": [
       {
-        "heading": "Limits and continuity of one-variable functions",
+        "heading": null,
         "micro": [
           "limit_epsilon_delta",
           "continuity_one_var"
@@ -1773,12 +1713,7 @@
           "tangent_plane_normal",
           "multivariable_chain_rule",
           "jacobians",
-          "taylor_two_var"
-        ]
-      },
-      {
-        "heading": "Extrema of functions of several variables",
-        "micro": [
+          "taylor_two_var",
           "critical_points_hessian_test",
           "lagrange_multipliers"
         ]
@@ -1849,12 +1784,7 @@
         "micro": [
           "vector_space_axioms",
           "span_linear_independence",
-          "basis_dimension"
-        ]
-      },
-      {
-        "heading": "Linear transformations",
-        "micro": [
+          "basis_dimension",
           "linear_map_definition",
           "range_null_space",
           "rank_nullity",
@@ -2083,20 +2013,10 @@
       {
         "heading": null,
         "micro": [
-          "sampling_distributions"
-        ]
-      },
-      {
-        "heading": "Parameter estimation",
-        "micro": [
+          "sampling_distributions",
           "point_estimation_unbiased",
           "maximum_likelihood",
-          "confidence_intervals"
-        ]
-      },
-      {
-        "heading": "Hypothesis testing",
-        "micro": [
+          "confidence_intervals",
           "hypotheses_errors",
           "test_normal_mean",
           "chi_square_tests"
@@ -2126,7 +2046,7 @@
     ],
     "sections": [
       {
-        "heading": "First-order ODEs",
+        "heading": null,
         "micro": [
           "separable_linear_first_order",
           "exact_equations_integrating_factor",
@@ -2223,15 +2143,10 @@
     ],
     "sections": [
       {
-        "heading": "Sheet metal working",
-        "micro": [
-          "sheet_development_cutting",
-          "soldering"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "sheet_development_cutting",
+          "soldering",
           "wood_pattern_making",
           "sand_moulding",
           "melting_pouring_solidification",
@@ -2289,15 +2204,10 @@
     "requires_micro": [],
     "sections": [
       {
-        "heading": "Conventional machining",
-        "micro": [
-          "lathe_operations",
-          "milling_indexing"
-        ]
-      },
-      {
         "heading": null,
         "micro": [
+          "lathe_operations",
+          "milling_indexing",
           "cnc_g_m_codes",
           "cnc_setup_offsets",
           "cnc_profile_job"
@@ -2439,12 +2349,7 @@
           "wedge_screw_friction",
           "belt_friction",
           "disk_bearing_friction",
-          "rolling_resistance"
-        ]
-      },
-      {
-        "heading": "Centroid and moment of inertia",
-        "micro": [
+          "rolling_resistance",
           "centroids",
           "area_moment_of_inertia"
         ]
@@ -2480,12 +2385,7 @@
         "micro": [
           "normal_shear_stress",
           "stress_strain_relation",
-          "cauchy_formula"
-        ]
-      },
-      {
-        "heading": "Axial loading and torsion",
-        "micro": [
+          "cauchy_formula",
           "axially_loaded_members",
           "torsion_circular_shafts"
         ]
@@ -2838,19 +2738,14 @@
     ],
     "sections": [
       {
-        "heading": "Random variables and their distributions",
+        "heading": null,
         "micro": [
           "probability_axioms",
           "conditional_probability_bayes",
           "pmf_pdf",
           "cdf",
           "expectation_variance",
-          "probability_inequalities"
-        ]
-      },
-      {
-        "heading": null,
-        "micro": [
+          "probability_inequalities",
           "simulating_distributions",
           "central_limit_theorem"
         ]
@@ -2886,20 +2781,10 @@
       {
         "heading": null,
         "micro": [
-          "ds_population_sample"
-        ]
-      },
-      {
-        "heading": "Parameter estimation",
-        "micro": [
+          "ds_population_sample",
           "point_estimation_unbiased",
           "maximum_likelihood",
-          "confidence_intervals"
-        ]
-      },
-      {
-        "heading": "Hypothesis testing",
-        "micro": [
+          "confidence_intervals",
           "hypotheses_errors",
           "test_normal_mean",
           "chi_square_tests"
@@ -8596,16 +8481,11 @@
     ],
     "sections": [
       {
-        "heading": "Preparing for Technical Presentations",
+        "heading": null,
         "micro": [
           "audience_analysis_technical",
           "technical_talk_structure",
-          "technical_slide_design"
-        ]
-      },
-      {
-        "heading": "Presentation Delivery",
-        "micro": [
+          "technical_slide_design",
           "public_speaking_technical",
           "handling_questions_feedback",
           "audience_engagement_strategies"
