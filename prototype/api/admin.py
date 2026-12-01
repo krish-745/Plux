@@ -627,7 +627,7 @@ NEEDS_SIM = "Needs the simulator"
 PRESETS = [
     ("strong_honest", "Strong and honest", "Never assigned content already proven (PS 2.3)", "0 proven topics planned again after a strong week", True),
     ("overclaimer", "Claims high, answers low", "Claims alone never prove a topic", "0 proven topics for a student with claims and no answers", True),
-    ("admin_edit", "Admin edit mid-run", "A score edit re-plans, and the plan says why", "A new plan version with the reason \"the catalogue changed\"", True),
+    ("admin_edit", "Admin edit mid-run", "A score edit re-plans, and the plan says why", "A new plan version that names the admin edit", True),
     ("low_cgpa", "Low CGPA", "Backlogs first, credit load within the cap", "0 plans over the cap; backlog planned within 4 weeks", False),
     ("not_studying", "Not studying", "Nothing piles up while away; a short restart session", "No guilt wording; restart 15 min or less", True),
     ("slow", "Studies slowly", "Fluency practice appears; week sized to real pace", "Planned minutes within available minutes", True),

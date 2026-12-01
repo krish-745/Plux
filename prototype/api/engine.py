@@ -472,7 +472,12 @@ class World:
             self.store.update_profile(new)
             if "self_declared_skills" in changes:
                 self.store.replay(sid)  # priors come from the profile
-            res = self.admin_replan([sid], "admin edited the profile: " + ", ".join(sorted(changes)))[sid]
+            reason = "admin edited the profile: " + ", ".join(sorted(changes))
+            if changes.keys() == {"weekly_hours_available"}:
+                old_hours = str(old.weekly_hours_available).removesuffix(".0")
+                new_hours = str(new.weekly_hours_available).removesuffix(".0")
+                reason = f"an admin changed weekly study time from {old_hours} to {new_hours} hours"
+            res = self.admin_replan([sid], reason)[sid]
             if res["status"] in ("invalid", "failed"):
                 self.store.update_profile(old)
                 self.store.replay(sid)
