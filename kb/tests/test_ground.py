@@ -97,3 +97,61 @@ def test_on_graph_word_only_is_marked_no_vector(no_model):
     assert r.fallback == "no_vector" and r.skills and r.passages
 
 
+def test_a_failed_embedding_is_tried_once_and_word_search_answers(fake_model, monkeypatch):
+    calls = []
+
+    def boom(model, text):
+        calls.append(text)
+        raise TimeoutError
+
+    monkeypatch.setattr(vectors, "_query_embed", None)
+    monkeypatch.setattr(vectors, "_query_vector", boom)
+    r = g.ground("cs", QUERY)
+    assert r.fallback == "no_vector" and r.passages and len(calls) == 1
+
+
+def test_provider_error_does_not_log_question(monkeypatch, caplog):
+    monkeypatch.setenv("EMBEDDING_MODEL", "fake")
+    monkeypatch.setattr(vectors, "_query_embed", None)
+
+    def fail(model, text):
+        raise ValueError(text)
+
+    monkeypatch.setattr(vectors, "_query_vector", fail)
+    assert vectors.query_vector("private question") is None
+    assert "private question" not in caplog.text
+
+
+def test_a_silent_provider_times_out(monkeypatch):
+    server = socket.socket()
+    server.bind(("127.0.0.1", 0))
+    server.listen()  # accepts the connection, never answers
+    monkeypatch.setenv("EMBEDDING_MODEL", "openai/text-embedding-3-small")
+    monkeypatch.setenv("LLM_API_BASE", f"http://127.0.0.1:{server.getsockname()[1]}/v1")
+    monkeypatch.setenv("LLM_API_KEY", "test")
+    monkeypatch.setattr(vectors, "_query_embed", None)
+    vectors.query_vector("warm the litellm import")
+    start = time.monotonic()
+    assert vectors.query_vector("a question nobody asked before") is None
+    assert time.monotonic() - start < 2.0
+    server.close()
+
+
+def test_search_stays_word_only_while_vectors_embed_in_the_background(fake_model, test_dsn, monkeypatch):
+    import threading
+    gate = threading.Event()
+    with psycopg.connect(test_dsn) as c:
+        c.execute("DELETE FROM kg_vectors WHERE model = 'fake@64' AND item_id IN "
+                  "(SELECT item_id FROM kg_vectors WHERE model = 'fake@64' ORDER BY item_id LIMIT 100)")
+
+    def slow(texts):
+        gate.wait(30)
+        return fake_embed(texts)
+
+    t = vectors.ensure_background(lambda: psycopg.connect(test_dsn), embed=slow)
+    assert retrieve.question_vector(QUERY) is None
+    gate.set()
+    t.join(60)
+    assert retrieve.question_vector(QUERY) is not None
+    with psycopg.connect(test_dsn) as c:
+        assert vectors.missing(c, "fake@64") == []

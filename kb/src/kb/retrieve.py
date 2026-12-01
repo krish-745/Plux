@@ -198,7 +198,7 @@ def question_vector(text: str):
     the call failed."""
     from kb import vectors
     model = vectors.model_key()
-    if not model:
+    if not model or model in vectors.building:
         return None
     with db.cursor() as cur:
         cur.execute("SELECT EXISTS (SELECT 1 FROM kg_vectors WHERE model = %s) AS x", (model,))
