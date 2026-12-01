@@ -221,15 +221,46 @@ def evaluate_rule(rule: RuleFn, value: Any) -> RuleOutcome:
     )
 
 
-def _same_failure_mode(initial: RuleOutcome, candidate: RuleOutcome) -> bool:
-    """Ensure a shrunk candidate fails for the same failure mode as the original.
+def normalize_failure_reason(reason: str | None) -> str | None:
+    """Normalize a failure reason string for deterministic signature matching.
 
-    Prevents a semantic rule failure (returning False or AssertionError) from
-    degenerating into a schema crash (e.g. KeyError/TypeError) during shrinking.
+    Uses the first non-empty line with collapsed whitespace so multiline
+    introspection details (such as pytest assertion-rewrite diffs) do not
+    destabilize the failure signature while distinct messages remain distinct.
+    """
+    if reason is None:
+        return None
+    for line in reason.splitlines():
+        cleaned = " ".join(line.strip().split())
+        if cleaned:
+            return cleaned
+    return ""
+
+
+def failure_signature(
+    outcome: RuleOutcome,
+    rule_id: str | None = None,
+) -> tuple[str | None, str | None, str | None]:
+    """Return canonical failure signature ``(rule_id, error_type, normalized_reason)``."""
+    return (rule_id, outcome.error_type, normalize_failure_reason(outcome.reason))
+
+
+def _same_failure_mode(
+    initial: RuleOutcome,
+    candidate: RuleOutcome,
+    *,
+    rule_id: str | None = None,
+) -> bool:
+    """Ensure a shrunk candidate fails with the exact same failure signature.
+
+    Preserves rule_id, error_type, and normalized failure reason so a shrink
+    step cannot degenerate into a schema crash (e.g. KeyError) or silently
+    mutate one semantic violation into a different one (e.g. duplicate-ID ->
+    empty-ID).
     """
     if candidate.passed:
         return False
-    return candidate.error_type == initial.error_type
+    return failure_signature(candidate, rule_id) == failure_signature(initial, rule_id)
 
 
 def _is_simpler(candidate: Any, current: Any) -> bool:
@@ -248,10 +279,13 @@ class _ShrinkSession:
         self,
         rule: RuleFn,
         initial_outcome: RuleOutcome,
+        *,
+        rule_id: str | None = None,
         max_steps: int = 2000,
     ) -> None:
         self.rule = rule
         self.initial_outcome = initial_outcome
+        self.rule_id = rule_id
         self.max_steps = max_steps
         self.steps = 0
         self.last_outcome = initial_outcome
@@ -266,7 +300,7 @@ class _ShrinkSession:
             return cached
         self.steps += 1
         outcome = evaluate_rule(self.rule, candidate)
-        ok = _same_failure_mode(self.initial_outcome, outcome)
+        ok = _same_failure_mode(self.initial_outcome, outcome, rule_id=self.rule_id)
         self._cache[key] = ok
         if ok:
             self.last_outcome = outcome
@@ -580,7 +614,7 @@ def shrink_case(
             error_type=None,
         )
 
-    session = _ShrinkSession(resolved_rule, initial, max_steps=max_steps)
+    session = _ShrinkSession(resolved_rule, initial, rule_id=rule_id, max_steps=max_steps)
     shrunk_val = session.shrink(original_copy, max_passes=max_passes)
     shrunk_size = serialized_size(shrunk_val)
 
@@ -589,9 +623,9 @@ def shrink_case(
         shrunk_val = copy.deepcopy(original_copy)
         shrunk_size = orig_size
 
-    # Re-verify the shrunk input still fails identically.
+    # Re-verify the shrunk input still fails with the exact same failure signature.
     final_outcome = evaluate_rule(resolved_rule, shrunk_val)
-    if not _same_failure_mode(initial, final_outcome):
+    if not _same_failure_mode(initial, final_outcome, rule_id=rule_id):
         shrunk_val = copy.deepcopy(original_copy)
         shrunk_size = orig_size
         final_outcome = initial
@@ -700,7 +734,10 @@ def replay_fixture(
     matches = (
         outcome.violated
         and outcome.error_type == recorded_error_type
-        and (recorded_reason is None or outcome.reason == recorded_reason)
+        and (
+            recorded_reason is None
+            or normalize_failure_reason(outcome.reason) == normalize_failure_reason(recorded_reason)
+        )
     )
     return ReplayResult(
         fixture_id=fixture_id,
@@ -954,7 +991,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         results = replay_directory(target)
 
-    all_reproduced = bool(results) and all(r.violated for r in results)
+    all_reproduced = bool(results) and all(r.violated and r.matches_recorded_failure for r in results)
     if args.json:
         print(
             json.dumps(
@@ -969,8 +1006,16 @@ def main(argv: list[str] | None = None) -> int:
         )
     else:
         for r in results:
-            status = "FAIL_REPRODUCED" if r.violated else "UNEXPECTED_PASS"
-            print(f"{status} fixture={r.fixture_id} rule={r.rule_id} seed={r.seed} reason={r.reason}")
+            if r.violated and r.matches_recorded_failure:
+                status = "FAIL_REPRODUCED"
+            elif r.violated:
+                status = "FAIL_MISMATCH"
+            else:
+                status = "UNEXPECTED_PASS"
+            print(
+                f"{status} fixture={r.fixture_id} rule={r.rule_id} seed={r.seed} "
+                f"matches={r.matches_recorded_failure} reason={r.reason}"
+            )
         if not results:
             print(f"NO_FIXTURES path={target}")
     return 0 if all_reproduced else 1

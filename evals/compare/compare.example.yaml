@@ -1,19 +1,21 @@
-# Scripted fixture IDs only. The support flags apply to this example grid.
+# Scripted fixture IDs only (luna, terra, sol are placeholders to be confirmed by tech lead).
+# 3 models x 4 efforts (none = no reasoning effort sent, low, medium, high) = 12 cells (R-173).
+# Prices are USD per 1M tokens (price_in / price_out).
 call_types: [reply, explain, route, hint, side_question, admin_digest]
 cell_budget:
   max_tokens: 12000
   max_cost_usd: 0.12
 run_cap_usd: 1.44
 cells:
-  - {model: placeholder/alpha, effort: low, supported: true}
-  - {model: placeholder/alpha, effort: medium, supported: true}
-  - {model: placeholder/alpha, effort: high, supported: true}
-  - {model: placeholder/beta, effort: low, supported: true}
-  - {model: placeholder/beta, effort: medium, supported: true}
-  - {model: placeholder/beta, effort: high, supported: true}
-  - {model: placeholder/gamma, effort: low, supported: true}
-  - {model: placeholder/gamma, effort: medium, supported: true}
-  - {model: placeholder/gamma, effort: high, supported: false}
-  - {model: placeholder/delta, effort: low, supported: true}
-  - {model: placeholder/delta, effort: medium, supported: true}
-  - {model: placeholder/delta, effort: high, supported: false}
+  - {model: luna, effort: none, supported: true, price_in: 0.20, price_out: 1.20}
+  - {model: luna, effort: low, supported: true, price_in: 0.20, price_out: 1.20}
+  - {model: luna, effort: medium, supported: true, price_in: 0.20, price_out: 1.20}
+  - {model: luna, effort: high, supported: true, price_in: 0.20, price_out: 1.20}
+  - {model: terra, effort: none, supported: true, price_in: 2.00, price_out: 12.00}
+  - {model: terra, effort: low, supported: true, price_in: 2.00, price_out: 12.00}
+  - {model: terra, effort: medium, supported: true, price_in: 2.00, price_out: 12.00}
+  - {model: terra, effort: high, supported: true, price_in: 2.00, price_out: 12.00}
+  - {model: sol, effort: none, supported: true, price_in: 4.00, price_out: 20.00}
+  - {model: sol, effort: low, supported: true, price_in: 4.00, price_out: 20.00}
+  - {model: sol, effort: medium, supported: true, price_in: 4.00, price_out: 20.00}
+  - {model: sol, effort: high, supported: true, price_in: 4.00, price_out: 20.00}

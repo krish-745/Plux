@@ -36,6 +36,15 @@ class Limits:
                    usd(config.get("run_cap_usd"), "run_cap_usd"))
 
 
+def is_placeholder_model(model: str) -> bool:
+    lower = model.lower()
+    return (
+        lower.startswith("placeholder/")
+        or lower in {"placeholder", "luna", "terra", "sol"}
+        or (model.startswith("<") and model.endswith(">"))
+    )
+
+
 def require_approval(path: Path, cells: list[Cell], limits: Limits) -> None:
     try:
         approval = load_mapping(path)
@@ -51,6 +60,13 @@ def require_approval(path: Path, cells: list[Cell], limits: Limits) -> None:
     if not isinstance(entries, list) or any(not isinstance(entry, dict) for entry in entries):
         raise ValueError("approved_cells must list exact model and effort pairs")
     approved = parse_cells({"cells": [dict(entry, supported=True) for entry in entries]})
+    if path.name != "budget.example.yaml":
+        placeholders = [cell["model"] for cell in approved if is_placeholder_model(cell["model"])]
+        if placeholders:
+            unique = ", ".join(dict.fromkeys(placeholders))
+            raise ValueError(
+                f"placeholder model IDs are only allowed in budget.example.yaml, not {path.name}: {unique}"
+            )
     allowed = {(cell["model"], cell["effort"]) for cell in approved}
     missing = [f"{cell['model']}/{cell['effort']}" for cell in cells
                if cell["supported"] and (cell["model"], cell["effort"]) not in allowed]
@@ -59,5 +75,11 @@ def require_approval(path: Path, cells: list[Cell], limits: Limits) -> None:
 
 
 def live_provider() -> Never:
-    """Deliberate live-mode stub. This package never invokes a live model."""
+    """Deliberate live-mode stub. This package never invokes a live model.
+
+    Note: trace and telemetry switches (such as FUNDA_TRACE_CONTENT=0 or disabling
+    Langfuse/telemetry) only control observability sinks; they do not stop prompts
+    from reaching a live LLM provider once live mode is wired. Only synthetic data
+    may ever be sent to a live provider.
+    """
     raise NotImplementedError("live provider wiring waits for the approved agent")
