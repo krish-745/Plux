@@ -138,6 +138,9 @@ class Prototype2:
                     # A source that appears as both an exercise and a quiz uses its quiz copy for the reference.
                     questions[r.source] = self.to_elo(difficulty_of(r.id))
             b_ref = item_params.b_ref(list(questions.values()), [])
+            if os.environ.get("E12_ARMD_PRIOR") == "flat":
+                # Post-hoc ablation (added after the corrected arm d run): no grade or prerequisite prior.
+                grades, prereqs = [], []
             start = prior.initial(b_ref, grades, prereqs, at, self.cfg)
             state = mastery.SkillState(self.profile["student_id"], node, start.theta, start.var, b_ref)
         event = evidence.AnswerEvent(str(source_event.event_id), state.student_id, q, obs.correct, at, hints=0,
