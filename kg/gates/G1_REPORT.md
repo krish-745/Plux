@@ -10,7 +10,7 @@ Read-only checks of every question and stem. Stems may have no format; objective
 | common | tutorial | 183 | 84 | 99 | 0 | 0 | 0 | 0 | 30 | 77 | 0 |
 | common | unspecified | 185 | 100 | 85 | 0 | 0 | 0 | 0 | 0 | 85 | 0 |
 | cs | derived | 908 | 905 | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
-| cs | generated | 1244 | 1243 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| cs | generated | 1244 | 1244 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | cs | pyq | 838 | 655 | 183 | 0 | 64 | 41 | 3 | 85 | 36 | 0 |
 | cs | unspecified | 145 | 144 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | design | generated | 299 | 298 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
@@ -104,7 +104,8 @@ Read-only checks of every question and stem. Stems may have no format; objective
 
 ### answer_in_text
 
-- cs/generated: `g_gate_numeric_0126`
+
+No failures.
 
 ## Verification
 
