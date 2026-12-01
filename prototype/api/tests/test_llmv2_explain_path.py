@@ -6,6 +6,8 @@ status yet, so every edge is "unreviewed" and hedge is always true. Wiring into 
 
 from __future__ import annotations
 
+import os
+
 from prototype.api import explain_path as E
 
 G = E.Graph(
@@ -65,7 +67,8 @@ def test_graph_loads_from_postgres_when_up():
     import pytest
 
     try:
-        g = E.graph()
+        with _dev_graph() as conn:
+            g = E.graph(conn)
     except Exception as e:  # noqa: BLE001
         pytest.skip(f"graph not loadable here: {e}")
     if not g.kinds:
@@ -73,3 +76,13 @@ def test_graph_loads_from_postgres_when_up():
     some = next(iter(g.needs))
     out = E.forward(some[0], some[1], graph=g, rows={}, semester_courses=[])
     assert out["path"][0]["kind"] == "goal" and out["path"][1]["id"] == some[1]
+
+
+def _dev_graph():
+    """Its own connection to the graph (the dev database by default), so the app's shared connection stays unbound
+    for the API tests that point it at funda_test."""
+    import psycopg
+    from psycopg.rows import dict_row
+
+    url = os.environ.get("LLMV2_GRAPH_DB") or "postgresql://funda:funda@127.0.0.1:5433/funda"
+    return psycopg.connect(url, connect_timeout=3, row_factory=dict_row)

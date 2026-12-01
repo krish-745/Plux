@@ -202,12 +202,13 @@ def check(sentence: str, lex: Lexicon, *, allowed=frozenset(), frontier=(), tool
 _LEX: Lexicon | None = None
 
 
-def lexicon() -> Lexicon:
-    """The whole graph's lexicon (skills, topics, courses with names, aliases and codes), built once."""
+def lexicon(conn=None) -> Lexicon:
+    """The whole graph's lexicon (skills, topics, courses with names, aliases and codes), built once. `conn`: read
+    through that connection instead, uncached (tests use the dev graph without binding the app's connection)."""
     global _LEX
-    if _LEX is None:
+    if conn is not None or _LEX is None:
         nodes: list[tuple[str, str, list[str]]] = []
-        with db.cursor() as cur:
+        with (conn.cursor() if conn is not None else db.cursor()) as cur:
             cur.execute("SELECT id, name, aliases FROM kg_skills")
             nodes += [(r["id"], "skill", [r["name"], *(r["aliases"] or [])]) for r in cur.fetchall()]
             cur.execute("SELECT id, name FROM kg_topics")
@@ -216,6 +217,9 @@ def lexicon() -> Lexicon:
             nodes += [(r["id"], "course", [r["name"], r["course_code"], r["id"]]) for r in cur.fetchall()]
             cur.execute("SELECT src, dst, type FROM kg_edges WHERE type IN ('requires', 'part_of')")
             edges = cur.fetchall()
-        _LEX = Lexicon.build(nodes, requires=[(e["src"], e["dst"]) for e in edges if e["type"] == "requires"],
-                             part_of=[(e["src"], e["dst"]) for e in edges if e["type"] == "part_of"])
+        lex = Lexicon.build(nodes, requires=[(e["src"], e["dst"]) for e in edges if e["type"] == "requires"],
+                            part_of=[(e["src"], e["dst"]) for e in edges if e["type"] == "part_of"])
+        if conn is not None:
+            return lex
+        _LEX = lex
     return _LEX

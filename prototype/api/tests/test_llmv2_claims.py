@@ -137,7 +137,8 @@ def real():
     if not GOLD.exists():
         pytest.skip(f"no gold at {GOLD} (set LLMV2_GOLD_DIR)")
     try:
-        return K.lexicon()
+        with _dev_graph() as conn:
+            return K.lexicon(conn)
     except Exception as e:  # noqa: BLE001
         pytest.skip(f"graph not loadable: {e}")
 
@@ -154,3 +155,13 @@ def test_real_lexicon_speed(real):
     for _ in range(200):
         K.check(s, real)
     assert (time.perf_counter() - t) / 200 < 0.002
+
+
+def _dev_graph():
+    """Its own connection to the graph (the dev database by default), so the app's shared connection stays unbound
+    for the API tests that point it at funda_test."""
+    import psycopg
+    from psycopg.rows import dict_row
+
+    url = os.environ.get("LLMV2_GRAPH_DB") or "postgresql://funda:funda@127.0.0.1:5433/funda"
+    return psycopg.connect(url, connect_timeout=3, row_factory=dict_row)

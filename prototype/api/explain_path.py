@@ -34,12 +34,13 @@ def _w(x) -> float | None:
     return float(x) if x is not None else None
 
 
-def graph() -> Graph:
-    """The goal, skill, topic and course slice of the graph, read from Postgres once."""
+def graph(conn=None) -> Graph:
+    """The goal, skill, topic and course slice of the graph, read from Postgres once. `conn`: read through that
+    connection instead, uncached (tests point it at the dev graph without binding the app's connection)."""
     global _GRAPH
-    if _GRAPH is None:
+    if conn is not None or _GRAPH is None:
         g = Graph()
-        with db.cursor() as cur:
+        with (conn.cursor() if conn is not None else db.cursor()) as cur:
             cur.execute("SELECT id, kind FROM kg_nodes")
             g.kinds = {r["id"]: r["kind"] for r in cur.fetchall()}
             for table, col in (("kg_goals", "name"), ("kg_skills", "name"), ("kg_topics", "name"),
@@ -52,6 +53,8 @@ def graph() -> Graph:
                         "WHERE e.type = 'part_of' AND n.kind IN ('skill', 'topic') ORDER BY e.src, e.dst")
             for r in cur.fetchall():
                 g.part_of.setdefault(r["src"], []).append((r["dst"], _w(r["w"])))
+        if conn is not None:
+            return g
         _GRAPH = g
     return _GRAPH
 
