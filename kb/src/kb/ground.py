@@ -54,17 +54,26 @@ def neighbourhood(graphs: list[str], frontier: list[str]) -> list[str]:
 
 
 def _embed(text: str):
-    """The query vector, or False after EMBED_WAIT_S. The call keeps running on a daemon thread (providers ignore
-    cancellation) and its answer is dropped, so a hung embedder costs 0.6 s, not its own timeout."""
+    """The query vector, or False after EMBED_WAIT_S. Only the network call runs on a daemon thread (providers ignore
+    cancellation, so a hung call is left to finish and its answer dropped); the database checks stay on the caller's
+    thread, because an app that keeps one connection per thread would otherwise open one per turn."""
+    from kb import vectors
+    model = vectors.model_key()
+    if not model or not (text or "").strip() or model in vectors.building:
+        return False
+    with db.cursor() as cur:  # the same test as retrieve.question_vector: are there vectors for this model yet
+        cur.execute("SELECT EXISTS (SELECT 1 FROM kg_vectors WHERE model = %s) AS x", (model,))
+        if not cur.fetchone()["x"]:
+            return False
     out = []
-    t = threading.Thread(target=lambda: out.append(retrieve.question_vector(text or "")), daemon=True)
+    t = threading.Thread(target=lambda: out.append(vectors.query_vector(text)), daemon=True)
     t.start()
     t.join(EMBED_WAIT_S)
     return (out[0] if out else None) or False
 
 
 def _store_event(query_sha: str, graphs: list[str], reason: str, ms: dict, turn_id: int | None) -> None:
-    with db.cursor() as cur:
+    with db.cursor() as cur, cur.connection.transaction():  # a savepoint: a failed insert leaves the caller's transaction usable
         cur.execute("INSERT INTO retrieval_events (turn_id, query_sha, graphs, reason, ms) VALUES (%s, %s, %s, %s, %s)",
                     (turn_id, query_sha, graphs, reason, json.dumps(ms)))
 

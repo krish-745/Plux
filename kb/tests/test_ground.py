@@ -214,3 +214,38 @@ def test_a_failing_event_write_never_breaks_the_turn(no_model, monkeypatch):
         raise RuntimeError("db down")
     monkeypatch.setattr(g, "_store_event", broken)
     assert g.ground("cs", QUERY).fallback == "no_vector"
+
+
+def test_ground_reads_the_database_only_on_the_callers_thread(fake_model, monkeypatch):
+    """The prototype keeps one connection per thread: a thread per turn would open (and strand) one each time."""
+    import threading
+    seen = set()
+    real = db.cursor
+
+    def spy():
+        seen.add(threading.get_ident())
+        return real()
+
+    monkeypatch.setattr(db, "cursor", spy)
+    g.ground("cs", QUERY)
+    assert seen == {threading.get_ident()}
+
+
+def test_a_failed_event_write_leaves_a_transaction_usable(no_model, test_dsn):
+    """On a connection that is not autocommit, a failed INSERT must not abort what the caller does next."""
+    conn = psycopg.connect(test_dsn)  # autocommit off
+    try:
+        conn.execute("DROP TABLE IF EXISTS retrieval_events")
+        conn.commit()
+        db.use(conn)
+        r = g.ground("cs", QUERY)  # falls back, tries to store the event, the table is gone
+        assert r.fallback == "no_vector"
+        with db.cursor() as cur:
+            cur.execute("SELECT 1 AS one")
+            assert cur.fetchone()["one"] == 1
+    finally:
+        conn.rollback()
+        conn.execute("CREATE TABLE IF NOT EXISTS retrieval_events (id bigserial PRIMARY KEY, turn_id bigint, "
+                     "query_sha text, graphs text[], reason text, ms jsonb, at timestamptz DEFAULT now())")
+        conn.commit()
+        conn.close()
