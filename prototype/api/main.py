@@ -42,6 +42,7 @@ from prototype.api import (
     views,
 )
 from prototype.api.engine import world
+from prototype.api.engine2.router import router as engine2_router
 from prototype.api.llm import get_llm, preflight
 
 
@@ -67,7 +68,7 @@ app.include_router(admin.router)  # p1.1 C1: the /admin console
 app.include_router(timemachine.router)  # p1.1 D1: /api/admin/time
 app.include_router(livesim.router)  # live journey: simulated weeks on the real student
 app.include_router(digest.router)  # p1.1 C1: admin summaries, worded by a cheap model, checked by code
-app.include_router(__import__("prototype.api.engine2.router", fromlist=["router"]).router)
+app.include_router(engine2_router)  # T052: read-only shadow routes
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 
@@ -295,7 +296,7 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
     except Exception:
         import logging
 
-        logging.getLogger(__name__).warning("Engine v2 shadow submit failed")
+        logging.getLogger(__name__).warning("Engine v2 shadow submit failed", exc_info=True)
     card = views.change_card(w, sid, out["version"]) if out.get("changed") else None
     n_held = sum(1 for r in results if r["held"] and r["correct"] is not None)
     return {"results": results, "recorded": len(graded) - n_held, "changed": out.get("changed", False),
