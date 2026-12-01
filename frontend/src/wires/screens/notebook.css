@@ -1,0 +1,121 @@
+/*
+ * Notebook round 2: notebooks as physical books. All motion is transitions (interruptible), ease-out on the way in,
+ * transform-origin at the spine. Reduced motion keeps the state change as a tint, never as movement.
+ */
+.wf {
+  --nb-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --nb-move: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* ── Spines standing on a shelf (Shelf, Ask) ─────────────────────────────── */
+.wf .nb-shelf { display: flex; align-items: flex-end; gap: 6px; perspective: 900px; padding: 28px 4px 0; }
+.wf .nb-shelf-board { height: 10px; border-radius: 3px; background: var(--w-3); box-shadow: 0 10px 24px rgb(0 0 0 / 0.5); }
+.wf .nb-spine {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  width: var(--sw, 52px); height: var(--sh, 300px); padding: 14px 0 12px; border-radius: 6px 6px 3px 3px;
+  background: var(--sc, var(--w-3)); color: var(--w-text); text-align: center;
+  box-shadow: inset -6px 0 0 rgb(0 0 0 / 0.18), inset 1px 0 0 rgb(255 255 255 / 0.06);
+  transform-origin: 50% 100%;
+  transition: transform 240ms var(--nb-out), box-shadow 240ms var(--nb-out), background 150ms ease;
+  cursor: pointer;
+}
+.wf .nb-spine .nb-title { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 15px; font-weight: 680; font-variation-settings: 'ROND' 60; letter-spacing: 0.01em; white-space: nowrap; }
+.wf .nb-spine .nb-code { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; color: var(--w-soft); }
+.wf .nb-spine .nb-band { width: 70%; height: 3px; border-radius: 2px; background: rgb(255 255 255 / 0.18); }
+.wf .nb-spine .nb-count { font-size: 11px; color: var(--w-soft); font-variant-numeric: tabular-nums; }
+.wf .nb-spine .nb-flag { position: absolute; top: -10px; right: 8px; width: 10px; height: 22px; background: var(--w-hi); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); }
+.wf .nb-spine[data-on] { transform: translateY(-10px) translateZ(30px); box-shadow: inset -6px 0 0 rgb(0 0 0 / 0.18), 0 18px 30px rgb(0 0 0 / 0.55); background: var(--w-4); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wf .nb-spine:hover { transform: translateY(-12px) translateZ(24px) rotateY(-10deg); box-shadow: inset -6px 0 0 rgb(0 0 0 / 0.18), 0 16px 28px rgb(0 0 0 / 0.5); }
+  .wf .nb-spine[data-on]:hover { transform: translateY(-10px) translateZ(30px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wf .nb-spine, .wf .nb-spine[data-on] { transform: none; transition: background 150ms ease; }
+  .wf .nb-spine:hover { background: var(--w-4); }
+}
+
+/* ── Books face out, cover hinged at the spine (Library) ───────────────── */
+.wf .nb-row { display: flex; gap: 28px; align-items: flex-end; perspective: 1400px; }
+.wf .nb-book { position: relative; width: var(--bw, 176px); height: var(--bh, 236px); transform-style: preserve-3d; cursor: pointer; flex: none; transition: transform 260ms var(--nb-out); }
+.wf .nb-book .nb-pages { position: absolute; inset: 4px 6px 4px 2px; border-radius: 4px 10px 10px 4px; background: var(--w-2); padding: 18px 16px 16px 22px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; box-shadow: inset 8px 0 12px -8px rgb(0 0 0 / 0.6); }
+.wf .nb-book .nb-cover {
+  position: absolute; inset: 0; border-radius: 4px 12px 12px 4px; background: var(--sc, var(--w-3));
+  padding: 18px 16px 16px 24px; display: flex; flex-direction: column; justify-content: space-between;
+  transform-origin: 0 50%; backface-visibility: hidden;
+  box-shadow: inset 10px 0 0 rgb(0 0 0 / 0.16), inset 11px 0 0 rgb(255 255 255 / 0.05), 0 14px 30px rgb(0 0 0 / 0.45);
+  transition: transform 320ms var(--nb-out), box-shadow 320ms var(--nb-out);
+}
+.wf .nb-book .nb-label { background: var(--w-1); border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wf .nb-book:hover { transform: translateY(-8px); }
+  .wf .nb-book:hover .nb-cover { transform: rotateY(-62deg); box-shadow: inset 10px 0 0 rgb(0 0 0 / 0.16), 24px 14px 30px rgb(0 0 0 / 0.35); }
+}
+.wf .nb-book[data-on] { transform: translateY(-8px); }
+.wf .nb-book[data-on]::after { content: ''; position: absolute; left: 20%; right: 20%; bottom: -18px; height: 3px; border-radius: 2px; background: var(--w-hi); }
+@media (prefers-reduced-motion: reduce) {
+  .wf .nb-book, .wf .nb-book .nb-cover { transition: opacity 200ms ease; }
+  .wf .nb-book:hover .nb-cover { transform: none; opacity: 0.15; }
+}
+
+/* ── The open spread (Library, Binder) ─────────────────────────────────── */
+.wf .nb-spread { position: relative; display: grid; grid-template-columns: 1fr 1fr; border-radius: 14px; background: var(--w-2); box-shadow: 0 30px 60px rgb(0 0 0 / 0.5), 0 0 0 1px var(--w-line); perspective: 2200px; }
+.wf .nb-spread::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 40px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.35) 48%, rgb(255 255 255 / 0.03) 52%, transparent); pointer-events: none; }
+.wf .nb-page { padding: 36px 44px 40px; min-height: 560px; display: flex; flex-direction: column; gap: 18px; }
+.wf .nb-ruled { background-image: linear-gradient(transparent 31px, var(--w-line) 32px); background-size: 100% 32px; background-position: 0 6px; }
+.wf .nb-leaf {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; border-radius: 0 14px 14px 0; background: var(--w-3);
+  transform-origin: 0 50%; transform: rotateY(0deg); backface-visibility: hidden; z-index: 3; pointer-events: none; opacity: 0;
+}
+.wf .nb-leaf[data-turn] { animation: nb-turn 560ms var(--nb-move) both; }
+@keyframes nb-turn {
+  0% { transform: rotateY(0deg); opacity: 1; box-shadow: none; }
+  60% { box-shadow: -30px 0 40px rgb(0 0 0 / 0.35); }
+  100% { transform: rotateY(-180deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .wf .nb-leaf[data-turn] { animation: none; } }
+
+/* Index tabs down the binder's edge */
+.wf .nb-tabs { position: absolute; right: -44px; top: 40px; display: flex; flex-direction: column; gap: 6px; }
+.wf .nb-tab { width: 56px; height: 64px; border-radius: 0 10px 10px 0; background: var(--w-3); color: var(--w-soft); display: grid; place-items: center; padding-left: 10px; transform: translateX(-12px); transition: transform 200ms var(--nb-out), background 150ms ease, color 150ms ease; }
+.wf .nb-tab span { writing-mode: vertical-rl; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; }
+.wf .nb-tab[data-on] { background: var(--w-2); color: var(--w-text); transform: translateX(-2px); }
+@media (hover: hover) { .wf .nb-tab:hover { transform: translateX(-4px); } .wf .nb-tab[data-on]:hover { transform: translateX(-2px); } }
+
+/* ── One page each: sheets fanned on the desk (Sheets) ──────────────────── */
+.wf .nb-fan { position: relative; height: 520px; }
+.wf .nb-sheet {
+  position: absolute; bottom: 0; width: 280px; aspect-ratio: 1 / 1.36; padding: 22px 22px 18px; border-radius: 8px;
+  background: var(--w-2); box-shadow: 0 18px 40px rgb(0 0 0 / 0.5), 0 0 0 1px var(--w-line);
+  display: flex; flex-direction: column; gap: 10px; text-align: start;
+  transform-origin: 50% 120%; transform: translateX(var(--x)) rotate(var(--r));
+  transition: transform 300ms var(--nb-out), box-shadow 300ms var(--nb-out);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wf .nb-sheet:hover { transform: translateX(var(--x)) translateY(-36px) rotate(calc(var(--r) * 0.3)); box-shadow: 0 30px 50px rgb(0 0 0 / 0.6), 0 0 0 1px var(--w-line-2); z-index: 9; }
+}
+.wf .nb-sheet[data-on] { transform: translateX(var(--x)) translateY(-36px) rotate(0deg); z-index: 8; box-shadow: 0 30px 50px rgb(0 0 0 / 0.6), 0 0 0 1px var(--w-line-2); }
+@media (prefers-reduced-motion: reduce) { .wf .nb-sheet { transition: box-shadow 200ms ease; } .wf .nb-sheet[data-on] { transform: translateX(var(--x)) rotate(var(--r)); } }
+
+/* ── Stream rows (Shelf, Ask) ──────────────────────────────────────────── */
+.wf .nb-entry { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 14px; padding: 14px 0; border-top: 1px solid var(--w-line); transition: opacity 200ms ease, filter 200ms ease; }
+.wf .nb-entry .nb-dot { width: 10px; height: 26px; margin-top: 2px; border-radius: 3px; background: var(--sc, var(--w-3)); box-shadow: inset 0 0 0 1px var(--w-line-2); }
+.wf .nb-entry[data-dim] { opacity: 0.22; filter: blur(0.5px); }
+.wf .nb-search { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 22px; border-radius: 999px; background: var(--w-2); box-shadow: 0 0 0 1px var(--w-line); font-size: 20px; }
+.wf .nb-search input { flex: 1; background: none; border: 0; outline: none; font-size: 20px; color: var(--w-text); }
+.wf .nb-search input::placeholder { color: var(--w-faint); }
+.wf .nb-hl { background: var(--w-4); color: var(--w-text); border-radius: 4px; padding: 0 3px; }
+
+/* A swap of the main column when a book opens: fade with a short rise */
+@media (prefers-reduced-motion: no-preference) {
+  .wf .nb-swap { animation: nb-swap 260ms var(--nb-out) both; }
+}
+@keyframes nb-swap { from { opacity: 0; transform: translateY(8px); filter: blur(3px); } }
+
+/* Books lying flat in a row, spines toward you (Ask): a compact scope control */
+.wf .nb-flat { display: flex; justify-content: center; align-items: flex-end; gap: 4px; }
+.wf .nb-flatbook { display: inline-flex; align-items: center; gap: 10px; height: var(--fh, 40px); padding: 0 13px; border-radius: 4px; background: var(--sc, var(--w-3)); color: var(--w-text); font-size: 14px; font-weight: 640; font-variation-settings: 'ROND' 60; white-space: nowrap; box-shadow: inset 0 -5px 0 rgb(0 0 0 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.06); transition: transform 200ms var(--nb-out), box-shadow 200ms var(--nb-out), background 150ms ease; }
+.wf .nb-flatbook .nb-code { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; color: var(--w-soft); }
+.wf .nb-flatbook[data-on] { background: var(--w-hi); color: var(--w-hi-ink); transform: translateY(-10px); box-shadow: 0 12px 20px rgb(0 0 0 / 0.5); }
+.wf .nb-flatbook[data-on] .nb-code { color: var(--w-hi-ink); opacity: 0.6; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .wf .nb-flatbook:hover { transform: translateY(-6px); box-shadow: inset 0 -5px 0 rgb(0 0 0 / 0.18), 0 10px 18px rgb(0 0 0 / 0.45); } .wf .nb-flatbook[data-on]:hover { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .wf .nb-flatbook, .wf .nb-flatbook[data-on] { transform: none; } }

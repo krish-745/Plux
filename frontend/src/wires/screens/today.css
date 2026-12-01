@@ -1,0 +1,90 @@
+/* Today, round 2. Local styles only; tokens come from wires.css. */
+.wf { --e-out: cubic-bezier(0.23, 1, 0.32, 1); --e-io: cubic-bezier(0.77, 0, 0.175, 1); --e-drawer: cubic-bezier(0.32, 0.72, 0, 1); }
+
+/* shared: time choice as a segmented row */
+.wf .td-time { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--w-2); }
+.wf .td-time > button { height: 30px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--w-soft); transition: background 150ms ease, color 150ms ease; }
+.wf .td-time > button[aria-checked='true'] { background: var(--w-hi); color: var(--w-hi-ink); }
+@media (hover: hover) { .wf .td-time > button:not([aria-checked='true']):hover { color: var(--w-text); } }
+.wf .td-swap { animation: td-swap 260ms var(--e-out) both; }
+@keyframes td-swap { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } }
+
+/* ── 1 Desk 1: the step, then a stacked deck of changes that fans on hover ── */
+.wf .dsk1 .td-hand { display: flex; gap: 12px; }
+.wf .dsk1 .td-hand .tile { --tw: 112px; opacity: 0.5; transform: scale(0.94); transform-origin: bottom center; transition: opacity 200ms ease, transform 240ms var(--e-out); }
+.wf .dsk1 .td-hand:hover .tile { opacity: 0.8; }
+.wf .dsk1 .td-hand .tile:hover { opacity: 1; transform: translateY(-8px) scale(1); }
+.wf .td-deck { position: relative; height: 132px; transition: height 320ms var(--e-out); }
+.wf .td-deck > .card { position: absolute; inset: 0 0 auto 0; height: 112px; transition: transform 320ms var(--e-out), opacity 240ms ease; }
+.wf .td-deck > .card:nth-child(1) { z-index: 3; }
+.wf .td-deck > .card:nth-child(2) { z-index: 2; transform: translateY(8px) scale(0.96); opacity: 0.7; }
+.wf .td-deck > .card:nth-child(3) { z-index: 1; transform: translateY(16px) scale(0.92); opacity: 0.4; }
+.wf .td-deck[data-open] { height: 384px; }
+.wf .td-deck[data-open] > .card:nth-child(2) { transform: translateY(128px); opacity: 1; }
+.wf .td-deck[data-open] > .card:nth-child(3) { transform: translateY(256px); opacity: 1; }
+.wf .td-deck .td-more { opacity: 0; transition: opacity 200ms ease; }
+.wf .td-deck[data-open] .td-more { opacity: 1; }
+
+/* ── 2 Desk 2: the step owns the first screen; scrolling folds it into a bar ── */
+.wf .d2-hero { position: sticky; top: 72px; z-index: 6; transition: padding 360ms var(--e-out), background 240ms ease; border-radius: 28px; }
+.wf .d2-hero .d2-big { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 360ms var(--e-out), opacity 200ms ease; }
+.wf .d2-hero .d2-big > div { overflow: hidden; }
+.wf .d2-hero .d2-title { transform-origin: left center; transition: transform 360ms var(--e-out); }
+.wf .d2-hero[data-folded] { background: var(--w-2); padding: 14px 20px; box-shadow: 0 12px 32px rgb(0 0 0 / 0.45); }
+.wf .d2-hero[data-folded] .d2-big { grid-template-rows: 0fr; opacity: 0; }
+.wf .d2-hero[data-folded] .d2-title { transform: scale(0.5); }
+.wf .d2-hero .d2-mini { opacity: 0; transition: opacity 200ms ease; pointer-events: none; }
+.wf .d2-hero[data-folded] .d2-mini { opacity: 1; pointer-events: auto; }
+.wf .d2-cue { display: inline-flex; align-items: center; gap: 8px; color: var(--w-faint); font-size: 13px; }
+.wf .d2-cue::after { content: ''; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-3px); }
+.wf .d2-reveal { opacity: 0; transform: translateY(24px); transition: opacity 400ms ease, transform 500ms var(--e-out); }
+.wf .d2-reveal[data-seen] { opacity: 1; transform: none; }
+
+/* ── 3 Table: a hand fanned on the desk, played into the slot ── */
+.wf .tb-stage { position: relative; height: 740px; }
+.wf .tb-slot { position: absolute; left: 380px; top: 56px; width: 200px; height: 280px; border-radius: 22px; border: 1.5px dashed var(--w-line-2); display: grid; place-items: end center; padding-bottom: 16px; color: var(--w-faint); font-size: 13px; }
+.wf .tb-card { position: absolute; left: 0; top: 0; width: 150px; transform-origin: 50% 100%; cursor: pointer; transition: transform 460ms var(--e-out), opacity 200ms ease, box-shadow 300ms ease; box-shadow: 0 10px 24px rgb(0 0 0 / 0.35); border-radius: 16px; }
+.wf .tb-card .tile { --tw: 150px; }
+.wf .tb-card[data-played] { box-shadow: 0 24px 60px rgb(0 0 0 / 0.6); cursor: default; }
+.wf .tb-card:active:not([data-played]) .tile { transform: scale(0.97); }
+.wf .tb-note { position: absolute; width: 228px; padding: 14px 16px; border-radius: 6px 6px 14px 6px; background: var(--w-3); box-shadow: 0 8px 18px rgb(0 0 0 / 0.35); transition: transform 240ms var(--e-out); }
+@media (hover: hover) { .wf .tb-note:hover { transform: rotate(0deg) translateY(-2px) !important; } }
+.wf .tb-step { position: absolute; left: 640px; top: 72px; width: 480px; }
+
+/* ── 4 Ritual: three beats, Plux leads ── */
+.wf .rt-dots { display: flex; gap: 6px; }
+.wf .rt-dots > i { width: 24px; height: 4px; border-radius: 2px; background: var(--w-3); transition: background 300ms ease; }
+.wf .rt-dots > i[data-on] { background: var(--w-text); }
+.wf .rt-time { width: 220px; height: 168px; border-radius: 24px; background: var(--w-2); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; text-align: start; transition: transform 200ms var(--e-out), background 150ms ease; }
+@media (hover: hover) { .wf .rt-time:hover { background: var(--w-3); transform: translateY(-4px); } }
+.wf .rt-time:active { transform: scale(0.97); }
+.wf .rt-opt { padding: 20px; border-radius: 20px; background: var(--w-2); text-align: start; transition: background 150ms ease, opacity 200ms ease, transform 160ms var(--e-out); }
+.wf .rt-opt:active { transform: scale(0.97); }
+.wf .rt-flip { perspective: 1200px; }
+.wf .rt-flip > * { animation: rt-flip 640ms var(--e-out) both; transform-origin: 50% 50%; }
+@keyframes rt-flip { from { transform: rotateY(-90deg) scale(0.92); opacity: 0; } 60% { opacity: 1; } }
+.wf .rt-say { animation: td-swap 400ms var(--e-out) both; animation-delay: 500ms; }
+
+/* ── 5 Deck: every Today item is a card in one pile ── */
+.wf .dk-pile { position: relative; width: 420px; height: 520px; }
+.wf .dk-card { position: absolute; inset: 0; border-radius: 28px; background: var(--w-2); padding: 28px; display: flex; flex-direction: column; box-shadow: 0 18px 44px rgb(0 0 0 / 0.45); transition: transform 380ms var(--e-out), opacity 260ms ease, background 200ms ease; }
+.wf .dk-card[data-pos='0'] { background: var(--w-3); z-index: 5; }
+.wf .dk-card[data-pos='1'] { z-index: 4; transform: translateY(30px) scale(0.95); }
+.wf .dk-card[data-pos='2'] { z-index: 3; transform: translateY(58px) scale(0.9); opacity: 0.6; }
+.wf .dk-card[data-pos='far'] { z-index: 2; transform: translateY(80px) scale(0.85); opacity: 0; pointer-events: none; }
+.wf .dk-card[data-pos='gone'] { z-index: 6; transform: translateX(-130%) rotate(-10deg); opacity: 0; pointer-events: none; }
+.wf .dk-card[data-pos='1'] > *, .wf .dk-card[data-pos='2'] > * { opacity: 0; transition: opacity 120ms ease; }
+.wf .dk-card > * { transition: opacity 220ms ease 120ms; }
+.wf .dk-toc > button { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 12px; border-radius: 10px; font-size: 14px; color: var(--w-faint); text-align: start; transition: color 150ms ease, background 150ms ease; }
+.wf .dk-toc > button[data-on] { color: var(--w-text); background: var(--w-2); }
+.wf .dk-toc > button[data-done] { text-decoration: line-through; text-decoration-color: var(--w-line-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .wf .tb-card, .wf .dk-card, .wf .td-deck > .card, .wf .d2-hero .d2-title { transition: opacity 200ms ease; }
+  .wf .rt-flip > * { animation: td-fade 200ms ease both; }
+}
+@keyframes td-fade { from { opacity: 0; } }
+
+.wf .dk-art { flex: 1; margin-top: 20px; border-radius: 16px; background: repeating-linear-gradient(135deg, var(--w-2) 0 6px, var(--w-3) 6px 12px); box-shadow: inset 0 0 0 1px var(--w-line); }
+.wf .dk-card[data-pos='0'] .dk-art { background: repeating-linear-gradient(135deg, var(--w-3) 0 6px, var(--w-4) 6px 12px); }
+.wf .rt-time { width: auto; height: 200px; }

@@ -1,0 +1,73 @@
+/* You, round 2: the motion and states that the kit doesn't carry. Greys only; every curve is the kit's --ease. */
+
+/* A day you can scrub: cells and bars light on hover/focus, the selected one keeps a ring */
+.wf .yu-cell { display: block; border: 0; padding: 0; cursor: pointer; transition: transform 120ms var(--ease), box-shadow 120ms; }
+.wf .yu-cell[data-sel] { box-shadow: 0 0 0 2px var(--w-bg), 0 0 0 3.5px var(--w-text); }
+@media (hover: hover) { .wf .yu-cell:hover { transform: scale(1.12); } }
+
+.wf .yu-hist { display: flex; align-items: flex-end; gap: 4px; height: 96px; }
+.wf .yu-hist > button { flex: 1; min-width: 0; height: 100%; display: flex; align-items: flex-end; padding: 0; border: 0; background: none; cursor: pointer; }
+.wf .yu-hist > button > i { display: block; width: 100%; border-radius: 4px; background: var(--w-4); transition: background 120ms, transform 160ms var(--ease); transform-origin: bottom; }
+.wf .yu-hist > button[data-zero] > i { background: var(--w-2); }
+.wf .yu-hist > button[data-sel] > i { background: var(--w-text); }
+@media (hover: hover) { .wf .yu-hist > button:hover > i { background: #8a8a8a; } .wf .yu-hist > button[data-sel]:hover > i { background: var(--w-text); } }
+
+/* A readout swaps in place when the scrubbed day changes: short, so a fast scrub never lags */
+@media (prefers-reduced-motion: no-preference) {
+  .wf .yu-swap { animation: yu-swap 180ms var(--ease) both; }
+}
+@keyframes yu-swap { from { opacity: 0; transform: translateY(4px); filter: blur(2px); } }
+
+/* A belief row: actions are always there, quiet until the row is hovered or focused */
+.wf .yu-acts { display: inline-flex; gap: 2px; opacity: 0.55; transition: opacity 150ms; }
+.wf .yu-row:hover .yu-acts, .wf .yu-row:focus-within .yu-acts { opacity: 1; }
+.wf .yu-row[data-gone] .yu-val { text-decoration: line-through; text-decoration-color: var(--w-faint); color: var(--w-faint); }
+.wf .yu-input { width: 100%; height: 36px; padding: 0 10px; border-radius: 10px; border: 0; background: var(--w-1); box-shadow: inset 0 0 0 1px var(--w-line-2); font-size: 14px; }
+.wf .yu-input:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--w-text); }
+
+/* The contest panel opens from the card it's about (transform-origin at the top of the card) */
+@media (prefers-reduced-motion: no-preference) {
+  .wf .yu-pop { animation: yu-pop 220ms var(--ease) both; transform-origin: top center; }
+}
+@keyframes yu-pop { from { opacity: 0; transform: scale(0.96) translateY(-4px); filter: blur(3px); } }
+
+/* Still true?: a stack you work through. The top card leaves the way you sent it */
+.wf .yu-stack { position: relative; height: 252px; }
+.wf .yu-stack > .yu-sc { position: absolute; inset: 0 0 auto 0; height: 220px; border-radius: var(--r-l); background: var(--w-3); padding: 22px; display: flex; flex-direction: column; gap: 8px;
+  transition: transform 260ms var(--ease), opacity 200ms var(--ease), filter 200ms; }
+.wf .yu-stack > .yu-sc[data-depth='1'] { transform: translateY(14px) scale(0.95); background: var(--w-2); }
+.wf .yu-stack > .yu-sc[data-depth='2'] { transform: translateY(28px) scale(0.9); background: var(--w-2); opacity: 0.6; }
+.wf .yu-stack > .yu-sc[data-depth='hidden'] { transform: translateY(28px) scale(0.9); opacity: 0; }
+.wf .yu-stack > .yu-sc[data-out='keep'] { transform: translateX(-24px) rotate(-3deg); opacity: 0; filter: blur(2px); }
+.wf .yu-stack > .yu-sc[data-out='forget'] { transform: translateY(24px) scale(0.96); opacity: 0; filter: blur(2px); }
+.wf .yu-stack > .yu-sc[data-out='fix'] { transform: translateX(24px) rotate(3deg); opacity: 0; filter: blur(2px); }
+@media (prefers-reduced-motion: reduce) { .wf .yu-stack > .yu-sc { transition: opacity 150ms; transform: none !important; } }
+
+/* A deck per branch: cards overlap, and fan open on hover so each is readable */
+.wf .yu-deck { display: flex; flex-direction: column; }
+.wf .yu-deck > * + * { margin-top: -150px; transition: margin-top 260ms var(--ease); }
+.wf .yu-deck:hover > * + *, .wf .yu-deck:focus-within > * + * { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .wf .yu-deck > * + * { transition: none; } }
+
+/* Specimen: leader lines from each label to the card */
+.wf .yu-spec { position: relative; height: 640px; }
+.wf .yu-spec > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wf .yu-spec > svg line { stroke: var(--w-line-2); stroke-width: 1; stroke-dasharray: 3 4; transition: stroke 150ms; }
+.wf .yu-spec > svg line[data-on] { stroke: var(--w-text); stroke-dasharray: none; }
+.wf .yu-call { position: absolute; width: 288px; padding: 14px 16px; border-radius: var(--r-m); transition: background 150ms; }
+.wf .yu-call:hover, .wf .yu-call:focus-within { background: var(--w-2); }
+
+/* Mirror: the gutter verdict between what you said and what Plux saw */
+.wf .yu-mirror { display: grid; grid-template-columns: minmax(0, 1fr) 168px minmax(0, 1fr); column-gap: 24px; }
+.wf .yu-verdict { justify-self: center; align-self: start; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 640; white-space: nowrap; background: var(--w-2); color: var(--w-soft); }
+.wf .yu-verdict[data-k='match'] { background: var(--w-3); color: var(--w-text); }
+.wf .yu-verdict[data-k='clash'] { background: var(--w-hi); color: var(--w-hi-ink); }
+.wf .yu-verdict[data-k='none'] { background: none; box-shadow: inset 0 0 0 1px var(--w-line-2); }
+.wf .yu-mrow { padding: 20px 0; border-top: 1px solid var(--w-line); transition: background 150ms; }
+
+/* A small card in a branch column: title, strength, its proof line. Proven ones are lit, untested ones are an outline */
+.wf .yu-mini { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; background: var(--w-3); text-align: start; transition: transform 150ms var(--ease), background 150ms; }
+.wf .yu-mini[data-state='new'] { background: none; box-shadow: inset 0 0 0 1px var(--w-line-2); }
+.wf .yu-mini[data-state='fading'] { box-shadow: inset 0 0 0 1.5px var(--w-line-2); }
+.wf .yu-mini:active { transform: scale(0.97); }
+@media (hover: hover) { .wf .yu-mini:hover { background: var(--w-4); } .wf .yu-mini[data-state='new']:hover { background: var(--w-2); } }
