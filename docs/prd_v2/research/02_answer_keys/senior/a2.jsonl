@@ -1,0 +1,50 @@
+{"id": "n_chx02_020170_7e32de62_d1", "own_answer": "11.3 kPa", "verdict": "CORRECT", "confidence": "high", "reason": "Mole fraction 0.895 times 12.6 gives 11.3 kPa."}
+{"id": "q_csx16_mse_2758d1_2_ii_a", "own_answer": "-4; table of register/stack values", "verdict": "KEY_PARTLY_WRONG", "confidence": "low", "reason": "Result -4 right but key gives no table, which the question explicitly asks for."}
+{"id": "n_csx06_36ffa4_ee9474ee_d1", "own_answer": "Q0 (A)", "verdict": "CORRECT", "confidence": "high", "reason": "Character not in pattern resets automaton to start state."}
+{"id": "q_csx12_ese2025_354119_24", "own_answer": "Root F; [D]->[A,C],[D]; [G]->[F],[G,K] (right-heavy split)", "verdict": "AMBIGUOUS", "confidence": "medium", "reason": "Key tree valid for one split convention; left-heavy split convention gives a different tree."}
+{"id": "n_csx08_b402bc_d1f15032_d1", "own_answer": "B", "verdict": "CORRECT", "confidence": "high", "reason": "Deep Blue used search, handcrafted evaluation and opening/game database."}
+{"id": "q_hsx01_mse_8d7652_iii_3", "own_answer": "B", "verdict": "CORRECT", "confidence": "high", "reason": "Reflective is synonym of thoughtful."}
+{"id": "n_csx07_46eb6c_ee7c8036_d1", "own_answer": "4", "verdict": "CORRECT", "confidence": "high", "reason": "XOR of three bits is 1 for odd parity: 4 of 8."}
+{"id": "n_max02_b913de_de6d14c2_d1", "own_answer": "5/8 = 0.625", "verdict": "CORRECT", "confidence": "high", "reason": "P(X=2)+P(X=3)=1/4+3/8."}
+{"id": "q_csx09_mse2015_90551b_1", "own_answer": "A knight, B knave, C spy", "verdict": "CORRECT", "confidence": "high", "reason": "C cannot be knave or knight so spy; B not knight so knave."}
+{"id": "q_max01_quiz2025_cfe22b_3_5", "own_answer": "True (A)", "verdict": "CORRECT", "confidence": "high", "reason": "Determinant is 20, nonzero, so a basis."}
+{"id": "n_max02_341848_a9d1f7c8_d1", "own_answer": "0.0668", "verdict": "CORRECT", "confidence": "high", "reason": "P(Z>1.5)=0.0668."}
+{"id": "q_csx02_ese2018_9bc2fd_1_q", "own_answer": "iv (D)", "verdict": "CORRECT", "confidence": "high", "reason": "Reconstructed BST postorder is 15,10,23,25,20,35,42,39,30."}
+{"id": "n_phx01_e5667a_5c833e43_d1", "own_answer": "B", "verdict": "CORRECT", "confidence": "high", "reason": "Phase kx-wt gives +x travel, v=w/k=2.5 m/s."}
+{"id": "n_csx07_46eb6c_38574ffd_d1", "own_answer": "A", "verdict": "CORRECT", "confidence": "high", "reason": "With clock 1 master loads D, slave holds Q."}
+{"id": "n_csx07_46eb6c_cb797666_d1", "own_answer": "1 (111 to 000 by usual self-correcting design)", "verdict": "AMBIGUOUS", "confidence": "medium", "reason": "Next state of unused 111 is not given, so answer depends on unstated design."}
+{"id": "q_csx11_mse2011_179c72_1", "own_answer": "Induction on |y|", "verdict": "CORRECT", "confidence": "high", "reason": "Standard correct induction proof with base and step."}
+{"id": "q_csx31_mse2010_d20da1_1_b", "own_answer": "Complexity, changing requirements, poor estimation, skill shortage", "verdict": "CORRECT", "confidence": "high", "reason": "Standard causes listed; adequate for grading."}
+{"id": "q_eex02_assignment_1e23c5_6", "own_answer": "126.67 ohm, 96.71 mW", "verdict": "CORRECT", "confidence": "high", "reason": "Voc 7 V, Rth 6.67+120=126.67; verified Pmax 96.71 mW."}
+{"id": "q_csx26_ese2024_e90d17_2_ii", "own_answer": "True", "verdict": "CORRECT", "confidence": "high", "reason": "Dropout regularises and reduces variance; caveat noted."}
+{"id": "q_csx10_mse_08ea04_a14", "own_answer": "D", "verdict": "CORRECT", "confidence": "high", "reason": "Gomory cut removes current optimum, so it does not satisfy the cut; other statements correct."}
+{"id": "q_csx35_ese_41f10f_4_c", "own_answer": "Merges at 1,2,2,3.71,5.60 (Euclidean)", "verdict": "CORRECT", "confidence": "high", "reason": "Recomputed distances and average linkage; all merge heights match."}
+{"id": "n_cex01_3524c2_1359f3a4_d1", "own_answer": "C", "verdict": "CORRECT", "confidence": "high", "reason": "Front view inclination is at least true inclination to HP."}
+{"id": "n_hsx01_36ac20_cbf3003e_d1", "own_answer": "550", "verdict": "CORRECT", "confidence": "high", "reason": "700-150."}
+{"id": "q_csx07_mse_7b0d72_9", "own_answer": "val1 0C FB 41 pad; ... str 43 53 58 30 37 00", "verdict": "KEY_PARTLY_WRONG", "confidence": "high", "reason": "Layout right but key stores string as [an unredacted course code] instead of CSX07 (43 53 58 30 37 00)."}
+{"id": "q_csx24_mse2015_54a6d2_4", "own_answer": "[[.5,0,1],[0,.5,1],[0,0,1]]; (1,1),(1,3),(3,3),(3,1)", "verdict": "CORRECT", "confidence": "high", "reason": "Translate-scale-translate composite and corners verified."}
+{"id": "q_eex02_ese2025_416bc1_14", "own_answer": "depends on Vcc: (Vcc-3)/2.02 mA", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "high", "reason": "Vcc is only in the missing figure; key assumes 20 V."}
+{"id": "q_csx03_quiz2026_3fbfab_i_10", "own_answer": "C (2^h-1, maximum for height h)", "verdict": "CORRECT", "confidence": "medium", "reason": "Only option fitting full tree bound; question loosely worded but key states assumption."}
+{"id": "q_csx02_ese2024_cf66a9_29", "own_answer": "C", "verdict": "CORRECT", "confidence": "high", "reason": "printf returns 5, 5<5 false, prints World after Hello."}
+{"id": "q_mex04_tutorial_7f0d61_2_b", "own_answer": "about 166 N or 313 N depending on cable geometry", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "medium", "reason": "Cable directions only in figure; different geometry readings give different results, key assumes one."}
+{"id": "q_csx03_quiz2026_3fbfab_iii_1", "own_answer": "1 9 7 3 5", "verdict": "CORRECT", "confidence": "high", "reason": "Pushes 5,3,7,9,1; popped in reverse."}
+{"id": "q_csx02_ese_311ef0_2_h", "own_answer": "45 5 15 2 3 1 4", "verdict": "CORRECT", "confidence": "high", "reason": "Re-simulated insertions with sift-up."}
+{"id": "n_mex04_699a1f_96012606_d1", "own_answer": "36.57", "verdict": "CORRECT", "confidence": "high", "reason": "atan(115/155)=36.57 degrees."}
+{"id": "q_csx20_mse2016_bfb8cc_2_b", "own_answer": "Persistent better, about 0.36%", "verdict": "CORRECT", "confidence": "medium", "reason": "Matches standard Kurose-style 2RTT model; modelling assumptions affect exact percentage."}
+{"id": "n_max02_341848_ae3740c2_d1", "own_answer": "B", "verdict": "CORRECT", "confidence": "high", "reason": "E[X(X-1)]=n(n-1)p^2 gives unbiased p(1-p)."}
+{"id": "n_csx06_36ffa4_e6e56b15_d1", "own_answer": "19 (B)", "verdict": "CORRECT", "confidence": "high", "reason": "Flow value is outflow of S, 11+8."}
+{"id": "n_eex02_1b13df_38a89f1b_d1", "own_answer": "B", "verdict": "CORRECT", "confidence": "high", "reason": "Capacitors big on chip and block dc."}
+{"id": "n_csx07_46eb6c_578f0b27_d1", "own_answer": "B", "verdict": "CORRECT", "confidence": "high", "reason": "S ? B : A."}
+{"id": "q_hsx01_mse_8d7652_ii_4", "own_answer": "C", "verdict": "CORRECT", "confidence": "high", "reason": "Antonym of credulous is suspicious."}
+{"id": "q_csx07_mse_67c1a7_4", "own_answer": "A'C'+A'D'+C'D'+BD'", "verdict": "CORRECT", "confidence": "high", "reason": "Minterms 0,1,2,4,5,6,8,12,14; four essential primes verified."}
+{"id": "q_chx02_tutorial_e36f4d_1", "own_answer": "cannot answer without Fischer figures", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "high", "reason": "Fischer projections only in images; key invented structures."}
+{"id": "n_csx03_e4233f_392a7d8b_d1", "own_answer": "B", "verdict": "CORRECT", "confidence": "high", "reason": "Insertion sets prev of node 8 to node 10."}
+{"id": "q_csx11_ese_c2d396_7_e", "own_answer": "Equivalent power; quadratic simulation", "verdict": "CORRECT", "confidence": "high", "reason": "Correct notes with simulation idea and example."}
+{"id": "q_eex02_assignment_2ee655_4", "own_answer": "cannot verify; circuit not given in text", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "high", "reason": "Nodal analysis needs the circuit; description is garbled and mentions unlisted 4k resistor."}
+{"id": "q_csx38_ese2014_d78467_5_b", "own_answer": "depends on constellation figure", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "high", "reason": "Fan-out requires Fig 2 constellation map, not provided."}
+{"id": "q_hsx01_mse_8d7652_i_12", "own_answer": "One-time and repeated", "verdict": "CORRECT", "confidence": "medium", "reason": "Frequency-based types are one-time and repeated; key covers both."}
+{"id": "n_chx02_020170_727dd15b_d1", "own_answer": "1.13 V", "verdict": "CORRECT", "confidence": "high", "reason": "Nernst with Q=0.1, n=2 gives 1.1296 V."}
+{"id": "q_csx23_ese_a062ac_1_a", "own_answer": "POS tags narrow entity candidates and disambiguate", "verdict": "CORRECT", "confidence": "high", "reason": "Intuition and examples sound; gradeable."}
+{"id": "n_chx02_020170_0ec45710_d1", "own_answer": "85", "verdict": "CORRECT", "confidence": "high", "reason": "29750/350 = 85 J/K/mol."}
+{"id": "q_csx02_ese2024_cf66a9_17", "own_answer": "B", "verdict": "CORRECT", "confidence": "high", "reason": "First iteration copies NUL into a[0], so empty string printed."}
+{"id": "q_csx29_other_1166c6_1", "own_answer": "45, 57.8, \" 789\"; then 45, 57.8, \"\"", "verdict": "CORRECT", "confidence": "high", "reason": "File API answers and Scanner nextLine behaviour correct in both cases."}

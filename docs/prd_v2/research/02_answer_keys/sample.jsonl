@@ -1,0 +1,715 @@
+{"id": "q_csx06_ese_d3b95f_26", "dept": "CS", "type": "open", "source": "authentic", "format": "long"}
+{"id": "q_hsx01_mse2013_036857_2", "dept": "Humanities", "type": "open", "source": "authentic", "format": "long"}
+{"id": "n_eex02_72c102_ec5eab2f_d1", "dept": "Engineering basics", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx07_46eb6c_6773466f_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_eex02_quiz2025_350efa_a9", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_csx02_e3d848_db5000c6_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx03_e4233f_ee661386_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_eex02_mse2025_7ad569_9", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "long"}
+{"id": "q_csx06_ese2014_f3a064_7_c", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx12_ese2025_354119_4", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_cex01_b7b3b1_bc1a1333_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_max02_tutorial_c31e31_27_a", "dept": "Maths", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx06_06cb0d_61446fc6_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_max01_mse2025_7c9981_4", "dept": "Maths", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_csx06_36ffa4_0d85033b_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_phx01_mse2023_d33045_2_b", "dept": "Sciences", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_eex02_232e8e_3dd9b14f_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_46eb6c_3c8386d5_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_eex02_ese2025_416bc1_12", "dept": "Engineering basics", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx26_f09640_555f1f51_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx15_9282a2_58faedfc_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_e5ba27_ba46d68f_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx29_other_1166c6_1", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx20_ese2013_19d33e_7_a", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_phx01_e5667a_e1c4af0f_d1", "dept": "Sciences", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_chx02_020170_0ec45710_d1", "dept": "Sciences", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx02_ese2024_cb5a03_1", "dept": "CS", "type": "open", "source": "authentic", "format": "code"}
+{"id": "n_chx02_020170_9b36f998_d1", "dept": "Sciences", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx02_ese2018_9bc2fd_1_j", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_hsx01_36ac20_14aea571_d1", "dept": "Humanities", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx12_ese2025_354119_11", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_mex04_mse2026_af85dd_2_b", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx07_6d1b3e_19bbcd63_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_max01_ese2022_d6a862_2_a", "dept": "Maths", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_eex02_ese2025_416bc1_13", "dept": "Engineering basics", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_hsx01_mse_8d7652_ii_1", "dept": "Humanities", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx08_b402bc_d1f15032_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_cex01_3524c2_71ac792a_d1", "dept": "Engineering basics", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx02_ese2024_cf66a9_32", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_hsx01_mse_8d7652_i_6", "dept": "Humanities", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx03_a12a25_d2d39e71_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_46eb6c_ee7c8036_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_phx01_mse2023_d33045_3_b", "dept": "Sciences", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "n_chx02_020170_7d3fa7bc_d1", "dept": "Sciences", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx06_ese_e6af58_11", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx20_mse2016_bfb8cc_2_b", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_csx07_6d1b3e_d6ee962e_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx09_ese2025_855cec_14", "dept": "CS", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "q_csx11_mse2011_179c72_2_a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx19_ese_fc7618_12", "dept": "CS", "type": "open", "source": "authentic", "format": "long"}
+{"id": "n_csx07_5f082b_48740bbe_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_cex01_9a663a_bbdcbc8f_d1", "dept": "Engineering basics", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_max02_341848_a9d1f7c8_d1", "dept": "Maths", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx09_eb4f8f_c8652c5f_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_46eb6c_27303357_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx03_e4233f_2fedfdcc_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_06cb0d_a39c6c78_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx20_mse2012_fc045f_4_a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_chx02_020170_d9fdad2e_d1", "dept": "Sciences", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx02_ese_311ef0_1_b", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_phx01_quiz2025_42b02e_10", "dept": "Sciences", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx19_ese_fc7618_13", "dept": "CS", "type": "open", "source": "authentic", "format": "long"}
+{"id": "n_max01_d2614e_aa2c554f_d1", "dept": "Maths", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx20_other_3eb3fa_1_g", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_cex01_f27422_10134c75_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx44_fdb52e_cf0ea816_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_cex01_3524c2_1359f3a4_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx02_ese2018_9bc2fd_1_h", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx03_quiz2011_434010_a34", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_max02_tutorial_a5c18e_4", "dept": "Maths", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "n_csx02_6b7373_91f6f22d_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx09_mse2013_d80f30_5_d", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_eex02_assignment_1e23c5_2", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_hsx01_mse_8d7652_i_13", "dept": "Humanities", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx06_3030cc_9349d8ad_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx23_ese_a062ac_1_a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx02_ese2024_cf66a9_41", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx07_46eb6c_6a36d9cb_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_cex01_c43db4_8be1b345_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx11_ese_c2d396_7_c", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_max01_ese2022_d6a862_1_f", "dept": "Maths", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx15_9282a2_5fd20723_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx26_f09640_83a293ff_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx03_quiz2026_3fbfab_i_10", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx03_e4233f_4facb6c1_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx02_ese2018_9bc2fd_1_q", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx31_mse2014_2104a3_1_b", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_chx02_020170_2dfe3d3c_d1", "dept": "Sciences", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_max01_quiz2025_cfe22b_2_5", "dept": "Maths", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx02_ese2024_cf66a9_25", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx06_ese2016_838e13_6", "dept": "CS", "type": "open", "source": "authentic", "format": "long"}
+{"id": "q_hsx01_mse_8d7652_i_10", "dept": "Humanities", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx20_mse2016_1244c4_6", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx12_ese2025_354119_23_i", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_csx06_36ffa4_88a3d211_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx02_ese2018_9bc2fd_2_h", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_chx02_020170_f9e2c20b_d1", "dept": "Sciences", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx17_mse2024_8bff22_26", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_phx01_mse_bd9222_5", "dept": "Sciences", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "n_csx44_5b71d4_2cb77fd6_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_max01_ese2022_d6a862_1_b", "dept": "Maths", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_phx01_d22f0c_4a69a520_d1", "dept": "Sciences", "type": "objective", "source": "derived", "format": "msq"}
+{"id": "q_csx07_mse_67c1a7_2", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx07_46eb6c_cb797666_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_hsx01_36ac20_30822e90_d1", "dept": "Humanities", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_f0c467_6573975a_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_max01_quiz2025_cfe22b_3_2", "dept": "Maths", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_max02_b913de_de6d14c2_d1", "dept": "Maths", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx07_de11ed_0d7990d6_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx11_mse2023_77bc55_2_ii_a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx59_mse2024_d296ed_5", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx07_5f082b_b0d41172_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_max02_tutorial_a5c18e_8", "dept": "Maths", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "q_csx02_mse_e20239_17", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx07_46eb6c_e095e605_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx19_ese_fe54b6_4_c", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx02_b4f3da_8d4fab9d_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx07_5f082b_2df72c7f_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx03_ese2014_024187_2c", "dept": "CS", "type": "open", "source": "authentic", "format": "code"}
+{"id": "n_csx06_36ffa4_4c488d9e_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_46eb6c_ffa028e4_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx11_mse2011_179c72_1", "dept": "CS", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "n_csx07_46eb6c_38a7939f_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_hsx01_mse_8d7652_vii_1", "dept": "Humanities", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_max01_quiz2025_cfe22b_3_4", "dept": "Maths", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx36_ese_49104f_4_a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_hsx01_mse_8d7652_vii_4", "dept": "Humanities", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_max02_48e420_9d067875_d1", "dept": "Maths", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx08_b402bc_1c115afc_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx20_mse2016_bfb8cc_3_b", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx26_mse2024_ed2f59_2_c", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_max01_quiz2025_cfe22b_3_3", "dept": "Maths", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx06_98a654_b2c8088b_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx12_mse_05491c_6", "dept": "CS", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "q_hsx01_mse_8d7652_vii_2", "dept": "Humanities", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx11_ese_c2d396_7_e", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_chx02_020170_727dd15b_d1", "dept": "Sciences", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_mex04_quiz2026_610164_1_a", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx02_ese2024_cf66a9_31", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_eex02_assignment_1e23c5_7", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx59_mse2024_d296ed_3", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx44_5b71d4_8f718389_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_cex01_138d46_abd881da_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx09_eb4f8f_7d2900dd_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_max01_mse2025_7c9981_8", "dept": "Maths", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx12_ese2025_354119_15", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_eex02_mse2025_c467f3_6", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx12_ese2025_354119_2", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx07_mse2017_0abe33_1_e", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx03_quiz2011_434010_a2", "dept": "CS", "type": "objective", "source": "authentic", "format": "msq"}
+{"id": "q_csx12_ese2025_354119_6", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_hsx01_mse_8d7652_ii_5", "dept": "Humanities", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx07_46eb6c_bbbbc0b9_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx02_ese_311ef0_1_a", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx07_46eb6c_50c952ea_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx17_mse2024_8bff22_7", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx29_other_1166c6_5b", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_phx01_81c621_9c79de5b_d1", "dept": "Sciences", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_max01_7dc4d1_9a03d347_d1", "dept": "Maths", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx07_mse_67c1a7_4", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx07_46eb6c_1e813cf0_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx19_ese_fc7618_4", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_chx02_tutorial_e36f4d_1", "dept": "Sciences", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx38_ese2014_d78467_5_b", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_phx01_tutorial2025_327aa1_6", "dept": "Sciences", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx24_mse2015_54a6d2_3", "dept": "CS", "type": "open", "source": "authentic", "format": "code"}
+{"id": "q_csx02_ese_311ef0_2_h", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx07_mse2017_0abe33_1_b", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx07_mse_bf2d6a_6_a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx03_e4233f_c77d9e8f_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_46eb6c_abd98668_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_hsx01_mse_8d7652_i_15", "dept": "Humanities", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_chx02_020170_f154dcc3_d1", "dept": "Sciences", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx03_e4233f_95bad55a_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_cex01_e29502_97c79f27_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_max01_quiz2025_cfe22b_1_8", "dept": "Maths", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_mex04_ese_67a548_4_e", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "long"}
+{"id": "n_hsx01_36ac20_a28ad01c_d1", "dept": "Humanities", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_cex01_b7b3b1_fc97126e_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_mex04_699a1f_96012606_d1", "dept": "Engineering basics", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx06_3030cc_6b4608e5_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx06_36ffa4_4944105c_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_max01_dc11c0_95e1a4c1_d1", "dept": "Maths", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx10_mse_08ea04_a6", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx10_mse_08ea04_a14", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx15_78c119_64c9d758_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_eex02_assignment_aa7906_4", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_mex04_quiz_9531b4_2_a", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_mex04_699a1f_ffaed318_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_eex02_1b13df_f00e6fe3_d1", "dept": "Engineering basics", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx15_9282a2_6aaf79c1_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_max02_tutorial_a5c18e_13", "dept": "Maths", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "n_cex01_138d46_4bfbf996_d1", "dept": "Engineering basics", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_max02_tutorial_c31e31_26_b", "dept": "Maths", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_phx01_tutorial2025_e6a978_5_c", "dept": "Sciences", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_csx07_46eb6c_3ba7be4f_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx02_lab2026_dee9fc_1", "dept": "CS", "type": "open", "source": "authentic", "format": "code"}
+{"id": "n_csx06_a379d0_d1babece_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_06cb0d_6ef26c17_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_chx02_ese2025_19fdfc_13", "dept": "Sciences", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_max02_341848_cd8ba361_d1", "dept": "Maths", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx59_mse2024_d296ed_7_a", "dept": "CS", "type": "open", "source": "authentic", "format": "code"}
+{"id": "n_cex01_f27422_1eb6eeab_d1", "dept": "Engineering basics", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_mex04_tutorial_797f57_2", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx06_ese_e6af58_3", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx12_ese_5ad988_2_b", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_cex01_e2e18e_3d0631c8_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_max02_f8f489_16848296_d1", "dept": "Maths", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx06_f0c467_3488d757_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx02_ese2024_cb5a03_3", "dept": "CS", "type": "open", "source": "authentic", "format": "code"}
+{"id": "q_hsx01_mse_8d7652_vii_5", "dept": "Humanities", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx23_9f3a01_cdfcff29_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx03_quiz2011_434010_a14", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx06_997c3d_234d40fe_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_cex01_e29502_d1d29ca6_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_eex02_ese2025_416bc1_8", "dept": "Engineering basics", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx07_fbd9fc_1dc33e62_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx02_e3d848_6cfc6913_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx15_16ebf5_8fd524b6_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx06_ese_d3b95f_9", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx03_e4233f_c44f1dad_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_hsx01_36ac20_eb32a27b_d1", "dept": "Humanities", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx07_mse_bf2d6a_8", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_cex01_b7b3b1_ddf809c9_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx35_ese_41f10f_2_b", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_max01_quiz2025_cfe22b_2_7", "dept": "Maths", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_cex01_e29502_45b36410_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_5f082b_383ff28e_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx38_mse2014_9bc627_1_b", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_phx01_ese2024_31de94_2", "dept": "Sciences", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "n_csx07_46eb6c_38574ffd_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx03_777739_a72e8d68_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx20_ese2013_19d33e_1_a_i", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_phx01_quiz2025_42b02e_2", "dept": "Sciences", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_eex02_assignment_2ee655_2", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_eex02_assignment_2ee655_4", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_hsx01_mse2013_036857_3", "dept": "Humanities", "type": "open", "source": "authentic", "format": "long"}
+{"id": "q_csx12_mse_eb3623_2_ii", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx07_mse2025_457873_7", "dept": "CS", "type": "open", "source": "authentic", "format": "long"}
+{"id": "n_eex02_72c102_12fc172c_d1", "dept": "Engineering basics", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx08_b402bc_da39704c_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_eex02_1b13df_38a89f1b_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_eex02_assignment_1e23c5_6", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_csx06_36ffa4_19a47b57_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_36ffa4_870aa12e_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx06_a379d0_a953a886_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx38_ese2014_d78467_2_a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx07_46eb6c_6d0df444_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_eex02_mse2025_c467f3_5_i", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_csx03_71739a_ae0abe5f_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_hsx01_mse_8d7652_i_14", "dept": "Humanities", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_max02_ese2025_f039a7_9_a", "dept": "Maths", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx07_ese2012_8c9e04_3_a", "dept": "CS", "type": "open", "source": "authentic", "format": "long"}
+{"id": "q_csx24_mse2015_54a6d2_4", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_csx03_09eb9e_9347937c_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_phx01_mse2013_5ca106_2_b", "dept": "Sciences", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx03_e4233f_392a7d8b_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx12_mse_eb3623_1_b", "dept": "CS", "type": "open", "source": "authentic", "format": "long"}
+{"id": "q_eex02_mse2025_c467f3_3_i", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_max01_d2614e_93d31b9a_d1", "dept": "Maths", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx07_mse2015_bac444_2_d", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_eex02_mse_66247f_11", "dept": "Engineering basics", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_hsx01_36ac20_36d76c56_d1", "dept": "Humanities", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx26_ese2024_e90d17_2_ii", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx03_quiz2026_3fbfab_i_2", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_hsx01_36ac20_193b9310_d1", "dept": "Humanities", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx03_quiz2011_434010_a23", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_max01_mse2025_7c9981_7", "dept": "Maths", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_chx02_020170_6243697c_d1", "dept": "Sciences", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx06_ese2014_f3a064_8", "dept": "CS", "type": "open", "source": "authentic", "format": "long"}
+{"id": "q_mex04_tutorial_797f57_3", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx26_f09640_75d55105_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_chx02_mse2026_b4689d_8", "dept": "Sciences", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_csx07_5f082b_9393b965_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx06_36ffa4_44dc5d89_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx02_mse_e20239_1", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx07_46eb6c_7614246d_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_eex02_quiz2025_350efa_b4", "dept": "Engineering basics", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx35_ese_41f10f_2_a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx20_ese2013_19d33e_1_a_iii", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_eex02_ese2025_416bc1_14", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_hsx01_36ac20_472bae71_d1", "dept": "Humanities", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_46eb6c_578f0b27_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx08_b402bc_5ab96d8a_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_6d1b3e_ac21dfd5_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_e5ba27_8b362c87_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx03_777739_66e5059f_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx10_mse_08ea04_a2", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx08_b402bc_59f8db84_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_de11ed_31344a50_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_hsx01_36ac20_cbf3003e_d1", "dept": "Humanities", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx31_mse2010_d20da1_3_b", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx06_36ffa4_38b96a57_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx09_eb4f8f_0e1a38ac_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_mex04_ese_67a548_5_d", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "long"}
+{"id": "q_csx09_mse2014_4bc33a_6_c", "dept": "CS", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "q_mex04_tutorial_7f0d61_2_b", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx11_mse2011_179c72_5_c", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx06_36ffa4_ee0e18ef_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_cex01_e29502_ce1b383e_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_chx02_020170_bfdf7be2_d1", "dept": "Sciences", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_max02_tutorial_c31e31_12", "dept": "Maths", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_hsx01_mse_8d7652_i_12", "dept": "Humanities", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx44_5b71d4_de092aae_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_phx01_e5667a_5c833e43_d1", "dept": "Sciences", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx12_ese2025_354119_5", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_mex04_ese_07a1ea_2_c", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "long"}
+{"id": "n_csx08_b402bc_97102490_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx28_ese2025_81be9e_2_a", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx02_ese2024_cb5a03_2", "dept": "CS", "type": "open", "source": "authentic", "format": "code"}
+{"id": "n_csx44_5b71d4_7670ed78_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx11_mse2014_a1b62d_6", "dept": "CS", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "q_csx35_ese_41f10f_4_c", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_csx03_cf525a_f7744e2f_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_46eb6c_dd8bae24_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_eex02_mse_66247f_7", "dept": "Engineering basics", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_hsx01_36ac20_0d9ae8ba_d1", "dept": "Humanities", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx17_mse2024_8bff22_19", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_max02_341848_ae3740c2_d1", "dept": "Maths", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_max01_ese2025_d21d57_7", "dept": "Maths", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_csx15_16ebf5_e63e23a4_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx03_09eb9e_5b9eb2d8_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_hsx01_mse_8d7652_iii_3", "dept": "Humanities", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx06_ese2025_7618c3_2", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_max02_tutorial_c31e31_8", "dept": "Maths", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx06_e5ba27_e71b4223_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx06_quiz2025_dff399_3", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx11_mse2011_179c72_4_b", "dept": "CS", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "q_mex04_ese_67a548_2_b", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx19_ese_fc7618_7", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_csx03_e4233f_ea50dc68_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx11_mse_950b79_a1_b", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx26_ese2024_e90d17_2_iii", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx23_9f3a01_e85e14bd_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_max02_tutorial_c31e31_20_c", "dept": "Maths", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx26_f09640_43567e2a_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_mex04_699a1f_87029e03_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx02_mse2011_880be0_27", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_max02_cec4ca_aa748c56_d1", "dept": "Maths", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_max01_quiz2025_cfe22b_3_5", "dept": "Maths", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx12_ese2025_354119_1", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_phx01_45d21e_7a760b43_d1", "dept": "Sciences", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_phx01_quiz2025_42b02e_12", "dept": "Sciences", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx07_mse_bf2d6a_9", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_phx01_quiz2025_42b02e_7", "dept": "Sciences", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_max01_ese2022_d6a862_1_j", "dept": "Maths", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_hsx01_mse_8d7652_ii_2", "dept": "Humanities", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx02_b4f3da_348019d6_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx06_36ffa4_82265942_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_46eb6c_ded7adbd_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_cex01_e018cb_31af857a_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx03_09eb9e_2c98d41e_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx44_fdb52e_a8f2a7e7_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_36ffa4_f4363db1_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_98a654_f400585d_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx15_78c119_d62af5a3_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_36ffa4_ce14ad3b_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_hsx01_mse_8d7652_ii_4", "dept": "Humanities", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx07_46eb6c_9505bfeb_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_phx01_4ca901_e8da0cce_d1", "dept": "Sciences", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx09_eb4f8f_754f6726_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx13_mse2023_f5735f_2_b", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_csx03_09eb9e_8a51bc30_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_phx01_tutorial2025_327aa1_1", "dept": "Sciences", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx07_mse2025_457873_6", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx12_ese2025_354119_28_iii", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx07_mse_7b0d72_9", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_csx09_eb4f8f_13ef698f_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx26_f09640_d753ea25_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx31_mse2010_d20da1_2_a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx38_mse2014_9bc627_4_d", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx06_36ffa4_ee9474ee_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_cex01_9a663a_6d55693e_d1", "dept": "Engineering basics", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx07_46eb6c_63bfc2a8_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx03_quiz2011_434010_b6", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx03_ese2014_024187_2a", "dept": "CS", "type": "open", "source": "authentic", "format": "code"}
+{"id": "q_mex04_ese_67a548_4_c", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "long"}
+{"id": "q_eex02_mse2026_53f85b_5_a", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_max01_quiz2025_cfe22b_3_1", "dept": "Maths", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx06_3030cc_bf3a64af_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_chx02_020170_7e32de62_d1", "dept": "Sciences", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx06_98a654_e608a04b_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx12_ese_5ad988_5_d", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx09_mse2014_4bc33a_2", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx02_mse_e20239_22", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx02_ese2018_9bc2fd_2_l", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_cex01_9a663a_d0895eec_d1", "dept": "Engineering basics", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx06_36ffa4_e6e56b15_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx44_5b71d4_2d06e611_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx03_09eb9e_28dd4b11_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx09_eb4f8f_e40e48b1_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_e5ba27_817416b1_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx44_fdb52e_57ab18f4_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_36ffa4_4eeffb8e_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_5f082b_4f1a2a76_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx26_ese2024_e90d17_4_iii", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_mex04_ese_67a548_3_a", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx03_ese2014_024187_5d", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx02_ese2024_cf66a9_29", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx06_36ffa4_39ee0d74_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_phx01_4ca901_f5a57846_d1", "dept": "Sciences", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx35_ese_41f10f_5_b", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_max01_116914_5ec6a3fa_d1", "dept": "Maths", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx12_mse_05491c_2", "dept": "CS", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "n_csx07_46eb6c_e10ca2ac_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_eex02_quiz2025_350efa_a7", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx19_ese_fe54b6_4_d", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_hsx01_36ac20_ad1ef389_d1", "dept": "Humanities", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx11_ese_0f4453_5_a", "dept": "CS", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "q_eex02_quiz2025_350efa_b8", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_max02_tutorial_c31e31_23", "dept": "Maths", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx07_46eb6c_1a03afc0_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx23_9f3a01_01b59b99_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_36ffa4_533fa7c6_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_eex02_ese2025_784b41_1_xv", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx11_ese_c2d396_7_a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_hsx01_mse2013_036857_5", "dept": "Humanities", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx02_6b7373_b60fdee4_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_46eb6c_831e7321_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx12_ese2025_354119_24", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx07_46eb6c_e6dcc8ab_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_max01_quiz2025_cfe22b_2_3", "dept": "Maths", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx07_46eb6c_649f3e7a_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx03_quiz2026_3fbfab_iii_1", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_cex01_e018cb_640bcf7d_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_46eb6c_16a77644_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_eex02_ese2025_416bc1_6", "dept": "Engineering basics", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx06_ese_d3b95f_23", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_chx02_mse2026_b4689d_10_a", "dept": "Sciences", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx06_ese2016_838e13_4", "dept": "CS", "type": "open", "source": "authentic", "format": "long"}
+{"id": "n_csx07_6d1b3e_055be61c_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_phx01_tutorial_aba711_2", "dept": "Sciences", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_max02_341848_0b5ce5c7_d1", "dept": "Maths", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx06_ese_d3b95f_24", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx36_mse_788dd7_1_b", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx06_36ffa4_84f90527_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx03_cf525a_67bdb68b_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx16_mse_2758d1_2_ii_a", "dept": "CS", "type": "open", "source": "authentic", "format": "code"}
+{"id": "q_mex04_tutorial_2fe3aa_2", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "long"}
+{"id": "q_csx02_mse2011_880be0_6", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx12_ese_5ad988_3_a", "dept": "CS", "type": "open", "source": "authentic", "format": "long"}
+{"id": "q_mex04_ese2026_d5568e_5_c", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_hsx01_36ac20_8ae4d60e_d1", "dept": "Humanities", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_36ffa4_bd391285_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx09_eb4f8f_3eb064c6_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx08_b402bc_05bf631e_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_36ffa4_13dd899d_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx31_mse2010_d20da1_3_a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx11_mse_950b79_a1_d", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx07_46eb6c_c137ddfc_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_mex04_ese_07a1ea_3_g", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_max01_64e710_0932d93b_d1", "dept": "Maths", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx07_46eb6c_a017bbd6_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_eex02_9c01b4_36a0bb2a_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx31_mse2014_2104a3_1_c", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_hsx01_mse_8d7652_iii_4", "dept": "Humanities", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx07_de11ed_2d190980_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_hsx01_mse_8d7652_i_1", "dept": "Humanities", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_phx01_quiz2025_42b02e_5", "dept": "Sciences", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx13_mse2023_f5735f_2_a", "dept": "CS", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "q_csx16_mse_2758d1_1_vi", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_max01_ese2025_d21d57_4", "dept": "Maths", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx02_ese2018_9bc2fd_1_w", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_max02_341848_71e6817f_d1", "dept": "Maths", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx06_ese_d3b95f_19_b", "dept": "CS", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "n_mex04_699a1f_84f721b1_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx02_ese2024_cf66a9_42", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx36_ese_49104f_4_d", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_hsx01_36ac20_78235bbc_d1", "dept": "Humanities", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx17_mse2024_8bff22_21", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx15_9282a2_2598697e_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx03_cf525a_22023d1e_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_36ffa4_5fff4528_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_max01_quiz2025_cfe22b_4_2", "dept": "Maths", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx31_mse2010_d20da1_1_b", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx13_mse2023_f5735f_3_b", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_max02_341848_c53917c9_d1", "dept": "Maths", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_mex04_other_63b958_4_d", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx02_mse_e20239_12", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_chx02_other_0d9bf9_p1", "dept": "Sciences", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_csx07_46eb6c_68c3544c_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_eex02_72c102_e597d983_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_36ffa4_451bc183_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_phx01_mse2013_5ca106_1_ii", "dept": "Sciences", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "q_max01_ese2025_d21d57_5", "dept": "Maths", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_cex01_628c6e_bdb03d36_d1", "dept": "Engineering basics", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_chx02_mse2026_b4689d_1", "dept": "Sciences", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_csx06_36ffa4_89ac8a32_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx02_ese2024_cf66a9_17", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx02_mse_9fcfe4_1", "dept": "CS", "type": "open", "source": "authentic", "format": "code"}
+{"id": "n_csx06_36ffa4_3d1edc30_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_cex01_e018cb_b322a5f7_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_max01_quiz2025_cfe22b_4_7", "dept": "Maths", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_cex01_c43db4_891bed29_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx07_mse_67c1a7_6", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx12_mse2023_c32fb4_3_a", "dept": "CS", "type": "open", "source": "authentic", "format": "code"}
+{"id": "n_cex01_f27422_11ceb2cb_d1", "dept": "Engineering basics", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx09_mse2015_90551b_1", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx07_5f082b_c64c5d2d_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_eex02_ese2025_784b41_3_iv", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_hsx01_mse_8d7652_i_5", "dept": "Humanities", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_eex02_72c102_500b55a6_d1", "dept": "Engineering basics", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx03_quiz2011_434010_a6", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx02_9d3a8f_2e96306a_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "msq"}
+{"id": "q_phx01_quiz2025_42b02e_8", "dept": "Sciences", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx17_mse2024_8bff22_6", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx07_46eb6c_67216512_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_max02_7ef4bb_976088fb_d1", "dept": "Maths", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_mex04_ese_67a548_2_e", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx15_04a469_1384edde_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_mex04_699a1f_f662c2e7_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_max02_tutorial_c31e31_14", "dept": "Maths", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx07_46eb6c_e637fe16_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_mex04_699a1f_31aa2c35_d1", "dept": "Engineering basics", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_max02_tutorial_c31e31_29_c", "dept": "Maths", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx09_mse2015_90551b_6_c", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_max02_tutorial_c31e31_6", "dept": "Maths", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_chx02_020170_956a57d1_d1", "dept": "Sciences", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_36ffa4_31183897_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx38_ese2014_d78467_2_c", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_cex01_c43db4_a9a8ca98_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx03_0667db_eef406ea_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx02_ese_311ef0_1_f", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx02_ese2018_9bc2fd_2_j", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx19_mse2013_61c680_8", "dept": "CS", "type": "open", "source": "authentic", "format": "code"}
+{"id": "q_max01_mse2025_7c9981_6", "dept": "Maths", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx31_mse2010_d20da1_1_c", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx06_ddd68d_b2b21e65_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_phx01_mse2013_5ca106_6_c", "dept": "Sciences", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "n_max02_b913de_0a22b55d_d1", "dept": "Maths", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_phx01_caf286_d4921120_d1", "dept": "Sciences", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx03_ese2014_024187_1e", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx07_46eb6c_460280c4_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "msq"}
+{"id": "q_mex04_tutorial_2fe3aa_1", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "long"}
+{"id": "q_csx19_mse_6e1e59_6", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_max02_341848_e436ce07_d1", "dept": "Maths", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_phx01_quiz2025_42b02e_13", "dept": "Sciences", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx07_3314a5_85580818_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_997c3d_3b4cdb13_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_eex02_assignment_1e23c5_3", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx02_lab2026_dee9fc_p3", "dept": "CS", "type": "open", "source": "authentic", "format": "code"}
+{"id": "q_mex04_mse2026_af85dd_2_c", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "long"}
+{"id": "q_phx01_ese2010_e44831_1_a", "dept": "Sciences", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_eex02_831f46_94a4f175_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx26_f09640_6bab5778_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_eex02_ese2025_416bc1_10", "dept": "Engineering basics", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx09_eb4f8f_8d905681_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx09_mse2014_4bc33a_4", "dept": "CS", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "q_phx01_ese2024_31de94_1", "dept": "Sciences", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx29_other_1166c6_5a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx07_46eb6c_41e64973_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx38_mse2014_9bc627_4_b", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_chx02_020170_ae84c908_d1", "dept": "Sciences", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_eex02_quiz2025_350efa_a5", "dept": "Engineering basics", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_max01_ese2022_d6a862_1_a", "dept": "Maths", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_csx03_2ac938_bfd2197a_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_36ffa4_5d4d16d4_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_f0c467_761f001f_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_e5ba27_d558a42d_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx07_mse2017_0abe33_6_b", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx02_mse2011_880be0_24", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx09_eb4f8f_d99cd5ca_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_chx02_ese2025_19fdfc_17", "dept": "Sciences", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx10_mse_08ea04_a4", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx26_ese2024_e90d17_3_iii", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx06_997c3d_37ac9a34_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx24_ese2022_2ce2dd_5", "dept": "CS", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "q_csx26_ese2024_e90d17_2_iv", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx17_mse2024_8bff22_1", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx06_36ffa4_a786b851_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx24_mse2015_54a6d2_7", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_eex02_ese2025_416bc1_11", "dept": "Engineering basics", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_max01_quiz2025_cfe22b_2_6", "dept": "Maths", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx11_mse2014_a1b62d_7", "dept": "CS", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "q_csx06_ese_d3b95f_20", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx44_fdb52e_cd2b3fae_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "msq"}
+{"id": "n_cex01_9a663a_198e2882_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_36ffa4_baecd724_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_mex04_699a1f_b907e349_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_eex02_72c102_f6fc3eb0_d1", "dept": "Engineering basics", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_cex01_c43db4_6ce59078_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_46eb6c_a932658d_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_eex02_ese2025_784b41_2_v", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx03_e4233f_af69b116_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_fbd9fc_ddcf4cd4_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx29_other_1166c6_4a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_eex02_ese2025_416bc1_4", "dept": "Engineering basics", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_eex02_mse2026_53f85b_5_d", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_max02_f8f489_2e3fbde4_d1", "dept": "Maths", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx28_ese2025_81be9e_1", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx06_ese2016_838e13_1_a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_hsx01_mse_8d7652_i_9", "dept": "Humanities", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_eex02_831f46_e632e527_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_46eb6c_e10d2797_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx03_09eb9e_46cde6c6_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_phx01_ese_bf418d_1", "dept": "Sciences", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_max01_mse2024_66588f_8", "dept": "Maths", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "q_csx17_mse2024_b1f467_9", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx03_quiz2011_434010_a17", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx07_46eb6c_8a216fcf_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx02_mse_e20239_16", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx23_ese_a062ac_4_a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx07_46eb6c_207309cb_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx12_ese_5ad988_3_b", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_csx06_36ffa4_45d6a5ba_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_mex04_quiz2026_f1566d_2_g", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_eex02_ese2025_416bc1_q3", "dept": "Engineering basics", "type": "open", "source": "authentic", "format": "long"}
+{"id": "n_phx01_45d21e_5ac6d0ff_d1", "dept": "Sciences", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx08_b402bc_0b224b67_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_chx02_ese2025_19fdfc_10", "dept": "Sciences", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_phx01_quiz2025_42b02e_15", "dept": "Sciences", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx06_36ffa4_cad28a4d_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx03_077c14_e330f444_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx03_mse2025_512892_16", "dept": "CS", "type": "open", "source": "authentic", "format": "code"}
+{"id": "q_csx07_quiz2025_9bbfbe_9", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx23_9f3a01_872bf62d_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx17_mse2024_b1f467_25", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx08_b402bc_6973c342_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_max02_b913de_465830a0_d1", "dept": "Maths", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx06_36ffa4_0b44d370_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx07_mse2011_594b30_5", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx07_46eb6c_5d0959c3_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx02_e3d848_6a226bc6_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx20_mse2012_fc045f_3_c", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx03_0667db_7acab0c2_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx03_ese2014_024187_3a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx20_ese2013_19d33e_6_b", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_phx01_quiz2025_42b02e_14", "dept": "Sciences", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx19_ese_fe54b6_8", "dept": "CS", "type": "open", "source": "authentic", "format": "long"}
+{"id": "n_csx06_36ffa4_7c48e1af_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx20_other_3eb3fa_2", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_phx01_4ca901_485b8a02_d1", "dept": "Sciences", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_max02_7ef4bb_3b3bbfa5_d1", "dept": "Maths", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_46eb6c_cd3b52db_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx38_ese2014_d78467_5_c", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_cex01_c43db4_ccc7688c_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_cex01_e29502_e7721514_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx03_quiz2011_434010_a10", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx03_ese2014_024187_4d", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_max02_b913de_169b12d5_d1", "dept": "Maths", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx02_ese2024_cf66a9_6", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_cex01_f27422_e7ab3203_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_46eb6c_090d6547_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_eex02_mse_66247f_2", "dept": "Engineering basics", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx19_mse2013_61c680_4_b", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_eex02_mse2025_7ad569_5_c", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_max01_ese2025_d21d57_6", "dept": "Maths", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx07_mse2015_bac444_4_a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx13_other_cbac0b_5", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_max01_mse2025_7c9981_5", "dept": "Maths", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx06_ese2016_838e13_3_c", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx07_ese_b882ba_2_a", "dept": "CS", "type": "open", "source": "authentic", "format": "long"}
+{"id": "q_chx02_other_0d9bf9_p2", "dept": "Sciences", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "n_csx15_04a469_cb0a70f4_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx17_mse2024_8bff22_27", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx20_mse2016_bfb8cc_3_a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx02_mse_e20239_24", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_phx01_quiz2025_42b02e_3", "dept": "Sciences", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_hsx01_36ac20_182e11cc_d1", "dept": "Humanities", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_5f082b_14eb0a0c_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx02_ese_311ef0_2_i", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_phx01_d07da9_33e56c9e_d1", "dept": "Sciences", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx19_ese_fe54b6_9_b", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx17_mse2024_8bff22_14", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx06_36ffa4_41884f33_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_phx01_tutorial2025_e6a978_3", "dept": "Sciences", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_max01_ese2025_d21d57_2", "dept": "Maths", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "n_csx06_f0c467_afb04707_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx24_ese2017_c682f0_5_b", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_csx03_0667db_29666acc_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx07_mse2015_bac444_1_b", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx19_mse2013_61c680_2_b", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx11_mse_950b79_a1_e", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_phx01_d22f0c_c400ccb2_d1", "dept": "Sciences", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx11_mse2011_179c72_4_a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "n_cex01_e29502_4ef56d86_d1", "dept": "Engineering basics", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_max02_ese2025_f039a7_7_b_i", "dept": "Maths", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "q_csx11_mse2023_77bc55_1_f", "dept": "CS", "type": "open", "source": "authentic", "format": "long"}
+{"id": "n_csx06_36ffa4_18f46f89_d1", "dept": "CS", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx02_ese2024_cf66a9_13", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "q_csx02_ese2018_9bc2fd_2_m", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_csx20_other_3eb3fa_9", "dept": "CS", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_phx01_ese_bf418d_3", "dept": "Sciences", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "q_eex02_mse2025_c467f3_5_iii", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "q_csx11_mse_88d5ac_1_c", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_hsx01_mse_8d7652_iii_2", "dept": "Humanities", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_chx02_020170_b2253044_d1", "dept": "Sciences", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx06_ese_d3b95f_5", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_phx01_45d21e_5d48a9b6_d1", "dept": "Sciences", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx06_f0c467_0d1a52f3_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx36_mse_788dd7_2_a", "dept": "CS", "type": "open", "source": "authentic", "format": "short"}
+{"id": "q_phx01_quiz2025_42b02e_6", "dept": "Sciences", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx06_36ffa4_2e17b35d_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx07_fbd9fc_a50d1142_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_eex02_9c01b4_83e4ab0e_d1", "dept": "Engineering basics", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_csx12_ese2025_354119_13", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx15_9282a2_50369fc1_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_hsx01_mse_8d7652_vii_3", "dept": "Humanities", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_cex01_3524c2_a50a22d6_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_cex01_9a663a_c1a9f60f_d1", "dept": "Engineering basics", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "q_max01_ese2025_d21d57_1", "dept": "Maths", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "q_csx07_mse2017_0abe33_1_d", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_csx08_b402bc_17886be7_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx06_3030cc_d8a3e781_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_csx15_04a469_4cecffcc_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_cex01_e018cb_07bee0a0_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_csx24_ese2017_c682f0_4", "dept": "CS", "type": "open", "source": "authentic", "format": "proof"}
+{"id": "q_csx12_ese2025_354119_14", "dept": "CS", "type": "objective", "source": "authentic", "format": "mcq"}
+{"id": "n_max02_341848_be4da6fd_d1", "dept": "Maths", "type": "numeric", "source": "derived", "format": "numeric"}
+{"id": "n_csx06_36ffa4_770589c7_d1", "dept": "CS", "type": "objective", "source": "derived", "format": "msq"}
+{"id": "n_cex01_e2e18e_8549722e_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_eex02_mse2025_7ad569_3", "dept": "Engineering basics", "type": "numeric", "source": "authentic", "format": "numeric"}
+{"id": "n_cex01_e2e18e_739d277a_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "n_cex01_e018cb_705e3b84_d1", "dept": "Engineering basics", "type": "objective", "source": "derived", "format": "mcq"}
+{"id": "q_phx01_quiz2025_42b02e_1", "dept": "Sciences", "type": "objective", "source": "authentic", "format": "mcq"}
