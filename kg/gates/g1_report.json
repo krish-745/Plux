@@ -2839,8 +2839,8 @@
     },
     "generated": {
       "total": 270,
-      "passing": 267,
-      "failing": 3,
+      "passing": 270,
+      "failing": 0,
       "rules": {
         "schema": {
           "count": 0,
@@ -2863,12 +2863,8 @@
           "ids": []
         },
         "needs_figure": {
-          "count": 3,
-          "ids": [
-            "g_me_numeric2_0111",
-            "g_me_numeric2_0112",
-            "g_me_numeric2_0113"
-          ]
+          "count": 0,
+          "ids": []
         },
         "answer_in_text": {
           "count": 0,
@@ -2878,8 +2874,8 @@
     },
     "pyq": {
       "total": 666,
-      "passing": 238,
-      "failing": 428,
+      "passing": 239,
+      "failing": 427,
       "rules": {
         "schema": {
           "count": 0,
@@ -3202,7 +3198,7 @@
           ]
         },
         "needs_figure": {
-          "count": 234,
+          "count": 233,
           "ids": [
             "q_mex13_ese2022_8f8513_7",
             "q_mex13_ese2023_461503_1",
@@ -3332,7 +3328,6 @@
             "q_mex31_ese2024_b1684f_5_a",
             "q_mex31_ese2024_b1684f_7_b",
             "q_mex31_ese2024_b1684f_8",
-            "q_mex31_ese2025_eb4184_1",
             "q_mex31_ese2025_eb4184_4_a",
             "q_mex31_ese2025_eb4184_4_b",
             "q_mex31_ese2025_eb4184_6_a",
