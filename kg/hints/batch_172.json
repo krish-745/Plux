@@ -1,0 +1,162 @@
+{
+ "q_mex04_ese2026_6f28c4_4_d": {
+  "nudge": "Allowable shear stress is tau_allow = 100 / 3.0 MPa; express each pin's force in terms of P and set tau_pin <= tau_allow.",
+  "step": "Check Fig. 4 for single vs double shear at A (8 mm), B (12 mm), and D (12 mm), compute each pin's shear area, and solve for the max P per pin."
+ },
+ "q_mex04_ese2026_6f28c4_4_e": {
+  "nudge": "Two parallel 20 x 8 mm links share load F_BD equally; allowable normal stress is 250 / 3.0 MPa.",
+  "step": "Compute the net/gross cross-sectional area of the two 20 x 8 mm links (subtracting the 12-mm pin hole if in tension), equate sigma_BD <= 250/3 MPa, and solve for P."
+ },
+ "q_mex04_ese2026_6f28c4_4_f": {
+  "nudge": "The safe load capacity of the entire assembly is the smallest allowable load P across all failure modes.",
+  "step": "Compare the maximum P values from pin A shear, pin B shear, pin D shear, and link BD normal stress, and select the minimum."
+ },
+ "q_mex04_ese2026_6f28c4_5_a": {
+  "nudge": "For uniaxial tension along x, sigma_x = P / A where A = width * thickness, while transverse normal stresses sigma_y and sigma_z are zero.",
+  "step": "Compute cross-sectional area A = 12 mm * 1.6 mm, divide 2750 N by A (in mm^2) to get MPa, and note that transverse surfaces are stress-free."
+ },
+ "q_mex04_ese2026_6f28c4_5_b": {
+  "nudge": "Generalized Hooke's law relates each normal strain component to all three normal stresses via E and Poisson's ratio nu.",
+  "step": "Write epsilon_x = (1/E)*[sigma_x - nu*(sigma_y + sigma_z)], and write the cyclic permutations for epsilon_y and epsilon_z."
+ },
+ "q_mex04_ese2026_6f28c4_5_c": {
+  "nudge": "Under uniaxial loading along x (sigma_y = sigma_z = 0), Hooke's law simplifies to epsilon_x = sigma_x / E and epsilon_y = epsilon_z = -nu * epsilon_x.",
+  "step": "Divide sigma_x from part (a) by E = 200 GPa for epsilon_x, then multiply by -0.30 for epsilon_y and epsilon_z."
+ },
+ "q_mex04_ese2026_6f28c4_5_d_i": {
+  "nudge": "Longitudinal change in length is delta = epsilon_x * L_0 over the 50-mm gage length.",
+  "step": "Multiply the positive axial strain epsilon_x from part (c) by 50 mm and note that tensile strain causes an increase in length."
+ },
+ "q_mex04_ese2026_6f28c4_5_d_ii": {
+  "nudge": "Transverse change in width equals lateral strain epsilon_y times the initial 12-mm width.",
+  "step": "Multiply negative lateral strain epsilon_y from part (c) by 12 mm, noting the negative sign means a decrease in width."
+ },
+ "q_mex04_ese2026_6f28c4_5_d_iii": {
+  "nudge": "Thickness change equals through-thickness strain epsilon_z times the 1.6-mm plate thickness.",
+  "step": "Multiply negative strain epsilon_z from part (c) by 1.6 mm and state that the thickness decreases."
+ },
+ "q_mex04_ese2026_6f28c4_5_d_iv": {
+  "nudge": "New cross-sectional area is (w + delta_w)*(t + delta_t), so Delta_A approx A_0*(epsilon_y + epsilon_z) for small strains.",
+  "step": "Multiply original area (12 * 1.6 mm^2) by (epsilon_y + epsilon_z) (or compute w_new*t_new - w*t) and note the area decreases."
+ },
+ "q_mex04_mse2024_0e5dc6_1_a": {
+  "nudge": "The unit vector from B to D is lambda_BD = (r_D - r_B) / |r_D - r_B|.",
+  "step": "Read the 3D coordinates of B and D from Fig. 1, subtract r_D - r_B to get vector BD, and divide by its Euclidean length |BD|."
+ },
+ "q_mex04_mse2024_0e5dc6_1_b": {
+  "nudge": "Multiply the 900-N cable tension by the unit vector lambda_BD found in part (a).",
+  "step": "Scale each i, j, k component of lambda_BD by 900 N to express F_BD in Cartesian vector form."
+ },
+ "q_mex04_mse2024_0e5dc6_1_c": {
+  "nudge": "The moment of force F_BD applied at B about origin O is the cross product M_O = r_B x F_BD.",
+  "step": "Write position vector r_B from O to B and compute the 3x3 determinant r_B x F_BD using F_BD from part (b)."
+ },
+ "q_mex04_mse2024_0e5dc6_1_d": {
+  "nudge": "The perpendicular distance d from origin O to the line of action of F_BD satisfies |M_O| = |F_BD| * d.",
+  "step": "Compute the magnitude |M_O| of the moment vector from part (c) and divide by 900 N."
+ },
+ "q_mex04_mse2024_0e5dc6_1_e": {
+  "nudge": "Moving force F_BD from B to O keeps the force vector unchanged and adds a couple equal to M_O = r_B x F_BD.",
+  "step": "Copy the i, j, k components of F_BD from part (b) for the equivalent force, and copy the components of M_O from part (c) for the couple."
+ },
+ "q_mex04_mse2024_0e5dc6_1_f": {
+  "nudge": "Set the j-component of (r_B x F_BD + r_B x F_BE) equal to zero, where F_BE = T_BE * lambda_BE.",
+  "step": "Compute unit vector lambda_BE from B to E(1.5, 0, 0.5), find the y-component of r_B x (T_BE * lambda_BE), add (M_O)_y from part (c), and set to zero."
+ },
+ "q_mex04_mse2024_0e5dc6_2_a": {
+  "nudge": "The perimeter of the triangle in Fig. 2 consists of three straight line segments; x_bar = sum(L_i * x_i) / sum(L_i).",
+  "step": "Compute the lengths and midpoint x-coordinates of the horizontal base, vertical leg, and inclined hypotenuse, then take the length-weighted average."
+ },
+ "q_mex04_mse2024_0e5dc6_2_b": {
+  "nudge": "Find the perimeter centroid's y-coordinate using y_bar = sum(L_i * y_i) / sum(L_i) over the three triangle edges.",
+  "step": "Tabulate each edge's length L_i and midpoint y_i from Fig. 2, then divide sum(L_i * y_i) by the total perimeter."
+ },
+ "q_mex04_mse2024_0e5dc6_2_c": {
+  "nudge": "The centroid of a right triangular area lies at one-third of the base/width from the right-angle corner.",
+  "step": "Locate the right-angle vertex in Fig. 2 and place x_bar at one-third of the horizontal width from that vertical edge."
+ },
+ "q_mex04_mse2024_0e5dc6_2_d": {
+  "nudge": "For the triangular plane area, y_bar lies at one-third of the height measured from the horizontal base.",
+  "step": "Identify the y-position of the horizontal base in Fig. 2 and move one-third of the 72-mm height toward the opposite vertex."
+ },
+ "q_mex04_mse2024_0e5dc6_2_e": {
+  "nudge": "By the first theorem of Pappus-Guldinus, surface area of revolution equals 2 * pi * sum(L_i * y_bar_i), where y_bar_i is distance from the x-axis.",
+  "step": "Use the perimeter length and perimeter centroid y_bar from part (b) in A_surf = 2 * pi * y_bar * L_total (checking if any edge lies on the axis)."
+ },
+ "q_mex04_mse2024_0e5dc6_2_f": {
+  "nudge": "Rotating about y = 72 mm changes each edge's radial distance from the axis of revolution to |72 - y_i|.",
+  "step": "Compute the distance |72 - y_bar| from the perimeter centroid (excluding any edge lying on y = 72 mm if applicable) and apply 2 * pi * r_bar * L."
+ },
+ "q_mex04_mse2024_0e5dc6_2_g": {
+  "nudge": "By the second theorem of Pappus-Guldinus, volume of revolution equals 2 * pi * y_bar_area * A.",
+  "step": "Compute the triangle's area A and multiply by 2 * pi * y_bar from part (d)."
+ },
+ "q_mex04_mse2024_0e5dc6_2_h": {
+  "nudge": "Set 2 * pi * d * A = 423e3 mm^3 to find the required distance d from the area centroid y_bar to the horizontal axis y = c.",
+  "step": "Solve for d = 423e3 / (2 * pi * A), then form y = y_bar + d (or y_bar - d, ensuring the line does not cut through the area)."
+ },
+ "q_mex04_mse2024_0e5dc6_3_a": {
+  "nudge": "Resolve each of the four forces on the rectangular plate in Fig. 3 into i and j components, then sum R = sum(F_x) i + sum(F_y) j.",
+  "step": "Use the rectangle dimensions 500 mm x 700 mm to find the angles of diagonal forces at A, B, C, and E, and add all x and y components."
+ },
+ "q_mex04_mse2024_0e5dc6_3_b": {
+  "nudge": "Varignon's theorem gives the line of action of R via M_C = x * R_y - y * R_x, which you can test at the four edges x=0, x=500, y=0, y=700.",
+  "step": "Sum moments of all four forces about C to get M_C, write the line equation R_x*y - R_y*x = -M_C, and check which two edges have intercepts inside [0, 500] x [0, 700]."
+ },
+ "q_mex04_mse2024_0e5dc6_3_c": {
+  "nudge": "Plug the edge equations (such as y = 0, y = 700, x = 0, or x = 500) into the resultant's moment equation M_C = x*R_y - y*R_x.",
+  "step": "Compute the exact intersection coordinates on the two edges identified in part (b), then redraw Fig. 3 with the line of action passing through both points."
+ },
+ "q_mex04_mse2024_0e5dc6_3_d": {
+  "nudge": "A single pin support can exert a force in any direction but zero moment, so it balances R only if placed directly on R's line of action.",
+  "step": "Pick either of the two edge intersection coordinates found in part (c) as the pin location K so that the pin reaction creates zero moment about K."
+ },
+ "q_mex04_mse2024_0e5dc6_3_e": {
+  "nudge": "A single pin joint provides only 2 reaction components (K_x, K_y) and leaves the plate free to rotate about K under any off-line disturbance.",
+  "step": "Check the 3 degrees of freedom of a 2D rigid body against the 2 constraints of a single pin to answer whether the plate is completely constrained."
+ },
+ "q_mex04_mse2024_0e5dc6_3_f": {
+  "nudge": "Because K lies directly on the resultant's line of action, sum(M_K) = 0 is automatically satisfied, and sum(F_x)=0, sum(F_y)=0 give K_x and K_y.",
+  "step": "Use K_x = -R_x and K_y = -R_y to see whether the two pin reaction components are uniquely determined for this specific loading."
+ },
+ "q_mex04_mse2024_0e5dc6_4_a": {
+  "nudge": "A simple truss starts with a basic 3-member triangle and adds each new joint using two new members connected to two existing joints.",
+  "step": "Trace the construction of Fig. 4 joint by joint (or check m = 2j - 3) to see if it can be built strictly by adding pairs of bars."
+ },
+ "q_mex04_mse2024_0e5dc6_4_b": {
+  "nudge": "External static determinacy requires at most 3 independent support reaction components in 2D (to match sum(F_x)=0, sum(F_y)=0, sum(M)=0).",
+  "step": "Count the support reaction components at supports A and B in Fig. 4 (e.g., two pins = 4 unknowns vs pin + roller = 3 unknowns) and compare with 3."
+ },
+ "q_mex04_mse2024_0e5dc6_4_c": {
+  "nudge": "If both supports are pins (4 reactions), replacing one pin with a roller reduces reactions to 3; otherwise solve global equilibrium directly.",
+  "step": "Apply your part (b) finding: either solve sum(M_A)=0, sum(F_y)=0, sum(F_x)=0, or specify changing one pin support to a roller support."
+ },
+ "q_mex04_mse2024_0e5dc6_4_d": {
+  "nudge": "Use the method of joints starting at a joint with at most two unknowns (such as the top or end joint) and track member force signs.",
+  "step": "Solve equilibrium at each joint sequentially (or note symmetry of the frame and loads) to list all members pushed into compression."
+ },
+ "q_mex04_mse2024_0e5dc6_4_e": {
+  "nudge": "Resolve the angled truss members using the 2.4 m height and 3.2 m / 3.8 m horizontal spans in Fig. 4.",
+  "step": "Compute the member slope ratios from the dimensions and solve sum(F_x)=0, sum(F_y)=0 at the joints containing the compressed members."
+ },
+ "q_mex04_mse2024_0e5dc6_4_f": {
+  "nudge": "Members pulling away from their joints (positive axial force under tension convention) are in tension.",
+  "step": "Inspect the signs of the member forces obtained from joint equilibrium in Fig. 4 and list every member under tension."
+ },
+ "q_mex04_mse2024_0e5dc6_4_g": {
+  "nudge": "Report the magnitudes of the tensile axial forces computed from joint equilibrium in Fig. 4.",
+  "step": "Check equilibrium at the lower/middle joints to solve for the horizontal and diagonal tensile member forces in kN."
+ },
+ "q_mex04_mse2024_0e5dc6_4_h": {
+  "nudge": "Isolate pin D as a particle and draw every member force and external load acting directly on D.",
+  "step": "Sketch pin D with the applied downward load at D and arrows for each connected member pointing toward (compression) or away from (tension) D."
+ },
+ "q_mex04_mse2024_0e5dc6_4_i": {
+  "nudge": "A member can be removed without disturbing equilibrium under a specific loading only if its axial force is zero (a zero-force member).",
+  "step": "Check whether any member in Fig. 4 carried 0 kN force in your joint analysis (or if removing a redundant member preserves stability)."
+ },
+ "q_mex04_mse2025_698dc7_1_a": {
+  "nudge": "The unit vector from B to C is lambda_BC = (r_C - r_B) / |r_C - r_B|.",
+  "step": "Determine the 3D coordinates of B (at the tip of the 6-m boom AB) and C (on the vertical wall) from Fig. 1, subtract r_C - r_B, and normalize."
+ }
+}
