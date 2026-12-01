@@ -1,226 +1,294 @@
 /*
- * Arena home: choosing what to rehearse before something counts. Four answers to "what do I pick by?":
- *   Pre-match  by who you'll face      Briefing  by the date that's coming
- *   Stage      by the scene and how hard to play it     Prove  by the card you want proof for
+ * Arena home, round 3. The direction is Pre-match: a match you choose to play before something counts. Five ways to
+ * stage that match. Every one carries the whole /mvp Arena: the goal's Up next mock with its rules, rooms picked for
+ * the goal (first, also, and the rest on request), Mock this paper, the Studio shelf (Game, Sheet, Canvas, Pad, Talk),
+ * the ghost, past results with their status, the solo rate, and what the last run changed. Every room opens and plays.
+ *   Pre-match  you and the opponent in two corners      Fight card  the night's card: main event, undercard, camp
+ *   Season     a ladder of matches toward the real date   Lobby      modes, a queue and a loadout
+ *   Rival      your own best as the opponent in every room
  */
-import { useState } from 'react'
-import { In, Pin, Plux, Ring, Tile, type Screen } from '../kit'
+import { useState, type ReactNode } from 'react'
+import { In, Plux, Ring, type Screen } from '../kit'
+import { ROOMS, type Room } from '../fixtures/arena'
+import { resetArena } from './arena-store'
+import { Changed, GoalSwitch, Pages, countsAs, kindOf, useLobby, type Lobby, type Nav } from './arena-lobby'
 import './arena.css'
 
-const ROOMS = [
-  { id: 'tech', g: 'T', title: 'Technical round', who: 'Backend interviewer', long: 'Backend interviewer at a product company', brief: 'Design a rate limiter out loud. It pushes on trade-offs and on what breaks.', mins: 15, style: [['Pushes on trade-offs', 4], ['Interrupts', 2], ['Asks for numbers', 3]] as [string, number][], best: 'Solid on 3 of 4', last: 'Last Tuesday' },
-  { id: 'trees', g: 'P', title: 'Practice: trees', who: 'Past papers, hints free', long: 'Four past-paper questions on AVL trees and heaps', brief: 'Take a nudge whenever you’re stuck. Hints never cost points.', mins: 8, style: [['Pushes on trade-offs', 1], ['Interrupts', 0], ['Asks for numbers', 2]] as [string, number][], best: '13 of 19 alone', last: 'Yesterday' },
-  { id: 'viva', g: 'V', title: 'Project viva', who: 'Your examiner', long: 'Asks about the chat app you built', brief: 'Explain one design choice in your own project, then defend it.', mins: 10, style: [['Pushes on trade-offs', 3], ['Interrupts', 3], ['Asks for numbers', 1]] as [string, number][], best: 'Split, not counted', last: '2 weeks ago' },
-  { id: 'pitch', g: '₹', title: 'Seed pitch', who: 'An angel investor', long: 'Has heard 40 pitches this month', brief: 'Two minutes to pitch, then questions. It ends at 12 turns.', mins: 15, style: [['Pushes on trade-offs', 2], ['Interrupts', 4], ['Asks for numbers', 4]] as [string, number][], best: 'Not tried', last: '' },
-  { id: 'prof', g: 'P', title: 'Meet a professor', who: 'Runs a systems lab', long: 'You want a summer project', brief: 'Ask for a project in five minutes without wasting theirs.', mins: 10, style: [['Pushes on trade-offs', 1], ['Interrupts', 1], ['Asks for numbers', 1]] as [string, number][], best: 'Not tried', last: '' },
-]
+const Pips = ({ n, of = 4 }: { n: number; of?: number }) => (
+  <span className="ar3-pips">{Array.from({ length: of }, (_, i) => <i key={i} data-on={i < n ? '' : undefined} />)}</span>
+)
 const YOU: [string, number][] = [['Problem solving', 3], ['Trade-offs', 2], ['Clarity', 3], ['Edge cases', 1]]
 
-const Pips = ({ n, of = 4 }: { n: number; of?: number }) => (
-  <span className="row" style={{ ['--g' as string]: '4px' }}>{Array.from({ length: of }, (_, i) => <i key={i} style={{ width: 22, height: 6, borderRadius: 3, background: i < n ? 'var(--w-text)' : 'var(--w-4)' }} />)}</span>
+function Shelf({ L, nav, look = 'tiles' }: { L: Lobby; nav: Nav; look?: 'tiles' | 'rack' }) {
+  return (
+    <div className={look === 'rack' ? 'ar3-rack' : 'ar3-shelf'}>
+      {L.studio.map((r, i) => (
+        <In key={r.id} i={i}>
+          <button className="ar3-ws" onClick={() => nav.open(r.id)}>
+            <span className="ar3-glyph">{r.g}</span>
+            <b className="h3">{kindOf(r.id)}</b>
+            <span className="c">{r.id === 'sprint' && L.ghost != null ? `Ghost ${L.ghost} · ` : ''}{r.title}</span>
+          </button>
+        </In>
+      ))}
+    </div>
+  )
+}
+function Record({ L, nav, max = 6 }: { L: Lobby; nav: Nav; max?: number }) {
+  return (
+    <div className="ar3-record">
+      {L.results.slice(0, max).map((r) => (
+        <button key={r.id} className="ar3-res" data-st={r.status} onClick={() => nav.report(r)}>
+          <span className="s">{r.title}</span>
+          <span className="c">{r.when} · {r.status}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+const Foot = ({ L }: { L: Lobby }) => (
+  <div className="row c" style={{ marginTop: 40 }}>
+    <span>Solved alone {L.solo.alone} of {L.solo.tried} practice tries</span><span>·</span>
+    <span>Interviews count as practice until graders agree with people</span><span className="grow" />
+    <button className="btn txt" onClick={resetArena}>Reset sample data</button>
+  </div>
 )
 
-/* 1 ─ Pre-match: you in one corner, the person you'll face in the other. Pick an opponent, the far corner swaps. */
-function PreMatch() {
-  const [pick, setPick] = useState(0)
-  const r = ROOMS[pick]!
+/* 1 ─ Pre-match ─────────────────────────────────────────────────────────── */
+function PreMatchHome({ L, nav }: { L: Lobby; nav: Nav }) {
+  const roster = [L.next, ...L.first, ...L.also]
+  const [pick, setPick] = useState<string | null>(null)
+  const [more, setMore] = useState(false)
+  const r = (pick && ROOMS[pick]) || roster[0]!
   return (
     <div className="page">
-      <In i={0} className="row between" style={{ alignItems: 'flex-end', marginBottom: 28 }}>
-        <div className="col" style={{ ['--g' as string]: '6px' }}>
-          <span className="k">Arena · practice before it counts</span>
-          <h1 className="d2">Who do you want to face?</h1>
-        </div>
-        <span className="c">Nothing here changes your cards until you’re graded</span>
+      <In className="row between" style={{ alignItems: 'flex-end', marginBottom: 20 }}>
+        <h1 className="d2">Who do you want to face?</h1>
+        <GoalSwitch />
       </In>
+      <Changed />
       <In i={1} className="ar-vs">
         <div className="ar-corner">
-          <div className="row" style={{ ['--g' as string]: '14px' }}>
-            <span style={{ width: 64, height: 64, borderRadius: 20, background: 'var(--w-4)', display: 'grid', placeItems: 'center', fontWeight: 700 }}>You</span>
-            <div className="col" style={{ ['--g' as string]: '2px' }}><span className="h2">Backend engineer</span><span className="c">From your last 3 graded rounds</span></div>
-          </div>
-          <div className="col" style={{ ['--g' as string]: '14px', marginTop: 12 }}>
-            {YOU.map(([k, v]) => <div key={k} className="ar-stat"><span className="s">{k}</span><Pips n={v} /><span className="c num">{v}/4</span></div>)}
-          </div>
-          <p className="c" style={{ marginTop: 'auto' }}>Weakest: edge cases. Rooms that push on it are marked.</p>
+          <div className="row" style={{ ['--g' as string]: '14px' }}><span className="ar3-you" style={{ width: 64, height: 64 }}>You</span><div className="col" style={{ ['--g' as string]: '2px' }}><span className="h2">{L.goalT.t}</span><span className="c">From your last graded rounds</span></div></div>
+          <div className="col" style={{ ['--g' as string]: '12px', marginTop: 12 }}>{YOU.map(([k, v]) => <div key={k} className="ar-stat"><span className="s">{k}</span><Pips n={v} /><span className="c num">{v}/4</span></div>)}</div>
+          <div className="row c" style={{ marginTop: 'auto' }}><span>Solo {L.solo.alone}/{L.solo.tried}</span><span>·</span><span>Sprint ghost {L.ghost ?? 'none yet'}</span></div>
         </div>
         <div className="ar-vs-mid">vs</div>
         <div className="ar-corner them" key={r.id}>
-          <div className="row ar-swap" style={{ ['--g' as string]: '14px' }}>
-            <span style={{ position: 'relative' }}><Plux size={64} /><b style={{ position: 'absolute', right: -6, bottom: -4, width: 26, height: 26, borderRadius: 8, background: 'var(--w-hi)', color: 'var(--w-hi-ink)', display: 'grid', placeItems: 'center', fontSize: 13 }}>{r.g}</b></span>
-            <div className="col" style={{ ['--g' as string]: '2px' }}><span className="h2">{r.title}</span><span className="c">Plux plays: {r.long}</span></div>
-          </div>
-          <div className="col ar-swap" style={{ ['--g' as string]: '14px', marginTop: 12 }}>
-            {r.style.map(([k, v]) => <div key={k} className="ar-stat"><span className="s">{k}</span><Pips n={v} /><span className="c num">{v}/4</span></div>)}
-          </div>
-          <p className="s soft ar-swap" style={{ maxWidth: 420 }}>{r.brief}</p>
-          <div className="row ar-swap" style={{ marginTop: 'auto' }}>
-            <button className="btn pri lg">Enter the room · {r.mins} min</button>
-            <span className="c">{r.last ? `Last time: ${r.best}` : 'First time'}</span>
-          </div>
+          <div className="row ar-swap" style={{ ['--g' as string]: '14px' }}><span className="ar3-face"><Plux size={64} /><b>{r.g}</b></span><div className="col" style={{ ['--g' as string]: '2px' }}><span className="h2">{r.title}</span><span className="c">{r.who}</span></div></div>
+          <div className="col ar-swap" style={{ ['--g' as string]: '12px', marginTop: 12 }}>{r.style.map(([k, v]) => <div key={k} className="ar-stat"><span className="s">{k}</span><Pips n={v} /><span className="c num">{v}/4</span></div>)}</div>
+          <p className="s soft ar-swap">{r.brief}</p>
+          <div className="row wrap ar-swap" style={{ ['--g' as string]: '6px' }}>{r.chips.map((c) => <span key={c} className="tag">{c}</span>)}{r.id === L.next.id && <span className="tag">{L.upcoming.days} days before {L.upcoming.t}, {L.upcoming.when}</span>}</div>
+          <div className="row ar-swap" style={{ marginTop: 'auto' }}><button className="btn pri lg" onClick={() => nav.open(r.id)}>Enter · {r.mins} min</button><span className="c">{countsAs(r.id)}</span></div>
         </div>
       </In>
-      <In i={2} className="ar-roster" style={{ marginTop: 16 }}>
-        {ROOMS.map((x, i) => (
-          <button key={x.id} className="ar-face" data-on={i === pick ? '' : undefined} onClick={() => setPick(i)}>
-            <span className="row" style={{ ['--g' as string]: '10px' }}><Plux size={28} /><span className="h3">{x.title}</span></span>
-            <span className="c" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>{x.who} · {x.mins} min</span>
-            {(x.id === 'tech' || x.id === 'pitch') && <span className="tag" style={{ background: i === pick ? '#d4d4d4' : undefined, color: i === pick ? '#222' : undefined }}>Pushes on edge cases</span>}
+      <In i={2} className="ar-roster ar3-roster" style={{ marginTop: 14 }}>
+        {[...roster, ...(more ? L.ask : [])].map((x, i) => (
+          <button key={x.id} className="ar-face" data-on={x.id === r.id ? '' : undefined} onClick={() => setPick(x.id)}>
+            <span className="row" style={{ ['--g' as string]: '10px' }}><span className="ar3-glyph sm">{x.g}</span><span className="h3">{x.title}</span></span>
+            <span className="c">{i === 0 ? 'Up next' : i <= L.first.length ? 'Picked for you' : i < roster.length ? (x.id === 'osmid' ? 'Mock this paper' : 'Also offered') : 'On request'} · {x.mins} min</span>
           </button>
         ))}
+        <button className="ar-face ar3-more" onClick={() => setMore(!more)}>{more ? 'Fewer' : `${L.ask.length} more on request`}</button>
       </In>
-      <Pin n={1} float style={{ right: 40, top: 60 }}>Stats on both sides use one scale, so “it pushes on trade-offs, you’re weakest there” reads at a glance.</Pin>
+      <In i={3} className="ar3-two" style={{ marginTop: 48 }}>
+        <section className="col" style={{ ['--g' as string]: '14px' }}><h2 className="h2">Training: the Studio</h2><Shelf L={L} nav={nav} /></section>
+        <section className="col" style={{ ['--g' as string]: '14px' }}><h2 className="h2">Your record</h2><Record L={L} nav={nav} max={5} /></section>
+      </In>
+      <Foot L={L} />
     </div>
   )
 }
 
-/* 2 ─ Briefing: the real OA is the destination; rehearsals are slots on the runway to it. */
-function Briefing() {
-  const days = ['Today', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', '14 Dec']
-  const slots: Record<number, string> = { 0: 'Trees practice', 3: 'OA mock 1', 6: 'Technical round', 9: 'OA mock 2' }
-  const [sel, setSel] = useState(3)
-  const [ticks, setTicks] = useState<boolean[]>([true, false, false])
-  const brief = sel === 0
-    ? { t: 'Practice: trees', o: 'Four past-paper questions on AVL trees and heaps', c: ['8 min', 'Hints on', 'Untimed'], p: ['AVL rotations', 'Heaps'] }
-    : sel === 6
-      ? { t: 'Technical round', o: 'Design a rate limiter out loud', c: ['15 min', 'Voice', 'Interrupts'], p: ['Trade-offs', 'Edge cases'] }
-      : { t: 'Online assessment mock', o: 'Five questions, timed, the way the real OA runs', c: ['20 min', 'Timed', 'No hints'], p: ['Arrays', 'Hashing', 'Heaps'] }
+/* 2 ─ Fight card ────────────────────────────────────────────────────────── */
+function Bout({ r, tier, nav }: { r: Room; tier: string; nav: Nav }) {
+  return (
+    <button className="ar3-bout" onClick={() => nav.open(r.id)}>
+      <span className="ar3-you sm">You</span><span className="c">vs</span><span className="ar3-face sm"><Plux size={32} /><b>{r.g}</b></span>
+      <span className="col grow" style={{ ['--g' as string]: '2px', textAlign: 'start' }}><span className="h3">{r.title}</span><span className="c">{tier} · {r.mins} min · {countsAs(r.id)}</span></span>
+      <span className="btn sec sm">Play</span>
+    </button>
+  )
+}
+function FightCard({ L, nav }: { L: Lobby; nav: Nav }) {
+  const [more, setMore] = useState(false)
   return (
     <div className="page">
-      <In i={0} className="row between" style={{ alignItems: 'flex-end' }}>
-        <div className="col" style={{ ['--g' as string]: '6px' }}>
-          <span className="k">Destination · online assessment, 14 Dec</span>
-          <h1 className="d2">12 days out. Four rehearsals planned.</h1>
-        </div>
-        <div className="row" style={{ ['--g' as string]: '12px' }}><Ring v={61} size={64} /><span className="c" style={{ maxWidth: 150 }}>Likely score if it were today</span></div>
-      </In>
-      <In i={1} className="ar-runway" style={{ marginTop: 36 }}>
-        {days.map((d, i) => (
-          <div key={i}>
-            <span className={i === 12 ? 'h3' : 'c'}>{d}</span>
-            {slots[i] && <button className="ar-slot" data-on={i === sel ? '' : undefined} onClick={() => setSel(i)}>{slots[i]}</button>}
-            {i === 12 && <span className="ar-slot ghost-slot">The real one</span>}
+      <In className="row between" style={{ marginBottom: 20 }}><GoalSwitch /><span className="c">{L.upcoming.t} · {L.upcoming.when}</span></In>
+      <Changed />
+      <div className="ar3-card">
+        <In i={1} className="ar3-main">
+          <span className="c">Main event · {L.upcoming.days} days before the real one</span>
+          <div className="ar3-poster">
+            <div className="col" style={{ alignItems: 'center' }}><span className="ar3-you" style={{ width: 120, height: 120, fontSize: 24 }}>You</span><span className="h3">{L.goalT.t}</span></div>
+            <span className="d1 faint">vs</span>
+            <div className="col" style={{ alignItems: 'center' }}><span className="ar3-face lg"><Plux size={120} /><b>{L.next.g}</b></span><span className="h3">{L.next.title}</span></div>
           </div>
-        ))}
-      </In>
-      <div style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: 40, marginTop: 40 }}>
-        <In i={2} className="card up" style={{ padding: 32 }} key={sel}>
-          <div className="col ar-swap" style={{ ['--g' as string]: '14px' }}>
-            <span className="k">Briefing · {days[sel]}</span>
-            <h2 className="h1">{brief.t}</h2>
-            <p className="b soft">{brief.o}</p>
-            <div className="row" style={{ ['--g' as string]: '6px' }}>{brief.c.map((c) => <span key={c} className="chip" style={{ height: 26, background: 'var(--w-4)' }}>{c}</span>)}</div>
-            <div className="row" style={{ ['--g' as string]: '8px', marginTop: 8 }}><span className="c">Proves</span>{brief.p.map((p) => <span key={p} className="chip line">{p}</span>)}</div>
-            <div className="row" style={{ marginTop: 12 }}><button className="btn pri lg">Start the rehearsal</button><button className="btn txt">Move to another day</button></div>
-          </div>
+          <p className="b soft" style={{ textAlign: 'center' }}>{L.next.brief}</p>
+          <div className="row wrap" style={{ justifyContent: 'center', ['--g' as string]: '6px' }}>{L.next.chips.map((c) => <span key={c} className="tag">{c}</span>)}</div>
+          <button className="btn pri lg" style={{ alignSelf: 'center' }} onClick={() => nav.open(L.next.id)}>Step in · {L.next.mins} min</button>
         </In>
-        <In i={3} className="col" style={{ ['--g' as string]: '0px' }}>
-          <span className="k" style={{ marginBottom: 8 }}>Before you start</span>
-          {['A quiet room for 20 minutes', 'Headphones, so Plux doesn’t hear itself', 'Paper for working, like the real OA'].map((t, i) => (
-            <button key={t} className="ar-check" onClick={() => setTicks((x) => x.map((v, j) => (j === i ? !v : v)))} style={{ textAlign: 'start' }}>
-              <span className="ar-box" data-on={ticks[i] ? '' : undefined}>{ticks[i] ? '✓' : ''}</span><span className="s">{t}</span>
-            </button>
-          ))}
-          <p className="c" style={{ marginTop: 20 }}>Last rehearsal: OA mock on arrays, 4 of 5 right, 9 days ago.</p>
+        <In i={2} className="col" style={{ ['--g' as string]: '8px' }}>
+          <h2 className="h2">The card</h2>
+          {L.first.map((r) => <Bout key={r.id} r={r} nav={nav} tier="Co-main, picked for you" />)}
+          {L.also.map((r) => <Bout key={r.id} r={r} nav={nav} tier={r.id === 'osmid' ? 'Mock this paper' : 'Undercard'} />)}
+          {more && L.ask.map((r) => <Bout key={r.id} r={r} nav={nav} tier="On request" />)}
+          <button className="btn txt" style={{ alignSelf: 'flex-start' }} onClick={() => setMore(!more)}>{more ? 'Hide the others' : `${L.ask.length} more on request`}</button>
         </In>
       </div>
-      <Pin n={1} float style={{ right: 40, top: 60 }}>Mocks are placed before the real date (MOCK-01). The runway makes “am I on track?” visible without a number.</Pin>
+      <In i={3} className="ar3-two" style={{ marginTop: 48 }}>
+        <section className="col" style={{ ['--g' as string]: '14px' }}><h2 className="h2">Training camp</h2><Shelf L={L} nav={nav} look="rack" /></section>
+        <section className="col" style={{ ['--g' as string]: '14px' }}><h2 className="h2">Record</h2><Record L={L} nav={nav} /></section>
+      </In>
+      <Foot L={L} />
     </div>
   )
 }
 
-/* 3 ─ Stage: a script rack on the left, the chosen scene lit on stage, and how hard to play it. */
-function Stage() {
-  const [pick, setPick] = useState(0)
-  const [depth, setDepth] = useState(1)
-  const r = ROOMS[pick]!
-  const DEPTH = [
-    { t: 'Read-through', d: 'Text, untimed, Plux tells you what it’s looking for' },
-    { t: 'Rehearsal', d: 'Voice, gentle follow-ups, feedback after' },
-    { t: 'Full dress', d: 'Voice, timed, interruptions, graded three times' },
-  ]
+/* 3 ─ Season: matches on a ladder to the real date ──────────────────────── */
+function Season({ L, nav }: { L: Lobby; nav: Nav }) {
+  const ahead = [L.next, ...L.first, ...L.also]
+  const [sel, setSel] = useState<string | null>(null)
+  const [more, setMore] = useState(false)
+  const r = (sel && ROOMS[sel]) || ahead[0]!
+  const past = L.results.slice(0, 3).reverse()
   return (
-    <div className="page" style={{ display: 'grid', gridTemplateColumns: '300px 1fr', gap: 40, alignItems: 'start' }}>
-      <In i={0} className="col" style={{ ['--g' as string]: '8px', position: 'sticky', top: 96 }}>
-        <span className="k" style={{ marginBottom: 8 }}>Scripts</span>
-        {ROOMS.map((x, i) => (
-          <button key={x.id} className="ar-script" data-on={i === pick ? '' : undefined} onClick={() => setPick(i)}>
-            <span className="h3">{x.title}</span>
-            <span className="c">You · {x.id === 'pitch' ? 'founder' : x.id === 'prof' ? 'student' : 'candidate'} &nbsp;·&nbsp; {x.mins} min</span>
-          </button>
-        ))}
+    <div className="page">
+      <In className="row between" style={{ alignItems: 'flex-end' }}>
+        <div className="col" style={{ ['--g' as string]: '6px' }}><h1 className="d2">{L.upcoming.days} days to {L.upcoming.t.split(' (')[0]}</h1><span className="c">{ahead.length} matches before it. Played ones sit behind you.</span></div>
+        <GoalSwitch />
       </In>
-      <In i={1} className="ar-stage">
-        <div className="ar-floor" />
-        <div key={r.id} className="col ar-swap" style={{ position: 'relative', alignItems: 'center', ['--g' as string]: '16px', maxWidth: 620 }}>
-          <span className="ar-breathe" style={{ display: 'inline-block' }}><Plux size={120} /></span>
-          <span className="k">Plux plays · {r.long}</span>
-          <h1 className="d2">{r.title}</h1>
+      <Changed />
+      <In i={1} className="ar3-ladder">
+        {past.map((p) => <button key={p.id} className="ar3-rung-m done" onClick={() => nav.report(p)}><span className="c">{p.when}</span><span className="s">{p.title}</span><span className="c">{p.status}</span></button>)}
+        <span className="ar3-now">Today</span>
+        {ahead.map((a, i) => <button key={a.id} className="ar3-rung-m" data-on={a.id === r.id ? '' : undefined} onClick={() => setSel(a.id)}><span className="c">Match {i + 1}</span><span className="s">{a.title}</span><span className="c">{a.mins} min</span></button>)}
+        <span className="ar3-rung-m final"><span className="c">{L.upcoming.when}</span><span className="s">The real one</span></span>
+      </In>
+      <div className="ar3-two" style={{ marginTop: 32 }}>
+        <In i={2} key={r.id} className="card up col" style={{ ['--g' as string]: '14px', padding: 32 }}>
+          <div className="row" style={{ ['--g' as string]: '14px' }}><span className="ar3-face"><Plux size={56} /><b>{r.g}</b></span><div className="col" style={{ ['--g' as string]: '2px' }}><span className="h1">{r.title}</span><span className="c">{r.who}</span></div></div>
           <p className="b soft">{r.brief}</p>
-        </div>
-        <div className="col" style={{ position: 'relative', alignItems: 'center', ['--g' as string]: '14px', marginTop: 32 }}>
-          <div className="ar-seg" role="radiogroup" aria-label="How hard">
-            {DEPTH.map((d, i) => <button key={d.t} role="radio" aria-checked={i === depth} data-on={i === depth ? '' : undefined} onClick={() => setDepth(i)}>{d.t}</button>)}
-          </div>
-          <span className="c">{DEPTH[depth]!.d}</span>
-          <button className="btn pri lg" style={{ marginTop: 8 }}>Curtain up</button>
-        </div>
-      </In>
-      <Pin n={1} float style={{ right: 40, top: 60 }}>Difficulty is how deep you rehearse, a theatre word everyone gets: read-through, rehearsal, full dress.</Pin>
+          <div className="row wrap" style={{ ['--g' as string]: '6px' }}>{r.chips.map((c) => <span key={c} className="tag">{c}</span>)}</div>
+          <div className="row"><button className="btn pri lg" onClick={() => nav.open(r.id)}>Play match</button><span className="c">{countsAs(r.id)}</span></div>
+        </In>
+        <In i={3} className="col" style={{ ['--g' as string]: '14px' }}>
+          <h2 className="h2">Side quests</h2>
+          <Shelf L={L} nav={nav} look="rack" />
+          <button className="btn txt" style={{ alignSelf: 'flex-start' }} onClick={() => setMore(!more)}>{more ? 'Hide friendlies' : `Friendlies on request (${L.ask.length})`}</button>
+          {more && <div className="row wrap">{L.ask.map((a) => <button key={a.id} className="chip" onClick={() => nav.open(a.id)}>{a.title}</button>)}</div>}
+        </In>
+      </div>
+      <Foot L={L} />
     </div>
   )
 }
 
-/* 4 ─ Prove: start from the card you want proof for; the rooms that can prove it fan out from it. */
-function Prove() {
-  const HAND = [
-    { t: 'Edge cases', s: 'shaky' as const, n: 1, rooms: [['Technical round', 'Redis goes down. What happens?', '15 min'], ['Seed pitch', 'What if your one customer leaves?', '12 turns'], ['Practice: trees', 'Delete from an empty heap', '8 min']] },
-    { t: 'Trade-offs', s: 'shaky' as const, n: 2, rooms: [['Technical round', 'A bucket or a sliding window?', '15 min'], ['Project viva', 'Why WebSockets and not polling?', '10 min'], ['Meet a professor', 'Pick one project, say why', '10 min']] },
-    { t: 'AVL rotations', s: 'fading' as const, n: 2, rooms: [['Practice: trees', 'Four past-paper rotations', '8 min'], ['OA mock', 'One rotation, timed', '20 min'], ['Technical round', 'When is a tree the wrong choice?', '15 min']] },
-    { t: 'Heaps', s: 'progress' as const, n: 1, rooms: [['Practice: trees', 'Build a heap from n keys', '8 min'], ['OA mock', 'Top-k with a heap, timed', '20 min'], ['Technical round', 'A priority queue for jobs', '15 min']] },
-    { t: 'Clarity', s: 'proven' as const, n: 3, rooms: [['Seed pitch', 'Two minutes, no slides', '12 turns'], ['Project viva', 'Explain it to a first-year', '10 min'], ['Meet a professor', 'Your ask in one sentence', '10 min']] },
-  ]
-  const [pick, setPick] = useState(0)
-  const h = HAND[pick]!
+/* 4 ─ Lobby: modes, a queue and a loadout ───────────────────────────────── */
+const MODES = [
+  { id: 'ranked', t: 'Ranked', s: 'Counts as proof. Marked by code.', test: (id: string) => countsAs(id) === 'Counts as proof' },
+  { id: 'scrim', t: 'Scrims', s: 'Interviews and practice. Capped until graders agree.', test: (id: string) => countsAs(id).startsWith('Practice') || countsAs(id) === 'Practised' },
+  { id: 'arcade', t: 'Arcade', s: 'Games and fixtures. Not validated yet.', test: (id: string) => countsAs(id) === 'Fixture' },
+]
+function LobbyHome({ L, nav }: { L: Lobby; nav: Nav }) {
+  const [mode, setMode] = useState('ranked')
+  const all = Array.from(new Map([L.next, ...L.first, ...L.also, ...L.studio, ...L.ask].map((r) => [r.id, r])).values())
+  const list = all.filter((x) => MODES.find((m) => m.id === mode)!.test(x.id))
+  const [sel, setSel] = useState<string | null>(null)
+  const r = ROOMS[sel && list.some((x) => x.id === sel) ? sel : list[0]?.id ?? L.next.id]!
+  const [voice, setVoice] = useState(true)
+  const tier = (id: string) => (id === L.next.id ? 'Up next' : L.first.some((x) => x.id === id) ? 'Picked for you' : L.also.some((x) => x.id === id) ? 'Also offered' : L.studio.some((x) => x.id === id) ? 'Studio' : 'On request')
   return (
-    <div className="page">
-      <In i={0} className="col" style={{ ['--g' as string]: '6px' }}>
-        <span className="k">Arena</span>
-        <h1 className="d2">What do you want to prove?</h1>
-        <p className="b soft">Weakest first. Pick a card and the rooms that can prove it come up.</p>
-      </In>
-      <In i={1} className="ar-hand" style={{ marginTop: 36, minHeight: 250 }}>
-        {HAND.map((c, i) => (
-          <button key={c.t} data-on={i === pick ? '' : undefined} onClick={() => setPick(i)} aria-pressed={i === pick}>
-            <Tile t={c.t} s={c.s} n={c.n} w={150} />
-          </button>
-        ))}
-      </In>
-      <div key={pick} className="ar-fan" style={{ marginTop: 32 }}>
-        {h.rooms.map(([room, q, m], i) => (
-          <In key={room} i={i} className="card" style={{ padding: 24, background: i === 0 ? 'var(--w-3)' : 'var(--w-2)' }}>
-            <div className="col" style={{ ['--g' as string]: '10px' }}>
-              <span className="row between"><span className="k">{i === 0 ? 'Best proof' : 'Also proves it'}</span><span className="c">{m}</span></span>
-              <span className="h2">{room}</span>
-              <p className="s soft">“{q}”</p>
-              <div className="row" style={{ marginTop: 8 }}>{i === 0 ? <button className="btn pri">Go</button> : <button className="btn sec sm">Go</button>}</div>
+    <div className="page" style={{ maxWidth: 1320 }}>
+      <In className="row between" style={{ marginBottom: 20 }}><GoalSwitch /><span className="c">Up next: {L.next.title}, {L.upcoming.days} days before {L.upcoming.when}</span></In>
+      <Changed />
+      <div className="ar3-lobby">
+        <In i={1} className="col" style={{ ['--g' as string]: '6px' }}>
+          {MODES.map((m) => <button key={m.id} className="ar3-mode" data-on={m.id === mode ? '' : undefined} onClick={() => { setMode(m.id); setSel(null) }}><b className="h2">{m.t}</b><span className="c">{m.s}</span><span className="c num">{all.filter((x) => m.test(x.id)).length} rooms</span></button>)}
+        </In>
+        <In i={2} className="col" style={{ ['--g' as string]: '14px' }}>
+          <div className="ar3-queue" key={r.id}>
+            <span className="ar3-face lg"><Plux size={104} /><b>{r.g}</b></span>
+            <span className="d2" style={{ textAlign: 'center' }}>{r.title}</span>
+            <span className="c">{tier(r.id)} · {r.who}</span>
+            <p className="s soft" style={{ textAlign: 'center', maxWidth: 440 }}>{r.brief}</p>
+            <div className="row wrap" style={{ justifyContent: 'center', ['--g' as string]: '6px' }}>
+              <span className="chip line">Notebook {r.flow === 'mock' ? 'closed' : 'open'}</span>
+              {r.flow === 'interview' && <button className="chip" data-on={voice ? '' : undefined} onClick={() => setVoice(!voice)}>{voice ? 'Voice' : 'Text'}</button>}
+              <span className="chip line">Hints {r.flow === 'practice' ? 'free' : 'off'}</span>
             </div>
-          </In>
-        ))}
+            <button className="btn pri lg" onClick={() => nav.open(r.id)}>Play · {r.mins} min</button>
+          </div>
+          <div className="row wrap" style={{ ['--g' as string]: '6px' }}>{list.map((x) => <button key={x.id} className="chip" data-on={x.id === r.id ? '' : undefined} onClick={() => setSel(x.id)}>{x.title}</button>)}</div>
+        </In>
+        <In i={3} className="col" style={{ ['--g' as string]: '16px' }}>
+          <div className="card col" style={{ ['--g' as string]: '10px' }}>
+            <div className="row"><span className="ar3-you sm">You</span><span className="h3">{L.goalT.t}</span></div>
+            <div className="row" style={{ ['--g' as string]: '16px' }}><Ring v={Math.round((L.solo.alone / L.solo.tried) * 100)} size={56} /><span className="c">Solved alone {L.solo.alone} of {L.solo.tried}</span></div>
+            <span className="s">Sprint ghost: {L.ghost ?? 'none yet'}</span>
+          </div>
+          <span className="h3">Match history</span>
+          <Record L={L} nav={nav} max={5} />
+        </In>
       </div>
-      <Pin n={1} float style={{ right: 40, top: 60 }}>Arena speaks the app’s currency: proof for a card. Format (interview, mock, pitch) becomes secondary.</Pin>
+      <Foot L={L} />
     </div>
   )
+}
+
+/* 5 ─ Rival: your own best is the opponent ─────────────────────────────── */
+function Rival({ L, nav }: { L: Lobby; nav: Nav }) {
+  const [more, setMore] = useState(false)
+  const base = [L.next, ...L.first, ...L.also]
+  const rooms = [...base, ...L.studio.filter((s) => !base.some((x) => x.id === s.id)), ...(more ? L.ask.filter((a) => !L.studio.some((s) => s.id === a.id)) : [])]
+  const last = (id: string) => L.results.find((r) => r.room === id)
+  return (
+    <div className="page">
+      <In className="row between" style={{ alignItems: 'flex-end' }}>
+        <div className="col" style={{ ['--g' as string]: '6px' }}><h1 className="d2">Beat the last you.</h1><span className="c">Every room’s opponent is your own last result there. Nobody else’s scores, ever.</span></div>
+        <GoalSwitch />
+      </In>
+      <Changed />
+      <div className="ar3-rivals">
+        {rooms.map((r, i) => {
+          const b = last(r.id)
+          return (
+            <In key={r.id} i={i % 6}>
+              <button className="ar3-rival" data-main={i === 0 ? '' : undefined} onClick={() => nav.open(r.id)}>
+                <div className="row between"><span className="ar3-glyph">{r.g}</span><span className="c">{i === 0 ? `Up next · ${L.upcoming.days} days` : kindOf(r.id)}</span></div>
+                <span className="h2">{r.title}</span>
+                <div className="ar3-h2h">
+                  <span className="col" style={{ ['--g' as string]: '2px' }}><span className="c">Last you</span><span className="s">{r.id === 'sprint' && L.ghost != null ? `Ghost ${L.ghost}` : b ? b.headline.split('.')[0] : 'No run yet'}</span></span>
+                  <span className="c">vs</span>
+                  <span className="col" style={{ ['--g' as string]: '2px', textAlign: 'end' }}><span className="c">Today’s you</span><span className="s">?</span></span>
+                </div>
+                <span className="c">{countsAs(r.id)} · {r.mins} min</span>
+              </button>
+            </In>
+          )
+        })}
+      </div>
+      <button className="btn txt" style={{ marginTop: 12 }} onClick={() => setMore(!more)}>{more ? 'Hide the others' : `${L.ask.length} more on request`}</button>
+      <In i={4} className="col" style={{ ['--g' as string]: '14px', marginTop: 32 }}><h2 className="h2">Every result</h2><Record L={L} nav={nav} max={8} /></In>
+      <Foot L={L} />
+    </div>
+  )
+}
+
+function Home({ V }: { V: (p: { L: Lobby; nav: Nav }) => ReactNode }) {
+  const L = useLobby()
+  return <Pages home={(nav) => <V L={L} nav={nav} />} />
 }
 
 export const arenaHome: Screen = {
   id: 'arena-home',
-  label: 'Arena home',
+  label: 'Arena · Home',
   tab: 'Arena',
   variants: [
-    { name: 'Pre-match', axis: 'choose by who you face: your stats against theirs', render: () => <PreMatch /> },
-    { name: 'Briefing', axis: 'choose by date: rehearsals on a runway to the real OA', render: () => <Briefing /> },
-    { name: 'Stage', axis: 'choose a scene and how deep to rehearse it', render: () => <Stage /> },
-    { name: 'Prove', axis: 'choose by the card you want proof for', render: () => <Prove /> },
+    { name: 'Pre-match', axis: 'you and the opponent in two corners; the roster swaps the far corner', render: () => <Home V={PreMatchHome} /> },
+    { name: 'Fight card', axis: 'tonight’s card: the main event, the undercard, the training camp, the record', render: () => <Home V={FightCard} /> },
+    { name: 'Season', axis: 'a ladder of matches to the real date; played ones sit behind you', render: () => <Home V={Season} /> },
+    { name: 'Lobby', axis: 'game lobby: modes by what counts, a queue card with a loadout, your profile', render: () => <Home V={LobbyHome} /> },
+    { name: 'Rival', axis: 'your own last result is the opponent in every room', render: () => <Home V={Rival} /> },
   ],
 }
