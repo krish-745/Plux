@@ -217,6 +217,8 @@ def test_egress_no_outbound(request, monkeypatch, tmp_path):
             public = kg_read.item_public(item)
             with monkeypatch.context() as patch:
                 patch.setattr(kg_read, "item_public", lambda _: {**public, "source": "derived"})
+                # Exercise the model fallback even when this release includes stored hints.
+                patch.setattr(kg_read, "stored_hint", lambda *_: None)
                 assert post(f"/api/items/{item}/hint", {"rung": 1})["source"] == "llm"
             assert get("/api/admin/digest/student/S028")["source"] == "model"
 
