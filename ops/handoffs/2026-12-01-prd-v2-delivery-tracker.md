@@ -71,6 +71,8 @@ The combined prototype candidate `7bb35d8f` was replayed against disposable Post
 - Adobe case 1 follow-up, runtime `2dd50704`. The hours change card records nine deferred topics and the 94 minutes they previously occupied. The two study-hours checks, all seven executable Adobe checks and 67 legacy planner tests passed in their respective test processes. The weekly plan still needs a sourced mandatory and exam-work fixture and independent shortfall verification. [T059](../tasks/T059-adobe-cases-eight-case-suite-and-split-screen.md#deferred-study-cost-2026-12-02)
 - Integration and academic source decisions are recorded for the tech lead, tech-3 and tech-1. T054 records the candidate entry point, observed route surface, state stores, known identity gap and the evidence needed for Adobe cases 2–4. Runtime endorsement and the active academic source assignment await the leads. [T054](../tasks/T054-contracts-freeze-and-daily-integration.md#candidate-decision-for-the-tech-lead-and-runtime-owner)
 
+- R-025 and R-170 proof accuracy. The 792 development replays against `2904cc38` returned **fail**. Live D019 recorded 126/233 (54.1%) false proofs on sim-1 and 17/53 (32.1%) on sim1b. The same answers yielded 137/222 (61.7%) and 63/84 (75.0%) in the Engine 2 shadow. The held-out set remains sealed. [Per-seed results and provenance](2026-12-02-false-proven-development.json)
+
 ## Requirement map
 
 | Closing ticket | Primary PRD v2 IDs |
