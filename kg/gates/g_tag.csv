@@ -1,0 +1,224 @@
+question_id,graph,question,skills,verdict,note
+n_csx03_2ac938_e978ed9c_d1,common,"A binary tree has root A with children B and C. B has children D and E. C has children F and G. Which traversal visits the nodes in the order A, B, D, E, C, F, G?",Inorder traversal (0.333); Postorder traversal (0.333); Preorder traversal (0.333),,
+q_mex04_assignment_53ea14_2_118,common,"### PROBLEM 2.118
+
+For the cable system of Problems 2.107 and 2.108, determine the tension in each cable knowing that  $P = 2880 \text{ N}$  and  $Q = -576 \text{ N}$ . ( $Q$  is directed downward).
+
+$y$   
+220 mm  
+ $D$   
+960 mm  
+320 mm  
+ $C$   
+350 mm  
+ $Q$   
+ $O$   
+240 mm  
+ $B$   
+ $A$   
+ $z$   
+960 mm  
+ $P$   
+ $x$
+
+> **Figure:** A 3D coordinate system with axes x, y, and z showing points A, B, C, D, and P, with labeled distances in millimeters.
+>
+> Engineering drawing: Three-dimensional coordinate system with points A, B, C, D, and P.
+
+#### SOLUTION
+
+See Problem 2.116 for the analysis leading to the linear algebraic Equations (1), (2), and (3) below:
+
+$$-\frac{48}{53}T_{AB} - \frac{12}{13}T_{AC} - \frac{48}{61}T_{AD} + P = 0 \quad (1)$$
+
+$$-\frac{12}{53}T_{AB} - \frac{3}{13}T_{AC} + \frac{36}{61}T_{AD} + Q = 0 \quad (2)$$
+
+$$\frac{19}{53}T_{AB} - \frac{4}{13}T_{AC} - \frac{11}{61}T_{AD} = 0 \quad (3)$$
+
+Setting  $P = 2880 \text{ N}$  and  $Q = -576 \text{ N}$  gives:
+
+$$-\frac{48}{53}T_{AB} - \frac{12}{13}T_{AC} - \frac{48}{61}T_{AD} + 2880 \text{ N} = 0 \quad (1')$$
+
+$$-\frac{12}{53}T_{AB} - \frac{3}{13}T_{AC} + \frac{36}{61}T_{AD} - 576 \text{ N} = 0 \quad (2')$$
+
+$$\frac{19}{53}T_{AB} - \frac{4}{13}T_{AC} - \frac{11}{61}T_{AD} = 0 \quad (3')$$
+
+Solving the resulting set of equations using conventional algorithms gives:
+
+$$T_{AB} = 1249.29 \text{ N}$$
+
+$$T_{AC} = 490.31 \text{ N}$$
+
+$$T_{AD} = 1646.97 \text{ N}$$
+
+$$T_{AB} = 1249 \text{ N} \blacktriangleleft$$
+
+$$T_{AC} = 490 \text{ N} \blacktriangleleft$$
+
+$$T_{AD} = 1647 \text{ N} \blacktriangleleft$$
+
+<!-- page 158 -->
+y  
+3  
+B  
+C  
+8  
+C  
+O  
+40 in.  
+x  
+2A  
+80 in.
+
+> **Figure:** A geometric diagram showing two people, A and B, standing at different heights with vertical lines y and x, and horizontal distance segments labeled 40 in. and 80 in.
+>
+> Scientific illustration: Geometric diagram of two people standing at different heights with distance measurements.","Equations of equilibrium (0.5); Force vectors, moments and couples (0.5)",,
+g_design_cases_0035,design,"A product card in Mindo has the following layout values: — Left margin of the card relative to the page grid: 20px. — Product image left edge: aligns to 20px. — Product title left edge: aligns to 28px (8px inset from image). — Price label left edge: aligns to 20px. — CTA button left edge: aligns to 28px. The design system uses an 8px grid with a 24px page margin. 
+
+Which set of issues does this component have?",8pt spacing system (0.5); Alignment (0.5),,
+q_csx07_ese_b882ba_2_a,cs,"a) Design a four bit shift register with a parallel load, using D flip-flops. There are two control inputs: shift and load. When shift=1, the contents of the register are shifted by one position. New data are transferred into the register when load=1 and shift=0. If both control inputs are equal to 0, the contents of the register do not change. Provide highest priority to load. 8
+-","Latches and SR, D, JK, T flip-flops (0.2); Registers and shift registers (0.8)",,
+q_mex32_assignment2025_b8cbd4_pa10,me,"Simplified Model for Humanoid Robot Motion Simulation with Enhanced Foot Design
+
+### Project Overview
+
+Simulating human or robot motion often involves complex calculations due to the intricacies of dynamic systems and joint movements. The LNZN model, a simplified framework proposed for simulating Ground Reaction Forces (GRF) during landing, addresses this challenge by using a spring-damping system while ignoring joint rotation movements. This simplification significantly reduces computational requirements while maintaining accuracy. In this project, the LNZN model for human running is modified to develop an LNZN model tailored for robotic motion. The enhancements include adding a foot structure based on the human foot's anatomical features to reduce GRF during landing. The modified LNZN model is further extended by applying driving forces to simulate a robot's high jump motion. Finally, the insights gained are used to design and fabricate improved robotic feet, achieving superior cushioning effects during real-world experiments.
+
+### Research Problem
+
+Due to their complexity, many existing models and tools for human or robotic motion simulation are computationally expensive and challenging to implement. The LNZN model offers a simplified alternative but has been primarily applied to human motion. The research problem lies in adapting and extending the LNZN model for robotic applications, including high-impact motions such as jumping. Specific challenges include optimizing the design of the robot's foot structure to reduce GRF during landing and enhancing the LNZN model to simulate high jumps accurately. The project seeks to address these challenges by developing a modified LNZN framework for robotic motion, exploring the impact of various parameters.
+
+### Methodology
+
+- Adapt the LNZN model from human running to robotic motion by modifying its spring-damping framework.
+- Incorporate a simplified foot structure inspired by human anatomy to reduce GRF during landing.
+- Apply driving forces to simulate the robot's high jump motion within the LNZN framework.
+- Analyze the effects of key variables, such as mass, foot hardness, and damping coefficients, on GRF during landing.
+- Explore the relationships between these variables and their influence on motion stability and cushioning performance.
+- Design improved robotic feet based on the insights gained from GRF analysis.
+- Quantify improvements in GRF reduction and overall performance during high-impact motions.
+
+### Expected Outcomes
+
+- A modified LNZN model adapted for robotic motion simulation, capable of accurately predicting GRF during high-impact activities.
+- Insights into the effects of variables such as mass, damping, and foot hardness on GRF and motion dynamics.
+- A newly designed robotic foot structure that significantly reduces GRF during landing and improves motion stability.
+- Guidelines for designing robot foot structures to optimize performance in various applications.
+
+<!-- page 20 -->
+### Deliverables
+
+- A modified LNZN model for robotic motion simulation, including the high jump motion framework.
+- Simulation results and GRF analysis demonstrating the model's accuracy and reliability.
+- Detailed insights into the effects of key parameters on GRF and motion dynamics.
+- CAD designs and fabrication details of the new robotic feet.
+- A comprehensive final report summarizing the methodology, results, and design recommendations.
+
+### Timeline
+
+The project should be completed by the end of this semester, with regular check-ins with the supervising faculty member for guidance and feedback.
+
+### Assessment Criteria
+
+- Quality and depth of the modified LNZN model design.
+- Accuracy and robustness of GRF predictions and parameter analysis.
+- Effectiveness of the new robotic feet in reducing GRF and improving performance.
+- Completeness and clarity of the final paper (6000-8000 words) and presentation.
+
+### Base Papers
+
+Yi, C., Chen, X., Zhang, Y., Yu, Z., Qi, H., Liu, Y. and Huang, Q., 2024. Simulating the GRF of Humanoid Robot Vertical Jumping Using a Simplified Model with a Foot Structure for Foot Design. *Journal of Bionic Engineering*, 21(1), pp.112-125.
+
+-----
+
+<!-- page 21 -->
+## PA 11.
+
+###",Free vibration with viscous damping and the damping ratio (0.6); Transfer function of a single-DOF forced vibration system (0.4),,
+g_swe_numeric3_0043,cs,"For each route the pair (escaped, csrf_checked) is [(False, True), (True, False), (False, False), (False, True)], in order. Assume unescaped untrusted text reaches an HTML context and a missing CSRF check makes the state-changing request forgeable; every other defence is absent. How many routes have both the XSS flaw and the CSRF flaw? Count routes, not individual flaws. Give an exact integer; no rounding.",CSRF (0.5); XSS (0.5),,
+g_gate_numeric_0099,cs,"Over expression universe {a + b, a - c, b * c, c - d}, partition the three-address code below into basic blocks and compute available expressions (with OUT[ENTRY] = {}).
+
+```
+1: d = a - c
+2: d = a + b
+3: d = b * c
+4: d = c - d
+5: if a < 10 goto 3
+6: c = a - c
+```
+
+How many expressions are available immediately after line 5 (on exit from the loop body)?",Available expressions (0.6); Basic blocks and control-flow graphs (0.4),,
+q_mex32_assignment2025_b8cbd4_pa1,me,"Design and Control of a Series Elastic Damping Actuator (SEDA) for Enhanced Stability in Lower Limb Rehabilitation Robots
+
+### Project Overview:
+
+The project aims to design and analyze a Series Elastic Damping Actuator (SEDA) for lower limb exoskeleton rehabilitation robots. Building on the foundation of traditional series elastic actuators (SEA), this project incorporates damping elements to enhance shock absorption and stability. The focus is on optimizing the actuator's structural and control characteristics to improve energy efficiency, user comfort, and interaction with dynamic environments.
+
+#### Research Problem:
+
+Traditional SEAs, while effective in torque control and shock resistance, lack sufficient damping capabilities, leading to potential instability and reduced flexibility in exoskeleton applications. Additionally, static PID controllers in dynamic environments are often suboptimal. This project addresses these challenges by introducing a combined spring-damper mechanism and integrating a fuzzy PID controller to adapt to varying conditions and improve system stability and performance.
+
+### Methodology:
+
+- Conduct a comprehensive literature review on the design and control of SEAs.
+- Develop a 3D model of the SEDA using CAD tools like SolidWorks. Incorporate damping elements parallel to elastic components to improve shock absorption and vibration attenuation.
+- Finite Perform static and dynamic analyses to evaluate stress, deformation, and material suitability under various load conditions.
+- Design a fuzzy PID controller with inputs including error and its rate of change. Optimize PID parameters using the metaheuristic algorithms to ensure fast response, minimal overshoot, and robustness against disturbances. Simulation and Testing:
+- Simulate the actuator's performance in MATLAB/Simulink to analyze torque output, stability, and dynamic behavior under different stiffness and damping conditions. Validate the controller's effectiveness through comparison with traditional PID and open-loop systems.
+- Based on the findings, write a research paper that discusses the key factors influencing the design and control of a Series Elastic Damping Actuator (SEDA) for Enhanced Stability in Lower Limb Rehabilitation Robot.
+
+#### Expected Outcomes
+
+- Development of a robust Series Elastic Damping Actuator (SEDA) with enhanced shock absorption, stability, and flexibility tailored for lower limb rehabilitation robots.
+
+<!-- page 2 -->
+- Improved control performance achieved through a Fuzzy PID controller optimized via Particle Swarm Optimization (PSO), resulting in reduced overshoot, faster response times, and better adaptability to external disturbances.
+- Insights into optimal damping and stiffness parameters to balance energy efficiency, comfort, and stability in dynamic rehabilitation scenarios.
+- Contribution to the state of the art in rehabilitation robotics by addressing critical challenges in actuator stability and user interaction.
+
+### **Deliverables**
+
+- Complete 3D design files and, if possible, a functional animation of the actuator.
+- Detailed MATLAB/Simulink models, graphs, and performance metrics demonstrating the actuator's behavior and control efficacy.
+- Fully implemented Fuzzy PID controller with PSO-optimized parameters, along with comparative analysis against traditional control strategies.
+- A comprehensive document covering the design methodology, simulation results, and validation outcomes.
+- A research paper (approximately 6000-8000 words) and presentation detailing the advancements, findings, and implications, prepared for submission to a peer-reviewed journal or conference.
+
+### **Timeline:**
+
+The project should be completed by the end of this semester, with regular check-ins with the supervising faculty member for guidance and feedback.
+
+#### **Assessment Criteria:**
+
+- Depth and quality of the literature review.
+- Appropriateness and clarity of the actuator design.
+- Rigor and accuracy in the mathematical formulation.
+- Quality and originality of the final research paper.
+- Ability to compare and contrast findings with existing research.
+
+#### **Base Paper:**
+
+Zhao C, Liu Z, Zhu L, Wang Y, 2024. Design and Research of Series Actuator Structure and Control System Based on Lower Limb Exoskeleton Rehabilitation Robot. In Actuators 2024 Jan 5 (Vol. 13, No. 1, p. 20).
+
+-----
+
+<!-- page 3 -->
+## PA 2.
+
+###",Applying a PID controller to a common control system (0.5); Second-order instruments: natural frequency and damping ratio (0.5),,
+q_csx06_ese2025_7618c3_13,cs,"Q(13) Discuss the 0/1 Knapsack problem in detail. Explain its problem definition, the dynamic programming approach used to solve it, and why this method guarantees an optimal solution. Provide a small illustrative example showing how the DP table is filled. Further, comment on the greedy version of knapsack problem.",Optimal substructure and overlapping subproblems (0.2); Fractional knapsack (0.2); 0/1 knapsack (0.6),,
+q_hsx35_mse2024_77fd64_5,econ,"Write probability density function (pdf) of a gamma  $G(\alpha, \beta)$  distribution. From this write the pdf of a  $\chi^2(n)$  distribution where  $n$  is the parameter of this probability distribution. Then compute the moment generating function of a random variable  $X$  following a  $\chi^2(n)$  distribution. [1+1+2]
+-",beta_gamma (0.6); Raw and central moments and the moment generating function (0.4),,
+g_quant_numeric3_0099,cs,"At a stationary point, $f_{xx} = 2$, $f_{xy} = 2$, and $f_{yy} = 6$. Compute the second-order Taylor quadratic term $\frac{1}{2}(f_{xx}\Delta x^2 + 2 f_{xy}\Delta x\Delta y + f_{yy}\Delta y^2)$ for $(\Delta x, \Delta y) = (0.2, 0.1)$. Round to 3 decimal places.",taylor_two_var (1),,
+g_founder_numeric_0009,founder,"At Roventa a note of 200 rupees earns 10% simple interest for one year. It converts at the better (lower) of 3 rupees cap price and 2 rupees discounted price. Before conversion there are 200 shares, and the priced investor then receives 100 new shares. What percentage of the final shares does the note holder own? Give the exact value in percent; do not round.",Convertible notes (1),,
+g_gate_verbal_0023,cs,"Complete: The evidence was ___, so the panel deferred a decision until more results arrived.",advanced_vocabulary (1),,
+q_hsx35_tutorial_3531d7_5_ii,econ,(ii) greater than or equal to 72 inches.,normal_distribution (1),,
+n_csx07_46eb6c_b7384132_d1,cs,"A 64 KB data cache with 16-word blocks was simulated on SPEC2000. Miss rates were 10.3% with 1-way, 8.6% with 2-way, 8.3% with 4-way and 8.1% with 8-way associativity. Which single step, doubling the associativity, cuts the miss rate the most?","Cache memory: mapping, hit ratio and multilevel caches (1)",,
+q_hsx42_mse2026_4c9cbd_3_b,econ,"What is velocity of money and how it is related to Cambridge version of money demand theory? (4+2)=6
+-",The quantity theory of money and the price level (1),,
+q_csx36_mse_788dd7_2_a,cs,"a. Write the production rules in BNF form for *Arithmetic Expressions, Boolean Expressions, and Statements* of simple imperative language IMP.
+-",Defining syntax with BNF (1),,
+g_gate_numeric5_0093,cs,"A cache lookup takes 1 ns. The local miss rate is 7%, and each miss adds a 100 ns penalty after the lookup. What is the average memory access time in ns? Give the time in ns.",Memory hierarchy (1),,
+q_hsx41_assignment2023_c8b7ed_4_3,econ,- 3. (5 Points) Derive the firm's short-run total cost curve as a function of quantity  $q$ .,"Fixed, variable, total, average and marginal cost (1)",,
+q_csx38_ese2014_d78467_4_a,cs,"Which node has (i) the highest closeness centrality and (ii) highest betweenness centrality? (4+4)
+-","Degree, closeness, betweenness and eigenvector centrality (1)",,
