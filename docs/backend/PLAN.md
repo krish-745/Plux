@@ -1,0 +1,178 @@
+# Backend build plan, 2 to 6 Dec
+
+**Frozen v1.0, 1 Dec 2026 (tech lead).** Builds [ARCHITECTURE.md](ARCHITECTURE.md) on the decisions in
+[DECISIONS.md](DECISIONS.md). For the tech lead to oversee the whole backend build: every task has one owner, its
+files, what it waits on, and a check that says it is done. Owners are handles; the tech lead assigns, nobody is
+messaged by an agent. Existing task ids (T0xx in `ops/tasks/`) are kept where a task already exists.
+
+## 0. How to read and run this
+
+- **Task ids** `B-<phase>.<n>`. A task is done only when its "Done when" check runs green on the 6.4 base, not on a
+  side branch.
+- **Merges** into `wbs/6.4-unified-backend` happen at three windows a day: 12:00, 17:00, 22:00 IST. The tech lead (or
+  tech-pm, with the tech lead's yes) merges. Every window ends with the base green: `pytest`, `evals.behaviour`,
+  `evals.journey`, egress test.
+- **Pushes** need the tech lead's yes each time [E18].
+- **Fake mode first.** Tests and evals run with `LLM_FAKE=1`. Real-model runs only inside the approved spends [N4].
+- **Stop rule.** If the base is red at a window, nothing new merges until it is green again.
+
+## 1. The phases
+
+| Phase | When | Goal | Gate to leave it |
+| --- | --- | --- | --- |
+| 0 Land | 1 Dec night to 2 Dec 12:00 | Tonight's work committed and tested; 6.4 announced as the base | B-0 all done |
+| 1 One base | 2 Dec | 2.5 and the lanes merged into 6.4; one running build | Merge gate (§3.1) |
+| 2 Plux and the core | 2 to 4 Dec | Plux v2 on the base; retrieval, engine, memory, door items | Cut-over gate (ARCHITECTURE §4.9) by 4 Dec 17:00 |
+| 3 Freeze and harden | 4 Dec 22:00 to 5 Dec | No new features; clean clone; docs; key rotation | Submission gate (§3.3) |
+| 4 Submit | 6 Dec | Snapshot, anonymity, push with the tech lead's yes | Submitted |
+| L Later | Only if the core gate is green by noon 4 Dec [F11]; otherwise after submission | Board, to-dos, talk and role-play, Studio, milestones, voice | Product lead's call on order |
+
+## 2. Tasks
+
+### Phase 0: land tonight's work (owner: tech lead)
+
+| Id | Task | Files | Waits on | Done when |
+| --- | --- | --- | --- | --- |
+| B-0.1 | Re-run the full suite once memory allows (the last run was stopped for low memory) | — | — | `pytest prototype/api/tests` green; `evals.behaviour` 22/22; `evals.memory` gates pass |
+| B-0.2 | Commit tonight's work in small commits: (a) the model-led conversation (last session's work), (b) README, `.env.example`, compose localhost, (c) start-up probe, (d) best credit limit, (e) memory on the turn, (f) guard classifier, (g) stemmed memory search and `evals/memory_switch`, (h) the two tool tests, (i) docs: report, DECISIONS, ARCHITECTURE, PLAN | as listed | B-0.1 | `git log` shows them; no `Co-Authored-By`; each ends `(tech lead)` |
+| B-0.3 | Bring the 30 Nov decisions onto 6.4: `04i-endterm-agent-memory-context.md` and the `04` / `04e` §9 edits from `67c563f0` | `docs/prd_v2/` | — | The file is on 6.4; `04e` §9 shows "superseded" |
+| B-0.4 | Push 6.4 (every local commit, tonight's included) | — | B-0.2, **tech lead's yes** | `origin/wbs/6.4-unified-backend` = local |
+| B-0.5 | Tell the team 6.4 is the base, and retarget the one-day plan's windows to it (tech lead, in person; agents don't message) | `ops/handoffs/` note | B-0.4 | Note on main says so; T042 "blocked until 6.4 is pushed" cleared |
+
+### Phase 1: one base (2 Dec)
+
+| Id | Task | Owner | Files | Waits on | Done when |
+| --- | --- | --- | --- | --- | --- |
+| B-1.1 | Merge `wbs/2.5-prototype-1-1` into 6.4. 75 backend files changed on both sides: keep 6.4's database, model door, memory and conversation code; take 2.5's engine fixes (`orchestrator.py`, `verify.py`, levers), cohort, research and the `reject_course` reason (T061) | tech lead with tech-pm | `prototype/api/*`, `experiments/*`, `evals/*` | B-0.4 | Merge gate §3.1 |
+| B-1.2 | Bring in tech-3's evals commits (`9c1beab`: `evals/students`, `evals/cohort`) and `wbs/3.5-plux-evals` | tech-pm | `evals/` | B-1.1 | `python -m evals` runs |
+| B-1.3 | Contract file onto 6.4: `docs/architecture/v2-contracts-2026-12-01.md` (endpoints), with ARCHITECTURE §4.8 routes added | tech-pm (T054) | `docs/architecture/` | B-1.1 | File on 6.4; each lane names its endpoints in it |
+| B-1.4 | Retarget lane branches to 6.4: tech-1 (ground), tech-2 (engine2), tech-3 (plux) rebase or merge 6.4 into their lane | each lane owner | their paths | B-1.1 | Each lane's own tests green on top of 6.4 |
+| B-1.5 | One reset covers everything: `engine`, `llm`, `p1_*`, `p2_*`, Plux tables, memory seed; `p1_course_changes` kept and replayed | tech lead | `db.py`, `engine.py`, `modeldoor/store.py`, `main.reset` | B-1.1 | New test: reset after edits, course change and chat restores row counts and a plan hash; course change still applied |
+
+### Phase 2: Plux and the core (2 to 4 Dec)
+
+**2a. Plux v2 (tech-3 builds, tech lead signs) [N2]**
+
+| Id | Task | Files | Waits on | Done when |
+| --- | --- | --- | --- | --- |
+| B-2a.1 | Plux skeleton on the base: `plux/turn.py` runs guard → lane → fixed routes → ground → context → loop → validate → ledger, reusing 6.4 modules as libraries (no copies) | `prototype/api/plux/` | B-1.4 | `POST /api/plux/turn` answers in fake mode; `evals.plux` code tier runs |
+| B-2a.2 | Guard and the path picker (ARCHITECTURE §4.1): move `professor.guard` into `plux/guard.py`; `plux/paths.py` applies the six rules in order | `plux/` | B-2a.1 | Path picking 20/20 on a labelled set; existing guard tests pass against Plux; no routing model call on any path |
+| B-2a.3 | Paths A, B, C and E (no tool loop): typed yes/no → approve; fixed questions; learn with `ground()`; asides | `plux/paths.py`, `plux/` | B-2a.1 | Same answer twice on B; `evals.behaviour` a01-a03 pass via Plux; path C cites only returned passages |
+| B-2a.4 | The 6 ported tools (`propose_change`, `search_notes`, `remember`, `recall`, `show_cards`, `open_lesson`) with `04h` §3 schemas | `plux/tools.py` | B-2a.1 | Schema tests; untrusted turn has no write tools |
+| B-2a.5 | The 6 new tools: `update_profile` (checked, read back, best valid option), `start_check`, `forget`, `ask_choice`, `start_modality` (mock only), `explain_path` (back path `gated`) | `plux/tools.py` | B-2a.4 | One test per tool, including its refusal |
+| B-2a.6 | One validator module: move `_bad`, `stream.py` checks, `CLAIMS_DONE`, tool-argument checks, memory gate call, summary form check, session goal check behind `validate.check(kind, output, facts)`; every result counted | `plux/validate.py` | B-2a.1 | Claim validator ≥95/100 caught, ≤2% false-block; lab shows each result |
+| B-2a.7 | The ledger: a turn's writes (turn rows, tool writes, proposals, memory, jobs) in one transaction | `plux/ledger.py` | B-2a.4 | Test: a failure mid-turn leaves no rows |
+| B-2a.8 | Persona block (`persona/plux.md`, ≤600 tokens, versioned) and context blocks 2b skill map, 3b session goal | `persona/`, `context.py` | B-2a.1 | Context test shows block order and sizes |
+| B-2a.9 | Adobe explanations (T058): change cards and the `blocked` reply name the rule and the best valid option | `plux/`, `explain.py` | B-2c.3 | 0 numbers not in the result; case 8 reply names rule and nearest |
+| B-2a.10 | Cut-over: `/api/professor/turn` and `/turn/stream` forward to Plux; the Professor module retired from the turn | `main.py` | Cut-over gate | Web app works unchanged; gate signed by the tech lead |
+
+**2b. Retrieval (tech-1)**
+
+| Id | Task | Files | Waits on | Done when |
+| --- | --- | --- | --- | --- |
+| B-2b.1 | `ground()` on the base (T051), with `retrieval_events` | `kb/src/kb/`, migration 018 | B-1.4 | Returns within the wait with the embedder off; fallback reasons logged |
+| B-2b.2 | `retrieval_port.py` becomes a wrapper over `ground()`; reading panel, side answers and `search_notes` share it | `prototype/api/retrieval_port.py` | B-2b.1 | `evals.retrieval_port` holds 72/86 hits@3 or better; no new leak |
+| B-2b.3 | One embedding wait (`EMBED_TIMEOUT_MS`) for both sides [F3]; one message vector per turn | `config.py`, `vectors.py`, `kb` | B-2b.1 | Lab shows one embed call per turn |
+| B-2b.4 | Data for Adobe cases (T057): offering semesters, rule and minor rows (T033 owner [O3]), goal graphs, bank trust | `seed_data/`, `kg/` | O3 | Queries return data or "not published" |
+| B-2b.5 | Fix "World cup01" (no summary) and re-check the one known leak | `seed_data/` | — | `evals.retrieval_port` leak count 0 |
+
+**2c. Engine and plans (tech-2)**
+
+| Id | Task | Files | Waits on | Done when |
+| --- | --- | --- | --- | --- |
+| B-2c.1 | engine2 in shadow on the base (T052), off by default, admin lab only | `prototype/api/engine2/` | B-1.4 | Same input same output on 150; no student surface reads `p2_*` |
+| B-2c.2 | Levers for Adobe cases 1, 2, 4-7 (T056), nearer-exam sprint (T060) | `experiments/prototype_1_3/`, `app/planner/levers.py` | B-1.1 | Eight cases pass the five invariants |
+| B-2c.3 | Best valid option for every impossible request, as one `blocked` shape (04h §2): hours, credits (done 1 Dec), electives, CGPA floor, goals | `engine.py`, `onboarding.py`, `tools.py` | B-1.1 | Test per kind: rule named, nearest offered, nothing changed |
+| B-2c.4 | T043 gap: `mastered_skills` treats grade ≥0.7 as mastered; settle with the tech lead | engine | — | Decision row in DECISIONS §6 and a test |
+
+**2d. Memory, context and the model door (tech lead)**
+
+| Id | Task | Files | Waits on | Done when |
+| --- | --- | --- | --- | --- |
+| B-2d.1 | Memory calibration on `text-embedding-3-large@768` [N4]: `evals.memory_switch --door` (add the option), set `MEMORY_SIM_FLOOR`, `MEMORY_DUP_COS` | `evals/memory_switch/`, `.env.example` | B-0.2 | Values written with the model key; switch-on rule result in the report |
+| B-2d.2 | Turn on `MEMORY_RETRIEVAL=hybrid`; run `evals.memory` in hybrid mode (safety rows stay 0) | `config.py`, compose | B-2d.1 | Gates pass in both modes |
+| B-2d.3 | LiteLLM tune plan [N4]: per call type, effort and token cap; measure quality, latency, cost; set `LLM_EFFORT_BY_CALL`, caps, `EMBED_TIMEOUT_MS`; turn latency p50/p95 for the cut-over gate | `.env.example`, `docs/backend/` | B-2a.1 | A table per call type; budget spent ≤ $5 |
+| B-2d.4 | Context blocks 6 (recalled past chat on "earlier / you said") and 7 (extra context by question type) | `context.py` | B-2a.8 | Tests: refer-back adds dated turns; Learn adds notes and past misses |
+| B-2d.5 | Plan and "why" answers can cite notes (R7) | `plux/`, `retrieval_port.py` | B-2b.2 | A why-answer shows a source |
+| B-2d.6 | Session goal: code proposes from the next plan step, model adjusts, validator checks | `context.py`, `plux/validate.py` | B-2a.6 | Test: a goal pointing outside the plan is refused |
+
+**2e. Evals and integration (tech-pm)**
+
+| Id | Task | Files | Waits on | Done when |
+| --- | --- | --- | --- | --- |
+| B-2e.1 | Adobe eight-case suite and admin presets (T059), on the base | `evals/`, `lab_plan.html` | B-2c.2 | Prints pass / fail / blocked per case; repeatable |
+| B-2e.2 | Egress test for every call type (embeddings, course-change draft), not one flow | `prototype/api/tests/test_egress.py` | B-1.1 | 0 outside hosts |
+| B-2e.3 | Blocking evals at every window: pytest, behaviour, journey, egress, Adobe suite | CI or `scripts/` | B-1.1 | One command prints the green line |
+| B-2e.4 | E2 no-creep and E3 forget evals (T055) | `evals/` | B-1.1 | 0 bait facts; 0 canary hits (3×3) |
+
+### Phase 3: freeze and harden (4 Dec 22:00 to 5 Dec)
+
+| Id | Task | Owner | Done when |
+| --- | --- | --- | --- |
+| B-3.1 | Clean clone on a second machine: `docker compose up`, timed; `docker images` total; web image builds (fix the onnxruntime problem) | tech-pm | Under 5 GB; time written in the README |
+| B-3.2 | amd64 and arm64 builds | tech-pm | Both build and start |
+| B-3.3 | LiteLLM pinned by hash; `requirements.lock` checked | tech-pm | Build fails on a changed wheel |
+| B-3.4 | README: run steps, data guide, the tuned models, ports, no login on admin (local demo), where data lives, reset | tech lead | `/humanizer` pass; matches `.env.example` |
+| B-3.5 | Rotate the OpenRouter key [O9]; `.env` never committed | tech lead | Old key revoked |
+| B-3.6 | Held-out run of the evals; final numbers into the report | tech-pm | Numbers in `docs/backend/` |
+| B-3.7 | Update D009 or record O1's answer | tech lead | Row in DECISIONS §6 |
+
+### Phase 4: submit (6 Dec)
+
+| Id | Task | Owner | Done when |
+| --- | --- | --- | --- |
+| B-4.1 | `scripts/anonymity-check.sh` passes (history decision O5) | tech lead | Passes |
+| B-4.2 | Submission snapshot from the base | tech-pm | Tag on the snapshot |
+| B-4.3 | Push and merge to main | tech lead's yes | Done |
+
+### Phase L: later [N3, N9, E14]
+
+Order set by the product lead. Each starts with its own short plan; none touches the core gate.
+L.1 Board command runtime and lints (`04b` A) · L.2 Proactive to-dos and seed tables (`04b` B) · L.3 Talk and role-play
+lanes · L.4 Studio and open-answer marking wired into mock, viva and role-play (after weights are tuned on 20-30
+team-marked answers) · L.5 Milestone scheduling · L.6 Voice · L.7 Student note uploads · L.8 4-8 job workers.
+
+## 3. Gates
+
+### 3.1 Merge gate (end of phase 1)
+
+On the 6.4 base after B-1.1: `pytest prototype/api/tests` green (known failures: none); `evals.behaviour` code tier
+all pass; `evals.journey` three goals pass; `evals.memory` gates pass; egress test passes; `docker compose up` from
+clean starts and `/api/admin/status` shows the probe and no failed jobs.
+
+### 3.2 Cut-over gate (Plux replaces the Professor)
+
+ARCHITECTURE §4.9. Signed by the tech lead in DECISIONS §6.
+
+### 3.3 Submission gate
+
+Merge gate plus: Adobe suite 8 cases pass; clean clone under 5 GB on a second machine; README and `.env.example` name
+the tuned models; reset restores seed (B-1.5); anonymity check passes; key rotated.
+
+## 4. Oversight: what the tech lead checks
+
+**At each window (12:00, 17:00, 22:00)**
+1. The green line (B-2e.3) on the base. Red → stop merging, find the owner.
+2. Tasks due today: done-when check run, or a written reason.
+3. `/api/admin/status`: degraded counts and failed jobs not growing.
+4. Spend so far against N4 (calibration under a cent, tune plan ≤ $5).
+
+**Daily, by evening**
+| Day | Must be true |
+| --- | --- |
+| 2 Dec | B-0 done; 6.4 pushed with your yes; B-1.1 merged and merge gate green; lanes on 6.4 |
+| 3 Dec | Plux skeleton, guard, lanes, fixed routes, 6 ported tools on the base; `ground()` wrapper in; engine2 shadow in; calibration done and hybrid memory on |
+| 4 Dec | 12 tools, validator module, ledger; Adobe suite green; tune plan done; cut-over gate signed by 17:00; feature freeze 22:00 |
+| 5 Dec | Clean clone, both architectures, README, key rotated, held-out numbers |
+| 6 Dec | Submission gate; push with your yes |
+
+## 5. Risks
+
+| Risk | Sign | What we do |
+| --- | --- | --- |
+| The 2.5 → 6.4 merge takes more than a day (75 files on both sides) | Merge gate not green by 2 Dec 22:00 | Freeze 2.5; take only its engine fixes and evals; lanes rebase straight onto 6.4 |
+| Plux misses the cut-over gate | Gate red at 4 Dec 12:00 | Ship the Professor (it passes today's evals); Plux stays behind its route; DECISIONS §6 row |
+| Two owners touch the same file | `scripts/overlap-check.sh` | The path's stream owner decides (D007) |
+| Real-model behaviour differs from fake mode | Tune plan shows failures | Fix in the tune plan's budget; no unapproved live runs |
+| Memory or machine limits stop long test runs | A run is killed | Run focused suites per lane; full suite once per window |
+| Notes stay thin (R1) | Answers say "no notes yet" often | Content work by teammates [N8]; the backend shows the gap honestly |

@@ -1,0 +1,156 @@
+<svg xml:space="preserve" xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <style>
+      .t { fill:#1f2937; font-size:13px; } .s { fill:#475569; font-size:12px; }
+      .h { fill:#0f172a; font-size:15px; font-weight:600; } .H { fill:#0f172a; font-size:24px; font-weight:700; }
+      .sec { fill:#ffffff; stroke:#cbd5e1; stroke-width:1.5; }
+      .built { fill:#e7f5ec; stroke:#2e8b57; stroke-width:1.5; } .build { fill:#fff4dd; stroke:#c98a00; stroke-width:1.5; }
+      .mini { fill:#ffffff; stroke:#94a3b8; stroke-width:1.2; } .db { fill:#eff6ff; stroke:#2563eb; stroke-width:1.2; }
+      .ln { stroke:#475569; stroke-width:1.6; fill:none; }
+      .kg { fill:#1d4ed8; font-weight:600; }
+    </style>
+  </defs>
+  <rect width="1600" height="1000" fill="#f8fafc"/>
+  <text x="40" y="44" class="H">3. Retrieval: ground() turns the student's words into graph nodes, then notes</text>
+  <text x="40" y="68" class="s">The rule (DSY-01): words resolve to graph nodes first; material comes through edges; search only ranks inside that set. ground() is tech-1's (being built); today's retrieval_port becomes a thin wrapper over it.</text>
+
+  <!-- Row 1 -->
+  <rect x="40" y="88" width="420" height="112" rx="10" class="sec"/>
+  <text x="54" y="112" class="h">Goes in</text>
+  <text x="54" y="134" class="t">the message text · the turn id</text>
+  <text x="54" y="152" class="t">the student's visible graphs (programme + goal)</text>
+  <text x="54" y="170" class="t">the frontier: skills in their current plan (≤ 10)</text>
+  <text x="54" y="188" class="s">ground(graphs, text, frontier, k=5, turn_id)</text>
+
+  <rect x="480" y="88" width="420" height="112" rx="10" class="sec"/>
+  <text x="494" y="112" class="h">Who calls it</text>
+  <text x="494" y="134" class="t">path C (learn) · the search_notes tool (path D)</text>
+  <text x="494" y="152" class="t">the reading panel · doubts on the practice screen</text>
+  <text x="494" y="170" class="t">(path E) · side answers</text>
+  <text x="494" y="188" class="s">one entry point, so every surface cites the same way</text>
+
+  <rect x="920" y="88" width="640" height="112" rx="10" class="db"/>
+  <text x="934" y="112" class="h">Loaded at start (no embedding cost)</text>
+  <text x="934" y="134" class="t">6 graphs from seed_data/kg/ (JSON) into the kg_* tables</text>
+  <text x="934" y="152" class="t">25,455 node vectors + 2,301 note-part vectors at 768, from seed_data/vectors/</text>
+  <text x="934" y="170" class="t">a warm-up search runs once vectors are in; until then search is word-only</text>
+  <text x="934" y="188" class="s">(about 45 s after a fresh start; the status page says "degraded: retrieval: no_vectors")</text>
+
+  <path d="M250 200 V218" class="ln" marker-end="url(#arr)"/>
+
+  <!-- Step 0 -->
+  <rect x="40" y="220" width="300" height="210" rx="10" class="built"/>
+  <text x="54" y="244" class="h">0  Embed the message once</text>
+  <text x="54" y="266" class="t">through the model door (embed_query)</text>
+  <text x="54" y="284" class="t">model text-embedding-3-large, 768</text>
+  <text x="54" y="302" class="t">limit EMBED_TIMEOUT_MS = 2.5 s</text>
+  <text x="54" y="320" class="t">cached per message</text>
+  <text x="54" y="338" class="t">the same vector is reused by memory</text>
+  <text x="54" y="356" class="t">search (same model key)</text>
+  <text x="54" y="382" class="t" font-weight="600">Too slow or off →</text>
+  <text x="54" y="400" class="t">fallback "no_vector": word lists only</text>
+  <path d="M340 325 H368" class="ln" marker-end="url(#arr)"/>
+
+  <!-- Step 1 -->
+  <rect x="370" y="220" width="560" height="210" rx="10" class="build"/>
+  <text x="384" y="244" class="h">1  find_nodes: which graph nodes is this about?</text>
+  <rect x="384" y="258" width="168" height="74" rx="8" class="mini"/>
+  <text x="394" y="278" class="t" font-weight="600">Words</text>
+  <text x="394" y="296" class="s">Postgres full-text on</text>
+  <text x="394" y="312" class="s">node names, aliases, text</text>
+  <rect x="562" y="258" width="168" height="74" rx="8" class="mini"/>
+  <text x="572" y="278" class="t" font-weight="600">Meaning</text>
+  <text x="572" y="296" class="s">cosine on <tspan class="kg">kg_vectors</tspan></text>
+  <text x="572" y="312" class="s">(halfvec, 768)</text>
+  <rect x="740" y="258" width="176" height="74" rx="8" class="mini"/>
+  <text x="750" y="278" class="t" font-weight="600">Frontier</text>
+  <text x="750" y="296" class="s">nodes in the student's</text>
+  <text x="750" y="312" class="s">plan get a third list</text>
+  <path d="M468 332 V350" class="ln" marker-end="url(#arr)"/><path d="M646 332 V350" class="ln" marker-end="url(#arr)"/><path d="M828 332 V350" class="ln" marker-end="url(#arr)"/>
+  <rect x="430" y="352" width="440" height="64" rx="8" class="mini"/>
+  <text x="444" y="374" class="t" font-weight="600">Fuse the three ranked lists (RRF, k = 30, pool 50)</text>
+  <text x="444" y="394" class="s">a node high in several lists comes first → top skills, topics,</text>
+  <text x="444" y="409" class="s">courses in <tspan class="kg">kg_nodes</tspan>. Nothing found → fallback "no_node"</text>
+  <path d="M930 325 H958" class="ln" marker-end="url(#arr)"/>
+
+  <!-- Step 2 -->
+  <rect x="960" y="220" width="600" height="210" rx="10" class="build"/>
+  <text x="974" y="244" class="h">2  Walk the edges to the material</text>
+  <text x="974" y="266" class="t">from each node along <tspan class="kg">kg_edges</tspan> (recursive SQL, D013), up to 10 skills</text>
+  <rect x="974" y="280" width="180" height="92" rx="8" class="mini"/>
+  <text x="984" y="300" class="t" font-weight="600">Notes</text>
+  <text x="984" y="318" class="s"><tspan class="kg">kg_notes</tspan>: topic-sized</text>
+  <text x="984" y="334" class="s">course notes, with the</text>
+  <text x="984" y="350" class="s">page they came from</text>
+  <rect x="1164" y="280" width="190" height="92" rx="8" class="mini"/>
+  <text x="1174" y="300" class="t" font-weight="600">Note parts</text>
+  <text x="1174" y="318" class="s"><tspan class="kg">kg_note_parts</tspan> + vectors:</text>
+  <text x="1174" y="334" class="s">a note scores as its best</text>
+  <text x="1174" y="350" class="s">matching paragraph</text>
+  <rect x="1364" y="280" width="182" height="92" rx="8" class="mini"/>
+  <text x="1374" y="300" class="t" font-weight="600">Resources</text>
+  <text x="1374" y="318" class="s"><tspan class="kg">kg_resources</tspan>: outside</text>
+  <text x="1374" y="334" class="s">links (videos, books)</text>
+  <text x="1374" y="350" class="s">for goal skills</text>
+  <text x="974" y="398" class="s">Only material reachable from the student's own graphs can come back,</text>
+  <text x="974" y="414" class="s">so a CS student never gets a Mechanical note by accident.</text>
+
+  <path d="M1260 430 V446 H320 V462" class="ln" marker-end="url(#arr)"/>
+
+  <!-- Row 3 -->
+  <rect x="40" y="464" width="560" height="168" rx="10" class="build"/>
+  <text x="54" y="488" class="h">3  Rank inside the set, then cut weak ones</text>
+  <text x="54" y="510" class="t">rank the passages by words + meaning (RRF)</text>
+  <text x="54" y="528" class="t">similarity floors: note 0.43 · link 0.49</text>
+  <text x="54" y="546" class="s">  prototype/api/retrieval_floors.json, measured at 768 on 1 Dec:</text>
+  <text x="54" y="562" class="s">  72 of 86 right answers in the top 3; one known leak ("World cup01")</text>
+  <text x="54" y="584" class="t">keep the top 5 passages</text>
+  <text x="54" y="606" class="t">all below the floor → fallback "low_rank": cite nothing</text>
+  <path d="M600 548 H628" class="ln" marker-end="url(#arr)"/>
+
+  <rect x="630" y="464" width="460" height="168" rx="10" class="build"/>
+  <text x="644" y="488" class="h">4  Return a Grounding</text>
+  <text x="644" y="510" class="t">nodes and skills it is about</text>
+  <text x="644" y="528" class="t">passages: text, source, page</text>
+  <text x="644" y="546" class="t">fallback: none / no_vector / no_node / low_rank</text>
+  <text x="644" y="564" class="t">ms taken</text>
+  <text x="644" y="590" class="s">The AI may cite only these passages; the sentence</text>
+  <text x="644" y="606" class="s">check refuses a source tag that isn't in the list.</text>
+  <path d="M1090 548 H1118" class="ln" marker-end="url(#arr)"/>
+
+  <rect x="1120" y="464" width="440" height="168" rx="10" class="sec"/>
+  <text x="1134" y="488" class="h">Budget</text>
+  <text x="1134" y="510" class="t">ground() target: p50 350 ms, p95 900 ms</text>
+  <text x="1134" y="528" class="s">(04d; with the embedder off it must still answer)</text>
+  <text x="1134" y="552" class="t">the embedding runs in parallel with picking</text>
+  <text x="1134" y="570" class="t">the path, so it is usually ready in time</text>
+  <text x="1134" y="596" class="s">Measured embedding on OpenRouter at 768: p50 0.76 s,</text>
+  <text x="1134" y="612" class="s">p90 0.94 s, spikes 2-4 s (why the limit is 2.5 s)</text>
+
+  <!-- Row 4 -->
+  <rect x="40" y="652" width="740" height="150" rx="10" class="sec"/>
+  <text x="54" y="676" class="h">Every fallback is recorded, never silent</text>
+  <text x="54" y="698" class="t"><tspan font-weight="600">no_vector</tspan>  the embedding was slow or off → word lists only</text>
+  <text x="54" y="716" class="t"><tspan font-weight="600">no_node</tspan>    nothing in the student's graphs matched → "I don't have notes on that"</text>
+  <text x="54" y="734" class="t"><tspan font-weight="600">low_rank</tspan>   matches were too weak → no passage is cited</text>
+  <text x="54" y="758" class="t">each one writes a <tspan class="kg">retrieval_events</tspan> row: query hash, graphs, reason, ms</text>
+  <text x="54" y="776" class="s">(never the message text) and adds to the degraded count on /api/admin/status and in /lab</text>
+
+  <rect x="800" y="652" width="760" height="150" rx="10" class="sec"/>
+  <text x="814" y="676" class="h">Keeping it fresh</text>
+  <text x="814" y="698" class="t">an admin course change (add a topic, a note, a link) queues a kg_reembed job:</text>
+  <text x="814" y="716" class="t">only the changed nodes and parts are embedded, then search sees them</text>
+  <text x="814" y="740" class="t">a new embedding model → re-embed the seed once, then re-measure the floors:</text>
+  <text x="814" y="758" class="t">python -m evals.retrieval_port --write (floors belong to the model)</text>
+  <text x="814" y="782" class="s">The memory side uses the same message vector but its own floor (04-memory).</text>
+
+  <!-- Example -->
+  <rect x="40" y="822" width="1520" height="150" rx="10" class="sec"/>
+  <text x="54" y="846" class="h">Example: a CS student types "explain deadlock"</text>
+  <text x="54" y="870" class="t">0  the message is embedded (about 0.8 s, in parallel with picking path C)</text>
+  <text x="54" y="890" class="t">1  words and meaning both find the topic "Deadlocks" under Operating Systems; it is also in the student's plan, so the frontier list agrees</text>
+  <text x="54" y="910" class="t">2  edges lead to that course's notes. Today Operating Systems has none (only 10 of 364 CS courses have notes: audit R1, content being written)</text>
+  <text x="54" y="930" class="t">3-4  so the Grounding comes back with the node and fallback "low_rank" / no passages: Plux says there are no notes for this yet and cites nothing</text>
+  <text x="54" y="954" class="s">With notes in place, step 2 returns the notes and the paragraph about the four conditions for deadlock wins on its part vector, and Plux cites it.</text>
+</svg>

@@ -1,7 +1,8 @@
 # Backend handoff (6.4 unified backend), 1 Dec 2026
 
-For the next Claude session (any account) picking up the backend. Start here, then `status.md` and `audit-2026-12-01.md`
-in this folder. Written by the tech lead's session; teammates by handle only.
+For the next Claude session (any account) picking up the backend. **Since 1 Dec night the backend is frozen in
+[DECISIONS.md](DECISIONS.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [PLAN.md](PLAN.md): read those first; they win
+over anything below.** Then `status.md` and `audit-2026-12-01.md` in this folder. Written by the tech lead's session; teammates by handle only.
 
 ## Where it is
 
@@ -113,16 +114,19 @@ docker run --rm --network funda_default -v "<worktree>:/src" -w /src -e DATABASE
    - fix the "World cup01" resource (no summary);
    - plan and why-answers could cite notes, not only "explain" (R7).
 
-## Decisions waiting on the tech lead or the team
+## Decided by the tech lead, 1 Dec (evening)
 
-- Which 2-3 goals the demo shows. The journey's default is software engineer, founder and designer. Civil services,
-  finance and higher studies have no topic map.
-- Who fills the missing notes, and for which courses (one or two programmes deep, as the PS prefers).
-- Engine: tech-2's Prototype 2 (`p2_*`) or the current one. Chat tables: the Professor lab's `student_*` or `p1_*`.
-  Retire the Alembic ORM set.
-- Memory search: run the switch-on eval (memory-architecture-v2 §9), or turn vectors on now. Today it's word-only by
-  default.
-- Milestone scheduling: build it, or state it as out of scope.
+- Demo goals: as PRD v2 says (`docs/prd_v2/02` §2.3, `03g`); not a backend question.
+- Missing notes: being written by teammates in their own sessions; leave them to that.
+- Engine: keep the current deterministic engine (prototype_1_3), not Prototype 2 (`p2_*`).
+- Chat tables: `p1_*`, as `docs/architecture/professor-conversation/01-gaps-and-foundations.md` already said ("do not
+  port A's `student_*` tables"). Drift to flag, not fix: D009 names Alembic as the one migration chain, and nothing
+  running uses it. Don't delete the Alembic set; the team settles D009.
+- Memory search: decide by the switch-on test, run offline with local embedding models (no provider key):
+  `evals/memory_switch`.
+- Milestone scheduling: later.
+
+## Decisions still waiting on the tech lead or the team
 - What "best valid option" offers for impossible hours, credits or goals.
 - The model budget for the tune plan.
 - A login on admin routes, and binding Postgres and Adminer to localhost.

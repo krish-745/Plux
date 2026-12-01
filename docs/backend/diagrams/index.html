@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funda backend diagrams</title>
+<style>
+  body { margin: 0; background: #f8fafc; color: #0f172a; font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+  header { padding: 20px 24px 8px; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  p { margin: 0; color: #475569; font-size: 14px; }
+  nav { position: sticky; top: 0; background: #f8fafcee; padding: 10px 24px; border-bottom: 1px solid #e2e8f0; display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; }
+  nav a { color: #1d4ed8; text-decoration: none; }
+  section { padding: 16px 24px 28px; }
+  h2 { font-size: 17px; margin: 8px 0 10px; }
+  img { width: 100%; max-width: 1600px; height: auto; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Funda backend: how it works, part by part</h1>
+  <p>Frozen v1.0, 1 Dec 2026. Source of truth: docs/backend/ARCHITECTURE.md, PLAN.md, DECISIONS.md.</p>
+</header>
+<nav>
+  <a href="#d1">1 Overview</a><a href="#d2">2 Message flow</a><a href="#d3">3 Retrieval</a><a href="#d4">4 Memory</a>
+  <a href="#d5">5 Plan changes</a><a href="#d6">6 Context and model door</a><a href="#d7">7 Jobs, admin, data</a>
+</nav>
+<section id="d1"><h2>1. Overview</h2><img src="01-overview.svg" alt="Backend overview"></section>
+<section id="d2"><h2>2. A message's journey: guard, pick a path, then that path only</h2><img src="02-message-flow.svg" alt="Message flow by path"></section>
+<section id="d3"><h2>3. Retrieval: ground()</h2><img src="03-retrieval.svg" alt="Retrieval"></section>
+<section id="d4"><h2>4. Memory</h2><img src="04-memory.svg" alt="Memory"></section>
+<section id="d5"><h2>5. Plan changes</h2><img src="05-plan-changes.svg" alt="Plan changes"></section>
+<section id="d6"><h2>6. Context and the model door</h2><img src="06-context-and-model-door.svg" alt="Context and model door"></section>
+<section id="d7"><h2>7. Jobs, admin and data</h2><img src="07-jobs-admin-data.svg" alt="Jobs, admin and data"></section>
+</body>
+</html>
