@@ -1,0 +1,202 @@
+{
+ "g_quant_numeric2_0101": {
+  "nudge": "Use the second derivative test at the critical point.",
+  "step": "Check that the first derivative is zero there. Compute the second derivative and read its sign at that point."
+ },
+ "g_quant_numeric2_0102": {
+  "nudge": "The minimum of a sum of squares sits at the centre of the terms.",
+  "step": "Set each partial derivative to zero. Solve each one-variable equation for the critical coordinates and add them."
+ },
+ "g_quant_numeric2_0103": {
+  "nudge": "The Hessian test for two variables uses the determinant and a diagonal entry.",
+  "step": "Compute the second partial derivatives at the point. Find the determinant of the Hessian and check its sign."
+ },
+ "g_quant_numeric2_0104": {
+  "nudge": "Evaluate the Hessian at the given point, then take its determinant.",
+  "step": "Compute the second partials, substitute the point into each, form the 2 by 2 matrix, and take its determinant."
+ },
+ "g_quant_numeric2_0105": {
+  "nudge": "Find the critical points, then test the Hessian at each one.",
+  "step": "Set the gradient to zero to find the critical points. Use the second partials at the minimum point and evaluate f there."
+ },
+ "g_quant_numeric2_0106": {
+  "nudge": "A strictly convex quadratic has a unique minimum found by solving a linear system.",
+  "step": "Set the gradient to zero, solve the two linear equations, and substitute the solution back into f."
+ },
+ "g_quant_numeric2_0107": {
+  "nudge": "Compute the Hessian at the point and check its determinant.",
+  "step": "Write the Hessian entries as functions of x and y. Substitute the point, then check the sign of the determinant and of the diagonal entry."
+ },
+ "g_quant_numeric2_0108": {
+  "nudge": "The minimiser of a quadratic solves a linear system with the matrix H.",
+  "step": "Solve H x equal to b for x. Add the three coordinates of the solution."
+ },
+ "g_quant_numeric2_0109": {
+  "nudge": "The minimum distance from the origin to a line uses the normal direction.",
+  "step": "Use the coefficient vector of the constraint. The closest point is a multiple of that vector. Use the constraint to find the multiple, then compute f."
+ },
+ "g_quant_numeric2_0110": {
+  "nudge": "At the optimum the gradients are parallel, which relates the variables.",
+  "step": "Equate the ratio of partials to the constraint coefficients, then use the constraint to solve for x."
+ },
+ "g_quant_numeric2_0111": {
+  "nudge": "The Lagrange multiplier comes from matching gradients at the optimum.",
+  "step": "Write x and y in terms of lambda from the gradient condition. Substitute into the constraint to solve for lambda."
+ },
+ "g_quant_numeric2_0112": {
+  "nudge": "Maximising a product under a linear budget puts the variables in proportion to the coefficients.",
+  "step": "Write the gradient condition, relate x and y through the coefficients, then use the constraint to find the product."
+ },
+ "g_quant_numeric2_0113": {
+  "nudge": "The distance from a point to a line has a known formula.",
+  "step": "Compute the numerator from the line's coefficients and the point, square it, then divide by the squared norm of the coefficients."
+ },
+ "g_quant_numeric2_0114": {
+  "nudge": "The closest point on a plane to the origin lies along the normal.",
+  "step": "Use the normal coefficients. The minimiser is proportional to them. Use the constraint to find the scale and compute the squared norm."
+ },
+ "g_quant_numeric2_0115": {
+  "nudge": "Solve the KKT linear system with the constraint for the optimum, then evaluate f.",
+  "step": "Write the stationarity equations with a multiplier. Solve them together with the constraint, then substitute into f."
+ },
+ "g_quant_numeric2_0116": {
+  "nudge": "With weights, each variable is proportional to its coefficient over its weight.",
+  "step": "Write each variable in terms of the multiplier and its weight. Substitute into the constraint to find the multiplier, then compute f."
+ },
+ "g_quant_numeric2_0117": {
+  "nudge": "Solve the KKT system with the budget constraint.",
+  "step": "Write the three stationarity equations with the multiplier. Substitute into the constraint and solve for the multiplier, then read x."
+ },
+ "g_quant_numeric2_0118": {
+  "nudge": "Gradient descent multiplies the error by one minus the step times the curvature.",
+  "step": "Compute the gradient. Apply the update twice, each time subtracting learning rate times gradient. Read the second iterate."
+ },
+ "g_quant_numeric2_0119": {
+  "nudge": "Each step scales the iterate by a fixed factor.",
+  "step": "Find the factor from the derivative and step size. Apply it three times to the starting point."
+ },
+ "g_quant_numeric2_0120": {
+  "nudge": "Stability needs the contraction factor to stay within one in size.",
+  "step": "Find the curvature of f. Require the magnitude of one minus the step times the curvature to be below one, then solve for the step bound."
+ },
+ "g_quant_numeric2_0121": {
+  "nudge": "Each coordinate contracts separately for a diagonal quadratic.",
+  "step": "Find each coordinate's contraction factor from its curvature. Apply the update twice per coordinate and add the two final values."
+ },
+ "g_quant_numeric2_0122": {
+  "nudge": "Compute the gradient vector and apply the update twice.",
+  "step": "Compute the gradient at each point. Update both coordinates together, then read the requested coordinate after two steps."
+ },
+ "g_quant_numeric2_0123": {
+  "nudge": "Track the objective at the final iterate, not the gradient.",
+  "step": "Apply the update twice. Evaluate the quadratic at the second iterate."
+ },
+ "g_quant_numeric2_0124": {
+  "nudge": "Iterate the update using the matrix form of the gradient.",
+  "step": "Write the gradient. Update the point three times with the step size, then evaluate f at the result. Round to 3 decimal places."
+ },
+ "g_quant_numeric2_0125": {
+  "nudge": "Equal contraction in both directions gives the best step.",
+  "step": "Set the two contraction magnitudes equal with opposite signs. Solve the resulting equation for the step."
+ },
+ "g_quant_numeric2_0126": {
+  "nudge": "Each update is linear, so apply the same matrix four times.",
+  "step": "Write the update for the gradient. Apply it four times to the starting point, and read the second coordinate."
+ },
+ "g_quant_numeric2_0127": {
+  "nudge": "The OLS slope is the covariance over the variance of x.",
+  "step": "Compute the means of x and y. Find the sum of squared deviations of x and the cross-product sum. Divide the second by the first."
+ },
+ "g_quant_numeric2_0128": {
+  "nudge": "The intercept is the mean of y minus the slope times the mean of x.",
+  "step": "Compute the slope first. Then subtract the slope times the mean of x from the mean of y."
+ },
+ "g_quant_numeric2_0129": {
+  "nudge": "Fit the line, then substitute the new x.",
+  "step": "Compute the slope and intercept from the means and cross-products. Substitute the new x into the fitted line."
+ },
+ "g_quant_numeric2_0130": {
+  "nudge": "Centre the data before computing the slope.",
+  "step": "Compute the mean of x and y. Find the centred cross-product and the centred sum of squares of x. Divide."
+ },
+ "g_quant_numeric2_0131": {
+  "nudge": "SSE is the sum of squared residuals from the fitted line.",
+  "step": "Fit the line with the slope and intercept formulas. Compute each fitted value, its residual, and square it. Sum and round."
+ },
+ "g_quant_numeric2_0132": {
+  "nudge": "Fit the line, then predict at the new x.",
+  "step": "Compute the means, slope and intercept. Substitute the new x into the line."
+ },
+ "g_quant_numeric2_0133": {
+  "nudge": "R squared for simple regression is a squared correlation.",
+  "step": "Compute the centred sums of squares for x and y and their cross-product. Square the cross-product, then divide by the product of the two sums."
+ },
+ "g_quant_numeric2_0134": {
+  "nudge": "A linear change of variables changes the intercept in a predictable way.",
+  "step": "Fit the original line. Write the original variables in terms of the new ones, substitute, then read the new intercept."
+ },
+ "g_quant_numeric2_0135": {
+  "nudge": "Fit the regression line with the normal equations, then predict.",
+  "step": "Compute the means, the slope and the intercept. Evaluate the fitted line at the new x, rounded to 3 decimal places."
+ },
+ "g_quant_numeric2_0136": {
+  "nudge": "The bias of a scaled estimator is the scale minus one times the true mean.",
+  "step": "Multiply the true mean by the shrinkage minus one. Square the result and round to 3 decimal places."
+ },
+ "g_quant_numeric2_0137": {
+  "nudge": "The variance of a scaled estimator multiplies by the square of the scale.",
+  "step": "Find the variance of the sample mean. Multiply by the square of the shrinkage factor."
+ },
+ "g_quant_numeric2_0138": {
+  "nudge": "MSE splits into squared bias plus variance.",
+  "step": "Square the bias, then add the variance. Round to 3 decimal places."
+ },
+ "g_quant_numeric2_0139": {
+  "nudge": "MSE is squared bias plus variance, so compute each for the shrunk estimator.",
+  "step": "Compute the bias from the shrinkage and the mean. Compute the variance of the shrunk mean. Add the squared bias and the variance."
+ },
+ "g_quant_numeric2_0140": {
+  "nudge": "The ridge shrinkage factor is one over one plus lambda.",
+  "step": "Compute the shrinkage factor from lambda. Find the squared bias and the variance of the shrunk mean. Add them and round."
+ },
+ "g_quant_numeric2_0141": {
+  "nudge": "Set the derivative of the MSE in c to zero.",
+  "step": "Write the MSE as a function of c. Differentiate and set the result to zero, then solve for c."
+ },
+ "g_quant_numeric2_0142": {
+  "nudge": "Substitute the optimal shrinkage back into the bias-variance sum.",
+  "step": "Compute the optimal shrinkage factor. Substitute it into squared bias plus variance and round to 3 decimal places."
+ },
+ "g_quant_numeric2_0143": {
+  "nudge": "The bias of shrinkage toward a fixed target includes the target.",
+  "step": "Compute the bias using the target, the true mean and the shrink weight. Compute the variance of the shrunk mean, then add squared bias and variance."
+ },
+ "g_quant_numeric2_0144": {
+  "nudge": "Compare the two MSEs, which gives a quadratic inequality in theta.",
+  "step": "Write the condition that the shrunk MSE is below the sample-mean MSE. Solve the inequality for the threshold on theta."
+ },
+ "g_quant_numeric2_0145": {
+  "nudge": "The chi-square statistic sums squared differences over expected counts.",
+  "step": "Compute the expected count per category. Subtract it from each observed count, square, divide by expected, and sum."
+ },
+ "g_quant_numeric2_0146": {
+  "nudge": "Expected counts come from the null proportions times the total.",
+  "step": "Multiply each null proportion by the total count. Compute the chi-square sum over the four categories."
+ },
+ "g_quant_numeric2_0147": {
+  "nudge": "Expected counts in a contingency table come from the row and column totals.",
+  "step": "Compute row and column totals and the grand total. Each expected cell is its row total times its column total over the grand total. Sum the chi-square terms."
+ },
+ "g_quant_numeric2_0148": {
+  "nudge": "A missing category count is the total minus the other counts.",
+  "step": "Find the missing count from the total. Compute the expected counts from the null proportions and sum the chi-square terms."
+ },
+ "g_quant_numeric2_0149": {
+  "nudge": "Compute expected counts from the null proportions, then sum.",
+  "step": "Multiply the total by each null proportion. Compute the chi-square sum over the four categories and round."
+ },
+ "g_quant_numeric2_0150": {
+  "nudge": "Compare the statistic with the critical value to get a decision.",
+  "step": "Compute expected counts from the margins. Compute the chi-square statistic and compare it with the critical value. Enter 1 for reject, 0 otherwise."
+ }
+}
