@@ -1,0 +1,82 @@
+import json
+from decimal import Decimal
+
+import pytest
+import yaml
+
+from evals.compare import __main__ as cli
+from evals.compare.run import ScriptedProvider
+
+
+def test_live_refuses_missing_approval(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(cli, "APPROVAL", tmp_path / "budget.approved.yaml")
+    assert cli.main(["--live", "--out", str(tmp_path)]) == 1
+    error = capsys.readouterr().err
+    assert "REFUSED" in error and "missing budget.approved.yaml" in error
+    assert not (tmp_path / "report.json").exists()
+
+
+@pytest.mark.parametrize(("override", "message"), [
+    ({}, "live provider wiring waits for the approved agent"),
+    ({"approver_role": "reviewer"}, "approver_role must be 'tech lead'"),
+    ({"per_run_cap_usd": 0.01}, "exceeds the approved per_run_cap_usd"),
+    ({"approved_cells": [{"model": "placeholder/test", "effort": "high"}]}, "missing model/effort approval"),
+])
+def test_live_validates_approval_before_entering_stub(tmp_path, monkeypatch, capsys, override, message):
+    config = tmp_path / "grid.yaml"
+    config.write_text(yaml.safe_dump({
+        "cells": [{"model": "placeholder/test", "effort": "low", "supported": True}],
+        "cell_budget": {"max_tokens": 1000, "max_cost_usd": 0.05},
+        "run_cap_usd": 0.05,
+    }), encoding="utf-8")
+    approval = tmp_path / "test-authorization.yaml"
+    approval.write_text(yaml.safe_dump({
+        "approved_cells": [{"model": "placeholder/test", "effort": "low"}],
+        "approver_role": "tech lead",
+        "per_run_cap_usd": 0.05,
+    } | override), encoding="utf-8")
+    monkeypatch.setattr(cli, "APPROVAL", approval)
+    assert cli.main(["--live", "--config", str(config), "--out", str(tmp_path)]) == 1
+    assert message in capsys.readouterr().err
+    assert not (tmp_path / "report.json").exists()
+
+
+@pytest.mark.parametrize(("max_tokens", "max_cost", "run_cap", "breached", "call_count"), [
+    (1000, 0.12, 0.07, "run_cap_usd", 3),
+    (1000, 0.07, 1, "cell_max_cost_usd", 3),
+    (1, 0.12, 1, "cell_max_tokens", 1),
+])
+def test_fake_stops_on_cap_and_writes_partial_report(tmp_path, monkeypatch, max_tokens, max_cost, run_cap,
+                                                     breached, call_count):
+    calls = []
+
+    class CostedProvider(ScriptedProvider):
+        def __init__(self):
+            super().__init__(Decimal("0.03"))
+
+        def complete(self, **kwargs):
+            calls.append(kwargs)
+            return super().complete(**kwargs)
+
+    config = tmp_path / "grid.yaml"
+    config.write_text(yaml.safe_dump({
+        "cells": [{"model": "placeholder/test", "effort": "high", "supported": True}],
+        "cell_budget": {"max_tokens": max_tokens, "max_cost_usd": max_cost},
+        "run_cap_usd": run_cap,
+    }), encoding="utf-8")
+    monkeypatch.setattr(cli, "ScriptedProvider", CostedProvider)
+    assert cli.main(["--fake", "--config", str(config), "--out", str(tmp_path)]) == 1
+    assert len(calls) == call_count
+    assert all(call["model"] == "placeholder/test" and call["effort"] == "high" for call in calls)
+    assert all(call["user"] == calls[0]["user"] for call in calls[:2])
+    if call_count > 1:
+        assert calls[0]["system"] != calls[1]["system"]
+
+    report = json.loads((tmp_path / "report.json").read_text(encoding="utf-8"))
+    assert report["status"] == "STOPPED_CAP"
+    assert report["stop"]["breached"] == [breached]
+    assert report["total_cost_usd"] == float(Decimal("0.03") * call_count)
+    row = next(row for row in report["rows"] if row["status"] == "STOPPED_CAP")
+    assert row["lift"] is None and row["arms"]["guided"]["cost_usd"] == 0.03
+    assert report["rows"][-1]["status"] == "NOT_RUN"
+    assert "STOPPED_CAP" in (tmp_path / "report.md").read_text(encoding="utf-8")
