@@ -1,0 +1,202 @@
+{
+ "g_me_numeric_0051": {
+  "nudge": "Check the Biot number first, then use the lumped time constant and the exponential cooling law.",
+  "step": "Use the characteristic length of a sphere, its diameter over six. Compare Bi with 0.1, then find the time constant and solve the exponential for time."
+ },
+ "g_me_numeric_0052": {
+  "nudge": "Check the Biot number first, then find the temperature after the given time from the lumped model.",
+  "step": "Use the characteristic length of a sphere and the time constant. Find the temperature at the given time, then multiply the mass, specific heat and temperature drop for the heat transferred."
+ },
+ "g_me_numeric_0053": {
+  "nudge": "Check the Biot number first, then find the temperature after the given time from the lumped model.",
+  "step": "Use the characteristic length of a sphere and the time constant. Find the temperature at the given time, then multiply the mass, specific heat and temperature drop for the heat transferred."
+ },
+ "g_me_numeric_0054": {
+  "nudge": "Treat the wall and the convective film as two resistances in series per unit area.",
+  "step": "Write each resistance per unit area, then find the heat flux from the overall temperature difference. The outer surface temperature is the air temperature plus the flux times the film resistance."
+ },
+ "g_me_numeric_0055": {
+  "nudge": "Apply the forward Euler update to each step, starting from the initial value.",
+  "step": "Evaluate the right-hand side at the current time and value, multiply by the step size, and add to the current value. Repeat for the second step."
+ },
+ "g_me_numeric_0056": {
+  "nudge": "Apply the forward Euler update to each step, starting from the initial value.",
+  "step": "Evaluate the right-hand side at the current time and value, multiply by the step size, and add to the current value. Repeat for the second step."
+ },
+ "g_me_numeric_0057": {
+  "nudge": "Apply the forward Euler update to each step, starting from the initial value.",
+  "step": "Evaluate the right-hand side at the current time and value, multiply by the step size, and add to the current value. Repeat for the second step."
+ },
+ "g_me_numeric_0058": {
+  "nudge": "Apply the forward Euler update at each step, using the time value at the start of that step.",
+  "step": "Evaluate the right-hand side with the current time and value, multiply by the step size, and update. Carry the value through three steps."
+ },
+ "g_me_numeric_0059": {
+  "nudge": "Apply the forward Euler update at each step, using the time value at the start of that step.",
+  "step": "Evaluate the right-hand side with the current time and value, multiply by the step size, and update. Carry the value through three steps."
+ },
+ "g_me_numeric_0060": {
+  "nudge": "Apply the forward Euler update at each step, using the time value at the start of that step.",
+  "step": "Evaluate the right-hand side with the current time and value, multiply by the step size, and update. Carry the value through three steps."
+ },
+ "g_me_numeric_0061": {
+  "nudge": "Apply the forward Euler update for the nonlinear right-hand side at each step.",
+  "step": "Square the current value in the right-hand side, combine with the time term, multiply by the step size and update. Repeat for each of the four steps."
+ },
+ "g_me_numeric_0062": {
+  "nudge": "Apply the forward Euler update for the nonlinear right-hand side at each step.",
+  "step": "Square the current value in the right-hand side, combine with the time term, multiply by the step size and update. Repeat for each of the four steps."
+ },
+ "g_me_numeric_0063": {
+  "nudge": "Find the Euler value and the exact value at the final time, then take their difference.",
+  "step": "Apply the Euler update three times to the decay equation, then compare with the exact exponential solution at the final time. Take the absolute difference."
+ },
+ "g_me_numeric_0064": {
+  "nudge": "Use the linear velocity profile across the film, so the shear stress is the viscosity times the speed over the thickness.",
+  "step": "Convert the film thickness to metres, compute the wall shear stress, then multiply by the plate area for the force."
+ },
+ "g_me_numeric_0065": {
+  "nudge": "Use the linear velocity profile across the film, so the shear stress is the viscosity times the speed over the thickness.",
+  "step": "Convert the film thickness to metres, compute the wall shear stress, then multiply by the plate area for the force."
+ },
+ "g_me_numeric_0066": {
+  "nudge": "Use the linear velocity profile across the film, so the shear stress is the viscosity times the speed over the thickness.",
+  "step": "Convert the film thickness to metres, compute the wall shear stress, then multiply by the plate area for the force."
+ },
+ "g_me_numeric_0067": {
+  "nudge": "Differentiate the velocity profile with respect to y, then multiply by the viscosity.",
+  "step": "Write du/dy from the parabolic profile, evaluate it at the given depth, and multiply by the dynamic viscosity."
+ },
+ "g_me_numeric_0068": {
+  "nudge": "Differentiate the velocity profile with respect to y, then multiply by the viscosity.",
+  "step": "Write du/dy from the parabolic profile, evaluate it at the given depth, and multiply by the dynamic viscosity."
+ },
+ "g_me_numeric_0069": {
+  "nudge": "Each face of the plate sees its own linear profile, so add the two drag forces.",
+  "step": "Write the drag on each side as viscosity times area times speed over its clearance. Add the two forces, using clearances in metres."
+ },
+ "g_me_numeric_0070": {
+  "nudge": "Use the surface speed of the shaft and the film area, then the torque from shear stress times area times radius.",
+  "step": "Find the surface speed from the diameter and speed, and the film area from the diameter and length. The shear stress is viscosity times speed over clearance. Multiply by area and radius for the torque."
+ },
+ "g_me_numeric_0071": {
+  "nudge": "Use the surface speed of the shaft and the film area, then the torque from shear stress times area times radius.",
+  "step": "Find the surface speed from the diameter and speed, and the film area from the diameter and length. The shear stress is viscosity times speed over clearance. Multiply by area and radius for the torque."
+ },
+ "g_me_numeric_0072": {
+  "nudge": "Use the surface speed of the shaft and the film area, then the power as torque times angular speed.",
+  "step": "Find the angular speed from the rotation rate, then the surface speed. Compute the torque from shear stress over the film, then multiply torque by the angular speed for power."
+ },
+ "g_me_numeric_0073": {
+  "nudge": "Resolve forces along and normal to the incline, then use Newton's second law along the slope.",
+  "step": "Find the normal force from the weight component, then the friction force from the coefficient. Net force along the incline divided by mass gives the acceleration."
+ },
+ "g_me_numeric_0074": {
+  "nudge": "Resolve forces along and normal to the incline, then use Newton's second law along the slope.",
+  "step": "Find the normal force from the weight component, then the friction force from the coefficient. Net force along the incline divided by mass gives the acceleration."
+ },
+ "g_me_numeric_0075": {
+  "nudge": "Resolve forces along and normal to the incline, then use Newton's second law along the slope.",
+  "step": "Find the normal force from the weight component, then the friction force from the coefficient. Net force along the incline divided by mass gives the acceleration."
+ },
+ "g_me_numeric_0076": {
+  "nudge": "Find the system acceleration first, then take the tension from the hanging block's free-body diagram.",
+  "step": "Write the net driving force on the two blocks, including friction on the incline block, and divide by the total mass. Use that acceleration on the hanging block to get the tension."
+ },
+ "g_me_numeric_0077": {
+  "nudge": "Find the system acceleration first, then take the tension from the hanging block's free-body diagram.",
+  "step": "Write the net driving force on the two blocks, including friction on the incline block, and divide by the total mass. Use that acceleration on the hanging block to get the tension."
+ },
+ "g_me_numeric_0078": {
+  "nudge": "Add the driving weight of the hanging block and subtract the incline resistances, then divide by the total mass.",
+  "step": "Write the resisting forces on the incline block from the weight component and friction, then sum with the hanging weight. Divide the net force by the total mass."
+ },
+ "g_me_numeric_0079": {
+  "nudge": "Use the normal force that includes the horizontal push's component perpendicular to the incline.",
+  "step": "Find the normal force from the weight and the perpendicular part of the push, then friction from the coefficient. Resolve the push along the incline and subtract the resisting forces."
+ },
+ "g_me_numeric_0080": {
+  "nudge": "Use the normal force that includes the horizontal push's component perpendicular to the incline.",
+  "step": "Find the normal force from the weight and the perpendicular part of the push, then friction from the coefficient. Resolve the push along the incline and subtract the resisting forces."
+ },
+ "g_me_numeric_0081": {
+  "nudge": "Find the acceleration down the incline, then use the constant-acceleration relation for speed.",
+  "step": "Subtract friction from the gravity component along the slope to get the acceleration. Then use velocity squared equal to twice the acceleration times the distance."
+ },
+ "g_me_numeric_0082": {
+  "nudge": "Use the constant-acceleration displacement formula with the given initial velocity and time.",
+  "step": "Multiply the initial velocity by the time, and add half the acceleration times the time squared."
+ },
+ "g_me_numeric_0083": {
+  "nudge": "Use the constant-acceleration displacement formula with the given initial velocity and time.",
+  "step": "Multiply the initial velocity by the time, and add half the acceleration times the time squared."
+ },
+ "g_me_numeric_0084": {
+  "nudge": "Use the velocity-squared relation for constant deceleration to rest.",
+  "step": "Square the initial speed and divide by twice the deceleration."
+ },
+ "g_me_numeric_0085": {
+  "nudge": "Integrate the acceleration once for velocity and again for position, then use the initial values.",
+  "step": "Write the velocity as the initial value plus the integral of acceleration, then the position as the initial position plus the integral of velocity. Evaluate at the given time."
+ },
+ "g_me_numeric_0086": {
+  "nudge": "Integrate the acceleration once for velocity and again for position, then use the initial values.",
+  "step": "Write the velocity as the initial value plus the integral of acceleration, then the position as the initial position plus the integral of velocity. Evaluate at the given time."
+ },
+ "g_me_numeric_0087": {
+  "nudge": "Integrate the acceleration once for velocity and again for position, then use the initial values.",
+  "step": "Write the velocity as the initial value plus the integral of acceleration, then the position as the initial position plus the integral of velocity. Evaluate at the given time."
+ },
+ "g_me_numeric_0088": {
+  "nudge": "Find where the velocity changes sign, then add the distances over each piece.",
+  "step": "Integrate the acceleration to get the velocity, factor it to find the sign changes, then add the absolute displacements over each interval."
+ },
+ "g_me_numeric_0089": {
+  "nudge": "Find where the velocity changes sign, then add the distances over each piece.",
+  "step": "Integrate the acceleration to get the velocity, factor it to find the sign changes, then add the absolute displacements over each interval."
+ },
+ "g_me_numeric_0090": {
+  "nudge": "Integrate the acceleration twice, then use the given velocity and position to find the constants.",
+  "step": "Integrate once and fix the velocity constant from v(1). Integrate again and fix the position constant from x(1), then evaluate at the target time."
+ },
+ "g_me_numeric_0091": {
+  "nudge": "Find the angular frequency from the stiffness and mass, then convert to cycles per second.",
+  "step": "Compute the square root of stiffness over mass, then divide by two pi for the frequency in hertz."
+ },
+ "g_me_numeric_0092": {
+  "nudge": "Find the angular frequency from the stiffness and mass, then convert to cycles per second.",
+  "step": "Compute the square root of stiffness over mass, then divide by two pi for the frequency in hertz."
+ },
+ "g_me_numeric_0093": {
+  "nudge": "Use the natural circular frequency as the square root of stiffness over mass.",
+  "step": "Divide the stiffness by the mass, then take the square root."
+ },
+ "g_me_numeric_0094": {
+  "nudge": "Compute the critical damping from the mass and stiffness, then divide the damping by it.",
+  "step": "Find the critical damping as two times the square root of mass times stiffness, then take the ratio of the given damping to it."
+ },
+ "g_me_numeric_0095": {
+  "nudge": "Compute the critical damping from the mass and stiffness, then divide the damping by it.",
+  "step": "Find the critical damping as two times the square root of mass times stiffness, then take the ratio of the given damping to it."
+ },
+ "g_me_numeric_0096": {
+  "nudge": "Find the undamped frequency and the damping ratio, then apply the damped-frequency formula.",
+  "step": "Compute the square root of stiffness over mass, then the critical damping and the damping ratio. Multiply the undamped frequency by the square root of one minus the ratio squared."
+ },
+ "g_me_numeric_0097": {
+  "nudge": "Find the damped frequency first, then take the period as two pi over it.",
+  "step": "Compute the undamped frequency and the damping ratio from the mass, stiffness and damping. Get the damped frequency with the square root of one minus the ratio squared, then divide two pi by it."
+ },
+ "g_me_numeric_0098": {
+  "nudge": "Find the damped frequency first, then take the period as two pi over it.",
+  "step": "Compute the undamped frequency and the damping ratio from the mass, stiffness and damping. Get the damped frequency with the square root of one minus the ratio squared, then divide two pi by it."
+ },
+ "g_me_numeric_0099": {
+  "nudge": "Find the damping ratio, then the logarithmic decrement from it.",
+  "step": "Compute the critical damping from mass and stiffness, then the ratio. Use two pi times the ratio over the square root of one minus the ratio squared."
+ },
+ "g_me_numeric_0100": {
+  "nudge": "Write the bending moment along the beam, then integrate its square for the strain energy.",
+  "step": "The moment from the free end is the load times the distance. Use the strain energy integral of moment squared over twice the flexural rigidity, and convert kilonewton to newton."
+ }
+}
