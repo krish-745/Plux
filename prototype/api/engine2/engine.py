@@ -100,7 +100,7 @@ class Core:
         counted = o.w > 0
         mem, review, g = s.memory, False, None
         if counted and o.memory_event and memory.is_review(s.memory, at):
-            g = memory.grade(o.passed, o.hinted_or_slow, o.fast, o.b, s.theta)
+            g = memory.grade(o.y >= .5, o.hinted_or_slow, o.fast, o.b, s.theta)
             mem = fsrs.start(g, at) if s.memory is None else fsrs.review(s.memory, g, at)
             review = True
         passed = s.passed_items
@@ -109,7 +109,8 @@ class Core:
         after = replace(s, theta=upd.theta, var=upd.var, memory=mem, passed_items=passed,
                         last_was_miss=(o.y < 0.5) if (counted and single) else s.last_was_miss,
                         n_answers=s.n_answers + (1 if counted else 0), updated_at=at)
-        status, clear = mastery.next_status(s, after, at, single, o.passed, counted, upd.var, cfg)
+        status, clear = mastery.next_status(s, after, at, single, o.passed, counted, upd.var, cfg,
+                                            proof_eligible=o.proof_eligible)
         if clear:
             after = mastery.cleared(after)
         if status != PROVEN or mem is None:
@@ -124,7 +125,7 @@ class Core:
                "recall_before": rec, "theta_after": after.theta, "var_after": after.var, "fsrs_review": review,
                "fsrs_grade": g, "fsrs_s_after": mem.s if mem else None, "fsrs_d_after": mem.d if mem else None,
                "status_before": mastery.status_at(s, at), "status_after": status, "due_before": s.due_at,
-               "due_after": due}
+               "due_after": due, "factors": o.factors}
         return after, row
 
     # -- one event ---------------------------------------------------------------------------------------------
@@ -214,8 +215,9 @@ class Engine:
             for s, row in zip(states, rows, strict=True):
                 cache[s.skill_id] = s
                 store.save_state(conn, s, ENGINE_VERSION, self.config_version)
-                store.append_log(conn, {**row, "config_version": self.config_version,
-                                        "fsrs_version": self.fsrs_version})
+                log_id = store.append_log(conn, {**row, "config_version": self.config_version,
+                                                "fsrs_version": self.fsrs_version})
+                store.save_factors(conn, log_id, row["factors"], row["weight"])
             return states
 
     def read(self, student_id: str, skill_id: str, now: datetime) -> View:

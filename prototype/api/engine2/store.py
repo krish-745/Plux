@@ -15,6 +15,7 @@ from pathlib import Path
 import psycopg
 
 from prototype.api.engine2.config import Config
+from prototype.api.engine2.evidence import Factors
 from prototype.api.engine2.mastery import SkillState
 from prototype.api.engine2.memory import DEFAULT_WEIGHTS, MemoryState
 from prototype.api.engine2.prior import CourseGrade
@@ -300,10 +301,19 @@ LOG_COLS = ("event_id, student_id, at, kind, question_id, skill_id, event, y, we
             "fsrs_scale, item_version")
 
 
-def append_log(conn: psycopg.Connection, row: dict) -> None:
+def append_log(conn: psycopg.Connection, row: dict) -> int:
     cols = [c.strip() for c in LOG_COLS.split(",")]
     vals = [json.dumps(row[c]) if c == "event" else row[c] for c in cols]
-    conn.execute(f"INSERT INTO p2_answer_log ({LOG_COLS}) VALUES ({', '.join(['%s'] * len(cols))})", vals)
+    return conn.execute(f"INSERT INTO p2_answer_log ({LOG_COLS}) VALUES ({', '.join(['%s'] * len(cols))}) RETURNING id",
+                        vals).fetchone()[0]
+
+
+def save_factors(conn: psycopg.Connection, evidence_id: int, f: Factors, weight: float) -> None:
+    conn.execute(
+        """INSERT INTO p2_evidence_factors (evidence_id, w_source, w_mode, hints, f_time, f_conf, t_skill, w)
+           VALUES (%s, %s, %s, %s, %s, %s, %s, %s)""",
+        (evidence_id, f.w_source, f.w_mode, f.hints, f.f_time, f.f_conf, f.t_skill, weight),
+    )
 
 
 def event_logged(conn: psycopg.Connection, event_id: str) -> bool:

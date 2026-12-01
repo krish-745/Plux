@@ -51,7 +51,7 @@ def meets_proof(s: SkillState, var_now: float, cfg: Config) -> bool:
 
 
 def next_status(before: SkillState, after: SkillState, at: datetime, single_answer: bool, passed: bool,
-                counted: bool, var_now: float, cfg: Config) -> tuple[str, bool]:
+                counted: bool, var_now: float, cfg: Config, *, proof_eligible: bool = True) -> tuple[str, bool]:
     """The stored status after one observation, and whether passes must be cleared (a failed due review).
 
     `before` is the state before the observation and `after` the state with the new ability, memory and passes.
@@ -59,11 +59,11 @@ def next_status(before: SkillState, after: SkillState, at: datetime, single_answ
     if not counted:
         return before.status, False
     shown = status_at(before, at)
-    if shown == DUE and single_answer:
+    if shown == DUE and single_answer and proof_eligible:
         return (PROVEN, False) if passed else (PRACTISING, True)
     if before.status == PROVEN:
         return PROVEN, False
-    if meets_proof(after, var_now, cfg):
+    if proof_eligible and meets_proof(after, var_now, cfg):
         return PROVEN, False
     return PRACTISING, False
 

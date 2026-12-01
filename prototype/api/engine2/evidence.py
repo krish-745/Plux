@@ -12,7 +12,7 @@ Module completion is never evidence and has no event here. Pure functions.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from datetime import datetime
 
 from prototype.api.engine2.config import Config
@@ -30,14 +30,18 @@ class AnswerEvent:
     attempt: int = 1
     time_spent_s: float | None = None
     expected_time_s: float | None = None
+    source: str = "bank"
+    mode: str = "M1"
+    confidence: int | None = None
+    family_answers: int = 0
+    grader_validated: bool = False
+    notebook_saved: bool = False
+    legacy_weight: bool = False
 
     kind = "answer"
 
     def to_json(self) -> dict:
-        return {"kind": self.kind, "event_id": self.event_id, "student_id": self.student_id,
-                "question_id": self.question_id, "correct": self.correct, "at": self.at.isoformat(),
-                "hints": self.hints, "attempt": self.attempt, "time_spent_s": self.time_spent_s,
-                "expected_time_s": self.expected_time_s}
+        return {**asdict(self), "kind": self.kind, "at": self.at.isoformat()}
 
 
 @dataclass(frozen=True)
@@ -64,8 +68,9 @@ Event = AnswerEvent | AggregateEvent
 def event_from_json(d: dict) -> Event:
     at = datetime.fromisoformat(d["at"])
     if d["kind"] == "answer":
-        return AnswerEvent(d["event_id"], d["student_id"], d["question_id"], d["correct"], at, d["hints"], d["attempt"],
-                           d["time_spent_s"], d["expected_time_s"])
+        inputs = {key: value for key, value in d.items() if key in AnswerEvent.__dataclass_fields__}
+        inputs.setdefault("legacy_weight", True)
+        return AnswerEvent(**{**inputs, "at": at})
     if d["kind"] == "aggregate":
         return AggregateEvent(d["event_id"], d["student_id"], at, d["score"], d["skills"], d["paper_weight"],
                               d["difficulty"])
@@ -86,6 +91,21 @@ class Observation:
     hinted_or_slow: bool
     fast: bool
     note: str = ""
+    factors: Factors | None = None
+    proof_eligible: bool = True
+
+
+@dataclass(frozen=True)
+class Factors:
+    w_source: float = 1.0
+    w_mode: float = 1.0
+    hints: int = 0
+    f_time: float = 1.0
+    f_conf: float = 1.0
+    t_skill: float = 1.0
+
+    def weight(self, cfg: Config) -> float:
+        return self.w_source * self.w_mode * cfg.hint_factor**self.hints * self.f_time * self.f_conf * self.t_skill
 
 
 def time_ratio(e: AnswerEvent) -> float | None:
@@ -94,29 +114,54 @@ def time_ratio(e: AnswerEvent) -> float | None:
     return e.time_spent_s / e.expected_time_s
 
 
+def answer_factors(e: AnswerEvent, cfg: Config) -> tuple[Factors, str]:
+    source = {"bank": 1.0, "generated": .5, "calibrated": 1.0, "conversation": .3,
+              "family": 1.0 if e.family_answers >= 10 else .5}.get(e.source, 0.0)
+    mode = 1.0 if e.mode in {"M1", "M2", "M3", "M4", "M10", "M11"} else 0.0
+    if e.mode in {"M5", "M6", "M7", "M8"}:
+        mode = .6 if e.grader_validated else .3
+    if e.mode == "M9":
+        mode = .5
+    r = time_ratio(e)
+    time = 1.0
+    note = "hints" if e.hints else ""
+    if r is not None and r > cfg.slow_ratio:
+        penalty = cfg.slow_gamma * (r - cfg.slow_ratio)
+        time = max(cfg.time_factor_floor, math.exp(-penalty) if e.legacy_weight else 1.0 - penalty)
+    if r is not None and r < cfg.rapid_ratio and not e.correct:
+        time, note = 0.0, "rapid guess"
+    if e.attempt > 1:
+        time, note = 0.0, "retry"
+    if not e.correct and e.confidence == 3 and time > 0 and source * mode > 0:
+        note = "misconception"
+    return Factors(source, mode, max(0, e.hints), time, .6 if e.correct and e.confidence == 1 else 1.0), note
+
+
 def answer_weight(e: AnswerEvent, cfg: Config) -> tuple[float, str]:
     """How much one answer counts before the tag weight, and why it is less than 1."""
-    if e.attempt > 1:
-        return 0.0, "retry"
-    r = time_ratio(e)
-    if r is not None and r < cfg.rapid_ratio and not e.correct:
-        return 0.0, "rapid guess"
-    w = cfg.hint_factor ** max(0, e.hints)
-    if r is not None and r > cfg.slow_ratio:
-        w *= max(cfg.time_factor_floor, math.exp(-cfg.slow_gamma * (r - cfg.slow_ratio)))
-    return w, "hints" if e.hints else ""
+    factors, note = answer_factors(e, cfg)
+    return factors.weight(cfg), note
 
 
 def from_answer(e: AnswerEvent, item: ItemParams, tags: dict[str, float], cfg: Config) -> list[Observation]:
     """`tags`: the question's skills (canonical ids) and their tests weights."""
-    w0, note = answer_weight(e, cfg)
+    factors, note = answer_factors(e, cfg)
+    eligible = not e.notebook_saved and e.source in {"bank", "calibrated", "family"}
+    eligible = eligible and (factors.w_mode == 1 or e.grader_validated and factors.w_mode == .6)
     r = time_ratio(e)
     slow = r is not None and r > cfg.slow_ratio
     fast = r is not None and r < cfg.fast_ratio
-    return [Observation(skill, 1.0 if e.correct else 0.0, w0 * tw, item.a, item.b, item.c, e.question_id,
-                        memory_event=w0 > 0, passed=e.correct and w0 > 0, hinted_or_slow=e.hints > 0 or slow,
-                        fast=fast, note=note)
-            for skill, tw in sorted(tags.items()) if tw > 0]
+    rows = []
+    for skill, share in sorted(tags.items()):
+        if share <= 0:
+            continue
+        scaled = Factors(factors.w_source, factors.w_mode, factors.hints, factors.f_time, factors.f_conf, share)
+        w = scaled.weight(cfg)
+        rows.append(Observation(skill, float(e.correct), w, item.a, item.b, item.c, e.question_id,
+                                memory_event=w > 0, passed=e.correct and w > 0 and eligible,
+                                hinted_or_slow=e.hints > 0 or slow, fast=fast, note=note, factors=scaled,
+                                proof_eligible=eligible))
+    return rows
 
 
 def from_aggregate(e: AggregateEvent, b_of_skill: dict[str, float], c: float, cfg: Config) -> list[Observation]:
@@ -128,5 +173,6 @@ def from_aggregate(e: AggregateEvent, b_of_skill: dict[str, float], c: float, cf
             continue
         b = (e.difficulty - cfg.diff_mid) / cfg.diff_scale if e.difficulty is not None else b_of_skill[skill]
         out.append(Observation(skill, y, e.paper_weight * share, cfg.a_default, b, c, None, memory_event=False,
-                               passed=False, hinted_or_slow=False, fast=False, note="total score"))
+                               passed=False, hinted_or_slow=False, fast=False, note="total score",
+                               factors=Factors(w_source=e.paper_weight, t_skill=share)))
     return out
