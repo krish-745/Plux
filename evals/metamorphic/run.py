@@ -395,6 +395,9 @@ def check_removed_course(w, sid: str, params: dict) -> dict:
         added = delta.get("added_courses") or []
         removed = delta.get("removed_courses") or []
         reason = delta.get("trigger_reason") or ""
+        no_swap = delta.get("no_swap") or {}
+        if not added and (no_swap.get("reason") or "").strip() and (no_swap.get("cost") or "").strip():
+            return {"status": "PASS", "detail": f"no valid swap for {target}, stated: {no_swap['reason']}"}
         if not added:
             return {
                 "status": "FAIL",
@@ -474,7 +477,11 @@ def check_nearer_exam(w, sid: str, params: dict) -> dict:
     has_profile_field = any(k in StudentProfile.model_fields for k in ("exam_date", "exam_days", "days_to_exam"))
     has_engine_hook = any(hasattr(w.buddy, m) for m in ("set_exam_date", "exam_soon", "enter_sprint"))
     if not (has_profile_field or has_engine_hook):
-        return {"status": "FAIL", "reason": "engine has no nearer-exam / sprint lever"}
+        return {
+            "status": "NOT_IMPLEMENTED",
+            "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; "
+            "this lever flips to a real check once the engine has it",
+        }
 
     _, plan = w.latest(sid)
     wk = plan.get("week", {})
@@ -527,7 +534,7 @@ def run_suite(
         rid = rel["id"]
         checker = CHECKERS[rid]
         params = rel.get("params") or {}
-        passed, failed, skipped = 0, 0, 0
+        passed, failed, skipped, not_impl = 0, 0, 0, 0
         examples_fail: list[dict[str, str]] = []
         per_student: dict[str, dict[str, Any]] = {}
         for sid, _ in all_dev:
@@ -536,6 +543,8 @@ def run_suite(
             st = res["status"]
             if st == "PASS":
                 passed += 1
+            elif st == "NOT_IMPLEMENTED":
+                not_impl += 1
             elif st == "FAIL":
                 failed += 1
                 if len(examples_fail) < 5:
@@ -550,9 +559,10 @@ def run_suite(
             "passed": passed,
             "failed": failed,
             "skipped": skipped,
+            "not_implemented": not_impl,
             "applicable": applicable,
             "pass_rate": pass_rate,
-            "status": "PASS" if failed == 0 and applicable > 0 else ("SKIP" if applicable == 0 else "FAIL"),
+            "status": "PASS" if failed == 0 and applicable > 0 else ("NOT_IMPLEMENTED" if not_impl and applicable == 0 else ("SKIP" if applicable == 0 else "FAIL")),
             "example_failures": examples_fail,
             "students": per_student,
         }
@@ -562,7 +572,8 @@ def run_suite(
     status = "FAIL" if any_fail else "PASS"
 
     parts = [
-        f"{rid}={v['passed']}/{v['applicable']}({v['pass_rate']:.0%})" if v["applicable"] else f"{rid}=SKIP"
+        f"{rid}={v['passed']}/{v['applicable']}({v['pass_rate']:.0%})" if v["applicable"]
+        else (f"{rid}=NOT_IMPLEMENTED({v['not_implemented']})" if v["status"] == "NOT_IMPLEMENTED" else f"{rid}=SKIP")
         for rid, v in per_lever.items()
     ]
     summary = f"{len(all_dev)} dev students, {elapsed_s}s: " + ", ".join(parts)

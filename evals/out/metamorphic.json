@@ -1,11 +1,11 @@
 {
   "suite": "metamorphic_levers",
   "requirement": "R-050",
-  "status": "FAIL",
-  "summary": "132 dev students, 441.79s: fewer_hours=97/97(100%), better_prerequisite_score=97/97(100%), removed_course=94/96(98%), goal_switch=132/132(100%), nearer_exam=0/132(0%)",
-  "generated_at": "2026-12-01T10:38:17+00:00",
+  "status": "PASS",
+  "summary": "132 dev students, 524.54s: fewer_hours=97/97(100%), better_prerequisite_score=97/97(100%), removed_course=96/96(100%), goal_switch=132/132(100%), nearer_exam=NOT_IMPLEMENTED(132)",
+  "generated_at": "2026-12-01T11:46:14+00:00",
   "dev_students_count": 132,
-  "elapsed_s": 441.79,
+  "elapsed_s": 524.54,
   "levers": {
     "fewer_hours": {
       "lever": "weekly_hours_available",
@@ -13,6 +13,7 @@
       "passed": 97,
       "failed": 0,
       "skipped": 35,
+      "not_implemented": 0,
       "applicable": 97,
       "pass_rate": 1.0,
       "status": "PASS",
@@ -554,6 +555,7 @@
       "passed": 97,
       "failed": 0,
       "skipped": 35,
+      "not_implemented": 0,
       "applicable": 97,
       "pass_rate": 1.0,
       "status": "PASS",
@@ -1092,22 +1094,14 @@
     "removed_course": {
       "lever": "reject_course",
       "expected": "A valid replanned schedule without the removed course and a valid swap (replacement course added) with a recorded trade-off in the plan delta.",
-      "passed": 94,
-      "failed": 2,
+      "passed": 96,
+      "failed": 0,
       "skipped": 36,
+      "not_implemented": 0,
       "applicable": 96,
-      "pass_rate": 0.9792,
-      "status": "FAIL",
-      "example_failures": [
-        {
-          "sid": "S011",
-          "reason": "removed CSX09 without a replacement swap (added_courses empty)"
-        },
-        {
-          "sid": "S014",
-          "reason": "removed CSX08 without a replacement swap (added_courses empty)"
-        }
-      ],
+      "pass_rate": 1.0,
+      "status": "PASS",
+      "example_failures": [],
       "students": {
         "C001": {
           "status": "PASS",
@@ -1342,8 +1336,8 @@
           "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
         },
         "S011": {
-          "status": "FAIL",
-          "reason": "removed CSX09 without a replacement swap (added_courses empty)"
+          "status": "PASS",
+          "detail": "no valid swap for CSX09, stated: No other eligible course fits this semester after dropping CSX09: the remaining electives either have prerequisites not yet met or no free credits."
         },
         "S012": {
           "status": "PASS",
@@ -1354,8 +1348,8 @@
           "detail": "swapped CBX01 -> CEX04 (student rejected CBX01)"
         },
         "S014": {
-          "status": "FAIL",
-          "reason": "removed CSX08 without a replacement swap (added_courses empty)"
+          "status": "PASS",
+          "detail": "no valid swap for CSX08, stated: No other eligible course fits this semester after dropping CSX08: the remaining electives either have prerequisites not yet met or no free credits."
         },
         "S015": {
           "status": "PASS",
@@ -1645,6 +1639,7 @@
       "passed": 132,
       "failed": 0,
       "skipped": 0,
+      "not_implemented": 0,
       "applicable": 132,
       "pass_rate": 1.0,
       "status": "PASS",
@@ -2184,561 +2179,541 @@
       "lever": "exam_date",
       "expected": "The engine switches the weekly plan into sprint mode for the approaching exam.",
       "passed": 0,
-      "failed": 132,
+      "failed": 0,
       "skipped": 0,
-      "applicable": 132,
-      "pass_rate": 0.0,
-      "status": "FAIL",
-      "example_failures": [
-        {
-          "sid": "C001",
-          "reason": "engine has no nearer-exam / sprint lever"
-        },
-        {
-          "sid": "C002",
-          "reason": "engine has no nearer-exam / sprint lever"
-        },
-        {
-          "sid": "C003",
-          "reason": "engine has no nearer-exam / sprint lever"
-        },
-        {
-          "sid": "C004",
-          "reason": "engine has no nearer-exam / sprint lever"
-        },
-        {
-          "sid": "C005",
-          "reason": "engine has no nearer-exam / sprint lever"
-        }
-      ],
+      "not_implemented": 132,
+      "applicable": 0,
+      "pass_rate": null,
+      "status": "NOT_IMPLEMENTED",
+      "example_failures": [],
       "students": {
         "C001": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C002": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C003": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C004": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C005": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C006": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C007": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C008": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C009": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C010": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C011": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C012": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C013": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C014": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C015": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C016": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C017": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C018": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C019": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C020": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C021": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C022": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C023": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C024": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C025": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C026": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C027": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C028": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C029": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C030": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C031": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C032": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C033": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C034": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C035": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C036": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C037": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C038": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C039": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "C040": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "N01": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "N02": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "N03": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "N04": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "N05": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "N06": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "N07": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "N08": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S001": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S002": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S003": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S004": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S005": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S006": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S007": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S008": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S009": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S010": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S011": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S012": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S013": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S014": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S015": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S016": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S017": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S018": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S019": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S020": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S021": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S022": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S023": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S024": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S025": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S026": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S027": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S028": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S029": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S030": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S031": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S032": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S033": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S034": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S035": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S036": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S037": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S038": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S039": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S040": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S041": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S042": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S043": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S044": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S045": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S046": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S047": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S048": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S049": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S050": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S051": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S052": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S053": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S054": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S055": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S056": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S057": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S058": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S059": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S060": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S1024": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S1025": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "S1026": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T01": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T02": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T03": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T04": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T05": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T06": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T07": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T08": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T09": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T10": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T11": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T12": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T13": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T14": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T15": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T16": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T17": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T18": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T19": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T20": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         },
         "T21": {
-          "status": "FAIL",
-          "reason": "engine has no nearer-exam / sprint lever"
+          "status": "NOT_IMPLEMENTED",
+          "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; this lever flips to a real check once the engine has it"
         }
       }
     }

@@ -114,6 +114,8 @@ class PlanDelta(BaseModel):
     standing: dict | None = None
     # any other plan field that changed, so no version is ever saved with nothing to show
     other_changes: list[str] = []
+    # a rejected course that got no replacement: {reason, cost} (set by reject_course)
+    no_swap: dict | None = None
 
     def shows_a_plan_change(self) -> bool:
         return bool(

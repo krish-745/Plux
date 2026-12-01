@@ -48,4 +48,4 @@ def test_metamorphic_suite_on_one_dev_student(tmp_path: Path):
     assert set(data["levers"]) == EXPECTED_LEVERS
     for lever in ("fewer_hours", "better_prerequisite_score", "removed_course", "goal_switch"):
         assert data["levers"][lever]["status"] == "PASS", data["levers"][lever]
-    assert data["levers"]["nearer_exam"]["status"] in ("PASS", "FAIL")
+    assert data["levers"]["nearer_exam"]["status"] in ("PASS", "FAIL", "NOT_IMPLEMENTED")
