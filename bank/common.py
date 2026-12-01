@@ -13,7 +13,8 @@ REQUIRED = ("id", "family", "format", "question_text", "answer", "solution", "te
 
 # Each family's questions load into one graph (D016: founder and design stand alone; Quant lives in cs, on common).
 FAMILY_GRAPH = {"numbers_cases": "founder", "founder_mcq": "founder", "design_mcq": "design", "design_cases": "design",
-                "me_numeric": "me", "econ_numeric": "econ"}  # any other family is cs
+                "me_numeric": "me", "econ_numeric": "econ",
+                "me_numeric2": "me", "econ_numeric2": "econ"}  # any other family is cs
 
 
 def graph_of(family: str) -> str:
