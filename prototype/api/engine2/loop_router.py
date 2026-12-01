@@ -56,6 +56,18 @@ def get_fit_band(sid: str) -> dict:
     return fit_band.for_student(w, p)
 
 
+def _stale_guard(w, sid: str) -> None:
+    """/api/admin/reset rebuilds the engine store but not our tables: a done record from a newer plan than the store
+    holds is stale, so its rows (and the done mark) go and the check starts over."""
+    _table()
+    with db.cursor() as cur:
+        cur.execute("SELECT version FROM p1_rapid_fire_done WHERE student_id=%s", (sid,))
+        done = cur.fetchone()
+        if done and (done["version"] or 0) > w.latest(sid)[0]:
+            cur.execute("DELETE FROM p1_rapid_fire WHERE student_id=%s", (sid,))
+            cur.execute("DELETE FROM p1_rapid_fire_done WHERE student_id=%s", (sid,))
+
+
 def _cands(w, p) -> list[RF.Cand]:
     goal = w.kg.goals.get(p.goal_id)
     if goal is None:
@@ -120,6 +132,7 @@ def _progress(answers) -> dict:
 def rapid_next(sid: str) -> dict:
     w, p = _student(sid)
     with _lock:
+        _stale_guard(w, sid)
         cands = _cands(w, p)
         answers, rows = _answers(sid, cands)
         d = RF.decide(cands, answers, sid)
@@ -143,6 +156,7 @@ class Answer(BaseModel):
 def rapid_answer(sid: str, body: Answer) -> dict:
     w, p = _student(sid)
     with _lock:
+        _stale_guard(w, sid)
         cands = _cands(w, p)
         answers, rows = _answers(sid, cands)
         d = RF.decide(cands, answers, sid)

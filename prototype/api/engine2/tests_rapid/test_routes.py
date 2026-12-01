@@ -81,22 +81,37 @@ def test_same_inputs_same_questions(client):
     assert first == second
 
 
-def test_an_overclaimer_never_shows_intermediate(client):
+def test_an_overclaimer_is_never_proven_by_the_engine(client):
+    """The engine's own state, not our card words: claim 0.95 on the 60 heaviest skills, replay so the priors see it,
+    miss every question, then no claimed skill may be proficiency_demonstrated (Proven = Intermediate)."""
     sid, w = "S026", world()
     old = w.store.profile(sid)
     goal = w.kg.goals[old.goal_id]
     top = sorted(goal.targets, key=lambda m: (-goal.weights.get(m, 1.0), m))[:60]
     try:
         w.store.update_profile(old.model_copy(update={"self_declared_skills": {m: 0.95 for m in top}}))
+        w.store.replay(sid)
         _reset_rapid(sid)
-        ids, last = _drive(client, sid)  # every answer a miss
+        ids, _ = _drive(client, sid)  # every answer a miss
         end = client.post(f"/api/engine2/{sid}/rapid-fire/next").json()
+        states = w.states(sid)
+        proven = [m for m in top if m in states and states[m].proficiency_demonstrated]
+        asked = {c["skill"] for c in end["cards"] if c["status"] == "Beginner"}
+        missed_proven = [m for m in asked if m in proven]
     finally:
         w.store.update_profile(old)
-    assert ids and end["cards"]
-    assert {c["status"] for c in end["cards"]} <= {"untested", "Beginner"}
-    tested = {c["skill"] for c in end["cards"] if c["status"] == "Beginner"}
-    assert len(tested) == len(ids)
+        w.store.replay(sid)
+    assert ids and {c["status"] for c in end["cards"]} <= {"untested", "Beginner"} and len(asked) == len(ids)
+    assert not missed_proven, f"a skill the student missed shows Proven: {missed_proven}"
+    assert not proven, f"claims alone proved skills in the engine (finding for tech-2): {proven[:5]}"
+
+
+def test_a_reset_leaves_no_stale_done_record(client):
+    _reset_rapid(DEV)
+    _drive(client, DEV)
+    client.post("/api/admin/reset")  # engine store back to version 1; our tables still say done at a newer version
+    n = client.post(f"/api/engine2/{DEV}/rapid-fire/next").json()
+    assert n["done"] is False and n["progress"]["asked"] == 0
 
 
 def test_a_wrong_question_id_is_refused(client):
