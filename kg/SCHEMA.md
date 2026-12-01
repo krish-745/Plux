@@ -261,3 +261,7 @@ SDE and AI share the CSE skill pool. External courses, books and web pages sit b
 - The text seed passes `scripts/anonymity-check.sh` before it is committed: notes can carry lecturer or institute names.
 
 **Releases (PRD v2 04f §5, 2026-12-01).** `build.py --release` writes `kg/releases/bank_vN.json` from `seed_data/kg` (`kg/release.py`): the bank sha, item counts per graph, source, format and trust tier, the gate report (G1 shape on every item, G4 for generated families whose key code computed, G3 where two blind solves agreed in `kg/<graph>/keys.json`; the other gates say "not built"), the 27 Nov go/no-go share per deep goal (units with 3 or more machine-checked items) and each item's difficulty band. It writes nothing when the bank sha equals the latest release.
+
+### Journey cards and anchors
+
+`kg/cards.json` defines the 53 journey cards, their levels and their CS2023 or ESCO anchors. An anchor counts when its match is exact or close: 45 of 53 cards (85%) are anchored, below the 90% bar. Loose matches are retained but do not count.
