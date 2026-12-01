@@ -34,3 +34,29 @@ def test_seed_load_stamps_trust(test_dsn):
     load_seed(c, SEED, only=["founder"], reset=True)  # a reload stamps again
     assert one("SELECT count(*) FROM kg_questions WHERE trust = 'machine-checked'") == machine
     c.close()
+
+
+def test_a_question_that_needs_a_figure_is_never_served(test_dsn):
+    psycopg = pytest.importorskip("psycopg")
+    from kb import db, retrieve
+    from kb.db import migrate
+    from load_pg import load_seed
+
+    c = psycopg.connect(test_dsn)
+    c.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public;")
+    migrate(c)
+    load_seed(c, SEED)
+    graph, skill, flagged = c.execute(
+        "SELECT n.graph, e.dst, q.id FROM kg_questions q JOIN kg_nodes n ON n.id = q.id"
+        " JOIN kg_edges e ON e.src = q.id AND e.type = 'tests' JOIN kg_nodes s ON s.id = e.dst AND s.graph = n.graph"
+        " WHERE q.needs_figure ORDER BY q.id LIMIT 1").fetchone()
+    c.commit()
+    db.use(c)
+    try:
+        served = lambda: {q["id"] for q in retrieve.questions_for(graph, skill, limit=1000, with_sources=False)}
+        assert flagged not in served()
+        c.execute("UPDATE kg_questions SET needs_figure = false WHERE id = %s", (flagged,))
+        assert flagged in served()  # the flag is the only thing that held it back
+    finally:
+        db.use(None)
+        c.close()
