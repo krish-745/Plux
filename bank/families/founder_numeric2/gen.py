@@ -1072,16 +1072,11 @@ SKILLS = {
     "fnd_jtbd_framework": (build_jtbd, ["top_outcome", "opp_score", "opp_score"]),
     "fnd_cold_outreach": (build_cold_outreach, ["deals", "emails_needed"]),
     "fnd_traction_story": (build_traction, ["cmgr", "ratio_nrr"]),
-    "fnd_market_segmentation": (build_segmentation, ["pick_segment", "viable_profit", "viable_profit"]),
     "fnd_picking_a_segment_personas": (build_personas, ["ev", "constrained"]),
     "fnd_a_first_version_onboarding": (build_onboarding, ["funnel", "lift"]),
-    "fnd_pain_vs_nice_to_have": (build_pain_vs_nice, ["pick_pain", "annual_cost", "annual_cost"]),
-    "fnd_competing_alternatives": (build_competing_alts, ["pick_alt", "tco_switch", "tco_switch"]),
-    "fnd_scoping_an_mvp": (build_scoping_mvp, ["mvp_days", "cut_days"]),
     "fnd_prioritising_roadmaps": (build_roadmaps, ["min_delay", "max_wsjf"]),
     "fnd_riskiest_assumption": (build_riskiest, ["ev_save", "risk_score"]),
     "fnd_assumption_mapping": (build_assumption_map, ["count", "days"]),
-    "fnd_early_adopters": (build_early_adopters, ["pick_adopter", "count_seats", "count_seats"]),
     "fnd_content_and_seo": (build_seo, ["seo_cac", "breakeven"]),
 }
 

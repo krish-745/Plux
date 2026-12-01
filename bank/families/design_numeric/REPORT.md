@@ -45,3 +45,9 @@ All skipped skills are qualitative, narrative, judgement-based, or recall-only w
 - `des_showing_uncertainty`: Qualitative UX patterns for communicating uncertainty.
 - `des_tool_and_capability_descriptions`: Tool-specific capability recall.
 - `des_working_in_a_design_tool_styles`: Tool workflow recall (tokens/styles math is already covered in `des_design_tokens`).
+
+## Dropped at tech-1 review (2026-12-01)
+
+Questions whose stem makes up its own pass/fail rule, so the answer needs no knowledge of the concept.
+
+Skills: des_building_palettes, des_size_and_weight, des_visual_hierarchy_proximity. Counts above that include them are superseded.

@@ -43,3 +43,9 @@ All skipped skills are qualitative, narrative, judgement-based, or lack a concep
 - `fnd_doing_things_that_don_t_scale`, `fnd_getting_users_communities`: Qualitative early-traction tactics and community building.
 - `fnd_job_statements`: Qualitative framing syntax (quantitative JTBD opportunity scoring is covered in `fnd_jtbd_framework`, and switching forces in `fnd_forces_of_progress_push_pull_anxiety_habit`).
 - `fnd_mvp_types_landing_page_concierge_wizard_of_oz`: MVP pattern classification/recall without computable stem data.
+
+## Dropped at tech-1 review (2026-12-01)
+
+Questions whose stem makes up its own pass/fail rule, so the answer needs no knowledge of the concept.
+
+Skills: fnd_market_segmentation, fnd_early_adopters, fnd_scoping_an_mvp, fnd_pain_vs_nice_to_have, fnd_competing_alternatives. Counts above that include them are superseded.
