@@ -264,4 +264,4 @@ SDE and AI share the CSE skill pool. External courses, books and web pages sit b
 
 ### Journey cards and anchors
 
-`kg/cards.json` defines the 53 journey cards, their levels and their CS2023 or ESCO anchors. An anchor counts when its match is exact or close: 45 of 53 cards (85%) are anchored, below the 90% bar. Loose matches are retained but do not count.
+`kg/cards.json` defines the 53 journey cards, their levels and their CS 2023 or ESCO anchors. An anchor counts when its match is exact or close: 45 of 53 cards (85%) are anchored, below the 90% bar. Loose matches are retained but do not count.

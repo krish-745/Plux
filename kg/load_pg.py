@@ -236,7 +236,7 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
         questions_r.append((it["id"], "question", "generated", it["format"], it["question_text"], diff.get(it["id"]), None))
         answers_r.append((it["id"], it.get("options"), it["answer"], it["solution"]))
         grading_r.append((it["id"], it.get("tolerance"), it.get("log_tolerance"), it.get("distractor_reasons"),
-                          it["checked_by"], json.dumps(it["source"]) if it.get("source") else None))
+                          it["checked_by"], json.dumps(it["source"]) if it.get("source") else None, it.get("signals")))
     for notes in nfiles.values():
         for n in notes:
             nodes.append((n["id"], "note", "internal"))
@@ -359,7 +359,7 @@ def load(conn, data, sources, reset=False):
     copy("kg_question_sources", ("question_id", "document_id", "exam", "year", "number", "marks", "paper_marks"),
          [(r[0], doc_of[r[1]], *r[2:]) for r in data["qsources"]])
     copy("kg_answers", ("question_id", "options", "answer", "solution"), data["answers"])
-    copy("kg_answer_grading", ("question_id", "tolerance", "log_tolerance", "distractor_reasons", "checked_by", "source"),
+    copy("kg_answer_grading", ("question_id", "tolerance", "log_tolerance", "distractor_reasons", "checked_by", "source", "signals"),
          data.get("grading", []))
     copy("kg_hints", ("question_id", "nudge", "step"), data.get("hints", []))
     copy("kg_notes", ("id", "name", "document_id", "pages", "note_text"), [(r[0], r[1], doc_of[r[2]], *r[3:]) for r in data["notes"]])
@@ -409,9 +409,9 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
      "question_id, sha256, exam, year, number, marks, paper_marks"),
     ("kg_answers", "SELECT question_id, options, answer, solution FROM kg_answers WHERE question_id IN {own} ORDER BY 1",
      "question_id, options, answer, solution"),
-    ("kg_answer_grading", "SELECT question_id, tolerance, log_tolerance, distractor_reasons, checked_by, source"
+    ("kg_answer_grading", "SELECT question_id, tolerance, log_tolerance, distractor_reasons, checked_by, source, signals"
                           " FROM kg_answer_grading WHERE question_id IN {own} ORDER BY 1",
-     "question_id, tolerance, log_tolerance, distractor_reasons, checked_by, source"),
+     "question_id, tolerance, log_tolerance, distractor_reasons, checked_by, source, signals"),
     ("kg_hints", "SELECT question_id, nudge, step FROM kg_hints WHERE question_id IN {own} ORDER BY 1",
      "question_id, nudge, step"),
     ("kg_notes", "SELECT n.id, n.name, d.sha256, n.pages, n.note_text FROM kg_notes n"

@@ -15,13 +15,13 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "AL",
         "label": "Algorithmic Foundations",
         "match": "close"
       },
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "SDF",
         "label": "Software Development Fundamentals",
         "match": "close"
@@ -44,13 +44,13 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "AL",
         "label": "Algorithmic Foundations",
         "match": "close"
       },
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "SDF",
         "label": "Software Development Fundamentals",
         "match": "close"
@@ -73,7 +73,7 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "AL",
         "label": "Algorithmic Foundations",
         "match": "close"
@@ -97,13 +97,13 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "AL",
         "label": "Algorithmic Foundations",
         "match": "close"
       },
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "MSF",
         "label": "discrete mathematics",
         "match": "close"
@@ -125,7 +125,7 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "OS",
         "label": "Operating Systems",
         "match": "close"
@@ -147,7 +147,7 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "DM",
         "label": "Data Management",
         "match": "exact"
@@ -169,7 +169,7 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "NC",
         "label": "Networking and Communication",
         "match": "exact"
@@ -198,7 +198,7 @@
         "match": "close"
       },
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "SE",
         "label": "Software Engineering",
         "match": "close"
@@ -220,7 +220,7 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "SE",
         "label": "Software Engineering",
         "match": "close"
@@ -243,7 +243,7 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "AL",
         "label": "Algorithmic Foundations",
         "match": "close"
@@ -266,13 +266,13 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "AL",
         "label": "Algorithmic Foundations",
         "match": "close"
       },
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "SE",
         "label": "Software Engineering",
         "match": "loose"
@@ -296,7 +296,7 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "MSF",
         "label": "Mathematical and Statistical Foundations",
         "match": "close"
@@ -320,7 +320,7 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "MSF",
         "label": "Mathematical and Statistical Foundations",
         "match": "close"
@@ -343,7 +343,7 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "MSF",
         "label": "Mathematical and Statistical Foundations",
         "match": "close"
@@ -365,7 +365,7 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "AI",
         "label": "machine learning",
         "match": "close"
@@ -387,7 +387,7 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "AI",
         "label": "machine learning",
         "match": "close"
@@ -409,7 +409,7 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "AI",
         "label": "machine learning",
         "match": "close"
@@ -638,7 +638,7 @@
         "match": "loose"
       },
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "SE",
         "label": "Software Engineering",
         "match": "loose"
@@ -688,7 +688,7 @@
         "match": "close"
       },
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "HCI",
         "label": "Human-Computer Interaction",
         "match": "close"
@@ -710,7 +710,7 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "HCI",
         "label": "Human-Computer Interaction",
         "match": "close"
@@ -732,7 +732,7 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "HCI",
         "label": "accessibility",
         "match": "close"
@@ -766,7 +766,7 @@
         "match": "close"
       },
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "HCI",
         "label": "Human-Computer Interaction",
         "match": "close"
@@ -921,7 +921,7 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "MSF",
         "label": "discrete mathematics, probability",
         "match": "close"
@@ -943,7 +943,7 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "MSF",
         "label": "Mathematical and Statistical Foundations",
         "match": "loose"
@@ -987,7 +987,7 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "MSF",
         "label": "probability",
         "match": "close"
@@ -1037,7 +1037,7 @@
         "match": "exact"
       },
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "HCI",
         "label": "Human-Computer Interaction",
         "match": "close"
@@ -1065,7 +1065,7 @@
         "match": "close"
       },
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "HCI",
         "label": "Human-Computer Interaction",
         "match": "close"
@@ -1197,43 +1197,43 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "AL",
         "label": "Algorithmic Foundations",
         "match": "close"
       },
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "OS",
         "label": "Operating Systems",
         "match": "close"
       },
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "DM",
         "label": "Data Management",
         "match": "close"
       },
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "NC",
         "label": "Networking and Communication",
         "match": "close"
       },
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "FPL",
         "label": "Fundamentals of Programming Languages",
         "match": "close"
       },
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "AR",
         "label": "Architecture and Organization",
         "match": "close"
       },
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "MSF",
         "label": "Mathematical and Statistical Foundations",
         "match": "close"
@@ -1255,7 +1255,7 @@
     },
     "anchors": [
       {
-        "standard": "CS2023",
+        "standard": "CS 2023",
         "code": "MSF",
         "label": "Mathematical and Statistical Foundations",
         "match": "close"

@@ -3565,6 +3565,12 @@ def generate(seed=0):
                         items.append(it)
                         break
                     salt += 1
+    for it in items:
+        if it['format'] == 'mcq' and it['tests'][0]['skill'] == 'c_type_conversion':
+            it['signals'] = ['c_data_types' if reason in (
+                'assumed (double)a / b casts after integer division',
+                'assumed a / b yields floating-point division because x is double') else None
+                for reason in it['distractor_reasons']]
     return items
 
 

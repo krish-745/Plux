@@ -17,6 +17,17 @@ def test_a_good_mcq_item_passes():
     assert check_item(it) == []
 
 
+def test_signals_must_be_wrong_options_and_direct_prerequisites():
+    it = dict(BASE, format="mcq", options=["a", "b", "c", "d"], answer="A",
+              distractor_reasons=["", "wrong", "wrong", "wrong"],
+              tests=[{"skill": "cache_mapping", "w": 1}], signals=[None, "cache_basics", None, None])
+    assert check_item(it) == []
+    for signals in ([None, "no_such_skill", None, None], ["cache_basics", None, None, None],
+                    [None, "cache_mapping", None, None], [None], [None, [], None, None]):
+        assert any("signals" in error for error in check_item(dict(it, signals=signals)))
+    assert any("signals" in error for error in check_item(dict(BASE, signals=[None] * 4)))
+
+
 def test_bad_items_are_caught():
     assert check_item(dict(BASE, answer_value=0.5))  # answer_value disagrees
     assert check_item(dict(BASE, tests=[{"skill": "no_such_skill", "w": 1}]))

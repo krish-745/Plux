@@ -406,6 +406,10 @@ def generate(seed=0):
                          solution=f'Carry out adjacent comparisons left to right twice.\nThe resulting array is {correct}.',
                          tests=[dict(skill='bubble_sort',w=1)], difficulty_parts=dict(concepts=2,length=2,insight=2,calculation=2),
                          difficulty_raw=8, checked_by='independent test simulation'))
+    for row in rows:
+        if row['format'] == 'mcq' and row['tests'][0]['skill'] == 'cache_mapping':
+            row['signals'] = ['cache_basics' if reason == 'Treats the byte address itself as the block number.' else None
+                              for reason in row['distractor_reasons']]
     return rows
 
 

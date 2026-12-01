@@ -30,6 +30,14 @@ def leaf_skills(graph: str = "cs") -> frozenset:
     return frozenset(ids)
 
 
+@cache
+def prerequisites(graph: str) -> frozenset:
+    graphs = (graph, "common") if graph in ("cs", "me", "econ") else (graph,)
+    return frozenset((e["src"], e["dst"]) for g in graphs
+                     for e in json.loads((ROOT / "seed_data" / "kg" / g / "kg_edges.json").read_text(encoding="utf-8"))
+                     if e["type"] == "requires")
+
+
 def band(raw: int) -> str:
     return "easy" if raw <= 7 else "medium" if raw <= 11 else "hard"
 
@@ -66,6 +74,16 @@ def check_item(it: dict) -> list[str]:
     if not 1 <= len(tests) <= 4 or sum(t.get("w", 0) for t in tests) > 1 + 1e-9:
         e.append("tests: 1 to 4 skills, weights summing to at most 1")
     e += [f"unknown skill {t.get('skill')}" for t in tests if t.get("skill") not in leaf_skills(graph_of(it.get("family")))]
+    if "signals" in it:
+        signals = it["signals"]
+        if it.get("format") != "mcq" or not isinstance(signals, list) or len(signals) != 4:
+            e.append("signals: MCQ only, four entries in option order")
+        else:
+            edges = prerequisites(graph_of(it.get("family")))
+            for i, signal in enumerate(signals):
+                if signal is not None and (not isinstance(signal, str) or
+                    it.get("answer") == "ABCD"[i] or not any((t.get("skill"), signal) in edges for t in tests)):
+                    e.append(f"signals: option {'ABCD'[i]} must name a direct prerequisite of a tested skill")
     parts = it.get("difficulty_parts") or {}
     if set(parts) != set(PARTS) or any(not 1 <= parts[k] <= 4 for k in parts) or sum(parts.values()) != it.get("difficulty_raw"):
         e.append("difficulty_parts: the four criteria, each 1 to 4, summing to difficulty_raw")

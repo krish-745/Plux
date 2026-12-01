@@ -148,6 +148,9 @@ def generate(seed=0):
                     item['options'] = [str(v) for v, _ in entries]
                     item['distractor_reasons'] = [reason for _, reason in entries]
                     item['answer'] = 'ABCD'[next(i for i, (_, reason) in enumerate(entries) if not reason)]
+                    if kind == 2:
+                        item['signals'] = ['c_pointer_arithmetic' if reason == 'omitted the final pointer offset' else None
+                                           for _, reason in entries]
                 items.append(item)
     return items
 
