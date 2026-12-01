@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 
 from ortools.sat.python import cp_model
 
+from experiments.prototype_1 import transcript_rules
 from experiments.prototype_1.graph import Goal, KnowledgeGraph, fixed_load
 from experiments.prototype_1.rules import DEFAULT_RULES
 from experiments.prototype_1.schemas import SkillKTState, StudentProfile
@@ -241,6 +242,7 @@ class _Model:
         cap = rules.get("max_credits_per_sem", DEFAULT_RULES["max_credits_per_sem"])
         for s in sems:
             limit = profile.next_sem_credit_headroom if s == profile.current_semester else cap
+            limit = transcript_rules.extra_credit_limit(profile, limit)  # T043: no overload near the CGPA floor
             if limit is None:  # no institute cap set (real-data path until the ordinances are added)
                 continue
             # extra credits only: the programme's own courses do not use the headroom
@@ -262,7 +264,7 @@ class _Model:
                 tenths += sum(round(kg.courses[c].weekly_workload_hrs * 10) * left[c] for c in home)
                 m.Add(tenths + round(fx_hr * 10) <= round(hrs_cap * 10)).OnlyEnforceIf(group(f"CONTACT_HOURS_CAP_S{s}"))
         electives = [c for c in cands if kg.courses[c].course_type == "Open_Elective" and c not in own]
-        m.Add(sum(x[c, s] for c in electives for s in sems) <= profile.remaining_open_electives).OnlyEnforceIf(
+        m.Add(sum(x[c, s] for c in electives for s in sems) <= transcript_rules.open_elective_limit(profile)).OnlyEnforceIf(
             group("OPEN_ELECTIVE_SLOTS")
         )
         slots: dict[str, list[str]] = {}

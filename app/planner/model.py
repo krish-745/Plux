@@ -15,6 +15,7 @@ from ortools.sat.python import cp_model
 
 from app.llm.schemas import RuleKind
 from app.planner.problem import Problem
+from app.planner.transcript_config import CONFIG
 
 Pair = tuple[str, int]
 
@@ -22,7 +23,7 @@ Pair = tuple[str, int]
 @dataclass(frozen=True)
 class Group:
     name: str
-    kind: str  # rule | prereq | core | milestone | hours_cap | keep
+    kind: str  # rule | prereq | core | milestone | hours_cap | keep | headroom
     detail: str
     relaxable: bool
     data: dict[str, Any]
@@ -193,9 +194,57 @@ def keep_groups(p: Problem) -> list[Group]:
     return groups
 
 
+def headroom_groups(p: Problem) -> list[Group]:
+    """Near the CGPA floor: no overload and fewer electives (T043). Absent above floor + margin, so students
+    who are not near it get the same plan as before. A student may ask for an exception, hence relaxable."""
+    if not p.near_floor:
+        return []
+    why = f"CGPA {p.cgpa} is within {CONFIG.near_floor_margin} of the floor {p.floor}"
+    elective = {c for c, info in p.courses.items() if not info.is_core}
+    cap, n = CONFIG.normal_load_credits, CONFIG.max_electives_near_floor
+
+    def no_overload(b: Built, lit: Any) -> None:
+        for t in b.p.terms:
+            b.model.Add(sum(p.courses[c].credits * b.x[(c, t)] for c, _ in b.term_pairs(t)) <= cap).OnlyEnforceIf(lit)
+
+    def few_electives(b: Built, lit: Any) -> None:
+        for t in b.p.terms:
+            b.model.Add(sum(b.x[(c, t)] for c, _ in b.term_pairs(t) if c in elective) <= n).OnlyEnforceIf(lit)
+
+    return [
+        Group("headroom:no_overload", "headroom", f"At most {cap} credits a term ({why})", True,
+              {"value": cap, "cgpa": p.cgpa, "floor": p.floor}, no_overload),
+        Group("headroom:electives", "headroom", f"At most {n} elective a term ({why})", True,
+              {"value": n, "cgpa": p.cgpa, "floor": p.floor}, few_electives),
+    ]
+
+
+def budget_groups(p: Problem) -> list[Group]:
+    """The credits lever: a ceiling on credits and on elective slots over the whole window."""
+    groups = []
+    if p.credit_budget is not None:
+        n = p.credit_budget
+
+        def credits_cap(b: Built, lit: Any) -> None:
+            b.model.Add(sum(p.courses[c].credits * v for (c, _), v in sorted(b.x.items())) <= n).OnlyEnforceIf(lit)
+
+        groups.append(Group("budget:credits", "budget", f"At most {n} credits in the window", True,
+                            {"value": n}, credits_cap))
+    if p.elective_budget is not None:
+        m = p.elective_budget
+
+        def elective_cap(b: Built, lit: Any) -> None:
+            b.model.Add(sum(v for (c, _), v in sorted(b.x.items()) if not p.courses[c].is_core) <= m
+                        ).OnlyEnforceIf(lit)
+
+        groups.append(Group("budget:electives", "budget", f"At most {m} elective slots in the window", True,
+                            {"value": m}, elective_cap))
+    return groups
+
+
 def all_groups(p: Problem) -> list[Group]:
     return [*(rule_group(p, r) for r in p.rules), hours_cap_group(p), *core_groups(p), *prereq_groups(p),
-            *milestone_groups(p), *keep_groups(p)]
+            *milestone_groups(p), *keep_groups(p), *headroom_groups(p), *budget_groups(p)]
 
 
 # --- build ---------------------------------------------------------------------------------------

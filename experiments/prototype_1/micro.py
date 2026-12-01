@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 
-from experiments.prototype_1 import settings
+from experiments.prototype_1 import settings, transcript_rules
 from experiments.prototype_1.graph import Goal, KnowledgeGraph
 from experiments.prototype_1.kt_engine import GATE_N, MISS_RESET_AT
 from experiments.prototype_1.rules import DEFAULT_RULES, T3_UNLOCK_MODES
@@ -379,9 +379,12 @@ def build_week(
             if k in waiting and not bridge_due(states[k]):
                 held.append({"micro": k, "waiting_on": waiting[k]})
                 continue
-            b = bridge(k, kg, states[k]) if bridge_due(states[k]) else bundle(k, kg, profile, reason)
+            due = bridge_due(states[k])
+            b = bridge(k, kg, states[k]) if due else bundle(k, kg, profile, reason)
             if reason == "COURSE_PATH":
                 b["course"] = serves[k]
+                if not due:  # T043: the prerequisites' grades change the time, never the check
+                    b = transcript_rules.scale_bundle(b, *transcript_rules.lesson_pct(serves[k], kg, profile))
             mins = sum(i["minutes"] for i in b["items"])
             if used - start + mins > cap or not add(k, b):
                 deferred.append(k)
