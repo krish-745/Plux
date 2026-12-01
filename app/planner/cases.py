@@ -112,7 +112,8 @@ def no_plan_yet(session: Session, student_id: str, goal_ids: list[str] | None = 
     if session.scalars(select(Plan).where(Plan.student_id == student_id)).first() is not None:
         return None
     step = ({"action": "build_plan", "goal_ids": goal_ids, "say": "Build your first plan for this goal."}
-            if goal_ids else {"action": "choose_goal", "say": "Pick the goal you are aiming at; the plan starts there."})
+            if goal_ids else {"action": "choose_goal", "say": "Pick the goal you are aiming at; the plan starts there."}
+            )
     return {"status": "no_plan_yet", "say": "You have no plan yet.", "first_step": step}
 
 
@@ -209,7 +210,8 @@ def apply_edit(session: Session, graph: GraphStore, req: PlanRequest, edit: Edit
 
 def _credits(session: Session, graph: GraphStore, req: PlanRequest, edit: Credits,
              base: PlanContent) -> LeverResult | tuple[PlanContent, str]:
-    asked = {"credits": (edit.remaining_credits, MIN_CREDITS_ROW), "electives": (edit.elective_slots, MIN_ELECTIVES_ROW)}
+    asked = {"credits": (edit.remaining_credits, MIN_CREDITS_ROW),
+             "electives": (edit.elective_slots, MIN_ELECTIVES_ROW)}
     words = []
     for name, (value, row_kind) in asked.items():
         if value is None:
@@ -237,7 +239,10 @@ def _credits(session: Session, graph: GraphStore, req: PlanRequest, edit: Credit
 
 
 def _cost(old: PlanContent, new: PlanContent) -> str:
-    lost = sorted({s for g in old.coverage for s in g.covered_by_plan} - {s for g in new.coverage for s in g.covered_by_plan})
+    def covered(plan: PlanContent) -> set[str]:
+        return {s for g in plan.coverage for s in g.covered_by_plan}
+
+    lost = sorted(covered(old) - covered(new))
     credits = sum(i.credits for i in old.items) - sum(i.credits for i in new.items)
     bits = [f"{credits} fewer credits"] if credits else []
     if lost:
