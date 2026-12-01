@@ -608,11 +608,29 @@ def _instr(t: Turn, base: str) -> str:
     return f"{base} {LISTENING}" + (f" {ROMAN_ONLY}" if roman else "")
 
 
-def _bad(sentence: str, facts: dict, item_id: str | None) -> list[str]:
-    bad = N.check(re.sub(r"(\d),(\d{3})\b", r"\1\2", sentence), facts)
+def _bad(sentence: str, facts: dict, item_id: str | None, *, seen: dict | None = None) -> list[str]:
+    """The checks on one sentence (llm_v2_a.md §2): numbers and codes against the facts plus `seen` (what else the
+    model was shown: seen_facts), then the leak check while a question is open."""
+    known = {**facts, "seen": seen} if seen else facts
+    bad = N.check(re.sub(r"(\d),(\d{3})\b", r"\1\2", sentence), known)
     if not bad and item_id:
         bad = leak(sentence, item_id)
     return bad
+
+
+def seen_facts(w: World, t: Turn) -> dict:
+    """What the model saw beyond the handler's facts, for _bad(seen=...): the screen (focus_of) and the open
+    proposals. Build it once per turn; a number the model read there is not an invented one."""
+    from prototype.api import proposals
+
+    out: dict = {"on_screen": _focus(w, t)}
+    try:
+        lines = proposals.lines_for_context(w, t.sid)
+    except Exception:  # noqa: BLE001
+        lines = []
+    if lines:
+        out["open_proposals"] = lines
+    return out
 
 
 def _focus(w: World, t: Turn) -> dict:
@@ -891,14 +909,98 @@ def change_reply_from(t: Turn, c: dict, out: dict) -> dict:
     return r
 
 
+@dataclass
+class OpenItem:
+    """What the leak check knows about the open question: the answer's labels (letters and option text for an MCQ,
+    the answer's parts otherwise), every option, and the words the question itself uses (its text and stem: our
+    stand-in for the PRD's `open_item.rule`). Built in code; never sent to the model."""
+    labels: list[str]
+    options: list[str]
+    rule: str
+
+
+LONG_LABEL = 4
+POINTER = r"\b(?:answer|correct|right (?:one|option|answer)|it'?s|it is|goes|pick|choose|select|should be)\b[^.]{0,40}"
+
+
+def _word(label: str) -> str:
+    """`label` as a whole word, even when it starts or ends with a symbol ("O(n)", "-3"). A one-letter capital (an
+    option letter) matches only as a capital, so "it's a" never reads as option A."""
+    body = re.escape(label)
+    if re.fullmatch(r"[A-H]", label):
+        body = f"(?-i:{body})"
+    return rf"(?<![\w.]){body}(?!\w|\.\d)"
+
+
+def _norm_text(s: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"(\d),(\d{3})\b", r"\1\2", s)).strip()
+
+
+def _options_named(sentence: str, options: list[str]) -> set[int]:
+    """Indexes of the options a sentence names: by their own words (a longer option's match hides a shorter one
+    inside it), or by letter written as "option B" or "(B)"."""
+    named: set[int] = set()
+    taken: list[tuple[int, int]] = []
+    for i in sorted(range(len(options)), key=lambda j: -len(options[j])):
+        o = _norm_text(options[i]).strip(".")
+        if not o:
+            continue
+        for m in re.finditer(_word(o), sentence, re.I):
+            if not any(a <= m.start() and m.end() <= b for a, b in taken):
+                named.add(i)
+                taken.append(m.span())
+    for m in re.finditer(r"\boption\s+([A-H])\b|\(([A-H])\)", sentence, re.I):
+        i = "ABCDEFGH".index((m.group(1) or m.group(2)).upper())
+        if i < len(options):
+            named.add(i)
+    return named
+
+
+def leak_in(sentence: str, item: OpenItem) -> list[str]:
+    """The PRD leak rule (llm_v2_a.md §2, validators) for one sentence while a question is open. One change, decided
+    2026-12-01 (D5, gold rows L21 to L25): a sentence that lists two or more options may contain the right option's
+    text; only a pointer at it, or naming it alone, blocks."""
+    s = _norm_text(sentence)
+    rule = _norm_text(item.rule)
+    named = _options_named(s, item.options) if len(item.options) > 1 else set()
+    option_texts = {_norm_text(o).strip(".").lower() for o in item.options}
+    bad: list[str] = []
+    for label in (_norm_text(x).strip(".") for x in item.labels):
+        if not label:
+            continue
+        in_rule = bool(re.search(_word(label), rule, re.I))
+        listed = len(named) > 1 and label.lower() in option_texts
+        if len(label) >= LONG_LABEL and not in_rule and not listed:
+            if re.search(_word(label), s, re.I):
+                bad.append(f"answer leak: {label}")
+        elif re.search(POINTER + _word(label), s, re.I):
+            bad.append(f"answer leak: points at {label}")
+    if len(named) == 1:
+        bad.append("answer leak: one option")
+    return bad
+
+
+def open_item(item_id: str) -> OpenItem | None:
+    """The open question as an OpenItem, from its stored key (item_reveal) and public text (item_public). An answer
+    part written "B. Kruskal's" gives two labels, the letter and the text."""
+    pub = kg_read.item_public(item_id)
+    ans = (kg_read.item_reveal(item_id).get("answer") or "").strip()
+    if pub is None or not ans:
+        return None
+    labels: list[str] = []
+    for part in (p.strip() for p in ans.split(";")):
+        m = re.match(r"([A-H])\.\s*(.*)", part, re.S)
+        labels += [m.group(1), m.group(2).strip()] if m else [part]
+    rule = " ".join(x for x in (pub.get("text"), pub.get("stem")) if x)
+    return OpenItem(labels=[x for x in labels if x], options=list(pub.get("options") or []), rule=rule)
+
+
 def leak(text: str, item_id: str) -> list[str]:
-    """Block a reply that gives away the open question's answer."""
-    rev = kg_read.item_reveal(item_id)
-    ans = (rev.get("answer") or "").strip()
-    if not ans:
+    """Block a reply that gives away the open question's answer: every sentence through leak_in."""
+    item = open_item(item_id)
+    if item is None:
         return []
-    core = re.sub(r"^[A-H]\.\s*", "", ans.split(";")[0]).strip().lower()
-    return ["answer leak"] if len(core) >= 3 and core in text.lower() else []
+    return [b for s in stream.split_all(text) for b in leak_in(s, item)]
 
 
 # ---------------- 6. reply, 7. emit ----------------
