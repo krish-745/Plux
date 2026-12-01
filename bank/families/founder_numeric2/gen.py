@@ -348,63 +348,49 @@ def build_channel(rng, kind, _):
                     solution=f"CAC_A=${_num(cac1,2)}, CAC_B=${_num(cac_b,2)}; higher LTV - CAC = ${ans}.")
 
 
-# ---------------------------------------------------------------- 6. fnd_follow_ups
-def build_followups(rng, kind, _):
+# ---------------------------------------------------------------- 6. fnd_jtbd_framework
+def build_jtbd(rng, kind, _):
     tier = rng.choice(["easy", "medium", "hard"])
-    r1 = rng.choice([0.10, 0.15, 0.20])
-    r2 = rng.choice([0.10, 0.20, 0.25])
-    r3 = rng.choice([0.10, 0.15, 0.20]) if tier == "hard" else 0.0
-    rates = [r1, r2] + ([r3] if r3 > 0 else [])
-    if kind == "cum_rate":
-        # Cumulative reply rate = 1 - prod(1 - r_i)
-        p_none = Fraction(1)
-        for r in rates:
-            p_none *= (1 - Fraction(str(r)))
-        cum1 = (1 - p_none) * 100
-        # Sequential on 1000 prospects
-        rem, replied = Fraction(1000), Fraction(0)
-        for r in rates:
-            got = rem * Fraction(str(r))
-            replied += got
-            rem -= got
-        cum2 = replied / 10
-        if cum1 != cum2:
+    if kind == "opp_score":
+        imp = rng.randint(5, 10)
+        sat = rng.randint(1, 9)
+        s1 = imp + max(imp - sat, 0)
+        s2 = (2 * imp - sat) if imp > sat else imp
+        if s1 != s2:
             return None
-        ans = _num(cum1, 2)
-        r_str = ", ".join(f"{int(r*100)}% on touch {idx+1}" for idx, r in enumerate(rates))
-        text = (f"An outreach sequence sends follow-ups only to non-responders, with reply rates among recipients of {r_str}. "
-                f"What is the cumulative reply rate (%) across the sequence? Round to 2 decimal places.")
-        parts = _parts(1, 1, 2, 2) if tier == "easy" else _parts(2, 2, 2, 2) if tier == "medium" else _parts(3, 3, 3, 3)
-        wrongs = [(_num(sum(rates) * 100, 2), "Adds the percentages directly instead of applying them to remaining non-responders."),
-                  (_num(p_none * 100, 2), "Reports the non-responder percentage instead of cumulative replies."),
-                  (_num(rates[0] * 100, 2), "Uses only the first touch rate."),
-                  (_num(ans - 2.0, 2), "Arithmetic slip.")]
-        return dict(text=text, answer=ans, tol=0.02, parts=parts, wrongs=wrongs, by="complement product vs 1000-cohort sim",
-                    solution=f"Non-responders = prod(1 - r_i) = {float(p_none):.4f}; cumulative reply rate = {ans}%.")
+        ans = s1
+        text = (f"Under the JTBD Opportunity Score formula Opportunity = Importance + max(Importance - Satisfaction, 0) "
+                f"(on 1-10 scales), a customer outcome has Importance = {imp} and Satisfaction = {sat}. "
+                f"What is its Opportunity Score?")
+        parts = _parts(1, 1, 1, 1) if tier == "easy" else _parts(2, 2, 2, 2) if tier == "medium" else _parts(3, 2, 3, 2)
+        wrongs = [(imp + (imp - sat) if imp < sat else imp + sat, "Forgets the max(..., 0) floor or adds Satisfaction."),
+                  (max(imp - sat, 0), "Computes only the gap without adding Importance."),
+                  (imp + sat, "Adds Importance and Satisfaction directly."),
+                  (s1 + 2, "Arithmetic slip.")]
+        return dict(text=text, answer=ans, parts=parts, wrongs=wrongs, by="max-gap formula vs piecewise check",
+                    solution=f"{imp} + max({imp} - {sat}, 0) = {ans}.")
     else:
-        n = rng.choice([200, 400, 500, 1000])
-        rem, total = Fraction(n), Fraction(0)
-        for r in rates:
-            got = rem * Fraction(str(r))
-            total += got
-            rem -= got
-        p_none = Fraction(1)
-        for r in rates:
-            p_none *= (1 - Fraction(str(r)))
-        total2 = n * (1 - p_none)
-        if total != total2:
+        # Table of 4 outcomes, pick the highest Opportunity Score
+        rows = []
+        for idx in range(4):
+            imp = rng.randint(6, 10)
+            sat = rng.randint(2, 9)
+            rows.append((f"Outcome {chr(65+idx)}", imp, sat, imp + max(imp - sat, 0)))
+        scores = [r[3] for r in rows]
+        if scores.count(max(scores)) != 1:
             return None
-        ans = _num(total, 1)
-        r_str = ", ".join(f"{int(r*100)}% on touch {idx+1}" for idx, r in enumerate(rates))
-        text = (f"You contact {n} prospects and follow up only with non-responders: reply rates are {r_str}. "
-                f"How many total replies do you expect across all touches? Round to 1 decimal place.")
-        parts = _parts(1, 1, 2, 2) if tier == "easy" else _parts(2, 2, 2, 2) if tier == "medium" else _parts(3, 3, 3, 3)
-        wrongs = [(_num(n * sum(rates), 1), "Applies every touch's rate to the full N instead of non-responders."),
-                  (_num(n * r1, 1), "Counts only the first touch."),
-                  (_num(n - total, 1), "Reports remaining non-responders instead of replies."),
-                  (_num(total + 10, 1), "Arithmetic error.")]
-        return dict(text=text, answer=ans, tol=0.1, parts=parts, wrongs=wrongs, by="stepwise non-responder vs 1-prod",
-                    solution=f"Sequential replies sum to {ans} out of {n}.")
+        best1 = max(rows, key=lambda r: r[3])[0]
+        best2 = rows[scores.index(max(scores))][0]
+        if best1 != best2:
+            return None
+        ans = best1
+        tbl = "; ".join(f"{n}: Imp={i}, Sat={s}" for n, i, s, _ in rows)
+        text = (f"Using the JTBD Opportunity Score = Importance + max(Importance - Satisfaction, 0), evaluate four outcomes: "
+                f"{tbl}. Which outcome is the top underserved opportunity?")
+        parts = _parts(1, 2, 1, 2) if tier == "easy" else _parts(2, 2, 2, 2) if tier == "medium" else _parts(3, 3, 3, 3)
+        wrongs = [(n, "Has a lower JTBD Opportunity Score.") for n, _, _, _ in rows if n != ans]
+        return dict(text=text, answer=ans, mcq_only=True, parts=parts, wrongs=wrongs, by="max-key vs index-max",
+                    solution=f"Opportunity scores are { {n: sc for n, _, _, sc in rows} }; highest is {ans}.")
 
 
 # ---------------------------------------------------------------- 7. fnd_cold_outreach
@@ -522,52 +508,55 @@ def build_traction(rng, kind, _):
 # ---------------------------------------------------------------- 9. fnd_market_segmentation
 def build_segmentation(rng, kind, _):
     tier = rng.choice(["easy", "medium", "hard"])
-    pop = rng.choice([100000, 200000, 500000])
-    f1 = rng.choice([0.2, 0.25, 0.4, 0.5])
-    f2 = rng.choice([0.1, 0.2, 0.25, 0.3])
-    f3 = rng.choice([0.2, 0.5]) if tier == "hard" else 1.0
-    seg1 = Fraction(pop) * Fraction(str(f1)) * Fraction(str(f2)) * Fraction(str(f3))
-    cur = Fraction(pop) * Fraction(str(f1))
-    cur *= Fraction(str(f2))
-    cur *= Fraction(str(f3))
-    if seg1 != cur:
-        return None
-    if kind == "count":
-        ans = _num(seg1, 0)
-        f3_txt = f", and {int(f3*100)}% of those have budget" if f3 < 1.0 else ""
-        text = (f"A region has {pop} businesses. {int(f1*100)}% are in logistics; of those, {int(f2*100)}% have fleet sizes "
-                f"above 20 vehicles{f3_txt}. How many businesses are in this target segment?")
-        parts = _parts(1, 1, 1, 2) if tier == "easy" else _parts(2, 2, 2, 2) if tier == "medium" else _parts(3, 3, 3, 3)
-        wrongs = [(_num(pop * f1, 0), "Stops after the first filter."),
-                  (_num(pop * (f1 + f2) / 2, 0), "Averages the filter percentages instead of multiplying."),
-                  (_num(seg1 * 2, 0), "Doubles the segment size."),
-                  (_num(seg1 / 2, 0), "Halves the segment size.")]
-        return dict(text=text, answer=ans, parts=parts, wrongs=wrongs, by="product vs sequential filter",
-                    solution=f"{pop} * {f1} * {f2}" + (f" * {f3}" if f3 < 1 else "") + f" = {ans}.")
-    else:
-        # Compare two segments' expected annual revenue
-        arpu_a = rng.choice([400, 500, 600])
-        conv_a = rng.choice([0.05, 0.10])
-        rev_a = seg1 * Fraction(str(conv_a)) * arpu_a
-        seg_b = Fraction(pop) * Fraction(str(f2)) * Fraction(str(f1)) * Fraction("0.5")
-        arpu_b = arpu_a * 2
-        conv_b = conv_a
-        rev_b = seg_b * Fraction(str(conv_b)) * arpu_b
-        diff1 = abs(rev_a - rev_b)
-        diff2 = abs(float(rev_a) - float(rev_b))
-        if abs(float(diff1) - diff2) > 1e-6:
+    min_tam = rng.choice([200, 300, 400])  # $k
+    if kind == "pick_segment":
+        # 4 segments: Homogeneous?, Accessible?, TAM ($k), LTV/CAC ratio >= 3
+        cands = [
+            ("Segment A", True, True, min_tam + rng.choice([100, 150, 200]), rng.choice([3.5, 4.0, 4.5]), True),
+            ("Segment B", False, True, min_tam + 300, 5.0, False),       # fails Homogeneous
+            ("Segment C", True, False, min_tam + 250, 4.2, False),       # fails Accessible
+            ("Segment D", True, True, min_tam - 50, 4.0, False),         # fails Substantial TAM
+        ]
+        if tier == "hard":
+            cands[3] = ("Segment D", True, True, min_tam + 100, 2.2, False)  # fails LTV/CAC >= 3
+        def ok(hom, acc, tam, ltv_cac):
+            return hom and acc and tam >= min_tam and ltv_cac >= 3.0
+        v1 = [n for n, hom, acc, tam, lc, _ in cands if ok(hom, acc, tam, lc)]
+        v2 = [n for n, _, _, _, _, flag in cands if flag]
+        if len(v1) != 1 or v1 != v2:
             return None
-        ans = _num(diff1, 0)
-        text = (f"Segment A has {int(seg1)} companies with {int(conv_a*100)}% expected capture and ${arpu_a} ACV. "
-                f"Segment B has {int(seg_b)} companies with {int(conv_b*100)}% expected capture and ${arpu_b} ACV. "
-                f"What is the absolute difference in expected annual revenue (in dollars) between the two segments?")
-        parts = _parts(1, 2, 1, 2) if tier == "easy" else _parts(2, 2, 2, 3) if tier == "medium" else _parts(3, 3, 3, 3)
-        wrongs = [(_num(max(rev_a, rev_b), 0), "Reports the larger segment's revenue instead of the difference."),
-                  (_num(rev_a + rev_b, 0), "Sums both segments instead of subtracting."),
-                  (_num(abs(seg1 * arpu_a - seg_b * arpu_b), 0), "Forgets to multiply by the capture rate."),
-                  (_num(ans + 10000, 0), "Arithmetic error.")]
-        return dict(text=text, answer=ans, parts=parts, wrongs=wrongs, by="Fraction rev diff vs float diff",
-                    solution=f"Rev A = ${int(rev_a)}, Rev B = ${int(rev_b)}; difference = ${ans}.")
+        ans = v1[0]
+        rng.shuffle(cands)
+        tbl = "; ".join(f"{n}: Homogeneous={'Yes' if h else 'No'}, Accessible={'Yes' if a else 'No'}, TAM=${t}k, LTV/CAC={lc}x"
+                        for n, h, a, t, lc, _ in cands)
+        text = (f"A segmentation gate requires ALL four criteria: Homogeneous need = Yes, Accessible channel = Yes, "
+                f"Substantial TAM >= ${min_tam}k, and LTV/CAC >= 3.0x. Candidates: {tbl}. "
+                f"Which segment passes the segmentation gate?")
+        parts = _parts(1, 2, 1, 1) if tier == "easy" else _parts(2, 2, 2, 2) if tier == "medium" else _parts(3, 3, 3, 2)
+        wrongs = [(n, "Fails one of the four segmentation viability criteria.") for n, _, _, _, _, _ in cands if n != ans]
+        return dict(text=text, answer=ans, mcq_only=True, parts=parts, wrongs=wrongs, by="4-gate filter vs flag",
+                    solution=f"Only {ans} satisfies Homogeneous=Yes, Accessible=Yes, TAM >= ${min_tam}k, and LTV/CAC >= 3.0x.")
+    else:
+        # Total addressable profit across all segments passing the MASDA gate
+        rows = [(f"Seg {k+1}", rng.choice([True, True, False]), rng.choice([True, True, False]),
+                 rng.choice([150, 250, 350, 500]), rng.choice([0.2, 0.4, 0.5])) for k in range(4)]
+        qual1 = [int(tam * m) for _, hom, acc, tam, m in rows if hom and acc and tam >= min_tam]
+        qual2 = [int(Fraction(tam) * Fraction(str(m))) for _, hom, acc, tam, m in rows if not (not hom or not acc or tam < min_tam)]
+        if qual1 != qual2 or not qual1:
+            return None
+        ans = sum(qual1)
+        tbl = "; ".join(f"{n}: Homogeneous={'Yes' if h else 'No'}, Accessible={'Yes' if a else 'No'}, TAM=${t}k, Margin={int(m*100)}%"
+                        for n, h, a, t, m in rows)
+        text = (f"Under a market segmentation rule, a segment qualifies only if Homogeneous = Yes, Accessible = Yes, and "
+                f"TAM >= ${min_tam}k. Segments: {tbl}. What is the combined gross profit ($k) of all qualifying segments?")
+        parts = _parts(1, 2, 2, 2) if tier == "easy" else _parts(2, 3, 2, 2) if tier == "medium" else _parts(3, 3, 3, 3)
+        all_prof = sum(int(tam * m) for _, _, _, tam, m in rows)
+        wrongs = [(all_prof if all_prof != ans else ans + 100, "Includes disqualified segments."),
+                  (sum(tam for _, h, a, tam, _ in rows if h and a and tam >= min_tam), "Sums TAM instead of gross profit."),
+                  (max(qual1) if len(qual1) > 1 else ans + 50, "Takes only the largest qualifying segment instead of summing."),
+                  (ans + 40, "Arithmetic slip.")]
+        return dict(text=text, answer=ans, parts=parts, wrongs=wrongs, by="gate filter sum vs De Morgan Fraction sum",
+                    solution=f"Qualifying segments contribute {qual1} -> total = ${ans}k.")
 
 
 # ---------------------------------------------------------------- 10. fnd_picking_a_segment_personas
@@ -663,150 +652,166 @@ def build_onboarding(rng, kind, _):
                     solution=f"Baseline={_num(base,1)}, Opt A={_num(opt_a,1)}, Opt B={_num(opt_b,1)}; best gain = {ans} users.")
 
 
-# ---------------------------------------------------------------- 12. fnd_a_first_version_iterating
-def build_iterating(rng, kind, _):
+# ---------------------------------------------------------------- 12. fnd_pain_vs_nice_to_have
+def build_pain_vs_nice(rng, kind, _):
     tier = rng.choice(["easy", "medium", "hard"])
-    c0 = rng.choice([0.04, 0.05, 0.08, 0.10])  # baseline conversion
-    lift = rng.choice([0.10, 0.15, 0.20])     # relative lift per cycle
-    cycles = 2 if tier == "easy" else 3 if tier == "medium" else 4
-    if kind == "compound_lift":
-        c1 = Fraction(str(c0)) * ((1 + Fraction(str(lift))) ** cycles) * 100
-        cur = Fraction(str(c0)) * 100
-        for _ in range(cycles):
-            cur *= (1 + Fraction(str(lift)))
-        if c1 != cur:
+    thresh = rng.choice([800, 1000, 1200])  # $/month pain cost threshold
+    if kind == "pick_pain":
+        # 4 problems: (name, freq/mo, cost/incident, easy_workaround)
+        cands = [
+            ("Problem A", rng.choice([5, 8, 10]), rng.choice([200, 250, 300]), False, True),
+            ("Problem B", 2, 150, False, False),       # low monthly cost
+            ("Problem C", 10, 200, True, False),       # has easy workaround -> nice-to-have
+            ("Problem D", 1, 300, True, False),        # fails both
+        ]
+        def is_pain(freq, cost, easy_w):
+            return (freq * cost >= thresh) and (not easy_w)
+        v1 = [n for n, f, c, ew, _ in cands if is_pain(f, c, ew)]
+        v2 = [n for n, _, _, _, flag in cands if flag]
+        if len(v1) != 1 or v1 != v2:
             return None
-        ans = _num(c1, 2)
-        text = (f"A team runs {cycles} weekly iteration cycles on its landing page, starting from a {c0*100:.0f}% conversion rate. "
-                f"Each cycle delivers a {int(lift*100)}% relative lift over the previous cycle's rate. "
-                f"What is the conversion rate (%) after {cycles} cycles? Round to 2 decimal places.")
-        parts = _parts(1, 1, 1, 2) if tier == "easy" else _parts(2, 2, 2, 2) if tier == "medium" else _parts(3, 2, 3, 3)
-        wrongs = [(_num(c0 * 100 * (1 + cycles * lift), 2), "Adds relative lifts linearly instead of compounding."),
-                  (_num(c0 * 100 + cycles * lift * 100, 2), "Treats relative lift as percentage-point addition."),
-                  (_num(c0 * 100 * ((1 + lift) ** (cycles - 1)), 2), "Compounds one cycle too few."),
-                  (_num(c0 * 100 * ((1 + lift) ** (cycles + 1)), 2), "Compounds one cycle too many.")]
-        return dict(text=text, answer=ans, tol=0.02, parts=parts, wrongs=wrongs, by="power lift vs cycle loop",
-                    solution=f"{c0*100:.0f}% * (1 + {lift})^{cycles} = {ans}%.")
-    else:
-        # Compare 4 fast iterations of +10% relative vs 1 big release of +35% relative
-        fast_n = rng.choice([3, 4])
-        fast_r = rng.choice([0.10, 0.12])
-        big_r = rng.choice([0.25, 0.30])
-        fast_c = Fraction(str(c0)) * ((1 + Fraction(str(fast_r))) ** fast_n) * 100
-        big_c = Fraction(str(c0)) * (1 + Fraction(str(big_r))) * 100
-        diff1 = (fast_c - big_c)
-        diff2 = (c0 * 100 * ((1 + fast_r) ** fast_n)) - (c0 * 100 * (1 + big_r))
-        if abs(float(diff1) - diff2) > 1e-6 or diff1 <= 0:
-            return None
-        ans = _num(diff1, 2)
-        text = (f"Starting from {c0*100:.0f}% conversion, Plan A ships {fast_n} fast iterations each giving a {int(fast_r*100)}% "
-                f"relative lift; Plan B ships one big release giving a {int(big_r*100)}% relative lift. "
-                f"By how many percentage points does Plan A's final conversion exceed Plan B's? Round to 2 decimal places.")
-        parts = _parts(2, 2, 2, 2) if tier == "easy" else _parts(2, 3, 2, 3) if tier == "medium" else _parts(3, 3, 3, 4)
-        wrongs = [(_num(c0 * 100 * (1 + fast_n * fast_r) - float(big_c), 2), "Uses linear addition instead of compounding for Plan A."),
-                  (_num(fast_c, 2), "Reports Plan A's final conversion instead of the difference."),
-                  (_num(big_c, 2), "Reports Plan B's final conversion."),
-                  (_num(ans + 0.5, 2), "Arithmetic error.")]
-        return dict(text=text, answer=ans, tol=0.02, parts=parts, wrongs=wrongs, by="Fraction diff vs float diff",
-                    solution=f"Plan A = {_num(fast_c,2)}%, Plan B = {_num(big_c,2)}%; difference = {ans} pp.")
-
-
-# ---------------------------------------------------------------- 13. fnd_shipping_fast
-def build_shipping_fast(rng, kind, _):
-    tier = rng.choice(["easy", "medium", "hard"])
-    burn = rng.choice([2000, 3000, 4000, 5000])  # weekly burn
-    rev_wk = rng.choice([1500, 2000, 3000])     # weekly revenue once live
-    t_mvp = rng.randint(2, 4)
-    t_full = t_mvp + rng.randint(3, 6)
-    horizon = t_full + rng.randint(2, 4)
-    if kind == "net_cash":
-        # Over `horizon` weeks, MVP earns rev_wk for (horizon - t_mvp) weeks; Full earns for (horizon - t_full) weeks
-        # Burn is paid for all `horizon` weeks in both; net advantage of shipping MVP earlier:
-        mvp_net = (horizon - t_mvp) * rev_wk - horizon * burn
-        full_net = (horizon - t_full) * rev_wk - horizon * burn
-        adv1 = mvp_net - full_net
-        adv2 = (t_full - t_mvp) * rev_wk
-        if adv1 != adv2:
-            return None
-        ans = adv1
-        text = (f"A team burns ${burn}/week. Shipping an MVP in week {t_mvp} instead of waiting until week {t_full} starts "
-                f"generating ${rev_wk}/week in revenue immediately upon launch. Over a {horizon}-week horizon, how much more "
-                f"net cash (in dollars) does shipping the MVP early yield?")
+        ans = v1[0]
+        rng.shuffle(cands)
+        tbl = "; ".join(f"{n}: {f}/mo, ${c}/incident, EasyWorkaround={'Yes' if ew else 'No'}"
+                        for n, f, c, ew, _ in cands)
+        text = (f"A founder classifies a problem as 'hair-on-fire pain' (vs nice-to-have) only if monthly pain cost "
+                f"(Frequency * Cost) >= ${thresh} AND EasyWorkaround = No. Candidates: {tbl}. "
+                f"Which problem is a true hair-on-fire pain?")
         parts = _parts(1, 2, 1, 2) if tier == "easy" else _parts(2, 2, 2, 2) if tier == "medium" else _parts(3, 3, 3, 3)
-        wrongs = [(mvp_net, "Reports MVP net cash instead of the advantage over waiting."),
-                  ((t_full - t_mvp) * (rev_wk + burn), "Assumes burn stops once the MVP ships."),
-                  ((horizon - t_mvp) * rev_wk, "Counts all MVP revenue instead of the extra weeks."),
-                  (adv1 - rev_wk, "Off by one week.")]
-        return dict(text=text, answer=ans, parts=parts, wrongs=wrongs, by="horizon cash diff vs delta_t * rev",
-                    solution=f"Shipping {t_full - t_mvp} weeks earlier yields ({t_full} - {t_mvp}) * ${rev_wk} = ${ans}.")
+        wrongs = [(n, "Has an easy workaround or monthly cost below the pain threshold.") for n, _, _, _, _ in cands if n != ans]
+        return dict(text=text, answer=ans, mcq_only=True, parts=parts, wrongs=wrongs, by="pain threshold+workaround vs flag",
+                    solution=f"Only {ans} has Frequency*Cost >= ${thresh}/mo and EasyWorkaround=No.")
     else:
-        # Break-even week when cumulative revenue >= cumulative burn (starting from week 0, launch at t_mvp)
-        if rev_wk <= burn:
-            rev_wk = burn + rng.choice([1000, 1500, 2000])
-        # At week w >= t_mvp: (w - t_mvp) * rev_wk >= w * burn => w * (rev_wk - burn) >= t_mvp * rev_wk
-        num = t_mvp * rev_wk
-        den = rev_wk - burn
-        w1 = (num + den - 1) // den
-        w2 = next(w for w in range(t_mvp, 100) if (w - t_mvp) * rev_wk >= w * burn)
-        if w1 != w2:
+        # Annualized pain cost (12 * freq * cost) of all qualifying hair-on-fire pains
+        rows = [(f"P{k+1}", rng.choice([4, 6, 8, 10]), rng.choice([120, 150, 200, 250]), rng.choice([False, False, True]))
+                for k in range(4)]
+        qual1 = [12 * f * c for _, f, c, ew in rows if f * c >= thresh and not ew]
+        qual2 = [sum(f * c for _ in range(12)) for _, f, c, ew in rows if not (f * c < thresh or ew)]
+        if qual1 != qual2 or not qual1:
             return None
-        ans = w1
-        text = (f"A startup burns ${burn}/week from week 0. It ships an MVP at week {t_mvp}, after which it earns ${rev_wk}/week. "
-                f"At which integer week w does cumulative revenue first reach or exceed cumulative burn?")
-        parts = _parts(2, 1, 2, 2) if tier == "easy" else _parts(2, 2, 2, 3) if tier == "medium" else _parts(3, 3, 4, 3)
-        wrongs = [((t_mvp * burn + rev_wk - 1) // rev_wk + t_mvp, "Only pays back the pre-launch burn without ongoing weekly burn."),
-                  (w1 + 1, "Off by one week."),
-                  (max(1, w1 - 1), "Off by one week too early."),
-                  (t_mvp + (t_mvp * burn) // (rev_wk - burn), "Miscomputes the pre-launch burn term.")]
-        return dict(text=text, answer=ans, parts=parts, wrongs=wrongs, by="ceiling formula vs week-by-week sim",
-                    solution=f"({w1} - {t_mvp}) * {rev_wk} = {(w1-t_mvp)*rev_wk} >= {w1} * {burn} = {w1*burn}; break-even at week {ans}.")
+        ans = sum(qual1)
+        tbl = "; ".join(f"{n}: {f}/mo, ${c}/incident, EasyWorkaround={'Yes' if ew else 'No'}"
+                        for n, f, c, ew in rows)
+        text = (f"Under a Pain-vs-Nice-to-Have rule, a problem qualifies as true pain only if (Freq * Cost) >= ${thresh}/mo "
+                f"and EasyWorkaround = No. Problems: {tbl}. What is the total ANNUAL pain cost (in dollars) of all qualifying problems?")
+        parts = _parts(1, 2, 2, 2) if tier == "easy" else _parts(2, 3, 2, 3) if tier == "medium" else _parts(3, 3, 3, 3)
+        all_ann = sum(12 * f * c for _, f, c, _ in rows)
+        wrongs = [(ans // 12, "Reports monthly pain cost instead of annual (x12)."),
+                  (all_ann if all_ann != ans else ans + 2400, "Includes nice-to-have problems that have easy workarounds or low cost."),
+                  (sum(12 * f * c for _, f, c, ew in rows if f * c >= thresh), "Ignores the EasyWorkaround = No condition."),
+                  (ans + 1200, "Arithmetic slip.")]
+        return dict(text=text, answer=ans, parts=parts, wrongs=wrongs, by="12*monthly filter vs 12-month sum",
+                    solution=f"Qualifying annual pain costs {qual1} sum to ${ans}.")
+
+
+# ---------------------------------------------------------------- 13. fnd_competing_alternatives
+def build_competing_alts(rng, kind, _):
+    tier = rng.choice(["easy", "medium", "hard"])
+    if kind == "pick_alt":
+        min_cov = rng.choice([75, 80, 85])
+        # (name, 12mo_subscription, switching_cost, job_coverage_pct)
+        cands = [
+            ("Alt A", rng.choice([2400, 3000]), rng.choice([400, 600]), min_cov + 5, True),
+            ("Alt B", 4200, 800, min_cov + 10, False),    # more expensive
+            ("Alt C", 1200, 200, min_cov - 15, False),    # fails coverage
+            ("Alt D", 3600, 1200, min_cov, False),        # more expensive
+        ]
+        def total_cost(sub, sw):
+            return sub + sw
+        elig = [(n, total_cost(sub, sw)) for n, sub, sw, cov, _ in cands if cov >= min_cov]
+        best1 = min(elig, key=lambda x: x[1])[0]
+        best2 = [n for n, _, _, _, flag in cands if flag][0]
+        if best1 != best2:
+            return None
+        ans = best1
+        rng.shuffle(cands)
+        tbl = "; ".join(f"{n}: 12-mo cost ${sub}, switching cost ${sw}, job coverage {cov}%"
+                        for n, sub, sw, cov, _ in cands)
+        text = (f"A buyer chooses among competing alternatives using this rule: Job Coverage must be >= {min_cov}%, "
+                f"and among qualifying options pick the lowest total first-year cost (12-mo cost + switching cost). "
+                f"Alternatives: {tbl}. Which alternative wins?")
+        parts = _parts(1, 2, 1, 2) if tier == "easy" else _parts(2, 2, 2, 2) if tier == "medium" else _parts(3, 3, 3, 3)
+        wrongs = [(n, "Fails minimum job coverage or has higher total first-year cost.") for n, _, _, _, _ in cands if n != ans]
+        return dict(text=text, answer=ans, mcq_only=True, parts=parts, wrongs=wrongs, by="coverage filter + min TCO vs flag",
+                    solution=f"Among options with coverage >= {min_cov}%, {ans} has the lowest 12-mo + switching cost.")
+    else:
+        # 12-month net savings of switching from manual spreadsheet alternative to new tool
+        hrs_mo = rng.choice([10, 15, 20, 25])
+        rate = rng.choice([40, 50, 60])
+        old_tool_mo = rng.choice([0, 50, 100])
+        new_price_mo = rng.choice([150, 200, 250])
+        hrs_saved_pct = rng.choice([0.6, 0.8])
+        switch_cost = rng.choice([300, 500, 800])
+        old_yr = 12 * (hrs_mo * rate + old_tool_mo)
+        new_yr = 12 * (hrs_mo * (1 - hrs_saved_pct) * rate + new_price_mo) + switch_cost
+        sav1 = int(old_yr - new_yr)
+        sav2 = int(12 * (hrs_mo * hrs_saved_pct * rate + old_tool_mo - new_price_mo) - switch_cost)
+        if sav1 != sav2 or sav1 <= 0:
+            return None
+        ans = sav1
+        text = (f"Currently, a team spends {hrs_mo} hrs/month on a manual spreadsheet (valued at ${rate}/hr) plus ${old_tool_mo}/mo in fees. "
+                f"A new product costs ${new_price_mo}/mo, cuts manual hours by {int(hrs_saved_pct*100)}%, and has a one-time ${switch_cost} "
+                f"switching cost. What is the net first-year savings (in dollars) compared to the manual alternative?")
+        parts = _parts(2, 2, 2, 2) if tier == "easy" else _parts(2, 3, 2, 3) if tier == "medium" else _parts(3, 3, 3, 3)
+        wrongs = [(sav1 + switch_cost, "Forgets to subtract the one-time switching cost."),
+                  (int(12 * (hrs_mo * hrs_saved_pct * rate - new_price_mo)), "Omits old tool fee or switching cost."),
+                  (sav1 // 12, "Reports monthly savings instead of first-year savings."),
+                  (sav1 + 600, "Arithmetic error.")]
+        return dict(text=text, answer=ans, parts=parts, wrongs=wrongs, by="TCO_old - TCO_new vs delta_mo*12 - switch",
+                    solution=f"Old 12-mo cost = ${int(old_yr)}, New 12-mo cost = ${int(new_yr)}; net savings = ${ans}.")
 
 
 # ---------------------------------------------------------------- 14. fnd_scoping_an_mvp
 def build_scoping_mvp(rng, kind, _):
     tier = rng.choice(["easy", "medium", "hard"])
+    # Features: (name, tests_riskiest_hyp?, manual_workaround_ok?, eng_days)
     feats = [
-        ("Auth", True, rng.randint(2, 4), rng.randint(15, 25)),
-        ("Core Workflow", True, rng.randint(4, 7), rng.randint(30, 45)),
-        ("Analytics", False, rng.randint(3, 5), rng.randint(10, 20)),
-        ("Dark Mode", False, rng.randint(2, 4), rng.randint(5, 12)),
-        ("Billing Polish", False, rng.randint(3, 6), rng.randint(8, 18)),
+        ("Core Engine", True, False, rng.randint(4, 7)),
+        ("Data Upload", True, False, rng.randint(2, 4)),
+        ("Auto-Billing", False, True, rng.randint(3, 5)),
+        ("Admin Dashboard", True, True, rng.randint(3, 6)),   # tests hyp BUT has manual workaround!
+        ("Dark Theme", False, False, rng.randint(2, 4)),
     ]
-    if kind == "core_days":
-        d1 = sum(d for _, core, d, _ in feats if core)
-        d2 = feats[0][2] + feats[1][2]
+    if kind == "mvp_days":
+        # Rule: include ONLY features where tests_hyp == True AND manual_workaround_ok == False
+        d1 = sum(d for _, th, mw, d in feats if th and not mw)
+        d2 = feats[0][3] + feats[1][3]
         if d1 != d2:
             return None
         ans = d1
-        desc = "; ".join(f"{n} ({'core' if c else 'non-core'}, {d} days, value {v})" for n, c, d, v in feats)
-        text = (f"To test a core hypothesis, an MVP must include only 'core' features and cut all 'non-core' features. "
-                f"Backlog: {desc}. How many engineering days does the scoped MVP require?")
-        parts = _parts(1, 2, 1, 1) if tier == "easy" else _parts(2, 2, 2, 2) if tier == "medium" else _parts(3, 3, 2, 2)
-        wrongs = [(sum(d for _, _, d, _ in feats), "Includes non-core features as well."),
-                  (sum(d for _, c, d, _ in feats if not c), "Sums non-core features instead of core features."),
-                  (d1 + feats[2][2], "Includes Analytics in the MVP."),
-                  (d1 - 1, "Arithmetic slip.")]
-        return dict(text=text, answer=ans, parts=parts, wrongs=wrongs, by="filter sum vs explicit core sum",
-                    solution=f"Core features take {feats[0][2]} + {feats[1][2]} = {ans} days.")
+        desc = "; ".join(f"{n} (TestsHypothesis={'Yes' if th else 'No'}, ManualWorkaround={'Yes' if mw else 'No'}, {d} days)"
+                         for n, th, mw, d in feats)
+        text = (f"Under a lean MVP scoping rule, build ONLY features that test the riskiest hypothesis (TestsHypothesis=Yes) "
+                f"AND cannot be faked manually (ManualWorkaround=No). Backlog: {desc}. "
+                f"How many engineering days does the scoped MVP require?")
+        parts = _parts(1, 2, 1, 2) if tier == "easy" else _parts(2, 2, 2, 2) if tier == "medium" else _parts(3, 3, 3, 2)
+        wrongs = [(sum(d for _, th, _, d in feats if th), "Includes features that test the hypothesis even when a manual workaround exists."),
+                  (sum(d for _, _, mw, d in feats if not mw), "Includes non-hypothesis features that lack a manual workaround."),
+                  (sum(d for _, _, _, d in feats), "Builds the entire backlog without scoping."),
+                  (d1 + 2, "Arithmetic slip.")]
+        return dict(text=text, answer=ans, parts=parts, wrongs=wrongs, by="2-condition filter vs explicit core sum",
+                    solution=f"Only Core Engine ({feats[0][3]}d) and Data Upload ({feats[1][3]}d) satisfy both rules -> {ans} days.")
     else:
-        # % of total user value retained by core MVP
-        core_v = sum(v for _, c, _, v in feats if c)
-        tot_v = sum(v for _, _, _, v in feats)
-        pct1 = Fraction(core_v * 100, tot_v)
-        pct2 = (core_v / tot_v) * 100
-        if abs(float(pct1) - pct2) > 1e-9:
+        # Days saved by cutting non-MVP features (non-hypothesis OR manual workaround)
+        tot = sum(d for _, _, _, d in feats)
+        mvp = sum(d for _, th, mw, d in feats if th and not mw)
+        cut1 = tot - mvp
+        cut2 = sum(d for _, th, mw, d in feats if (not th) or mw)
+        if cut1 != cut2:
             return None
-        ans = _num(pct1, 1)
-        desc = "; ".join(f"{n} ({'core' if c else 'non-core'}, {d} days, value {v})" for n, c, d, v in feats)
-        text = (f"Backlog features: {desc}. If you scope the MVP to only core features, what percentage of total backlog value "
-                f"is retained? Round to 1 decimal place.")
-        parts = _parts(1, 2, 2, 2) if tier == "easy" else _parts(2, 2, 2, 3) if tier == "medium" else _parts(3, 3, 3, 3)
-        wrongs = [(_num(100 - pct1, 1), "Reports the value cut instead of value retained."),
-                  (_num(Fraction(sum(d for _, c, d, _ in feats if c) * 100, sum(d for _, _, d, _ in feats)), 1), "Computes percentage of days instead of value."),
-                  (_num(Fraction(feats[1][3] * 100, tot_v), 1), "Includes only one core feature."),
-                  (_num(ans + 5, 1), "Arithmetic slip.")]
-        return dict(text=text, answer=ans, tol=0.05, parts=parts, wrongs=wrongs, by="Fraction value share vs float",
-                    solution=f"Core value = {core_v} out of {tot_v} -> {ans}%.")
+        ans = cut1
+        desc = "; ".join(f"{n} (TestsHypothesis={'Yes' if th else 'No'}, ManualWorkaround={'Yes' if mw else 'No'}, {d} days)"
+                         for n, th, mw, d in feats)
+        text = (f"An MVP scoping rule cuts any feature that either does NOT test the riskiest hypothesis (TestsHypothesis=No) "
+                f"OR can be handled via a manual concierge workaround (ManualWorkaround=Yes). Backlog: {desc}. "
+                f"How many engineering days are saved by cutting non-MVP features?")
+        parts = _parts(1, 2, 2, 2) if tier == "easy" else _parts(2, 3, 2, 2) if tier == "medium" else _parts(3, 3, 3, 3)
+        wrongs = [(mvp, "Reports MVP days kept instead of days saved."),
+                  (sum(d for _, th, _, d in feats if not th), "Cuts only non-hypothesis features, keeping manual-workaround features."),
+                  (sum(d for _, _, mw, d in feats if mw), "Cuts only manual-workaround features."),
+                  (tot, "Reports total backlog days.")]
+        return dict(text=text, answer=ans, parts=parts, wrongs=wrongs, by="total-minus-MVP vs De Morgan cut sum",
+                    solution=f"Cut features save {cut1} days out of {tot} total days.")
 
 
 # ---------------------------------------------------------------- 15. fnd_prioritising_roadmaps
@@ -955,56 +960,55 @@ def build_assumption_map(rng, kind, _):
 # ---------------------------------------------------------------- 18. fnd_early_adopters
 def build_early_adopters(rng, kind, _):
     tier = rng.choice(["easy", "medium", "hard"])
-    n0 = rng.choice([50, 100, 200])
-    if kind == "viral_gen":
-        invites = rng.choice([2, 3, 4])
-        conv = rng.choice([0.1, 0.2, 0.25])
-        k = Fraction(invites) * Fraction(str(conv))
-        if k >= 1:
+    if kind == "pick_adopter":
+        # 4 prospect profiles: (name, AcutePain?, ActiveWorkaround?, AcceptsUnfinishedV1?, BudgetAuthority?)
+        cands = [
+            ("Prospect A", True, True, True, True, True),
+            ("Prospect B", True, False, True, True, False),   # no active workaround (pain not urgent enough)
+            ("Prospect C", True, True, False, True, False),   # demands polished v1 (mainstream, not early adopter)
+            ("Prospect D", False, True, True, True, False),   # lacks acute pain
+        ]
+        if tier == "hard":
+            cands[3] = ("Prospect D", True, True, True, False, False)  # lacks budget authority
+        def is_ea(pain, work, beta, bud):
+            return pain and work and beta and bud
+        v1 = [n for n, p, w, b, a, _ in cands if is_ea(p, w, b, a)]
+        v2 = [n for n, _, _, _, _, flag in cands if flag]
+        if len(v1) != 1 or v1 != v2:
             return None
-        gens = 2 if tier == "easy" else 3 if tier == "medium" else 4
-        # Iterative generation sum
-        tot1, cur = Fraction(n0), Fraction(n0)
-        for _ in range(gens):
-            cur *= k
-            tot1 += cur
-        # Geometric series: n0 * (1 - k^(gens+1)) / (1 - k)
-        tot2 = Fraction(n0) * (1 - k ** (gens + 1)) / (1 - k)
-        if tot1 != tot2:
-            return None
-        ans = _num(tot1, 1)
-        text = (f"A product starts with {n0} early adopters (generation 0). Each user invites {invites} peers, and {int(conv*100)}% "
-                f"of invited peers join in the next generation. How many total users (generations 0 through {gens}) have joined? "
-                f"Round to 1 decimal place.")
-        parts = _parts(1, 1, 2, 2) if tier == "easy" else _parts(2, 2, 2, 3) if tier == "medium" else _parts(3, 3, 3, 3)
-        wrongs = [(_num(n0 * (k ** gens), 1), "Reports only generation g instead of cumulative total."),
-                  (_num(n0 + n0 * k * gens, 1), "Adds linear referrals instead of compounding across generations."),
-                  (_num(Fraction(n0) / (1 - k), 1), "Uses the infinite-generation limit instead of stopping at generation g."),
-                  (_num(tot1 - n0, 1), "Excludes the initial early adopters (generation 0).")]
-        return dict(text=text, answer=ans, tol=0.1, parts=parts, wrongs=wrongs, by="generation loop vs geometric series",
-                    solution=f"Viral coefficient K = {invites}*{conv} = {float(k):.2f}. Sum over 0..{gens} = {ans}.")
+        ans = v1[0]
+        rng.shuffle(cands)
+        tbl = "; ".join(f"{n}: AcutePain={'Yes' if p else 'No'}, Workaround={'Yes' if w else 'No'}, AcceptsBeta={'Yes' if b else 'No'}, BudgetAuth={'Yes' if a else 'No'}"
+                        for n, p, w, b, a, _ in cands)
+        text = (f"An early-adopter scorecard requires ALL four signals: AcutePain=Yes, ActiveWorkaround=Yes, "
+                f"AcceptsUnfinishedBeta=Yes, and BudgetAuthority=Yes. Profiles: {tbl}. "
+                f"Which prospect is the true early adopter?")
+        parts = _parts(1, 2, 1, 1) if tier == "easy" else _parts(2, 2, 2, 2) if tier == "medium" else _parts(3, 3, 3, 2)
+        wrongs = [(n, "Missing one of the four early-adopter signals.") for n, _, _, _, _, _ in cands if n != ans]
+        return dict(text=text, answer=ans, mcq_only=True, parts=parts, wrongs=wrongs, by="4-signal rule vs flag",
+                    solution=f"Only {ans} exhibits all four early-adopter signals.")
     else:
-        # Infinite steady-state reach N0 / (1 - K)
-        invites = rng.choice([2, 3, 4])
-        conv = rng.choice([0.1, 0.15, 0.2, 0.25])
-        k = Fraction(invites) * Fraction(str(conv))
-        if k >= 1:
+        # Count qualifying early-adopter seats across 4 candidate teams
+        min_pain = rng.choice([7, 8])
+        rows = [(f"Team {k+1}", rng.randint(5, 10), rng.choice([True, True, False]), rng.choice([True, True, False]),
+                 rng.choice([10, 15, 20, 25, 30])) for k in range(4)]
+        qual1 = [seats for _, p, w, b, seats in rows if p >= min_pain and w and b]
+        qual2 = [seats for _, p, w, b, seats in rows if not (p < min_pain or not w or not b)]
+        if qual1 != qual2 or not qual1:
             return None
-        tot1 = Fraction(n0) / (1 - k)
-        tot2 = n0 / (1.0 - float(k))
-        if abs(float(tot1) - tot2) > 1e-6:
-            return None
-        ans = _num(tot1, 1)
-        text = (f"Starting with {n0} early adopters, each user brings K = {invites} * {conv} = {float(k):.2f} new users "
-                f"across subsequent generations. Under the geometric series limit N0 / (1 - K), what is the total steady-state "
-                f"user base? Round to 1 decimal place.")
-        parts = _parts(1, 1, 1, 2) if tier == "easy" else _parts(2, 2, 2, 2) if tier == "medium" else _parts(3, 2, 3, 3)
-        wrongs = [(_num(n0 * (1 + float(k)), 1), "Stops after only 1 referral generation."),
-                  (_num(Fraction(n0) / k, 1), "Divides by K instead of (1 - K)."),
-                  (_num(tot1 - n0, 1), "Subtracts initial N0."),
-                  (_num(ans + 25, 1), "Arithmetic error.")]
-        return dict(text=text, answer=ans, tol=0.1, parts=parts, wrongs=wrongs, by="Fraction 1/(1-K) vs float",
-                    solution=f"K = {float(k):.2f}; {n0} / (1 - {float(k):.2f}) = {ans}.")
+        ans = sum(qual1)
+        tbl = "; ".join(f"{n}: Pain={p}/10, Workaround={'Yes' if w else 'No'}, AcceptsBeta={'Yes' if b else 'No'}, {s} seats"
+                        for n, p, w, b, s in rows)
+        text = (f"A team qualifies as an early adopter only if Pain >= {min_pain}/10, ActiveWorkaround = Yes, and "
+                f"AcceptsBeta = Yes. Teams: {tbl}. How many total seats belong to qualifying early-adopter teams?")
+        parts = _parts(1, 2, 2, 2) if tier == "easy" else _parts(2, 3, 2, 2) if tier == "medium" else _parts(3, 3, 3, 3)
+        all_seats = sum(r[4] for r in rows)
+        wrongs = [(all_seats if all_seats != ans else ans + 20, "Counts all teams regardless of early-adopter criteria."),
+                  (sum(s for _, p, _, _, s in rows if p >= min_pain), "Checks Pain score only, ignoring workaround and beta readiness."),
+                  (len(qual1), "Counts number of qualifying teams instead of total seats."),
+                  (ans + 10, "Arithmetic slip.")]
+        return dict(text=text, answer=ans, parts=parts, wrongs=wrongs, by="seat filter sum vs De Morgan sum",
+                    solution=f"Qualifying teams have {qual1} seats -> total = {ans} seats.")
 
 
 # ---------------------------------------------------------------- 19. fnd_content_and_seo
@@ -1059,73 +1063,26 @@ def build_seo(rng, kind, _):
                     solution=f"Need m * {float(monthly_cust):.1f} >= {cost}/{paid_cac} -> m = {ans} months.")
 
 
-# ---------------------------------------------------------------- 20. fnd_problem_solution_fit
-def build_psf(rng, kind, _):
-    tier = rng.choice(["easy", "medium", "hard"])
-    total = rng.choice([40, 50, 80, 100])
-    very = rng.randint(int(total * 0.25), int(total * 0.55))
-    somewhat = rng.randint(5, total - very - 5)
-    not_dis = total - very - somewhat
-    if kind == "ellis_pct":
-        pct1 = Fraction(very * 100, total)
-        pct2 = (very / total) * 100
-        if abs(float(pct1) - pct2) > 1e-9:
-            return None
-        ans = _num(pct1, 1)
-        text = (f"In a Sean Ellis Problem-Solution Fit survey (40% 'Very disappointed' benchmark), {total} active users respond: "
-                f"{very} 'Very disappointed', {somewhat} 'Somewhat disappointed', and {not_dis} 'Not disappointed'. "
-                f"What is the Sean Ellis score (%)? Round to 1 decimal place.")
-        parts = _parts(1, 1, 1, 1) if tier == "easy" else _parts(2, 2, 1, 2) if tier == "medium" else _parts(3, 2, 2, 2)
-        wrongs = [(_num(Fraction((very + somewhat) * 100, total), 1), "Includes 'Somewhat disappointed' in the numerator."),
-                  (_num(Fraction(very * 100, very + somewhat), 1), "Excludes 'Not disappointed' from the denominator."),
-                  (_num(100 - pct1, 1), "Reports the complement."),
-                  (_num(ans + 5, 1), "Arithmetic slip.")]
-        return dict(text=text, answer=ans, tol=0.05, parts=parts, wrongs=wrongs, by="Fraction pct vs float pct",
-                    solution=f"{very} / {total} * 100 = {ans}%.")
-    else:
-        # Minimum additional 'Very disappointed' users (out of new or converted from Somewhat) to reach >= 40%
-        if very * 100 >= 40 * total:
-            very = int(total * 0.30)
-            somewhat = total - very - not_dis
-        # Convert x 'Somewhat' -> 'Very' (total stays fixed): (very + x) / total >= 0.40
-        need1 = ((40 * total + 99) // 100) - very
-        need2 = next(x for x in range(1, total) if (very + x) * 100 >= 40 * total)
-        if need1 != need2 or need1 <= 0:
-            return None
-        ans = need1
-        text = (f"A {total}-user Sean Ellis survey has {very} 'Very disappointed', {somewhat} 'Somewhat disappointed', and "
-                f"{not_dis} 'Not disappointed'. Keeping total respondents fixed at {total}, how many 'Somewhat disappointed' users "
-                f"would need to become 'Very disappointed' to reach at least the 40% Problem-Solution Fit threshold?")
-        parts = _parts(2, 1, 2, 2) if tier == "easy" else _parts(2, 2, 2, 2) if tier == "medium" else _parts(3, 3, 3, 3)
-        wrongs = [(int(0.4 * total), "Reports the 40% target count instead of the additional users needed."),
-                  (need1 + 2, "Overestimates needed conversions."),
-                  (max(1, need1 - 1), "Underestimates by 1 (below 40%)."),
-                  (somewhat, "Assumes all 'Somewhat disappointed' users must convert.")]
-        return dict(text=text, answer=ans, parts=parts, wrongs=wrongs, by="ceiling target-very vs iterative search",
-                    solution=f"40% of {total} is {(40*total+99)//100}; minus {very} = {ans} more 'Very disappointed' responses.")
-
-
 SKILLS = {
-    "fnd_kano_model": (build_kano, ["classify", "coeff"]),
+    "fnd_kano_model": (build_kano, ["classify", "coeff", "coeff"]),
     "fnd_prioritising_moscow": (build_moscow, ["capacity", "60_20_20"]),
     "fnd_willingness_to_pay": (build_wtp, ["van_westendorp", "profit_max"]),
     "fnd_forces_of_progress_push_pull_anxiety_habit": (build_forces, ["margin", "intervention"]),
     "fnd_channel_selection": (build_channel, ["cac", "net_contrib"]),
-    "fnd_follow_ups": (build_followups, ["cum_rate", "total_replies"]),
+    "fnd_jtbd_framework": (build_jtbd, ["top_outcome", "opp_score", "opp_score"]),
     "fnd_cold_outreach": (build_cold_outreach, ["deals", "emails_needed"]),
     "fnd_traction_story": (build_traction, ["cmgr", "ratio_nrr"]),
-    "fnd_market_segmentation": (build_segmentation, ["count", "rev_diff"]),
+    "fnd_market_segmentation": (build_segmentation, ["pick_segment", "viable_profit", "viable_profit"]),
     "fnd_picking_a_segment_personas": (build_personas, ["ev", "constrained"]),
     "fnd_a_first_version_onboarding": (build_onboarding, ["funnel", "lift"]),
-    "fnd_a_first_version_iterating": (build_iterating, ["compound_lift", "fast_vs_big"]),
-    "fnd_shipping_fast": (build_shipping_fast, ["net_cash", "breakeven"]),
-    "fnd_scoping_an_mvp": (build_scoping_mvp, ["core_days", "value_pct"]),
+    "fnd_pain_vs_nice_to_have": (build_pain_vs_nice, ["pick_pain", "annual_cost", "annual_cost"]),
+    "fnd_competing_alternatives": (build_competing_alts, ["pick_alt", "tco_switch", "tco_switch"]),
+    "fnd_scoping_an_mvp": (build_scoping_mvp, ["mvp_days", "cut_days"]),
     "fnd_prioritising_roadmaps": (build_roadmaps, ["min_delay", "max_wsjf"]),
     "fnd_riskiest_assumption": (build_riskiest, ["ev_save", "risk_score"]),
     "fnd_assumption_mapping": (build_assumption_map, ["count", "days"]),
-    "fnd_early_adopters": (build_early_adopters, ["viral_gen", "steady_state"]),
+    "fnd_early_adopters": (build_early_adopters, ["pick_adopter", "count_seats", "count_seats"]),
     "fnd_content_and_seo": (build_seo, ["seo_cac", "breakeven"]),
-    "fnd_problem_solution_fit": (build_psf, ["ellis_pct", "to_40"]),
 }
 
 HINTS = {
@@ -1149,10 +1106,10 @@ HINTS = {
                                        "Compute paid_customers = leads * trial_rate * paid_rate, then divide total spend by paid_customers."),
     ("fnd_channel_selection", "net_contrib"): ("Find each channel's CAC from its funnel, subtract from LTV, and pick the larger.",
                                                "For each channel, divide spend by (leads * trial_rate * paid_rate) to get CAC, compute LTV - CAC, and select the higher value."),
-    ("fnd_follow_ups", "cum_rate"): ("Multiply the non-response probabilities across touches, then subtract from 1.",
-                                     "Compute (1 - r1) * (1 - r2) * ... to get the fraction who never reply, then subtract from 1 and multiply by 100."),
-    ("fnd_follow_ups", "total_replies"): ("Apply each follow-up's reply rate only to the remaining non-responders.",
-                                          "Multiply N by r1 for touch 1 replies, then apply r2 to the remaining non-responders, repeating for each touch and summing."),
+    ("fnd_jtbd_framework", "opp_score"): ("Opportunity equals Importance plus the positive gap between Importance and Satisfaction.",
+                                          "Compute Importance - Satisfaction (clamped at 0 if negative), then add Importance."),
+    ("fnd_jtbd_framework", "top_outcome"): ("Compute Importance + max(Importance - Satisfaction, 0) for each outcome and pick the max.",
+                                            "Evaluate the Opportunity Score for all four outcomes in the table and select the outcome with the highest score."),
     ("fnd_cold_outreach", "deals"): ("Multiply sent emails by (1 - bounce), reply, booking, and close rates.",
                                      "First compute delivered = sent * (1 - bounce_rate), then multiply sequentially by reply rate, booking rate, and close rate."),
     ("fnd_cold_outreach", "emails_needed"): ("Divide target deals by the end-to-end conversion rate and round up.",
@@ -1161,10 +1118,10 @@ HINTS = {
                                      "Multiply starting MRR by (1 + monthly_growth_rate) raised to the number of months."),
     ("fnd_traction_story", "ratio_nrr"): ("Quick Ratio is (New + Expansion) / (Churn + Contraction); NRR excludes New MRR.",
                                           "For Quick Ratio divide gains by losses; for NRR compute (Start + Expansion - Contraction - Churn) / Start * 100."),
-    ("fnd_market_segmentation", "count"): ("Multiply the base population sequentially by each segment filter percentage.",
-                                           "Multiply the total population by each percentage filter in decimal form."),
-    ("fnd_market_segmentation", "rev_diff"): ("Compute Buyers * CaptureRate * ACV for each segment, then subtract.",
-                                              "Multiply each segment's company count by its capture rate and ACV, then take the absolute difference."),
+    ("fnd_market_segmentation", "pick_segment"): ("Check all four segmentation criteria for every candidate segment.",
+                                                  "Verify Homogeneous=Yes, Accessible=Yes, TAM >= minimum, and LTV/CAC >= 3.0x; only one segment passes all four."),
+    ("fnd_market_segmentation", "viable_profit"): ("Filter to segments passing all three gates, then sum TAM * Margin.",
+                                                   "Keep only segments with Homogeneous=Yes, Accessible=Yes, and TAM >= threshold, then multiply each one's TAM by its Margin and sum."),
     ("fnd_picking_a_segment_personas", "ev"): ("Multiply Buyers * WinRate * NetMargin for each persona and pick the maximum.",
                                                "Compute expected net value for each of the three personas and select the largest."),
     ("fnd_picking_a_segment_personas", "constrained"): ("Filter out personas exceeding the max sales cycle before comparing EV.",
@@ -1173,18 +1130,18 @@ HINTS = {
                                                    "Convert each step percentage to a decimal, multiply all three together, and express the result as a percentage."),
     ("fnd_a_first_version_onboarding", "lift"): ("Compute activated users for baseline, Option A, and Option B, then compare gains.",
                                                  "Multiply signups by the three step rates for baseline, Option A (+15 pp on Step 1), and Option B (Step 2 = 100%), then subtract baseline from the larger."),
-    ("fnd_a_first_version_iterating", "compound_lift"): ("Compound the baseline rate by (1 + relative_lift) for each cycle.",
-                                                         "Multiply the starting conversion rate by (1 + relative_lift) raised to the number of iteration cycles."),
-    ("fnd_a_first_version_iterating", "fast_vs_big"): ("Compound Plan A's fast lifts, compare to Plan B's single lift, and subtract.",
-                                                       "Compute baseline * (1 + fast_lift)^cycles for Plan A and baseline * (1 + big_lift) for Plan B, then take the difference."),
-    ("fnd_shipping_fast", "net_cash"): ("Burn is identical in both plans; only the extra weeks of revenue differ.",
-                                        "Multiply the number of weeks saved by launching early by the weekly revenue."),
-    ("fnd_shipping_fast", "breakeven"): ("Find the earliest week where (w - launch_week) * revenue >= w * burn.",
-                                         "Solve w * (revenue - burn) >= launch_week * revenue and round up to the next integer week."),
-    ("fnd_scoping_an_mvp", "core_days"): ("Sum engineering days only for features tagged 'core'.",
-                                          "Filter the backlog to core features and add their engineering days."),
-    ("fnd_scoping_an_mvp", "value_pct"): ("Divide the sum of core feature values by total backlog value.",
-                                          "Add the value of all core features, divide by the sum of all feature values, and multiply by 100."),
+    ("fnd_pain_vs_nice_to_have", "pick_pain"): ("True pain requires monthly cost >= threshold AND no easy workaround.",
+                                                "Compute Frequency * Cost for each problem, rule out any with EasyWorkaround=Yes, and pick the one meeting the threshold."),
+    ("fnd_pain_vs_nice_to_have", "annual_cost"): ("Filter to qualifying hair-on-fire pains first, then multiply monthly cost by 12.",
+                                                  "Keep only problems with Freq * Cost >= threshold and EasyWorkaround=No, then sum 12 * Freq * Cost for those problems."),
+    ("fnd_competing_alternatives", "pick_alt"): ("Filter by minimum job coverage first, then minimize 12-mo cost + switching cost.",
+                                                 "Exclude any alternative below the minimum coverage percentage, then sum 12-mo cost and switching cost for the rest and pick the lowest."),
+    ("fnd_competing_alternatives", "tco_switch"): ("Compare 12 months of the manual alternative against 12 months of the tool plus switching cost.",
+                                                   "Compute 12*(hours*rate + old_fee) minus [12*(remaining_hours*rate + new_price) + switching_cost]."),
+    ("fnd_scoping_an_mvp", "mvp_days"): ("Include only features with TestsHypothesis=Yes AND ManualWorkaround=No.",
+                                         "Filter the backlog to features that both test the riskiest hypothesis and cannot be faked manually, then sum their engineering days."),
+    ("fnd_scoping_an_mvp", "cut_days"): ("Cut any feature that fails TestsHypothesis OR has a manual workaround.",
+                                         "Sum the engineering days of all features with TestsHypothesis=No or ManualWorkaround=Yes."),
     ("fnd_prioritising_roadmaps", "min_delay"): ("Order features by descending Cost of Delay / Duration (WSJF), then sum CoD * completion week.",
                                                  "Compute WSJF = CoD / Duration for each feature, sort descending, accumulate completion weeks, and sum CoD * completion_week."),
     ("fnd_prioritising_roadmaps", "max_wsjf"): ("Divide each feature's Cost of Delay by its Duration and pick the highest.",
@@ -1197,18 +1154,14 @@ HINTS = {
                                           "Check each assumption against both thresholds (Imp >= 4 and Ev <= 2) and count those that satisfy both."),
     ("fnd_assumption_mapping", "days"): ("Filter to Importance >= 4 and Evidence <= 2, then sum their test days.",
                                          "Identify every assumption with Imp >= 4 and Ev <= 2, then add up their required test days."),
-    ("fnd_early_adopters", "viral_gen"): ("Compute K = invites * conversion, then sum N0 * K^i for each generation.",
-                                          "Find K = invites * conv, start with N0 at generation 0, multiply by K for each new generation, and sum all generations."),
-    ("fnd_early_adopters", "steady_state"): ("Apply the geometric series limit N0 / (1 - K).",
-                                             "Divide the initial early adopter count N0 by (1 - K)."),
+    ("fnd_early_adopters", "pick_adopter"): ("An early adopter must show all four signals, including willingness to use an unfinished beta.",
+                                              "Check AcutePain, ActiveWorkaround, AcceptsUnfinishedBeta, and BudgetAuthority for each prospect; pick the one with Yes on all four."),
+    ("fnd_early_adopters", "count_seats"): ("Filter to teams meeting all three early-adopter criteria, then sum their seats.",
+                                            "Keep only teams with Pain >= threshold, ActiveWorkaround=Yes, and AcceptsBeta=Yes, then add their seat counts."),
     ("fnd_content_and_seo", "seo_cac"): ("Find total organic customers over T months, then divide production cost by that total.",
                                          "Multiply search volume * CTR * signup * paid * months to get total customers, then divide upfront article cost by that count."),
     ("fnd_content_and_seo", "breakeven"): ("Find the smallest integer months where cost / (months * monthly_customers) <= paid_CAC.",
                                            "Divide upfront cost by (monthly_customers * paid_CAC) and round up to the next integer month."),
-    ("fnd_problem_solution_fit", "ellis_pct"): ("Divide 'Very disappointed' responses by total respondents.",
-                                                "Take the count of 'Very disappointed' users, divide by all respondents, and multiply by 100."),
-    ("fnd_problem_solution_fit", "to_40"): ("Find ceil(0.40 * total) and subtract current 'Very disappointed' count.",
-                                            "Multiply total respondents by 0.40, round up to an integer, and subtract the current 'Very disappointed' count."),
 }
 
 
