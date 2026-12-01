@@ -47,7 +47,7 @@ CREATE INDEX IF NOT EXISTS p1_tool_calls_student ON p1_tool_calls (student_id, i
 """
 TABLES = ("p1_tool_calls",)
 
-TIER = {"search_notes": "read", "look_up": "read", "recall": "read", "check_change": "read",
+TIER = {"search_notes": "read", "look_up": "read", "recall": "read", "check_change": "read", "ask_choice": "read",
         "propose_change": "propose", "remember": "write", "show": "ui",
         "list_open": "read", "request_decision": "propose"}  # the last two only on speech turns (Part 5 v3 §5.7)
 
@@ -71,6 +71,13 @@ DEFINITIONS = sorted([
      "input_schema": {"type": "object", "properties": {"kind": {"type": "string", "enum": KINDS}, "payload": _PAYLOAD,
                                                        "reason": {"type": "string"}},
                       "required": ["kind", "payload", "reason"]}},
+    {"name": "ask_choice", "description": "When the message is too vague to act on, ask ONE clarifying question with 2 "
+     "to 4 short options the student can tap. Once per turn; it ends the turn. Don't use it when you can just answer.",
+     "input_schema": {"type": "object", "properties": {
+         "question": {"type": "string", "description": "One short question, at most 200 characters"},
+         "options": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 4,
+                     "description": "2 to 4 distinct answers, each at most 60 characters"}},
+         "required": ["question", "options"]}},
     {"name": "recall", "description": "Search what the student told you in earlier sessions: memories and session notes.",
      "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}},
     {"name": "remember", "description": "Save one durable fact the student said about themselves (how they learn, a "
@@ -153,6 +160,7 @@ class Ctx:
     focused: dict | None = None
     voice: dict | None = None  # a pending decision request_decision made
     available: list = field(default_factory=list)  # Part 9 §9.3: the moves the screen declared, checked
+    choice: dict | None = None  # LLM v2 step 6: the one clarifying question ask_choice asked this turn
     staged: list = field(default_factory=list)  # LLM v2 step 5: (tool name, write) run once, when the turn commits
     committed: list = field(default_factory=list)  # (tool name, what the real write returned)
 
@@ -344,6 +352,23 @@ class _Impl:
 
         ctx.staged.append(("remember", write))
         return {"status": "staged", "note": "kept when this reply finishes"}
+
+    @staticmethod
+    def ask_choice(ctx: Ctx, question: str, options: list) -> dict:
+        """Step 6 (PROF-05): one clarifying question with 2 to 4 tap options. Writes nothing; ends the turn."""
+        if ctx.choice is not None:
+            return {"error": "one question per turn: you already asked; answer with what you have"}
+        q = str(question or "").strip()
+        opts = [str(o).strip() for o in (options or []) if str(o).strip()]
+        if not q or len(q) > 200:
+            return {"error": "question must be 1 to 200 characters"}
+        if not 2 <= len(opts) <= 4 or any(len(o) > 60 for o in opts):
+            return {"error": "give 2 to 4 options, each at most 60 characters"}
+        if len({o.lower() for o in opts}) != len(opts):
+            return {"error": "the options must all be different"}
+        ctx.choice = {"question": q, "options": opts}
+        ctx.ended = True
+        return {"asked": True}
 
     @staticmethod
     def list_open(ctx: Ctx) -> dict:

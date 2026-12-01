@@ -308,6 +308,9 @@ def handle(w: World, t: Turn) -> dict:
                      "in your week, or about any topic in it.",
                      [{"type": "open", "label": "Show my next step", "target": "today"}])
     if i == "unclear":  # a fragment or words not meant for the Professor: ask, never act (memory: ask before acting)
+        if t.modality != "speech" and tools_on(get_llm()):  # step 6: the model may ask one tailored question
+            t.loop = True                                     # (ask_choice); the fixed line stays the fallback
+            return words(t, {"intent": i, "context": ctx, "student_message": t.text}, UNCLEAR_TEXT, ASK_CHIPS)
         return reply("words", UNCLEAR_TEXT, intent=i, actions=ASK_CHIPS)
     if i == "show_plan":
         wk = views.week(w, t.sid)
@@ -738,8 +741,10 @@ def words_events(w: World, t: Turn):
 
 LOOP_INSTRUCTION = (
     "Answer student_message. You may call tools to read records before you answer: look_up, search_notes, recall, "
-    "check_change. Use check_change before saying whether a plan change is allowed or what it would do. If the student "
-    "asked for a change and it is valid, call propose_change; the student approves it, not you. Then answer in plain "
+    "check_change. If the message is too vague to act on, call ask_choice once with 2 to 4 short options drawn from "
+    "the facts, instead of guessing. Use check_change before saying whether a plan change is allowed or what it would "
+    "do. If the student asked for a change and it is valid, call propose_change; the student approves it, not you. "
+    "Then answer in plain "
     "text, at most 4 short sentences, using only facts from tool results or the facts given.")
 LOOP_MAX_CALLS, LOOP_MAX_TOOLS = 3, 4
 
@@ -833,6 +838,18 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
     else:
         tools.commit(ctx)
     merged = {**facts, "tools": ctx.results}
+    if ctx.choice is not None:  # step 6: one clarifying question, each option a chip that sends it as the next message
+        q = stream.strip_marks(ctx.choice["question"]).strip()
+        opts = ctx.choice["options"]
+        if not any(_bad(s, merged, t.item_id) for s in stream.split_all(q) + opts):
+            for s in stream.split_all(q):
+                yield ("sentence", s)
+            chips = [{"type": "ask", "label": o, "payload": {"text": o}} for o in opts]
+            return with_thinking(reply("words", q, intent=t.intent, source="llm", actions=chips,
+                                       detail={"loop_tools": list(ctx.results), "choice": ctx.choice}),
+                                 last_call, thought)
+        llm.note_fallback("turn", "choice failed the check")
+        text = ""  # the template stands in
     if ctx.voice is not None:  # request_decision ended the turn: the read-back (or the refusal) is the reply
         from prototype.api.speech import lines
 
