@@ -5,8 +5,10 @@ connection for as long as the call runs (for a streamed reply, until the stream 
 taken waits in a short queue (LLM_QUEUE_WAIT_MS); past it the call fails with Busy, and the caller's fallback reply
 is used, so the student never sees an error. A crashed process loses its connection and with it its slots.
 
-LLM_CONCURRENCY=0 turns the limit off. If the database can't be reached, the limit is skipped (logged once): a
-database hiccup must not stop the model either. The size is [untested]: measure it in the LiteLLM test plan (04i §8).
+LLM_CONCURRENCY=0 turns the limit off. If the database can't be reached, the same limit holds per process instead (a
+local semaphore, same queue wait), and the database is tried again only after RETRY_DB_S, so a database that is down
+costs one 3 s connect, not one per call (audit 1 Dec, P7: before, the limit was simply skipped). Each fallback is
+counted in `degraded`. The size is [untested]: measure it in the LiteLLM test plan (04i §8).
 """
 
 from __future__ import annotations
@@ -20,8 +22,49 @@ from typing import Any, Callable, Iterator
 
 log = logging.getLogger("funda.door.slots")
 SLOT_SPACE = 640_401  # first key of the advisory-lock pair: "llm slots"
+RETRY_DB_S = 30.0
 _local = threading.local()
 _warned = False
+_db_down_until = 0.0
+_sem: threading.BoundedSemaphore | None = None
+_sem_size = 0
+_sem_lock = threading.Lock()
+
+
+def _local_sem(n: int) -> threading.BoundedSemaphore:
+    """The per-process stand-in for the Postgres slots, sized like them."""
+    global _sem, _sem_size
+    with _sem_lock:
+        if _sem is None or _sem_size != n:
+            _sem, _sem_size = threading.BoundedSemaphore(n), n
+        return _sem
+
+
+def _reset_local() -> None:
+    """Tests: forget the down-database window and the local semaphore."""
+    global _db_down_until, _sem, _sem_size
+    _db_down_until, _sem, _sem_size = 0.0, None, 0
+
+
+def _note(reason: str) -> None:
+    try:
+        from prototype.api import degraded
+
+        degraded.note("slots", reason)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+@contextmanager
+def _local_slot(n: int) -> Iterator[None]:
+    sem = _local_sem(n)
+    if not sem.acquire(timeout=queue_wait_s()):
+        raise Busy(f"all {n} model slots busy for {queue_wait_s():.1f}s (LLM_CONCURRENCY, local while the database "
+                   "is down)")
+    try:
+        yield None
+    finally:
+        sem.release()
 
 
 class Busy(RuntimeError):
@@ -56,19 +99,27 @@ def _conn():
 
 @contextmanager
 def slot() -> Iterator[int | None]:
-    """Hold one slot for the body. Yields the slot number, or None when the limit is off or unreachable."""
-    global _warned
+    """Hold one slot for the body. Yields the slot number, or None when the limit is off or held per process."""
+    global _warned, _db_down_until
     n = limit()
     if n == 0:
         yield None
         return
+    if time.monotonic() < _db_down_until:
+        _note("local_limit:db_down")
+        with _local_slot(n):
+            yield None
+        return
     try:
         c = _conn()
     except Exception as e:  # noqa: BLE001
+        _db_down_until = time.monotonic() + RETRY_DB_S
         if not _warned:
             _warned = True
-            log.warning("model slots skipped, database unreachable: %s", type(e).__name__)
-        yield None
+            log.warning("model slots held per process, database unreachable: %s", type(e).__name__)
+        _note(f"local_limit:{type(e).__name__}")
+        with _local_slot(n):
+            yield None
         return
     got = None
     deadline = time.monotonic() + queue_wait_s()

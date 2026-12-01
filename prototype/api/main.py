@@ -1145,8 +1145,13 @@ def admin_status() -> dict:
     from prototype.api.config import get_door_settings
     from prototype.api.modeldoor.capabilities import capabilities
 
+    from prototype.api import degraded, jobs
+
     return {"llm": {**(llm.status() if llm else {"model": None}), "preflight": preflight(),
                     "capabilities": capabilities(get_door_settings().llm_model or None)},
+            # 6.4 audit leaks: what quietly did less than it should (search, embedding, memory, jobs, slots, dropped
+            # parameters, unknown cost, removed personal details), last 24 h, and jobs that gave up
+            "degraded": degraded.summary(), "failed_jobs": jobs.failed(10),
             "tracing": {"on": on, "why": why},
             "explanations": expl, "flags": flags,
             "students": [{"id": s, "day": w.clock(s), "version": w.latest(s)[0]} for s in w.student_ids]}

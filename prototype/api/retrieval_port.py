@@ -46,6 +46,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from prototype.api import degraded
+
 log = logging.getLogger(__name__)
 FLOORS_FILE = Path(__file__).with_name("retrieval_floors.json")
 
@@ -249,7 +251,8 @@ def _kb_passages(graphs: list[str], text: str, k: int, budget_tokens: int | None
     pref = _note_rows([i for i in (prefer or []) if i not in {r["id"] for r in rows}], graphs)
     got = _cosines([r["id"] for r in rows + pref], text, qv)
     fl = floors(got[1]) if got else None
-    if fl is None:
+    if fl is None:  # audit P3: the cosine check is off for this search; say why, so the lab can show it
+        degraded.note("retrieval", f"no_floor:{got[1]}" if got else "no_vectors")
         if _off_topic(graphs, text):
             return []
     else:
@@ -296,6 +299,7 @@ def passages(student: Any, text: str, k: int = 5, budget_tokens: int | None = No
     if os.environ.get("RETRIEVAL", "kb").strip().lower() != "rag":
         try:
             return _kb_passages(graphs, text, k, budget_tokens, prefer, kb_qv(qvec))
-        except Exception:  # noqa: BLE001  a kb error must not break a turn: the old word-match path answers
+        except Exception as e:  # noqa: BLE001  a kb error must not break a turn: the old word-match path answers
             log.warning("kb passages failed; falling back to rag", exc_info=True)
+            degraded.note("retrieval", f"kb_error:{type(e).__name__}")  # audit P2: recorded, not only logged
     return rag.passages(graphs, text, k, budget_tokens)

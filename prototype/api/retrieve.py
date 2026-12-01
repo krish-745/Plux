@@ -411,10 +411,31 @@ def skill_graph(skill: str) -> str | None:
     return r["graph"] if r else None
 
 
+def door_embedder(call_type: str, timeout_s: float, max_chars: int):
+    """kb's embeddings through the app's model door (audit 1 Dec, P1): logged, capped, redacted and counted like every
+    other model call. Raises when the door gives nothing back (no model, the cap, a timeout, a wrong size), so kb stores
+    nothing and its word path answers. None when there is no door, or the door is the fake (its vectors are 256 wide,
+    the seed's are not): kb then calls LiteLLM itself, as before, and that is counted."""
+    from prototype.api.llm import get_llm
+
+    llm = get_llm()
+    if llm is None or llm.ds.llm_fake:
+        return None
+
+    def embed(texts: list[str]) -> list[list[float]]:
+        r = llm.door.embed(texts, call_type=call_type, timeout_s=timeout_s, max_chars=max_chars)
+        if r is None:
+            raise RuntimeError("the model door returned no embedding (no model, the cap, a timeout or a wrong size)")
+        return r.vectors
+
+    return embed
+
+
 def embed_on_start() -> dict:
     """First start, in a background thread: load the vectors seed for EMBEDDING_MODEL (kg/seed/vectors.<model>.gz), then
-    embed only the rows it lacks (an admin rename, a new skill) through LiteLLM. Search runs on word match alone until
-    vectors exist, so nothing waits on this; with no EMBEDDING_MODEL it does nothing. A failure is logged, never raised."""
+    embed only the rows it lacks (an admin rename, a new skill) through the model door. Search runs on word match alone
+    until vectors exist, so nothing waits on this; with no EMBEDDING_MODEL it does nothing. A failure is logged and
+    counted, never raised."""
     import logging
 
     import psycopg
@@ -424,11 +445,20 @@ def embed_on_start() -> dict:
 
     if not vectors.model_key():
         return {"model": None}
+    vectors.door_embed = door_embedder("kb_query", vectors.query_timeout(), 2000)  # a student's question
+    rows = door_embedder("kb_rows", 60.0, vectors.MAX_CHARS)  # graph rows: the full text kb keys them by
+    if rows is None:
+        from prototype.api import degraded
+
+        degraded.note("embedding", "outside_door:no_model_door")
     try:
         with psycopg.connect(get_p1_settings().database_url) as conn:  # tuple rows: kb.vectors reads r[0]
-            out = vectors.ensure(conn)
+            out = vectors.ensure(conn, embed=rows)
         logging.getLogger(__name__).info("vectors ready: %s", out)
         return out
-    except Exception:  # noqa: BLE001  no key, provider down, over the cap: word match carries on
+    except Exception as e:  # noqa: BLE001  no key, provider down, over the cap: word match carries on
         logging.getLogger(__name__).warning("embedding on start failed; search stays on word match", exc_info=True)
+        from prototype.api import degraded
+
+        degraded.note("embedding", f"start_failed:{type(e).__name__}")  # audit P4: shown, not only one boot line
         return {"model": vectors.model_key(), "error": True}

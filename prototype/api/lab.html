@@ -55,6 +55,7 @@
   <label>Effort <select id="effort"><option value="">default</option><option>low</option><option>medium</option><option>high</option></select></label>
   <label>Mode <select id="mode"><option value="">main</option><option value="aside">aside</option></select></label>
   <button id="recent" type="button">Recent calls</button>
+  <button id="degraded" type="button">Degraded</button>
   <button id="planbtn" type="button">Plan</button>
   <a href="/lab/plan" target="_blank" style="font-size:13px">Full plan page</a>
   <span id="status" style="margin-left:auto;color:var(--mute);font-size:12px"></span>
@@ -322,6 +323,21 @@ async function showRecent() {
   }));
 }
 $("#recent").onclick = () => showRecent().catch(err => $("#status").textContent = err.message);
+
+// ---- what quietly did less than it should (6.4 audit leaks): search, embedding, memory, jobs, slots, params, cost ----
+async function showDegraded() {
+  const box = $("#insp");
+  box.innerHTML = '<div class="empty">Loading…</div>';
+  const s = await api("/api/admin/status");
+  const rows = s.degraded || [], jobs = s.failed_jobs || [];
+  box.innerHTML = `<div class="card"><h3>Degraded in the last 24 h (${rows.length ? rows.reduce((a, r) => a + r.n, 0) + " events" : "none"})</h3>` +
+    (rows.length ? rows.map(r => `<div class="row"><span class="tag">${esc(r.kind)}</span><span>${esc(r.reason)}</span><b>${esc(r.n)}</b><span style="color:var(--mute)">${esc(r.last || "")}</span></div>`).join("")
+      : "<i>Nothing fell back. Search, embeddings, memory, jobs and model slots all ran as designed.</i>") +
+    `</div><div class="card"><h3>Background jobs that gave up (${jobs.length})</h3>` +
+    (jobs.length ? jobs.map(j => `<div class="row"><span class="tag">${esc(j.kind)}</span><span>${esc(j.key)}</span><span>${esc(j.attempts)} tries</span><span style="color:var(--mute)">${esc(j.error || "")}</span></div>`).join("")
+      : "<i>None.</i>") + "</div>";
+}
+$("#degraded").onclick = () => showDegraded().catch(err => $("#status").textContent = err.message);
 
 // ---- the plan: any version, and the diff between two (6.4, 1 Dec) ----
 async function planVersion() {

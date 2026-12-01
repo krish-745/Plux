@@ -88,7 +88,8 @@ P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags",
              "p1_threads", "p1_session_notes", "p1_jobs",  # Part 2: threads, session notes, background jobs
              "p1_memory_log", "p1_memory_tombstones", "p1_instructions", "p1_vectors",  # memory version 2
              "p1_proposals", "p1_plan_meta", "p1_nudges", "p1_tool_calls",  # Part 4
-             "p1_spoken", "p1_voice_pending")  # Part 5
+             "p1_spoken", "p1_voice_pending",  # Part 5
+             "p1_degraded")  # 6.4 audit leaks: silent fallbacks, counted
 
 
 def connect(autocommit: bool = True) -> psycopg.Connection:
@@ -131,6 +132,9 @@ def migrate() -> None:
         conn.execute(retrieve.SCHEMA)  # A3: S3's foreign-key indexes (IF NOT EXISTS), for tech-1 to lift
         from prototype.api import course_changes  # 6.5: the course-data change log (kept on lab reset)
         conn.execute(course_changes.SCHEMA)
+        from prototype.api import degraded  # 6.4 audit leaks: p1_degraded
+
+        conn.execute(degraded.SCHEMA)
         for mod in (behaviour, feedback, flags, admin_edit, progress):  # C2: p1_events, p1_sessions; B3: S5 and S6; C1: audit log, queue, trigger
             conn.execute(mod.SCHEMA)
         from prototype.api import context, jobs, threads  # Part 2 (context registers the job handlers)
@@ -180,6 +184,9 @@ def ensure_ready() -> dict:
 
 
 def reset_p1_tables() -> None:
+    from prototype.api import degraded
+
+    degraded.reset_memory()  # the counts not yet written go with the table
     with cursor() as cur:
         for t in P1_TABLES:
             cur.execute("SELECT to_regclass(%s) IS NOT NULL AS ok", (t,))

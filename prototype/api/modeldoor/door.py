@@ -20,8 +20,13 @@ Added for the prototype:
 - the model can be set per call type (LLM_MODEL_BY_CALL; it must be in the allowed list, else LLM_MODEL is used and the
   log row says why), so cheap work such as the console's summaries can run on a cheap model;
 - each log row says which API request, route, student and session made the call (a contextvar set by perf.py);
-- no `temperature` unless LLM_SEND_TEMPERATURE is set (GPT-6 Luna refuses it); token cap and timeout grow with effort.
-The 6.1 tool-calling step (`complete_tools`) is not ported: the prototype has no agent loop.
+- no `temperature` unless LLM_SEND_TEMPERATURE is set (some reasoning models refuse it); token cap and timeout grow
+  with effort.
+Added in 6.4 (audit 1 Dec, §5 leaks):
+- contact details, roll numbers, a stated name and pasted keys are removed at the entry of every call (`redact`),
+  before the cache key and the log, so the lab shows what was sent;
+- a parameter LiteLLM says the model doesn't take (and so drops, drop_params) and a reply with no known cost are
+  counted in `degraded`, never silent.
 """
 
 from __future__ import annotations
@@ -44,6 +49,7 @@ from app import tracing  # noqa: E402
 
 from ..config import EFFORTS, DoorSettings  # noqa: E402
 from .fake import fake_json_dict, fake_text  # noqa: E402
+from . import redact  # noqa: E402
 from .slots import limited  # noqa: E402
 from .store import Store, now_iso  # noqa: E402
 
@@ -208,6 +214,7 @@ class ModelDoor:
         and log. Sends tool_choice="auto" and parallel_tool_calls=False. Returns the call and the tool calls asked
         for, each {id, name, arguments: dict, raw}; arguments that aren't a JSON object come back as {"_unparsed"}.
         Never raises. Fake mode asks for no tool, so a fake loop ends at once."""
+        messages = _redacted_messages(call_type, messages)
         effort = self.effort_for(call_type)
         use_cache = self.s.llm_cache if use_cache is None else use_cache
         use_fake = self.s.llm_fake if fake is None else fake
@@ -280,17 +287,19 @@ class ModelDoor:
         """Text pieces as they arrive; `.result` holds the logged call once the iteration ends (also if the caller
         stops early). Retries only before the first piece. A cache hit yields the stored text once; fake mode yields
         a fixed reply in three pieces."""
-        return StreamCall(self, call_type, messages, model, self.s.llm_cache if use_cache is None else use_cache, fake)
+        return StreamCall(self, call_type, _redacted_messages(call_type, messages), model,
+                          self.s.llm_cache if use_cache is None else use_cache, fake)
 
     def embed(self, texts: list[str], call_type: str = "embed_rows", student_id: str | None = None,
-              timeout_s: float = 10.0) -> "EmbedResult | None":
+              timeout_s: float = 10.0, max_chars: int = 2000) -> "EmbedResult | None":
         """One batched embedding call through LiteLLM (memory-architecture-v2 §3). None when EMBEDDING_MODEL is
         empty, over LLM_EMBED_DAILY_CAP, on timeout or on error: callers fall back to full text. The log keeps a hash
         of the input, never the text, so Forget has nothing to blank here."""
         from ..config import get_memory_settings
 
         ms = get_memory_settings()
-        texts = [(t or "")[:2000] for t in texts]
+        texts, hits = redact.strings([(t or "")[:max_chars] for t in texts])
+        _note_redactions(hits)
         digest = "sha256:" + hashlib.sha256("\n".join(texts).encode("utf-8")).hexdigest()
         token = _call_meta.set({**(_call_meta.get() or {}), **({"student_id": student_id} if student_id else {})})
         try:
@@ -321,6 +330,13 @@ class ModelDoor:
                           None, None, False, False, 1, None)
                 return None
             if len(vecs) != len(texts) or not vecs or not vecs[0]:
+                return None
+            if ms.embedding_dim and any(len(v) != ms.embedding_dim for v in vecs):
+                # audit L3: a vector of the wrong size would be stored under @<dims> and compared with the seed's
+                _degraded("embedding", f"wrong_size:{len(vecs[0])}!={ms.embedding_dim}")
+                self._log(call_type, ms.embedding_model, "", "", digest, "", None, False,
+                          f"embedding size {len(vecs[0])}, expected {ms.embedding_dim} (EMBEDDING_DIMENSIONS)",
+                          int((time.monotonic() - started) * 1000), None, None, None, None, False, False, 1, None)
                 return None
             tin, _ = usage_of(resp)
             self._log(call_type, ms.embedding_model, "", "", digest, "", None, True, None,
@@ -370,6 +386,10 @@ class ModelDoor:
                 fake: bool | None, schema: dict | None, name: str | None,
                 messages: list[dict] | None = None) -> tuple[CallResult, Any]:
         """One Langfuse generation around the call (a no-op when tracing is off), nested under the request."""
+        system, h1 = redact.text(system)
+        user, h2 = redact.text(user)
+        _note_redactions({**h1, **{k: h1.get(k, 0) + v for k, v in h2.items()}})
+        messages = _redacted_messages(call_type, messages)
         effort = self.effort_for(call_type)
         params: dict[str, Any] = {"reasoning_effort": effort} if effort else {}
         params["max_tokens"] = self.s.max_tokens_for(effort)
@@ -518,6 +538,7 @@ class ModelDoor:
             if self.s.openrouter_data_collection:
                 extra["provider"] = {"data_collection": self.s.openrouter_data_collection}
             kw["extra_body"] = extra
+        _check_params(model, kw)
         return kw
 
     def _fail(self, call_type: str, model: str, effort: str, system: str, user: str, error: str,
@@ -533,6 +554,8 @@ class ModelDoor:
         req = _request.get()
         meta = _call_meta.get() or {}
         kind = error_kind_of(error) if not ok else None
+        if ok and not cached and not fake and cost is None and model != "fake":
+            _degraded("cost", f"unknown:{model}")  # kept as None (no made-up price), but counted (audit P8)
         est = meta.get("est_tokens")
         if ok and not cached and not fake and tin and est:
             try:
@@ -557,6 +580,49 @@ class ModelDoor:
         if req:
             req.add(result)
         return result
+
+
+# -- leaks (audit 1 Dec, §5) --------------------------------------------------------------------------
+def _degraded(kind: str, reason: str, n: int = 1) -> None:
+    try:
+        from prototype.api import degraded
+
+        degraded.note(kind, reason, n)
+    except Exception:  # noqa: BLE001 - the door also runs outside the app (tests, tools)
+        pass
+
+
+def _note_redactions(hits: dict[str, int]) -> None:
+    for label, n in hits.items():
+        _degraded("redacted", label, n)
+
+
+def _redacted_messages(call_type: str, messages: list[dict] | None) -> list[dict] | None:
+    out, hits = redact.messages(messages)
+    _note_redactions(hits)
+    return out
+
+
+# Parameters the door sends that a provider may refuse. drop_params (llm.py) drops a refused one instead of failing
+# the call; this makes the drop visible, once per model and parameter.
+_WATCHED = ("reasoning_effort", "response_format", "temperature", "tools", "tool_choice", "parallel_tool_calls")
+_checked: set[tuple[str, str]] = set()
+
+
+def _check_params(model: str, kw: dict[str, Any]) -> None:
+    todo = [p for p in _WATCHED if p in kw and (model, p) not in _checked]
+    if not todo or model == "fake":
+        return
+    try:
+        import litellm
+
+        supported = litellm.get_supported_openai_params(model=model)
+    except Exception:  # noqa: BLE001 - an id LiteLLM doesn't know: nothing to compare against
+        supported = None
+    for p in todo:
+        _checked.add((model, p))
+        if supported is not None and p not in supported:
+            _degraded("params", f"dropped:{p}:{model}")
 
 
 # -- helpers (pure, tested on their own) -----------------------------------------------------------

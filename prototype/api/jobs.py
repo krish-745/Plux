@@ -89,6 +89,17 @@ def _finish(job: dict, error: str | None) -> None:
             except psycopg.errors.UniqueViolation:  # a newer pending job for the same key covers it
                 pass
         cur.execute("UPDATE p1_jobs SET status='failed', error=%s WHERE id=%s", (error[:500], job["id"]))
+    from prototype.api import degraded
+
+    degraded.note("job", f"failed:{job['kind']}")  # audit P5: a job that gave up shows on the status page
+
+
+def failed(limit: int = 50) -> list[dict]:
+    """Jobs that gave up after their retries, newest first (the admin status shows them)."""
+    with db.cursor() as cur:
+        cur.execute("SELECT id, kind, key, attempts, error, created_at FROM p1_jobs WHERE status='failed' "
+                    "ORDER BY id DESC LIMIT %s", (limit,))
+        return [{**dict(r), "created_at": r["created_at"].isoformat(timespec="seconds")} for r in cur.fetchall()]
 
 
 def run_one() -> dict | None:

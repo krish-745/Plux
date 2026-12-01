@@ -292,7 +292,13 @@ def ensure_background(connect: Callable, embed: Embed | None = None, model: str 
 
 @lru_cache(maxsize=10_000)  # in process, per question text (04d section 3); a failed call isn't kept
 def _query_vector(model: str, text: str) -> str:
-    return to_halfvec(litellm_embed(timeout=query_timeout())([text])[0])
+    return to_halfvec((door_embed or litellm_embed(timeout=query_timeout()))([text])[0])
+
+
+# 6.4 (audit 1 Dec, P1): the app sets this to its model door, so a question's embedding is logged, capped, redacted
+# and counted like every other model call. It must raise on failure (the waiting path above then answers by words).
+# Unset (kb's own tools, tests), kb calls LiteLLM itself as before.
+door_embed: Embed | None = None
 
 
 _query_embed: Embed | None = None  # tests set a fake

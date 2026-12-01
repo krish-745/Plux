@@ -879,6 +879,9 @@ def on_memory_candidates(thread: dict, candidates: list[dict], turns: list[dict]
         memory_store.from_summary(thread, candidates, turns)
     except Exception as e:  # noqa: BLE001 - a memory failure never loses the summary
         log.warning("memory candidates dropped: %s", type(e).__name__)
+        from prototype.api import degraded
+
+        degraded.note("memory", f"candidates_dropped:{type(e).__name__}")  # audit P6
 
 
 @jobs.handler("compact")
