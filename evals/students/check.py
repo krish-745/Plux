@@ -120,6 +120,11 @@ def main():
         extra = set(p) - VISIBLE_KEYS
         ok(not extra, f"{sid}: visible file carries fields a student wouldn't give the app: {extra}")
         meta = h.get("meta", {})
+        # one DE per slot (tech-2's rule)
+        from generate import DE_SLOT
+        for c_list in (p["courses_completed"], (h.get("withheld") or {}).get("courses_completed", [])):
+            used = [DE_SLOT[c["code"]] for c in c_list if c["code"] in DE_SLOT]
+            ok(len(used) == len(set(used)), f"{sid}: two completed courses in one DE slot: {used}")
         # a transcript CGPA must equal the credit-weighted mean of the grades shown
         graded = [c for c in p["courses_completed"] if c["grade_point"] is not None]
         if p["cgpa"]["source"] == "transcript" and graded:
@@ -175,8 +180,8 @@ def main():
            "N02: advanced on technical cards, beginner on Customers and Business")
         ok(m["year"] == 1 and m["semester"] == 2 and m["cgpa"]["value"] == 8.4 and m["goal"]["type"] == "designer",
            "N03: year, semester, CGPA or goal differs from students.md 6.3")
-        ok(m["constraints"]["open_elective_slots_left"]["value"] == 0 and hm["best_journey"] == "sde"
-           and 0.35 <= hm["mastery"]["arrays"] < 0.7, "N03: no slot yet, intermediate programming, proves SDE fastest")
+        ok(hm["best_journey"] == "sde" and 0.35 <= hm["mastery"]["arrays"] < 0.7,
+           "N03: intermediate programming, proves SDE fastest")  # slots: see the 6.4 checks below
 
     # PS Appendix A personas
     def persona(p):
@@ -233,6 +238,19 @@ def main():
     for c in G.NAMED_OVERCLAIM["N02"]:
         ok(c in claims and rank[claims[c]] > rank[G.level(h2["mastery"][c])],
            f"N02: claim on {c} must sit above his real mastery level")
+    # students.md 6.4 rows (tech-pm, 2026-11-13)
+    n01 = named["N01"]["constraints"]
+    ok(n01["eligibility"][0]["min_cgpa"] > named["N01"]["cgpa"]["value"] and n01["open_elective_slots_left"]["value"] == 2
+       and n01["credit_headroom_next_sem"]["value"] == 6, "N01: just short of the minor, 2 slots, 6 credits (6.4 Semester)")
+    ok(sum(1 for d in G.CARDS["cards"].values() if {"sde", "ai"} <= set(d["journeys"])) == 7,
+       "N01: Software and AI engineer must share seven cards (6.4 Fork)")
+    ok(named["N02"]["constraints"].get("cgpa_floor", {}).get("value") == 8.0, "N02: CGPA floor of 8 (6.4 Semester)")
+    ok(h2["best_journey"] == "founder", "N02: answer key must name founder his best journey, or the harness expects a Fork 6.4 never asks for")
+    n03 = named["N03"]
+    ok({g["journey"] for g in n03["goal"].get("also_exploring", [])} | {n03["goal"]["journey"]} == {"designer", "sde", "founder"},
+       "N03: three journeys on trial (6.4 Session)")
+    ok(n03["constraints"]["open_elective_slots_left"]["value"] >= 1,
+       "N03: needs an open-elective slot for the design-thinking elective (6.4 Semester)")
 
     before = digest()
     subprocess.run([sys.executable, str(HERE / "generate.py")], check=True, capture_output=True)

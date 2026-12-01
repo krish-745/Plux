@@ -12,7 +12,7 @@ bar: 0.8
 aptitude:
   sde: 0.5
   ai: 0.42
-  product: 0.52
+  founder: 0.52
   designer: 0.75
 best_journey: designer
 general_ability: 0.51
@@ -34,9 +34,9 @@ mastery:
   regression_classification: 0.17
   evaluating_model: 0.16
   trained_model: 0.04
-  framing_problem: 0.32
+  framing_a_problem: 0.32
   customer_interviews: 0.17
-  picking_segment: 0.0
+  picking_a_segment: 0.0
   metrics: 0.13
   prioritising: 0.0
   prototyping: 0.05
@@ -62,4 +62,10 @@ takes_checks_prob: 0.62
 withheld: null
 goal_weeks_needed: 15.2
 goal_reachable: true
-answer_model: P(correct) = 0.2 + 0.8 / (1 + exp(-8 * (mastery - difficulty)))
+sim:
+  half_life_days: 25.6
+  retained_floor: 0.35
+  learning_rate: 0.058
+  hint_propensity: 0.13
+  misconceptions:
+    framing_a_problem: 2

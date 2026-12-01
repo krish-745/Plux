@@ -15,7 +15,7 @@ cgpa:
   strength: strong
   as_of: '2026-11-01'
 courses_completed:
-- code: CS1101
+- code: CSX02
   title: Foundations of Programming
   credits: 4.5
   semester: 1
@@ -23,7 +23,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2024-06-15'
-- code: MA1101
+- code: MAX01
   title: Calculus and Linear Algebra
   credits: 4
   semester: 1
@@ -31,7 +31,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2024-06-15'
-- code: PH1101
+- code: PHX01
   title: Physics
   credits: 5.5
   semester: 1
@@ -39,7 +39,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2024-06-15'
-- code: EE1101
+- code: EEX02
   title: Electrical Sciences
   credits: 4.5
   semester: 1
@@ -47,7 +47,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2024-06-15'
-- code: HS1101
+- code: HSX01
   title: English for Professionals
   credits: 2.5
   semester: 1
@@ -55,7 +55,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2024-06-15'
-- code: CE1101
+- code: CEX01
   title: Engineering Graphics
   credits: 2.5
   semester: 1
@@ -63,7 +63,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2024-06-15'
-- code: CS1201
+- code: CSX03
   title: Data Structure
   credits: 4.5
   semester: 2
@@ -71,7 +71,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2024-12-15'
-- code: MA1201
+- code: MAX02
   title: Probability Theory and Ordinary Differential Equations
   credits: 4
   semester: 2
@@ -79,7 +79,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2024-12-15'
-- code: CH1201
+- code: CHX02
   title: Chemistry
   credits: 5.5
   semester: 2
@@ -87,7 +87,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2024-12-15'
-- code: ME1201
+- code: MEX03
   title: Mechanical Fabrication
   credits: 1.5
   semester: 2
@@ -95,7 +95,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2024-12-15'
-- code: ME1202
+- code: MEX04
   title: Engineering Mechanics
   credits: 4
   semester: 2
@@ -103,7 +103,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2024-12-15'
-- code: CS2101
+- code: CSX06
   title: Algorithm
   credits: 4.5
   semester: 3
@@ -111,7 +111,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2025-06-15'
-- code: CS2102
+- code: CSX07
   title: Digital Logic and Computer Organization
   credits: 4.5
   semester: 3
@@ -119,7 +119,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2025-06-15'
-- code: CS2103
+- code: CSX08
   title: Artificial Intelligence Concepts
   credits: 3
   semester: 3
@@ -127,7 +127,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2025-06-15'
-- code: CS2104
+- code: CSX09
   title: Discrete Mathematics
   credits: 3
   semester: 3
@@ -135,7 +135,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2025-06-15'
-- code: CS2105
+- code: CSX10
   title: Optimization Techniques
   credits: 3
   semester: 3
@@ -143,7 +143,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2025-06-15'
-- code: CS2201
+- code: CSX11
   title: Formal Language and Automata Theory
   credits: 3
   semester: 4
@@ -151,7 +151,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2025-12-15'
-- code: CS2202
+- code: CSX12
   title: Database and Warehousing
   credits: 4
   semester: 4
@@ -159,7 +159,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2025-12-15'
-- code: CS2203
+- code: CSX13
   title: Artificial Intelligence
   credits: 4.5
   semester: 4
@@ -167,7 +167,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2025-12-15'
-- code: CS2204
+- code: CSX14
   title: IT Workshop
   credits: 3
   semester: 4
@@ -175,7 +175,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2025-12-15'
-- code: CS2206
+- code: CSX16
   title: Computer Architecture
   credits: 4.5
   semester: 4
@@ -183,7 +183,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2025-12-15'
-- code: CS3101
+- code: CSX19
   title: Operating System
   credits: 4.5
   semester: 5
@@ -191,7 +191,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2026-06-15'
-- code: CS3102
+- code: CSX20
   title: Computer Network
   credits: 4.5
   semester: 5
@@ -199,7 +199,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2026-06-15'
-- code: CS3103
+- code: CSX21
   title: Machine Learning
   credits: 4.5
   semester: 5
@@ -207,7 +207,7 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2026-06-15'
-- code: CS3104
+- code: CSX22
   title: Compiler
   credits: 4.5
   semester: 5
@@ -219,7 +219,7 @@ courses_outside_kb: 0
 backlogs: []
 goal:
   type: product_role
-  journey: product
+  journey: founder
   statement: An associate product manager role
   certainty: undecided
   fallback: null
@@ -256,7 +256,7 @@ skill_claims:
   source: self_declared
   strength: weak
   as_of: '2026-11-01'
-- card: picking_segment
+- card: picking_a_segment
   level: beginner
   source: self_declared
   strength: weak
@@ -326,4 +326,4 @@ preferences:
     source: self_declared
     strength: weak
     as_of: '2026-11-01'
-catalogue_ref: origin/wbs/4.1-skill-graph@d279766 kg/{common,cse}/courses
+catalogue_ref: origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)
