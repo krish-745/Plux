@@ -1,152 +1,209 @@
-"""The levers as endpoints (T056): the planner's Python calls in app/planner/cases.py, behind HTTP.
+"""The levers as endpoints (T056), on the prototype's own engine (experiments/prototype_1), not on app/planner.
 
 POST /api/engine2/{sid}/levers/{kind}   {value, ...}  -> the change card and the plan diff, or 409 + blocked shape
-GET  /api/engine2/{sid}/plan-or-blocked [?goal=G-ID]  -> the plan, "no plan yet" with a first step, or 409 + blocked
+GET  /api/engine2/{sid}/plan-or-blocked               -> the student's current plan, or "no plan yet" with a first step
 
-The blocked body is 04h section 2: {"error": "blocked", "detail": {blocked_by, rule_text, nearest}}. No model is
-involved. The planner's database is a dependency (`planner_session`), so tests hand it a throwaway one. If the
-prototype's database has no planner tables the routes answer 503 instead of creating them.
+Every lever is tried on a throwaway copy of the student (the same copy the admin twins use), so the real student's
+plan and clock never move. The same snapshot and the same edit give the same answer (the engine is deterministic).
+No model is involved. The blocked body is 04h section 2: {"error": "blocked", "detail": {blocked_by, rule_text,
+nearest}}. A lever that needs data the prototype does not hold yet answers 503 and says so.
 """
 
 from __future__ import annotations
 
-from collections.abc import Iterator
-from functools import lru_cache
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
-from sqlalchemy import Engine, create_engine, inspect, select
-from sqlalchemy.orm import Session
 
-from app.db import make_engine
-from app.domain import PlanRequest
-from app.graph.store import GraphStore
-from app.models import Base, Plan, Student
-from app.planner import cases
-from app.planner.problem import build_problem
-from app.planner.transcript import grades_of, study_plan
-from prototype.api.config import get_p1_settings
+from experiments.prototype_1 import macro
+from experiments.prototype_1.orchestrator import PlanInvalid
+from prototype.api import admin
+from prototype.api.engine import World, world
 
 router = APIRouter(prefix="/api/engine2", tags=["engine2"])
 
 KINDS = ("study_time", "credits", "offering", "skill_score", "goal")
-
-
-NOT_WIRED = "planner store not wired into the prototype yet"
-
-
-@lru_cache(maxsize=2)
-def _engine(url: str) -> Engine:
-    if url.startswith("postgresql"):  # a database that is down must answer 503 fast, not hang the request
-        return create_engine(url, future=True, connect_args={"connect_timeout": 3})
-    return make_engine(url)
-
-
-def planner_store_url() -> str:
-    """The database the prototype runs on, as SQLAlchemy writes it (the psycopg 3 driver)."""
-    url = get_p1_settings().database_url
-    return url.replace("postgresql://", "postgresql+psycopg://", 1) if url.startswith("postgresql://") else url
-
-
-def planner_session() -> Iterator[Session]:
-    """A session on the prototype's own database, read-only in effect. If the planner's tables are not there,
-    the answer is 503: this route never creates tables in a shared database."""
-    engine = _engine(planner_store_url())
-    try:
-        present = set(inspect(engine).get_table_names())
-    except Exception as exc:  # unreachable database, unknown driver
-        raise HTTPException(503, NOT_WIRED) from exc
-    if not set(Base.metadata.tables) <= present:
-        raise HTTPException(503, NOT_WIRED)
-    session = Session(engine, expire_on_commit=False)
-    try:
-        yield session
-    finally:
-        session.rollback()  # a lever never saves; the snapshot is the student's own
-        session.close()
+CREDITS_NOT_WIRED = ("the credits lever needs the minimum remaining credits and elective slots from the rule table "
+                     "(T033), which the prototype does not hold yet")
+STRONG_EVIDENCE = 3  # answers recorded when the source says "stronger evidence" (case 6); one answer otherwise
 
 
 class LeverBody(BaseModel):
-    """`value` is the main number or list: study_time the scale (0.5 is half), credits the remaining-credits
-    limit, offering the new term, skill_score the score (0 to 1), goal the list of goal ids."""
-    value: float | int | list[str] | None = None
+    """`value` is the main number or list: study_time the scale (0.5 is half), offering the new semester,
+    skill_score the score (0 to 1), goal the goal id (or a list holding it). credits is not wired (503)."""
+    value: float | int | str | list[str] | None = None
     elective_slots: int | None = None  # credits
     course: str | None = None  # offering
-    from_term: int | None = None  # offering
-    skill: str | None = None  # skill_score
+    from_term: int | None = None  # offering: kept for the shape shared with app/planner; the engine reads the course
+    skill: str | None = None  # skill_score: a micro-topic id
     source: str = "admin edit"  # skill_score: say "stronger evidence" for case 6
-    goal: str | None = None  # the goal to plan for when the student has no stored plan yet
+    goal: str | None = None  # accepted and ignored: a prototype student always has a goal
 
 
-def _edit(kind: str, b: LeverBody) -> cases.Edit:
-    def need(**fields: Any) -> None:
-        missing = [k for k, v in fields.items() if v is None]
-        if missing:
-            raise HTTPException(422, f"{kind} needs {', '.join(missing)}")
-
-    if kind == "study_time":
-        need(value=b.value)
-        return cases.StudyTime(scale=float(b.value))
-    if kind == "credits":
-        if b.value is None and b.elective_slots is None:
-            raise HTTPException(422, "credits needs value (remaining credits) or elective_slots")
-        return cases.Credits(remaining_credits=None if b.value is None else int(b.value),
-                             elective_slots=b.elective_slots)
-    if kind == "offering":
-        need(course=b.course, from_term=b.from_term, value=b.value)
-        return cases.OfferingTerm(course=b.course, from_term=b.from_term, to_term=int(b.value))
-    if kind == "skill_score":
-        need(skill=b.skill, value=b.value)
-        return cases.SkillScore(skill=b.skill, score=float(b.value), source=b.source)
-    need(value=b.value)
-    goals = b.value if isinstance(b.value, list) else [str(b.value)]
-    return cases.Goal(goal_ids=goals)
-
-
-def _student(session: Session, sid: str) -> None:
-    if session.get(Student, sid) is None:
-        raise HTTPException(404, f"unknown student {sid}")
-
-
-def _base_request(session: Session, sid: str, goal: str | None) -> PlanRequest | None:
-    last = session.scalars(select(Plan).where(Plan.student_id == sid).order_by(Plan.version.desc())).first()
-    if last is not None:
-        return PlanRequest.model_validate(last.request)
-    return PlanRequest(student_id=sid, goal_ids=[goal]) if goal else None
+def blocked_answer(blocked_by: str, rule_text: str, nearest: str | None) -> dict[str, Any]:
+    return {"error": "blocked", "detail": {"blocked_by": blocked_by, "rule_text": rule_text, "nearest": nearest}}
 
 
 def _blocked(body: dict[str, Any]) -> JSONResponse:
     return JSONResponse(status_code=409, content=body)
 
 
+def _known(sid: str) -> World:
+    w = world()
+    if "~" in sid or sid not in w.student_ids:
+        raise HTTPException(404, f"unknown student {sid}")
+    return w
+
+
+def _need(kind: str, **fields: Any) -> None:
+    missing = [k for k, v in fields.items() if v is None]
+    if missing:
+        raise HTTPException(422, f"{kind} needs {', '.join(missing)}")
+
+
+# --- reading a plan -------------------------------------------------------------------------------------------
+
+
+def _courses(plan: dict) -> dict[str, int]:
+    return {c: int(s) for s, cs in plan.get("semesters", {}).items() for c in cs}
+
+
+def _week(plan: dict) -> dict[str, int]:
+    return {b["micro"]: round(sum(i["minutes"] for i in b["items"])) for b in plan.get("week", {}).get("blocks", [])}
+
+
+def diff_plans(old: dict, new: dict) -> dict[str, Any]:
+    a, b = _courses(old), _courses(new)
+    wa, wb = _week(old), _week(new)
+    return {
+        "added": sorted(set(b) - set(a)),
+        "dropped": sorted(set(a) - set(b)),
+        "moved": [{"course": c, "from": a[c], "to": b[c]} for c in sorted(set(a) & set(b)) if a[c] != b[c]],
+        "week": {
+            "added": sorted(set(wb) - set(wa)),
+            "dropped": sorted(set(wa) - set(wb)),
+            "minutes": {t: [wa[t], wb[t]] for t in sorted(set(wa) & set(wb)) if wa[t] != wb[t]},
+            "total": [sum(wa.values()), sum(wb.values())],
+        },
+    }
+
+
+def diff_text(d: dict[str, Any]) -> str:
+    parts = []
+    if d["added"]:
+        parts.append("added " + ", ".join(d["added"]))
+    if d["dropped"]:
+        parts.append("dropped " + ", ".join(d["dropped"]))
+    if d["moved"]:
+        parts.append("moved " + ", ".join(f"{m['course']} semester {m['from']} to {m['to']}" for m in d["moved"]))
+    wk = d["week"]
+    if wk["total"][0] != wk["total"][1]:
+        parts.append(f"week {wk['total'][0]} to {wk['total'][1]} minutes")
+    if wk["minutes"]:
+        parts.append("more or less time on " + ", ".join(wk["minutes"]))
+    if wk["added"] or wk["dropped"]:
+        parts.append("topics " + "; ".join(x for x in (
+            "in: " + ", ".join(wk["added"]) if wk["added"] else "", "out: " + ", ".join(wk["dropped"])
+            if wk["dropped"] else "") if x))
+    return "; ".join(parts) if parts else "nothing else changed"
+
+
+# --- the edits, each on a copy ------------------------------------------------------------------------------------
+
+
+def _apply(w: World, cid: str, kind: str, b: LeverBody) -> str:
+    """Make the edit on the copy and return the words for it. Raises PlanInvalid or HTTPException."""
+    if kind == "study_time":
+        _need(kind, value=b.value)
+        scale = float(b.value)
+        if scale <= 0:
+            raise HTTPException(422, "study_time needs a scale above zero")
+        before = w.profile(cid).weekly_hours_available
+        after = round(before * scale, 2)
+        w.admin_set_profile(cid, {"weekly_hours_available": after})
+        return f"study time x{scale:g} ({before:g} to {after:g} hours a week)"
+    if kind == "goal":
+        _need(kind, value=b.value)
+        gid = b.value[0] if isinstance(b.value, list) else str(b.value)
+        if gid not in w.buddy.kg.goals:
+            raise HTTPException(422, f"unknown goal {gid}")
+        old = w.profile(cid).goal_id
+        w.command(cid, "change_goal", gid)
+        return f"goal changed from {old} to {gid}"
+    if kind == "skill_score":
+        _need(kind, skill=b.skill, value=b.value)
+        if b.skill not in w.buddy.kg.micro:
+            raise HTTPException(422, f"unknown skill {b.skill}")
+        score = float(b.value)
+        if not 0 <= score <= 1:
+            raise HTTPException(422, "skill_score needs a score between 0 and 1")
+        n = STRONG_EVIDENCE if "stronger" in b.source else 1
+        with w.lock:
+            now = w._at(cid)
+            item = {"id": f"lever-{b.skill}", "activity": "quiz_item", "minutes": 5}
+            events = [w._event(cid, b.skill, item, score * 100.0, 1, 5.0, now + 0.01 * (k + 1)) for k in range(n)]
+            w.set_clock(cid, now + 0.01 * (n + 1))
+            w.buddy.process_events(events)
+        return f"score {score:g} for skill {b.skill}" + (f", {n} answers" if n > 1 else "")
+    if kind == "offering":
+        _need(kind, course=b.course, value=b.value)
+        sem = int(b.value)
+        if b.course not in w.buddy.kg.courses:
+            raise HTTPException(422, f"unknown course {b.course}")
+        with w.lock:
+            w._at(cid)
+            out = w.buddy.request_placement(cid, [macro.Request(b.course, sem)])
+        placed = _courses(w.latest(cid)[1]).get(b.course)
+        if placed != sem:
+            mus = list(getattr(out.get("delta"), "mus_conflicts", None) or [])
+            raise _Unplaceable(b.course, sem, placed, mus)
+        return f"{b.course} placed in semester {sem}"
+    raise HTTPException(404, f"unknown lever {kind}; one of {', '.join(KINDS)}")
+
+
+class _Unplaceable(Exception):
+    def __init__(self, course: str, sem: int, now: int | None, mus: list[str]) -> None:
+        self.course, self.sem, self.now, self.mus = course, sem, now, mus
+
+
 @router.post("/{sid}/levers/{kind}")
-def pull_lever(sid: str, kind: str, body: LeverBody, session: Session = Depends(planner_session)) -> Any:
+def pull_lever(sid: str, kind: str, body: LeverBody) -> Any:
     if kind not in KINDS:
         raise HTTPException(404, f"unknown lever {kind}; one of {', '.join(KINDS)}")
-    _student(session, sid)
-    edit = _edit(kind, body)
-    req = _base_request(session, sid, body.goal)
-    if req is None:
-        say = cases.no_plan_yet(session, sid)
-        return _blocked(cases.blocked_answer("no_plan", say["say"], say["first_step"]["say"]))
-    res = cases.apply_edit(session, GraphStore.from_session(session), req, edit)
-    if not res.ok:
-        return _blocked(res.blocked)
-    return {"ok": True, "kind": kind, "card": res.card, "changes": res.changes,
-            "plan": res.plan.model_dump(mode="json"), "study": res.study.model_dump(mode="json")}
+    w = _known(sid)
+    if kind == "credits":
+        raise HTTPException(503, CREDITS_NOT_WIRED)
+    with w.lock:
+        before_v, before = w.latest(sid)
+        cid = admin._copy(w, sid, "lv")
+        try:
+            base = w.latest(cid)[1]
+            try:
+                words = _apply(w, cid, kind, body)
+            except PlanInvalid as e:
+                return _blocked(blocked_answer("plan_invalid", str(e)[:300], None))
+            except _Unplaceable as e:
+                why = ", ".join(e.mus) or f"USER_PLACE_{e.course}_S{e.sem}"
+                near = f"{e.course} stays in semester {e.now}" if e.now is not None else None
+                return _blocked(blocked_answer(why, f"{e.course} cannot be placed in semester {e.sem}", near))
+            after_v, after = w.latest(cid)
+            changes = diff_plans(base, after)
+            return {"ok": True, "kind": kind, "card": f"Edit: {words}. Plan: {diff_text(changes)}.",
+                    "changes": changes, "version_from": before_v, "plan": after, "week": after.get("week", {})}
+        finally:
+            admin._drop(w, cid)
 
 
 @router.get("/{sid}/plan-or-blocked")
-def plan_or_blocked(sid: str, goal: str | None = None, session: Session = Depends(planner_session)) -> Any:
-    _student(session, sid)
-    req = _base_request(session, sid, goal)
-    if req is None:
-        return cases.no_plan_yet(session, sid)
-    graph = GraphStore.from_session(session)
-    plan, blocked = cases.plan_or_blocked(session, graph, req)
-    if plan is None:
-        return _blocked(blocked)
-    study = study_plan(build_problem(session, graph, req), plan, grades_of(session, sid))
-    return {"status": "plan", "plan": plan.model_dump(mode="json"), "study": study.model_dump(mode="json")}
+def plan_or_blocked(sid: str) -> Any:
+    w = _known(sid)
+    latest = w.store.latest_plan(sid)
+    if latest is None:
+        return {"status": "no_plan_yet", "say": "You have no plan yet.",
+                "first_step": {"action": "choose_goal",
+                              "say": "Pick the goal you are aiming at; the plan starts there."}}
+    version, plan = latest
+    return {"status": "plan", "version": version, "plan": plan,
+            "not_placed": plan.get("programme", {}).get("not_placed", {})}
