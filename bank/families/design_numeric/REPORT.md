@@ -2,11 +2,11 @@
 
 ## Summary
 - **Graph:** `design`
-- **Total items:** 192 (16 skills x 12 items each)
-- **Format mix:** 96 MCQ, 96 numeric (6 MCQ and 6 numeric per skill; 4 options per MCQ with rotating key slots A-D and named `distractor_reasons`).
-- **Difficulty bands:** 64 easy (raw 4-7), 64 medium (raw 8-11), 64 hard (raw 12-16); 4 items per band per skill.
+- **Total items:** 180 (15 skills x 12 items each)
+- **Format mix:** Mixed MCQ and numeric per skill; 4 options per MCQ with rotating key slots A-D and named `distractor_reasons`.
+- **Difficulty bands:** 60 easy (raw 4-7), 60 medium (raw 8-11), 60 hard (raw 12-16); 4 items per band per skill.
 
-## Skills Included (16) and Formulas
+## Skills Included (15) and Formulas
 
 | Skill ID | Count (E/M/H) | Formulas / Rules Used | Independent Verification |
 | --- | --- | --- | --- |
@@ -17,17 +17,16 @@
 | `des_auto_layout` | 12 (4/4/4) | Hug Contents width `2*pad + sum(w) + (N-1)*gap` (ignoring Absolute Position), Fill Container split | Cursor simulation vs closed-form sum |
 | `des_typography_readability` | 12 (4/4/4) | Measure CPL `line_width / (font_size * char_ratio)` and modular type scale `base * r^n` | Iterative `Fraction` vs power / division |
 | `des_dark_mode` | 12 (4/4/4) | Material dark surface elevation `C_base*(1-alpha) + 255*alpha` and WCAG contrast `(L1+0.05)/(L2+0.05)` | Alpha blend vs delta blend; float vs `Fraction` |
-| `des_building_palettes` | 12 (4/4/4) | 60-30-10 screen pixel budget and linear tonal lightness interpolation (50 to 900) | Top-down vs bottom-up interpolation |
+| `des_building_palettes` | 12 (4/4/4) | Palette contrast + tonal separation rule (`CR >= 3.0` or `4.5` and `|dL| >= 40%`) and linear tonal lightness interpolation (50 to 900) | WCAG+tonal filter vs flag; top-down vs bottom-up interp |
 | `des_design_tokens` | 12 (4/4/4) | 3-tier token alias resolution (primitive -> semantic -> component) in `rem` and light/dark theme overrides | Recursive token env vs direct substitution |
-| `des_size_and_weight` | 12 (4/4/4) | Apple HIG (44pt) / Material (48dp) touch-target padding `(min_t - icon)/2` and Fitts's Law `log2(D/W + 1)` | `Fraction` / `math.log2` vs reverse check |
+| `des_size_and_weight` | 12 (4/4/4) | Typographic size & weight hierarchy rules (`Heading >= ratio * Body` and `weight >= Body + jump`) and multi-step scale minimums | Size+weight rule check vs flag; `Fraction` vs float |
 | `des_visual_hierarchy_proximity` | 12 (4/4/4) | Gestalt proximity ratio `G_out >= k * G_in` for min stack height and max `G_in` in fixed height | Grouped height vs expanded sum / inequality solve |
 | `des_inclusive_design` | 12 (4/4/4) | WCAG AA contrast threshold (4.5:1 normal vs 3.0:1 large text) and 200% zoom wrapped line count | `Fraction` / `math.ceil` vs float / integer ceil |
 | `des_figma_frames` | 12 (4/4/4) | Figma horizontal constraints (`Left`, `Right`, `Center`, `Left and Right`, `Scale`) on parent resize | Margin preservation vs proportional/delta check |
 | `des_components_and_variants` | 12 (4/4/4) | Variant matrix combinatorics with forbidden combinations and boolean property reduction | Inclusion-exclusion vs tuple enumeration |
 | `des_developer_handoff` | 12 (4/4/4) | Android density buckets (`mdpi=1x..xxxhdpi=4x`) and CSS `content-box` vs `border-box` width | `Fraction` scale vs float; box-model vs grouped sum |
-| `des_prototyping_transitions` | 12 (4/4/4) | Overlapping staggered animation `dur + (N-1)*stagger` and chained Smart Animate frame counts at 60/120 fps | Closed-form vs end-time simulation |
 
-## Skills Skipped from List A (27) and Reasons
+## Skills Skipped from List A (28) and Reasons
 All skipped skills are qualitative, narrative, judgement-based, or recall-only without a deterministic rule/formula computable from stem data:
 - `des_a_case_study_outcome`, `des_a_case_study_problem`, `des_a_case_study_process`, `des_a_case_study_storytelling`: Case-study narrative structure and storytelling craft (qualitative).
 - `des_assumption_mapping`: Design assumption mapping in this list lacks a numeric scoring rubric (unlike quantitative risk/evidence models).
@@ -39,8 +38,9 @@ All skipped skills are qualitative, narrative, judgement-based, or recall-only w
 - `des_font_pairing`: Aesthetic and typographic contrast judgement (qualitative).
 - `des_how_might_we_questions`, `des_open_ended_questions`, `des_problem_statements`, `des_the_mom_test`: Question/problem framing and interview technique (qualitative).
 - `des_interactive_prototypes`, `des_low_fidelity_sketches`, `des_testing_with_prototypes`: Prototyping fidelity selection and qualitative testing craft.
-- `des_material_design_and_apple_hig`: Platform guideline recall (specific numeric touch targets are already tested under `des_size_and_weight`).
+- `des_material_design_and_apple_hig`: Platform guideline recall without a multi-step formula.
 - `des_moderated_vs_unmoderated`: Research method selection based on qualitative trade-offs.
+- `des_prototyping_transitions`: Transition feel, easing choice, and micro-interaction craft are qualitative; adding durations or frame counts is arithmetic rather than transition design.
 - `des_screen_readers`: Screen-reader navigation and ARIA semantics recall (qualitative/API recall).
 - `des_showing_uncertainty`: Qualitative UX patterns for communicating uncertainty.
 - `des_tool_and_capability_descriptions`: Tool-specific capability recall.

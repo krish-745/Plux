@@ -456,30 +456,59 @@ def build_dark_mode(rng, kind, _):
 # ---------------------------------------------------------------- 8. des_building_palettes
 def build_palettes(rng, kind, _):
     tier = rng.choice(["easy", "medium", "hard"])
-    if kind == "60_30_10":
-        w, h = rng.choice([(1440, 900), (1280, 800), (1200, 800), (1000, 600)])
-        area = w * h
-        role = rng.choice([("dominant neutral", 60), ("secondary", 30), ("accent", 10)])
-        a1 = Fraction(area * role[1], 100)
-        a2 = Fraction(w, 1) * h * Fraction(role[1], 100)
-        if a1 != a2:
+    if kind == "contrast_pair":
+        # Pick the only swatch satisfying both WCAG contrast >= 4.5:1 (or 3.0:1) AND tonal lightness gap >= 40%
+        bg_l, bg_y = rng.choice([(96, 0.90), (92, 0.82), (10, 0.015)])
+        is_light_bg = bg_l > 50
+        min_c = rng.choice([3.0, 4.5])
+        min_dl = 40
+        # Generate 4 swatches: 1 valid, 1 fails contrast only, 1 fails tonal gap only, 1 fails both
+        if is_light_bg:
+            cands = [
+                ("Swatch A", 28, 0.06, True),
+                ("Swatch B", 48, 0.19, False),   # fails contrast (0.90+0.05)/(0.19+0.05)=3.95 < 4.5, passes dl=48
+                ("Swatch C", 62, 0.34, False),   # fails both
+                ("Swatch D", 58, 0.14, False),   # dl=38 < 40 (fails tonal gap)
+            ]
+            if min_c == 3.0:
+                cands = [
+                    ("Swatch A", 35, 0.09, True),   # cr ~ 6.7 >= 3.0, dl >= 57 >= 40
+                    ("Swatch B", 45, 0.32, False),  # cr ~ 2.5 < 3.0, dl >= 47
+                    ("Swatch C", 60, 0.16, False),  # cr ~ 4.5 >= 3.0, dl = 32 or 36 < 40
+                    ("Swatch D", 70, 0.45, False),  # fails both
+                ]
+        else:
+            cands = [
+                ("Swatch A", 78, 0.56, True),    # cr > 9, dl = 68 >= 40
+                ("Swatch B", 55, 0.22, False),   # cr ~ 4.15 < 4.5 (if 4.5)
+                ("Swatch C", 45, 0.28, False),   # dl = 35 < 40
+                ("Swatch D", 35, 0.09, False),   # fails both
+            ]
+            if min_c == 3.0:
+                cands[1] = ("Swatch B", 58, 0.12, False)  # cr = 0.17/0.065 = 2.61 < 3.0
+        def passes(l_val, y_val):
+            hi, lo = max(y_val, bg_y), min(y_val, bg_y)
+            cr = (hi + 0.05) / (lo + 0.05)
+            return cr >= min_c and abs(l_val - bg_l) >= min_dl
+        valid1 = [n for n, l_v, y_v, _ in cands if passes(l_v, y_v)]
+        valid2 = [n for n, l_v, y_v, flag in cands if flag]
+        if len(valid1) != 1 or valid1 != valid2:
             return None
-        ans = _num(a1, 0)
-        text = (f"A {w} x {h} px dashboard screen follows the 60-30-10 color palette rule (60% dominant neutral, "
-                f"30% secondary, 10% accent). How many square pixels are allocated to the {role[0]} color?")
-        parts = _parts(rng, 1, 1, 1, 1) if tier == "easy" else _parts(rng, 2, 2, 1, 2) if tier == "medium" else _parts(rng, 3, 3, 3, 3)
-        others = [p for _, p in [("dominant neutral", 60), ("secondary", 30), ("accent", 10)] if p != role[1]]
-        wrongs = [(area * o // 100, f"Computes the {o}% bucket instead of {role[1]}%.") for o in others]
-        wrongs.append((area // 100 * (role[1] + 5), "Uses the wrong percentage."))
-        wrongs.append(((w + h) * role[1] // 100, "Uses perimeter/sum of dimensions instead of area."))
-        return dict(text=text, answer=ans, parts=parts, wrongs=wrongs, by="area Fraction vs dimension product",
-                    solution=f"Total area = {area} px^2; {role[1]}% of {area} = {ans} px^2.")
+        ans = valid1[0]
+        rng.shuffle(cands)
+        tbl = "; ".join(f"{n}: L={l_v}%, Y={y_v}" for n, l_v, y_v, _ in cands)
+        text = (f"A palette rule requires a foreground swatch on a background (L={bg_l}%, luminance Y={bg_y}) to achieve "
+                f"both WCAG contrast >= {min_c}:1 and tonal lightness separation |L_fg - L_bg| >= {min_dl}%. "
+                f"Candidates: {tbl}. Which swatch satisfies both palette rules?")
+        parts = _parts(rng, 2, 2, 1, 2) if tier == "easy" else _parts(rng, 2, 3, 2, 2) if tier == "medium" else _parts(rng, 3, 3, 3, 3)
+        wrongs = [(n, "Fails the WCAG contrast or tonal separation rule.") for n, _, _, _ in cands if n != ans]
+        return dict(text=text, answer=ans, mcq_only=True, parts=parts, wrongs=wrongs, by="WCAG+tonal filter vs flag check",
+                    solution=f"Checking (max(Y)+0.05)/(min(Y)+0.05) >= {min_c} and |L - {bg_l}| >= {min_dl} selects {ans}.")
     else:
         # Tonal scale linear lightness interpolation
         l50 = rng.choice([94, 96, 98])
         l900 = rng.choice([10, 12, 14, 16])
         step_k = rng.choice([200, 300, 400, 500, 600, 700, 800])
-        # Linear interpolation between tone 50 and tone 900
         l_k1 = Fraction(l50) - Fraction(step_k - 50, 850) * (l50 - l900)
         l_k2 = Fraction(l900) + Fraction(900 - step_k, 850) * (l50 - l900)
         if l_k1 != l_k2:
@@ -563,46 +592,63 @@ def build_tokens(rng, kind, _):
 # ---------------------------------------------------------------- 10. des_size_and_weight
 def build_size_weight(rng, kind, _):
     tier = rng.choice(["easy", "medium", "hard"])
-    if kind == "touch_target":
-        min_t = rng.choice([44, 48])
-        icon = rng.choice([16, 18, 20, 24])
-        # Needed uniform padding on each side: (min_t - icon) / 2
-        pad1 = Fraction(min_t - icon, 2)
-        pad2 = (min_t - icon) / 2.0
-        if abs(float(pad1) - pad2) > 1e-9:
+    if kind == "hierarchy_pick":
+        body_sz = rng.choice([14, 16])
+        body_wt = 400
+        min_ratio = rng.choice([1.5, 2.0])
+        min_wt_jump = rng.choice([200, 300])
+        min_h_sz = int(round(body_sz * min_ratio))
+        min_h_wt = body_wt + min_wt_jump
+        # 4 candidates: (name, h_sz, h_wt, b_sz, b_wt)
+        cands = [
+            ("Spec A", min_h_sz + 4, min_h_wt, body_sz, body_wt, True),
+            ("Spec B", body_sz + 2, min_h_wt, body_sz, body_wt, False),          # fails size ratio
+            ("Spec C", min_h_sz + 2, body_wt + 100, body_sz, body_wt, False),   # fails weight jump
+            ("Spec D", body_sz + 4, body_wt, body_sz, body_wt, False),          # fails both
+        ]
+        def ok(h_sz, h_wt, b_sz, b_wt):
+            return h_sz >= b_sz * min_ratio and h_wt >= b_wt + min_wt_jump
+        v1 = [n for n, hs, hw, bs, bw, _ in cands if ok(hs, hw, bs, bw)]
+        v2 = [n for n, hs, hw, bs, bw, flag in cands if flag]
+        if len(v1) != 1 or v1 != v2:
             return None
-        ans = _num(pad1, 1)
-        std = "Apple HIG (44x44 pt)" if min_t == 44 else "Material Design (48x48 dp)"
-        unit = "pt" if min_t == 44 else "dp"
-        text = (f"An icon button uses a {icon} x {icon} {unit} icon. To meet the {std} minimum touch target of "
-                f"{min_t} x {min_t} {unit} with equal padding on all four sides, what is the minimum padding (in {unit}) "
-                f"needed on each side?")
-        parts = _parts(rng, 1, 1, 1, 1) if tier == "easy" else _parts(rng, 2, 2, 2, 2) if tier == "medium" else _parts(rng, 3, 3, 3, 3)
-        wrongs = [(min_t - icon, "Forgets to divide by 2 for left/right (or top/bottom) sides."),
-                  (_num(Fraction(min_t + icon, 2), 1), "Adds icon size to target instead of subtracting."),
-                  (min_t // 2, "Ignores the icon's own size."),
-                  (_num(pad1 + 4, 1), "Adds extra margin to padding.")]
-        return dict(text=text, answer=ans, tol=0.05, parts=parts, wrongs=wrongs, by="Fraction padding vs reverse target check",
-                    solution=f"({min_t} - {icon}) / 2 = {ans} {unit} per side.")
+        ans = v1[0]
+        rng.shuffle(cands)
+        tbl = "; ".join(f"{n}: Heading {hs}px / {hw}, Body {bs}px / {bw}" for n, hs, hw, bs, bw, _ in cands)
+        text = (f"A typographic hierarchy rule requires Heading size >= {min_ratio} * Body size AND Heading weight >= Body weight + {min_wt_jump}. "
+                f"Candidates: {tbl}. Which spec satisfies both size and weight hierarchy rules?")
+        parts = _parts(rng, 1, 2, 1, 2) if tier == "easy" else _parts(rng, 2, 2, 2, 2) if tier == "medium" else _parts(rng, 3, 3, 3, 3)
+        wrongs = [(n, "Fails the minimum heading size ratio or weight jump.") for n, _, _, _, _, _ in cands if n != ans]
+        return dict(text=text, answer=ans, mcq_only=True, parts=parts, wrongs=wrongs, by="size+weight rule check vs flag",
+                    solution=f"Need Heading >= {min_h_sz}px and weight >= {min_h_wt}; only {ans} satisfies both.")
     else:
-        # Fitts's Law Index of Difficulty: ID = log2(D/W + 1)
-        ratio = rng.choice([3, 7, 15, 31])
-        w = rng.choice([32, 40, 48, 64])
-        d = ratio * w
-        id1 = math.log2(d / w + 1)
-        id2 = int(round(math.log(ratio + 1, 2)))
-        if abs(id1 - id2) > 1e-9:
+        # Minimum Section Heading size given Body size and 2-step hierarchy (Subheading >= r1*Body, H1 >= r2*Subheading)
+        body_sz = rng.choice([14, 15, 16, 18])
+        r1 = rng.choice([1.25, 1.5])
+        r2 = rng.choice([1.25, 1.5]) if tier != "easy" else 1.0
+        sub1 = Fraction(body_sz) * Fraction(str(r1))
+        h1 = sub1 * Fraction(str(r2))
+        h2 = body_sz * r1 * r2
+        if abs(float(h1) - h2) > 1e-9:
             return None
-        ans = id2
-        text = (f"Using Fitts's Law Index of Difficulty ID = log2(D / W + 1), a primary CTA button has width W = {w} px "
-                f"at distance D = {d} px from the user's cursor. What is the Index of Difficulty (in bits)?")
-        parts = _parts(rng, 2, 1, 2, 2) if tier == "easy" else _parts(rng, 2, 2, 2, 3) if tier == "medium" else _parts(rng, 3, 3, 4, 3)
-        wrongs = [(id2 - 1, "Forgets the +1 or subtracts 1."),
-                  (id2 + 1, "Adds 1 to the log result."),
-                  (ratio, "Computes D / W without taking log2."),
-                  (id2 * 2, "Doubles the bit count.")]
-        return dict(text=text, answer=ans, parts=parts, wrongs=wrongs, by="math.log2 vs integer power check",
-                    solution=f"D/W + 1 = {d}/{w} + 1 = {ratio + 1}; log2({ratio + 1}) = {ans} bits.")
+        ans = _num(h1, 1)
+        if tier == "easy":
+            text = (f"To establish clear typographic size hierarchy, a Heading must be at least {r1}x the Body font size. "
+                    f"If Body is {body_sz} px, what is the minimum Heading size in px? Round to 1 decimal place.")
+            wrongs = [(_num(body_sz + r1, 1), "Adds the multiplier instead of multiplying."),
+                      (_num(body_sz * (r1 + 0.5), 1), "Uses the wrong scale multiplier."),
+                      (_num(body_sz / r1, 1), "Divides instead of multiplying."),
+                      (_num(ans + 4, 1), "Arithmetic error.")]
+        else:
+            text = (f"A typographic hierarchy sets Subheading >= {r1} * Body and Page Title >= {r2} * Subheading. "
+                    f"With Body = {body_sz} px, what is the minimum Page Title size in px? Round to 1 decimal place.")
+            wrongs = [(_num(body_sz * (1 + (r1 - 1) + (r2 - 1)), 1), "Adds the ratios linearly instead of compounding."),
+                      (_num(sub1, 1), "Stops at Subheading size."),
+                      (_num(body_sz * r2, 1), "Skips the Subheading step."),
+                      (_num(ans + 4, 1), "Arithmetic error.")]
+        parts = _parts(rng, 1, 1, 1, 2) if tier == "easy" else _parts(rng, 2, 2, 2, 2) if tier == "medium" else _parts(rng, 3, 2, 3, 3)
+        return dict(text=text, answer=ans, tol=0.05, parts=parts, wrongs=wrongs, by="Fraction scale vs float product",
+                    solution=f"{body_sz} * {r1}" + (f" * {r2}" if r2 != 1.0 else "") + f" = {ans} px.")
 
 
 # ---------------------------------------------------------------- 11. des_visual_hierarchy_proximity
@@ -891,54 +937,6 @@ def build_handoff(rng, kind, _):
                     solution=f"In {mode}, {ask} = {ans} px.")
 
 
-# ---------------------------------------------------------------- 16. des_prototyping_transitions
-def build_transitions(rng, kind, _):
-    tier = rng.choice(["easy", "medium", "hard"])
-    if kind == "stagger":
-        n_items = rng.randint(4, 9)
-        dur = rng.choice([150, 200, 250, 300])
-        stagger = rng.choice([30, 40, 50, 60])
-        if stagger >= dur:
-            return None
-        t1 = dur + (n_items - 1) * stagger
-        t2 = max(i * stagger + dur for i in range(n_items))
-        if t1 != t2:
-            return None
-        ans = t1
-        text = (f"A list of {n_items} cards animates in with a staggered entrance: each card's animation lasts {dur} ms, "
-                f"and each subsequent card starts {stagger} ms after the previous card began. What is the total duration (in ms) "
-                f"from when the first card starts until the last card finishes?")
-        parts = _parts(rng, 1, 1, 2, 2) if tier == "easy" else _parts(rng, 2, 2, 2, 2) if tier == "medium" else _parts(rng, 3, 3, 3, 3)
-        wrongs = [(n_items * dur, "Multiplies N * duration as if cards ran sequentially without overlap."),
-                  (dur + n_items * stagger, "Uses N staggers instead of N - 1 staggers."),
-                  (n_items * (dur + stagger), "Adds duration and stagger for every card."),
-                  (dur, "Ignores the stagger delay.")]
-        return dict(text=text, answer=ans, parts=parts, wrongs=wrongs, by="closed-form stagger vs end-time simulation",
-                    solution=f"Last card starts at ({n_items}-1)*{stagger} = {(n_items-1)*stagger} ms and finishes {dur} ms later -> {ans} ms.")
-    else:
-        # Frame budget at 60 fps or 120 fps
-        fps = rng.choice([60, 120])
-        n_screens = 2 if tier == "easy" else 3
-        durs = [rng.choice([150, 200, 250, 300, 350]) for _ in range(n_screens)]
-        total_ms = sum(durs)
-        # Frames = round(total_ms * fps / 1000)
-        f1 = round(total_ms * fps / 1000)
-        f2 = round(total_ms / (1000 / fps))
-        if f1 != f2:
-            return None
-        ans = f1
-        text = (f"A prototype flow chains {n_screens} Smart Animate transitions with durations {durs} ms back-to-back. "
-                f"At {fps} frames per second, how many total frames does the chained animation span (rounded to the nearest integer)?")
-        parts = _parts(rng, 1, 1, 1, 2) if tier == "easy" else _parts(rng, 2, 2, 2, 3) if tier == "medium" else _parts(rng, 3, 3, 3, 3)
-        other_fps = 120 if fps == 60 else 60
-        wrongs = [(round(total_ms * other_fps / 1000), f"Uses {other_fps} fps instead of {fps} fps."),
-                  (round(max(durs) * fps / 1000), "Converts only the longest transition instead of the sum."),
-                  (round(total_ms / fps), "Divides ms by fps instead of multiplying seconds by fps."),
-                  (f1 + 5, "Arithmetic rounding error.")]
-        return dict(text=text, answer=ans, parts=parts, wrongs=wrongs, by="ms*fps/1000 vs ms/(1000/fps)",
-                    solution=f"Total time = {total_ms} ms = {total_ms/1000:.2f} s; at {fps} fps -> {ans} frames.")
-
-
 SKILLS = {
     "des_sus_score": (build_sus, ["single", "mean"]),
     "des_task_success_rate": (build_task_success, ["weighted", "pooled"]),
@@ -947,15 +945,14 @@ SKILLS = {
     "des_auto_layout": (build_auto_layout, ["hug", "fill"]),
     "des_typography_readability": (build_typography, ["measure", "scale"]),
     "des_dark_mode": (build_dark_mode, ["elevation", "contrast"]),
-    "des_building_palettes": (build_palettes, ["60_30_10", "tonal"]),
+    "des_building_palettes": (build_palettes, ["contrast_pair", "tonal", "tonal"]),
     "des_design_tokens": (build_tokens, ["rem", "theme"]),
-    "des_size_and_weight": (build_size_weight, ["touch_target", "fitts"]),
+    "des_size_and_weight": (build_size_weight, ["hierarchy_pick", "min_heading", "min_heading"]),
     "des_visual_hierarchy_proximity": (build_proximity, ["min_height", "max_gin"]),
     "des_inclusive_design": (build_inclusive, ["wcag_threshold", "zoom_reflow"]),
     "des_figma_frames": (build_figma_frames, ["position", "width"]),
     "des_components_and_variants": (build_variants, ["valid_count", "bool_prop"]),
     "des_developer_handoff": (build_handoff, ["density", "box_model"]),
-    "des_prototyping_transitions": (build_transitions, ["stagger", "frames"]),
 }
 
 HINTS = {
@@ -987,18 +984,18 @@ HINTS = {
                                      "Multiply the base channel by (1 - alpha) and add 255 * alpha, then round to the nearest integer."),
     ("des_dark_mode", "contrast"): ("Add 0.05 to both luminances before dividing lighter by darker.",
                                     "Compute (L_fg + 0.05) / (L_bg + 0.05) and round to two decimal places."),
-    ("des_building_palettes", "60_30_10"): ("Compute total screen area in square pixels, then take the role's percentage.",
-                                            "Multiply width by height to get total pixel area, then multiply by the stated percentage for that color role."),
+    ("des_building_palettes", "contrast_pair"): ("Check both the WCAG contrast ratio and the tonal lightness gap for each swatch.",
+                                                 "Compute (L_lighter + 0.05) / (L_darker + 0.05) and |L_fg - L_bg| for each candidate; pick the one passing both thresholds."),
     ("des_building_palettes", "tonal"): ("Interpolate linearly across the 850-unit span from tone 50 to tone 900.",
                                          "Compute the fraction (tone - 50) / (900 - 50) and move that fraction of the lightness range down from L_50."),
     ("des_design_tokens", "rem"): ("Resolve the alias chain to px first, then divide by the root px per rem.",
                                    "Look up the primitive value referenced by the semantic token, evaluate the component expression in px, and divide by the root font size."),
     ("des_design_tokens", "theme"): ("Pick the requested theme's override formula and multiply by the base opacity.",
                                      "Select the multiplier for the named theme (light or dark) and multiply it by the base overlay opacity."),
-    ("des_size_and_weight", "touch_target"): ("Subtract the icon size from the minimum target and split across two sides.",
-                                              "Take (minimum_target - icon_size) and divide by 2 to get the uniform padding required on each side."),
-    ("des_size_and_weight", "fitts"): ("Compute D / W + 1 first, then take its base-2 logarithm.",
-                                       "Divide distance D by target width W, add 1, and compute log2 of that sum."),
+    ("des_size_and_weight", "hierarchy_pick"): ("Check both the minimum size ratio and the minimum weight jump for each spec.",
+                                                "Verify Heading_size >= ratio * Body_size and Heading_weight >= Body_weight + jump for every candidate."),
+    ("des_size_and_weight", "min_heading"): ("Multiply Body size sequentially by each hierarchy step multiplier.",
+                                             "Apply each stated size multiplier from Body up to Heading or Page Title."),
     ("des_visual_hierarchy_proximity", "min_height"): ("Use G_in inside each group and k * G_in between groups.",
                                                        "Each group has N*item_height + (N-1)*G_in; multiply by group count and add (groups - 1) * k * G_in."),
     ("des_visual_hierarchy_proximity", "max_gin"): ("Express all intra-group and inter-group gaps in terms of G_in.",
@@ -1019,10 +1016,6 @@ HINTS = {
                                            "Look up the scale multiplier for the named density bucket and multiply the dp value by that factor."),
     ("des_developer_handoff", "box_model"): ("In content-box, add 2*(padding+border); in border-box, subtract them to get content.",
                                              "Remember padding and border apply on both left and right sides: add them to width for content-box total, or subtract them for border-box content."),
-    ("des_prototyping_transitions", "stagger"): ("Overlapping cards finish at (N - 1) * stagger + duration.",
-                                                 "Multiply (N - 1) by the stagger delay to find when the last card starts, then add one card's duration."),
-    ("des_prototyping_transitions", "frames"): ("Sum the transition durations in seconds and multiply by frames per second.",
-                                                "Add all chained transition durations in ms, divide by 1000 to get seconds, and multiply by the frame rate."),
 }
 
 
