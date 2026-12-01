@@ -1,7 +1,7 @@
-"""Kind A retrieval over the five graphs (tech-1's kg-retrieval-plan S3), plus 1.1's R1 graph choice, L6, L7 and L8.
+"""Kind A retrieval over the seed graphs (tech-1's kg-retrieval-plan S3), plus 1.1's R1 graph choice, L6, L7 and L8.
 
 Signatures follow S3, so tech-1 can lift this module into `kb/src/kb/retrieve.py`. `graph` is required on every
-function, with no default. A `cs` or `me` call sees its own graph plus `common`; `founder` and `design` see only
+function, with no default. A programme graph sees its own rows plus `common`; `founder` and `design` see only
 themselves. Every result carries a `graph` tag (the graph that owns the row) and a Source (R4, see sources.py).
 """
 
@@ -15,9 +15,9 @@ from functools import lru_cache
 from prototype.api import db, sources
 from prototype.api.config import ROOT
 
-GRAPHS = ("common", "cs", "me", "founder", "design")
+GRAPHS = db.GRAPHS
 VISIBLE = {"common": ("common",), "cs": ("cs", "common"), "me": ("me", "common"),
-           "founder": ("founder",), "design": ("design",)}
+           "econ": ("econ", "common"), "founder": ("founder",), "design": ("design",)}
 
 # Foreign-key indexes S3 asks for, for tech-1. IF NOT EXISTS, so migrate() can run it every start.
 SCHEMA = """
@@ -38,6 +38,7 @@ def visible(graph: str) -> tuple[str, ...]:
 # ---------------- R1: which graphs a student uses ----------------
 
 _ME = re.compile(r"\bmech|^\s*me\s*$|\bB\.?Tech\.?\s+(in\s+)?ME\b", re.I)
+_ECON = re.compile(r"\beconomics\b|^\s*econ\s*$", re.I)
 
 
 ENGINE_GOALS = {"GOAL_SDE": "goal_software_engineer", "GOAL_AI": "goal_ai_engineer", "GOAL_FOUNDER": "goal_founder",
@@ -54,12 +55,16 @@ def goal_graph(goal_id: str) -> str | None:
 
 
 def programme_graph(programme: str | None) -> str:
-    """Mechanical reads `me`; every other programme (CSE, AIDS, IDE ...) reads `cs`, which is where prototype 1 starts."""
-    return "me" if programme and _ME.search(programme) else "cs"
+    """Mechanical and Economics have their own programme graphs. Other profiles default to CS."""
+    if programme and _ME.search(programme):
+        return "me"
+    if programme and _ECON.search(programme):
+        return "econ"
+    return "cs"
 
 
 def graphs_for(student) -> list[str]:
-    """R1. The programme picks `cs` or `me`; each goal picks its own graph. Merged by rank by `merge`.
+    """R1. The programme and each goal select their own graph. Merged by rank by `merge`.
     A CS student with a founder goal: ['cs', 'founder']. A Mechanical student with a Software or AI goal
     (D016): ['me', 'cs']. `student` is a dict or object with `programme` and `goal_id` (or `goal_ids`)."""
     get = (lambda k: student.get(k)) if isinstance(student, dict) else (lambda k: getattr(student, k, None))
