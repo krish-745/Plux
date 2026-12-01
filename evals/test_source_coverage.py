@@ -77,3 +77,37 @@ def test_inventory_distinguishes_raw_sources_from_packaged_material(tmp_path):
     assert archive["canonical_internal_course_alias_conflicts"] == 1
     assert archive["canonical_internal_sources"][paper]["location"] == "other_path_same_bytes"
     assert "__MACOSX" not in str(report) and "/moved/" not in str(report)
+
+
+def test_inventory_keeps_metadata_only_rows_and_wrong_source_hashes_in_the_queue():
+    sources, items = graph_material([
+        (PurePosixPath("kg/common/sources.json"), [{"id": "paper", "sha256": "original"}]),
+        (PurePosixPath("kg/cs/cse/questions/CSX01.json"), {
+            "questions": [{"id": "wrong_source", "from_source": "paper", "source_kind": "pyq"}],
+            "stems": [{"id": "empty_stem", "from_source": "paper"}],
+            "unmatched": [
+                {"id": "recovered", "from_source": "paper", "source_kind": "pyq"},
+                {"id": "empty_question", "from_source": "paper", "source_kind": "pyq"},
+            ],
+        }),
+    ])
+    tables = defaultdict(dict, {
+        "questions": {
+            "empty_stem": {"kind": "stem", "question_text": "  "},
+            "wrong_source": {"kind": "question", "source": "pyq", "question_text": "Text"},
+            "recovered": {"kind": "question", "source": "pyq", "question_text": "Text", "stem_id": "empty_stem"},
+            "empty_question": {"kind": "question", "source": "pyq", "question_text": None},
+        },
+        "question_sources": {
+            "wrong_source": {"sha256": "different"},
+            "recovered": {"sha256": "original"},
+        },
+    })
+    report = inventory(tables, sources, items, {})
+    missing = report["graph_items_missing_from_seed"]
+    assert missing["stems"][0]["seed_gap"] == "missing_content"
+    assert missing["stems"][0]["dependent_question_ids"] == ["recovered"]
+    assert missing["questions"][0]["seed_gap"] == "source_hash_mismatch"
+    assert [(row["id"], row["seed_gap"]) for row in missing["unmatched"]] == [
+        ("empty_question", "missing_content")
+    ]

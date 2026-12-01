@@ -31,23 +31,32 @@ The external manifest has **83,685 primary records** across **107,870 placements
 | Stage | Result and action |
 | --- | --- |
 | Raw archive → source registry | The file-level audit records exact hashes, source type and the stage each source reached. Start extraction with campus core courses that have raw papers or teaching material and low published coverage. |
-| Source registry → graph | **335** tagged questions couldn't be linked to a valid graph skill and were held out. They include **234 PYQs, 44 tutorials and 57 assignments**. Exact source bytes are available in this archive for **36** of them, all PYQs. These need prompt recovery and a valid skill link. Objective items also need verified keys before graded release. |
-| Graph → seed | All **6,166** linked graph questions, **587** stems, **4,664** generated questions and **14,715** external resource records are present. **1,471** linked notes are absent, of which **517** are shared and **954** are CS. Their skill links already resolve. None of their **122** source hashes matches the full ZIP scan. The original tech-1 checkout held the ignored text-by-ID export. |
+| Source registry → graph | **335** tagged questions couldn't be linked to a valid graph skill and were held out. They include **234 PYQs, 44 tutorials and 57 assignments**. Exact source bytes are available in this archive for **36** of them, all PYQs. Local review found physical question pages for **33** of those 36 items across **14** source PDFs. Two Algorithms questions have complete figure-free prompts, candidate skill links and independently checked answers. The source intake marks these papers internal. Both extracted prompts are held for source-use confirmation. Other items need work on exact locators, missing skills, figures, wording or grading evidence. |
+| Graph → seed | The seed has all **6,166** linked graph questions, **4,664** generated questions and **14,715** external resource records. It has **587** stem rows, of which **six** have empty text and **five** are referenced by **nine** Economics items. The archive has no exact source matches for these six stems. The JSON audit lists the stem and dependent IDs without assuming every dependent needs the missing text. **1,471** linked notes are absent, of which **517** are shared and **954** are CS. Their skill links already resolve. None of their **122** source hashes matches the full ZIP scan. The original tech-1 checkout held the ignored text-by-ID export. |
 | Source registry → seed documents | **983** registered hashes have no seed document row. These overlap missing notes, unmatched questions and registry-only entries. Source references in the package come from linked material. |
 | Seed export | Export now stops before replacing seed files if a question or note has missing required text or if the export would erase existing text, note parts, keys, options, worked solutions, hints or resource summaries. A combined load and export rolls back the database load on this validation failure. |
 
-Run `python -m evals.source_coverage --graph-ref 34112da9 --archive /path/to/data.zip --out /tmp/funda-source-coverage.json` from the candidate checkout. The output has campus source hashes and stages, a breakdown by masked course alias, exact omitted graph item IDs and external manifest counts. A seed document or unique catalogue title maps **1,843 files** to **86 courses**. The output records both assignments for **six** conflicting aliases and flags **21** ambiguous titles and **453** unmapped files. Omit `--archive` to check graph-to-seed coverage from Git alone. The archive scan measures coverage and provenance. Answer accuracy and the human review sample use their own evidence.
+Run `python -m evals.source_coverage --graph-ref 34112da9 --archive /path/to/data.zip --out /tmp/funda-source-coverage.json` from the candidate checkout. The output has campus source hashes and stages, a breakdown by masked course alias, exact omitted graph item IDs and external manifest counts. Each omission says whether the row is absent, missing content, has the wrong row kind or has a mismatched source hash. A seed document or unique catalogue title maps **1,843 files** to **86 courses**. The output records both assignments for **six** conflicting aliases and flags **21** ambiguous titles and **453** unmapped files. Omit `--archive` to check graph-to-seed coverage from Git alone. The archive scan measures coverage and provenance. Answer accuracy and the human review sample use their own evidence.
 
 ## Verification and fixes in the follow-up candidate
 
-The follow-up package contains **4,950 notes**, including six original study notes for Operating Systems, Computer Networks and Computer Architecture. Each of those courses gains two notes, with worked examples and citations. CSE now has notes tied to **22/129** courses and AI & DS has **23/126**. The prototype retrieves all six with their project-note source labels. The PostgreSQL upgrade adds the new notes without overwriting existing notes. The original campus transcript batch remains pending.
+The follow-up package contains **4,958 notes**. Fourteen original course notes cover Operating Systems, Computer Networks, Computer Architecture and eight more technical core courses. The eight additions cover IT Workshop, Automata, Compiler, Machine Learning, Optimisation, Cyber Security, IoT and Computer Vision, with **34** skill links. The prototype retrieves the notes with project Markdown citations. External references appear in the full note bodies. The PostgreSQL upgrade adds these project notes without overwriting existing notes. The campus transcript batch remains pending.
+
+| Programme | Catalogue entries | Courses with notes | Courses with PYQs | Courses with tutorials | Courses with assignments |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CSE | 129 | 29 | 29 | 5 | 3 |
+| AI & DS | 126 | 29 | 30 | 5 | 3 |
+| Mechanical | 111 | 26 | 27 | 13 | 13 |
+| Economics | 108 | 20 | 21 | 8 | 8 |
+
+One populated note or assessment item is enough to count a course in this table. Each denominator includes electives. The course-level inventory records item counts as well as course counts.
 
 | Check run on the package | Result |
 | --- | --- |
 | Question structure | **10,830** questions checked. **8,763** pass and **2,067** fail. |
 | Recorded two-solver answer evidence | **2,060** legacy receipts matched the current answer field. **2,041** also matched the prompt, stem and options from the package that first recorded the receipt. The other **19**, including **14 PYQs**, return to proposed. |
 | Computed answer evidence | **4,317** packaged generated keys and options match the source-family outputs. The family recomputation passed. |
-| Source metadata | All **4,950** notes resolve to documents. **4,908** note locators fit their source page counts, **15** note locators have an unknown source page count, **26** project notes cite their Markdown document, and **one** imported locator conflicts with its seed metadata. The API suppresses that page claim. All **2,301** page-level parts have resolving parent locators. |
+| Source metadata | All **4,958** notes resolve to documents. **4,908** note locators fit their source page counts, **15** note locators have an unknown source page count, **34** project notes cite their Markdown document, and **one** imported locator conflicts with its seed metadata. The API suppresses that page claim. All **2,301** page-level parts have resolving parent locators. |
 | Sourced question metadata | All **4,531** source rows have a resolving document, an exam type and an item number. **1,282** PYQs still lack a year. |
 | Duplicate and figure checks | Exact stored prompt, stem, format and options identify **33** repeat groups. The duplicate rate at the required cosine threshold is still unmeasured. The API now blocks flagged items through direct student item and hint routes while retaining historical citations. |
 
@@ -102,19 +111,19 @@ The seed tables hold 1,218 common, 941 CS, 2,304 Mechanical, 476 Economics and 5
 
 ## What has been verified
 
-**Machine-checked** is v33's PRD fast-lane tier. An objective question passed the structural check and has a code-computed key or a key agreed on by two blind solvers. **Proposed** means the item has yet to earn that tier. **Person-checked** and **calibrated** require further evidence. Several later bank gates remain outside v33. The counts below use the v33 manifest and exclude shared stems from the question denominator. `dbbbe257:kg/releases/bank_v33.json`, `kg/release.py`. [PRD bank trust model](prd_v2/04f-question-bank-pipeline.md)
+**Machine-checked** is the bank's PRD fast-lane tier. An objective question passed the structural check and has a code-computed key or a key agreed on by two blind solvers. **Proposed** means the item has yet to earn that tier. **Person-checked** and **calibrated** require further evidence. Several later bank gates remain outside v33. The counts below use the v35 manifest and exclude shared stems from the question denominator. `kg/releases/bank_v35.json`, `kg/release.py`. [PRD bank trust model](prd_v2/04f-question-bank-pipeline.md)
 
 | Item source | Present | Machine-checked | Proposed | Share checked |
 | --- | ---: | ---: | ---: | ---: |
-| Past papers | 3,268 | 204 | 3,064 | 6.2% |
-| Tutorials | 507 | 23 | 484 | 4.5% |
-| Assignments | 756 | 6 | 750 | 0.8% |
+| Past papers | 3,268 | 278 | 2,990 | 8.5% |
+| Tutorials | 507 | 21 | 486 | 4.1% |
+| Assignments | 756 | 3 | 753 | 0.4% |
 | Derived items | 1,635 | 1,482 | 153 | 90.6% |
 | Generated items | 4,664 | 4,650 | 14 | 99.7% |
-| **Total** | **10,830** | **6,365** | **4,465** | **58.8%** |
+| **Total** | **10,830** | **6,434** | **4,396** | **59.4%** |
 
-- **Answer evidence.** 8,534 bank items have an answer row, 8,223 have a populated solution field, and all 10,830 have a stored nudge and step. Field presence is counted independently of correctness. G1 passed 8,754 and failed 2,076. It flagged 1,093 items as requiring missing figure or context, including 698 PYQs. G3 recorded 2,060 agreements and nine disputes. G4 lists 4,317 code checks and 347 hand-anchored generated keys outside that check. `dbbbe257:kg/releases/bank_v33.json`, `kg/gates/g1_shape.py`, `seed_data/kg`.
-- **Note evidence.** All 4,944 packaged chunks have nonempty text and a resolving source hash. Twenty authored chunks passed a retrieval and citation replay. The reviewed programme exports still label their note-to-skill tags proposed, and human note-text accuracy is unmeasured. `dbbbe257:seed_data/kg`, `34112da9:kg/*/notes`, `5ef7c9ab`.
+- **Baseline answer inventory (v33).** 8,534 bank items have an answer row, 8,223 have a populated solution field, and all 10,830 have a stored nudge and step. Field presence is counted independently of correctness. G1 passed 8,754 and failed 2,076. It flagged 1,093 items as requiring missing figure or context, including 698 PYQs. G3 recorded 2,060 agreements and nine disputes. G4 lists 4,317 code checks and 347 hand-anchored generated keys outside that check. `dbbbe257:kg/releases/bank_v33.json`, `kg/gates/g1_shape.py`, `seed_data/kg`.
+- **Baseline note evidence.** All 4,944 packaged chunks have nonempty text and a resolving source hash. Twenty authored chunks passed a retrieval and citation replay. The reviewed programme exports still label their note-to-skill tags proposed, and human note-text accuracy is unmeasured. `dbbbe257:seed_data/kg`, `34112da9:kg/*/notes`, `5ef7c9ab`.
 - **Human evidence.** The baseline stratified sheet had 150 edge samples and zero recorded first- or second-review labels. The agent review judged 48/50 CSE, 49/50 AI & DS, 48/50 Mechanical and 48/50 Economics prerequisite edges sensible. Human confirmation, the rule census, the confidence interval and tagger agreement are open. `dbbbe257:kg/audit/REPORT.md`, `kg/gates/G_EDGE_REPORT.md`. [Human audit task](../ops/tasks/T035-data-quality-human-audit.md)
 
 ## Goal material, proof and mocks
@@ -171,14 +180,14 @@ The runnable audit covers the available evidence and returns a failing release e
 
 | Priority | Work | Existing owner and task |
 | --- | --- | --- |
-| 1 | Package the reviewed CS transcript import with its provenance and measure retrieval on a fresh seed. Cover OS, Networks and Architecture notes, then core courses that have zero of both notes and practice. | Tech-1 with source owner tech-3 · T034, T051 |
-| 2 | Prioritize missing-figure PYQs and unsupported keys by core course and exam recency. Verify source year, solution and rights on each released set. | Tech-1 · T047, T057, T071 |
+| 1 | Recover and package the reviewed CS transcript text with its source-use record. Prioritise other core courses without notes or practice using the exact archive coverage queues. | Tech-1 with source owner tech-3 · T034, T051 |
+| 2 | Resolve the exact-source PYQ candidates, missing figures, the six empty stems and unsupported keys. Verify source year, solution and source-use evidence for each released set. | Tech-1 · T047, T057, T071 |
 | 3 | Complete typed academic sources with clause/page, status and effective date. Publish the masked source manifest and run the human rule census and edge audit. | Tech-3, product lead and tech-pm · T033, T035 |
 | 4 | Complete the learning-source gaps and realistic proof/mock coverage. Verify the exact package and document declared depth. | Tech-3, tech-1 and tech-pm · T040, T041, T057 |
 | 5 | Complete the release evidence checks on the runtime seed, wire Economics onboarding and planning, and verify the judged `/mvp` build. | Tech-pm, runtime and tech-1 · T037, T051, T062 |
 
 ## Reproduction and changelog
 
-- Run `python -m evals data_quality --out-dir /tmp/funda-data-quality` from the integrated candidate. It writes a Markdown gate summary and JSON inventory with each course's note, PYQ, tutorial and assignment counts plus its machine-checked, undated and figure-dependent PYQ counts. The current candidate exits 1 with reports written. To compare the bank independently, run `kg/release.py::manifest(33)` against `dbbbe257`. Programme totals use the catalogue projection in `kg/*/*/out/graph.json`.
+- Run `python -m evals data_quality --out-dir /tmp/funda-data-quality` from the integrated candidate. It writes a Markdown gate summary and JSON inventory with each course's note, PYQ, tutorial and assignment counts plus its machine-checked, undated and figure-dependent PYQ counts. The current candidate exits 1 with reports written. To compare the follow-up bank independently, evaluate `kg.release.manifest(35)` against the committed v35 manifest. Programme totals use the catalogue projection in `kg/*/*/out/graph.json`.
 - Compare the import with `git diff a4caa35f 34112da9 -- seed_data` and the graph coverage JSONs. The former has no seed changes. The latter records the note import and shared-note rebuild. Compare the source-map checker on `c747e954` and the run receipts on `5ef7c9ab` for goal evidence.
 - **Nov 13** — the tech-pm audit recorded thin CSE course coverage. **Dec 1** — v33 packaged the reconciled bank, the newer graph gained CS transcript material, and disposable-DB checks verified the 20 authored citations. This audit adds exact package counts and records open release checks. [Original CSE audit](../ops/insights/I-404-cse-data-quality.md)

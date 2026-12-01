@@ -22738,5 +22738,13 @@
 {"id":"note_course_networks_ipv4_forwarding","kind":"note","origin":"internal","graph":"cs"},
 {"id":"note_course_networks_reliable_transport","kind":"note","origin":"internal","graph":"cs"},
 {"id":"note_course_os_scheduling","kind":"note","origin":"internal","graph":"cs"},
-{"id":"note_course_os_virtual_memory","kind":"note","origin":"internal","graph":"cs"}
+{"id":"note_course_os_virtual_memory","kind":"note","origin":"internal","graph":"cs"},
+{"id":"note_course_automata_finite_state","kind":"note","origin":"internal","graph":"cs"},
+{"id":"note_course_compiler_front_end","kind":"note","origin":"internal","graph":"cs"},
+{"id":"note_course_cv_image_filters","kind":"note","origin":"internal","graph":"cs"},
+{"id":"note_course_iot_telemetry","kind":"note","origin":"internal","graph":"cs"},
+{"id":"note_course_it_workshop_shell","kind":"note","origin":"internal","graph":"cs"},
+{"id":"note_course_ml_linear_regression","kind":"note","origin":"internal","graph":"cs"},
+{"id":"note_course_optimization_linear_programming","kind":"note","origin":"internal","graph":"cs"},
+{"id":"note_course_security_access_controls","kind":"note","origin":"internal","graph":"cs"}
 ]

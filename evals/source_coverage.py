@@ -103,6 +103,25 @@ def title_key(title):
     return " ".join(re.findall(r"[a-z0-9]+", (title or "").casefold()))
 
 
+def seed_item_gap(tables, group, item, kind, source_sha):
+    table = "questions" if group in ("stems", "unmatched") else group
+    row = tables[table].get(item)
+    if row is None:
+        return "missing_row"
+    if table == "questions" and row["kind"] != ("stem" if group == "stems" else "question"):
+        return "wrong_row_kind"
+    field = {"questions": "question_text", "notes": "note_text", "resources": "url"}[table]
+    if not populated(row.get(field)):
+        return "missing_content"
+    if table == "questions":
+        if group == "stems" or kind == "derived":
+            return None
+        row = tables["question_sources"].get(item, {})
+    if source_sha and row.get("sha256") != source_sha:
+        return "source_hash_mismatch"
+    return None
+
+
 def inventory(tables, sources, items, solutions, archive=None, digests=None):
     registered = set(sources.values())
     packaged_documents = set(tables["documents"])
@@ -110,6 +129,10 @@ def inventory(tables, sources, items, solutions, archive=None, digests=None):
     incomplete = defaultdict(set)
     for row in tables["notes"].values():
         (delivered if populated(row["note_text"]) else incomplete)[row["sha256"]].add("note")
+    stem_children = defaultdict(list)
+    for item, question in tables["questions"].items():
+        if question.get("stem_id"):
+            stem_children[question["stem_id"]].append(item)
     for item, source in tables["question_sources"].items():
         question = tables["questions"][item]
         status = delivered if populated(question["question_text"]) else incomplete
@@ -122,9 +145,6 @@ def inventory(tables, sources, items, solutions, archive=None, digests=None):
     for sha in solution_hashes & solutions.keys():
         delivered[sha].add("solution_link")
     linked, unlinked = set(), set()
-    linked_ids = {group: set(tables[group]) for group in ("notes", "questions", "resources")}
-    linked_ids["stems"] = {key for key, row in tables["questions"].items() if row["kind"] == "stem"}
-    linked_ids["questions"] -= linked_ids["stems"]
     omissions = defaultdict(list)
     staged = Counter()
     for group, rows in sorted(items.items()):
@@ -133,10 +153,14 @@ def inventory(tables, sources, items, solutions, archive=None, digests=None):
             if sha:
                 (unlinked if group == "unmatched" else linked).add(sha)
             staged[group] += 1
-            if item not in linked_ids.get(group, set()):
-                omission = {"id": item, "graph": graph, "course": course, "kind": kind, "source_sha256": sha}
+            gap = seed_item_gap(tables, group, item, kind, sha)
+            if gap:
+                omission = {"id": item, "graph": graph, "course": course, "kind": kind, "source_sha256": sha,
+                            "seed_gap": gap}
                 if group == "unmatched":
                     omission.update(format=fmt, exam_year=year, number=number)
+                elif group == "stems":
+                    omission["dependent_question_ids"] = sorted(stem_children.get(item, ()))
                 omissions[group].append(omission)
 
     absent_documents = registered - packaged_documents

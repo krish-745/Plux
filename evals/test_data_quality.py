@@ -15,7 +15,7 @@ def test_seed_inventory_and_release_identity(baseline):
     assert sum(baseline["bank"]["questions_by_source"].values()) == 10830
     assert baseline["bank"]["machine_checked_by_source"]["pyq"] == 278
     assert baseline["generated_keys"] == {"recorded_code_keys": 4317, "mismatch_ids": []}
-    assert baseline["provenance"]["notes_with_text"] == 4950
+    assert baseline["provenance"]["notes_with_text"] == 4958
     locations = baseline["note_citations"]["locations"]
     assert locations["within_source_page_count"] == 4908
     assert locations["outside_source_page_count"] == 1
@@ -26,6 +26,12 @@ def test_seed_inventory_and_release_identity(baseline):
     assert courses["CSX20"]["notes"] == 2
     assert courses["CSX16"]["notes"] == 2
     assert courses["CSX19"]["pyqs"] == 57
+    for programme, codes in {
+        "CSE": ("CSX10", "CSX11", "CSX14", "CSX21", "CSX22", "CSX25", "CSX27"),
+        "AI & DS": ("CSX10", "CSX11", "CSX14", "CSX21", "CSX25", "CSX28"),
+    }.items():
+        with_notes = {row["code"] for row in baseline["programme_coverage"][programme]["courses"] if row["notes"]}
+        assert set(codes) <= with_notes
     result = data_quality.checks(baseline)
     assert result["DQ-11"]["status"] == "PASS"
     assert result["DQ-06"]["status"] == "BLOCKED"

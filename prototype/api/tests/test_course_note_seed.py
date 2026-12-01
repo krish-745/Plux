@@ -11,7 +11,7 @@ def test_supplied_course_notes_are_loaded_and_cited(client):
     rows = course_notes.course_rows(course_notes.SEED)
     notes = rows["kg_notes"]
     documents = {doc["sha256"]: doc["course_code"] for doc in rows["documents"]}
-    assert len(notes) == 6
+    assert len(notes) == 14
     skill = {edge["src"]: edge["dst"] for edge in rows["kg_edges"]}
     for note in notes:
         result = retrieve.skill_materials("cs", skill[note["id"]], notes=100, text_chars=160)
