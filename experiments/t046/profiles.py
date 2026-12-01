@@ -9,10 +9,10 @@ from pathlib import Path
 
 import yaml
 
-DEFAULT_COHORT_ROOT = Path(
-    "C:/Users/Predator/AppData/Local/Temp/claude/eb1f0accd49bfab0/"
-    "22102832-9910-48f4-ab53-cd3349b289a5/scratchpad/ro-cohort150"
-)
+import os
+
+# A checkout holding evals/students (the cohort-150 branch, or the base after step zero). Default: this repo.
+DEFAULT_COHORT_ROOT = Path(os.environ.get("T046_COHORT_ROOT") or Path(__file__).resolve().parents[2])
 
 ALLOWED_GLOBS: tuple[tuple[str, int], ...] = (
     ("evals/students/hidden", 63),
