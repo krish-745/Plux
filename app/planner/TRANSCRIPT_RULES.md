@@ -9,7 +9,7 @@ A study layer then splits each term's weekly minutes across them. All numbers si
 | Field | Feeds | Rule a judge can repeat |
 | --- | --- | --- |
 | Course grade | Study minutes and refresh steps for the courses that need it | Below 0.75: +30% minutes on each course that has it as a prerequisite, plus one 45-minute refresh step before that course. At 0.90 or more: -20% minutes, and a 15-minute check stays. In between: nothing changes. |
-| CGPA | What the solver may offer | Under floor + margin (5.0 + 1.0): no term above 16 credits, and at most 1 elective a term. Above it: only the institute rules apply. |
+| CGPA | What the solver may offer | Under floor + margin (5.0 + 1.0): no term above 8 credits, and at most 2 electives a term. Above it: only the institute rules apply. |
 | CGPA floor | The line the CGPA rule measures from | A named row. A student's own floor (CAL-07) replaces it through `with_floor`. |
 | Backlogs (grade below 0.4) | The failed course's own minutes | +50% when it is planned again. Core backlogs are already forced back by the solver. |
 | Repeats | Same as backlogs | A repeat is a backlog that has been planned again. |

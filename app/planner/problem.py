@@ -17,6 +17,7 @@ from app.domain import KeepItem, PlanRequest
 from app.graph.store import GraphStore, mastered_skills
 from app.llm.schemas import COURSE_KINDS, RuleKind, RuleSpec
 from app.models import Calendar, Course, Milestone, Offering, Rule, Student, Timeslot
+from app.planner.transcript_config import CONFIG
 from app.student_state import passed_courses
 
 FOCUS_BONUS = 2
@@ -91,6 +92,7 @@ class Problem:
     role: dict[str, str] = field(default_factory=dict)  # candidate code -> why it is a candidate
     pruned: dict[str, str] = field(default_factory=dict)  # code -> why it was pruned
     core_required: list[str] = field(default_factory=list)
+    floor: float = CONFIG.cgpa_floor  # the CGPA floor the headroom rule measures from (CAL-07: the student's own)
 
     @property
     def start(self) -> int:
@@ -102,7 +104,11 @@ class Problem:
 
     @property
     def risk_factor(self) -> int:
-        return max(1, round(10 - self.cgpa))
+        return max(1, round(CONFIG.cgpa_scale_max - self.cgpa))
+
+    @property
+    def near_floor(self) -> bool:
+        return self.cgpa < self.floor + CONFIG.near_floor_margin
 
     def satisfied(self, code: str) -> bool:
         return code in self.completed or code in self.tested_out
@@ -112,6 +118,12 @@ class Problem:
 
     def gap(self, goal_id: str) -> set[str]:
         return set(self.goal_skills[goal_id]) - self.mastered
+
+
+def with_floor(p: Problem, floor: float) -> Problem:
+    """The same problem measured from the student's own CGPA floor."""
+    p.floor = floor
+    return p
 
 
 def year_of(term: int) -> int:

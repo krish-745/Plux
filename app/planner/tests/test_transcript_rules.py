@@ -10,7 +10,7 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.domain import Infeasibility, PlanContent, PlanRequest
+from app.domain import Infeasibility, PlanContent, PlanRequest, Weights
 from app.graph.store import GraphStore
 from app.llm.schemas import RuleKind, RuleSpec
 from app.models import Course, Evidence, SkillState, Student
@@ -87,31 +87,34 @@ def test_twin_leaves_every_other_block_unchanged(twins) -> None:
 # --- CGPA near the floor ------------------------------------------------------------------------------
 
 
+FLOOR = 7.0  # the student's own floor (CAL-07); courses open to them stay the same at 7.4 and at 9.0
+WIDE = {"goal_ids": ["G-SDE", "G-MLE"], "weights": Weights(coverage=100, risk=0, time=0)}
+
+
 def test_near_floor_gets_no_overload_and_fewer_electives(session: Session, graph: GraphStore) -> None:
     core = {c.code for c in session.scalars(select(Course)) if c.is_core}
-    heavy = REQ.model_copy(update={"rules": [RuleSpec(kind=RuleKind.min_credits_per_term, value=7)]})
+    req = PlanRequest(student_id="stu-a", **WIDE)
 
-    def per_term(plan: PlanContent) -> dict[int, tuple[int, int]]:
-        return {t.term: (t.credits, sum(1 for c in t.courses if c not in core)) for t in plan.terms}
+    def per_term(plan: PlanContent) -> list[tuple[int, int]]:
+        return [(t.credits, sum(1 for c in t.courses if c not in core)) for t in plan.terms]
 
-    well_above = plan_study(session, graph, heavy)[0]
-    session.get(Student, "stu-a").cgpa = tc.CONFIG.cgpa_floor + 0.4  # inside the margin
-    near = plan_study(session, graph, heavy)[0]
-    assert isinstance(well_above, PlanContent) and isinstance(near, PlanContent)
-    above, close = per_term(well_above), per_term(near)
-    assert max(e for _, e in above.values()) > tc.CONFIG.max_electives_near_floor  # the twin really is heavier
-    assert max(e for _, e in close.values()) <= tc.CONFIG.max_electives_near_floor
-    assert max(c for c, _ in close.values()) <= tc.CONFIG.normal_load_credits
-    assert sum(e for _, e in close.values()) < sum(e for _, e in above.values())
+    session.get(Student, "stu-a").cgpa = 9.0
+    above = per_term(plan_study(session, graph, req, floor=FLOOR)[0])
+    session.get(Student, "stu-a").cgpa = FLOOR + 0.4  # inside the margin
+    near = per_term(plan_study(session, graph, req, floor=FLOOR)[0])
+    assert max(c for c, _ in above) > tc.CONFIG.normal_load_credits  # the twin really does overload
+    assert max(c for c, _ in near) <= tc.CONFIG.normal_load_credits
+    assert max(e for _, e in near) <= tc.CONFIG.max_electives_near_floor
+    assert sum(e for _, e in near) < sum(e for _, e in above)
 
 
 def test_near_floor_cannot_be_asked_to_overload(session: Session, graph: GraphStore) -> None:
-    wants = tc.CONFIG.normal_load_credits + 2
+    wants = tc.CONFIG.normal_load_credits + 1
     req = REQ.model_copy(update={"rules": [RuleSpec(kind=RuleKind.min_credits_per_term, value=wants)]})
-    session.get(Student, "stu-a").cgpa = 8.5
-    assert isinstance(plan_study(session, graph, req)[0], PlanContent)  # allowed above the floor
-    session.get(Student, "stu-a").cgpa = tc.CONFIG.cgpa_floor + 0.2
-    res = plan_study(session, graph, req)[0]
+    session.get(Student, "stu-a").cgpa = 9.0
+    assert isinstance(plan_study(session, graph, req, floor=FLOOR)[0], PlanContent)  # allowed above the floor
+    session.get(Student, "stu-a").cgpa = FLOOR + 0.2
+    res = plan_study(session, graph, req, floor=FLOOR)[0]
     assert isinstance(res, Infeasibility)
     assert any(c.kind == "headroom" for c in res.conflict)
 
@@ -183,7 +186,7 @@ def test_halving_study_time_replans_and_scales_total_minutes(session: Session, g
     plan, v1 = plan_study(session, graph, REQ)
     v2 = set_study_time(v1, 0.5, edit="halve weekly study time")
     assert v2.version == v1.version + 1 and v2.parent_digest == v1.digest()
-    for t1, t2 in zip(v1.terms, v2.terms):
+    for t1, t2 in zip(v1.terms, v2.terms, strict=True):
         assert t2.total_minutes == round(t1.total_minutes * 0.5)
         assert sum(b.minutes for b in t2.blocks) + sum(s.minutes for s in t2.steps) == t2.total_minutes
         # priorities kept: same ranking by weight, minutes never rise where weight falls
