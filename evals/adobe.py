@@ -22,7 +22,7 @@ CASES = {
     1: (
         "Reduce study time",
         (API + "test_study_hours_edit.py::test_study_hours_only_admin_edit_is_visible_in_the_plan_and_change_card",),
-        "Mandatory and exam load, residual shortfall and per-card deferral cost still need a persisted fixture.",
+        "Mandatory and exam load and residual shortfall still need a persisted fixture.",
     ),
     2: (
         "Reduce credits or elective slots",

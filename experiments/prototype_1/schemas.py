@@ -100,6 +100,11 @@ class Calibration(BaseModel):
     conformal_q: dict[str, float] = {"STEM": 0.18, "Humanities": 0.22}
 
 
+class DeferredStudy(BaseModel):
+    micro: str
+    minutes: float
+
+
 class PlanDelta(BaseModel):
     version_from: int
     version_to: int
@@ -111,6 +116,7 @@ class PlanDelta(BaseModel):
     moved_courses: list[dict] = []  # same course, different semester: {course, from, to}
     inserted_micro_bundles: list[dict] = []
     pruned_micro_bundles: list[str] = []
+    deferred_study: list[DeferredStudy] = []  # planned study minutes postponed by a smaller weekly budget
     updated_micro_bundles: list[dict] = []  # same block, different size (a check done, fewer left)
     mus_conflicts: list[str] = []
     # T3: completed-but-unproven topics, and the topics waiting on their checks

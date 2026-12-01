@@ -123,11 +123,20 @@ def test_study_hours_only_admin_edit_is_visible_in_the_plan_and_change_card(clie
         assert reason in change["reason"]
         assert reason in change["text"]
         assert change["why"] == "An admin edit prompted a plan refresh."
+        costs = {
+            block["micro"]: sum(item["minutes"] for item in block["items"])
+            for block in initial_plan["week"]["blocks"] if block["micro"] in removed
+        }
+        saved_delta = w.store.plan_history(sid)[-1]["delta"]
+        assert change["deferred_study"] == saved_delta["deferred_study"]
+        assert {row["micro"]: row["minutes"] for row in change["deferred_study"]} == costs
+        assert all(f"({minutes:g} min)" in change["text"] for minutes in costs.values())
         assert "the catalogue changed" not in change["text"]
         assert "weekly_hours_available" not in change["text"]
         return receipt(
             before, result, change["reason"], verifier_violations=violations,
             planned_minutes=[initial_plan["week"]["minutes"], week["minutes"]], deferred=removed,
+            deferred_study=change["deferred_study"],
         )
 
     first = replay()

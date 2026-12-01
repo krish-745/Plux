@@ -208,6 +208,7 @@ def history(w: World, sid: str) -> list[dict]:
             "moved": d.get("moved_courses", []),
             "inserted": [x.get("micro") for x in d.get("inserted_micro_bundles", [])],
             "pruned": d.get("pruned_micro_bundles", []),
+            "deferred_study": d.get("deferred_study", []),
             "explanation": reasons.scrub(c["text"]) if c else None,
             "explanation_source": c["source"] if c else None,
         })

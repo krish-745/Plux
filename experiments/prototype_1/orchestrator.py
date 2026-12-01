@@ -445,6 +445,14 @@ def diff(
     old_held = {h["micro"]: h for h in ow.get("held", [])}
     new_held = {h["micro"]: h for h in nw.get("held", [])}
     lessons = {m for m, r in nb if r in ("GOAL_PATH", "COURSE_PATH")}
+    deferred_study = []
+    old_budget, new_budget = ow.get("budget_minutes"), nw.get("budget_minutes")
+    if old_budget is not None and new_budget is not None and new_budget < old_budget:
+        deferred = set(nw.get("deferred", ())) - {micro for micro, _ in nb}
+        deferred_study = [
+            {"micro": micro, "minutes": mins(block)}
+            for (micro, _), block in sorted(ob.items()) if micro in deferred
+        ]
     oo, no = old.get("options", {}), new.get("options", {})
 
     def where(p):
@@ -469,6 +477,7 @@ def diff(
             {"micro": m, "reason": r, "minutes": mins(nb[(m, r)])} for (m, r) in nb if (m, r) not in ob
         ],
         pruned_micro_bundles=sorted(f"{m} ({r})" for (m, r) in ob if (m, r) not in nb),
+        deferred_study=deferred_study,
         updated_micro_bundles=updated,
         mus_conflicts=mus,
         unverified=sorted(set(nw.get("unverified", [])) - set(ow.get("unverified", []))),
