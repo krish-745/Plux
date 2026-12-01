@@ -2838,9 +2838,9 @@
       }
     },
     "generated": {
-      "total": 126,
-      "passing": 126,
-      "failing": 0,
+      "total": 270,
+      "passing": 267,
+      "failing": 3,
       "rules": {
         "schema": {
           "count": 0,
@@ -2863,8 +2863,12 @@
           "ids": []
         },
         "needs_figure": {
-          "count": 0,
-          "ids": []
+          "count": 3,
+          "ids": [
+            "g_me_numeric2_0111",
+            "g_me_numeric2_0112",
+            "g_me_numeric2_0113"
+          ]
         },
         "answer_in_text": {
           "count": 0,
