@@ -19,9 +19,9 @@ GROUPS = {
     ),
     "quant_units3": (
         "divisibility_gcd", "gradient_divergence_curl", "feature_extraction_projection",
-        "modular_arithmetic_ops", "modelling_with_recurrences", "multiple_integrals", "rank_nullity",
+        "modular_arithmetic_ops",  "multiple_integrals", "rank_nullity",
         "recurrence_from_code", "recursion_tree_method", "special_matrices",
-        "strassen_matrix_multiplication", "substitution_method",
+         "substitution_method",
     ),
 }
 
@@ -615,33 +615,11 @@ def build(family, seed=0):
         skill=item["tests"][0]["skill"]
         if skill not in HINT_RULES:
             continue
-        key=item["answer"] if item["format"]=="numeric" else item["options"]["ABCD".index(item["answer"])]
-        key_numbers=set(re.findall(r"-?\d+(?:/\d+)?",str(key)))
-        inputs=[]
-        for token in re.findall(r"-?\d+(?:/\d+)?",item["question_text"]):
-            if token in key_numbers:
-                continue
-            try:
-                if F(token)==F(str(key)):
-                    continue
-            except (ValueError, ZeroDivisionError):
-                pass
-            if token not in inputs:
-                inputs.append(token)
         rule,step=HINT_RULES[skill]
-        shape=spec["shape"]
-        step=SHAPE_HINTS.get((skill,shape),step)
-        shape_text="MCQ" if item["format"]=="mcq" else "numeric"
-        hint_inputs=list(dict.fromkeys(inputs[:2]+inputs[-2:]))
-        for n in range(min(4,len(hint_inputs)),-1,-1):
-            refs=", ".join(hint_inputs[:n]) or "the displayed data"
-            nudge=f"{rule} Start from the given inputs {refs}; this {shape} shape asks for a {shape_text} response."
-            full_step=f"For the {shape} form with inputs {refs}, {step} Give the requested {shape_text} result only after applying that method."
-            if not hint_leaks(item,nudge,full_step):
-                item["hint"]={"nudge":nudge,"step":full_step}
-                break
-        else:
-            raise ValueError(f"{item['id']}: could not make a non-leaking item-specific hint")
+        step=SHAPE_HINTS.get((skill,spec["shape"]),step)
+        if hint_leaks(item,rule,step):
+            raise ValueError(f"{item['id']}: the hint states the key")
+        item["hint"]={"nudge":rule,"step":step}
     return rows
 
 

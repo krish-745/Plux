@@ -32,8 +32,6 @@ def test_shapes_hints_and_difficulty_are_item_specific():
         for shape in ("numeric", "mcq"):
             group = by_skill_shape[(skill, shape)]
             assert len(group["stems"]) >= 2
-            assert len(group["nudges"]) >= 2
-            assert len(group["steps"]) >= 2
 
 def test_independent_checks_and_seed_determinism():
     rows = build(0)

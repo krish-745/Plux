@@ -47,3 +47,9 @@ Integer magnitudes and recurrence expansion depths increase by band. Recursion-t
 ## Skills skipped
 
 No assigned skill was skipped. Other entries in the task list were outside this 36-skill batch; they were not classified as recall-only or opinion-only.
+
+## Changed at tech-1 review (2026-12-01)
+
+Dropped modelling_with_recurrences (computing a term of a given recurrence is not modelling) and
+strassen_matrix_multiplication (the stem gave the formulas). Removed filler text appended to every hint. Counts above
+that include the two skills are superseded.
