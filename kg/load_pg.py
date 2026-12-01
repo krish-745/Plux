@@ -109,7 +109,7 @@ def bank_notes():
             continue
         sha = hashlib.sha256(raw.encode("utf-8")).hexdigest()
         sid = f"bsrc_{sha[:12]}"
-        srcs.append({"id": sid, "sha256": sha, "kind": "note", "course_id": None, "label": meta["title"], "pages": None})
+        srcs.append({"id": sid, "sha256": sha, "kind": "project_note", "course_id": None, "label": meta["title"], "pages": None})
         files[p.relative_to(HERE.parent).as_posix()] = [{
             "id": meta["id"], "course_id": None, "from_source": sid, "title": meta["title"], "pages": [],
             "covers": meta["covers"], "review": {"status": "proposed", "tagged_by": "bank"}}]

@@ -93,7 +93,7 @@ def test_every_source_resolves_or_is_flagged_and_labels_stay_anonymous():
                 if s["kind"] in ("pyq", "tutorial", "assignment"):
                     assert s["number"] and s["doc_sha"], s
                 elif s["kind"] == "note":
-                    assert s["pages"] and s["doc_sha"], s
+                    assert s["doc_sha"] and (s["pages"] or s["label"] == "Project learning note"), s
                 elif s["kind"] == "derived":
                     assert s["from"] and any(k["recorded"] for k in s["from"]), s
                     assert sources.AI_NOTE in s["label"]
@@ -105,6 +105,30 @@ def test_every_source_resolves_or_is_flagged_and_labels_stay_anonymous():
 def test_an_unknown_id_is_not_recorded_never_guessed():
     s = sources.source_of("q_does_not_exist")
     assert s["recorded"] is False and s["label"] == sources.NOT_RECORDED and s["from"] == []
+
+
+@pytest.mark.parametrize(("graph", "skill", "note_id"), [
+    ("cs", "x_fermi_estimation", "note_estimation_units_and_millions"),
+    ("cs", "x_two_sided_quotes", "note_market_making_two_sided_quotes"),
+    ("design", "des_confirm_and_undo", "note_agent_experience_confirm_and_undo"),
+    ("cs", "x_analytical_reasoning", "note_gate_aptitude_analytical_and_spatial"),
+])
+def test_project_learning_notes_cite_the_document_without_inventing_pages(graph, skill, note_id):
+    result = retrieve.skill_materials(graph, skill, notes=20, text_chars=100)
+    note = next(note for note in result["notes"] if note["id"] == note_id)
+    citation = note["sources"][0]
+    assert note["text"] and citation["recorded"]
+    assert citation["label"] == "Project learning note"
+    assert citation["doc_sha"] and citation["pages"] == [] and citation["course_code"] is None
+    assert citation["url"] is None
+
+
+def test_unpaginated_document_without_project_provenance_is_not_recorded():
+    citation = sources._note_source({
+        "graph": "cs", "pages": [], "course_code": None, "document_id": "document",
+        "sha256": "a" * 64, "doc_type": "note",
+    })
+    assert citation["label"] == sources.NOT_RECORDED and not citation["recorded"]
 
 
 def test_label_shapes():
