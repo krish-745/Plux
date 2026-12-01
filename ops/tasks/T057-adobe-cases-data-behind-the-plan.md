@@ -30,3 +30,13 @@ Adobe's eight evaluation use cases are the evaluator's own list. The single tabl
 ## Notes
 
 - tech-1, 2026-12-01: cases 2 and 3 are blocked (T033, no active owner). Case 4: every programme course has an offering semester; the programme files do not name their source document. Cases 5 and 6: the topics that can prove a card are listed in `ops/insights/T057-data.md` on `wbs/4.1-knowledge-graphs`. Case 7: the CPI runway and exam timeline rows are not in the seed.
+
+## PRD v2 delivery check
+
+**Release the bank and Adobe data dependencies**
+
+**Rows:** R-026 R-027 R-039 R-047 R-131 R-133 R-134 R-242 R-266 R-267 R-278. **Owner:** tech-1; tech-3 retains source ownership; tech-pm independently replays and product lead controls UI acceptance.
+- Goal/boundary: questions serve and prove only at the right trust, with lawful content and qualified figures. Reuse v29 release/diffs and T047/T048, not all conflicting branches; T033 authoritative rules, graph T034. Do not relabel all automated checks as person-checked.
+- Paths/base: `kg/*`, `seed_data/*`, `bank/*` at reconciled SHA then T054; upstream T041 source-use manifest. Existing release test `kg/test_release.py`; `needs_figure`/trust expected in serve and proof query, not just admin fields.
+- Check B→S: `pytest kg/test_release.py` where present; regenerate twice byte-identical and compare manifest. Record G1–G7 and fast lane G1/G3/G4 with planted 20 wrong keys, ≥8/10 ambiguous, 10/10 duplicates and 10/10 missing figures detected (R-266); ≤3% wrong keys in a fresh stratified sample, label human vs machine. Report all eligible units and separately fixed high-weight denominator: R3 100% of ≥0.7 goal units for Software/AI plus ME→Software core at required scope; one item, proposed-only, missing figure or exposure never proves. Freeze same-release bands. Distinct users' two reports quarantine, repeat by one cannot substitute; release/version changes preserve historical valid proof unless wrong-key correction with approved replay. Admin queue receives seeded doubtful edge from outcomes, not a claimed causal verdict. For Adobe 4/7 provide actual sourced offerings/goal row releases; blocked 2/3 when verified rules absent, never paste academic constants.
+- Handoff: Data/Mastery. Versioned seed, data dictionary, licence limits, all-skill/high-weight and sampled counts, exact checks, signer; unblock T052/T056/T070. Fallback verify filters and release checks on synthetic bank with documented limitations.

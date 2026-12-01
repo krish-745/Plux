@@ -48,3 +48,13 @@ Check it on S028: hours 8 to 5 gives v1 to v2, with the weekly budget going from
 **Open for product-lead:**
 - whether the diff sits in the chat, in the Changes tab, or both;
 - how much of a course's topic list to show before "more".
+
+## PRD v2 delivery check
+
+**Semester plan, changes and live timeline**
+
+**Rows:** R-346. **Owner:** product-lead; tech-2/tech-pm deliver typed timelines, tech lead resolves upstream course-change dependency.
+- Goal/boundary: see plan by term, preserved proof and promises, and why a change happened. Reuse `/mvp` Plan work and T042; no choice of UI variant here. Code supplies timeline, text only explains verified state.
+- Paths/base: `frontend/*` on lead-selected `/mvp`; T037 snapshots, T056 decision contract, T058 words; T042 lists `6.4` blocking work whose actual handoff must be reconciled with the visible course-change branch, not assumed the same.
+- Check F: JDG-17 live on fixed three-semester history; show passed core, rejected elective, goal switch/return and relevant promises; show loading, no history, stale and blocked states; refresh reproduces old/new versions, no added proof or stale claim. Compare each visible term to persisted API read.
+- Handoff: UX/Adaptation. Captured replay and contract errors; unblock T093. Fallback: contract-only rendering fixtures supplied for product lead when requested.

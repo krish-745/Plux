@@ -37,3 +37,13 @@ updated: 2026-11-29
 - No names.
 
 **Done when:** each pack loads into the seed, and each rubric task type has 50 labels with κ and exact agreement reported.
+
+## PRD v2 delivery check
+
+**Prepare content packs and human rubric labels**
+
+**Rows:** R-370. **Owner:** product-lead; tech-pm evaluates, tech lead signs rubric-use policy.
+- Goal/boundary: grade open work only to the validated scope. Reuse T040 packs for T039/T083; reviewers label independently before any model score is used, no identifiable work exported.
+- Paths/base: product-approved label/pack locations and synthetic release fixtures; do not alter bank/agent code. Consent, use and separate grade scales must be defined first.
+- Check H: 50 independently labelled artifacts per rubric task type; compare κ, exact agreement, abstentions and confusion matrix. Test seed-loading/license, planted wrong rubric mapping and hold out examples used for training. Report per modality, never pool a failed type into an average.
+- Handoff: Mastery. Versioned labels/aggregate receipt for T083 and T089; feasibility without labels: prepare anchors and synthetic known-answer cases only.

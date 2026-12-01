@@ -26,3 +26,13 @@ Adobe's eight evaluation use cases are the evaluator's own list. The single tabl
 - Case 8's reply names the rule and the nearest option from the `blocked` payload, and the plan is unchanged.
 - The goal change in case 7 cannot be made by the model without the code check passing.
 - Works in fake mode with no key.
+
+## PRD v2 delivery check
+
+**Ground explanations in typed decisions**
+
+**Rows:** R-011. **Owner:** tech-3 under stream 6 tech lead; tech-2 supplies decisions, product lead owns presentation.
+- Goal/boundary: Plux names change, impact and valid alternative without reversing code or making up a rule. Reuse T050 claim gate and `04h` blocked shape; approved goal edit flows via `propose_change` with code and tapped acceptance.
+- Paths/base: stream 6 agent path at T054, T056/T057 decisions, independent runner T059; no frontend edits. Confirm partial/missing/timeout wording and no history separately with both leads.
+- Check S→F: each T059 fixture emits names and numbers supported by the actual decision and source; case 8 no invalid plan, names verified blocker/trade-off and independently checked nearest option if any. Missing clause/no key/429 returns typed fallback with no false claim. Plant correct number attached to wrong relationship and “eligible = seat guaranteed”; both rejected. Model proposing direct goal change may not persist anything without consent.
+- Handoff: UX/Adaptation. Synthetic code-led and optional live explanation examples and validation receipt, unblocks T064. Fallback test immutable decision payload and no-plan words without model.

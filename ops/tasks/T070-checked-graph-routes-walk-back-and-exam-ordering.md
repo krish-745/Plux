@@ -1,0 +1,20 @@
+---
+id: T070
+type: task
+owner: tech-2
+status: open
+stream: 5
+feeds: []
+assigned_by: product-lead
+links: [R-231, R-232, R-243, T034, T047, T052]
+updated: 2026-12-01
+---
+# T070: Checked graph routes, walk-back and exam ordering
+
+**Acceptance dependencies:** [T034](T034-kg-kb-endterm.md), [T047](T047-build-item-families.md), [T052](T052-wire-the-engine-in-shadow.md).
+
+**Rows:** R-231 R-232 R-243. **Accountable owner:** tech-2; graph data via tech-1, agent `explain_path` via T050, visible UI via product lead.
+- Goal/boundary: use graph value students can verify. Reuse checked `requires` and `tests` maps, prefer deterministic ordering. No model invents edge or marks.
+- Paths/base: active planner/validator stream 5; T034 G-EDGE, T047 signals, T052 and T071; schema to T065/T080. Block graph-driven offers when G-EDGE is not signed.
+- Check S→F: Dijkstra misses twice and picks weakest unproven direct prerequisite, no proven/distant/proposed one; equal gaps order by valid direct dependent count; two verified courses count shared proof once and identify both; exam order follows verified marks, no-paper route retains ordinary order. Counterexample edge bypass must return gated.
+- Handoff: Adaptation. Fixture IDs, preserve/ordering reasons, route and guard for views. Fallback write replay over an approved synthetic graph without enabling product gate.

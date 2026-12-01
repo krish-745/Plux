@@ -86,3 +86,13 @@ The form below gives us the marginals that the 150 profiles are checked against 
 - The counts are in `ops/insights/`.
 - `survey_summary.pdf` passes `/humanizer` and `scripts/anonymity-check.sh`.
 - Stream 2 has the marginals for DQ-16.
+
+## PRD v2 delivery check
+
+**Survey and anonymized summary**
+
+**Rows:** R-353. **Owner:** product-lead.
+- Goal/boundary: know which goals and constraints matter; reuse the approved anonymous form and summary. Counts and CGPA bands by code; no personal records or transcripts to an agent.
+- Paths/base: T036's survey/summary outputs and PRD §6.8, separate from product state. Consent and external distribution stay with the lead.
+- Check H: include N ≥60 anonymous consented responses, missingness, counts and only aggregate context from the 30 interviews. Strip identifiers and unsafe tiny cross-tabs; verify band-only CGPA; run anonymity check and suggest `/humanizer` for judge-facing summary. Below N: report as exploratory, not a pass.
+- Handoff: Product Thinking/Data. `survey_summary.pdf` and marginal ranges to T037/T093. Fallback: test the aggregation with synthetic responses, not substitute responses.

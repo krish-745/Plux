@@ -43,3 +43,13 @@ r = ground.ground(graphs, text, frontier=None, k=5, turn_id=None)
 - **Routes (contract §3.2):** `prototype/api/ground/` (`POST /api/ground`, `GET /api/ground/events`), on `wbs/4.1-base-reconcile` for W1. The `fallback` field there is `"none"` or `"words_only"`; kb's own reason is in `reason`.
 - **Recall at 768 dimensions (no new run):** `kb/src/kb/eval/README.md`, 768 re-run of 2026-12-01, RRF k 30: skill recall@5 90.5, note/resource recall@5 85.7, skill MRR 0.818. Scored 42 queries (4 supplied plus 38 unreviewed drafts; 16 supplied had no covered skill), so it is not the 50-row set, and one query is 2.4 points. The 92.9 and 88.1 bars (256 dimensions) are not used.
 - **Open:** the trail finding is not posted, because my login has no access to project `et/funda`.
+
+## PRD v2 delivery check
+
+**Graph-first retrieval and no-vector fallback**
+
+**Rows:** R-135 R-235 R-260 R-261 R-262 R-277 R-351. **Owner:** tech-1; tech-pm owns independent gold review; tech lead resolves embedding selection and approves any live bake-off.
+- Goal/boundary: fetch the right skill, relationship and source. Reuse T030/I-405, current in-base retrieval and reconciled graph—not a second retrieval service. Code filters scope/effective dates, fuses rank, logs hash not prompt; model words citations.
+- Paths/base: `kb/src/kb/retrieval.py`, `kg/*`, `prototype/api/ground/*`, T054 contract and T034 checked seed; T012 owns gold. Timestamp portion blocked on Q-DATA permission and timecoded licensed content; not a blocker for ordinary sources.
+- Check B→S: replay I-405 plus graph gold; report 768-vs-256 skill/note recall@5 and MRR, size and word-only bars. Old 92.9/88.1 cannot be counted as 768 measurements; confirm any changed gate with tech lead. Pinned no-node, low-rank, ambiguous ID, stale/cross-programme rule, no vectors and forced embedding timeout; fallback within 1.2s, 10/10 off-graph reasons, no raw query text/guessed fact. Frontier rerank improves target set without loss on frontier-free. Stretch: 30-min PPR comparison at equal budget and same sets, keep simpler fuse unless measured benefit without regression; timestamp gold 90% of shown stamps correct on 50 claims, otherwise whole-video local link.
+- Handoff: Data/Engineering. `ground()` signature, source/claim/empty/error/fallback examples, benchmark and exact dimension/seed; unblock T050. Fallback run word-only and prepare masked gold, mark stamps and paid tests blocked.

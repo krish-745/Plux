@@ -1,0 +1,88 @@
+# PRD v2 delivery tracker recovery
+
+The tracker review covers the 264 distinct IDs in the four PRD v2 requirement registers at `e4adeb07`. The sizing table in 05c repeats 33 IDs. The 32 revisions retain each ticket's existing owner and status. T062–T093 are the 32 reviewed additions. Six have `owner: null` and an explicit decision to unblock them. A mapped requirement remains open until its ticket's acceptance check runs on the named candidate.
+
+## Integration order
+
+1. T054 records the active backend, planner, reset contract and exact API, bank and seed revisions. The integration base is `38d630cd`, the bank reconcile is `e9a6d702`, and the unified-backend comparison is `247c83ca`. The tech lead and runtime owner select the shared candidate.
+2. T056 and T059 start with Adobe case 1 using a single hours edit, persisted read-back and the independent verifier. Cases 2 and 3 require T033's sourced policy inputs. Cases 5 and 6 use twins from the same immutable baseline.
+3. T055 checks egress, privacy, deterministic replay and held-out integrity on that same candidate. T064 consumes those outcomes and the independent T059 receipts.
+4. Each owner reports the candidate and exact command, the observed pass or failure, the next dependency and any skip. Use the existing task and Entire trail for the stream. A shared branch tip or smoke pass has its own scope.
+
+## Recovery results
+
+| Check | What ran | Result |
+| --- | --- | --- |
+| Adobe case 1 | `prototype/api/tests/test_study_hours_edit.py` on `64a3e0be`, offline twice and against disposable PostgreSQL 16 with the provider off | 3 → 1.5 hours persisted, 179 → 90 planned minutes, only the weekly plan changed, nine old blocks deferred, verifier clear. The change card states both values. Adminer and per-card deferral cost remain open. |
+| T057 and T069, Designer and Founder | `prototype/api/tests/test_goal_practice_serving.py` on isolated merge `6b974b8c` | 432 and 369 eligible questions respectively. Neither natural nor switched goal plans served an eligible item for those goals. The planner puts external goal targets in outside study. OUT-03 records completion and T069 needs the graded OUT-04 return check. |
+| R-368 and R-363, mock forms | `scripts/check_deep_goal_mocks.py` on `501b1e40` | Baseline GATE has 13 G1 failures in 195 items, 11 involving answer keys, and omits Compiler Design. The separate original-only draft builds three disjoint 65-question, 100-mark forms using nine new dual-checked items. Student-session scoring remains open. Quant's three forms still have an empty market-making section. |
+| T041 and R-378, learning sources | `python3 docs/sources/deep-goals/check_map.py` on `4e33f958` | Documented learning-source gaps fell from 17 to 13. Three mappings reuse licensed material in `d7f472e0`. One new GDS learning note has a pinned source record and licence. |
+| R-347 and R-350, archive intake | `python3 scripts/archive-intake.py /path/to/data.zip` on `4e33f958` | 8,687 payload PDFs, 8,687 PDF metadata sidecars and 7,951 distinct payload size-and-CRC pairs. Of 96 sampled PDFs, 15 had sparse or absent text in the first four pages and 15 matched existing catalog SHA-256 entries. The automated sample leaves human labelling and claim-level citations open. |
+
+The bank v33 counts, measured as goal units with at least three machine-checked items, are Software 47/253, AI 69/316, GATE 330/738, Quant 151/240, Designer 52/83, and Founder 44/72. Deep readiness also requires the goal's course links, graded proof and a running goal-level mock. These results use the release denominator at `e9a6d702`.
+
+The local replay candidate `7c107b2a` combines the integration base, the bank reconciliation and the Adobe case 1 fix. Nine focused tests passed on PostgreSQL 16.16 with pgvector 0.8.7: study hours, stored hints and figure handling, Ground, and the stubbed-provider API egress check. The egress fixture now explicitly exercises the provider fallback with no stored hint. The check covers the prototype API and does not cover browser, worker or voice traffic.
+
+The repository overlap check failed on the existing origin refs, including cross-stream merges and divergent files. Local ticket IDs are unique and the registry mapping resolves at `e4adeb07`. The temporary PostgreSQL replay exercises the API and seed path. The Compose release gate and shared backend selection are still open.
+
+## Requirement map
+
+| Closing ticket | Primary PRD v2 IDs |
+| --- | --- |
+| [T003](../tasks/T003-anonymity-history.md) | R-377 |
+| [T008](../tasks/T008-one-llm-gateway.md) | R-046, R-176, R-177, R-269, R-270, R-271, R-375 |
+| [T012](../tasks/T012-gold-sets-to-evals.md) | R-238 |
+| [T018](../tasks/T018-gold-sets-as-langfuse-runs.md) | R-174 |
+| [T033](../tasks/T033-minors-rules-online-credit.md) | R-349, R-350 |
+| [T034](../tasks/T034-kg-kb-endterm.md) | R-201, R-230, R-234, R-354, R-363, R-365, R-366, R-367, R-368, R-369 |
+| [T035](../tasks/T035-data-quality-human-audit.md) | R-348 |
+| [T036](../tasks/T036-quantitative-survey.md) | R-353 |
+| [T037](../tasks/T037-profiles-multi-semester.md) | R-344, R-345, R-347 |
+| [T038](../tasks/T038-interest-vs-evidence-engine.md) | R-340, R-341, R-342, R-343 |
+| [T039](../tasks/T039-studio.md) | R-355, R-357, R-358, R-359, R-360, R-361, R-362, R-364 |
+| [T040](../tasks/T040-deep-goal-content.md) | R-370 |
+| [T041](../tasks/T041-deep-goal-source-map-collection.md) | R-378 |
+| [T042](../tasks/T042-plan-by-semester-and-changes.md) | R-346 |
+| [T043](../tasks/T043-plan-follows-transcript-grades-cgpa.md) | R-142 |
+| [T045](../tasks/T045-levels-are-tested-not-guessed.md) | R-024 |
+| [T046](../tasks/T046-review-timing-fsrs-vs-irt-vs-fastk-vs-ladder.md) | R-170, R-213, R-251 |
+| [T047](../tasks/T047-build-item-families.md) | R-132, R-240, R-264, R-265 |
+| [T048](../tasks/T048-premade-hints-for-premade-questions.md) | R-034 |
+| [T050](../tasks/T050-plux-v2-agent-skeleton-and-guardrails.md) | R-010, R-012, R-040, R-041, R-042, R-121, R-126, R-193, R-236, R-237, R-256, R-257, R-258, R-259 |
+| [T051](../tasks/T051-ground-and-retrieval-api-for-the-agent.md) | R-135, R-235, R-260, R-261, R-262, R-277, R-351 |
+| [T052](../tasks/T052-wire-the-engine-in-shadow.md) | R-023, R-025, R-030, R-031, R-130, R-136, R-233, R-246, R-247, R-248, R-249, R-250, R-252, R-254 |
+| [T053](../tasks/T053-speech-in-and-out.md) | R-100, R-101, R-102, R-103, R-104, R-105 |
+| [T055](../tasks/T055-eval-lab-admin-and-blocking-evals.md) | R-002, R-006, R-008, R-036, R-050, R-051, R-052, R-272, R-275, R-373 |
+| [T056](../tasks/T056-adobe-cases-planner-and-engine-behaviour.md) | R-007, R-013 |
+| [T057](../tasks/T057-adobe-cases-data-behind-the-plan.md) | R-026, R-027, R-039, R-047, R-131, R-133, R-134, R-242, R-266, R-267, R-278 |
+| [T058](../tasks/T058-adobe-cases-explanations-and-infeasible-reply.md) | R-011 |
+| [T062](../tasks/T062-boot-reset-and-measure-the-actual-image-set.md) | R-001, R-003, R-004, R-005, R-352, R-374, R-376 |
+| [T064](../tasks/T064-product-owned-presets-weak-strong-split-and-eval-lab.md) | R-053 |
+| [T065](../tasks/T065-student-surfaces-read-the-same-decisions.md) | R-014, R-124, R-187, R-188, R-189, R-190, R-198, R-205, R-227, R-229 |
+| [T066](../tasks/T066-short-diagnostic-and-restart-that-preserve-real-mastery.md) | R-020, R-021, R-022, R-028, R-029, R-048, R-127, R-137, R-197, R-221, R-222 |
+| [T067](../tasks/T067-daily-review-calibration-and-weak-to-checked-capture.md) | R-032, R-033, R-152, R-153, R-161, R-163 |
+| [T068](../tasks/T068-calendar-exam-windows-and-offline-bookings.md) | R-143, R-160, R-162, R-192, R-220, R-228 |
+| [T069](../tasks/T069-seeded-actions-outside-study-and-a-check-on-return.md) | R-038, R-125, R-226, R-244 |
+| [T070](../tasks/T070-checked-graph-routes-walk-back-and-exam-ordering.md) | R-231, R-232, R-243 |
+| [T071](../tasks/T071-historical-paper-signals-and-sourced-practice.md) | R-165, R-191, R-199 |
+| [T072](../tasks/T072-useful-partial-plans-and-diverse-goal-specific-guidance.md) | R-009, R-141, R-166, R-167, R-200, R-211, R-212 |
+| [T073](../tasks/T073-code-drawn-lessons-grading-and-stock-fallback.md) | R-043, R-044, R-045, R-139, R-140, R-158 |
+| [T074](../tasks/T074-make-board-interaction-adaptive-without-changing-proof-authority.md) | R-202, R-223, R-224 |
+| [T075](../tasks/T075-persist-notes-without-leaking-content-into-proof.md) | R-178, R-179, R-180, R-181, R-182, R-183, R-184, R-185, R-186, R-218 |
+| [T076](../tasks/T076-safely-review-student-contributed-items.md) | R-210, R-241 |
+| [T077](../tasks/T077-consent-gated-photo-to-notebook-experiment.md) | R-219 |
+| [T078](../tasks/T078-evidence-backed-points-streaks-shop-and-comeback.md) | R-035, R-138, R-150, R-154, R-155, R-194, R-195, R-196, R-216 |
+| [T079](../tasks/T079-optional-daily-challenge-stop-line-ghost-run-and-confidence-bet.md) | R-151, R-156, R-159, R-203 |
+| [T080](../tasks/T080-ordered-goals-neighbourhood-and-next-horizon.md) | R-037, R-157, R-204, R-206, R-207, R-225, R-245 |
+| [T081](../tasks/T081-optional-private-by-default-sharing-and-synthetic-paths.md) | R-208, R-209, R-217 |
+| [T082](../tasks/T082-talk-role-play-modality-routes-and-switch-rehearsal.md) | R-106, R-107, R-110, R-120, R-122, R-255 |
+| [T083](../tasks/T083-grade-open-work-and-verify-an-external-artifact.md) | R-108, R-109, R-215, R-253, R-356, R-371 |
+| [T084](../tasks/T084-consent-isolation-deletion-and-off-record-behavior.md) | R-300, R-301, R-302, R-303, R-304, R-306, R-308, R-310 |
+| [T085](../tasks/T085-grounded-continuity-consented-follow-ups-and-weekly-arc.md) | R-239, R-263, R-307, R-309, R-311, R-312, R-313, R-314, R-315, R-316 |
+| [T086](../tasks/T086-view-change-and-forget-what-plux-knows.md) | R-305 |
+| [T087](../tasks/T087-degraded-paths-and-budget-telemetry.md) | R-273, R-274 |
+| [T088](../tasks/T088-dev-only-inspection-with-no-release-egress.md) | R-175 |
+| [T089](../tasks/T089-independent-agent-continuity-and-studio-suite-outcomes.md) | R-123, R-276, R-317, R-372 |
+| [T090](../tasks/T090-calibrate-evaluators-and-compare-models-with-an-approved-budget.md) | R-171, R-172, R-173 |
+| [T091](../tasks/T091-stretch-item-calibration-and-g7-budget-decision.md) | R-214, R-268 |
+| [T093](../tasks/T093-assemble-a-reproducible-honest-submission.md) | R-054 |

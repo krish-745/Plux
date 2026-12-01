@@ -27,3 +27,13 @@ Adobe's eight evaluation use cases are the evaluator's own list. The single tabl
 - Case 3 twin: the same student at 7.4 and 7.6 gets different eligibility, with the CPI gap named.
 - Case 8 returns `blocked` with a rule and a nearest option, and a test finds no invalid plan returned.
 - Cases that wait on data say `blocked` and why, not a silent pass.
+
+## PRD v2 delivery check
+
+**Persist and independently verify each Adobe decision**
+
+**Rows:** R-007 R-013. **Owner:** tech-2; runtime owner supplies Adminer/change adapter; tech lead approves state contract; tech-pm independently owns replay.
+- Goal/boundary: code applies actual changes once, independently verifies and reads persisted result. Reuse source routes/validator, T043/044/052; same API student plus Adminer trigger behavior, not a fresh planner in UI. Noted bug candidate: existing hour test co-edits goal; existing score edit corrects one stored event, not matched low/high; base course route accepts title/credits only.
+- Paths/base: stream 5 active planner and validator named by T054; shared API/runtime via owner. T033/T057 supply rules, bank and offerings; T058 words; T059 runner. T063 owns deciding whether to reuse 6.5 infrastructure; case 4 verification does not wait for new-course product scope to reopen.
+- Check S: run the eight fixtures in [T059](T059-adobe-cases-eight-case-suite-and-split-screen.md). Append binding R-007 API and Adminer edits with read-visible result within 5s; run independent verifier against changed raw inputs and 150-student determinism suite once exact split is approved; no-op reports invariants instead of faking a visible plan change. Duplicate edit and stale proposal cannot apply evidence twice; invalid result doesn't become current. Agree run cap, immutable hash fields and partial/unknown/timeout distinction with tech lead before claiming closure.
+- Handoff: Adaptation/Personalisation. Typed decision IDs, exact inputs/change/reason and preserved facts; unblock T058/T059. Fallback do only hours test or fixture-level rejection/retain checks when authoritative data missing.
