@@ -25,6 +25,15 @@ The local replay candidate `7c107b2a` combines the integration base, the bank re
 
 The repository overlap check failed on the existing origin refs, including cross-stream merges and divergent files. Local ticket IDs are unique and the registry mapping resolves at `e4adeb07`. The temporary PostgreSQL replay exercises the API and seed path. The Compose release gate and shared backend selection are still open.
 
+## Learner runtime follow-up
+
+The combined prototype candidate `7bb35d8f` was replayed against disposable PostgreSQL 16.16 with the model provider stubbed or off. The focused group passed 44 tests and nine subtests. A separate run with the full default cohort verified that every seed profile has a step, outside activity, or an explicit coverage state. Reset clears both new attempt stores. The existing retrieval alias-ranking and past-paper citation tests also failed on the untouched `7c107b2a` baseline.
+
+- R-363. `GET /api/students/{sid}/mock/quant` lists forms. `POST /api/students/{sid}/mock/quant/{form_id}` starts or resumes the test. Submit answers and quotes at `/action`. The replay ran 80 timed arithmetic questions, 15 probability and expected-value questions, 10 sequences and 60 market-making turns. All three forms have checkable objective keys, including 19 exact fraction keys. Attempt retries and changed bank fingerprints are checked. The current mock status script reports all three Quant forms passing their format check.
+- R-152 and T069. `POST /api/students/{sid}/outside/{skill}/check` issues a trusted and gradable question for a current offered Designer or Founder step. Submit at `/check/answer` with its opaque attempt ID. A correct answer persists the step's checked status. Misses, stale questions and unoffered steps were exercised. Goal mastery remains governed by the engine's proof policy.
+- R-378. `bfd456a7` adds three attributed CC BY 4.0 learning notes covering design-tool practice, acquisition channels and pitching. The source-map check passes with ten remaining documented learning-source gaps.
+- Product integration. `/mvp` currently has no production API binding for these flows. T054 still needs a shared backend and learner-identity contract. Compose configuration validates locally. An image build and full Compose run require the Docker daemon.
+
 ## Requirement map
 
 | Closing ticket | Primary PRD v2 IDs |
