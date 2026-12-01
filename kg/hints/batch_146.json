@@ -1,0 +1,170 @@
+{
+ "g_ai_numeric_0079": {
+  "nudge": "A Dense layer with biases has one weight per (input, unit) pair plus one bias per unit.",
+  "step": "Add 1 to the input dimension d_in for the bias, then multiply by the number of units."
+ },
+ "g_ai_numeric_0080": {
+  "nudge": "A Dense layer with biases has one weight per (input, unit) pair plus one bias per unit.",
+  "step": "Add 1 to the input dimension d_in for the bias, then multiply by the number of units."
+ },
+ "g_ai_numeric_0081": {
+  "nudge": "The 2D convolution output size formula is floor((H + 2p - k) / s) + 1.",
+  "step": "Compute H + 2p - k first, perform integer division by stride s, and add 1."
+ },
+ "g_ai_numeric_0082": {
+  "nudge": "The 2D convolution output size formula is floor((H + 2p - k) / s) + 1.",
+  "step": "Compute H + 2p - k first, perform integer division by stride s, and add 1."
+ },
+ "g_ai_numeric_0083": {
+  "nudge": "GlobalAveragePooling2D has zero trainable parameters; count only Conv2D and Dense parameters.",
+  "step": "Compute Conv2D params as (k*k*C_in + 1)*filters and Dense params as (filters + 1)*units, then add them."
+ },
+ "g_ai_numeric_0084": {
+  "nudge": "GlobalAveragePooling2D has zero trainable parameters; count only Conv2D and Dense parameters.",
+  "step": "Compute Conv2D params as (k*k*C_in + 1)*filters and Dense params as (filters + 1)*units, then add them."
+ },
+ "g_ai_numeric_0085": {
+  "nudge": "Precision@k is the fraction of the top-k recommended items that are relevant.",
+  "step": "Take only the first k labels from the ranked list, count the 1s, and divide by k."
+ },
+ "g_ai_numeric_0086": {
+  "nudge": "Precision@k is the fraction of the top-k recommended items that are relevant.",
+  "step": "Take only the first k labels from the ranked list, count the 1s, and divide by k."
+ },
+ "g_ai_numeric_0087": {
+  "nudge": "Mean Reciprocal Rank averages 1 / rank_i across all queries.",
+  "step": "Take the reciprocal 1/r for each query's first relevant rank, then compute their arithmetic mean."
+ },
+ "g_ai_numeric_0088": {
+  "nudge": "Mean Reciprocal Rank averages 1 / rank_i across all queries.",
+  "step": "Take the reciprocal 1/r for each query's first relevant rank, then compute their arithmetic mean."
+ },
+ "g_ai_numeric_0089": {
+  "nudge": "NDCG@k normalizes DCG@k by the ideal DCG@k obtained by sorting relevance scores descending.",
+  "step": "Compute DCG@4 using rel_i / log2(i + 1), sort the scores descending to compute IDCG@4, and divide DCG@4 by IDCG@4."
+ },
+ "g_ai_numeric_0090": {
+  "nudge": "NDCG@k normalizes DCG@k by the ideal DCG@k obtained by sorting relevance scores descending.",
+  "step": "Compute DCG@4 using rel_i / log2(i + 1), sort the scores descending to compute IDCG@4, and divide DCG@4 by IDCG@4."
+ },
+ "g_ai_numeric_0091": {
+  "nudge": "Summing a boolean Series in Pandas counts how many entries are True.",
+  "step": "Check each value in the list against the threshold condition and count how many satisfy it."
+ },
+ "g_ai_numeric_0092": {
+  "nudge": "Summing a boolean Series in Pandas counts how many entries are True.",
+  "step": "Check each value in the list against the threshold condition and count how many satisfy it."
+ },
+ "g_ai_numeric_0093": {
+  "nudge": "Grouping by a column partitions rows by key before applying the aggregation to each group.",
+  "step": "Filter the val entries whose corresponding grp equals 'A', then take their arithmetic mean."
+ },
+ "g_ai_numeric_0094": {
+  "nudge": "Grouping by a column partitions rows by key before applying the aggregation to each group.",
+  "step": "Filter the val entries whose corresponding grp equals 'A', then take their arithmetic mean."
+ },
+ "g_ai_numeric_0095": {
+  "nudge": "An inner merge produces one output row for every matching pair of keys between the two DataFrames.",
+  "step": "For each key present in both lists, multiply its count in df1 by its count in df2 and sum over matching keys."
+ },
+ "g_ai_numeric_0096": {
+  "nudge": "An inner merge produces one output row for every matching pair of keys between the two DataFrames.",
+  "step": "For each key present in both lists, multiply its count in df1 by its count in df2 and sum over matching keys."
+ },
+ "g_ai_numeric_0097": {
+  "nudge": "The (2, 2) entry of X^T X is the dot product of the second column of X with itself.",
+  "step": "Square each element of the feature vector x and sum the squares."
+ },
+ "g_ai_numeric_0098": {
+  "nudge": "The (2, 2) entry of X^T X is the dot product of the second column of X with itself.",
+  "step": "Square each element of the feature vector x and sum the squares."
+ },
+ "g_ai_numeric_0099": {
+  "nudge": "A 2x2 linear system A*beta = b can be solved directly using Cramer's rule or the 2x2 matrix inverse.",
+  "step": "Compute the determinant det = a*d - b^2 first, then evaluate (a*r_2 - b*r_1) / det."
+ },
+ "g_ai_numeric_0100": {
+  "nudge": "A 2x2 linear system A*beta = b can be solved directly using Cramer's rule or the 2x2 matrix inverse.",
+  "step": "Compute the determinant det = a*d - b^2 first, then evaluate (a*r_2 - b*r_1) / det."
+ },
+ "g_ai_numeric_0101": {
+  "nudge": "Normal equations form X^T X and X^T y from the design matrix before solving for beta_hat.",
+  "step": "Compute the 2x2 matrix X^T X and 2x1 vector X^T y, then solve for beta_1 using the 2x2 inverse."
+ },
+ "g_ai_numeric_0102": {
+  "nudge": "Normal equations form X^T X and X^T y from the design matrix before solving for beta_hat.",
+  "step": "Compute the 2x2 matrix X^T X and 2x1 vector X^T y, then solve for beta_1 using the 2x2 inverse."
+ },
+ "g_ai_numeric_0103": {
+  "nudge": "Effective global batch size multiplies per-GPU micro-batch size, accumulation steps, and GPU count.",
+  "step": "Multiply the three integers together."
+ },
+ "g_ai_numeric_0104": {
+  "nudge": "Effective global batch size multiplies per-GPU micro-batch size, accumulation steps, and GPU count.",
+  "step": "Multiply the three integers together."
+ },
+ "g_ai_numeric_0105": {
+  "nudge": "Each LoRA-adapted matrix adds two low-rank factors of sizes (d_in, r) and (r, d_out).",
+  "step": "Compute r*(d_in + d_out) for one adapted matrix, then multiply by the number of adapted matrices."
+ },
+ "g_ai_numeric_0106": {
+  "nudge": "Each LoRA-adapted matrix adds two low-rank factors of sizes (d_in, r) and (r, d_out).",
+  "step": "Compute r*(d_in + d_out) for one adapted matrix, then multiply by the number of adapted matrices."
+ },
+ "g_ai_numeric_0107": {
+  "nudge": "Memory in decimal GB equals total parameters times bytes per parameter divided by 10^9.",
+  "step": "Sum the per-parameter bytes (weights + gradients + moments), multiply by the parameter count, and divide by 10^9."
+ },
+ "g_ai_numeric_0108": {
+  "nudge": "Memory in decimal GB equals total parameters times bytes per parameter divided by 10^9.",
+  "step": "Sum the per-parameter bytes (weights + gradients + moments), multiply by the parameter count, and divide by 10^9."
+ },
+ "g_ai_numeric_0109": {
+  "nudge": "A list comprehension with an if-clause filters elements before applying the output expression.",
+  "step": "Keep only the even integers in nums, multiply each by the factor, and sum the resulting list."
+ },
+ "g_ai_numeric_0110": {
+  "nudge": "A list comprehension with an if-clause filters elements before applying the output expression.",
+  "step": "Keep only the even integers in nums, multiply each by the factor, and sum the resulting list."
+ },
+ "g_ai_numeric_0111": {
+  "nudge": "dict.get(key, default) returns the stored value if key exists, or default if it is missing.",
+  "step": "Count occurrences of each string in items, then add the target key's count to the fallback default for 'missing'."
+ },
+ "g_ai_numeric_0112": {
+  "nudge": "dict.get(key, default) returns the stored value if key exists, or default if it is missing.",
+  "step": "Count occurrences of each string in items, then add the target key's count to the fallback default for 'missing'."
+ },
+ "g_ai_numeric_0113": {
+  "nudge": "enumerate(zip(a, b), start=1) pairs elements from a and b with 1-based indices.",
+  "step": "Compute i*(x + y) for i = 1, 2, 3, 4 on each paired element from a and b, then sum."
+ },
+ "g_ai_numeric_0114": {
+  "nudge": "enumerate(zip(a, b), start=1) pairs elements from a and b with 1-based indices.",
+  "step": "Compute i*(x + y) for i = 1, 2, 3, 4 on each paired element from a and b, then sum."
+ },
+ "g_ai_numeric_0115": {
+  "nudge": "Trace a recursive function by unrolling calls until the base case is reached, then substituting back up.",
+  "step": "Expand f(n) down to f(1) using the recursive rule, substitute the base return value, and sum."
+ },
+ "g_ai_numeric_0116": {
+  "nudge": "Trace a recursive function by unrolling calls until the base case is reached, then substituting back up.",
+  "step": "Expand f(n) down to f(1) using the recursive rule, substitute the base return value, and sum."
+ },
+ "g_ai_numeric_0117": {
+  "nudge": "Total calls in tree recursion equals 1 for the current call plus the call counts of its recursive branches.",
+  "step": "Use C(0) = C(1) = 1 and C(k) = 1 + C(k-1) + C(k-2) to count calls bottom-up up to n."
+ },
+ "g_ai_numeric_0118": {
+  "nudge": "Total calls in tree recursion equals 1 for the current call plus the call counts of its recursive branches.",
+  "step": "Use C(0) = C(1) = 1 and C(k) = 1 + C(k-1) + C(k-2) to count calls bottom-up up to n."
+ },
+ "g_ai_numeric_0119": {
+  "nudge": "List-slicing recursion processes the head xs[0] and recurses on the tail xs[1:] until the list is empty.",
+  "step": "Determine the contribution of each element (2*x if even, -1 if odd) and sum them down to the empty-list base case 0."
+ },
+ "g_ai_numeric_0120": {
+  "nudge": "List-slicing recursion processes the head xs[0] and recurses on the tail xs[1:] until the list is empty.",
+  "step": "Determine the contribution of each element (2*x if even, -1 if odd) and sum them down to the empty-list base case 0."
+ }
+}
