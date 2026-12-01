@@ -22,6 +22,10 @@ def read_json(path):
 
 def course_rows(seed):
     courses = {row["course_code"] for row in read_json(seed / "kg_courses.json")}
+    courses.update(
+        row["id"] for row in read_json(seed / "kg_nodes.json")
+        if row["kind"] == "area" and row["origin"] == "external" and row["graph"] == "cs"
+    )
     skill_courses = {row["id"]: row["course_id"] for row in read_json(seed / "kg_skills.json")}
     sources, files, text = load_pg.bank_notes(graph="cs")
     by_source = {row["id"]: row for row in sources}

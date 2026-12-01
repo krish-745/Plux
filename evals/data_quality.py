@@ -158,16 +158,19 @@ def question_evidence(seed, bank_items):
             for edge in seed[visible]["kg_edges"]:
                 if edge["type"] == "tests" and edge["src"] in machine_ids:
                     tests[edge["dst"]].add(edge["src"])
-        needs = defaultdict(set)
+        needs = defaultdict(dict)
         for edge in seed[graph]["kg_edges"]:
             if edge["type"] == "needs":
-                needs[edge["src"]].add(edge["dst"])
+                needs[edge["src"]][edge["dst"]] = edge["w"]
         for goal in seed[graph]["kg_goals"]:
             units = needs[goal["id"]]
+            priority = {unit: len(tests[unit]) for unit, weight in sorted(units.items()) if (weight or 0) >= 0.7}
             by_goal[goal["id"]] = {
                 "units": len(units),
                 "at_least_two": sum(len(tests[unit]) >= 2 for unit in units),
                 "at_least_three": sum(len(tests[unit]) >= 3 for unit in units),
+                "priority_units": priority,
+                "priority_with_three": sum(count >= 3 for count in priority.values()),
             }
     _, manifest_path = release.latest()
     if manifest_path is None:
@@ -244,12 +247,24 @@ def note_evidence(seed):
 
 def pyq_evidence(seed, bank_items):
     next_review = defaultdict(list)
+    locations = {}
+    courses = {row["course_code"]: row for graph in seed.values() for row in graph["kg_courses"]}
     dedup = defaultdict(list)
     evidence = Counter()
-    for graph in seed.values():
+    for graph_name, graph in seed.items():
         questions = {row["id"]: row for row in graph["kg_questions"]}
         answers = {row["question_id"]: row for row in graph["kg_answers"]}
+        documents = {row["sha256"]: row for row in graph["documents"]}
         for source in graph["kg_question_sources"]:
+            question_id = source["question_id"]
+            code = documents.get(source["sha256"], {}).get("course_code")
+            course = courses.get(code, {})
+            locations[question_id] = {
+                "id": question_id, "graph": graph_name, "course_code": code,
+                "course_type": course.get("course_type"), "programmes": course.get("programmes") or [],
+                "year": source.get("year"), "exam": source.get("exam"),
+                "number": source.get("number"), "source_sha": source["sha256"],
+            }
             evidence["sourced_items"] += 1
             evidence["with_exam_and_number"] += bool(source.get("exam") and source.get("number"))
             evidence["pyqs_without_year"] += questions[source["question_id"]]["source"] == "pyq" and not source.get("year")
@@ -270,8 +285,18 @@ def pyq_evidence(seed, bank_items):
                 next_review["key_only"].append(question_id)
             elif not failures and question["format"] in release.OBJECTIVE:
                 next_review["objective_with_stored_key"].append(question_id)
+    def review_order(row):
+        core = (row.get("course_type") or "").casefold() == "core"
+        year = row.get("year")
+        return (not core, -(int(year) if year else 0), row["graph"], row.get("course_code") or "", row["id"])
+
+    records = {
+        reason: sorted((locations.get(item, {"id": item, "graph": "unknown"}) for item in ids), key=review_order)
+        for reason, ids in next_review.items()
+    }
     return {
         "question_locators": dict(evidence),
+        "pyq_review_records": records,
         "pyq_review_ids": {reason: sorted(ids) for reason, ids in next_review.items()},
         "identical_prompt_groups": [
             {"items": [item for item, _ in rows],
@@ -394,9 +419,14 @@ def render(data):
         "| Check | Status | What the check establishes or needs | Owner |", "| --- | --- | --- | --- |",
     ]
     lines.extend(f"| {key} | {r['status']} | {r['detail']} | {r['owner']} |" for key, r in data["checks"].items())
-    lines.extend(["", "## DQ-11 practice coverage", "", "| Goal | ≥2 items | ≥3 items | Units |", "| --- | ---: | ---: | ---: |"])
+    lines.extend([
+        "", "## DQ-11 practice coverage", "",
+        "| Goal | ≥2 items | ≥3 items | Units | Priority units with ≥3 items |",
+        "| --- | ---: | ---: | ---: | ---: |",
+    ])
     lines.extend(
-        f"| {goal} | {r['at_least_two']} | {r['at_least_three']} | {r['units']} |"
+        f"| {goal} | {r['at_least_two']} | {r['at_least_three']} | {r['units']} | "
+        f"{r['priority_with_three']} / {len(r['priority_units'])} |"
         for goal, r in sorted(data["evidence"]["bank"]["by_goal"].items())
     )
     followup = data["evidence"]["question_followup"]

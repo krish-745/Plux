@@ -503,6 +503,75 @@ def load_new_course_notes(conn, path=SEED):
 
 
 
+def load_priority_bank_batch(conn, path=SEED):
+    """Upgrade a v34 bank to v35 by adding the two priority question families."""
+    import release
+
+    previous_version, version = 34, 35
+    previous = _json(release.OUT / f"bank_v{previous_version}.json")
+    manifest = _json(release.OUT / f"bank_v{version}.json")
+    if not manifest or manifest["bank_sha"] != release.bank_sha(
+        sorted(folder.name for folder in path.iterdir() if folder.is_dir()), path
+    ):
+        return 0
+
+    conn.execute("SELECT pg_advisory_xact_lock(hashtext('funda:priority-bank-batch'))")
+    prior_bank = conn.execute(
+        "SELECT 1 FROM bank_releases WHERE version = %s AND sha = %s",
+        (previous_version, previous["bank_sha"]),
+    ).fetchone()
+    if not prior_bank:
+        return 0
+
+    prefixes = ("g_priority_software_", "g_priority_ai_")
+    questions = {
+        q["id"]: q for q in release.read("cs", "kg_questions", path) if q["id"].startswith(prefixes)
+    }
+    new_ids = set(manifest["bands"]) - set(previous["bands"])
+    if not questions or questions.keys() != new_ids:
+        raise ValueError("v35 bank additions differ from the packaged priority batch")
+    existing = dict(conn.execute(
+        "SELECT id, bank_version FROM kg_questions WHERE id = ANY(%s)", (sorted(new_ids),)
+    ))
+    if existing.keys() == new_ids and all(v is not None and v >= version for v in existing.values()):
+        promoted = conn.execute(
+            "UPDATE kg_questions SET bank_version = %s WHERE bank_version = %s", (version, previous_version)
+        )
+        if promoted.rowcount:
+            record_bank_release(conn, version, manifest)
+        return 0
+    if conn.execute("SELECT 1 FROM kg_nodes WHERE id = ANY(%s)", (sorted(new_ids),)).fetchone():
+        raise ValueError("a priority question ID already exists in the pre-v35 database")
+
+    folder = path / "cs"
+    rows = {
+        "kg_nodes": [r for r in _json(folder / "kg_nodes.json") if r["id"] in new_ids],
+        "kg_questions": list(questions.values()),
+        "kg_edges": [r for r in _json(folder / "kg_edges.json") if r["src"] in new_ids and r["type"] == "tests"],
+    }
+    for table in ("kg_answers", "kg_answer_grading", "kg_hints"):
+        rows[table] = [r for r in _json(folder / f"{table}.json") if r["question_id"] in new_ids]
+    sections = [(table, cols.split(", "), json.dumps(rows[table]), len(rows[table]))
+                for table, _, cols in SEED_TABLES if table in rows]
+    _load_block(conn, sections)
+
+    raw = {item["id"]: item["difficulty_raw"] for family in ("priority_software", "priority_ai")
+           for item in map(json.loads, (BANK / f"{family}.jsonl").read_text(encoding="utf-8").splitlines())}
+    checked = {q["id"] for q, fails, _, _, tier in release.judge("cs", path)
+               if q["id"] in new_ids and not fails and tier == "machine-checked"}
+    if checked != new_ids:
+        raise ValueError("a packaged priority question failed release verification")
+    with conn.cursor() as cur:
+        cur.executemany(
+            """UPDATE kg_questions SET trust = 'machine-checked', needs_figure = false,
+               bank_version = %s, raw_difficulty = %s WHERE id = %s""",
+            [(version, raw[qid], qid) for qid in sorted(new_ids)],
+        )
+    conn.execute("UPDATE kg_questions SET bank_version = %s WHERE bank_version = %s", (version, previous_version))
+    record_bank_release(conn, version, manifest)
+    return len(new_ids)
+
+
 def apply_g3_quarantine(conn):
     """Upgrade v33's question metadata in place. v34 changes trust policy only."""
     import release

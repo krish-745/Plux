@@ -12,10 +12,15 @@ def baseline():
 
 def test_seed_inventory_and_release_identity(baseline):
     assert baseline["bank"]["release_sha_matches"]
-    assert sum(baseline["bank"]["questions_by_source"].values()) == 10830
+    assert sum(baseline["bank"]["questions_by_source"].values()) == 10950
     assert baseline["bank"]["machine_checked_by_source"]["pyq"] == 190
-    assert baseline["generated_keys"] == {"recorded_code_keys": 4317, "mismatch_ids": []}
-    assert baseline["provenance"]["notes_with_text"] == 4950
+    goals = baseline["bank"]["by_goal"]
+    assert (len(goals["goal_software_engineer"]["priority_units"]),
+            goals["goal_software_engineer"]["priority_with_three"]) == (61, 28)
+    assert (len(goals["goal_ai_engineer"]["priority_units"]),
+            goals["goal_ai_engineer"]["priority_with_three"]) == (58, 40)
+    assert baseline["generated_keys"] == {"recorded_code_keys": 4437, "mismatch_ids": []}
+    assert baseline["provenance"]["notes_with_text"] == 4970
     locations = baseline["note_citations"]["locations"]
     assert locations["within_source_page_count"] == 4897
     assert locations["outside_source_page_count"] == 1

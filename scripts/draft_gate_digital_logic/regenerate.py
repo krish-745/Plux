@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 from bank.mocks import gate
 from kg.gates.g1_shape import FIGURE, IMAGE, TABLE, check
-from kg.release import judge, read
+from kg.release import OUT, judge, read
 from scripts.check_deep_goal_mocks import gate_report
 from .candidate import generate
 
@@ -35,6 +35,8 @@ def output_path(path):
 
 
 def build_drafts():
+    # Keep the reviewed draft pool fixed while rechecking its items against current release gates.
+    draft_pool = json.loads((OUT / "bank_v34.json").read_text(encoding="utf-8"))["bands"]
     release = {row[0]["id"]: row for row in judge("cs")}
     questions = {q["id"]: q for q in read("cs", "kg_questions")}
     answers = {a["question_id"]: a for a in read("cs", "kg_answers")}
@@ -44,7 +46,7 @@ def build_drafts():
 
     def eligible(item):
         item_id = item["id"]
-        if item_id not in release or item_id in REVIEW_EXCLUSIONS:
+        if item_id not in draft_pool or item_id not in release or item_id in REVIEW_EXCLUSIONS:
             return False
         q, errors, code_key, agreed, tier = release[item_id]
         text = q["question_text"] + "\n" + questions.get(q.get("stem_id"), {}).get("question_text", "")

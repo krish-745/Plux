@@ -10,7 +10,7 @@ def test_supplied_course_notes_are_loaded_and_cited(client):
     rows = course_notes.course_rows(course_notes.SEED)
     notes = rows["kg_notes"]
     documents = {doc["sha256"]: doc["course_code"] for doc in rows["documents"]}
-    assert len(notes) == 6
+    assert len([note for note in notes if note["id"].startswith("note_course_")]) == 6
     skill = {edge["src"]: edge["dst"] for edge in rows["kg_edges"]}
     for note in notes:
         result = retrieve.skill_materials("cs", skill[note["id"]], notes=100, text_chars=160)
@@ -64,6 +64,6 @@ def test_v33_bank_upgrade_quarantines_stale_keys_and_advances_active_rows(client
                 "SELECT id, trust, bank_version FROM kg_questions WHERE id = ANY(%s)", ([stale, human_checked],)
             ).fetchall()
             assert set(rows) == {(stale, "proposed", 34), (human_checked, "person-checked", 34)}
-            assert conn.execute("SELECT MAX(version) FROM bank_releases").fetchone() == (34,)
+            assert conn.execute("SELECT sha FROM bank_releases WHERE version = 34").fetchone() == (current["bank_sha"],)
         finally:
             conn.rollback()
