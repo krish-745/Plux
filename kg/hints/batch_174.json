@@ -1,0 +1,162 @@
+{
+  "q_mex04_mse2025_7ff209_4_b": {
+    "nudge": "Integrating x dA and y dA over a quarter disk of radius R gives its centroid relative to the circle center.",
+    "step": "Use polar element dA = r dr dtheta with x = r cos(theta) and y = r sin(theta), integrate r from 0 to R and theta from 0 to pi/2, and divide by (pi R^2)/4."
+  },
+  "q_mex04_mse2025_7ff209_4_c": {
+    "nudge": "The perimeter centroid x-coordinate is the length-weighted average of the x-centroids of all bounding straight segments and circular arcs.",
+    "step": "List every segment and arc around ABCDA with its length L_i and centroid x_i measured from origin O, then compute Sum(x_i L_i) / Sum(L_i)."
+  },
+  "q_mex04_mse2025_7ff209_4_d": {
+    "nudge": "For a composite wireframe perimeter, y_P equals the total first moment Sum(y_i L_i) divided by the total perimeter length.",
+    "step": "Tabulate the vertical centroid y_i of each straight edge and quarter-circular arc of ABCDA relative to O, multiply by L_i, and divide Sum(y_i L_i) by Sum(L_i)."
+  },
+  "q_mex04_mse2025_7ff209_4_e": {
+    "nudge": "Composite area centroids sum signed areas—adding full shapes and subtracting cutouts—weighted by their individual x-centroids.",
+    "step": "Split ABCDA into simple rectangles, triangles, or quarter-circles, record each signed area A_i and x_i from O, and evaluate Sum(x_i A_i) / Sum(A_i)."
+  },
+  "q_mex04_mse2025_7ff209_4_f": {
+    "nudge": "Using the same signed-area decomposition, the composite y-centroid is Sum(y_i A_i) divided by total area Sum(A_i).",
+    "step": "Compute each sub-shape's centroid height y_i relative to O, sum the signed products y_i A_i, and divide by the net area Sum(A_i)."
+  },
+  "q_mex04_mse2025_7ff209_4_g": {
+    "nudge": "By the first Pappus-Guldinus theorem, revolving a non-intersecting plane curve by 2*pi sweeps out area equal to length times centroid travel.",
+    "step": "Find the horizontal distance r_bar from the y'-axis (line AB) to the perimeter centroid (x_P, y_P), then multiply 2 * pi * r_bar by the total perimeter length L."
+  },
+  "q_mex04_mse2025_7ff209_4_h": {
+    "nudge": "By the second Pappus-Guldinus theorem, revolving a non-intersecting plane area generates volume equal to area times centroid circumference.",
+    "step": "Compute the radial distance from the y'-axis (line AB) to the area centroid x_A, and multiply 2 * pi * r_bar by the net composite area A."
+  },
+  "q_mex04_mse2025_7ff209_4_i": {
+    "nudge": "The Pappus-Guldinus theorem requires the generating area to lie entirely on one side of the axis of revolution without crossing it.",
+    "step": "Check whether the composite region ABCDA stays on one side of the y-axis (line OD) or crosses it, and state whether overlapping swept volumes invalidate direct application."
+  },
+  "q_mex04_mse2026_99c804_1_a": {
+    "nudge": "Two loading systems are reduced to end B by summing all vertical forces for R_eq and summing their moments plus free couples about B for M_eq.",
+    "step": "For each of the six cases on the 4 m beam, add upward/downward forces to get R_eq, and take moments of all forces about B (adding any 400 or 1000 N-m couples with proper CW/CCW sign) for M_eq."
+  },
+  "q_mex04_mse2026_99c804_1_b": {
+    "nudge": "Two planar force systems are statically equivalent on a rigid body if and only if they yield the same resultant force and same resultant moment at B.",
+    "step": "Compare the (R_eq, direction, M_eq, sense) rows in your table from part (a) and group together the case numbers that match in both force and moment."
+  },
+  "q_mex04_mse2026_99c804_1_c": {
+    "nudge": "Support reactions depend only on the equivalent external loading, so equilibrium equations at P and Q solve each case directly.",
+    "step": "Locate P at x = 0.5 m and Q at x = 3.5 m (3 m apart), then write Sum(M_P) = 0 to find Q_y and Sum(F_y) = 0 to find P_y for cases (i) and (vi)."
+  },
+  "q_mex04_mse2026_99c804_1_d": {
+    "nudge": "A non-zero resultant force plus a couple reduces to a single force shifted along the beam so its moment about A matches the original moment.",
+    "step": "Set F_eq equal to R_eq from case (i), equate F_eq * x to the total moment of case (i) about end A (including the 400 N-m couple), and solve for x."
+  },
+  "q_mex04_mse2026_99c804_2_a": {
+    "nudge": "A 3D FBD of the hinged plate must show its weight at the center of mass, both cable tensions at C, and the allowed hinge reactions.",
+    "step": "Draw the plate with x, y, z axes and millimeter dimensions, place W = 100g at its geometric center, put T_CD and T_CE at C, and show A_x, A_y, A_z at A plus only B_y, B_z at B."
+  },
+  "q_mex04_mse2026_99c804_2_b": {
+    "nudge": "Static determinacy in 3D holds when the number of independent unknown reaction and cable forces matches the six spatial equilibrium equations.",
+    "step": "Count the unknowns (three at A, two at B, plus one shared tension magnitude T in the frictionless cable DCE) and check if all six 3D equilibrium equations are independent."
+  },
+  "q_mex04_mse2026_99c804_2_c": {
+    "nudge": "The cable vector from C to D is found by subtracting C's coordinates from D's and normalizing by segment length.",
+    "step": "Read the x, y, z positions of C and D from Fig. 2, form r_CD = D - C, divide by |r_CD| to get lambda_CD, and write T_CD = |T_CD| * lambda_CD."
+  },
+  "q_mex04_mse2026_99c804_2_d": {
+    "nudge": "Repeating the coordinate subtraction from C to E gives the unit direction vector for the second branch of the cable.",
+    "step": "Locate E and C in the given x-y-z frame, compute r_CE = E - C, normalize to obtain lambda_CE, and express T_CE as |T_CE| * lambda_CE."
+  },
+  "q_mex04_mse2026_99c804_2_e": {
+    "nudge": "A continuous cable over a frictionless hook has equal tension on both sides, so one moment equation about the hinge axis AB finds the tension.",
+    "step": "Set |T_CD| = |T_CE| = T because the hook at C is frictionless, then write Sum(M_x) = 0 about the line AB (eliminating all five hinge reactions) to solve for T."
+  },
+  "q_mex04_mse2026_99c804_2_f": {
+    "nudge": "Moment equilibrium about axes through hinge B isolates the perpendicular reactions at A, and x-force equilibrium gives the axial thrust A_x.",
+    "step": "Use Sum(F_x) = 0 for A_x, Sum(M_y about B) = 0 for A_z, and Sum(M_z about B) = 0 for A_y using the plate weight and the known cable forces at C."
+  },
+  "q_mex04_mse2026_99c804_3_b": {
+    "nudge": "Hydrostatic pressure increases linearly with depth, so integrating or decomposing into horizontal and vertical prisms gives the resultant force on face BDE.",
+    "step": "Find P_H from the triangular pressure distribution over the submerged vertical projection and P_V from the water weight above the sloped wetted face, then combine them via sqrt(P_H^2 + P_V^2)."
+  },
+  "q_mex04_mse2026_99c804_3_c": {
+    "nudge": "The resultant force passes through a point G on the inclined face where its moment equals the sum of the moments of P_H and P_V.",
+    "step": "Take moments of P_H and P_V about the base corner B to find the distance along BE where P acts, convert that to (x, y) coordinates for G, and check its moment sense about pin A."
+  },
+  "q_mex04_mse2026_99c804_3_d": {
+    "nudge": "Taking moments about pin A removes both pin reaction components and directly determines the normal reaction at stop B.",
+    "step": "Write Sum(M_A) = 0 with the hydrostatic force P (or P_H and P_V) and the horizontal reaction at B, and state both magnitude and direction."
+  },
+  "q_mex04_mse2026_99c804_3_e": {
+    "nudge": "At the critical flood depth where the gate is about to tip, the contact force at stop B just drops to zero.",
+    "step": "Express the hydrostatic moment about pin A as a function of water depth, set the reaction at B to zero in Sum(M_A) = 0, and solve for the critical depth."
+  },
+  "q_mex04_mse2026_99c804_3_f": {
+    "nudge": "When water reaches the top E (d = 0.75 m), keeping the gate closed requires the resultant hydrostatic force to pass at or below pin A.",
+    "step": "Compute the center-of-pressure height for d_final = 0.75 m, equate the critical pin height y_A to that level so Sum(M_A) = 0 with B_x = 0, and compare y_A to centroid C to find h_final."
+  },
+  "q_mex04_mse2026_99c804_3_h": {
+    "nudge": "If neither cylindrical hinge can resist axial thrust along the x-axis, nothing balances an x-component of the cable tension.",
+    "step": "Check Sum(F_x) = 0 for the plate when both A_x = 0 and B_x = 0; since T_CD + T_CE has a nonzero x-component, assess whether static equilibrium can hold."
+  },
+  "q_mex04_mse2026_99c804_3_h_2": {
+    "nudge": "Adding axial thrust capability at hinge B introduces a seventh unknown reaction against only six 3D equilibrium equations, while coordinate geometry locates the gate.",
+    "step": "Address any indeterminacy from having both A_x and B_x active, and set up the coordinate origin at the gate base to assign (x, y) positions to A, C, D, E, and F."
+  },
+  "q_mex04_mse2026_99c804_4_a": {
+    "nudge": "A simple truss starts with a single rigid triangle and expands by adding each new joint with two non-collinear members.",
+    "step": "Try building the roof truss in Fig. 4 sequentially from one triangular cell, checking whether every subsequent joint connects via exactly two bars or if an extra bar breaks the rule."
+  },
+  "q_mex04_mse2026_99c804_4_b": {
+    "nudge": "Constraint classification checks whether the support reactions are sufficient in number (at least 3) and arranged to prevent translation and rotation.",
+    "step": "Count the reaction components at supports A and C in Fig. 4 and verify whether they are parallel, concurrent, or properly non-concurrent."
+  },
+  "q_mex04_mse2026_99c804_4_c": {
+    "nudge": "External reactions are statically determinate only if there are three independent reaction unknowns matching the three 2D equilibrium equations.",
+    "step": "Compare the number of support reaction components in Fig. 4 against three; if redundant or deficient, specify the support modification needed before drawing the corrected FBD."
+  },
+  "q_mex04_mse2026_99c804_4_d": {
+    "nudge": "Method of joints isolates each pin in sequence, solving two force-equilibrium equations wherever at most two member forces are unknown.",
+    "step": "Start at a support joint with only two unknown members, resolve angled bars using the 1 m height and 3 m bay lengths, solve Sum(F_x)=0 and Sum(F_y)=0 at each pin, and tabulate magnitude plus T/C."
+  },
+  "q_mex04_mse2026_99c804_4_e": {
+    "nudge": "Replacing a roller with a pin adds a support reaction, while removing member CE reduces internal connectivity—changing both m and r.",
+    "step": "Recount total reactions r and members m after changing C to a pin and deleting CE, then check m + r versus 2j and inspect the remaining bay for a collapse mechanism."
+  },
+  "q_mex04_mse2026_99c804_4_f": {
+    "nudge": "A zero-force member is spotted at an unloaded two-member joint (non-collinear) or at a three-member joint where two bars are collinear.",
+    "step": "Inspect every unloaded joint in the modified truss of Fig. 4 using the two zero-force inspection rules to list all members carrying zero axial force."
+  },
+  "q_mex04_mse2026_99c804_4_g": {
+    "nudge": "Removing zero-force members leaves external equilibrium unchanged, but removing a bar can leave a joint or bay unbraced and non-rigid.",
+    "step": "Recompute the support reactions from overall Sum(M_A)=0, Sum(F_x)=0, and Sum(F_y)=0, then check m + 3 versus 2j and look for any unstable mechanism to judge rigidity."
+  },
+  "q_mex04_mse2026_b9f5c8_1_a": {
+    "nudge": "Any composite planar shape can be built by adding simple primitives (rectangles, triangles, circular sectors) and subtracting holes or cutouts.",
+    "step": "Break the shaded region in Fig. 1 into non-overlapping standard shapes (plus any subtracted cutouts), sketch each piece cleanly, and label them I, II, III, etc."
+  },
+  "q_mex04_mse2026_b9f5c8_1_b": {
+    "nudge": "Each sub-shape's first moments x_bar * A and y_bar * A must be computed using coordinates measured from the single common origin O.",
+    "step": "Substitute r = 10 cm and a = 5 cm, calculate A, x_bar, and y_bar relative to O for each shape (with negative A for cutouts), and sum A, x_bar*A, and y_bar*A in a table."
+  },
+  "q_mex04_mse2026_b9f5c8_1_c": {
+    "nudge": "The composite centroid (X_bar, Y_bar) is the ratio of total first moments to the net shaded area.",
+    "step": "Divide Sum(x_bar * A) by Sum(A) for X_bar and Sum(y_bar * A) by Sum(A) for Y_bar using the totals from part (b)."
+  },
+  "q_mex04_mse2026_b9f5c8_1_d": {
+    "nudge": "Requiring the centroid to fall at point E sets X_bar = x_E and Y_bar = y_E as algebraic equations in the ratio a/r.",
+    "step": "Express Sum(x_bar * A) and Sum(A) symbolically in terms of a and r, set X_bar equal to the x-coordinate of E (and similarly for Y_bar), and solve for a/r."
+  },
+  "q_mex04_mse2026_b9f5c8_1_e": {
+    "nudge": "For a thin homogeneous wire perimeter, segment lengths L_i replace areas A_i in the first-moment table.",
+    "step": "Break boundary ABCDEA into straight line segments and circular arcs, evaluate each length L_i and centroid (x_bar, y_bar) from O with r = 10 cm and a = 5 cm, and tabulate x_bar*L and y_bar*L."
+  },
+  "q_mex04_mse2026_b9f5c8_1_f": {
+    "nudge": "The centroid of the composite wireframe equals Sum(x_bar * L) / Sum(L) and Sum(y_bar * L) / Sum(L).",
+    "step": "Sum the lengths and first moments from your perimeter table in part (e), then divide Sum(x_bar * L) and Sum(y_bar * L) by total wire length Sum(L)."
+  },
+  "q_mex04_mse2026_b9f5c8_2_a": {
+    "nudge": "Reducing each loading case to end A sums vertical forces for R_eq and sums moments of forces plus applied couples about A for M_eq.",
+    "step": "Using the coordinate axes from case (i) on the 3 m beam AB, compute the net vertical force R_eq and net moment M_eq about A for all eight cases and record magnitudes and directions."
+  },
+  "q_mex04_mse2026_b9f5c8_2_b": {
+    "nudge": "Loading cases are statically equivalent when their reduced force-couple systems at A agree in both force vector and couple sense/magnitude.",
+    "step": "Scan your eight-row table from part (a) and group together the cases that share identical R_eq (magnitude and arrow) and identical M_eq (magnitude and rotation sense)."
+  }
+}

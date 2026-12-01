@@ -1,0 +1,162 @@
+{
+ "q_mex04_assignment_53ea14_2_120": {
+  "nudge": "Adding the horizontal worker force P = -(40 lb) i modifies only the x-equilibrium equation at counterweight A.",
+  "step": "Include P_x = -40 lb in the i-component of sum(F_A) = 0 alongside N, T_AB, T_AC, and W, then solve the 3x3 system for the rope tensions."
+ },
+ "q_mex04_assignment_53ea14_2_121": {
+  "nudge": "Because cable BAC passes smoothly through ring A, both segments AB and AC carry the same scalar tension T.",
+  "step": "Find unit vectors lambda_AB and lambda_AC from the mm coordinates, then solve the vertical j-equilibrium equation with W = 376 N for T before finding P and Q."
+ },
+ "q_mex04_assignment_53ea14_2_122": {
+  "nudge": "With continuous cable tension T shared between AB and AC, the x-equilibrium equation directly determines T from P = 164 N.",
+  "step": "Use the i-component equilibrium equation 0.59501*T = 164 N to find cable tension T, then substitute T into the j and k equations for W and Q."
+ },
+ "q_mex04_assignment_53ea14_2_123": {
+  "nudge": "Cable FBAD passes over pulley B and through ring A, so both segments AB and AD carry tension equal to P.",
+  "step": "Compute the 3D unit vectors along AB, AC, AD, and AE, set T_AB = T_AD = P in sum(F) = 0 with W = 1000 N, and solve the linear system."
+ },
+ "q_mex04_assignment_53ea14_2_124": {
+  "nudge": "With T_AC = 150 N known and T_AB = T_AD = P, the i and k equilibrium equations at ring A determine P and T_AE.",
+  "step": "Substitute T_AC = 150 N and T_AB = T_AD = P into the x and z equilibrium equations first to solve for P and T_AE, then find W from y-equilibrium."
+ },
+ "q_mex04_assignment_53ea14_2_125": {
+  "nudge": "Frictionless rods exert normal forces perpendicular to each rod, so equilibrium along each rod's axis involves only the applied force and wire tension.",
+  "step": "Use x^2 + (20)^2 + z^2 = 25^2 with x = 9 in. to find z, then enforce z-equilibrium on collar B for T_AB and x-equilibrium on collar A for P."
+ },
+ "q_mex04_assignment_53ea14_2_126": {
+  "nudge": "Balancing axial forces on collars A and B gives P = T_AB*(x/25) and Q = T_AB*(z/25), fixing the ratio x/z.",
+  "step": "Divide the two axial equilibrium equations to express x in terms of z using P = 120 lb and Q = 60 lb, then substitute into x^2 + z^2 + 20^2 = 25^2."
+ },
+ "q_mex04_assignment_53ea14_2_127": {
+  "nudge": "First combine the two equal 75-lb forces (50 degrees apart) along their angle bisector, then combine that resultant with the 240-lb force.",
+  "step": "Compute R_1 = 2*(75)*cos(25 deg) along alpha + 25 deg, then draw the force triangle with 240 lb and a horizontal-left resultant R_2 to apply the law of sines."
+ },
+ "q_mex04_assignment_53ea14_2_128": {
+  "nudge": "Form a closed force triangle from the 30-lb force, unknown force P, and the vertical 40-lb resultant.",
+  "step": "Apply the law of cosines to the triangle with sides 30 lb, 40 lb, and included angle 25 degrees to find P, then use the law of sines for its angle."
+ },
+ "q_mex04_assignment_53ea14_2_129": {
+  "nudge": "Force P acts along line BD at 40 degrees to the horizontal, so its vertical and horizontal components satisfy P_y = P*sin(40) and P_x = P*cos(40).",
+  "step": "Divide the given 240-lb vertical component by sin(40 deg) to obtain P, then compute P_x = P_y / tan(40 deg)."
+ },
+ "q_mex04_assignment_53ea14_2_13": {
+  "nudge": "The shortest vector closing from the tip of the 50-N force onto the horizontal line of R is perpendicular to R.",
+  "step": "Draw a right triangle with hypotenuse 50 N at 25 degrees to the horizontal, then take P = 50*sin(25 deg) downward and R = 50*cos(25 deg)."
+ },
+ "q_mex04_assignment_53ea14_2_130": {
+  "nudge": "At junction C, horizontal and vertical equilibrium of T_AC, T_BC, and the 396-lb downward load determine both cable tensions.",
+  "step": "Find the cable lengths from the given ft dimensions (12.5 ft and 8.5 ft), resolve T_AC and T_BC into x and y components, and solve sum(F_x)=0, sum(F_y)=0."
+ },
+ "q_mex04_assignment_53ea14_2_131": {
+  "nudge": "In the free-body diagram of C, only cable AC has a horizontal x-component to balance P_x.",
+  "step": "Use sum(F_x) = 0 with the 5-12-13 and 3-4-5 slope triangles and P = 360 N to find T_AC directly, then use sum(F_y) = 0 for T_BC."
+ },
+ "q_mex04_assignment_53ea14_2_132": {
+  "nudge": "Both cables remain taut as long as their computed tensions T_AC and T_BC are strictly positive.",
+  "step": "Express T_AC and T_BC in terms of P from sum(F_x) = 0 and sum(F_y) = 0 with Q = 480 N, then enforce T_AC > 0 and T_BC > 0."
+ },
+ "q_mex04_assignment_53ea14_2_133": {
+  "nudge": "Direction cosines of any 3D force satisfy cos^2(theta_x) + cos^2(theta_y) + cos^2(theta_z) = 1.",
+  "step": "Solve for cos(theta_y) using the negative root because F_y = -174.0 lb < 0, then find F = F_y / cos(theta_y) and F_x, F_z."
+ },
+ "q_mex04_assignment_53ea14_2_134": {
+  "nudge": "On the anchor at B, the cable pulls from B toward A; resolve the 65-ft cable along y and the horizontal xz-plane at 20 degrees.",
+  "step": "Compute cos(theta_y) = 56/65 first, resolve F = 3900 lb into F_y and horizontal F_h = F*sin(theta_y), then split F_h along x and z using 20 degrees."
+ },
+ "q_mex04_assignment_53ea14_2_135": {
+  "nudge": "Write each winch cable force as tension times its 3D unit vector from A, then sum R = T_AB + T_AC.",
+  "step": "Find the 3D position vectors AB and AC using the 18*cos(30) horizontal projection, normalize both, scale by 10 kN and 7.5 kN, and add components."
+ },
+ "q_mex04_assignment_53ea14_2_136": {
+  "nudge": "Equilibrium of point A equates the vector sum of T_AB, T_AC, T_AD, and W = -(1165 N) j to zero.",
+  "step": "Compute unit vectors from A to B, C, and D using the mm dimensions, express T_AB and T_AC in terms of T_AD from x and z equations, then solve y-equilibrium."
+ },
+ "q_mex04_assignment_53ea14_2_137": {
+  "nudge": "Collar A's y-equilibrium balances P = 341 N against the y-component of wire tension, while collar B's z-equilibrium balances Q.",
+  "step": "Use x^2 + y^2 + z^2 = 0.525^2 with x = 0.20 m and y = 0.155 m to find z, then solve y-equilibrium on A for T_AB and z-equilibrium on B for Q."
+ },
+ "q_mex04_assignment_53ea14_2_138": {
+  "nudge": "Changing y to 275 mm changes z via the fixed 525-mm wire length and alters the direction cosines of AB.",
+  "step": "Recompute z from (0.20)^2 + (0.275)^2 + z^2 = (0.525)^2, then apply the y- and z-component equilibrium relations T_AB = P/|lambda_y| and Q = P*(z/y)."
+ },
+ "q_mex04_assignment_53ea14_2_14": {
+  "nudge": "For the smallest force P yielding a vertical resultant R, P must be perpendicular to R (i.e., horizontal).",
+  "step": "Construct the right force triangle with 425 lb hypotenuse at 30 degrees to the vertical, then take P = 425*cos(30) or sin(30) matching the geometry."
+ },
+ "q_mex04_assignment_53ea14_2_15": {
+  "nudge": "Combine P = 60 lb and Q = 25 lb analytically by forming the force triangle and applying the laws of cosines and sines.",
+  "step": "Find the interior angle between P and Q in the triangle (180 - 20 - 35 = 125 deg), compute R via the law of cosines, then find its angle via the law of sines."
+ },
+ "q_mex04_assignment_53ea14_2_16": {
+  "nudge": "Determine the angles of cable stays AB and AD from the 10-ft, 8-ft, and 6-ft right triangles before summing vectors.",
+  "step": "Compute alpha = arctan(8/10) and beta = arctan(6/10) to get the included angle in the force triangle, then apply the laws of cosines and sines to 120 lb and 40 lb."
+ },
+ "q_mex04_assignment_53ea14_2_17": {
+  "nudge": "Form the force triangle for the 2-kN and 3-kN forces at B using their angles (40 deg and 60 deg) to the vertical.",
+  "step": "Find the triangle angle opposite R (80 deg) from the given directions, compute R with the law of cosines, and use the law of sines for the resultant direction."
+ },
+ "q_mex04_assignment_53ea14_2_18": {
+  "nudge": "Members A and B are in compression, so both push onto the bracket at angles 40 deg and 20 deg.",
+  "step": "Draw the tip-to-tail triangle for the 15-kN and 10-kN compressive forces with included angle 180 - (40 + 20) = 120 deg, then apply the laws of cosines and sines."
+ },
+ "q_mex04_assignment_53ea14_2_19": {
+  "nudge": "With member A at 10 kN and member B at 15 kN (both in compression), the force triangle keeps the 120-deg included angle.",
+  "step": "Compute resultant magnitude R from 10 kN, 15 kN, and 120 deg using the law of cosines, then solve for the direction angle using the law of sines."
+ },
+ "q_mex04_assignment_53ea14_2_2": {
+  "nudge": "Graphical vector addition draws P = 60 lb and Q = 25 lb to scale at their given directions to form a parallelogram or triangle.",
+  "step": "Lay out P and Q from point A at 20 deg and 35 deg using a chosen scale, draw the closing diagonal/third side R, and measure its length and angle."
+ },
+ "q_mex04_assignment_53ea14_2_20": {
+  "nudge": "Combine P = 75 N at alpha = 50 deg with the 50-N force at 25 deg using the tip-to-tail force triangle.",
+  "step": "Find the interior triangle angle 180 - (50 + 25) = 105 deg, calculate R with the law of cosines, and find R's direction with the law of sines."
+ },
+ "q_mex04_assignment_53ea14_2_21": {
+  "nudge": "Each force's x and y components equal its magnitude times the cosine and sine (or dx/L and dy/L ratios) from its slope triangle.",
+  "step": "Compute the hypotenuse lengths OA, OB, and OC from the mm coordinates first, then multiply each force magnitude by +/- (dx/L) and +/- (dy/L)."
+ },
+ "q_mex04_assignment_53ea14_2_22": {
+  "nudge": "Use the given inch dimensions to form right-triangle ratios dx/L and dy/L for each of the three forces at O.",
+  "step": "Calculate distances OA, OB, and OC via Pythagoras, then resolve 29 lb, 50 lb, and 51 lb into signed F_x and F_y components."
+ },
+ "q_mex04_assignment_53ea14_2_23": {
+  "nudge": "Resolve each force into x and y components using sin and cos of the angle measured from the nearest coordinate axis.",
+  "step": "Check which quadrant each of the 40-lb, 50-lb, and 60-lb forces points into to assign signs, then multiply by cos or sin of 60, 50, and 25 degrees."
+ },
+ "q_mex04_assignment_53ea14_2_24": {
+  "nudge": "Convert each force's direction angle relative to the x-axis (40, 70, and 35 degrees) before taking cos and sin.",
+  "step": "Find the angle with the x-axis for the 80-N, 120-N, and 150-N forces from the 30-deg and 45-deg markings, then compute signed F_x and F_y."
+ },
+ "q_mex04_assignment_53ea14_2_25": {
+  "nudge": "Since P acts along BD at 35 degrees to the vertical, its horizontal component is P * sin(35 deg).",
+  "step": "Solve P = 300 lb / sin(35 deg) for the magnitude first, then compute the vertical component P_y = P * cos(35 deg)."
+ },
+ "q_mex04_assignment_53ea14_2_26": {
+  "nudge": "Rotate axes along member ABC: the angle between cylinder BD and member ABC is 60 - 40 = 20 degrees.",
+  "step": "Set the perpendicular component 750 N = P * sin(20 deg) to find P, then compute the parallel component P * cos(20 deg)."
+ },
+ "q_mex04_assignment_53ea14_2_27": {
+  "nudge": "With guy wire BD making 38 degrees with vertical pole AC, the perpendicular component is P * sin(38 deg).",
+  "step": "Compute P = 120 N / sin(38 deg) first, then find the component along AC using P_y = 120 N / tan(38 deg)."
+ },
+ "q_mex04_assignment_53ea14_2_28": {
+  "nudge": "The 180-N component along vertical pole AC equals P * cos(38 deg).",
+  "step": "Divide 180 N by cos(38 deg) to find P, then multiply 180 N by tan(38 deg) for the perpendicular component."
+ },
+ "q_mex04_assignment_53ea14_2_29": {
+  "nudge": "Because member CB makes 55 degrees with the vertical, its horizontal component is P * sin(55 deg).",
+  "step": "Solve P = 1200 N / sin(55 deg) for the force magnitude, then find the vertical component P_y = 1200 N / tan(55 deg)."
+ },
+ "q_mex04_assignment_53ea14_2_3": {
+  "nudge": "Find the angles of cable stays AB and AD from the 10-ft, 8-ft, and 6-ft triangle dimensions before drawing the scale vector diagram.",
+  "step": "Compute angles alpha and beta using arctan(8/10) and arctan(6/10), then construct the parallelogram or triangle for 120 lb and 40 lb to measure R."
+ },
+ "q_mex04_assignment_53ea14_2_30": {
+  "nudge": "Cable AC is inclined at 55 degrees to the vertical, so its vertical component is P * cos(55 deg).",
+  "step": "Divide the 350-lb vertical component by cos(55 deg) to obtain P, then compute P_x = P * sin(55 deg)."
+ },
+ "q_mex04_assignment_53ea14_2_31": {
+  "nudge": "The resultant of coplanar forces has components R_x = sum(F_x) and R_y = sum(F_y).",
+  "step": "Sum the x and y components of the 29-lb, 50-lb, and 51-lb forces from Problem 2.22, then compute R = sqrt(R_x^2 + R_y^2) and arctan(R_y / R_x)."
+ }
+}

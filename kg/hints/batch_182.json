@@ -1,0 +1,162 @@
+{
+  "q_hsx35_mse2025_69bbd5_2_a": {
+    "nudge": "Use the Binomial(n, p) PMF to compute E[X] and E[X(X - 1)] by shifting the summation index so the remaining binomial sum equals 1.",
+    "step": "Factor np out of Sum x C(n,x) p^x q^{n-x} for the mean and n(n-1)p^2 out of Sum x(x-1) C(n,x) p^x q^{n-x} for the variance, then compare npq with np using q <= 1."
+  },
+  "q_hsx35_mse2025_69bbd5_2_b": {
+    "nudge": "Differentiate the definition of the r-th central moment mu(r) = Sum_{x=0}^n (x - np)^r C(n, x) p^x (1 - p)^{n-x} with respect to p.",
+    "step": "Apply the product rule to (x - np)^r and p^x (1-p)^{n-x}, use d/dp [p^x(1-p)^{n-x}] = [(x - np)/(pq)] p^x(1-p)^{n-x}, and rewrite the two sums as -nr mu(r-1) and mu(r+1)/(pq)."
+  },
+  "q_hsx35_mse2025_69bbd5_2_c": {
+    "nudge": "Take the ratio of adjacent Binomial(10, p) probabilities P(X = 5) / P(X = 4) = 2 so common powers and factorials cancel.",
+    "step": "Write C(10, 5) p^5 (1-p)^5 = 2 C(10, 4) p^4 (1-p)^6, simplify C(10,5)/C(10,4) = 6/5, and solve the resulting linear equation in p."
+  },
+  "q_hsx35_mse2025_69bbd5_3_a": {
+    "nudge": "For the geometric PMF f(x) = p q^x on x = 0, 1, 2, ..., differentiate the power series Sum q^x = (1 - q)^{-1} twice to get the factorial moments.",
+    "step": "Compute E[X] = p q * d/dq (1 - q)^{-1} = q/p and E[X(X-1)] = p q^2 * d^2/dq^2 (1 - q)^{-1} = 2q^2/p^2, then evaluate Var(X) = E[X(X-1)] + E[X] - (E[X])^2."
+  },
+  "q_hsx35_mse2025_69bbd5_3_c": {
+    "nudge": "Recover the uncorrected totals Sum(x_i) and Sum(x_i^2) for the 10 observations, replace the two misrecorded values, and recompute the mean and standard deviation.",
+    "step": "Find Sum(x_wrong) = 500 and Sum(x_wrong^2) = 10*(25 + 2500), subtract 45, 55 and 45^2, 55^2, add 42, 48 and 42^2, 48^2, and apply the mean and SD formulas."
+  },
+  "q_hsx35_mse_d45d48_1": {
+    "nudge": "Take the natural logarithm of the joint power-series likelihood and differentiate with respect to theta to obtain the score equation.",
+    "step": "Define the MLE as the maximizer of L(theta), set d/d(theta) [sum x_i log(theta) - n log Psi(theta)] = 0 to get X_bar = theta Psi'(theta)/Psi(theta), and check E[X] = sum x a_x theta^x / Psi(theta)."
+  },
+  "q_hsx35_mse_d45d48_2": {
+    "nudge": "An F_{m,n} random variable is the ratio of two independent scaled chi-square variables, so its reciprocal 1/U follows F_{n,m}.",
+    "step": "Rewrite P(U >= f_{alpha, m, n}) = alpha as P(1/U <= 1/f_{alpha, m, n}) = alpha, note that 1/U ~ F_{n,m}, and match this left-tail probability to 1 - P(1/U >= f_{1-alpha, n, m})."
+  },
+  "q_hsx35_mse_d45d48_3": {
+    "nudge": "Derive the CDFs of the minimum X_{(1)} and maximum X_{(n)} from independence, then differentiate with respect to x.",
+    "step": "Use F_{X_{(n)}}(x) = [F(x)]^n and F_{X_{(1)}}(x) = 1 - [1 - F(x)]^n, and differentiate each CDF via the chain rule to get their PDFs."
+  },
+  "q_hsx35_mse_d45d48_4": {
+    "nudge": "Use moment generating functions: if X_i ~ N(0, 1), find the MGF of X_i^2 and raise it to the n-th power by independence.",
+    "step": "Compute M_{X_i^2}(t) = E[e^{t X_i^2}] = (1 - 2t)^{-1/2} for t < 1/2, multiply n copies to get (1 - 2t)^{-n/2}, and identify this as the chi^2(n) MGF."
+  },
+  "q_hsx35_mse_d45d48_5": {
+    "nudge": "Rewrite Sum (X_i - X_bar)^2 as Sum (X_i - mu)^2 - n(X_bar - mu)^2 and take expectations term-by-term.",
+    "step": "Substitute E[(X_i - mu)^2] = sigma^2 and E[(X_bar - mu)^2] = Var(X_bar) = sigma^2/n to get E[Sum (X_i - X_bar)^2] = (n - 1)sigma^2, then divide by (n - 1)."
+  },
+  "q_hsx35_mse_d45d48_6": {
+    "nudge": "An estimator theta_hat_n is consistent if it converges in probability to theta; for U(0, theta), both 2 X_bar and the sample maximum X_{(n)} are natural candidates.",
+    "step": "Show either that 2 X_bar is unbiased with variance theta^2 / (3n) -> 0 (via Chebyshev's inequality) or that P(|X_{(n)} - theta| > eps) = (1 - eps/theta)^n -> 0 as n -> infinity."
+  },
+  "q_hsx35_mse_d45d48_7_a": {
+    "nudge": "An estimator T is unbiased for g(theta) if E[T] = g(theta) for all theta, and biased otherwise.",
+    "step": "Compare sample variance S^2 (dividing by n - 1, unbiased for sigma^2) with the MLE sigma_hat^2 (dividing by n, biased with expectation ((n-1)/n)sigma^2) and verify both expectations."
+  },
+  "q_hsx35_mse_d45d48_7_b": {
+    "nudge": "Unbiased estimators can fail to exist for nonlinear parameter functions (like 1/p in Binomial) or take impossible values outside the parameter space.",
+    "step": "Show that E[T(X)] for Binomial(n, p) is a polynomial of degree at most n in p (so 1/p has no unbiased estimator), or cite a truncated/Poisson example where an unbiased estimator is negative."
+  },
+  "q_hsx35_mse_d45d48_7_c": {
+    "nudge": "Mean squared error decomposes into variance plus squared bias: MSE(T) = E[(T - theta)^2] = Var(T) + [Bias(T)]^2.",
+    "step": "Add and subtract E[T] inside E[(T - theta)^2] to derive Var(T) + (E[T] - theta)^2, and note that when Bias(T) = 0, MSE reduces purely to Var(T)."
+  },
+  "q_hsx35_mse_d45d48_7_d": {
+    "nudge": "Sufficiency means the conditional distribution of the sample given T does not depend on theta; completeness means no nontrivial unbiased estimator of zero exists based on T.",
+    "step": "State the conditional-independence definition of sufficiency (and Factorization theorem) alongside the completeness condition E_theta[g(T)] = 0 for all theta => P_theta(g(T) = 0) = 1."
+  },
+  "q_hsx35_mse_d45d48_7_e": {
+    "nudge": "Rao-Blackwell improves any unbiased estimator by conditioning on a sufficient statistic, and Lehmann-Scheffe guarantees uniqueness and UMVUE status when that statistic is also complete.",
+    "step": "State Rao-Blackwell (E[T | S] has <= variance than T and same expectation) and Lehmann-Scheffe (if S is complete and sufficient, any function of S unbiased for g(theta) is the unique UMVUE)."
+  },
+  "q_hsx35_quiz2025_09a12c_1_a": {
+    "nudge": "Use the given tail probability P(X > 14) = 0.0228 and Phi(2) = 0.9772 to solve for the standard deviation sigma first.",
+    "step": "Standardize (14 - 10)/sigma = 2 to find sigma = 2, then standardize 11 as z = (11 - 10)/sigma and read Phi(0.5) from the given value."
+  },
+  "q_hsx35_quiz2025_09a12c_1_b": {
+    "nudge": "Consistency requires convergence in probability to theta as n -> infinity, whereas unbiasedness requires E[estimator] = theta for finite n.",
+    "step": "Define consistency (lim P(|T_n - theta| > eps) = 0), then take E[T * (n - 2)/(n - 1)] = [(n - 2)/(n - 1)] * theta to check whether it equals theta."
+  },
+  "q_hsx35_quiz2025_09a12c_1_c": {
+    "nudge": "Ordinary R^2 measures the proportion of variance in a continuous Y explained by regression, whereas count R^2 measures classification accuracy for binary outcomes.",
+    "step": "Contrast R^2 = 1 - SSR/SST (used in linear OLS) with Count R^2 = (number of correct 0/1 predictions) / (total observations), used in binary logit/probit models."
+  },
+  "q_hsx35_quiz2025_09a12c_2_a": {
+    "nudge": "Ridge regression stabilizes OLS under severe multicollinearity by adding an L2 penalty lambda ||beta||^2 to the residual sum of squares.",
+    "step": "Explain how adding lambda I to X'X makes the matrix well-conditioned and invertible, trading a small bias for a large reduction in coefficient variance."
+  },
+  "q_hsx35_quiz2025_09a12c_2_b": {
+    "nudge": "Compute X_bar, Y_bar, S_xx, and S_xy from the 10 data pairs to get OLS slope beta_hat = S_xy / S_xx and intercept alpha_hat = Y_bar - beta_hat X_bar.",
+    "step": "Evaluate S_xx = Sum (X_i - X_bar)^2 and S_xy = Sum (X_i - X_bar)(Y_i - Y_bar), solve for alpha_hat, and compute SE(beta_hat) = sqrt(sigma^2 / S_xx) using sigma^2 = 100."
+  },
+  "q_hsx35_quiz2025_09a12c_2_c": {
+    "nudge": "In simple linear regression with one regressor, the coefficient of determination R^2 equals the square of the sample correlation coefficient r.",
+    "step": "Write R^2 = ESS / TSS = (beta_hat^2 S_xx) / S_yy = S_xy^2 / (S_xx S_yy) = r^2, and explain why R^2 is always in [0, 1] while r carries the sign of the slope."
+  },
+  "q_hsx35_quiz2025_3157e3_1_b": {
+    "nudge": "Pearson correlation is invariant under positive linear transformations U = aX + b and V = cY + d with a, c > 0.",
+    "step": "Write Cov(X - 5, Y/3) = (1/3) Cov(X, Y) and SD(Y/3) = (1/3) SD(Y) so the factor of 1/3 cancels in Cov(U, V) / (SD(U) SD(V))."
+  },
+  "q_hsx35_quiz2025_3157e3_2": {
+    "nudge": "Moments summarize the shape of a distribution: the r-th central moment is E[(X - mu)^r], and standardized 3rd and 4th moments measure skewness and kurtosis.",
+    "step": "Define raw and central moments, then give Pearson's skewness coefficient gamma_1 = mu_3 / sigma^3 (or beta_1 = mu_3^2 / mu_2^3) and kurtosis beta_2 = mu_4 / sigma^4 (or excess kurtosis beta_2 - 3)."
+  },
+  "q_hsx35_quiz2025_3157e3_2_b": {
+    "nudge": "The Poisson distribution models the count of rare, independent events occurring at a constant average rate lambda over a fixed interval of time or space.",
+    "step": "State the independence and constant-rate conditions (or n large, p small with np = lambda), and give a concrete example such as arrivals at a service counter or typos per page."
+  },
+  "q_hsx35_quiz2025_3157e3_3": {
+    "nudge": "A distribution is platykurtic—flatter peak and thinner tails than a normal curve—when its kurtosis beta_2 = mu_4 / sigma^4 is less than 3 (excess kurtosis < 0).",
+    "step": "Compare the fourth standardized central moment mu_4 / mu_2^2 against the normal benchmark of 3 (or gamma_2 = mu_4 / sigma^4 - 3 against 0)."
+  },
+  "q_hsx35_quiz2025_3157e3_3_b": {
+    "nudge": "For a Binomial(n, p) variable, excess kurtosis is (1 - 6pq)/(npq), which becomes negative whenever 1 - 6pq < 0.",
+    "step": "Set (1 - 6p(1-p)) / (np(1-p)) < 0, solve p(1 - p) > 1/6, and find the open interval of p around 0.5 where the binomial distribution is platykurtic."
+  },
+  "q_hsx35_quiz2025_3157e3_5": {
+    "nudge": "For a continuous random variable, the probability density function f(x) is non-negative and integrates to 1, giving probabilities via areas over intervals.",
+    "step": "State f(x) >= 0, Int_{-inf}^{inf} f(x) dx = 1, and P(a <= X <= b) = Int_a^b f(x) dx = F'(x) where F is the CDF (noting P(X = x) = 0 at any single point)."
+  },
+  "q_hsx35_quiz2025_3157e3_5_b": {
+    "nudge": "A Type-I error rejects a true null hypothesis (false positive), whereas a Type-II error fails to reject a false null hypothesis (false negative).",
+    "step": "Contrast alpha = P(Reject H_0 | H_0 true) with beta = P(Fail to reject H_0 | H_1 true), and note the inverse trade-off between alpha and beta for fixed sample size."
+  },
+  "q_hsx35_quiz2025_3157e3_5_c": {
+    "nudge": "The power of a hypothesis test is the probability of correctly rejecting a false null hypothesis when a specific alternative holds.",
+    "step": "Define power as 1 - beta = P(Reject H_0 | H_1 true) and note how it depends on the true parameter value, sample size n, and significance level alpha."
+  },
+  "q_hsx35_quiz2025_9b8692_1": {
+    "nudge": "Apply the AM-GM inequality to the first 999 positive integers 1, 2, ..., 999 (which are not all equal, making the inequality strict), and use scale/shift invariance for correlation.",
+    "step": "Compute AM(1..999) = 500 and GM(1..999) = (999!)^{1/999} to deduce 999! < 500^{999}; for U = X - 5 and V = Y/3, show positive linear rescaling preserves r = 0.65."
+  },
+  "q_hsx35_quiz2025_9b8692_2": {
+    "nudge": "Moments E[(X - mu)^r] capture location, spread, asymmetry (skewness), and tail heaviness (kurtosis); Poisson models rare independent counts in a fixed interval.",
+    "step": "Define raw/central moments, write skewness mu_3/sigma^3 and kurtosis mu_4/sigma^4, then explain the Poisson conditions (rare, independent, constant rate) with a real-world count example."
+  },
+  "q_hsx35_quiz2025_9b8692_3": {
+    "nudge": "Platykurtic means kurtosis beta_2 = mu_4 / sigma^4 < 3; for Binomial(n, p), excess kurtosis equals (1 - 6pq)/(npq).",
+    "step": "State the criterion mu_4 / sigma^4 < 3, then set 1 - 6p(1 - p) < 0 and solve the quadratic inequality in p to find the platykurtic range."
+  },
+  "q_hsx35_quiz2025_9b8692_5": {
+    "nudge": "Summarize the PDF properties of a continuous random variable, then contrast Type-I error (alpha), Type-II error (beta), and test power (1 - beta).",
+    "step": "State f(x) >= 0 and Int f(x) dx = 1 for PDFs, distinguish P(Reject H_0 | H_0) from P(Accept H_0 | H_1), and define power as 1 - beta."
+  },
+  "q_hsx35_tutorial_080930_109": {
+    "nudge": "Two random samples can share the same mean (6.0 miles) yet differ in spread (s = 4.0 vs. 7.0 miles); larger standard deviation corresponds to a wider, flatter histogram.",
+    "step": "Explain that neither survey is inherently wrong due to sampling variability, note that Ercilia's larger s implies more dispersed distances, and match her to the wider histogram."
+  },
+  "q_hsx35_tutorial_080930_1_b": {
+    "nudge": "Sum all 50 melting points to find the sample mean x_bar, then compute the sample standard deviation using n - 1 = 49 in the denominator.",
+    "step": "Evaluate x_bar = (1/50) Sum x_i, then compute s = sqrt[(Sum x_i^2 - 50 x_bar^2) / 49] (or sum squared deviations from x_bar and divide by 49)."
+  },
+  "q_hsx35_tutorial_080930_example_2_33": {
+    "nudge": "Sort the 30 exam scores to build the frequency/cumulative-relative-frequency table, compute mean, SD, and five-number summary, and align the box plot with a 5-bin histogram.",
+    "step": "Group frequencies, divide by 30 for relative frequencies, locate Q_1, median, and Q_3 (IQR = Q_3 - Q_1), and use bin width (100.5 - 32.5)/5 = 13.6 to compare skewness."
+  },
+  "q_hsx35_tutorial_080930_exercise_1": {
+    "nudge": "For this small population of N = 6 values, compute population mean mu, divide central moment sums by N = 6 for theta_2, theta_3, theta_4, and standardize by sigma.",
+    "step": "Find mu = Sum(y_i)/6, compute deviations (y_i - mu), average their 2nd, 3rd, and 4th powers to get theta_2 = sigma^2, theta_3, and theta_4, then evaluate theta_3/sigma^3 and theta_4/sigma^4 - 3."
+  },
+  "q_hsx35_tutorial_3531d7_10_i": {
+    "nudge": "Use the bivariate change of variables U = X/(X + Y) and V = X + Y (so X = UV, Y = V(1 - U)), compute the Jacobian, and integrate out V.",
+    "step": "Recognize X ~ Gamma(4, 1) and Y ~ Gamma(5, 1) independently, apply Jacobian |J| = v on 0 < u < 1 and v > 0, and integrate over v to get Beta(4, 5)."
+  },
+  "q_hsx35_tutorial_3531d7_10_ii": {
+    "nudge": "Notice that E[U - E(U)]^2 is simply Var(U), where U follows the Beta(alpha, beta) distribution found in part (i).",
+    "step": "Substitute the Beta shape parameters (alpha = 4, beta = 5) from part (i) into the Beta variance formula alpha * beta / [(alpha + beta)^2 (alpha + beta + 1)]."
+  }
+}
