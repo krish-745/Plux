@@ -90,7 +90,6 @@ def bank_items():
 
 
 NOTES = HERE.parent / "bank" / "notes"
-HINTS = HERE / "hints"
 
 
 def bank_notes():
@@ -117,12 +116,9 @@ def bank_notes():
 
 
 def hints():
-    """{question id: (nudge, step)} from kg/hints/batch_*.json (rungs 1 and 2 of R-034; rung 3 is the solution)."""
-    out = {}
-    for p in sorted(HINTS.glob("batch_*.json")):
-        for qid, h in json.loads(p.read_text(encoding="utf-8")).items():
-            out[qid] = (h["nudge"], h["step"])
-    return out
+    """{question id: (nudge, step)}: rungs 1 and 2 of R-034 (rung 3 is the solution), see hint_check.sources."""
+    from hint_check import sources
+    return {qid: (h["nudge"], h["step"]) for qid, h in sources().items()}
 
 
 def frozen_ranks(raw):

@@ -73,152 +73,65 @@ x
 > **Figure:** A geometric diagram showing two people, A and B, standing at different heights with vertical lines y and x, and horizontal distance segments labeled 40 in. and 80 in.
 >
 > Scientific illustration: Geometric diagram of two people standing at different heights with distance measurements.","Equations of equilibrium (0.5); Force vectors, moments and couples (0.5)",,
-g_design_cases_0035,design,"A product card in Mindo has the following layout values: — Left margin of the card relative to the page grid: 20px. — Product image left edge: aligns to 20px. — Product title left edge: aligns to 28px (8px inset from image). — Price label left edge: aligns to 20px. — CTA button left edge: aligns to 28px. The design system uses an 8px grid with a 24px page margin. 
+q_hsx41_assignment2023_5d5418_5_3,econ,3. (5 points) Draw the Engel curve for t-shirts. Are t-shirts an inferior or a normal good? What is the income elasticity of the demand for t-shirts?,Income elasticity of demand and Engel curves (0.3); Normal and inferior goods (0.7),,
+q_csx26_ese2024_e90d17_1_iii,cs,(iii) What will happen for high and low values of  $\alpha$ ?,Fitting linear regression by gradient descent (0.7); Learning-rate schedules (0.3),,
+n_csx07_46eb6c_c1711ca4_d1,cs,Which assignment operator is recommended for modelling combinational logic inside an always block?,Blocking vs. non-blocking assignments (0.625); Dataflow (assign) and behavioural (always) modelling (0.375),,
+n_csx06_36ffa4_d2f19476_d1,cs,Which statement about the classes P and NP is correct?,The class NP and polynomial-time verification (0.667); Decision problems and the class P (0.333),,
+q_csx13_mse2023_f5735f_2_b,cs,"**Q2 (b).** Consider the following dataset for a binary classification
 
-Which set of issues does this component have?",8pt spacing system (0.5); Alignment (0.5),,
-q_csx07_ese_b882ba_2_a,cs,"a) Design a four bit shift register with a parallel load, using D flip-flops. There are two control inputs: shift and load. When shift=1, the contents of the register are shifted by one position. New data are transferred into the register when load=1 and shift=0. If both control inputs are equal to 0, the contents of the register do not change. Provide highest priority to load. 8
--","Latches and SR, D, JK, T flip-flops (0.2); Registers and shift registers (0.8)",,
-q_mex32_assignment2025_b8cbd4_pa10,me,"Simplified Model for Humanoid Robot Motion Simulation with Enhanced Foot Design
-
-### Project Overview
-
-Simulating human or robot motion often involves complex calculations due to the intricacies of dynamic systems and joint movements. The LNZN model, a simplified framework proposed for simulating Ground Reaction Forces (GRF) during landing, addresses this challenge by using a spring-damping system while ignoring joint rotation movements. This simplification significantly reduces computational requirements while maintaining accuracy. In this project, the LNZN model for human running is modified to develop an LNZN model tailored for robotic motion. The enhancements include adding a foot structure based on the human foot's anatomical features to reduce GRF during landing. The modified LNZN model is further extended by applying driving forces to simulate a robot's high jump motion. Finally, the insights gained are used to design and fabricate improved robotic feet, achieving superior cushioning effects during real-world experiments.
-
-### Research Problem
-
-Due to their complexity, many existing models and tools for human or robotic motion simulation are computationally expensive and challenging to implement. The LNZN model offers a simplified alternative but has been primarily applied to human motion. The research problem lies in adapting and extending the LNZN model for robotic applications, including high-impact motions such as jumping. Specific challenges include optimizing the design of the robot's foot structure to reduce GRF during landing and enhancing the LNZN model to simulate high jumps accurately. The project seeks to address these challenges by developing a modified LNZN framework for robotic motion, exploring the impact of various parameters.
-
-### Methodology
-
-- Adapt the LNZN model from human running to robotic motion by modifying its spring-damping framework.
-- Incorporate a simplified foot structure inspired by human anatomy to reduce GRF during landing.
-- Apply driving forces to simulate the robot's high jump motion within the LNZN framework.
-- Analyze the effects of key variables, such as mass, foot hardness, and damping coefficients, on GRF during landing.
-- Explore the relationships between these variables and their influence on motion stability and cushioning performance.
-- Design improved robotic feet based on the insights gained from GRF analysis.
-- Quantify improvements in GRF reduction and overall performance during high-impact motions.
-
-### Expected Outcomes
-
-- A modified LNZN model adapted for robotic motion simulation, capable of accurately predicting GRF during high-impact activities.
-- Insights into the effects of variables such as mass, damping, and foot hardness on GRF and motion dynamics.
-- A newly designed robotic foot structure that significantly reduces GRF during landing and improves motion stability.
-- Guidelines for designing robot foot structures to optimize performance in various applications.
-
-<!-- page 20 -->
-### Deliverables
-
-- A modified LNZN model for robotic motion simulation, including the high jump motion framework.
-- Simulation results and GRF analysis demonstrating the model's accuracy and reliability.
-- Detailed insights into the effects of key parameters on GRF and motion dynamics.
-- CAD designs and fabrication details of the new robotic feet.
-- A comprehensive final report summarizing the methodology, results, and design recommendations.
-
-### Timeline
-
-The project should be completed by the end of this semester, with regular check-ins with the supervising faculty member for guidance and feedback.
-
-### Assessment Criteria
-
-- Quality and depth of the modified LNZN model design.
-- Accuracy and robustness of GRF predictions and parameter analysis.
-- Effectiveness of the new robotic feet in reducing GRF and improving performance.
-- Completeness and clarity of the final paper (6000-8000 words) and presentation.
-
-### Base Papers
-
-Yi, C., Chen, X., Zhang, Y., Yu, Z., Qi, H., Liu, Y. and Huang, Q., 2024. Simulating the GRF of Humanoid Robot Vertical Jumping Using a Simplified Model with a Foot Structure for Foot Design. *Journal of Bionic Engineering*, 21(1), pp.112-125.
-
------
-
-<!-- page 21 -->
-## PA 11.
-
-###",Free vibration with viscous damping and the damping ratio (0.6); Transfer function of a single-DOF forced vibration system (0.4),,
-g_swe_numeric3_0043,cs,"For each route the pair (escaped, csrf_checked) is [(False, True), (True, False), (False, False), (False, True)], in order. Assume unescaped untrusted text reaches an HTML context and a missing CSRF check makes the state-changing request forgeable; every other defence is absent. How many routes have both the XSS flaw and the CSRF flaw? Count routes, not individual flaws. Give an exact integer; no rounding.",CSRF (0.5); XSS (0.5),,
-g_gate_numeric_0099,cs,"Over expression universe {a + b, a - c, b * c, c - d}, partition the three-address code below into basic blocks and compute available expressions (with OUT[ENTRY] = {}).
-
-```
-1: d = a - c
-2: d = a + b
-3: d = b * c
-4: d = c - d
-5: if a < 10 goto 3
-6: c = a - c
-```
-
-How many expressions are available immediately after line 5 (on exit from the loop body)?",Available expressions (0.6); Basic blocks and control-flow graphs (0.4),,
-q_mex32_assignment2025_b8cbd4_pa1,me,"Design and Control of a Series Elastic Damping Actuator (SEDA) for Enhanced Stability in Lower Limb Rehabilitation Robots
-
-### Project Overview:
-
-The project aims to design and analyze a Series Elastic Damping Actuator (SEDA) for lower limb exoskeleton rehabilitation robots. Building on the foundation of traditional series elastic actuators (SEA), this project incorporates damping elements to enhance shock absorption and stability. The focus is on optimizing the actuator's structural and control characteristics to improve energy efficiency, user comfort, and interaction with dynamic environments.
-
-#### Research Problem:
-
-Traditional SEAs, while effective in torque control and shock resistance, lack sufficient damping capabilities, leading to potential instability and reduced flexibility in exoskeleton applications. Additionally, static PID controllers in dynamic environments are often suboptimal. This project addresses these challenges by introducing a combined spring-damper mechanism and integrating a fuzzy PID controller to adapt to varying conditions and improve system stability and performance.
-
-### Methodology:
-
-- Conduct a comprehensive literature review on the design and control of SEAs.
-- Develop a 3D model of the SEDA using CAD tools like SolidWorks. Incorporate damping elements parallel to elastic components to improve shock absorption and vibration attenuation.
-- Finite Perform static and dynamic analyses to evaluate stress, deformation, and material suitability under various load conditions.
-- Design a fuzzy PID controller with inputs including error and its rate of change. Optimize PID parameters using the metaheuristic algorithms to ensure fast response, minimal overshoot, and robustness against disturbances. Simulation and Testing:
-- Simulate the actuator's performance in MATLAB/Simulink to analyze torque output, stability, and dynamic behavior under different stiffness and damping conditions. Validate the controller's effectiveness through comparison with traditional PID and open-loop systems.
-- Based on the findings, write a research paper that discusses the key factors influencing the design and control of a Series Elastic Damping Actuator (SEDA) for Enhanced Stability in Lower Limb Rehabilitation Robot.
-
-#### Expected Outcomes
-
-- Development of a robust Series Elastic Damping Actuator (SEDA) with enhanced shock absorption, stability, and flexibility tailored for lower limb rehabilitation robots.
+| Instance | A   | B   | Target class |
+|----------|-----|-----|--------------|
+| 1        | yes | no  | pos          |
+| 2        | yes | yes | pos          |
+| 3        | yes | yes | pos          |
+| 4        | yes | no  | neg          |
 
 <!-- page 2 -->
-- Improved control performance achieved through a Fuzzy PID controller optimized via Particle Swarm Optimization (PSO), resulting in reduced overshoot, faster response times, and better adaptability to external disturbances.
-- Insights into optimal damping and stiffness parameters to balance energy efficiency, comfort, and stability in dynamic rehabilitation scenarios.
-- Contribution to the state of the art in rehabilitation robotics by addressing critical challenges in actuator stability and user interaction.
 
-### **Deliverables**
+|   |       |     |
+|---|-------|-----|
+| 5 | no no | neg |
+| 6 | no no | neg |
 
-- Complete 3D design files and, if possible, a functional animation of the actuator.
-- Detailed MATLAB/Simulink models, graphs, and performance metrics demonstrating the actuator's behavior and control efficacy.
-- Fully implemented Fuzzy PID controller with PSO-optimized parameters, along with comparative analysis against traditional control strategies.
-- A comprehensive document covering the design methodology, simulation results, and validation outcomes.
-- A research paper (approximately 6000-8000 words) and presentation detailing the advancements, findings, and implications, prepared for submission to a peer-reviewed journal or conference.
+Calculate the Information Gain and Gini Index when splitting on A and B. What would be the best split (among A and B) in each case? **12**","Decision trees with ID3 and information gain (0.2); Split criteria: entropy, information gain, Gini (0.8)",,
+q_hsx42_assignment2023_f316ee_2_b_2,econ,"2. [5 Points] Now suppose the central bank wants to control the interest rate. Assuming again that nominal GDP is \$20T, how much money does the central bank need to supply in order to set the interest rate equal to  $i = .05$ ?",IS-LM equilibrium and the effects of monetary and fiscal policy (0.5); LM curve: equilibrium in the money market (0.5),,
+q_mex22_tutorial2025_5d13fc_5,me,"Q5 – Least Squares and Model Evaluation**
 
-### **Timeline:**
+**[10]**
 
-The project should be completed by the end of this semester, with regular check-ins with the supervising faculty member for guidance and feedback.
-
-#### **Assessment Criteria:**
-
-- Depth and quality of the literature review.
-- Appropriateness and clarity of the actuator design.
-- Rigor and accuracy in the mathematical formulation.
-- Quality and originality of the final research paper.
-- Ability to compare and contrast findings with existing research.
-
-#### **Base Paper:**
-
-Zhao C, Liu Z, Zhu L, Wang Y, 2024. Design and Research of Series Actuator Structure and Control System Based on Lower Limb Exoskeleton Rehabilitation Robot. In Actuators 2024 Jan 5 (Vol. 13, No. 1, p. 20).
-
------
+1. **Least Squares Estimation**
+  - Implement the least squares method from scratch to calculate the estimated slope and intercept for the data from Q2 without using a built-in regression function
+  - Compare the slope and intercept values obtained with the built-in function.
+2. **Goodness-of-fit**
+  - Conduct a goodness-of-fit test to evaluate the performance of your linear regression model by calculating the **Coefficient of Determination ( $R^2$ )**.
+  - For a detailed interpretation and discussion of  $R^2$ , including its meaning, implications, and limitations, refer to this resource:  
+[How to Interpret R-squared in Regression Analysis](#)
+3. Interpretation of  $R^2$ :
+  - Explain the meaning of the  $R^2$  value in the context of your model.
+-
 
 <!-- page 3 -->
-## PA 2.
+# **[institute]** **MEX22: Data Analytics and Machine Learning for Engineers** **Tutorial 3 – Submission Due: 02/09/2025**
 
-###",Applying a PID controller to a common control system (0.5); Second-order instruments: natural frequency and damping ratio (0.5),,
-q_csx06_ese2025_7618c3_13,cs,"Q(13) Discuss the 0/1 Knapsack problem in detail. Explain its problem definition, the dynamic programming approach used to solve it, and why this method guarantees an optimal solution. Provide a small illustrative example showing how the DP table is filled. Further, comment on the greedy version of knapsack problem.",Optimal substructure and overlapping subproblems (0.2); Fractional knapsack (0.2); 0/1 knapsack (0.6),,
-q_hsx35_mse2024_77fd64_5,econ,"Write probability density function (pdf) of a gamma  $G(\alpha, \beta)$  distribution. From this write the pdf of a  $\chi^2(n)$  distribution where  $n$  is the parameter of this probability distribution. Then compute the moment generating function of a random variable  $X$  following a  $\chi^2(n)$  distribution. [1+1+2]
--",beta_gamma (0.6); Raw and central moments and the moment generating function (0.4),,
-g_quant_numeric3_0099,cs,"At a stationary point, $f_{xx} = 2$, $f_{xy} = 2$, and $f_{yy} = 6$. Compute the second-order Taylor quadratic term $\frac{1}{2}(f_{xx}\Delta x^2 + 2 f_{xy}\Delta x\Delta y + f_{yy}\Delta y^2)$ for $(\Delta x, \Delta y) = (0.2, 0.1)$. Round to 3 decimal places.",taylor_two_var (1),,
-g_founder_numeric_0009,founder,"At Roventa a note of 200 rupees earns 10% simple interest for one year. It converts at the better (lower) of 3 rupees cap price and 2 rupees discounted price. Before conversion there are 200 shares, and the priced investor then receives 100 new shares. What percentage of the final shares does the note holder own? Give the exact value in percent; do not round.",Convertible notes (1),,
-g_gate_verbal_0023,cs,"Complete: The evidence was ___, so the panel deferred a decision until more results arrived.",advanced_vocabulary (1),,
-q_hsx35_tutorial_3531d7_5_ii,econ,(ii) greater than or equal to 72 inches.,normal_distribution (1),,
-n_csx07_46eb6c_b7384132_d1,cs,"A 64 KB data cache with 16-word blocks was simulated on SPEC2000. Miss rates were 10.3% with 1-way, 8.6% with 2-way, 8.3% with 4-way and 8.1% with 8-way associativity. Which single step, doubling the associativity, cuts the miss rate the most?","Cache memory: mapping, hit ratio and multilevel caches (1)",,
-q_hsx42_mse2026_4c9cbd_3_b,econ,"What is velocity of money and how it is related to Cambridge version of money demand theory? (4+2)=6
--",The quantity theory of money and the price level (1),,
-q_csx36_mse_788dd7_2_a,cs,"a. Write the production rules in BNF form for *Arithmetic Expressions, Boolean Expressions, and Statements* of simple imperative language IMP.
--",Defining syntax with BNF (1),,
-g_gate_numeric5_0093,cs,"A cache lookup takes 1 ns. The local miss rate is 7%, and each miss adds a 100 ns penalty after the lookup. What is the average memory access time in ns? Give the time in ns.",Memory hierarchy (1),,
-q_hsx41_assignment2023_c8b7ed_4_3,econ,- 3. (5 Points) Derive the firm's short-run total cost curve as a function of quantity  $q$ .,"Fixed, variable, total, average and marginal cost (1)",,
-q_csx38_ese2014_d78467_4_a,cs,"Which node has (i) the highest closeness centrality and (ii) highest betweenness centrality? (4+4)
--","Degree, closeness, betweenness and eigenvector centrality (1)",,
+### **",least_squares (0.5); Evaluating a linear fit with residuals and R-squared (0.5),,
+q_csx31_mse2010_d20da1_5_d,cs,"(D) If a project manager estimates that the effort required for completion of a project to be 50 person-months, then can the project be completed by employing 50 engineers for a period of one month? Justify your answer.
+
+$$3+2+2+3=10$$
+
+-","Scheduling: work breakdown, Gantt charts, PERT/CPM (0.5); Estimation: LOC, function points and COCOMO (0.5)",,
+q_hsx36_assignment_d6a198_1,econ,1. What is the Consumer Price Index or CPI?,Inflation: a sustained rise in the general price level (1),,
+q_mex33_mse2022_7f8d56_5,me,"Q5** A planer is used to reduce the thickness from 50 mm to 45 mm of cast iron block having initial dimensions of  $750 \text{ mm} \times 450 \text{ mm} \times 50 \text{ mm}$ . The cutting speed is 1.25 m/sec, the feed is 0.40 mm/stroke and maximum allowable depth of cut is 2 mm. The planer return-stroke time is 50% of the cutting-stroke time. An extra 150 mm must be added before and after the block length for acceleration and deceleration to take place. Assuming the table moves parallel to the long dimension of the part and the time for reversing the table is 0.02 min. How long will it take for machining the cast iron block? [5]
+
+----- END -----","Shaper, planer, slotter and broaching machines (1)",,
+n_csx44_fdb52e_cd2b3fae_d1,cs,Which situations favour a conventional database over a blockchain? Select all that apply.,Blockchain use cases: when a blockchain beats a database (1),,
+q_hsx41_assignment2023_66da77_4_1,econ,"1. (3 Points) Derive the aggregate demand for milk,  $Q_d$ , as a function of price  $p$  and the size of the population  $N$ .",Demand schedule and the downward-sloping demand curve (1),,
+q_csx20_mse2012_fc045f_1_a,cs,"(a) Suppose a router receives an IP packet containing 600 data bytes and has to forward the packet to a network with maximum transmission unit of 200 bytes. Assume that the IP header is 20 bytes long. Show the fragments that the router creates and specify the relevant values in each fragment header (i.e., total length, fragment offset, and more bit). [4]
+-","IPv4 datagram format, forwarding and fragmentation (1)",,
+q_mex04_ese2024_e8dd3c_2_d,common,"(d) the **average shearing stress** (in MPa) in the pin at B, and specify if the pin is under single shear, double shear, or other conditions. [4+1]
+-",Normal and shear stress (1),,
+q_hsx40_other_188b9f_1_b,econ,"B. Development includes improvement in education and health.
+  -",Development as capability and freedom (1),,
+q_csx20_mse2012_fc045f_3_c,cs,"(c) Sequence numbers are frequently used in routing protocols. Describe three different ways of generating sequence numbers. [3]
+-",Link-state routing and OSPF (1),,
+n_csx06_36ffa4_02cee2f1_d1,cs,"In the output loop of counting sort, the input is scanned from the last position j = n down to j = 1. Each element is written to the output at its count position, and that count is then decreased by 1. What is the purpose of this order?",Counting sort (1),,
+q_chx02_mse2026_b4689d_6,common,"6. The cell  $\text{Zn(s)} | \text{ZnCl}_2 (0.0050 \text{ mol kg}^{-1}) | \text{Hg}_2\text{Cl}_2\text{(s)} | \text{Hg(l)}$  operates according to the reaction:  $\text{Hg}_2\text{Cl}_2\text{(s)} + \text{Zn(s)} \rightarrow 2\text{Hg(l)} + 2\text{Cl}^-(\text{aq}) + \text{Zn}^{2+}(\text{aq})$ . Given  $E^\ominus(\text{Zn}^2+/\text{Zn}) = -0.7628 \text{ V}$ ,  $E^\ominus(\text{Hg}_2\text{Cl}_2/\text{Hg}) = +0.2676 \text{ V}$ , and the measured emf  $E = +1.2272 \text{ V}$ , find the mean ionic activity coefficient of  $\text{ZnCl}_2$ .","Electrochemical cells, electrode potentials and the Nernst equation (1)",,
