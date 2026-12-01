@@ -202,10 +202,14 @@ def build_subsets(rng, kind, _):
     for mask in range(1 << len(a)):
         if sum(a[i] for i in range(len(a)) if mask >> i & 1) == target:
             count += 1
-    check = sum(sum(a[i] for i in range(len(a)) if mask >> i & 1) == target for mask in range(1 << len(a)))
+    ways = {0: 1}
+    for x in a:
+        for s, c in list(ways.items()):
+            ways[s + x] = ways.get(s + x, 0) + c
+    check = ways.get(target, 0)
     assert count == check
     return _spec(f"How many subsets of the indexed values {a} have sum exactly {target}? Treat equal values at different indices as distinct choices.",
-                 count, _parts(kind, 3), "bitmask enumeration vs independent mask count", f"Visit each include-or-exclude choice once and count those whose selected values sum to {target}: {count}.",
+                 count, _parts(kind, 3), "bitmask enumeration vs running sum-count table", f"Visit each include-or-exclude choice once and count those whose selected values sum to {target}: {count}.",
                  [(2 ** len(a), "Counts every subset without checking its sum."), (count + 1, "Counts one extra subset."),
                   (max(0, count - 1), "Misses one qualifying subset."), (0, "Assumes the target cannot be made.")])
 

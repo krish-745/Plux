@@ -146,10 +146,10 @@ def build_pr(rng, kind, _):
         ap2 += (recall-recall_before) * precision
         recall_before = recall
     assert answer == ap2
-    return spec(f"Labels are {labels} and scores are {scores}. Find average precision: group ties at each threshold, and add the precision at that threshold for each positive-recall increment.",
-                answer, kind, "rank-wise average precision vs tied-threshold recall increments", f"Order by descending score and accumulate precision at each newly recovered positive; average over the {sum(labels)} positives to get {answer}.",
-                [(Fraction(sum(labels), len(labels)), "Returns the positive prevalence."), (1-answer, "Returns one minus average precision."),
-                 (min(Fraction(1), answer + Fraction(1, 10)), "Adds an unsupported precision-recall area."), (max(Fraction(0), answer - Fraction(1, 10)), "Omits a positive-recall contribution.")])
+    return spec(f"Labels are {labels} and scores are {scores}. Find average precision, rounded to 3 decimals: group ties at each threshold, and add precision times the recall increment at that threshold.",
+                round(float(answer), 3), kind, "rank-wise average precision vs tied-threshold recall increments", f"Order by descending score and accumulate precision at each newly recovered positive; average over the {sum(labels)} positives to get {float(answer):.3f}.",
+                [(round(sum(labels) / len(labels), 3), "Returns the positive prevalence."), (round(float(1-answer), 3), "Returns one minus average precision."),
+                 (round(min(1.0, float(answer) + 0.1), 3), "Adds an unsupported precision-recall area."), (round(max(0.0, float(answer) - 0.1), 3), "Omits a positive-recall contribution.")], tol=0.0005)
 
 
 def build_scale(rng, kind, _):
@@ -283,14 +283,14 @@ def build_regularization(rng, kind, _):
 
 def build_bagging(rng, kind, _):
     n = {"easy":5,"medium":9,"hard":15}[kind.split("_")[0]]
-    pred = [rng.choice(["north","south","east"]) for _ in range(n)]
+    pred = [rng.choice(["north","south","east","west"]) for _ in range(n)]
     tally = Counter(pred)
     answer = sorted(tally, key=lambda c: (-tally[c], c))[0]
     second = max(set(pred), key=lambda c: (pred.count(c), -ord(c[0])))
     assert tally[answer] == tally[second]
     return spec(f"{n} bootstrap-trained classifiers predict {pred}. What class does hard-voting bagging return? Break a vote tie alphabetically.",
                 answer, kind, "vote tally vs independent frequency lookup", f"Count each class vote and choose the most frequent; the tie rule selects `{answer}` when needed.",
-                [(c, "Selects a class with fewer votes than the winner.") for c in ("north","south","east") if c != answer] + [(answer+"x", "Adds a character to the winning label.")])
+                [(c, "Selects a class with fewer votes than the winner.") for c in ("north","south","east","west") if c != answer])
 
 
 SKILLS = {
@@ -326,12 +326,17 @@ HINTS = {
 }
 
 
+TARGET_HINT = ("Look only at the rows that share the requested category.", "Add the target values of those rows and divide by how many such rows there are. Rows of other categories do not count.")
+
+
 def build(seed=0):
     import bank.families.cs_automata.gen as harness
     old = harness.QUOTA
     harness.QUOTA = 2
     try:
         hints = {(skill, kind): HINTS[skill] for skill, (_, kinds) in SKILLS.items() for kind in kinds}
+        # one-hot's numeric kinds ask for target encoding, so they need their own method
+        hints.update({("x_encoding_one_hot_target", kind): TARGET_HINT for kind in KINDS if kind.endswith("_num")})
         return run_family(FAMILY, SKILLS, seed, hints)
     finally:
         harness.QUOTA = old
