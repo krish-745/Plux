@@ -5,10 +5,13 @@ from decimal import Decimal
 from types import SimpleNamespace
 
 import pytest
+import yaml
 
+from evals.compare import __main__ as cli
 from evals.compare.__main__ import HERE
 from evals.compare.budget import Limits
 from evals.compare.cells import CALL_TYPES, EFFORTS, load_cells, parse_cells
+from evals.compare.report import write_reports
 from evals.compare.run import ScriptedProvider, run_grid
 
 
@@ -16,12 +19,15 @@ def test_example_grid_runs_end_to_end(tmp_path):
     config = HERE / "compare.example.yaml"
     cells = load_cells(config)
     assert len(cells) == 12
+    assert EFFORTS == ("none", "low", "medium", "high")
     models = {cell["model"] for cell in cells}
-    assert len(models) == 4
+    assert models == {"luna", "terra", "sol"}
     assert {(cell["model"], cell["effort"]) for cell in cells} == {
         (model, effort) for model in models for effort in EFFORTS
     }
-    assert all(model.startswith("placeholder/") for model in models)
+    expected_prices = {"luna": (0.20, 1.20), "terra": (2.00, 12.00), "sol": (4.00, 20.00)}
+    for cell in cells:
+        assert (cell["price_in"], cell["price_out"]) == expected_prices[cell["model"]]
 
     subprocess.run([sys.executable, "-m", "evals.compare", "--fake", "--config", str(config),
                     "--out", str(tmp_path)], cwd=HERE.parents[1], check=True)
@@ -44,7 +50,7 @@ def test_example_grid_runs_end_to_end(tmp_path):
             assert metrics["cost_usd"] == 0
     markdown = (tmp_path / "report.md").read_text(encoding="utf-8")
     assert "Lift vs plain" in markdown and "Lift vs no model" in markdown
-    assert "UNSUPPORTED" in markdown
+    assert "UNAVAILABLE (kappa n/a, n 0)" in markdown
 
 
 def test_unsupported_cell_never_calls_provider(monkeypatch):
@@ -60,23 +66,59 @@ def test_unsupported_cell_never_calls_provider(monkeypatch):
     assert all(row["arms"] == {} and row["lift"] is None for row in report["rows"])
 
 
-def test_none_effort_cell_valid_when_unsupported_and_reported_unsupported(monkeypatch):
-    cells = parse_cells({"cells": [{"model": "placeholder/alpha", "effort": "none", "supported": False}]})
-    assert cells == [{"model": "placeholder/alpha", "effort": "none", "supported": False}]
+def test_none_effort_cell_valid_when_supported_and_when_unsupported(monkeypatch):
+    supported_cells = parse_cells({"cells": [{"model": "luna", "effort": "none", "supported": True}]})
+    assert supported_cells == [{"model": "luna", "effort": "none", "supported": True}]
+    supported_report = run_grid(supported_cells, Limits(1000, Decimal(1), Decimal(1)), ScriptedProvider())
+    assert [row["status"] for row in supported_report["rows"]] == ["OK"] * len(CALL_TYPES)
+    assert all(row["effort"] == "none" for row in supported_report["rows"])
+
+    unsupported_cells = parse_cells({"cells": [{"model": "luna", "effort": "none", "supported": False}]})
     provider = ScriptedProvider()
 
     def unexpected_completion(**kwargs):
         raise AssertionError(f"unsupported none-effort cell invoked provider: {kwargs}")
 
     monkeypatch.setattr(provider, "complete", unexpected_completion)
-    report = run_grid(cells, Limits(1000, Decimal(1), Decimal(1)), provider)
+    report = run_grid(unsupported_cells, Limits(1000, Decimal(1), Decimal(1)), provider)
     assert [row["status"] for row in report["rows"]] == ["UNSUPPORTED"] * len(CALL_TYPES)
     assert all(row["effort"] == "none" and row["arms"] == {} and row["lift"] is None for row in report["rows"])
 
 
-def test_none_effort_cell_rejected_when_marked_supported():
-    with pytest.raises(ValueError, match="none"):
-        parse_cells({"cells": [{"model": "placeholder/alpha", "effort": "none", "supported": True}]})
+def test_cli_labels_flag_and_report_judge_kappa_n(tmp_path, monkeypatch):
+    labels_file = tmp_path / "labels.jsonl"
+    labels = [{"human_label": str(i % 2), "model_label": str(i % 2)} for i in range(50)]
+    labels_file.write_text("\n".join(json.dumps(row) for row in labels) + "\n", encoding="utf-8")
+
+    custom_order = list(reversed(CALL_TYPES))
+    config = tmp_path / "grid.yaml"
+    config.write_text(yaml.safe_dump({
+        "call_types": custom_order,
+        "cells": [{"model": "luna", "effort": "none", "supported": True}],
+        "cell_budget": {"max_tokens": 1000, "max_cost_usd": 0.12},
+        "run_cap_usd": 1.0,
+    }), encoding="utf-8")
+
+    assert cli.main(["--fake", "--config", str(config), "--labels", str(labels_file),
+                     "--out", str(tmp_path)]) == 0
+    report = json.loads((tmp_path / "report.json").read_text(encoding="utf-8"))
+    assert [row["call_type"] for row in report["rows"]] == custom_order
+    assert report["judge"]["kappa"] == 1.0 and report["judge"]["n"] == 50
+    markdown = (tmp_path / "report.md").read_text(encoding="utf-8")
+    assert "UNAVAILABLE (kappa 1.000, n 50)" in markdown
+
+    # When a judge scorer is supplied alongside calibrated labels, report.md prints kappa and n beside the score.
+    available_report = run_grid(
+        [{"model": "luna", "effort": "none", "supported": True}],
+        Limits(1000, Decimal(1), Decimal(1)),
+        ScriptedProvider(),
+        labels=labels_file,
+        judge=lambda _call_type, _text: 0.75,
+    )
+    out_avail = tmp_path / "avail"
+    write_reports(available_report, out_avail)
+    avail_md = (out_avail / "report.md").read_text(encoding="utf-8")
+    assert "guided=0.75 (kappa 1.000, n 50)" in avail_md
 
 
 def test_judge_import_failure_keeps_deterministic_quality(monkeypatch):

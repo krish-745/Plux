@@ -21,6 +21,7 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--fake", action="store_true", help="run the local scripted provider")
     mode.add_argument("--live", action="store_true", help="check tech lead approval and invoke the live-mode stub")
     parser.add_argument("--config", type=Path, default=HERE / "compare.example.yaml")
+    parser.add_argument("--labels", type=Path, default=None, help="CSV or JSONL labels file for judge calibration")
     parser.add_argument("--out", type=Path, default=HERE.parent / "out" / "compare", help="report directory")
     args = parser.parse_args(argv)
 
@@ -35,7 +36,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.live:
             require_approval(APPROVAL, cells, limits)
             return live_provider()
-        report = run_grid(cells, limits, ScriptedProvider())
+        report = run_grid(cells, limits, ScriptedProvider(), call_types=call_types, labels=args.labels)
         write_reports(report, args.out)
     except (OSError, ValueError, yaml.YAMLError, NotImplementedError) as exc:
         prefix = "live comparison REFUSED" if args.live else "comparison failed"

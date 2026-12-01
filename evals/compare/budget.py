@@ -40,7 +40,7 @@ def is_placeholder_model(model: str) -> bool:
     lower = model.lower()
     return (
         lower.startswith("placeholder/")
-        or lower == "placeholder"
+        or lower in {"placeholder", "luna", "terra", "sol"}
         or (model.startswith("<") and model.endswith(">"))
     )
 
@@ -59,7 +59,7 @@ def require_approval(path: Path, cells: list[Cell], limits: Limits) -> None:
     entries = approval.get("approved_cells")
     if not isinstance(entries, list) or any(not isinstance(entry, dict) for entry in entries):
         raise ValueError("approved_cells must list exact model and effort pairs")
-    approved = parse_cells({"cells": [dict(entry, supported=entry.get("effort") != "none") for entry in entries]})
+    approved = parse_cells({"cells": [dict(entry, supported=True) for entry in entries]})
     if path.name != "budget.example.yaml":
         placeholders = [cell["model"] for cell in approved if is_placeholder_model(cell["model"])]
         if placeholders:

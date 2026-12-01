@@ -5,15 +5,19 @@ from typing import TypedDict
 
 import yaml
 
-EFFORTS = ("low", "medium", "high")  # prototype/api/config.py
-UNSUPPORTED_EFFORTS = ("none",)
+EFFORTS = ("none", "low", "medium", "high")  # 'none' = no reasoning effort sent
 CALL_TYPES = ("reply", "explain", "route", "hint", "side_question", "admin_digest")
 
 
-class Cell(TypedDict):
+class _CellRequired(TypedDict):
     model: str
     effort: str
     supported: bool
+
+
+class Cell(_CellRequired, total=False):
+    price_in: float
+    price_out: float
 
 
 def load_mapping(path: Path | str) -> dict:
@@ -37,14 +41,19 @@ def parse_cells(config: dict) -> list[Cell]:
             raise ValueError("each cell needs a nonempty model ID with no surrounding whitespace")
         if type(supported) is not bool:
             raise ValueError(f"{model}: expected a boolean supported flag")
-        if effort not in EFFORTS and not (effort in UNSUPPORTED_EFFORTS and not supported):
-            raise ValueError(
-                f"{model}: expected low/medium/high effort (or 'none' with supported=false)"
-            )
+        if effort not in EFFORTS:
+            raise ValueError(f"{model}: expected one of {', '.join(EFFORTS)} for effort")
         if (model, effort) in seen:
             raise ValueError(f"duplicate cell: {model}/{effort}")
         seen.add((model, effort))
-        cells.append({"model": model, "effort": effort, "supported": supported})
+        cell: Cell = {"model": model, "effort": effort, "supported": supported}
+        for price_key in ("price_in", "price_out"):
+            if price_key in entry and entry[price_key] is not None:
+                price = entry[price_key]
+                if isinstance(price, bool) or not isinstance(price, (int, float)) or price < 0:
+                    raise ValueError(f"{model}: {price_key} must be a non-negative number")
+                cell[price_key] = float(price)
+        cells.append(cell)
     return cells
 
 

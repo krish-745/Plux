@@ -3,13 +3,15 @@
 approver_role: tech lead
 per_run_cap_usd: 1.44
 approved_cells:
-  - {model: placeholder/alpha, effort: low}
-  - {model: placeholder/alpha, effort: medium}
-  - {model: placeholder/alpha, effort: high}
-  - {model: placeholder/beta, effort: low}
-  - {model: placeholder/beta, effort: medium}
-  - {model: placeholder/beta, effort: high}
-  - {model: placeholder/gamma, effort: low}
-  - {model: placeholder/gamma, effort: medium}
-  - {model: placeholder/delta, effort: low}
-  - {model: placeholder/delta, effort: medium}
+  - {model: luna, effort: none}
+  - {model: luna, effort: low}
+  - {model: luna, effort: medium}
+  - {model: luna, effort: high}
+  - {model: terra, effort: none}
+  - {model: terra, effort: low}
+  - {model: terra, effort: medium}
+  - {model: terra, effort: high}
+  - {model: sol, effort: none}
+  - {model: sol, effort: low}
+  - {model: sol, effort: medium}
+  - {model: sol, effort: high}
