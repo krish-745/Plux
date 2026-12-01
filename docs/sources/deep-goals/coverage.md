@@ -205,7 +205,7 @@ These three source mappings use the existing collection at `d7f472e0`. Each SHA-
 | `notes_ax` | 5 | `bank/notes/agent_experience/` | Project prose with PAIR and HAX reference links. |
 | `notes_gate_aptitude` | 4 | `bank/notes/gate_aptitude/` | Project prose and original worked examples. |
 
-On runtime commit `956a6c61`, PostgreSQL-backed `skill_materials` returned all 20 notes with matching text, cover edges and SHA-256 of their authored Markdown. The API still flags these unpaginated notes as missing course or page citations. Attribution remains in the Markdown front matter. The three newly documented card mappings reduce learning gaps from ten to seven.
+PostgreSQL-backed `skill_materials` returned all 20 notes with matching text, cover edges and SHA-256 of their authored Markdown. Runtime commit `dbbbe257` records each of these document citations as “Project learning note” on both new and upgraded databases. Source attribution remains in the Markdown front matter. The three newly documented card mappings reduce learning gaps from ten to seven.
 
 ## Needs a person
 - The 14 verify rows (never downloaded): grinstead_snell, stat110, wai_easy_checks, act_rules, eighteenf_methods, ocw_ui_design, zenodo_heuristic_eval, ubc_open_cases, cs183b, open_market_data, pib, constitution_text, indiabudget, ocw_tech_comm. The 3 not_usable rows stay out.
