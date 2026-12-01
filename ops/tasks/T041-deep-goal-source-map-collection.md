@@ -87,4 +87,4 @@ T034 loads them into the goal graphs (its steps 7 to 11) and builds the GEN fami
 
 ## Bank-note reconciliation, 2026-12-01
 
-The source-intake commit `1fe65cb` maps the existing project notes for estimation, market making, agent experience and GATE aptitude. The runtime seed at `956a6c61` returned all 20 notes through `skill_materials` with matching Markdown text and document hashes for every declared skill link. The source-map check passed and seven learning-source gaps remain. The note metadata includes the attribution. The runtime still flags the unpaginated documents as missing a course or page citation.
+The source-intake commit `1fe65cb` maps the existing project notes for estimation, market making, agent experience and GATE aptitude. Runtime `dbbbe257` returned all 20 notes through `skill_materials` with matching Markdown text, document hashes and a recorded document citation for every declared skill link. Both an upgraded database and a fresh seed passed. The note metadata retains the original attribution. The source-map check passed and seven learning-source gaps remain.
