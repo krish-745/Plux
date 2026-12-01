@@ -523,9 +523,9 @@ def load_seed(conn, path=SEED, reset=False, only=None):
     return counts
 
 
-def load_new_course_notes(conn, path=SEED):
-    """Add packaged CS course notes to an initialized graph while preserving existing rows."""
-    folder = path / "cs"
+def load_new_course_notes(conn, path=SEED, *, graph="cs"):
+    """Add packaged course notes to an initialized graph while preserving existing rows."""
+    folder = path / graph
     documents = {r["sha256"]: r for r in _json(folder / "documents.json")
                  if r["doc_type"] == "project_note" and r["course_code"]}
     candidates = {r["id"]: r for r in _json(folder / "kg_notes.json") if r["sha256"] in documents}

@@ -5082,5 +5082,8 @@
 {"id":"xrd_phase_identification","kind":"skill","origin":null,"graph":"me"},
 {"id":"yaw_roll_transient_rollover","kind":"skill","origin":null,"graph":"me"},
 {"id":"zero_order_static_gain","kind":"skill","origin":null,"graph":"me"},
-{"id":"zeroth_law_thermal_equilibrium","kind":"skill","origin":null,"graph":"me"}
+{"id":"zeroth_law_thermal_equilibrium","kind":"skill","origin":null,"graph":"me"},
+{"id":"note_course_dynamics_work_energy","kind":"note","origin":"internal","graph":"me"},
+{"id":"note_course_materials_yield_strength","kind":"note","origin":"internal","graph":"me"},
+{"id":"note_course_thermodynamics_first_law","kind":"note","origin":"internal","graph":"me"}
 ]

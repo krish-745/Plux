@@ -1,4 +1,4 @@
-"""Synchronize project-authored course notes into the packaged CS seed."""
+"""Synchronize project-authored course notes into the packaged course graphs."""
 
 import argparse
 import json
@@ -8,6 +8,7 @@ from kg import load_pg
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = ROOT / "seed_data" / "kg" / "cs"
+COURSE_GRAPHS = ("cs", "me", "econ")
 KEYS = {
     "documents": ("sha256",),
     "kg_nodes": ("id",),
@@ -20,10 +21,10 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def course_rows(seed):
+def course_rows(seed, graph="cs"):
     courses = {row["course_code"] for row in read_json(seed / "kg_courses.json")}
     skill_courses = {row["id"]: row["course_id"] for row in read_json(seed / "kg_skills.json")}
-    sources, files, text = load_pg.bank_notes(graph="cs")
+    sources, files, text = load_pg.bank_notes(graph=graph)
     by_source = {row["id"]: row for row in sources}
     tables = {table: [] for table in KEYS}
     for notes in files.values():
@@ -41,7 +42,7 @@ def course_rows(seed):
                 "bucket": "kg_seed", "department": None, "course_code": course, "exam_year": None,
                 "semester": None, "exam_kind": None, "page_count": None,
             })
-            tables["kg_nodes"].append({"id": note_id, "kind": "note", "origin": "internal", "graph": "cs"})
+            tables["kg_nodes"].append({"id": note_id, "kind": "note", "origin": "internal", "graph": graph})
             tables["kg_notes"].append({
                 "id": note_id, "name": note["title"], "sha256": source["sha256"],
                 "pages": [], "note_text": text[note_id],
@@ -64,9 +65,9 @@ def additions(path, rows, fields):
     return output
 
 
-def synchronize(seed, check):
+def synchronize(seed, check, graph="cs"):
     tables = {table: additions(seed / f"{table}.json", rows, KEYS[table])
-              for table, rows in course_rows(seed).items()}
+              for table, rows in course_rows(seed, graph).items()}
     for table, extra in tables.items():
         if extra and not check:
             path = seed / f"{table}.json"
@@ -83,8 +84,11 @@ def synchronize(seed, check):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="report missing or changed seed rows without editing files")
+    parser.add_argument("--graph", choices=COURSE_GRAPHS, action="append", help="select graphs (default: all course graphs)")
     args = parser.parse_args()
-    return synchronize(SEED, args.check)
+    graphs = args.graph or COURSE_GRAPHS
+    results = [synchronize(SEED.parent / graph, args.check, graph) for graph in graphs]
+    return max(results)
 
 
 if __name__ == "__main__":

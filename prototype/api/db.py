@@ -178,10 +178,12 @@ def ensure_ready() -> dict:
             loader.apply_g3_quarantine(conn)
             loader.apply_pyq_review(conn, SEED)
             loader.fill_verified_page_counts(conn)
-            # A fresh CS graph receives the authored notes through load_seed.
-            added = loader.load_new_course_notes(conn, SEED) if "cs" not in missing else 0
-        if added:
-            counts["cs"] = {"kg_notes": added}
+            # Fresh graphs receive the authored notes through load_seed.
+            for graph in ("cs", "me", "econ"):
+                if graph not in missing:
+                    added = loader.load_new_course_notes(conn, SEED, graph=graph)
+                    if added:
+                        counts[graph] = {"kg_notes": added}
     return counts
 
 
