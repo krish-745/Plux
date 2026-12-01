@@ -3,9 +3,6 @@ import json
 
 from hint_check import ROOT, leaks, sources, stored
 
-# t4d adds hints to this family; drop the entry when they land
-PENDING = ("g_cs_automata_",)
-
 OPTS = ["a binary heap", "a hash table", "a linked list", "a red-black tree"]
 
 # (format, answer, options, leaking hint)
@@ -45,4 +42,4 @@ def test_every_question_has_a_hint():
     ids += [json.loads(line)["id"] for f in (ROOT / "bank" / "out").glob("*.jsonl")
             for line in f.read_text(encoding="utf-8").splitlines()]
     have = sources()
-    assert sorted({i for i in ids if i not in have and not i.startswith(PENDING)}) == []
+    assert sorted({i for i in ids if i not in have}) == []

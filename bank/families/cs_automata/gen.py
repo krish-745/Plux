@@ -400,10 +400,27 @@ SKILLS = {
 }
 
 
-def build(seed=0):
+def hint_leaks(item, nudge, step):
+    """Why a hint is unusable: too long, or it gives the key away (the same check kg/hint_check.py runs on the seed)."""
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("hint_check", Path(__file__).resolve().parents[3] / "kg" / "hint_check.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    out = []
+    if len(nudge.split()) > 35 or len(step.split()) > 80:
+        out.append("too long")
+    for text in (nudge, step):
+        out += mod.leaks(item["format"], item["answer"], item.get("options"), text)
+    return out
+
+
+def run_family(family, skills, seed=0, hints=None):
+    """The shared harness: per skill QUOTA items in each band, key at a rotating slot, numeric or mcq by position.
+    `hints[(skill, kind)]` is (nudge, step); a spec's own "step" wins. A draw whose hint leaks the key is dropped."""
     rng = Random(seed)
     out, seen, n_item = [], set(), 0
-    for skill, (builder, kinds) in SKILLS.items():
+    for skill, (builder, kinds) in skills.items():
         need = {b: QUOTA for b in BANDS}
         for attempt in range(6000):
             if not any(need.values()):
@@ -419,7 +436,7 @@ def build(seed=0):
             seen.add(spec["text"])
             need[b] -= 1
             n_item += 1
-            item = {"id": f"g_{FAMILY}_{n_item:04d}", "family": FAMILY, "question_text": spec["text"],
+            item = {"id": f"g_{family}_{n_item:04d}", "family": family, "question_text": spec["text"],
                     "solution": spec["solution"], "tests": [{"skill": skill, "w": 1}], "difficulty_parts": spec["parts"],
                     "difficulty_raw": raw, "checked_by": spec["by"]}
             as_mcq = spec.get("mcq_only") or isinstance(spec["answer"], str) or n_item % 2 == 0
@@ -435,11 +452,59 @@ def build(seed=0):
                 options, letter, reasons = built
                 item.update(format="mcq", options=options, answer=letter, distractor_reasons=reasons)
             else:
-                item.update(format="numeric", answer=str(spec["answer"]), answer_value=float(spec["answer"]), tolerance=0)
+                item.update(format="numeric", answer=str(spec["answer"]), answer_value=float(spec["answer"]), tolerance=spec.get("tol", 0))
+            nudge, step = hints[(skill, kind)]
+            step = spec.get("step", step)
+            if hint_leaks(item, nudge, step):
+                need[b] += 1
+                n_item -= 1
+                seen.discard(spec["text"])
+                continue
+            item["hint"] = {"nudge": nudge, "step": step}
             out.append((item, spec))
         else:
             raise RuntimeError(f"{skill}: quota not met for seed {seed}")
     return out
+
+
+
+
+HINTS = {
+    ("dfa", "state"): ("Start at q0 and read one symbol at a time, using the table row of the state you are in.",
+                       "Write down the states you pass through. Begin at q0, read the string from left to right, and for each symbol look up "
+                       "the next state in the row of the current state. The last state in your list is the one asked for."),
+    ("dfa", "count"): ("Count strings state by state: after each symbol, how many strings end in each state?",
+                       "Start with one string, the empty one, in q0. For each further symbol, send every count along the a-edge and the b-edge "
+                       "to the target states, adding counts that land in the same state. After the last symbol, add the counts of the accepting states."),
+    ("dfa", "which"): ("Run each option through the table; only the state where it ends matters.",
+                       "Start at q0 and read each string symbol by symbol, writing the state after each step. Compare the final state of each "
+                       "run with the accepting states listed. Exactly one of the four strings ends in one."),
+    ("nfa_to_dfa", "states"): ("Treat each set of NFA states as one DFA state, starting from {q0}.",
+                               "From {q0}, compute the set reached on a and the set reached on b, taking the union over the members. Do the same "
+                               "for every new set. Stop when no new set appears, then count the sets, including the empty set if it appeared."),
+    ("nfa_to_dfa", "accepting"): ("Find every reachable set of NFA states first, then ask which ones hold an accepting state.",
+                                  "Expand {q0} on a and b, taking unions of table entries, until no new set appears. A set accepts when it "
+                                  "contains at least one accepting NFA state. Mark those sets and count them."),
+    ("nfa_to_dfa", "after"): ("Move the whole set of states at every symbol, not one state.",
+                              "Begin with {q0}. For each symbol of the string, replace the current set with the union of the table entries "
+                              "of its members for that symbol. The set after the last symbol is what you need."),
+    ("regular_expressions", "count"): ("Work out which strings each part of the expression allows, then combine them for the length asked.",
+                                       "Split R at its top-level union or concatenation. List the strings each part can give, build the strings "
+                                       "of the length asked by joining parts, and remove duplicates before you count."),
+    ("regular_expressions", "which"): ("Check each string against the shape of R, from left to right.",
+                                       "For each option, try to cut it into pieces that the parts of R allow, respecting stars, unions and optional "
+                                       "parts. A string that cannot be cut that way is not matched. Exactly one option can."),
+    ("grammars_derivations", "count"): ("Find what each non-terminal can derive, shortest strings first.",
+                                        "List the strings A can derive up to the length you need, then use them inside the productions of S. "
+                                        "Keep only the strings of the length asked, and count the different ones."),
+    ("grammars_derivations", "which"): ("Try to rebuild each string from S by choosing productions.",
+                                        "Look at how each production of S begins and ends and see which options fit. Expand A inside it. "
+                                        "A string that no choice of productions can produce is ruled out."),
+}
+
+
+def build(seed=0):
+    return run_family(FAMILY, SKILLS, seed, HINTS)
 
 
 def generate(seed=0):
