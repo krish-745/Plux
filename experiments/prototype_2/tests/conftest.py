@@ -19,7 +19,7 @@ T0 = datetime(2026, 7, 1, 9, 0, tzinfo=UTC)
 
 
 def _url() -> str:
-    url = os.environ.get("DATABASE_URL", "")
+    url = os.environ.get("P2_TEST_DATABASE_URL") or os.environ.get("DATABASE_URL", "")
     if not url.startswith(("postgresql://", "postgres://")):
         pytest.fail("prototype 2 tests need Postgres: run experiments/prototype_2/pg_setup.sh and export DATABASE_URL",
                     pytrace=False)

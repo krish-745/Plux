@@ -19,12 +19,18 @@ def connect():
     return conn
 
 
-def open_engine(conn) -> Engine:
+def ensure_ready(conn) -> None:
     ready = conn.execute(
         """SELECT EXISTS (SELECT 1 FROM pg_attribute WHERE attrelid = to_regclass('p2_student')
                           AND attname = 'live_epoch' AND NOT attisdropped)"""
     ).fetchone()[0]
-    return Engine(conn, migrate=not ready)
+    if not ready:
+        store.migrate(conn)
+
+
+def open_engine(conn) -> Engine:
+    ensure_ready(conn)
+    return Engine(conn, migrate=False, seed_all=False)
 
 
 def live_at(day: float) -> datetime:

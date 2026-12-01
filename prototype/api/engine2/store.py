@@ -154,6 +154,7 @@ class KG:
         self._courses: dict[str, frozenset[str]] | None = None
         self._memo: dict = {}
         self._units: dict[str, units.Unit] | None = None
+        self._singletons: dict[str, units.Unit] | None = None
 
     def _q(self, sql: str, args: tuple = ()) -> list[tuple]:
         return self.conn.execute(sql, args).fetchall()
@@ -165,7 +166,7 @@ class KG:
             raise KeyError(f"unknown skill {skill_id!r}")
         return self._canon[skill_id]
 
-    def units(self) -> dict[str, units.Unit]:
+    def units(self, grouped: bool = True) -> dict[str, units.Unit]:
         if self._units is None:
             skills = self._q("""WITH home_topics AS MATERIALIZED (
                                     SELECT e.src, topic.id, topic.name FROM kg_edges e
@@ -187,9 +188,11 @@ class KG:
                                    JOIN kg_answers a ON a.question_id = q.id AND a.answer <> ''
                                    WHERE e.type = 'tests' AND COALESCE(e.w, 1) > 0
                                      AND q.format IN ('mcq', 'msq', 'numeric')""")
-            self._units = units.build(skills, [(skill, item) for skill, item, fmt, key, options in candidates
-                                               if parse_key(fmt, key, options).gradable])
-        return self._units
+            questions = [(skill, item) for skill, item, fmt, key, options in candidates
+                         if parse_key(fmt, key, options).gradable]
+            self._units = units.build(skills, questions)
+            self._singletons = units.build([(skill, skill, name, name) for skill, _, _, name in skills], questions)
+        return self._units if grouped else self._singletons
 
     @_memo
     def question(self, question_id: str) -> tuple[float | None, str | None, int | None]:
@@ -208,6 +211,11 @@ class KG:
         if trust in {"machine-checked", "person-checked", "calibrated"}:
             return "bank"
         return "generated" if source == "derived" else "proposed"
+
+    @_memo
+    def raw_difficulty(self, question_id: str) -> int | None:
+        return self._q("SELECT (to_jsonb(q)->>'raw_difficulty')::int FROM kg_questions q WHERE id = %s",
+                       (question_id,))[0][0]
 
     @_memo
     def tags(self, question_id: str) -> dict[str, float]:
@@ -367,6 +375,48 @@ def log_events(conn: psycopg.Connection, student_id: str) -> list[tuple[dict, in
     return conn.execute("""SELECT event, config_version, fsrs_version, fsrs_scale, item_version FROM p2_answer_log
                            WHERE id IN (SELECT min(id) FROM p2_answer_log WHERE student_id = %s GROUP BY event_id)
                            ORDER BY id""", (student_id,)).fetchall()
+
+
+def unit_evidence(conn, student: str) -> dict[str, list[tuple]]:
+    records = conn.execute(
+        """SELECT u.obs->>'skill_id', e.question_id, e.event->>'mode', e.at, (u.obs->>'passed')::bool
+           FROM p2_answer_log e
+           CROSS JOIN LATERAL jsonb_array_elements(e.event->'unit_inputs') item(input)
+           CROSS JOIN LATERAL (SELECT item.input->'observation' AS obs) u
+           WHERE e.id IN (SELECT min(id) FROM p2_answer_log WHERE student_id = %s GROUP BY event_id)
+             AND (u.obs->>'w')::double precision > 0 ORDER BY e.at, e.id""", (student,),
+    )
+    units = {}
+    for unit, question, mode, at, passed in records:
+        units.setdefault(unit, []).append((question, mode, at, passed))
+    return units
+
+
+def seen_items(conn, sid: str) -> dict[str, datetime]:
+    return dict(conn.execute(
+        """SELECT question_id, max(at) FROM p2_answer_log
+           WHERE student_id = %s AND question_id IS NOT NULL GROUP BY question_id""", (sid,),
+    ).fetchall())
+
+
+def bank_metadata(conn, ids: set[str]) -> dict[str, dict]:
+    if not ids:
+        return {}
+    rows = conn.execute(
+        """SELECT q.id, q.format, cardinality(a.options), COALESCE(to_jsonb(q)->>'trust', 'proposed'),
+                  (to_jsonb(q)->>'bank_version')::int, COALESCE((to_jsonb(q)->>'needs_figure')::bool, false),
+                  (to_jsonb(q)->>'raw_difficulty')::int
+           FROM kg_questions q JOIN kg_answers a ON a.question_id = q.id WHERE q.id = ANY(%s)""",
+        (sorted(ids),),
+    )
+    fields = ("format", "options", "trust", "version", "needs_figure", "raw")
+    return {question: dict(zip(fields, fields_values, strict=True)) for question, *fields_values in rows}
+
+
+def bank_version(conn) -> int:
+    if conn.execute("SELECT to_regclass('bank_releases')").fetchone()[0] is None:
+        return 1
+    return conn.execute("SELECT COALESCE(max(version), 1) FROM bank_releases").fetchone()[0]
 
 
 def config_version(conn: psycopg.Connection, version: int) -> Config:

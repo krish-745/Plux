@@ -95,7 +95,7 @@ class Core:
     def unit_inputs(self, e: Event) -> list[dict]:
         by_unit = {}
         for obs in self.observations(e):
-            unit = self.kg.units().get(obs.skill_id)
+            unit = self.kg.units(self.cfg.practice_units).get(obs.skill_id)
             if unit is None:
                 continue
             b_ref = item_params.b_ref([self.items.b(q) for q in unit.item_ids], [])
@@ -196,7 +196,8 @@ def item_bank(conn: psycopg.Connection, kg, version: int, cfg: Config, seed_miss
     calibrated = {q: b for q, (b, _, _) in store.item_version(conn, version)[0].items()}
 
     def missing(q: str) -> float:
-        b = item_params.to_b(kg.question(q)[0], cfg)
+        raw = kg.raw_difficulty(q)
+        b = (raw - 10) / 2 if raw is not None else item_params.to_b(kg.question(q)[0], cfg)
         if seed_missing:
             conn.execute("INSERT INTO p2_item_seed (question_id, rank, prior_b) VALUES (%s, %s, %s) "
                          "ON CONFLICT (question_id) DO NOTHING", (q, kg.question(q)[0], b))
@@ -212,13 +213,14 @@ class Engine:
     The config, FSRS weights and question difficulties are the versions active when the Engine is built; a new
     version from a nightly job is picked up by building a new Engine."""
 
-    def __init__(self, conn: psycopg.Connection, *, migrate: bool = True):
+    def __init__(self, conn: psycopg.Connection, *, migrate: bool = True, seed_all: bool = True):
         self.conn = conn
         if migrate:
             store.migrate(conn)
         self.config_version, self.cfg = store.active_config(conn)
         self.fsrs_version, weights = store.active_fsrs(conn)
-        store.seed_items(conn, self.cfg)
+        if seed_all:
+            store.seed_items(conn, self.cfg)
         self.item_version = store.active_items(conn)
         self.kg = store.KG(conn)
         self.core = Core(self.kg, self.cfg, weights, item_bank(conn, self.kg, self.item_version, self.cfg, True))

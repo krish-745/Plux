@@ -8,7 +8,7 @@ import json
 
 from prototype.api.engine2.belief import sigmoid
 
-TRUSTED = frozenset({"machine-checked", "teacher-checked", "reviewed", "verified", "published"})
+TRUSTED = frozenset({"machine-checked", "person-checked", "calibrated"})
 PLACEMENT = frozenset({"diagnose", "placement", "test-out"})
 TARGET = {"learn": .8, "practise": .75, "review": .85, "stretch": .6}
 

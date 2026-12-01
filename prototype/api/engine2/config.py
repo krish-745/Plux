@@ -48,6 +48,7 @@ class Config:
     lcb_z: float = 0.674  # 75% one-sided
     proven_bar: float = 0.80
     proven_min_items: int = 2
+    practice_units: bool = True
 
     # question calibration (12)
     item_var0: float = 1.0  # how unsure an AI-rated starting difficulty is
