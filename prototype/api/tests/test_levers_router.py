@@ -10,9 +10,9 @@ from experiments.prototype_1 import transcript_rules as tr
 from prototype.api import admin
 from prototype.api.engine import world
 
-SID = "S004"  # current courses: CSX12 (no prerequisites) and CSX25 (11 prerequisites, CEX01 among them)
+SID = "S014"  # registered courses: CSX10 and CSX21. Only CSX21 depends on CEX01.
 PRE = "CEX01"
-DEPENDANT, OTHER = "CSX25", "CSX12"
+DEPENDANT, OTHER = "CSX21", "CSX10"
 
 
 def week_minutes(plan: dict, course: str) -> dict[str, int]:
@@ -56,7 +56,7 @@ def test_twin_lower_prerequisite_grade_gives_more_minutes_and_nothing_else_moves
         o_base, o_arm = week_minutes(base, OTHER), week_minutes(arm, OTHER)
         same = set(o_base) & set(o_arm)
         assert same and {t: o_base[t] for t in same} == {t: o_arm[t] for t in same}
-    assert any("CEX01 grade 0.6" in blk["time_change"]["because"][0] for blk in low["week"]["blocks"]
+    assert any(f"{PRE} grade 0.6" in blk["time_change"]["because"][0] for blk in low["week"]["blocks"]
                if "time_change" in blk)
     assert low["week"]["minutes"] <= low["week"]["budget_minutes"]
     assert any(blk["reason"] == "BRIDGE_VERIFY" and blk.get("course") == DEPENDANT for blk in high["week"]["blocks"])
