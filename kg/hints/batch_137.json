@@ -1,0 +1,178 @@
+{
+ "g_econ_numeric2_0112": {
+  "nudge": "Next year's debt is interest on debt plus the primary deficit. Divide by next year's GDP.",
+  "step": "Grow GDP by its growth rate, grow debt by the interest rate, add the deficit, then take the ratio."
+ },
+ "g_econ_numeric2_0113": {
+  "nudge": "Next year's debt is interest on debt plus the primary deficit. Divide by next year's GDP.",
+  "step": "Grow GDP by its growth rate, grow debt by the interest rate, add the deficit, then take the ratio."
+ },
+ "g_econ_numeric2_0114": {
+  "nudge": "Next year's debt is interest on debt plus the primary deficit. Divide by next year's GDP.",
+  "step": "Grow GDP by its growth rate, grow debt by the interest rate, add the deficit, then take the ratio."
+ },
+ "g_econ_numeric2_0115": {
+  "nudge": "Next year's debt is interest on debt plus the primary deficit. Divide by next year's GDP.",
+  "step": "Grow GDP by its growth rate, grow debt by the interest rate, add the deficit, then take the ratio."
+ },
+ "g_econ_numeric2_0116": {
+  "nudge": "Next year's debt is interest on debt plus the primary deficit. Divide by next year's GDP.",
+  "step": "Grow GDP by its growth rate, grow debt by the interest rate, add the deficit, then take the ratio."
+ },
+ "g_econ_numeric2_0117": {
+  "nudge": "The stable-ratio primary surplus depends on the interest-growth gap times the debt ratio.",
+  "step": "Find the required surplus so the debt ratio stays fixed. Use the interest and growth rates."
+ },
+ "g_econ_numeric2_0118": {
+  "nudge": "The stable-ratio primary surplus depends on the interest-growth gap times the debt ratio.",
+  "step": "Find the required surplus so the debt ratio stays fixed. Use the interest and growth rates."
+ },
+ "g_econ_numeric2_0119": {
+  "nudge": "The stable-ratio primary surplus depends on the interest-growth gap times the debt ratio.",
+  "step": "Find the required surplus so the debt ratio stays fixed. Use the interest and growth rates."
+ },
+ "g_econ_numeric2_0121": {
+  "nudge": "Set output equal to total demand and solve for output.",
+  "step": "Write demand as a function of output with the marginal propensity to consume. Solve the linear equation."
+ },
+ "g_econ_numeric2_0122": {
+  "nudge": "The multiplier is one over one minus the marginal propensity to spend.",
+  "step": "Find the effective marginal propensity to spend, then take one over one minus it."
+ },
+ "g_econ_numeric2_0123": {
+  "nudge": "Set output equal to total demand and solve for output.",
+  "step": "Write demand as a function of output with the marginal propensity to consume. Solve the linear equation."
+ },
+ "g_econ_numeric2_0124": {
+  "nudge": "Set output equal to total demand and solve for output.",
+  "step": "Write demand as a function of output with the marginal propensity to consume. Solve the linear equation."
+ },
+ "g_econ_numeric2_0125": {
+  "nudge": "The multiplier is one over one minus the marginal propensity to spend.",
+  "step": "Find the effective marginal propensity to spend, then take one over one minus it."
+ },
+ "g_econ_numeric2_0126": {
+  "nudge": "Set output equal to total demand and solve for output.",
+  "step": "Write demand as a function of output with the marginal propensity to consume. Solve the linear equation."
+ },
+ "g_econ_numeric2_0127": {
+  "nudge": "Set output equal to total demand and solve for output.",
+  "step": "Write demand as a function of output with the marginal propensity to consume. Solve the linear equation."
+ },
+ "g_econ_numeric2_0128": {
+  "nudge": "The multiplier is one over one minus the marginal propensity to spend.",
+  "step": "Find the effective marginal propensity to spend, then take one over one minus it."
+ },
+ "g_econ_numeric2_0129": {
+  "nudge": "Set output equal to total demand and solve for output.",
+  "step": "Write demand as a function of output with the marginal propensity to consume. Solve the linear equation."
+ },
+ "g_econ_numeric2_0131": {
+  "nudge": "Set demand equal to supply, then solve for the exchange rate.",
+  "step": "Write both quantities as functions of the rate. Solve the equality, then use it in the quantity equation."
+ },
+ "g_econ_numeric2_0132": {
+  "nudge": "Set demand equal to supply, then solve for the exchange rate.",
+  "step": "Write both quantities as functions of the rate. Solve the equality, then use it in the quantity equation."
+ },
+ "g_econ_numeric2_0133": {
+  "nudge": "Set demand equal to supply, then solve for the exchange rate.",
+  "step": "Write both quantities as functions of the rate. Solve the equality, then use it in the quantity equation."
+ },
+ "g_econ_numeric2_0134": {
+  "nudge": "Set demand equal to supply, then solve for the exchange rate.",
+  "step": "Write both quantities as functions of the rate. Solve the equality, then use it in the quantity equation."
+ },
+ "g_econ_numeric2_0135": {
+  "nudge": "Set demand equal to supply, then solve for the exchange rate.",
+  "step": "Write both quantities as functions of the rate. Solve the equality, then use it in the quantity equation."
+ },
+ "g_econ_numeric2_0136": {
+  "nudge": "Set demand equal to supply, then solve for the exchange rate.",
+  "step": "Write both quantities as functions of the rate. Solve the equality, then use it in the quantity equation."
+ },
+ "g_econ_numeric2_0137": {
+  "nudge": "Set demand equal to supply, then solve for the exchange rate.",
+  "step": "Write both quantities as functions of the rate. Solve the equality, then use it in the quantity equation."
+ },
+ "g_econ_numeric2_0138": {
+  "nudge": "Set demand equal to supply, then solve for the exchange rate.",
+  "step": "Write both quantities as functions of the rate. Solve the equality, then use it in the quantity equation."
+ },
+ "g_econ_numeric2_0139": {
+  "nudge": "Set demand equal to supply, then solve for the exchange rate.",
+  "step": "Write both quantities as functions of the rate. Solve the equality, then use it in the quantity equation."
+ },
+ "g_econ_numeric2_0141": {
+  "nudge": "Substitute the inputs into the production function and evaluate the powers.",
+  "step": "Compute the square roots or powers of the inputs. Multiply the terms of the function."
+ },
+ "g_econ_numeric2_0142": {
+  "nudge": "Substitute the inputs into the production function and evaluate the powers.",
+  "step": "Compute the square roots or powers of the inputs. Multiply the terms of the function."
+ },
+ "g_econ_numeric2_0143": {
+  "nudge": "Substitute the inputs into the production function and evaluate the powers.",
+  "step": "Compute the square roots or powers of the inputs. Multiply the terms of the function."
+ },
+ "g_econ_numeric2_0144": {
+  "nudge": "Substitute the inputs into the production function and evaluate the powers.",
+  "step": "Compute the square roots or powers of the inputs. Multiply the terms of the function."
+ },
+ "g_econ_numeric2_0145": {
+  "nudge": "Substitute the inputs into the production function and evaluate the powers.",
+  "step": "Compute the square roots or powers of the inputs. Multiply the terms of the function."
+ },
+ "g_econ_numeric2_0146": {
+  "nudge": "Substitute the inputs into the production function and evaluate the powers.",
+  "step": "Compute the square roots or powers of the inputs. Multiply the terms of the function."
+ },
+ "g_econ_numeric2_0147": {
+  "nudge": "Substitute the inputs into the production function and evaluate the powers.",
+  "step": "Compute the square roots or powers of the inputs. Multiply the terms of the function."
+ },
+ "g_econ_numeric2_0148": {
+  "nudge": "Marginal product is the change in output from adding one unit of the input.",
+  "step": "Take differences of the output schedule, or use the derivative. Compare with the average product."
+ },
+ "g_econ_numeric2_0149": {
+  "nudge": "Substitute the inputs into the production function and evaluate the powers.",
+  "step": "Compute the square roots or powers of the inputs. Multiply the terms of the function."
+ },
+ "g_econ_numeric2_0151": {
+  "nudge": "Marginal product is the change in output from adding one unit of the input.",
+  "step": "Take differences of the output schedule, or use the derivative. Compare with the average product."
+ },
+ "g_econ_numeric2_0152": {
+  "nudge": "Marginal product is the change in output from adding one unit of the input.",
+  "step": "Take differences of the output schedule, or use the derivative. Compare with the average product."
+ },
+ "g_econ_numeric2_0153": {
+  "nudge": "Marginal product is the change in output from adding one unit of the input.",
+  "step": "Take differences of the output schedule, or use the derivative. Compare with the average product."
+ },
+ "g_econ_numeric2_0154": {
+  "nudge": "Marginal product is the change in output from adding one unit of the input.",
+  "step": "Take differences of the output schedule, or use the derivative. Compare with the average product."
+ },
+ "g_econ_numeric2_0155": {
+  "nudge": "Marginal product is the change in output from adding one unit of the input.",
+  "step": "Take differences of the output schedule, or use the derivative. Compare with the average product."
+ },
+ "g_econ_numeric2_0156": {
+  "nudge": "Marginal product is the change in output from adding one unit of the input.",
+  "step": "Take differences of the output schedule, or use the derivative. Compare with the average product."
+ },
+ "g_econ_numeric2_0157": {
+  "nudge": "Marginal product is the change in output from adding one unit of the input.",
+  "step": "Take differences of the output schedule, or use the derivative. Compare with the average product."
+ },
+ "g_econ_numeric2_0158": {
+  "nudge": "Marginal product is the change in output from adding one unit of the input.",
+  "step": "Take differences of the output schedule, or use the derivative. Compare with the average product."
+ },
+ "g_econ_numeric2_0159": {
+  "nudge": "Marginal product is the change in output from adding one unit of the input.",
+  "step": "Take differences of the output schedule, or use the derivative. Compare with the average product."
+ }
+}
