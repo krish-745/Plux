@@ -30,3 +30,15 @@ updated: 2026-12-01
 - Tech-pm adds the planted-fault tests for families to the gates fixture (`04f`); the owner does not need to.
 
 **Not in scope:** generated hints (T048), person review of the bank (G8), questions Plux writes in conversation (practice only, weight 0.3).
+
+## PRD v2 delivery check
+
+**Delivery prerequisites and decisions** — bank/graph baseline, [T034](T034-kg-kb-endterm.md) edge schema and [T041](T041-deep-goal-source-map-collection.md) allowed source policy
+
+**Item families and prerequisite-signalling variants**
+
+**Rows:** R-132 R-240 R-264 R-265. **Owner:** tech-1; tech-2 consumes graph/evidence contract.
+- Goal/boundary: fresh variants with code keys, collect/generate where verified resource gaps matter. Reuse `bank/families/*`; don't treat a second variant after a visible solution as independent transfer. Code generation/check is local and seeded, human audits suspicious families.
+- Paths/base: graph reconciliation branch and T057 release loader; T034 edges and T041 source permissions; no runtime planner writes.
+- Check B→S: 20 pinned seeds, solve vs independently implemented check on 1,000; independent tiny enumeration or planted wrong solver; no family can call network; priority queue reproducible by goal weight × direct dependents, signal references rejected if not direct. On a real released question select a planted distractor and log the misconception; teach-back on a proposed edge stays gated.
+- Handoff: Data/Mastery. Family IDs, fixed bands, check receipts and item release/version to T052/T070; fallback complete purely synthetic families before source data.

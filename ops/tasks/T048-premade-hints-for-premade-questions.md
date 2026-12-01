@@ -35,3 +35,15 @@ updated: 2026-12-01
 ## Notes
 
 - tech-1, 2026-12-01: two rungs (nudge, step) are stored per question in `kg_hints`; rung 3 is the stored solution. On `wbs/4.1-knowledge-graphs` at release v32 all 10,374 questions have the two rungs, and all 5,909 machine-checked ones also have a solution. The leak check catches 10 of 10 planted leaks (`kg/test_hint_check.py`); it skips single-digit numeric keys and unkeyed questions. The "worked step leads to the key" check is not built (it needs a model call). The prototype's hint endpoint does not read `kg_hints` yet.
+
+## PRD v2 delivery check
+
+**Delivery prerequisites and decisions** — [T047](T047-build-item-families.md) item/hint contract
+
+**Pre-made hints without proof or key leakage**
+
+**Rows:** R-034. **Owner:** tech-1; product lead decides optional pricing in T078, tech lead approves live fallback.
+- Goal/boundary: goal-needed hints free at every rung and tracked as assist. Reuse branch hint release and planted-fault check (`e2ee53fa`), verify exact three-rung expectation against shorter handoff notes. No proof from a hint.
+- Paths/base: `bank/*`, `kg/*`, T047/T057; active endpoint and event consumed through T052. No copying restricted solution text to a provider.
+- Check B→S: synthetic zero-points core card retrieves nudge, worked step and show-me with no deduction and labelled assistance; planted answer/rung leak fails, after viewing solution the same or exposed sibling cannot pass proof. Hash the hint payload in reproducible release; missing hint returns documented stock path.
+- Handoff: Mastery. Rung/assist schema and leak report; fallback verified stock guidance with no trust upgrade.
