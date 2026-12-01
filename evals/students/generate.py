@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 SEED = 15_2026
 BAR = 0.80  # hidden mastery at or above this means the card would be proven
 CUTOFF_MINOR = 7.5  # assumed computing-minor cut-off, until stream 3's rules exist
-CATALOGUE_REF = "origin/wbs/4.1-skill-graph@d279766 kg/{common,cse}/courses"
+CATALOGUE_REF = "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
 
 CARDS = yaml.safe_load((HERE / "cards.yaml").read_text(encoding="utf-8"))
 CARD_IDS = list(CARDS["cards"])
@@ -37,35 +37,38 @@ def core_cards(j: str) -> list[str]:
     return [c for c, d in CARDS["cards"].items() if d["journeys"].get(j) == "C"]
 
 
-# Real course codes, copied from tech-1's skill graph (CATALOGUE_REF). Not merged yet: if the
-# codes change there, update this table. Branches other than CSE have only the common first year.
+# Course aliases (never the institute's codes: 4.1 kg/SCHEMA.md), matched by title to tech-1's graph (CATALOGUE_REF).
+# Known wrong, kept so the RNG stream doesn't move: CSX31, CSX35, CSX36 and CSX46 are DE in the graph, not core.
+# evals/cohort/ reads the graph itself. Branches other than CSE have only the common first year.
 COMMON_Y1 = {
-    1: [("CS1101", "Foundations of Programming", 4.5), ("MA1101", "Calculus and Linear Algebra", 4),
-        ("PH1101", "Physics", 5.5), ("EE1101", "Electrical Sciences", 4.5),
-        ("HS1101", "English for Professionals", 2.5), ("CE1101", "Engineering Graphics", 2.5)],
-    2: [("CS1201", "Data Structure", 4.5), ("MA1201", "Probability Theory and Ordinary Differential Equations", 4),
-        ("CH1201", "Chemistry", 5.5), ("ME1201", "Mechanical Fabrication", 1.5),
-        ("ME1202", "Engineering Mechanics", 4)],
+    1: [("CSX02", "Foundations of Programming", 4.5), ("MAX01", "Calculus and Linear Algebra", 4),
+        ("PHX01", "Physics", 5.5), ("EEX02", "Electrical Sciences", 4.5),
+        ("HSX01", "English for Professionals", 2.5), ("CEX01", "Engineering Graphics", 2.5)],
+    2: [("CSX03", "Data Structure", 4.5), ("MAX02", "Probability Theory and Ordinary Differential Equations", 4),
+        ("CHX02", "Chemistry", 5.5), ("MEX03", "Mechanical Fabrication", 1.5),
+        ("MEX04", "Engineering Mechanics", 4)],
 }
 CSE_CORE = {
-    3: [("CS2101", "Algorithm", 4.5), ("CS2102", "Digital Logic and Computer Organization", 4.5),
-        ("CS2103", "Artificial Intelligence Concepts", 3), ("CS2104", "Discrete Mathematics", 3),
-        ("CS2105", "Optimization Techniques", 3)],
-    4: [("CS2201", "Formal Language and Automata Theory", 3), ("CS2202", "Database and Warehousing", 4),
-        ("CS2203", "Artificial Intelligence", 4.5), ("CS2204", "IT Workshop", 3),
-        ("CS2206", "Computer Architecture", 4.5)],
-    5: [("CS3101", "Operating System", 4.5), ("CS3102", "Computer Network", 4.5),
-        ("CS3103", "Machine Learning", 4.5), ("CS3104", "Compiler", 4.5)],
-    6: [("CS3201", "Cyber Security", 4), ("CS3202", "Deep Learning", 4.5),
-        ("CS3203", "Internet of Things", 4.5), ("CS3207", "Software Engineering", 3)],
-    7: [("CS4101", "Pattern Recognition", 3), ("CS4112", "Graph Theory", 3), ("CS4102", "Principles of Programming Languages", 3)],
+    3: [("CSX06", "Algorithm", 4.5), ("CSX07", "Digital Logic and Computer Organization", 4.5),
+        ("CSX08", "Artificial Intelligence Concepts", 3), ("CSX09", "Discrete Mathematics", 3),
+        ("CSX10", "Optimization Techniques", 3)],
+    4: [("CSX11", "Formal Language and Automata Theory", 3), ("CSX12", "Database and Warehousing", 4),
+        ("CSX13", "Artificial Intelligence", 4.5), ("CSX14", "IT Workshop", 3),
+        ("CSX16", "Computer Architecture", 4.5)],
+    5: [("CSX19", "Operating System", 4.5), ("CSX20", "Computer Network", 4.5),
+        ("CSX21", "Machine Learning", 4.5), ("CSX22", "Compiler", 4.5)],
+    6: [("CSX25", "Cyber Security", 4), ("CSX26", "Deep Learning", 4.5),
+        ("CSX27", "Internet of Things", 4.5), ("CSX31", "Software Engineering", 3)],
+    7: [("CSX35", "Pattern Recognition", 3), ("CSX46", "Graph Theory", 3), ("CSX36", "Principles of Programming Languages", 3)],
 }
+# One DE per slot, slots by semester (tech-2). Only slots we've been told; a later course in a used slot is skipped.
+DE_SLOT = {"CSX35": "DE-II", "CSX36": "DE-II"}
 # Which cards a course grade tells us about (grade is derived from the hidden mastery of these).
 COURSE_CARDS = {
-    "CS1101": ["arrays"], "CS1201": ["arrays", "search_trees"], "CS2101": ["recursion", "graphs"],
-    "CS2202": ["databases"], "CS3101": ["scheduling"], "CS3102": ["networks"],
-    "MA1101": ["linear_algebra"], "MA1201": ["probability"], "CS3103": ["regression_classification", "evaluating_model"],
-    "CS3207": ["code_review"], "CS4112": ["graphs"],
+    "CSX02": ["arrays"], "CSX03": ["arrays", "search_trees"], "CSX06": ["recursion", "graphs"],
+    "CSX12": ["databases"], "CSX19": ["scheduling"], "CSX20": ["networks"],
+    "MAX01": ["linear_algebra"], "MAX02": ["probability"], "CSX21": ["regression_classification", "evaluating_model"],
+    "CSX31": ["code_review"], "CSX46": ["graphs"],
 }
 
 PROGRAMMES = {
@@ -81,8 +84,8 @@ PROGRAMMES = {
 GOALS = {  # goal type -> (journey or None, one-line statement)
     "sde": ("sde", "A software engineering role at placements"),
     "ai_engineer": ("ai", "An AI or ML engineering role"),
-    "product_role": ("product", "An associate product manager role"),
-    "startup": ("product", "Build and launch my own venture"),
+    "product_role": ("founder", "An associate product manager role"),
+    "startup": ("founder", "Build and launch my own venture"),
     "designer": ("designer", "A product or UX design role with a portfolio"),
     "finance_consulting": (None, "A finance or consulting role"),
     "civil_services": (None, "Clear the UPSC civil services exam"),
@@ -150,7 +153,7 @@ def draw_hidden(rng: random.Random, spec: dict) -> dict:
         "design": 0.05 * year,
     }
     dom_journey = {"tech": "sde", "systems": "sde", "build": "sde", "maths": "ai", "ml": "ai",
-                   "product": "product", "business": "product", "design": "designer"}
+                   "product": "founder", "business": "founder", "design": "designer"}
     mastery = {}
     for c, d in CARDS["cards"].items():
         dom = d["domain"]
@@ -218,6 +221,8 @@ def apply_edges_hidden(rng, spec, h):
         h["takes_checks_prob"] = round(rng.uniform(0.05, 0.15), 2)
     for c, v in spec.get("mastery_pin", {}).items():  # named students: facts fixed by students.md
         h["mastery"][c] = v
+    for j, v in spec.get("aptitude_pin", {}).items():  # named students: which journey they really learn fastest
+        h["aptitude"][j] = v
     if "claim_bias_pin" in spec:  # named students: a deliberate over- or under-claimer
         h["claim_bias"] = spec["claim_bias_pin"]
     if spec["dims"]["disruptor"] == "leadership_meetings":  # meetings take half the stated hours, after other caps
@@ -304,12 +309,17 @@ def build_visible(rng, sid, spec, h):
     pname, in_mvp = PROGRAMMES[prog]
 
     # courses completed, from the real catalogue
-    courses, done_sems = [], range(1, sem)
+    courses, done_sems, slots_used = [], range(1, sem), set()
     cgpa_target = 5 + 4.6 * h["general_ability"]
     for s in done_sems:
         table = COMMON_Y1.get(s) or (CSE_CORE.get(s, []) if prog == "cse" else [])
         for code, title, cr in table:
-            gp = grade_point(rng, h, code, cgpa_target)
+            gp = grade_point(rng, h, code, cgpa_target)  # drawn even when skipped, so the RNG stream doesn't move
+            slot = DE_SLOT.get(code)
+            if slot in slots_used:
+                continue
+            if slot:
+                slots_used.add(slot)
             courses.append({"code": code, "title": title, "credits": cr, "semester": s,
                             "grade_point": gp, "source": "transcript", "strength": "strong",
                             "as_of": semester_end(sem, s)})
@@ -405,6 +415,7 @@ def build_visible(rng, sid, spec, h):
         prev = rng.choice([g for g in GOALS if g != d["goal"]])
         history.append({"type": prev, "journey": GOALS[prev][0], "until": "2026-08-01", "source": "self_declared",
                         "strength": "weak", "as_of": "2026-08-01"})
+    exploring = [{"type": g, "journey": GOALS[g][0], "status": "exploring"} for g in spec.get("exploring_pin", [])]
     goal = {
         "type": d["goal"], "journey": journey, "statement": statement,
         "certainty": "dual_with_fallback" if fallback else d["certainty"],
@@ -413,6 +424,8 @@ def build_visible(rng, sid, spec, h):
         "supported": journey is not None,
         "source": "self_declared", "strength": "weak", "as_of": "2026-11-01",
     }
+    if exploring:  # students.md 6.3: more than one journey on trial at once
+        goal["also_exploring"] = exploring
 
     slots = 0 if "no_elective_slots" in e else max(0, 4 - year + rng.choice([0, 0, 1]))
     slots = spec.get("slots", slots)
@@ -425,6 +438,8 @@ def build_visible(rng, sid, spec, h):
         "class_load": fact("heavy" if ("burnout_risk" in e or d["disruptor"] == "heavy_class_hours") else "normal",
                            "self_declared", "weak"),
     }
+    if spec.get("cgpa_floor"):  # students.md 6.2: wants to keep CGPA above a floor
+        constraints["cgpa_floor"] = fact(spec["cgpa_floor"], "self_declared", "weak")
     if "near_cutoff" in e or (prog != "cse" and journey in ("sde", "ai")):
         constraints["eligibility"] = [{"what": "computing minor", "min_cgpa": CUTOFF_MINOR, "source": "assumed",
                                        "strength": "medium", "as_of": "2026-11-01",
@@ -612,7 +627,7 @@ def coverage_specs(rng, existing_dims, n):
     return specs
 
 
-NAMED_OVERCLAIM = {"N02": ("framing_problem", "picking_segment", "getting_users", "customer_interviews",
+NAMED_OVERCLAIM = {"N02": ("framing_a_problem", "picking_a_segment", "getting_users", "customer_interviews",
                            "mock_investor_round")}
 
 
@@ -633,18 +648,22 @@ def named_specs():
             "edges": ["late_joiner", "leadership_meetings"], "appendix_a": "startup", "stated_hours": 8, "cgpa": 8.1,
             "mastery_pin": {**{c: 0.88 for c in ("arrays", "recursion", "search_trees", "graphs", "scheduling",
                                                  "databases", "networks", "code_review", "timed_sets")},
-                            **{c: 0.15 for c in ("framing_problem", "customer_interviews", "picking_segment",
+                            **{c: 0.15 for c in ("framing_a_problem", "customer_interviews", "picking_a_segment",
                                                  "unit_economics", "getting_users", "pitching",
                                                  "mock_investor_round")}},
             # Deliberate overclaim (tech-pm, 2026-11-13): real mastery 0.15 on Customers and Business cards, yet he
             # claims intermediate on all five he names, so the app must test those claims, not trust them.
             "claim_bias_pin": 0.25, "claim_level_pin": {c: "intermediate" for c in NAMED_OVERCLAIM["N02"]},
+            # students.md 6.2: committed founder who keeps CGPA above 8; the answer key names founder his best journey (labels only, the sim ignores aptitude)
+            "cgpa_floor": 8.0, "aptitude_pin": {"founder": 0.75, "designer": 0.4},
             "dims": {"evidence": "all_self_declared", "budget": "small_paid", "consistency": "steady",
                      "disruptor": "leadership_meetings", "certainty": "clear", "resource_style": "text_first",
                      "ai_use": "study_aid", "motivation": "intrinsic", "goal": "startup", "in_mvp": True}}),
         ("N03", "students.md 6.3 (the explorer)", {
             "group": "named", "programme": "cse", "year": 1, "semester": 2,
-            "edges": ["interest_conflicts_evidence"], "stated_hours": 6, "cgpa": 8.4, "slots": 0,
+            "edges": ["interest_conflicts_evidence"], "stated_hours": 6, "cgpa": 8.4, "slots": 3,
+            # students.md 6.3: Software and Product on trial beside Designer; slots counts the whole degree, so not 0
+            "exploring_pin": ["sde", "product_role"],
             "mastery_pin": {"arrays": 0.55, "recursion": 0.5},
             "best_journey": "sde",
             "dims": {"evidence": "all_self_declared", "budget": "free_only", "consistency": "stop_start",
@@ -686,9 +705,23 @@ def build(sid, spec, rng):
         "withheld": spec.pop("_withheld", None),  # what the student hasn't shared yet; hand it back when the app asks
         "goal_weeks_needed": weeks_needed(h, j) if j else None,
         "goal_reachable": (weeks_needed(h, j) <= vis["goal"]["weeks_to_target"]) if j else None,
-        "answer_model": "P(correct) = 0.2 + 0.8 / (1 + exp(-8 * (mastery - difficulty)))",
+        "sim": sim_params(sid, spec, h),  # read by evals/sim; see evals/sim/README.md
     }
     return vis, hidden
+
+
+def sim_params(sid, spec, h):
+    """Behaviour the simulator plays out. Own random stream, so adding it moved no other value."""
+    r = random.Random(f"{SEED}-{sid}-sim")
+    lapse = h["weekly_lapse_prob"]
+    weak = sorted(c for c, m in h["mastery"].items() if 0.15 <= m <= 0.6)
+    return {
+        "half_life_days": round(r.uniform(10, 45) * (0.7 if lapse >= 0.4 else 1.0), 1),
+        "retained_floor": round(r.uniform(0.3, 0.6), 2),  # share of mastery that never decays
+        "learning_rate": round(r.uniform(0.02, 0.06) * h["pace"], 3),  # ~20-40 questions to close a gap
+        "hint_propensity": round(r.uniform(0.2, 0.7) if spec["dims"]["consistency"] != "steady" else r.uniform(0.1, 0.4), 2),
+        "misconceptions": {c: r.randint(2, 4) for c in r.sample(weak, min(len(weak), r.randint(0, 2)))},
+    }
 
 
 def dump(path: Path, obj):

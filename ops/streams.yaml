@@ -29,6 +29,12 @@ shared:
   - scripts/*
 
 paths:
+  # one-day build lanes (2026-12-01 plan, T054): first match wins, so these come before evals/* and app/*
+  - {glob: "evals/plux/*", stream: 6}          # agent evals, tech-3 (3.5 work); tech-pm reviews
+  - {glob: "persona/*", stream: 6}
+  - {glob: "prototype/api/plux/*", stream: 6}
+  - {glob: "prototype/api/ground/*", stream: 4}
+  - {glob: "prototype/api/engine2/*", stream: 5}
   # the app skeleton started on wbs/5.1-research: each folder goes to its stream
   - {glob: "app/planner/*", stream: 5}
   - {glob: "app/validator/*", stream: 5}
@@ -52,7 +58,6 @@ paths:
   - {glob: "evals/*", stream: 2}
   - {glob: "kb/src/kb/eval/*", stream: 2}
   - {glob: "docs/architecture/*", stream: 2}   # architecture v1 proposals (tech-pm), wbs/2.3-architecture-v1
-  - {glob: "prototype/*", stream: 2}           # prototype 1: its own api, web and compose (T022, PrototypePlan_v1), wbs/2.4-prototype-v1
   # 6 professor (the only LLM wrapper)
   - {glob: "kb/src/kb/llm.py", stream: 6}
   - {glob: "kb/tests/test_llm.py", stream: 6}
@@ -60,7 +65,11 @@ paths:
   - {glob: "prompts/*", stream: 6}
   # 4 graph and retrieval
   - {glob: "kg/*", stream: 4}
+  - {glob: "seed_data/*", stream: 4}
+  - {glob: "bank/*", stream: 4}
+  - {glob: "kb/src/kb/retrieval.py", stream: 4}
   - {glob: "kb/src/kb/load.py", stream: 4}
+  - {glob: "kb/migrations/003_retrieval.sql", stream: 4}
   - {glob: "kb/tests/test_age_pgvector.py", stream: 4}
   - {glob: "kb/tests/test_load.py", stream: 4}
   - {glob: "kb/tests/test_seed.py", stream: 4}

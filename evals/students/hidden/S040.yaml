@@ -14,9 +14,9 @@ bar: 0.8
 aptitude:
   sde: 0.42
   ai: 0.25
-  product: 0.76
+  founder: 0.76
   designer: 0.34
-best_journey: product
+best_journey: founder
 general_ability: 0.57
 mastery:
   arrays: 0.46
@@ -36,9 +36,9 @@ mastery:
   regression_classification: 0.12
   evaluating_model: 0.25
   trained_model: 0.19
-  framing_problem: 0.25
+  framing_a_problem: 0.25
   customer_interviews: 0.2
-  picking_segment: 0.16
+  picking_a_segment: 0.16
   metrics: 0.16
   prioritising: 0.12
   prototyping: 0.29
@@ -64,7 +64,7 @@ takes_checks_prob: 0.64
 withheld:
   reason: CPI not disclosed
   courses_completed:
-  - code: CS1101
+  - code: CSX02
     title: Foundations of Programming
     credits: 4.5
     semester: 1
@@ -72,7 +72,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-12-15'
-  - code: MA1101
+  - code: MAX01
     title: Calculus and Linear Algebra
     credits: 4
     semester: 1
@@ -80,7 +80,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-12-15'
-  - code: PH1101
+  - code: PHX01
     title: Physics
     credits: 5.5
     semester: 1
@@ -88,7 +88,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-12-15'
-  - code: EE1101
+  - code: EEX02
     title: Electrical Sciences
     credits: 4.5
     semester: 1
@@ -96,7 +96,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-12-15'
-  - code: HS1101
+  - code: HSX01
     title: English for Professionals
     credits: 2.5
     semester: 1
@@ -104,7 +104,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-12-15'
-  - code: CE1101
+  - code: CEX01
     title: Engineering Graphics
     credits: 2.5
     semester: 1
@@ -112,7 +112,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-12-15'
-  - code: CS1201
+  - code: CSX03
     title: Data Structure
     credits: 4.5
     semester: 2
@@ -120,7 +120,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2026-06-15'
-  - code: MA1201
+  - code: MAX02
     title: Probability Theory and Ordinary Differential Equations
     credits: 4
     semester: 2
@@ -128,7 +128,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2026-06-15'
-  - code: CH1201
+  - code: CHX02
     title: Chemistry
     credits: 5.5
     semester: 2
@@ -136,7 +136,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2026-06-15'
-  - code: ME1201
+  - code: MEX03
     title: Mechanical Fabrication
     credits: 1.5
     semester: 2
@@ -144,7 +144,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2026-06-15'
-  - code: ME1202
+  - code: MEX04
     title: Engineering Mechanics
     credits: 4
     semester: 2
@@ -155,4 +155,9 @@ withheld:
   cgpa: 7.38
 goal_weeks_needed: null
 goal_reachable: null
-answer_model: P(correct) = 0.2 + 0.8 / (1 + exp(-8 * (mastery - difficulty)))
+sim:
+  half_life_days: 15.6
+  retained_floor: 0.42
+  learning_rate: 0.037
+  hint_propensity: 0.28
+  misconceptions: {}

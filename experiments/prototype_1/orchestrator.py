@@ -15,7 +15,7 @@ from collections import Counter
 
 import copy
 
-from experiments.prototype_1 import coverage, divergence, macro, micro, ordinance, triggers
+from experiments.prototype_1 import coverage, divergence, macro, micro, ordinance, settings, triggers
 from experiments.prototype_1.event_store import Store
 from experiments.prototype_1.graph import Course, KnowledgeGraph
 from experiments.prototype_1.narrate import narrate
@@ -159,22 +159,29 @@ class Buddy:
 
     def initial_plan(self, student_id: str) -> dict:
         plan = self._compose(student_id, self._macro(student_id), {}, {})
-        out = self._finish(student_id, plan, "INIT", "first plan", None, {}, [])
-        self.register(student_id)
-        return out
-
-    def register(self, sid: str) -> None:
-        """Fix the current semester's courses as the student's registration (electives and IDE included)."""
-        p = self.store.profile(sid)
-        p.registered_courses = sorted(self._current(sid)["semesters"].get(str(p.current_semester), [])
-                                      or self._current(sid)["semesters"].get(p.current_semester, []))
-        self.store.update_profile(p)
+        return self._finish(student_id, plan, "INIT", "first plan", None, {}, [])
 
     def _current(self, student_id: str) -> dict:
         latest = self.store.latest_plan(student_id)
         if latest is None:
             raise RuntimeError(f"{student_id} has no plan yet: call initial_plan first")
         return latest[1]
+
+    def _unit(self, sid: str, node: str, states: dict[str, SkillKTState] | None = None) -> list[SkillKTState] | None:
+        """The states of the topics taught by the same current course as `node` (I-502 #7), or None when the rule is
+        per topic or no current course teaches it (then the topic is its own unit, as in e4)."""
+        if settings.ACTIVE["struggle_rule"] != "wheel_spin_course":
+            return None
+        p = self.store.profile(sid)
+        course = next(
+            (c for c in sorted(self.kg.courses.values(), key=lambda c: c.code)
+             if c.semester == p.current_semester and node in c.teaches),
+            None,
+        )
+        if course is None:
+            return None
+        states = states or self.store.states(sid)
+        return [states[t] for t in sorted(course.teaches) if t in states]
 
     # ---- evidence events ----
 
@@ -184,7 +191,7 @@ class Buddy:
         event, prev, new = self.store.append_event(event)
         y_eff, _, _ = normalize_signal(event)
         p = self.store.profile(sid)
-        found = triggers.detect_triggers(prev, new, event, y_eff, self.kg.goals[p.goal_id])
+        found = triggers.detect_triggers(prev, new, event, y_eff, self.kg.goals[p.goal_id], self._unit(sid, event.node_id))
         states = self.store.planning_states(sid)
         remediation = _prune_remediation(old.get("remediation", {}), states)
         for t in found:
@@ -220,7 +227,7 @@ class Buddy:
             y_eff, _, _ = normalize_signal(ev)
             first_prev.setdefault(ev.node_id, prev)
             last[ev.node_id] = new
-            found_all += triggers.detect_triggers(prev, new, ev, y_eff, goal)
+            found_all += triggers.detect_triggers(prev, new, ev, y_eff, goal, self._unit(sid, ev.node_id))
             last_id = ev.event_id
         states = self.store.planning_states(sid)
         remediation = _prune_remediation(old.get("remediation", {}), states)
@@ -288,11 +295,11 @@ class Buddy:
         return self._finish(sid, plan, trig, reason, event_id, {}, mres.mus)
 
     def reject_course(self, sid: str, code: str) -> dict:
-        if code in self._current(sid).get("programme", {}).get("required", []):
-            raise ValueError(f"{code} is compulsory in the student's programme and cannot be rejected")
         p = self.store.profile(sid)
-        if code in p.registered_courses:
-            raise ValueError(f"{code} is registered for this semester and cannot be changed until it ends")
+        req = macro.requirements(p, self.kg)
+        if code in req.cores or code in req.backlog_cores:
+            when = "a backlog from an earlier semester" if code in req.backlog_cores else "still ahead"
+            raise ValueError(f"{code} is compulsory in the student's programme ({when}) and cannot be rejected")
         p.locked_out_nodes = set(p.locked_out_nodes) | {code}
         self.store.update_profile(p)
         return self._replan_macro(sid, triggers.T5, f"student rejected {code}")
@@ -319,7 +326,7 @@ class Buddy:
         remediation = _prune_remediation(old.get("remediation", {}), after)
         # a score edit can undo or create a struggle: same T2 predicate as a live event, on the latest result
         for k in changed:
-            if triggers.struggling(after[k], after[k].last_y_eff):
+            if triggers.struggling(after[k], after[k].last_y_eff, self._unit(sid, k, after)):
                 remediation[k] = micro.remediation_path(k, self.kg, after, self.method)["path"]
             else:
                 remediation.pop(k, None)

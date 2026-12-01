@@ -90,6 +90,19 @@ def finish(s: SkillKTState, prev: SkillKTState, y_eff: float, item_id: str | Non
     s.ever_run = s.ever_run or s.run >= settings.WHEEL_SPIN_RUN
     _gates(s, calib)
     ladder = settings.ACTIVE["review_ladder"]
+    if ladder and settings.ACTIVE["review_fail"] == "practising" and prev.proficiency_demonstrated and prev.next_review_day is not None:
+        # I-502 #3: only a due review changes a proven topic. A pass climbs the ladder; a fail is back to Practising
+        if t_days < prev.next_review_day:
+            s.proficiency_demonstrated = True
+        elif right:
+            s.proficiency_demonstrated = True
+            s.review_k = prev.review_k + 1
+            s.next_review_day = t_days + ladder[min(s.review_k, len(ladder) - 1)]
+        else:
+            s.proficiency_demonstrated = False
+            s.elo_theta, s.passed_items, s.run = 0.0, [], 0
+            s.review_k, s.next_review_day = 0, None
+        return s
     if ladder:
         if not s.proficiency_demonstrated:
             s.review_k, s.next_review_day = 0, None

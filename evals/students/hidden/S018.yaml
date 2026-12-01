@@ -16,7 +16,7 @@ bar: 0.8
 aptitude:
   sde: 0.5
   ai: 0.78
-  product: 0.67
+  founder: 0.67
   designer: 0.7
 best_journey: ai
 general_ability: 0.88
@@ -38,9 +38,9 @@ mastery:
   regression_classification: 0.32
   evaluating_model: 0.16
   trained_model: 0.15
-  framing_problem: 0.09
+  framing_a_problem: 0.09
   customer_interviews: 0.29
-  picking_segment: 0.3
+  picking_a_segment: 0.3
   metrics: 0.37
   prioritising: 0.18
   prototyping: 0.4
@@ -66,7 +66,7 @@ takes_checks_prob: 0.71
 withheld:
   reason: CPI not disclosed
   courses_completed:
-  - code: CS1101
+  - code: CSX02
     title: Foundations of Programming
     credits: 4.5
     semester: 1
@@ -74,7 +74,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2024-12-15'
-  - code: MA1101
+  - code: MAX01
     title: Calculus and Linear Algebra
     credits: 4
     semester: 1
@@ -82,7 +82,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2024-12-15'
-  - code: PH1101
+  - code: PHX01
     title: Physics
     credits: 5.5
     semester: 1
@@ -90,7 +90,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2024-12-15'
-  - code: EE1101
+  - code: EEX02
     title: Electrical Sciences
     credits: 4.5
     semester: 1
@@ -98,7 +98,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2024-12-15'
-  - code: HS1101
+  - code: HSX01
     title: English for Professionals
     credits: 2.5
     semester: 1
@@ -106,7 +106,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2024-12-15'
-  - code: CE1101
+  - code: CEX01
     title: Engineering Graphics
     credits: 2.5
     semester: 1
@@ -114,7 +114,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2024-12-15'
-  - code: CS1201
+  - code: CSX03
     title: Data Structure
     credits: 4.5
     semester: 2
@@ -122,7 +122,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-06-15'
-  - code: MA1201
+  - code: MAX02
     title: Probability Theory and Ordinary Differential Equations
     credits: 4
     semester: 2
@@ -130,7 +130,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-06-15'
-  - code: CH1201
+  - code: CHX02
     title: Chemistry
     credits: 5.5
     semester: 2
@@ -138,7 +138,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-06-15'
-  - code: ME1201
+  - code: MEX03
     title: Mechanical Fabrication
     credits: 1.5
     semester: 2
@@ -146,7 +146,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-06-15'
-  - code: ME1202
+  - code: MEX04
     title: Engineering Mechanics
     credits: 4
     semester: 2
@@ -154,7 +154,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-06-15'
-  - code: CS2101
+  - code: CSX06
     title: Algorithm
     credits: 4.5
     semester: 3
@@ -162,7 +162,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-12-15'
-  - code: CS2102
+  - code: CSX07
     title: Digital Logic and Computer Organization
     credits: 4.5
     semester: 3
@@ -170,7 +170,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-12-15'
-  - code: CS2103
+  - code: CSX08
     title: Artificial Intelligence Concepts
     credits: 3
     semester: 3
@@ -178,7 +178,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-12-15'
-  - code: CS2104
+  - code: CSX09
     title: Discrete Mathematics
     credits: 3
     semester: 3
@@ -186,7 +186,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-12-15'
-  - code: CS2105
+  - code: CSX10
     title: Optimization Techniques
     credits: 3
     semester: 3
@@ -194,7 +194,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-12-15'
-  - code: CS2201
+  - code: CSX11
     title: Formal Language and Automata Theory
     credits: 3
     semester: 4
@@ -202,7 +202,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2026-06-15'
-  - code: CS2202
+  - code: CSX12
     title: Database and Warehousing
     credits: 4
     semester: 4
@@ -210,7 +210,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2026-06-15'
-  - code: CS2203
+  - code: CSX13
     title: Artificial Intelligence
     credits: 4.5
     semester: 4
@@ -218,7 +218,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2026-06-15'
-  - code: CS2204
+  - code: CSX14
     title: IT Workshop
     credits: 3
     semester: 4
@@ -226,7 +226,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2026-06-15'
-  - code: CS2206
+  - code: CSX16
     title: Computer Architecture
     credits: 4.5
     semester: 4
@@ -237,4 +237,10 @@ withheld:
   cgpa: 8.49
 goal_weeks_needed: 129.1
 goal_reachable: false
-answer_model: P(correct) = 0.2 + 0.8 / (1 + exp(-8 * (mastery - difficulty)))
+sim:
+  half_life_days: 21.0
+  retained_floor: 0.46
+  learning_rate: 0.039
+  hint_propensity: 0.17
+  misconceptions:
+    case_study: 2

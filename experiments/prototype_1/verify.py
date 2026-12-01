@@ -31,14 +31,6 @@ def verify_plan(
     v: list[str] = []
     sems = {int(s): cs for s, cs in plan.get("semesters", {}).items()}
     placed: dict[str, int] = {}
-    v += _ide_violations(sems, kg)
-    if profile.registered_courses and "semesters" in plan:  # no change to a registered semester until it ends
-        now = set(sems.get(profile.current_semester, []))
-        reg = set(profile.registered_courses)
-        for c in sorted(now - reg):
-            v.append(f"{c} added to semester {profile.current_semester} after registration")
-        for c in sorted(reg - now):
-            v.append(f"registered {c} removed from semester {profile.current_semester} mid-semester")
     for s, cs in sorted(sems.items()):
         if not profile.current_semester <= s <= profile.last_semester:
             v.append(f"semester {s} is outside the student's remaining semesters")
@@ -59,7 +51,7 @@ def verify_plan(
                 v.append(f"{c} needs CGPA {course.min_cgpa}")
             if c in profile.completed_courses:
                 v.append(f"{c} already completed")
-            if c in profile.locked_out_nodes:
+            if c in profile.locked_out_nodes and c not in _compulsory(profile, kg):
                 v.append(f"{c} was rejected by the student")
         cap = profile.next_sem_credit_headroom if s == profile.current_semester else rules.get("max_credits_per_sem", 8)
         if cap is not None and credits > cap:
@@ -168,21 +160,14 @@ def _own_courses(profile: StudentProfile, kg: KnowledgeGraph) -> set[str]:
     }
 
 
-def _dept(code: str) -> str:
-    """Course codes keep the department in their letters (CSX07 is CSE; kg/SCHEMA.md)."""
-    return code.split("X", 1)[0]
-
-
-def _ide_violations(sems: dict[int, list[str]], kg: KnowledgeGraph) -> list[str]:
-    """An IDE must come from another department; a DE from the student's own (the DE lists are the programme's)."""
-    own = {_dept(c.code) for c in kg.courses.values() if (c.elective_slot or "").startswith("DE-")}
-    out = []
-    for s, cs in sems.items():
-        for c in cs:
-            slot = kg.courses[c].elective_slot if c in kg.courses else None
-            if slot and slot.startswith("IDE") and _dept(c) in own:
-                out.append(f"{c} is from the student's own department, so it cannot fill {slot}")
-    return out
+def _compulsory(profile: StudentProfile, kg: KnowledgeGraph) -> set[str]:
+    """Every compulsory course of the student's own programme not yet completed, past semesters included."""
+    if not kg.follows_programme(profile.programme):
+        return set()
+    return {
+        c.code for c in kg.courses.values()
+        if c.course_type == "Core" and c.semester is not None and c.code not in profile.completed_courses
+    }
 
 
 def _programme_violations(plan: dict, profile: StudentProfile, kg: KnowledgeGraph, placed: dict[str, int]) -> list[str]:
@@ -198,6 +183,8 @@ def _programme_violations(plan: dict, profile: StudentProfile, kg: KnowledgeGrap
         if c.course_type == "Core" and c.semester is not None and cur <= c.semester <= last and c.code not in done:
             if c.code not in placed and c.code not in declared:
                 v.append(f"compulsory {c.code} (semester {c.semester}) is not planned")
+            elif c.code not in placed and declared.get(c.code) == "REJECTED_BY_STUDENT":
+                v.append(f"compulsory {c.code} cannot be dropped because the student rejected it")
     slots: dict[str, list[str]] = {}
     for c in kg.courses.values():
         if c.elective_slot:

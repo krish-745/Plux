@@ -34,3 +34,12 @@ node_modules/
 prototype/data/
 prototype/*.log
 funda_planner.egg-info/
+<<<<<<< HEAD
+=======
+
+# private source manifests: real institute-named hosts and snapshots (brain constraints.data.institute)
+docs/sources/private/
+
+# local-only notes (over the docs size limit)
+local/
+>>>>>>> origin/wbs/2.5-prototype-1-1

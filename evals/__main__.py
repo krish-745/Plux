@@ -123,6 +123,15 @@ def _sections(out):
         tracing.score(obs, "pass", r.returncode == 0)
         tracing.end(obs, output=out["records"], level=None if r.returncode == 0 else "ERROR")
 
+    print("\n== 1d. cohort 150: new dev students beside the frozen 63 (cohort150.py, T037 step 1)")
+    with tracing.step("cohort150", as_type="evaluator") as obs:
+        r = subprocess.run([sys.executable, "-B", str(HERE / "students" / "check_cohort150.py")], capture_output=True, text=True)
+        print(r.stdout.rstrip() if r.stdout.strip() else r.stderr)
+        out["cohort150"] = "PASS" if r.returncode == 0 else r.stdout
+        ok &= r.returncode == 0
+        tracing.score(obs, "pass", r.returncode == 0)
+        tracing.end(obs, output=out["cohort150"], level=None if r.returncode == 0 else "ERROR")
+
     print("\n== 2. simulator validity (X00)")
     out["validity"] = []
     try:

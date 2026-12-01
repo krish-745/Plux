@@ -1,0 +1,214 @@
+{
+ "sim": "sim1b",
+ "provenance": {
+  "harness": "sim-1@6690cfa",
+  "engine": "8f5b5c0"
+ },
+ "students": 63,
+ "cards": 15,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "arms": {
+  "D017 baseline": {
+   "path": [
+    "fixed",
+    "bar_plus_elo@0.85",
+    "fixed",
+    "wheel_spin"
+   ],
+   "false_proven": 0.1143,
+   "false_proven_sd": 0.0105,
+   "proven_share": 0.4085,
+   "proven_share_sd": 0.0106,
+   "checks_to_proven": 2.8299,
+   "checks_to_proven_sd": 0.0343,
+   "lapsed_share": 0.4241,
+   "lapsed_share_sd": 0.0232,
+   "reached_goal": 0.376,
+   "reached_goal_sd": 0.0121,
+   "truth_end": 0.6526,
+   "truth_end_sd": 0.0023,
+   "flags_per_run": 1.8931,
+   "flags_per_run_sd": 0.0242
+  },
+  "A thr 0.80": {
+   "path": [
+    "fixed",
+    "bar_plus_elo@0.8",
+    "fixed",
+    "wheel_spin"
+   ],
+   "false_proven": 0.1244,
+   "false_proven_sd": 0.0069,
+   "proven_share": 0.4254,
+   "proven_share_sd": 0.0067,
+   "checks_to_proven": 2.5937,
+   "checks_to_proven_sd": 0.0109,
+   "lapsed_share": 0.4567,
+   "lapsed_share_sd": 0.0272,
+   "reached_goal": 0.3559,
+   "reached_goal_sd": 0.0087,
+   "truth_end": 0.6469,
+   "truth_end_sd": 0.0022,
+   "flags_per_run": 1.8931,
+   "flags_per_run_sd": 0.0242
+  },
+  "A thr 0.90": {
+   "path": [
+    "fixed",
+    "bar_plus_elo@0.9",
+    "fixed",
+    "wheel_spin"
+   ],
+   "false_proven": 0.0931,
+   "false_proven_sd": 0.0061,
+   "proven_share": 0.3644,
+   "proven_share_sd": 0.0106,
+   "checks_to_proven": 3.5349,
+   "checks_to_proven_sd": 0.0332,
+   "lapsed_share": 0.3654,
+   "lapsed_share_sd": 0.0212,
+   "reached_goal": 0.4123,
+   "reached_goal_sd": 0.0108,
+   "truth_end": 0.6626,
+   "truth_end_sd": 0.0021,
+   "flags_per_run": 1.8931,
+   "flags_per_run_sd": 0.0242
+  },
+  "A thr 0.95": {
+   "path": [
+    "fixed",
+    "bar_plus_elo@0.95",
+    "fixed",
+    "wheel_spin"
+   ],
+   "false_proven": 0.0563,
+   "false_proven_sd": 0.0122,
+   "proven_share": 0.2614,
+   "proven_share_sd": 0.0108,
+   "checks_to_proven": 5.6661,
+   "checks_to_proven_sd": 0.1128,
+   "lapsed_share": 0.2418,
+   "lapsed_share_sd": 0.0147,
+   "reached_goal": 0.4748,
+   "reached_goal_sd": 0.0053,
+   "truth_end": 0.6816,
+   "truth_end_sd": 0.0013,
+   "flags_per_run": 1.8931,
+   "flags_per_run_sd": 0.0242
+  },
+  "B warm start": {
+   "path": [
+    "fixed",
+    "plus_warm@0.85",
+    "fixed",
+    "wheel_spin"
+   ],
+   "false_proven": 0.1135,
+   "false_proven_sd": 0.013,
+   "proven_share": 0.4085,
+   "proven_share_sd": 0.0106,
+   "checks_to_proven": 2.841,
+   "checks_to_proven_sd": 0.028,
+   "lapsed_share": 0.4233,
+   "lapsed_share_sd": 0.0207,
+   "reached_goal": 0.3753,
+   "reached_goal_sd": 0.0131,
+   "truth_end": 0.6528,
+   "truth_end_sd": 0.0023,
+   "flags_per_run": 1.8935,
+   "flags_per_run_sd": 0.024
+  },
+  "C fast-K Elo": {
+   "path": [
+    "fixed",
+    "plus_fastk@0.85",
+    "fixed",
+    "wheel_spin"
+   ],
+   "false_proven": 0.1074,
+   "false_proven_sd": 0.0061,
+   "proven_share": 0.3683,
+   "proven_share_sd": 0.0085,
+   "checks_to_proven": 3.2165,
+   "checks_to_proven_sd": 0.0747,
+   "lapsed_share": 0.4178,
+   "lapsed_share_sd": 0.0214,
+   "reached_goal": 0.3961,
+   "reached_goal_sd": 0.0117,
+   "truth_end": 0.6593,
+   "truth_end_sd": 0.0015,
+   "flags_per_run": 1.8931,
+   "flags_per_run_sd": 0.0242
+  },
+  "E guess-aware": {
+   "path": [
+    "fixed",
+    "plus_guess@0.85",
+    "fixed",
+    "wheel_spin"
+   ],
+   "false_proven": 0.0861,
+   "false_proven_sd": 0.0056,
+   "proven_share": 0.3439,
+   "proven_share_sd": 0.0106,
+   "checks_to_proven": 3.9477,
+   "checks_to_proven_sd": 0.0082,
+   "lapsed_share": 0.3389,
+   "lapsed_share_sd": 0.0083,
+   "reached_goal": 0.4261,
+   "reached_goal_sd": 0.0072,
+   "truth_end": 0.6666,
+   "truth_end_sd": 0.0012,
+   "flags_per_run": 1.8931,
+   "flags_per_run_sd": 0.0242
+  },
+  "BE warm+guess": {
+   "path": [
+    "fixed",
+    "plus_warm_guess@0.85",
+    "fixed",
+    "wheel_spin"
+   ],
+   "false_proven": 0.0842,
+   "false_proven_sd": 0.0047,
+   "proven_share": 0.3432,
+   "proven_share_sd": 0.0108,
+   "checks_to_proven": 3.959,
+   "checks_to_proven_sd": 0.0256,
+   "lapsed_share": 0.3351,
+   "lapsed_share_sd": 0.016,
+   "reached_goal": 0.4282,
+   "reached_goal_sd": 0.0048,
+   "truth_end": 0.667,
+   "truth_end_sd": 0.0014,
+   "flags_per_run": 1.8931,
+   "flags_per_run_sd": 0.0242
+  },
+  "D flat struggle": {
+   "path": [
+    "fixed",
+    "bar_plus_elo@0.85",
+    "fixed",
+    "flat"
+   ],
+   "false_proven": 0.0926,
+   "false_proven_sd": 0.0082,
+   "proven_share": 0.3658,
+   "proven_share_sd": 0.0082,
+   "checks_to_proven": 2.9496,
+   "checks_to_proven_sd": 0.0095,
+   "lapsed_share": 0.4044,
+   "lapsed_share_sd": 0.0257,
+   "reached_goal": 0.3901,
+   "reached_goal_sd": 0.0121,
+   "truth_end": 0.6569,
+   "truth_end_sd": 0.0027,
+   "flags_per_run": 3.2956,
+   "flags_per_run_sd": 0.0613
+  }
+ }
+}
