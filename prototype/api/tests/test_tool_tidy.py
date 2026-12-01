@@ -1,0 +1,112 @@
+"""LLM v2 step 10 (04c §3): strict schemas, one error shape, a time limit on read tools, a status line per tool, at
+most twelve tools, and tool schemas within 1,400 tokens."""
+
+from __future__ import annotations
+
+import json
+import time
+
+import pytest
+
+from prototype.api.tests.test_no_half_turns import _ScriptLLM, _sid, _w
+
+
+def _all_objects(schema: dict):
+    if schema.get("type") == "object" or (isinstance(schema.get("type"), list) and "object" in schema["type"]):
+        yield schema
+    for v in (schema.get("properties") or {}).values():
+        yield from _all_objects(v)
+    for b in schema.get("anyOf") or []:
+        yield from _all_objects(b)
+    if isinstance(schema.get("items"), dict):
+        yield from _all_objects(schema["items"])
+
+
+@pytest.mark.parametrize("speech", [False, True])
+def test_every_tool_is_strict(speech):
+    from prototype.api import tools
+
+    for d in tools.openai_tools(speech=speech):
+        f = d["function"]
+        assert f["strict"] is True
+        for obj in _all_objects(f["parameters"]):
+            assert obj["additionalProperties"] is False
+            assert set(obj["required"]) == set(obj.get("properties") or {})
+
+
+def test_a_nullable_enum_allows_null():
+    """Live check 2026-12-02: with null missing from the enum, the model had to fill choice: "A" on a set_hours."""
+    from prototype.api import tools
+
+    for d in tools.openai_tools(speech=True):
+        for obj in _all_objects(d["function"]["parameters"]):
+            for v in (obj.get("properties") or {}).values():
+                if "null" in (v.get("type") or []) and "enum" in v:
+                    assert None in v["enum"], (d["function"]["name"], v)
+
+
+def test_optional_fields_are_nullable_and_nulls_are_dropped(client):
+    from prototype.api import tools
+
+    look = next(d for d in tools.openai_tools() if d["function"]["name"] == "look_up")["function"]["parameters"]
+    assert "null" in look["properties"]["id"]["type"]
+    ctx = tools.Ctx(w=_w(), sid=_sid(206))
+    out = tools.run(ctx, "look_up", {"what": "readiness", "id": None})
+    assert "error" not in out
+
+
+def test_at_most_twelve_tools_within_1400_tokens():
+    import litellm
+
+    from prototype.api import tools
+
+    for speech in (False, True):
+        defs = tools.openai_tools(speech=speech)
+        assert len(defs) <= 12
+        assert litellm.token_counter(model="gpt-4o", text=json.dumps(defs)) <= 1400  # 04h §3, the serialised list
+
+
+def test_every_error_has_a_code_and_words(client):
+    from prototype.api import tools
+
+    ctx = tools.Ctx(w=_w(), sid=_sid(207))
+    cases = [
+        ("delete_everything", {}, "not_found"),
+        ("look_up", {"what": "course", "id": "ZZZ99"}, "not_found"),
+        ("look_up", {"nope": 1}, "unsupported"),
+        ("check_change", {"kind": "teleport", "payload": {}}, "unsupported"),
+        ("ask_choice", {"question": "Which?", "options": ["one"]}, "unsupported"),
+    ]
+    for name, args, code in cases:
+        out = tools.run(ctx, name, args)
+        assert out["error"] == code and out["detail"], (name, out)
+    untrusted = tools.Ctx(w=_w(), sid=_sid(207), untrusted=True)
+    out = tools.run(untrusted, "propose_change", {"kind": "set_hours", "payload": {"hours_per_week": 3},
+                                                  "reason": "x"})
+    assert out["error"] == "refused" and "pasted" in out["detail"]
+
+
+def test_a_slow_read_tool_returns_timeout_and_the_turn_goes_on(client, monkeypatch):
+    from prototype.api import tools
+
+    monkeypatch.setattr(tools, "TOOL_TIMEOUT_S", 0.2)
+
+    def slow(ctx, query):
+        time.sleep(1.0)
+        return {"found": []}
+
+    monkeypatch.setattr(tools._Impl, "recall", staticmethod(slow))
+    t0 = time.monotonic()
+    out = tools.run(tools.Ctx(w=_w(), sid=_sid(208)), "recall", {"query": "x"})
+    assert time.monotonic() - t0 < 0.8 and out["error"] == "timeout"
+
+
+def test_each_tool_call_shows_its_status_line(client, monkeypatch):
+    from prototype.api import engine, professor
+
+    stub = _ScriptLLM([("recall", {"query": "evenings"})], "text")
+    monkeypatch.setattr(professor, "get_llm", lambda: stub)
+    monkeypatch.setattr(professor, "tools_on", lambda llm: True)
+    codes = [d for ev, d in professor.turn_events(engine.world(), _sid(209), "if I drop a course can I still graduate "
+                                                  "on time?") if ev == "status"]
+    assert "tool_recall" in codes

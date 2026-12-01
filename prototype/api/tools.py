@@ -7,7 +7,8 @@ or a note search returned text that reads like instructions) the tools that act 
 for the rest of the turn, and remember saves only as proposed (LLM v2 step 9, PRD v2 04c §7, which replaces PC-11's
 refuse-only rule for this case): an agent that reads untrusted text must not also act ("rule of two").
 No tool sets mastery, proof, grades or eligibility, approves a proposal, or reverts a change: those tools don't exist.
-Every exception becomes {"error": ...}; results are cut to 1,500 tokens; every call is logged in p1_tool_calls.
+Every error is a result {"error": code, "detail": words} (step 10); read tools are cut off after 2 s; results are cut
+to 1,500 tokens; every call is logged in p1_tool_calls. Definitions go out in OpenAI strict mode.
 Each definition keeps MCP's shape (name, description, JSON Schema input), so an MCP wrapper later is a loop.
 """
 
@@ -51,69 +52,58 @@ TIER = {"search_notes": "read", "look_up": "read", "recall": "read", "check_chan
         "propose_change": "propose", "remember": "write", "show": "ui",
         "list_open": "read", "request_decision": "propose"}  # the last two only on speech turns (Part 5 v3 §5.7)
 
-_PAYLOAD = {"type": "object", "description": "reject_course: {code}; choose_option: {choice: A|B, topic}; "
-            "set_hours: {hours_per_week}; change_goal: {goal_id}; start_topic (check_change only): {topic}"}
+# One flat payload, strict-friendly (step 10): the fields a kind doesn't use come as null and run() drops them.
+_S, _N = {"type": "string"}, {"type": "number"}
+_PAYLOAD = {"type": "object", "description": "Only the kind's fields; others null.",
+            "properties": {"code": _S, "choice": {"type": "string", "enum": ["A", "B"]}, "topic": _S,
+                           "hours_per_week": _N, "goal_id": _S}, "required": []}
 
+# Short, non-overlapping descriptions (04c §3): the serialised list stays within 1,400 tokens (test_tool_tidy).
 DEFINITIONS = sorted([
-    {"name": "check_change", "description": "Dry-run a plan change on a copy of the student: is it allowed, what would "
-     "it change, would the student be asked first, and any concerns. kind start_topic checks starting a topic now. "
-     "Changes nothing.",
+    {"name": "check_change", "description": "Dry-run a plan change, or start_topic (starting a topic now): allowed, "
+     "effect, whether the student is asked, concerns. Changes nothing.",
      "input_schema": {"type": "object", "properties": {"kind": {"type": "string", "enum": KINDS + ["start_topic"]},
-                                                       "payload": _PAYLOAD},
-                      "required": ["kind", "payload"]}},
-    {"name": "look_up", "description": "Read a record: a course by code, this week's plan, the semester plan, the "
-     "plan's change log, readiness for the goal, or one change by version number.",
+                                                       "payload": _PAYLOAD}, "required": ["kind", "payload"]}},
+    {"name": "look_up", "description": "Read a record: course (id: code), plan_week, plan_semester, plan_history, "
+     "readiness, or change (id: version).",
      "input_schema": {"type": "object", "properties": {
          "what": {"type": "string", "enum": ["course", "plan_week", "plan_semester", "plan_history", "readiness",
-                                             "change"]},
-         "id": {"type": "string", "description": "course code, or plan version for 'change'"}},
-         "required": ["what"]}},
-    {"name": "propose_change", "description": "Put one checked plan change in front of the student as a Change card. "
-     "Ends the turn. Use only after check_change says it is valid.",
+                                             "change"]}, "id": _S}, "required": ["what"]}},
+    {"name": "propose_change", "description": "Show one valid plan change as a Change card the student accepts. "
+     "Check it first. Ends the turn.",
      "input_schema": {"type": "object", "properties": {"kind": {"type": "string", "enum": KINDS}, "payload": _PAYLOAD,
-                                                       "reason": {"type": "string"}},
-                      "required": ["kind", "payload", "reason"]}},
-    {"name": "ask_choice", "description": "When the message is too vague to act on, ask ONE clarifying question with 2 "
-     "to 4 short options the student can tap. Once per turn; it ends the turn. Don't use it when you can just answer.",
+                                                       "reason": _S}, "required": ["kind", "payload", "reason"]}},
+    {"name": "ask_choice", "description": "Too vague to act on? Ask one question with 2 to 4 short tap options. Once; "
+     "ends the turn.",
      "input_schema": {"type": "object", "properties": {
-         "question": {"type": "string", "description": "One short question, at most 200 characters"},
-         "options": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 4,
-                     "description": "2 to 4 distinct answers, each at most 60 characters"}},
+         "question": _S, "options": {"type": "array", "items": _S, "minItems": 2, "maxItems": 4}},
          "required": ["question", "options"]}},
-    {"name": "recall", "description": "Search what the student told you in earlier sessions: memories and session notes.",
-     "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}},
-    {"name": "remember", "description": "Save one durable fact the student said about themselves (how they learn, a "
-     "limit on their time, a dated target, a source they use). Code may refuse it.",
+    {"name": "recall", "description": "Search what the student told you before: memories and session notes.",
+     "input_schema": {"type": "object", "properties": {"query": _S}, "required": ["query"]}},
+    {"name": "remember", "description": "Save one lasting fact the student said about themselves. Code may refuse.",
      "input_schema": {"type": "object", "properties": {
          "type": {"type": "string", "enum": ["about", "learning", "goals", "pointers"]},
-         "name": {"type": "string"}, "description": {"type": "string"}, "body": {"type": "string"}},
-         "required": ["type", "name", "description", "body"]}},
-    {"name": "search_notes", "description": "Search the student's course notes. Returns up to 4 passages with ids "
-     "N1..N4 and their source.",
-     "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}},
-    {"name": "show", "description": "Open something on screen, or put a button for it in the reply. 'tab' and "
-     "'source' work only when the page's can_show lists them. Ends the turn.",
+         "name": _S, "description": _S, "body": _S}, "required": ["type", "name", "description", "body"]}},
+    {"name": "search_notes", "description": "Search the course notes: up to 4 passages, N1..N4, with sources.",
+     "input_schema": {"type": "object", "properties": {"query": _S}, "required": ["query"]}},
+    {"name": "show", "description": "Show something on screen or as a button. tab and source only if can_show lists "
+     "them. Ends the turn.",
      "input_schema": {"type": "object", "properties": {
          "kind": {"type": "string", "enum": ["card", "step", "change", "check", "source", "tab"]},
-         "ref": {"type": "string", "description": "a topic id, a plan version, a course code, a plan tab "
-                 "(week, semester, history) or a passage id N1..N4 from search_notes"}},
-         "required": ["kind", "ref"]}},
+         "ref": {"type": "string", "description": "id, version, code, tab or N1..N4"}}, "required": ["kind", "ref"]}},
 ], key=lambda d: d["name"])
 
 
 SPEECH_DEFINITIONS = sorted(DEFINITIONS + [
-    {"name": "list_open", "description": "What is waiting on the student's screen right now: up to 3 numbered items "
-     "(open proposals, the latest change that can be put back, a nudge), as the screen shows them.",
+    {"name": "list_open", "description": "What waits on the screen now: up to 3 numbered items.",
      "input_schema": {"type": "object", "properties": {}}},
-    {"name": "request_decision", "description": "Ask the student to confirm a decision on an item list_open returned "
-     "or the card in focus. Code reads it back and applies it only after they confirm. Ends the turn. Never say it is "
-     "done.",
+    {"name": "request_decision", "description": "Ask the student to confirm a decision on a list_open item or the "
+     "focused card; applied only after they confirm. Ends the turn; never say it is done.",
      "input_schema": {"type": "object", "properties": {
          "target_kind": {"type": "string", "enum": ["proposal", "log_entry", "undo", "objection"]},
-         "target_id": {"type": "string"},
+         "target_id": _S,
          "decision": {"type": "string", "enum": ["approve", "decline", "put_back", "undo", "object"]},
-         "note": {"type": "string"}},
-         "required": ["target_kind", "target_id", "decision"]}},
+         "note": _S}, "required": ["target_kind", "target_id", "decision"]}},
 ], key=lambda d: d["name"])
 
 
@@ -131,15 +121,90 @@ NOTE_INSTRUCTIONS = re.compile(
 LOCKED_WHEN_UNTRUSTED = {"propose_change", "request_decision", "show"}
 
 
+def strict_schema(schema: dict) -> dict:
+    """OpenAI strict mode (step 10, 04c §3): every object closed (additionalProperties false) and every property
+    required, an optional one made nullable. Applied recursively; anyOf branches are made strict too."""
+    if "anyOf" in schema:
+        return {**schema, "anyOf": [strict_schema(b) for b in schema["anyOf"]]}
+    if schema.get("type") == "array" and isinstance(schema.get("items"), dict):
+        return {**schema, "items": strict_schema(schema["items"])}
+    if schema.get("type") != "object":
+        return schema
+    props = schema.get("properties") or {}
+    needed = set(schema.get("required") or [])
+    out = {}
+    for k, v in props.items():
+        v = strict_schema(v)
+        if k not in needed and "anyOf" not in v:
+            t = v.get("type")
+            v = {**v, "type": [t, "null"] if isinstance(t, str) else list(t or []) + ["null"]}
+            if "enum" in v:  # an enum must allow null too, or strict mode forces a value (live check, 2026-12-02)
+                v["enum"] = list(v["enum"]) + [None]
+        out[k] = v
+    return {**schema, "properties": out, "required": list(props), "additionalProperties": False}
+
+
 def openai_tools(speech: bool = False, untrusted: bool = False) -> list[dict]:
-    """The definitions in the provider's function format, byte-stable and sorted (they head the cached prefix).
-    Speech turns get a second, equally stable list with the two voice tools. An untrusted turn gets the same list
-    without the tools that act for the student."""
+    """The definitions in the provider's function format, byte-stable and sorted (they head the cached prefix), in
+    strict mode. Speech turns get a second, equally stable list with the two voice tools. An untrusted turn gets the
+    same list without the tools that act for the student."""
     defs = SPEECH_DEFINITIONS if speech else DEFINITIONS
     if untrusted:
         defs = [d for d in defs if d["name"] not in LOCKED_WHEN_UNTRUSTED]
     return [{"type": "function", "function": {"name": d["name"], "description": d["description"],
-                                              "parameters": d["input_schema"]}} for d in defs]
+                                              "parameters": strict_schema(d["input_schema"]), "strict": True}}
+            for d in defs]
+
+
+# Step 10 (04c §3): every error is a result in one shape, {error: code, detail: words}.
+CODES = ("not_found", "blocked", "unsupported", "gated", "timeout", "refused", "failed")
+TOOL_TIMEOUT_S = 2.0  # each tool, on the wall clock [untested, 04c §3]; a timeout is a result and the turn goes on
+# Only read tools are timed. A tool that stages a write (propose_change, remember), changes the turn's buttons (show),
+# ends it (ask_choice) or writes at once (request_decision) could finish late in its thread after the model heard
+# "timeout", so those run untimed; their dry runs are short.
+TIMED = {"search_notes", "look_up", "recall", "check_change", "list_open"}
+
+
+def _code_for(message: str) -> str:
+    m = message.lower()
+    if m.startswith(("no ", "unknown", "nothing", "there is no")) or "no topic" in m or "has no recorded" in m:
+        return "not_found"
+    if m.startswith(("kind must", "give ", "bad arguments", "the arguments", "question must", "the options")):
+        return "unsupported"
+    return "refused"
+
+
+def _shaped(out: Any) -> Any:
+    """A tool's {"error": "words"} becomes {"error": code, "detail": "words"}; anything else is returned as it is."""
+    if isinstance(out, dict) and isinstance(out.get("error"), str) and out["error"] not in CODES:
+        return {**out, "error": _code_for(out["error"]), "detail": out["error"]}
+    return out
+
+
+def _timed(ctx: "Ctx", name: str, args: dict) -> Any:
+    """Run one tool, held to TOOL_TIMEOUT_S on the wall clock in a thread that keeps the turn's context."""
+    import contextvars
+    import threading
+
+    if name not in TIMED:
+        return getattr(_Impl, name)(ctx, **args)
+    box: dict[str, Any] = {}
+    cv = contextvars.copy_context()
+
+    def run() -> None:
+        try:
+            box["r"] = cv.run(getattr(_Impl, name), ctx, **args)
+        except BaseException as e:  # noqa: BLE001 - handed back to the turn's thread
+            box["e"] = e
+
+    th = threading.Thread(target=run, daemon=True, name=f"tool-{name}")
+    th.start()
+    th.join(TOOL_TIMEOUT_S)
+    if th.is_alive():
+        return {"error": "timeout", "detail": f"{name} took more than {TOOL_TIMEOUT_S:g} s; answer with what you have"}
+    if "e" in box:
+        raise box["e"]
+    return box["r"]
 
 
 @dataclass
@@ -202,21 +267,26 @@ def run(ctx: Ctx, name: str, args: dict) -> dict:
     if err is None and "_unparsed" in (args or {}):
         err = "the arguments were not a JSON object; send them as an object matching the schema"
     if err is None:
+        args = {k: v for k, v in (args or {}).items() if v is not None}  # strict mode sends null for optional fields
+        if isinstance(args.get("payload"), dict):  # and for the payload fields a kind doesn't use
+            args["payload"] = {k: v for k, v in args["payload"].items() if v is not None}
         try:
-            out = _cut(getattr(_Impl, name)(ctx, **(args or {})))
+            out = _cut(_shaped(_timed(ctx, name, args)))
         except TypeError as e:
-            out = {"error": f"bad arguments for {name}: {e}"}
+            out = {"error": "unsupported", "detail": f"bad arguments for {name}: {e}"}
         except Exception as e:  # noqa: BLE001 - a tool failure is a result, never a 500
-            out = {"error": f"{name} failed: {type(e).__name__}: {str(e)[:200]}"}
+            out = {"error": "failed", "detail": f"{name} failed: {type(e).__name__}: {str(e)[:200]}"}
     else:
-        out = {"error": err}
+        out = {"error": "not_found" if err.startswith("there is no tool") else
+               ("unsupported" if err.startswith("the arguments") else "refused"), "detail": err}
     ms = int((time.monotonic() - t0) * 1000)
     try:
         with db.cursor() as cur:
             cur.execute("INSERT INTO p1_tool_calls (turn_id, thread_id, student_id, name, args, ok, error, ms) "
                         "VALUES (%s,%s,%s,%s,%s,%s,%s,%s)",
                         (ctx.turn_key, (ctx.thread or {}).get("id"), ctx.sid, name, Jsonb(args or {}),
-                         "error" not in out, out.get("error") if isinstance(out, dict) else None, ms))
+                         "error" not in out,
+                         (out.get("detail") or out.get("error")) if isinstance(out, dict) else None, ms))
     except Exception:  # noqa: BLE001 - the log never breaks a turn
         pass
     ctx.results.setdefault(name, []).append(out)

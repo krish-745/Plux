@@ -30,7 +30,7 @@ def test_ask_choice_checks_its_options_and_allows_one_per_turn(client):
     ok = tools.run(ctx, "ask_choice", CHOICE)
     assert ok == {"asked": True} and ctx.ended and ctx.choice["options"] == CHOICE["options"]
     again = tools.run(ctx, "ask_choice", CHOICE)
-    assert "error" in again and "one question" in again["error"]
+    assert again["error"] == "refused" and "one question" in again["detail"]
 
 
 def _turn(client, monkeypatch, stub, text, **body):

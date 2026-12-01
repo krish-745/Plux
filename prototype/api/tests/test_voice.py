@@ -279,9 +279,9 @@ def test_request_decision_refuses_an_item_not_on_screen_and_untrusted_turns(clie
     assert out.get("say_tpl") == "voice.not_on_screen"
     ctx = tools.Ctx(w=w, sid=sid, untrusted=True, modality="speech")
     assert "pasted" in tools.run(ctx, "request_decision", {"target_kind": "proposal", "target_id": "1",
-                                                            "decision": "approve"})["error"]
+                                                            "decision": "approve"})["detail"]
     text_ctx = tools.Ctx(w=w, sid=sid)
-    assert "no tool called" in tools.run(text_ctx, "list_open", {})["error"]  # voice tools are speech-only
+    assert "no tool called" in tools.run(text_ctx, "list_open", {})["detail"]  # voice tools are speech-only
 
 
 def test_the_tap_path_confirms_a_pending_row(client):

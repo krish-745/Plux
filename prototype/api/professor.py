@@ -830,6 +830,8 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
             if calls_made >= LOOP_MAX_TOOLS:
                 res = {"error": "tool limit for this turn reached; answer with what you have"}
             else:
+                if c["name"] != "ask_choice":  # step 10: one status line per tool while it runs (the card is the
+                    yield ("status", f"tool_{c['name']}")  # ask_choice line)
                 res = tools.run(ctx, c["name"], c["arguments"])
                 calls_made += 1
             msgs.append({"role": "tool", "tool_call_id": c["id"], "content": json.dumps(res, default=str)[:6000]})

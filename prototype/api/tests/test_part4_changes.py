@@ -221,10 +221,10 @@ def test_tools_refuse_non_read_calls_on_untrusted_turns_and_never_raise(client):
     w = _w()
     ctx = tools.Ctx(w=w, sid=_sid(82), untrusted=True)
     assert "pasted" in tools.run(ctx, "propose_change", {"kind": "set_hours", "payload": {"hours_per_week": 3},
-                                                         "reason": "x"})["error"]
-    assert "no tool called" in tools.run(ctx, "delete_everything", {})["error"]
-    assert "bad arguments" in tools.run(ctx, "look_up", {"nope": 1})["error"]
-    assert "JSON object" in tools.run(ctx, "recall", {"_unparsed": "x"})["error"]
+                                                         "reason": "x"})["detail"]
+    assert "no tool called" in tools.run(ctx, "delete_everything", {})["detail"]
+    assert "bad arguments" in tools.run(ctx, "look_up", {"nope": 1})["detail"]
+    assert "JSON object" in tools.run(ctx, "recall", {"_unparsed": "x"})["detail"]
     ok = tools.run(ctx, "look_up", {"what": "readiness"})
     assert "error" not in ok
     with db.cursor() as cur:
