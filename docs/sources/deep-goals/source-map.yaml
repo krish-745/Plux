@@ -277,6 +277,21 @@ sources:
     method: D
     effort_h: 2
     risk: low
+  govuk_making_prototypes:
+    title: "Making prototypes"
+    publisher: Government Digital Service
+    url: https://www.gov.uk/service-manual/design/making-prototypes
+    licence: Open Government Licence v3.0
+    status: ship
+    verified_by: page
+    format: HTML
+    items: 1
+    answers: n/a
+    available: yes
+    method: D
+    effort_h: 0.2
+    risk: low
+    note: "Text-only learning note with attribution and a source snapshot hash at learn/first-version.md."
   eighteenf_methods:
     title: "18F Methods / 18F Guides"
     publisher: GSA 18F
@@ -1119,7 +1134,7 @@ goals:
     size_days: 4
     cards:
       visual_hierarchy:    {state: existing, learn: [material3, govuk_design_system], prove: [planted_screens], studio: [M12], proof: known}
-      layout_spacing:      {state: existing, learn: [material3], prove: [planted_screens], studio: [M12], proof: code}
+      layout_spacing:      {state: existing, learn: [govuk_design_system, material3], prove: [planted_screens], studio: [M12], proof: code}
       colour_contrast:     {state: existing, learn: [wcag22], prove: [planted_screens, design_mcq], studio: [M12], proof: code}
       laws_of_ux:          {state: existing, learn: [laws_of_ux, nng_heuristics], prove: [design_mcq], proof: code}
       usability_testing:   {state: existing, learn: [govuk_service_manual_research, eighteenf_methods], prove: [research_plans, planted_screens], studio: [M13], proof: known}
@@ -1128,7 +1143,7 @@ goals:
       case_study:          {state: existing, learn: [ocw_tech_comm, govuk_service_manual_research], links: [openstax_writing_guide], prove: [viva_briefs], studio: [M8], proof: kappa}
       design_critique:     {state: existing, learn: [nng_heuristics, uicrit], prove: [planted_screens], studio: [M13], proof: known, note: "recall vs the planted list; severity stays kappa-gated"}
       customer_interviews: {state: existing, learn: [govuk_service_manual_research], prove: [interview_scripts, sim_customers], studio: [M17], proof: known}
-      framing_a_problem:     {state: existing, learn: [eighteenf_methods], prove: [decision_cases], studio: [M18], proof: kappa}
+      framing_a_problem:     {state: existing, learn: [govuk_service_manual_research, eighteenf_methods], prove: [decision_cases], studio: [M18], proof: kappa}
       prototyping:         {state: existing, learn: [govuk_design_system], prove: [flows], studio: [M14], proof: code}
       d_ux_research:       {state: proposed, subskills: [planning, recruiting, synthesis, research ops], learn: [govuk_service_manual_research, eighteenf_methods], prove: [research_plans, design_mcq], proof: known}
       d_accessibility:     {state: proposed, subskills: [contrast, target size, focus order, error identification], learn: [wcag22, wai_easy_checks, act_rules], prove: [design_mcq, planted_screens], studio: [M12], proof: code}
@@ -1141,7 +1156,7 @@ goals:
     size_days: "3 to 4"
     cards:
       framing_a_problem:     {state: existing, learn: [ocw_15_390, steve_blank], links: [openstax_entrepreneurship], prove: [decision_cases], studio: [M18], proof: kappa}
-      customer_interviews: {state: existing, learn: [steve_blank, yc_library], prove: [interview_scripts, sim_customers], studio: [M17], proof: known}
+      customer_interviews: {state: existing, learn: [govuk_service_manual_research, steve_blank, yc_library], prove: [interview_scripts, sim_customers], studio: [M17], proof: known}
       picking_a_segment:     {state: existing, learn: [ocw_15_390], links: [openstax_entrepreneurship], prove: [sim_customers, decision_cases], proof: known}
       metrics:             {state: existing, learn: [yc_library, ocw_15_390], links: [openstax_entrepreneurship], prove: [numbers_cases], studio: [M16], proof: code}
       prioritising:        {state: existing, learn: [ocw_15_390], links: [openstax_entrepreneurship], prove: [numbers_cases, decision_cases], proof: code}
@@ -1149,7 +1164,7 @@ goals:
       unit_economics:      {state: existing, subskills: [CAC, LTV, payback, runway, pricing], learn: [ocw_15_401, ocw_15_390], links: [openstax_principles_finance], prove: [numbers_cases], studio: [M16], proof: code}
       getting_users:       {state: existing, learn: [paul_graham_essays, yc_library], prove: [numbers_cases], proof: code, note: "funnel and channel maths"}
       pitching:            {state: existing, learn: [yc_library, cs183b], prove: [pitch_panel], studio: [M19], proof: kappa, note: "Practised only by design"}
-      first_version:       {state: existing, learn: [yc_library], prove: [viva_briefs], studio: [M8], proof: viva}
+      first_version:       {state: existing, learn: [govuk_making_prototypes, yc_library], prove: [viva_briefs], studio: [M8], proof: viva}
       mock_investor_round: {state: existing, learn: [yc_library], prove: [pitch_panel], studio: [M19], proof: kappa}
       f_market_sizing:     {state: proposed, subskills: [top-down, bottom-up, TAM SAM SOM], learn: [ocw_15_390, open_market_data, notes_estimation], links: [openstax_entrepreneurship], prove: [fam_estimation, numbers_cases], studio: [M16], proof: code}
     mock: {name: "Founder day", spec: "15-min numbers case, hidden-fact customer interview, 3-min pitch", from: [numbers_cases, sim_customers]}
@@ -1191,7 +1206,7 @@ verdict:
 budget:
   quant:          {collect_h: 17.7, gen_items: 435, person_items: 0,   size_days: 3}
   designer:       {collect_h: 17.1, gen_items: 242, person_items: 92,  size_days: 4}
-  founder:        {collect_h: 13.6, gen_items: 182, person_items: 70,  size_days: "3 to 4"}
+  founder:        {collect_h: 15.8, gen_items: 182, person_items: 70,  size_days: "3 to 4"}
   upsc:           {collect_h: 18.0, gen_items: 555, person_items: 100, size_days: 3}
   higher_studies: {collect_h: 19.2, gen_items: 125, person_items: 50,  size_days: 3}
 fit_before_6_dec: >-
@@ -1202,8 +1217,8 @@ fit_before_6_dec: >-
   Practised either way, so no verdict changes.
 
 totals:
-  sources: 68
-  by_status: {ship: 12, ship_nc: 7, verify: 14, link: 29, not_usable: 6}
+  sources: 69
+  by_status: {ship: 13, ship_nc: 7, verify: 14, link: 29, not_usable: 6}
   gen_items: "1,397 fixed items, plus 30 notes we write, the mental-maths generator, the market-making engine, 3 quant forms and 3 GATE forms"
   needs_a_person: "312 labels or checks; 0 permission asks"
   missing: "0 cards without a learn source and a prove source or spec. 14 sources are verify (not downloadable until a person reads the licence). 10 card entries have only viva or rubric proof by design (they count as Practised): designer design_tool, case_study, framing_a_problem; founder framing_a_problem, pitching, first_version, mock_investor_round; upsc u_mains_writing, u_interview; higher_studies h_research_and_sop"

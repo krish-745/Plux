@@ -44,8 +44,8 @@ Per card: learn / prove / mock rows and their state. GEN = generated from the sp
   - learn: material3 [STOPPED: JS shell], govuk_design_system [collected]
   - prove: GEN:planted_screens
   - mock: -
-- **layout_spacing** **GAP: no collected learn row**
-  - learn: material3 [STOPPED: JS shell]
+- **layout_spacing**
+  - learn: govuk_design_system [collected, Spacing], material3 [STOPPED: JS shell]
   - prove: GEN:planted_screens
   - mock: -
 - **colour_contrast**
@@ -80,8 +80,8 @@ Per card: learn / prove / mock rows and their state. GEN = generated from the sp
   - learn: govuk_service_manual_research [collected]
   - prove: GEN:interview_scripts, GEN:sim_customers
   - mock: -
-- **framing_a_problem** **GAP: no collected learn row**
-  - learn: eighteenf_methods [verify: not downloaded]
+- **framing_a_problem**
+  - learn: govuk_service_manual_research [collected, Learning about users and their needs], eighteenf_methods [verify: not downloaded]
   - prove: GEN:decision_cases
   - mock: -
 - **prototyping**
@@ -107,8 +107,8 @@ Per card: learn / prove / mock rows and their state. GEN = generated from the sp
   - learn: ocw_15_390 [collected], steve_blank [link ok]
   - prove: GEN:decision_cases
   - mock: -
-- **customer_interviews** **GAP: no collected learn row**
-  - learn: steve_blank [link ok], yc_library [link ok]
+- **customer_interviews**
+  - learn: govuk_service_manual_research [collected, Using in-depth interviews], steve_blank [link ok], yc_library [link ok]
   - prove: GEN:interview_scripts, GEN:sim_customers
   - mock: -
 - **picking_a_segment**
@@ -139,8 +139,8 @@ Per card: learn / prove / mock rows and their state. GEN = generated from the sp
   - learn: yc_library [link ok], cs183b [verify: not downloaded]
   - prove: GEN:pitch_panel
   - mock: -
-- **first_version** **GAP: no collected learn row**
-  - learn: yc_library [link ok]
+- **first_version**
+  - learn: govuk_making_prototypes [collected], yc_library [link ok] · [First-version learning note](learn/first-version.md)
   - prove: GEN:viva_briefs
   - mock: -
 - **mock_investor_round** **GAP: no collected learn row**
@@ -186,6 +186,16 @@ Per card: learn / prove / mock rows and their state. GEN = generated from the sp
   - prove: GEN:sop_prompts, GEN:roleplay_briefs
   - mock: -
 
+## Reused learning sources verified on 2026-12-01
+
+These three source mappings use the existing collection at `d7f472e0`. Each SHA-256 identifies the cleaned file in that collection. Content is available under the Open Government Licence v3.0. The source mapping establishes availability in the corpus and leaves app serving and proof status to their respective checks.
+
+| Card | Source section | Collected file | SHA-256 |
+| --- | --- | --- | --- |
+| Designer · Layout spacing | [Spacing, responsive and static spacing](https://design-system.service.gov.uk/styles/spacing/) | `govuk_design_system/styles_spacing.md` | `8bc00c8def31eabd27d5e25fabc914ec020c0327ba041324e924d007b844d408` |
+| Designer · Framing a problem | [Learning about users and their needs, identify which needs to meet](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs) | `govuk_service_manual_research/start-by-learning-user-needs.md` | `4d8be4f7b6ac670b219415c4bc60c817075506e07923ca534321fea90ab29c44` |
+| Founder · Customer interviews | [Using in-depth interviews, plan and design the interview](https://www.gov.uk/service-manual/user-research/using-in-depth-interviews) | `govuk_service_manual_research/using-in-depth-interviews.md` | `bdd9e33f224bbd45d6291db09f275ca7d102b86cba2b0b9dfdcbbf33c20dd693` |
+
 ## Needs a person
 - The 14 verify rows (never downloaded): grinstead_snell, stat110, wai_easy_checks, act_rules, eighteenf_methods, ocw_ui_design, zenodo_heuristic_eval, ubc_open_cases, cs183b, open_market_data, pib, constitution_text, indiabudget, ocw_tech_comm. The 3 not_usable rows stay out.
 - Hand-pick candidates: see logs/candidates.md (Wikipedia GS ~39, company histories 10, NPTEL 6, quant 8). All unverified.
@@ -205,4 +215,4 @@ Per card: learn / prove / mock rows and their state. GEN = generated from the sp
 - No Method H for ocw_15_401 / 15_390 / 6_042j (no solutions in what was collected).
 
 ## Where the data is
-All collected files, the manifest, link records, the excluded log and the 593 exercises are on the data-only branch `wbs/3.4-t041-corpus` (under `corpus/deep-goals/`). It shares no history with main: do not merge it. Several sources are non-commercial and course files may name staff, so scrub before anything ships (docs/anonymity.md).
+The 2026-11-30 collection, the manifest, link records, the excluded log and the 593 exercises are on the data-only branch `wbs/3.4-t041-corpus` (under `corpus/deep-goals/`). It shares no history with main: do not merge it. Several sources are non-commercial and course files may name staff, so scrub before anything ships (docs/anonymity.md).
