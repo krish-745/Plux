@@ -27,6 +27,14 @@ Added in 6.4 (audit 1 Dec, §5 leaks):
   before the cache key and the log, so the lab shows what was sent;
 - a parameter LiteLLM says the model doesn't take (and so drops, drop_params) and a reply with no known cost are
   counted in `degraded`, never silent.
+Added for T008 (1 Dec, one gateway):
+- every call names a call type from the registry (`registry.py`); an unregistered one is refused with no provider
+  call. The registry also says which call types may be cached (never a chat turn or an aside);
+- a cached answer is private to its student: the same prompt for another student is a miss;
+- a breaker per model (`breaker.py`): 5 failed calls in 60 s and calls fail at once for 30 s, then one probe call;
+- no key, no call: with no API key for the model's provider, nothing is sent (no failed request at boot, PS egress);
+  every caller falls back to its code path;
+- embeddings have no listed price on OpenRouter, so their missing cost is not counted as degraded.
 """
 
 from __future__ import annotations
@@ -49,12 +57,19 @@ from app import tracing  # noqa: E402
 
 from ..config import EFFORTS, DoorSettings  # noqa: E402
 from .fake import fake_json_dict, fake_text  # noqa: E402
-from . import redact  # noqa: E402
+from . import redact, registry  # noqa: E402
+from .breaker import Breaker  # noqa: E402
+from .breaker import refusal as breaker_refusal  # noqa: E402
 from .slots import limited  # noqa: E402
 from .store import Store, now_iso  # noqa: E402
 
 RETRYABLE = ("RateLimitError", "Timeout", "ServiceUnavailableError", "InternalServerError", "APIConnectionError")
 MAX_BACKOFF_S = 30.0
+# The env var LiteLLM reads a provider's key from, by the model's first path part. A provider not listed here (a local
+# server, or one set through LLM_API_BASE) is never blocked for want of a key.
+PROVIDER_KEYS = {"openrouter": ("OPENROUTER_API_KEY",), "openai": ("OPENAI_API_KEY",),
+                 "anthropic": ("ANTHROPIC_API_KEY",), "azure": ("AZURE_API_KEY",), "gemini": ("GEMINI_API_KEY",)}
+NO_KEY = "No API key for this model's provider (set LLM_API_KEY); no call was made."
 
 # The effort the student picked for this request (None = the server default). Set by the chat route.
 _effort_override: contextvars.ContextVar[str | None] = contextvars.ContextVar("effort_override", default=None)
@@ -184,6 +199,48 @@ class ModelDoor:
         self.store = store
         self._completion = completion_fn
         self._sleep = sleep_fn
+        self.breaker = Breaker()
+
+    # -- T008 gates -------------------------------------------------------------------------------
+    def cache_ok(self, call_type: str, use_cache: bool | None) -> bool:
+        """The caller's explicit choice, else LLM_CACHE and the registry's rule for this call type."""
+        if use_cache is not None:
+            return use_cache
+        spec = registry.get(call_type)
+        return bool(self.s.llm_cache and spec is not None and spec.cache)
+
+    def unregistered(self, call_type: str) -> str | None:
+        if registry.get(call_type) is not None:
+            return None
+        _degraded("door", f"unregistered:{call_type}")
+        return registry.refusal(call_type)
+
+    def needs_key(self, model: str) -> bool:
+        """True when a real provider call would go out with no key. A stand-in completion (tests) or an explicit
+        LLM_API_BASE (a local server) never needs one."""
+        if self._completion is not None or self.s.llm_api_key or self.s.llm_api_base or not model:
+            return False
+        envs = PROVIDER_KEYS.get(model.split("/", 1)[0])
+        return bool(envs) and not any(os.environ.get(e) for e in envs)
+
+    def provider_gate(self, model: str) -> str | None:
+        """Checked just before a real provider call: a key, and a closed (or half-open) breaker."""
+        if self.needs_key(model):
+            _degraded("door", "no_key")
+            return NO_KEY
+        if not self.breaker.allow(model):
+            _degraded("door", f"breaker_open:{model}")
+            return breaker_refusal(model)
+        return None
+
+    def provider_result(self, model: str, ok: bool, error: str | None = None) -> None:
+        """Feed the breaker. A busy slot is ours, not the provider's, so it never counts."""
+        if ok:
+            self.breaker.success(model)
+        elif (error or "").startswith("Busy"):
+            return
+        elif self.breaker.failure(model):
+            _degraded("door", f"breaker_opened:{model}")
 
     # -- public --------------------------------------------------------------------------------
     def complete_text(self, *, call_type: str, system: str, user: str, model: str | None = None,
@@ -216,10 +273,13 @@ class ModelDoor:
         Never raises. Fake mode asks for no tool, so a fake loop ends at once."""
         messages = _redacted_messages(call_type, messages)
         effort = self.effort_for(call_type)
-        use_cache = self.s.llm_cache if use_cache is None else use_cache
+        use_cache = self.cache_ok(call_type, use_cache)
         use_fake = self.s.llm_fake if fake is None else fake
         chosen, note = self.model_for(call_type, model)
         system, user = flatten_for_log(messages)
+        why = self.unregistered(call_type)
+        if why:
+            return self._fail(call_type, chosen or "(none)", effort, system, user, why, note), []
         if not use_fake:
             if not chosen:
                 return self._fail(call_type, "(none)", effort, system, user, "No model set. Set LLM_MODEL.", note), []
@@ -228,7 +288,7 @@ class ModelDoor:
                                   f"Model '{chosen}' isn't in the allowed list (LLM_MODEL / LLM_MODELS).", note), []
         chosen = chosen or "fake"
         tools_hash = hashlib.sha256(json.dumps(tools, sort_keys=True).encode("utf-8")).hexdigest()[:16]
-        key = cache_key_messages(chosen, messages, "tools", use_fake, effort, tools_hash)
+        key = _scoped(cache_key_messages(chosen, messages, "tools", use_fake, effort, tools_hash), call_type)
         if use_cache:
             hit = self.store.cache_get(key)
             if hit:
@@ -244,7 +304,7 @@ class ModelDoor:
             text, tin, tout = fake_text(chosen, system, user)
             return self._log(call_type, chosen, effort, system, user, text, None, True, None, 0, tin, tout, None, 0.0,
                              False, True, 1, "stop", note), []
-        capped = self.cap_error()
+        capped = self.cap_error() or self.provider_gate(chosen)
         if capped:
             return self._fail(call_type, chosen, effort, system, user, capped, note), []
         kwargs = self._kwargs(chosen, system, user, None, None, effort, messages=messages)
@@ -277,7 +337,9 @@ class ModelDoor:
                 r = self._log(call_type, chosen, effort, system, user, text, thinking_of(choice.message), True, None,
                               ms, tin, tout, reasoning_tokens_of(resp), cost, False, False, attempts, finish, note,
                               cache_read=cache_read_of(resp))
+                self.provider_result(chosen, True)
                 return r, calls
+        self.provider_result(chosen, False, last_error)
         ms = int((time.monotonic() - started) * 1000)
         return self._log(call_type, chosen, effort, system, user, "", None, False, last_error, ms, None, None, None,
                          None, False, False, attempts, None, note), []
@@ -288,7 +350,7 @@ class ModelDoor:
         stops early). Retries only before the first piece. A cache hit yields the stored text once; fake mode yields
         a fixed reply in three pieces."""
         return StreamCall(self, call_type, _redacted_messages(call_type, messages), model,
-                          self.s.llm_cache if use_cache is None else use_cache, fake)
+                          self.cache_ok(call_type, use_cache), fake)
 
     def embed(self, texts: list[str], call_type: str = "embed_rows", student_id: str | None = None,
               timeout_s: float = 10.0, max_chars: int = 2000) -> "EmbedResult | None":
@@ -304,6 +366,11 @@ class ModelDoor:
         token = _call_meta.set({**(_call_meta.get() or {}), **({"student_id": student_id} if student_id else {})})
         try:
             started = time.monotonic()
+            why = self.unregistered(call_type)
+            if why:
+                self._log(call_type, ms.embedding_model or "(none)", "", "", digest, "", None, False, why, 0, None,
+                          None, None, None, False, bool(self.s.llm_fake), 0, None)
+                return None
             if self.s.llm_fake:
                 vecs = [fake_vector(t) for t in texts]
                 self._log(call_type, "fake@256", "", "", digest, "", None, True, None, 0,
@@ -312,6 +379,11 @@ class ModelDoor:
             if not ms.embedding_model:
                 return None
             if ms.embed_daily_cap and self.store.embed_calls_today() >= ms.embed_daily_cap:
+                return None
+            gate = self.provider_gate(ms.embedding_model)
+            if gate:
+                self._log(call_type, ms.embedding_model, "", "", digest, "", None, False, gate, 0, None, None, None,
+                          None, False, False, 0, None)
                 return None
             kw: dict[str, Any] = {"model": ms.embedding_model, "input": texts, "timeout": timeout_s,
                                   "dimensions": ms.embedding_dim}
@@ -325,10 +397,13 @@ class ModelDoor:
                 resp = litellm.embedding(**kw)
                 vecs = [normalise(list(_get(d, "embedding"))) for d in (_get(resp, "data") or [])]
             except Exception as e:  # noqa: BLE001
+                err = f"{type(e).__name__}: {str(e)[:300]}"
+                self.provider_result(ms.embedding_model, False, err)
                 self._log(call_type, ms.embedding_model, "", "", digest, "", None, False,
-                          f"{type(e).__name__}: {str(e)[:300]}", int((time.monotonic() - started) * 1000), None, None,
+                          err, int((time.monotonic() - started) * 1000), None, None,
                           None, None, False, False, 1, None)
                 return None
+            self.provider_result(ms.embedding_model, True)
             if len(vecs) != len(texts) or not vecs or not vecs[0]:
                 return None
             if ms.embedding_dim and any(len(v) != ms.embedding_dim for v in vecs):
@@ -397,7 +472,7 @@ class ModelDoor:
         with tracing.observe(f"llm.{call_type}", as_type="generation", model=self.model_for(call_type, model)[0] or None,
                              input=_messages_in(system, user), metadata=meta, model_parameters=params) as gen:
             result = self._call(call_type=call_type, system=system, user=user, model=model, effort=effort,
-                                use_cache=self.s.llm_cache if use_cache is None else use_cache, fake=fake,
+                                use_cache=self.cache_ok(call_type, use_cache), fake=fake,
                                 schema=schema, name=name, messages=messages)
             parsed = None
             if schema is not None and result.ok:
@@ -416,6 +491,9 @@ class ModelDoor:
               messages: list[dict] | None = None) -> CallResult:
         use_fake = self.s.llm_fake if fake is None else fake
         chosen, note = self.model_for(call_type, model)
+        why = self.unregistered(call_type)
+        if why:
+            return self._fail(call_type, chosen or "(none)", effort, system, user, why, note)
         if not use_fake:
             if not chosen:
                 return self._fail(call_type, "(none)", effort, system, user, "No model set. Set LLM_MODEL.", note)
@@ -424,8 +502,8 @@ class ModelDoor:
                                   f"Model '{chosen}' isn't in the allowed list (LLM_MODEL / LLM_MODELS).", note)
         chosen = chosen or "fake"
 
-        key = (cache_key_messages(chosen, messages, name, use_fake, effort) if messages is not None
-               else cache_key(chosen, system, user, name, use_fake, effort))
+        key = _scoped(cache_key_messages(chosen, messages, name, use_fake, effort) if messages is not None
+                      else cache_key(chosen, system, user, name, use_fake, effort), call_type)
         if use_cache:
             hit = self.store.cache_get(key)
             if hit:
@@ -446,7 +524,7 @@ class ModelDoor:
             return self._log(call_type, chosen, effort, system, user, text, None, True, None, ms, tin, tout, None,
                              0.0, False, True, 1, "stop", note)
 
-        capped = self.cap_error()
+        capped = self.cap_error() or self.provider_gate(chosen)
         if capped:
             return self._fail(call_type, chosen, effort, system, user, capped, note)
 
@@ -498,8 +576,10 @@ class ModelDoor:
                 cost = cost_of(resp)
                 if use_cache and text and finish != "length":
                     self.store.cache_put(key, model, text, tin, tout, cost, thinking, rtok, _student_of_call())
+                self.provider_result(model, True)
                 return self._log(call_type, model, effort, system, user, text, thinking, True, None, ms, tin, tout,
                                  rtok, cost, False, False, attempts, finish, note, cache_read=cache_read_of(resp))
+        self.provider_result(model, False, last_error)
         ms = int((time.monotonic() - started) * 1000)
         return self._log(call_type, model, effort, system, user, "", None, False, last_error, ms, None, None, None,
                          None, False, False, attempts, None, note)
@@ -554,7 +634,8 @@ class ModelDoor:
         req = _request.get()
         meta = _call_meta.get() or {}
         kind = error_kind_of(error) if not ok else None
-        if ok and not cached and not fake and cost is None and model != "fake":
+        spec = registry.get(call_type)
+        if ok and not cached and not fake and cost is None and model != "fake" and not (spec and spec.kind == "embed"):
             _degraded("cost", f"unknown:{model}")  # kept as None (no made-up price), but counted (audit P8)
         est = meta.get("est_tokens")
         if ok and not cached and not fake and tin and est:
@@ -699,6 +780,16 @@ def _student_of_call() -> str | None:
     return meta.get("student_id") or (req.student_id if req else None)
 
 
+def _scoped(key: str, call_type: str) -> str:
+    """A cache key private to the student the call is for, when the call type is student-scoped (registry): the same
+    prompt for another student is a miss. Calls with no student (admin, the probe) keep the shared key."""
+    spec = registry.get(call_type)
+    sid = _student_of_call()
+    if spec is not None and spec.scope == "student" and sid:
+        return hashlib.sha256(f"{key}|student:{sid}".encode("utf-8")).hexdigest()
+    return key
+
+
 def flatten_for_log(messages: list[dict]) -> tuple[str, str]:
     """(system text, the rest as JSON) for the call log and the trace, from a message list."""
     sys_parts, rest = [], []
@@ -798,6 +889,10 @@ class StreamCall:
         use_fake = s.llm_fake if self.fake is None else self.fake
         chosen, note = d.model_for(self.call_type, self.model)
         system, user = flatten_for_log(self.messages)
+        why = d.unregistered(self.call_type)
+        if why:
+            self.result = d._fail(self.call_type, chosen or "(none)", effort, system, user, why, note)
+            return
         if not use_fake:
             if not chosen:
                 self.result = d._fail(self.call_type, "(none)", effort, system, user, "No model set. Set LLM_MODEL.", note)
@@ -807,7 +902,7 @@ class StreamCall:
                                       f"Model '{chosen}' isn't in the allowed list (LLM_MODEL / LLM_MODELS).", note)
                 return
         chosen = chosen or "fake"
-        key = cache_key_messages(chosen, self.messages, None, use_fake, effort)
+        key = _scoped(cache_key_messages(chosen, self.messages, None, use_fake, effort), self.call_type)
         if self.use_cache:
             hit = d.store.cache_get(key)
             if hit:
@@ -833,7 +928,7 @@ class StreamCall:
                                  int((time.monotonic() - started) * 1000), len((system + user).split()),
                                  len(text.split()), None, 0.0, False, True, 1, "stop", note)
             return
-        capped = d.cap_error()
+        capped = d.cap_error() or d.provider_gate(chosen)
         if capped:
             self.result = d._fail(self.call_type, chosen, effort, system, user, capped, note)
             return
@@ -887,7 +982,9 @@ class StreamCall:
                     self.result = d._log(self.call_type, model, effort, system, user, text, thinking, True, None, ms,
                                          tin, tout, rtok, cost, False, False, attempts, finish, note,
                                          cache_read=cache_read_of(full) if full is not None else None)
+                    d.provider_result(model, True)
                     return
+            d.provider_result(model, False, last_error)
             ms = int((time.monotonic() - started) * 1000)
             self.result = d._log(self.call_type, model, effort, system, user, "".join(parts), None, False, last_error,
                                  ms, None, None, None, None, False, False, attempts, None, note)

@@ -90,12 +90,12 @@ def test_no_contact_detail_reaches_the_provider_on_any_path(settings, store, mon
             {"role": "user", "content": f"earlier I said call me on {PHONE}"},
             {"role": "assistant", "content": "Noted."},
             {"role": "user", "content": f"my roll is {ROLL}, what's next?"}]
-    door.complete_text(call_type="t1", system=memory, user=f"call {PHONE}", use_cache=False)
-    door.complete_json(call_type="t2", system="s", user=f"mail {EMAIL}", schema={"type": "object"}, name="x",
+    door.complete_text(call_type="explain", system=memory, user=f"call {PHONE}", use_cache=False)
+    door.complete_json(call_type="reply", system="s", user=f"mail {EMAIL}", schema={"type": "object"}, name="x",
                        use_cache=False)
-    door.complete_messages(call_type="t3", messages=msgs, use_cache=False)
-    door.complete_tools(call_type="t4", messages=msgs, tools=[], use_cache=False)
-    sc = door.stream_messages(call_type="t5", messages=msgs, use_cache=False)
+    door.complete_messages(call_type="chat_summarize", messages=msgs, use_cache=False)
+    door.complete_tools(call_type="turn", messages=msgs, tools=[], use_cache=False)
+    sc = door.stream_messages(call_type="side_question", messages=msgs, use_cache=False)
     list(sc)
     sent = _sent(rec)
     assert len(rec.calls) == 5
@@ -122,6 +122,7 @@ def test_embeddings_are_redacted_too(settings, store, monkeypatch):  # noqa: F81
     monkeypatch.setattr(litellm, "embedding", fake_embedding)
     monkeypatch.setenv("EMBEDDING_MODEL", "openrouter/test/embed")
     monkeypatch.setenv("EMBEDDING_DIMENSIONS", "3")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")  # T008: with no key the door makes no call at all
     from prototype.api import config
     if hasattr(config.get_memory_settings, "cache_clear"):
         config.get_memory_settings.cache_clear()
@@ -276,6 +277,7 @@ def test_an_embedding_of_the_wrong_size_is_refused(settings, store, monkeypatch)
         data=[{"embedding": [0.1] * 10} for _ in kw["input"]], usage=None))
     monkeypatch.setenv("EMBEDDING_MODEL", "openrouter/test/embed")
     monkeypatch.setenv("EMBEDDING_DIMENSIONS", "64")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")  # T008: with no key the door makes no call at all
     _memory_settings_fresh()
     assert ModelDoor(settings, store).embed(["anything"]) is None  # never stored under @64
     assert ("embedding", "wrong_size:10!=64") in {(d["kind"], d["reason"]) for d in degraded.summary()}

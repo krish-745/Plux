@@ -42,6 +42,7 @@ def test_full_flow_makes_no_other_network_call(client, monkeypatch):
 
     monkeypatch.setattr(litellm, "completion", fake_completion)
     monkeypatch.setenv("LLM_MODEL", "openrouter/openai/gpt-6-luna")
+    monkeypatch.setenv("LLM_API_KEY", "test-key")  # T008: with no key the door sends nothing, so nothing to watch
     monkeypatch.setattr(L, "_llm", None)
     monkeypatch.setattr(L, "_preflight", None)
     assert L.preflight(force=True)["ok"]

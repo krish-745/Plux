@@ -48,9 +48,24 @@ def _lookup(model: str) -> dict:
     return found
 
 
+_probed: dict[str, dict] = {}
+
+
+def record_probe(model: str | None, found: dict) -> None:
+    """What the start-up probe (llm.preflight) saw the model do. It can only take a capability away: the map may
+    claim tools for a model that never calls them (PRD v2 MDL-01, K9), and then the tool loop stays off."""
+    if model:
+        _probed[model] = dict(found)
+
+
 def capabilities(model: str | None) -> dict:
-    """{tools, schema, window, matched, overridden}."""
+    """{tools, schema, window, matched, overridden, probed}."""
     out = dict(_lookup(model or ""))
+    seen = _probed.get(model or "")
+    out["probed"] = seen
+    for k in ("tools", "schema"):
+        if seen and seen.get(k) is False:
+            out[k] = False
     tools_env = (os.environ.get("LLM_SUPPORTS_TOOLS") or "").strip().lower()
     window_env = (os.environ.get("LLM_CONTEXT_WINDOW") or "").strip()
     out["overridden"] = []

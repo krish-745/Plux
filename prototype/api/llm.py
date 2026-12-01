@@ -18,7 +18,7 @@ from collections import Counter
 from typing import Any
 
 from prototype.api.config import get_door_settings, get_p1_settings  # sets LITELLM_LOCAL_MODEL_COST_MAP first
-from prototype.api.modeldoor import CallResult, ModelDoor
+from prototype.api.modeldoor import CallResult, ModelDoor, registry
 from prototype.api.modeldoor.door import current_request
 from prototype.api.modeldoor.store import make_store, now_iso
 
@@ -117,6 +117,39 @@ class P1LLM:
                "effort": r.effort or "default", "fake": r.fake, "ms": int((time.time() - t) * 1000)}
         if not r.ok:
             out.update(error=(r.error or "").split(":")[0], detail=(r.error or "")[:300])
+        if ok and not r.fake:  # PRD v2 MDL-01 / K9: probe what the turn needs, not only that text comes back
+            out["json"] = self._probe_json()
+            out["tools"] = self._probe_tools()
+            from prototype.api.modeldoor import capabilities
+
+            capabilities.record_probe(r.model, {"schema": out["json"]["ok"], "tools": out["tools"]["ok"]})
+        return out
+
+    PROBE_SCHEMA = {"type": "object", "properties": {"word": {"type": "string"}}, "required": ["word"],
+                    "additionalProperties": False}
+    PROBE_TOOL = [{"type": "function", "function": {
+        "name": "ping", "description": "Answer a ping with one word.",
+        "parameters": {"type": "object", "properties": {"word": {"type": "string"}}, "required": ["word"]}}}]
+
+    def _probe_json(self) -> dict:
+        """Structured output: the reply fits a one-field schema."""
+        r, parsed = self.door.complete_json(call_type="preflight", system="", user='Reply with {"word": "ready"}.',
+                                            schema=self.PROBE_SCHEMA, name="probe", use_cache=False)
+        return {"ok": bool(r.ok and isinstance(parsed, dict) and parsed.get("word")), "effort": r.effort or "default"}
+
+    def _probe_tools(self) -> dict:
+        """Tools: the model asks for the one tool it is told to call. Two tries, since a model may answer in words
+        once; the reasoning tokens show whether the effort survived alongside tools (K9)."""
+        msgs = [{"role": "system", "content": "You answer only by calling tools."},
+                {"role": "user", "content": "Call the ping tool with the word ready."}]
+        out = {"ok": False}
+        for _ in range(2):
+            r, calls = self.door.complete_tools(call_type="preflight", messages=msgs, tools=self.PROBE_TOOL,
+                                                use_cache=False)
+            out = {"ok": bool(r.ok and any(c.get("name") == "ping" for c in calls)), "effort": r.effort or "default",
+                   "reasoning_tokens": getattr(r, "reasoning_tokens", None)}
+            if out["ok"] or not r.ok:
+                break
         return out
 
     def status(self) -> dict:
@@ -130,7 +163,11 @@ class P1LLM:
                          "fake": self.ds.llm_fake, "daily_cap": self.ds.llm_daily_cap,
                          "data_collection": self.ds.openrouter_data_collection,
                          "today": self.door.store.summary_today(),
-                         "real_calls_today": self.door.store.real_calls_today()}}
+                         "real_calls_today": self.door.store.real_calls_today(),
+                         # T008: one gateway. Each model's breaker, whether a key is there, the registered call types
+                         "breaker": {m: self.door.breaker.state(m) for m in self.door.allowed_models()},
+                         "key_missing": self.door.needs_key(self.ds.llm_model) if self.ds.llm_model else None,
+                         "call_types": sorted(registry.CALLS)}}
 
 
 class _CountedStream:
