@@ -1,59 +1,202 @@
-"""PS section 5: the only outbound call is the model provider. Real litellm is imported and called; its HTTP
-transport is stubbed at litellm.completion, and every socket connection is recorded. The database is local.
-A run of start -> answers -> re-plan -> explanation -> dock must connect to nothing else."""
+"""04g §4 egress contract for the prototype API, with the model transport stubbed."""
 
 from __future__ import annotations
 
 import json
+import os
 import socket
+from collections import Counter
+from contextlib import contextmanager
 from types import SimpleNamespace
+from urllib.parse import urlsplit
 
-ALLOWED = {"127.0.0.1", "localhost", "::1", "db"}
+import psycopg
+import pytest
+from psycopg.conninfo import conninfo_to_dict
+
+ALLOWED = {"127.0.0.1", "localhost", "::1", "db", "api", "web", "speech"}
 
 
-def test_full_flow_makes_no_other_network_call(client, monkeypatch):
-    import litellm
+@contextmanager
+def egress_guard(monkeypatch):
+    allowed = ALLOWED.copy()
+    provider = urlsplit(os.environ.get("LLM_API_BASE", "")).hostname
+    if provider:
+        allowed.add(provider)
+    seen = []
+    denied = set()
 
-    from prototype.api import llm as L
+    def record(host):
+        seen.append(host)
+        if host not in allowed:
+            denied.add(host)
+            raise PermissionError(f"unexpected outbound host: {host}")
 
-    seen: list[str] = []
-    real_cc = socket.create_connection
-    real_connect = socket.socket.connect
-
-    def cc(addr, *a, **k):
-        seen.append(str(addr[0]))
-        return real_cc(addr, *a, **k)
-
-    def connect(self, addr):
+    def socket_address(addr):
         if isinstance(addr, tuple):
-            seen.append(str(addr[0]))
-        return real_connect(self, addr)
+            record(addr[0])
 
-    monkeypatch.setattr(socket, "create_connection", cc)
-    monkeypatch.setattr(socket.socket, "connect", connect)
+    create_connection = socket.create_connection
+    connect = socket.socket.connect
+    connect_ex = socket.socket.connect_ex
+    getaddrinfo = socket.getaddrinfo
+    pg_connect = psycopg.connect
 
-    def fake_completion(**kw):
-        assert "temperature" not in kw  # Luna doesn't take it (PrototypePlan_v1 4.4)
-        assert kw["timeout"] and kw["max_tokens"]
-        content = json.dumps({"text": "Keep going with your week.", "cites": []}) if kw.get("response_format") \
-            else "Your plan changed after your recent answers."
-        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content),
-                                                        finish_reason="stop")])
+    def guarded_create_connection(addr, *args, **kwargs):
+        socket_address(addr)
+        return create_connection(addr, *args, **kwargs)
 
-    monkeypatch.setattr(litellm, "completion", fake_completion)
-    monkeypatch.setenv("LLM_MODEL", "openrouter/openai/gpt-6-luna")
-    monkeypatch.setattr(L, "_llm", None)
-    monkeypatch.setattr(L, "_preflight", None)
-    assert L.preflight(force=True)["ok"]
+    def guarded_connect(sock, addr):
+        socket_address(addr)
+        return connect(sock, addr)
 
-    client.post("/api/admin/reset")
-    t = client.get("/api/students/S028/today").json()
-    b = client.get(f"/api/students/S028/blocks/{t['step']['topic']}").json()
-    r = client.post(f"/api/students/S028/blocks/{b['topic']}/answers",
-                    json={"answers": [{"item_id": q["item_id"], "response": 0} for q in b["questions"]]}).json()
-    client.get(f"/api/students/S028/changes/{r['version']}/explanation")
-    client.post("/api/professor/turn", json={"student_id": "S028", "text": "explain Kruskal's algorithm"})
-    monkeypatch.setattr(L, "_llm", None)
+    def guarded_connect_ex(sock, addr):
+        socket_address(addr)
+        return connect_ex(sock, addr)
 
-    others = {h for h in seen if h not in ALLOWED}
-    assert not others, f"unexpected outbound hosts: {others}"
+    def guarded_getaddrinfo(host, *args, **kwargs):
+        # Check before DNS. A socket can then use an IP returned for an approved name.
+        if host is not None:
+            record(host)
+        answers = getaddrinfo(host, *args, **kwargs)
+        if host is not None:
+            allowed.update(addr[0] for family, _, _, _, addr in answers if family in (socket.AF_INET, socket.AF_INET6))
+        return answers
+
+    def guarded_pg_connect(conninfo="", **kwargs):
+        # libpq can open sockets outside Python's socket module.
+        overrides = {key: kwargs[key] for key in ("host", "hostaddr") if key in kwargs}
+        params = conninfo_to_dict(conninfo, **overrides)
+        hosts = params.get("host", os.environ.get("PGHOST", "localhost"))
+        addresses = params.get("hostaddr", os.environ.get("PGHOSTADDR", ""))
+        for host in hosts.split(","):
+            if not host.startswith("/"):  # PostgreSQL's local Unix-domain socket
+                record(host or "localhost")
+        for address in filter(None, addresses.split(",")):
+            record(address)
+        return pg_connect(conninfo, **kwargs)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(socket, "create_connection", guarded_create_connection)
+        patch.setattr(socket.socket, "connect", guarded_connect)
+        patch.setattr(socket.socket, "connect_ex", guarded_connect_ex)
+        patch.setattr(socket, "getaddrinfo", guarded_getaddrinfo)
+        patch.setattr(psycopg, "connect", guarded_pg_connect)
+        try:
+            yield seen
+        finally:
+            # A caller might catch PermissionError and fall back. That attempt must still fail the test.
+            assert not denied, f"unexpected outbound hosts: {sorted(denied)}"
+
+
+def test_egress_guard_catches_unapproved_connection(monkeypatch):
+    monkeypatch.delenv("LLM_API_BASE", raising=False)
+    forwarded = []
+    monkeypatch.setattr(socket.socket, "connect", lambda _, addr: forwarded.append(addr))
+
+    with pytest.raises(AssertionError, match=r"unexpected outbound hosts: .*blocked\.invalid"):
+        with egress_guard(monkeypatch) as seen, socket.socket() as sock:
+            sock.connect(("localhost", 80))
+            try:
+                sock.connect(("blocked.invalid", 80))
+            except PermissionError:
+                pass  # Model callers can fall back after a connection error.
+
+    assert seen == ["localhost", "blocked.invalid"]
+    assert forwarded == [("localhost", 80)]
+
+
+def test_egress_no_outbound(request, monkeypatch, tmp_path):
+    from prototype.api import config  # noqa: F401  (pins offline defaults before importing LiteLLM)
+
+    # Fake the provider at LiteLLM so its call path executes. The door's offline
+    # fake mode returns earlier, and side questions and digests skip the model there.
+    monkeypatch.setenv("LLM_FAKE", "0")
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+    monkeypatch.setenv("LITELLM_TELEMETRY", "False")
+    monkeypatch.setenv("LITELLM_TELEMETRY_GROUPS", "")
+
+    with egress_guard(monkeypatch):
+        import litellm
+
+        from prototype.api import digest, kg_read, llm
+
+        completions = []
+
+        def fake_completion(**kwargs):
+            assert "api_key" not in kwargs
+            assert "temperature" not in kwargs
+            assert kwargs["timeout"] and kwargs["max_tokens"]
+            fmt = kwargs.get("response_format")
+            name = fmt["json_schema"]["name"] if fmt else None
+            completions.append(name)
+            if name == "route":
+                answer = {"intent": "what_i_know", "topic": "", "confidence": 1}
+            elif name == "prof_reply":
+                answer = {"text": "Keep going with your week.", "cites": []}
+            elif name == "side_answer":
+                answer = {"answerable": True, "text": "A hash table stores entries by key.", "cites": ["P1"]}
+            elif name == "admin_digest":
+                prompt = kwargs["messages"][-1]["content"]
+                answer = digest.template(json.loads(prompt.split("<facts>\n", 1)[1].rsplit("\n</facts>", 1)[0]))
+            else:
+                assert name is None
+                answer = "Start with what you already know."
+            content = json.dumps(answer) if fmt else answer
+            return SimpleNamespace(
+                choices=[SimpleNamespace(message=SimpleNamespace(content=content), finish_reason="stop")],
+                usage=SimpleNamespace(cost=0),
+            )
+
+        monkeypatch.setattr(litellm, "completion", fake_completion)
+        # Resolve the session fixture after installing the guard so API startup is covered too.
+        client = request.getfixturevalue("client")
+        monkeypatch.setenv("LLM_MODEL", "openrouter/test-only")
+        monkeypatch.setenv("LLM_CACHE", "0")
+        monkeypatch.setenv("LLM_DAILY_CAP", "100")
+        monkeypatch.setenv("LLM_SEND_TEMPERATURE", "0")
+        monkeypatch.setattr(llm, "_llm", None)
+        monkeypatch.setattr(llm, "_preflight", None)
+        with monkeypatch.context() as patch:
+            patch.setenv("P1_DATA_DIR", str(tmp_path))
+            model = llm.get_llm()
+
+        def get(path):
+            return client.get(path).raise_for_status().json()
+
+        def post(path, body=None):
+            return client.post(path, json=body).raise_for_status().json()
+
+        try:
+            assert llm.preflight(force=True)["ok"]
+            post("/api/admin/reset")
+            student = "/api/students/S028"
+            today = get(f"{student}/today")
+            block = get(f"{student}/blocks/{today['step']['topic']}")
+            answers = [
+                {"item_id": q["item_id"], "response": [0] if q["format"] == "msq" else 0}
+                for q in block["questions"] if q["gradable"]
+            ]
+            result = post(f"{student}/blocks/{block['topic']}/answers", {"answers": answers})
+            get(f"{student}/changes/{result['version']}/explanation")
+
+            turn = post("/api/professor/turn", {"student_id": "S028", "text": "Where am I making progress?"})
+            assert turn["route"] == turn["source"] == "llm"
+            side = post("/api/professor/turn", {"student_id": "S026", "text": "What is a hash table?"})
+            assert side["intent"] == "side_question" and side["source"] == "llm"
+
+            item = block["questions"][0]["item_id"]
+            public = kg_read.item_public(item)
+            with monkeypatch.context() as patch:
+                patch.setattr(kg_read, "item_public", lambda _: {**public, "source": "derived"})
+                assert post(f"/api/items/{item}/hint", {"rung": 1})["source"] == "llm"
+            assert get("/api/admin/digest/student/S028")["source"] == "model"
+
+            rows = model.door.store.report_rows()
+            assert Counter(row["call_type"] for row in rows) == Counter(
+                ["preflight", "explain", "route", "reply", "side_question", "hint", "admin_digest"]
+            )
+            assert all(row["ok"] and row["attempts"] == 1 for row in rows)
+            assert Counter(completions) == Counter([None, None, None, "route", "prof_reply", "side_answer", "admin_digest"])
+        finally:
+            model.door.store.close()
