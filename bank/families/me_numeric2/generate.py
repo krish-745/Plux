@@ -671,9 +671,9 @@ def build(skill, level, variant, seed):
     item["difficulty_raw"] = sum(parts.values())
     if fmt_ == "numeric":
         if value.denominator != 1 and 1000 % value.denominator != 0:
-            item["question_text"] += " Give an exact fraction, or a decimal."
+            item["question_text"] += " Give an exact fraction, or a decimal rounded to 3 decimal places."
         elif value.denominator != 1:
-            item["question_text"] += " Give a decimal."
+            item["question_text"] += " Give a decimal rounded to 3 decimal places."
         item["answer"] = fmt(value)
         item["answer_value"] = float(value)
         item["tolerance"] = 0.0 if value.denominator == 1 else 0.0005
