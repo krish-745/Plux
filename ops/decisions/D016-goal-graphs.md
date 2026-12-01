@@ -52,3 +52,5 @@ source: T019; tech-1's calls on 2026-11-14 after an audit of External Scrapped D
 **Open:**
 - Which CS courses can a non-CS student register for (the planner's filter)? Needs the product lead.
 - Whether Founder and Design shipping on `ship_nc` material is acceptable. Needs the product lead.
+
+**Note (tech-1, 2026-11-19): separation is now enforced by the database.** `kb/migrations/010_graph_isolation.sql` (T030) gives every edge the graph of its ends and refuses one that crosses: cs, me and econ may point only into `common`, which they share; founder and design point nowhere outside themselves. All six graphs, ME and econ included, sit in one database and load from one seed, `kg/seed/kg.seed.gz`.

@@ -31,3 +31,6 @@ node_modules/
 prototype/data/
 prototype/*.log
 funda_planner.egg-info/
+
+# private source manifests: real institute-named hosts and snapshots (brain constraints.data.institute)
+docs/sources/private/

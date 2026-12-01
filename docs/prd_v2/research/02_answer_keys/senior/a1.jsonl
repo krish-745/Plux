@@ -1,0 +1,50 @@
+{"id": "q_max02_tutorial_c31e31_20_c", "own_answer": "BROKEN", "verdict": "BROKEN_QUESTION", "confidence": "medium", "reason": "Density sign/domain garbled by OCR, parts (c) and CDF-interval mixed; key itself hedges between two readings."}
+{"id": "n_csx44_5b71d4_2cb77fd6_d1", "own_answer": "C", "verdict": "CORRECT", "confidence": "high", "reason": "New status transaction preserves history."}
+{"id": "n_chx02_020170_9b36f998_d1", "own_answer": "B", "verdict": "CORRECT", "confidence": "high", "reason": "Raoult's law is a limiting law."}
+{"id": "q_max01_ese2022_d6a862_1_f", "own_answer": "x^=(AtA)^-1 At b; p=Ax^; P=A(AtA)^-1At", "verdict": "CORRECT", "confidence": "high", "reason": "Standard projection formulas, full column rank assumed."}
+{"id": "n_csx03_cf525a_22023d1e_d1", "own_answer": "B (5)", "verdict": "CORRECT", "confidence": "high", "reason": "FIFO: second dequeue returns 5."}
+{"id": "q_eex02_ese2025_416bc1_13", "own_answer": "D +0.9", "verdict": "CORRECT", "confidence": "medium", "reason": "V+=0.5, gain 2 gives Vo=2(0.5)-0.1=0.9; matches marked answer, figure description garbled."}
+{"id": "n_csx06_36ffa4_4eeffb8e_d1", "own_answer": "A (LSD first)", "verdict": "WRONG_KEY", "confidence": "medium", "reason": "Card-sorting machines (CLRS radix sort) sort least significant column first and gather bins; MSD recursion is the intuitive alternative."}
+{"id": "n_csx07_5f082b_2df72c7f_d1", "own_answer": "C 1111", "verdict": "CORRECT", "confidence": "high", "reason": "Only 1111 differs from 1110 by one bit."}
+{"id": "n_csx06_e5ba27_ba46d68f_d1", "own_answer": "B Node 1", "verdict": "CORRECT", "confidence": "high", "reason": "Last pushed neighbour (1) is popped first."}
+{"id": "q_max01_quiz2025_cfe22b_1_8", "own_answer": "A", "verdict": "CORRECT", "confidence": "high", "reason": "Directional derivatives a^2/b exist; nonlinear so not differentiable; discontinuous on y=x^2."}
+{"id": "q_csx31_mse2010_d20da1_3_b", "own_answer": "-", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "high", "reason": "'This form of planning' has no antecedent; key assumes sliding window planning."}
+{"id": "q_csx07_mse2025_457873_7", "own_answer": "D4=Q3,...,D0=Q4; preset Q2, clear others; 00100,01000,10000,00001,00010", "verdict": "CORRECT", "confidence": "medium", "reason": "Ring wiring, reset and state table consistent; schematic only described."}
+{"id": "q_csx06_ese_e6af58_11", "own_answer": "-", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "high", "reason": "Graph with edge weights absent."}
+{"id": "q_csx12_mse_eb3623_1_b", "own_answer": "-", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "high", "reason": "ER diagram absent."}
+{"id": "n_eex02_72c102_12fc172c_d1", "own_answer": "63.4", "verdict": "CORRECT", "confidence": "high", "reason": "atan(20/10)=63.43 deg."}
+{"id": "q_csx12_ese2025_354119_23_i", "own_answer": "60200, Students outer", "verdict": "CORRECT", "confidence": "high", "reason": "200+200*300=60200 with smaller outer."}
+{"id": "n_csx07_6d1b3e_19bbcd63_d1", "own_answer": "B", "verdict": "CORRECT", "confidence": "high", "reason": "Generate loops unroll at elaboration."}
+{"id": "q_eex02_assignment_1e23c5_7", "own_answer": "8 kOhm, 1.152 W", "verdict": "CORRECT", "confidence": "high", "reason": "Rth=10k||40k=8k, Voc=192V, P=192^2/32000=1.152 W; printed 152 W is a typo."}
+{"id": "q_hsx01_mse_8d7652_vii_5", "own_answer": "B", "verdict": "CORRECT", "confidence": "medium", "reason": "Best paraphrase of negatives being under-discussed; others contradict passage."}
+{"id": "q_eex02_quiz2025_350efa_b4", "own_answer": "E (high,high not offered)", "verdict": "BROKEN_QUESTION", "confidence": "medium", "reason": "Options a/b and c/d are duplicated, so option list is garbled; E conclusion depends on lost text."}
+{"id": "n_cex01_c43db4_891bed29_d1", "own_answer": "A", "verdict": "CORRECT", "confidence": "high", "reason": "Horizontal trace."}
+{"id": "n_csx06_36ffa4_ee0e18ef_d1", "own_answer": "C", "verdict": "CORRECT", "confidence": "high", "reason": "ababa+b completes ababab, the final state."}
+{"id": "n_csx07_46eb6c_dd8bae24_d1", "own_answer": "A 0x02324020", "verdict": "CORRECT", "confidence": "high", "reason": "Fields 0,17,18,8,0,0x20 give 0x02324020."}
+{"id": "n_csx07_46eb6c_27303357_d1", "own_answer": "B", "verdict": "CORRECT", "confidence": "high", "reason": "SPEC uses geometric mean of ratios."}
+{"id": "q_eex02_assignment_1e23c5_2", "own_answer": "-", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "medium", "reason": "Circuit topology from garbled description cannot be reliably reconstructed; key's node equations unverifiable."}
+{"id": "n_csx07_5f082b_48740bbe_d1", "own_answer": "2", "verdict": "CORRECT", "confidence": "high", "reason": "Gray 011 to binary 010 = 2."}
+{"id": "q_csx12_ese_5ad988_2_b", "own_answer": "Definition; prevention, detection/recovery, timeout", "verdict": "CORRECT", "confidence": "medium", "reason": "DBMS context; accurate, omits avoidance but acceptable for 2+3 marks."}
+{"id": "q_mex04_ese_67a548_3_a", "own_answer": "-", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "medium", "reason": "No actual task or force directions given; key invents directions from missing figure."}
+{"id": "q_csx24_mse2015_54a6d2_3", "own_answer": "D=ln4/ln3; Koch snowflake program", "verdict": "CORRECT", "confidence": "medium", "reason": "Dimension right; turtle Koch recursion with 60,-120,60,0 and three sides is standard and correct."}
+{"id": "n_csx07_46eb6c_9505bfeb_d1", "own_answer": "C", "verdict": "CORRECT", "confidence": "high", "reason": "Load=0 recirculates outputs."}
+{"id": "q_mex04_ese2026_d5568e_5_c", "own_answer": "ex=7.16e-4, ey=ez=-2.15e-4", "verdict": "CORRECT", "confidence": "high", "reason": "sigma=2750/19.2=143.2 MPa; strains verified."}
+{"id": "q_hsx01_mse_8d7652_i_6", "own_answer": "Paralanguage (vocalics)", "verdict": "CORRECT", "confidence": "high", "reason": "Tone and pitch are paralanguage."}
+{"id": "n_csx07_46eb6c_a017bbd6_d1", "own_answer": "A", "verdict": "CORRECT", "confidence": "high", "reason": "Race-through feedback during high pulse."}
+{"id": "n_hsx01_36ac20_a28ad01c_d1", "own_answer": "B", "verdict": "CORRECT", "confidence": "medium", "reason": "Plausible chapter advice; one message at a time and timely written delivery."}
+{"id": "q_eex02_quiz2025_350efa_a9", "own_answer": "-", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "high", "reason": "Circuit values absent; key invents VC=6V, IC=1mA."}
+{"id": "q_hsx01_mse_8d7652_i_15", "own_answer": "Make first offer", "verdict": "CORRECT", "confidence": "medium", "reason": "Anchoring means making the first offer; reasonable."}
+{"id": "q_max01_ese2025_d21d57_7", "own_answer": "5; -3(x2); (1,2,-1),(-2,1,0),(3,0,1)", "verdict": "CORRECT", "confidence": "high", "reason": "Verified numerically; key's check line has sign typo (-5,-10,5 actual) but conclusion correct."}
+{"id": "q_csx11_ese_0f4453_5_a", "own_answer": "Resolution on twice-occurring variables", "verdict": "CORRECT", "confidence": "medium", "reason": "Pure-literal removal and resolution preserve satisfiability and the occurrence bound; polynomial."}
+{"id": "q_csx06_ese2025_7618c3_2", "own_answer": "Cycle with MST path; swap heaviest edge", "verdict": "CORRECT", "confidence": "high", "reason": "Unique tree path gives cycle; remove heaviest edge if heavier than e."}
+{"id": "q_csx10_mse_08ea04_a2", "own_answer": "C", "verdict": "CORRECT", "confidence": "medium", "reason": "Row-0 convention Z-cx=0 means most negative coefficient enters."}
+{"id": "q_csx12_ese2025_354119_4", "own_answer": "5 levels", "verdict": "BROKEN_QUESTION", "confidence": "medium", "reason": "Correct count is 5 but options only offer 1-4, so no MCQ option is right."}
+{"id": "n_csx08_b402bc_97102490_d1", "own_answer": "B", "verdict": "CORRECT", "confidence": "high", "reason": "Planning uses search, FSM, MDP."}
+{"id": "n_cex01_b7b3b1_ddf809c9_d1", "own_answer": "A", "verdict": "CORRECT", "confidence": "high", "reason": "Front view true shape for plane parallel to VP."}
+{"id": "n_csx44_5b71d4_8f718389_d1", "own_answer": "300", "verdict": "CORRECT", "confidence": "high", "reason": "Middle of sorted values."}
+{"id": "n_csx15_16ebf5_e63e23a4_d1", "own_answer": "A", "verdict": "CORRECT", "confidence": "high", "reason": "Data management."}
+{"id": "q_eex02_assignment_2ee655_2", "own_answer": "0.952 V", "verdict": "CORRECT", "confidence": "low", "reason": "Bridge reading gives 20/3-40/7=0.952 V; polarity and layout depend on figure."}
+{"id": "n_csx02_b4f3da_348019d6_d1", "own_answer": "19", "verdict": "CORRECT", "confidence": "high", "reason": "6+9+0+4=19."}
+{"id": "q_mex04_tutorial_797f57_2", "own_answer": "-", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "medium", "reason": "Truss figure not available; question text embeds its own solution."}
+{"id": "q_csx09_ese2025_855cec_14", "own_answer": "Assume both > sqrt n, then ab>n", "verdict": "CORRECT", "confidence": "high", "reason": "Valid contrapositive proof."}
+{"id": "q_mex04_other_63b958_4_d", "own_answer": "-", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "medium", "reason": "Truss geometry and loads absent; key reinterprets load directions from source working; 6.75 vs 6.76 rounding."}
