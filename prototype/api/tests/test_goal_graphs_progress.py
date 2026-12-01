@@ -1,8 +1,14 @@
 """Goal graphs reach the planner, outside steps reach the week, points and streak follow PTS (product.md 8.2)."""
 
+import json
+import sqlite3
+from contextlib import closing
 from types import SimpleNamespace as NS
 
+from experiments.prototype_1 import verify
+from experiments.prototype_1.schemas import StudentProfile
 from prototype.api import goal_graphs, progress
+from prototype.api.engine import world
 
 
 def test_founder_and_design_graphs_give_their_goals_targets_and_links():
@@ -19,6 +25,49 @@ def test_pick_n_keeps_only_the_heaviest_members_of_a_group():
     rows = [{"skill": "a", "w": 1.0, "group": "g"}, {"skill": "b", "w": 0.7, "group": "g"},
             {"skill": "c", "w": 0.4, "group": "g"}, {"skill": "d", "w": 0.2}]
     assert goal_graphs.pick_n(rows, {"g": 1}) == {"a": 1.0, "d": 0.2}
+
+
+def test_goal_round_trip_preserves_the_learner_record(client, monkeypatch):
+    monkeypatch.setenv("ENGINE2_SHADOW", "0")
+    sid, original, alternate = "S026", "GOAL_AI", "GOAL_SDE"
+
+    def persisted(w):
+        with closing(sqlite3.connect(w.path)) as conn:
+            (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id = ?", (sid,)).fetchone()
+            evidence = conn.execute("SELECT payload_json FROM evidence_log WHERE student_id = ? ORDER BY event_id",
+                                    (sid,)).fetchall()
+            states = conn.execute("SELECT state_json FROM student_skill_state WHERE student_id = ? ORDER BY skill_id",
+                                  (sid,)).fetchall()
+            version, plan = conn.execute("SELECT version, plan_json FROM plan_versions WHERE student_id = ? "
+                                         "ORDER BY version DESC LIMIT 1", (sid,)).fetchone()
+        return StudentProfile.model_validate_json(profile), evidence, states, version, json.loads(plan)
+
+    def replay():
+        assert client.post("/api/admin/reset").status_code == 200
+        assert client.post(f"/api/sim/{sid}/week", json={"quality": "mixed", "seed": 5}).status_code == 200
+        w = world()
+        baseline = persisted(w)
+        profile, ledger, states, version, starting_plan = baseline
+        assert profile.goal_id == original and profile.completed_courses and ledger
+        clock = w.clock(sid)
+        plans = []
+        for prior_goal, next_goal in ((original, alternate), (alternate, original)):
+            edit = client.post(f"/api/students/{sid}/goal", json={"goal_id": next_goal})
+            assert edit.status_code == 200, edit.text
+            assert edit.json()["changed"]
+            version += 1
+            new_profile, new_ledger, new_states, saved_version, plan = persisted(w)
+            assert new_profile == profile.model_copy(update={"goal_id": next_goal})
+            assert new_ledger == ledger and new_states == states and w.clock(sid) == clock
+            assert saved_version == version and plan["goal_id"] == next_goal
+            assert not verify.verify_plan(plan, new_profile, w.kg, w.states(sid), w.buddy.rules)
+            card = client.get(f"/api/students/{sid}/changes/{version}").raise_for_status().json()
+            assert card["reason"] == f"goal changed from {w.kg.goals[prior_goal].name} to {w.kg.goals[next_goal].name}"
+            plans.append((plan, card["reason"]))
+        assert plans[-1][0] == starting_plan
+        return baseline, plans
+
+    assert replay() == replay()
 
 
 def _world(events, clock=10.0, weights=None):
