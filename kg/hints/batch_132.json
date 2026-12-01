@@ -1,0 +1,202 @@
+{
+ "g_swe_ai_numeric_0513": {
+  "nudge": "Work bottom-up, merging pairs, then larger runs, then the whole list.",
+  "step": "Merge pairs first and count their comparisons. Merge the results into larger runs, counting each step, then add everything."
+ },
+ "g_swe_ai_numeric_0521": {
+  "nudge": "Count one comparison per step while both halves still have items.",
+  "step": "Split the list at the middle and sort each half. Count the merge comparisons at each level and total them."
+ },
+ "g_swe_ai_numeric_0522": {
+  "nudge": "Each merge stops comparing once one half runs out.",
+  "step": "For each merge, count comparisons until one side is empty. Add the counts over all merges."
+ },
+ "g_swe_ai_numeric_0523": {
+  "nudge": "Sum the counts for the small merges and the larger ones.",
+  "step": "Merge the pairs, then the runs of four, then the whole list. Count the comparisons in each step and add them."
+ },
+ "g_swe_ai_numeric_0601": {
+  "nudge": "Find the number of elements below the pivot to get its index.",
+  "step": "Use the last element as pivot. Count the elements before it that are smaller. That count is the index."
+ },
+ "g_swe_ai_numeric_0602": {
+  "nudge": "Only the smaller elements move in front of the pivot.",
+  "step": "Compare each non-pivot element with the last one. Count the smaller ones, and that count is the final index."
+ },
+ "g_swe_ai_numeric_0603": {
+  "nudge": "The partition places smaller values first, then the pivot.",
+  "step": "Count elements smaller than the pivot among the others. Use that count as the pivot index."
+ },
+ "g_swe_ai_numeric_0611": {
+  "nudge": "The pivot's final position depends on the count of smaller elements.",
+  "step": "Compare each element with the last one and count the smaller ones. That count is the index after partitioning."
+ },
+ "g_swe_ai_numeric_0612": {
+  "nudge": "Count elements smaller than the pivot, not the larger ones.",
+  "step": "Compare every other element with the last one. The number of smaller elements is the index."
+ },
+ "g_swe_ai_numeric_0613": {
+  "nudge": "The pivot index is how many earlier elements fall below the pivot.",
+  "step": "Compare each element with the pivot value, count the smaller ones, and report that index."
+ },
+ "g_swe_ai_numeric_0621": {
+  "nudge": "Index 0 gets the first element smaller than the pivot, if one exists.",
+  "step": "Scan for the first element below the pivot. If it exists it lands at index 0. Otherwise the pivot goes there."
+ },
+ "g_swe_ai_numeric_0622": {
+  "nudge": "The first smaller element in scan order is the one that moves to the front.",
+  "step": "Read the list from the left, skipping elements larger than the pivot. The first smaller element is the answer."
+ },
+ "g_swe_ai_numeric_0623": {
+  "nudge": "The first element below the pivot takes index 0.",
+  "step": "Scan the list left to right. Stop at the first element smaller than the last one and take its value."
+ },
+ "g_swe_ai_numeric_0701": {
+  "nudge": "Count the inner iterations as a function of n.",
+  "step": "The inner loop runs a fixed number of times for each i. Write the total count and read the leading power of n."
+ },
+ "g_swe_ai_numeric_0702": {
+  "nudge": "A constant inner loop gives a total that grows like the outer loop.",
+  "step": "Count the inner iterations per outer pass, multiply by the outer count, and compare the growth with n."
+ },
+ "g_swe_ai_numeric_0703": {
+  "nudge": "The tight bound is set by how the total grows with n.",
+  "step": "Multiply the outer count by the fixed inner count. Read the power of n in the total."
+ },
+ "g_swe_ai_numeric_0711": {
+  "nudge": "The inner loop length grows with i, so the total is a sum over i.",
+  "step": "Add the inner counts over all values of i. The sum is a polynomial in n, and its leading power is the exponent."
+ },
+ "g_swe_ai_numeric_0712": {
+  "nudge": "Compare the sum over i with the power of n it grows like.",
+  "step": "Sum the inner iteration counts over i. Find the leading power of n in that sum."
+ },
+ "g_swe_ai_numeric_0713": {
+  "nudge": "A triangular loop gives a sum of i over the outer range.",
+  "step": "Write the total as a sum of i plus a constant times n. Read the highest power of n."
+ },
+ "g_swe_ai_numeric_0721": {
+  "nudge": "Three nested loops, with the inner loop dependent on i.",
+  "step": "Count iterations of the innermost loop for each pair (i, j). Sum the counts and read the leading power of n."
+ },
+ "g_swe_ai_numeric_0722": {
+  "nudge": "The innermost loop has n steps, and the middle loop depends on i.",
+  "step": "For each i, the middle loop gives a count that grows with i. Multiply by n and sum over i."
+ },
+ "g_swe_ai_numeric_0723": {
+  "nudge": "Multiply the middle-loop total by the innermost length.",
+  "step": "Sum the middle-loop counts over i, then multiply by n. Read the highest power of n in the product."
+ },
+ "g_swe_ai_numeric_0801": {
+  "nudge": "Track membership after each operation, and ignore removals of absent keys.",
+  "step": "Adding a present item changes nothing, and removing an absent item changes nothing. Track which items remain at the end."
+ },
+ "g_swe_ai_numeric_0802": {
+  "nudge": "Duplicate adds do not grow a set.",
+  "step": "Track distinct values as you apply each add. Count the distinct values left at the end."
+ },
+ "g_swe_ai_numeric_0803": {
+  "nudge": "A remove changes the set only when the item is present.",
+  "step": "Apply the operations in order, tracking membership. Count the items still present at the end."
+ },
+ "g_swe_ai_numeric_0811": {
+  "nudge": "Each put overwrites a key, and del only removes present keys.",
+  "step": "Track the set of keys. A put on an existing key does not add an entry. Count the keys left at the end."
+ },
+ "g_swe_ai_numeric_0812": {
+  "nudge": "A del of a missing key does nothing, and repeated puts keep one entry.",
+  "step": "Track the keys after each operation. Count how many distinct keys remain at the end."
+ },
+ "g_swe_ai_numeric_0813": {
+  "nudge": "Count the keys that survive all the puts and dels.",
+  "step": "Apply the operations in order. A del removes the key only if it is present. Count the remaining keys."
+ },
+ "g_swe_ai_numeric_0821": {
+  "nudge": "Only the final value of each surviving key counts toward the sum.",
+  "step": "Track the latest value of each key. Remove deleted keys, then add the values that remain."
+ },
+ "g_swe_ai_numeric_0822": {
+  "nudge": "Overwrites replace earlier values, so sum only the latest values.",
+  "step": "For each surviving key take its last put value. Add those values."
+ },
+ "g_swe_ai_numeric_0823": {
+  "nudge": "A key that was deleted and put again keeps only its newest value.",
+  "step": "Track the value per key through each put and del. Sum the values present at the end."
+ },
+ "g_swe_ai_numeric_0901": {
+  "nudge": "Accuracy uses all four counts, not one ratio.",
+  "step": "Add the correct predictions, true positives and true negatives, and divide by the total number of examples."
+ },
+ "g_swe_ai_numeric_0902": {
+  "nudge": "Correct predictions are the true positives plus the true negatives.",
+  "step": "Sum the two correct counts, divide by the total of all four counts, and match the ratio to the options."
+ },
+ "g_swe_ai_numeric_0903": {
+  "nudge": "Accuracy is correct predictions over all examples.",
+  "step": "Add true positives and true negatives. Divide by the sum of all four confusion counts."
+ },
+ "g_swe_ai_numeric_0911": {
+  "nudge": "Precision uses only the examples predicted as positive.",
+  "step": "Divide true positives by the sum of true positives and false positives."
+ },
+ "g_swe_ai_numeric_0912": {
+  "nudge": "Predicted positives are the true positives plus the false positives.",
+  "step": "Take the true positive count over the predicted-positive total. Match the fraction to the options."
+ },
+ "g_swe_ai_numeric_0913": {
+  "nudge": "False negatives do not enter precision.",
+  "step": "Divide true positives by true positives plus false positives, then round to 3 decimal places."
+ },
+ "g_swe_ai_numeric_0921": {
+  "nudge": "F1 combines precision and recall, so compute both first.",
+  "step": "Find precision from the predicted positives and recall from the actual positives. Combine them as a harmonic mean."
+ },
+ "g_swe_ai_numeric_0922": {
+  "nudge": "F1 is twice the product of precision and recall over their sum.",
+  "step": "Compute precision and recall. Apply the harmonic mean formula and reduce the fraction."
+ },
+ "g_swe_ai_numeric_0923": {
+  "nudge": "Use the counts for precision and recall, then the harmonic mean.",
+  "step": "Precision uses predicted positives, recall uses actual positives. Combine them with twice the product over the sum."
+ },
+ "g_swe_ai_numeric_1001": {
+  "nudge": "Count the four outcomes for each record, then form accuracy.",
+  "step": "Pair each true label with its prediction. Count matches over all records."
+ },
+ "g_swe_ai_numeric_1002": {
+  "nudge": "Matches between truth and prediction give accuracy.",
+  "step": "Compare the two lists position by position. Count the matches and divide by the number of records."
+ },
+ "g_swe_ai_numeric_1003": {
+  "nudge": "Accuracy counts both positives and negatives that match.",
+  "step": "Count positions where the label and prediction agree. Divide by the total length."
+ },
+ "g_swe_ai_numeric_1011": {
+  "nudge": "Precision counts only records predicted positive.",
+  "step": "Among records predicted 1, count how many truly are 1. Divide that count by the predicted-positive count."
+ },
+ "g_swe_ai_numeric_1012": {
+  "nudge": "Only the predicted positives form the denominator.",
+  "step": "Count the predicted 1s, then the ones that are also true 1s. Divide the second by the first."
+ },
+ "g_swe_ai_numeric_1013": {
+  "nudge": "Precision is true positives over predicted positives.",
+  "step": "Pair the lists and count the records predicted 1. Count how many of those are truly 1."
+ },
+ "g_swe_ai_numeric_1021": {
+  "nudge": "F1 for the positive class needs the true positives, false positives and false negatives.",
+  "step": "Pair the lists and count each outcome. Form precision and recall, then combine them harmonically."
+ },
+ "g_swe_ai_numeric_1022": {
+  "nudge": "Count false negatives as records true 1 but predicted 0.",
+  "step": "Tally true positives, false positives and false negatives from the paired lists. Compute the F1 from those counts."
+ },
+ "g_swe_ai_numeric_1023": {
+  "nudge": "The harmonic mean penalises a low precision or a low recall.",
+  "step": "Count the three outcomes for the positive class. Compute precision and recall, then the F1 formula."
+ },
+ "g_swe_ai_numeric_1101": {
+  "nudge": "Square each residual, then average the squares.",
+  "step": "Subtract each prediction from its true value. Square the differences, sum them, and divide by the count."
+ }
+}
