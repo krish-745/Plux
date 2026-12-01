@@ -2,9 +2,11 @@
 
 **2 December 2026 · Release status incomplete**
 
-## Reconciled bank v37
+## Reconciled bank v38
 
-The combined package has **4,985 notes** with populated text and source documents. It includes 20 additional priority notes and seven original course notes that fill gaps in Mechanical and Economics. Direct note coverage is **30/129 CSE courses**, **30/126 AI & DS courses**, **29/111 Mechanical courses** and **24/108 Economics courses**. The seven additions cover Dynamics, Thermodynamics, Engineering Materials, Probability and Stochastic Processes, Econometrics II, International Trade and Investment, and Categorical Data Analysis. They link to 24 syllabus skills. Bank v37 has **6,733/11,129 machine-checked questions** (60.5%), including **278/3,268 past-paper questions** (8.5%). The PYQ queues contain 43 objective items with an unverified stored key, 418 with key-only structural failures and 688 with missing context. The graph and source audit below records the earlier archive snapshot. [Bank v37 manifest](../kg/releases/bank_v37.json)
+The combined package has **4,985 notes** with populated text and source documents. It includes 20 additional priority notes and seven original course notes that fill gaps in Mechanical and Economics. Direct note coverage is **30/129 CSE courses**, **30/126 AI & DS courses**, **29/111 Mechanical courses** and **24/108 Economics courses**. The seven additions cover Dynamics, Thermodynamics, Engineering Materials, Probability and Stochastic Processes, Econometrics II, International Trade and Investment, and Categorical Data Analysis. They link to 24 syllabus skills. Bank v38 has **6,733/11,129 machine-checked questions** (60.5%), including **278/3,268 past-paper questions** (8.5%). The PYQ queues contain 44 objective items with an unverified stored key, 416 with key-only structural failures and 688 with missing context. Of the original PYQs, 1,167 still lack an exam year, down from 1,282 in the v35 audit. The graph and source audit below records the earlier archive snapshot. [Bank v38 manifest](../kg/releases/bank_v38.json)
+
+Bank v38 repairs four existing PYQs. It removes a visible marked choice from the deque prompt, corrects an IPv4 subnet answer to the only separating mask, specifies the integer-division convention in a postfix question, and presents a two-field C program output as short practice. The four stay proposed while the full blind-solver release evidence is pending. The upgrade applies only to matching v37 rows and preserves edited prompts, keys and solutions. [Repair receipts](../kg/gates/pyq_repairs_v38.json)
 
 ## What the source archive adds
 
@@ -42,7 +44,7 @@ The external manifest has **83,685 primary records** across **107,870 placements
 
 Run `python -m evals.source_coverage --graph-ref 34112da9 --archive /path/to/data.zip --out /tmp/funda-source-coverage.json` from the candidate checkout. The output has campus source hashes and stages, a breakdown by masked course alias, exact omitted graph item IDs and external manifest counts. Each omission says whether the row is absent, missing content, has the wrong row kind or has a mismatched source hash. A seed document or unique catalogue title maps **1,843 files** to **86 courses**. The output records both assignments for **six** conflicting aliases and flags **21** ambiguous titles and **453** unmapped files. Omit `--archive` to check graph-to-seed coverage from Git alone. The archive scan measures coverage and provenance. Answer accuracy and the human review sample use their own evidence.
 
-## Verification and fixes in the follow-up candidate
+## Earlier v35 verification and fixes
 
 The follow-up package contains **4,958 notes**. Fourteen original course notes cover Operating Systems, Computer Networks, Computer Architecture and eight more technical core courses. The eight additions cover IT Workshop, Automata, Compiler, Machine Learning, Optimisation, Cyber Security, IoT and Computer Vision, with **34** skill links. The prototype retrieves the notes with project Markdown citations. External references appear in the full note bodies. The PostgreSQL upgrade adds these project notes without overwriting existing notes. The campus transcript batch remains pending.
 
@@ -70,7 +72,7 @@ The local archive contains exact source files for **286** questions in the v34 r
 
 The solved Data Structures quiz confirmed two original answers. One choice is still visibly marked in the packaged prompt. The other question omits the division convention needed to obtain the official numeric answer. Eight other items from a solved electrical-sciences quiz need clean prompt extraction, and six of those also need their circuit stem linked. These items remain proposed.
 
-The archive scan found no exact matches for the **122** distinct source hashes in the 1,471-chunk CS transcript batch. The available Git export contains note IDs, pages and skill links. The text-by-ID export and release-use record are still missing. The refreshed human audit contains **150** edges from the current seed and **37** journey card candidates from the PRD. The selection of 35 cards and human labels are pending. [Review sheet](../kg/audit/sheet.csv) · [Audit summary](../kg/audit/REPORT.md)
+The archive scan found no exact matches for the **122** distinct source hashes in the 1,471-chunk CS transcript batch. The available Git export contains note IDs, pages and skill links. The text-by-ID export and release-use record are still missing. The archive contains six additional note files for Automata (CSX21) and lecture slides for Compiler (CSX14) and IT Workshop (CSX11). These are separate source candidates with their own hashes. The refreshed human audit contains **150** edges from the current seed and **37** journey card candidates from the PRD. The selection of 35 cards and human labels are pending. [Review sheet](../kg/audit/sheet.csv) · [Audit summary](../kg/audit/REPORT.md)
 
 ## Baseline scorecard
 

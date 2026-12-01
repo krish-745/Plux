@@ -185,6 +185,7 @@ def ensure_ready() -> dict:
             added_questions = loader.load_priority_bank_batch(conn, SEED)
             added_questions += loader.apply_pyq_review(conn, SEED)
             added_questions += loader.load_priority_bank_batch(conn, SEED, version=37)
+            loader.apply_pyq_repairs(conn, SEED)
             loader.fill_verified_source_metadata(conn)
         if added_questions:
             cs_counts = counts.setdefault("cs", {})

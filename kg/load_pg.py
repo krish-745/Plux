@@ -752,6 +752,87 @@ def apply_pyq_review(conn, path=SEED):
     return added
 
 
+def apply_pyq_repairs(conn, path=SEED):
+    """Upgrade matching v37 rows to v38 without replacing admin edits or historical receipts."""
+    import hashlib
+    import release
+    from keygates import prompt_fingerprint
+
+    old, new = 37, 38
+    previous = _json(release.OUT / f"bank_v{old}.json")
+    current = _json(release.OUT / f"bank_v{new}.json")
+    if not current or not path.is_dir():
+        return 0
+    conn.execute("SELECT pg_advisory_xact_lock(hashtext('funda:priority-bank-batch'))")
+    if not conn.execute(
+        """SELECT 1 FROM bank_releases WHERE version = %s AND sha = %s
+           AND EXISTS (SELECT 1 FROM kg_questions WHERE bank_version = %s)
+           AND NOT EXISTS (SELECT 1 FROM bank_releases WHERE version = %s AND sha <> %s)
+           FOR UPDATE""",
+        (old, previous["bank_sha"], old, new, current["bank_sha"]),
+    ).fetchone():
+        return 0
+    graphs = sorted(folder.name for folder in path.iterdir() if folder.is_dir())
+    if release.bank_sha(graphs, path) != current["bank_sha"]:
+        return 0
+
+    repairs = _json(HERE / "gates" / "pyq_repairs_v38.json")
+    if not repairs:
+        return 0
+    changed = 0
+    for graph in sorted({evidence["graph"] for evidence in repairs.values()}):
+        questions = {row["id"]: row for row in release.read(graph, "kg_questions", path)}
+        answers = {row["question_id"]: row for row in release.read(graph, "kg_answers", path)}
+        for item_id, evidence in repairs.items():
+            if evidence["graph"] != graph:
+                continue
+            question, answer = questions[item_id], answers[item_id]
+            stem = questions.get(question["stem_id"])
+            if prompt_fingerprint(question, answer, stem) != evidence["replacement_prompt_sha256"]:
+                raise ValueError(f"v38 replacement prompt differs from its receipt: {item_id}")
+            if hashlib.sha256((answer["solution"] or "").encode()).hexdigest() != evidence["replacement_solution_sha256"]:
+                raise ValueError(f"v38 replacement solution differs from its receipt: {item_id}")
+            prior = conn.execute(
+                """SELECT q.format, q.question_text, s.question_text, a.options, a.answer, a.solution
+                   FROM kg_questions q
+                   JOIN kg_answers a ON a.question_id = q.id
+                   LEFT JOIN kg_questions s ON q.stem_id = s.id
+                   JOIN kg_question_sources qs ON qs.question_id = q.id
+                   JOIN documents d ON d.id = qs.document_id
+                   WHERE q.id = %s AND q.source = 'pyq' AND q.bank_version = %s
+                     AND q.trust = 'proposed' AND d.sha256 = %s
+                   FOR UPDATE OF q, a""",
+                (item_id, old, evidence["source_sha256"]),
+            ).fetchone()
+            if prior is None:
+                continue
+            fmt, text, parent_text, options, key, solution = prior
+            digest = prompt_fingerprint(
+                {"format": fmt, "question_text": text}, {"options": options, "answer": key},
+                {"question_text": parent_text},
+            )
+            if digest != evidence["previous_prompt_sha256"]:
+                continue
+            if hashlib.sha256((solution or "").encode()).hexdigest() != evidence["previous_solution_sha256"]:
+                continue
+            conn.execute(
+                "UPDATE kg_questions SET format = %s, question_text = %s, bank_version = %s WHERE id = %s",
+                (question["format"], question["question_text"], new, item_id),
+            )
+            conn.execute(
+                "UPDATE kg_answers SET options = %s, answer = %s, solution = %s WHERE question_id = %s",
+                (answer["options"], answer["answer"], answer["solution"], item_id),
+            )
+            changed += 1
+    changed += conn.execute(
+        "UPDATE kg_questions SET bank_version = %s WHERE bank_version = %s AND NOT (id = ANY(%s))",
+        (new, old, sorted(repairs)),
+    ).rowcount
+    if changed:
+        record_bank_release(conn, new, current)
+    return changed
+
+
 def fill_verified_source_metadata(conn):
     # Algorithms Lecture 9: exact source SHA-256 and 32 physical PDF pages.
     conn.execute(
