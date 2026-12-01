@@ -38,7 +38,7 @@ type Phase = 'intro' | 'idle' | 'loading' | 'guess' | 'lesson' | 'done'
 type Stage = 'none' | 'ask' | 'ladder' | 'sayback'
 
 
-function createBoard(mvp = false) {
+function createBoard(mvp = false, showTour = true) {
   function seenIntro() {
     try {
       return sessionStorage.getItem('funda-board-intro') === '1'
@@ -47,7 +47,7 @@ function createBoard(mvp = false) {
     }
   }
   const S = proxy({
-    phase: (seenIntro() ? 'idle' : 'intro') as Phase,
+    phase: (!showTour || seenIntro() ? 'idle' : 'intro') as Phase,
     gain: '',
     notes: [] as string[],
     saved: new Set<string>(),
@@ -117,7 +117,7 @@ function createBoard(mvp = false) {
     sResult: null as null | { proof: 'proven' | 'practising' | 'unchanged'; paid: number; stamp: Stamp | null }
   })
   /* The scene itself stays out of the store: it's data the loop reads, not state the page tracks. */
-  const X = { loaded: null as Loaded | null, pending: null as Loaded | null }
+  const X = { loaded: null as Loaded | null }
   const face = { current: null as GuideHandle | null }
   const stageEl = { current: null as HTMLElement | null }
   const guideEl = { current: null as HTMLDivElement | null }
@@ -361,14 +361,12 @@ function createBoard(mvp = false) {
         /* It shows once more next visit. */
       }
       S.phase = 'idle'
-      if (X.pending) void startScene(X.pending)
     }
   }
 
   /** A lesson is being written now (BRD-20). The board names the step at once, and past 600 ms Plux takes the Thinking
    *  pose with "Drawing it out." If writing fails, startScene opens the stock scene with no error in between. */
   function drafting() {
-    if (S.phase === 'intro') return () => {}
     S.phase = 'loading'
     S.scene = true
     S.loadingSteps = ['Finding where you left off', 'Writing this lesson for you', 'Setting up the board']
@@ -400,11 +398,6 @@ function createBoard(mvp = false) {
   }
   /** Opens a lesson on this board. The loading steps say where it came from: checked ahead of time, or written now. */
   async function startScene(l: Loaded) {
-    if (S.phase === 'intro') {
-      X.pending = l
-      return
-    }
-    X.pending = null
     reset()
     paid.clear()
     X.loaded = l
@@ -1168,7 +1161,8 @@ function devGenerator(): Generate | undefined {
 /** The Board. With `card` (from #board/<card>) it opens that card's lesson, a scene played through the same loop. */
 export default function LearnBoard({ card }: { card?: string }) {
   const mvp = useMvp()
-  const [b] = useState(() => createBoard(mvp))
+  // A named lesson is already a choice to start; the tour belongs to the blank Board.
+  const [b] = useState(() => createBoard(mvp, !card))
   const S = b.S
   /* NB-04, NAV-05: the notes pane stays shut while a check is answered alone (the opening check, the unseen one). */
   const closedForCheck = S.stage === 'ask' && (S.sCheck || S.sVar)

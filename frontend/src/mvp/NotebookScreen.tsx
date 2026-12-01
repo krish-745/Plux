@@ -35,7 +35,7 @@ function useParts() {
 function toBlock(b: NbBlock): Block {
   const src = b.cite ? SOURCES[b.cite] ?? null : null
   if (b.kind === 'question') return { kind: 'question', q: b.text, yours: b.yours ?? '', right: b.right ?? '', from: b.from }
-  if (b.kind === 'scene') return { kind: 'scene', title: b.text, from: b.from }
+  if (b.kind === 'scene') return { kind: 'scene', title: b.text, from: b.from, replayable: !!b.card }
   if (b.kind === 'citation') return { kind: 'citation', line: b.text, from: b.from }
   if (b.kind === 'own') return { kind: 'own', text: b.text, from: b.from }
   const text: ReactNode = src ? <Claim src={src}>{b.text}</Claim> : b.text

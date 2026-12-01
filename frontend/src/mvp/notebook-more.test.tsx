@@ -6,6 +6,7 @@ import { buildDeck, answer } from './deck'
 import { evidence } from './evidence'
 import { log } from './log'
 import { LiveScene, NotesDraft } from './NotebookMore'
+import NotebookScreen from './NotebookScreen'
 import { acceptNotes, declineNotes, draftNotes, makeNotes, mistakeFor, notebook, notes, resetNotebook, saveDeckMistake, saveLine, saveScene } from './notebook'
 
 afterEach(() => {
@@ -28,6 +29,14 @@ describe('Notebook saves (R-178, R-179)', () => {
     expect(document.querySelector('.nb-live svg')).toBeTruthy()
     if (chip) fireEvent.click(chip)
     expect(evidence.list.length).toBe(before)
+  })
+  it('names a saved lesson and replays its drawing rather than the sample tree', () => {
+    saveScene('problem', 'Which line is the problem?', 'Framing a problem')
+    render(<NotebookScreen />)
+    const block = screen.getByText('Which line is the problem?').closest('li')!
+    expect(block.querySelector('svg[aria-label="A binary search tree, 8 at the root"]')).toBeNull()
+    fireEvent.click(block.nextElementSibling!.querySelector('button')!)
+    expect(screen.getByRole('img', { name: 'Source quote: Which line is the problem?' })).toBeTruthy()
   })
   it('a scene with no stock lesson says so instead of drawing nothing', () => {
     render(<LiveScene card="gone" />)

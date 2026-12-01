@@ -5,7 +5,9 @@ import LearnBoard from '@/base/LearnBoard'
 import { journey } from '@/base/journey'
 import { Mvp } from '@/mvp/edition'
 import { resetAll } from '@/mvp/log'
+import { isSaved } from '@/mvp/notebook'
 import { strengthOf, verdict } from './arc'
+import LessonsScreen from './LessonsScreen'
 
 beforeEach(() => {
   sessionStorage.setItem('funda-board-intro', '1')
@@ -29,6 +31,29 @@ const click = async (name: RegExp | string) => {
 }
 
 describe('a lesson runs on the original Board', () => {
+  it('opens each named lesson directly on a fresh visit, without consuming the blank Board tour', async () => {
+    sessionStorage.removeItem('funda-board-intro')
+    const before = location.href
+    history.replaceState(null, '', '#board/problem')
+    render(<Mvp.Provider value><LessonsScreen /></Mvp.Provider>)
+    try {
+      await run(30000)
+      expect(screen.getByRole('heading', { name: 'Which line is the problem?' })).toBeTruthy()
+      for (const [card, title] of [['pitch', 'Which reason is weakest?'], ['segments', 'Who do you sell to first?']]) {
+        history.replaceState(null, '', `#board/${card}`)
+        act(() => window.dispatchEvent(new HashChangeEvent('hashchange')))
+        await run(30000)
+        expect(screen.getByRole('heading', { name: title })).toBeTruthy()
+      }
+      expect(sessionStorage.getItem('funda-board-intro')).toBeNull()
+      history.replaceState(null, '', '#board')
+      act(() => window.dispatchEvent(new HashChangeEvent('hashchange')))
+      expect(screen.getByRole('heading', { name: 'I talk to you' })).toBeTruthy()
+    } finally {
+      history.replaceState(null, '', before)
+    }
+  }, 20000)
+
   it('teaches the scene in the Board’s loop, marks in code, and holds proof to the bar', async () => {
     render(
       <Mvp.Provider value>
@@ -60,6 +85,9 @@ describe('a lesson runs on the original Board', () => {
     // A missed check and a wrong first try make the right answer medium: one strong pass isn't the bar (CARD-09).
     expect(screen.getByText('In progress')).toBeTruthy()
     expect(skill('bst').proof).toBe('practising')
+    await click('Save this scene')
+    expect(isSaved('scene-bst')).toBe(true)
+    expect(screen.getByRole('button', { name: 'In your notebook' })).toBeTruthy()
   }, 20000)
 
   it('a passed opening check skips the lesson and goes to the unseen one (LOOP-29)', async () => {

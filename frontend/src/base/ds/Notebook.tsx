@@ -71,7 +71,7 @@ export type Author = 'you' | 'plux' | 'saved'
 export type Block =
   | { kind: 'text'; by: Author; text: ReactNode; from: string }
   | { kind: 'own'; text: string; from: string }
-  | { kind: 'scene'; title: string; from: string }
+  | { kind: 'scene'; title: string; from: string; replayable?: boolean }
   | { kind: 'question'; q: string; yours: string; right: string; from: string }
   | { kind: 'citation'; line: string; from: string }
 
@@ -129,11 +129,13 @@ export function BlockView({ b, className, tag }: { b: Block; className?: string;
       <div className="an-block-body">
         {b.kind === 'text' && <p>{b.text}</p>}
         {b.kind === 'own' && <p>{b.text}</p>}
-        {b.kind === 'scene' && (
+        {b.kind === 'scene' && (b.replayable ? (
+          <p>{b.title}</p>
+        ) : (
           <div className="an-scene an-sunk">
             <TreeScene />
           </div>
-        )}
+        ))}
         {b.kind === 'question' && (
           <div className="an-q an-sunk">
             <p>{b.q}</p>
