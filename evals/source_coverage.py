@@ -5,6 +5,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path, PurePosixPath
@@ -65,6 +66,7 @@ def package_material(seed):
         "question_sources": ("kg_question_sources", "question_id"),
         "answers": ("kg_answers", "question_id"),
         "resources": ("kg_resources", "id"),
+        "courses": ("kg_courses", "course_code"),
     }
     tables = defaultdict(dict)
     for graph in sorted(seed.iterdir()):
@@ -95,6 +97,10 @@ def archive_digests(archive):
 
 def populated(value):
     return isinstance(value, str) and bool(value.strip())
+
+
+def title_key(title):
+    return " ".join(re.findall(r"[a-z0-9]+", (title or "").casefold()))
 
 
 def inventory(tables, sources, items, solutions, archive=None, digests=None):
@@ -185,6 +191,10 @@ def inventory(tables, sources, items, solutions, archive=None, digests=None):
     manifest_root = str(PurePosixPath(manifest_path).parent.parent)
     internal = {}
     types = defaultdict(Counter)
+    course_titles = defaultdict(set)
+    for code, course in tables["courses"].items():
+        course_titles[title_key(course["name"])].add(code)
+    course_coverage = defaultdict(lambda: defaultdict(Counter))
     for row in csv_member(archive, manifest_path):
         sha = row["sha256"]
         name = str(PurePosixPath(manifest_root) / row["dest_path"])
@@ -193,8 +203,23 @@ def inventory(tables, sources, items, solutions, archive=None, digests=None):
         )
         status = "missing_bytes" if location == "missing_bytes" else stage(sha)
         kind = row["resource_type"] or "institute_policy"
+        course_code = tables["documents"].get(sha, {}).get("course_code")
+        matches = course_titles.get(title_key(row.get("course_title")), set())
+        archive_alias = next(iter(matches)) if len(matches) == 1 else None
+        if course_code in tables["courses"]:
+            course_match = "seed_document"
+        elif archive_alias:
+            course_code = archive_alias
+            course_match = "catalogue_title"
+        else:
+            course_code = None
+            course_match = "ambiguous_title" if matches else "unmapped"
+        if course_code:
+            course_coverage[course_code][kind][status] += 1
         types[kind][status] += 1
         internal[sha] = {"kind": kind, "stage": status, "location": location,
+                         "course_alias": course_code, "archive_title_alias": archive_alias,
+                         "course_match": course_match,
                          "seed_roles": sorted(delivered.get(sha, ()))}
     if sum(sum(c.values()) for c in types.values()) != len(internal):
         raise ValueError("Internal manifest repeats a source digest")
@@ -227,7 +252,12 @@ def inventory(tables, sources, items, solutions, archive=None, digests=None):
         "seed_document_hashes_matched": len(packaged_documents & paths_by_sha.keys()),
         "registry_hashes_matched": len(registered & paths_by_sha.keys()),
         "canonical_internal_by_kind": types,
+        "canonical_internal_by_course": course_coverage,
         "canonical_internal_sources": internal,
+        "canonical_internal_course_alias_conflicts": sum(
+            row["archive_title_alias"] is not None and row["course_alias"] != row["archive_title_alias"]
+            for row in internal.values()
+        ),
         "canonical_external_primary": external_primary_rows,
         "canonical_external_unique_hashes": len(external_primary),
         "canonical_external_hashes_with_multiple_statuses": sum(len(statuses) > 1 for statuses in external_primary.values()),

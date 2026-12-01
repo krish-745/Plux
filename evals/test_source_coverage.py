@@ -32,7 +32,8 @@ def test_inventory_distinguishes_raw_sources_from_packaged_material(tmp_path):
     ]
     sources, items = graph_material(files)
     tables = defaultdict(dict, {
-        "documents": {paper: {"sha256": paper}},
+        "documents": {paper: {"sha256": paper, "course_code": "CSX01"}},
+        "courses": {"CSX01": {"name": "Example Course"}, "CSX02": {"name": "Second Section"}},
         "questions": {"packaged": {"kind": "question", "source": "pyq", "question_text": "Question"}},
         "question_sources": {"packaged": {"sha256": paper}},
         "resources": {"practice": {"url": "https://example.org", "solution_sha256": key}},
@@ -47,9 +48,10 @@ def test_inventory_distinguishes_raw_sources_from_packaged_material(tmp_path):
         archive.writestr(f"{external}/guide.pdf", bytes_by_name["guide.pdf"])
         archive.writestr(f"{external}/key.pdf", bytes_by_name["key.pdf"])
         write_manifest(archive, f"{internal}/_index/manifest.csv", [
-            {"dest_path": "paper.pdf", "sha256": paper, "resource_type": "PYQ"},
-            {"dest_path": "moved/transcript.md", "sha256": transcript, "resource_type": "Notes"},
-            {"dest_path": "moved/outside.pdf", "sha256": outside, "resource_type": "Notes"},
+            {"dest_path": "paper.pdf", "sha256": paper, "resource_type": "PYQ", "course_title": "Second Section"},
+            {"dest_path": "moved/transcript.md", "sha256": transcript, "resource_type": "Notes",
+             "course_title": "Example course"},
+            {"dest_path": "moved/outside.pdf", "sha256": outside, "resource_type": "Notes", "course_title": ""},
         ])
         write_manifest(archive, f"{external}/_index/manifest.csv", [
             {"sha256": guide, "primary": "True", "status": "ship", "doc_type": "guide"},
@@ -69,5 +71,9 @@ def test_inventory_distinguishes_raw_sources_from_packaged_material(tmp_path):
     assert archive["canonical_external_placements"] == 3
     assert archive["canonical_external_by_registry_status"]["ship_nc"] == {"seed_linked_material": 1}
     assert archive["canonical_internal_by_kind"]["Notes"] == {"graph_linked_only": 1, "outside_registry": 1}
+    assert archive["canonical_internal_by_course"]["CSX01"]["Notes"] == {"graph_linked_only": 1}
+    assert archive["canonical_internal_sources"][transcript]["course_match"] == "catalogue_title"
+    assert archive["canonical_internal_sources"][paper]["archive_title_alias"] == "CSX02"
+    assert archive["canonical_internal_course_alias_conflicts"] == 1
     assert archive["canonical_internal_sources"][paper]["location"] == "other_path_same_bytes"
     assert "__MACOSX" not in str(report) and "/moved/" not in str(report)

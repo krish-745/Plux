@@ -18,7 +18,7 @@ The full source scan hashed **231,682 ZIP payload files** after ignoring archive
 
 These are document counts. A single paper can yield several question items. The seed also contains sources from other inputs or snapshots, so the archive and release denominators differ. The archive labels campus coursework as internal. Its files are available for source review, and a new student-facing copy needs a release-use record tied to the batch.
 
-| Priority CSE course | Source files in archive | Missing from the graph and seed by source hash |
+| Priority CSE course | Source files filed under this course in the archive | Missing from the graph and seed by source hash |
 | --- | --- | --- |
 | Operating Systems | 19 papers, 11 lecture slide files, 4 labs | 14 papers, all 11 lecture slide files and all 4 labs |
 | Computer Networks | 8 papers, 3 lecture decks | 7 papers and all 3 lecture decks |
@@ -36,7 +36,7 @@ The external manifest has **83,685 primary records** across **107,870 placements
 | Source registry → seed documents | **983** registered hashes have no seed document row. These overlap missing notes, unmatched questions and registry-only entries. Source references in the package come from linked material. |
 | Seed export | Export now stops before replacing seed files if a question or note has missing required text or if the export would erase existing text, note parts, keys, options, worked solutions, hints or resource summaries. A combined load and export rolls back the database load on this validation failure. |
 
-Run `python -m evals.source_coverage --graph-ref 34112da9 --archive /path/to/data.zip --out /tmp/funda-source-coverage.json` from the candidate checkout. The output has campus source hashes and stages, exact omitted graph item IDs, external manifest counts and the archive source matches. Omit `--archive` to check graph-to-seed coverage from Git alone. The archive scan measures coverage and provenance. Answer accuracy and the human review sample use their own evidence.
+Run `python -m evals.source_coverage --graph-ref 34112da9 --archive /path/to/data.zip --out /tmp/funda-source-coverage.json` from the candidate checkout. The output has campus source hashes and stages, a breakdown by masked course alias, exact omitted graph item IDs and external manifest counts. A seed document or unique catalogue title maps **1,843 files** to **86 courses**. The output records both assignments for **six** conflicting aliases and flags **21** ambiguous titles and **453** unmapped files. Omit `--archive` to check graph-to-seed coverage from Git alone. The archive scan measures coverage and provenance. Answer accuracy and the human review sample use their own evidence.
 
 ## Verification and fixes in the follow-up candidate
 
