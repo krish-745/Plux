@@ -22,11 +22,14 @@ as a job. Raw turns are never deleted: `summary_upto` is the cut point.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import math
 import re
 from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 from prototype.api import db, jobs, threads
@@ -39,9 +42,9 @@ SAFETY = 1.15  # the estimate is multiplied by the measured ratio and by this
 MSG_OVERHEAD = 4  # tokens per message for role and framing
 
 # Section caps in estimated tokens (§2.5). H and passages come from settings.
-CAPS = {"S0": 1200, "S1": 250, "S2": 350, "S3_index": 600, "S3_notes": 200, "S4": 450, "gap": 200,
+CAPS = {"S0": 1200, "S1": 250, "S2": 350, "S2_frontier": 150, "S3_index": 600, "S3_notes": 200, "S4": 450, "gap": 200,
         "V_plan": 500, "V_page": 150, "V_focus": 250, "V_memory": 400, "V_message": 400}
-NEVER_CUT = ("S0", "S1", "S2", "V_plan", "V_page", "V_message")
+NEVER_CUT = ("S0", "S0_persona", "S1", "S2", "S2_frontier", "V_plan", "V_page", "V_message")
 PASSAGE_FLOOR = 600
 SUMMARY_SHRUNK = 250
 H_FLOOR_TURNS = 4
@@ -49,7 +52,7 @@ H_LAST_RESORT = (2, 400)  # turns, characters each
 MAX_LEVEL = 7
 
 S0 = (
-    "You are the Professor, a warm, plain-spoken study buddy inside a university learning app. You talk with one "
+    "You are Plux, a warm, plain-spoken study buddy inside a university learning app. You talk with one "
     "student. The system content below gives your rules, how the student wants you to talk, their student card, what "
     "you remember about them and a summary of earlier messages; the last message holds this turn's live facts. "
     "Use ONLY those facts; if they don't cover something, say it is outside what you have on file. Write to the "
@@ -270,6 +273,8 @@ class Inputs:
     message: str = ""
     mode: str = "main"  # main | aside
     instruction: str = ""
+    persona: str = ""  # LLM v2 step 13: block 1b, persona()'s text
+    frontier: list[str] = field(default_factory=list)  # LLM v2 step 11: frontier_of() lines, already capped
 
 
 def _render_s3(lines: list[str], notes: list[str]) -> tuple[str, str]:
@@ -312,8 +317,10 @@ def build(inp: Inputs, *, target: int, ratio: float = 1.0, min_level: int = 0) -
     s = get_chat_settings()
     sec: dict[str, Any] = {}
     sec["S0"] = S0
+    sec["S0_persona"] = inp.persona
     sec["S1"] = _cut_to(("How to talk: " + inp.tone) if inp.tone else "", CAPS["S1"], ratio)
     sec["S2"] = "Student card: " + _dumps(fit_json(inp.card, CAPS["S2"] - 5, ratio))
+    sec["S2_frontier"] = render_frontier(inp.frontier)
     memory_lines = list(inp.memory_lines)
     sec["S3_index"] = _fit_lines(memory_lines, CAPS["S3_index"], ratio)
     sec["S3_notes"] = _cut_to(_render_s3([], inp.session_notes)[1], CAPS["S3_notes"], ratio)
@@ -366,7 +373,7 @@ def build(inp: Inputs, *, target: int, ratio: float = 1.0, min_level: int = 0) -
     gap_on = True
 
     def render() -> tuple[list[dict], dict[str, int]]:
-        system = [(k, sec[k]) for k in ("S0", "S1", "S2", "S3_index", "S3_notes", "S4") if sec[k]]
+        system = [(k, sec[k]) for k in ("S0", "S0_persona", "S1", "S2", "S2_frontier", "S3_index", "S3_notes", "S4") if sec[k]]
         msgs: list[dict] = [{"role": "system",
                              "content": [{"type": "text", "text": t, "section": k} for k, t in system]}]
         chat: list[dict] = []
@@ -422,7 +429,9 @@ def build(inp: Inputs, *, target: int, ratio: float = 1.0, min_level: int = 0) -
 
     about = {"target": target, "tokens": total(counts, msgs), "level": level, "sections": counts,
              "turns_shown": len(window), "turns_in_gap": len(gap) if gap_on else 0,
-             "has_summary": bool(sec["S4"]), "mode": inp.mode}
+             "has_summary": bool(sec["S4"]), "mode": inp.mode,
+             "persona_hash": persona_hash(sec["S0_persona"]) if sec["S0_persona"] else None,
+             "frontier_hash": hashlib.sha1(sec["S2_frontier"].encode()).hexdigest()[:12] if sec["S2_frontier"] else None}
     return msgs, about
 
 
@@ -603,6 +612,124 @@ def plan_of(w, sid: str) -> dict:
                                  "day": round(float(e.timestamp_days), 1)} for e in reversed(evs)]}
 
 
+# ---------------- the persona block, block 1b (LLM v2 step 13; PRD v2 04c §5, AGT-04) ----------------
+# The text is the product's call and lives in git, so a change shows in review and in each turn's persona_hash.
+# It sits right after S0: S0 + persona + tool schemas are the cached prefix. Until the human approves the text, the
+# file is absent and the section is empty.
+
+PERSONA_PATH = Path(__file__).resolve().parent / "persona" / "plux.md"
+PERSONA_CAP = 600  # tokens, 04c §5 [untested]
+CACHE_FLOOR = 1024  # tokens: OpenAI caches a prompt prefix only from this length
+
+
+def persona_hash(text: str) -> str:
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
+
+
+@lru_cache(maxsize=1)
+def persona() -> tuple[str, str | None]:
+    """(text, hash) of the persona file, read once per process; ("", None) when there is none."""
+    try:
+        text = PERSONA_PATH.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        return "", None
+    return text, (persona_hash(text) if text else None)
+
+
+def exact_tokens(text: str, model: str | None = None) -> int:
+    """A real token count (litellm.token_counter; litellm ships its tokenizer files, so this never downloads).
+    For budget checks; the assembler keeps its cheap estimate."""
+    import os
+
+    os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")  # as the image sets it: no cost-map download
+    import litellm
+
+    return litellm.token_counter(model=model or get_door_settings().llm_model or "gpt-4o", text=text or "")
+
+
+# ---------------- the frontier block (LLM v2 step 11; PRD v2 04c §4) ----------------
+# Decided 2026-12-01: goal skills from the graph (the engine's topic ids are kg_skills ids); proof words mapped from
+# views.proof_state with misses; its own section after S2, 150 tokens, never cut. Topic state is read only through
+# views.model rows (state, goal_level, progress), so the engine underneath can change.
+
+FRONTIER_MAX = 10
+FRONTIER_FOCUS = 2
+FRONTIER_PREREQS = 4
+FRONTIER_HEAD = "Frontier (skill id | name | proof | goal level):"
+
+
+def proof_word(row: dict | None) -> str:
+    state = (row or {}).get("state")
+    if state == "proven":
+        return "Proven"
+    if state == "review_due" or (state == "practising" and (row.get("progress") or {}).get("last_missed")):
+        return "Shaky"
+    if state == "practising":
+        return "In progress"
+    return "Not started"
+
+
+def _mastery(row: dict | None) -> float:
+    p = (row or {}).get("progress") or {}
+    v = p.get("belief", p.get("ability"))
+    return float(v) if isinstance(v, (int, float)) else 0.0
+
+
+def render_frontier(lines: list[str]) -> str:
+    return (FRONTIER_HEAD + "\n" + "\n".join(lines)) if lines else ""
+
+
+def frontier_lines(focus: list[str], rows: dict[str, dict], requires: dict[str, list[str]],
+                   week: list[str]) -> list[str]:
+    """04c §4: the focus skills not yet Proven (at most 2); their direct `requires` prerequisites that are In progress
+    or Shaky, lowest mastery first (at most 4); this week's plan skills in plan order, to 10. Duplicates dropped, order
+    kept, then trimmed from the end to the 150-token cap. Rule 3 (top skills by `opens`) waits for G-EDGE."""
+    def line(t: str) -> str:
+        r = rows.get(t)
+        name = (r or {}).get("name") or t.replace("_", " ")
+        level = (r or {}).get("goal_level")
+        return f"{t} | {name} | {proof_word(r)} | {level if level is not None else '-'}"
+
+    heads = [t for t in dict.fromkeys(focus) if t and proof_word(rows.get(t)) != "Proven"][:FRONTIER_FOCUS]
+    pre = [p for t in heads for p in requires.get(t, []) if proof_word(rows.get(p)) in ("In progress", "Shaky")]
+    pre = sorted(dict.fromkeys(pre), key=lambda p: (_mastery(rows.get(p)), p))[:FRONTIER_PREREQS]
+    ids = list(dict.fromkeys(heads + pre + [t for t in week if t]))[:FRONTIER_MAX]
+    lines = [line(t) for t in ids]
+    while lines and est(render_frontier(lines)) > CAPS["S2_frontier"]:
+        lines.pop()
+    return lines
+
+
+_REQUIRES: dict[str, list[str]] | None = None
+
+
+def requires_of() -> dict[str, list[str]]:
+    """Every direct `requires` edge in the graph (kg_edges: src requires dst), read once."""
+    global _REQUIRES
+    if _REQUIRES is None:
+        out: dict[str, list[str]] = {}
+        with db.cursor() as cur:
+            cur.execute("SELECT src, dst FROM kg_edges WHERE type = 'requires' ORDER BY src, dst")
+            for r in cur.fetchall():
+                out.setdefault(r["src"], []).append(r["dst"])
+        _REQUIRES = out
+    return _REQUIRES
+
+
+def frontier_of(w, sid: str, page: dict | None) -> list[str]:
+    """The frontier for this turn: the page's skill, else plan step 1, as the focus. Never breaks a turn."""
+    try:
+        from prototype.api import views
+
+        rows = {r["topic"]: r for r in views.model(w, sid)["topics"]}
+        week = [b["micro"] for b in w.latest(sid)[1].get("week", {}).get("blocks", []) if b.get("micro")]
+        focus = [(page or {}).get("topic")] + week[:1]
+        return frontier_lines([t for t in focus if t], rows, requires_of(), week)
+    except Exception:  # noqa: BLE001
+        log.warning("frontier block skipped", exc_info=True)
+        return []
+
+
 def gather(w, thread: dict, *, message: str, page: dict | None = None, mode: str = "main",
            facts: dict | None = None, passages: list[dict] | None = None, memory_bodies: list[str] | None = None,
            instruction: str = "", focus: dict | None = None) -> Inputs:
@@ -614,7 +741,7 @@ def gather(w, thread: dict, *, message: str, page: dict | None = None, mode: str
         turns=unsummarised(thread), plan=plan_of(w, sid), page=page or {}, facts=facts or {},
         passages=passages or [], asides=recent_asides(thread["id"]) if mode == "aside" else [],
         memory_bodies=memory_bodies or [], message=message, mode=mode, instruction=instruction,
-        focus=focus or {})
+        focus=focus or {}, persona=persona()[0], frontier=frontier_of(w, sid, page))
 
 
 def ratio_for(model: str | None) -> float:
