@@ -138,9 +138,9 @@ def generate(seed=0):
                     difficulty_parts=dict(zip(('concepts', 'length', 'insight', 'calculation'), parts)),
                     difficulty_raw=sum(parts))
                 if variant == 0:
-                    unit = ('printed integer', 'printed integer', 'printed integer', 'printed integer',
-                            'nodes', 'integer value', 'milliseconds', 'bus writes')[kind]
-                    item['question_text'] += f'\nGive the exact result in {unit}; no rounding.'
+                    ask = ('Give the integer it prints.',) * 4 + ('Give the number of nodes.', 'Give the integer value.',
+                           'Give the answer in milliseconds.', 'Give the number of bus writes.')
+                    item['question_text'] += '\n' + ask[kind]
                     item.update(answer=str(value), answer_value=float(value), tolerance=0.0)
                 else:
                     entries = [(value, '')] + wrong
