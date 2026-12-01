@@ -42,6 +42,7 @@ from prototype.api import (
     views,
 )
 from prototype.api.engine import world
+from prototype.api.engine2 import loop_router
 from prototype.api.llm import get_llm, preflight
 
 
@@ -66,6 +67,7 @@ app.include_router(flags.router)  # B3 S6 (the flag route moved here)
 app.include_router(admin.router)  # p1.1 C1: the /admin console
 app.include_router(timemachine.router)  # p1.1 D1: /api/admin/time
 app.include_router(livesim.router)  # live journey: simulated weeks on the real student
+app.include_router(loop_router.router)  # R-020 rapid fire, R-022 fit band
 app.include_router(digest.router)  # p1.1 C1: admin summaries, worded by a cheap model, checked by code
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
