@@ -1,4 +1,7 @@
-"""04g §4 egress contract for the prototype API, with the model transport stubbed."""
+"""04g §4 egress contract for the prototype API, with the model transport stubbed.
+
+04g §4 says voice on; voice is not built yet (T053), so the voice placeholders stand in until it lands.
+"""
 
 from __future__ import annotations
 
@@ -40,6 +43,10 @@ def egress_guard(monkeypatch):
     connect = socket.socket.connect
     connect_ex = socket.socket.connect_ex
     getaddrinfo = socket.getaddrinfo
+    gethostbyname = socket.gethostbyname
+    gethostbyname_ex = socket.gethostbyname_ex
+    getnameinfo = socket.getnameinfo
+    sendto = socket.socket.sendto
     pg_connect = psycopg.connect
 
     def guarded_create_connection(addr, *args, **kwargs):
@@ -53,6 +60,23 @@ def egress_guard(monkeypatch):
     def guarded_connect_ex(sock, addr):
         socket_address(addr)
         return connect_ex(sock, addr)
+
+    def guarded_sendto(sock, data, *args):
+        # UDP has no connect step: the destination is the last argument (flags may precede it).
+        socket_address(args[-1])
+        return sendto(sock, data, *args)
+
+    def guarded_gethostbyname(host, *args, **kwargs):
+        record(host)
+        return gethostbyname(host, *args, **kwargs)
+
+    def guarded_gethostbyname_ex(host, *args, **kwargs):
+        record(host)
+        return gethostbyname_ex(host, *args, **kwargs)
+
+    def guarded_getnameinfo(sockaddr, *args, **kwargs):
+        socket_address(sockaddr)
+        return getnameinfo(sockaddr, *args, **kwargs)
 
     def guarded_getaddrinfo(host, *args, **kwargs):
         # Check before DNS. A socket can then use an IP returned for an approved name.
@@ -81,6 +105,10 @@ def egress_guard(monkeypatch):
         patch.setattr(socket.socket, "connect", guarded_connect)
         patch.setattr(socket.socket, "connect_ex", guarded_connect_ex)
         patch.setattr(socket, "getaddrinfo", guarded_getaddrinfo)
+        patch.setattr(socket, "gethostbyname", guarded_gethostbyname)
+        patch.setattr(socket, "gethostbyname_ex", guarded_gethostbyname_ex)
+        patch.setattr(socket, "getnameinfo", guarded_getnameinfo)
+        patch.setattr(socket.socket, "sendto", guarded_sendto)
         patch.setattr(psycopg, "connect", guarded_pg_connect)
         try:
             yield seen
