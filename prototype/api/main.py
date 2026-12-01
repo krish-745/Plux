@@ -313,12 +313,15 @@ HINT_SYSTEM = (
 
 @app.post("/api/items/{item_id}/hint")
 def hint(item_id: str, body: HintReq) -> dict:
-    """Rung 1: a model nudge on model-written questions only (decision E), leak-checked. Rungs 2-3: stored solution."""
+    """Rungs 1 and 2: the stored hints (R-034). Rung 3: the stored solution. Only a question with no stored hint falls
+    back to a model nudge (model-written questions, leak-checked, decision E) or to the first solution steps."""
     pub = kg_read.item_public(item_id)
     if pub is None:
         raise HTTPException(404, "no such question")
     behaviour.record(body.student_id, "hint_given", body.session, item=item_id, rung=body.rung)  # p1.1 C2
     steps = kg_read.solution_steps(item_id)
+    if stored := kg_read.stored_hint(item_id, body.rung):
+        return {"rung": body.rung, "text": stored, "source": "stored"}
     if body.rung == 1:
         llm = get_llm()
         if llm and pub["source"] == "derived":
