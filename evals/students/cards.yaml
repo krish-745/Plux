@@ -1,0 +1,50 @@
+# The 37 skill cards the synthetic students are scored on.
+# Card and journey ids match the engine's sample (wbs/5.1-research engine/data/cards.sample.json): journey `founder`, cards `framing_a_problem`, `picking_a_segment`.
+# Source: docs/product/journeys.md (Appendix A), not yet ratified: open question "Card list" in ops/status.md.
+# If the card list changes there, change it here and rerun generate.py. Deeper cards are left out, as in the PRD's count.
+# weight per journey: C core, S support.
+
+journeys:
+  sde: {name: Software engineer, bar: SDE-ready}
+  ai: {name: AI engineer, bar: AI-engineer-ready}
+  founder: {name: Product or founder, bar: Founder-ready}
+  designer: {name: Designer, bar: Portfolio-ready}
+
+cards:
+  arrays:                    {name: Arrays, domain: tech, journeys: {sde: C, ai: C}}
+  recursion:                 {name: Recursion, domain: tech, journeys: {sde: C, ai: C}}
+  search_trees:              {name: Search trees, domain: tech, journeys: {sde: C, ai: S}}
+  graphs:                    {name: Graphs, domain: tech, journeys: {sde: C, ai: S}}
+  scheduling:                {name: Scheduling, domain: systems, journeys: {sde: C}}
+  databases:                 {name: Databases, domain: systems, journeys: {sde: C}}
+  networks:                  {name: Networks, domain: systems, journeys: {sde: S}}
+  code_review:               {name: Code review, domain: build, journeys: {sde: S, ai: S}}
+  deployed_project:          {name: A deployed project, domain: build, journeys: {sde: C}}
+  timed_sets:                {name: Timed sets, domain: tech, journeys: {sde: C, ai: C}}
+  mock_rounds:               {name: Mock rounds, domain: build, journeys: {sde: C, ai: C}}
+  linear_algebra:            {name: Linear algebra, domain: maths, journeys: {ai: C}}
+  probability:               {name: Probability, domain: maths, journeys: {ai: C}}
+  statistics:                {name: Statistics, domain: maths, journeys: {ai: S}}
+  regression_classification: {name: Regression and classification, domain: ml, journeys: {ai: C}}
+  evaluating_model:          {name: Evaluating a model, domain: ml, journeys: {ai: C}}
+  trained_model:             {name: A trained model end to end, domain: build, journeys: {ai: C}}
+  framing_a_problem:           {name: Framing a problem, domain: product, journeys: {founder: C, designer: S}}
+  customer_interviews:       {name: Customer interviews, domain: product, journeys: {founder: C, designer: C}}
+  picking_a_segment:           {name: Picking a segment, domain: product, journeys: {founder: S}}
+  metrics:                   {name: Metrics, domain: product, journeys: {founder: C}}
+  prioritising:              {name: Prioritising, domain: product, journeys: {founder: S}}
+  prototyping:               {name: Prototyping, domain: design, journeys: {founder: C, designer: C}}
+  unit_economics:            {name: Unit economics, domain: business, journeys: {founder: C}}
+  getting_users:             {name: Getting users, domain: business, journeys: {founder: S}}
+  pitching:                  {name: Pitching, domain: business, journeys: {founder: C}}
+  first_version:             {name: A first version, domain: business, journeys: {founder: C}}
+  mock_investor_round:       {name: Mock investor round, domain: business, journeys: {founder: C}}
+  visual_hierarchy:          {name: Visual hierarchy, domain: design, journeys: {designer: C}}
+  layout_spacing:            {name: Layout and spacing, domain: design, journeys: {designer: C}}
+  colour_contrast:           {name: Colour and contrast, domain: design, journeys: {designer: C}}
+  laws_of_ux:                {name: Laws of UX, domain: design, journeys: {designer: C}}
+  usability_testing:         {name: Usability testing, domain: design, journeys: {designer: S}}
+  wireframing:               {name: Wireframing, domain: design, journeys: {designer: C}}
+  design_tool:               {name: Working in a design tool, domain: design, journeys: {designer: S}}
+  case_study:                {name: A case study, domain: design, journeys: {designer: C}}
+  design_critique:           {name: Design critique round, domain: design, journeys: {designer: C}}

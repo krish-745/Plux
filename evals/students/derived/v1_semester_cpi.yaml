@@ -1,0 +1,308 @@
+# SYNTHETIC: derived from the frozen v1 students, not real students
+generated_by: evals/students/v1_cpi.py
+rule: F counts 0 in SPI and CPI (13.7)
+students:
+  S002:
+  - semester: 1
+    spi: 6.15
+    cpi: 6.15
+  - semester: 2
+    spi: 6.05
+    cpi: 6.1
+  S003:
+  - semester: 1
+    spi: 7.83
+    cpi: 7.83
+  - semester: 2
+    spi: 7.72
+    cpi: 7.78
+  - semester: 3
+    spi: 8.0
+    cpi: 7.84
+  - semester: 4
+    spi: 7.61
+    cpi: 7.79
+  - semester: 5
+    spi: 7.5
+    cpi: 7.73
+  - semester: 6
+    spi: 7.62
+    cpi: 7.72
+  S010:
+  - semester: 1
+    spi: 7.04
+    cpi: 7.04
+  - semester: 2
+    spi: 5.33
+    cpi: 6.27
+  S012:
+  - semester: 1
+    spi: 6.87
+    cpi: 6.87
+  - semester: 2
+    spi: 6.38
+    cpi: 6.65
+  - semester: 3
+    spi: 6.42
+    cpi: 6.58
+  - semester: 4
+    spi: 6.84
+    cpi: 6.64
+  - semester: 5
+    spi: 5.75
+    cpi: 6.48
+  S013:
+  - semester: 1
+    spi: 8.02
+    cpi: 8.02
+  - semester: 2
+    spi: 7.56
+    cpi: 7.81
+  - semester: 3
+    spi: 8.67
+    cpi: 8.07
+  S025:
+  - semester: 1
+    spi: 8.66
+    cpi: 8.66
+  - semester: 2
+    spi: 8.59
+    cpi: 8.63
+  - semester: 3
+    spi: 9.25
+    cpi: 8.81
+  - semester: 4
+    spi: 9.47
+    cpi: 8.97
+  - semester: 5
+    spi: 8.5
+    cpi: 8.88
+  - semester: 6
+    spi: 9.44
+    cpi: 8.96
+  S026:
+  - semester: 1
+    spi: 9.62
+    cpi: 9.62
+  - semester: 2
+    spi: 9.44
+    cpi: 9.53
+  - semester: 3
+    spi: 9.33
+    cpi: 9.48
+  - semester: 4
+    spi: 8.74
+    cpi: 9.3
+  S028:
+  - semester: 1
+    spi: 6.09
+    cpi: 6.09
+  - semester: 2
+    spi: 6.44
+    cpi: 6.24
+  S029:
+  - semester: 1
+    spi: 7.87
+    cpi: 7.87
+  - semester: 2
+    spi: 7.28
+    cpi: 7.6
+  - semester: 3
+    spi: 7.33
+    cpi: 7.52
+  - semester: 4
+    spi: 6.66
+    cpi: 7.32
+  - semester: 5
+    spi: 6.25
+    cpi: 7.12
+  S030:
+  - semester: 1
+    spi: 6.74
+    cpi: 6.74
+  - semester: 2
+    spi: 6.56
+    cpi: 6.66
+  - semester: 3
+    spi: 7.0
+    cpi: 6.76
+  - semester: 4
+    spi: 5.71
+    cpi: 6.51
+  S033:
+  - semester: 1
+    spi: 6.43
+    cpi: 6.43
+  - semester: 2
+    spi: 6.33
+    cpi: 6.38
+  S037:
+  - semester: 1
+    spi: 6.94
+    cpi: 6.94
+  - semester: 2
+    spi: 6.95
+    cpi: 6.94
+  S039:
+  - semester: 1
+    spi: 7.17
+    cpi: 7.17
+  - semester: 2
+    spi: 6.77
+    cpi: 6.99
+  - semester: 3
+    spi: 5.75
+    cpi: 6.62
+  S041:
+  - semester: 1
+    spi: 6.91
+    cpi: 6.91
+  - semester: 2
+    spi: 7.38
+    cpi: 7.13
+  - semester: 3
+    spi: 6.33
+    cpi: 6.89
+  - semester: 4
+    spi: 5.58
+    cpi: 6.58
+  - semester: 5
+    spi: 6.25
+    cpi: 6.52
+  S042:
+  - semester: 1
+    spi: 7.4
+    cpi: 7.4
+  - semester: 2
+    spi: 7.26
+    cpi: 7.34
+  S048:
+  - semester: 1
+    spi: 6.51
+    cpi: 6.51
+  S050:
+  - semester: 1
+    spi: 7.21
+    cpi: 7.21
+  - semester: 2
+    spi: 7.21
+    cpi: 7.21
+  - semester: 3
+    spi: 6.67
+    cpi: 7.05
+  - semester: 4
+    spi: 6.39
+    cpi: 6.89
+  - semester: 5
+    spi: 7.5
+    cpi: 7.01
+  - semester: 6
+    spi: 7.06
+    cpi: 7.01
+  S055:
+  - semester: 1
+    spi: 7.17
+    cpi: 7.17
+  - semester: 2
+    spi: 7.33
+    cpi: 7.24
+  - semester: 3
+    spi: 7.33
+    cpi: 7.27
+  - semester: 4
+    spi: 7.53
+    cpi: 7.33
+  - semester: 5
+    spi: 5.75
+    cpi: 7.04
+  S056:
+  - semester: 1
+    spi: 6.55
+    cpi: 6.55
+  - semester: 2
+    spi: 7.0
+    cpi: 6.76
+  - semester: 3
+    spi: 7.08
+    cpi: 6.85
+  - semester: 4
+    spi: 6.92
+    cpi: 6.87
+  S057:
+  - semester: 1
+    spi: 8.74
+    cpi: 8.74
+  - semester: 2
+    spi: 8.23
+    cpi: 8.51
+  - semester: 3
+    spi: 8.42
+    cpi: 8.48
+  - semester: 4
+    spi: 9.21
+    cpi: 8.66
+  - semester: 5
+    spi: 7.75
+    cpi: 8.49
+  - semester: 6
+    spi: 8.62
+    cpi: 8.51
+  S059:
+  - semester: 1
+    spi: 6.64
+    cpi: 6.64
+  - semester: 2
+    spi: 6.9
+    cpi: 6.76
+  N01:
+  - semester: 1
+    spi: 7.49
+    cpi: 7.49
+  - semester: 2
+    spi: 7.28
+    cpi: 7.4
+  N03:
+  - semester: 1
+    spi: 8.4
+    cpi: 8.4
+not_included:
+  S001: earlier semesters missing from the transcript
+  S004: earlier semesters missing from the transcript
+  S005: grades not disclosed
+  S006: earlier semesters missing from the transcript
+  S007: grades not disclosed
+  S008: grades not disclosed
+  S009: grades not disclosed
+  S011: earlier semesters missing from the transcript
+  S014: earlier semesters missing from the transcript
+  S015: earlier semesters missing from the transcript
+  S016: earlier semesters missing from the transcript
+  S017: grades not disclosed
+  S018: grades not disclosed
+  S019: transcript not shared
+  S020: transcript not shared
+  S021: earlier semesters missing from the transcript
+  S022: earlier semesters missing from the transcript
+  S023: earlier semesters missing from the transcript
+  S024: grades not disclosed
+  S027: 'semester 1: no grades yet'
+  S031: grades not disclosed
+  S032: earlier semesters missing from the transcript
+  S034: earlier semesters missing from the transcript
+  S035: earlier semesters missing from the transcript
+  S036: 'semester 1: no grades yet'
+  S038: earlier semesters missing from the transcript
+  S040: grades not disclosed
+  S043: grades not disclosed
+  S044: earlier semesters missing from the transcript
+  S045: earlier semesters missing from the transcript
+  S046: grades not disclosed
+  S047: grades not disclosed
+  S049: grades not disclosed
+  S051: earlier semesters missing from the transcript
+  S052: grades not disclosed
+  S053: earlier semesters missing from the transcript
+  S054: grades not disclosed
+  S058: 'semester 1: no grades yet'
+  S060: 'semester 1: no grades yet'
+  N02: transcript not shared
