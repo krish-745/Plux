@@ -84,6 +84,12 @@ def check_item(it: dict) -> list[str]:
                 if signal is not None and (not isinstance(signal, str) or
                     it.get("answer") == "ABCD"[i] or not any((t.get("skill"), signal) in edges for t in tests)):
                     e.append(f"signals: option {'ABCD'[i]} must name a direct prerequisite of a tested skill")
+    if "hint" in it:
+        h = it["hint"] if isinstance(it["hint"], dict) else {}
+        for rung, most in (("nudge", 35), ("step", 80)):
+            text = h.get(rung)
+            if not isinstance(text, str) or not text.strip() or len(text.split()) > most:
+                e.append(f"hint: {rung} must be 1 to {most} words")
     parts = it.get("difficulty_parts") or {}
     if set(parts) != set(PARTS) or any(not 1 <= parts[k] <= 4 for k in parts) or sum(parts.values()) != it.get("difficulty_raw"):
         e.append("difficulty_parts: the four criteria, each 1 to 4, summing to difficulty_raw")

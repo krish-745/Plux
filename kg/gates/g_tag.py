@@ -1,7 +1,7 @@
 """G-TAG (PRD v2 03e §4): spot-check the `tests` tags of 20 past-paper or derived questions; 18 right passes. Half the sample tests more than
 one skill, so the same check covers multi-skill `tests` weights (DAT-04).
 
-python kg/gates/g_tag.py sample   writes kg/gates/g_tag.csv (seeded; keeps verdicts already written)
+python kg/gates/g_tag.py sample   writes kg/gates/g_tag.csv (seeded; refuses once a verdict is written)
 python kg/gates/g_tag.py report   counts verdicts, writes ops/insights/G-gates.md, exits 1 on a fail
 
 A verdict is `y` (the skills and weights fit the question), `n` or blank (not checked). A person writes them.
@@ -49,13 +49,14 @@ def read():
         return list(csv.DictReader(f))
 
 
+def labelled(rows):
+    return any((r["verdict"] or "").strip() or (r["note"] or "").strip() for r in rows)
+
+
 def write_sample():
+    if SHEET.exists() and labelled(read()):
+        raise ValueError("Refusing to overwrite a labelled sheet")
     rows = sample()
-    if SHEET.exists():
-        old = {r["question_id"]: r for r in read()}
-        for r in rows:
-            if r["question_id"] in old:
-                r["verdict"], r["note"] = old[r["question_id"]]["verdict"], old[r["question_id"]]["note"]
     with SHEET.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, FIELDS, lineterminator="\n")
         w.writeheader()

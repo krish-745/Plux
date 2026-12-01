@@ -31,7 +31,8 @@ papers: every stem is our own wording. A source may suggest the *kind* of proble
 | `log_tolerance` | float | estimation only, instead of `tolerance`: accepted if abs(log10(guess) − log10(answer_value)) ≤ this |
 | `distractor_reasons` | list[str] | mcq only: one per option in order, the reason that option is wrong; empty string for the key |
 | `signals` | list[str or null] | optional, mcq only: four entries in option order; each wrong option may name a direct `requires` prerequisite of a tested skill, otherwise null; the key is null |
-| `solution` | str | worked solution, our own wording |
+| `solution` | str | worked solution, our own wording; also rung 3 of the hint ladder ("just show me") |
+| `hint` | {nudge, step} | rung 1, at most 35 words, and rung 2, at most 80; neither states the key (`kg/hint_check.py`). Every new family writes it in its own code |
 | `tests` | list[{skill, w}] | 1 to 4 existing leaf skills of the family's graph (`bank.common.FAMILY_GRAPH`: cs families use `seed_data/kg/{cs,common}/kg_skills.json`, `numbers_cases` and `founder_mcq` use founder's, `design_mcq` and `design_cases` design's), weights summing to at most 1 |
 | `difficulty_parts` | {concepts, length, insight, calculation} | each 1 to 4, the rubric in `kg/SCHEMA.md` "Question difficulty", set by the generator's own rule |
 | `difficulty_raw` | int | the sum, 4 to 16 |

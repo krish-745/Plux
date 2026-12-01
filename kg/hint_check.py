@@ -38,11 +38,21 @@ def leaks(fmt, answer, options, text):
     return out
 
 
-def stored():
-    """(question id, format, answer, options, {rung: text}) for every seed question that has a hint."""
+def sources():
+    """{question id: {nudge, step}}: the batches in kg/hints, plus the `hint` a family item carries (bank/SPEC.md),
+    which wins."""
     hints = {}
     for p in sorted((ROOT / "kg" / "hints").glob("batch_*.json")):
         hints.update(json.loads(p.read_text(encoding="utf-8")))
+    for p in sorted((ROOT / "bank" / "out").glob("*.jsonl")):
+        items = map(json.loads, p.read_text(encoding="utf-8").splitlines())
+        hints.update({it["id"]: it["hint"] for it in items if "hint" in it})
+    return hints
+
+
+def stored():
+    """(question id, format, answer, options, {rung: text}) for every seed question that has a hint."""
+    hints = sources()
     for folder in sorted((ROOT / "seed_data" / "kg").iterdir()):
         if not folder.is_dir():
             continue
