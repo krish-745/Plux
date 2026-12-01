@@ -3,6 +3,7 @@ difficulties the engine reads (section 12). No database access."""
 
 from __future__ import annotations
 
+from bisect import bisect_left, bisect_right
 from collections.abc import Callable
 from dataclasses import dataclass
 from statistics import median
@@ -10,6 +11,23 @@ from statistics import median
 from prototype.api.engine2.config import Config
 
 OPEN_FORMATS = {"numeric", "short", "long", "proof", "code"}
+CALIBRATED_ANSWERS = 30
+MIN_PERCENTILE_ITEMS = 5
+
+
+def calibration(item_ids, rows: dict[str, tuple[float, float, int]]) -> dict[str, dict]:
+    """Per-item calibration and the midrank percentile within this unit."""
+    counts = {item: rows.get(item, (0, 0, 0))[2] for item in item_ids}
+    calibrated = {item: rows[item][0] for item, count in counts.items() if count >= CALIBRATED_ANSWERS}
+    ranks = sorted(calibrated.values())
+    out = {}
+    for item, count in counts.items():
+        percentile = None
+        if item in calibrated and len(ranks) >= MIN_PERCENTILE_ITEMS:
+            b = calibrated[item]
+            percentile = 50 * (bisect_left(ranks, b) + bisect_right(ranks, b) - 1) / (len(ranks) - 1)
+        out[item] = {"n_answers": count, "calibrated": item in calibrated, "percentile": percentile}
+    return out
 
 
 @dataclass(frozen=True)

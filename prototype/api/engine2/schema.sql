@@ -121,6 +121,10 @@ CREATE TABLE IF NOT EXISTS p2_item_param (
     n_answers   integer NOT NULL,
     PRIMARY KEY (version, question_id)
 );
+ALTER TABLE p2_item_param
+    ADD COLUMN IF NOT EXISTS calibrated boolean GENERATED ALWAYS AS (n_answers >= 30) STORED;
+ALTER TABLE p2_item_param
+    ADD COLUMN IF NOT EXISTS calibrated boolean GENERATED ALWAYS AS (n_answers >= 30) STORED;
 
 CREATE TABLE IF NOT EXISTS p2_evidence_factors (
     evidence_id bigint PRIMARY KEY REFERENCES p2_answer_log(id) ON DELETE CASCADE,

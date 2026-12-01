@@ -125,8 +125,8 @@ def item_version(conn: psycopg.Connection, version: int) -> tuple[dict[str, tupl
 
 def calibration_rows(conn: psycopg.Connection, after_id: int) -> list[tuple]:
     """Answers that count (single questions, weight > 0) logged after `after_id`, in log order:
-    (id, question, y, weight, a, c, theta_before, var_before, recall_before, config_version)."""
-    return conn.execute("""SELECT id, question_id, y, weight, a, c, theta_before, var_before, recall_before,
+    (id, event_id, question, y, weight, a, c, theta_before, var_before, recall_before, config_version)."""
+    return conn.execute("""SELECT id, event_id, question_id, y, weight, a, c, theta_before, var_before, recall_before,
                                   config_version
                            FROM p2_answer_log WHERE kind = 'answer' AND weight > 0 AND question_id IS NOT NULL
                              AND id > %s ORDER BY id""", (after_id,)).fetchall()

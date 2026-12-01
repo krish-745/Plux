@@ -85,10 +85,12 @@ def run(conn: psycopg.Connection) -> dict:
 
     configs: dict[int, Config] = {}
     by_q: dict[str, list[Answer]] = defaultdict(list)
-    for _, q, y, w, a, c, theta, var, recall, cv in rows:
+    events: dict[str, set[str]] = defaultdict(set)
+    for _, event_id, q, y, w, a, c, theta, var, recall, cv in rows:
         rc = configs.get(cv) or configs.setdefault(cv, store.config_version(conn, cv))
         v = min(rc.var_max, memory.var_eff(var, recall, rc) + rc.process_noise)
         by_q[q].append(Answer(theta, v, y, w, a, c))
+        events[q].add(event_id)
 
     seeds = store.item_seeds(conn)
     new = {q: current.get(q, (seeds[q], cfg.item_var0, 0)) for q in seeds}  # the whole bank, so the anchor sees it
@@ -96,10 +98,11 @@ def run(conn: psycopg.Connection) -> dict:
     for q in sorted(by_q):
         b0, v0, n0 = new[q]
         b, v = item_update(b0, v0, by_q[q], cfg)
-        new[q] = (b, v, n0 + len(by_q[q]))
+        new[q] = (b, v, n0 + len(events[q]))
         moved[q] = b - b0
     new, shift = anchor(new, seeds)
-    out = {"from_version": version, "answers": len(rows), "questions_updated": len(by_q), "anchor_shift": shift,
+    out = {"from_version": version, "answers": sum(map(len, events.values())), "questions_updated": len(by_q),
+           "anchor_shift": shift,
            "largest_move": max(moved.values(), key=abs), "through_log_id": rows[-1][0]}
     out["version"] = store.adopt_items(conn, [(q, b, v, n) for q, (b, v, n) in sorted(new.items())],
                                        {"source": "calibrate", **out})
