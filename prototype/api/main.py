@@ -51,7 +51,7 @@ from prototype.api import (
 )
 from prototype.api.engine import world
 from prototype.api.llm import get_llm, preflight
-from prototype.api.modeldoor import effort_override
+from prototype.api.modeldoor import effort_override, turn_deadline
 
 log = logging.getLogger("funda.api")
 
@@ -574,7 +574,7 @@ def professor_turn(body: TurnReq) -> dict:
     w = world()
     sid = _sid(body.student_id)
     try:
-        with effort_override(body.effort):
+        with effort_override(body.effort), turn_deadline():
             return professor.turn(w, sid, body.text, body.session_id, body.screen, body.topic, body.item_id,
                                   **_turn_kwargs(body))
     except threads.UnknownThread:
@@ -600,7 +600,8 @@ def professor_turn_stream(body: TurnReq) -> StreamingResponse:
 
     def run() -> None:
         try:
-            with effort_override(body.effort):  # inside the thread: its context was copied before this is set
+            # Inside the thread: its context was copied before these are set. The turn's clock starts here.
+            with effort_override(body.effort), turn_deadline():
                 for ev in professor.turn_events(w, sid, body.text, body.session_id, body.screen, body.topic,
                                                 body.item_id, **_turn_kwargs(body)):
                     q.put(ev)

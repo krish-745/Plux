@@ -35,7 +35,7 @@ import threading
 import time
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from typing import Any
 
 os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")  # no price-map download: the only egress is the provider
@@ -53,6 +53,59 @@ MAX_BACKOFF_S = 30.0
 _effort_override: contextvars.ContextVar[str | None] = contextvars.ContextVar("effort_override", default=None)
 # Every call made inside a `collect()` block, so a caller can show the thinking of the call that produced its reply.
 _collected: contextvars.ContextVar[list | None] = contextvars.ContextVar("door_calls", default=None)
+
+
+@dataclass
+class Deadline:
+    """One student turn's clock (LLM v2 step 2, llm_v2_a §2): the whole turn within `turn_s`, the first piece of any
+    model call within `first_chunk_s`, and no new tool round once `round_cutoff_s` has passed."""
+    turn_s: float
+    first_chunk_s: float
+    round_cutoff_s: float
+    started: float = field(default_factory=time.monotonic)
+
+    def elapsed(self) -> float:
+        return time.monotonic() - self.started
+
+    def remaining(self) -> float:
+        return self.turn_s - self.elapsed()
+
+    def expired(self) -> bool:
+        return self.remaining() <= 0
+
+    def may_start_round(self) -> bool:
+        return self.elapsed() < self.round_cutoff_s
+
+
+# The running turn's clock (None outside a student turn: background jobs keep their own timeouts).
+_turn_deadline: contextvars.ContextVar[Deadline | None] = contextvars.ContextVar("turn_deadline", default=None)
+MIN_CALL_S = 0.5  # never hand the provider a timeout below this, even with almost no time left
+
+
+def current_deadline() -> Deadline | None:
+    return _turn_deadline.get()
+
+
+@contextmanager
+def turn_deadline(settings: DoorSettings | None = None) -> Iterator[Deadline]:
+    """Start the turn's clock at the effort this request runs at (the student's switch, else LLM_REASONING_EFFORT).
+    Set it inside the thread that runs the turn, like `effort_override`."""
+    if settings is None:
+        from ..config import get_door_settings
+
+        settings = get_door_settings()
+    effort = _effort_override.get() or settings.llm_reasoning_effort or "low"
+
+    def pick(table: dict) -> float:
+        return float(table.get(effort) or table.get("low") or 12)
+
+    dl = Deadline(turn_s=pick(settings.turn_deadline_by_effort), first_chunk_s=pick(settings.first_chunk_by_effort),
+                  round_cutoff_s=pick(settings.round_cutoff_by_effort))
+    token = _turn_deadline.set(dl)
+    try:
+        yield dl
+    finally:
+        _turn_deadline.reset(token)
 
 
 class RequestCtx:
@@ -234,7 +287,7 @@ class ModelDoor:
             text, tin, tout = fake_text(chosen, system, user)
             return self._log(call_type, chosen, effort, system, user, text, None, True, None, 0, tin, tout, None, 0.0,
                              False, True, 1, "stop", note), []
-        capped = self.cap_error()
+        capped = self.cap_error() or self.deadline_error()
         if capped:
             return self._fail(call_type, chosen, effort, system, user, capped, note), []
         kwargs = self._kwargs(chosen, system, user, None, None, effort, messages=messages)
@@ -248,7 +301,8 @@ class ModelDoor:
                 resp = completion(**kwargs)
             except Exception as e:  # noqa: BLE001
                 last_error = f"{type(e).__name__}: {str(e)[:300]}"
-                if type(e).__name__ in RETRYABLE and retries < self.s.llm_max_retries:
+                if type(e).__name__ in RETRYABLE and retries < self.s.llm_max_retries \
+                        and self.retry_fits(retry_delay(e, retries)):
                     self._sleep(retry_delay(e, retries))
                     retries += 1
                     continue
@@ -423,7 +477,7 @@ class ModelDoor:
             return self._log(call_type, chosen, effort, system, user, text, None, True, None, ms, tin, tout, None,
                              0.0, False, True, 1, "stop", note)
 
-        capped = self.cap_error()
+        capped = self.cap_error() or self.deadline_error()
         if capped:
             return self._fail(call_type, chosen, effort, system, user, capped, note)
 
@@ -440,6 +494,27 @@ class ModelDoor:
         if cap and sid and self.store.real_calls_today(sid) >= cap:
             return f"Daily cap of {cap} real calls for this student reached (LLM_STUDENT_DAILY_CAP)."
         return None
+
+    def deadline_error(self) -> str | None:
+        """Inside a student turn whose clock has run out, no new call starts (the caller falls back)."""
+        dl = _turn_deadline.get()
+        if dl is not None and dl.expired():
+            return f"Timeout: the turn's {dl.turn_s:g} s deadline passed before this call."
+        return None
+
+    def retry_fits(self, delay: float) -> bool:
+        """A retry happens only when its wait leaves time for the call itself (one first-chunk window)."""
+        dl = _turn_deadline.get()
+        return dl is None or delay + MIN_CALL_S < dl.remaining()
+
+    def call_timeout(self, effort: str) -> float:
+        """The provider timeout: the effort's, cut to the first-chunk limit and the turn's time left inside a turn.
+        For a stream LiteLLM applies it to each read, so it bounds the wait for the first piece too."""
+        t = float(self.s.timeout_for(effort))
+        dl = _turn_deadline.get()
+        if dl is not None:
+            t = min(t, dl.first_chunk_s, max(MIN_CALL_S, dl.remaining()))
+        return t
 
     def _real(self, call_type: str, model: str, effort: str, system: str, user: str, schema: dict | None,
               name: str | None, key: str, use_cache: bool, note: str | None = None,
@@ -459,7 +534,8 @@ class ModelDoor:
                     kwargs = self._kwargs(model, system, user, schema, name, effort, json_mode=True, messages=messages)
                     continue
                 last_error = f"{type(e).__name__}: {str(e)[:300]}"
-                if type(e).__name__ in RETRYABLE and retries < self.s.llm_max_retries:
+                if type(e).__name__ in RETRYABLE and retries < self.s.llm_max_retries \
+                        and self.retry_fits(retry_delay(e, retries)):
                     self._sleep(retry_delay(e, retries))
                     retries += 1
                     continue
@@ -495,7 +571,7 @@ class ModelDoor:
             msgs = [{"role": "system", "content": sys_text}, {"role": "user", "content": user}]
         kw: dict[str, Any] = {
             "model": model,
-            "timeout": self.s.timeout_for(effort),
+            "timeout": self.call_timeout(effort),
             "max_tokens": self.s.max_tokens_for(effort),
             "messages": msgs,
         }
@@ -764,7 +840,7 @@ class StreamCall:
                                  int((time.monotonic() - started) * 1000), len((system + user).split()),
                                  len(text.split()), None, 0.0, False, True, 1, "stop", note)
             return
-        capped = d.cap_error()
+        capped = d.cap_error() or d.deadline_error()
         if capped:
             self.result = d._fail(self.call_type, chosen, effort, system, user, capped, note)
             return
@@ -779,6 +855,8 @@ class StreamCall:
         attempts, retries, last_error = 0, 0, ""
         parts: list[str] = []
         chunks: list[Any] = []
+        dl = _turn_deadline.get()
+        cut = False  # the turn's clock ran out mid-reply: stop reading and keep what arrived (llm_v2_a §2)
         try:
             while True:
                 attempts += 1
@@ -792,28 +870,35 @@ class StreamCall:
                         if piece:
                             parts.append(piece)
                             yield ("text", piece)
+                        if dl is not None and dl.expired():
+                            cut = True
+                            break
                 except GeneratorExit:
                     raise
                 except Exception as e:  # noqa: BLE001
                     last_error = f"{type(e).__name__}: {str(e)[:300]}"
-                    if not parts and type(e).__name__ in RETRYABLE and retries < d.s.llm_max_retries:
+                    if not parts and type(e).__name__ in RETRYABLE and retries < d.s.llm_max_retries \
+                            and d.retry_fits(retry_delay(e, retries)):
                         d._sleep(retry_delay(e, retries))
                         retries += 1
                         chunks = []
                         continue
                     break
                 else:
+                    if cut and not parts:
+                        last_error = f"Timeout: the turn's {dl.turn_s:g} s deadline passed before the reply started."
+                        break
                     ms = int((time.monotonic() - started) * 1000)
                     full = _rebuild(chunks, kwargs["messages"])
                     text = "".join(parts)
-                    finish = _finish_of(chunks)
+                    finish = "deadline" if cut else _finish_of(chunks)
                     tin, tout = usage_of(full) if full is not None else (None, None)
                     rtok = reasoning_tokens_of(full) if full is not None else None
                     cost = cost_of(full) if full is not None else None
                     thinking = None
                     if full is not None and getattr(full, "choices", None):
                         thinking = thinking_of(full.choices[0].message)
-                    if self.use_cache and text and finish != "length":
+                    if self.use_cache and text and finish not in ("length", "deadline"):
                         d.store.cache_put(key, model, text, tin, tout, cost, thinking, rtok, _student_of_call())
                     self.result = d._log(self.call_type, model, effort, system, user, text, thinking, True, None, ms,
                                          tin, tout, rtok, cost, False, False, attempts, finish, note,

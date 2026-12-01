@@ -25,7 +25,7 @@ from prototype.api import context, jobs, page, retrieval_port, sources, stream, 
 from prototype.api.engine import World
 from prototype.api.explain import humanize, template_for, topic_name
 from prototype.api.llm import get_llm
-from prototype.api.modeldoor.door import call_meta
+from prototype.api.modeldoor.door import call_meta, current_deadline
 
 PROMPT_VERSION = "prof-v1"
 MAX_IN = 1500
@@ -571,6 +571,12 @@ def plan_request(w: World, t: Turn, ctx: dict) -> dict:
 # ---------------- 5. validate ----------------
 
 TEMPLATE_ONLY = ("what_next", "is_ready")  # the facts are the answer: no model call, no wait
+TRY_AGAIN = "Try again"  # LLM v2 step 2: the button under a reply the turn's clock cut short (copy pending AG-4)
+
+
+def retry_action(t: "Turn") -> dict:
+    """NFR-04: after a timeout the code-led reply stands, with one tap to send the same message again."""
+    return {"type": "ask", "label": TRY_AGAIN, "payload": {"text": t.text}}
 
 
 def words(t: Turn, facts: dict, tmpl: str, actions: list[dict]) -> dict:
@@ -693,7 +699,8 @@ def words_events(w: World, t: Turn):
                         yield ("sentence", sent[-1])
                     if bad:
                         break
-                if not bad:
+                # A reply the turn's clock cut short ends in half a sentence: that tail is never shown.
+                if not bad and getattr(cs.result, "finish_reason", None) != "deadline":
                     for s in sp.flush():
                         clean = stream.strip_marks(s)
                         bad = _bad(clean, facts, t.item_id)
@@ -711,10 +718,14 @@ def words_events(w: World, t: Turn):
         break
     if bad or res is None or not res.ok or not sent:
         why = "rejected" if bad else ("empty" if res is not None and res.ok else (res.error_kind if res else "none"))
+        if not bad and getattr(res, "finish_reason", None) == "deadline":
+            why = "timeout"
         llm.note_fallback("reply", why or "error")
         if not sent:  # nothing shown yet: the template streams as sentences; after a partial reply, final replaces it
             for s in stream.split_all(template["text"]):
                 yield ("sentence", s)
+        if why == "timeout":
+            template = {**template, "actions": list(template["actions"]) + [retry_action(t)]}
         return with_thinking({**template, "detail": {"rejected": bad, "llm_text": " ".join(raw)} if bad else None},
                              res, thought)
     text = " ".join(sent)
@@ -776,7 +787,13 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
     thought: list[str] = []
     last_call = None
     yield ("status", "checking_plan")
+    timed_out = False
     for round_ in range(LOOP_MAX_CALLS):
+        dl = current_deadline()
+        if round_ and dl is not None and not dl.may_start_round():  # llm_v2_a §2: no new round past the cutoff
+            llm.note_fallback("turn", "round_cutoff")
+            timed_out = True
+            break
         last = round_ == LOOP_MAX_CALLS - 1 or calls_made >= LOOP_MAX_TOOLS or ctx.ended
         with call_meta(sections=about["sections"], thread_id=t.thread["id"], turn_id=t.client_turn_id,
                        est_tokens=about["tokens"], student_id=t.sid):
@@ -794,6 +811,7 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
             yield ("thinking", piece)
         if not r.ok:
             llm.note_fallback("turn", r.error_kind or "error")
+            timed_out = r.error_kind == "timeout"
             break
         if not calls:
             text = r.text or ""
@@ -844,6 +862,8 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
     if not good:
         for s in stream.split_all(template["text"]):
             yield ("sentence", s)
+        if timed_out:
+            out_actions = out_actions + [retry_action(t)]
         return with_thinking({**template, "actions": out_actions,
                               "detail": {"loop_tools": list(ctx.results), "fallback": True}}, last_call, thought)
     for s in good:

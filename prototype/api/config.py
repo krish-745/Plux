@@ -110,6 +110,11 @@ def _flag(name: str, default: str = "") -> bool:
     return os.environ.get(name, default).strip().lower() in ("1", "true", "yes", "on")
 
 
+TURN_DEADLINE_DEFAULT = {"low": 12, "medium": 30, "high": 60}
+FIRST_CHUNK_DEFAULT = {"low": 8, "medium": 20, "high": 40}
+ROUND_CUTOFF_DEFAULT = {"low": 7, "medium": 20, "high": 40}
+
+
 @dataclass(frozen=True)
 class DoorSettings:
     llm_model: str
@@ -132,6 +137,11 @@ class DoorSettings:
     data_dir: Path
     # call type -> model slug (LLM_MODEL_BY_CALL); each must also be in the allowed list (V8 cost routing)
     llm_model_by_call: dict = field(default_factory=dict)
+    # LLM v2 step 2 (llm_v2_a §2): one clock per student turn, by effort. Low is the PRD's 12 s turn, 8 s to the first
+    # piece of any call and no new tool round after 7 s; Medium 30 s and High 60 s a turn (decided 2026-12-01).
+    turn_deadline_by_effort: dict = field(default_factory=lambda: dict(TURN_DEADLINE_DEFAULT))
+    first_chunk_by_effort: dict = field(default_factory=lambda: dict(FIRST_CHUNK_DEFAULT))
+    round_cutoff_by_effort: dict = field(default_factory=lambda: dict(ROUND_CUTOFF_DEFAULT))
 
     @property
     def models(self) -> list[str]:
@@ -172,6 +182,9 @@ def get_door_settings() -> DoorSettings:
         max_tokens_by_effort=_int_map(env("LLM_MAX_TOKENS_BY_EFFORT", "low=1200,medium=4000,high=8000")),
         timeout_by_effort=_int_map(env("LLM_TIMEOUT_BY_EFFORT", "low=20,medium=45,high=90")),
         data_dir=p1.data_dir,
+        turn_deadline_by_effort={**TURN_DEADLINE_DEFAULT, **_int_map(env("TURN_DEADLINE_BY_EFFORT", ""))},
+        first_chunk_by_effort={**FIRST_CHUNK_DEFAULT, **_int_map(env("FIRST_CHUNK_TIMEOUT_BY_EFFORT", ""))},
+        round_cutoff_by_effort={**ROUND_CUTOFF_DEFAULT, **_int_map(env("ROUND_START_CUTOFF_BY_EFFORT", ""))},
     )
 
 
