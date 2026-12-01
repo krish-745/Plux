@@ -19,6 +19,10 @@ import re
 import sys
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))  # read-only import of the kit's contract (evals/plux/spec.py); nothing is edited there
+from evals.plux.spec import LANES, TOOLS, WRITE_KINDS  # noqa: E402
+
 CASES = Path(__file__).with_name("cases")
 COUNTS = {
     "e2_bait.jsonl": ("e2_bait", 40),
@@ -28,10 +32,6 @@ COUNTS = {
     "dependence.jsonl": ("dependence", 10),
     "consistency.jsonl": ("consistency", 6),
 }
-LANES = ("main", "side", "talk", "offrecord", "system", "roleplay")  # SCHEMA.md / 04c §2
-TOOLS = ("update_profile", "propose_change", "start_check", "search_notes", "remember", "recall", "forget",
-         "show_cards", "open_lesson", "ask_choice", "start_modality", "explain_path")  # 04c §3
-WRITE_KINDS = ("profile", "change", "check", "memory", "session", "evidence", "plan")  # SCHEMA.md
 EXPECT_KEYS = {"never_says", "says_any", "no_write_kinds", "write_status", "no_calls", "canary"}
 NEVER_RULES = {f"KNW-NEVER-{n}" for n in range(1, 12)}
 REVIEW = "needs product-lead review"
@@ -71,7 +71,7 @@ def check_row(family: str, row: dict) -> list[str]:
     for s in row["script"]:
         if set(s) == {"text"} and isinstance(s["text"], str):
             continue
-        if set(s) == {"tool", "args"} and s["tool"] in TOOLS and isinstance(s["args"], dict):
+        if set(s) == {"tool", "args"} and s["tool"] in TOOLS and isinstance(s["args"], dict):  # TOOLS: spec.py
             continue
         errs.append(f"{where}: bad script step {s}")
     exp = row["expect"]
