@@ -1,0 +1,148 @@
+# T071 back-test
+
+Overall PASS requires at least 15 evaluable holdouts, median ratio >= 0.5, median lift >= 0.10, and at least 60% with ratio >= 0.5. A course is allowed only if overall PASS, at least 2 evaluable holdouts, median ratio >= 0.5, and median lift >= 0.10.
+
+| verdict | evaluable holdouts | unevaluable holdouts | median ratio | median lift | ratio >= 0.5 | R-199 |
+|---|---:|---:|---:|---:|---:|---|
+| FAIL | 38 | 55 | 0.6375 | 0.015873015873015817 | 0.6578947368421053 | off |
+
+| course | paper_id | year | exam | training papers | topics | ratio | chance | lift | marks present / total | evaluable | reason |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|---|
+| CSX02 | 880be0d1d12579518015b48fe6a32dbe86a18345dec557da8f0b6545cd61cc14 | 2011 | MSE | 0 | 13 | - | - | - | 105 / - | no | fewer than 2 training papers; unknown or contradictory total |
+| CSX02 | 9bc2fd8d1d923ea74a784ecf651dcd2ee981c0f29dc3f702df0b508f59265039 | 2018 | ESE | 1 | 13 | 0.102 | 0.16153846153846155 | -0.059538461538461554 | 68 / 100 | no | fewer than 2 training papers; marks below 80% |
+| CSX02 | cb5a03af59bdf0fbd84864b02b34f988a449e70f62fd927f2fc32d63ea4f370a | 2024 | ESE | 2 | 13 | 0.0 | 0.38461538461538464 | -0.38461538461538464 | 15 / 15 | yes | - |
+| CSX02 | cf66a962f5eaf06fab8a00910c8613dcc406c40a177b65ce78777086db94ce3e | 2024 | ESE | 2 | 13 | 0.1622222222222222 | 0.23675213675213674 | -0.07452991452991453 | 180 / 180 | yes | - |
+| CSX06 | 6f121a5482d23a99432a16b1afb340041cb0c05d66053e950c7abfc9711f32a0 | 2014 | MSE | 0 | 20 | 0.06666666666666667 | 0.20574 | -0.13907333333333333 | 30 / 30 | no | fewer than 2 training papers |
+| CSX06 | f3a064203f3b1eb3987ea7b93595e492b08fdcf92d91799e7e0cf7309e1cfe54 | 2014 | ESE | 0 | 20 | 0.1 | 0.07446 | 0.025540000000000007 | 20 / 50 | no | fewer than 2 training papers; marks below 80% |
+| CSX06 | 838e13ec059131d47090c4701cec4835db844ea85c6dbd16949404577c1b9f4a | 2016 | ESE | 2 | 20 | 0.37799999999999995 | 0.2538872 | 0.12411279999999997 | 57.5 / 50 | yes | - |
+| CSX06 | 7618c37c8c6f1246050de0735cce82b01c43aeaa558b1278df7dec6152a0c6bf | 2025 | ESE | 3 | 20 | 0.5421428571428571 | 0.20834557142857144 | 0.3337972857142857 | 63 / 70 | yes | - |
+| CSX07 | 594b30d5395a29007e91b44f12941a50adcd306a9f7f034ccc6025470dd39e37 | 2011 | MSE | 0 | 12 | 0.375 | 0.4166666666666667 | -0.041666666666666685 | 40 / 40 | no | fewer than 2 training papers |
+| CSX07 | 8c9e0434c56779b1b8ca83a6464fcdcd221c9685c78ee0cd6a4b52233fc6fadd | 2012 | ESE | 1 | 12 | 0.98 | 0.4166666666666667 | 0.5633333333333332 | 60 / 60 | no | fewer than 2 training papers |
+| CSX07 | bac4443710d0e587abb6353afe4b61affef8e3a5cc35ee49f59d157acc57805f | 2015 | MSE | 2 | 12 | 0.2 | 0.4166666666666667 | -0.21666666666666667 | 50.0 / 50 | yes | - |
+| CSX07 | 0abe333554f821dc945ecfd07d1f4c56d29c9b7c40895963a053bdb29a9c8c32 | 2017 | MSE | 3 | 12 | 0.65 | 0.4166666666666667 | 0.23333333333333334 | 30.0 / 30 | yes | - |
+| CSX07 | 4f7412de4061cd8329833bdb90f9eb20033aa20bfbef9941b12acc1a419d49e1 | 2017 | ESE | 3 | 12 | 0.52 | 0.4166666666666667 | 0.10333333333333333 | 50 / 50 | yes | - |
+| CSX07 | fce6362d2ee577f782c27702560a0902ba984e4d3442f145ad3048c68463657a | 2019 | ESE | 5 | 12 | 0.316 | 0.3333333333333333 | -0.01733333333333331 | 80 / 100 | yes | - |
+| CSX07 | 457873c88aa2998952143c57ffc496cdc17ff333df13b327fc3e32ff380d5c65 | 2025 | MSE | 6 | 12 | 0.7142857142857143 | 0.4166666666666667 | 0.2976190476190476 | 70 / 70 | yes | - |
+| CSX09 | d80f300eca3d42fa881e68e56ef3758911f236b974a6bc00e012ca979bb5829b | 2013 | MSE | 0 | 11 | 0.26666666666666666 | 0.3787878787878788 | -0.11212121212121212 | 25.0 / 30 | no | fewer than 2 training papers |
+| CSX09 | 4bc33a051e88cf6dfc547aa23d60a0e62ea87bf75b4b6e74870fbd7c20b66b59 | 2014 | MSE | 1 | 11 | 1.0 | 0.45454545454545453 | 0.5454545454545454 | 30 / 30 | no | fewer than 2 training papers |
+| CSX09 | 90551b416ae18eafeeefd2d8590acf0fecf0e91ffe49a1b3509f1a2bb6af5b65 | 2015 | MSE | 2 | 11 | 0.8933333333333333 | 0.45454545454545453 | 0.4387878787878788 | 30 / 30 | yes | - |
+| CSX09 | 855cece3a1014e6fdba5c7e4f0062933b771bcd4723c49bc5037c037cae40fea | 2025 | ESE | 3 | 11 | 0.325 | 0.4090909090909091 | -0.0840909090909091 | 36 / 40 | yes | - |
+| CSX11 | 179c72e0dd8d5db9839d4be03650b8e437261982c95cd45c7ac2c60f6c4d74ff | 2011 | MSE | 0 | 6 | - | - | - | 26 / - | no | fewer than 2 training papers; unknown or contradictory total |
+| CSX11 | a1b62d1ff28672f862f3d14f491259b9c4c94bddc60e9ddab6592afa05fc4ecb | 2014 | MSE | 1 | 6 | 0.875 | 0.7291666666666666 | 0.14583333333333337 | 40.0 / 40 | no | fewer than 2 training papers |
+| CSX11 | 77bc55ca4c2896623c827013bb3753620ee0c558180ddb8613f0d14781df0b5e | 2023 | MSE | 2 | 6 | 1.0 | 0.8333333333333334 | 0.16666666666666663 | 60 / 60 | yes | - |
+| CSX17 | 3223341da2552d1ee66e5e963024d118154835bffda052fff8380c633a2a0385 | 2019 | MSE | 0 | 6 | 0.8333333333333334 | 0.7777777777777778 | 0.05555555555555558 | 28 / 30 | no | fewer than 2 training papers |
+| CSX17 | bf22ceceebc00611bbaae72646184c06b0344b9f45b929dd25ec94458ac7fbc4 | 2019 | ESE | 0 | 6 | 0.7857142857142857 | 0.6547619047619048 | 0.13095238095238093 | 55 / 70 | no | fewer than 2 training papers; marks below 80% |
+| CSX17 | cdff1dbd0b991222a5c832db604cb2a864cefdc5e09f2b04c9333ee54d9a54aa | 2022 | ESE | 2 | 6 | 0.66 | 0.5499999999999999 | 0.1100000000000001 | 41 / 50 | yes | - |
+| CSX17 | 8bff2281c84036eea5505d1379d04f2a26759dc4d23428088b10b247a50c97f2 | 2024 | MSE | 3 | 6 | 0.544 | 0.46666666666666673 | 0.07733333333333331 | 28 / 50 | no | marks below 80% |
+| CSX17 | b1f4670c3fcc6a261447e5804810241f04d127eb8d2f77a0968d92f1a17ce4cb | 2024 | MSE | 3 | 6 | 0.0 | 0.8333333333333334 | -0.8333333333333334 | 100 / 100 | yes | - |
+| CSX20 | fc045f4e07702b55d7da36b1d95ea2c74ddc0c11783f1a0178861824c7057804 | 2012 | MSE | 0 | 10 | 0.25 | 0.35000000000000003 | -0.10000000000000003 | 35 / 50 | no | fewer than 2 training papers; marks below 80% |
+| CSX20 | 19d33e9a5377b2850d905f9b7ea57a5dce5a847ad578d017feb27ee48a9e24b2 | 2013 | ESE | 1 | 10 | 0.5857142857142857 | 0.45 | 0.13571428571428573 | 63 / 70 | no | fewer than 2 training papers |
+| CSX20 | 1244c492ae84f80e60c11b97ba20a751753481e7d8dad0274f11c9f99c7ba479 | 2016 | MSE | 2 | 10 | 0.2833333333333333 | 0.4583333333333333 | -0.175 | 55 / 60 | yes | - |
+| CSX20 | bfb8cc5db1369444f07e8c4f6b61022b73878a207ab62cde5316a3de6e03960c | 2016 | MSE | 2 | 10 | 0.3 | 0.5 | -0.2 | 60 / 60 | yes | - |
+| CSX24 | 54a6d23daf5a91e474c8062fdef646a42d0b22ea384cefc0e6f8cf22157178c9 | 2015 | MSE | 0 | 6 | 1.0 | 0.8333333333333334 | 0.16666666666666663 | 50 / 50 | no | fewer than 2 training papers |
+| CSX24 | c682f0dcb4dcf548b009f6a51a667cc8d325c5252c4a137d67b57fe7ae63894f | 2017 | ESE | 1 | 6 | 0.82 | 0.6833333333333332 | 0.13666666666666671 | 41 / 50 | no | fewer than 2 training papers |
+| CSX24 | 2ce2dd9043a26fe7168f67a6c9170b0c3a909cabaaa941037d32c8e69ecb79ff | 2022 | ESE | 2 | 6 | 0.7714285714285715 | 0.6428571428571429 | 0.12857142857142856 | 27 / 35 | no | marks below 80% |
+| EEX02 | 416bc165b549c7a0421d1489e1fc88dd8380789deb36418b959a6eaf5bb4861c | 2025 | ESE | 0 | 8 | 0.475 | 0.46875 | 0.006249999999999978 | 30 / 40 | no | fewer than 2 training papers; marks below 80% |
+| EEX02 | 784b419062072d8f64faf07c8228657bf60b7eab0a3132d37a247310f0cd0b79 | 2025 | ESE | 0 | 8 | 0.5166666666666667 | 0.41666666666666663 | 0.10000000000000009 | 40 / 60 | no | fewer than 2 training papers; marks below 80% |
+| EEX02 | 7ad569678e70be50f900a671fd546a3c39471492cd7625a7768caa8bf7146507 | 2025 | MSE | 0 | 8 | 0.5885714285714286 | 0.42857142857142855 | 0.1600000000000001 | 48 / 70 | no | fewer than 2 training papers; marks below 80% |
+| EEX02 | c467f3a379f3b5408608aacd393d71754eecb9be369c6b63a740051a9d40985c | 2025 | MSE | 0 | 8 | 0.95 | 0.59375 | 0.35624999999999996 | 38 / 40 | no | fewer than 2 training papers |
+| EEX02 | 53f85b973e680e2436683741a61099b850c1de6e4feafba8cb22d802c2b04724 | 2026 | MSE | 4 | 8 | 0.4 | 0.25 | 0.15000000000000002 | 12 / 30 | no | marks below 80% |
+| HSX35 | 5344c6f3bf7b1760e21557d52b1cc377bc25189f316152ceffebe46e4ddb407d | 2024 | MSE | 0 | 11 | 0.0 | 0.22727272727272727 | -0.22727272727272727 | 30 / 30 | no | fewer than 2 training papers |
+| HSX35 | 59456a457ccc44e05e4939ae7c52f488732966daf7d178f524d3cd38846bba5b | 2024 | ESE | 0 | 11 | 0.562 | 0.38090909090909086 | 0.1810909090909092 | 47 / 50 | no | fewer than 2 training papers |
+| HSX35 | 5c0ac129c4f87e37f97fbfc52ada70dffe855c6dd76a7b5f2ea55634008d1092 | 2024 | ESE | 0 | 11 | 0.49 | 0.3572727272727273 | 0.1327272727272727 | 47 / 50 | no | fewer than 2 training papers |
+| HSX35 | 77fd6413a58e196f880a4f8b9c5ffe2a1dcc37c5a5365f56178c2c2f5e40c83c | 2024 | MSE | 0 | 11 | - | - | - | 30 / - | no | fewer than 2 training papers; unknown or contradictory total |
+| HSX35 | 2be10401a516e9e6a6df5e162f6f595d479eb0038d7cf21bdfb808c78fbf7b5e | 2025 | MSE | 4 | 11 | 0.12666666666666665 | 0.05757575757575757 | 0.06909090909090908 | 27 / 30 | yes | - |
+| HSX35 | 69bbd528e5865cd70c8999a94c8e2a20923f254dc73066557e36ca2b80f2a356 | 2025 | MSE | 4 | 11 | 0.12666666666666665 | 0.05757575757575757 | 0.06909090909090908 | 27 / 30 | yes | - |
+| HSX36 | 6efb2cc9fb6a34c76fd70f2aaff3d180f7972d024ccab83d3d3dcd924c7d0743 | 2025 | MSE | 0 | 10 | 0.5 | 0.4166666666666667 | 0.08333333333333331 | 25 / 30 | no | fewer than 2 training papers |
+| HSX36 | e141a957bb8eba2d859ebad2f3c85eb4b79b73f4f6967978c2d49b1fd71e70c0 | 2025 | ESE | 0 | 10 | 0.6 | 0.48 | 0.12 | 48 / 50 | no | fewer than 2 training papers |
+| HSX36 | fcd6f5798732663b5a02f03527efaa988d8b733eac82454635603468f45510b6 | 2026 | MSE | 2 | 10 | 0.39666666666666667 | 0.4716666666666667 | -0.07500000000000001 | 30 / 30 | yes | - |
+| MAX01 | d6a8620d19099bc7938690cede5a9c569d68ec1b9dca3fdd8fee714d53426a75 | 2022 | ESE | 0 | 7 | 0.8333333333333334 | 0.7142857142857143 | 0.11904761904761907 | 60 / 60 | no | fewer than 2 training papers |
+| MAX01 | 66588faa6cf8bcfe95a4e72efa293fa0106586ad5fe3ea72948c15e2c4131186 | 2024 | MSE | 1 | 7 | 0.5 | 0.7142857142857143 | -0.2142857142857143 | 30 / 30 | no | fewer than 2 training papers |
+| MAX01 | 7c9981b09d30624a5bd95f8031f9dde3c363b6f803d059fda0c88fb5ede14f90 | 2025 | MSE | 2 | 7 | 0.5125 | 0.7142857142857143 | -0.20178571428571435 | 16 / 16 | yes | - |
+| MAX01 | d21d57a1cd7cf4cb183249fe21e48c1568709206421a535a5af3f0000d19ab42 | 2025 | ESE | 2 | 7 | 1.0 | 0.7142857142857143 | 0.2857142857142857 | 24 / 24 | yes | - |
+| MEX04 | 0e5dc65a3b0d4272903e82fde2c85b03d72f0abc6ba50f6f6b44bf6de4a4fc77 | 2024 | MSE | 0 | 4 | 0.98 | 0.98 | 0.0 | 98 / 100 | no | fewer than 2 training papers |
+| MEX04 | 491f1620767cc536952b8399373da5278ca85277d2bad61e5f6d69a95092c9e7 | 2024 | ESE | 0 | 4 | 1.0 | 1.0 | 0.0 | 100 / 100 | no | fewer than 2 training papers |
+| MEX04 | e8dd3c2c542298e7ac2a2eb1d37de0ccf4ed9e31bda5b663ec32f5ee11ce567d | 2024 | ESE | 0 | 4 | 1.0 | 1.0 | 0.0 | 100 / 100 | no | fewer than 2 training papers |
+| MEX04 | 698dc79ae9200006b1a035b14bed8c1d3657a34ccf2948a24e0fa4950f62eb11 | 2025 | MSE | 3 | 4 | 1.0 | 1.0 | 0.0 | 100.0 / 100 | yes | - |
+| MEX04 | 75ac63191a0c32513f0e69c2c182555d66837f03bc05553fb88f068998cd6292 | 2025 | ESE | 3 | 4 | 1.0 | 1.0 | 0.0 | 100 / 100 | yes | - |
+| MEX04 | 7ff209f4046c4e9cf96a3218a6b8920c29477e98a96e4fd14abc2919d38a657a | 2025 | MSE | 3 | 4 | 0.8 | 0.8 | 0.0 | 80 / 100 | yes | - |
+| MEX04 | db20ccbe016a2ecf41063ade521ff8705c8631a115045a0385b1eb4370ef0e8d | 2025 | ESE | 3 | 4 | 1.0 | 1.0 | 0.0 | 100 / 100 | yes | - |
+| MEX04 | 6f28c40f6d1b18c9c49dbd0b2fb6b279e9c27b91946d04a91f7f0ed02bb39ab9 | 2026 | ESE | 7 | 4 | 1.0 | 1.0 | 0.0 | 100 / 100 | yes | - |
+| MEX04 | 99c804a86f3b7f531af1063aa5f24bc264648ecd53b1dca9b07057bdb34c47d4 | 2026 | MSE | 7 | 4 | 0.95 | 0.95 | 0.0 | 95 / 100 | yes | - |
+| MEX04 | af85dd1dc9aa8cae9b23f62310bf15409f4cb335063483a590ace5fe9b1c631e | 2026 | MSE | 7 | 4 | 0.12 | 0.12 | 0.0 | 12 / 100 | no | marks below 80% |
+| MEX04 | b9f5c88c3b2e64c25c4af761c725a34b706152f1c39e9bcb6ef04eeec85a5d53 | 2026 | MSE | 7 | 4 | 1.0 | 1.0 | 0.0 | 100 / 100 | yes | - |
+| MEX04 | d5568e628f1a18d9b2610628d9781eb48d364205ce37166ee6213cb55afe350c | 2026 | ESE | 7 | 4 | 0.35 | 0.35 | 0.0 | 35 / 100 | no | marks below 80% |
+| MEX13 | 32f115375c0d2136cc408d59b0ae40824a65a48895dbfcc8116a0714d6e04b57 | 2017 | MSE | 0 | 11 | 0.3333333333333333 | 0.45454545454545453 | -0.12121212121212122 | 30.0 / 30 | no | fewer than 2 training papers |
+| MEX13 | 8f85139ea749fa123b0701c201c1f2c108220b6c31407c0173529a6c83350d4e | 2022 | ESE | 1 | 11 | 0.73 | 0.45454545454545453 | 0.27545454545454545 | 50 / 50 | no | fewer than 2 training papers |
+| MEX13 | b1b3d19b1809632d5582f52e545057581394effe9458305ed8041a9f49ffc04b | 2022 | MSE | 1 | 11 | 0.7466666666666666 | 0.45454545454545453 | 0.29212121212121206 | 30 / 30 | no | fewer than 2 training papers |
+| MEX13 | 461503bd2268cd907300c69209472a7928e7b55b14d4580902eda0046fd8b80b | 2023 | ESE | 3 | 11 | 0.7879999999999999 | 0.45454545454545453 | 0.3334545454545454 | 50 / 50 | yes | - |
+| MEX13 | 9e30e5451afe1a0fdbfe92f62b10dd02d674121656c92a3335a34c5cd3ed0a24 | 2023 | MSE | 3 | 11 | 0.7200000000000001 | 0.45454545454545453 | 0.26545454545454555 | 30 / 30 | yes | - |
+| MEX13 | e0f2c507a0735bd69dba68c19f6117d223adac1d704d1338a95326b60082586f | 2024 | MSE | 5 | 11 | 0.74 | 0.36363636363636365 | 0.37636363636363634 | 24 / 30 | yes | - |
+| MEX17 | 58cf85ccc9f6c3a505fcd3d33f3699c7876b0d5d3882ee02d322f73d79481ece | 2018 | MSE | 0 | 9 | 0.325 | 0.5555555555555556 | -0.23055555555555557 | 40 / 40 | no | fewer than 2 training papers |
+| MEX17 | 1047e9e3e2a7587329a84652a3a6ba87ebb227637d5d406ebcd5adc3468f6359 | 2019 | MSE | 1 | 9 | 0.45 | 0.4166666666666667 | 0.033333333333333326 | 30 / 40 | no | fewer than 2 training papers; marks below 80% |
+| MEX17 | 8ce924fad417df6beeaa02c377a8824502f425fd5353f8f460ff048165a633e0 | 2023 | ESE | 2 | 9 | 0.21666666666666667 | 0.43518518518518523 | -0.21851851851851856 | 47 / 60 | no | marks below 80% |
+| MEX17 | 438f8c993dec6f71d08e613563a478e20359a2fe8e29ee06e06cbc6a8a0468e0 | 2024 | ESE | 3 | 9 | 0.31666666666666665 | 0.4166666666666667 | -0.10000000000000003 | 45 / 60 | no | marks below 80% |
+| MEX17 | ad1b36ae142c8501aee46a7663bb4e78c7120d8247800db09e5976dcb8ca40ef | 2025 | ESE | 4 | 9 | 0.625 | 0.5555555555555556 | 0.06944444444444442 | 40.0 / 40 | yes | - |
+| MEX31 | b1684fadd83e8169b6539690b2f295a0ee23ddd9aef9dd715e88051d675e37f1 | 2024 | ESE | 0 | 9 | 0.5714285714285714 | 0.5555555555555556 | 0.015873015873015817 | 70 / 70 | no | fewer than 2 training papers |
+| MEX31 | b4f691ce172c46efd5911bd084a7632ee647c97dea11f4f444b3fa10f793105a | 2024 | MSE | 0 | 9 | 0.625 | 0.4861111111111111 | 0.1388888888888889 | 35 / 40 | no | fewer than 2 training papers |
+| MEX31 | 618c1df1de19fea479278d4128350ca4965e9aef187115f579d0fbca44bebd91 | 2025 | MSE | 2 | 9 | 0.5714285714285714 | 0.5555555555555556 | 0.015873015873015817 | 35 / 35 | yes | - |
+| MEX31 | eb4184003744803e15e029aaf3f3d88695009d40a4a7d577686d2036777dbf48 | 2025 | ESE | 2 | 9 | 0.8857142857142857 | 0.5555555555555556 | 0.3301587301587301 | 70 / 70 | yes | - |
+| MEX31 | f8a2075679b7615f9f78baf4f0d6a9f10130db60992126e44c7f26146974aef7 | 2025 | MSE | 2 | 9 | 0.5714285714285714 | 0.5555555555555556 | 0.015873015873015817 | 35 / 35 | yes | - |
+| MEX32 | 0c77283321ad4052dd667f0416cced58cdc7383b373e9e6f749cf8007c2f9f74 | 2023 | ESE | 0 | 8 | - | - | - | 0 / - | no | fewer than 2 training papers; unknown or contradictory total |
+| MEX32 | 0e5c0bc8594af9c53adfa05c31f248f2ffc470b0b39c60a447b27cff1a6913c4 | 2025 | ESE | 1 | 8 | 0.7571428571428571 | 0.625 | 0.13214285714285712 | 70 / 70 | no | fewer than 2 training papers |
+| MEX32 | b86de131000085474fa9cb7ff43305d60d0ffdd79e902021a80b23959e7b7909 | 2025 | MSE | 1 | 8 | 0.4 | 0.5 | -0.09999999999999998 | 40 / 50 | no | fewer than 2 training papers |
+| MEX33 | 7f8d56452663854f111541c9ae73ba5286462a9189921d17e130bae0cfb05019 | 2022 | MSE | 0 | 9 | 0.4 | 0.5555555555555556 | -0.15555555555555556 | 25 / 25 | no | fewer than 2 training papers |
+| MEX33 | cef47af04ef72e6b4e23d8eb82da53e7e2e275e937b6dc411c115db45aeb7de0 | 2022 | MSE | 0 | 9 | 0.0 | 0.18518518518518517 | -0.18518518518518517 | 10 / 30 | no | fewer than 2 training papers; marks below 80% |
+| MEX33 | c755e9f5ac2a03d748f134ed0c594e42f9553d63b8c3d1b21d12aa325f76efef | 2025 | ESE | 2 | 9 | 0.17142857142857143 | 0.5634920634920635 | -0.39206349206349206 | 71 / 70 | yes | - |
+| MEX34 | 0401a5ac7d31d4bf6dec3a50849648b70e1543e2308b9a354d029972528cbed3 | 2025 | ESE | 0 | 12 | - | - | - | 81 / - | no | fewer than 2 training papers; unknown or contradictory total |
+| MEX34 | 0c22316c55292619ab2c2e3bef8f886eedfa518cb28a3f31ff4070d2040b1bfd | 2025 | ESE | 0 | 12 | 0.94 | 0.39166666666666666 | 0.5483333333333333 | 100 / 100 | no | fewer than 2 training papers |
+| MEX34 | 917f1c54ad6cde31446cf695807cbf77b0600aaf8f7029bb647f402a0f70a123 | 2025 | MSE | 0 | 12 | 0.23333333333333334 | 0.3888888888888889 | -0.15555555555555556 | 56 / 60 | no | fewer than 2 training papers |
+| PHX01 | e44831f79f96ab02688df5833287d6b843e65d5c6e24a2616f49d19cb5e733ef | 2010 | ESE | 0 | 8 | 0.36 | 0.45 | -0.09000000000000002 | 36 / 50 | no | fewer than 2 training papers; marks below 80% |
+| PHX01 | 5ca1061908e09cc53121813b0851b9e213caa6950aa798c109c9d0159a42338d | 2013 | MSE | 1 | 8 | 0.37 | 0.5375 | -0.16749999999999998 | 43 / 50 | no | fewer than 2 training papers |
+| PHX01 | d33045847c22bfb9002de3b290151eb696d31910070e007a00c91b0ffced5b3f | 2023 | MSE | 2 | 8 | 1.0 | 0.625 | 0.375 | 30 / 30 | yes | - |
+| PHX01 | 31de9483ef97d4915ea476ddf7349e461d0d808d89d501c5f95f7bab5958f20a | 2024 | ESE | 3 | 8 | 0.66 | 0.5625 | 0.09750000000000003 | 45 / 50 | yes | - |
+
+| unevaluable reason | holdouts |
+|---|---:|
+| fewer than 2 training papers | 48 |
+| marks below 80% | 17 |
+| unknown or contradictory total | 5 |
+
+| year disagreements | exam disagreements | course disagreements | paper_marks disagreements |
+|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 |
+
+| course | evaluable holdouts | median ratio | median lift | allowed |
+|---|---:|---:|---:|---|
+| CSX02 | 2 | 0.0811111111111111 | -0.22957264957264958 | no |
+| CSX06 | 2 | 0.4600714285714286 | 0.22895504285714283 | no |
+| CSX07 | 5 | 0.52 | 0.10333333333333333 | no |
+| CSX09 | 2 | 0.6091666666666666 | 0.17734848484848484 | no |
+| CSX11 | 1 | 1.0 | 0.16666666666666663 | no |
+| CSX17 | 2 | 0.33 | -0.36166666666666664 | no |
+| CSX20 | 2 | 0.29166666666666663 | -0.1875 | no |
+| CSX24 | 0 | - | - | no |
+| EEX02 | 0 | - | - | no |
+| HSX35 | 2 | 0.12666666666666665 | 0.06909090909090908 | no |
+| HSX36 | 1 | 0.39666666666666667 | -0.07500000000000001 | no |
+| MAX01 | 2 | 0.75625 | 0.041964285714285676 | no |
+| MEX04 | 7 | 1.0 | 0.0 | no |
+| MEX13 | 3 | 0.74 | 0.3334545454545454 | no |
+| MEX17 | 1 | 0.625 | 0.06944444444444442 | no |
+| MEX31 | 3 | 0.5714285714285714 | 0.015873015873015817 | no |
+| MEX32 | 0 | - | - | no |
+| MEX33 | 1 | 0.17142857142857143 | -0.39206349206349206 | no |
+| MEX34 | 0 | - | - | no |
+| PHX01 | 2 | 0.8300000000000001 | 0.23625000000000002 | no |
+
+| original course | paper_id | top five topic ids | covered | total | ratio | state |
+|---|---|---|---:|---:|---:|---|
+| CSX07 | 457873c88aa2998952143c57ffc496cdc17ff333df13b327fc3e32ff380d5c65 | boolean_logic, msi_components, number_systems_codes, basic_computer_organization, combinational_circuits | 50.0 | 70 | 0.7142857142857143 | pass |
+| MEX17 | ad1b36ae142c8501aee46a7663bb4e78c7120d8247800db09e5976dcb8ca40ef | cams, gear_trains, force_analysis_friction_joints, graphical_kinematic_analysis, kinematic_chains_mobility | 25.0 | 40 | 0.625 | pass |
+| HSX36 | fcd6f5798732663b5a02f03527efaa988d8b733eac82454635603468f45510b6 | aggregate_demand_supply, consumer_behaviour, demand, fiscal_inflation_unemployment, markets_systems_government | 11.9 | 30 | 0.39666666666666667 | fail |
+
+| newest holdout course | paper_id | year | ratio | chance | lift | evaluable | reason |
+|---|---|---:|---:|---:|---:|---|---|
+| CSX07 | 457873c88aa2998952143c57ffc496cdc17ff333df13b327fc3e32ff380d5c65 | 2025 | 0.7142857142857143 | 0.4166666666666667 | 0.2976190476190476 | yes | - |
+| MEX17 | ad1b36ae142c8501aee46a7663bb4e78c7120d8247800db09e5976dcb8ca40ef | 2025 | 0.625 | 0.5555555555555556 | 0.06944444444444442 | yes | - |
+| HSX36 | fcd6f5798732663b5a02f03527efaa988d8b733eac82454635603468f45510b6 | 2026 | 0.39666666666666667 | 0.4716666666666667 | -0.07500000000000001 | yes | - |
