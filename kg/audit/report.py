@@ -47,7 +47,7 @@ def render():
     else:
         lines.append('- DQ-07 weighted accuracy and interval: unavailable until every stratum has at least one assessed label.')
     frozen = [r for r in rows if r['kind'] == 'frozen_skill']
-    lines.append(f"- Frozen skills verified: {sum(r['label'] == 'correct' for r in frozen)} / {len(frozen)}; " + ('the frozen list is missing (`evals/students/cards.yaml`).' if not frozen else 'correct labels count as verified.'))
+    lines.append(f"- Frozen skills verified: {sum(r['label'] == 'correct' for r in frozen)} / {len(frozen)}; " + ('the frozen cards (`evals/students/cards.yaml`) have no graph ids, so no frozen_skill rows are sampled.' if not frozen else 'correct labels count as verified.'))
     lines.append('- DQ-06 in the measures document is a separate census of rule values against quoted clauses; this sheet does not establish its verification status.')
     pairs = [(r['label'], r['label_b']) for r in rows if r['label'] and r['label_b']]
     value = kappa(pairs)

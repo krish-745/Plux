@@ -39,7 +39,7 @@ Sampling: seed 41; proportional allocation with a minimum of three per non-empty
 ## Results
 
 - DQ-07 weighted accuracy and interval: unavailable until every stratum has at least one assessed label.
-- Frozen skills verified: 0 / 0; the frozen list is missing (`evals/students/cards.yaml`).
+- Frozen skills verified: 0 / 0; the frozen cards (`evals/students/cards.yaml`) have no graph ids, so no frozen_skill rows are sampled.
 - DQ-06 in the measures document is a separate census of rule values against quoted clauses; this sheet does not establish its verification status.
 - DQ-08 Cohen’s kappa: unavailable across 0 paired labels (no pairs or no variation).
 - Unlabelled: 150 primary and 150 second-review labels; unsure: 0 primary labels.
