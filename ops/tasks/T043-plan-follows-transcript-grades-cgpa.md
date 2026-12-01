@@ -2,7 +2,7 @@
 id: T043
 type: task
 owner: tech-2
-status: open
+status: doing
 stream: 5
 feeds: [2, 1, 7]
 assigned_by: tech-pm
@@ -30,3 +30,5 @@ updated: 2026-12-01
 - No rule reads a grade as proof: a grade never moves a card to Proven.
 
 **Not in scope:** minors and seat allocation (T044), the 3-semester simulator itself (T037 step 2; this task uses its output when it lands).
+
+**Note (tech-2, 2026-12-01):** rules, study-time lever and twin checks on `wbs/5.5-t043-grade-rules` (11 planner tests). Open, outside stream 5: `app/graph/store.py: mastered_skills` treats a grade of 0.7 or more as mastered, and `app/planner/problem.py:197` then prunes the course as tested out. That breaks this task's bar "a grade never moves a card to Proven". Needs the tech lead (app/graph owner). Twins use the seed student stu-a, not the cohort.

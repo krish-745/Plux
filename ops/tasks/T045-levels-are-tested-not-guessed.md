@@ -2,7 +2,7 @@
 id: T045
 type: task
 owner: tech-2
-status: open
+status: doing
 stream: 5
 feeds: [2, 1]
 assigned_by: tech-pm
@@ -28,3 +28,5 @@ updated: 2026-12-01
 **Done when:** the sweep results are in an insight, the two PRD files agree, and each chosen number has a measured reason or is marked untested with the reason.
 
 **Note:** the question that prompted this assumed Beginner needs one pass. It needs two different passes.
+
+**Note (tech-2, 2026-12-01):** sweep done on simulated students, see `ops/insights/I-507-level-rules-sweep.md` (branch `wbs/5.3-t045-level-sweep`). Advanced untestable on today's bank (1,323 of 1,587 topics have under 2 hard questions); proposal for the leads in the insight. Waiting on the leads to settle the Advanced conflict before the PRD files are corrected.
