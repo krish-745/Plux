@@ -6,7 +6,7 @@ Draft for review. Not agreed until the leads say yes. One day of parallel work f
 
 PRD v2 sizes its mechanism rows alone at about 25 engineer-days (`05c` §5c.7), and the 48 P0 rows have no estimates. Four people cannot finish all of v2 in one day. So there are three lines, and the leads decide the cut line; nobody cuts a feature on their own.
 
-- **Green:** the P0 rows marked G in the table below. 30 of 48. These must pass their check by the last merge window, on a merged base that runs `docker compose up` from a clean clone with the egress test passing.
+- **Green:** the P0 rows marked G in the table below. 31 of 48. These must pass their check by the last merge window, on a merged base that runs `docker compose up` from a clean clone with the egress test passing.
 - **Ladder:** the P0 rows marked L, then each person's stretch list. Work down it until the day ends. Whatever is not merged by the last window is cut.
 - **Not today:** the P0 rows marked N. Four rows, and they are the biggest cut (see below).
 
@@ -29,7 +29,8 @@ PRD v2 sizes its mechanism rows alone at about 25 engineer-days (`05c` §5c.7), 
 | R-009 README scope, R-014 plain-word change cards | L | product lead | UI and words |
 | R-046 model and effort picker, R-038 proactive to-dos (minimum) | L | tech-3 | to-dos need seed rows (R-125) |
 | R-021 teach-a-junior opener (register: streams 1 and 5), R-028 timed mock places itself, R-029 re-diagnosis, R-048 cheap restart, R-032 Daily Deck, R-033 calibration stat, R-035 streak freezes | L | tech-2 | |
-| R-052 baselines and oracle share, R-053 judge presets, R-054 README and video | L | tech-pm | R-054 is the last window |
+| R-053 judge presets (now eight: Adobe's use cases, T059) | G | tech-pm | moved up from the ladder: Adobe's list is what the evaluator runs |
+| R-052 baselines and oracle share, R-054 README and video | L | tech-pm | R-054 is the last window |
 | R-037 trail with the cup, R-043 Board runtime, R-044 focus tags drive the pointer, R-045 generated lessons | N | nobody | the Board and trail have no code on any branch and need the product lead plus Q-FRONT |
 
 **The honest cut list for the product lead (their call, not ours):** R-037, R-043, R-044 and R-045 are not in anyone's day. They are the Board and the trail, which the PRD calls headline features. To keep them, a lead must add a person to them today (the design prototype's Board, holo pack and trail are on `wbs/1.3-holo-card`), or accept that the demo shows the MVP 1.1 screens instead. Beyond the table, the first things to drop from the ladder are voice, then the S3 memory rows, then the talk and roleplay lanes.
@@ -69,7 +70,7 @@ Each is "default, a lead can overturn", from `10-decisions-and-questions.md` §1
 
 ## What only the leads can decide today
 
-The cut list above, whether T033 (minor and rule tables, owner tech-3) moves to tech-1 now that tech-3 is on the agent (T044 waits on it), and the Advanced-level conflict in T045. tech-pm asks them once, in one message, and nobody waits.
+Who takes T033 (minor and rule tables): it blocks two of Adobe's eight cases (credits and elective slots, CGPA threshold). The cut list above, whether T033 (minor and rule tables, owner tech-3) moves to tech-1 now that tech-3 is on the agent (T044 waits on it), and the Advanced-level conflict in T045. tech-pm asks them once, in one message, and nobody waits.
 
 ## Pre-mortem: it is the end of the day and this failed. Why?
 

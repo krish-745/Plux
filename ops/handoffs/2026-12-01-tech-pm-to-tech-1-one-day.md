@@ -32,6 +32,9 @@ Read `2026-12-01-tech-pm-one-day-plan.md` first (the base, merge windows, defaul
 ## Green line (P0 rows marked G for you in the plan): R-005 seed as plain files and reset, R-023 not checkable yet, R-026 trust status, R-027 coverage, R-039 needs-figure flag, R-047 bank quality per release, R-034 hints free on goal cards. Plus: the Track A check, the Track B check, the seed reconciled and merged.
 ## Ladder after green: T047 families, T048 hints (R-034 needs at least the three rungs on the demo goals' topics), then deep-goal content in the order above.
 
+## Also today: Adobe's eight use cases (T057)
+Adobe's evaluation list needs data from you for cases 2, 3, 4 and 7, and bank trust for 5 and 6. Read `2026-12-01-tech-pm-adobe-eight-use-cases.md` and task T057. T033 blocks cases 2 and 3 and has no active owner; the leads decide who takes it.
+
 ## Paste this into your session
 
 ```

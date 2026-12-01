@@ -38,6 +38,9 @@ Spec order: `docs/prd_v2/04c-agent-and-tools.md`, then `04h-contracts.md`, `04d`
 ## Green line (P0 rows marked G for you in the plan): R-010, R-011, R-012, R-040, R-041, R-042. Plus: the Track A check, the Track B checks, E2 and E3 passing.
 ## Ladder after green: the P0 rows marked L for you (R-046 model and effort picker, R-038 minimum proactive to-dos), Track C extras (R-306 to R-316), the talk and roleplay lanes (R-255), then Track D (voice).
 
+## Also today: Adobe's eight use cases (T058)
+Adobe's evaluation list needs Plux to explain each change and the infeasible reply, checked by the claim validator. Read `2026-12-01-tech-pm-adobe-eight-use-cases.md` and task T058. It fits Track B (guardrails); do not start it before the skeleton runs.
+
 ## Paste this into your session
 
 ```

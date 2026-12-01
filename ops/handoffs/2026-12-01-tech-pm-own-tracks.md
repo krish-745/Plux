@@ -33,6 +33,9 @@ As each lane's endpoint lands, check that the screen calling it still works agai
 ## Cut list
 The Board and trail rows (R-037, R-043, R-044, R-045) are in nobody's day, and voice, S3 memory and the talk and roleplay lanes go first from the ladder. Send the product lead this list at W2, not at the end.
 
+## Also today: Adobe's eight use cases (T059)
+The eight-case suite and the split screen are green for you, and R-053 moves from the ladder to green. Read `2026-12-01-tech-pm-adobe-eight-use-cases.md` and task T059. Put the suite after the egress test and the lever suite in Track C.
+
 ## Paste this into your session
 
 ```

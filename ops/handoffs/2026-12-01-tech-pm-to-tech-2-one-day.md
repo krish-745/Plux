@@ -30,6 +30,9 @@ Green: rapid fire (R-020), fit band (R-022). Ladder: the teach-a-junior opener (
 ## Green line (P0 rows marked G for you in the plan): R-024 levels, R-025 fast-K proof, R-030 event schema v2, R-031 confidence tap, R-020 rapid fire, R-022 fit band, R-013 determinism (with tech-pm), the study-time lever (R-007). Plus: Track A table written, Track B shadow wired and passing its check, T043 twin pairs passing.
 ## Ladder after green: T044 (if unblocked), then the P0 rows marked L for you (R-021, R-028, R-029, R-048, R-032, R-033, R-035), then points maths (R-194).
 
+## Also today: Adobe's eight use cases (T056)
+Adobe's evaluation list is mostly planner and engine behaviour, so most of it lands on you. Read `2026-12-01-tech-pm-adobe-eight-use-cases.md` and task T056. Case 3 folds into T043 and T044, so there is no separate task for it. This does not replace your Track A: start the simulation runs first.
+
 ## Paste this into your session
 
 ```
