@@ -777,7 +777,6 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
                                    facts=_facts_for(w, t, facts), instruction=_instr(t, LOOP_INSTRUCTION), call_type="turn",
                                    focus=_focus(w, t))
     t.about = {**about, "loop": True}
-    defs = tools.openai_tools(speech=t.modality == "speech")
     calls_made = 0
     text = ""
     thought: list[str] = []
@@ -791,6 +790,7 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
             timed_out = failed = True
             break
         last = round_ == LOOP_MAX_CALLS - 1 or calls_made >= LOOP_MAX_TOOLS or ctx.ended
+        defs = tools.openai_tools(speech=t.modality == "speech", untrusted=ctx.untrusted)  # step 9: per round
         with call_meta(sections=about["sections"], thread_id=t.thread["id"], turn_id=t.client_turn_id,
                        est_tokens=about["tokens"], student_id=t.sid):
             if last:
