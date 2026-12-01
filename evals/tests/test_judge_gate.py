@@ -55,7 +55,8 @@ def test_fewer_than_50_human_labels_is_unavailable():
 
 
 def test_incomplete_pairs_cannot_open_gate():
-    status = judge_status(agreed_rows(1) + [{"human_label": "pass"}] * 49)
+    unpaired = [{"reply_id": f"unpaired-{i:02d}", "human_label": "pass"} for i in range(49)]
+    status = judge_status(agreed_rows(1) + unpaired)
     assert not status.available
     assert status.n == 50
     assert "1 paired" in status.reason
@@ -63,14 +64,103 @@ def test_incomplete_pairs_cannot_open_gate():
 
 def test_kappa_degenerate_and_unequal_marginals():
     assert cohen_kappa([], []) is None
-    assert cohen_kappa(["pass"] * 50, ["pass"] * 50) == 1.0
+    assert cohen_kappa(["pass"] * 50, ["pass"] * 50) is None
     assert cohen_kappa(["pass"] * 50, ["fail"] * 50) == 0.0
     assert cohen_kappa(
         ["pass", "pass", "pass", "fail"], ["pass", "pass", "fail", "fail"]
     ) == 0.5
     with pytest.raises(ValueError):
         cohen_kappa(["pass"], [])
-    assert judge_status([{"human_label": "pass", "model_label": "pass"}] * 50).available
+    constant_rows = [
+        {"reply_id": f"const-{i:02d}", "human_label": "pass", "model_label": "pass"}
+        for i in range(50)
+    ]
+    constant_status = judge_status(constant_rows)
+    assert not constant_status.available
+    assert constant_status.kappa is None
+    assert "undefined" in constant_status.reason.lower()
+    assert show_score(0.9, constant_status) == "UNAVAILABLE"
+
+
+def test_disjoint_label_sets_are_unavailable():
+    rows = agreed_rows(50)
+    for row in rows:
+        row["model_label"] = row["model_label"].upper()
+    status = judge_status(rows)
+    assert not status.available
+    assert status.kappa is None
+    assert "disjoint" in status.reason.lower()
+    assert show_score(0.9, status) == "UNAVAILABLE"
+
+
+def test_oov_model_label_on_three_classes_is_unavailable():
+    classes = ("good", "ok", "bad")
+    rows = [
+        {
+            "reply_id": f"cls-{i:02d}",
+            "call_type": "example",
+            "human_label": classes[i % 3],
+            "labeller_role": "reviewer",
+            "model_label": classes[i % 3],
+        }
+        for i in range(51)
+    ]
+    # Single OOV model label despite otherwise near-perfect agreement must fail closed.
+    rows[0]["model_label"] = "unknown"
+    status = judge_status(rows)
+    assert not status.available
+    assert status.kappa is None
+    assert "out-of-vocabulary" in status.reason.lower()
+    assert "unknown" in status.reason
+    assert show_score(0.9, status) == "UNAVAILABLE"
+
+
+def test_duplicate_and_missing_reply_id_are_unavailable():
+    dup_rows = agreed_rows(50)
+    dup_rows[1]["reply_id"] = dup_rows[0]["reply_id"]
+    dup_status = judge_status(dup_rows)
+    assert not dup_status.available
+    assert "duplicate" in dup_status.reason.lower()
+    assert show_score(0.9, dup_status) == "UNAVAILABLE"
+
+    missing_rows = agreed_rows(50)
+    missing_rows[0]["reply_id"] = "   "
+    missing_status = judge_status(missing_rows)
+    assert not missing_status.available
+    assert "reply_id" in missing_status.reason.lower()
+
+
+@pytest.mark.parametrize(
+    "bad_row",
+    [
+        {"reply_id": "bad-1", "human_label": ["pass"], "model_label": "pass"},
+        {"reply_id": "bad-2", "human_label": "pass", "model_label": {"label": "pass"}},
+        {"reply_id": "bad-3", "human_label": 1, "model_label": "pass"},
+        {"reply_id": "bad-4", "human_label": "pass", "model_label": True},
+        {"reply_id": ["bad-5"], "human_label": "pass", "model_label": "pass"},
+    ],
+)
+def test_non_string_and_unhashable_jsonl_labels_fail_closed(tmp_path: Path, bad_row: dict):
+    sheet = tmp_path / "bad.jsonl"
+    rows = agreed_rows(50) + [bad_row]
+    sheet.write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+    status = judge_status(sheet)
+    assert not status.available
+    assert status.kappa is None
+    assert "expected string" in status.reason.lower()
+    assert show_score(0.9, status) == "UNAVAILABLE"
+
+
+def test_labels_schema_allows_null_model_label():
+    schema_path = Path("evals/judge/labels.schema.json")
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    model_prop = schema["properties"]["model_label"]
+    types = (
+        {branch.get("type") for branch in model_prop["anyOf"]}
+        if "anyOf" in model_prop
+        else set(model_prop["type"])
+    )
+    assert {"string", "null"}.issubset(types)
 
 
 def test_csv_template_roundtrip(tmp_path: Path):

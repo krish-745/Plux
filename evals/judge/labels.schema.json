@@ -13,6 +13,11 @@
       "pattern": "\\S",
       "description": "Labeller's role, for example reviewer. Use a role only."
     },
-    "model_label": {"type": "string", "pattern": "\\S"}
+    "model_label": {
+      "anyOf": [
+        {"type": "string", "pattern": "\\S"},
+        {"type": "null"}
+      ]
+    }
   }
 }
