@@ -50,6 +50,15 @@ def _blocked(body: dict[str, Any]) -> JSONResponse:
     return JSONResponse(status_code=409, content=body)
 
 
+def planning_blocked(error: macro.RulesInfeasible | macro.PlanningTimeout) -> JSONResponse:
+    if isinstance(error, macro.PlanningTimeout):
+        body = blocked_answer("planning_timeout", "The planner ran out of time. Try again.", None)
+        return JSONResponse(status_code=503, content=body)
+    return _blocked(blocked_answer(
+        ", ".join(error.rules) or "academic_rules", "The academic rules conflict for this request.", None,
+    ))
+
+
 def _known(sid: str) -> World:
     w = world()
     if "~" in sid or sid not in w.student_ids:
@@ -182,6 +191,8 @@ def pull_lever(sid: str, kind: str, body: LeverBody) -> Any:
             base = w.latest(cid)[1]
             try:
                 words = _apply(w, cid, kind, body)
+            except (macro.RulesInfeasible, macro.PlanningTimeout) as error:
+                return planning_blocked(error)
             except PlanInvalid as e:
                 return _blocked(blocked_answer("plan_invalid", str(e)[:300], None))
             except _Unplaceable as e:

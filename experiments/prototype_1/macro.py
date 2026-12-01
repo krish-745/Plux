@@ -20,6 +20,16 @@ from experiments.prototype_1.schemas import SkillKTState, StudentProfile
 SCALE = 100
 
 
+class RulesInfeasible(RuntimeError):
+    def __init__(self, rules: list[str]) -> None:
+        super().__init__(f"rules alone are infeasible: {rules}")
+        self.rules = rules
+
+
+class PlanningTimeout(RuntimeError):
+    pass
+
+
 @dataclass
 class Request:
     """A student's placement request: put `course` in `semester`."""
@@ -313,7 +323,13 @@ class _Model:
         solver.parameters.max_deterministic_time = 5.0
         solver.parameters.stop_after_first_solution = first
         st = solver.Solve(self.m)
-        return st in (cp_model.OPTIMAL, cp_model.FEASIBLE), solver
+        if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            return True, solver
+        if st == cp_model.INFEASIBLE:
+            return False, solver
+        if st == cp_model.UNKNOWN:
+            raise PlanningTimeout("the solver did not finish within its search budget")
+        raise RuntimeError(f"invalid planning model: {solver.StatusName(st)}")
 
     def plan(self, solver) -> dict[int, list[str]]:
         return {s: sorted(c for c in self.cands if solver.Value(self.x[c, s])) for s in self.sems}
@@ -366,7 +382,7 @@ def solve_macro(
         conflict = sorted(set(conflict) | set(core))
         drop = [g for g in core if g.startswith("USER_")] or [g for g in core if g.startswith("PROGRAMME_")]
         if not drop:
-            raise RuntimeError(f"rules alone are infeasible: {core}")
+            raise RulesInfeasible(core)
         active.remove(drop[0])
         dropped.append(drop[0])
         ok, solver = model.solve(active)

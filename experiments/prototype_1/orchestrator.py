@@ -335,7 +335,13 @@ class Buddy:
         old = p.goal_id
         p.goal_id = goal_id
         self.store.update_profile(p)  # skill states are untouched: everything learned carries over
-        return self._replan_macro(sid, triggers.T6, f"goal changed from {old} to {goal_id}")
+        try:
+            if self.store.latest_plan(sid) is None:
+                return self.initial_plan(sid)
+            return self._replan_macro(sid, triggers.T6, f"goal changed from {old} to {goal_id}")
+        except (PlanInvalid, macro.RulesInfeasible, macro.PlanningTimeout):
+            self.store.update_profile(p.model_copy(update={"goal_id": old}))
+            raise
 
     def admin_edit_score(self, sid: str, event_id: int, new_score: float) -> dict:
         before = self.store.planning_states(sid)

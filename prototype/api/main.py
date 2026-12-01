@@ -19,6 +19,8 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from app import tracing
+from experiments.prototype_1.macro import PlanningTimeout, RulesInfeasible
+from experiments.prototype_1.orchestrator import PlanInvalid
 from prototype.api import (
     config,  # noqa: F401  (pins LiteLLM's local price map before anything imports litellm)
     admin,
@@ -390,12 +392,17 @@ class GoalReq(BaseModel):
     goal_id: str
 
 
-@app.post("/api/students/{sid}/goal")
-def change_goal(sid: str, body: GoalReq) -> dict:
+@app.post("/api/students/{sid}/goal", response_model=dict)
+def change_goal(sid: str, body: GoalReq) -> dict | JSONResponse:
     try:
         out = world().command(_sid(sid), "change_goal", body.goal_id)
     except KeyError as e:
         raise HTTPException(422, f"unknown goal {e}") from e
+    except (RulesInfeasible, PlanningTimeout) as error:
+        return levers_router.planning_blocked(error)
+    except PlanInvalid:
+        blocked = levers_router.blocked_answer("plan_invalid", "The proposed plan failed verification.", None)
+        return JSONResponse(blocked, status_code=409)
     return {**reasons.scrub(out), "change": views.change_card(world(), sid, out["version"]) if out.get("changed") else None}
 
 
