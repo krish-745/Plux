@@ -1,0 +1,2975 @@
+{
+  "note": "All results come from simulated students under the frozen T046 protocol (experiments/t046/SPEC.md). False Proven is unmeasured here.",
+  "protocol": {
+    "seeds": [
+      46,
+      146,
+      246
+    ],
+    "arms": [
+      "ladder",
+      "fsrs_default",
+      "fsrs_fitted",
+      "guarded_mix",
+      "one_rung_limit"
+    ],
+    "n_students": 132,
+    "n_cal_cards": 24,
+    "n_eval_cards": 24,
+    "cal_start_day": -180,
+    "cal_bins": [
+      [
+        1,
+        7
+      ],
+      [
+        8,
+        21
+      ],
+      [
+        28,
+        56
+      ]
+    ],
+    "eval_days": 168,
+    "eval_weeks": 24.0,
+    "thresholds": [
+      0.85,
+      0.7
+    ],
+    "memory_model": {
+      "init_x": 2.4,
+      "init_y": 0.8,
+      "fast_ratio": 6.0,
+      "feedback_x": 1.4,
+      "feedback_y_retrieved": 0.85,
+      "feedback_y_failed": 0.3,
+      "p_pass_retrieved": 0.95,
+      "p_pass_failed": 0.25,
+      "student_hl_log_sd": 0.2,
+      "card_hl_log_sd": 0.35
+    },
+    "calendar": {
+      "miss_prob": 0.15,
+      "holiday_start_range": [
+        43,
+        99
+      ],
+      "holiday_length": 14
+    },
+    "policies": {
+      "ladder_days": [
+        1,
+        3,
+        7,
+        14,
+        30,
+        60,
+        120
+      ],
+      "fsrs_retention": 0.9,
+      "fsrs_default_weights": [
+        0.212,
+        1.2931,
+        2.3065,
+        8.2956,
+        6.4133,
+        0.8334,
+        3.0194,
+        0.001,
+        1.8722,
+        0.1666,
+        0.796,
+        1.4835,
+        0.0614,
+        0.2629,
+        1.6483,
+        0.6014,
+        1.8729,
+        0.5425,
+        0.0912,
+        0.0658,
+        0.1542
+      ],
+      "scale_grid_j": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "scale_prior_sd": 0.5
+    }
+  },
+  "runtime": {
+    "elapsed_seconds": 4.064,
+    "workers": 8,
+    "completed_jobs": 396,
+    "scored_rows": 1980,
+    "total_card_days": 7983360
+  },
+  "calibration": {
+    "reviews_per_student": 72,
+    "total_calibration_reviews": 28512,
+    "n_student_seeds": 396,
+    "gap_bins_total": {
+      "1-7": 9504,
+      "8-21": 9504,
+      "22-27": 0,
+      ">=28": 9504
+    },
+    "gap_bins_per_seed": {
+      "46": {
+        "1-7": 3168,
+        "8-21": 3168,
+        "22-27": 0,
+        ">=28": 3168
+      },
+      "146": {
+        "1-7": 3168,
+        "8-21": 3168,
+        "22-27": 0,
+        ">=28": 3168
+      },
+      "246": {
+        "1-7": 3168,
+        "8-21": 3168,
+        "22-27": 0,
+        ">=28": 3168
+      }
+    },
+    "scale_distribution": {
+      "counts_by_j": {
+        "-6": 99,
+        "-5": 59,
+        "-4": 66,
+        "-3": 73,
+        "-2": 44,
+        "-1": 35,
+        "0": 12,
+        "1": 8,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "mean": 0.5511919682889593,
+      "median": 0.5,
+      "min": 0.3535533905932738,
+      "max": 1.189207115002721,
+      "p25": 0.4037245033684614,
+      "p75": 0.6227293634226573,
+      "fraction_at_endpoints": 0.25,
+      "fraction_at_min_endpoint": 0.25,
+      "fraction_at_max_endpoint": 0.0
+    }
+  },
+  "arms": {
+    "ladder": {
+      "overall": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.3397936457832291,
+          "recall_ge_70": 0.534419718013468,
+          "reviews_per_student_week": 9.56428872053872,
+          "actual_reviews_mean": 229.5429292929293,
+          "overdue_card_days_mean": 2065.6287878787875,
+          "capacity_utilization": 0.7575626782056174,
+          "nominal_utilization": 0.5899467808930425,
+          "card_days_per_seed": 532224,
+          "actual_reviews_total_all_seeds": 90899,
+          "overdue_card_days_total_all_seeds": 817989,
+          "actual_gap_bins_total": {
+            "1-7": 29144,
+            "8-21": 40130,
+            "22-27": 5470,
+            ">=28": 16155
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 72700,
+            "8-21": 10071,
+            "22-27": 0,
+            ">=28": 8128
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 132,
+            "card_days_total": 532224,
+            "recall_ge_85": 0.3243803360990861,
+            "recall_ge_70": 0.5212636032948533,
+            "reviews_per_student_week": 9.683396464646464,
+            "actual_reviews_mean": 232.40151515151516,
+            "actual_reviews_total": 30677,
+            "overdue_card_days_mean": 2105.4772727272725,
+            "overdue_card_days_total": 277923,
+            "capacity_utilization": 0.769676593822917,
+            "nominal_utilization": 0.5972936137071652,
+            "actual_gap_bins": {
+              "1-7": 9799,
+              "8-21": 13789,
+              "22-27": 1812,
+              ">=28": 5277
+            },
+            "proposed_gap_bins": {
+              "1-7": 24763,
+              "8-21": 3311,
+              "22-27": 0,
+              ">=28": 2603
+            }
+          },
+          "146": {
+            "n_students": 132,
+            "card_days_total": 532224,
+            "recall_ge_85": 0.34998045935545935,
+            "recall_ge_70": 0.5441242784992785,
+            "reviews_per_student_week": 9.413825757575758,
+            "actual_reviews_mean": 225.9318181818182,
+            "actual_reviews_total": 29823,
+            "overdue_card_days_mean": 2054.621212121212,
+            "overdue_card_days_total": 271210,
+            "capacity_utilization": 0.7456682085260657,
+            "nominal_utilization": 0.5806658878504672,
+            "actual_gap_bins": {
+              "1-7": 9308,
+              "8-21": 13182,
+              "22-27": 1917,
+              ">=28": 5416
+            },
+            "proposed_gap_bins": {
+              "1-7": 23735,
+              "8-21": 3333,
+              "22-27": 0,
+              ">=28": 2755
+            }
+          },
+          "246": {
+            "n_students": 132,
+            "card_days_total": 532224,
+            "recall_ge_85": 0.3450201418951419,
+            "recall_ge_70": 0.5378712722462723,
+            "reviews_per_student_week": 9.59564393939394,
+            "actual_reviews_mean": 230.29545454545453,
+            "actual_reviews_total": 30399,
+            "overdue_card_days_mean": 2036.7878787878788,
+            "overdue_card_days_total": 268856,
+            "capacity_utilization": 0.7573432322678691,
+            "nominal_utilization": 0.5918808411214953,
+            "actual_gap_bins": {
+              "1-7": 10037,
+              "8-21": 13159,
+              "22-27": 1741,
+              ">=28": 5462
+            },
+            "proposed_gap_bins": {
+              "1-7": 24202,
+              "8-21": 3427,
+              "22-27": 0,
+              ">=28": 2770
+            }
+          }
+        }
+      },
+      "slow_learners": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.32957175925925924,
+          "recall_ge_70": 0.5083636463844797,
+          "reviews_per_student_week": 8.254840067340067,
+          "actual_reviews_mean": 198.11616161616163,
+          "overdue_card_days_mean": 2327.868686868687,
+          "capacity_utilization": 0.7581704005351723,
+          "nominal_utilization": 0.5883579313654907,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 39227,
+          "overdue_card_days_total_all_seeds": 460918,
+          "actual_gap_bins_total": {
+            "1-7": 9930,
+            "8-21": 17278,
+            "22-27": 3070,
+            ">=28": 8949
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 31588,
+            "8-21": 4134,
+            "22-27": 0,
+            ">=28": 3505
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.31221440596440597,
+            "recall_ge_70": 0.49668184824434825,
+            "reviews_per_student_week": 8.36489898989899,
+            "actual_reviews_mean": 200.75757575757575,
+            "actual_reviews_total": 13250,
+            "overdue_card_days_mean": 2353.4242424242425,
+            "overdue_card_days_total": 155326,
+            "capacity_utilization": 0.7710212394530114,
+            "nominal_utilization": 0.5962023038156947,
+            "actual_gap_bins": {
+              "1-7": 3408,
+              "8-21": 5870,
+              "22-27": 1004,
+              ">=28": 2968
+            },
+            "proposed_gap_bins": {
+              "1-7": 10742,
+              "8-21": 1374,
+              "22-27": 0,
+              ">=28": 1134
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.3268473424723425,
+            "recall_ge_70": 0.5051820286195287,
+            "reviews_per_student_week": 8.122474747474747,
+            "actual_reviews_mean": 194.93939393939394,
+            "actual_reviews_total": 12866,
+            "overdue_card_days_mean": 2354.8333333333335,
+            "overdue_card_days_total": 155419,
+            "capacity_utilization": 0.7465475223395613,
+            "nominal_utilization": 0.5789236861051116,
+            "actual_gap_bins": {
+              "1-7": 2991,
+              "8-21": 5795,
+              "22-27": 1111,
+              ">=28": 2969
+            },
+            "proposed_gap_bins": {
+              "1-7": 10388,
+              "8-21": 1325,
+              "22-27": 0,
+              ">=28": 1153
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.34965352934102933,
+            "recall_ge_70": 0.5232270622895623,
+            "reviews_per_student_week": 8.277146464646465,
+            "actual_reviews_mean": 198.65151515151516,
+            "actual_reviews_total": 13111,
+            "overdue_card_days_mean": 2275.348484848485,
+            "overdue_card_days_total": 150173,
+            "capacity_utilization": 0.7569424398129438,
+            "nominal_utilization": 0.589947804175666,
+            "actual_gap_bins": {
+              "1-7": 3531,
+              "8-21": 5613,
+              "22-27": 955,
+              ">=28": 3012
+            },
+            "proposed_gap_bins": {
+              "1-7": 10458,
+              "8-21": 1435,
+              "22-27": 0,
+              ">=28": 1218
+            }
+          }
+        }
+      },
+      "fast_learners": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.35001553230719895,
+          "recall_ge_70": 0.5604757896424563,
+          "reviews_per_student_week": 10.873737373737372,
+          "actual_reviews_mean": 260.969696969697,
+          "overdue_card_days_mean": 1803.388888888889,
+          "capacity_utilization": 0.7571024208146633,
+          "nominal_utilization": 0.5911587040087863,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 51672,
+          "overdue_card_days_total_all_seeds": 357071,
+          "actual_gap_bins_total": {
+            "1-7": 19214,
+            "8-21": 22852,
+            "22-27": 2400,
+            ">=28": 7206
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 41112,
+            "8-21": 5937,
+            "22-27": 0,
+            ">=28": 4623
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.3365462662337662,
+            "recall_ge_70": 0.5458453583453583,
+            "reviews_per_student_week": 11.00189393939394,
+            "actual_reviews_mean": 264.04545454545456,
+            "actual_reviews_total": 17427,
+            "overdue_card_days_mean": 1857.530303030303,
+            "overdue_card_days_total": 122597,
+            "capacity_utilization": 0.7686573747353563,
+            "nominal_utilization": 0.5981260296540363,
+            "actual_gap_bins": {
+              "1-7": 6391,
+              "8-21": 7919,
+              "22-27": 808,
+              ">=28": 2309
+            },
+            "proposed_gap_bins": {
+              "1-7": 14021,
+              "8-21": 1937,
+              "22-27": 0,
+              ">=28": 1469
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.3731135762385762,
+            "recall_ge_70": 0.5830665283790284,
+            "reviews_per_student_week": 10.705176767676766,
+            "actual_reviews_mean": 256.92424242424244,
+            "actual_reviews_total": 16957,
+            "overdue_card_days_mean": 1754.409090909091,
+            "overdue_card_days_total": 115791,
+            "capacity_utilization": 0.7450024164140415,
+            "nominal_utilization": 0.5819947830862163,
+            "actual_gap_bins": {
+              "1-7": 6317,
+              "8-21": 7387,
+              "22-27": 806,
+              ">=28": 2447
+            },
+            "proposed_gap_bins": {
+              "1-7": 13347,
+              "8-21": 2008,
+              "22-27": 0,
+              ">=28": 1602
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.3403867544492544,
+            "recall_ge_70": 0.5525154822029822,
+            "reviews_per_student_week": 10.914141414141413,
+            "actual_reviews_mean": 261.93939393939394,
+            "actual_reviews_total": 17288,
+            "overdue_card_days_mean": 1798.2272727272727,
+            "overdue_card_days_total": 118683,
+            "capacity_utilization": 0.757647471294592,
+            "nominal_utilization": 0.5933552992861065,
+            "actual_gap_bins": {
+              "1-7": 6506,
+              "8-21": 7546,
+              "22-27": 786,
+              ">=28": 2450
+            },
+            "proposed_gap_bins": {
+              "1-7": 13744,
+              "8-21": 1992,
+              "22-27": 0,
+              ">=28": 1552
+            }
+          }
+        }
+      },
+      "fast_forgetting": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.18216765873015872,
+          "recall_ge_70": 0.35761383678050346,
+          "reviews_per_student_week": 10.547348484848484,
+          "actual_reviews_mean": 253.13636363636363,
+          "overdue_card_days_mean": 2419.10101010101,
+          "capacity_utilization": 0.8220951522937557,
+          "nominal_utilization": 0.6417107456843872,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 50121,
+          "overdue_card_days_total_all_seeds": 478982,
+          "actual_gap_bins_total": {
+            "1-7": 17093,
+            "8-21": 22625,
+            "22-27": 3172,
+            ">=28": 7231
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 42796,
+            "8-21": 4515,
+            "22-27": 0,
+            ">=28": 2810
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.1777672558922559,
+            "recall_ge_70": 0.35742469336219335,
+            "reviews_per_student_week": 10.693181818181818,
+            "actual_reviews_mean": 256.6363636363636,
+            "actual_reviews_total": 16938,
+            "overdue_card_days_mean": 2448.3939393939395,
+            "overdue_card_days_total": 161594,
+            "capacity_utilization": 0.8446195272763538,
+            "nominal_utilization": 0.6571229050279329,
+            "actual_gap_bins": {
+              "1-7": 5686,
+              "8-21": 7894,
+              "22-27": 1084,
+              ">=28": 2274
+            },
+            "proposed_gap_bins": {
+              "1-7": 14568,
+              "8-21": 1479,
+              "22-27": 0,
+              ">=28": 891
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.17903363997113997,
+            "recall_ge_70": 0.3508710618085618,
+            "reviews_per_student_week": 10.263257575757576,
+            "actual_reviews_mean": 246.3181818181818,
+            "actual_reviews_total": 16257,
+            "overdue_card_days_mean": 2451.590909090909,
+            "overdue_card_days_total": 161805,
+            "capacity_utilization": 0.8174275945293644,
+            "nominal_utilization": 0.6366306390977443,
+            "actual_gap_bins": {
+              "1-7": 5315,
+              "8-21": 7402,
+              "22-27": 1076,
+              ">=28": 2464
+            },
+            "proposed_gap_bins": {
+              "1-7": 13864,
+              "8-21": 1464,
+              "22-27": 0,
+              ">=28": 929
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.18970208032708033,
+            "recall_ge_70": 0.36454575517075516,
+            "reviews_per_student_week": 10.685606060606059,
+            "actual_reviews_mean": 256.45454545454544,
+            "actual_reviews_total": 16926,
+            "overdue_card_days_mean": 2357.318181818182,
+            "overdue_card_days_total": 155583,
+            "capacity_utilization": 0.8042383350755488,
+            "nominal_utilization": 0.6313786929274844,
+            "actual_gap_bins": {
+              "1-7": 6092,
+              "8-21": 7329,
+              "22-27": 1012,
+              ">=28": 2493
+            },
+            "proposed_gap_bins": {
+              "1-7": 14364,
+              "8-21": 1572,
+              "22-27": 0,
+              ">=28": 990
+            }
+          }
+        }
+      },
+      "slow_forgetting": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.4974196328362995,
+          "recall_ge_70": 0.7112255992464326,
+          "reviews_per_student_week": 8.581228956228957,
+          "actual_reviews_mean": 205.94949494949492,
+          "overdue_card_days_mean": 1712.1565656565656,
+          "capacity_utilization": 0.6913751540911823,
+          "nominal_utilization": 0.537031422191952,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 40778,
+          "overdue_card_days_total_all_seeds": 339007,
+          "actual_gap_bins_total": {
+            "1-7": 12051,
+            "8-21": 17505,
+            "22-27": 2298,
+            ">=28": 8924
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 29904,
+            "8-21": 5556,
+            "22-27": 0,
+            ">=28": 5318
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.4709934163059163,
+            "recall_ge_70": 0.6851025132275133,
+            "reviews_per_student_week": 8.673611111111112,
+            "actual_reviews_mean": 208.16666666666666,
+            "actual_reviews_total": 13739,
+            "overdue_card_days_mean": 1762.560606060606,
+            "overdue_card_days_total": 116329,
+            "capacity_utilization": 0.693783770135838,
+            "nominal_utilization": 0.5370153220762977,
+            "actual_gap_bins": {
+              "1-7": 4113,
+              "8-21": 5895,
+              "22-27": 728,
+              ">=28": 3003
+            },
+            "proposed_gap_bins": {
+              "1-7": 10195,
+              "8-21": 1832,
+              "22-27": 0,
+              ">=28": 1712
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.5209272787397787,
+            "recall_ge_70": 0.7373774951899952,
+            "reviews_per_student_week": 8.56439393939394,
+            "actual_reviews_mean": 205.54545454545453,
+            "actual_reviews_total": 13566,
+            "overdue_card_days_mean": 1657.6515151515152,
+            "overdue_card_days_total": 109405,
+            "capacity_utilization": 0.6746904063261551,
+            "nominal_utilization": 0.5253252788104089,
+            "actual_gap_bins": {
+              "1-7": 3993,
+              "8-21": 5780,
+              "22-27": 841,
+              ">=28": 2952
+            },
+            "proposed_gap_bins": {
+              "1-7": 9871,
+              "8-21": 1869,
+              "22-27": 0,
+              ">=28": 1826
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.5003382034632035,
+            "recall_ge_70": 0.7111967893217893,
+            "reviews_per_student_week": 8.505681818181818,
+            "actual_reviews_mean": 204.13636363636363,
+            "actual_reviews_total": 13473,
+            "overdue_card_days_mean": 1716.2575757575758,
+            "overdue_card_days_total": 113273,
+            "capacity_utilization": 0.705651285811554,
+            "nominal_utilization": 0.5487536656891495,
+            "actual_gap_bins": {
+              "1-7": 3945,
+              "8-21": 5830,
+              "22-27": 729,
+              ">=28": 2969
+            },
+            "proposed_gap_bins": {
+              "1-7": 9838,
+              "8-21": 1855,
+              "22-27": 0,
+              ">=28": 1780
+            }
+          }
+        }
+      }
+    },
+    "fsrs_default": {
+      "overall": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.2692581820185987,
+          "recall_ge_70": 0.4431085407647908,
+          "reviews_per_student_week": 8.906565656565656,
+          "actual_reviews_mean": 213.75757575757575,
+          "overdue_card_days_mean": 1225.621212121212,
+          "capacity_utilization": 0.705484872313892,
+          "nominal_utilization": 0.5493769470404984,
+          "card_days_per_seed": 532224,
+          "actual_reviews_total_all_seeds": 84648,
+          "overdue_card_days_total_all_seeds": 485346,
+          "actual_gap_bins_total": {
+            "1-7": 36585,
+            "8-21": 29618,
+            "22-27": 5536,
+            ">=28": 12909
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 57641,
+            "8-21": 15953,
+            "22-27": 3140,
+            ">=28": 7914
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 132,
+            "card_days_total": 532224,
+            "recall_ge_85": 0.26225611772486773,
+            "recall_ge_70": 0.43686117123617124,
+            "reviews_per_student_week": 9.14614898989899,
+            "actual_reviews_mean": 219.50757575757575,
+            "actual_reviews_total": 28975,
+            "overdue_card_days_mean": 1250.7954545454545,
+            "overdue_card_days_total": 165105,
+            "capacity_utilization": 0.7269739318062072,
+            "nominal_utilization": 0.5641549844236761,
+            "actual_gap_bins": {
+              "1-7": 12867,
+              "8-21": 9937,
+              "22-27": 1851,
+              ">=28": 4320
+            },
+            "proposed_gap_bins": {
+              "1-7": 19985,
+              "8-21": 5334,
+              "22-27": 1047,
+              ">=28": 2609
+            }
+          },
+          "146": {
+            "n_students": 132,
+            "card_days_total": 532224,
+            "recall_ge_85": 0.27568843193843195,
+            "recall_ge_70": 0.4508364898989899,
+            "reviews_per_student_week": 8.711489898989898,
+            "actual_reviews_mean": 209.07575757575756,
+            "actual_reviews_total": 27598,
+            "overdue_card_days_mean": 1198.3030303030303,
+            "overdue_card_days_total": 158176,
+            "capacity_utilization": 0.6900362545318165,
+            "nominal_utilization": 0.5373442367601247,
+            "actual_gap_bins": {
+              "1-7": 11674,
+              "8-21": 9799,
+              "22-27": 1802,
+              ">=28": 4323
+            },
+            "proposed_gap_bins": {
+              "1-7": 18562,
+              "8-21": 5310,
+              "22-27": 1050,
+              ">=28": 2676
+            }
+          },
+          "246": {
+            "n_students": 132,
+            "card_days_total": 532224,
+            "recall_ge_85": 0.2698299963924964,
+            "recall_ge_70": 0.44162796115921116,
+            "reviews_per_student_week": 8.86205808080808,
+            "actual_reviews_mean": 212.68939393939394,
+            "actual_reviews_total": 28075,
+            "overdue_card_days_mean": 1227.7651515151515,
+            "overdue_card_days_total": 162065,
+            "capacity_utilization": 0.6994444306036524,
+            "nominal_utilization": 0.5466316199376947,
+            "actual_gap_bins": {
+              "1-7": 12044,
+              "8-21": 9882,
+              "22-27": 1883,
+              ">=28": 4266
+            },
+            "proposed_gap_bins": {
+              "1-7": 19094,
+              "8-21": 5309,
+              "22-27": 1043,
+              ">=28": 2629
+            }
+          }
+        }
+      },
+      "slow_learners": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.2541273348565015,
+          "recall_ge_70": 0.42277938111271446,
+          "reviews_per_student_week": 7.572390572390572,
+          "actual_reviews_mean": 181.73737373737376,
+          "overdue_card_days_mean": 1432.3232323232323,
+          "capacity_utilization": 0.6955196116802062,
+          "nominal_utilization": 0.5397168226541876,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 35984,
+          "overdue_card_days_total_all_seeds": 283600,
+          "actual_gap_bins_total": {
+            "1-7": 12564,
+            "8-21": 13632,
+            "22-27": 2878,
+            ">=28": 6910
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 24212,
+            "8-21": 6633,
+            "22-27": 1398,
+            ">=28": 3741
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.24794823232323232,
+            "recall_ge_70": 0.41853054353054353,
+            "reviews_per_student_week": 7.784722222222221,
+            "actual_reviews_mean": 186.83333333333334,
+            "actual_reviews_total": 12331,
+            "overdue_card_days_mean": 1452.3030303030303,
+            "overdue_card_days_total": 95852,
+            "capacity_utilization": 0.7175443700901949,
+            "nominal_utilization": 0.5548506119510439,
+            "actual_gap_bins": {
+              "1-7": 4520,
+              "8-21": 4557,
+              "22-27": 945,
+              ">=28": 2309
+            },
+            "proposed_gap_bins": {
+              "1-7": 8361,
+              "8-21": 2291,
+              "22-27": 445,
+              ">=28": 1234
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.2521457130832131,
+            "recall_ge_70": 0.41955642736892734,
+            "reviews_per_student_week": 7.465909090909092,
+            "actual_reviews_mean": 179.1818181818182,
+            "actual_reviews_total": 11826,
+            "overdue_card_days_mean": 1453.621212121212,
+            "overdue_card_days_total": 95939,
+            "capacity_utilization": 0.6862016943251712,
+            "nominal_utilization": 0.5321274298056156,
+            "actual_gap_bins": {
+              "1-7": 3932,
+              "8-21": 4621,
+              "22-27": 955,
+              ">=28": 2318
+            },
+            "proposed_gap_bins": {
+              "1-7": 7961,
+              "8-21": 2134,
+              "22-27": 499,
+              ">=28": 1232
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.26228805916305914,
+            "recall_ge_70": 0.43025117243867245,
+            "reviews_per_student_week": 7.466540404040403,
+            "actual_reviews_mean": 179.1969696969697,
+            "actual_reviews_total": 11827,
+            "overdue_card_days_mean": 1391.0454545454545,
+            "overdue_card_days_total": 91809,
+            "capacity_utilization": 0.6828127706252526,
+            "nominal_utilization": 0.5321724262059035,
+            "actual_gap_bins": {
+              "1-7": 4112,
+              "8-21": 4454,
+              "22-27": 978,
+              ">=28": 2283
+            },
+            "proposed_gap_bins": {
+              "1-7": 7890,
+              "8-21": 2208,
+              "22-27": 454,
+              ">=28": 1275
+            }
+          }
+        }
+      },
+      "fast_learners": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.28438902918069586,
+          "recall_ge_70": 0.46343770041686705,
+          "reviews_per_student_week": 10.240740740740739,
+          "actual_reviews_mean": 245.7777777777778,
+          "overdue_card_days_mean": 1018.919191919192,
+          "capacity_utilization": 0.713043493200782,
+          "nominal_utilization": 0.5567453779974373,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 48664,
+          "overdue_card_days_total_all_seeds": 201746,
+          "actual_gap_bins_total": {
+            "1-7": 24021,
+            "8-21": 15986,
+            "22-27": 2658,
+            ">=28": 5999
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 33429,
+            "8-21": 9320,
+            "22-27": 1742,
+            ">=28": 4173
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.27656400312650314,
+            "recall_ge_70": 0.45519179894179895,
+            "reviews_per_student_week": 10.507575757575756,
+            "actual_reviews_mean": 252.1818181818182,
+            "actual_reviews_total": 16644,
+            "overdue_card_days_mean": 1049.2878787878788,
+            "overdue_card_days_total": 69253,
+            "capacity_utilization": 0.734121383203952,
+            "nominal_utilization": 0.5712520593080724,
+            "actual_gap_bins": {
+              "1-7": 8347,
+              "8-21": 5380,
+              "22-27": 906,
+              ">=28": 2011
+            },
+            "proposed_gap_bins": {
+              "1-7": 11624,
+              "8-21": 3043,
+              "22-27": 602,
+              ">=28": 1375
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.2992311507936508,
+            "recall_ge_70": 0.48211655242905244,
+            "reviews_per_student_week": 9.957070707070706,
+            "actual_reviews_mean": 238.96969696969697,
+            "actual_reviews_total": 15772,
+            "overdue_card_days_mean": 942.9848484848485,
+            "overdue_card_days_total": 62237,
+            "capacity_utilization": 0.6929396775185624,
+            "nominal_utilization": 0.5413234486545854,
+            "actual_gap_bins": {
+              "1-7": 7742,
+              "8-21": 5178,
+              "22-27": 847,
+              ">=28": 2005
+            },
+            "proposed_gap_bins": {
+              "1-7": 10601,
+              "8-21": 3176,
+              "22-27": 551,
+              ">=28": 1444
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.27737193362193363,
+            "recall_ge_70": 0.45300474987974987,
+            "reviews_per_student_week": 10.257575757575756,
+            "actual_reviews_mean": 246.1818181818182,
+            "actual_reviews_total": 16248,
+            "overdue_card_days_mean": 1064.4848484848485,
+            "overdue_card_days_total": 70256,
+            "capacity_utilization": 0.7120694188798317,
+            "nominal_utilization": 0.557660626029654,
+            "actual_gap_bins": {
+              "1-7": 7932,
+              "8-21": 5428,
+              "22-27": 905,
+              ">=28": 1983
+            },
+            "proposed_gap_bins": {
+              "1-7": 11204,
+              "8-21": 3101,
+              "22-27": 589,
+              ">=28": 1354
+            }
+          }
+        }
+      },
+      "fast_forgetting": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.17265787838704505,
+          "recall_ge_70": 0.3232937008978676,
+          "reviews_per_student_week": 10.377314814814815,
+          "actual_reviews_mean": 249.05555555555554,
+          "overdue_card_days_mean": 1642.70202020202,
+          "capacity_utilization": 0.8089545078297161,
+          "nominal_utilization": 0.6314341497222977,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 49313,
+          "overdue_card_days_total_all_seeds": 325255,
+          "actual_gap_bins_total": {
+            "1-7": 22322,
+            "8-21": 18011,
+            "22-27": 2915,
+            ">=28": 6065
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 36936,
+            "8-21": 8039,
+            "22-27": 1322,
+            ">=28": 3016
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.17373136123136124,
+            "recall_ge_70": 0.32712166305916307,
+            "reviews_per_student_week": 10.67739898989899,
+            "actual_reviews_mean": 256.25757575757575,
+            "actual_reviews_total": 16913,
+            "overdue_card_days_mean": 1642.5757575757575,
+            "overdue_card_days_total": 108410,
+            "capacity_utilization": 0.8433728931883914,
+            "nominal_utilization": 0.6561530105524519,
+            "actual_gap_bins": {
+              "1-7": 7952,
+              "8-21": 5982,
+              "22-27": 1002,
+              ">=28": 1977
+            },
+            "proposed_gap_bins": {
+              "1-7": 12794,
+              "8-21": 2670,
+              "22-27": 462,
+              ">=28": 987
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.17143157768157768,
+            "recall_ge_70": 0.32162773569023567,
+            "reviews_per_student_week": 10.041666666666666,
+            "actual_reviews_mean": 241.0,
+            "actual_reviews_total": 15906,
+            "overdue_card_days_mean": 1650.6666666666667,
+            "overdue_card_days_total": 108944,
+            "capacity_utilization": 0.7997787610619469,
+            "nominal_utilization": 0.6228853383458647,
+            "actual_gap_bins": {
+              "1-7": 7005,
+              "8-21": 5883,
+              "22-27": 939,
+              ">=28": 2079
+            },
+            "proposed_gap_bins": {
+              "1-7": 11800,
+              "8-21": 2653,
+              "22-27": 429,
+              ">=28": 1024
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.17281069624819625,
+            "recall_ge_70": 0.32113170394420393,
+            "reviews_per_student_week": 10.412878787878785,
+            "actual_reviews_mean": 249.9090909090909,
+            "actual_reviews_total": 16494,
+            "overdue_card_days_mean": 1634.8636363636363,
+            "overdue_card_days_total": 107901,
+            "capacity_utilization": 0.7837118692388102,
+            "nominal_utilization": 0.6152641002685766,
+            "actual_gap_bins": {
+              "1-7": 7365,
+              "8-21": 6146,
+              "22-27": 974,
+              ">=28": 2009
+            },
+            "proposed_gap_bins": {
+              "1-7": 12342,
+              "8-21": 2716,
+              "22-27": 431,
+              ">=28": 1005
+            }
+          }
+        }
+      },
+      "slow_forgetting": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.36585848565015233,
+          "recall_ge_70": 0.5629233806317139,
+          "reviews_per_student_week": 7.435816498316498,
+          "actual_reviews_mean": 178.45959595959596,
+          "overdue_card_days_mean": 808.540404040404,
+          "capacity_utilization": 0.5990486806960104,
+          "nominal_utilization": 0.46530546684429847,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 35335,
+          "overdue_card_days_total_all_seeds": 160091,
+          "actual_gap_bins_total": {
+            "1-7": 14263,
+            "8-21": 11607,
+            "22-27": 2621,
+            ">=28": 6844
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 20705,
+            "8-21": 7914,
+            "22-27": 1818,
+            ">=28": 4898
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.35078087421837423,
+            "recall_ge_70": 0.5466006794131794,
+            "reviews_per_student_week": 7.614898989898989,
+            "actual_reviews_mean": 182.75757575757575,
+            "actual_reviews_total": 12062,
+            "overdue_card_days_mean": 859.0151515151515,
+            "overdue_card_days_total": 56695,
+            "capacity_utilization": 0.6090996313689845,
+            "nominal_utilization": 0.4714665415884928,
+            "actual_gap_bins": {
+              "1-7": 4915,
+              "8-21": 3955,
+              "22-27": 849,
+              ">=28": 2343
+            },
+            "proposed_gap_bins": {
+              "1-7": 7191,
+              "8-21": 2664,
+              "22-27": 585,
+              ">=28": 1622
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.37994528619528617,
+            "recall_ge_70": 0.5800452441077442,
+            "reviews_per_student_week": 7.3813131313131315,
+            "actual_reviews_mean": 177.15151515151516,
+            "actual_reviews_total": 11692,
+            "overdue_card_days_mean": 745.939393939394,
+            "overdue_card_days_total": 49232,
+            "capacity_utilization": 0.5814890336698663,
+            "nominal_utilization": 0.4527571251548947,
+            "actual_gap_bins": {
+              "1-7": 4669,
+              "8-21": 3916,
+              "22-27": 863,
+              ">=28": 2244
+            },
+            "proposed_gap_bins": {
+              "1-7": 6762,
+              "8-21": 2657,
+              "22-27": 621,
+              ">=28": 1652
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.36684929653679654,
+            "recall_ge_70": 0.5621242183742183,
+            "reviews_per_student_week": 7.311237373737375,
+            "actual_reviews_mean": 175.46969696969697,
+            "actual_reviews_total": 11581,
+            "overdue_card_days_mean": 820.6666666666666,
+            "overdue_card_days_total": 54164,
+            "capacity_utilization": 0.6065573770491803,
+            "nominal_utilization": 0.471692733789508,
+            "actual_gap_bins": {
+              "1-7": 4679,
+              "8-21": 3736,
+              "22-27": 909,
+              ">=28": 2257
+            },
+            "proposed_gap_bins": {
+              "1-7": 6752,
+              "8-21": 2593,
+              "22-27": 612,
+              ">=28": 1624
+            }
+          }
+        }
+      }
+    },
+    "fsrs_fitted": {
+      "overall": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.2828019781144781,
+          "recall_ge_70": 0.4583734167067501,
+          "reviews_per_student_week": 9.257575757575758,
+          "actual_reviews_mean": 222.18181818181816,
+          "overdue_card_days_mean": 1441.5252525252527,
+          "capacity_utilization": 0.7332733035265928,
+          "nominal_utilization": 0.5710280373831775,
+          "card_days_per_seed": 532224,
+          "actual_reviews_total_all_seeds": 87984,
+          "overdue_card_days_total_all_seeds": 570844,
+          "actual_gap_bins_total": {
+            "1-7": 37334,
+            "8-21": 32438,
+            "22-27": 5466,
+            ">=28": 12746
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 62240,
+            "8-21": 16345,
+            "22-27": 2263,
+            ">=28": 7136
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 132,
+            "card_days_total": 532224,
+            "recall_ge_85": 0.2760022095959596,
+            "recall_ge_70": 0.45343126202501205,
+            "reviews_per_student_week": 9.482323232323232,
+            "actual_reviews_mean": 227.57575757575756,
+            "actual_reviews_total": 30040,
+            "overdue_card_days_mean": 1497.4772727272727,
+            "overdue_card_days_total": 197667,
+            "capacity_utilization": 0.7536944576862282,
+            "nominal_utilization": 0.5848909657320872,
+            "actual_gap_bins": {
+              "1-7": 12853,
+              "8-21": 11178,
+              "22-27": 1840,
+              ">=28": 4169
+            },
+            "proposed_gap_bins": {
+              "1-7": 21570,
+              "8-21": 5427,
+              "22-27": 760,
+              ">=28": 2283
+            }
+          },
+          "146": {
+            "n_students": 132,
+            "card_days_total": 532224,
+            "recall_ge_85": 0.2831852753727754,
+            "recall_ge_70": 0.45750097703222703,
+            "reviews_per_student_week": 8.945075757575758,
+            "actual_reviews_mean": 214.6818181818182,
+            "actual_reviews_total": 28338,
+            "overdue_card_days_mean": 1383.560606060606,
+            "overdue_card_days_total": 182630,
+            "capacity_utilization": 0.7085385673209151,
+            "nominal_utilization": 0.5517523364485981,
+            "actual_gap_bins": {
+              "1-7": 11831,
+              "8-21": 10356,
+              "22-27": 1787,
+              ">=28": 4364
+            },
+            "proposed_gap_bins": {
+              "1-7": 19697,
+              "8-21": 5403,
+              "22-27": 753,
+              ">=28": 2485
+            }
+          },
+          "246": {
+            "n_students": 132,
+            "card_days_total": 532224,
+            "recall_ge_85": 0.28921844937469937,
+            "recall_ge_70": 0.46418801106301105,
+            "reviews_per_student_week": 9.345328282828284,
+            "actual_reviews_mean": 224.28787878787878,
+            "actual_reviews_total": 29606,
+            "overdue_card_days_mean": 1443.5378787878788,
+            "overdue_card_days_total": 190547,
+            "capacity_utilization": 0.7375868855726351,
+            "nominal_utilization": 0.5764408099688474,
+            "actual_gap_bins": {
+              "1-7": 12650,
+              "8-21": 10904,
+              "22-27": 1839,
+              ">=28": 4213
+            },
+            "proposed_gap_bins": {
+              "1-7": 20973,
+              "8-21": 5515,
+              "22-27": 750,
+              ">=28": 2368
+            }
+          }
+        }
+      },
+      "slow_learners": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.264792017396184,
+          "recall_ge_70": 0.43278018278018276,
+          "reviews_per_student_week": 7.804713804713805,
+          "actual_reviews_mean": 187.31313131313132,
+          "overdue_card_days_mean": 1636.070707070707,
+          "capacity_utilization": 0.716848193231674,
+          "nominal_utilization": 0.5562754979601632,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 37088,
+          "overdue_card_days_total_all_seeds": 323942,
+          "actual_gap_bins_total": {
+            "1-7": 12602,
+            "8-21": 14567,
+            "22-27": 2998,
+            ">=28": 6921
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 25747,
+            "8-21": 6986,
+            "22-27": 1069,
+            ">=28": 3286
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.2608337842712843,
+            "recall_ge_70": 0.4301722582972583,
+            "reviews_per_student_week": 8.10858585858586,
+            "actual_reviews_mean": 194.6060606060606,
+            "actual_reviews_total": 12844,
+            "overdue_card_days_mean": 1658.7272727272727,
+            "overdue_card_days_total": 109476,
+            "capacity_utilization": 0.7473959848705266,
+            "nominal_utilization": 0.577933765298776,
+            "actual_gap_bins": {
+              "1-7": 4642,
+              "8-21": 4925,
+              "22-27": 1006,
+              ">=28": 2271
+            },
+            "proposed_gap_bins": {
+              "1-7": 9038,
+              "8-21": 2396,
+              "22-27": 356,
+              ">=28": 1054
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.2545319264069264,
+            "recall_ge_70": 0.4212324134199134,
+            "reviews_per_student_week": 7.495580808080808,
+            "actual_reviews_mean": 179.8939393939394,
+            "actual_reviews_total": 11873,
+            "overdue_card_days_mean": 1631.7575757575758,
+            "overdue_card_days_total": 107696,
+            "capacity_utilization": 0.6889288615527446,
+            "nominal_utilization": 0.5342422606191505,
+            "actual_gap_bins": {
+              "1-7": 3696,
+              "8-21": 4848,
+              "22-27": 1007,
+              ">=28": 2322
+            },
+            "proposed_gap_bins": {
+              "1-7": 8172,
+              "8-21": 2236,
+              "22-27": 356,
+              ">=28": 1109
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.2790103415103415,
+            "recall_ge_70": 0.44693587662337664,
+            "reviews_per_student_week": 7.809974747474748,
+            "actual_reviews_mean": 187.43939393939394,
+            "actual_reviews_total": 12371,
+            "overdue_card_days_mean": 1617.7272727272727,
+            "overdue_card_days_total": 106770,
+            "capacity_utilization": 0.714219733271751,
+            "nominal_utilization": 0.556650467962563,
+            "actual_gap_bins": {
+              "1-7": 4264,
+              "8-21": 4794,
+              "22-27": 985,
+              ">=28": 2328
+            },
+            "proposed_gap_bins": {
+              "1-7": 8537,
+              "8-21": 2354,
+              "22-27": 357,
+              ">=28": 1123
+            }
+          }
+        }
+      },
+      "fast_learners": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.3008119388327722,
+          "recall_ge_70": 0.4839666506333173,
+          "reviews_per_student_week": 10.71043771043771,
+          "actual_reviews_mean": 257.050505050505,
+          "overdue_card_days_mean": 1246.979797979798,
+          "capacity_utilization": 0.7457266112300873,
+          "nominal_utilization": 0.5822807980962841,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 50896,
+          "overdue_card_days_total_all_seeds": 246902,
+          "actual_gap_bins_total": {
+            "1-7": 24732,
+            "8-21": 17871,
+            "22-27": 2468,
+            ">=28": 5825
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 36493,
+            "8-21": 9359,
+            "22-27": 1194,
+            ">=28": 3850
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.29117063492063494,
+            "recall_ge_70": 0.47669026575276574,
+            "reviews_per_student_week": 10.856060606060606,
+            "actual_reviews_mean": 260.54545454545456,
+            "actual_reviews_total": 17196,
+            "overdue_card_days_mean": 1336.2272727272727,
+            "overdue_card_days_total": 88191,
+            "capacity_utilization": 0.7584685956245589,
+            "nominal_utilization": 0.5901976935749588,
+            "actual_gap_bins": {
+              "1-7": 8211,
+              "8-21": 6253,
+              "22-27": 834,
+              ">=28": 1898
+            },
+            "proposed_gap_bins": {
+              "1-7": 12532,
+              "8-21": 3031,
+              "22-27": 404,
+              ">=28": 1229
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.31183862433862436,
+            "recall_ge_70": 0.49376954064454065,
+            "reviews_per_student_week": 10.394570707070706,
+            "actual_reviews_mean": 249.46969696969697,
+            "actual_reviews_total": 16465,
+            "overdue_card_days_mean": 1135.3636363636363,
+            "overdue_card_days_total": 74934,
+            "capacity_utilization": 0.7233864944422477,
+            "nominal_utilization": 0.5651084568918177,
+            "actual_gap_bins": {
+              "1-7": 8135,
+              "8-21": 5508,
+              "22-27": 780,
+              ">=28": 2042
+            },
+            "proposed_gap_bins": {
+              "1-7": 11525,
+              "8-21": 3167,
+              "22-27": 397,
+              ">=28": 1376
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.29942655723905726,
+            "recall_ge_70": 0.4814401455026455,
+            "reviews_per_student_week": 10.880681818181818,
+            "actual_reviews_mean": 261.1363636363636,
+            "actual_reviews_total": 17235,
+            "overdue_card_days_mean": 1269.3484848484848,
+            "overdue_card_days_total": 83777,
+            "capacity_utilization": 0.7553247436234551,
+            "nominal_utilization": 0.5915362438220758,
+            "actual_gap_bins": {
+              "1-7": 8386,
+              "8-21": 6110,
+              "22-27": 854,
+              ">=28": 1885
+            },
+            "proposed_gap_bins": {
+              "1-7": 12436,
+              "8-21": 3161,
+              "22-27": 393,
+              ">=28": 1245
+            }
+          }
+        }
+      },
+      "fast_forgetting": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.18418310084976752,
+          "recall_ge_70": 0.3373930274971942,
+          "reviews_per_student_week": 10.899200336700337,
+          "actual_reviews_mean": 261.5808080808081,
+          "overdue_card_days_mean": 1986.3939393939393,
+          "capacity_utilization": 0.849425132375806,
+          "nominal_utilization": 0.6630521727984456,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 51793,
+          "overdue_card_days_total_all_seeds": 393306,
+          "actual_gap_bins_total": {
+            "1-7": 22671,
+            "8-21": 19988,
+            "22-27": 3148,
+            ">=28": 5986
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 40524,
+            "8-21": 7901,
+            "22-27": 794,
+            ">=28": 2574
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.183941348003848,
+            "recall_ge_70": 0.34218674843674846,
+            "reviews_per_student_week": 11.096590909090908,
+            "actual_reviews_mean": 266.3181818181818,
+            "actual_reviews_total": 17577,
+            "overdue_card_days_mean": 2022.9848484848485,
+            "overdue_card_days_total": 133517,
+            "capacity_utilization": 0.8764834945646753,
+            "nominal_utilization": 0.681913407821229,
+            "actual_gap_bins": {
+              "1-7": 7719,
+              "8-21": 6905,
+              "22-27": 1052,
+              ">=28": 1901
+            },
+            "proposed_gap_bins": {
+              "1-7": 13897,
+              "8-21": 2595,
+              "22-27": 268,
+              ">=28": 817
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.17846996753246752,
+            "recall_ge_70": 0.3273659211159211,
+            "reviews_per_student_week": 10.501262626262625,
+            "actual_reviews_mean": 252.03030303030303,
+            "actual_reviews_total": 16634,
+            "overdue_card_days_mean": 1988.969696969697,
+            "overdue_card_days_total": 131272,
+            "capacity_utilization": 0.8363837489943685,
+            "nominal_utilization": 0.6513941102756893,
+            "actual_gap_bins": {
+              "1-7": 7119,
+              "8-21": 6394,
+              "22-27": 1049,
+              ">=28": 2072
+            },
+            "proposed_gap_bins": {
+              "1-7": 12914,
+              "8-21": 2585,
+              "22-27": 253,
+              ">=28": 882
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.190137987012987,
+            "recall_ge_70": 0.34262641293891294,
+            "reviews_per_student_week": 11.099747474747474,
+            "actual_reviews_mean": 266.3939393939394,
+            "actual_reviews_total": 17582,
+            "overdue_card_days_mean": 1947.2272727272727,
+            "overdue_card_days_total": 128517,
+            "capacity_utilization": 0.8354081535683741,
+            "nominal_utilization": 0.6558490002984184,
+            "actual_gap_bins": {
+              "1-7": 7833,
+              "8-21": 6689,
+              "22-27": 1047,
+              ">=28": 2013
+            },
+            "proposed_gap_bins": {
+              "1-7": 13713,
+              "8-21": 2721,
+              "22-27": 273,
+              ">=28": 875
+            }
+          }
+        }
+      },
+      "slow_forgetting": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.3814208553791887,
+          "recall_ge_70": 0.5793538059163059,
+          "reviews_per_student_week": 7.615951178451179,
+          "actual_reviews_mean": 182.7828282828283,
+          "overdue_card_days_mean": 896.6565656565657,
+          "capacity_utilization": 0.613731509010753,
+          "nominal_utilization": 0.47669942660038417,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 36191,
+          "overdue_card_days_total_all_seeds": 177538,
+          "actual_gap_bins_total": {
+            "1-7": 14663,
+            "8-21": 12450,
+            "22-27": 2318,
+            ">=28": 6760
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 21716,
+            "8-21": 8444,
+            "22-27": 1469,
+            ">=28": 4562
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.3680630711880712,
+            "recall_ge_70": 0.5646757756132756,
+            "reviews_per_student_week": 7.868055555555555,
+            "actual_reviews_mean": 188.83333333333334,
+            "actual_reviews_total": 12463,
+            "overdue_card_days_mean": 971.969696969697,
+            "overdue_card_days_total": 64150,
+            "capacity_utilization": 0.6293490885219412,
+            "nominal_utilization": 0.48714040025015637,
+            "actual_gap_bins": {
+              "1-7": 5134,
+              "8-21": 4273,
+              "22-27": 788,
+              ">=28": 2268
+            },
+            "proposed_gap_bins": {
+              "1-7": 7673,
+              "8-21": 2832,
+              "22-27": 492,
+              ">=28": 1466
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.38790058321308324,
+            "recall_ge_70": 0.587636032948533,
+            "reviews_per_student_week": 7.388888888888889,
+            "actual_reviews_mean": 177.33333333333334,
+            "actual_reviews_total": 11704,
+            "overdue_card_days_mean": 778.1515151515151,
+            "overdue_card_days_total": 51358,
+            "capacity_utilization": 0.5820858407519769,
+            "nominal_utilization": 0.45322180916976457,
+            "actual_gap_bins": {
+              "1-7": 4712,
+              "8-21": 3962,
+              "22-27": 738,
+              ">=28": 2292
+            },
+            "proposed_gap_bins": {
+              "1-7": 6783,
+              "8-21": 2818,
+              "22-27": 500,
+              ">=28": 1603
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.38829891173641173,
+            "recall_ge_70": 0.5857496091871092,
+            "reviews_per_student_week": 7.590909090909091,
+            "actual_reviews_mean": 182.1818181818182,
+            "actual_reviews_total": 12024,
+            "overdue_card_days_mean": 939.8484848484849,
+            "overdue_card_days_total": 62030,
+            "capacity_utilization": 0.6297595977583408,
+            "nominal_utilization": 0.4897360703812317,
+            "actual_gap_bins": {
+              "1-7": 4817,
+              "8-21": 4215,
+              "22-27": 792,
+              ">=28": 2200
+            },
+            "proposed_gap_bins": {
+              "1-7": 7260,
+              "8-21": 2794,
+              "22-27": 477,
+              ">=28": 1493
+            }
+          }
+        }
+      }
+    },
+    "guarded_mix": {
+      "overall": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.3002457611832612,
+          "recall_ge_70": 0.49071756754048423,
+          "reviews_per_student_week": 9.229587542087542,
+          "actual_reviews_mean": 221.510101010101,
+          "overdue_card_days_mean": 1603.949494949495,
+          "capacity_utilization": 0.7310582243259035,
+          "nominal_utilization": 0.5693016614745586,
+          "card_days_per_seed": 532224,
+          "actual_reviews_total_all_seeds": 87718,
+          "overdue_card_days_total_all_seeds": 635164,
+          "actual_gap_bins_total": {
+            "1-7": 34031,
+            "8-21": 31840,
+            "22-27": 5008,
+            ">=28": 16839
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 60096,
+            "8-21": 15591,
+            "22-27": 1281,
+            ">=28": 10750
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 132,
+            "card_days_total": 532224,
+            "recall_ge_85": 0.292559148027898,
+            "recall_ge_70": 0.4809309613997114,
+            "reviews_per_student_week": 9.415719696969697,
+            "actual_reviews_mean": 225.97727272727272,
+            "actual_reviews_total": 29829,
+            "overdue_card_days_mean": 1623.159090909091,
+            "overdue_card_days_total": 214257,
+            "capacity_utilization": 0.748400531901548,
+            "nominal_utilization": 0.5807827102803739,
+            "actual_gap_bins": {
+              "1-7": 11793,
+              "8-21": 10766,
+              "22-27": 1656,
+              ">=28": 5614
+            },
+            "proposed_gap_bins": {
+              "1-7": 20623,
+              "8-21": 5261,
+              "22-27": 419,
+              ">=28": 3526
+            }
+          },
+          "146": {
+            "n_students": 132,
+            "card_days_total": 532224,
+            "recall_ge_85": 0.3062319624819625,
+            "recall_ge_70": 0.4984142015392015,
+            "reviews_per_student_week": 9.011679292929292,
+            "actual_reviews_mean": 216.28030303030303,
+            "actual_reviews_total": 28549,
+            "overdue_card_days_mean": 1586.6515151515152,
+            "overdue_card_days_total": 209438,
+            "capacity_utilization": 0.7138142267783473,
+            "nominal_utilization": 0.5558605919003116,
+            "actual_gap_bins": {
+              "1-7": 10868,
+              "8-21": 10316,
+              "22-27": 1673,
+              ">=28": 5692
+            },
+            "proposed_gap_bins": {
+              "1-7": 19342,
+              "8-21": 5098,
+              "22-27": 427,
+              ">=28": 3682
+            }
+          },
+          "246": {
+            "n_students": 132,
+            "card_days_total": 532224,
+            "recall_ge_85": 0.30194617303992305,
+            "recall_ge_70": 0.4928075396825397,
+            "reviews_per_student_week": 9.261363636363637,
+            "actual_reviews_mean": 222.27272727272728,
+            "actual_reviews_total": 29340,
+            "overdue_card_days_mean": 1602.0378787878788,
+            "overdue_card_days_total": 211469,
+            "capacity_utilization": 0.730959914297815,
+            "nominal_utilization": 0.5712616822429907,
+            "actual_gap_bins": {
+              "1-7": 11370,
+              "8-21": 10758,
+              "22-27": 1679,
+              ">=28": 5533
+            },
+            "proposed_gap_bins": {
+              "1-7": 20131,
+              "8-21": 5232,
+              "22-27": 435,
+              ">=28": 3542
+            }
+          }
+        }
+      },
+      "slow_learners": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.28693682860349523,
+          "recall_ge_70": 0.4675600248516915,
+          "reviews_per_student_week": 7.912878787878788,
+          "actual_reviews_mean": 189.9090909090909,
+          "overdue_card_days_mean": 1843.3232323232323,
+          "capacity_utilization": 0.7267734663909865,
+          "nominal_utilization": 0.5639848812095032,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 37602,
+          "overdue_card_days_total_all_seeds": 364978,
+          "actual_gap_bins_total": {
+            "1-7": 11612,
+            "8-21": 14222,
+            "22-27": 2826,
+            ">=28": 8942
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 25272,
+            "8-21": 6890,
+            "22-27": 550,
+            ">=28": 4890
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.27990094396344395,
+            "recall_ge_70": 0.4579237313612314,
+            "reviews_per_student_week": 8.146464646464645,
+            "actual_reviews_mean": 195.5151515151515,
+            "actual_reviews_total": 12904,
+            "overdue_card_days_mean": 1870.7878787878788,
+            "overdue_card_days_total": 123472,
+            "capacity_utilization": 0.7508874018038988,
+            "nominal_utilization": 0.5806335493160547,
+            "actual_gap_bins": {
+              "1-7": 4158,
+              "8-21": 4851,
+              "22-27": 886,
+              ">=28": 3009
+            },
+            "proposed_gap_bins": {
+              "1-7": 8781,
+              "8-21": 2348,
+              "22-27": 164,
+              ">=28": 1611
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.27835648148148145,
+            "recall_ge_70": 0.4611930315055315,
+            "reviews_per_student_week": 7.654671717171717,
+            "actual_reviews_mean": 183.71212121212122,
+            "actual_reviews_total": 12125,
+            "overdue_card_days_mean": 1864.2424242424242,
+            "overdue_card_days_total": 123040,
+            "capacity_utilization": 0.7035511198793083,
+            "nominal_utilization": 0.5455813534917207,
+            "actual_gap_bins": {
+              "1-7": 3426,
+              "8-21": 4746,
+              "22-27": 1004,
+              ">=28": 2949
+            },
+            "proposed_gap_bins": {
+              "1-7": 8135,
+              "8-21": 2175,
+              "22-27": 183,
+              ">=28": 1632
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.30255306036556034,
+            "recall_ge_70": 0.4835633116883117,
+            "reviews_per_student_week": 7.9375,
+            "actual_reviews_mean": 190.5,
+            "actual_reviews_total": 12573,
+            "overdue_card_days_mean": 1794.939393939394,
+            "overdue_card_days_total": 118466,
+            "capacity_utilization": 0.7258818774897523,
+            "nominal_utilization": 0.5657397408207343,
+            "actual_gap_bins": {
+              "1-7": 4028,
+              "8-21": 4625,
+              "22-27": 936,
+              ">=28": 2984
+            },
+            "proposed_gap_bins": {
+              "1-7": 8356,
+              "8-21": 2367,
+              "22-27": 203,
+              ">=28": 1647
+            }
+          }
+        }
+      },
+      "fast_learners": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.3135546937630271,
+          "recall_ge_70": 0.5138751102292769,
+          "reviews_per_student_week": 10.546296296296296,
+          "actual_reviews_mean": 253.1111111111111,
+          "overdue_card_days_mean": 1364.5757575757577,
+          "capacity_utilization": 0.7343051044689076,
+          "nominal_utilization": 0.5733571297821709,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 50116,
+          "overdue_card_days_total_all_seeds": 270186,
+          "actual_gap_bins_total": {
+            "1-7": 22419,
+            "8-21": 17618,
+            "22-27": 2182,
+            ">=28": 7897
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 34824,
+            "8-21": 8701,
+            "22-27": 731,
+            ">=28": 5860
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.30521735209235207,
+            "recall_ge_70": 0.5039381914381914,
+            "reviews_per_student_week": 10.684974747474746,
+            "actual_reviews_mean": 256.43939393939394,
+            "actual_reviews_total": 16925,
+            "overdue_card_days_mean": 1375.530303030303,
+            "overdue_card_days_total": 90785,
+            "capacity_utilization": 0.746515525758645,
+            "nominal_utilization": 0.5808964854475562,
+            "actual_gap_bins": {
+              "1-7": 7635,
+              "8-21": 5915,
+              "22-27": 770,
+              ">=28": 2605
+            },
+            "proposed_gap_bins": {
+              "1-7": 11842,
+              "8-21": 2913,
+              "22-27": 255,
+              ">=28": 1915
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.3341074434824435,
+            "recall_ge_70": 0.5356353715728716,
+            "reviews_per_student_week": 10.368686868686867,
+            "actual_reviews_mean": 248.84848484848484,
+            "actual_reviews_total": 16424,
+            "overdue_card_days_mean": 1309.060606060606,
+            "overdue_card_days_total": 86398,
+            "capacity_utilization": 0.7215851676112649,
+            "nominal_utilization": 0.5637012630422844,
+            "actual_gap_bins": {
+              "1-7": 7442,
+              "8-21": 5570,
+              "22-27": 669,
+              ">=28": 2743
+            },
+            "proposed_gap_bins": {
+              "1-7": 11207,
+              "8-21": 2923,
+              "22-27": 244,
+              ">=28": 2050
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.3013392857142857,
+            "recall_ge_70": 0.5020517676767676,
+            "reviews_per_student_week": 10.585227272727275,
+            "actual_reviews_mean": 254.04545454545453,
+            "actual_reviews_total": 16767,
+            "overdue_card_days_mean": 1409.1363636363637,
+            "overdue_card_days_total": 93003,
+            "capacity_utilization": 0.7348146200368131,
+            "nominal_utilization": 0.5754736408566722,
+            "actual_gap_bins": {
+              "1-7": 7342,
+              "8-21": 6133,
+              "22-27": 743,
+              ">=28": 2549
+            },
+            "proposed_gap_bins": {
+              "1-7": 11775,
+              "8-21": 2865,
+              "22-27": 232,
+              ">=28": 1895
+            }
+          }
+        }
+      },
+      "fast_forgetting": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.1787680876222543,
+          "recall_ge_70": 0.33911285473785474,
+          "reviews_per_student_week": 10.487584175084175,
+          "actual_reviews_mean": 251.7020202020202,
+          "overdue_card_days_mean": 2070.838383838384,
+          "capacity_utilization": 0.8174866410062919,
+          "nominal_utilization": 0.6381057217378382,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 49837,
+          "overdue_card_days_total_all_seeds": 410026,
+          "actual_gap_bins_total": {
+            "1-7": 20088,
+            "8-21": 19289,
+            "22-27": 2883,
+            ">=28": 7577
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 38221,
+            "8-21": 7140,
+            "22-27": 521,
+            ">=28": 3955
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.1790148508898509,
+            "recall_ge_70": 0.34181848244348245,
+            "reviews_per_student_week": 10.683712121212121,
+            "actual_reviews_mean": 256.40909090909093,
+            "actual_reviews_total": 16923,
+            "overdue_card_days_mean": 2055.621212121212,
+            "overdue_card_days_total": 135671,
+            "capacity_utilization": 0.8438715468235763,
+            "nominal_utilization": 0.6565409683426443,
+            "actual_gap_bins": {
+              "1-7": 6986,
+              "8-21": 6518,
+              "22-27": 930,
+              ">=28": 2489
+            },
+            "proposed_gap_bins": {
+              "1-7": 13004,
+              "8-21": 2425,
+              "22-27": 178,
+              ">=28": 1316
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.17570421476671477,
+            "recall_ge_70": 0.33434794372294374,
+            "reviews_per_student_week": 10.195707070707071,
+            "actual_reviews_mean": 244.6969696969697,
+            "actual_reviews_total": 16150,
+            "overdue_card_days_mean": 2114.3636363636365,
+            "overdue_card_days_total": 139548,
+            "capacity_utilization": 0.8120474658085277,
+            "nominal_utilization": 0.6324404761904762,
+            "actual_gap_bins": {
+              "1-7": 6350,
+              "8-21": 6241,
+              "22-27": 984,
+              ">=28": 2575
+            },
+            "proposed_gap_bins": {
+              "1-7": 12383,
+              "8-21": 2290,
+              "22-27": 166,
+              ">=28": 1311
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.1815851972101972,
+            "recall_ge_70": 0.34117213804713803,
+            "reviews_per_student_week": 10.583333333333334,
+            "actual_reviews_mean": 254.0,
+            "actual_reviews_total": 16764,
+            "overdue_card_days_mean": 2042.530303030303,
+            "overdue_card_days_total": 134807,
+            "capacity_utilization": 0.7965409103867719,
+            "nominal_utilization": 0.6253357206803939,
+            "actual_gap_bins": {
+              "1-7": 6752,
+              "8-21": 6530,
+              "22-27": 969,
+              ">=28": 2513
+            },
+            "proposed_gap_bins": {
+              "1-7": 12834,
+              "8-21": 2425,
+              "22-27": 177,
+              ">=28": 1328
+            }
+          }
+        }
+      },
+      "slow_forgetting": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.42172343474426804,
+          "recall_ge_70": 0.6423222803431137,
+          "reviews_per_student_week": 7.971590909090909,
+          "actual_reviews_mean": 191.31818181818184,
+          "overdue_card_days_mean": 1137.060606060606,
+          "capacity_utilization": 0.6423470236855398,
+          "nominal_utilization": 0.49893654404663135,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 37881,
+          "overdue_card_days_total_all_seeds": 225138,
+          "actual_gap_bins_total": {
+            "1-7": 13943,
+            "8-21": 12551,
+            "22-27": 2125,
+            ">=28": 9262
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 21875,
+            "8-21": 8451,
+            "22-27": 760,
+            ">=28": 6795
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.40610344516594515,
+            "recall_ge_70": 0.6200434403559404,
+            "reviews_per_student_week": 8.147727272727273,
+            "actual_reviews_mean": 195.54545454545453,
+            "actual_reviews_total": 12906,
+            "overdue_card_days_mean": 1190.6969696969697,
+            "overdue_card_days_total": 78586,
+            "capacity_utilization": 0.6517194364490229,
+            "nominal_utilization": 0.5044559099437148,
+            "actual_gap_bins": {
+              "1-7": 4807,
+              "8-21": 4248,
+              "22-27": 726,
+              ">=28": 3125
+            },
+            "proposed_gap_bins": {
+              "1-7": 7619,
+              "8-21": 2836,
+              "22-27": 241,
+              ">=28": 2210
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.4367597101972102,
+            "recall_ge_70": 0.6624804593554594,
+            "reviews_per_student_week": 7.827651515151516,
+            "actual_reviews_mean": 187.86363636363637,
+            "actual_reviews_total": 12399,
+            "overdue_card_days_mean": 1058.939393939394,
+            "overdue_card_days_total": 69890,
+            "capacity_utilization": 0.6166509175908887,
+            "nominal_utilization": 0.48013475836431224,
+            "actual_gap_bins": {
+              "1-7": 4518,
+              "8-21": 4075,
+              "22-27": 689,
+              ">=28": 3117
+            },
+            "proposed_gap_bins": {
+              "1-7": 6959,
+              "8-21": 2808,
+              "22-27": 261,
+              ">=28": 2371
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.4223071488696489,
+            "recall_ge_70": 0.6444429413179413,
+            "reviews_per_student_week": 7.9393939393939394,
+            "actual_reviews_mean": 190.54545454545453,
+            "actual_reviews_total": 12576,
+            "overdue_card_days_mean": 1161.5454545454545,
+            "overdue_card_days_total": 76662,
+            "capacity_utilization": 0.6586707170167077,
+            "nominal_utilization": 0.512218963831867,
+            "actual_gap_bins": {
+              "1-7": 4618,
+              "8-21": 4228,
+              "22-27": 710,
+              ">=28": 3020
+            },
+            "proposed_gap_bins": {
+              "1-7": 7297,
+              "8-21": 2807,
+              "22-27": 258,
+              ">=28": 2214
+            }
+          }
+        }
+      }
+    },
+    "one_rung_limit": {
+      "overall": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.3213026845839346,
+          "recall_ge_70": 0.5166427419031586,
+          "reviews_per_student_week": 9.50925925925926,
+          "actual_reviews_mean": 228.2222222222222,
+          "overdue_card_days_mean": 1833.838383838384,
+          "capacity_utilization": 0.7532066345893703,
+          "nominal_utilization": 0.586552440290758,
+          "card_days_per_seed": 532224,
+          "actual_reviews_total_all_seeds": 90376,
+          "overdue_card_days_total_all_seeds": 726200,
+          "actual_gap_bins_total": {
+            "1-7": 31944,
+            "8-21": 36469,
+            "22-27": 5592,
+            ">=28": 16371
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 67189,
+            "8-21": 13447,
+            "22-27": 704,
+            ">=28": 9036
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 132,
+            "card_days_total": 532224,
+            "recall_ge_85": 0.3090334145021645,
+            "recall_ge_70": 0.5051613606301106,
+            "reviews_per_student_week": 9.676136363636363,
+            "actual_reviews_mean": 232.22727272727272,
+            "actual_reviews_total": 30654,
+            "overdue_card_days_mean": 1870.5378787878788,
+            "overdue_card_days_total": 246911,
+            "capacity_utilization": 0.7690995308226911,
+            "nominal_utilization": 0.5968457943925234,
+            "actual_gap_bins": {
+              "1-7": 11006,
+              "8-21": 12405,
+              "22-27": 1858,
+              ">=28": 5385
+            },
+            "proposed_gap_bins": {
+              "1-7": 23089,
+              "8-21": 4452,
+              "22-27": 220,
+              ">=28": 2893
+            }
+          },
+          "146": {
+            "n_students": 132,
+            "card_days_total": 532224,
+            "recall_ge_85": 0.3298874158249158,
+            "recall_ge_70": 0.5246118175805676,
+            "reviews_per_student_week": 9.292929292929292,
+            "actual_reviews_mean": 223.03030303030303,
+            "actual_reviews_total": 29440,
+            "overdue_card_days_mean": 1807.719696969697,
+            "overdue_card_days_total": 238619,
+            "capacity_utilization": 0.7360920115014377,
+            "nominal_utilization": 0.573208722741433,
+            "actual_gap_bins": {
+              "1-7": 10013,
+              "8-21": 11956,
+              "22-27": 1922,
+              ">=28": 5549
+            },
+            "proposed_gap_bins": {
+              "1-7": 21617,
+              "8-21": 4476,
+              "22-27": 257,
+              ">=28": 3090
+            }
+          },
+          "246": {
+            "n_students": 132,
+            "card_days_total": 532224,
+            "recall_ge_85": 0.3249872234247234,
+            "recall_ge_70": 0.5201550474987975,
+            "reviews_per_student_week": 9.558712121212121,
+            "actual_reviews_mean": 229.4090909090909,
+            "actual_reviews_total": 30282,
+            "overdue_card_days_mean": 1823.2575757575758,
+            "overdue_card_days_total": 240670,
+            "capacity_utilization": 0.7544283614439822,
+            "nominal_utilization": 0.5896028037383177,
+            "actual_gap_bins": {
+              "1-7": 10925,
+              "8-21": 12108,
+              "22-27": 1812,
+              ">=28": 5437
+            },
+            "proposed_gap_bins": {
+              "1-7": 22483,
+              "8-21": 4519,
+              "22-27": 227,
+              ">=28": 3053
+            }
+          }
+        }
+      },
+      "slow_learners": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.309977252685586,
+          "recall_ge_70": 0.4931645322270322,
+          "reviews_per_student_week": 8.147306397306398,
+          "actual_reviews_mean": 195.53535353535355,
+          "overdue_card_days_mean": 2091.656565656566,
+          "capacity_utilization": 0.7483022337045941,
+          "nominal_utilization": 0.5806935445164387,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 38716,
+          "overdue_card_days_total_all_seeds": 414148,
+          "actual_gap_bins_total": {
+            "1-7": 10731,
+            "8-21": 15856,
+            "22-27": 3240,
+            ">=28": 8889
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 28691,
+            "8-21": 5728,
+            "22-27": 314,
+            ">=28": 3983
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.2969689454064454,
+            "recall_ge_70": 0.48374368686868685,
+            "reviews_per_student_week": 8.355429292929294,
+            "actual_reviews_mean": 200.53030303030303,
+            "actual_reviews_total": 13235,
+            "overdue_card_days_mean": 2121.681818181818,
+            "overdue_card_days_total": 140031,
+            "capacity_utilization": 0.7701483852196683,
+            "nominal_utilization": 0.5955273578113751,
+            "actual_gap_bins": {
+              "1-7": 3861,
+              "8-21": 5361,
+              "22-27": 1064,
+              ">=28": 2949
+            },
+            "proposed_gap_bins": {
+              "1-7": 9905,
+              "8-21": 1957,
+              "22-27": 107,
+              ">=28": 1266
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.30536014911014914,
+            "recall_ge_70": 0.4874301046176046,
+            "reviews_per_student_week": 7.9147727272727275,
+            "actual_reviews_mean": 189.95454545454547,
+            "actual_reviews_total": 12537,
+            "overdue_card_days_mean": 2098.409090909091,
+            "overdue_card_days_total": 138495,
+            "capacity_utilization": 0.7274573517465476,
+            "nominal_utilization": 0.5641198704103672,
+            "actual_gap_bins": {
+              "1-7": 3107,
+              "8-21": 5281,
+              "22-27": 1174,
+              ">=28": 2975
+            },
+            "proposed_gap_bins": {
+              "1-7": 9245,
+              "8-21": 1844,
+              "22-27": 110,
+              ">=28": 1338
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.32760266354016354,
+            "recall_ge_70": 0.5083198051948052,
+            "reviews_per_student_week": 8.171717171717171,
+            "actual_reviews_mean": 196.12121212121212,
+            "actual_reviews_total": 12944,
+            "overdue_card_days_mean": 2054.878787878788,
+            "overdue_card_days_total": 135622,
+            "capacity_utilization": 0.7473009641475665,
+            "nominal_utilization": 0.5824334053275738,
+            "actual_gap_bins": {
+              "1-7": 3763,
+              "8-21": 5214,
+              "22-27": 1002,
+              ">=28": 2965
+            },
+            "proposed_gap_bins": {
+              "1-7": 9541,
+              "8-21": 1927,
+              "22-27": 97,
+              ">=28": 1379
+            }
+          }
+        }
+      },
+      "fast_learners": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.33262811648228313,
+          "recall_ge_70": 0.540120951579285,
+          "reviews_per_student_week": 10.87121212121212,
+          "actual_reviews_mean": 260.90909090909093,
+          "overdue_card_days_mean": 1576.020202020202,
+          "capacity_utilization": 0.7569243925240334,
+          "nominal_utilization": 0.5910214168039539,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 51660,
+          "overdue_card_days_total_all_seeds": 312052,
+          "actual_gap_bins_total": {
+            "1-7": 21213,
+            "8-21": 20613,
+            "22-27": 2352,
+            ">=28": 7482
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 38498,
+            "8-21": 7719,
+            "22-27": 390,
+            ">=28": 5053
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.3210978835978836,
+            "recall_ge_70": 0.5265790343915344,
+            "reviews_per_student_week": 10.996843434343432,
+            "actual_reviews_mean": 263.92424242424244,
+            "actual_reviews_total": 17419,
+            "overdue_card_days_mean": 1619.3939393939395,
+            "overdue_card_days_total": 106880,
+            "capacity_utilization": 0.7683045165843331,
+            "nominal_utilization": 0.5978514552443712,
+            "actual_gap_bins": {
+              "1-7": 7145,
+              "8-21": 7044,
+              "22-27": 794,
+              ">=28": 2436
+            },
+            "proposed_gap_bins": {
+              "1-7": 13184,
+              "8-21": 2495,
+              "22-27": 113,
+              ">=28": 1627
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.35441468253968256,
+            "recall_ge_70": 0.5617935305435305,
+            "reviews_per_student_week": 10.671085858585858,
+            "actual_reviews_mean": 256.1060606060606,
+            "actual_reviews_total": 16903,
+            "overdue_card_days_mean": 1517.030303030303,
+            "overdue_card_days_total": 100124,
+            "capacity_utilization": 0.7426299371732349,
+            "nominal_utilization": 0.5801414058209775,
+            "actual_gap_bins": {
+              "1-7": 6906,
+              "8-21": 6675,
+              "22-27": 748,
+              ">=28": 2574
+            },
+            "proposed_gap_bins": {
+              "1-7": 12372,
+              "8-21": 2632,
+              "22-27": 147,
+              ">=28": 1752
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.3223717833092833,
+            "recall_ge_70": 0.5319902898027898,
+            "reviews_per_student_week": 10.945707070707073,
+            "actual_reviews_mean": 262.6969696969697,
+            "actual_reviews_total": 17338,
+            "overdue_card_days_mean": 1591.6363636363637,
+            "overdue_card_days_total": 105048,
+            "capacity_utilization": 0.7598387238145324,
+            "nominal_utilization": 0.5950713893465129,
+            "actual_gap_bins": {
+              "1-7": 7162,
+              "8-21": 6894,
+              "22-27": 810,
+              ">=28": 2472
+            },
+            "proposed_gap_bins": {
+              "1-7": 12942,
+              "8-21": 2592,
+              "22-27": 130,
+              ">=28": 1674
+            }
+          }
+        }
+      },
+      "fast_forgetting": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.18162027016193683,
+          "recall_ge_70": 0.3501633397466731,
+          "reviews_per_student_week": 10.696338383838382,
+          "actual_reviews_mean": 256.7121212121212,
+          "overdue_card_days_mean": 2278.343434343434,
+          "capacity_utilization": 0.8337095412969848,
+          "nominal_utilization": 0.6507719371900342,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 50829,
+          "overdue_card_days_total_all_seeds": 451112,
+          "actual_gap_bins_total": {
+            "1-7": 18990,
+            "8-21": 21348,
+            "22-27": 3236,
+            ">=28": 7255
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 41373,
+            "8-21": 6086,
+            "22-27": 302,
+            ">=28": 3068
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.18295304232804233,
+            "recall_ge_70": 0.3546664562289562,
+            "reviews_per_student_week": 10.946338383838384,
+            "actual_reviews_mean": 262.7121212121212,
+            "actual_reviews_total": 17339,
+            "overdue_card_days_mean": 2295.7272727272725,
+            "overdue_card_days_total": 151518,
+            "capacity_utilization": 0.8646155380472723,
+            "nominal_utilization": 0.6726800124146493,
+            "actual_gap_bins": {
+              "1-7": 6565,
+              "8-21": 7384,
+              "22-27": 1084,
+              ">=28": 2306
+            },
+            "proposed_gap_bins": {
+              "1-7": 14232,
+              "8-21": 2044,
+              "22-27": 94,
+              ">=28": 969
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.17641819985569984,
+            "recall_ge_70": 0.3407963564213564,
+            "reviews_per_student_week": 10.322601010101009,
+            "actual_reviews_mean": 247.74242424242425,
+            "actual_reviews_total": 16351,
+            "overdue_card_days_mean": 2314.257575757576,
+            "overdue_card_days_total": 152741,
+            "capacity_utilization": 0.8221540627514079,
+            "nominal_utilization": 0.64031171679198,
+            "actual_gap_bins": {
+              "1-7": 5763,
+              "8-21": 6970,
+              "22-27": 1109,
+              ">=28": 2509
+            },
+            "proposed_gap_bins": {
+              "1-7": 13262,
+              "8-21": 1961,
+              "22-27": 100,
+              ">=28": 1028
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.1854895683020683,
+            "recall_ge_70": 0.3550272065897066,
+            "reviews_per_student_week": 10.820075757575758,
+            "actual_reviews_mean": 259.6818181818182,
+            "actual_reviews_total": 17139,
+            "overdue_card_days_mean": 2225.0454545454545,
+            "overdue_card_days_total": 146853,
+            "capacity_utilization": 0.814359023092274,
+            "nominal_utilization": 0.6393240823634736,
+            "actual_gap_bins": {
+              "1-7": 6662,
+              "8-21": 6994,
+              "22-27": 1043,
+              ">=28": 2440
+            },
+            "proposed_gap_bins": {
+              "1-7": 13879,
+              "8-21": 2081,
+              "22-27": 108,
+              ">=28": 1071
+            }
+          }
+        }
+      },
+      "slow_forgetting": {
+        "mean_across_seeds": {
+          "recall_ge_85": 0.4609850990059323,
+          "recall_ge_70": 0.6831221440596441,
+          "reviews_per_student_week": 8.322180134680133,
+          "actual_reviews_mean": 199.73232323232324,
+          "overdue_card_days_mean": 1389.3333333333333,
+          "capacity_utilization": 0.6705692207083654,
+          "nominal_utilization": 0.5208697862444839,
+          "card_days_per_seed": 266112,
+          "actual_reviews_total_all_seeds": 39547,
+          "overdue_card_days_total_all_seeds": 275088,
+          "actual_gap_bins_total": {
+            "1-7": 12954,
+            "8-21": 15121,
+            "22-27": 2356,
+            ">=28": 9116
+          },
+          "proposed_gap_bins_total": {
+            "1-7": 25816,
+            "8-21": 7361,
+            "22-27": 402,
+            ">=28": 5968
+          }
+        },
+        "per_seed": {
+          "46": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.4351137866762867,
+            "recall_ge_70": 0.6556562650312651,
+            "reviews_per_student_week": 8.405934343434343,
+            "actual_reviews_mean": 201.74242424242425,
+            "actual_reviews_total": 13315,
+            "overdue_card_days_mean": 1445.3484848484848,
+            "overdue_card_days_total": 95393,
+            "capacity_utilization": 0.6723728727970509,
+            "nominal_utilization": 0.520442464040025,
+            "actual_gap_bins": {
+              "1-7": 4441,
+              "8-21": 5021,
+              "22-27": 774,
+              ">=28": 3079
+            },
+            "proposed_gap_bins": {
+              "1-7": 8857,
+              "8-21": 2408,
+              "22-27": 126,
+              ">=28": 1924
+            }
+          },
+          "146": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.4833566317941318,
+            "recall_ge_70": 0.7084272787397787,
+            "reviews_per_student_week": 8.263257575757576,
+            "actual_reviews_mean": 198.3181818181818,
+            "actual_reviews_total": 13089,
+            "overdue_card_days_mean": 1301.1818181818182,
+            "overdue_card_days_total": 85878,
+            "capacity_utilization": 0.6509673248122544,
+            "nominal_utilization": 0.5068540892193308,
+            "actual_gap_bins": {
+              "1-7": 4250,
+              "8-21": 4986,
+              "22-27": 813,
+              ">=28": 3040
+            },
+            "proposed_gap_bins": {
+              "1-7": 8355,
+              "8-21": 2515,
+              "22-27": 157,
+              ">=28": 2062
+            }
+          },
+          "246": {
+            "n_students": 66,
+            "card_days_total": 266112,
+            "recall_ge_85": 0.4644848785473785,
+            "recall_ge_70": 0.6852828884078884,
+            "reviews_per_student_week": 8.297348484848484,
+            "actual_reviews_mean": 199.13636363636363,
+            "actual_reviews_total": 13143,
+            "overdue_card_days_mean": 1421.469696969697,
+            "overdue_card_days_total": 93817,
+            "capacity_utilization": 0.6883674645157911,
+            "nominal_utilization": 0.5353128054740958,
+            "actual_gap_bins": {
+              "1-7": 4263,
+              "8-21": 5114,
+              "22-27": 769,
+              ">=28": 2997
+            },
+            "proposed_gap_bins": {
+              "1-7": 8604,
+              "8-21": 2438,
+              "22-27": 119,
+              ">=28": 1982
+            }
+          }
+        }
+      }
+    }
+  },
+  "paired_differences": {
+    "one_rung_limit_minus_guarded_mix": {
+      "arm_a": "one_rung_limit",
+      "arm_b": "guarded_mix",
+      "mean_across_seeds": {
+        "delta_recall_ge_85_mean": 0.0210569234006734,
+        "delta_recall_ge_70_mean": 0.02592517436267436,
+        "delta_reviews_per_week_mean": 0.2796717171717172,
+        "delta_overdue_card_days_mean": 229.88888888888889
+      },
+      "per_seed": {
+        "46": {
+          "n_pairs": 132,
+          "delta_recall_ge_85_mean": 0.01647426647426647,
+          "delta_recall_ge_85_sd": 0.038779818479603184,
+          "delta_recall_ge_70_mean": 0.024230399230399224,
+          "delta_recall_ge_70_sd": 0.038795832205173617,
+          "delta_reviews_per_week_mean": 0.2604166666666668,
+          "delta_reviews_per_week_sd": 0.873193867790192,
+          "delta_overdue_card_days_mean": 247.37878787878788
+        },
+        "146": {
+          "n_pairs": 132,
+          "delta_recall_ge_85_mean": 0.02365545334295334,
+          "delta_recall_ge_85_sd": 0.04746677739820682,
+          "delta_recall_ge_70_mean": 0.026197616041366042,
+          "delta_recall_ge_70_sd": 0.04382075214936643,
+          "delta_reviews_per_week_mean": 0.28124999999999994,
+          "delta_reviews_per_week_sd": 0.9255350417156535,
+          "delta_overdue_card_days_mean": 221.0681818181818
+        },
+        "246": {
+          "n_pairs": 132,
+          "delta_recall_ge_85_mean": 0.02304105038480038,
+          "delta_recall_ge_85_sd": 0.043883300950600015,
+          "delta_recall_ge_70_mean": 0.027347507816257822,
+          "delta_recall_ge_70_sd": 0.03989850276843841,
+          "delta_reviews_per_week_mean": 0.29734848484848486,
+          "delta_reviews_per_week_sd": 0.7949455455967935,
+          "delta_overdue_card_days_mean": 221.21969696969697
+        }
+      }
+    },
+    "fsrs_default_minus_ladder": {
+      "arm_a": "fsrs_default",
+      "arm_b": "ladder",
+      "mean_across_seeds": {
+        "delta_recall_ge_85_mean": -0.07053546376463042,
+        "delta_recall_ge_70_mean": -0.09131117724867725,
+        "delta_reviews_per_week_mean": -0.657723063973064,
+        "delta_overdue_card_days_mean": -840.0075757575756
+      },
+      "per_seed": {
+        "46": {
+          "n_pairs": 132,
+          "delta_recall_ge_85_mean": -0.06212421837421838,
+          "delta_recall_ge_85_sd": 0.10303065429998975,
+          "delta_recall_ge_70_mean": -0.08440243205868206,
+          "delta_recall_ge_70_sd": 0.09325860122894368,
+          "delta_reviews_per_week_mean": -0.5372474747474749,
+          "delta_reviews_per_week_sd": 1.3225475965891689,
+          "delta_overdue_card_days_mean": -854.6818181818181
+        },
+        "146": {
+          "n_pairs": 132,
+          "delta_recall_ge_85_mean": -0.07429202741702741,
+          "delta_recall_ge_85_sd": 0.10817704752614034,
+          "delta_recall_ge_70_mean": -0.0932877886002886,
+          "delta_recall_ge_70_sd": 0.10212651154051965,
+          "delta_reviews_per_week_mean": -0.7023358585858586,
+          "delta_reviews_per_week_sd": 1.0687649896244773,
+          "delta_overdue_card_days_mean": -856.3181818181819
+        },
+        "246": {
+          "n_pairs": 132,
+          "delta_recall_ge_85_mean": -0.0751901455026455,
+          "delta_recall_ge_85_sd": 0.10721717287711409,
+          "delta_recall_ge_70_mean": -0.09624331108706108,
+          "delta_recall_ge_70_sd": 0.09910482522933564,
+          "delta_reviews_per_week_mean": -0.7335858585858586,
+          "delta_reviews_per_week_sd": 1.2240711713809609,
+          "delta_overdue_card_days_mean": -809.0227272727273
+        }
+      }
+    },
+    "fsrs_fitted_minus_ladder": {
+      "arm_a": "fsrs_fitted",
+      "arm_b": "ladder",
+      "mean_across_seeds": {
+        "delta_recall_ge_85_mean": -0.056991667668750995,
+        "delta_recall_ge_70_mean": -0.07604630130671798,
+        "delta_reviews_per_week_mean": -0.30671296296296297,
+        "delta_overdue_card_days_mean": -624.1035353535353
+      },
+      "per_seed": {
+        "46": {
+          "n_pairs": 132,
+          "delta_recall_ge_85_mean": -0.048378126503126506,
+          "delta_recall_ge_85_sd": 0.09773819717599841,
+          "delta_recall_ge_70_mean": -0.06783234126984126,
+          "delta_recall_ge_70_sd": 0.08662565906234647,
+          "delta_reviews_per_week_mean": -0.2010732323232324,
+          "delta_reviews_per_week_sd": 1.4370954109630358,
+          "delta_overdue_card_days_mean": -608.0
+        },
+        "146": {
+          "n_pairs": 132,
+          "delta_recall_ge_85_mean": -0.06679518398268397,
+          "delta_recall_ge_85_sd": 0.10516433527427077,
+          "delta_recall_ge_70_mean": -0.08662330146705147,
+          "delta_recall_ge_70_sd": 0.10003584485471992,
+          "delta_reviews_per_week_mean": -0.4687499999999999,
+          "delta_reviews_per_week_sd": 1.4169040270394258,
+          "delta_overdue_card_days_mean": -671.060606060606
+        },
+        "246": {
+          "n_pairs": 132,
+          "delta_recall_ge_85_mean": -0.055801692520442515,
+          "delta_recall_ge_85_sd": 0.10131830356113143,
+          "delta_recall_ge_70_mean": -0.0736832611832612,
+          "delta_recall_ge_70_sd": 0.09116354872894439,
+          "delta_reviews_per_week_mean": -0.2503156565656566,
+          "delta_reviews_per_week_sd": 1.600553341188226,
+          "delta_overdue_card_days_mean": -593.25
+        }
+      }
+    },
+    "guarded_mix_minus_ladder": {
+      "arm_a": "guarded_mix",
+      "arm_b": "ladder",
+      "mean_across_seeds": {
+        "delta_recall_ge_85_mean": -0.039547884599967935,
+        "delta_recall_ge_70_mean": -0.04370215047298381,
+        "delta_reviews_per_week_mean": -0.33470117845117847,
+        "delta_overdue_card_days_mean": -461.6792929292929
+      },
+      "per_seed": {
+        "46": {
+          "n_pairs": 132,
+          "delta_recall_ge_85_mean": -0.031821188071188077,
+          "delta_recall_ge_85_sd": 0.05865081100927896,
+          "delta_recall_ge_70_mean": -0.040332641895141894,
+          "delta_recall_ge_70_sd": 0.04965294715160493,
+          "delta_reviews_per_week_mean": -0.26767676767676774,
+          "delta_reviews_per_week_sd": 0.7824666516637583,
+          "delta_overdue_card_days_mean": -482.3181818181818
+        },
+        "146": {
+          "n_pairs": 132,
+          "delta_recall_ge_85_mean": -0.04374849687349688,
+          "delta_recall_ge_85_sd": 0.06631197423241594,
+          "delta_recall_ge_70_mean": -0.04571007696007696,
+          "delta_recall_ge_70_sd": 0.05531447074891304,
+          "delta_reviews_per_week_mean": -0.4021464646464646,
+          "delta_reviews_per_week_sd": 0.8409162762386314,
+          "delta_overdue_card_days_mean": -467.969696969697
+        },
+        "246": {
+          "n_pairs": 132,
+          "delta_recall_ge_85_mean": -0.04307396885521886,
+          "delta_recall_ge_85_sd": 0.06453645775189719,
+          "delta_recall_ge_70_mean": -0.04506373256373257,
+          "delta_recall_ge_70_sd": 0.05399838147994303,
+          "delta_reviews_per_week_mean": -0.3342803030303031,
+          "delta_reviews_per_week_sd": 0.8184981331336372,
+          "delta_overdue_card_days_mean": -434.75
+        }
+      }
+    },
+    "one_rung_limit_minus_ladder": {
+      "arm_a": "one_rung_limit",
+      "arm_b": "ladder",
+      "mean_across_seeds": {
+        "delta_recall_ge_85_mean": -0.018490961199294536,
+        "delta_recall_ge_70_mean": -0.017776976110309445,
+        "delta_reviews_per_week_mean": -0.055029461279461296,
+        "delta_overdue_card_days_mean": -231.79040404040404
+      },
+      "per_seed": {
+        "46": {
+          "n_pairs": 132,
+          "delta_recall_ge_85_mean": -0.0153469215969216,
+          "delta_recall_ge_85_sd": 0.0414834301528939,
+          "delta_recall_ge_70_mean": -0.01610224266474267,
+          "delta_recall_ge_70_sd": 0.03495103339381877,
+          "delta_reviews_per_week_mean": -0.007260101010101035,
+          "delta_reviews_per_week_sd": 0.8504990335863337,
+          "delta_overdue_card_days_mean": -234.93939393939394
+        },
+        "146": {
+          "n_pairs": 132,
+          "delta_recall_ge_85_mean": -0.02009304353054353,
+          "delta_recall_ge_85_sd": 0.03869357061996108,
+          "delta_recall_ge_70_mean": -0.01951246091871092,
+          "delta_recall_ge_70_sd": 0.03509535816474557,
+          "delta_reviews_per_week_mean": -0.12089646464646465,
+          "delta_reviews_per_week_sd": 0.7434307266638102,
+          "delta_overdue_card_days_mean": -246.90151515151516
+        },
+        "246": {
+          "n_pairs": 132,
+          "delta_recall_ge_85_mean": -0.020032918470418472,
+          "delta_recall_ge_85_sd": 0.04063424294745785,
+          "delta_recall_ge_70_mean": -0.01771622474747475,
+          "delta_recall_ge_70_sd": 0.038096536147865255,
+          "delta_reviews_per_week_mean": -0.0369318181818182,
+          "delta_reviews_per_week_sd": 0.8708880074523958,
+          "delta_overdue_card_days_mean": -213.53030303030303
+        }
+      }
+    }
+  }
+}
