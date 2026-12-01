@@ -63,6 +63,13 @@ def run_sql(setup, query):
     return row[0]
 
 
+def _ask(query):
+    """Aggregate queries return a value, not rows; only plain selects are asked for rows."""
+    if any(k in query for k in ("COUNT(", "SUM(", "MAX(", "AVG(")):
+        return "What value does this query return?"
+    return "How many rows does this query return?"
+
+
 def _sig(z):
     return 1 / (1 + math.exp(-z))
 
@@ -105,7 +112,7 @@ def t_sql_select_where(level, variant, rng):
                     (sum(1 for _, q, p in rows if q > a and p < b and q != c), "used AND instead of OR"),
                     (n, "counted every row")]
         note = "Apply the OR inside the parentheses first, then the NOT."
-    stem = (f"Table items holds these rows. {note}\n\n{table}\n\nWhat does this query return?\n\n```sql\n{query}\n```")
+    stem = (f"Table items holds these rows. {note}\n\n{table}\n\n{_ask(query)}\n\n```sql\n{query}\n```")
     return dict(stem=stem, value=value, check=check, mistakes=mistakes, checked_by="sqlite3 and a plain Python filter",
                 solution="Run the WHERE filter on the rows. Count or sum the rows that pass, in plain Python as a check.")
 
@@ -127,7 +134,7 @@ def t_sql_joins(level, variant, rng):
         mistakes = [(sum(1 for _, cc in custs if cc == city), "counted customers, not joined rows"),
                     (len(orders), "counted every order"),
                     (sum(1 for _, oc, _ in orders if oc <= len(custs)), "counted orders with a valid cid only")]
-        question = "How many rows does this query return?"
+        question = _ask(query)
         stem_tail = f"```sql\n{query}\n```"
     elif level == 1:
         query = f"SELECT SUM(o.amt) FROM customers c JOIN orders o ON c.cid = o.cid WHERE c.city = '{city}';"
@@ -183,7 +190,7 @@ def t_sql_aggregation(level, variant, rng):
                     (sum(1 for r in sums if sums[r] > k), "compared the sum, not the average"),
                     (sum(1 for _, a in rows if a > k), "counted rows above the threshold")]
         note = "Keep the groups whose average amount is above the threshold, then count them."
-    stem = f"Table sales holds these rows. {note}\n\n{table}\n\nWhat does this query return?\n\n```sql\n{query}\n```"
+    stem = f"Table sales holds these rows. {note}\n\n{table}\n\n{_ask(query)}\n\n```sql\n{query}\n```"
     return dict(stem=stem, value=value, check=check, mistakes=mistakes,
                 checked_by="sqlite3 and a dictionary grouping in Python",
                 solution="Group the rows by region, compute the group value, then apply the outer step. Check with a dictionary.")
@@ -224,7 +231,7 @@ def t_sql_subqueries(level, variant, rng):
                     (sum(1 for _, _, s in emps if s == max(x for _, _, x in emps)), "compared with the overall maximum"),
                     (sum(1 for _, d, s in emps if s < max(x for _, dd, x in emps if dd == d)), "counted non-maximum rows")]
         note = "The correlated subquery finds the top salary inside each row's department."
-    stem = f"Table emp holds these rows. {note}\n\n{table}\n\nWhat does this query return?\n\n```sql\n{query}\n```"
+    stem = f"Table emp holds these rows. {note}\n\n{table}\n\n{_ask(query)}\n\n```sql\n{query}\n```"
     return dict(stem=stem, value=value, check=check, mistakes=mistakes,
                 checked_by="sqlite3 and a plain Python subquery",
                 solution="Evaluate the inner subquery first, then count or pick the rows that meet it. Check with Python loops.")

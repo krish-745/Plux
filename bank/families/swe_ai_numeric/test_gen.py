@@ -52,6 +52,14 @@ def test_answer_form_stated_once():
         assert text.count("rounded to") <= 1, it["id"]
 
 
+def test_count_queries_ask_for_value_not_rows():
+    for it in g.generate(0):
+        text = it["question_text"]
+        if "COUNT(" in text:
+            assert "What value does this query return?" in text, it["id"]
+            assert "How many rows" not in text, it["id"]
+
+
 def test_solutions_are_short():
     for it in g.generate(0):
         sentences = [s for s in re.split(r"(?<=[.?!])\s+", it["solution"].strip()) if s]
