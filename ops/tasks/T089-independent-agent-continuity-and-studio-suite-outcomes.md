@@ -31,3 +31,5 @@ On tech-3's skeleton (`wbs/2.7-t089-try-skeleton`, shim in `evals/agent/adapters
 
 Waiting on: T050, T084, T085 (real-agent rows), T039/T083 (Studio M12-M23), E1/E5/E6. Rerun takes about 30 minutes once they land.
 Note for tech-3: time of day has no context key in the kit (it rides in event strings). Please confirm or add one.
+
+**Update (tech-pm, 2026-12-02):** final review clean (0 real bugs). Branch at `1edb26c1`: an E2 or E3 FAIL gives a separate BLOCKED verdict (exit 2), other non-green exits 1; E4 without a calibrated grader is SKIPPED; 24 tests pass, case check 85/85, `evals/plux` byte-identical to tech-3's branch. Tonight's part is done; the rest waits on the agent tasks above.
