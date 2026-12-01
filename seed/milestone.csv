@@ -1,0 +1,5 @@
+# SAMPLE DATA: within_terms counts from the first planned term
+id,goal_id,name,skill_id,within_terms
+MS-SDE-ALGO,G-SDE,Core algorithms done,S-GRAPH,2
+MS-SDE-INTERVIEW,G-SDE,Interview ready,S-INTERVIEW,4
+MS-MLE-ML,G-MLE,First ML course done,S-ML,4

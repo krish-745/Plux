@@ -1,0 +1,11 @@
+# SAMPLE DATA
+id,days,start_hour,end_hour
+MWF-08,Mon;Wed;Fri,8,9
+MWF-09,Mon;Wed;Fri,9,10
+MWF-10,Mon;Wed;Fri,10,11
+MWF-11,Mon;Wed;Fri,11,12
+MWF-14,Mon;Wed;Fri,14,15
+TT-08,Tue;Thu,8,10
+TT-10,Tue;Thu,10,12
+TT-12,Tue;Thu,12,14
+TT-14,Tue;Thu,14,16

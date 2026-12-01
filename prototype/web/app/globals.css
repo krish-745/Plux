@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: "Nunito Variable", ui-rounded, system-ui, sans-serif;
+    --font-sans: "Nunito Variable", ui-rounded, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+    --color-proof-not-started: var(--proof-not-started);
+    --color-proof-claimed: var(--proof-claimed);
+    --color-proof-practising: var(--proof-practising);
+    --color-proof-proven: var(--proof-proven);
+    --color-proof-review: var(--proof-review);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Walnut and beige (PrototypePlan_v1 5.2). Light: beige paper, walnut ink. Dark: a walnut room, beige ink.
+   Proof-state colours are tokens too, always paired with a word on screen (ui-craft rule 9). */
+:root {
+    --background: #F7FAF5;
+    --foreground: #1B2A22;
+    --card: #FFFFFF;
+    --card-foreground: #1B2A22;
+    --popover: #FFFFFF;
+    --popover-foreground: #1B2A22;
+    --primary: #2F7D06;
+    --primary-foreground: #FFFFFF;
+    --secondary: #EAF3E2;
+    --secondary-foreground: #24361C;
+    --muted: #EEF2EC;
+    --muted-foreground: #5B6B62;
+    --accent: #E4F4D6;
+    --accent-foreground: #1B2A22;
+    --destructive: #D9483B;
+    --border: #DDE5D8;
+    --input: #CCD8C6;
+    --ring: #58CC02;
+    --chart-1: #3E9A0B;
+    --chart-2: #1CB0F6;
+    --chart-3: #E5A800;
+    --chart-4: #FF7A59;
+    --chart-5: #A0AEC0;
+    --radius: 1rem;
+    --sidebar: #F0F5EC;
+    --sidebar-foreground: #1B2A22;
+    --sidebar-primary: #2F7D06;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #E4F4D6;
+    --sidebar-accent-foreground: #1B2A22;
+    --sidebar-border: #DDE5D8;
+    --sidebar-ring: #58CC02;
+    --proof-not-started: #5F6B64;
+    --proof-claimed: #8C6510;
+    --proof-practising: #9A5F00;
+    --proof-proven: #2F7D06;
+    --proof-review: #A8432A;
+    /* admin charts: the dataviz reference categorical order, validated 17 Nov on --card (#fbf7f0), fixed order */
+    --viz-1: #2a78d6;
+    --viz-2: #eb6834;
+    --viz-3: #1baf7a;
+    --viz-4: #eda100;
+    --viz-5: #e87ba4;
+    --viz-grid: #e6dccb;
+    --viz-axis: #b9a88f;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-fast: 150ms;
+    --duration-base: 220ms;
+}
+
+.dark {
+    --background: #131F24;
+    --foreground: #EEF3F5;
+    --card: #1C2B33;
+    --card-foreground: #EEF3F5;
+    --popover: #1C2B33;
+    --popover-foreground: #EEF3F5;
+    --primary: #58CC02;
+    --primary-foreground: #0E1A06;
+    --secondary: #22343D;
+    --secondary-foreground: #EEF3F5;
+    --muted: #22343D;
+    --muted-foreground: #A3B4BC;
+    --accent: #2A3F49;
+    --accent-foreground: #EEF3F5;
+    --destructive: #FF6B5E;
+    --border: #2D424C;
+    --input: #37505B;
+    --ring: #7BE02A;
+    --chart-1: #58CC02;
+    --chart-2: #1CB0F6;
+    --chart-3: #FFC800;
+    --chart-4: #FF8A65;
+    --chart-5: #6B7F88;
+    --sidebar: #16242A;
+    --sidebar-foreground: #EEF3F5;
+    --sidebar-primary: #58CC02;
+    --sidebar-primary-foreground: #0E1A06;
+    --sidebar-accent: #22343D;
+    --sidebar-accent-foreground: #EEF3F5;
+    --sidebar-border: #2D424C;
+    --sidebar-ring: #7BE02A;
+    --proof-not-started: #7E9199;
+    --proof-claimed: #E5C26B;
+    --proof-practising: #FFC800;
+    --proof-proven: #7BE02A;
+    --proof-review: #FF9B7A;
+    /* the same five hues stepped for the dark card (#2a201a), validated 17 Nov */
+    --viz-1: #3987e5;
+    --viz-2: #d95926;
+    --viz-3: #199e70;
+    --viz-4: #c98500;
+    --viz-5: #d55181;
+    --viz-grid: #2D424C;
+    --viz-axis: #5E737C;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    text-wrap: balance;
+    letter-spacing: -0.005em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    transition-property: opacity !important;
+  }
+}
+/* Fundu, the study buddy: a gentle idle bob and a happy hop (reduced motion: none, see buddy.tsx) */
+@keyframes buddy-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes buddy-hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-10px) scale(1.04, 0.96); }
+  60% { transform: translateY(0) scale(0.97, 1.03); }
+}
+
+/* a one-shot confetti burst when a topic is proven (celebrate.tsx; hidden under reduced motion) */
+@keyframes confetti {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), 90px) rotate(var(--rot)); }
+}

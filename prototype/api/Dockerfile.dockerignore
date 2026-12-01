@@ -1,0 +1,25 @@
+# Context is the repo root; send only what the API image copies.
+**
+!app/**
+!engine/data/**
+!experiments/kg/**
+!experiments/prototype_1/**
+!kg/**
+!kb/migrations/**
+!kb/src/**
+!prototype/__init__.py
+!prototype/api/**
+!evals/students/profiles/**
+!evals/students/named/**
+**/__pycache__
+**/.env
+**/*.log
+prototype/api/tests
+kg/spikes
+kb/src/kb/eval
+# the old copy of the students, hidden truth included: the seed now comes from evals/students (visible only)
+experiments/prototype_1/data/real/students/hidden
+experiments/prototype_1/data/real/students/profiles
+experiments/prototype_1/data/real/students/named
+experiments/prototype_1/llm_openrouter.py
+**/*.pyc

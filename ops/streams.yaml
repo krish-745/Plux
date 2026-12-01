@@ -52,6 +52,7 @@ paths:
   - {glob: "evals/*", stream: 2}
   - {glob: "kb/src/kb/eval/*", stream: 2}
   - {glob: "docs/architecture/*", stream: 2}   # architecture v1 proposals (tech-pm), wbs/2.3-architecture-v1
+  - {glob: "prototype/*", stream: 2}           # prototype 1: its own api, web and compose (T022, PrototypePlan_v1), wbs/2.4-prototype-v1
   # 6 professor (the only LLM wrapper)
   - {glob: "kb/src/kb/llm.py", stream: 6}
   - {glob: "kb/tests/test_llm.py", stream: 6}

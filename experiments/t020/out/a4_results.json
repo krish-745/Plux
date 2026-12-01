@@ -1,0 +1,56 @@
+{
+ "experiment": "A4",
+ "stage": "adaptation",
+ "baseline": "local_patch",
+ "harness": "prototype_1 real_run (leaf truth), graph 4.2",
+ "arms": {
+  "local_patch": {
+   "complexity": 1,
+   "metrics": {
+    "churn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plan_valid": 1.0,
+    "override_honoured": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "ra4kt": {
+   "complexity": 2,
+   "metrics": {
+    "churn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plan_valid": 1.0,
+    "override_honoured": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "full_replan": {
+   "complexity": 1,
+   "metrics": {
+    "churn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plan_valid": 1.0,
+    "override_honoured": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  }
+ }
+}

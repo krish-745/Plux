@@ -1,0 +1,83 @@
+{
+ "experiment": "A6",
+ "stage": "adaptation",
+ "baseline": "str03",
+ "harness": "sim-1@47df556",
+ "arms": {
+  "engine_2of3": {
+   "complexity": 1,
+   "metrics": {
+    "struggle_lead_time": [
+     2.329,
+     2.409,
+     2.326
+    ],
+    "struggle_false_alarms": [
+     18.007,
+     17.814,
+     17.947
+    ]
+   }
+  },
+  "str03": {
+   "complexity": 1,
+   "metrics": {
+    "struggle_lead_time": [
+     6.903,
+     6.951,
+     6.701
+    ],
+    "struggle_false_alarms": [
+     7.072,
+     7.006,
+     7.045
+    ]
+   }
+  },
+  "str03_plus": {
+   "complexity": 2,
+   "metrics": {
+    "struggle_lead_time": [
+     6.897,
+     6.938,
+     6.683
+    ],
+    "struggle_false_alarms": [
+     7.452,
+     7.398,
+     7.453
+    ]
+   }
+  },
+  "wheel_spin": {
+   "complexity": 1,
+   "metrics": {
+    "struggle_lead_time": [
+     8.856,
+     9.076,
+     8.644
+    ],
+    "struggle_false_alarms": [
+     0.714,
+     0.802,
+     0.703
+    ]
+   }
+  },
+  "learned": {
+   "complexity": 3,
+   "metrics": {
+    "struggle_lead_time": [
+     13.894,
+     13.676,
+     13.241
+    ],
+    "struggle_false_alarms": [
+     0.497,
+     0.509,
+     0.48
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,112 @@
+"""Read the knowledge graph (tech-1's kg_* tables) for the prototype: items, courses, skills, notes, resources.
+
+Week items from the engine wrap a question id: `quiz_<question id>__<topic>` or `ex_<question id>__<topic>`.
+The payload for an unanswered item never carries the answer, the solution or the key.
+"""
+
+from __future__ import annotations
+
+import re
+from functools import lru_cache
+
+from prototype.api import db, sources
+from prototype.api.grading import Key, answer_text, parse_key
+
+def question_id(item_id: str) -> str:
+    """`quiz_q_csx06_..._1__kruskal_mst` -> `q_csx06_..._1`. A bare question id passes through."""
+    if "__" in item_id and item_id.startswith(("quiz_", "ex_")):
+        return item_id.split("_", 1)[1].rsplit("__", 1)[0]
+    return item_id
+
+
+_ROWS: dict[str, dict] | None = None
+
+
+def preload() -> int:
+    """Every question with its stem and key, held in memory (3,700 rows): an item lookup never waits on the DB."""
+    global _ROWS
+    with db.cursor() as cur:
+        cur.execute(
+            """SELECT q.id, q.format, q.question_text, q.difficulty, q.source, s.question_text AS stem_text,
+                      a.options, a.answer, a.solution
+               FROM kg_questions q
+               LEFT JOIN kg_questions s ON s.id = q.stem_id
+               LEFT JOIN kg_answers a ON a.question_id = q.id"""
+        )
+        _ROWS = {r["id"]: dict(r) for r in cur.fetchall()}
+    return len(_ROWS)
+
+
+def _row(qid: str) -> dict | None:
+    if _ROWS is None:
+        preload()
+    return _ROWS.get(qid)
+
+
+def key_for(qid: str) -> tuple[Key, dict] | None:
+    r = _row(qid)
+    if r is None or r["answer"] is None:
+        return None
+    return parse_key(r["format"], r["answer"], r["options"]), r
+
+
+@lru_cache(maxsize=8192)
+def _sources(qid: str) -> tuple:
+    return (sources.source_of(qid),)
+
+
+def item_public(item_id: str) -> dict | None:
+    """What the browser may see before answering."""
+    qid = question_id(item_id)
+    r = _row(qid)
+    if r is None:
+        return None
+    k = key_for(qid)
+    return {
+        "item_id": item_id,
+        "question_id": qid,
+        "format": r["format"],
+        "text": r["question_text"] or "",
+        "stem": r["stem_text"],
+        "options": r["options"] if r["format"] in ("mcq", "msq") else None,
+        "difficulty": r["difficulty"],
+        "source": r["source"],  # pyq | derived | tutorial | assignment
+        "gradable": bool(k and k[0].gradable),
+        "sources": list(_sources(qid)),  # R4: where the question came from (never the answer)
+    }
+
+
+def item_reveal(item_id: str) -> dict:
+    """The answer and worked solution, for after the student has answered (or asked to be shown)."""
+    qid = question_id(item_id)
+    k = key_for(qid)
+    if k is None:
+        return {"answer": None, "solution": None, "sources": list(_sources(qid))}
+    key, r = k
+    return {"answer": answer_text(key, r["options"], r["answer"]), "solution": r["solution"],
+            "sources": list(_sources(qid))}
+
+
+def solution_steps(item_id: str) -> list[str]:
+    """The stored solution, split into steps, for the hint ladder's stored rungs."""
+    sol = item_reveal(item_id).get("solution") or ""
+    parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+(?=[A-Z(])|\n+", sol) if p.strip()]
+    return parts
+
+
+@lru_cache(maxsize=1)
+def course_names() -> dict[str, dict]:
+    with db.cursor() as cur:
+        cur.execute("SELECT id, name, course_code, credits, semester, course_type FROM kg_courses")
+        return {r["course_code"] or r["id"]: dict(r) for r in cur.fetchall()}
+
+
+@lru_cache(maxsize=4096)
+def skill_name(skill_id: str) -> str:
+    with db.cursor() as cur:
+        cur.execute("SELECT name FROM kg_skills WHERE id = %s", (skill_id,))
+        r = cur.fetchone()
+    return r["name"] if r else skill_id.replace("_", " ")
+
+
+# skill_notes, skill_courses and find_skill moved to retrieve.py (R3, L7): they take a graph now.

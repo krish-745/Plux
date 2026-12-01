@@ -1,0 +1,15 @@
+# SAMPLE DATA: score is 0..1 (grades are grade points / 10)
+student_id,kind,skill_id,course_code,term,score,source
+stu-a,course_completed,,CS101,1,0.8,Transcript
+stu-a,course_completed,,MA101,1,0.7,Transcript
+stu-a,course_completed,,CS102,2,0.8,Transcript
+stu-a,quiz,S-FRONTEND,,,0.9,Diagnostic quiz
+stu-a,quiz,S-API,,,0.85,Diagnostic quiz
+stu-a,quiz,S-HTTP,,,0.8,Diagnostic quiz
+stu-a,claim,S-SQL,,,1.0,Onboarding claim
+stu-b,course_completed,,CS101,1,0.7,Transcript
+stu-b,course_completed,,MA101,1,0.6,Transcript
+stu-b,course_completed,,CS102,2,0.6,Transcript
+stu-b,course_completed,,CS201,3,0.6,Transcript
+stu-b,course_completed,,MA201,3,0.7,Transcript
+stu-b,course_completed,,CS203,4,0.65,Transcript

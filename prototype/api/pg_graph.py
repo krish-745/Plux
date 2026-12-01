@@ -1,0 +1,227 @@
+"""The planner's graph, read from the kg_* tables in Postgres (plan R8). Stream 5's planner is not edited.
+
+`load(programme)` returns what `experiments.kg.kglib.load(programme)` returns: {program, courses, nodes, edges},
+edge keys `from`/`to` (Postgres has `src`/`dst`). A `cs` programme (cse, aids) loads the `cs` graph plus the `common`
+part; `me` loads `me` plus `common`.
+
+What migration 009 covers: `elective_slots` (kg_programme_slots) and each course's L-T-P-C and summer flag.
+What it does not cover, and how this module fills the gap:
+- `base_source()` (SOURCE.json, the stream 4 commit the files came from): the tables hold no commit, so it says
+  "postgres" and counts the rows instead.
+- `program.program_name` and `department` (program.json): not in Postgres; a small table of the three programmes below.
+- topic nodes' `source` (syllabus or inferred): kg_skills has it, kg_topics doesn't, so topics get None.
+- `status` on question, note and goal nodes (proposed or approved): not in Postgres, so it is left out.
+- a topic's `course_id`: derived from part_of (the one course above it; the lowest id if a ref gives it several).
+Still on disk, and not covered by R8: `realdata.load_external` (kg/cs/ext and goals.json) and the cards sample.
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from decimal import Decimal
+
+from prototype.api import db
+
+PROGRAMMES = {  # program.json minus semesters and electives (not in Postgres)
+    "cse": ("B.Tech in Computer Science and Engineering", "Computer Science and Engineering", "cs"),
+    "aids": ("B.Tech in Artificial Intelligence and Data Science", "Computer Science and Engineering", "cs"),
+    "me": ("B.Tech in Mechanical Engineering", "Mechanical Engineering", "me"),
+}
+SHARED = "common"
+WEIGHTED = ("tests", "covers", "needs")  # the edge types whose graph.json edge carries `w`
+
+
+def _num(x):
+    """Decimal or float to the int or float JSON would hold: 10 not 10.0, 2.5 as 2.5."""
+    if x is None:
+        return None
+    f = float(x)
+    return int(f) if f == int(f) else f
+
+
+def _rows(conn, sql, args=()):
+    with conn.cursor() as cur:
+        cur.execute(sql, args)
+        return cur.fetchall()
+
+
+def load(programme: str, conn=None) -> dict:
+    """The graph for one programme. `conn` is an open psycopg connection with dict rows; default is the app's."""
+    if conn is None:
+        with db.cursor() as cur:
+            return load(programme, cur.connection)
+    if programme not in PROGRAMMES:
+        raise KeyError(f"unknown programme {programme!r}: {sorted(PROGRAMMES)}")
+    name, dept, main = PROGRAMMES[programme]
+    graphs = [main, SHARED]
+
+    courses = _rows(
+        conn,
+        "SELECT id, name, course_type, semester, ltpc, credits, summer FROM kg_courses "
+        "WHERE %s = ANY(programmes) AND course_type <> 'External' ORDER BY semester, id", (programme,))
+    out_courses = []
+    for c in courses:
+        d = {"course_id": c["id"], "course_name": c["name"], "course_type": c["course_type"],
+             "semester": c["semester"], "ltpc": c["ltpc"], "credits": _num(c["credits"])}
+        if c["summer"]:
+            d["summer"] = True
+        out_courses.append(d)
+    wanted = {c["course_id"] for c in out_courses}
+
+    # every part_of edge of the two graphs: walk down from the programme's courses
+    raw = _rows(
+        conn,
+        "SELECT e.src, e.dst, e.type, e.w FROM kg_edges e JOIN kg_nodes n ON n.id = e.src "
+        "WHERE n.graph = ANY(%s) AND e.type <> 'same_as' ORDER BY e.id", (graphs,))
+    kids = defaultdict(list)
+    for e in raw:
+        if e["type"] == "part_of":
+            kids[e["dst"]].append(e["src"])
+    seen, stack = set(), list(wanted)
+    while stack:
+        for k in kids.get(stack.pop(), ()):
+            if k not in seen:
+                seen.add(k)
+                stack.append(k)
+
+    # the one course above each skill-tree node: skills carry it (009); topics get it from part_of
+    skill_rows = {r["id"]: r for r in _rows(
+        conn, "SELECT n.id, s.name, s.source, s.course_id, true AS leaf FROM kg_skills s JOIN kg_nodes n ON n.id = s.id "
+        "WHERE n.graph = ANY(%s) UNION ALL "
+        "SELECT n.id, t.name, NULL, NULL, false FROM kg_topics t JOIN kg_nodes n ON n.id = t.id "
+        "WHERE n.graph = ANY(%s) AND t.kind = 'topic'", (graphs, graphs))}
+    parents = defaultdict(list)
+    for e in raw:
+        if e["type"] == "part_of":
+            parents[e["src"]].append(e["dst"])
+    memo: dict[str, set] = {}
+
+    def up(i):
+        if i in memo:
+            return memo[i]
+        memo[i] = set()
+        acc = set()
+        for p in parents.get(i, ()):
+            acc |= {p} if p in wanted else up(p)
+        memo[i] = acc
+        return acc
+
+    nodes = []
+    for i in sorted(seen):
+        r = skill_rows.get(i)
+        if r is None:
+            continue
+        cid = r["course_id"] or (min(up(i)) if up(i) else None)
+        nodes.append({"id": i, "name": r["name"], "source": r["source"], "course_id": cid, "is_leaf": r["leaf"]})
+
+    # questions and notes of the programme's courses: a document's course_code names the course; a derived question
+    # takes its note's
+    for q in _rows(
+        conn,
+        "SELECT q.id, q.source, q.format, s.marks, COALESCE(d.course_code, dn.course_code) AS course_id "
+        "FROM kg_questions q JOIN kg_nodes n ON n.id = q.id "
+        "LEFT JOIN kg_question_sources s ON s.question_id = q.id LEFT JOIN documents d ON d.id = s.document_id "
+        "LEFT JOIN kg_edges de ON de.src = q.id AND de.type = 'derived_from' "
+        "LEFT JOIN kg_notes nn ON nn.id = de.dst LEFT JOIN documents dn ON dn.id = nn.document_id "
+        "WHERE q.kind = 'question' AND n.graph = ANY(%s) ORDER BY q.id", (graphs,)):
+        if q["course_id"] in wanted:
+            nodes.append({"id": q["id"], "type": "question", "course_id": q["course_id"], "source_kind": q["source"],
+                          "format": q["format"], "marks": _num(q["marks"])})
+    for n in _rows(
+        conn,
+        "SELECT k.id, k.name, d.course_code AS course_id FROM kg_notes k JOIN kg_nodes n ON n.id = k.id "
+        "JOIN documents d ON d.id = k.document_id WHERE n.graph = ANY(%s) ORDER BY k.id", (graphs,)):
+        if n["course_id"] in wanted:
+            nodes.append({"id": n["id"], "type": "note", "course_id": n["course_id"], "title": n["name"]})
+    for g in _rows(
+        conn,
+        "SELECT k.id, k.name FROM kg_goals k JOIN kg_nodes n ON n.id = k.id WHERE n.graph = %s ORDER BY k.id", (main,)):
+        nodes.append({"id": g["id"], "type": "goal", "name": g["name"]})
+
+    ids = {n["id"] for n in nodes}
+    edges = []
+    for e in raw:
+        if e["src"] in ids and (e["dst"] in ids or e["dst"] in wanted):
+            d = {"from": e["src"], "type": e["type"], "to": e["dst"]}
+            if e["type"] in WEIGHTED:
+                d["w"] = round(float(e["w"]), 4)
+            edges.append(d)
+    # graph.json's order, which ties in the planner can follow: part_of and requires by (from, to), then the item
+    # edges (stable), then each goal's `needs` by weight, heaviest first, then id
+    rank = {"part_of": 0, "requires": 1, "tests": 2, "derived_from": 2, "covers": 3, "needs": 4}
+    edges.sort(key=lambda e: (rank[e["type"]], e["from"], e["to"]) if e["type"] in ("part_of", "requires")
+               else (rank[e["type"]], e["from"], -e["w"], e["to"]) if e["type"] == "needs" else (rank[e["type"]],))
+    return {"program": {"program_id": programme, "program_name": name, "department": dept},
+            "courses": out_courses, "nodes": nodes, "edges": edges}
+
+
+def elective_slots(programme: str, conn=None) -> dict[str, str]:
+    """course code -> elective slot (DE-I ...), from kg_programme_slots; what realdata.elective_slots reads from program.json."""
+    sql = "SELECT slot, course_id FROM kg_programme_slots WHERE programme = %s ORDER BY slot, course_id"
+    if conn is None:
+        with db.cursor() as cur:
+            cur.execute(sql, (programme,))
+            rows = cur.fetchall()
+    else:
+        rows = _rows(conn, sql, (programme,))
+    return {r["course_id"]: r["slot"] for r in rows}
+
+
+def base_source(conn=None) -> dict:
+    """Stand-in for kglib.base_source(): Postgres holds no commit, so name the source and count its nodes."""
+    sql = "SELECT graph, count(*) AS n FROM kg_nodes GROUP BY graph ORDER BY graph"
+    if conn is None:
+        with db.cursor() as cur:
+            cur.execute(sql)
+            rows = cur.fetchall()
+    else:
+        rows = _rows(conn, sql)
+    return {"commit": "postgres", "ref": "kg_* tables", "nodes": {r["graph"]: r["n"] for r in rows}}
+
+
+ALSO = ("me",)  # programmes merged into the planner graph beside the main one, each student held to its own (programmes.py)
+
+
+def merge(main: dict, other: dict) -> dict:
+    """Two programme graphs as one: courses, nodes and edges unioned (the shared `common` graph appears in both)."""
+    out = {**main, "courses": list(main["courses"]), "nodes": list(main["nodes"]), "edges": list(main["edges"])}
+    have_c = {c["course_id"] for c in out["courses"]}
+    have_n = {n["id"] for n in out["nodes"]}
+    have_e = {(e["from"], e["to"], e["type"]) for e in out["edges"]}
+    out["courses"] += [c for c in other["courses"] if c["course_id"] not in have_c]
+    out["nodes"] += [n for n in other["nodes"] if n["id"] not in have_n]
+    out["edges"] += [e for e in other["edges"] if (e["from"], e["to"], e["type"]) not in have_e]
+    return out
+
+
+def course_programmes(conn=None) -> dict[str, list[str]]:
+    sql = "SELECT id, programmes FROM kg_courses WHERE course_type <> 'External'"
+    if conn is None:
+        with db.cursor() as cur:
+            cur.execute(sql)
+            rows = cur.fetchall()
+    else:
+        rows = _rows(conn, sql)
+    return {r["id"]: list(r["programmes"] or []) for r in rows}
+
+
+def make_world(program: str = "cse", goals_from: str = "kg", conn=None, also=ALSO):
+    """real_run.make_world with the graph and the elective slots from Postgres. Returns (KnowledgeGraph, card leaves).
+    `also`: further programmes whose curricula join the graph (Mechanical), each student planned against their own."""
+    from experiments.prototype_1 import realdata as R
+    from experiments.prototype_1.graph import KnowledgeGraph
+    from prototype.api import goal_graphs
+
+    g = load(program, conn)
+    slots = elective_slots(program, conn)
+    for p in also:
+        g = merge(g, load(p, conn))
+        slots = {**elective_slots(p, conn), **slots}
+    cards = R.load_cards()
+    idx = R.GraphIndex(g)
+    c2l = R.card_leaves(cards, idx)
+    seed = R.build_seed(g, cards, goals_from, slots=slots)
+    if also:
+        seed["course_programmes"] = course_programmes(conn)
+        seed["programmes_loaded"] = [program, *also]
+    return KnowledgeGraph(goal_graphs.merge_into(seed)), c2l  # founder and design goals' outside material
