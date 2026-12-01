@@ -471,8 +471,30 @@ def load_seed(conn, path=SEED, reset=False, only=None):
     for g in graphs:
         _clear(conn, False, g)
         counts[g] = _load_block(conn, blocks[g])
+    stamp(conn, graphs, path)
     conn.commit()
     return counts
+
+
+def stamp(conn, graphs, path=SEED):
+    """Bank trust (R-026, R-039, kb/migrations/019), worked out from the seed files and the gates, never stored in the
+    seed. bank_version is set only when the seed is the one the latest release was cut from."""
+    import release
+    version, last = release.latest()
+    m = json.loads(last.read_text(encoding="utf-8")) if last else {}
+    if m.get("bank_sha") != release.bank_sha(sorted(p.name for p in path.iterdir() if p.is_dir()), path):
+        version = None
+    raw = {it["id"]: it["difficulty_raw"] for p in sorted(BANK.glob("*.jsonl"))
+           for it in map(json.loads, p.read_text(encoding="utf-8").splitlines())}
+    found = [(tier, "needs_figure" in fails, version, raw.get(q["id"]), q["id"])
+             for g in graphs for q, fails, _, _, tier in release.judge(g, path)]
+    with conn.cursor() as cur:
+        cur.executemany("UPDATE kg_questions SET trust = %s, needs_figure = %s, bank_version = %s, raw_difficulty = %s"
+                        " WHERE id = %s", found)
+    if version is not None:
+        conn.execute("INSERT INTO bank_releases (version, sha, manifest) VALUES (%s, %s, %s) ON CONFLICT (version)"
+                     " DO UPDATE SET sha = EXCLUDED.sha, manifest = EXCLUDED.manifest, loaded_at = now()",
+                     (version, m["bank_sha"], json.dumps(m)))
 
 
 def _clear_uploads(conn, graphs):

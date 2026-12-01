@@ -181,7 +181,7 @@
   },
   "n_mex04_699a1f_ef3f23f0_d1": {
     "nudge": "Consider the assumptions of classical mechanics.",
-    "step": "Compare how Newtonian space, time, and mass are treated with the alternatives offered."
+    "step": "For each listed quantity, ask whether Newtonian theory takes it as given for every observer or defines it through other quantities."
   },
   "n_mex04_699a1f_f662c2e7_d1": {
     "nudge": "Draw the closed force triangle.",
