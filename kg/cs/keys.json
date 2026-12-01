@@ -9048,5 +9048,1867 @@
   ],
   "agreed": "2026-12-01",
   "matches": "stored key"
+ },
+ "q_csx03_quiz2011_434010_a6": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "743b68f0eb7d45eca7378e1e45eeefbd35ccca77a60939fbe3bed249c0a2fb7b",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "q_csx06_ese_d3b95f_18": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "804109fe360ac7302684d50eacaead66d1c43bcf9068a44ae9c69c572ee10814",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "q_csx06_ese_e6af58_10": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "3fe22edc16dc9dd25873d70dd501ac413dd49b674a84daebb39597a299ce5549",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "q_csx06_ese_e6af58_11": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "7c94bca7c50646deeb551ddd8816cb909bc59d73ddecb146956a479d13862d4c",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "q_csx06_ese_e6af58_3": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "9b5ac28ae26f5ffe629a7b085a6e35b2a0845b92e35e124eb9b1a16c118f733c",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "q_csx06_ese_e6af58_9": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "c53111709bcddd804156494b8826d0b3bae5754858a2c3443df9159dc6281802",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "q_csx09_mse2013_d80f30_2_a": {
+  "gate": "G3",
+  "format": "numeric",
+  "answer": "5",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "3d34b9d098a024546e4e12ba2ad803b4bd36d311f05ccf94caa0d40a2f9e5093",
+  "blind_answers": [
+   "5",
+   "5"
+  ]
+ },
+ "q_csx10_mse_08ea04_a1": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "ffb8196ab0195a060bb16bf809cd8c81d2e409cfd85f7aea389e2762cfd95cdb",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "q_csx11_mse_950b79_a12": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "4dc476f1c68721ab8088f68331fb03cc8eb761326049362b572d9a88f5d94616",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "q_csx11_mse_950b79_a6": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "e56659afab75cc4a269fde6412f5b96e4f600ec5a3c05ba84b6ef3c1d9ce8a91",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "q_csx11_mse_950b79_a7": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "50da4f0b9ca20c41587a020d689d3f84b96ac10129a076332f568f4b6ccf1894",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "q_csx16_mse_2758d1_1_iv": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "959f8a8eaf78c88cc52d115d7ea17de503a1810e4a301207a111b73be0b3873f",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "q_csx16_mse_2758d1_1_viii": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "aad08e57e37c8af3daf14157dece4d3b10ffe3795d1810290bf0e15218805211",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_cap_theorem_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "69c52fdea2491b9c1bc50e6f8fb57ba21b2d88f0d354fc4d4ee316664bd2ba53",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_cap_theorem_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "a7d0fe2384e26f5c5ab2f63b978abe54dc4b440b9491e5cd7250d31633f32877",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_cap_theorem_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "be1edcd60031327705c7c17a31f0167b35e86625f78a3244f37d884465fe6df8",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_coding_standards_reviews_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "69b9a20d23550bf631c0fae3c6349a72ba6bf30a4c2dfc7e5526f5c007dd0c92",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_coding_standards_reviews_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "ed75c4e93a9ebf332607d7c304439aa1888d0304a048de4b77bbebad43610767",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_coding_standards_reviews_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "b4f6f52f3bae8cd7afa05de6666757d0c9a79d8af46419f63018040f7da210a9",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_containers_docker_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "b856ee1521b7899950ef3ea95dccaac74471770543c5b42baab1299567e58121",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_containers_docker_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "3c465b10f51a21ec4333246cc3dbc6e2087b630f4ab3968cad4db07467ca8dc7",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_factory_pattern_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "12a417a8945b317062def3ae4f94437528625d8c5ad70796e2f1181e55f0048e",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_factory_pattern_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "0909f5ac50e02e96c37acb699b34847e39e666c351b17e156cadf950cfe2a227",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_factory_pattern_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "4e3b3bcc134b7f8c862a14b485c2bf5e32494826da351d9e1385269126a62cf8",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_kafka_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "d6945483a113d7ed88c501ee726df97af2dbc1d76dd62e43ac01189871b34d2b",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_kafka_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "7cd90037424e86a427cb8fe54bef23cf37c076a0e43d901fcb263141ba67e9c1",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_kafka_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "bfd3a9b762dd7fcc463b10c92f0b49d12384229973beb1fbf3d125e55484884e",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_multimodal_models_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "0925e26b058d513c5ae335f91865e4eba9acf3323e4b4285393c68e0e2f79b06",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_multimodal_models_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "2e4228a75444af6eef4ba6d20f2a3627eeec7f7fd9760f5c4c01b8dc0a5ea734",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_observer_pattern_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "f04679a7eb1c4ef6be09887f3d5b56f08f02617b30c942ed202326e2977cc1df",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_observer_pattern_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "c15ec9275e441b7c531a951df62abedf361304f36566c3c5b4b5f2f5a4ed7631",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_observer_pattern_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "0293b40bdb1b1649f99d7d957f7a15ad34a4060505dc2c65c90790015c872e88",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_positional_encoding_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "139a54bef13e62e17af6657d5f05f6fe4dc428ea2da95938c352b0bfe81cfabe",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_positional_encoding_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "16d503cb1f1921cc89ebeb33d0e3cdf1ecd6b26646023d61ed3221dc67ed4266",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_question_answering_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "65e3ae474ece6e4a0192a94ce82897dac051fbda06ac0d2fd800760ed55000fe",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_question_answering_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "29f1169e9a59afdc0fd505dc97f50c03ed56d203625ef2f518ca5fea3e43ce47",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_question_answering_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "8dd89a32841a9c6b092154582f55d923e7db7f3730f602719ff6a5c45b2806bc",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_retrieval_augmented_generation_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "e5c6074dc305cb023d8faf848607b26e0424258031219ea67236e3eddb202db2",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_retrieval_augmented_generation_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "dfb98eaabd37fa01e32bb028986a0f6082ad49ada3b327dcb7e7f420a052d492",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_retrieval_augmented_generation_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "fdbb8a143e0b62161c9e24c9c0c2a742fc12762715e01650f330a90f3044bded",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_singleton_pattern_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "d8488daec3f2f1837ab49b2f4de6afe895cac50b7e2f0c3796d81a5b1cf58f7d",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_singleton_pattern_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "9b45e98c8364a50d7d88039fb9301c3108765bcfe9d80f4892ffa971efa99d68",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_singleton_pattern_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "872d84da47bf6090051b435d09cae0ec31a14130ade18f23b2d0387f59f90a4e",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_unix_filesystem_basics_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "19e05a7802acdad766260d22f88b0a49f8da578f7e46237b21f77d3cb129357e",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_unix_filesystem_basics_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "cc3fc82090f0771ffddb37f6a0c182d5dca708af7a2bdad087cea3043426aa5a",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_unix_filesystem_basics_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "9ca3bb6613e66c6ad8d15f6d3fa6b13d2c6565f3d0b727dd2db518d61d02163c",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_ad_click_prediction_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "b404534f74373e20c820a35e401f8bee282fa92764e5f05306259e72143ed56b",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_agent_frameworks_langchain_llamaindex_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "73c428efc671e06fa91f70567daeef00ef7925ab5124896d52a9abf05ddc53a2",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_annotation_tools_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "9a1e9e068d499c822f5ac0c200c3bb4b594ec01c479ffa39d562e67cf2425c03",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_apis_rest_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "523f47f8feeb75251c7e7cc404e8e2390ff5d39b4d4782219ff708eef7d7c028",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_apis_rest_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "87ee1c369632ea91da314ac5146b69204328e663dd8d1dbe7047799df40977c9",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_apis_rest_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "4f607bae66f88e3fccdc0b78552e44fcea5f4e611635616681d349df65a99365",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_auth_jwt_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "1914918fabe99c1ace29ed80e4b893048a08a3ffc1b907718399f2137efb6b09",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_auth_jwt_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "8dcc26691f782dd1803296d7112bbe5962774abacd62d9d6b89a4280326558bf",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_x_auth_jwt_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "de73876e776d27d5147cb409c30b18a415ad287f09ff6f8bbc22c3aabc6f4851",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_auth_security_rbac_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "ebf701de9e857df4bc5d046b1f03a88bcd528a07a0bb41f43c4fd42485f60d53",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_auth_security_rbac_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "ec557fb14085804034d950f5122e9cc23385f107457b1f319338e42d0a05b7ce",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_x_auth_security_rbac_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "f6b69dc43c11978b9a8f4f4e42ec8bccca06056881717fc034dee70d8e098fd7",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_x_blue_green_deploys_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "86570547aaa4f3e8beb4b97b846c1b177ee81764f13b81bbfea6001c32a46e00",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_blue_green_deploys_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "28d1b1dbdf888a460e78ecdc091dbcfb38a19e4ba77361eee8390edea0bc3702",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_x_blue_green_deploys_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "ade2c4f79b6c0273baa4bf53da10a066f11d92b05b2bef7056313e00bb49731f",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_component_lifecycle_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "f3a1c335542fc5e45e5831199829c3bcf1e58fc10be173aeba9fc3c8d8fc221f",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_x_component_lifecycle_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "951ebe66b993e17b31023659c119592b811288fa20bae329523cb6ec7131d292",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_component_lifecycle_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "fa35b7157a5b7cdd28f94fadf5cd3e575fa373a2aa6d827fefc1c6941e5a0ae4",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_css_flexbox_grid_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "98bdffd0c9a976acbc768d90b5b5c1805ecb6c94df199d1e874ac9b4d48457e0",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_css_flexbox_grid_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "0aea4f628b48033e03e4fdbc1ee8c703d10411f8f6bab7042d66134d39d98272",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_x_css_flexbox_grid_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "5ff0f3eb73c70e2508ffb2fd20423e471fea318ce54e765ef7dfcbf558cb2f58",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_data_collection_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "cf696000d8d53c8617fe3a03256494c194c69efca55cfe9f1703795963aedfff",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_data_structures_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "4732b1e15cf6258c5a84c95552fa4928e21435d5febc1490c61378090a86dcfe",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_x_data_structures_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "966e2793ecd95272167df6cd2309becdc81c444284764959be1b3a780d7535c1",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_data_structures_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "34a78e8c77e532f1099d70d86a07d18b0977dd0fd3dedcf2f6fa1110ecb53f65",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_dom_manipulation_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "244c0b245b491e1e8416bc655be66fb6c6c4e09b8a7e4888d23afcc26b284ac8",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_dom_manipulation_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "0fc8908acd3d33c9a6bf6d06ea053ea1d600c1e92a5b88050b9ca97ba9a041fc",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_dom_manipulation_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "29593746e777f0c9b390f9fc3e497724e3ccda76288a308bf586fd72bb6138dd",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_feature_importance_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "6f44ecef5e278f524e2fa5e7579f277415be16151bdfcb96d0d9f02b0ab19e8b",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_github_actions_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "48b31ab3fe7f5103ef3dd301ecea6a308e7d4bc973bf0ad3647fcc92c864b77e",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_github_actions_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "aee90f1c425634f3871ccbc7a80f3f42fb619dab6055409eb1ee5209b7ceff0c",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_x_github_actions_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "f615961ca272b8b840a8fe06fa9cd120aaa23433666a83a8c67526a928a0305e",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_html_semantics_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "7329ac9d6e48326f1af3310748a680e8dd6d2473d24dda0f2253fcef08b6bfc5",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_html_semantics_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "aeabcab2ff95930a91ce178fd35cffef02f1024fdc46017ef61c69ccb7a9385d",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_html_semantics_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "f2fc4a79d07a973ecb63a0661f6ca1779dd246e5938376ff143fdf75f36f8814",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_inference_optimization_vllm_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "afdfe42bfaf9e1cc92bb5a070d79e59711f2112837e2efd0d489636f8ada8c74",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_instruction_tuning_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "1fbeeb3aeb7793af7e92f6a84d21339b947a79ab853fa9fa5b9624b216145e91",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_javascript_and_dom_events_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "fa79337f69f241479db11618cb870ba55d809e0d54aafbd060dc90b98d5907c7",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_javascript_and_dom_events_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "2b8ef4f08b550b4606e922ba3daaafac681e5c1dc15ba5d008e88580eccdb7fe",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_javascript_and_dom_events_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "61c744f1c1dfbfc945562e99bad5a819513c4a5cef3c8c6ba515b3ed29bfccc4",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_llm_evaluation_benchmarks_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "0887c6071d8df911266dd4c24a08be1eec1321ba5eb4400e126ddb04befa73fa",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_model_choice_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "9593decbb59955f796efa190bd0f76f4e666e71ead9954f1b8df33ab34bdd95b",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_model_serving_fastapi_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "a56c861bb12674f5785a8c3191720eef297339c281534c006d0c1b2a5ca394ee",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_model_serving_fastapi_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "dcb3b383b3469080d18d5dd0227f9d90bb96535c8ab1055a691be60dd4acef1d",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_monitoring_prometheus_grafana_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "0bd31a4a7870d26cfef47565883a62b25c1b07e03c1dfc7d6e70595ad4616de0",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_x_monitoring_prometheus_grafana_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "2b07baac8afc5daa43263ba2d37c753ff0a38bf558fd5a3b204c7fe392820bb1",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_monitoring_prometheus_grafana_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "c515e71639dfc998400469b27b808fab9a956ed987e3d02d365a4ef2ae4f1e7e",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_x_node_js_express_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "a9e92f32830acd95cc259137ee4447196d36429af2c381fe40e6b72c645b09c8",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_node_js_express_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "9be1eede93abd1673a93b2d3f54d62e493441c5dc126f59b797ec8daaf74b6d4",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_node_js_express_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "ab7df90a55fa29ab98c2815ba3809e7db33ad78ed12ecbbf1779c15a27e0b43d",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_x_normalization_1nf_bcnf_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "73b7cb8ea503dcca468d41e85a799eacbf012afffb37a3e109fa3e45f1bc6359",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_normalization_1nf_bcnf_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "2dbd571e055af50677a15e1f3d6950243b2d2f2b582fb6158ad6d5fd29aa934f",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_normalization_1nf_bcnf_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "94f91e4258348458efd54c595a5d0b4ae86bfcf5c1b45ccbae5c1ea352b541d5",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_oop_principles_encapsulation_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "089465eba24e0ee05b70377bcd676df938da88fd04514fee2479f11ad75bffd3",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_oop_principles_encapsulation_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "8181b0f795bb3af5ed1e6eb29c33feb1843c1136c89f8a0c6876afeada833a0b",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_oop_principles_encapsulation_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "6d3437e3396a12275cd5003c7682ba10f4096f4d3efad6b12a0f9c031f02ae95",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_oop_principles_inheritance_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "75b3e9339635f8f7d2916b53279ad944f313bf7c1920e716c473b0ceb2fd93c4",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_x_oop_principles_inheritance_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "724974c7c81b4e43c85099b36d2074ddd80a46a456c23efcf32e0f10c60a5f99",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_x_oop_principles_inheritance_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "aeffd96088d6a963fbd592dca0d8c3a26fdcf7de829023628ba0af36257ff662",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_pattern_recognition_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "a4f384138c67a107da593fb2d389fb15f2f6d30ddbffc322cc8476440cb2b2c4",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_pattern_recognition_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "a92f1ed2681c0f99d76f4ef00ca196de2716aefd57fe80ae4bb433fc405d8958",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_x_pattern_recognition_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "bae3e7ee63a271828b58825496a4de0ad41a4517ebcdf89f004f2a6fe13fbd78",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_process_documentation_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "00303d91da7f8e703629c19a99074b3d68aa2f5ac4958846120e8daad980730e",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_process_documentation_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "80785bf8f6276223ae567eae474a65c313ab99e22d68e604728d883c60df271f",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_process_documentation_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "c1297e5bd51f3f2c4be466c1e094ef8e9392c10c0b8360917714a8164d9bb8bf",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_race_conditions_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "cf7e5f5643bb6e0548e859c436e67d1211cef81b1e70be69dc9858f573e5a0bd",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_x_race_conditions_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "d52322999338b0403e86d2330d1e0e97e493958fc21f588367893e0562ff2724",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_race_conditions_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "2fb44f28d3bb46606dd3ebae77f913df9ee30d734b93af0a25460e334a8d2bb4",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_react_next_js_hooks_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "f982e3d510f810e4c996f329fb7fbd1f21f90de911d02701db9f2836e04d700f",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_react_next_js_hooks_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "596b6f4fb6390f9e875a56e277cc1b2ac27da3b963d84423091e060c49fe4b77",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_react_next_js_hooks_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "ac4a01c8ce0e53c6eed23fed6be37138ee8a3f7c458427cfc734f2d9f4b31c03",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_requirement_gathering_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "8ff17b2e9a0ec55be394b300487fe10e79dcc60acc03832303bc24bad03a64fe",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_requirement_gathering_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "e8efab482393df6d268b5b401c9c4555ac787132fa4ac966c8cdfaec6a87427b",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_x_requirement_gathering_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "b74408f2db250b083fad5ad92b9fa593c9f5009ae9d2dffc0d5aee6a9d47cd05",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_scikit_learn_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "6d4039e4541edf2139fa7c9c52d6c0728c97fc16a6897d2745e55305427e599e",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_x_solid_srp_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "fdca90cf406d88640513a79c14b8130802554ab3d7629a21b0d6c8e3d66dc27a",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_solid_srp_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "8fb3e767e3764fdad935a41401167e85f347c3e6d210ac024d8dd7aed8a05095",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_solid_srp_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "55812d453490c9ff67bbede33f5a071d263215723372d572db8f2a9988b0d161",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_testing_integration_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "80c0890e2db9e81b58aeb42e52aa644f370fff455374ddc5e5a3f4688624f9e7",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_testing_integration_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "ae2c6b24aea8d0da7705f526c2aa4e54abe5fc59f6571dbf8e79fa4e82c36786",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_testing_integration_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "4e6ff746021a282eb535390c49f1a74d384a2d21b3e273f5db9aaf7e0f9b003a",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_testing_tdd_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "7f423380a05ee07e413e103a620c274a4cf09ad2fef5c7974268bdc4996f6d95",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_testing_tdd_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "d57352790fbf55d6808170e6060b8bd01bc13a91d2539eb4cff1bb1fee26ff28",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "g_priority_remaining_x_testing_tdd_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "c1d6e31463df64f558334e32231ae731b48c7079688178b0b722f3d1a3e195ed",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "g_priority_remaining_x_trade_offs_02": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "28270a170562cdd71453683a5c7befa1010b6825a5e5052b125458d98e71cd75",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "g_priority_remaining_x_trade_offs_04": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "33b9cd1eaf264dccb1a78a6cfae5fb02feaf8e3465f78a85e9dd35696060ec73",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "g_priority_remaining_x_trade_offs_06": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "Codex blind solver 1",
+   "Codex blind solver 2"
+  ],
+  "prompt_sha256": "37be8f50b9214de6ebf38ad29f8a9d9db45e1cf36c0dd3ae691085dfb9f2fb29",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
  }
 }

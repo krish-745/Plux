@@ -503,14 +503,17 @@ def load_new_course_notes(conn, path=SEED):
 
 
 
-def load_priority_bank_batch(conn, path=SEED):
-    """Upgrade a v34 bank to v35 by adding the two priority question families."""
+def load_priority_bank_batch(conn, path=SEED, *, version=35):
+    """Apply an additive priority-bank release to its pinned predecessor."""
     import release
 
-    previous_version, version = 34, 35
+    families = {35: ("priority_software", "priority_ai"), 37: ("priority_remaining",)}[version]
+    previous_version = version - 1
     previous = _json(release.OUT / f"bank_v{previous_version}.json")
     manifest = _json(release.OUT / f"bank_v{version}.json")
-    if not manifest or manifest["bank_sha"] != release.bank_sha(
+    _, latest_path = release.latest()
+    latest = _json(latest_path)
+    if not manifest or latest["bank_sha"] != release.bank_sha(
         sorted(folder.name for folder in path.iterdir() if folder.is_dir()), path
     ):
         return 0
@@ -523,13 +526,13 @@ def load_priority_bank_batch(conn, path=SEED):
     if not prior_bank:
         return 0
 
-    prefixes = ("g_priority_software_", "g_priority_ai_")
+    prefixes = tuple(f"g_{family}_" for family in families)
     questions = {
         q["id"]: q for q in release.read("cs", "kg_questions", path) if q["id"].startswith(prefixes)
     }
     new_ids = set(manifest["bands"]) - set(previous["bands"])
     if not questions or questions.keys() != new_ids:
-        raise ValueError("v35 bank additions differ from the packaged priority batch")
+        raise ValueError(f"v{version} additions differ from the packaged priority batch")
     existing = dict(conn.execute(
         "SELECT id, bank_version FROM kg_questions WHERE id = ANY(%s)", (sorted(new_ids),)
     ))
@@ -541,7 +544,7 @@ def load_priority_bank_batch(conn, path=SEED):
             record_bank_release(conn, version, manifest)
         return 0
     if conn.execute("SELECT 1 FROM kg_nodes WHERE id = ANY(%s)", (sorted(new_ids),)).fetchone():
-        raise ValueError("a priority question ID already exists in the pre-v35 database")
+        raise ValueError(f"a priority question ID already exists in the pre-v{version} database")
 
     folder = path / "cs"
     rows = {
@@ -555,7 +558,7 @@ def load_priority_bank_batch(conn, path=SEED):
                 for table, _, cols in SEED_TABLES if table in rows]
     _load_block(conn, sections)
 
-    raw = {item["id"]: item["difficulty_raw"] for family in ("priority_software", "priority_ai")
+    raw = {item["id"]: item["difficulty_raw"] for family in families
            for item in map(json.loads, (BANK / f"{family}.jsonl").read_text(encoding="utf-8").splitlines())}
     checked = {q["id"] for q, fails, _, _, tier in release.judge("cs", path)
                if q["id"] in new_ids and not fails and tier == "machine-checked"}
@@ -593,6 +596,114 @@ def apply_g3_quarantine(conn):
                     (old, previous["bank_sha"], old)).fetchone():
         conn.execute("UPDATE kg_questions SET bank_version = %s WHERE bank_version = %s", (new, old))
         record_bank_release(conn, new, current)
+
+
+def apply_pyq_review(conn, path=SEED):
+    """Apply the v36 trust and figure decisions to matching v35 rows."""
+    import release
+    from g1_shape import PYQ_CONTEXT_REVIEW, context_fingerprint
+
+    old, new = 35, 36
+    previous = _json(release.OUT / f"bank_v{old}.json")
+    current = _json(release.OUT / f"bank_v{new}.json")
+    if not current or not conn.execute(
+        """SELECT 1 FROM bank_releases WHERE version = %s AND sha = %s
+           AND EXISTS (SELECT 1 FROM kg_questions WHERE bank_version = %s) FOR UPDATE""",
+        (old, previous["bank_sha"], old),
+    ).fetchone():
+        return
+    if not path.is_dir():
+        return
+    graphs = sorted(folder.name for folder in path.iterdir() if folder.is_dir())
+    _, latest_path = release.latest()
+    if release.bank_sha(graphs, path) != _json(latest_path)["bank_sha"]:
+        return
+
+    fixes = _json(HERE / "gates" / "pyq_key_normalizations.json")
+    for item_id, evidence in fixes.items():
+        conn.execute(
+            """UPDATE kg_answers a SET answer = %s
+               FROM kg_questions q
+               WHERE a.question_id = q.id AND q.id = %s AND q.bank_version = %s
+                 AND q.source = 'pyq' AND q.format = 'numeric' AND q.trust = 'proposed'
+                 AND a.answer = %s""",
+            (evidence["normalized"], item_id, old, evidence["previous"]),
+        )
+
+    verified = set(current["g3_receipts"]["prompt_bound_item_ids"])
+    context = set(current["context_reviewed_item_ids"])
+    review = verified | context
+    changed = 0
+    for graph in SEED_ORDER:
+        questions = {q["id"]: q for q in release.read(graph, "kg_questions", path)}
+        ids = review & questions.keys()
+        if not ids:
+            continue
+        answers = {a["question_id"]: a for a in release.read(graph, "kg_answers", path)}
+        for item_id in sorted(ids):
+            question = questions[item_id]
+            answer = answers.get(item_id, {})
+            stem_id = question.get("stem_id")
+            stem_text = questions.get(stem_id, {}).get("question_text")
+            promote = item_id in verified
+            clear_figure = item_id in context
+            new_text = question["question_text"]
+            old_text = new_text
+            previous_digest = PYQ_CONTEXT_REVIEW.get(item_id, {}).get("previous_context_sha256")
+            if clear_figure and previous_digest:
+                prior = conn.execute(
+                    "SELECT question_text FROM kg_questions WHERE id = %s AND bank_version = %s FOR UPDATE",
+                    (item_id, old),
+                ).fetchone()
+                if prior and context_fingerprint(prior[0], stem_text or "") == previous_digest:
+                    old_text = prior[0]
+            result = conn.execute(
+                """UPDATE kg_questions q
+                   SET trust = CASE WHEN %s AND q.trust = 'proposed' THEN 'machine-checked' ELSE q.trust END,
+                       needs_figure = q.needs_figure AND NOT %s,
+                       bank_version = %s,
+                       question_text = %s
+                   WHERE q.id = %s AND q.bank_version = %s AND q.source = 'pyq'
+                     AND q.format = %s AND q.question_text = %s
+                     AND q.stem_id IS NOT DISTINCT FROM %s
+                     AND (SELECT s.question_text FROM kg_questions s WHERE s.id = q.stem_id)
+                         IS NOT DISTINCT FROM %s
+                     AND (NOT %s OR ((NOT q.needs_figure OR %s) AND EXISTS (
+                         SELECT 1 FROM kg_answers a WHERE a.question_id = q.id AND a.answer = %s
+                             AND a.options IS NOT DISTINCT FROM %s::text[])))""",
+                (promote, clear_figure, new, new_text, item_id, old, question["format"], old_text,
+                 stem_id, stem_text, promote, clear_figure, answer.get("answer"), answer.get("options")),
+            )
+            changed += result.rowcount
+    changed += conn.execute(
+        "UPDATE kg_questions SET bank_version = %s WHERE bank_version = %s AND NOT (id = ANY(%s))",
+        (new, old, sorted(review)),
+    ).rowcount
+    if changed:
+        record_bank_release(conn, new, current)
+
+
+def fill_verified_source_metadata(conn):
+    # Algorithms Lecture 9: exact source SHA-256 and 32 physical PDF pages.
+    conn.execute(
+        "UPDATE documents SET page_count = 32 WHERE sha256 = %s AND COALESCE(page_count, 0) = 0",
+        ("98a65423a8eb54cb6ca708ca50455ce230d7ec8b9e8127652d5cc51d2a3b7eeb",),
+    )
+    for sha, evidence in _json(HERE / "gates" / "pyq_source_metadata.json").items():
+        conn.execute(
+            """UPDATE documents
+               SET exam_year = COALESCE(exam_year, %s),
+                   page_count = COALESCE(NULLIF(page_count, 0), %s)
+               WHERE sha256 = %s AND (exam_year IS NULL OR exam_year = %s)""",
+            (evidence["year"], evidence["pages"], sha, evidence["year"]),
+        )
+        conn.execute(
+            """UPDATE kg_question_sources s SET year = %s
+               FROM documents d
+               WHERE s.document_id = d.id AND d.sha256 = %s
+                 AND d.exam_year = %s AND s.year IS NULL""",
+            (evidence["year"], sha, evidence["year"]),
+        )
 
 
 def record_bank_release(conn, version, manifest):

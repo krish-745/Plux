@@ -53,3 +53,7 @@ Baseline is 18/61 Software and 30/58 AI priority units at three machine-checked 
 ## v35 first-batch result
 
 Added 120 original deterministic exercises and 20 cited lessons. Each of the 20 target skills gained two exercises in each difficulty band. Audited Software at 28/61 and AI at 40/58 priority units with at least three machine-checked questions. Reproduce the packaged checks with `python -m kg.package_generated priority_software priority_ai --check` and `python -m kg.course_notes --check`. Both families use fixed authored cases. The broader seeded family interface and its 20-seed, 1,000-seed and sandbox gates remain open under R-264.
+
+## v37 priority coverage
+
+The audit now reports 61/61 Software and 58/58 AI priority units with at least three machine-checked questions. The second batch drafts six cases each for the remaining 50 distinct skills and packages 179 verified cases. Executable checks cover 59. Two separate Codex blind solves support 120 additional cases through prompt-bound receipts. Both solvers flagged one ambiguous item, which is held with the unverified cases. Reproduce with `python -m bank.families.priority_remaining.gen` and `python -m kg.package_generated priority_remaining --verified-only --check`. Keep the broader R-264 generator requirements open.

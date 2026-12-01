@@ -12,19 +12,19 @@ def baseline():
 
 def test_seed_inventory_and_release_identity(baseline):
     assert baseline["bank"]["release_sha_matches"]
-    assert sum(baseline["bank"]["questions_by_source"].values()) == 10950
-    assert baseline["bank"]["machine_checked_by_source"]["pyq"] == 190
+    assert sum(baseline["bank"]["questions_by_source"].values()) == 11129
+    assert baseline["bank"]["machine_checked_by_source"]["pyq"] == 278
     goals = baseline["bank"]["by_goal"]
     assert (len(goals["goal_software_engineer"]["priority_units"]),
-            goals["goal_software_engineer"]["priority_with_three"]) == (61, 28)
+            goals["goal_software_engineer"]["priority_with_three"]) == (61, 61)
     assert (len(goals["goal_ai_engineer"]["priority_units"]),
-            goals["goal_ai_engineer"]["priority_with_three"]) == (58, 40)
-    assert baseline["generated_keys"] == {"recorded_code_keys": 4437, "mismatch_ids": []}
+            goals["goal_ai_engineer"]["priority_with_three"]) == (58, 58)
+    assert baseline["generated_keys"] == {"recorded_code_keys": 4496, "mismatch_ids": []}
     assert baseline["provenance"]["notes_with_text"] == 4970
     locations = baseline["note_citations"]["locations"]
-    assert locations["within_source_page_count"] == 4897
+    assert locations["within_source_page_count"] == 4908
     assert locations["outside_source_page_count"] == 1
-    assert len(baseline["question_followup"]["pyq_review_ids"]["key_only"]) == 422
+    assert len(baseline["question_followup"]["pyq_review_ids"]["key_only"]) == 418
     courses = {row["code"]: row for row in baseline["programme_coverage"]["CSE"]["courses"]}
     assert courses["CSX19"]["notes"] == 2
     assert courses["CSX20"]["notes"] == 2

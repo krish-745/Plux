@@ -10,7 +10,7 @@ from tempfile import NamedTemporaryFile
 from bank.common import check_item, check_spread, graph_of
 from kg import hint_check, load_pg, release
 from kg.course_notes import additions
-from kg.gates.keygates import family_items, stored
+from kg.gates.keygates import family_items, receipt_matches, stored
 
 KEYS = {
     "kg_nodes": ("id",),
@@ -70,10 +70,22 @@ def family_rows(items, graph, bands):
     return rows
 
 
-def pending_rows(families):
+def pending_rows(families, verified_only=False):
     by_graph = defaultdict(list)
     for family in sorted(set(families)):
-        by_graph[graph_of(family)].extend(checked_items(family))
+        graph = graph_of(family)
+        items = checked_items(family)
+        if verified_only:
+            receipts = release.g3_receipts(graph)
+            items = [
+                item for item in items
+                if item["checked_by"] != "anchor"
+                or receipt_matches(
+                    {**item, "kind": "question", "source": "generated"},
+                    item, None, receipts.get(item["id"]), None,
+                )
+            ]
+        by_graph[graph].extend(items)
 
     existing_ids = {}
     prompts = {}
@@ -109,8 +121,8 @@ def pending_rows(families):
     return pending
 
 
-def synchronize(families, check=False):
-    pending = pending_rows(families)
+def synchronize(families, check=False, verified_only=False):
+    pending = pending_rows(families, verified_only)
     for path, rows in pending.items():
         if rows and not check:
             prefix = path.read_text(encoding="utf-8").rstrip().removesuffix("]").rstrip()
@@ -130,10 +142,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("families", nargs="+", help="generated family names from bank/out")
     parser.add_argument("--check", action="store_true", help="report pending rows without modifying the seed")
+    parser.add_argument("--verified-only", action="store_true",
+                        help="package only executable keys and items with matching blind-solve evidence")
     args = parser.parse_args()
     if any(not family.isidentifier() for family in args.families):
         parser.error("expected a Python identifier for each family name")
-    return synchronize(args.families, args.check)
+    return synchronize(args.families, args.check, args.verified_only)
 
 
 if __name__ == "__main__":

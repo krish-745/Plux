@@ -38,5 +38,44 @@
   "found": "2026-12-01",
   "why": "both blind solves agree against the stored key; not yet read by a person",
   "action": "not machine-checked; a person rewrites the stem, fixes the key or retires the item (QB-05)"
+ },
+ "q_csx02_ese2024_cf66a9_25": {
+  "stored": "D",
+  "both_solvers": "B",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "prompt_sha256": "6755f29b35b95be4a5b46f9aa9f96460dfcd36ce58b03a1350de129f23d8571a",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "why": "Arrays avoid per-node link overhead, so they use memory more efficiently than singly linked lists.; Arrays avoid per-node pointer overhead and have better memory utilization.",
+  "action": "Human resolution required (QB-05)."
+ },
+ "q_csx17_other_1dda4d_14": {
+  "stored": "B",
+  "both_solvers": "A",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "prompt_sha256": "cce283e282fb0bc9cf9b2c5a66a8448bd7c7f287454e79de0785c8b1e4596c0a",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "why": "Stratified sampling selects individuals from each defined subgroup.; Stratified sampling samples each non-overlapping stratum.",
+  "action": "Human resolution required (QB-05)."
+ },
+ "q_csx17_other_1dda4d_22": {
+  "stored": "C",
+  "both_solvers": "A",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "prompt_sha256": "e7cfd62cc37e826e914b65db8167c956f355d01a480f6d83817e2d77bc03276f",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "why": "Range uses the extremes and is most sensitive to outliers.; Range directly depends on extrema.",
+  "action": "Human resolution required (QB-05)."
  }
 }

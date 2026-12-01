@@ -179,6 +179,9 @@ def ensure_ready() -> dict:
             # A fresh CS graph receives the authored notes through load_seed.
             added_notes = loader.load_new_course_notes(conn, SEED) if "cs" not in missing else 0
             added_questions = loader.load_priority_bank_batch(conn, SEED)
+            loader.apply_pyq_review(conn, SEED)
+            added_questions += loader.load_priority_bank_batch(conn, SEED, version=37)
+            loader.fill_verified_source_metadata(conn)
         if added_notes or added_questions:
             cs_counts = counts.setdefault("cs", {})
             cs_counts["kg_notes"] = cs_counts.get("kg_notes", 0) + added_notes
