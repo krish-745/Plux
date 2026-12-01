@@ -84,3 +84,7 @@ T034 loads them into the goal graphs (its steps 7 to 11) and builds the GEN fami
 - Paths/base: `docs/sources/*`; T009 source registry, T004 OCR follow-up, T033 citations; T034 consumes versioned manifest. No new network fetch approved here.
 - Check B→S: `python docs/sources/deep-goals/check_map.py` plus inspect `coverage.md` per card. Verify source-use decisions for display, local grade, remote generate/embed and ship (or explicit prohibited); planted link-only/verify/restricted marker absent from ship and fake provider captures. Run anonymity check on tracked and uncompressed exports.
 - Handoff: Data. Licensed/link-only/unavailable mapping with named code specs, masked hashes and caveats. Fallback: generate original synthetic specs or preserve official source links without copying content.
+
+## Bank-note reconciliation, 2026-12-01
+
+The source-intake commit `1fe65cb` maps the existing project notes for estimation, market making, agent experience and GATE aptitude. The runtime seed at `956a6c61` returned all 20 notes through `skill_materials` with matching Markdown text and document hashes for every declared skill link. The source-map check passed and seven learning-source gaps remain. The note metadata includes the attribution. The runtime still flags the unpaginated documents as missing a course or page citation.
