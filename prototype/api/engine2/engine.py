@@ -17,7 +17,7 @@ from datetime import UTC, datetime
 
 import psycopg
 
-from prototype.api.engine2 import belief, evidence, item_params, mastery, memory, prior, store
+from prototype.api.engine2 import belief, evidence, item_params, mastery, memory, prior, store, triggers
 from prototype.api.engine2.config import Config
 from prototype.api.engine2.evidence import AnswerEvent, Event, Observation
 from prototype.api.engine2.mastery import PROVEN, SkillState
@@ -230,7 +230,7 @@ class Engine:
         states, _ = self.record(e)
         return states
 
-    def record(self, e: Event) -> tuple[list[SkillState], list[tuple[SkillState, dict]]]:
+    def record(self, e: Event, trigger_inputs: dict | None = None) -> tuple[list[SkillState], list[tuple[SkillState, dict]]]:
         conn = self.conn
         with conn.transaction():
             store.ensure_student(conn, e.student_id)
@@ -258,8 +258,15 @@ class Engine:
                 log_id = store.append_log(conn, {**row, "config_version": self.config_version,
                                                 "fsrs_version": self.fsrs_version})
                 store.save_factors(conn, log_id, row["factors"], row["weight"])
-            for s, _ in unit_updates:
+            for s, row in unit_updates:
                 store.save_state(conn, s, ENGINE_VERSION, self.config_version, unit=True)
+                if isinstance(e, AnswerEvent):
+                    measures = triggers.history(conn, e.student_id, s.skill_id, e, row)
+                    counted = row["weight"] > 0
+                    inputs = triggers.Inputs(utc(e.at), e.event_id, row["p_before"] if counted else None,
+                                             row["y"] if counted else None, **measures,
+                                             misconception=row["note"] == "misconception", **(trigger_inputs or {}))
+                    triggers.record(conn, e.student_id, s.skill_id, inputs)
             return states, unit_updates
 
     def read(self, student_id: str, skill_id: str, now: datetime) -> View:

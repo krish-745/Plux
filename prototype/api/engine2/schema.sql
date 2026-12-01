@@ -177,6 +177,7 @@ CREATE TABLE IF NOT EXISTS p2_trigger_log (
     fired_at timestamptz,
     action text
 );
+CREATE INDEX IF NOT EXISTS p2_trigger_log_history ON p2_trigger_log (student_id, unit_id, trigger, id DESC);
 
 CREATE TABLE IF NOT EXISTS p2_review_shadow (
     review_id bigint PRIMARY KEY,
