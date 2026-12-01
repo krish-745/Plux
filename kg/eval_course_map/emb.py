@@ -44,7 +44,7 @@ def embed(texts):
 def chat(messages, tag="", max_tokens=8000, effort=None):
     """One chat call at temperature 0, cached by (model, messages, effort). Returns the text."""
     effort = effort or os.environ.get("LLM_REASONING_EFFORT") or None
-    f = f"{CACHE}/c_{_key(LLM_MODEL, messages, effort, max_tokens)}.json"
+    f = f"{CACHE}/c_{_key(LLM_MODEL, messages, effort, max_tokens, os.environ.get('FUNDA_SALT', ''))}.json"  # FUNDA_SALT forces a fresh call (repeatability test)
     if os.path.exists(f): return json.load(open(f, encoding="utf-8"))["text"]
     for attempt in range(5):
         try:

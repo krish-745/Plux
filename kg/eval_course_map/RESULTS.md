@@ -56,3 +56,35 @@ topics shown to the model, up to 5 picks per topic, keep model score 3 only, gat
 | D0 real names | F0.5 >= .55, strict precision >= .65, topic hit >= .85 |
 | D1 reworded | F0.5 >= .52, strict precision >= .65 |
 | D2 off-subject | false-link rate <= 8% of topics |
+
+## Report half, one run with the chosen settings
+
+| Set | Target | Result | Met |
+| --- | --- | --- | --- |
+| D0 real names (129 topics) | F0.5 >= .55, P >= .65, topic hit >= .85 | F0.5 .648, P .751, R .420, topic hit .882, course precision .848 | yes |
+| D1 reworded (129 topics) | F0.5 >= .52, P >= .65 | F0.5 .642, P .765, R .390, course precision .842 | yes |
+| D2 off-subject (72 topics) | false-link rate <= 8% | 9.7% (7 of 72 topics) | **no** |
+
+The seven off-subject links (`offlinks.py`):
+- Five are real matches to skills in the shared `common` graph, which every pool includes: Lathe operations, Truss
+  analysis, Beam bending and Stress transformation (common has mechanics) and a compiler "Name resolution" topic matched
+  to "Variable scope and lifetime" (common has programming basics). The "near" labels for those courses were wrong.
+- Two are arguable: "Diction practice" to a phonetics skill and "Jury trial" to a dispute-resolution skill.
+- The target is not changed after the fact. A cleaner D2 would drop near-subject courses that `common` covers.
+
+Without a model (cosine only, top 3 above .55): F0.5 .38 on D0 and .34 on D1, so the no-model path is a last resort.
+
+## Repeatability (cache bypassed, three runs, tune half, 129 topics)
+
+Identical kept picks for 66.7% of topics across run pairs, mean Jaccard .86. So the same course can map differently on
+a rerun. The picks must be stored with the change set at propose time, and preview and apply must use those stored
+picks, never ask again.
+
+## What this means for the build
+
+- Shortlist: embedding search, K=30, query "course: topic. description", name-and-alias skill vectors. No keyword
+  fusion, no sibling topics.
+- Model: one call per course, parent topics shown, up to 5 picks, keep score 3, effort low.
+- Gate: best cosine .45 before the model; below it a topic is unmapped.
+- Store the picks (repeatability), and report strict P .75 / R .42 against the seed's own links (course-level
+  precision .85). Recall is low by design: with no human review, an unmapped topic is better than a wrong link.
