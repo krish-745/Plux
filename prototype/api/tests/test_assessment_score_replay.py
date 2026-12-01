@@ -15,7 +15,7 @@ SKILL = "memory_hierarchy"
 TRUSTED = {"machine-checked", "person-checked", "calibrated"}
 
 
-def _record_assessment(client, plan):
+def _record_assessment(client, plan, *, correct=False):
     for block in plan["week"]["blocks"]:
         if block["micro"] != SKILL:
             continue
@@ -31,13 +31,15 @@ def _record_assessment(client, plan):
             key = kg_read.key_for(question)
             if key is None or not key[0].gradable or key[0].format != "mcq":
                 continue
-            wrong = next(index for index in range(len(key[1]["options"])) if index not in key[0].correct)
+            response = min(key[0].correct) if correct else next(
+                index for index in range(len(key[1]["options"])) if index not in key[0].correct
+            )
             answer = client.post(f"/api/students/{LEARNER}/blocks/{SKILL}/answers", json={
-                "answers": [{"item_id": item["id"], "response": wrong, "seconds": 30}],
+                "answers": [{"item_id": item["id"], "response": response, "seconds": 30}],
             })
             assert answer.status_code == 200, answer.text
             assert answer.json()["recorded"] == 1
-            assert answer.json()["results"][0]["correct"] is False
+            assert answer.json()["results"][0]["correct"] is correct
             return item["id"]
     raise AssertionError("The seed plan has no trusted gradable assessment for the replay skill")
 
@@ -113,3 +115,30 @@ def test_lower_and_stronger_score_corrections_from_one_snapshot(client, monkeypa
     assert {key for key in original_plan if strong_plan[key] != original_plan[key]} == {"week"}
     assert strong_state.p_mastery > weak_state.p_mastery
     assert len(strong_state.passed_items) == 1 and not weak_state.passed_items
+
+
+def test_prerequisite_check_serves_the_remaining_unpassed_item(client, monkeypatch):
+    monkeypatch.setenv("ENGINE2_SHADOW", "0")
+    assert client.post("/api/admin/reset").status_code == 200
+    w = world()
+    for _ in range(7):
+        _record_assessment(client, w.latest(LEARNER)[1])
+    first = _record_assessment(client, w.latest(LEARNER)[1], correct=True)
+    second = _record_assessment(client, w.latest(LEARNER)[1], correct=True)
+    state = w.states(LEARNER)[SKILL]
+    assert state.passed_items == [first, second] and not state.proficiency_demonstrated
+
+    plan = w.latest(LEARNER)[1]
+    block = next(block for block in plan["week"]["blocks"] if block["micro"] == SKILL)
+    assert block["reason"] == "BRIDGE_VERIFY"
+    served = client.get(f"/api/students/{LEARNER}/blocks/{SKILL}")
+    assert served.status_code == 200
+    [question] = served.json()["questions"]
+    assert question["item_id"] not in state.passed_items and not question["done"]
+
+    third = _record_assessment(client, plan, correct=True)
+    assert third == question["item_id"]
+    assert w.states(LEARNER)[SKILL].passed_items == [first, second, third]
+    events, (_, stored_plan) = _read_stored_result(w.path)
+    assert len(events) == 10 and events[-1].item_id == third
+    assert not verify.verify_plan(stored_plan, w.profile(LEARNER), w.kg, w.states(LEARNER), w.buddy.rules)
