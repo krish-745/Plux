@@ -73,6 +73,40 @@ The combined prototype candidate `7bb35d8f` was replayed against disposable Post
 
 - R-025 and R-170 proof accuracy. The 792 development replays against `2904cc38` returned **fail**. Live D019 recorded 126/233 (54.1%) false proofs on sim-1 and 17/53 (32.1%) on sim1b. The same answers yielded 137/222 (61.7%) and 63/84 (75.0%) in the Engine 2 shadow. The held-out set remains sealed. [Per-seed results and provenance](2026-12-02-false-proven-development.json)
 
+## Reconciled bank v37, 2026-12-02
+
+Candidate `e3ba1c69` on Entire branch `codex/prd-v2-data-reconcile` combines verified runtime `1fb97d76`, archive audit `787b61a4` and priority bank `6d6de0a8`. The backend candidate has no frontend file changes relative to the verified runtime. The bank manifest and packaged hash agree at `7ae3ae3c77df5801c5b94e829decc159bd2a5188584a04eab33482439b249425`. The verified runtime remains the separate baseline pending shared-build selection.
+
+- **T034 and T047, bank and notes.** `python -m evals data_quality --out-dir <scratch>` reports 6,733 of 11,129 questions machine-checked, including 278 of 3,268 past-paper questions. All 4,978 notes have text and a source document. Notes reach 30/129 CSE courses and 30/126 AI & DS courses. Six Economics shared stems still have empty text. Past-paper queues contain 43 items with unverified stored keys, 418 with key-only structural failures and 688 missing context. The data quality gate remains incomplete.
+- **Seed and upgrades.** PostgreSQL 16.16 loaded v37 on an empty database. The bank seed tests exercised v34 → priority v35 → v36 → v37, the separate PYQ-only v35 receipt, an unknown v35 SHA and repeat startup. A database freshly built from the actual `787b61a4` checkout also upgraded to all 11,129 questions stamped v37. It retained the historical v35 SHA and an edited answer and solution, normalized an unchanged historical key and added 299 checked priority questions plus 20 project notes. The merge retains the KG export guard against blank data or loss of existing content.
+- **T069, Mechanical → Software.** `pytest prototype/api/tests/test_outside_check.py` verified 61/61 Admin Coverage priority skills with at least three eligible questions, including 47 with an outside path. An offered outside check graded and persisted its result. The learner's mastery evidence log stayed unchanged. This coverage includes supported formats and outside steps.
+- **R-027, programme planner quick quizzes.** Two `python -m evals.bank_readiness` reports matched byte for byte. The 60% bar remains open for all five high-weight cohorts. This query counts only trusted, gradable MCQ, MSQ and short quizzes available in each programme's planner graph.
+
+| Programme and goal | All planner targets with three quick quizzes | Targets with weight ≥0.7 |
+| --- | ---: | ---: |
+| CSE → Software | 13/21 (61.9%) | 7/14 (50.0%) |
+| AI & DS → Software | 12/20 (60.0%) | 6/13 (46.2%) |
+| Mechanical → Software | 16/28 (57.1%) | 16/28 (57.1%) |
+| CSE → AI | 21/44 (47.7%) | 11/22 (50.0%) |
+| AI & DS → AI | 23/50 (46.0%) | 12/26 (46.2%) |
+
+- **T059, Adobe backend.** `python -m evals.adobe --json` ran seven executable checks and reported cases 5–8 passing. The weak correction put guided `memory_hierarchy` at position 1 and `cache_basics` at position 5. The strong correction proved the prerequisite and moved `cache_basics` to position 1 from the same starting snapshot. Cases 1–4 remain blocked on mandatory or exam load and shortfall, sourced credit and elective-slot rules, an applicable threshold rule, and cited offerings plus a persisted edit replay.
+- **Focused regression.** 88 PostgreSQL tests passed across outside checks, bank and notes, retrieval and source APIs, assessment replay, Engine 2 routes, goals, hours and levers, and metamorphic checks. The provider was off or stubbed. 35 offline checks passed across data quality, source coverage, release identity, key gates, human review tooling and priority generators.
+- **T035 and T057, human evidence.** `python -m kg.audit.bank_sample` drew 1,113 questions, including 663 trusted, and the scorer returned incomplete with no human verdicts. The 150-edge review also has zero labels. The two independently solved archive questions await source-use confirmation. The original 1,471 transcript chunks still require their text and a release-use record. The archived payloads and reviewer packet stay outside the integration branch.
+
+### Targeted development first-proof replay
+
+Ran `python -m evals.proof_quality --students C008 N01 S026 T18 --seeds 0 --weeks 8` as four isolated database jobs. This is a matched recheck of four development profiles with false proofs on the previous bank. It covers eight replays across both simulators. The held-out split remains sealed.
+
+| First proofs | Previous bank, false / total | Reconciled bank v37, false / total |
+| --- | ---: | ---: |
+| Live D019, sim-1 | 9/16 | 8/13 |
+| Live D019, sim1b | 3/6 | 2/4 |
+| Engine 2 shadow, sim-1 | 8/14 | 9/15 |
+| Engine 2 shadow, sim1b | 3/7 | 4/7 |
+
+The comparison leaves the development accuracy gate open. The prior 792-replay result failed. All eight new replays recorded zero rejected replans. A repeat of S026 sim1b passed verification immediately before the final clock advance. Seven days of decay lowered `binary_tree_representation` from 0.873 to 0.821, closing its routine gate. The evaluator then compared the stored plan against that later state and reported four holds missing the new prerequisite. Clock-only advance leaves the stored plan in place.
+
 ## Requirement map
 
 | Closing ticket | Primary PRD v2 IDs |
