@@ -138,6 +138,12 @@ def questions_for(graph: str, skill: str, difficulty: tuple[int, int] = (0, 10),
     return rows
 
 
+@lru_cache(maxsize=1)
+def resource_solutions() -> dict:
+    path = ROOT / "seed_data" / "resource_solutions.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 def skill_materials(graph: str, skill: str, notes: int = 3, resources: int = 3, text_chars: int = 0) -> dict:
     """Notes (with pages) and resources (with URL and licence) for a skill, by `covers` weight. `sources` lists each once."""
     with db.cursor() as cur:
@@ -159,7 +165,7 @@ def skill_materials(graph: str, skill: str, notes: int = 3, resources: int = 3, 
                 """SELECT n.id, n.name, left(n.note_text, %s) AS text FROM kg_notes n WHERE n.id = ANY(%s)""",
                 (max(text_chars, 0), ids))
             names.update({r["id"]: dict(r) for r in cur.fetchall()})
-            cur.execute("SELECT id, name, url, licence, role FROM kg_resources WHERE id = ANY(%s)", (ids,))
+            cur.execute("SELECT id, name, url, licence, role, solution_sha256 FROM kg_resources WHERE id = ANY(%s)", (ids,))
             names.update({r["id"]: dict(r) for r in cur.fetchall()})
     srcs = sources.sources_of(ids)
     out = {"notes": [], "resources": [], "sources": []}
@@ -173,6 +179,16 @@ def skill_materials(graph: str, skill: str, notes: int = 3, resources: int = 3, 
             out["notes"].append(d)
         else:
             d["url"] = srcs[r["id"]]["url"]  # a dev-only document's link stays hidden
+            solution_sha = d.pop("solution_sha256", None)
+            solution = resource_solutions().get(solution_sha) if solution_sha else None
+            if solution:
+                d["solution"] = dict(solution)
+                solution_source = sources.blank("resource", r["graph"])
+                solution_source.update(
+                    label=f"Solution · {solution['title']}", url=solution["url"],
+                    licence=solution["licence"], recorded=True, doc_sha=solution_sha,
+                )
+                d["sources"].append(solution_source)
             out["resources"].append(d)
     out["sources"] = sources.flatten([s for d in out["notes"] + out["resources"] for s in d["sources"]])
     return out

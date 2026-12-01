@@ -1,4 +1,5 @@
 import psycopg
+import pytest
 
 from kg import course_notes, load_pg
 from prototype.api import retrieve, sources
@@ -44,6 +45,29 @@ def test_out_of_range_note_pages_are_not_claimed_as_citations():
     })
     assert citation["recorded"] and citation["pages"] == []
     assert citation["label"] == "COURSE notes"
+
+
+def test_seed_export_refuses_text_loss_without_replacing_files(client, tmp_path):
+    dsn = get_p1_settings().database_url
+    with psycopg.connect(dsn) as conn:
+        load_pg.export_seed(conn, tmp_path)
+    original = {p: p.read_bytes() for p in tmp_path.rglob("*.json")}
+    assert original
+    with pytest.raises(ValueError, match=r"kg_answers: 1 missing fields") as caught:
+        with psycopg.connect(dsn) as conn:
+            conn.execute(
+                """UPDATE kg_answers SET solution = NULL WHERE question_id = (
+                       SELECT question_id FROM kg_answers WHERE solution IS NOT NULL ORDER BY question_id LIMIT 1
+                   )""",
+            )
+            conn.execute(
+                """DELETE FROM kg_note_parts WHERE (note_id, ord) = (
+                       SELECT note_id, ord FROM kg_note_parts ORDER BY note_id, ord LIMIT 1
+                   )""",
+            )
+            load_pg.export_seed(conn, tmp_path)
+    assert "kg_note_parts: 2 missing fields" in str(caught.value)
+    assert all(path.read_bytes() == payload for path, payload in original.items())
 
 
 def test_v33_bank_upgrade_quarantines_stale_keys_and_advances_active_rows(client):

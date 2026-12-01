@@ -324,7 +324,7 @@ def _clear(conn, reset, graph=None):
         conn.execute("DELETE FROM kg_nodes WHERE graph = %s", (graph,))  # cascades to its kg_* rows and edges; other graphs stay
 
 
-def load(conn, data, sources, reset=False):
+def load(conn, data, sources, reset=False, *, commit=True):
     """Insert `data` (from rows()) in one transaction. Returns {table: rows inserted}.
     cs and me leave out what the common graph already holds: its nodes, and edges with both ends in it. What stays
     of a kg/common item is theirs (the few first-year questions that test only a CS skill, links to their own skills)."""
@@ -370,7 +370,8 @@ def load(conn, data, sources, reset=False):
     if WORK.parent.is_dir():  # page-level parts of grouped notes (kg/note_parts.py), from the pipeline's chunk folders
         from note_parts import fill
         fill(conn, WORK.parent, [GRAPH])
-    conn.commit()
+    if commit:
+        conn.commit()
     return {k: len(v) for k, v in data.items()}
 
 
@@ -425,23 +426,69 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
                  " WHERE origin = 'upload') ORDER BY type, src, dst", "src, dst, type, w"),
 ]
 BY_SHA = {"kg_question_sources": "document_id", "kg_notes": "document_id", "kg_resources": "document_id"}  # sha256 column -> uuid on import
+REQUIRED_TEXT = {"kg_notes": ("id", "note_text"), "kg_questions": ("id", "question_text")}
+EXISTING_CONTENT = {
+    **REQUIRED_TEXT,
+    "kg_note_parts": (("note_id", "ord"), "part_text", "pages"),
+    "kg_answers": ("question_id", "answer", "options", "solution"),
+    "kg_hints": ("question_id", "nudge", "step"),
+    "kg_resources": ("id", "summary"),
+}
+
+
+def seed_content_gaps(graph, table, rows, path):
+    """Report missing text and loss of already packaged content by stable ID."""
+    id_field, *fields = EXISTING_CONTENT[table]
+
+    def row_id(row):
+        if isinstance(id_field, tuple):
+            return "/".join(str(row[key]) for key in id_field)
+        return row[id_field]
+
+    current = {row_id(row): row for row in rows}
+
+    def populated(value):
+        return bool(value.strip()) if isinstance(value, str) else bool(value)
+
+    gaps = set()
+    if table in REQUIRED_TEXT:
+        field = fields[0]
+        gaps.update((item, field) for item, row in current.items()
+                    if row.get("kind") != "stem" and not populated(row.get(field)))
+    for old in _json(path / graph / f"{table}.json"):
+        item = row_id(old)
+        row = current.get(item, {})
+        gaps.update((item, field) for field in fields if populated(old.get(field)) and not populated(row.get(field)))
+    return sorted(gaps)
 
 
 def export_seed(conn, path=SEED):
     """Write every loaded graph to `path`/<graph>/<table>.json, in SEED_ORDER. Returns {graph: {table: rows}}."""
     counts = {}
+    payloads = {}
+    errors = []
     for g in SEED_ORDER:
         if not _loaded(conn, g):
             continue
-        (path / g).mkdir(parents=True, exist_ok=True)
         counts[g] = {}
         for table, query, _ in SEED_TABLES:
             # live uploads (origin 'upload', kb/src/kb/ingest) are admin data, never part of the seed
             query = query.format(g=g, own=f"(SELECT id FROM kg_nodes WHERE graph = '{g}' AND origin IS DISTINCT FROM 'upload')")
             rws = [r for (r,) in conn.execute(f"SELECT row_to_json(t)::text FROM ({query}) t")]
+            if table in EXISTING_CONTENT:
+                gaps = seed_content_gaps(g, table, map(json.loads, rws), path)
+                if gaps:
+                    examples = ", ".join(f"{item}.{field}" for item, field in gaps[:3])
+                    errors.append(f"{g}/{table}: {len(gaps)} missing fields ({examples})")
             text = "[\n" + ",\n".join(rws) + "\n]\n" if rws else "[]\n"
-            (path / g / f"{table}.json").write_bytes(text.encode("utf-8"))  # bytes: no CRLF on Windows
+            payloads[path / g / f"{table}.json"] = text.encode("utf-8")
             counts[g][table] = len(rws)
+    if errors:
+        raise ValueError("Seed export has incomplete content. Restore the extracted text and existing answers first.\n"
+                         + "\n".join(errors))
+    for file, payload in payloads.items():
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_bytes(payload)  # bytes: no CRLF on Windows
     return counts
 
 

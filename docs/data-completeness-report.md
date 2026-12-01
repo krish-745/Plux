@@ -1,6 +1,42 @@
 # PRD v2 data completeness and verification
 
-**1 December 2026 · Release status incomplete**
+**2 December 2026 · Release status incomplete**
+
+## What the source archive adds
+
+The full source scan hashed **231,682 ZIP payload files** after ignoring archive directory entries and operating-system metadata. The campus manifest identifies **2,304 distinct course files** and **13 institute files**. All 2,317 hashes match actual archive bytes. Six match at a different path than the manifest records. **141 of the campus files** have material in the seed by exact source hash.
+
+| Campus source type | Files in archive | Files with material in seed | Files outside graph registry |
+| --- | ---: | ---: | ---: |
+| Past papers | 1,016 | 90 | 926 |
+| Lecture slides | 432 | 43 | 388 |
+| Notes | 295 | 0 | 295 |
+| Labs | 193 | 2 | 191 |
+| Tutorials | 150 | 5 | 145 |
+| Assignments | 66 | 0 | 66 |
+| Books, code and data, videos and other course material | 152 | 1 | 151 |
+
+These are document counts. A single paper can yield several question items. The seed also contains sources from other inputs or snapshots, so the archive and release denominators differ. The archive labels campus coursework as internal. Its files are available for source review, and a new student-facing copy needs a release-use record tied to the batch.
+
+| Priority CSE course | Source files in archive | Missing from the graph and seed by source hash |
+| --- | --- | --- |
+| Operating Systems | 19 papers, 11 lecture slide files, 4 labs | 14 papers, all 11 lecture slide files and all 4 labs |
+| Computer Networks | 8 papers, 3 lecture decks | 7 papers and all 3 lecture decks |
+| Computer Architecture | 9 papers | 8 papers |
+
+The external manifest has **83,685 primary records** across **107,870 placements**, representing **83,649 distinct hashes**. It labels **73,947** primary records `ship` and **9,738** `ship_nc`. Of those records, **10,290** have an exact hash connected to seed material, **812** have only a graph registry entry, **72,582** are still outside both and one has no matching external file. The largest omitted batches include **59,558** archived Q&A records, **5,030** guides, **1,807** lecture notes, **1,403** transcripts and **811** problem sets. Source selection uses syllabus and skill relevance, duplicate checks and source-use metadata. The package now supplies **55 MIT OpenCourseWare solution links** matched to existing practice resources by SHA-256. All 55 publisher pages responded successfully. Skill retrieval returns each link with the publisher, attribution, licence and retrieval date.
+
+## Where graph data drops out of the package
+
+| Stage | Result and action |
+| --- | --- |
+| Raw archive → source registry | The file-level audit records exact hashes, source type and the stage each source reached. Start extraction with campus core courses that have raw papers or teaching material and low published coverage. |
+| Source registry → graph | **335** tagged questions couldn't be linked to a valid graph skill and were held out. They include **234 PYQs, 44 tutorials and 57 assignments**. Exact source bytes are available in this archive for **36** of them, all PYQs. These need prompt recovery and a valid skill link. Objective items also need verified keys before graded release. |
+| Graph → seed | All **6,166** linked graph questions, **587** stems, **4,664** generated questions and **14,715** external resource records are present. **1,471** linked notes are absent, of which **517** are shared and **954** are CS. Their skill links already resolve. None of their **122** source hashes matches the full ZIP scan. The original tech-1 checkout held the ignored text-by-ID export. |
+| Source registry → seed documents | **983** registered hashes have no seed document row. These overlap missing notes, unmatched questions and registry-only entries. Source references in the package come from linked material. |
+| Seed export | Export now stops before replacing seed files if a question or note has missing required text or if the export would erase existing text, note parts, keys, options, worked solutions, hints or resource summaries. A combined load and export rolls back the database load on this validation failure. |
+
+Run `python -m evals.source_coverage --graph-ref 34112da9 --archive /path/to/data.zip --out /tmp/funda-source-coverage.json` from the candidate checkout. The output has campus source hashes and stages, exact omitted graph item IDs, external manifest counts and the archive source matches. Omit `--archive` to check graph-to-seed coverage from Git alone. The archive scan measures coverage and provenance. Answer accuracy and the human review sample use their own evidence.
 
 ## Verification and fixes in the follow-up candidate
 
