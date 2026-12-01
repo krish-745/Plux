@@ -52,12 +52,14 @@ TIER = {"search_notes": "read", "look_up": "read", "recall": "read", "check_chan
         "list_open": "read", "request_decision": "propose"}  # the last two only on speech turns (Part 5 v3 §5.7)
 
 _PAYLOAD = {"type": "object", "description": "reject_course: {code}; choose_option: {choice: A|B, topic}; "
-            "set_hours: {hours_per_week}; change_goal: {goal_id}"}
+            "set_hours: {hours_per_week}; change_goal: {goal_id}; start_topic (check_change only): {topic}"}
 
 DEFINITIONS = sorted([
     {"name": "check_change", "description": "Dry-run a plan change on a copy of the student: is it allowed, what would "
-     "it change, and would the student be asked first. Changes nothing.",
-     "input_schema": {"type": "object", "properties": {"kind": {"type": "string", "enum": KINDS}, "payload": _PAYLOAD},
+     "it change, would the student be asked first, and any concerns. kind start_topic checks starting a topic now. "
+     "Changes nothing.",
+     "input_schema": {"type": "object", "properties": {"kind": {"type": "string", "enum": KINDS + ["start_topic"]},
+                                                       "payload": _PAYLOAD},
                       "required": ["kind", "payload"]}},
     {"name": "look_up", "description": "Read a record: a course by code, this week's plan, the semester plan, the "
      "plan's change log, readiness for the goal, or one change by version number.",
@@ -160,6 +162,7 @@ class Ctx:
     focused: dict | None = None
     voice: dict | None = None  # a pending decision request_decision made
     available: list = field(default_factory=list)  # Part 9 §9.3: the moves the screen declared, checked
+    concerns: list = field(default_factory=list)  # LLM v2 step 7: what the proposed change costs, said first
     choice: dict | None = None  # LLM v2 step 6: the one clarifying question ask_choice asked this turn
     staged: list = field(default_factory=list)  # LLM v2 step 5: (tool name, write) run once, when the turn commits
     committed: list = field(default_factory=list)  # (tool name, what the real write returned)
@@ -304,8 +307,14 @@ class _Impl:
 
     @staticmethod
     def check_change(ctx: Ctx, kind: str, payload: dict) -> dict:
-        from prototype.api import control, proposals
+        from prototype.api import concerns, control, proposals
 
+        if kind == "start_topic":  # step 7: starting a topic changes no plan; its concerns are what Plux must say
+            topic = str((payload or {}).get("topic") or "")
+            if topic not in ctx.w.kg.micro:
+                return {"error": f"no topic called {topic!r}"}
+            return {"valid": True, "concerns": concerns.for_start(ctx.w, ctx.sid, topic),
+                    "note": "starting a topic changes nothing in the plan"}
         if kind not in KINDS:
             return {"error": f"kind must be one of {KINDS}"}
         pv = ctx.w.preview(ctx.sid, kind, payload or {})
@@ -313,11 +322,12 @@ class _Impl:
             return {"valid": False, "blocked_by": pv.get("blocked_by"), "nearest": pv.get("nearest")}
         ctl, found = control.decide(kind, ctx.origin, ctx.request_text, payload, pv)
         return {"valid": True, "preview": control.preview_summary(pv.get("delta"), proposals._name),
-                "control": ctl, "surprise": control.surprise_words(kind, payload, found, proposals._name)}
+                "control": ctl, "surprise": control.surprise_words(kind, payload, found, proposals._name),
+                "concerns": concerns.for_change(ctx.w, ctx.sid, kind, payload or {})}
 
     @staticmethod
     def propose_change(ctx: Ctx, kind: str, payload: dict, reason: str) -> dict:
-        from prototype.api import proposals
+        from prototype.api import concerns, proposals
 
         if kind not in KINDS:
             return {"error": f"kind must be one of {KINDS}"}
@@ -331,7 +341,10 @@ class _Impl:
 
         ctx.staged.append(("propose_change", write))
         ctx.ended = dry["status"] in ("proposed", "applied")
-        return {**{k: v for k, v in dry.items() if k in ("status", "blocked_by", "nearest")}, "staged": True}
+        found = concerns.for_change(ctx.w, ctx.sid, kind, payload or {}) if ctx.ended else []
+        ctx.concerns = found  # step 7: the Change card says them first
+        return {**{k: v for k, v in dry.items() if k in ("status", "blocked_by", "nearest")}, "staged": True,
+                "concerns": found}
 
     @staticmethod
     def remember(ctx: Ctx, type: str, name: str, description: str, body: str) -> dict:  # noqa: A002

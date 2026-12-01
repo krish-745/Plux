@@ -469,8 +469,10 @@ def _hours_asked(text: str) -> float | None:
 def change_reply(w: World, t: Turn, kind: str, payload: dict, reason: str) -> dict:
     """Part 4 §4.3: a checked proposal. Invalid: no card, the rule and the nearest option. Ask: a Change card.
     Apply-with-undo: done, with Undo."""
-    from prototype.api import proposals
+    from prototype.api import concerns, proposals
 
+    found = concerns.for_change(w, t.sid, kind, payload)  # step 7: before the plan moves, so it reads the plan as it is
+    first = " ".join(c["words"] for c in found)
     out = proposals.create(w, t.sid, kind, payload, origin="student_request", reason=reason,
                            thread_id=t.thread["id"] if t.thread else None, request_text=t.text,
                            untrusted=t.untrusted, modality=t.modality)
@@ -485,20 +487,22 @@ def change_reply(w: World, t: Turn, kind: str, payload: dict, reason: str) -> di
         return reply("words", text, intent="not_possible", detail={"blocked_by": out.get("blocked_by")})
     c = out.get("card") or {}
     if st == "applied":
-        r = reply("change", " ".join(x for x in (f"Done: {reason}.", c.get("surprise_words"), "You can undo it.") if x),
+        r = reply("change", " ".join(x for x in (first, f"Done: {reason}.", c.get("surprise_words"), "You can undo it.")
+                                     if x),
                   intent=t.intent, actions=[{"type": "undo", "label": "Undo",
                                              "payload": {"version": str(out.get("version"))}},
                                             {"type": "open", "label": "See the change", "target": "plan?tab=history"}])
-        r["proposal"] = {**c, "applied": True, "version": out.get("version")}
+        r["proposal"] = {**c, "applied": True, "version": out.get("version"), "concerns": found}
         return r
     sw = c.get("surprise_words") or ""
     only = " Only you can make this call." if c.get("only_you") else ""
-    r = reply("change", f"Here's the change: {reason}. {sw}{only} Nothing changes until you accept.".replace("  ", " "),
+    r = reply("change", ((f"{first} " if first else "") + f"Here's the change: {reason}. {sw}{only} Nothing changes "
+                         "until you accept.").replace("  ", " "),
               intent=t.intent,
               actions=[{"type": "approve_proposal", "label": "Accept", "payload": {"id": str(c.get("id"))}},
                        {"type": "decline_proposal", "label": "Reject", "payload": {"id": str(c.get("id"))}},
                        {"type": "ask", "label": "Tell me more", "payload": {"text": "Tell me more about this change"}}])
-    r["proposal"] = {**c, "applied": False}
+    r["proposal"] = {**c, "applied": False, "concerns": found}
     return r
 
 
@@ -744,6 +748,7 @@ LOOP_INSTRUCTION = (
     "check_change. If the message is too vague to act on, call ask_choice once with 2 to 4 short options drawn from "
     "the facts, instead of guessing. Use check_change before saying whether a plan change is allowed or what it would "
     "do. If the student asked for a change and it is valid, call propose_change; the student approves it, not you. "
+    "When a tool result lists concerns, name each one in plain words before you agree to anything. "
     "Then answer in plain "
     "text, at most 4 short sentences, using only facts from tool results or the facts given.")
 LOOP_MAX_CALLS, LOOP_MAX_TOOLS = 3, 4
@@ -869,7 +874,7 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
         row = proposals.get(ctx.proposal["id"]) if ctx.proposal.get("id") else None
         if row is not None:
             c = proposals.card(row)
-            r2 = change_reply_from(t, c, ctx.proposal)
+            r2 = change_reply_from(t, c, ctx.proposal, ctx.concerns)
             for s in stream.split_all(r2["text"]):
                 yield ("sentence", s)
             return with_thinking(r2, last_call, thought)
@@ -894,21 +899,25 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
                          last_call, thought)
 
 
-def change_reply_from(t: Turn, c: dict, out: dict) -> dict:
-    """The Change card reply for a proposal the loop created (same shape as change_reply)."""
+def change_reply_from(t: Turn, c: dict, out: dict, found: list | None = None) -> dict:
+    """The Change card reply for a proposal the loop created (same shape as change_reply). `found`: step 7's
+    concerns, said first."""
+    found = found or []
+    first = "".join(x["words"] + " " for x in found)
     if out.get("status") == "applied":
-        r = reply("change", f"Done: {c['reason']}. {c.get('surprise_words') or ''} You can undo it.".replace("  ", " "),
+        r = reply("change", (first + f"Done: {c['reason']}. {c.get('surprise_words') or ''} You can undo it.")
+                  .replace("  ", " "),
                   intent=t.intent, actions=[{"type": "undo", "label": "Undo",
                                              "payload": {"version": str(out.get("version"))}}])
-        r["proposal"] = {**c, "applied": True, "version": out.get("version")}
+        r["proposal"] = {**c, "applied": True, "version": out.get("version"), "concerns": found}
         return r
     only = " Only you can make this call." if c.get("only_you") else ""
-    r = reply("change", f"Here's the change: {c['reason']}. {c.get('surprise_words') or ''}{only} Nothing changes until "
-              "you accept.".replace("  ", " "), intent=t.intent,
+    r = reply("change", (first + f"Here's the change: {c['reason']}. {c.get('surprise_words') or ''}{only} Nothing "
+                         "changes until you accept.").replace("  ", " "), intent=t.intent,
               actions=[{"type": "approve_proposal", "label": "Accept", "payload": {"id": str(c["id"])}},
                        {"type": "decline_proposal", "label": "Reject", "payload": {"id": str(c["id"])}},
                        {"type": "ask", "label": "Tell me more", "payload": {"text": "Tell me more about this change"}}])
-    r["proposal"] = {**c, "applied": False}
+    r["proposal"] = {**c, "applied": False, "concerns": found}
     return r
 
 
@@ -1827,6 +1836,14 @@ def _turn_events(w: World, sid: str, text: str, session: str | None = None, scre
         else:
             for s in stream.split_all(r["text"]):
                 yield ("sentence", s)
+        from prototype.api import concerns
+
+        r["actions"] = concerns.on_actions(w, sid, r.get("actions") or [])  # step 7: a Start button for a topic that
+        for a in r["actions"]:                                              # isn't ready says what to prove first
+            for c in a.get("concerns") or []:
+                if c["words"] not in r["text"]:
+                    yield ("sentence", c["words"])
+                    r["text"] = (r["text"] + " " + c["words"]).strip()
         r["sources"] = r.get("sources") or t.sources  # R4
         r = _final(r, t, int((time.time() - t0) * 1000))
         r["row_id"] = emit(t, r, r["latency_ms"])
