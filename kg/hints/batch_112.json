@@ -1,0 +1,202 @@
+{
+ "g_econ_numeric_0221": {
+  "nudge": "Set the steady-state condition s k to the power alpha equal to the growth-plus-depreciation term times k.",
+  "step": "Divide the saving rate by the growth-plus-depreciation rate, then raise the ratio to the power one over one minus alpha to get capital per worker."
+ },
+ "g_econ_numeric_0222": {
+  "nudge": "Set the steady-state condition s k to the power alpha equal to the growth-plus-depreciation term times k.",
+  "step": "Divide the saving rate by the growth-plus-depreciation rate, then raise the ratio to the power one over one minus alpha to get capital per worker."
+ },
+ "g_econ_numeric_0223": {
+  "nudge": "Set the steady-state condition s k to the power alpha equal to the growth-plus-depreciation term times k.",
+  "step": "Divide the saving rate by the growth-plus-depreciation rate, then raise the ratio to the power one over one minus alpha to get capital per worker."
+ },
+ "g_econ_numeric_0301": {
+  "nudge": "Set demand equal to supply, then solve the linear equation for the price.",
+  "step": "Write both curves with the price term on one side, collect the constants on the other, and divide by the total slope."
+ },
+ "g_econ_numeric_0302": {
+  "nudge": "Set demand equal to supply, then solve the linear equation for the price.",
+  "step": "Write both curves with the price term on one side, collect the constants on the other, and divide by the total slope."
+ },
+ "g_econ_numeric_0303": {
+  "nudge": "Set demand equal to supply, then solve the linear equation for the price.",
+  "step": "Write both curves with the price term on one side, collect the constants on the other, and divide by the total slope."
+ },
+ "g_econ_numeric_0311": {
+  "nudge": "Solve for the equilibrium price first, then substitute it into either curve for the quantity.",
+  "step": "Set demand equal to supply, collect the price terms, and solve for the price. Use that price in the supply curve to get the quantity."
+ },
+ "g_econ_numeric_0312": {
+  "nudge": "Solve for the equilibrium price first, then substitute it into either curve for the quantity.",
+  "step": "Set demand equal to supply, collect the price terms, and solve for the price. Use that price in the supply curve to get the quantity."
+ },
+ "g_econ_numeric_0313": {
+  "nudge": "Solve for the equilibrium price first, then substitute it into either curve for the quantity.",
+  "step": "Set demand equal to supply, collect the price terms, and solve for the price. Use that price in the supply curve to get the quantity."
+ },
+ "g_econ_numeric_0321": {
+  "nudge": "The tax shifts the supply curve, so write supply in terms of the buyers' price with the tax subtracted.",
+  "step": "Equate demand at the buyers' price with supply at the seller's price, which is the buyers' price minus the tax. Solve the linear equation for the buyers' price."
+ },
+ "g_econ_numeric_0322": {
+  "nudge": "The tax shifts the supply curve, so write supply in terms of the buyers' price with the tax subtracted.",
+  "step": "Equate demand at the buyers' price with supply at the seller's price, which is the buyers' price minus the tax. Solve the linear equation for the buyers' price."
+ },
+ "g_econ_numeric_0323": {
+  "nudge": "The tax shifts the supply curve, so write supply in terms of the buyers' price with the tax subtracted.",
+  "step": "Equate demand at the buyers' price with supply at the seller's price, which is the buyers' price minus the tax. Solve the linear equation for the buyers' price."
+ },
+ "g_econ_numeric_0401": {
+  "nudge": "Substitute the price into the demand curve to get the quantity.",
+  "step": "Multiply the slope by the price, and subtract from the intercept."
+ },
+ "g_econ_numeric_0402": {
+  "nudge": "Substitute the price into the demand curve to get the quantity.",
+  "step": "Multiply the slope by the price, and subtract from the intercept."
+ },
+ "g_econ_numeric_0403": {
+  "nudge": "Substitute the price into the demand curve to get the quantity.",
+  "step": "Multiply the slope by the price, and subtract from the intercept."
+ },
+ "g_econ_numeric_0411": {
+  "nudge": "Invert the demand curve: move the price term to one side and divide by the slope.",
+  "step": "Subtract the quantity from the intercept, then divide by the slope to get the price."
+ },
+ "g_econ_numeric_0412": {
+  "nudge": "Invert the demand curve: move the price term to one side and divide by the slope.",
+  "step": "Subtract the quantity from the intercept, then divide by the slope to get the price."
+ },
+ "g_econ_numeric_0413": {
+  "nudge": "Invert the demand curve: move the price term to one side and divide by the slope.",
+  "step": "Subtract the quantity from the intercept, then divide by the slope to get the price."
+ },
+ "g_econ_numeric_0421": {
+  "nudge": "For elasticity, multiply the slope by the price and divide by the quantity at that price.",
+  "step": "Find the quantity at the given price from the demand curve, then take the slope in absolute value times the price over that quantity."
+ },
+ "g_econ_numeric_0422": {
+  "nudge": "For elasticity, multiply the slope by the price and divide by the quantity at that price.",
+  "step": "Find the quantity at the given price from the demand curve, then take the slope in absolute value times the price over that quantity."
+ },
+ "g_econ_numeric_0423": {
+  "nudge": "For elasticity, multiply the slope by the price and divide by the quantity at that price.",
+  "step": "Find the quantity at the given price from the demand curve, then take the slope in absolute value times the price over that quantity."
+ },
+ "g_econ_numeric_0501": {
+  "nudge": "Substitute the price into the supply curve to get the quantity supplied.",
+  "step": "Multiply the slope by the price, and add the intercept."
+ },
+ "g_econ_numeric_0502": {
+  "nudge": "Substitute the price into the supply curve to get the quantity supplied.",
+  "step": "Multiply the slope by the price, and add the intercept."
+ },
+ "g_econ_numeric_0503": {
+  "nudge": "Substitute the price into the supply curve to get the quantity supplied.",
+  "step": "Multiply the slope by the price, and add the intercept."
+ },
+ "g_econ_numeric_0511": {
+  "nudge": "Invert the supply curve: subtract the intercept from the quantity, then divide by the slope.",
+  "step": "Write the price as the quantity minus the intercept over the slope, and substitute the quantity."
+ },
+ "g_econ_numeric_0512": {
+  "nudge": "Invert the supply curve: subtract the intercept from the quantity, then divide by the slope.",
+  "step": "Write the price as the quantity minus the intercept over the slope, and substitute the quantity."
+ },
+ "g_econ_numeric_0513": {
+  "nudge": "Invert the supply curve: subtract the intercept from the quantity, then divide by the slope.",
+  "step": "Write the price as the quantity minus the intercept over the slope, and substitute the quantity."
+ },
+ "g_econ_numeric_0521": {
+  "nudge": "Producer surplus is the area above supply and below price, up to the quantity supplied.",
+  "step": "Find the quantity at the given price, then the price at which supply is zero. Take half the quantity times the gap between the price and that zero-supply price."
+ },
+ "g_econ_numeric_0522": {
+  "nudge": "Producer surplus is the area above supply and below price, up to the quantity supplied.",
+  "step": "Find the quantity at the given price, then the price at which supply is zero. Take half the quantity times the gap between the price and that zero-supply price."
+ },
+ "g_econ_numeric_0523": {
+  "nudge": "Producer surplus is the area above supply and below price, up to the quantity supplied.",
+  "step": "Find the quantity at the given price, then the price at which supply is zero. Take half the quantity times the gap between the price and that zero-supply price."
+ },
+ "g_econ_numeric_0601": {
+  "nudge": "Set marginal revenue equal to marginal cost, then find the quantity from the inverse demand slope.",
+  "step": "Marginal revenue is the intercept minus twice the slope times quantity. Set it equal to the constant marginal cost and solve for quantity."
+ },
+ "g_econ_numeric_0602": {
+  "nudge": "Set marginal revenue equal to marginal cost, then find the quantity from the inverse demand slope.",
+  "step": "Marginal revenue is the intercept minus twice the slope times quantity. Set it equal to the constant marginal cost and solve for quantity."
+ },
+ "g_econ_numeric_0603": {
+  "nudge": "Set marginal revenue equal to marginal cost, then find the quantity from the inverse demand slope.",
+  "step": "Marginal revenue is the intercept minus twice the slope times quantity. Set it equal to the constant marginal cost and solve for quantity."
+ },
+ "g_econ_numeric_0611": {
+  "nudge": "Find the quantity from marginal revenue equal to marginal cost, then substitute into inverse demand for price.",
+  "step": "Solve the first-order condition for quantity, then put that quantity into the inverse demand curve to get the price."
+ },
+ "g_econ_numeric_0612": {
+  "nudge": "Find the quantity from marginal revenue equal to marginal cost, then substitute into inverse demand for price.",
+  "step": "Solve the first-order condition for quantity, then put that quantity into the inverse demand curve to get the price."
+ },
+ "g_econ_numeric_0613": {
+  "nudge": "Find the quantity from marginal revenue equal to marginal cost, then substitute into inverse demand for price.",
+  "step": "Solve the first-order condition for quantity, then put that quantity into the inverse demand curve to get the price."
+ },
+ "g_econ_numeric_0621": {
+  "nudge": "The deadweight loss is a triangle between the monopoly and competitive quantities, bounded by demand and marginal cost.",
+  "step": "Find the quantity where marginal revenue equals marginal cost, and the competitive quantity where price equals marginal cost. Take half the base times the height of the markup at the monopoly quantity."
+ },
+ "g_econ_numeric_0622": {
+  "nudge": "The deadweight loss is a triangle between the monopoly and competitive quantities, bounded by demand and marginal cost.",
+  "step": "Find the quantity where marginal revenue equals marginal cost, and the competitive quantity where price equals marginal cost. Take half the base times the height of the markup at the monopoly quantity."
+ },
+ "g_econ_numeric_0623": {
+  "nudge": "The deadweight loss is a triangle between the monopoly and competitive quantities, bounded by demand and marginal cost.",
+  "step": "Find the quantity where marginal revenue equals marginal cost, and the competitive quantity where price equals marginal cost. Take half the base times the height of the markup at the monopoly quantity."
+ },
+ "g_econ_numeric_0701": {
+  "nudge": "Substitute the output into the cost function, term by term.",
+  "step": "Multiply the linear coefficient by the output, square the output for the quadratic term, and add the fixed cost."
+ },
+ "g_econ_numeric_0702": {
+  "nudge": "Substitute the output into the cost function, term by term.",
+  "step": "Multiply the linear coefficient by the output, square the output for the quadratic term, and add the fixed cost."
+ },
+ "g_econ_numeric_0703": {
+  "nudge": "Substitute the output into the cost function, term by term.",
+  "step": "Multiply the linear coefficient by the output, square the output for the quadratic term, and add the fixed cost."
+ },
+ "g_econ_numeric_0711": {
+  "nudge": "Find total cost at the output, then divide by the output for average total cost.",
+  "step": "Compute total cost from the three terms, then divide by the output."
+ },
+ "g_econ_numeric_0712": {
+  "nudge": "Find total cost at the output, then divide by the output for average total cost.",
+  "step": "Compute total cost from the three terms, then divide by the output."
+ },
+ "g_econ_numeric_0713": {
+  "nudge": "Find total cost at the output, then divide by the output for average total cost.",
+  "step": "Compute total cost from the three terms, then divide by the output."
+ },
+ "g_econ_numeric_0721": {
+  "nudge": "Differentiate the cost function with respect to output, then substitute the output.",
+  "step": "The derivative of the linear term is its coefficient, and the derivative of the quadratic term is twice its coefficient times output."
+ },
+ "g_econ_numeric_0722": {
+  "nudge": "Differentiate the cost function with respect to output, then substitute the output.",
+  "step": "The derivative of the linear term is its coefficient, and the derivative of the quadratic term is twice its coefficient times output."
+ },
+ "g_econ_numeric_0723": {
+  "nudge": "Differentiate the cost function with respect to output, then substitute the output.",
+  "step": "The derivative of the linear term is its coefficient, and the derivative of the quadratic term is twice its coefficient times output."
+ },
+ "g_econ_numeric_0801": {
+  "nudge": "Multiply each outcome by its probability, then add the products.",
+  "step": "Write each probability as a fraction of the total, then weight each payoff and sum."
+ },
+ "g_econ_numeric_0802": {
+  "nudge": "Multiply each outcome by its probability, then add the products.",
+  "step": "Write each probability as a fraction of the total, then weight each payoff and sum."
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "g_econ_numeric_0803": {
+  "nudge": "Multiply each outcome by its probability, then add the products.",
+  "step": "Write each probability over the total, weight each payoff, and sum."
+ },
+ "g_econ_numeric_0811": {
+  "nudge": "Take the square root of each outcome for utility, then weight by the probabilities.",
+  "step": "Find the square root of each payoff, multiply by its probability, and add the products."
+ },
+ "g_econ_numeric_0812": {
+  "nudge": "Take the square root of each outcome for utility, then weight by the probabilities.",
+  "step": "Find the square root of each payoff, multiply by its probability, and add the products."
+ },
+ "g_econ_numeric_0813": {
+  "nudge": "Take the square root of each outcome for utility, then weight by the probabilities.",
+  "step": "Find the square root of each payoff, multiply by its probability, and add the products."
+ },
+ "g_econ_numeric_0821": {
+  "nudge": "Take the square root of each outcome for utility, then weight by the probabilities.",
+  "step": "Find the square root of each payoff, multiply by its probability, and add the products."
+ },
+ "g_econ_numeric_0822": {
+  "nudge": "Take the square root of each outcome for utility, then weight by the probabilities.",
+  "step": "Find the square root of each payoff, multiply by its probability, and add the products."
+ },
+ "g_econ_numeric_0823": {
+  "nudge": "Take the square root of each outcome for utility, then weight by the probabilities.",
+  "step": "Find the square root of each payoff, multiply by its probability, and add the products."
+ },
+ "g_econ_numeric_0901": {
+  "nudge": "Find the expected utility first, then the certainty equivalent is the sure amount with that utility.",
+  "step": "Compute the expected square root of the payoffs, then square it to get the amount whose square-root utility matches."
+ },
+ "g_econ_numeric_0902": {
+  "nudge": "Find the expected utility first, then the certainty equivalent is the sure amount with that utility.",
+  "step": "Compute the expected square root of the payoffs, then square it to get the amount whose square-root utility matches."
+ },
+ "g_econ_numeric_0903": {
+  "nudge": "Find the expected utility first, then the certainty equivalent is the sure amount with that utility.",
+  "step": "Compute the expected square root of the payoffs, then square it to get the amount whose square-root utility matches."
+ },
+ "g_econ_numeric_0911": {
+  "nudge": "The risk premium is the expected value minus the certainty equivalent, so find both.",
+  "step": "Compute the expected value from the payoffs and probabilities. Compute the certainty equivalent by squaring the expected square-root utility, then subtract."
+ },
+ "g_econ_numeric_0912": {
+  "nudge": "The risk premium is the expected value minus the certainty equivalent, so find both.",
+  "step": "Compute the expected value from the payoffs and probabilities. Compute the certainty equivalent by squaring the expected square-root utility, then subtract."
+ },
+ "g_econ_numeric_0913": {
+  "nudge": "The risk premium is the expected value minus the certainty equivalent, so find both.",
+  "step": "Compute the expected value from the payoffs and probabilities. Compute the certainty equivalent by squaring the expected square-root utility, then subtract."
+ },
+ "g_econ_numeric_0921": {
+  "nudge": "The risk premium is the expected value minus the certainty equivalent, so find both.",
+  "step": "Compute the expected value from the payoffs and probabilities. Compute the certainty equivalent by squaring the expected square-root utility, then subtract."
+ },
+ "g_econ_numeric_0922": {
+  "nudge": "The risk premium is the expected value minus the certainty equivalent, so find both.",
+  "step": "Compute the expected value from the payoffs and probabilities. Compute the certainty equivalent by squaring the expected square-root utility, then subtract."
+ },
+ "g_econ_numeric_0923": {
+  "nudge": "The risk premium is the expected value minus the certainty equivalent, so find both.",
+  "step": "Compute the expected value from the payoffs and probabilities. Compute the certainty equivalent by squaring the expected square-root utility, then subtract."
+ },
+ "g_econ_numeric_1001": {
+  "nudge": "The vertical intercept is the income divided by the price of good 2.",
+  "step": "Set good 1 to zero in the budget, then divide income by the price of good 2."
+ },
+ "g_econ_numeric_1002": {
+  "nudge": "The vertical intercept is the income divided by the price of good 2.",
+  "step": "Set good 1 to zero in the budget, then divide income by the price of good 2."
+ },
+ "g_econ_numeric_1003": {
+  "nudge": "The vertical intercept is the income divided by the price of good 2.",
+  "step": "Set good 1 to zero in the budget, then divide income by the price of good 2."
+ },
+ "g_econ_numeric_1011": {
+  "nudge": "The absolute slope of the budget line is the price of good 1 over the price of good 2.",
+  "step": "Read the two prices from the question, then take their ratio with good 1 over good 2."
+ },
+ "g_econ_numeric_1012": {
+  "nudge": "The absolute slope of the budget line is the price of good 1 over the price of good 2.",
+  "step": "Read the two prices from the question, then take their ratio with good 1 over good 2."
+ },
+ "g_econ_numeric_1013": {
+  "nudge": "The absolute slope of the budget line is the price of good 1 over the price of good 2.",
+  "step": "Read the two prices from the question, then take their ratio with good 1 over good 2."
+ },
+ "g_econ_numeric_1021": {
+  "nudge": "Spend the fixed amount on good 1 first, then divide the remaining income by the price of good 2.",
+  "step": "Multiply the units of good 1 by its price, subtract from income, and divide the rest by the price of good 2."
+ },
+ "g_econ_numeric_1022": {
+  "nudge": "Spend the fixed amount on good 1 first, then divide the remaining income by the price of good 2.",
+  "step": "Multiply the units of good 1 by its price, subtract from income, and divide the rest by the price of good 2."
+ },
+ "g_econ_numeric_1023": {
+  "nudge": "Spend the fixed amount on good 1 first, then divide the remaining income by the price of good 2.",
+  "step": "Multiply the units of good 1 by its price, subtract from income, and divide the rest by the price of good 2."
+ },
+ "g_econ_numeric_1101": {
+  "nudge": "The labour force is employed plus unemployed, and the unemployment rate divides unemployed by that.",
+  "step": "Add the employed and unemployed counts for the labour force, then divide the unemployed count by it."
+ },
+ "g_econ_numeric_1102": {
+  "nudge": "The labour force is employed plus unemployed, and the unemployment rate divides unemployed by that.",
+  "step": "Add the employed and unemployed counts for the labour force, then divide the unemployed count by it."
+ },
+ "g_econ_numeric_1103": {
+  "nudge": "The labour force is employed plus unemployed, and the unemployment rate divides unemployed by that.",
+  "step": "Add the employed and unemployed counts for the labour force, then divide the unemployed count by it."
+ },
+ "g_econ_numeric_1111": {
+  "nudge": "The participation rate divides the labour force by the whole population, including those outside the labour force.",
+  "step": "Add employed, unemployed and outside-labour-force counts for the population, then divide the labour force by it."
+ },
+ "g_econ_numeric_1112": {
+  "nudge": "The participation rate divides the labour force by the whole population, including those outside the labour force.",
+  "step": "Add employed, unemployed and outside-labour-force counts for the population, then divide the labour force by it."
+ },
+ "g_econ_numeric_1113": {
+  "nudge": "The participation rate divides the labour force by the whole population, including those outside the labour force.",
+  "step": "Add employed, unemployed and outside-labour-force counts for the population, then divide the labour force by it."
+ },
+ "g_econ_numeric_1121": {
+  "nudge": "The employment-to-population ratio divides employed by the whole population.",
+  "step": "Add all three groups for the population, then divide the employed count by it."
+ },
+ "g_econ_numeric_1122": {
+  "nudge": "The employment-to-population ratio divides employed by the whole population.",
+  "step": "Add all three groups for the population, then divide the employed count by it."
+ },
+ "g_econ_numeric_1123": {
+  "nudge": "The employment-to-population ratio divides employed by the whole population.",
+  "step": "Add all three groups for the population, then divide the employed count by it."
+ },
+ "g_econ_numeric_1201": {
+  "nudge": "Use the normal equations: sums of x, y, x squared and x times y, then solve for the slope.",
+  "step": "Compute the means of x and y and the centred cross-products. The slope is the sum of centred cross-products over the sum of squared centred x values."
+ },
+ "g_econ_numeric_1202": {
+  "nudge": "Use the normal equations: sums of x, y, x squared and x times y, then solve for the slope.",
+  "step": "Compute the means of x and y and the centred cross-products. The slope is the sum of centred cross-products over the sum of squared centred x values."
+ },
+ "g_econ_numeric_1203": {
+  "nudge": "Use the normal equations: sums of x, y, x squared and x times y, then solve for the slope.",
+  "step": "Compute the means of x and y and the centred cross-products. The slope is the sum of centred cross-products over the sum of squared centred x values."
+ },
+ "g_econ_numeric_1211": {
+  "nudge": "The intercept follows from the mean of y minus the slope times the mean of x.",
+  "step": "Compute the slope from the centred cross-products, then subtract slope times the mean of x from the mean of y."
+ },
+ "g_econ_numeric_1212": {
+  "nudge": "The intercept follows from the mean of y minus the slope times the mean of x.",
+  "step": "Compute the slope from the centred cross-products, then subtract slope times the mean of x from the mean of y."
+ },
+ "g_econ_numeric_1213": {
+  "nudge": "The intercept follows from the mean of y minus the slope times the mean of x.",
+  "step": "Compute the slope from the centred cross-products, then subtract slope times the mean of x from the mean of y."
+ },
+ "g_econ_numeric_1221": {
+  "nudge": "Partial out the intercept by centring each variable, then solve the two-equation system for the coefficient.",
+  "step": "Centre x1, x2 and y on their means and form the centred cross-products. Solve the two normal equations for the coefficient on x2 by elimination."
+ },
+ "g_econ_numeric_1222": {
+  "nudge": "Partial out the intercept by centring each variable, then solve the two-equation system for the coefficient.",
+  "step": "Centre x1, x2 and y on their means and form the centred cross-products. Solve the two normal equations for the coefficient on x2 by elimination."
+ },
+ "g_econ_numeric_1223": {
+  "nudge": "Partial out the intercept by centring each variable, then solve the two-equation system for the coefficient.",
+  "step": "Centre x1, x2 and y on their means and form the centred cross-products. Solve the two normal equations for the coefficient on x2 by elimination."
+ }
+}
