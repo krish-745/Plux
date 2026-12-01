@@ -167,15 +167,17 @@ class KG:
 
     def units(self) -> dict[str, units.Unit]:
         if self._units is None:
-            skills = self._q("""SELECT DISTINCT ON (s.id) s.id, COALESCE(t.id, s.id),
+            skills = self._q("""WITH home_topics AS MATERIALIZED (
+                                    SELECT e.src, topic.id, topic.name FROM kg_edges e
+                                    JOIN kg_topics topic ON topic.id = e.dst
+                                    JOIN kg_skills s ON s.id = e.src
+                                    JOIN kg_node_courses c ON c.node_id = topic.id AND c.course_id = s.course_id
+                                    WHERE e.type = 'part_of'
+                                )
+                                SELECT DISTINCT ON (s.id) s.id, COALESCE(t.id, s.id),
                                        COALESCE(t.name, s.name), s.name
                                 FROM kg_skills s JOIN kg_skill_canonical k ON k.skill = s.id AND k.canonical = s.id
-                                LEFT JOIN LATERAL (
-                                    SELECT topic.id, topic.name FROM kg_edges e
-                                    JOIN kg_topics topic ON topic.id = e.dst
-                                    JOIN kg_node_courses c ON c.node_id = topic.id AND c.course_id = s.course_id
-                                    WHERE e.type = 'part_of' AND e.src = s.id ORDER BY topic.id LIMIT 1
-                                ) t ON true ORDER BY s.id""")
+                                LEFT JOIN home_topics t ON t.src = s.id ORDER BY s.id, t.id""")
             questions = self._q("""SELECT DISTINCT k.canonical, q.id FROM kg_edges e
                                    JOIN kg_skill_canonical k ON k.skill = e.dst
                                    JOIN kg_questions q ON q.id = e.src AND q.kind = 'question'
