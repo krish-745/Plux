@@ -49,3 +49,33 @@ def test_live_refuses_copies_and_bad_input(client):
     assert client.post(f"/api/admin/live/{sid}~ff", json={"weeks": 1}).status_code in (400, 404)
     assert client.post(f"/api/admin/live/{sid}", json={"weeks": 9}).status_code == 422
     assert client.post(f"/api/admin/live/{sid}", json={"pattern": "lazy"}).status_code == 422
+
+
+def test_undo_refuses_after_real_answer(client):
+    client.post("/api/admin/reset")
+    sid = _sid()
+    r = client.post(f"/api/admin/live/{sid}", json={"weeks": 1, "pattern": "strong"})
+    assert r.status_code == 200, r.text
+
+    w = world()
+    from prototype.api.engine import ACTIVITY_SIGNAL
+    from prototype.api.views import ASSESSED
+
+    _, plan = w.latest(sid)
+    target = None
+    for b in plan.get("week", {}).get("blocks", []):
+        for it in b["items"]:
+            if it["activity"] in ASSESSED and it["activity"] in ACTIVITY_SIGNAL:
+                target = (b["micro"], it)
+                break
+        if target:
+            break
+    assert target is not None, "no assessed item in plan after live run"
+    micro, it = target
+    w.submit_block(sid, micro, [{"item": it, "correct": True, "attempts": 1, "minutes": float(it["minutes"])}])
+    events_after_answer = len(w.store.events(sid))
+
+    u = client.post(f"/api/admin/live/{sid}/undo")
+    assert u.status_code == 409, u.text
+    assert u.json() == {"detail": "the student answered after this run; undo would delete their answers"}
+    assert len(w.store.events(sid)) == events_after_answer

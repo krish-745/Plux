@@ -122,7 +122,14 @@ export function LiveJourney({ sid }: { sid: string }) {
       toast.success(`Last run taken back. ${sid} is on ${dayLabel(r.day).toLowerCase()}, plan version ${r.version}.`)
       refreshAll()
     } catch (e) {
-      setErr(e instanceof ApiError && e.status === 404 ? "Nothing to undo: no live run on this student." : (e as Error).message)
+      const msg =
+        e instanceof ApiError && e.status === 404
+          ? "Nothing to undo: no live run on this student."
+          : e instanceof ApiError && e.status === 409
+            ? e.message
+            : (e as Error).message
+      setErr(msg)
+      if (e instanceof ApiError && e.status === 409) toast.error(msg)
     } finally {
       setBusy(null)
     }
@@ -131,8 +138,8 @@ export function LiveJourney({ sid }: { sid: string }) {
   return (
     <Section
       id="live-journey"
-      title="Live journey: changes the real student"
-      hint="Plays simulated weeks on this student for real. Their plan, clock and past weeks change in the student app. Undo takes back the last run."
+      title="Live journey: changes the real student record"
+      hint="Writes simulated weeks to this student's real record. Their plan, clock, answers and past weeks change in the student app. Undo takes back the last run only if the student has not answered since."
       className="border-primary/40"
     >
       <div className="flex flex-col gap-1.5">
