@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { api, type Change } from "@/lib/api"
+import { cn } from "@/lib/utils"
 import { useStudent } from "@/components/funda/student-context"
 import { FeedbackBar } from "@/components/funda/feedback-bar"
 
@@ -33,6 +34,50 @@ function DiffRow({ sign, label, items }: { sign: "+" | "-"; label: string; items
         ))}
         {items.length > 8 && <li className="text-xs text-muted-foreground">and {items.length - 8} more</li>}
       </ul>
+    </div>
+  )
+}
+
+/** A paragraph shown at two lines, with a "Read all" toggle whenever it is longer than that. */
+function ReadAll({ text, id, muted }: { text: string; id: string; muted?: boolean }) {
+  const ref = React.useRef<HTMLParagraphElement>(null)
+  const [open, setOpen] = React.useState(false)
+  const [long, setLong] = React.useState(false)
+
+  React.useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const measure = () => {
+      if (open) return
+      setLong(el.scrollHeight > el.clientHeight + 1)
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [text, open])
+
+  return (
+    <div className="flex flex-col items-start gap-1">
+      <p
+        id={id}
+        ref={ref}
+        className={cn("text-sm text-pretty", muted && "text-muted-foreground", !open && "line-clamp-2")}
+      >
+        {text}
+      </p>
+      {(long || open) && (
+        <Button
+          size="xs"
+          variant="link"
+          className="-my-1 px-0 text-xs"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? "Show less" : "Read all"}
+        </Button>
+      )}
     </div>
   )
 }
@@ -64,7 +109,7 @@ export function ChangeCard({ change, compact = false }: { change: ChangeWithName
   const n = change.named
   const initial = change.initial
   return (
-    <Card size={compact ? "sm" : undefined} className="animate-in fade-in-0 slide-in-from-bottom-1 duration-300">
+    <Card size={compact ? "sm" : undefined} className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-0.5 duration-200">
       <CardHeader>
         <CardTitle className="font-heading text-base">
           {initial ? "Your first plan" : `Plan changed: version ${change.version}`}
@@ -87,11 +132,11 @@ export function ChangeCard({ change, compact = false }: { change: ChangeWithName
         )}
         {waiting ? (
           <div className="flex flex-col gap-2" role="status" aria-label="Writing the explanation">
-            <p className="line-clamp-4 text-sm text-muted-foreground">{main}</p>
+            <ReadAll text={main} id={`change-${change.version}-text`} muted />
             <Skeleton className="h-3 w-2/3" />
           </div>
         ) : (
-          <p className={compact ? "line-clamp-3 text-sm" : "text-sm"}>{main}</p>
+          <ReadAll text={main} id={`change-${change.version}-text`} />
         )}
         {coverage && !compact && (
           <details className="group rounded-lg border px-3 py-2 text-sm">

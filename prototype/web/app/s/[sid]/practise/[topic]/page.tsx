@@ -125,7 +125,7 @@ function FlagDialog({ q, sid }: { q: Question; sid: string }) {
 
 function Reveal({ r, sources }: { r: Result; sources?: Source[] }) {
   return (
-    <div className="flex flex-col gap-2 rounded-lg bg-muted p-3 text-sm">
+    <div className="flex flex-col gap-2 rounded-md border bg-muted/50 px-3 py-2.5 text-sm">
       <SourceChips sources={r.sources ?? sources} />
       {r.answer && (
         <p>
@@ -155,9 +155,9 @@ function Results({
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-1">
         <p className="text-sm text-muted-foreground">{block.topic_name}</p>
-        <h1 className="text-3xl font-semibold">
+        <h1 className="text-2xl font-semibold tracking-tight">
           {graded.length ? (
-            <span className="num">
+            <span className="font-mono">
               {right} of {graded.length} right
             </span>
           ) : (
@@ -179,7 +179,7 @@ function Results({
       {out.progress && <Earned p={out.progress} />}
 
       {out.moved && (
-        <div className="rounded-lg border p-3 text-sm" role="status">
+        <div className="rounded-md border px-3 py-2.5 text-sm" role="status">
           <p className="num font-medium">{out.moved.words}</p>
           {out.moved.note && <p className="mt-1 text-xs text-muted-foreground">{out.moved.note}</p>}
         </div>
@@ -207,10 +207,17 @@ function Results({
             <li key={r.item_id}>
               <Card size="sm">
                 <CardHeader>
-                  <CardDescription className="num">Question {i + 1}</CardDescription>
+                  <CardDescription className="font-mono text-xs">Q{i + 1}</CardDescription>
                   <CardTitle className="text-sm font-normal">{q?.text}</CardTitle>
                   <CardAction>
-                    <Badge variant={r.correct === true ? "default" : r.correct === false ? "destructive" : "outline"}>
+                    <Badge
+                      variant="outline"
+                      className={cn(
+                        r.correct === true && "text-proof-proven",
+                        r.correct === false && "text-proof-retry",
+                        r.correct === null && "text-muted-foreground"
+                      )}
+                    >
                       <Icon data-icon="inline-start" />
                       {word}
                     </Badge>
@@ -380,20 +387,20 @@ export default function PractisePage() {
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div className="flex flex-col gap-1">
             <p className="text-sm text-muted-foreground">{data.reason_words}</p>
-            <h1 className="text-2xl font-semibold sm:text-3xl">{data.topic_name}</h1>
+            <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">{data.topic_name}</h1>
           </div>
-          <span className="num text-sm text-muted-foreground">
-            {doneCount} of {open.length} answered
+          <span className="text-sm text-muted-foreground">
+            <span className="font-mono text-foreground">{doneCount}/{open.length}</span> answered
           </span>
         </div>
         <Progress value={(doneCount / open.length) * 100} aria-label="Questions answered" />
         <PastPapers sid={sid} topic={topic} />
       </div>
 
-      <Card key={q.item_id} className="animate-in fade-in-0 slide-in-from-bottom-1 duration-200">
+      <Card key={q.item_id} className="motion-safe:animate-[fade-up_160ms_var(--ease-out)]">
         <CardHeader>
-          <CardDescription className="num">
-            Question {idx + 1} of {open.length}
+          <CardDescription className="font-mono text-xs">
+            Q{idx + 1} of {open.length}
           </CardDescription>
           <CardTitle className="text-base leading-relaxed font-normal whitespace-pre-line">
             {q.stem && <RichText text={q.stem} className="mb-2 block text-muted-foreground" />}
@@ -415,10 +422,10 @@ export default function PractisePage() {
           {!!d?.hints.length && (
             <ol className="flex flex-col gap-2" aria-label="Hints">
               {d.hints.map((h, i) => (
-                <li key={i} className="flex gap-2 rounded-lg border border-dashed p-3 text-sm">
+                <li key={i} className="flex gap-2 rounded-md border border-dashed px-3 py-2.5 text-sm">
                   <LightbulbIcon className="mt-0.5 size-4 shrink-0 text-proof-practising" aria-hidden />
                   <span>
-                    <span className="font-medium">Hint {i + 1}. </span>
+                    <span className="font-mono text-xs text-muted-foreground">Hint {i + 1} </span>
                     {h}
                   </span>
                 </li>

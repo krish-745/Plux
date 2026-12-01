@@ -1,11 +1,11 @@
 "use client"
 
-// The timed mock test (PS 2.4): one question per screen, a gentle timer, graded on the server as exam evidence.
+// The timed mock test (PS 2.4): one question per screen, a quiet timer, graded on the server as exam evidence.
 
 import * as React from "react"
 import Link from "next/link"
 import { useParams } from "next/navigation"
-import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, TimerIcon, XIcon } from "lucide-react"
+import { ArrowLeftIcon, ArrowRightIcon, CircleCheckIcon, CircleXIcon, TimerIcon } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -92,13 +92,16 @@ export default function MockPage() {
   if (!data.ready)
     return (
       <div className="mx-auto flex max-w-xl flex-col gap-6 py-6">
-        <BuddySays mood="think" size={80}>
-          {data.why} A mock test checks what you&apos;ve practised, so it&apos;s worth it once there&apos;s something to test.
+        <BuddySays mood="think">
+          {data.why} A mock tests what you&apos;ve practised, so it unlocks once there&apos;s something to test.
         </BuddySays>
         <div className="flex flex-col gap-2">
           <Progress value={(Math.min(data.practised, data.needs) / data.needs) * 100} aria-label="Topics practised" />
           <p className="text-sm text-muted-foreground">
-            {Math.min(data.practised, data.needs)} of {data.needs} topics practised
+            <span className="font-mono text-foreground">
+              {Math.min(data.practised, data.needs)}/{data.needs}
+            </span>{" "}
+            topics practised
           </p>
         </div>
         <Button nativeButton={false} render={<Link href={`/s/${sid}`} />} className="self-start">
@@ -112,12 +115,12 @@ export default function MockPage() {
     return (
       <div className="mx-auto flex max-w-2xl flex-col gap-6 py-6">
         <ProvenNow topics={out.proven_now ?? []} />
-        <BuddySays mood={out.right / out.of >= 0.6 ? "cheer" : "happy"} size={80}>
+        <BuddySays mood={out.right / out.of >= 0.6 ? "cheer" : "happy"}>
           {out.right === out.of
-            ? `All ${out.of} right in ${out.minutes} min. That's exam-strength proof.`
-            : `${out.right} of ${out.of} in ${out.minutes} min. Exam answers count extra, so the plan now knows exactly where to aim.`}
+            ? `${out.of} of ${out.of} right in ${out.minutes} min. Counts as exam proof.`
+            : `${out.right} of ${out.of} right in ${out.minutes} min. Exam answers weigh extra, so the plan now knows where to aim.`}
         </BuddySays>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 divide-x overflow-hidden rounded-md border bg-card">
           <Stat label="Right" value={`${out.right}/${out.of}`} />
           <Stat
             label="Time"
@@ -134,27 +137,29 @@ export default function MockPage() {
         )}
         <Card>
           <CardHeader>
-            <CardTitle>Question by question</CardTitle>
+            <CardTitle className="text-base">Question by question</CardTitle>
           </CardHeader>
-          <CardContent className="flex flex-col gap-2">
+          <CardContent className="flex flex-col">
             {out.results.map((r) => (
-              <div key={r.item_id} className="flex items-start gap-3 rounded-xl border px-3 py-2">
-                <span
-                  className={cn(
-                    "mt-0.5 grid size-6 shrink-0 place-items-center rounded-full",
-                    r.correct ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
+              <div key={r.item_id} className="flex min-h-10 items-start gap-2.5 border-b py-2 last:border-b-0">
+                <span className={cn("mt-0.5 shrink-0", r.correct ? "text-proof-proven" : "text-proof-retry")}>
+                  {r.correct ? (
+                    <CircleCheckIcon className="size-4" strokeWidth={1.5} aria-hidden />
+                  ) : (
+                    <CircleXIcon className="size-4" strokeWidth={1.5} aria-hidden />
                   )}
-                >
-                  {r.correct ? <CheckIcon className="size-4" /> : <XIcon className="size-4" />}
                 </span>
-                <div className="min-w-0 text-sm">
-                  <p className="font-semibold">{r.topic_name}</p>
+                <div className="min-w-0 flex-1 text-sm">
+                  <p className="font-medium">{r.topic_name}</p>
                   {!r.correct && r.answer && (
                     <p className="text-muted-foreground">
                       Answer: <MathText text={r.answer} />
                     </p>
                   )}
                 </div>
+                <span className={cn("shrink-0 text-xs", r.correct ? "text-proof-proven" : "text-muted-foreground")}>
+                  {r.correct ? "Right" : "Missed"}
+                </span>
               </div>
             ))}
           </CardContent>
@@ -169,13 +174,13 @@ export default function MockPage() {
   if (started === null)
     return (
       <div className="mx-auto flex max-w-xl flex-col gap-6 py-6">
-        <BuddySays mood="wave" size={80}>
-          A practice exam: {qs.length} questions from this week&apos;s topics, {data.minutes} minutes. No hints here, and it counts
-          extra toward what you&apos;ve proven.
+        <BuddySays mood="wave">
+          Practice exam: {qs.length} questions from this week&apos;s topics, {data.minutes} min. No hints. It weighs extra toward
+          what you&apos;ve proven.
         </BuddySays>
         <div className="flex flex-wrap gap-2">
           {[...new Set(qs.map((q) => q.topic_name))].map((t) => (
-            <Badge key={t} variant="secondary">
+            <Badge key={t} variant="outline">
               {t}
             </Badge>
           ))}
@@ -201,19 +206,22 @@ export default function MockPage() {
       <div className="flex items-center gap-3">
         <Progress value={((i + 1) / qs.length) * 100} className="flex-1" aria-label={`Question ${i + 1} of ${qs.length}`} />
         <span
-          className={cn("flex items-center gap-1 text-sm tabular-nums", left < 120 ? "text-[var(--proof-review)]" : "text-muted-foreground")}
+          className={cn("flex items-center gap-1 font-mono text-sm", left < 120 ? "text-proof-retry" : "text-muted-foreground")}
           role="timer"
           aria-label={`${mmss(left)} left`}
         >
-          <TimerIcon className="size-4" /> {mmss(left)}
+          <TimerIcon className="size-4" strokeWidth={1.5} aria-hidden /> {mmss(left)}
         </span>
       </div>
-      <Card key={q.item_id} className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-2">
+      <Card key={q.item_id} className="motion-safe:animate-[fade-up_160ms_var(--ease-out)]">
         <CardHeader>
           <CardDescription>
-            Question {i + 1} of {qs.length} · {q.topic_name}
+            <span className="font-mono text-xs">
+              Q{i + 1} of {qs.length}
+            </span>{" "}
+            · {q.topic_name}
           </CardDescription>
-          <CardTitle className="text-base font-semibold leading-relaxed">
+          <CardTitle className="text-base font-normal leading-relaxed">
             {q.stem && <RichText text={q.stem} className="mb-2 block text-muted-foreground" />}
             <RichText text={q.text} />
           </CardTitle>
@@ -237,7 +245,7 @@ export default function MockPage() {
         </CardFooter>
       </Card>
       {left <= 0 && (
-        <BuddySays mood="think">Time&apos;s up. Finish whenever you&apos;re ready; I&apos;ll note the time honestly.</BuddySays>
+        <BuddySays mood="think">Time&apos;s up. Finish when you&apos;re ready; the real time is recorded.</BuddySays>
       )}
     </div>
   )
@@ -245,9 +253,9 @@ export default function MockPage() {
 
 function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-2xl border bg-card px-4 py-3">
+    <div className="px-3 py-2.5">
       <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="text-2xl font-bold tabular-nums">{value}</p>
+      <p className="font-mono text-xl font-semibold">{value}</p>
       {sub && <p className="text-xs text-muted-foreground">{sub}</p>}
     </div>
   )

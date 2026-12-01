@@ -232,7 +232,7 @@ function RealClock({ sid, onChanged }: { sid: string; onChanged: () => void }) {
   return (
     <Section
       title="Move the real student"
-      hint="Unlike Fast-forward, these change this student for real: the student app shows the result. Reset to seed (System) undoes everything."
+      hint="Unlike the dry run on a copy, these change this student for real: the student app shows the result. Reset to seed (System) undoes everything."
     >
       <div className="flex flex-wrap items-end gap-2">
         <div className="flex flex-col gap-1.5">

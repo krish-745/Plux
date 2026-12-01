@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 // Fonts ship with the app, never fetched (PS section 5).
-import "@fontsource-variable/nunito"
 import "@fontsource-variable/inter"
 import "@fontsource-variable/jetbrains-mono"
 
