@@ -15,6 +15,7 @@ Read-only checks of every question and stem. Stems may have no format; objective
 | cs | unspecified | 145 | 144 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | design | generated | 299 | 298 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | econ | assignment | 347 | 304 | 43 | 0 | 0 | 0 | 0 | 32 | 11 | 0 |
+| econ | generated | 117 | 117 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | econ | pyq | 386 | 292 | 94 | 0 | 58 | 54 | 1 | 22 | 16 | 0 |
 | econ | tutorial | 142 | 114 | 28 | 0 | 0 | 0 | 0 | 8 | 20 | 0 |
 | econ | unspecified | 154 | 144 | 10 | 6 | 0 | 0 | 0 | 0 | 4 | 0 |
