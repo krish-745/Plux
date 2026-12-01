@@ -22,7 +22,10 @@ def test_sample_is_deterministic_and_valid(tmp_path, monkeypatch):
     sizes = sample.allocate(groups)
     with (sample.HERE / 'sheet.csv').open(encoding='utf-8', newline='') as f:
         rows = list(csv.DictReader(f))
-    assert len(rows) == 150
+    assert sum(r['kind'] in ('course_skill', 'goal_skill') for r in rows) == 150
+    candidates = [r for r in rows if r['kind'] == 'journey_skill_candidate']
+    assert len({r['dst_id'] for r in candidates}) == len(candidates) == 37
+    assert all(r['src_id'] and r['dst_name'] and not r['label'] and not r['label_b'] for r in candidates)
     for key, population in groups.items():
         chosen = [r for r in rows if r['stratum'] == key]
         assert len(chosen) == sizes[key] >= min(3, len(population))
@@ -48,3 +51,4 @@ def test_unlabelled_report(tmp_path, monkeypatch):
     result = subprocess.run([sys.executable, str(tmp_path / 'report.py')], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
     assert 'unavailable' in result.stdout
+    assert '37 journey cards are listed for review' in result.stdout

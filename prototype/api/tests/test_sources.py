@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from prototype.api import db, retrieve
 from prototype.api.tests.test_onboarding import PROGRAMME, _right  # noqa: F401  (the helpers play a student who knows the key)
 
 KEYS = {"kind", "label", "course_code", "exam", "year", "number", "pages", "url", "licence", "graph", "recorded", "from", "doc_sha"}
@@ -57,6 +58,30 @@ def test_past_papers_route_lists_questions_with_exam_and_year(client):
         assert s["recorded"] and s["number"]
     assert any(q["sources"][0]["exam"] and q["sources"][0]["year"] for q in r["questions"])
     assert client.get("/api/topics/not_a_topic/past-papers").status_code == 404
+
+
+def test_economics_seed_serves_its_notes_and_past_papers(client):
+    assert db.graph_loaded("econ")
+    graphs = retrieve.graphs_for({"programme": "BS in Economics"})
+    assert graphs == ["econ"]
+    assert retrieve.visible(graphs[0]) == ("econ", "common")
+    assert retrieve.graphs_for({"programme": "econ", "goal_id": "GOAL_AI"}) == ["econ", "cs"]
+
+    skill = "nash_equilibrium"
+    assert retrieve.find_skill(graphs, "Nash") == skill
+    notes = retrieve.skill_materials(graphs[0], skill, text_chars=100)["notes"]
+    assert notes and all(note["graph"] == "econ" and note["text"] for note in notes)
+    assert any(source["recorded"] and source["course_code"] == "HSX41" and source["pages"] and source["doc_sha"]
+               for note in notes for source in note["sources"])
+    assert retrieve.skill_materials("cs", skill)["notes"] == []
+
+    response = client.get(f"/api/topics/{skill}/past-papers", params={"limit": 20})
+    assert response.status_code == 200
+    questions = response.json()["questions"]
+    assert questions and all(source["graph"] == "econ" for question in questions for source in question["sources"])
+    assert any(question["source"] == "pyq" and source["recorded"] and source["doc_sha"]
+               and source["exam"] == "ESE" and source["year"] == 2026
+               for question in questions for source in question["sources"])
 
 
 def test_professor_course_fact_and_past_paper_replies_carry_sources(client):

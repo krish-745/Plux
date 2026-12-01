@@ -94,24 +94,26 @@ def bank_items():
 NOTES = HERE.parent / "bank" / "notes"
 
 
-def bank_notes():
+def bank_notes(graph=None):
     """Our own notes (bank/notes/<card>/*.md: front matter id, title, graph, covers, sources) of the active graph, as
     (sources, {path: [note]}, {id: text}). Each note is its own source document (sha256 of the file, LF), so it loads
     and seeds like any other note."""
     import hashlib
     import yaml
+    graph = graph or GRAPH
     srcs, files, texts = [], {}, {}
     for p in sorted(NOTES.glob("*/*.md")):
         raw = p.read_text(encoding="utf-8").replace("\r\n", "\n")
         _, front, body = raw.split("---\n", 2)
         meta = yaml.safe_load(front)
-        if meta.get("graph") != GRAPH:
+        if meta.get("graph") != graph:
             continue
+        course = meta.get("course_code")
         sha = hashlib.sha256(raw.encode("utf-8")).hexdigest()
         sid = f"bsrc_{sha[:12]}"
-        srcs.append({"id": sid, "sha256": sha, "kind": "project_note", "course_id": None, "label": meta["title"], "pages": None})
+        srcs.append({"id": sid, "sha256": sha, "kind": "project_note", "course_id": course, "label": meta["title"], "pages": None})
         files[p.relative_to(HERE.parent).as_posix()] = [{
-            "id": meta["id"], "course_id": None, "from_source": sid, "title": meta["title"], "pages": [],
+            "id": meta["id"], "course_id": course, "from_source": sid, "title": meta["title"], "pages": [],
             "covers": meta["covers"], "review": {"status": "proposed", "tagged_by": "bank"}}]
         texts[meta["id"]] = body.strip()
     return srcs, files, texts
@@ -322,7 +324,7 @@ def _clear(conn, reset, graph=None):
         conn.execute("DELETE FROM kg_nodes WHERE graph = %s", (graph,))  # cascades to its kg_* rows and edges; other graphs stay
 
 
-def load(conn, data, sources, reset=False):
+def load(conn, data, sources, reset=False, *, commit=True):
     """Insert `data` (from rows()) in one transaction. Returns {table: rows inserted}.
     cs and me leave out what the common graph already holds: its nodes, and edges with both ends in it. What stays
     of a kg/common item is theirs (the few first-year questions that test only a CS skill, links to their own skills)."""
@@ -368,7 +370,8 @@ def load(conn, data, sources, reset=False):
     if WORK.parent.is_dir():  # page-level parts of grouped notes (kg/note_parts.py), from the pipeline's chunk folders
         from note_parts import fill
         fill(conn, WORK.parent, [GRAPH])
-    conn.commit()
+    if commit:
+        conn.commit()
     return {k: len(v) for k, v in data.items()}
 
 
@@ -423,23 +426,69 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
                  " WHERE origin = 'upload') ORDER BY type, src, dst", "src, dst, type, w"),
 ]
 BY_SHA = {"kg_question_sources": "document_id", "kg_notes": "document_id", "kg_resources": "document_id"}  # sha256 column -> uuid on import
+REQUIRED_TEXT = {"kg_notes": ("id", "note_text"), "kg_questions": ("id", "question_text")}
+EXISTING_CONTENT = {
+    **REQUIRED_TEXT,
+    "kg_note_parts": (("note_id", "ord"), "part_text", "pages"),
+    "kg_answers": ("question_id", "answer", "options", "solution"),
+    "kg_hints": ("question_id", "nudge", "step"),
+    "kg_resources": ("id", "summary"),
+}
+
+
+def seed_content_gaps(graph, table, rows, path):
+    """Report missing text and loss of already packaged content by stable ID."""
+    id_field, *fields = EXISTING_CONTENT[table]
+
+    def row_id(row):
+        if isinstance(id_field, tuple):
+            return "/".join(str(row[key]) for key in id_field)
+        return row[id_field]
+
+    current = {row_id(row): row for row in rows}
+
+    def populated(value):
+        return bool(value.strip()) if isinstance(value, str) else bool(value)
+
+    gaps = set()
+    if table in REQUIRED_TEXT:
+        field = fields[0]
+        gaps.update((item, field) for item, row in current.items()
+                    if row.get("kind") != "stem" and not populated(row.get(field)))
+    for old in _json(path / graph / f"{table}.json"):
+        item = row_id(old)
+        row = current.get(item, {})
+        gaps.update((item, field) for field in fields if populated(old.get(field)) and not populated(row.get(field)))
+    return sorted(gaps)
 
 
 def export_seed(conn, path=SEED):
     """Write every loaded graph to `path`/<graph>/<table>.json, in SEED_ORDER. Returns {graph: {table: rows}}."""
     counts = {}
+    payloads = {}
+    errors = []
     for g in SEED_ORDER:
         if not _loaded(conn, g):
             continue
-        (path / g).mkdir(parents=True, exist_ok=True)
         counts[g] = {}
         for table, query, _ in SEED_TABLES:
             # live uploads (origin 'upload', kb/src/kb/ingest) are admin data, never part of the seed
             query = query.format(g=g, own=f"(SELECT id FROM kg_nodes WHERE graph = '{g}' AND origin IS DISTINCT FROM 'upload')")
             rws = [r for (r,) in conn.execute(f"SELECT row_to_json(t)::text FROM ({query}) t")]
+            if table in EXISTING_CONTENT:
+                gaps = seed_content_gaps(g, table, map(json.loads, rws), path)
+                if gaps:
+                    examples = ", ".join(f"{item}.{field}" for item, field in gaps[:3])
+                    errors.append(f"{g}/{table}: {len(gaps)} missing fields ({examples})")
             text = "[\n" + ",\n".join(rws) + "\n]\n" if rws else "[]\n"
-            (path / g / f"{table}.json").write_bytes(text.encode("utf-8"))  # bytes: no CRLF on Windows
+            payloads[path / g / f"{table}.json"] = text.encode("utf-8")
             counts[g][table] = len(rws)
+    if errors:
+        raise ValueError("Seed export has incomplete content. Restore the extracted text and existing answers first.\n"
+                         + "\n".join(errors))
+    for file, payload in payloads.items():
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_bytes(payload)  # bytes: no CRLF on Windows
     return counts
 
 
@@ -474,6 +523,142 @@ def load_seed(conn, path=SEED, reset=False, only=None):
     return counts
 
 
+def load_new_course_notes(conn, path=SEED):
+    """Add packaged CS course notes to an initialized graph while preserving existing rows."""
+    folder = path / "cs"
+    documents = {r["sha256"]: r for r in _json(folder / "documents.json")
+                 if r["doc_type"] == "project_note" and r["course_code"]}
+    candidates = {r["id"]: r for r in _json(folder / "kg_notes.json") if r["sha256"] in documents}
+    if not candidates:
+        return 0
+    conn.execute("SELECT pg_advisory_xact_lock(hashtext('funda:course-note-seed'))")
+    present = {r[0] for r in conn.execute("SELECT id FROM kg_nodes WHERE id = ANY(%s)", (list(candidates),))}
+    pending = candidates.keys() - present
+    if not pending:
+        return 0
+    hashes = {candidates[note_id]["sha256"] for note_id in pending}
+    rows = {
+        "documents": [documents[sha] for sha in sorted(hashes)],
+        "kg_nodes": [r for r in _json(folder / "kg_nodes.json") if r["id"] in pending],
+        "kg_notes": [candidates[note_id] for note_id in sorted(pending)],
+        "kg_edges": [r for r in _json(folder / "kg_edges.json") if r["src"] in pending and r["type"] == "covers"],
+    }
+    sections = [(table, cols.split(", "), json.dumps(rows[table]), len(rows[table]))
+                for table, _, cols in SEED_TABLES if table in rows]
+    _load_block(conn, sections)
+    return len(pending)
+
+
+
+def apply_g3_quarantine(conn):
+    """Upgrade v33's question metadata in place. v34 changes trust policy only."""
+    import release
+
+    old, new = 33, 34
+    previous = _json(release.OUT / f"bank_v{old}.json")
+    current = _json(release.OUT / f"bank_v{new}.json")
+    pending = current.get("g3_receipts", {}).get("quarantined_item_ids", [])
+    if not pending:
+        return
+    conn.execute(
+        """UPDATE kg_questions SET trust = 'proposed'
+           WHERE id = ANY(%s) AND trust = 'machine-checked'
+             AND (bank_version IS NULL OR bank_version < %s)""",
+        (pending, new),
+    )
+    if conn.execute("""SELECT 1 FROM bank_releases WHERE version = %s AND sha = %s
+                       AND EXISTS (SELECT 1 FROM kg_questions WHERE bank_version = %s)""",
+                    (old, previous["bank_sha"], old)).fetchone():
+        conn.execute("UPDATE kg_questions SET bank_version = %s WHERE bank_version = %s", (new, old))
+        record_bank_release(conn, new, current)
+
+
+def apply_pyq_review(conn, path=SEED):
+    """Apply the v35 trust and figure decisions to matching v34 rows."""
+    import release
+    from g1_shape import PYQ_CONTEXT_REVIEW, context_fingerprint
+
+    old, new = 34, 35
+    previous = _json(release.OUT / f"bank_v{old}.json")
+    current = _json(release.OUT / f"bank_v{new}.json")
+    if not current or not conn.execute(
+        """SELECT 1 FROM bank_releases WHERE version = %s AND sha = %s
+           AND EXISTS (SELECT 1 FROM kg_questions WHERE bank_version = %s) FOR UPDATE""",
+        (old, previous["bank_sha"], old),
+    ).fetchone():
+        return
+    graphs = sorted(folder.name for folder in path.iterdir() if folder.is_dir())
+    if release.bank_sha(graphs, path) != current["bank_sha"]:
+        return
+
+    verified = set(current["g3_receipts"]["prompt_bound_item_ids"])
+    context = set(current["context_reviewed_item_ids"])
+    review = verified | context
+    changed = 0
+    for graph in SEED_ORDER:
+        questions = {q["id"]: q for q in release.read(graph, "kg_questions", path)}
+        ids = review & questions.keys()
+        if not ids:
+            continue
+        answers = {a["question_id"]: a for a in release.read(graph, "kg_answers", path)}
+        for item_id in sorted(ids):
+            question = questions[item_id]
+            answer = answers.get(item_id, {})
+            stem_id = question.get("stem_id")
+            stem_text = questions.get(stem_id, {}).get("question_text")
+            promote = item_id in verified
+            clear_figure = item_id in context
+            new_text = question["question_text"]
+            old_text = new_text
+            previous_digest = PYQ_CONTEXT_REVIEW.get(item_id, {}).get("previous_context_sha256")
+            if clear_figure and previous_digest:
+                prior = conn.execute(
+                    "SELECT question_text FROM kg_questions WHERE id = %s AND bank_version = %s FOR UPDATE",
+                    (item_id, old),
+                ).fetchone()
+                if prior and context_fingerprint(prior[0], stem_text or "") == previous_digest:
+                    old_text = prior[0]
+            result = conn.execute(
+                """UPDATE kg_questions q
+                   SET trust = CASE WHEN %s AND q.trust = 'proposed' THEN 'machine-checked' ELSE q.trust END,
+                       needs_figure = q.needs_figure AND NOT %s,
+                       bank_version = %s,
+                       question_text = %s
+                   WHERE q.id = %s AND q.bank_version = %s AND q.source = 'pyq'
+                     AND q.format = %s AND q.question_text = %s
+                     AND q.stem_id IS NOT DISTINCT FROM %s
+                     AND (SELECT s.question_text FROM kg_questions s WHERE s.id = q.stem_id)
+                         IS NOT DISTINCT FROM %s
+                     AND (NOT %s OR ((NOT q.needs_figure OR %s) AND EXISTS (
+                         SELECT 1 FROM kg_answers a WHERE a.question_id = q.id AND a.answer = %s
+                             AND a.options IS NOT DISTINCT FROM %s::text[])))""",
+                (promote, clear_figure, new, new_text, item_id, old, question["format"], old_text,
+                 stem_id, stem_text, promote, clear_figure, answer.get("answer"), answer.get("options")),
+            )
+            changed += result.rowcount
+    changed += conn.execute(
+        "UPDATE kg_questions SET bank_version = %s WHERE bank_version = %s AND NOT (id = ANY(%s))",
+        (new, old, sorted(review)),
+    ).rowcount
+    if changed:
+        record_bank_release(conn, new, current)
+
+
+def fill_verified_page_counts(conn):
+    # Algorithms Lecture 9: exact source SHA-256 and 32 physical PDF pages.
+    conn.execute(
+        "UPDATE documents SET page_count = 32 WHERE sha256 = %s AND COALESCE(page_count, 0) = 0",
+        ("98a65423a8eb54cb6ca708ca50455ce230d7ec8b9e8127652d5cc51d2a3b7eeb",),
+    )
+
+
+def record_bank_release(conn, version, manifest):
+    conn.execute("""INSERT INTO bank_releases (version, sha, manifest) VALUES (%s, %s, %s)
+                    ON CONFLICT (version) DO UPDATE SET sha = EXCLUDED.sha, manifest = EXCLUDED.manifest, loaded_at = now()""",
+                 (version, manifest["bank_sha"], json.dumps(manifest)))
+
+
+
 def stamp(conn, graphs, path=SEED):
     """Bank trust (R-026, R-039, kb/migrations/019), worked out from the seed files and the gates, never stored in the
     seed. bank_version is set only when the seed is the one the latest release was cut from."""
@@ -490,9 +675,7 @@ def stamp(conn, graphs, path=SEED):
         cur.executemany("UPDATE kg_questions SET trust = %s, needs_figure = %s, bank_version = %s, raw_difficulty = %s"
                         " WHERE id = %s", found)
     if version is not None:
-        conn.execute("INSERT INTO bank_releases (version, sha, manifest) VALUES (%s, %s, %s) ON CONFLICT (version)"
-                     " DO UPDATE SET sha = EXCLUDED.sha, manifest = EXCLUDED.manifest, loaded_at = now()",
-                     (version, m["bank_sha"], json.dumps(m)))
+        record_bank_release(conn, version, m)
 
 
 def _clear_uploads(conn, graphs):

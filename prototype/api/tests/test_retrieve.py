@@ -53,6 +53,26 @@ def test_questions_and_materials_return_real_rows_for_cs_and_me(graph):
                                       "WHERE e.type = 'requires' LIMIT 1", graph)[0]["src"])
 
 
+def test_public_resource_solution_links_resolve_to_their_exercises():
+    rows = _q(
+        """SELECT r.id, r.solution_sha256, m.skill
+           FROM kg_resources r JOIN kg_skill_material m ON m.item = r.id AND m.type = 'covers'
+           WHERE r.solution_sha256 IS NOT NULL ORDER BY r.id, m.skill""",
+    )
+    solutions = retrieve.resource_solutions()
+    assert len(solutions) == 55
+    assert {r["solution_sha256"] for r in rows} == solutions.keys()
+    row = rows[0]
+    material = retrieve.materials_for(["cs"], row["skill"], notes=0, resources=1000)
+    resource = next(r for r in material["resources"] if r["id"] == row["id"])
+    link = resource["solution"]
+    assert link == solutions[row["solution_sha256"]]
+    assert link["url"].startswith("https://ocw.mit.edu/courses/")
+    assert link["licence"] == "CC-BY-NC-SA-4.0"
+    assert link["attribution"] and link["retrieved_on"]
+    assert any(source["url"] == link["url"] for source in material["sources"])
+
+
 @pytest.mark.parametrize("graph", ["founder", "design"])
 def test_materials_and_goal_skills_return_real_rows_for_founder_and_design(graph):
     goal = _q("SELECT id FROM kg_nodes WHERE kind = 'goal' AND graph = %s", graph)[0]["id"]

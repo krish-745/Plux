@@ -23,7 +23,7 @@ _ROWS: dict[str, dict] | None = None
 
 
 def preload() -> int:
-    """Every question with its stem and key, held in memory (3,700 rows): an item lookup never waits on the DB."""
+    """Cache displayable questions with their stems and keys for student item lookups."""
     global _ROWS
     with db.cursor() as cur:
         cur.execute(
@@ -32,7 +32,8 @@ def preload() -> int:
                FROM kg_questions q
                LEFT JOIN kg_hints h ON h.question_id = q.id
                LEFT JOIN kg_questions s ON s.id = q.stem_id
-               LEFT JOIN kg_answers a ON a.question_id = q.id"""
+               LEFT JOIN kg_answers a ON a.question_id = q.id
+               WHERE NOT q.needs_figure"""
         )
         _ROWS = {r["id"]: dict(r) for r in cur.fetchall()}
     return len(_ROWS)

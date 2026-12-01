@@ -62,7 +62,10 @@ def _question_label(kind: str, exam, year, number, course) -> str:
 
 def _note_source(r: dict) -> dict:
     s = blank("note", r["graph"])
-    s["pages"] = [int(p) for p in (r["pages"] or [])]
+    raw_pages = r["pages"] or []
+    count = r.get("page_count") or 0
+    if all(type(p) is int and p > 0 and (count <= 0 or p <= count) for p in raw_pages):
+        s["pages"] = list(raw_pages)
     s["course_code"] = r["course_code"]
     s["doc_sha"] = r["sha256"]
     if r["document_id"] is None:
@@ -149,7 +152,7 @@ def sources_of(ids: list[str]) -> dict[str, dict]:
         notes: dict[str, dict] = {}
         if note_ids:
             cur.execute(
-                """SELECT n.id, n.pages, n.document_id, d.course_code, d.sha256, d.doc_type, nn.graph
+                """SELECT n.id, n.pages, n.document_id, d.course_code, d.sha256, d.doc_type, d.page_count, nn.graph
                    FROM kg_notes n LEFT JOIN documents d ON d.id = n.document_id
                    JOIN kg_nodes nn ON nn.id = n.id AND nn.kind = 'note'
                    WHERE n.id = ANY(%s)""",

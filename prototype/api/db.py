@@ -18,7 +18,7 @@ from psycopg.rows import dict_row
 from prototype.api.config import ROOT, get_p1_settings
 
 MIGRATIONS = ROOT / "kb" / "migrations"
-GRAPHS = ("common", "cs", "me", "founder", "design")  # load order: cs and me sit on common
+GRAPHS = ("common", "cs", "me", "econ", "founder", "design")  # programme graphs depend on common
 
 
 SEED = ROOT / "seed_data" / "kg"  # every graph as plain JSON, loaded in order (tech-1's kg-retrieval-plan step 2)
@@ -161,7 +161,7 @@ def graph_loaded(graph: str | None = None) -> bool:
 
 def load_graphs(graphs: list[str]) -> dict:
     """Fill these graphs' kg_* rows from the seed (tech-1's load_seed, one transaction, load order kept). A reset drops
-    the volume (`up.sh reset`), since common can't be emptied while cs or me sits on it."""
+    the volume (`up.sh reset`), since common can't be emptied while a programme graph depends on it."""
     lp = _load_pg(graphs[0])
     with psycopg.connect(get_p1_settings().database_url, autocommit=False) as conn:
         return lp.load_seed(conn, SEED, only=graphs)
@@ -171,7 +171,18 @@ def ensure_ready() -> dict:
     """Load every graph that isn't in the database yet (common first). Returns {graph: {table: rows}}."""
     migrate()
     missing = [g for g in GRAPHS if not graph_loaded(g)]
-    return load_graphs(missing) if missing else {}
+    counts = load_graphs(missing) if missing else {}
+    if len(missing) != len(GRAPHS):
+        loader = _load_pg("cs")
+        with psycopg.connect(get_p1_settings().database_url, autocommit=False) as conn:
+            loader.apply_g3_quarantine(conn)
+            loader.apply_pyq_review(conn, SEED)
+            loader.fill_verified_page_counts(conn)
+            # A fresh CS graph receives the authored notes through load_seed.
+            added = loader.load_new_course_notes(conn, SEED) if "cs" not in missing else 0
+        if added:
+            counts["cs"] = {"kg_notes": added}
+    return counts
 
 
 def reset_p1_tables() -> None:

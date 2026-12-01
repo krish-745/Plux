@@ -25,9 +25,11 @@ OUT = HERE / "releases"
 BANK_FILES = ("kg_questions", "kg_answers", "kg_answer_grading", "kg_hints")
 OBJECTIVE = ("mcq", "msq", "numeric")
 NOT_BUILT = ["G2", "G5", "G6", "G7", "G8", "G9"]
+G3_PINS = HERE / "gates" / "g3_legacy_pins.json"
 
 sys.path.insert(0, str(HERE / "gates"))
-from g1_shape import check as g1  # noqa: E402
+from g1_shape import check as g1, context_review_matches  # noqa: E402
+from keygates import receipt_matches  # noqa: E402
 
 
 def read(graph, name, seed=SEED):
@@ -48,14 +50,20 @@ def bank_sha(graphs, seed=SEED):
             if k.exists():
                 h.update(f"{g}/{name}\n".encode())
                 h.update(k.read_bytes().replace(b"\r\n", b"\n"))
-    h.update(b"gates/g1_shape\n")  # a changed G1 rule moves items between tiers too
-    h.update((HERE / "gates" / "g1_shape.py").read_bytes().replace(b"\r\n", b"\n"))
+    # Changes to structural checks or the rules that grant trust also change the release.
+    for policy in ("gates/g1_shape.py", "gates/pyq_context_review.json", "gates/keygates.py",
+                   "gates/g3_legacy_pins.json", "release.py"):
+        h.update(f"{policy}\n".encode())
+        h.update((HERE / policy).read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
 
 
-def g3_keys(graph):
+def g3_receipts(graph):
     p = HERE / graph / "keys.json"
-    return set(json.loads(p.read_text(encoding="utf-8"))) if p.exists() else set()
+    records = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    if not isinstance(records, dict):
+        raise ValueError(f"expected a question-to-receipt mapping in {p.name} for {graph}")
+    return records
 
 
 def judge(g, seed=SEED):
@@ -63,14 +71,19 @@ def judge(g, seed=SEED):
     qs, by_q = read(g, "kg_questions", seed), {a["question_id"]: a for a in read(g, "kg_answers", seed)}
     grading = {r["question_id"]: r for r in read(g, "kg_answer_grading", seed)}
     stems = {q["id"]: q for q in qs}
-    agreed = g3_keys(g)
+    receipts = g3_receipts(g)
+    historical_pins = json.loads(G3_PINS.read_text(encoding="utf-8"))["by_graph"].get(g, {})
     for q in sorted(qs, key=lambda x: x["id"]):
         if q["kind"] != "question":
             continue
-        fails = g1(q, by_q.get(q["id"]), stems.get(q.get("stem_id")))
+        answer = by_q.get(q["id"]) or {}
+        stem = stems.get(q.get("stem_id"))
+        fails = g1(q, answer, stem)
         code_key = q["source"] == "generated" and grading.get(q["id"], {}).get("checked_by") not in (None, "anchor")
-        tier = "machine-checked" if not fails and q["format"] in OBJECTIVE and (code_key or q["id"] in agreed) else "proposed"
-        yield q, fails, code_key, q["id"] in agreed, tier
+        receipt = receipts.get(q["id"])
+        agreed = receipt_matches(q, answer, stem, receipt, historical_pins.get(q["id"]))
+        tier = "machine-checked" if not fails and q["format"] in OBJECTIVE and (code_key or agreed) else "proposed"
+        yield q, fails, code_key, agreed, tier
 
 
 def manifest(version):
@@ -78,7 +91,15 @@ def manifest(version):
     counts, gates, bands = {}, defaultdict(Counter), {}
     machine = set()
     goals = []
+    g3_evidence = Counter(
+        legacy_receipts_matching_historical_bank=0, prompt_bound_receipts=0, rejected_or_unmatched_receipts=0,
+    )
+    quarantined = set()
+    prompt_bound = set()
+    context_reviewed = set()
     for g in graphs:
+        receipts = g3_receipts(g)
+        validated = 0
         dp = HERE / g / "keys_disputed.json"  # both blind solves agree against the stored key: a person decides
         disputed = set(json.loads(dp.read_text(encoding="utf-8"))) if dp.exists() else set()
         c = Counter()
@@ -88,13 +109,27 @@ def manifest(version):
                 gates["G4"]["pass" if code_key else "not run (hand-anchored key)"] += 1
             if agreed:
                 gates["G3"]["pass"] += 1
+                validated += 1
+                evidence = ("prompt_bound_receipts" if "prompt_sha256" in receipts[q["id"]]
+                            else "legacy_receipts_matching_historical_bank")
+                g3_evidence[evidence] += 1
+                if evidence == "prompt_bound_receipts":
+                    prompt_bound.add(q["id"])
             elif q["id"] in disputed:
                 gates["G3"]["fail (both solvers against the key)"] += 1
+            if q["id"] in receipts and not agreed and tier == "proposed":
+                quarantined.add(q["id"])
             if tier == "machine-checked":
                 machine.add(q["id"])
             c[(q["source"], q["format"] or "none", tier)] += 1
             if q.get("difficulty") is not None:
                 bands[q["id"]] = q["difficulty"]
+        g3_evidence["rejected_or_unmatched_receipts"] += len(receipts) - validated
+        questions = {q["id"]: q for q in read(g, "kg_questions")}
+        for q in questions.values():
+            parent_text = questions.get(q["stem_id"], {}).get("question_text") or ""
+            if context_review_matches(q, q["question_text"], parent_text):
+                context_reviewed.add(q["id"])
         counts[g] = [{"source": s, "format": f, "tier": t, "items": n} for (s, f, t), n in sorted(c.items())]
         edges = read(g, "kg_edges")
         tests = defaultdict(set)
@@ -113,6 +148,9 @@ def manifest(version):
         "tiers": dict(sorted(sum((Counter({r["tier"]: r["items"]}) for g in counts.values() for r in g), Counter()).items())),
         "counts": counts,
         "gates": {k: dict(sorted(v.items())) for k, v in sorted(gates.items())} | {k: "not built" for k in NOT_BUILT},
+        "g3_receipts": {**g3_evidence, "quarantined_item_ids": sorted(quarantined),
+                        "prompt_bound_item_ids": sorted(prompt_bound)},
+        "context_reviewed_item_ids": sorted(context_reviewed),
         "quality_sample": {"sheet": "kg/audit/sheet.csv", "report": "kg/audit/REPORT.md",
                            "note": "the 04f §4 quality table comes from a person's verdicts on this sample (R-047, KG-19)"},
         "go_no_go": {"rule": "share of deep-goal units with 3 or more machine-checked items; 60% or more switches (04e §1)",
