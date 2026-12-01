@@ -306,6 +306,21 @@ sources:
     method: B
     effort_h: 1
     risk: med
+  penpot_vector_basics:
+    title: "Make your mark"
+    publisher: "Penpot"
+    url: https://penpot.app/courses/block-1/make-your-mark/
+    licence: CC BY 4.0
+    status: ship
+    verified_by: page
+    format: HTML
+    items: 1
+    answers: n/a
+    available: yes
+    method: D
+    effort_h: 0.2
+    risk: low
+    note: "Text-only learning note with attribution and a source snapshot hash at learn/design-tool.md."
   material3:
     title: "Material Design 3 guidelines"
     publisher: Google
@@ -547,6 +562,36 @@ sources:
     effort_h: 1
     risk: med
     note: "Use as the template for our case format; few cases fit."
+  ee_customer_acquisition:
+    title: "Branding, Marketing & Customer Communication"
+    publisher: "Entrepreneurship Essentials"
+    url: https://www.entrepreneurshipessentials.com/read/m8-branding-marketing/
+    licence: CC BY 4.0
+    status: ship
+    verified_by: page
+    format: HTML
+    items: 1
+    answers: n/a
+    available: yes
+    method: D
+    effort_h: 0.2
+    risk: low
+    note: "Text-only learning note with attribution and a source snapshot hash at learn/getting-users.md."
+  ee_pitching:
+    title: "Storytelling & Persuasive Communication"
+    publisher: "Entrepreneurship Essentials"
+    url: https://www.entrepreneurshipessentials.com/read/m8-storytelling/
+    licence: CC BY 4.0
+    status: ship
+    verified_by: page
+    format: HTML
+    items: 1
+    answers: n/a
+    available: yes
+    method: D
+    effort_h: 0.2
+    risk: low
+    note: "Text-only learning note with attribution and a source snapshot hash at learn/pitching.md."
   yc_library:
     title: "YC Startup School and Startup Library"
     publisher: Y Combinator
@@ -1139,7 +1184,7 @@ goals:
       laws_of_ux:          {state: existing, learn: [laws_of_ux, nng_heuristics], prove: [design_mcq], proof: code}
       usability_testing:   {state: existing, learn: [govuk_service_manual_research, eighteenf_methods], prove: [research_plans, planted_screens], studio: [M13], proof: known}
       wireframing:         {state: existing, learn: [govuk_design_system], prove: [flows], studio: [M14], proof: code}
-      design_tool:         {state: existing, learn: [material3], prove: [viva_briefs], studio: [M8], proof: viva, note: "outside work in a design tool, confirmed by viva"}
+      design_tool:         {state: existing, learn: [penpot_vector_basics, material3], prove: [viva_briefs], studio: [M8], proof: viva, note: "outside work in a design tool, confirmed by viva"}
       case_study:          {state: existing, learn: [ocw_tech_comm, govuk_service_manual_research], links: [openstax_writing_guide], prove: [viva_briefs], studio: [M8], proof: kappa}
       design_critique:     {state: existing, learn: [nng_heuristics, uicrit], prove: [planted_screens], studio: [M13], proof: known, note: "recall vs the planted list; severity stays kappa-gated"}
       customer_interviews: {state: existing, learn: [govuk_service_manual_research], prove: [interview_scripts, sim_customers], studio: [M17], proof: known}
@@ -1162,8 +1207,8 @@ goals:
       prioritising:        {state: existing, learn: [ocw_15_390], links: [openstax_entrepreneurship], prove: [numbers_cases, decision_cases], proof: code}
       prototyping:         {state: existing, learn: [govuk_design_system], prove: [flows], studio: [M14], proof: code}
       unit_economics:      {state: existing, subskills: [CAC, LTV, payback, runway, pricing], learn: [ocw_15_401, ocw_15_390], links: [openstax_principles_finance], prove: [numbers_cases], studio: [M16], proof: code}
-      getting_users:       {state: existing, learn: [paul_graham_essays, yc_library], prove: [numbers_cases], proof: code, note: "funnel and channel maths"}
-      pitching:            {state: existing, learn: [yc_library, cs183b], prove: [pitch_panel], studio: [M19], proof: kappa, note: "Practised only by design"}
+      getting_users:       {state: existing, learn: [ee_customer_acquisition, paul_graham_essays, yc_library], prove: [numbers_cases], proof: code, note: "funnel and channel maths"}
+      pitching:            {state: existing, learn: [ee_pitching, yc_library, cs183b], prove: [pitch_panel], studio: [M19], proof: kappa, note: "Practised only by design"}
       first_version:       {state: existing, learn: [govuk_making_prototypes, yc_library], prove: [viva_briefs], studio: [M8], proof: viva}
       mock_investor_round: {state: existing, learn: [yc_library], prove: [pitch_panel], studio: [M19], proof: kappa}
       f_market_sizing:     {state: proposed, subskills: [top-down, bottom-up, TAM SAM SOM], learn: [ocw_15_390, open_market_data, notes_estimation], links: [openstax_entrepreneurship], prove: [fam_estimation, numbers_cases], studio: [M16], proof: code}
@@ -1205,8 +1250,8 @@ verdict:
 # Per goal, computed by check_map.py (sources and specs can be shared between goals, so rows overlap).
 budget:
   quant:          {collect_h: 17.7, gen_items: 435, person_items: 0,   size_days: 3}
-  designer:       {collect_h: 17.1, gen_items: 242, person_items: 92,  size_days: 4}
-  founder:        {collect_h: 15.8, gen_items: 182, person_items: 70,  size_days: "3 to 4"}
+  designer:       {collect_h: 17.3, gen_items: 242, person_items: 92,  size_days: 4}
+  founder:        {collect_h: 16.2, gen_items: 182, person_items: 70,  size_days: "3 to 4"}
   upsc:           {collect_h: 18.0, gen_items: 555, person_items: 100, size_days: 3}
   higher_studies: {collect_h: 19.2, gen_items: 125, person_items: 50,  size_days: 3}
 fit_before_6_dec: >-
@@ -1217,8 +1262,8 @@ fit_before_6_dec: >-
   Practised either way, so no verdict changes.
 
 totals:
-  sources: 69
-  by_status: {ship: 13, ship_nc: 7, verify: 14, link: 29, not_usable: 6}
+  sources: 72
+  by_status: {ship: 16, ship_nc: 7, verify: 14, link: 29, not_usable: 6}
   gen_items: "1,397 fixed items, plus 30 notes we write, the mental-maths generator, the market-making engine, 3 quant forms and 3 GATE forms"
   needs_a_person: "312 labels or checks; 0 permission asks"
   missing: "0 cards without a learn source and a prove source or spec. 14 sources are verify (not downloadable until a person reads the licence). 10 card entries have only viva or rubric proof by design (they count as Practised): designer design_tool, case_study, framing_a_problem; founder framing_a_problem, pitching, first_version, mock_investor_round; upsc u_mains_writing, u_interview; higher_studies h_research_and_sop"

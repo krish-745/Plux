@@ -64,8 +64,8 @@ Per card: learn / prove / mock rows and their state. GEN = generated from the sp
   - learn: govuk_design_system [collected]
   - prove: GEN:flows
   - mock: -
-- **design_tool** **GAP: no collected learn row**
-  - learn: material3 [STOPPED: JS shell]
+- **design_tool**
+  - learn: penpot_vector_basics [collected], material3 [STOPPED: JS shell] · [Learning note](learn/design-tool.md)
   - prove: GEN:viva_briefs
   - mock: -
 - **case_study**
@@ -131,12 +131,12 @@ Per card: learn / prove / mock rows and their state. GEN = generated from the sp
   - learn: ocw_15_401 [collected], ocw_15_390 [collected]
   - prove: GEN:numbers_cases
   - mock: -
-- **getting_users** **GAP: no collected learn row**
-  - learn: paul_graham_essays [link ok], yc_library [link ok]
+- **getting_users**
+  - learn: ee_customer_acquisition [collected], paul_graham_essays [link ok], yc_library [link ok] · [Learning note](learn/getting-users.md)
   - prove: GEN:numbers_cases
   - mock: -
-- **pitching** **GAP: no collected learn row**
-  - learn: yc_library [link ok], cs183b [verify: not downloaded]
+- **pitching**
+  - learn: ee_pitching [collected], yc_library [link ok], cs183b [verify: not downloaded] · [Learning note](learn/pitching.md)
   - prove: GEN:pitch_panel
   - mock: -
 - **first_version**
