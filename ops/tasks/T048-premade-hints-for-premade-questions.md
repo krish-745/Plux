@@ -31,3 +31,7 @@ updated: 2026-12-01
 - Hints stay free on goal cards: no hint costs points there (Q-HINT).
 
 **Not in scope:** the grader for open answers, and live hints from Plux in conversation.
+
+## Notes
+
+- tech-1, 2026-12-01: two rungs (nudge, step) are stored per question in `kg_hints`; rung 3 is the stored solution. On `wbs/4.1-knowledge-graphs` at release v32 all 10,374 questions have the two rungs, and all 5,909 machine-checked ones also have a solution. The leak check catches 10 of 10 planted leaks (`kg/test_hint_check.py`); it skips single-digit numeric keys and unkeyed questions. The "worked step leads to the key" check is not built (it needs a model call). The prototype's hint endpoint does not read `kg_hints` yet.

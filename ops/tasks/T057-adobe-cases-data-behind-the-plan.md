@@ -26,3 +26,7 @@ Adobe's eight evaluation use cases are the evaluator's own list. The single tabl
 - The rule and minor rows for cases 2 and 3 are in the seed, or the task says `not published` for each missing one.
 - The readiness table lists the demo topics that can prove a card today.
 - tech-pm's suite (T059) can run cases 4 and 7 with no hand-made data.
+
+## Notes
+
+- tech-1, 2026-12-01: cases 2 and 3 are blocked (T033, no active owner). Case 4: every programme course has an offering semester; the programme files do not name their source document. Cases 5 and 6: the topics that can prove a card are listed in `ops/insights/T057-data.md` on `wbs/4.1-knowledge-graphs`. Case 7: the CPI runway and exam timeline rows are not in the seed.
