@@ -1,427 +1,361 @@
 /*
- * Notebook, round 2 (PRD v2 §3.15, NB-01 to NB-09). Notebooks are books: one per course, one per goal. Everything
- * you keep lands in one stream; code files each block into its book by syllabus (NB-03), so a book is the stream
- * seen through one course. Mistakes come back first (NB-07), Plux's edits wait as a diff (NB-05), saving is never
- * proof (NB-06), and every book compresses to one page for end-sems (NB-08).
- * Five structures, each a different answer to "how do I hold several notebooks and move between them".
+ * Notebook, round 3 (PRD v2 §3.15, NB-01 to NB-09; R-178 to R-186). Five ways to hold several notebooks and the log of
+ * everything kept. Each variant carries the same features (notebook-parts.tsx): books that file themselves by code
+ * (course, goal, mix), the open book with its pages, one-page and history, scenes that draw again, mistakes you retry
+ * as practice, Plux's diffs, Make me notes, Find and search, quick capture, mixes, and saves that survive a reload.
+ * Sheets is cut (round 2 feedback). Sample data throughout; the tray bottom-right fakes saves from other places.
  */
-import { useState, type CSSProperties } from 'react'
-import { Dots, In, Ph, Pin, Plux, type Screen } from '../kit'
+import { useEffect, useState, type CSSProperties } from 'react'
+import { In, Plux, type Screen } from '../kit'
+import { BOOKS, KIND_WORD, SEARCH_HINTS, type Book } from '../fixtures/notebook'
+import { allBooks, bookById, dueIn, filed, inBook, makeNotes, newIn, receive, useNb } from './notebook-store'
+import { Chrome, MixMaker, MDot, Reader, Results, Retry, Stream, Capture, countLine, g, History } from './notebook-parts'
 import './notebook.css'
 
-type BookId = 'ds' | 'os' | 'db' | 'iv' | 'pf'
-interface Book { id: BookId; code: string; title: string; kind: 'Course' | 'Goal'; shade: string; skills: { s: string; m: number }[]; exam?: string }
-const BOOKS: Book[] = [
-  { id: 'ds', code: 'CS 201', title: 'Data Structures', kind: 'Course', shade: '#3a3a3a', exam: 'End-sem in 19 days', skills: [{ s: 'Traversals', m: 4 }, { s: 'BST delete', m: 2 }, { s: 'AVL rotations', m: 1 }, { s: 'Heaps', m: 3 }] },
-  { id: 'os', code: 'CS 202', title: 'Operating Systems', kind: 'Course', shade: '#2e2e2e', exam: 'Mid-sem in 6 days', skills: [{ s: 'Processes', m: 3 }, { s: 'Scheduling', m: 2 }, { s: 'Deadlocks', m: 1 }, { s: 'Paging', m: 0 }] },
-  { id: 'db', code: 'CS 204', title: 'Databases', kind: 'Course', shade: '#262626', skills: [{ s: 'ER models', m: 1 }, { s: 'Joins', m: 1 }, { s: 'Indexes', m: 0 }] },
-  { id: 'iv', code: 'GOAL', title: 'Backend interviews', kind: 'Goal', shade: '#444', skills: [{ s: 'Rate limiting', m: 2 }, { s: 'Caching', m: 1 }, { s: 'Recursion', m: 2 }] },
-  { id: 'pf', code: 'GOAL', title: 'Product founder', kind: 'Goal', shade: '#323232', skills: [{ s: 'Talking to users', m: 1 }, { s: 'Pricing', m: 0 }] },
-]
-const bookOf = (id: BookId) => BOOKS.find((b) => b.id === id)!
+type Open = { book: Book; blk?: string } | null
+const H = (id: string) => ((id.length * 37) % 5) * 14
 
-type By = 'you' | 'saved' | 'plux'
-interface Blk { id: string; book: BookId; skill: string; by: By; kind: 'text' | 'own' | 'scene' | 'quote' | 'mistake'; text: string; from: string; when: string; yours?: string; right?: string }
-const B: Blk[] = [
-  { id: 'm1', book: 'ds', skill: 'BST delete', by: 'saved', kind: 'mistake', text: 'Delete 8 from this tree. What takes its place?', yours: '7', right: '9, the in-order successor', from: 'CS 201 mock · Q4', when: 'Today' },
-  { id: 'm3', book: 'os', skill: 'Scheduling', by: 'saved', kind: 'mistake', text: 'Jobs of 5, 3 and 8 ms, quantum 4. When does job 2 finish?', yours: '8 ms', right: '7 ms: it runs 4–7 in the first round', from: 'Scheduling check · Q2', when: 'Today' },
-  { id: 'b7', book: 'ds', skill: 'Traversals', by: 'saved', kind: 'text', text: 'In-order on a BST gives the keys sorted. Pre-order copies the tree.', from: 'Side question', when: 'Thu' },
-  { id: 'o1', book: 'os', skill: 'Scheduling', by: 'saved', kind: 'text', text: 'Round robin: each process gets a fixed slice, then goes to the back of the queue.', from: 'Board · Scheduling · Lec 9', when: 'Thu' },
-  { id: 'b1', book: 'ds', skill: 'BST delete', by: 'saved', kind: 'text', text: 'Two children: swap with the in-order successor, then delete that one.', from: 'Board · Lesson 2 · Lec 12', when: 'Wed' },
-  { id: 'i1', book: 'iv', skill: 'Rate limiting', by: 'you', kind: 'own', text: 'token bucket per key, refill every second. bursts ok, average capped', from: 'You, after the mock', when: 'Wed' },
-  { id: 'm4', book: 'iv', skill: 'Rate limiting', by: 'saved', kind: 'mistake', text: 'Why a bucket and not a sliding window?', yours: 'It’s faster', right: 'It allows bursts while capping the average rate', from: 'Arena · Technical round', when: 'Wed' },
-  { id: 'b3', book: 'ds', skill: 'AVL rotations', by: 'plux', kind: 'text', text: 'An AVL tree rebalances with rotations. Left-left needs a right rotation at the unbalanced node.', from: 'Plux’s summary · Lec 14', when: 'Tue' },
-  { id: 'm2', book: 'ds', skill: 'AVL rotations', by: 'saved', kind: 'mistake', text: 'Insert 3 into 8 → 5. Which rotation fixes it?', yours: 'Left rotation at 5', right: 'Right rotation at 8 (left-left)', from: 'CS 201 mock · Q7', when: 'Tue' },
-  { id: 'b4', book: 'ds', skill: 'AVL rotations', by: 'saved', kind: 'scene', text: 'Search tree, 8 at the root', from: 'Board · Lesson 3', when: 'Tue' },
-  { id: 'd1', book: 'db', skill: 'Joins', by: 'saved', kind: 'text', text: 'A LEFT JOIN keeps every row from the left table, even with no match on the right.', from: 'Side question', when: 'Mon' },
-  { id: 'b5', book: 'ds', skill: 'Heaps', by: 'saved', kind: 'quote', text: 'Building a heap bottom-up costs O(n): most nodes sit near the leaves and barely move.', from: 'Word for word · Lec 15', when: 'Mon' },
-  { id: 'b6', book: 'ds', skill: 'Heaps', by: 'you', kind: 'own', text: 'heapify goes bottom-up. like settling sand', from: 'You, in the dock', when: 'Mon' },
-  { id: 'p1', book: 'pf', skill: 'Talking to users', by: 'saved', kind: 'quote', text: 'Ask about the last time it happened, not whether they would use it.', from: 'Word for word · Reading', when: 'Mon' },
-]
-const inBook = (id: BookId) => B.filter((b) => b.book === id)
-const mistakesIn = (id: BookId) => B.filter((b) => b.book === id && b.kind === 'mistake')
-const BY: Record<By, string> = { you: 'You', saved: 'Saved', plux: 'Plux' }
-const MASTERY = ['Not started', 'Shaky', 'Getting there', 'Solid', 'Proven']
-const DIFF = { why: 'You got the left-left case wrong twice', del: 'An AVL tree rebalances with rotations. ', add: 'Walk up from the new node; rotate at the first one whose balance is ±2. ' }
-const g = (px: number) => ({ ['--g' as string]: `${px}px` }) as CSSProperties
-const shade = (b: Book) => ({ ['--sc' as string]: b.shade }) as CSSProperties
+/* ── 1. Shelf: the log on the left, the books on a shelf on the right ───── */
 
-/* ── Shared pieces ─────────────────────────────────────────────────────── */
-function Block({ b, wide }: { b: Blk; wide?: boolean }) {
-  if (b.kind === 'scene') return <div className="col" style={g(6)}><Ph label={b.text} h={wide ? 150 : 104} /><span className="c">{b.from}</span></div>
-  if (b.kind === 'mistake') {
-    return (
-      <div className="card sunk tight col" style={g(6)}>
-        <span className="k">Mistake · {b.from}</span>
-        <span className="s">{b.text}</span>
-        <span className="c">You said {b.yours}. It’s {b.right}.</span>
-      </div>
-    )
-  }
-  return (
-    <div className="col" style={g(4)}>
-      <p className={b.kind === 'quote' ? 'b soft' : 'b'} style={b.kind === 'quote' ? { fontStyle: 'italic' } : b.kind === 'own' ? { fontFamily: 'Virgil, Allo, system-ui', color: 'var(--w-soft)', fontSize: 17 } : undefined}>
-        {b.kind === 'quote' ? `“${b.text}”` : b.text}
-      </p>
-      <span className="c">{BY[b.by]} · {b.from}</span>
-    </div>
-  )
-}
-
-/** One mistake, answer hidden until you try (think before reveal) */
-function TryAgain({ b }: { b: Blk }) {
-  const [shown, setShown] = useState(false)
-  return (
-    <div className="card up tight col" style={g(10)}>
-      <div className="row between"><span className="k">{b.skill}</span><span className="c">{b.from}</span></div>
-      <span className="h3">{b.text}</span>
-      {shown ? (
-        <span className="nb-swap s soft">You said {b.yours}. It’s {b.right}.</span>
-      ) : (
-        <div className="row" style={g(8)}>
-          <span className="card sunk s faint grow" style={{ padding: '9px 14px', borderRadius: 999 }}>Your answer…</span>
-          <button className="btn sec sm" onClick={() => setShown(true)}>Show me</button>
-        </div>
-      )}
-    </div>
-  )
-}
-
-/** A book read in syllabus order, mistakes first (NB-03, NB-07) */
-function BookBody({ book }: { book: Book }) {
-  const ms = mistakesIn(book.id)
-  return (
-    <div className="col" style={g(28)}>
-      {ms.length > 0 && (
-        <section className="col" style={g(10)}>
-          <div className="row between"><h2 className="h2">{ms.length === 1 ? 'One mistake' : `${ms.length} mistakes`} to try again</h2><span className="c">Practice, not proof</span></div>
-          {ms.map((m) => <TryAgain key={m.id} b={m} />)}
-        </section>
-      )}
-      {book.skills.map((s) => {
-        const blocks = inBook(book.id).filter((b) => b.skill === s.s && b.kind !== 'mistake')
-        return (
-          <section key={s.s} className="col" style={g(12)}>
-            <div className="row between"><h3 className="h3">{s.s}</h3><span className="row" style={g(8)}><Dots n={s.m} /><span className="c">{MASTERY[s.m]}</span></span></div>
-            {blocks.length ? blocks.map((b) => <Block key={b.id} b={b} />) : <p className="c">Nothing kept yet. It fills as you learn.</p>}
-          </section>
-        )
-      })}
-    </div>
-  )
-}
-
-function Spine({ b, on, h, onEnter, onLeave, onClick }: { b: Book; on?: boolean; h?: number; onEnter?: () => void; onLeave?: () => void; onClick?: () => void }) {
-  const n = inBook(b.id).length
-  const ms = mistakesIn(b.id).length
+function Spine({ b, on, onHover, onClick }: { b: Book; on?: boolean; onHover?: (b: Book | null) => void; onClick: () => void }) {
+  const s = useNb()
+  const due = dueIn(s, b).length
+  const nw = newIn(s, b)
   return (
     <button
       className="nb-spine"
       data-on={on ? '' : undefined}
-      aria-pressed={on}
-      aria-label={`${b.code} ${b.title}, ${n} kept`}
-      style={{ ...shade(b), ['--sh' as string]: `${h ?? 230 + n * 12}px`, ['--sw' as string]: `${40 + n * 3}px` }}
-      onPointerEnter={onEnter}
-      onPointerLeave={onLeave}
-      onFocus={onEnter}
-      onBlur={onLeave}
+      data-kind={b.kind}
+      style={{ ['--h' as string]: `${H(b.id) + 220}px` } as CSSProperties}
+      onMouseEnter={() => onHover?.(b)}
+      onMouseLeave={() => onHover?.(null)}
+      onFocus={() => onHover?.(b)}
       onClick={onClick}
+      aria-label={`${b.title}, ${countLine(s, b)}`}
     >
-      {ms > 0 && <span className="nb-flag" aria-hidden />}
-      <span className="nb-code">{b.code === 'GOAL' ? 'GOAL' : b.code.replace(' ', '')}</span>
-      <span className="nb-title">{b.title}</span>
-      <span className="col" style={{ ...g(6), alignItems: 'center' }}><span className="nb-band" /><span className="nb-count">{n}</span></span>
+      {due > 0 && <span className="nb-bookmark" title={`${due} mistake${due > 1 ? 's' : ''} coming back`} />}
+      {nw > 0 && <span className="nb-spine-new num">{nw}</span>}
+      <span className="nb-spine-t">{b.title}</span>
+      <span className="nb-spine-k">{b.kind === 'course' ? b.code : KIND_WORD[b.kind]}</span>
     </button>
   )
 }
 
-/* 1 ─ Shelf: the stream is the inbox; the books stand on a shelf beside it. Hover a spine and the stream shows
-       only that book; click and the book opens in the stream's place. */
-function Shelf() {
-  const [peek, setPeek] = useState<BookId | null>(null)
-  const [open, setOpen] = useState<BookId | null>(null)
-  const [f, setF] = useState('All')
-  const lit = peek ?? open
-  const book = open ? bookOf(open) : null
-  const days = ['Today', 'Thu', 'Wed', 'Tue', 'Mon']
-  const pass = (b: Blk) => f === 'All' || (f === 'Mistakes' && b.kind === 'mistake') || (f === 'Mine' && b.by === 'you') || (f === 'From Plux' && b.by === 'plux')
+function ShelfRack({ open, onHover, onOpen }: { open?: Book | null; onHover?: (b: Book | null) => void; onOpen: (b: Book) => void }) {
+  const s = useNb()
+  const [mix, setMix] = useState(false)
+  const books = allBooks(s)
   return (
-    <div className="page" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 400px', gap: 72, alignItems: 'start' }}>
-      <div className="col" style={g(24)}>
-        {book ? (
-          <div key={book.id} className="nb-swap col" style={g(24)}>
-            <div className="col" style={g(8)}>
-              <button className="btn txt" style={{ alignSelf: 'flex-start', paddingLeft: 0 }} onClick={() => setOpen(null)}>Everything you kept</button>
-              <h1 className="d2">{book.title}</h1>
-              <p className="s soft">{book.code === 'GOAL' ? 'Goal notebook' : `${book.code} · course notebook`} · in the syllabus order{book.exam ? ` · ${book.exam}` : ''}</p>
+    <aside className="nb-rack col" style={g(16)}>
+      <div className="nb-shelf">
+        {books.map((b) => <Spine key={b.id} b={b} on={open?.id === b.id} onHover={onHover} onClick={() => onOpen(b)} />)}
+        <button className="nb-spine nb-spine-add" style={{ ['--h' as string]: '200px' } as CSSProperties} onClick={() => setMix(!mix)} aria-label="New mix">
+          <span className="nb-spine-t">New mix</span>
+        </button>
+      </div>
+      <div className="nb-shelf-board" />
+      {mix && <MixMaker onMade={(id) => (setMix(false), onOpen(bookById(s, id)))} onCancel={() => setMix(false)} />}
+      <span className="c">A bookmark means a saved mistake comes back in your deck soon.</span>
+    </aside>
+  )
+}
+
+function Shelf() {
+  const s = useNb()
+  const [lit, setLit] = useState<Book | null>(null)
+  const [open, setOpen] = useState<Open>(null)
+  return (
+    <div className="page nb-wide">
+      <div className="nb-shelf-grid">
+        <main className="col" style={g(24)}>
+          {open ? (
+            <In key={open.book.id}><Reader book={open.book} focus={open.blk} spread onBack={() => setOpen(null)} /></In>
+          ) : (
+            <>
+              <In className="col" style={g(6)}>
+                <h1 className="h1">Everything you kept</h1>
+                <span className="s soft">{s.blocks.length} things, filed into your notebooks by syllabus. Hover a book to see its part of the log; click one to read it.</span>
+              </In>
+              <In i={1}><Capture home={lit?.kind === 'mix' ? lit.of![0]! : lit?.id ?? 'ds'} label={lit ? `Add a line to ${lit.title}` : undefined} /></In>
+              <In i={2}><Stream lit={lit} onOpen={(book, blk) => setOpen({ book, blk })} /></In>
+            </>
+          )}
+        </main>
+        <ShelfRack open={open?.book ?? lit} onHover={open ? undefined : setLit} onOpen={(b) => setOpen({ book: b })} />
+      </div>
+      <Chrome />
+    </div>
+  )
+}
+
+/* ── 2. Library: covers face out; open one to read with a contents rail ─ */
+
+function Cover({ b, onOpen }: { b: Book; onOpen: () => void }) {
+  const s = useNb()
+  const f = filed(s, b)
+  const due = dueIn(s, b).length
+  const nw = newIn(s, b)
+  const first = f.sections.flatMap((x) => x.blocks).slice(0, 3)
+  return (
+    <button className="nb-cover-wrap" onClick={onOpen} aria-label={`Open ${b.title}`}>
+      <span className="nb-peek col" style={g(8)} aria-hidden>
+        {first.length ? first.map((x) => <span key={x.id} className="nb-peek-l"><b>{x.skill}</b> {x.text}</span>) : <span className="nb-peek-l">Empty so far</span>}
+      </span>
+      <span className="nb-cover col" data-kind={b.kind}>
+        <span className="c">{b.kind === 'course' ? b.code : KIND_WORD[b.kind]}</span>
+        <span className="h2">{b.title}</span>
+        <span className="grow" />
+        <span className="row wrap" style={g(4)}>{f.sections.filter((x) => x.blocks.length).slice(0, 5).map((x) => <MDot key={x.skill} skill={x.skill} word={false} />)}</span>
+        <span className="c">{f.count} kept{due ? ` · ${due} coming back` : ''}</span>
+        {nw > 0 && <span className="nb-new nb-cover-new">{nw} new</span>}
+      </span>
+    </button>
+  )
+}
+
+function Contents({ book, onJump }: { book: Book; onJump: (blk: string) => void }) {
+  const s = useNb()
+  const f = filed(s, book)
+  return (
+    <nav className="nb-toc col" style={g(2)} aria-label="Contents">
+      <span className="c nb-toc-h">Contents</span>
+      {f.sections.map((x) => (
+        <button key={x.skill} className="nb-toc-i row" disabled={!x.blocks.length} onClick={() => x.blocks[0] && onJump(x.blocks[0].id)}>
+          <MDot skill={x.skill} word={false} />
+          <span className="grow">{x.skill}</span>
+          <span className="c num">{x.blocks.length || '·'}</span>
+        </button>
+      ))}
+      {f.loose.length > 0 && <button className="nb-toc-i row" onClick={() => onJump(f.loose[0]!.id)}><span className="nb-m" /><span className="grow">Loose</span><span className="c num">{f.loose.length}</span></button>}
+    </nav>
+  )
+}
+
+function Library() {
+  const s = useNb()
+  const [open, setOpen] = useState<Open>(null)
+  const [log, setLog] = useState(false)
+  const [mix, setMix] = useState(false)
+  const books = allBooks(s)
+  if (open) {
+    return (
+      <div className="page nb-wide">
+        <div className="nb-lib-read">
+          <Contents book={open.book} onJump={(blk) => setOpen({ ...open, blk })} />
+          <In key={open.book.id}><Reader book={open.book} focus={open.blk} onBack={() => setOpen(null)} /></In>
+        </div>
+        <Chrome />
+      </div>
+    )
+  }
+  const row = (kind: Book['kind'], label: string) => (
+    <section className="col" style={g(14)}>
+      <h2 className="h2">{label}</h2>
+      <div className="nb-covers">
+        {books.filter((b) => b.kind === kind).map((b) => <Cover key={b.id} b={b} onOpen={() => setOpen({ book: b })} />)}
+        {kind === 'mix' && (mix ? <MixMaker onMade={(id) => (setMix(false), setOpen({ book: bookById(s, id) }))} onCancel={() => setMix(false)} /> : <button className="nb-cover nb-cover-add" onClick={() => setMix(true)}>New mix</button>)}
+      </div>
+    </section>
+  )
+  return (
+    <div className="page nb-wide col" style={g(48)}>
+      <In className="col" style={g(6)}><h1 className="h1">Your notebooks</h1><span className="s soft">One per course you’ve touched, one per goal, and any mix you make. Hover a cover to peek inside.</span></In>
+      <In i={1}>{row('course', 'Courses')}</In>
+      <In i={2}>{row('goal', 'Goals')}</In>
+      <In i={3}>{row('mix', 'Mixes')}</In>
+      <In i={4} className="col" style={g(12)}>
+        <div className="row between"><h2 className="h2">Recently kept</h2><button className="btn txt" onClick={() => setLog(!log)}>{log ? 'Show less' : 'The whole log'}</button></div>
+        <Stream limit={log ? undefined : 6} onOpen={(book, blk) => setOpen({ book, blk })} />
+      </In>
+      <Chrome />
+    </div>
+  )
+}
+
+/* ── 3. Binder: one open notebook, the others are index tabs ───────────── */
+
+function Binder() {
+  const s = useNb()
+  const books = allBooks(s)
+  const [tab, setTab] = useState<string>('ds')
+  const [focus, setFocus] = useState<string | undefined>()
+  const [turn, setTurn] = useState(0)
+  const book = books.find((b) => b.id === tab)
+  const go = (id: string, blk?: string) => (setTab(id), setFocus(blk), setTurn((t) => t + 1))
+  const f = book ? filed(s, book) : null
+  return (
+    <div className="page nb-wide">
+      <div className="nb-binder">
+        <div className="nb-rings" aria-hidden>{Array.from({ length: 7 }, (_, i) => <i key={i} />)}</div>
+        <div className="nb-sheet" key={turn} data-turn={turn ? '' : undefined}>
+          {book && f ? (
+            <div className="col" style={g(20)}>
+              <nav className="row wrap nb-sectabs" style={g(4)} aria-label="Sections">
+                {f.sections.filter((x) => x.blocks.length).map((x) => (
+                  <button key={x.skill} className="chip line" onClick={() => setFocus(x.blocks[0]!.id)}><MDot skill={x.skill} word={false} />{x.skill}</button>
+                ))}
+              </nav>
+              <Reader book={book} focus={focus} />
             </div>
-            <BookBody book={book} />
-          </div>
-        ) : (
-          <>
-            <In i={0} className="col" style={g(8)}>
-              <h1 className="d2">Everything you kept</h1>
-              <p className="s soft">Newest first. Each line is already filed in its notebook.</p>
-            </In>
-            <In i={1} className="row wrap" style={g(6)}>
-              {['All', 'Mistakes', 'Mine', 'From Plux'].map((x) => <button key={x} className="chip" data-on={x === f ? '' : undefined} onClick={() => setF(x)}>{x}</button>)}
-            </In>
-            {days.map((d, k) => {
-              const items = B.filter((b) => b.when === d && pass(b))
-              if (!items.length) return null
-              return (
-                <In key={d} i={k + 2} as="section" style={{ display: 'grid', gridTemplateColumns: '72px minmax(0, 1fr)', gap: 12 }}>
-                  <span className="s soft" style={{ paddingTop: 14 }}>{d}</span>
-                  <div>
-                    {items.map((b) => {
-                      const bk = bookOf(b.book)
-                      return (
-                        <div key={b.id} className="nb-entry" data-dim={lit && lit !== b.book ? '' : undefined} style={shade(bk)}>
-                          <span className="nb-dot" />
-                          <Block b={b} />
-                          <span className="c" style={{ whiteSpace: 'nowrap' }}>{bk.code === 'GOAL' ? bk.title : bk.code} · {b.skill}</span>
-                        </div>
-                      )
-                    })}
-                  </div>
-                </In>
-              )
-            })}
-          </>
+          ) : tab === 'log' ? (
+            <div className="col" style={g(20)}>
+              <h2 className="h1">The log</h2>
+              <span className="s soft">Everything you kept, newest first. Each line is filed into its notebook already.</span>
+              <Capture home="ds" />
+              <Stream onOpen={(b, blk) => go(b.id, blk)} />
+            </div>
+          ) : (
+            <div className="col" style={g(20)}>
+              <h2 className="h1">A new tab</h2>
+              <MixMaker onMade={(id) => go(id)} />
+            </div>
+          )}
+        </div>
+        <nav className="nb-tabs" aria-label="Notebooks">
+          {books.map((b) => (
+            <button key={b.id} className="nb-tab" data-on={tab === b.id ? '' : undefined} data-kind={b.kind} onClick={() => go(b.id)}>
+              {dueIn(s, b).length > 0 && <span className="nb-bookmark" />}
+              <span className="grow">{b.title}</span>
+              {newIn(s, b) > 0 && <span className="nb-spine-new num">{newIn(s, b)}</span>}
+            </button>
+          ))}
+          <button className="nb-tab" data-on={tab === 'log' ? '' : undefined} onClick={() => go('log')}>Log</button>
+          <button className="nb-tab nb-tab-add" data-on={tab === 'new' ? '' : undefined} onClick={() => go('new')}>+ Mix</button>
+        </nav>
+      </div>
+      <Chrome />
+    </div>
+  )
+}
+
+/* ── 4. Ask: find first; the book opens beside the answer ──────────────── */
+
+function Ask() {
+  const s = useNb()
+  const books = allBooks(s)
+  const [q, setQ] = useState('')
+  const [scope, setScope] = useState<string | null>(null)
+  const [open, setOpen] = useState<Open>(null)
+  const [mix, setMix] = useState(false)
+  const sc = scope ? books.find((b) => b.id === scope) ?? null : null
+  const due = s.blocks.filter((b) => b.due && b.kind === 'question')
+  const notesFor = sc ?? BOOKS[1]!
+  return (
+    <div className="page nb-wide">
+      <div className="nb-ask" data-open={open ? '' : undefined}>
+        <main className="col" style={g(28)}>
+          <In className="col" style={g(16)}>
+            <h1 className="h1">What do you want to find?</h1>
+            <input className="nb-ask-in" value={q} onChange={(e) => setQ(e.target.value)} placeholder="A word, a skill, something you remember writing" aria-label="Search your notes" />
+            <div className="row wrap" style={g(6)}>
+              <button className="chip" data-on={!scope ? '' : undefined} onClick={() => setScope(null)}>All notebooks</button>
+              {books.map((b) => <button key={b.id} className="chip" data-on={scope === b.id ? '' : undefined} onClick={() => setScope(b.id)}>{b.title}</button>)}
+              <button className="chip line" onClick={() => setMix(!mix)}>+ Mix</button>
+            </div>
+            {mix && <MixMaker onMade={(id) => (setMix(false), setScope(id))} onCancel={() => setMix(false)} />}
+          </In>
+          {q.trim().length > 1 ? (
+            <Results q={q} scope={sc} onOpen={(book, blk) => setOpen({ book, blk })} />
+          ) : (
+            <>
+              <In i={1} className="row wrap" style={g(6)}>
+                <span className="c">Try</span>
+                {SEARCH_HINTS.map((h) => <button key={h} className="chip line" onClick={() => setQ(h)}>{h}</button>)}
+                <button className="chip line" onClick={() => (setOpen({ book: notesFor }), makeNotes(notesFor))}><Plux size={14} />Make me notes for {notesFor.title}</button>
+              </In>
+              <In i={2} className="col" style={g(12)}>
+                <h2 className="h2">Coming back first</h2>
+                <span className="c">Your saved mistakes on skills that are due. The deck shows each one before a fresh question.</span>
+                <div className="nb-due-grid">{due.map((b) => <div key={b.id} className="card tight"><Retry b={b} /></div>)}</div>
+              </In>
+              <In i={3} className="col" style={g(12)}>
+                <h2 className="h2">Notebooks</h2>
+                <div className="row wrap" style={g(8)}>
+                  {books.map((b) => <button key={b.id} className="nb-booklet col" style={g(2)} onClick={() => setOpen({ book: b })}><span className="h3">{b.title}</span><span className="c">{countLine(s, b)}</span></button>)}
+                </div>
+              </In>
+              <In i={4} className="col" style={g(12)}><h2 className="h2">Recently kept</h2><Capture home={sc && sc.kind !== 'mix' ? sc.id : 'ds'} /><Stream limit={8} onOpen={(book, blk) => setOpen({ book, blk })} /></In>
+            </>
+          )}
+        </main>
+        {open && (
+          <aside className="nb-ask-panel" key={open.book.id}>
+            <Reader book={open.book} focus={open.blk} onBack={() => setOpen(null)} />
+          </aside>
         )}
       </div>
-      <In i={2} className="col" style={{ ...g(16), position: 'sticky', top: 96 }}>
-        <div className="row between"><h2 className="h2">Your notebooks</h2><span className="c">{BOOKS.length}</span></div>
-        <div className="col" style={g(0)}>
-          <div className="nb-shelf" onPointerLeave={() => setPeek(null)}>
-            {BOOKS.map((b) => <Spine key={b.id} b={b} on={open === b.id} onEnter={() => setPeek(b.id)} onLeave={() => setPeek(null)} onClick={() => setOpen(open === b.id ? null : b.id)} />)}
-            <span className="col" style={{ ...g(6), alignSelf: 'flex-end', paddingBottom: 6, marginLeft: 8 }}>
-              <span className="c" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>+ New notebook</span>
-            </span>
-          </div>
-          <div className="nb-shelf-board" />
-        </div>
-        <p className="c" style={{ minHeight: 40 }}>
-          {lit ? (() => { const b = bookOf(lit); const m = mistakesIn(lit).length; return `${b.title}: ${inBook(lit).length} kept${m ? `, ${m} to try again` : ''}. ${open === lit ? 'Click again to close.' : 'Click to open.'}` })() : 'Hover a notebook to see its pages in the stream. A tab on top means a mistake is waiting.'}
-        </p>
-        <div className="card sunk tight row" style={g(12)}>
-          <span className="tag">1 loose page</span>
-          <span className="c grow">No skill yet. Plux will suggest a home.</span>
-        </div>
-      </In>
-      <Pin n={1} float style={{ left: 40, top: 60 }}>The stream is the inbox; a book is the stream seen through one course. Hovering a spine previews that filter, clicking commits it.</Pin>
+      <Chrome />
     </div>
   )
 }
 
-/* 2 ─ Library: books face out. Hover swings the cover open on its spine to show the first page; click opens
-       the book as a spread below, contents on the left, pages on the right. */
-function Library() {
-  const [open, setOpen] = useState<BookId>('ds')
-  const [skill, setSkill] = useState('AVL rotations')
-  const book = bookOf(open)
-  const pages = inBook(open).filter((b) => b.skill === skill)
-  const ms = mistakesIn(open)
-  return (
-    <div className="page" style={{ maxWidth: 1160 }}>
-      <In i={0} className="row between" style={{ alignItems: 'flex-end', marginBottom: 32 }}>
-        <h1 className="d2">Your notebooks</h1>
-        <span className="row" style={g(8)}><button className="btn sec sm">Everything, newest first</button><button className="btn sec sm">+ New notebook</button></span>
-      </In>
-      <In i={1} className="nb-row" style={{ marginBottom: 44 }}>
-        {BOOKS.map((b) => {
-          const m = mistakesIn(b.id).length
-          return (
-            <button key={b.id} className="nb-book" data-on={open === b.id ? '' : undefined} style={{ ...shade(b), ['--bw' as string]: '168px', ['--bh' as string]: '212px' }} onClick={() => { setOpen(b.id); setSkill(b.skills[0]!.s) }} aria-pressed={open === b.id}>
-              <span className="nb-pages">
-                <span className="k">Inside</span>
-                {m > 0 && <span className="s">{m} to try again</span>}
-                {b.skills.slice(0, 3).map((s) => <span key={s.s} className="row between c" style={g(6)}>{s.s}<Dots n={s.m} /></span>)}
-              </span>
-              <span className="nb-cover">
-                <span className="nb-label"><span className="c">{b.code === 'GOAL' ? 'Goal' : b.code}</span><span className="h3">{b.title}</span></span>
-                <span className="row between"><span className="c">{inBook(b.id).length} kept</span>{m > 0 && <span className="tag">{m} mistake{m > 1 ? 's' : ''}</span>}</span>
-              </span>
-            </button>
-          )
-        })}
-      </In>
-      <div key={open} className="nb-swap nb-spread">
-        <div className="nb-page">
-          <div className="col" style={g(4)}><span className="c">{book.code === 'GOAL' ? 'Goal notebook' : `${book.code} · in the syllabus order`}</span><h2 className="h1">{book.title}</h2>{book.exam && <span className="c">{book.exam}</span>}</div>
-          {ms.length > 0 && <button className="card up tight row" style={{ ...g(12), textAlign: 'start' }}><span className="h3 grow">Try the {ms.length === 1 ? 'mistake' : `${ms.length} mistakes`} again first</span><span className="c">2 min</span></button>}
-          <ol className="col" style={g(2)}>
-            {book.skills.map((s, i) => (
-              <li key={s.s}><button className="row" onClick={() => setSkill(s.s)} style={{ ...g(12), width: '100%', padding: '10px 12px', borderRadius: 10, background: s.s === skill ? 'var(--w-3)' : 'transparent', transition: 'background 150ms ease' }}>
-                <span className="c num" style={{ width: 18 }}>{i + 1}</span><span className="s grow" style={{ textAlign: 'start' }}>{s.s}</span><Dots n={s.m} />
-              </button></li>
-            ))}
-          </ol>
-          <button className="btn txt" style={{ alignSelf: 'flex-start', paddingLeft: 0, marginTop: 'auto' }}>One page for end-sems</button>
-        </div>
-        <div key={skill} className="nb-page nb-ruled nb-swap">
-          <div className="row between"><h3 className="h2">{skill}</h3><span className="c">{pages.length} kept</span></div>
-          {pages.length ? pages.map((b) => <Block key={b.id} b={b} wide />) : <p className="c">Nothing kept yet. It fills as you learn.</p>}
-        </div>
-      </div>
-      <Pin n={1} float style={{ right: 40, top: 60 }}>Hover a book: the cover swings open on its spine to show what’s inside. Click: it opens below as a spread.</Pin>
-    </div>
-  )
-}
+/* ── 5. Margin: the notebook as a pane growing while you work ──────────── */
 
-/* 3 ─ Binder: one open notebook, the others are index tabs down its edge. Changing tab turns the page. */
-function Binder() {
-  const [open, setOpen] = useState<BookId>('ds')
-  const [turn, setTurn] = useState(0)
-  const book = bookOf(open)
-  const ms = mistakesIn(open)
-  const go = (id: BookId) => { if (id !== open) { setOpen(id); setTurn((t) => t + 1) } }
-  const blocks = inBook(open).filter((b) => b.kind !== 'mistake')
-  return (
-    <div className="page" style={{ maxWidth: 1120, paddingRight: 96 }}>
-      <In i={0} className="nb-spread" style={{ minHeight: 640 }}>
-        <div key={`l${open}`} className="nb-page nb-swap">
-          <div className="row between" style={{ alignItems: 'flex-start' }}>
-            <div className="col" style={g(4)}><span className="c">{book.code === 'GOAL' ? 'Goal notebook' : book.code}</span><h1 className="h1">{book.title}</h1></div>
-            {book.exam && <span className="tag">{book.exam}</span>}
-          </div>
-          {ms.length > 0 ? (
-            <section className="col" style={g(10)}>
-              <span className="h3">Before you read: try {ms.length === 1 ? 'this one' : `these ${ms.length}`} again</span>
-              {ms.map((m) => <TryAgain key={m.id} b={m} />)}
-              <span className="c">Practice, not proof: this won’t change your card strength.</span>
-            </section>
-          ) : <p className="s soft">No mistakes waiting in this notebook.</p>}
-          <section className="col" style={{ ...g(0), marginTop: 'auto' }}>
-            <span className="k" style={{ marginBottom: 8 }}>Contents</span>
-            {book.skills.map((s) => <div key={s.s} className="row hair" style={{ ...g(10), padding: '9px 0' }}><span className="s grow">{s.s}</span><Dots n={s.m} /></div>)}
-          </section>
-        </div>
-        <div key={`r${open}`} className="nb-page nb-ruled nb-swap" style={{ position: 'relative' }}>
-          <span className="c">Pages · syllabus order</span>
-          {blocks.slice(0, 4).map((b) => (
-            <div key={b.id} className="col" style={g(6)}>
-              <span className="k">{b.skill}</span>
-              {open === 'ds' && b.id === 'b3' ? (
-                <div className="col" style={g(6)}>
-                  <p className="b"><s className="faint">{DIFF.del}</s><span className="nb-hl">{DIFF.add}</span>Left-left needs a right rotation at the unbalanced node.</p>
-                  <div className="row" style={g(8)}><Plux size={20} /><span className="c grow">Plux’s edit · {DIFF.why}</span><button className="btn sec sm">Keep</button><button className="btn txt">Not this</button></div>
-                </div>
-              ) : <Block b={b} />}
-            </div>
-          ))}
-          {blocks.length === 0 && <p className="c">Nothing kept yet. It fills as you learn.</p>}
-        </div>
-        <span key={turn} className="nb-leaf" data-turn={turn ? '' : undefined} aria-hidden />
-        <nav className="nb-tabs" aria-label="Notebooks">
-          {BOOKS.map((b) => (
-            <button key={b.id} className="nb-tab" data-on={open === b.id ? '' : undefined} aria-current={open === b.id} onClick={() => go(b.id)} style={open === b.id ? undefined : { background: b.shade }}>
-              <span>{b.code === 'GOAL' ? b.title.split(' ')[0] : b.code}</span>
-            </button>
-          ))}
-        </nav>
-      </In>
-      <Pin n={1} float style={{ left: 40, top: 60 }}>One binder, a tab per notebook. Mistakes sit on the first page you see, before any notes (NB-07).</Pin>
-    </div>
-  )
-}
+const WORK: { where: string; what: string; act: string; i: number }[] = [
+  { where: 'Board · Search trees, lesson 1', what: 'A new key always lands as a leaf; insert never moves existing nodes.', act: 'Save this line', i: 0 },
+  { where: 'Board · AVL lesson, end card', what: 'Scene: Left-left case: 8, 5, 3', act: 'Save this scene', i: 1 },
+  { where: '/btw side question', what: 'Open addressing keeps every key in the table itself; chaining hangs a list off each slot.', act: 'Keep as a note', i: 4 },
+  { where: 'Daily deck · you missed this', what: 'Merge sort on 1,000 sorted numbers: about how many comparisons?', act: 'Save the mistake', i: 2 },
+  { where: 'OS mock · review after submitting', what: 'Q6, wrong: which condition does ordering your locks break?', act: 'Save to notebook', i: 3 },
+]
 
-/* 4 ─ Sheets: every notebook compressed to its one page for end-sems, fanned on the desk. Nearest exam on top. */
-function Sheets() {
-  const order: BookId[] = ['pf', 'db', 'iv', 'os', 'ds']
-  const [on, setOn] = useState<BookId>('ds')
-  const book = bookOf(on)
-  const ms = mistakesIn(on)
+function Margin() {
+  const s = useNb()
+  const books = allBooks(s)
+  const [tab, setTab] = useState<string>('ds')
+  const [pane, setPane] = useState<'book' | 'log' | 'history' | 'mix'>('book')
+  const [check, setCheck] = useState(false)
+  const [focus, setFocus] = useState<string | undefined>()
+  const book = books.find((b) => b.id === tab) ?? books[0]!
+  const latest = [...s.blocks].sort((a, b) => a.at - b.at)[0]
+  /* A new save opens its own notebook in the pane, at the new block: you see where it went. */
+  useEffect(() => {
+    if (!latest?.fresh) return
+    const home = books.find((b) => b.kind !== 'mix' && inBook(s, b).some((x) => x.id === latest.id)) ?? books.find((b) => b.id === latest.home)
+    if (home) (setTab(home.id), setPane('book'), setFocus(latest.id))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [latest?.id])
   return (
-    <div className="page" style={{ display: 'grid', gridTemplateColumns: '340px minmax(0, 1fr)', gap: 56, alignItems: 'center', minHeight: '100dvh', paddingTop: 72 }}>
-      <In i={0} key={on} className="col nb-swap" style={g(20)}>
-        <div className="col" style={g(8)}>
-          <span className="c">{book.code === 'GOAL' ? 'Goal notebook' : book.code}{book.exam ? ` · ${book.exam}` : ''}</span>
-          <h1 className="d2">{book.title} on one page</h1>
-          <p className="b soft">Weakest skills first, built from what you kept and past papers.</p>
-        </div>
-        <div className="col" style={g(8)}>
-          {ms.length > 0 && <button className="btn pri" style={{ alignSelf: 'flex-start' }}>Try {ms.length === 1 ? 'the mistake' : `the ${ms.length} mistakes`} first</button>}
-          <span className="row" style={g(4)}><button className="btn sec sm">Open the full notebook</button><button className="btn txt">Download</button></span>
-        </div>
-      </In>
-      <In i={1} className="nb-fan">
-        {order.map((id, i) => {
-          const b = bookOf(id)
-          const weak = [...b.skills].sort((x, y) => x.m - y.m)
-          const m = mistakesIn(id).length
-          return (
-            <button key={id} className="nb-sheet" data-on={on === id ? '' : undefined} onClick={() => setOn(id)} aria-pressed={on === id} style={{ ['--x' as string]: `${40 + i * 100}px`, ['--r' as string]: `${(i - 4) * 3.5}deg`, zIndex: on === id ? 8 : i }}>
-              <span className="row between"><span className="h3">{b.title}</span><span className="c">{b.code === 'GOAL' ? 'Goal' : b.code}</span></span>
-              {m > 0 && <span className="tag" style={{ alignSelf: 'flex-start' }}>{m} to try again</span>}
-              {weak.map((s) => (
-                <span key={s.s} className="col" style={g(5)}>
-                  <span className="row between"><span className="c" style={{ color: 'var(--w-text)' }}>{s.s}</span><Dots n={s.m} /></span>
-                  <span className="line-ph" style={{ width: '94%' }} />
-                  <span className="line-ph" style={{ width: `${50 + s.m * 10}%` }} />
-                </span>
-              ))}
-            </button>
-          )
-        })}
-      </In>
-      <Pin n={1} float style={{ right: 40, top: 60 }}>The desk the night before: each notebook is already one page. Hover lifts a sheet, click brings it forward.</Pin>
-    </div>
-  )
-}
-
-/* 5 ─ Ask: the notebooks answer a question. Spines scope the search; results are pages, with the book they’re in. */
-function Ask() {
-  const [scope, setScope] = useState<BookId | null>(null)
-  const [q, setQ] = useState('avl rotation')
-  const hits = B.filter((b) => (scope ? b.book === scope : true) && (b.skill + b.text).toLowerCase().includes(q.toLowerCase().split(' ')[0] ?? ''))
-  return (
-    <div className="page" style={{ maxWidth: 980 }}>
-      <In i={0} className="col" style={{ ...g(18), alignItems: 'center', textAlign: 'center', marginBottom: 36 }}>
-        <h1 className="d2">What did you write about…</h1>
-        <label className="nb-search" style={{ width: '100%' }}>
-          <span className="ico round" aria-hidden />
-          <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search your notebooks" placeholder="a topic, a mistake, a lecture" />
-          <span className="kbd">↵</span>
-        </label>
-      </In>
-      <In i={1} className="col" style={{ ...g(0), marginBottom: 40 }}>
-        <div className="nb-flat" role="group" aria-label="Search in">
-          {BOOKS.map((b, i) => (
-            <button key={b.id} className="nb-flatbook" data-on={scope === b.id ? '' : undefined} aria-pressed={scope === b.id} onClick={() => setScope(scope === b.id ? null : b.id)} style={{ ...shade(b), ['--fh' as string]: `${[44, 40, 34, 42, 36][i]}px` }}>
-              <span className="nb-code">{b.code}</span>{b.title}
-            </button>
-          ))}
-        </div>
-        <div className="nb-shelf-board" />
-        <p className="c" style={{ textAlign: 'center', marginTop: 12 }}>{scope ? `Only ${bookOf(scope).title}. Click it again for all notebooks.` : 'Searching all five notebooks. Pull one out to search only that one.'}</p>
-      </In>
-      {q.toLowerCase().startsWith('avl') && (
-        <In i={2} className="card up" style={{ marginBottom: 28 }}>
-          <div className="row" style={{ ...g(14), alignItems: 'flex-start' }}>
-            <Plux size={32} />
-            <div className="col grow" style={g(8)}>
-              <p className="b">From your own notes: walk up from the inserted node and rotate at the first node whose balance is ±2. The left-left case needs a <span className="nb-hl">right</span> rotation. You chose left on the mock, twice.</p>
-              <span className="row wrap" style={g(6)}><span className="tag">CS 201 · Lec 14</span><span className="tag">CS 201 mock · Q7</span><span className="tag">Board · Lesson 3</span></span>
-            </div>
-          </div>
+    <div className="nb-margin">
+      <main className="nb-work col" style={g(16)}>
+        <In className="col" style={g(6)}>
+          <h1 className="h1">Where you are working</h1>
+          <span className="c">Sample places you might save from. In the app these buttons live on the Board, the deck, /btw and mock review.</span>
         </In>
-      )}
-      <In i={3} className="col" style={g(0)}>
-        <div className="row between" style={{ marginBottom: 8 }}><span className="h3">{hits.length} page{hits.length === 1 ? '' : 's'}</span><span className="c">Mistakes first</span></div>
-        {[...hits].sort((a, b) => Number(b.kind === 'mistake') - Number(a.kind === 'mistake')).map((b) => {
-          const bk = bookOf(b.book)
-          return (
-            <div key={b.id} className="nb-entry" style={shade(bk)}>
-              <span className="nb-dot" />
-              <Block b={b} />
-              <span className="c" style={{ whiteSpace: 'nowrap' }}>{bk.title} · {b.skill}</span>
+        {WORK.map((w, k) => (
+          <In key={w.i} i={k + 1} className="nb-work-i col" style={g(8)}>
+            <span className="c">{w.where}</span>
+            <p className="b">{w.what}</p>
+            <div className="row" style={g(8)}>
+              <button className="btn sec sm" disabled={check} onClick={() => receive(w.i)}>{w.act}</button>
+              {check && <span className="c">Closed during a check</span>}
             </div>
-          )
-        })}
-        {hits.length === 0 && <p className="c" style={{ padding: '16px 0' }}>Nothing in your notebooks yet. Ask Plux instead.</p>}
-      </In>
-      <Pin n={1} float style={{ left: 40, top: 60 }}>Finding by question: Plux answers only from what you kept, and cites the pages.</Pin>
+          </In>
+        ))}
+        <In i={7} className="nb-work-i row between">
+          <div className="col" style={g(2)}><span className="h3">A timed check</span><span className="c">The notebook closes during checks, rapid fire and timed mocks, as hints do.</span></div>
+          <button className="btn pri sm" onClick={() => setCheck(!check)}>{check ? 'End the check' : 'Start a check'}</button>
+        </In>
+      </main>
+      <aside className="nb-pane" data-closed={check ? '' : undefined}>
+        {check ? (
+          <div className="nb-pane-shut col" style={g(8)}><span className="h3">Notebook closed</span><span className="c">It opens again when the check ends. Nothing you saved counts as proof.</span></div>
+        ) : (
+          <div className="col" style={g(20)}>
+            <nav className="row wrap" style={g(4)} aria-label="Notebook">
+              {books.map((b) => <button key={b.id} className="chip" data-on={tab === b.id && pane === 'book' ? '' : undefined} onClick={() => (setTab(b.id), setPane('book'), setFocus(undefined))}>{b.title}{newIn(s, b) > 0 && <span className="nb-chip-new num">{newIn(s, b)}</span>}</button>)}
+              <button className="chip line" data-on={pane === 'mix' ? '' : undefined} onClick={() => setPane('mix')}>+ Mix</button>
+              <button className="chip line" data-on={pane === 'log' ? '' : undefined} onClick={() => setPane('log')}>Log</button>
+              <button className="chip line" data-on={pane === 'history' ? '' : undefined} onClick={() => setPane('history')}>All versions</button>
+            </nav>
+            {pane === 'book' && <Reader key={book.id} book={book} focus={focus} />}
+            {pane === 'log' && <Stream onOpen={(b, blk) => (setTab(b.id), setPane('book'), setFocus(blk))} />}
+            {pane === 'history' && <History />}
+            {pane === 'mix' && <MixMaker onMade={(id) => (setTab(id), setPane('book'))} onCancel={() => setPane('book')} />}
+          </div>
+        )}
+      </aside>
+      <Chrome />
     </div>
   )
 }
@@ -431,10 +365,10 @@ export const notebook: Screen = {
   label: 'Notebook',
   tab: 'Notebook',
   variants: [
-    { name: 'Shelf', axis: 'stream as the inbox, books on a shelf as its filters', render: () => <Shelf /> },
-    { name: 'Library', axis: 'books face out, cover opens on hover, spread below', render: () => <Library /> },
-    { name: 'Binder', axis: 'one open notebook, the rest are index tabs; pages turn', render: () => <Binder /> },
-    { name: 'Sheets', axis: 'every notebook as its one page for end-sems, fanned', render: () => <Sheets /> },
-    { name: 'Ask', axis: 'finding by question, spines scope the search', render: () => <Ask /> },
+    { name: 'Shelf', axis: 'the log on the left, books on a shelf; hover a spine to light its part, open it as a spread', render: () => <Shelf /> },
+    { name: 'Library', axis: 'covers face out with a peek; open one to read beside its contents', render: () => <Library /> },
+    { name: 'Binder', axis: 'one open notebook; the others, the log and new mixes are index tabs', render: () => <Binder /> },
+    { name: 'Ask', axis: 'find first; the book opens beside the answer, at the line', render: () => <Ask /> },
+    { name: 'Margin', axis: 'the notebook as a pane that grows while you work, and shuts during checks', render: () => <Margin /> },
   ],
 }
