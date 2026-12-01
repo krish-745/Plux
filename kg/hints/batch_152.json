@@ -1,0 +1,130 @@
+{
+  "g_gate_numeric5_0065": {
+    "nudge": "Shortest paths combine edge weights, and a vertex may be reached by more than one route.",
+    "step": "Set the source distance to zero and give each immediate successor a tentative distance from its incoming edge."
+  },
+  "g_gate_numeric5_0066": {
+    "nudge": "Shortest paths combine edge weights, and a vertex may be reached by more than one route.",
+    "step": "Set the source distance to zero and give each immediate successor a tentative distance from its incoming edge."
+  },
+  "g_gate_numeric5_0067": {
+    "nudge": "A DFS back edge points to a vertex that is still active on the recursion stack.",
+    "step": "Start DFS at the specified first vertex, marking each vertex active when it is entered and finished on return."
+  },
+  "g_gate_numeric5_0068": {
+    "nudge": "A DFS back edge points to a vertex that is still active on the recursion stack.",
+    "step": "Start DFS at the specified first vertex, marking each vertex active when it is entered and finished on return."
+  },
+  "g_gate_numeric5_0069": {
+    "nudge": "A DFS back edge points to a vertex that is still active on the recursion stack.",
+    "step": "Start DFS at the specified first vertex, marking each vertex active when it is entered and finished on return."
+  },
+  "g_gate_numeric5_0070": {
+    "nudge": "A DFS back edge points to a vertex that is still active on the recursion stack.",
+    "step": "Start DFS at the specified first vertex, marking each vertex active when it is entered and finished on return."
+  },
+  "g_gate_numeric5_0071": {
+    "nudge": "A DFS back edge points to a vertex that is still active on the recursion stack.",
+    "step": "Start DFS at the specified first vertex, marking each vertex active when it is entered and finished on return."
+  },
+  "g_gate_numeric5_0072": {
+    "nudge": "A DFS back edge points to a vertex that is still active on the recursion stack.",
+    "step": "Start DFS at the specified first vertex, marking each vertex active when it is entered and finished on return."
+  },
+  "g_gate_numeric5_0073": {
+    "nudge": "Total pipeline time combines the ideal fill-and-drain time with any nonoverlapping stalls.",
+    "step": "Calculate the ideal time from the stated stage and instruction counts before adding the hazard delays."
+  },
+  "g_gate_numeric5_0074": {
+    "nudge": "Total pipeline time combines the ideal fill-and-drain time with any nonoverlapping stalls.",
+    "step": "Calculate the ideal time from the stated stage and instruction counts before adding the hazard delays."
+  },
+  "g_gate_numeric5_0075": {
+    "nudge": "Total pipeline time combines the ideal fill-and-drain time with any nonoverlapping stalls.",
+    "step": "Calculate the ideal time from the stated stage and instruction counts before adding the hazard delays."
+  },
+  "g_gate_numeric5_0076": {
+    "nudge": "Total pipeline time combines the ideal fill-and-drain time with any nonoverlapping stalls.",
+    "step": "Calculate the ideal time from the stated stage and instruction counts before adding the hazard delays."
+  },
+  "g_gate_numeric5_0077": {
+    "nudge": "Total pipeline time combines the ideal fill-and-drain time with any nonoverlapping stalls.",
+    "step": "Calculate the ideal time from the stated stage and instruction counts before adding the hazard delays."
+  },
+  "g_gate_numeric5_0078": {
+    "nudge": "Total pipeline time combines the ideal fill-and-drain time with any nonoverlapping stalls.",
+    "step": "Calculate the ideal time from the stated stage and instruction counts before adding the hazard delays."
+  },
+  "g_gate_numeric5_0079": {
+    "nudge": "Binary search compares the target with the midpoint and discards one side of the interval.",
+    "step": "Start with the full inclusive bounds, compute the specified midpoint, and count the first comparison."
+  },
+  "g_gate_numeric5_0080": {
+    "nudge": "Binary search compares the target with the midpoint and discards one side of the interval.",
+    "step": "Start with the full inclusive bounds, compute the specified midpoint, and count the first comparison."
+  },
+  "g_gate_numeric5_0081": {
+    "nudge": "Binary search compares the target with the midpoint and discards one side of the interval.",
+    "step": "Start with the full inclusive bounds, compute the specified midpoint, and count the first comparison."
+  },
+  "g_gate_numeric5_0082": {
+    "nudge": "Binary search compares the target with the midpoint and discards one side of the interval.",
+    "step": "Start with the full inclusive bounds, compute the specified midpoint, and count the first comparison."
+  },
+  "g_gate_numeric5_0083": {
+    "nudge": "Binary search compares the target with the midpoint and discards one side of the interval.",
+    "step": "Start with the full inclusive bounds, compute the specified midpoint, and count the first comparison."
+  },
+  "g_gate_numeric5_0084": {
+    "nudge": "Binary search compares the target with the midpoint and discards one side of the interval.",
+    "step": "Start with the full inclusive bounds, compute the specified midpoint, and count the first comparison."
+  },
+  "g_gate_numeric5_0085": {
+    "nudge": "Breadth-first search uses a queue and discovers neighbours before moving to the next depth.",
+    "step": "Put the starting vertex in the queue, then enqueue its unvisited neighbours in the stated order."
+  },
+  "g_gate_numeric5_0086": {
+    "nudge": "Breadth-first search uses a queue and discovers neighbours before moving to the next depth.",
+    "step": "Put the starting vertex in the queue, then enqueue its unvisited neighbours in the stated order."
+  },
+  "g_gate_numeric5_0087": {
+    "nudge": "Breadth-first search uses a queue and discovers neighbours before moving to the next depth.",
+    "step": "Put the starting vertex in the queue, then enqueue its unvisited neighbours in the stated order."
+  },
+  "g_gate_numeric5_0088": {
+    "nudge": "Breadth-first search uses a queue and discovers neighbours before moving to the next depth.",
+    "step": "Put the starting vertex in the queue, then enqueue its unvisited neighbours in the stated order."
+  },
+  "g_gate_numeric5_0089": {
+    "nudge": "Breadth-first search uses a queue and discovers neighbours before moving to the next depth.",
+    "step": "Put the starting vertex in the queue, then enqueue its unvisited neighbours in the stated order."
+  },
+  "g_gate_numeric5_0090": {
+    "nudge": "Breadth-first search uses a queue and discovers neighbours before moving to the next depth.",
+    "step": "Put the starting vertex in the queue, then enqueue its unvisited neighbours in the stated order."
+  },
+  "g_gate_numeric5_0091": {
+    "nudge": "Average access time includes the lookup on every access and the miss penalty only on misses.",
+    "step": "Convert the miss percentage to a fraction and multiply it by the stated miss penalty."
+  },
+  "g_gate_numeric5_0092": {
+    "nudge": "Average access time includes the lookup on every access and the miss penalty only on misses.",
+    "step": "Convert the miss percentage to a fraction and multiply it by the stated miss penalty."
+  },
+  "g_gate_numeric5_0093": {
+    "nudge": "Average access time includes the lookup on every access and the miss penalty only on misses.",
+    "step": "Convert the miss percentage to a fraction and multiply it by the stated miss penalty."
+  },
+  "g_gate_numeric5_0094": {
+    "nudge": "Average access time includes the lookup on every access and the miss penalty only on misses.",
+    "step": "Convert the miss percentage to a fraction and multiply it by the stated miss penalty."
+  },
+  "g_gate_numeric5_0095": {
+    "nudge": "Average access time includes the lookup on every access and the miss penalty only on misses.",
+    "step": "Convert the miss percentage to a fraction and multiply it by the stated miss penalty."
+  },
+  "g_gate_numeric5_0096": {
+    "nudge": "Average access time includes the lookup on every access and the miss penalty only on misses.",
+    "step": "Convert the miss percentage to a fraction and multiply it by the stated miss penalty."
+  }
+}

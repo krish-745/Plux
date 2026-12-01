@@ -1,0 +1,130 @@
+{
+  "g_gate_numeric5_0001": {
+    "nudge": "Inorder traversal visits the left subtree before the node and the right subtree afterward.",
+    "step": "Use the child-number rule to draw the root and its children, then follow the leftmost branch first."
+  },
+  "g_gate_numeric5_0002": {
+    "nudge": "Inorder traversal visits the left subtree before the node and the right subtree afterward.",
+    "step": "Use the child-number rule to draw the root and its children, then follow the leftmost branch first."
+  },
+  "g_gate_numeric5_0003": {
+    "nudge": "Inorder traversal visits the left subtree before the node and the right subtree afterward.",
+    "step": "Use the child-number rule to draw the root and its children, then follow the leftmost branch first."
+  },
+  "g_gate_numeric5_0004": {
+    "nudge": "Inorder traversal visits the left subtree before the node and the right subtree afterward.",
+    "step": "Use the child-number rule to draw the root and its children, then follow the leftmost branch first."
+  },
+  "g_gate_numeric5_0005": {
+    "nudge": "Inorder traversal visits the left subtree before the node and the right subtree afterward.",
+    "step": "Use the child-number rule to draw the root and its children, then follow the leftmost branch first."
+  },
+  "g_gate_numeric5_0006": {
+    "nudge": "Inorder traversal visits the left subtree before the node and the right subtree afterward.",
+    "step": "Use the child-number rule to draw the root and its children, then follow the leftmost branch first."
+  },
+  "g_gate_numeric5_0007": {
+    "nudge": "A topological order must place every edge source before its destination.",
+    "step": "List the vertices constrained by the chain and identify which remaining vertices can be placed freely."
+  },
+  "g_gate_numeric5_0008": {
+    "nudge": "A topological order must place every edge source before its destination.",
+    "step": "List the vertices constrained by the chain and identify which remaining vertices can be placed freely."
+  },
+  "g_gate_numeric5_0009": {
+    "nudge": "A topological order must place every edge source before its destination.",
+    "step": "List the vertices constrained by the chain and identify which remaining vertices can be placed freely."
+  },
+  "g_gate_numeric5_0010": {
+    "nudge": "A topological order must place every edge source before its destination.",
+    "step": "List the vertices constrained by the chain and identify which remaining vertices can be placed freely."
+  },
+  "g_gate_numeric5_0011": {
+    "nudge": "A topological order must place every edge source before its destination.",
+    "step": "List the vertices constrained by the chain and identify which remaining vertices can be placed freely."
+  },
+  "g_gate_numeric5_0012": {
+    "nudge": "A topological order must place every edge source before its destination.",
+    "step": "List the vertices constrained by the chain and identify which remaining vertices can be placed freely."
+  },
+  "g_gate_numeric5_0013": {
+    "nudge": "An inner join produces one row for every matching pair, including repeated keys.",
+    "step": "For one key value, count matching rows in each table and multiply those counts."
+  },
+  "g_gate_numeric5_0014": {
+    "nudge": "An inner join produces one row for every matching pair, including repeated keys.",
+    "step": "For one key value, count matching rows in each table and multiply those counts."
+  },
+  "g_gate_numeric5_0015": {
+    "nudge": "An inner join produces one row for every matching pair, including repeated keys.",
+    "step": "For one key value, count matching rows in each table and multiply those counts."
+  },
+  "g_gate_numeric5_0016": {
+    "nudge": "An inner join produces one row for every matching pair, including repeated keys.",
+    "step": "For one key value, count matching rows in each table and multiply those counts."
+  },
+  "g_gate_numeric5_0017": {
+    "nudge": "An inner join produces one row for every matching pair, including repeated keys.",
+    "step": "For one key value, count matching rows in each table and multiply those counts."
+  },
+  "g_gate_numeric5_0018": {
+    "nudge": "An inner join produces one row for every matching pair, including repeated keys.",
+    "step": "For one key value, count matching rows in each table and multiply those counts."
+  },
+  "g_gate_numeric5_0019": {
+    "nudge": "A join can repeat a value before an aggregate is calculated.",
+    "step": "First keep the left-table rows that satisfy the filter; then match each of them to every right-table row with the same key."
+  },
+  "g_gate_numeric5_0020": {
+    "nudge": "A join can repeat a value before an aggregate is calculated.",
+    "step": "First keep the left-table rows that satisfy the filter; then match each of them to every right-table row with the same key."
+  },
+  "g_gate_numeric5_0021": {
+    "nudge": "A join can repeat a value before an aggregate is calculated.",
+    "step": "First keep the left-table rows that satisfy the filter; then match each of them to every right-table row with the same key."
+  },
+  "g_gate_numeric5_0022": {
+    "nudge": "A join can repeat a value before an aggregate is calculated.",
+    "step": "First keep the left-table rows that satisfy the filter; then match each of them to every right-table row with the same key."
+  },
+  "g_gate_numeric5_0023": {
+    "nudge": "A join can repeat a value before an aggregate is calculated.",
+    "step": "First keep the left-table rows that satisfy the filter; then match each of them to every right-table row with the same key."
+  },
+  "g_gate_numeric5_0024": {
+    "nudge": "A join can repeat a value before an aggregate is calculated.",
+    "step": "First keep the left-table rows that satisfy the filter; then match each of them to every right-table row with the same key."
+  },
+  "g_gate_numeric5_0025": {
+    "nudge": "Lomuto partition moves qualifying elements into a prefix before placing the pivot.",
+    "step": "Set the boundary at the start and scan the elements before the pivot, advancing it whenever an element qualifies."
+  },
+  "g_gate_numeric5_0026": {
+    "nudge": "Lomuto partition moves qualifying elements into a prefix before placing the pivot.",
+    "step": "Set the boundary at the start and scan the elements before the pivot, advancing it whenever an element qualifies."
+  },
+  "g_gate_numeric5_0027": {
+    "nudge": "Lomuto partition moves qualifying elements into a prefix before placing the pivot.",
+    "step": "Set the boundary at the start and scan the elements before the pivot, advancing it whenever an element qualifies."
+  },
+  "g_gate_numeric5_0028": {
+    "nudge": "Lomuto partition moves qualifying elements into a prefix before placing the pivot.",
+    "step": "Set the boundary at the start and scan the elements before the pivot, advancing it whenever an element qualifies."
+  },
+  "g_gate_numeric5_0029": {
+    "nudge": "Lomuto partition moves qualifying elements into a prefix before placing the pivot.",
+    "step": "Set the boundary at the start and scan the elements before the pivot, advancing it whenever an element qualifies."
+  },
+  "g_gate_numeric5_0030": {
+    "nudge": "Lomuto partition moves qualifying elements into a prefix before placing the pivot.",
+    "step": "Set the boundary at the start and scan the elements before the pivot, advancing it whenever an element qualifies."
+  },
+  "g_gate_numeric5_0031": {
+    "nudge": "Waiting time is turnaround time minus CPU time when all processes arrive together.",
+    "step": "Trace the ready queue for one round, subtracting the time each process runs from its remaining burst."
+  },
+  "g_gate_numeric5_0032": {
+    "nudge": "Waiting time is turnaround time minus CPU time when all processes arrive together.",
+    "step": "Trace the ready queue for one round, subtracting the time each process runs from its remaining burst."
+  }
+}
