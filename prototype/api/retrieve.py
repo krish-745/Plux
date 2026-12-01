@@ -92,11 +92,14 @@ def merge(per_graph: list[list[dict]], limit: int | None = None) -> list[dict]:
 # ---------------- S3 functions ----------------
 
 def questions_for(graph: str, skill: str, difficulty: tuple[int, int] = (0, 10), exclude: list[str] | None = None,
-                  limit: int = 10, with_sources: bool = True) -> list[dict]:
+                  limit: int = 10, with_sources: bool = True, *, return_check: bool = False,
+                  item_id: str | None = None) -> list[dict]:
     """Questions that test the skill or its `same_as` duplicates, by edge weight, then closeness to the wanted difficulty.
-    A question flagged needs_figure is never served (R-039)."""
+    A question flagged needs_figure is never served (R-039). Return checks require a trusted, active question
+    directly testing the offered skill in the goal's own graph."""
     lo, hi = difficulty
     mid = (lo + hi) / 2
+    graphs = [graph] if return_check else list(visible(graph))
     with db.cursor() as cur:
         cur.execute(
             """SELECT q.id, q.format, q.question_text AS text, q.difficulty, q.source, nq.graph, max(m.w) AS w
@@ -106,10 +109,17 @@ def questions_for(graph: str, skill: str, difficulty: tuple[int, int] = (0, 10),
                JOIN kg_nodes ns ON ns.id = m.skill AND ns.kind = 'skill'
                WHERE m.skill = %s AND m.type = 'tests' AND nq.graph = ANY(%s) AND ns.graph = ANY(%s)
                  AND q.id <> ALL(%s) AND (q.difficulty IS NULL OR q.difficulty BETWEEN %s AND %s)
+                 AND (%s::text IS NULL OR q.id = %s)
+                 AND (NOT %s OR (
+                   q.format IN ('mcq', 'msq', 'numeric')
+                   AND q.trust IN ('machine-checked', 'person-checked', 'calibrated')
+                   AND EXISTS (SELECT 1 FROM kg_edges e WHERE e.src = q.id AND e.type = 'tests' AND e.dst = m.skill)
+                   AND NOT EXISTS (SELECT 1 FROM p1_retired_questions retired WHERE retired.question_id = q.id)
+                 ))
                GROUP BY q.id, q.format, q.question_text, q.difficulty, q.source, nq.graph
                ORDER BY max(m.w) DESC NULLS LAST, abs(coalesce(q.difficulty, %s) - %s), q.id
                LIMIT %s""",
-            (skill, list(visible(graph)), list(visible(graph)), list(exclude or []), lo, hi, mid, mid, limit),
+            (skill, graphs, graphs, list(exclude or []), lo, hi, item_id, item_id, return_check, mid, mid, limit),
         )
         rows = [dict(r) for r in cur.fetchall()]
     srcs = sources.sources_of([r["id"] for r in rows]) if with_sources else {}

@@ -29,6 +29,7 @@ from prototype.api import (
     kg_read,
     livesim,
     onboarding,
+    outside,
     progress,
     mock,
     perf,
@@ -61,6 +62,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Funda prototype 1.1", lifespan=lifespan)
 app.include_router(onboarding.router)
+app.include_router(outside.router)
 app.include_router(behaviour.router)  # p1.1 C2
 app.include_router(strength.router)  # B3 S2
 app.include_router(feedback.router)  # B3 S5
@@ -476,10 +478,9 @@ def student_progress(sid: str) -> dict:
 def outside_tick(sid: str, skill: str, body: OutsideTick) -> dict:
     """OUT-03: "I did this" on an outside step. Weak evidence ("you said so"), kept beside the engine, never in it."""
     w = world()
-    _sid(sid)
-    if skill not in w.kg.ext_skills:
-        raise HTTPException(404, "that isn't an outside step in your plan")
-    progress.set_outside(sid, skill, body.done, w.clock(sid))
+    with w.lock:
+        outside.offered_graph(w, sid, skill)
+        progress.set_outside(sid, skill, body.done, w.clock(sid))
     return {"skill": skill, "done": body.done}
 
 

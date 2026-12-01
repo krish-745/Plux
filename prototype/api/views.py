@@ -54,6 +54,8 @@ def readiness(w: World, sid: str) -> dict:
     total = sum(g.weights.get(t, 1.0) for t in g.targets) or 0.0
     proven = sum(g.weights.get(t, 1.0) for t in g.targets if t in states and states[t].proficiency_demonstrated)
     practising = sum(1 for t in g.targets if t in states and states[t].assessments_taken > 0)
+    ext = set(w.kg.ext_goal_targets.get(p.goal_id, {}))
+    claimed, checked = pts.outside_status(sid) if ext else (set(), set())
     return {
         "goal_id": p.goal_id,
         "goal": g.name,
@@ -62,9 +64,9 @@ def readiness(w: World, sid: str) -> dict:
         "proven": sum(1 for t in g.targets if t in states and states[t].proficiency_demonstrated),
         "practising": practising,
         "has_topic_map": bool(g.targets),
-        # the goal's outside steps (no questions yet): ticked ones are "you said so", never proven (OUT-03)
-        "outside_total": len(ext := w.kg.ext_goal_targets.get(p.goal_id, {})),
-        "outside_done": len(set(ext) & set(pts.outside_done(sid))),
+        "outside_total": len(ext),
+        "outside_done": len(ext & (claimed | checked)),
+        "outside_checked": len(ext & checked),
     }
 
 
@@ -147,7 +149,7 @@ def week(w: World, sid: str) -> dict:
         "no_material": [{"topic": t, "name": topic_name(t)} for t in (wk.get("no_material") or [])][:50],
         "no_material_count": len(wk.get("no_material") or []),
         "deferred": wk.get("deferred", []),
-        "outside": pts.outside_steps(wk, sid, w.clock(sid)),  # OUT-01..03: the goal's outside material
+        "outside": pts.outside_steps(wk, sid, w.clock(sid)),
     }
 
 
