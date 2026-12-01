@@ -121,6 +121,7 @@ def _block_view(w: World, b: dict, graphs: list[str]) -> dict:
         "topic": b["micro"],
         "topic_name": topic_name(b["micro"]),
         "reason": b["reason"],
+        "support": "free" if b["reason"] == "BRIDGE_VERIFY" else "guided",
         "reason_words": reasons.block_words(b["reason"]),
         "why": reasons.block_why(b["reason"]),  # S1: the "Why this?" sentence
         "minutes": sum(i["minutes"] for i in b["items"]),

@@ -15,12 +15,12 @@ SKILL = "memory_hierarchy"
 TRUSTED = {"machine-checked", "person-checked", "calibrated"}
 
 
-def _record_assessment(client, plan, *, correct=False):
+def _record_assessment(client, plan, *, correct=False, exclude=()):
     for block in plan["week"]["blocks"]:
         if block["micro"] != SKILL:
             continue
         for item in block["items"]:
-            if item["activity"] != "quiz_item":
+            if item["activity"] != "quiz_item" or item["id"] in exclude:
                 continue
             question = kg_read.question_id(item["id"])
             with db.cursor() as cursor:
@@ -121,12 +121,16 @@ def test_prerequisite_check_serves_the_remaining_unpassed_item(client, monkeypat
     monkeypatch.setenv("ENGINE2_SHADOW", "0")
     assert client.post("/api/admin/reset").status_code == 200
     w = world()
+    initial = w.latest(LEARNER)[1]
+    first = _record_assessment(client, initial, correct=True)
+    block = next(block for block in initial["week"]["blocks"] if block["micro"] == SKILL)
+    repeated = next(item for item in block["items"] if item["id"] == first)
     for _ in range(7):
-        _record_assessment(client, w.latest(LEARNER)[1])
-    first = _record_assessment(client, w.latest(LEARNER)[1], correct=True)
-    second = _record_assessment(client, w.latest(LEARNER)[1], correct=True)
+        w.submit_block(LEARNER, SKILL, [{"item": repeated, "correct": False, "attempts": 1, "minutes": 0.5}])
+    second = _record_assessment(client, w.latest(LEARNER)[1], correct=True, exclude={first})
     state = w.states(LEARNER)[SKILL]
     assert state.passed_items == [first, second] and not state.proficiency_demonstrated
+    assert state.proof_checks == 2
 
     plan = w.latest(LEARNER)[1]
     block = next(block for block in plan["week"]["blocks"] if block["micro"] == SKILL)
@@ -141,4 +145,122 @@ def test_prerequisite_check_serves_the_remaining_unpassed_item(client, monkeypat
     assert w.states(LEARNER)[SKILL].passed_items == [first, second, third]
     events, (_, stored_plan) = _read_stored_result(w.path)
     assert len(events) == 10 and events[-1].item_id == third
+    assert events[-1].proof and events[-1].proof.eligible and events[-1].proof.strong
     assert not verify.verify_plan(stored_plan, w.profile(LEARNER), w.kg, w.states(LEARNER), w.buddy.rules)
+
+
+def test_proposed_answer_remains_practice_after_trust_and_score_change(client, monkeypatch):
+    monkeypatch.setenv("ENGINE2_SHADOW", "0")
+    assert client.post("/api/admin/reset").status_code == 200
+    w = world()
+    path = f"/api/students/{LEARNER}/blocks/{SKILL}"
+    block = client.get(path).raise_for_status().json()
+    item = next(q for q in block["questions"] if q["gradable"] and q["format"] == "mcq")
+    qid = item["question_id"]
+    key, record = kg_read.key_for(qid)
+    with db.cursor() as cursor:
+        cursor.execute("SELECT trust FROM kg_questions WHERE id = %s", (qid,))
+        original_trust = cursor.fetchone()["trust"]
+        assert original_trust in TRUSTED
+        cursor.execute("UPDATE kg_questions SET trust = 'proposed' WHERE id = %s", (qid,))
+    try:
+        wrong = next(index for index in range(len(record["options"])) if index not in key.correct)
+        submit = client.post(f"{path}/answers", json={
+            "answers": [{"item_id": item["item_id"], "response": wrong, "seconds": 30}],
+        }).raise_for_status().json()
+        assert submit["recorded"] == 1
+    finally:
+        with db.cursor() as cursor:
+            cursor.execute("UPDATE kg_questions SET trust = %s WHERE id = %s", (original_trust, qid))
+
+    [original], _ = _read_stored_result(w.path)
+    assert original.proof.trust == "proposed" and not original.proof.eligible
+    edit = client.post("/api/admin/edit/score", json={
+        "student_id": LEARNER, "event_id": original.event_id, "score": 95,
+    })
+    assert edit.status_code == 200, edit.text
+    [corrected], _ = _read_stored_result(w.path)
+    assert corrected == original.model_copy(update={"raw_score": 95})
+    state = w.states(LEARNER)[SKILL]
+    assert state.assessments_taken == 1 and state.last_y_eff > 0.9
+    assert state.proof_checks == 0 and state.elo_theta == 0 and not state.passed_items
+
+
+def test_d019_rebuilds_existing_state_without_assigning_trust_to_old_events(client, monkeypatch):
+    from experiments.prototype_1 import settings
+
+    monkeypatch.setenv("ENGINE2_SHADOW", "0")
+    assert client.post("/api/admin/reset").status_code == 200
+    w = world()
+    try:
+        settings.use("d017")
+        _record_assessment(client, w.latest(LEARNER)[1], correct=True)
+    finally:
+        settings.use("d019")
+    assert len(w.store.state(LEARNER, SKILL).passed_items) == 1
+    [legacy], _ = _read_stored_result(w.path)
+    assert legacy.proof is None
+    w.store.db.execute("PRAGMA user_version = 0")
+    w._upgrade_proof_states()
+
+    state = w.store.state(LEARNER, SKILL)
+    assert state.assessments_taken == 1 and state.last_y_eff >= 0.9
+    assert state.elo_theta == 0 and not state.passed_items and not state.proficiency_demonstrated
+    persisted = _read_stored_result(w.path)
+    assert persisted[0] == [legacy]
+    w._upgrade_proof_states()
+    assert _read_stored_result(w.path) == persisted
+    assert client.get("/api/admin/status").raise_for_status().json()["engine"] == {
+        "preset": "d019", "proof_rule": "trusted_fast_elo",
+    }
+
+
+def test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snapshot(client, monkeypatch):
+    monkeypatch.setenv("ENGINE2_SHADOW", "0")
+    dependent = "cache_basics"
+    route = f"/api/students/{LEARNER}/blocks/{SKILL}"
+
+    def replay(score):
+        assert client.post("/api/admin/reset").status_code == 200
+        w = world()
+        assert SKILL in w.kg.prereqs(dependent)
+        for week in range(3):
+            if week:
+                w.advance(LEARNER, 7)
+            for _ in range(3):
+                block = client.get(route).raise_for_status().json()
+                done = {q["item_id"] for q in block["questions"] if q["done"]}
+                _record_assessment(client, w.latest(LEARNER)[1], correct=True, exclude=done)
+        assert w.states(LEARNER)[SKILL].proficiency_demonstrated
+        events, (_, proven_plan) = _read_stored_result(w.path)
+        assert len(events) == 9 and len(w.states(LEARNER)[SKILL].proof_passed_questions) == 3
+        assert SKILL not in {block["micro"] for block in proven_plan["week"]["blocks"]}
+        event = events[-1]
+        edit_path = "/api/admin/edit/score"
+        edit = {"student_id": LEARNER, "event_id": event.event_id}
+        assert client.post(edit_path, json={**edit, "score": 50}).status_code == 200
+        baseline = _read_stored_result(w.path)
+        profile, clock = w.profile(LEARNER), w.clock(LEARNER)
+        result = client.post(edit_path, json={**edit, "score": score}).raise_for_status().json()
+        assert f"50 to {score}" in result["audit"]["what"]
+
+        stored, (version, plan) = _read_stored_result(w.path)
+        assert stored[:-1] == events[:-1] and stored[-1] == event.model_copy(update={"raw_score": score})
+        assert w.profile(LEARNER) == profile and w.clock(LEARNER) == clock
+        states = w.states(LEARNER)
+        assert not verify.verify_plan(plan, profile, w.kg, states, w.buddy.rules)
+        card = client.get(f"/api/students/{LEARNER}/changes/{version}").raise_for_status().json()
+        assert f"event {event.event_id} to {score}" in card["reason"]
+        assert client.post(edit_path, json={**edit, "score": score}).status_code == 422
+        assert _read_stored_result(w.path) == (stored, (version, plan))
+        if score == 10:
+            practice = client.get(route).raise_for_status().json()
+            assert practice["support"] == "guided" and practice["reason_words"]
+        topics = [block["micro"] for block in plan["week"]["blocks"]]
+        return baseline, states[SKILL].proficiency_demonstrated, topics
+
+    weak, strong = replay(10), replay(95)
+    assert weak[0] == strong[0]
+    assert not weak[1] and strong[1]
+    assert SKILL in weak[2] and SKILL not in strong[2]
+    assert dependent in strong[2] and dependent not in weak[2]

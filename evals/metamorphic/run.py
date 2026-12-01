@@ -189,26 +189,57 @@ def _drop_student(w, cid: str) -> None:
         cur.execute("DELETE FROM p1_clock WHERE student_id=%s", (cid,))
 
 
-def _assessed_items(w, topic: str) -> list[dict]:
-    """Return assessed resources (quiz_item / active_exercise) for `topic`."""
-    out = []
-    for r in w.kg.resources_for(topic):
-        if r.activity in ("quiz_item", "active_exercise"):
-            out.append({"id": r.id, "activity": r.activity, "minutes": r.minutes})
-    return out
+def _assessed_items(w, topic: str) -> set[str]:
+    """Bank-checked, gradable quizzes on the topic. A worked exercise cannot supply a strong check."""
+    from prototype.api import db, kg_read
+    from prototype.api.engine import PROOF_TRUST
+
+    items = {r.id for r in w.kg.resources_for(topic) if r.activity == "quiz_item"}
+    with db.cursor() as cur:
+        cur.execute("SELECT id FROM kg_questions WHERE id = ANY(%s) AND trust = ANY(%s) AND NOT needs_figure",
+                    (sorted(kg_read.question_id(item) for item in items), sorted(PROOF_TRUST)))
+        trusted = {r["id"] for r in cur.fetchall()}
+    return {item for item in items if kg_read.question_id(item) in trusted
+            and (key := kg_read.key_for(kg_read.question_id(item))) and key[0].gradable}
+
+
+def _can_start_proof(w, topic: str, week: dict) -> bool:
+    block = next((b for b in week["blocks"] if b["micro"] == topic), None)
+    if block is None:
+        return False
+    return len(_assessed_items(w, topic) & {item["id"] for item in block["items"]}) >= 2
 
 
 def _prove_topic(w, cid: str, topic: str, max_answers: int = 24) -> bool:
-    """Submit strong passing answers on `topic` until proven (or max_answers reached)."""
+    """Replay perfect simulated answers to the offered quizzes through the ordinary practice scorer."""
+    from experiments.prototype_1.real_run import DAYS_PER_WEEK
+    from prototype.api import grading, kg_read, views
+
     items = _assessed_items(w, topic)
     if len(items) < 2:
         return False
-    batch = [
-        {"micro": topic, "item": items[i % len(items)], "correct": True, "minutes": float(items[i % len(items)]["minutes"])}
-        for i in range(max_answers)
-    ]
-    w.submit_mock(cid, batch, exam=True)
-    return bool(w.states(cid)[topic].proficiency_demonstrated)
+    for _ in range(max_answers):
+        if w.states(cid)[topic].proficiency_demonstrated:
+            return True
+        _, plan = w.latest(cid)
+        block = next((b for b in plan["week"]["blocks"] if b["micro"] == topic), None)
+        offered = [it for it in block["items"] if it["id"] in items] if block else []
+        if not offered:
+            return False
+        done = views.answered_this_week(w, cid)
+        item = next((it for it in offered if not views.is_done(it["id"], done)), None)
+        if item is None:
+            w.advance(cid, DAYS_PER_WEEK)
+            item = offered[0]
+        key, _ = kg_read.key_for(kg_read.question_id(item["id"]))
+        response = {"mcq": lambda: min(key.correct), "msq": lambda: sorted(key.correct),
+                    "numeric": lambda: f"{key.correct:.{key.decimals}f}"}[key.format]()
+        result = w.submit_block(cid, topic, [
+            {"item": item, "correct": grading.grade(key, response), "attempts": 1, "minutes": item["minutes"]},
+        ])
+        if result.get("invalid"):
+            return False
+    return w.states(cid)[topic].proficiency_demonstrated
 
 
 def _topic_position(week: dict, topic: str) -> tuple[int, int]:
@@ -305,7 +336,7 @@ def check_better_prerequisite_score(w, sid: str, params: dict) -> dict:
         for h in wk0.get("held", []):
             dep = h["micro"]
             for pre in h.get("waiting_on", []):
-                if pre in states0 and not states0[pre].proficiency_demonstrated and len(_assessed_items(w, pre)) >= 2:
+                if pre in states0 and not states0[pre].proficiency_demonstrated and _can_start_proof(w, pre, wk0):
                     pair = (pre, dep)
                     break
             if pair:
@@ -325,7 +356,7 @@ def check_better_prerequisite_score(w, sid: str, params: dict) -> dict:
                         and pre in states0
                         and not states0[pre].proficiency_demonstrated
                         and _topic_position(wk0, pre) < pos_dep
-                        and len(_assessed_items(w, pre)) >= 2
+                        and _can_start_proof(w, pre, wk0)
                     ):
                         pair = (pre, dep)
                         break
@@ -426,8 +457,9 @@ def check_goal_switch(w, sid: str, params: dict) -> dict:
         # Prove at least one skill before switching so "mastered skills kept" is non-vacuous.
         proven0 = views.proven_set(w, cid)
         if not proven0:
-            pool = list(w.kg.goals[old_goal].targets) or list(w.kg.goals[new_goal].targets)
-            seed_topic = next((t for t in sorted(pool) if len(_assessed_items(w, t)) >= 2), None)
+            _, current = w.latest(cid)
+            pool = (block["micro"] for block in current["week"]["blocks"])
+            seed_topic = next((t for t in pool if _can_start_proof(w, t, current["week"])), None)
             if seed_topic is None:
                 return {"status": "SKIP", "reason": "no topic with >=2 assessed items to prove before switch"}
             _prove_topic(w, cid, seed_topic)

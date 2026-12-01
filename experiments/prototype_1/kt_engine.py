@@ -11,7 +11,7 @@ from collections import defaultdict
 from collections.abc import Iterable
 
 from experiments.prototype_1 import settings
-from experiments.prototype_1.schemas import Calibration, SkillKTState, StudentProfile
+from experiments.prototype_1.schemas import AssessmentProof, Calibration, SkillKTState, StudentProfile
 from experiments.prototype_1.stats import beta_logpdf, beta_ppf, clip, logit, sigmoid
 
 TAU_DEFAULT = 2.0
@@ -63,7 +63,14 @@ def _gates(s: SkillKTState, calib: Calibration) -> SkillKTState:
     q = calib.conformal_q.get(s.domain, 0.2)
     s.conformal_ci_90 = (max(0.0, s.predicted_mean - q), min(1.0, s.predicted_mean + q))
     s.routine_unlocked = s.p_mastery >= GATE_P and s.assessments_taken >= GATE_N
-    if settings.ACTIVE["proof_rule"] == "bar_elo":
+    if settings.ACTIVE["proof_rule"] == "trusted_fast_elo":
+        s.proficiency_demonstrated = (
+            len(s.proof_passed_questions) >= 2
+            and s.proof_unseen_pass
+            and s.proof_latest_pass
+            and sigmoid(s.elo_theta) >= settings.ELO_PROVEN
+        )
+    elif settings.ACTIVE["proof_rule"] == "bar_elo":
         # D017 pick 1: two passes on different items, the latest not a miss, and the Elo estimate high enough
         s.proficiency_demonstrated = (
             s.assessments_taken >= GATE_N
@@ -76,19 +83,38 @@ def _gates(s: SkillKTState, calib: Calibration) -> SkillKTState:
     return s
 
 
-def finish(s: SkillKTState, prev: SkillKTState, y_eff: float, item_id: str | None, t_days: float, calib: Calibration) -> SkillKTState:
+def finish(
+    s: SkillKTState, prev: SkillKTState, y_eff: float, item_id: str | None, t_days: float, calib: Calibration,
+    *, proof: AssessmentProof | None = None,
+) -> SkillKTState:
     """The end of every update: the D017 trackers, the gates, then the review ladder. Shared by all belief variants.
 
     The trackers always run (they cost nothing and the baseline rules ignore them), so a run can switch preset
     on a stored log. The ladder runs only when the preset has one."""
     d_i = calib.item_difficulty.get(item_id, 0.0) if item_id else 0.0
-    s.elo_theta = prev.elo_theta + settings.ELO_K * (y_eff - sigmoid(prev.elo_theta + d_i))  # d_i > 0 is an easy item (see update_skill)
     right = y_eff >= settings.PASS_AT
-    if right and item_id and item_id not in s.passed_items:
-        s.passed_items = [*s.passed_items, item_id]
+    trusted_proof = settings.ACTIVE["proof_rule"] == "trusted_fast_elo"
+    if trusted_proof:
+        if proof and proof.eligible:
+            k = settings.ELO_K * (2 / (1 + 0.15 * prev.proof_checks) + 0.5)
+            s.elo_theta += k * (y_eff - sigmoid(prev.elo_theta + d_i))
+            s.proof_checks += 1
+            s.proof_latest_pass = right
+            if right and proof.strong:
+                s.proof_unseen_pass |= proof.unseen
+                if proof.question_id not in s.proof_passed_questions:
+                    s.proof_passed_questions.append(proof.question_id)
+                    if item_id:
+                        s.passed_items.append(item_id)
+    else:
+        s.elo_theta += settings.ELO_K * (y_eff - sigmoid(prev.elo_theta + d_i))
+        if right and item_id and item_id not in s.passed_items:
+            s.passed_items.append(item_id)
     s.run = s.run + 1 if right else 0
     s.ever_run = s.ever_run or s.run >= settings.WHEEL_SPIN_RUN
     _gates(s, calib)
+    if trusted_proof and not (proof and proof.eligible):
+        return s  # practice without bank eligibility cannot update the proof or its review ladder
     ladder = settings.ACTIVE["review_ladder"]
     if ladder and settings.ACTIVE["review_fail"] == "practising" and prev.proficiency_demonstrated and prev.next_review_day is not None:
         # I-502 #3: only a due review changes a proven topic. A pass climbs the ladder; a fail is back to Practising
@@ -136,7 +162,8 @@ def init_skill(
 
 
 def update_skill(
-    state: SkillKTState, y_eff: float, w: float, item_id: str | None, t_days: float, calib: Calibration
+    state: SkillKTState, y_eff: float, w: float, item_id: str | None, t_days: float, calib: Calibration,
+    *, proof: AssessmentProof | None = None,
 ) -> SkillKTState:
     s = state.model_copy(deep=True)
     d_i = calib.item_difficulty.get(item_id, 0.0) if item_id else 0.0
@@ -169,7 +196,7 @@ def update_skill(
     s.assessments_taken += 1
     s.last_y_eff = y_eff
     s.last_timestamp_days = max(s.last_timestamp_days, t_days)
-    return finish(s, state, y_eff, item_id, t_days, calib)
+    return finish(s, state, y_eff, item_id, t_days, calib, proof=proof)
 
 
 def combine_grades(pairs: list[tuple[float, float]]) -> float:

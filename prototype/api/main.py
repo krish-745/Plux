@@ -19,6 +19,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from app import tracing
+from experiments.prototype_1 import settings as engine_settings
 from experiments.prototype_1.macro import PlanningTimeout, RulesInfeasible
 from experiments.prototype_1.orchestrator import PlanInvalid
 from prototype.api import (
@@ -231,7 +232,8 @@ def block(sid: str, topic: str) -> dict:
         if pub and pub["question_id"] not in seen:  # one question once, even when two items wrap it
             seen.add(pub["question_id"])
             qs.append({**pub, "minutes": it["minutes"], "done": views.is_done(it["id"], done)})
-    return {**{k: b[k] for k in ("topic", "topic_name", "reason_words", "minutes", "recommended")}, "questions": qs}
+    return {**{k: b[k] for k in ("topic", "topic_name", "support", "reason_words", "minutes", "recommended")},
+            "questions": qs}
 
 
 @app.get("/api/topics/{skill_id}/past-papers")  # A3 hook (L8): a topic page's "Past papers on this topic"
@@ -480,7 +482,9 @@ def mock_submit(sid: str, body: MockAnswers) -> dict:
             continue  # the server can't grade it for certain: no exam evidence either way
         seen.add(qid)
         topic, it = topic_of[a.item_id]
-        graded.append({"micro": topic, "item": it, "correct": correct, "minutes": round(a.seconds / 60.0, 2)})
+        if not a.shown:
+            graded.append({"micro": topic, "item": it, "correct": correct, "attempts": 1 + a.hints,
+                           "minutes": round(a.seconds / 60.0, 2)})
         events_v2.record_answer(sid, a, topic=topic, question_id=qid, correct=correct, modality="mock")  # R-030
         results.append({"item_id": a.item_id, "topic": topic, "topic_name": explain.topic_name(topic),
                         "correct": correct, **kg_read.item_reveal(a.item_id)})
@@ -598,6 +602,7 @@ def admin_status() -> dict:
     w = world()
     on, why = tracing.status()
     return {"llm": {**(llm.status() if llm else {"model": None}), "preflight": preflight()},
+            "engine": {"preset": w.preset, "proof_rule": engine_settings.PRESETS[w.preset]["proof_rule"]},
             "tracing": {"on": on, "why": why},
             "explanations": expl, "flags": flags,
             "students": [{"id": s, "day": w.clock(s), "version": w.latest(s)[0]} for s in w.student_ids]}
