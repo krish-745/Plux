@@ -1,6 +1,6 @@
 # Deep-goal coverage (as of 2026-11-30)
 
-Per card: learn / prove / mock rows and their state. GEN = generated from the spec named. Gap = no collected learn row.
+Each card lists its learn, prove and mock materials. GEN identifies a project generation spec. A gap means there is no collected or verified project-authored learning material.
 
 
 ## quant
@@ -25,12 +25,12 @@ Per card: learn / prove / mock rows and their state. GEN = generated from the sp
   - learn: ocw_6_041sc [collected], grinstead_snell [verify: not downloaded]
   - prove: GEN:fam_probability
   - mock: GEN:mock_quant_test
-- **q_estimation** **GAP: no collected learn row**
-  - learn: GEN:notes_estimation, open_market_data [verify: not downloaded]
+- **q_estimation**
+  - learn: GEN:notes_estimation [6 project notes in the runtime seed], open_market_data [verify: not downloaded through this collection]
   - prove: GEN:fam_estimation
   - mock: GEN:mock_quant_test
-- **q_market_making** **GAP: no collected learn row**
-  - learn: GEN:notes_market_making
+- **q_market_making**
+  - learn: GEN:notes_market_making [5 project notes in the runtime seed]
   - prove: GEN:game_market_making
   - mock: GEN:mock_quant_test
 - **q_options_and_betting**
@@ -96,8 +96,8 @@ Per card: learn / prove / mock rows and their state. GEN = generated from the sp
   - learn: wcag22 [collected], wai_easy_checks [verify: not downloaded], act_rules [verify: not downloaded]
   - prove: GEN:design_mcq, GEN:planted_screens
   - mock: -
-- **d_agent_experience** **GAP: no collected learn row**
-  - learn: GEN:notes_ax
+- **d_agent_experience**
+  - learn: GEN:notes_ax [5 project notes in the runtime seed]
   - prove: GEN:ax_scenarios
   - mock: -
 
@@ -174,7 +174,7 @@ Per card: learn / prove / mock rows and their state. GEN = generated from the sp
 ## higher_studies
 
 - **h_gate_cs**
-  - learn: gate_syllabus [link, share check failed/unverified], seed [?: not downloaded], GEN:notes_gate_aptitude, hefferon_linear_algebra [collected], levin_discrete_math [collected], ocw_6_042j_mcs [collected], erickson_algorithms [collected], open_data_structures [collected]
+  - learn: gate_syllabus [link, share check failed/unverified], seed [?: not downloaded], GEN:notes_gate_aptitude [4 project notes in the runtime seed], hefferon_linear_algebra [collected], levin_discrete_math [collected], ocw_6_042j_mcs [collected], erickson_algorithms [collected], open_data_structures [collected]
   - prove: GEN:gate_mock, seed [?: not downloaded]
   - mock: GEN:gate_mock
 - **h_gre_quant**
@@ -195,6 +195,17 @@ These three source mappings use the existing collection at `d7f472e0`. Each SHA-
 | Designer · Layout spacing | [Spacing, responsive and static spacing](https://design-system.service.gov.uk/styles/spacing/) | `govuk_design_system/styles_spacing.md` | `8bc00c8def31eabd27d5e25fabc914ec020c0327ba041324e924d007b844d408` |
 | Designer · Framing a problem | [Learning about users and their needs, identify which needs to meet](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs) | `govuk_service_manual_research/start-by-learning-user-needs.md` | `4d8be4f7b6ac670b219415c4bc60c817075506e07923ca534321fea90ab29c44` |
 | Founder · Customer interviews | [Using in-depth interviews, plan and design the interview](https://www.gov.uk/service-manual/user-research/using-in-depth-interviews) | `govuk_service_manual_research/using-in-depth-interviews.md` | `bdd9e33f224bbd45d6291db09f275ca7d102b86cba2b0b9dfdcbbf33c20dd693` |
+
+## Project-authored bank notes
+
+| Spec | Notes | Directory in the runtime candidate | Provenance |
+| --- | ---: | --- | --- |
+| `notes_estimation` | 6 | `bank/notes/estimation/` | Project prose with World Bank WDI figures and attribution in the front matter. |
+| `notes_market_making` | 5 | `bank/notes/market_making/` | Project prose based on the M20 simulator rules. |
+| `notes_ax` | 5 | `bank/notes/agent_experience/` | Project prose with PAIR and HAX reference links. |
+| `notes_gate_aptitude` | 4 | `bank/notes/gate_aptitude/` | Project prose and original worked examples. |
+
+On runtime commit `956a6c61`, PostgreSQL-backed `skill_materials` returned all 20 notes with matching text, cover edges and SHA-256 of their authored Markdown. The API still flags these unpaginated notes as missing course or page citations. Attribution remains in the Markdown front matter. The three newly documented card mappings reduce learning gaps from ten to seven.
 
 ## Needs a person
 - The 14 verify rows (never downloaded): grinstead_snell, stat110, wai_easy_checks, act_rules, eighteenf_methods, ocw_ui_design, zenodo_heuristic_eval, ubc_open_cases, cs183b, open_market_data, pib, constitution_text, indiabudget, ocw_tech_comm. The 3 not_usable rows stay out.

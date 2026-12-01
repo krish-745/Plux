@@ -1136,12 +1136,12 @@ gen:
   pitch_panel:       {cards: [pitching, mock_investor_round], items: "2 investor characters + 10 probe scripts", check: "M19: code checks the pitch covers the 6 required parts; quality stays Practised"}
   viva_briefs:       {cards: [design_tool, case_study, first_version], items: 12, check: "M8 viva question sets per artefact type; outside evidence counts after the viva (STU-04)"}
   sop_prompts:       {cards: [h_research_and_sop], items: 10, check: "SOP and paper-summary prompts; code checks structure and word limits; content kappa-gated"}
-  notes_estimation:     {cards: [q_estimation], items: "6 notes", check: "Fermi method notes we write; every figure cited to open_market_data"}
-  notes_market_making:  {cards: [q_market_making], items: "5 notes", check: "notes we write from the game's own rules (M20); no open course teaches this"}
+  notes_estimation:     {cards: [q_estimation], items: "6 notes", artifact: "bank/notes/estimation/", check: "Original Fermi method notes with attributed World Bank figures"}
+  notes_market_making:  {cards: [q_market_making], items: "5 notes", artifact: "bank/notes/market_making/", check: "Original notes from the game's own M20 rules"}
   notes_csat:           {cards: [u_csat], items: "8 notes", check: "reasoning and comprehension notes we write; numeracy reuses the quant notes"}
   notes_upsc_interview: {cards: [u_interview], items: "3 notes", check: "format notes from the official notification only; candidate reports labelled reported"}
-  notes_gate_aptitude:  {cards: [h_gate_cs], items: "4 notes", check: "general aptitude and engineering-maths notes we write; CS topics come from the seed"}
-  notes_ax:             {cards: [d_agent_experience], items: "5 notes", check: "agent-experience notes we write (capabilities, confirm and undo, failure and hand-off, uncertainty, conversation); cite PAIR and HAX as links, copy no text"}
+  notes_gate_aptitude:  {cards: [h_gate_cs], items: "4 notes", artifact: "bank/notes/gate_aptitude/", check: "Original general-aptitude notes with worked examples"}
+  notes_ax:             {cards: [d_agent_experience], items: "5 notes", artifact: "bank/notes/agent_experience/", check: "Original agent-experience notes with PAIR and HAX cited as reference links"}
 
 # Labelled sets that only people can make (for STU-03 kappa gates and planted lists).
 needs_a_person:
