@@ -16,6 +16,7 @@ import { MIDSEM, phaseOn } from './calendar'
 import { week } from './deck'
 import { dayLabel, log } from './log'
 import { devData } from './worst'
+import { continuityQuiet } from './dock'
 
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n))
 const seed = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7)
@@ -243,7 +244,8 @@ export type Line =
 
 /** One line, once, by code, in priority: an exam passed, a promise due, a life event. None on a comeback (CMB-03 owns it). */
 export function continuityLine(today = log.today, comeback = false): Line | null {
-  if (comeback || rhythm.lineShownOn === today) return null
+  /* PLX-06: no continuity line within a day of distress language */
+  if (comeback || rhythm.lineShownOn === today || continuityQuiet()) return null
   const ex = examJustPassed(today)
   if (ex) {
     const skill = activeSkills().find((s) => s.id === ex.card)?.t ?? ex.t

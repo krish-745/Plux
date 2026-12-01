@@ -22,6 +22,7 @@ import { VoiceOrb } from '@/agent/VoiceRoom'
 import { mvpDials } from './mvpDialState'
 import { GOAL, GRADING_STEPS, HINT_RUNGS, MOCK, OA, mockSet, PRACTICE, REFLEX, ROOMS, addResult, arena, mark, roomById, saveable, sessionOf, sprintFor, type Answers } from './arena'
 import { isSaved, notebook, saveMistake } from './notebook'
+import { StudioRoom, StudioShelf } from './StudioRooms'
 import './places.css'
 
 /** The part of the hash after `#arena/`, kept live. */
@@ -41,6 +42,7 @@ export default function ArenaScreen() {
   if (kind === 'mock') return <MockRoom key={`mock-${id ?? ''}`} paper={id} />
   if (kind === 'room' && id && roomById(id)) return <TalkRoom key={id} id={id} />
   if (kind === 'practice') return <PracticeRoom key={id ?? 'trees'} />
+  if (kind === 'studio') return <StudioRoom key={id ?? ''} ws={id} Bar={RoomBar} />
   return <ArenaHome />
 }
 
@@ -107,6 +109,8 @@ function ArenaHome() {
           {more && asked.map((r) => <ScenarioCard key={r.id} role={r.role} brief={r.brief} chips={r.chips} state="not-offered" onStart={() => go(r)} />)}
         </div>
       </section>
+
+      <StudioShelf />
 
       <section className="mv-sec" aria-labelledby="ar-past">
         <div className="mv-sec-head">

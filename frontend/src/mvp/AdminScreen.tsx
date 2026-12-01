@@ -4,12 +4,37 @@
  * Every event lands in the same change log the student sees on Home and in Plan's history.
  */
 import { SEM_END } from './calendar'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { NAMES, PERSONAS, journey, readiness, setProof, type PersonaId } from '@/base/journey'
 import { useTrack } from '@/base/store'
 import { add, dayLabel, history, log, resetAll } from './log'
+import { AdminClock, EvalLab, JudgePresets, ProofRule, QuestionBank } from './AdminParts'
+import { resetLab } from './evalLab'
+
+const TABS = [
+  { id: 'students', t: 'Students and clock' },
+  { id: 'presets', t: 'Judge presets' },
+  { id: 'catalogue', t: 'Catalogue and bank' },
+  { id: 'system', t: 'System' },
+  { id: 'evals', t: 'Eval lab' }
+] as const
+type Tab = (typeof TABS)[number]['id']
+/** The part of the hash after `#admin/`, kept live. */
+function useTab(): Tab {
+  const read = (): Tab => {
+    const t = location.hash.slice(1).split('/')[1]
+    return TABS.some((x) => x.id === t) ? (t as Tab) : 'students'
+  }
+  const [tab, setTab] = useState(read)
+  useEffect(() => {
+    const on = () => setTab(read())
+    window.addEventListener('hashchange', on)
+    return () => window.removeEventListener('hashchange', on)
+  }, [])
+  return tab
+}
 
 interface Row { code: string; t: string; credits: number; sem: number; feeds: string }
 const CATALOGUE: Row[] = [
@@ -62,6 +87,7 @@ export default function AdminScreen() {
   const [saved, setSaved] = useState('')
   const [fired, setFired] = useState('')
   const [sure, setSure] = useState(false)
+  const tab = useTab()
 
   function save() {
     if (!edit) return
@@ -93,7 +119,19 @@ export default function AdminScreen() {
           Open the student view
         </a>
       </header>
+      <nav className="adm-tabs" aria-label="Admin">
+        {TABS.map((t) => (
+          <a key={t.id} href={`#admin/${t.id}`} className={cx('adm-tab', { on: tab === t.id })} aria-current={tab === t.id ? 'page' : undefined}>
+            {t.t}
+          </a>
+        ))}
+      </nav>
+      {tab === 'presets' && <JudgePresets />}
+      {tab === 'system' && <ProofRule />}
+      {tab === 'evals' && <EvalLab />}
 
+      {tab === 'students' && (
+      <>
       <section data-req="ADM-03">
         <h2>Students</h2>
         <table className="mv-table plain">
@@ -141,15 +179,10 @@ export default function AdminScreen() {
       <section data-req="ADM-04">
         <h2>Time machine</h2>
         <p className="muted">
-          It is {dayLabel(log.today)} for the selected student{log.today ? `, ${log.today} days ahead of the real date` : ''}. Move forward, then inject what happened.
+          It is {dayLabel(log.today)} for the selected student{log.today ? `, ${log.today} days ahead of the real date` : ''}. Move forward with a simulated student, then inject what happened.
         </p>
+        <AdminClock />
         <div className="mv-row">
-          <button className="pill small" onClick={() => (log.today += 1)}>
-            +1 day
-          </button>
-          <button className="pill small" onClick={() => (log.today += 7)}>
-            +1 week
-          </button>
           <button
             className="pill small"
             onClick={() => {
@@ -175,6 +208,10 @@ export default function AdminScreen() {
         )}
       </section>
 
+      </>
+      )}
+      {tab === 'catalogue' && (
+      <>
       <section data-req="ADM-01 ADM-02">
         <h2>Catalogue: courses</h2>
         <table className="mv-table plain">
@@ -246,6 +283,11 @@ export default function AdminScreen() {
         {saved && <p className="mv-ok">{saved}</p>}
       </section>
 
+      <QuestionBank />
+      </>
+      )}
+      {tab === 'students' && (
+      <>
       <section>
         <h2>Flagged and contested</h2>
         {flagged.length === 0 ? (
@@ -270,6 +312,7 @@ export default function AdminScreen() {
               className="pill small accent"
               onClick={() => {
                 resetAll()
+                resetLab()
                 setRows(CATALOGUE)
                 setSure(false)
                 setFired('')
@@ -288,6 +331,8 @@ export default function AdminScreen() {
           </button>
         )}
       </section>
+      </>
+      )}
     </main>
   )
 }

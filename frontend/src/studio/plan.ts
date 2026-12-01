@@ -325,58 +325,58 @@ export const PLACES: Place[] = [
       {
         "id": "arena-arena-home",
         "name": "Arena home",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "03 §3.14, MOD-10, MOD-11, R-106",
-        "lacking": "What's offered for this goal, past results with feedback. The place itself doesn't exist",
-        "pri": "D1"
+        "lacking": "Up next mock, rooms picked for the goal with the rest on request, a Studio shelf, past results with feedback",
+        "pri": "—"
       },
       {
         "id": "arena-timed-mock",
         "name": "Timed mock",
-        "status": "Elsewhere (MVP 1.1 /s/[sid]/mock)",
+        "status": "Exists",
         "rows": "MOCK-01, R-028",
-        "lacking": "Works with a server lock in a plain kit. Needs the Board look, the results screen, Save on flagged and wrong (R-181), the sprint card on a weak mock",
-        "pri": "D0"
+        "lacking": "In the Board look: brief, the timed set with the notebook closed, results, Save on flagged and wrong (R-181), the sprint card on a weak mock. The server lock is the backend's",
+        "pri": "—"
       },
       {
         "id": "arena-practice-hints",
         "name": "Practice, hints",
-        "status": "Elsewhere (MVP 1.1 /practise)",
+        "status": "Exists",
         "rows": "R-034, R-130, R-165",
-        "lacking": "Hints free on goal cards (nudge, worked step, \"just show me\"), source labels \"past paper, {year}\"",
-        "pri": "D0"
+        "lacking": "Hint rungs free on goal cards, \"past paper, {year}\" source labels",
+        "pri": "—"
       },
       {
         "id": "arena-voice-mock-interview",
         "name": "Voice mock interview",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "M5, R-105",
-        "lacking": "Interview mode, step-out line, per-criterion report with quotes, text mode with no mic",
-        "pri": "D1"
+        "lacking": "Interview room with the voice orb, step-out line, per-criterion report with quotes, typing with no mic",
+        "pri": "—"
       },
       {
         "id": "arena-role-play-viva-answer-writing-teach-back",
         "name": "Role play, viva, answer writing, teach-back",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "M6 to M9, R-107 to R-110, R-371",
-        "lacking": "Scenario card, 12-turn cap, rubric report",
-        "pri": "D1"
+        "lacking": "Scenario cards, 12-turn cap, rubric report. Answer writing is the Studio's Pad; teach-back is a card in Today's deck",
+        "pri": "—"
       },
       {
         "id": "arena-studio-canvas-pad-sheet-talk-game",
         "name": "Studio: Canvas, Pad, Sheet, Talk, Game",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "STU-01 to STU-05, M12 to M23, R-355 to R-368",
-        "lacking": "Five workspaces, the report card, \"Practised\" never \"Proven\" before the gate. Build order: Game (quant), Canvas (designer), Sheet (founder)",
-        "pri": "D1 (Game), D2 (rest)"
+        "lacking": "Five workspaces on Arena's home (Talk is the pitch room), a report card with code's checks and where they point, Practised until the κ gate, Save to notebook. One task each; more tasks per workspace are deferred in the handoff",
+        "pri": "—"
       },
       {
         "id": "arena-timed-set-ghost-run-chocolate-problem",
         "name": "Timed set, ghost run, chocolate problem",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "M3, M10, R-151, R-159",
-        "lacking": "\"Your best\", spoiler-free copyable result",
-        "pri": "D2"
+        "lacking": "The Studio's Game: 80 items in 8 minutes, the ghost after the run, a spoiler-free result to copy. The chocolate problem is a card in Today's deck",
+        "pri": "—"
       }
     ]
   },
@@ -389,26 +389,26 @@ export const PLACES: Place[] = [
       {
         "id": "notebook-course-notebook-slice-a",
         "name": "Course notebook (slice A)",
-        "status": "Partial (mock)",
+        "status": "Exists",
         "rows": "NB-01 to NB-04, NB-06, R-178 to R-181, R-185",
-        "lacking": "Only an in-memory \"Words and notes\" drawer. Needs the page, blocks drawn by code, live scenes, empty state, pane closed during checks",
-        "pri": "D1"
+        "lacking": "The page filed by code in syllabus order with mastery dots, course, goal and mix shelves, the empty state. Board lines, side answers, scenes and deck misses save into it and survive a reload; a saved scene draws again with its check, as practice; the notes pane shuts during checks",
+        "pri": "—"
       },
       {
         "id": "notebook-plux-s-edits-as-a-diff",
         "name": "Plux's edits as a diff",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "NB-05, R-182",
-        "lacking": "Proposal, diff, Accept, Decline, Edit, version history",
-        "pri": "D2"
+        "lacking": "One proposal beside its block with Accept, Decline, Edit and Undo, and the version history with restore. The dock's propose_change is the backend's",
+        "pri": "—"
       },
       {
         "id": "notebook-make-me-notes-cheat-sheet",
         "name": "Make me notes, cheat sheet",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "NB-08, NB-09, R-184, R-186",
-        "lacking": "One-page download, drafts with citations",
-        "pri": "D2"
+        "lacking": "Make me notes drafts from class notes as one proposal, weak skills first, every line cited, a skill with no notes says so, Decline leaves nothing. The one-page view downloads on this computer",
+        "pri": "—"
       }
     ]
   },
@@ -421,42 +421,42 @@ export const PLACES: Place[] = [
       {
         "id": "you-what-plux-thinks-you-know",
         "name": "What Plux thinks you know",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "YOU-10, R-221",
-        "lacking": "\"What I know about you\" and \"Correct this\" exist. Needs the four proof words, why (\"2 passes, last 18 days ago\"), \"That's wrong\" starting a 60-second check",
-        "pri": "D1"
+        "lacking": "Four proof words with the why line, \"That's wrong\" opening a 60-second check",
+        "pri": "—"
       },
       {
         "id": "you-what-plux-knows-memory",
         "name": "What Plux knows (memory)",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "KNW-33, KNW-34, YOU-12, R-305",
-        "lacking": "\"What I've noticed\" exists. Needs sections, source line per row, Edit, Forget, Keep, Pick-ups and Memory switches, Forget everything with its one confirmation, the empty state",
-        "pri": "D1"
+        "lacking": "Sections, a source line per row, Edit, Forget, Keep, Pick-ups and Memory switches, Forget everything with one confirmation, the empty state",
+        "pri": "—"
       },
       {
         "id": "you-stamp-book-chalk-tiers-shop",
         "name": "Stamp book, chalk tiers, shop",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "ECO-02, ECO-11, ECO-12, R-194",
-        "lacking": "Stamps, tiers, wallet, shop with limits",
-        "pri": "D2"
+        "lacking": "You → Stamps and chalk: the tier from the lifetime total (100 × n², stars past 10), the stamp book with counts (Board and Game stamps collect into it), the shop with its limits; spending never lowers the tier. Kept across reloads",
+        "pri": "—"
       },
       {
         "id": "you-sure-and-right-solo-rate",
         "name": "Sure and right, solo rate",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "DLY-06, AIR-05, R-033, R-127",
-        "lacking": "Two small reads after enough data",
-        "pri": "D0 (R-033)"
+        "lacking": "Two rings on Your proof, waiting until 20 sure answers and 5 solo tries",
+        "pri": "—"
       },
       {
         "id": "you-settings",
         "name": "Settings",
-        "status": "Partial",
-        "rows": "PLX-09, MDL-01 to MDL-04, R-046",
-        "lacking": "Tone exists (VoicePick). Needs Quick, Balanced, Deep with a speed hint; model menu only when more than one model; language",
-        "pri": "D0 (R-046)"
+        "status": "Exists",
+        "rows": "PLX-09, MDL-01 to MDL-04, LANG-01, R-046",
+        "lacking": "Quick, Balanced, Deep with a speed hint and the chat-only line; the model menu only with more than one model; the conversation language (English, Hinglish, Hindi) with teaching kept English; tone",
+        "pri": "—"
       }
     ]
   },
@@ -469,50 +469,50 @@ export const PLACES: Place[] = [
       {
         "id": "dock-dock",
         "name": "Dock",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "NAV-02, R-042, R-188",
-        "lacking": "Prompt bar with talk, photo and file, sample replies. Needs streaming with a tool-made card, answers about what's selected, quick capture, /btw",
-        "pri": "D0 (R-042)"
+        "lacking": "In the left agent sidebar: streaming sentence by sentence with the tool's card, answers about what's selected, quick capture with Undo, /btw side questions kept out of the thread with Keep as a note, talk",
+        "pri": "—"
       },
       {
         "id": "dock-dock-fallbacks",
         "name": "Dock fallbacks",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "R-011, R-012, R-260, R-271, R-374",
-        "lacking": "Blocked request names the rule and offers the nearest option; slow or no model gets a code-led reply; \"Out of words for today\"",
-        "pri": "D0"
+        "lacking": "Blocked names the rule and offers the nearest option; slow and down models get a code-led reply that says so; \"Out of words for today\" past the cap (dev flags ?dev&model=, ?dev&words=0)",
+        "pri": "—"
       },
       {
         "id": "dock-changes-tray",
         "name": "Changes tray",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "NAV-03, NAV-04, R-189",
-        "lacking": "Everything Plux changed today, Accept or Undo, the one badge",
-        "pri": "D1"
+        "lacking": "Today's changes from the dock, Accept or Undo on each, one badge",
+        "pri": "—"
       },
       {
         "id": "dock-just-talk-full-screen",
         "name": "Just talk (full screen)",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "YAP-01 to YAP-05, R-120, R-122",
-        "lacking": "Talk mode, trial journeys, switch rehearsal with carry-over and hours",
-        "pri": "D1"
+        "lacking": "Talk opens full screen from the dock: \"Why is this here?\" and a switch rehearsal with carry-over and hours, never changing the plan itself. Trial journeys are in onboarding's \"I'm not sure yet\"",
+        "pri": "—"
       },
       {
         "id": "dock-voice-states",
         "name": "Voice states",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "VOX-01 to VOX-05, R-101 to R-104",
-        "lacking": "Talk button and listening state exist. Needs reflex line, thinking, speaking, barge-in, voice failed so text takes over, spoken \"yes\" leaves the card proposed",
-        "pri": "D1 (if the spike passed)"
+        "lacking": "Ready, Listening, Thinking with the reflex line, Speaking, Cut off (barge-in), No voice with typing taking over; a spoken yes never approves a change. Speech to text is the backend's",
+        "pri": "—"
       },
       {
         "id": "dock-off-the-record-keep-this-abuse-and-distress-lines",
         "name": "Off the record, Keep this, abuse and distress lines",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "KNW-32, KNW-35, PLX-02, PLX-06, R-303, R-306",
-        "lacking": "Toggle and chip states; Steady pose",
-        "pri": "D1"
+        "lacking": "The sidebar's Off the record switch and line (back on the record drops those turns; nothing drafted); Keep this · Not now on a sensitive thing, kept 14 days; harassment gets the fixed line and a repeat ends the turn, logged; distress goes to the counselling centre and Tele-MANAS, keeps nothing and quiets the continuity line for 24 hours",
+        "pri": "—"
       }
     ]
   },
@@ -525,18 +525,18 @@ export const PLACES: Place[] = [
       {
         "id": "admin-admin-console",
         "name": "Admin console",
-        "status": "Elsewhere (MVP 1.1, 10 pages)",
+        "status": "Exists",
         "rows": "R-007, R-025 to R-027, R-036, R-039, R-053, R-246",
-        "lacking": "Works in a plain kit. Judges see it, so it needs one pass on hierarchy and the judge presets' before and after diff, not the Board look",
-        "pri": "D1"
+        "lacking": "On /mvp at #admin, plain tables in five tabs. Students and clock (+1, 3, 7 or 30 days with a simulated student and an event log; injected events); judge presets for six levers with before and after, reasons and the change card that names the edit; the lever suite run live; catalogue edits that re-check plans; the question bank by trust status with the figure flag and R3 coverage; the proof rule beside its shadow. The full MVP 1.1 set (attention feed, funnel, twins, cost) is not ported, see the handoff",
+        "pri": "—"
       },
       {
         "id": "admin-eval-lab",
         "name": "Eval lab",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "EVL-01 to EVL-06",
-        "lacking": "Model grid, bars, held-out, review queue. Readable tables are enough",
-        "pri": "D2"
+        "lacking": "#admin/evals: bars that rise after two passing runs, the 12-cell model grid per call type with the default picked by code, held-out aggregates and baselines with the oracle share, and the generator-and-judge review queue. Only the lever suite runs live; the rest are sample numbers labelled so until python -m evals is connected",
+        "pri": "—"
       }
     ]
   }

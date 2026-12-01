@@ -79,49 +79,49 @@ These cut across every place. Fix them first, or every screen below needs rework
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Arena home | Missing | 03 §3.14, MOD-10, MOD-11, R-106 | What's offered for this goal, past results with feedback. The place itself doesn't exist | D1 |
-| Timed mock | Elsewhere (MVP 1.1 `/s/[sid]/mock`) | MOCK-01, R-028 | Works with a server lock in a plain kit. Needs the Board look, the results screen, Save on flagged and wrong (R-181), the sprint card on a weak mock | **D0** |
-| Practice, hints | Elsewhere (MVP 1.1 `/practise`) | R-034, R-130, R-165 | Hints free on goal cards (nudge, worked step, "just show me"), source labels "past paper, {year}" | **D0** |
-| Voice mock interview | Missing | M5, R-105 | Interview mode, step-out line, per-criterion report with quotes, text mode with no mic | D1 |
-| Role play, viva, answer writing, teach-back | Missing | M6 to M9, R-107 to R-110, R-371 | Scenario card, 12-turn cap, rubric report | D1 |
-| Studio: Canvas, Pad, Sheet, Talk, Game | Missing | STU-01 to STU-05, M12 to M23, R-355 to R-368 | Five workspaces, the report card, "Practised" never "Proven" before the gate. Build order: Game (quant), Canvas (designer), Sheet (founder) | D1 (Game), D2 (rest) |
-| Timed set, ghost run, chocolate problem | Missing | M3, M10, R-151, R-159 | "Your best", spoiler-free copyable result | D2 |
+| Arena home | Exists | 03 §3.14, MOD-10, MOD-11, R-106 | Up next mock, rooms picked for the goal with the rest on request, a Studio shelf, past results with feedback | — |
+| Timed mock | Exists | MOCK-01, R-028 | In the Board look: brief, the timed set with the notebook closed, results, Save on flagged and wrong (R-181), the sprint card on a weak mock. The server lock is the backend's | — |
+| Practice, hints | Exists | R-034, R-130, R-165 | Hint rungs free on goal cards, "past paper, {year}" source labels | — |
+| Voice mock interview | Exists | M5, R-105 | Interview room with the voice orb, step-out line, per-criterion report with quotes, typing with no mic | — |
+| Role play, viva, answer writing, teach-back | Exists | M6 to M9, R-107 to R-110, R-371 | Scenario cards, 12-turn cap, rubric report. Answer writing is the Studio's Pad; teach-back is a card in Today's deck | — |
+| Studio: Canvas, Pad, Sheet, Talk, Game | Exists | STU-01 to STU-05, M12 to M23, R-355 to R-368 | Five workspaces on Arena's home (Talk is the pitch room), a report card with code's checks and where they point, Practised until the κ gate, Save to notebook. One task each; more tasks per workspace are deferred in the handoff | — |
+| Timed set, ghost run, chocolate problem | Exists | M3, M10, R-151, R-159 | The Studio's Game: 80 items in 8 minutes, the ghost after the run, a spoiler-free result to copy. The chocolate problem is a card in Today's deck | — |
 
 ### Notebook (new place)
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Course notebook (slice A) | Partial (mock) | NB-01 to NB-04, NB-06, R-178 to R-181, R-185 | Only an in-memory "Words and notes" drawer. Needs the page, blocks drawn by code, live scenes, empty state, pane closed during checks | D1 |
-| Plux's edits as a diff | Missing | NB-05, R-182 | Proposal, diff, Accept, Decline, Edit, version history | D2 |
-| Make me notes, cheat sheet | Missing | NB-08, NB-09, R-184, R-186 | One-page download, drafts with citations | D2 |
+| Course notebook (slice A) | Exists | NB-01 to NB-04, NB-06, R-178 to R-181, R-185 | The page filed by code in syllabus order with mastery dots, course, goal and mix shelves, the empty state. Board lines, side answers, scenes and deck misses save into it and survive a reload; a saved scene draws again with its check, as practice; the notes pane shuts during checks | — |
+| Plux's edits as a diff | Exists | NB-05, R-182 | One proposal beside its block with Accept, Decline, Edit and Undo, and the version history with restore. The dock's propose_change is the backend's | — |
+| Make me notes, cheat sheet | Exists | NB-08, NB-09, R-184, R-186 | Make me notes drafts from class notes as one proposal, weak skills first, every line cited, a skill with no notes says so, Decline leaves nothing. The one-page view downloads on this computer | — |
 
 ### You
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| What Plux thinks you know | Partial | YOU-10, R-221 | "What I know about you" and "Correct this" exist. Needs the four proof words, why ("2 passes, last 18 days ago"), "That's wrong" starting a 60-second check | D1 |
-| What Plux knows (memory) | Partial | KNW-33, KNW-34, YOU-12, R-305 | "What I've noticed" exists. Needs sections, source line per row, Edit, Forget, Keep, Pick-ups and Memory switches, Forget everything with its one confirmation, the empty state | D1 |
-| Stamp book, chalk tiers, shop | Missing | ECO-02, ECO-11, ECO-12, R-194 | Stamps, tiers, wallet, shop with limits | D2 |
-| Sure and right, solo rate | Missing | DLY-06, AIR-05, R-033, R-127 | Two small reads after enough data | **D0** (R-033) |
-| Settings | Partial | PLX-09, MDL-01 to MDL-04, R-046 | Tone exists (VoicePick). Needs Quick, Balanced, Deep with a speed hint; model menu only when more than one model; language | **D0** (R-046) |
+| What Plux thinks you know | Exists | YOU-10, R-221 | Four proof words with the why line, "That's wrong" opening a 60-second check | — |
+| What Plux knows (memory) | Exists | KNW-33, KNW-34, YOU-12, R-305 | Sections, a source line per row, Edit, Forget, Keep, Pick-ups and Memory switches, Forget everything with one confirmation, the empty state | — |
+| Stamp book, chalk tiers, shop | Exists | ECO-02, ECO-11, ECO-12, R-194 | You → Stamps and chalk: the tier from the lifetime total (100 × n², stars past 10), the stamp book with counts (Board and Game stamps collect into it), the shop with its limits; spending never lowers the tier. Kept across reloads | — |
+| Sure and right, solo rate | Exists | DLY-06, AIR-05, R-033, R-127 | Two rings on Your proof, waiting until 20 sure answers and 5 solo tries | — |
+| Settings | Exists | PLX-09, MDL-01 to MDL-04, LANG-01, R-046 | Quick, Balanced, Deep with a speed hint and the chat-only line; the model menu only with more than one model; the conversation language (English, Hinglish, Hindi) with teaching kept English; tone | — |
 
 ### Dock and Just talk
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Dock | Partial | NAV-02, R-042, R-188 | Prompt bar with talk, photo and file, sample replies. Needs streaming with a tool-made card, answers about what's selected, quick capture, `/btw` | **D0** (R-042) |
-| Dock fallbacks | Missing | R-011, R-012, R-260, R-271, R-374 | Blocked request names the rule and offers the nearest option; slow or no model gets a code-led reply; "Out of words for today" | **D0** |
-| Changes tray | Missing | NAV-03, NAV-04, R-189 | Everything Plux changed today, Accept or Undo, the one badge | D1 |
-| Just talk (full screen) | Missing | YAP-01 to YAP-05, R-120, R-122 | Talk mode, trial journeys, switch rehearsal with carry-over and hours | D1 |
-| Voice states | Partial | VOX-01 to VOX-05, R-101 to R-104 | Talk button and listening state exist. Needs reflex line, thinking, speaking, barge-in, voice failed so text takes over, spoken "yes" leaves the card proposed | D1 (if the spike passed) |
-| Off the record, Keep this, abuse and distress lines | Missing | KNW-32, KNW-35, PLX-02, PLX-06, R-303, R-306 | Toggle and chip states; Steady pose | D1 |
+| Dock | Exists | NAV-02, R-042, R-188 | In the left agent sidebar: streaming sentence by sentence with the tool's card, answers about what's selected, quick capture with Undo, `/btw` side questions kept out of the thread with Keep as a note, talk | — |
+| Dock fallbacks | Exists | R-011, R-012, R-260, R-271, R-374 | Blocked names the rule and offers the nearest option; slow and down models get a code-led reply that says so; "Out of words for today" past the cap (dev flags `?dev&model=`, `?dev&words=0`) | — |
+| Changes tray | Exists | NAV-03, NAV-04, R-189 | Today's changes from the dock, Accept or Undo on each, one badge | — |
+| Just talk (full screen) | Exists | YAP-01 to YAP-05, R-120, R-122 | Talk opens full screen from the dock: "Why is this here?" and a switch rehearsal with carry-over and hours, never changing the plan itself. Trial journeys are in onboarding's "I'm not sure yet" | — |
+| Voice states | Exists | VOX-01 to VOX-05, R-101 to R-104 | Ready, Listening, Thinking with the reflex line, Speaking, Cut off (barge-in), No voice with typing taking over; a spoken yes never approves a change. Speech to text is the backend's | — |
+| Off the record, Keep this, abuse and distress lines | Exists | KNW-32, KNW-35, PLX-02, PLX-06, R-303, R-306 | The sidebar's Off the record switch and line (back on the record drops those turns; nothing drafted); Keep this · Not now on a sensitive thing, kept 14 days; harassment gets the fixed line and a repeat ends the turn, logged; distress goes to the counselling centre and Tele-MANAS, keeps nothing and quiets the continuity line for 24 hours | — |
 
 ### Admin and eval lab
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Admin console | Elsewhere (MVP 1.1, 10 pages) | R-007, R-025 to R-027, R-036, R-039, R-053, R-246 | Works in a plain kit. Judges see it, so it needs one pass on hierarchy and the judge presets' before and after diff, not the Board look | D1 |
-| Eval lab | Missing | EVL-01 to EVL-06 | Model grid, bars, held-out, review queue. Readable tables are enough | D2 |
+| Admin console | Exists | R-007, R-025 to R-027, R-036, R-039, R-053, R-246 | On /mvp at `#admin`, plain tables in five tabs. Students and clock (+1, 3, 7 or 30 days with a simulated student and an event log; injected events); judge presets for six levers with before and after, reasons and the change card that names the edit; the lever suite run live; catalogue edits that re-check plans; the question bank by trust status with the figure flag and R3 coverage; the proof rule beside its shadow. The full MVP 1.1 set (attention feed, funnel, twins, cost) is not ported, see the handoff | — |
+| Eval lab | Exists | EVL-01 to EVL-06 | `#admin/evals`: bars that rise after two passing runs, the 12-cell model grid per call type with the default picked by code, held-out aggregates and baselines with the oracle share, and the generator-and-judge review queue. Only the lever suite runs live; the rest are sample numbers labelled so until `python -m evals` is connected | — |
 
 ## 3. What I'd do in the next two days
 

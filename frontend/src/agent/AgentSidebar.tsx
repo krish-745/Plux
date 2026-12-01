@@ -10,7 +10,8 @@ import Icon, { MascotIcon } from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { SUBJECT_WORD, dock } from '@/mvp/dock'
-import { agent, ask, clearAgent, closeAgent, expandToFullScreen, launchedFrom } from './agent'
+import { agent, ask, clearAgent, closeAgent, dropOffRecord, expandToFullScreen, launchedFrom } from './agent'
+import { OffRecord } from '@/mvp/DockMore'
 import { Beam } from './fx'
 import TurnItem from './TurnItem'
 
@@ -65,6 +66,18 @@ export default function AgentSidebar() {
           <Tooltip>
             <TooltipTrigger
               render={
+                <ToolbarButton className={cx('ag-icon', { on: dock.offRecord })} style={{ '--i': 0 } as CSSProperties} aria-label={dock.offRecord ? 'Off the record' : 'Go off the record'} aria-pressed={dock.offRecord} onClick={() => (dock.offRecord ? ((dock.offRecord = false), dropOffRecord()) : (dock.offRecord = true))}>
+                  <Icon name="lock" bold size={18} />
+                </ToolbarButton>
+              }
+            />
+            <TooltipContent className="ui-tip" side="bottom" sideOffset={8}>
+              {dock.offRecord ? 'Off the record' : 'Go off the record'}
+            </TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger
+              render={
                 <ToolbarButton className="ag-icon" style={{ '--i': 0 } as CSSProperties} aria-label="New chat" onClick={clearAgent} disabled={!n}>
                   <Icon name="plus" bold size={18} />
                 </ToolbarButton>
@@ -103,6 +116,8 @@ export default function AgentSidebar() {
       </header>
 
       <Separator className="ag-side-sep" />
+
+      <OffRecord onBack={dropOffRecord} />
 
       <ScrollArea type="hover" stickToEnd controller={scroll} className="ag-scroll-area ag-side-scroll">
         <ScrollAreaViewport className="ag-scroll-vp" role="log" aria-label="Conversation messages" aria-live="polite">

@@ -43,6 +43,8 @@ export interface AgentTurn {
   undone: boolean
   /** Streamed once; reopening or switching views shows it whole. */
   seen: boolean
+  /** Said off the record (KNW-35): dropped when the student goes back on the record. */
+  off?: boolean
 }
 
 export const agent = proxy({
@@ -130,7 +132,7 @@ export function ask(raw: string, subject: Subject | null = dock.subject, opts?: 
   const t = turn(q, subject)
   const act = actOf(t)
   const intent = classifyIntent(q, t, act)
-  const at: AgentTurn = { id: `at-${++ids}`, q, t: ref(t), about, act, intent, undone: false, seen: false }
+  const at: AgentTurn = { id: `at-${++ids}`, q, t: ref(t), about, act, intent, undone: false, seen: false, off: dock.offRecord }
   agent.turns.push(at)
   if (source === 'sidebar') {
     agent.open = true
@@ -149,7 +151,12 @@ export function ask(raw: string, subject: Subject | null = dock.subject, opts?: 
   return at
 }
 
-/** Moves the surface for a turn's act. Called once the tool line has had its moment. */
+/** KNW-35: back on the record deletes what was said off it. */
+export function dropOffRecord() {
+  agent.turns = agent.turns.filter((t) => !t.off)
+}
+
+/** Moves the surface for a turn's act. Called by the sidebar once the tool line has had its moment. */
 export function perform(a: Act) {
   if (typeof location === 'undefined') return
   if (place(here()) !== place(a.href) || here() !== a.href) {

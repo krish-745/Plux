@@ -31,6 +31,8 @@ import { missStart, stampFor, type Stamp } from '@/scenes/arc'
 import { isCached, loadScene, prewarm, type Generate, type Loaded } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
 import { gradeSayBack } from '@/scenes/validate'
+import { isSaved, notebook, saveLine, saveScene } from '@/mvp/notebook'
+import { collect } from '@/mvp/economy'
 import { useTrack } from './store'
 
 type Phase = 'intro' | 'idle' | 'loading' | 'guess' | 'lesson' | 'done'
@@ -635,6 +637,8 @@ function createBoard(mvp = false) {
     const proven = meetsBar(evidenceFor(sc().card))
     if (proven) add({ tier: 1, title: `${sc().title}: proven on the Board`, why: `Two strong passes, one an unseen one done alone.${got ? ` +${got} points.` : ''}`, source: 'The Board', state: 'applied' })
     S.sResult = { proof: proven ? 'proven' : S.sEvidence.some((e) => e.right && e.strength !== 'weak') ? 'practising' : 'unchanged', paid: got, stamp: stampFor(S.sEvidence, proven, claimed, proven && was !== 'proven' && was !== 'fading') }
+    /* ECO-11: the stamp also goes in the stamp book on You */
+    if (S.sResult.stamp) collect(S.sResult.stamp)
     S.earned = got
     if (got) {
       S.gain = `+${got}`
@@ -1232,7 +1236,7 @@ export default function LearnBoard({ card }: { card?: string }) {
   const inLesson = phase === 'lesson' || phase === 'done'
   const ink = (n: { x: number; y: number }, i: number) => wobble(n.x, n.y, 30, i + 2)
   const saveBtn = (key: string, text: string) => (
-    <button className={cx('save', { on: S.saved.has(key) })} onClick={() => b.save(key, text)}>
+    <button className={cx('save', { on: S.saved.has(key) })} onClick={() => (b.save(key, text), mvp && saveLine(`board-${key}`, text, BOARD_SKILL))}>
       <Icon name={S.saved.has(key) ? 'check' : 'plus'} size={13} /> {S.saved.has(key) ? 'Saved' : 'Save to notes'}
     </button>
   )
@@ -1850,6 +1854,7 @@ export default function LearnBoard({ card }: { card?: string }) {
               className="pill ghosted small"
               onClick={() => {
                 b.save('btw', S.btw!.q + ': ' + S.btw!.a)
+                if (mvp) saveLine(`btw-${S.btw!.q}`, S.btw!.q + ': ' + S.btw!.a, BOARD_SKILL, 'Side question · just now')
                 S.btw = null
               }}
             >
@@ -2062,6 +2067,20 @@ const STARTERS = [
   { t: 'Can everyone read this text?', card: 'contrast' }
 ]
 
+/** The original lesson teaches where a new key goes: the notebook files its lines under BST insert (NB-03). */
+const BOARD_SKILL = 'BST insert'
+
+/** NB-01, NB-02: keep the whole scene. The notebook draws it again from the checked stock scene, never a picture. */
+function SaveScene({ card, title }: { card: string; title: string }) {
+  useTrack(notebook)
+  const done = isSaved(`scene-${card}`)
+  return (
+    <button type="button" className={cx('pill small', done ? 'ghosted' : 'outline', 'end-save')} disabled={done} onClick={() => saveScene(card, title, topicOf(card, title))}>
+      <Icon name={done ? 'check' : 'plus'} size={13} /> {done ? 'In your notebook' : 'Save this scene'}
+    </button>
+  )
+}
+
 /** The card's own name ("Search trees"), as the original's step player showed it. */
 const topicOf = (card: string, fallback: string) =>
   Object.values(journey.personas).flatMap((p) => p.branches).flatMap((b) => b.skills).find((s) => s.id === card)?.t ?? fallback
@@ -2248,6 +2267,7 @@ function SceneEnd({ b }: { b: Board }) {
             </li>
           ))}
         </ul>
+        {mvp && <SaveScene card={b.sc().card} title={b.sc().title} />}
         {reveal ? (
           <div className="row">
             <a className="pill dark" href="#today">

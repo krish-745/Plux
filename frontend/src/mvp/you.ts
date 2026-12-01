@@ -141,4 +141,7 @@ export function listedModels(search = typeof location === 'undefined' ? '' : loc
   const q = new URLSearchParams(search)
   return q.has('dev') && q.get('models') === '3' ? ['Luna', 'Terra', 'Sol'] : ['Luna']
 }
-export const settings = proxy({ effort: 'Balanced' as Effort, model: 'Luna' })
+/** LANG-01: the language Plux talks in. Teaching (Board, cards, checks) stays English: a product rule, not a setting (LANG-02). */
+export const LANGS = ['English', 'Hinglish', 'Hindi'] as const
+export type Lang = (typeof LANGS)[number]
+export const settings = proxy({ effort: 'Balanced' as Effort, model: 'Luna', lang: 'English' as Lang })

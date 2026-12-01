@@ -12,7 +12,7 @@ import { useTrack } from '@/base/store'
 import CheckSheet from './CheckSheet'
 import { TEST_OUT } from './checks'
 import { provenBy, record } from './log'
-import { EFFORTS, SURE_MIN, SOLO_MIN, beliefs, bySection, editRow, forget, forgetEverything, keepRow, listedModels, memory, reads, settings, soloReady, sureReady, type Belief, type PickUps } from './you'
+import { EFFORTS, LANGS, SURE_MIN, SOLO_MIN, beliefs, bySection, editRow, forget, forgetEverything, keepRow, listedModels, memory, reads, settings, soloReady, sureReady, type Belief, type PickUps } from './you'
 import VoicePick from './VoicePick'
 import { arena } from './arena'
 import './screens-a.css'
@@ -420,6 +420,17 @@ export function Settings() {
           </select>
         </label>
       )}
+      <div className="fa-lang" data-req="LANG-01">
+        <h3 id="fa-lang-h">Plux talks in</h3>
+        <div className="chips-row" role="radiogroup" aria-labelledby="fa-lang-h">
+          {LANGS.map((l) => (
+            <button key={l} type="button" role="radio" aria-checked={settings.lang === l} className={cx('chip', { on: settings.lang === l })} onClick={() => (settings.lang = l)}>
+              {l}
+            </button>
+          ))}
+        </div>
+        <p className="fa-sub">Your Board, cards and checks stay in English, the language your exams are in. Technical words stay English in every language.</p>
+      </div>
       <VoicePick />
     </section>
   )

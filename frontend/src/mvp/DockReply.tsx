@@ -12,6 +12,7 @@ import { approve, decline, find, log, NOT_THIS } from './log'
 import { PROOF4, SUBJECT_WORD, dock, sentences, takeNearest, type Subject, type Turn } from './dock'
 import { notebook, uncapture } from './notebook'
 import { useEffect, useState, type CSSProperties } from 'react'
+import { Guard, KeepChip, SideAnswer } from './DockMore'
 import './screens-a.css'
 
 const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -65,6 +66,9 @@ export default function DockReply({ q, t, about, onClose, onAsk }: { q: string; 
       {t.kind === 'blocked' && <Blocked t={t} />}
       {t.kind === 'captured' && <Captured t={t} />}
       {t.kind === 'capped' && <Capped />}
+      {t.kind === 'guard' && <Guard t={t} />}
+      {t.kind === 'btw' && <SideAnswer t={t} />}
+      {t.kind === 'reply' && t.keep && s.done && <KeepChip k={t.keep} />}
     </section>
   )
 }
@@ -80,6 +84,9 @@ export function TurnBody({ t, still, onAsk, onSurface }: { t: Turn; still?: bool
       {t.kind === 'blocked' && <Blocked t={t} />}
       {t.kind === 'captured' && <Captured t={t} />}
       {t.kind === 'capped' && <Capped />}
+      {t.kind === 'guard' && <Guard t={t} />}
+      {t.kind === 'btw' && <SideAnswer t={t} />}
+      {t.kind === 'reply' && t.keep && s.done && <KeepChip k={t.keep} />}
     </div>
   )
 }
