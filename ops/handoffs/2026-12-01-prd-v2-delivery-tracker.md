@@ -107,6 +107,21 @@ Ran `python -m evals.proof_quality --students C008 N01 S026 T18 --seeds 0 --week
 
 The comparison leaves the development accuracy gate open. The prior 792-replay result failed. All eight new replays recorded zero rejected replans. A repeat of S026 sim1b passed verification immediately before the final clock advance. Seven days of decay lowered `binary_tree_representation` from 0.873 to 0.821, closing its routine gate. The evaluator then compared the stored plan against that later state and reported four holds missing the new prerequisite. Clock-only advance leaves the stored plan in place.
 
+## Practice across other routes, 2026-12-02
+
+Entire candidate `da17aaff` on `codex/prd-v2-cross-programme-practice` adds the Mechanical → AI return-check path described by SCO-12. The learner kept their Mechanical programme and registration, received an offered check from the CS bank, and saw the graded result in Today. The mastery evidence log stayed unchanged. Offered steps with no usable question no longer advertise a return check. Founder and Designer still grade their own offered checks. GATE and Quant use their timed mock routes.
+
+`python -m evals.bank_readiness` now includes the Mechanical programme-only AI graph and a separate count of active-bank return-check supply for outside targets that have learning resources. The Mechanical-only AI graph has zero mapped AI planner targets. The learner's AI route uses the CS goal graph for outside checks. The live planner currently loads the CSE and Mechanical curricula. The standalone AI & DS catalogue reports measure its graph independently, and AI & DS still falls back to the CSE curriculum in the live planner.
+
+| Outside goal | With three eligible questions at weight ≥0.7 | With any eligible question, all weights |
+| --- | ---: | ---: |
+| Software | 47/47 | 60/194 |
+| AI | 31/31 | 55/212 |
+| Designer | 42/66 | 50/75 |
+| Founder | 26/47 | 34/57 |
+
+An individual learner's offered steps depend on their plan and prior attempts. The v37 programme quiz counts above remain separate from return checks. Eligible outside checks do not satisfy Studio proof or a goal mock by themselves. The two readiness runs matched byte for byte. Retiring all items on one priority AI skill removed that skill's supply and rollback restored it. The focused 38-test coverage and retrieval suite and the separate 32-test learner, mock, and assessment suite passed on disposable PostgreSQL.
+
 ## Requirement map
 
 | Closing ticket | Primary PRD v2 IDs |
