@@ -189,6 +189,13 @@ def test_seed_round_trip(test_dsn, tmp_path):
     migrate(c)
     loaded = load_seed(c, SEED)
     assert list(loaded) == list(GRAPHS)
+    tagged = {row['question_id']: row['signals'] for row in json.loads(
+        (SEED / 'cs' / 'kg_answer_grading.json').read_text(encoding='utf-8')) if row.get('signals') and any(row['signals'])}
+    assert sum(sum(signal is not None for signal in signals) for signals in tagged.values()) >= 6
+    assert all(any(question.startswith(f'g_{family}_') for question in tagged)
+               for family in ('gate_numeric2', 'gate_numeric3', 'gate_numeric4'))
+    assert dict(c.execute('SELECT question_id, signals FROM kg_answer_grading WHERE question_id = ANY(%s)',
+                          (list(tagged),)).fetchall()) == tagged
     nodes, edges = counts()
     assert nodes == {g: loaded[g]["kg_nodes"] for g in GRAPHS} and edges == {g: loaded[g]["kg_edges"] for g in GRAPHS}
     export_seed(c, tmp_path)

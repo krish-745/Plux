@@ -77,7 +77,7 @@ def test_recursive_prerequisites(conn):
     "INSERT INTO kg_edges (src, dst, type, w) VALUES ('a', 'b', 'covers', 1.5)",  # weight above 1
     "INSERT INTO kg_edges (src, dst, type) VALUES ('a', 'b', 'is_a')",            # unknown edge type
     "INSERT INTO kg_questions (id, kind, source, format, difficulty) VALUES ('q1', 'question', 'pyq', 'mcq', 11)",
-    "INSERT INTO kg_questions (id, kind, source, format) VALUES ('q1', 'question', 'generated', 'mcq')",
+    "INSERT INTO kg_questions (id, kind, source, format) VALUES ('q1', 'question', 'scraped', 'mcq')",
 ])
 def test_rejects(conn, sql):
     tree(conn)

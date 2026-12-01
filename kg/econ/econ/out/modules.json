@@ -11976,9 +11976,7 @@
       "learning_paradigms_taxonomy",
       "reinforcement_learning_basics"
     ],
-    "requires_micro": [
-      "dav_logistic_regression"
-    ],
+    "requires_micro": [],
     "sections": [
       {
         "heading": null,

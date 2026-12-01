@@ -1,0 +1,202 @@
+{
+ "g_cs_numeric_1102": {
+  "nudge": "Apply the chain rule: loss derivative times the output derivative, times the derivative of the output with respect to the weight.",
+  "step": "Compute the hidden and output values from the inputs and weights. Take the output minus the target, then multiply by the weight and input that the question asks about."
+ },
+ "g_cs_numeric_1103": {
+  "nudge": "Apply the chain rule: loss derivative times the output derivative, times the derivative of the output with respect to the weight.",
+  "step": "Compute the hidden and output values from the inputs and weights. Take the output minus the target, then multiply by the weight and input that the question asks about."
+ },
+ "g_cs_numeric_1111": {
+  "nudge": "The bias adds one to the hidden input, so its own derivative is 1.",
+  "step": "Compute the hidden value and the output. Take the output minus the target, then multiply by the output weight."
+ },
+ "g_cs_numeric_1112": {
+  "nudge": "The bias adds one to the hidden input, so its own derivative is 1.",
+  "step": "Compute the hidden value and the output. Take the output minus the target, then multiply by the output weight."
+ },
+ "g_cs_numeric_1113": {
+  "nudge": "The bias adds one to the hidden input, so its own derivative is 1.",
+  "step": "Compute the hidden value and the output. Take the output minus the target, then multiply by the output weight."
+ },
+ "g_cs_numeric_1121": {
+  "nudge": "Differentiate the loss with respect to the second input weight and keep the output weight fixed.",
+  "step": "Compute the hidden value and the output. Multiply the output minus the target by the output weight and by the second input."
+ },
+ "g_cs_numeric_1122": {
+  "nudge": "Differentiate the loss with respect to the second input weight and keep the output weight fixed.",
+  "step": "Compute the hidden value and the output. Multiply the output minus the target by the output weight and by the second input."
+ },
+ "g_cs_numeric_1123": {
+  "nudge": "Differentiate the loss with respect to the second input weight and keep the output weight fixed.",
+  "step": "Compute the hidden value and the output. Multiply the output minus the target by the output weight and by the second input."
+ },
+ "g_cs_numeric_1201": {
+  "nudge": "Count each pair of adjacent layers as a weight block, then add the bias terms.",
+  "step": "Multiply the sizes of each pair of adjacent layers, then add one bias per unit in each layer that has biases. Sum all the blocks."
+ },
+ "g_cs_numeric_1202": {
+  "nudge": "Count each pair of adjacent layers as a weight block, then add the bias terms.",
+  "step": "Multiply the sizes of each pair of adjacent layers, then add one bias per unit in each layer that has biases. Sum all the blocks."
+ },
+ "g_cs_numeric_1203": {
+  "nudge": "Count each pair of adjacent layers as a weight block, then add the bias terms.",
+  "step": "Multiply the sizes of each pair of adjacent layers, then add one bias per unit in each layer that has biases. Sum all the blocks."
+ },
+ "g_cs_numeric_1211": {
+  "nudge": "Count each pair of adjacent layers as a weight block, then add the bias terms.",
+  "step": "Multiply the sizes of each pair of adjacent layers, then add one bias per unit in each layer that has biases. Sum all the blocks."
+ },
+ "g_cs_numeric_1212": {
+  "nudge": "Count each pair of adjacent layers as a weight block, then add the bias terms.",
+  "step": "Multiply the sizes of each pair of adjacent layers, then add one bias per unit in each layer that has biases. Sum all the blocks."
+ },
+ "g_cs_numeric_1213": {
+  "nudge": "Count each pair of adjacent layers as a weight block, then add the bias terms.",
+  "step": "Multiply the sizes of each pair of adjacent layers, then add one bias per unit in each layer that has biases. Sum all the blocks."
+ },
+ "g_cs_numeric_1221": {
+  "nudge": "Only the output layer has biases in this network.",
+  "step": "Multiply the sizes of each pair of adjacent layers and sum the products. Then add one bias for each output unit only."
+ },
+ "g_cs_numeric_1222": {
+  "nudge": "Only the output layer has biases in this network.",
+  "step": "Multiply the sizes of each pair of adjacent layers and sum the products. Then add one bias for each output unit only."
+ },
+ "g_cs_numeric_1223": {
+  "nudge": "Only the output layer has biases in this network.",
+  "step": "Multiply the sizes of each pair of adjacent layers and sum the products. Then add one bias for each output unit only."
+ },
+ "g_gate_verbal_0001": {
+  "nudge": "Find the real subject of the sentence, not the nearest noun.",
+  "step": "The head noun is list, which is singular. Ignore the plural phrase after of, and rule out the plural verb form, since the subject is singular."
+ },
+ "g_gate_verbal_0002": {
+  "nudge": "Decide whether the subject names one item or several.",
+  "step": "Each is singular even when an of-phrase follows. Rule out the plural verb forms, since each refers to one parcel at a time."
+ },
+ "g_gate_verbal_0003": {
+  "nudge": "With neither and nor, the verb agrees with the nearer subject.",
+  "step": "The nearer subject is the manager, which is singular. Rule out the plural verb forms."
+ },
+ "g_gate_verbal_0004": {
+  "nudge": "Pick the article by the sound of the next word, not its spelling.",
+  "step": "Hour begins with a vowel sound, and university begins with a y sound. Rule out the choice that puts a before hour."
+ },
+ "g_gate_verbal_0005": {
+  "nudge": "A phrase starting with together with does not change the number of the subject.",
+  "step": "The subject is the committee, which is singular. Rule out the plural verb forms."
+ },
+ "g_gate_verbal_0006": {
+  "nudge": "Check the verb agreement with results, and the fixed preposition that goes with the adjective.",
+  "step": "Results is plural, so the verb must be plural. Rule out any choice that uses a singular verb or the preposition to."
+ },
+ "g_gate_verbal_0007": {
+  "nudge": "Read each blank with its own subject: a number of versus the number of.",
+  "step": "A number of takes a plural verb, and the number of takes a singular verb. Rule out any choice that gives the same verb to both blanks."
+ },
+ "g_gate_verbal_0008": {
+  "nudge": "Verbs in a list must match the form of the subject.",
+  "step": "Check each verb in the series for the same person and tense as the subject. Rule out the choice with a participle in the list, and the choice with a plural verb."
+ },
+ "g_gate_verbal_0009": {
+  "nudge": "Look for the time word, and the tense it forces.",
+  "step": "Yesterday fixes the time in the past, so the verb must be in past form. Rule out the future forms and the mixed forms that clash with the time word."
+ },
+ "g_gate_verbal_0010": {
+  "nudge": "Two past events: which one happened first?",
+  "step": "The engineer's action came before the call began. Rule out the present and future forms, and the choice that pairs a perfect form with tomorrow."
+ },
+ "g_gate_verbal_0011": {
+  "nudge": "The action started in the past and continues up to now.",
+  "step": "Use the form that links a past start with the present. Rule out the future form, and the choice that limits the action to yesterday."
+ },
+ "g_gate_verbal_0012": {
+  "nudge": "Look at the time word and whether the action was still going on.",
+  "step": "The alarm marks the past moment, and the inspecting was in progress at that time. Rule out the future forms and the choice with tomorrow."
+ },
+ "g_gate_verbal_0013": {
+  "nudge": "The completion has to happen before a future reference time.",
+  "step": "Next Friday is the future time, so the completion must sit before it. Rule out the forms placed in the past, and the choice tied to tomorrow."
+ },
+ "g_gate_verbal_0014": {
+  "nudge": "This is an unreal condition in the past.",
+  "step": "The condition did not happen, so the result needs the perfect pattern with a modal. Rule out the present and future forms, and the choice with tomorrow."
+ },
+ "g_gate_verbal_0015": {
+  "nudge": "In the passive, the object of the active sentence becomes the subject.",
+  "step": "The box receives the action, so it becomes the subject. Keep the past tense and put the team in a by-phrase. Rule out the choice that makes the team the subject of the passive."
+ },
+ "g_gate_verbal_0016": {
+  "nudge": "The agent of the passive comes back as the subject in the active.",
+  "step": "The clerk is the agent, so it becomes the subject, and the past tense of the original verb stays. Rule out the choice that keeps the forms as the subject."
+ },
+ "g_gate_verbal_0017": {
+  "nudge": "The present progressive passive uses am, is or are, being and a past participle.",
+  "step": "The samples receive the testing, so they become the subject. Rule out the choice that makes the lab receive the action."
+ },
+ "g_gate_verbal_0018": {
+  "nudge": "The passive uses has been, so the active keeps the perfect aspect.",
+  "step": "The board is the agent, so it becomes the subject, and the tense stays present perfect. Rule out the choice that reverses subject and object."
+ },
+ "g_gate_verbal_0019": {
+  "nudge": "Keep the modal and the timing words when you change voice.",
+  "step": "Must stays, and before release stays. Rule out the choice that changes the modal to might, and the choice that makes the entries the actor."
+ },
+ "g_gate_verbal_0020": {
+  "nudge": "A perfect modal passive changes to modal plus have plus a past participle.",
+  "step": "Should have stays, and the assistant becomes the subject. Rule out the choice that reverses subject and object, and the choice that changes the time."
+ },
+ "g_gate_verbal_0021": {
+  "nudge": "Think about how a path behaves after rain.",
+  "step": "Wet ground makes walking tricky, so pick the adjective for a surface that is wet and smooth. Rule out the choice describing a smell, and the choice describing a sound."
+ },
+ "g_gate_verbal_0022": {
+  "nudge": "The second clause says how much detail the report gave.",
+  "step": "Two pages points to brevity. Rule out the choice meaning loud, and the choice meaning never ending."
+ },
+ "g_gate_verbal_0023": {
+  "nudge": "The panel delayed a decision, which tells you the evidence did not settle the matter.",
+  "step": "Evidence that does not settle the matter is the opposite of decisive. Rule out the choice meaning the same as the others, and the choice unrelated to evidence."
+ },
+ "g_gate_verbal_0024": {
+  "nudge": "Look at the contrast that although sets up.",
+  "step": "The early promise contrasts with the repeated failures, so the team's attitude is restrained. Rule out the choice meaning not caring, and the choice meaning confident."
+ },
+ "g_gate_verbal_0025": {
+  "nudge": "The conditions attached to the endorsement limit it.",
+  "step": "A limited endorsement with stated conditions needs an adjective that shows a limit. Rule out the choice meaning universal agreement, and the choice meaning complete and without limit."
+ },
+ "g_gate_verbal_0026": {
+  "nudge": "No missing funds does not prove full documentation.",
+  "step": "The stronger claim lacks evidence behind it. Find the word meaning not backed by evidence. Rule out the choice meaning demonstrated by evidence, and the choice meaning unavoidable."
+ },
+ "g_gate_verbal_0027": {
+  "nudge": "Only one day was observed.",
+  "step": "The room was full on the only day recorded, and nothing is known about other days. Rule out any choice that generalises to every day, or to the whole library."
+ },
+ "g_gate_verbal_0028": {
+  "nudge": "Compare the one observed attendance with the old room's capacity.",
+  "step": "Twenty is more than fifteen. The passage gives no earlier comparison, so avoid claims about a trend. Rule out the claim that attendance was always below fifteen."
+ },
+ "g_gate_verbal_0029": {
+  "nudge": "Think about what changed for the first tank.",
+  "step": "Going from empty to holding water is an increase in the amount. Rule out the choice about the second tank, which did not change, and the choice about rainfall, which was not measured."
+ },
+ "g_gate_verbal_0030": {
+  "nudge": "Notice what else changed in the same week as the discount.",
+  "step": "Sales rose, but a second change happened in the same week. Rule out the choice that says the discount alone caused it, and the choice that says profits necessarily rose."
+ },
+ "g_gate_verbal_0031": {
+  "nudge": "Look at the direction of each route's change.",
+  "step": "Route A fell and route B rose, so the two directions differ. Rule out the choice that generalises to all routes, and the choice that gives a cause the data does not show."
+ },
+ "g_gate_verbal_0032": {
+  "nudge": "Check who the survey actually reached.",
+  "step": "The majority is among respondents only, which is half the firm. Rule out the choice that makes a claim about nonrespondents, and the choice that generalises to all firms."
+ },
+ "g_gate_verbal_0033": {
+  "nudge": "List what changed at the same time as the audio descriptions.",
+  "step": "A new exhibit opened in the same month, so two changes overlap. Rule out the choice about the plan for another comparison, and the choice about the old paper labels."
+ }
+}

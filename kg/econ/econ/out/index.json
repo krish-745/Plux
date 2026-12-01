@@ -20931,9 +20931,6 @@
     "dav_decision_trees": [
       "r_basics"
     ],
-    "dav_evaluation": [
-      "dav_logistic_regression"
-    ],
     "dav_hierarchical": [
       "dav_kmeans"
     ],
@@ -21140,9 +21137,6 @@
     ],
     "dynamic_panel_nickell_bias": [
       "fixed_effects_within"
-    ],
-    "e_communication": [
-      "business_letters"
     ],
     "economic_efficiency_climate": [
       "pareto_efficiency",
@@ -22778,9 +22772,6 @@
     "reputation_short_lived_opponents": [
       "perfect_bayesian_equilibrium",
       "repeated_games_stage_game"
-    ],
-    "research_proposals_abstracts": [
-      "project_reports"
     ],
     "resource_rent_user_cost": [
       "hotelling_depletable_extraction"

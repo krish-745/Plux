@@ -1,0 +1,202 @@
+{
+ "q_csx07_mse2025_457873_8": {
+  "nudge": "Start from the cycle in the figure and write its present and next states.",
+  "step": "Write the next-state table for the five cycle states, and choose the next state for each unused state as the question asks. Then find each flip-flop input from its present and next value, using the JK excitation table."
+ },
+ "q_csx07_mse_67c1a7_1": {
+  "nudge": "Use repeated division by the base for the whole part, and repeated multiplication for the fraction.",
+  "step": "Divide the integer part by four again and again, keeping each remainder, then read them from the last upward. For the fraction, multiply by four and take the whole part each time until the fraction ends."
+ },
+ "q_csx07_mse_67c1a7_2": {
+  "nudge": "Start by combining two inputs with one NOR gate.",
+  "step": "Think how to invert that output, then how to bring in the third input. A NOR gate with both inputs tied together acts as an inverter."
+ },
+ "q_csx07_mse_67c1a7_3": {
+  "nudge": "List the minterms in binary and group them by the number of ones.",
+  "step": "Compare neighbouring groups for pairs that differ in one bit, and combine them in passes. Then pick the prime implicants that cover every minterm with the fewest literals."
+ },
+ "q_csx07_mse_67c1a7_4": {
+  "nudge": "Find the minterms that make each sum term zero, then map the ones.",
+  "step": "For each maxterm, list the input combinations that make it zero. Build the four-variable map from the remaining ones, group them, and write the sum of products from the largest groups."
+ },
+ "q_csx07_mse_67c1a7_5": {
+  "nudge": "Recall how an XOR or XNOR can be built from NOR gates.",
+  "step": "Build the XOR of A and B from NOR gates, using true and complemented inputs. Repeat the same structure for C and D, then combine the two outputs with a NOR and count the gates."
+ },
+ "q_csx07_mse_67c1a7_6": {
+  "nudge": "Decide what the least significant comparator's cascade inputs should be, since nothing comes in below it.",
+  "step": "Connect the lower comparator's outputs to the upper comparator's cascade inputs. Then check whether the upper comparator's outputs already give the 8-bit result, or whether any gates are needed."
+ },
+ "q_csx07_mse_67c1a7_7": {
+  "nudge": "Think about when the sum of two BCD digits goes above nine.",
+  "step": "Add the two digits with a four-bit adder, then write a condition for when a correction of six is needed, using the sum bits and the carry out. Add the correction with a second adder."
+ },
+ "q_csx07_mse_67c1a7_8": {
+  "nudge": "Recall that each Gray bit is an XOR of two adjacent binary bits.",
+  "step": "Start with the top bit, which is the same in both codes. For each lower bit, write its XOR with the binary bit above it, then decide how each XOR is built from decoder outputs and an OR gate."
+ },
+ "q_csx07_mse_67c1a7_9": {
+  "nudge": "Write the full-adder sum as a function of A, B and Cin.",
+  "step": "Use A and B as the select lines. For each select value, find the data input by looking at how the sum depends on Cin, then build the single inverter the data inputs need."
+ },
+ "q_csx07_mse_7b0d72_2": {
+  "nudge": "Count the choices for each data input, then the number of combinations.",
+  "step": "Each data input picks one of the allowed signals. Count those choices for each input, then think about how many combinations the inputs give. Check that different combinations give different functions."
+ },
+ "q_csx07_mse_7b0d72_3": {
+  "nudge": "Build the truth table from the minterm list before anything else.",
+  "step": "Mark the listed minterms as one and the rest as zero, then fill a four-variable map. Group the ones to get a reduced sum of products, and convert it to NAND gates. For the MUX, split the table by A and B."
+ },
+ "q_csx07_mse_7b0d72_4_a": {
+  "nudge": "Think about the input pairs where A is at least B fails.",
+  "step": "Write each output as a function of A and B. Check which pair of values breaks each output, with A one and B zero, and A zero and B one. Those are the only cases each output must handle."
+ },
+ "q_csx07_mse_7b0d72_4_b": {
+  "nudge": "Use the single-bit block for each bit, from the most significant bit down.",
+  "step": "Feed each block's outputs into the cascade inputs of the next lower bit. Decide what the least significant bit receives, since nothing comes in below it. Explain why the top bit that differs decides the result."
+ },
+ "q_csx07_mse_7b0d72_4_c": {
+  "nudge": "Think about what each output should pick when GTE is high or low.",
+  "step": "Use the comparator's GTE output as the select for one 2-to-1 mux per bit. Decide what each data input should be when the select is high and when it is low, and check the equal case."
+ },
+ "q_csx07_mse_7b0d72_5": {
+  "nudge": "Set up a table with the four control values and the next state for each.",
+  "step": "For each control pair, state whether the register holds, loads the inputs, loads zero, or complements itself. Then write the D input for one bit as a function of the two controls, the input and the bit's own output."
+ },
+ "q_csx07_mse_7b0d72_6": {
+  "nudge": "Count the storage needed, and think about how the write and read paths are chosen.",
+  "step": "Work out the storage for registers one to seven and their valid bits. Design a write decoder with an enable, and a clock gate for each register. For the two reads, consider tri-state buffers instead of multiplexers."
+ },
+ "q_csx07_mse_7b0d72_7": {
+  "nudge": "Remember that little endian stores the least significant byte first.",
+  "step": "Map each pointer offset to the byte of the array it reaches, starting from the low byte of each element. Remember that a char pointer reads one byte, and an int pointer moved by one steps four bytes."
+ },
+ "q_csx07_mse_7b0d72_8": {
+  "nudge": "Work out the field layout for each MIPS instruction format.",
+  "step": "Write the opcode, register numbers, and the immediate or funct field for one instruction in binary. Convert that to hex, then check your method against the first given instruction in the table."
+ },
+ "q_csx07_mse_7b0d72_9": {
+  "nudge": "Lay out each directive in order, and track the address as you go.",
+  "step": "Start at the base address and place each byte, halfword or word in order, with the least significant byte first. Where an align directive moves the address, insert padding. Write each label's address as you reach it."
+ },
+ "q_csx07_mse_bf2d6a_1_a": {
+  "nudge": "Write the number in binary, then find its sign, exponent and fraction fields.",
+  "step": "Write the value as one point something times a power of two. Find the biased exponent by adding 127, then fill the fraction bits after the leading one. Group the 32 bits into hex digits."
+ },
+ "q_csx07_mse_bf2d6a_1_b": {
+  "nudge": "Recall what the all-zero pattern means in the IEEE standard.",
+  "step": "Write out the bit pattern for positive zero. Then decode the same pattern as if it were a normal number, using the exponent field minus 127 and the implied leading one."
+ },
+ "q_csx07_mse_bf2d6a_2": {
+  "nudge": "Set up a loop with a counter that stops at the array size.",
+  "step": "Set the index to zero and keep the size argument for the bound. In each pass, load the element, compare it with 42, and return the index on a match. Return the sentinel value after the loop ends."
+ },
+ "q_csx07_mse_bf2d6a_3": {
+  "nudge": "Recall what each assembler directive does.",
+  "step": "Think about which directive sets a start address, which defines a symbol without storage, and which repeats a value. For the registers, name the flag register and the instruction that pushes all general registers."
+ },
+ "q_csx07_mse_bf2d6a_4": {
+  "nudge": "Work out the bytes of the instruction, and where each one sits in the timing diagram.",
+  "step": "Use the program counter for the opcode fetch. Then follow the low and high address bytes in the next memory read cycles, and the accumulator value in the write cycle."
+ },
+ "q_csx07_mse_bf2d6a_5_a": {
+  "nudge": "Think about which jump skips the then part when the first value is greater.",
+  "step": "Load the first variable and compare it with the second. Choose the conditional jump that skips the then branch, using the signed form because the values are signed."
+ },
+ "q_csx07_mse_bf2d6a_5_b": {
+  "nudge": "For an AND of two tests, each failed test can jump past the body.",
+  "step": "Make one comparison for each condition, and send both failed tests to the same label. Choose the signed jump that skips the body when each test is false."
+ },
+ "q_csx07_mse_bf2d6a_6_a": {
+  "nudge": "Track the low word and the high word of EAX separately after each add.",
+  "step": "Load the first value, then add the second. Consider how a 16-bit add changes only the low word, and whether a carry out of it reaches the high word. Keep track of each step in hex."
+ },
+ "q_csx07_mse_bf2d6a_6_b": {
+  "nudge": "Parity depends only on the number of set bits in the low byte of the result.",
+  "step": "Fold the four bytes of the operand into one register with XOR, so every bit takes part. Note that each XOR with memory sets the parity flag from the byte in the register."
+ },
+ "q_csx07_mse_bf2d6a_7_a": {
+  "nudge": "Work out the control word for port A as input and port B as output.",
+  "step": "Set the control word for mode 0 with port A as input and port B as output. Then write a loop that reads port A and compares it with the target value, and writes to port B when they match."
+ },
+ "q_csx07_mse_bf2d6a_7_b": {
+  "nudge": "Work out the control word for all three ports as output, then the delay loop.",
+  "step": "Set the control word for all ports as output. Write the two values alternately to the port, and use a delay loop whose cycle counts add up to two seconds at the given clock rate."
+ },
+ "q_csx07_mse_bf2d6a_8": {
+  "nudge": "Think about what the stack holds around a call and a return.",
+  "step": "For the first two questions, describe the stack change for call and for ret, and what each one does to the stack pointer. For arguments, consider pushing them before the call. For return values, consider which register is used."
+ },
+ "q_csx07_mse_bf2d6a_9": {
+  "nudge": "Work out what zero extension and sign extension do for each source width.",
+  "step": "For each movzx or movsx line, note the source width and its top bit. Then follow each exchange, and the byte offsets in the array, adding the element size to each index."
+ },
+ "q_csx07_quiz2025_9bbfbe_1": {
+  "nudge": "Think about what the programmer sees, and what the hardware does to build it.",
+  "step": "Separate the programmer-visible part from the hardware that implements it. Rule out the choice that calls the two terms the same, since they name different things."
+ },
+ "q_csx07_quiz2025_9bbfbe_10": {
+  "nudge": "Think about the keywords a Verilog module needs.",
+  "step": "Check each choice for the module keyword, the port list, the port declarations and a continuous assignment. Rule out any choice that uses a keyword from another hardware language."
+ },
+ "q_csx07_quiz2025_9bbfbe_11": {
+  "nudge": "Think about when each assignment runs in the simulation.",
+  "step": "Note the initial value at time zero. Then follow the delays, and check which assignment has run before each time you look. Add one to the value set by the later assignment."
+ },
+ "q_csx07_quiz2025_9bbfbe_12": {
+  "nudge": "Use the CPU time formula, with cycles equal to instruction count times CPI.",
+  "step": "Compute the cycle count for each machine, then divide by its clock rate in hertz. Compare the two times to find the faster machine, and then the ratio between them."
+ },
+ "q_csx07_quiz2025_9bbfbe_2": {
+  "nudge": "Think about what doubling speed does to work that grows as n squared.",
+  "step": "Compare the work at each input size with and without the faster processor. Rule out the choice that says the speedup grows, since a fixed speedup does not change how the time grows."
+ },
+ "q_csx07_quiz2025_9bbfbe_3": {
+  "nudge": "Think about what makes a device real-time, not just a device that is timed.",
+  "step": "Consider how fast the device must respond, and how closely it is tied to the processor and operating system. Rule out the choices that describe batching or storing the data for later."
+ },
+ "q_csx07_quiz2025_9bbfbe_5": {
+  "nudge": "Recall what the zero register in MIPS holds, and whether it can be written.",
+  "step": "Think about whether a write to the register changes its value. Rule out the choices that describe an ordinary register, a user-defined value, and the stack pointer."
+ },
+ "q_csx07_quiz2025_9bbfbe_6": {
+  "nudge": "Split the 32-bit word into the R-type fields in order.",
+  "step": "Read the opcode, then the source and target fields, then the destination field, which sits just above the shift field. Convert that five-bit field to a decimal number."
+ },
+ "q_csx07_quiz2025_9bbfbe_7": {
+  "nudge": "Think about which memory must hold data that survives nested calls.",
+  "step": "Consider where each recursive call can keep its own copy of the return address and arguments. Rule out the heap, which holds dynamic memory, and the segments that hold code or fixed global data."
+ },
+ "q_csx07_quiz2025_9bbfbe_8": {
+  "nudge": "Recall what the beq instruction tests.",
+  "step": "Think about the condition the branch checks on its two registers. Rule out the choice that always branches, and the choices that test less-than or not-equal."
+ },
+ "q_csx07_quiz2025_9bbfbe_9": {
+  "nudge": "Think about what lbu does with the byte it loads.",
+  "step": "Work out which bits of the register are filled, and what value goes into the upper bits. Rule out the choice that sign-extends the byte, since lbu treats the byte as unsigned."
+ },
+ "q_csx09_ese2025_855cec_1": {
+  "nudge": "Read 'some' as an existential, and 'real and rational' as a conjunction.",
+  "step": "Pick the connective that matches 'and' inside the existential. Rule out any choice that uses a universal quantifier, since 'some' does not mean 'all'."
+ },
+ "q_csx09_ese2025_855cec_10": {
+  "nudge": "Check each algebraic property in turn, starting with the identity element.",
+  "step": "Test whether the operation is associative and commutative. Then look for an identity element that works for every integer. Rule out the choice that calls the structure a group, since it has no inverses."
+ },
+ "q_csx09_ese2025_855cec_11_a": {
+  "nudge": "Give each simple statement a letter, then translate each sentence.",
+  "step": "Name each simple statement with a letter. Translate the negations and the conditionals, keeping the structure of each premise. Write the conclusion in the same letters."
+ },
+ "q_csx09_ese2025_855cec_11_b": {
+  "nudge": "Start with the premise that is a conjunction, and split it apart.",
+  "step": "Pull out each part of the conjunction. Then apply modus tollens and modus ponens in turn, checking each step against a premise, and state whether the conclusion follows."
+ },
+ "q_csx09_ese2025_855cec_12": {
+  "nudge": "Assume the claim is false, and see what that forces.",
+  "step": "Assume a and b are both integers, and factor 5 out of the left side. Ask what that says about the integer 156, and check whether 5 divides it. Explain why the assumption fails."
+ },
+ "q_csx09_ese2025_855cec_13": {
+  "nudge": "Write each perfect square with an integer root.",
+  "step": "Let m and n be the squares of integers a and b. Multiply them, and rewrite the product as the square of one integer. Check that the root is an integer."
+ }
+}

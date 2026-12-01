@@ -1,4 +1,9 @@
 {
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
   "hooks": {
     "PostToolUse": [
       {
@@ -23,6 +28,16 @@
       }
     ],
     "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "sh -c 'exec \"$(git rev-parse --show-toplevel)/scripts/no-coauthor-hook.sh\"'",
+            "timeout": 10,
+            "type": "command"
+          }
+        ],
+        "matcher": "Bash"
+      },
       {
         "hooks": [
           {

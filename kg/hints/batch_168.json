@@ -1,0 +1,162 @@
+{
+ "q_mex04_assignment_53ea14_2_69": {
+  "nudge": "Because pulley C rolls freely on cable ACB, both sides of ACB carry equal tension T_ACB, while cable CAD carries P = 750 N.",
+  "step": "Write sum(F_x) = 0 at pulley C using 25 deg and 55 deg to solve for T_ACB first, then use sum(F_y) = 0 to find Q."
+ },
+ "q_mex04_assignment_53ea14_2_7": {
+  "nudge": "With P = 35 N and a horizontal resultant R, draw the closed force triangle with the 50-N force at 25 deg.",
+  "step": "Use the law of sines sin(alpha)/50 = sin(25 deg)/35 to solve for alpha, deduce the third angle beta, and compute R."
+ },
+ "q_mex04_assignment_53ea14_2_70": {
+  "nudge": "Cable ACB has equal tension T_ACB on both sides of rolling pulley C, and cable CAD carries P.",
+  "step": "Express P in terms of T_ACB from sum(F_x) = 0 at pulley C, then substitute into sum(F_y) = 0 with Q = 1800 N."
+ },
+ "q_mex04_assignment_53ea14_2_71": {
+  "nudge": "Project the 750-N force onto the y-axis and the horizontal xz-plane first using the 35-deg angle, then split the horizontal projection by 25 deg.",
+  "step": "Compute F_h = 750*sin(35 deg) and F_y = 750*cos(35 deg), resolve F_h into F_x and F_z, then take arccos(F_i / 750) for the direction angles."
+ },
+ "q_mex04_assignment_53ea14_2_72": {
+  "nudge": "Use the 65-deg elevation angle to get F_y and the xz-plane projection F_h, then resolve F_h using the 20-deg azimuth.",
+  "step": "Compute F_h = 900*cos(65 deg) and F_y = 900*sin(65 deg), find signed F_x and F_z from 20 deg, and compute direction cosines."
+ },
+ "q_mex04_assignment_53ea14_2_73": {
+  "nudge": "Wire AD makes 30 deg with vertical y and 50 deg in the xz-plane, so F_x = F*sin(30 deg)*sin(50 deg).",
+  "step": "Divide the given F_x = 110.3 N by sin(30 deg)*sin(50 deg) to find tension F, then compute F_y, F_z, and the three direction angles."
+ },
+ "q_mex04_assignment_53ea14_2_74": {
+  "nudge": "Wire BD's z-component is -F*sin(30 deg)*sin(40 deg) from the cone and horizontal angles.",
+  "step": "Equate -F*sin(30 deg)*sin(40 deg) = -32.14 N to solve for tension F, then compute F_x, F_y, and arccos(F_i / F)."
+ },
+ "q_mex04_assignment_53ea14_2_75": {
+  "nudge": "Resolve the 60-lb tension in wire CD vertically by cos(30 deg) and horizontally by sin(30 deg) along the 60-deg azimuth.",
+  "step": "Compute F_x, F_y, and F_z with their signs from the 30-deg and 60-deg angles, then divide each component by 60 lb to find the direction angles."
+ },
+ "q_mex04_assignment_53ea14_2_76": {
+  "nudge": "Knowing F_x = -20.0 lb for wire CD determines its tension via F_x = -F*sin(30 deg)*cos(60 deg).",
+  "step": "Solve for tension F from F_x = -20.0 lb, then evaluate F_y, F_z, and the direction cosines cos(theta_i) = F_i / F."
+ },
+ "q_mex04_assignment_53ea14_2_77": {
+  "nudge": "Guy wire AC pulls down and outward from A at 60 deg below horizontal and 20 deg from the x-axis.",
+  "step": "Resolve 120 lb into horizontal F_h = 120*cos(60 deg) and vertical F_y = -120*sin(60 deg), split F_h by 20 deg into F_x and F_z, then find direction angles."
+ },
+ "q_mex04_assignment_53ea14_2_78": {
+  "nudge": "Guy wire AD makes 36 deg with the negative y-axis and 48 deg in the xz-plane from the z-axis.",
+  "step": "Compute F_y = -85*cos(36 deg) and horizontal projection 85*sin(36 deg), split along x and z using 48 deg, and take arccos(F_i / 85)."
+ },
+ "q_mex04_assignment_53ea14_2_79": {
+  "nudge": "Magnitude is F = sqrt(F_x^2 + F_y^2 + F_z^2), and each direction angle satisfies cos(theta_i) = F_i / F.",
+  "step": "Compute F from (320, 400, -250) N using 3D Pythagoras, then divide each signed component by F and take arccos."
+ },
+ "q_mex04_assignment_53ea14_2_8": {
+  "nudge": "For a vertical resultant R with P = 75 N, close the force triangle of P, Q, and vertical R using the 20-deg and 35-deg angles.",
+  "step": "Apply the law of sines Q / sin(20 deg) = 75 N / sin(35 deg) to find Q, then find the third angle and solve for R."
+ },
+ "q_mex04_assignment_53ea14_2_80": {
+  "nudge": "Find the 3D vector norm sqrt(F_x^2 + F_y^2 + F_z^2) and its direction cosines F_i / F.",
+  "step": "Square and sum 240, -270, and 680 N and take the square root for F, then compute arccos(F_i / F) for each axis."
+ },
+ "q_mex04_assignment_53ea14_2_81": {
+  "nudge": "Direction cosines satisfy cos^2(theta_x) + cos^2(theta_y) + cos^2(theta_z) = 1, with cos(theta_z) < 0 because F_z < 0.",
+  "step": "Compute cos(theta_z) = -sqrt(1 - cos^2(70.9) - cos^2(144.9)) to find theta_z, then compute F = F_z / cos(theta_z) and F_x, F_y."
+ },
+ "q_mex04_assignment_53ea14_2_82": {
+  "nudge": "Use the unit-vector identity sum(cos^2(theta_i)) = 1, choosing the negative sign for cos(theta_x) since F_x = -500 lb < 0.",
+  "step": "Solve for cos(theta_x) from theta_y = 55 deg and theta_z = 45 deg, find F = -500 / cos(theta_x), and compute F_y and F_z."
+ },
+ "q_mex04_assignment_53ea14_2_83": {
+  "nudge": "Compute F_z = F*cos(theta_z) directly, then use F^2 = F_x^2 + F_y^2 + F_z^2 with F_y < 0.",
+  "step": "Evaluate F_z = 210*cos(151.2 deg), solve for the negative root F_y, and compute theta_x and theta_y from arccos(F_i / 210)."
+ },
+ "q_mex04_assignment_53ea14_2_84": {
+  "nudge": "Find F_x = F*cos(theta_x) first, then use F^2 = F_x^2 + F_y^2 + F_z^2 with F_z > 0 to get F_z.",
+  "step": "Compute F_x = 230*cos(32.5 deg), solve for positive F_z from 230^2 - F_x^2 - (-60)^2, and take arccos(F_y/230) and arccos(F_z/230)."
+ },
+ "q_mex04_assignment_53ea14_2_85": {
+  "nudge": "The force exerted on bolt B by wire AB points from B toward A: F = F_AB * (r_BA / |r_BA|).",
+  "step": "Write position vector BA from B to A using the ft dimensions, compute its length |BA|, and scale the unit vector by 525 lb."
+ },
+ "q_mex04_assignment_53ea14_2_86": {
+  "nudge": "Express the force on bolt D along unit vector lambda_DA pointing from D to A.",
+  "step": "Form position vector DA from the tower coordinates, divide by its magnitude |DA|, and multiply by the 315-lb tension."
+ },
+ "q_mex04_assignment_53ea14_2_87": {
+  "nudge": "Cable DBE pulls support D toward ring B along vector DB with tension 385 N.",
+  "step": "Write vector DB in mm, compute |DB|, and multiply 385 N by the unit vector DB / |DB|."
+ },
+ "q_mex04_assignment_53ea14_2_88": {
+  "nudge": "Because the cable passes through a frictionless ring at B, segment EB carries the same 385-N tension directed from E toward B.",
+  "step": "Find position vector EB from the mm coordinates, compute |EB|, and multiply the unit vector EB / |EB| by 385 N."
+ },
+ "q_mex04_assignment_53ea14_2_89": {
+  "nudge": "The force exerted on the plate at B by cable AB points along vector BA from B to A.",
+  "step": "Write vector BA in mm, compute length BA, and scale BA / |BA| by the 1425-N tension."
+ },
+ "q_mex04_assignment_53ea14_2_9": {
+  "nudge": "With alpha = 25 deg and a vertical resultant R, form the closed force triangle of P, R, and 1600 N.",
+  "step": "Identify the triangle angles (25 deg, 75 deg, and 80 deg) from the 15-deg incline, then apply the law of sines for P and R."
+ },
+ "q_mex04_assignment_53ea14_2_90": {
+  "nudge": "The cable force at C acts along unit vector lambda_CA pointing from C toward A.",
+  "step": "Construct vector CA from the mm dimensions, calculate |CA|, and multiply 2130 N by CA / |CA|."
+ },
+ "q_mex04_assignment_53ea14_2_91": {
+  "nudge": "Resolve both 3D forces P (300 N) and Q (400 N) into i, j, k components first, then sum R = P + Q.",
+  "step": "Use the 30/15-deg angles for P and 50/20-deg angles for Q to get their x, y, z components, sum to R, and compute |R| and direction angles."
+ },
+ "q_mex04_assignment_53ea14_2_92": {
+  "nudge": "Swap the magnitudes to P = 400 N and Q = 300 N while keeping the same 3D direction cosines before summing R = P + Q.",
+  "step": "Multiply the unit vectors of P and Q from Problem 2.91 by 400 N and 300 N, add the i, j, k components, and compute |R| and angles."
+ },
+ "q_mex04_assignment_53ea14_2_93": {
+  "nudge": "Write T_AB and T_AC in i, j, k components using unit vectors along AB and AC, then add them to get R.",
+  "step": "Compute position vectors AB and AC from A's inch coordinates, scale their unit vectors by 425 lb and 510 lb, sum components, and find |R| and direction angles."
+ },
+ "q_mex04_assignment_53ea14_2_94": {
+  "nudge": "Reuse the unit vectors lambda_AB and lambda_AC with swapped tensions T_AB = 510 lb and T_AC = 425 lb.",
+  "step": "Scale lambda_AB by 510 lb and lambda_AC by 425 lb, add the i, j, k components into R, and compute |R| and arccos(R_i / |R|)."
+ },
+ "q_mex04_assignment_53ea14_2_95": {
+  "nudge": "At ring B, the two cable segments pull toward D and E along unit vectors BD/|BD| and BE/|BE| with equal 385-N tension.",
+  "step": "Compute F_BD and F_BE in i, j, k components, sum them to form resultant R, and evaluate |R| and its direction angles."
+ },
+ "q_mex04_assignment_53ea14_2_96": {
+  "nudge": "The forces exerted at A by cables AB and AC are the negatives of the forces exerted at B and C from Problems 2.89 and 2.90.",
+  "step": "Negate the components of T_BA and T_CA to get T_AB and T_AC, sum into R = (R_x, R_y, R_z), and compute |R| and direction angles."
+ },
+ "q_mex04_assignment_53ea14_2_97": {
+  "nudge": "For the resultant R = T_AC + T_AD to lie in the xy-plane, its z-component R_z must equal zero.",
+  "step": "Write R_z = (T_AC)_z + (T_AD)_z = 0 with T_AC = 150 lb to solve for T_AD, then compute R_x, R_y, |R|, and the direction angles."
+ },
+ "q_mex04_assignment_53ea14_2_98": {
+  "nudge": "Enforce R_z = 0 in R = T_AC + T_AD using the known tension T_AD = 125 lb.",
+  "step": "Set the k-component of T_AC + T_AD to zero to solve for T_AC, then evaluate R_x, R_y, |R|, and the direction angles."
+ },
+ "q_mex04_assignment_53ea14_2_99": {
+  "nudge": "Equilibrium of balloon point A requires T_AB + T_AC + T_AD + P j = 0 in all three coordinate directions.",
+  "step": "Compute unit vectors from A to B, C, and D, substitute T_AB = 259 N into the i and k equations for T_AC and T_AD, then solve the j equation for P."
+ },
+ "q_mex04_ese2024_491f16_1_a": {
+  "nudge": "A complete beam FBD isolates the beam from supports A and B and replaces each support with its reaction components.",
+  "step": "Sketch the horizontal beam AB with spans 2 m, 1 m, 2 m, show the 60-kN point load at C, the 25-kN/m UDL on DB, and unknown reactions at A and B."
+ },
+ "q_mex04_ese2024_491f16_1_b": {
+  "nudge": "Find support reactions at A and B using global equilibrium: sum(M_A) = 0 and sum(F_y) = 0.",
+  "step": "Replace the 25-kN/m distributed load on the 2-m span DB with its resultant (25 * 2 kN at the midpoint of DB), then take moments about A to solve for R_B."
+ },
+ "q_mex04_ese2024_491f16_1_c": {
+  "nudge": "Shear force jumps at point loads/reactions and varies linearly with slope -w across distributed loads.",
+  "step": "Start at x = 0 with V(0+) = R_A, keep V constant on AC and CD, drop by 60 kN at C, and decrease linearly at -25 kN/m from D to B."
+ },
+ "q_mex04_ese2024_491f16_1_d": {
+  "nudge": "Bending moment M(x) equals the area under the shear force diagram; linear shear on DB integrates to a parabolic moment curve.",
+  "step": "Compute M at A (0), C, D, and B by accumulating SFD areas over AC, CD, and DB, noting that the slope of M(x) equals V(x)."
+ },
+ "q_mex04_ese2024_491f16_1_e": {
+  "nudge": "Maximum bending moment occurs where the shear force diagram crosses zero (or changes sign), and max |V| is read directly from the SFD.",
+  "step": "Inspect the SFD for the largest |V| and locate the x-coordinate where V(x) = 0 (at C or within DB), then evaluate M at that point."
+ },
+ "q_mex04_ese2024_491f16_1_f": {
+  "nudge": "Replacing the UDL on DB with a single 50-kN point load at its centroid E (midpoint of DB) turns the linear shear ramp on DB into a flat step.",
+  "step": "Place the 50-kN point load at x = 4 m (midpoint E of DB), keep V constant on DE and EB with a 50-kN drop at E, and label all five coordinates."
+ }
+}

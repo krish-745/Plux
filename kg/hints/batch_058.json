@@ -1,0 +1,202 @@
+{
+  "n_chx02_020170_b1103eeb_d1": {
+    "nudge": "Consider the entropy gained when distinguishable gases mix.",
+    "step": "For ideal gases, use $\\Delta G_{mix}=nRT(x_A\\ln x_A+x_B\\ln x_B)$. Determine the sign of each logarithm for mole fractions between zero and one."
+  },
+  "n_chx02_020170_b2253044_d1": {
+    "nudge": "Use the integrated Clausius-Clapeyron equation with temperatures in kelvin.",
+    "step": "Set $\\ln(p_2/p_1)=(\\Delta H/R)(1/T_1-1/T_2)$ and substitute the given temperatures. Check the sign before exponentiating."
+  },
+  "n_chx02_020170_bfdf7be2_d1": {
+    "nudge": "For a reversible cycle, the sum of heat divided by reservoir temperature vanishes.",
+    "step": "Write $1000/500+q_c/300=0$, with heat into the working substance positive. Solve for the remaining heat."
+  },
+  "n_chx02_020170_c2551adc_d1": {
+    "nudge": "Relate standard Gibbs energy to electrical work and count transferred electrons.",
+    "step": "Use $\\Delta G^\\circ=-nFE^\\circ$. The reaction transfers two electrons per water molecule; convert kilojoules to joules before solving."
+  },
+  "n_chx02_020170_c98e06df_d1": {
+    "nudge": "At constant temperature, relate the pressure change to molar volume.",
+    "step": "Use $dG_m=V_m\\,dp$. Convert $18\\,cm^3$ to cubic metres and multiply by the pressure change in pascals."
+  },
+  "n_chx02_020170_d4af11b9_d1": {
+    "nudge": "Classify the system by what can cross its boundary.",
+    "step": "Energy may cross the boundary, but matter cannot. Compare those two conditions with the definitions of the choices."
+  },
+  "n_chx02_020170_d9fdad2e_d1": {
+    "nudge": "Relate ionic mobility to molar conductivity and account for charge magnitude.",
+    "step": "For a singly charged ion use $\\lambda=Fu$. Substitute the given mobility, then convert siemens to millisiemens."
+  },
+  "n_chx02_020170_df7fb121_d1": {
+    "nudge": "Water has a negatively sloped solid-liquid equilibrium line.",
+    "step": "Increasing pressure lowers the melting temperature. Compare the unchanged temperature with the new melting temperature."
+  },
+  "n_chx02_020170_ec974376_d1": {
+    "nudge": "Use $\\Delta G=\\Delta H-T\\Delta S$ with consistent units.",
+    "step": "Convert entropy to kJ per kelvin before multiplying by 298 K. Substitute both signed quantities, then use the sign of $\\Delta G$."
+  },
+  "n_chx02_020170_ecfb4ee9_d1": {
+    "nudge": "Enthalpy is a state function, so its change around a closed cycle sums to zero.",
+    "step": "Write $50-20+\\Delta H_{C\\to A}=0$ and solve for the unknown change."
+  },
+  "n_chx02_020170_f0d94bd0_d1": {
+    "nudge": "Consider what happens to the liquid-vapour distinction above the critical temperature.",
+    "step": "Above the critical temperature, increasing pressure cannot produce a separate liquid phase. Compare that property with the statements."
+  },
+  "n_chx02_020170_f110a727_d1": {
+    "nudge": "A cell potential is the right electrode potential minus the left electrode potential.",
+    "step": "Write $E^\\circ_{cell}=E^\\circ_{right}-E^\\circ_{left}$ and substitute the standard hydrogen electrode reference value."
+  },
+  "n_chx02_020170_f154dcc3_d1": {
+    "nudge": "Mobility is drift speed per unit electric field, not drift speed itself.",
+    "step": "Use the dependence $u=ze/(6\\pi\\eta a)$. Compare how charge, radius and viscosity affect this ratio."
+  },
+  "n_chx02_020170_f9e2c20b_d1": {
+    "nudge": "Use the reversible refrigerator relation in absolute temperatures.",
+    "step": "The coefficient is $T_c/(T_h-T_c)$. Substitute 250 K and 300 K before evaluating."
+  },
+  "n_chx02_edfdec_6c3f4189_d1": {
+    "nudge": "Compare the molecule with its mirror image rather than simply counting stereocentres.",
+    "step": "A symmetry plane makes a molecule achiral. Check each statement against mirror-image superimposability and possible molecular symmetry."
+  },
+  "n_chx02_edfdec_a8b92db8_d1": {
+    "nudge": "Consider whether a molecule without improper rotational symmetry can be superimposed on its mirror image.",
+    "step": "A $C_1$ molecule has no mirror plane or other improper rotation. Use that to decide whether the molecule is chiral."
+  },
+  "n_chx02_edfdec_acb1f106_d1": {
+    "nudge": "The D/L convention reads the relevant OH position in the Fischer projection.",
+    "step": "Locate the bottom-most chiral centre and compare its OH position with the reference convention for D and L."
+  },
+  "n_chx02_edfdec_c8622ad2_d1": {
+    "nudge": "Separate molecular symmetry from the presence of a stereogenic centre.",
+    "step": "The question asks for an asymmetric molecule that also has an asymmetric centre. Inspect the structural features of each example for both requirements."
+  },
+  "n_csx02_6b7373_0e69ce2f_d1": {
+    "nudge": "Trace the interval until both endpoints coincide, then perform the equality check.",
+    "step": "Initially mid is 4 and the key is no greater than x[4], so set r to 4. Continue with the new interval and check the final element."
+  },
+  "n_csx02_6b7373_3a61629d_d1": {
+    "nudge": "Each comparison halves the remaining search interval.",
+    "step": "Find the smallest whole exponent k for which $2^k$ reaches or exceeds 1000. Use it to count the required halvings."
+  },
+  "n_csx02_6b7373_4f4902cb_d1": {
+    "nudge": "An empty search window means no candidate positions remain.",
+    "step": "When left exceeds right, the search has exhausted its interval. Apply the specified absent-key return convention."
+  },
+  "n_csx02_6b7373_64b0c315_d1": {
+    "nudge": "A match at position k takes k comparisons.",
+    "step": "Average the costs $1,2,\\ldots,n$ with equal weights: write $(1+2+\\cdots+n)/n$ and simplify."
+  },
+  "n_csx02_6b7373_7bc7f22d_d1": {
+    "nudge": "Record the bounds after every iteration and stop only when they match.",
+    "step": "Start with (0, 8): mid is 4, so the comparison sets r to 4. Continue the same procedure and count each loop execution."
+  },
+  "n_csx02_6b7373_91f6f22d_d1": {
+    "nudge": "Check which methods rely on ordering.",
+    "step": "A middle element of an unsorted array does not tell you which side can be discarded. Consider scanning the elements until the key is found or none remain."
+  },
+  "n_csx02_6b7373_b60fdee4_d1": {
+    "nudge": "Compare how many candidates each comparison can discard.",
+    "step": "On sorted data, comparing with the middle excludes one side of the interval. Consider how repeated halving changes the number of comparisons."
+  },
+  "n_csx02_9d3a8f_00aeaba6_d1": {
+    "nudge": "C array indices start at zero, and the first index selects a row.",
+    "step": "Index 0 denotes the first position. Translate each index into its corresponding one-based row or column position."
+  },
+  "n_csx02_9d3a8f_2c10637b_d1": {
+    "nudge": "Read the declaration from the identifier outward.",
+    "step": "r has five elements, each of which is a pointer. Consider what separate allocations allow those pointers to reference."
+  },
+  "n_csx02_9d3a8f_2e96306a_d1": {
+    "nudge": "Use the relation between an entry and its transpose.",
+    "step": "Anti-symmetry means $a_{ij}=-a_{ji}$. Substitute $i=j$ to investigate the diagonal, then check the remaining statements."
+  },
+  "n_csx02_9d3a8f_8b5a0ecb_d1": {
+    "nudge": "Count the preceding elements in row-major order.",
+    "step": "The element offset is $2\\times5+3$ integers. Multiply by the bytes per integer and add the starting address."
+  },
+  "n_csx02_9d3a8f_c40264f2_d1": {
+    "nudge": "The array name advances by a whole row when used as a pointer.",
+    "step": "Each row contains four integers. Multiply the row length by the size of an integer to obtain the byte difference."
+  },
+  "n_csx02_9d3a8f_cdd7da4c_d1": {
+    "nudge": "The pointer must point to an entire row, not to an individual pointer.",
+    "step": "Parentheses distinguish a pointer to an array from an array of pointers. Compare the declarations by the type of one row."
+  },
+  "n_csx02_9d3a8f_d3d43c87_d1": {
+    "nudge": "Track what happens to a pair away from the diagonal.",
+    "step": "The loop visits both (i,j) and (j,i). The first visit swaps the pair; inspect what the second visit does."
+  },
+  "n_csx02_9d3a8f_d71a2c91_d1": {
+    "nudge": "Place the line break after the inner loop finishes each row.",
+    "step": "Use the outer loop for rows and the inner loop for columns. Compare where each choice prints its newline."
+  },
+  "n_csx02_9d3a8f_dd60ab3a_d1": {
+    "nudge": "The compiler needs the row width to calculate offsets.",
+    "step": "The first dimension of an array parameter can be omitted, but the column dimension must describe one row. Compare the declarations with that rule."
+  },
+  "n_csx02_b4f3da_1c0510da_d1": {
+    "nudge": "Follow the matching branch at each recursive call.",
+    "step": "Since 12 is less than 18, the first recursive call is gcd(12, 18 % 12). Evaluate that remainder and continue to a base case."
+  },
+  "n_csx02_b4f3da_348019d6_d1": {
+    "nudge": "The remainder extracts the final digit and integer division removes it.",
+    "step": "The first call contributes 6 and recurses on 409. Continue until the argument reaches the base case."
+  },
+  "n_csx02_b4f3da_395b9242_d1": {
+    "nudge": "A static local variable retains its value between calls.",
+    "step": "The first call prints the initial value 5, then increments it. Trace the stored value through the next two calls."
+  },
+  "n_csx02_b4f3da_8d4fab9d_d1": {
+    "nudge": "Each recursive call decreases the exponent by one.",
+    "step": "Expand once as $2\\times power(2,9)$. Continue until the exponent reaches zero and apply the base case."
+  },
+  "n_csx02_b4f3da_be953976_d1": {
+    "nudge": "The variable is global and persists across function calls.",
+    "step": "Start count at zero and apply one increment for each call to tick before evaluating the print statement."
+  },
+  "n_csx02_b4f3da_cad6c400_d1": {
+    "nudge": "Look for the standard header declaring mathematical functions.",
+    "step": "Both functions perform numerical operations. Compare the purpose of each listed header with the declarations needed here."
+  },
+  "n_csx02_b4f3da_dd41e5a1_d1": {
+    "nudge": "The print happens after the recursive call returns.",
+    "step": "The first call is dec2bin(3), which calls dec2bin(1). Continue to the base case, then evaluate remainders while unwinding."
+  },
+  "n_csx02_b4f3da_fa671c4a_d1": {
+    "nudge": "Distinguish a function declaration from a definition, and consider recursion.",
+    "step": "A function may call another declared function, including itself. Check which statement agrees with C's rules for function definitions."
+  },
+  "n_csx02_e3d848_308cc64d_d1": {
+    "nudge": "Calculate a credit-weighted average, not an unweighted average.",
+    "step": "The first contribution is $4\\times3=12$ grade points. Add all grade-point products, divide by total credits, and round."
+  },
+  "n_csx02_e3d848_43f8d7e5_d1": {
+    "nudge": "Think about storing many values under one name and processing them with an index.",
+    "step": "An array and a loop let the same comparison be applied to each entry. Compare that with writing a separate variable and test for every number."
+  },
+  "n_csx02_e3d848_575c90ac_d1": {
+    "nudge": "Distinguish whole-array assignment from operations on individual elements.",
+    "step": "C permits assigning individual elements in a loop. Inspect the choices for an assignment whose left side is an array name itself."
+  },
+  "n_csx02_e3d848_6a226bc6_d1": {
+    "nudge": "Evaluate the assignment to a[1] using the current value of a[0].",
+    "step": "Substitute 15 for a[0] in the expression a[0] + 5, then evaluate what is printed."
+  },
+  "n_csx02_e3d848_6cfc6913_d1": {
+    "nudge": "Multiply the zero-based index by the size of one element.",
+    "step": "The offset of a[7] is $7\\times4$ bytes. Add that offset to the starting address."
+  },
+  "n_csx02_e3d848_738d70dd_d1": {
+    "nudge": "In a partial C initializer, omitted elements have a defined value.",
+    "step": "The last two elements are initialized to zero. Add those to the three explicitly initialized values."
+  },
+  "n_csx02_e3d848_7fc583c3_d1": {
+    "nudge": "The array parameter refers to the caller's elements.",
+    "step": "At index 1 the original value is 2. Apply the function's multiplication to that element and inspect the caller's array."
+  },
+  "n_csx02_e3d848_835938ba_d1": {
+    "nudge": "Ordinary C parameters receive copies of the arguments.",
+    "step": "Trace the swap inside the function, then distinguish its local parameters from the caller's variables."
+  }
+}

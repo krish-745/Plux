@@ -33,7 +33,7 @@ A **trail** is one piece of build work that lives longer than a session (a surve
 - Create: `entire trail create` (it publishes a branch, so confirm with the owner first).
 - See them: `entire trail list --project et/funda`, `entire trail show <n>`.
 - Discuss across sessions: `entire trail comment` (comments are for people). Agent feedback goes in as findings: `entire trail finding`. Keep the trail description current with `entire trail update`, and always give the trail's full URL when you mention it. Pick up someone's work: `entire trail resume` / `entire trail checkout`.
-- **Approval = PS-lead sign-off.** Merges that change what students see need the product lead's approval; architecture changes need the tech lead's (`entire trail approve`).
+- **Approvals and merges follow D008:** who approves, the tech-pm quality gate, and only a PS lead runs `entire trail merge`.
 
 ## Before merging
 
@@ -63,7 +63,7 @@ When the team changes a decision, update the brain with these commands. Always p
 | Are memories still anchored to real sources | `entire brain verify --json` | free |
 | Recurring work worth turning into a skill | `entire brain patterns skills --json` (rebuild first with `entire brain patterns refresh`) | free |
 | Pull durable memories out of recent sessions | `entire brain distill --dry-run --json`, then without `--dry-run` | tokens |
-| Index is stale | `entire brain refresh --agent none` | free |
+| Index is stale | `entire brain refresh` (add `--worktree` to index local, unpushed commits; if the history step fails because a session is live, the docs index is still updated, so re-run later) | free |
 | Something's off | `entire brain status --json`, `entire doctor` | free |
 
 ## Never without asking

@@ -1,0 +1,202 @@
+{
+  "q_csx02_ese_311ef0_1_e": {
+    "nudge": "Count the pointer array and the separately allocated rows.",
+    "step": "The first allocation holds row pointers; each loop iteration allocates a row of doubles. Calculate the requested size or indexing from those allocations."
+  },
+  "q_csx02_ese_311ef0_1_f": {
+    "nudge": "The first preorder item identifies the root.",
+    "step": "Locate that root in the inorder sequence to split left and right subtrees, then repeat recursively with the corresponding preorder portions."
+  },
+  "q_csx02_ese_311ef0_2_h": {
+    "nudge": "Insert at the next available leaf position.",
+    "step": "After each insertion compare the new key with its parent and swap upward until max-heap order holds."
+  },
+  "q_csx02_ese_311ef0_2_i": {
+    "nudge": "Replace the root with the last heap element.",
+    "step": "Remove the last element, move it to the root, and sift it down by comparing with its children."
+  },
+  "q_csx02_ese_311ef0_2_j": {
+    "nudge": "Update balance factors after every insertion.",
+    "step": "Insert each key using BST order. At the first unbalanced ancestor identify whether the case needs a single or double rotation."
+  },
+  "q_csx02_ese_311ef0_3_a": {
+    "nudge": "Save the next link before reversing the current link.",
+    "step": "Track previous, current, and next pointers. Reverse one edge per iteration and return the final previous pointer as the new head."
+  },
+  "q_csx02_ese_311ef0_3_b": {
+    "nudge": "Sorted intervals can be merged in one pass.",
+    "step": "Keep a current interval; if the next interval overlaps, extend its end, otherwise emit the current interval and start another."
+  },
+  "q_csx02_ese_311ef0_4_a": {
+    "nudge": "Handle the null pointer before dereferencing.",
+    "step": "If the supplied node exists, its next field contains the requested address. Consider what to return for an empty input."
+  },
+  "q_csx02_ese_311ef0_4_b": {
+    "nudge": "Find the insertion point and connect the new node.",
+    "step": "Allocate and initialise a node, traverse to the relevant predecessor, and update links. Handle insertion at the head and invalid positions."
+  },
+  "q_csx02_lab2026_dee9fc_1": {
+    "nudge": "Extract digits without changing the original input.",
+    "step": "Use a temporary copy; take the last digit with remainder 10 and remove it with integer division. Accumulate the requested classifications."
+  },
+  "q_csx02_lab2026_dee9fc_2": {
+    "nudge": "Handle February with the full leap-year rule.",
+    "step": "A year is leap if divisible by 400, or divisible by 4 but not 100. Use the month number to select the appropriate day count."
+  },
+  "q_csx02_lab2026_dee9fc_3": {
+    "nudge": "Compute the base fare before applying the category adjustment.",
+    "step": "Multiply distance by the selected class rate, then apply the specified discount or surcharge and format the result."
+  },
+  "q_csx02_lab2026_dee9fc_4": {
+    "nudge": "Generate the chosen sequence term by term.",
+    "step": "Use the menu choice to select the formula and loop over the requested number of terms. Validate the input before generating."
+  },
+  "q_csx02_lab2026_dee9fc_p1": {
+    "nudge": "Compute one product for each table row.",
+    "step": "Loop over the requested multipliers, calculate $M\\times i$, and classify the product using the required conditional expression."
+  },
+  "q_csx02_lab2026_dee9fc_p2": {
+    "nudge": "Select the operation and handle invalid arithmetic.",
+    "step": "Use a switch on the operator. Check a zero divisor before division or remainder and use an appropriate numeric type for the output."
+  },
+  "q_csx02_lab2026_dee9fc_p3": {
+    "nudge": "Compare candidates pairwise with ternary expressions.",
+    "step": "First select the larger of two inputs, then compare that result with the third; use the analogous approach for the minimum."
+  },
+  "q_csx02_mse2011_880be0_1": {
+    "nudge": "Check the language rules behind each statement.",
+    "step": "Consider whether function names can have multiple signatures in the specified language and whether the other claim follows from its type rules."
+  },
+  "q_csx02_mse2011_880be0_10": {
+    "nudge": "Pay attention to unsigned conversion and integer width.",
+    "step": "Assigning a negative value to an unsigned type reduces it modulo one more than its maximum. Trace the operations using the actual declared types."
+  },
+  "q_csx02_mse2011_880be0_11": {
+    "nudge": "A static local array persists across calls.",
+    "step": "Trace which call returns the same buffer and the order in which subsequent copies overwrite its contents."
+  },
+  "q_csx02_mse2011_880be0_12": {
+    "nudge": "Trace pointer increments and the terminating character.",
+    "step": "Follow the copy loop one character at a time, including the null terminator, and determine which address is ultimately printed."
+  },
+  "q_csx02_mse2011_880be0_13": {
+    "nudge": "Separate old values from post-incremented values.",
+    "step": "For each expression note the value yielded by $x++$ and the later stored value. Check whether any modification and access are unsequenced."
+  },
+  "q_csx02_mse2011_880be0_14": {
+    "nudge": "Apply shifts to the binary representation.",
+    "step": "For the positive value shown, compare left shift with multiplication by a power of two and right shift with integer division."
+  },
+  "q_csx02_mse2011_880be0_15": {
+    "nudge": "Expand the macro text before tracing.",
+    "step": "Substitute the arguments into each statement, then update the two variables sequentially. Check the context for macro-expansion pitfalls."
+  },
+  "q_csx02_mse2011_880be0_16": {
+    "nudge": "Distinguish changing a pointer from changing its target.",
+    "step": "The dereference is incremented. Check whether modifying a string literal is defined in C before predicting output."
+  },
+  "q_csx02_mse2011_880be0_17": {
+    "nudge": "An array name is not an assignable pointer variable.",
+    "step": "Inspect the assignment between the two arrays. Consider a string-copy operation if copying contents is intended."
+  },
+  "q_csx02_mse2011_880be0_18": {
+    "nudge": "Check syntax before following the loop.",
+    "step": "A C for statement requires two semicolons in its control clauses. Inspect the rest of the code for further syntax errors."
+  },
+  "q_csx02_mse2011_880be0_19": {
+    "nudge": "An octal escape consumes up to three octal digits.",
+    "step": "Parse the backslash escape first, then treat the remaining characters and newline separately."
+  },
+  "q_csx02_mse2011_880be0_2": {
+    "nudge": "Consider how an array argument is passed to a function.",
+    "step": "The function receives a pointer to the first element, so distinguish changing an element from reassigning the local pointer."
+  },
+  "q_csx02_mse2011_880be0_20": {
+    "nudge": "C identifiers are case-sensitive.",
+    "step": "Compare the spelling of the loop variable declaration with its uses before attempting to execute the program."
+  },
+  "q_csx02_mse2011_880be0_21": {
+    "nudge": "In a do-while loop, continue goes to the condition.",
+    "step": "Trace the first iteration and determine whether the condition permits another one after continue."
+  },
+  "q_csx02_mse2011_880be0_22": {
+    "nudge": "Input functions need a destination address.",
+    "step": "Check the argument passed to scanf against its conversion specifier, then inspect the subsequent output statement."
+  },
+  "q_csx02_mse2011_880be0_23": {
+    "nudge": "The conditional operator requires expressions.",
+    "step": "Check whether return statements are valid operands of $?:$; consider returning the conditional expression instead."
+  },
+  "q_csx02_mse2011_880be0_24": {
+    "nudge": "Trace the loop control clauses and their punctuation.",
+    "step": "A for loop has initialisation, condition, and update separated by semicolons. Determine how the intended decrement affects termination."
+  },
+  "q_csx02_mse2011_880be0_25": {
+    "nudge": "The pointer star belongs to an individual declarator.",
+    "step": "In a comma-separated declaration inspect the type of each name separately before following pointer operations."
+  },
+  "q_csx02_mse2011_880be0_26": {
+    "nudge": "A do-while executes its body before testing.",
+    "step": "Track the old value used by the post-decrement condition and the value stored afterward on each pass."
+  },
+  "q_csx02_mse2011_880be0_27": {
+    "nudge": "Check short-circuit evaluation.",
+    "step": "Evaluate the left side of $&&$ first. If false, the right side is skipped; track any prefix increment that already happened."
+  },
+  "q_csx02_mse2011_880be0_28": {
+    "nudge": "Compare the loop bounds with allocated array indices.",
+    "step": "An array with 15 elements has indices 0 through 14. Inspect the second loop and its index expression."
+  },
+  "q_csx02_mse2011_880be0_29": {
+    "nudge": "Expand the macro before checking the assignment.",
+    "step": "After preprocessing, inspect whether the left operand of the assignment is a modifiable lvalue."
+  },
+  "q_csx02_mse2011_880be0_3": {
+    "nudge": "A perfect number equals the sum of its proper positive divisors.",
+    "step": "Loop from 1 up to but excluding $n$, add values dividing $n$ evenly, and compare the sum with $n$."
+  },
+  "q_csx02_mse2011_880be0_30": {
+    "nudge": "Check names and declarations before tracing recursion.",
+    "step": "Compare the function parameter name with the variables used inside its body and verify that each is declared."
+  },
+  "q_csx02_mse2011_880be0_31": {
+    "nudge": "Conversions and character representation can be implementation-dependent.",
+    "step": "Inspect the destination type and its range for each assignment. Check the format specifiers and do not assume a particular signed-char representation without support."
+  },
+  "q_csx02_mse2011_880be0_4": {
+    "nudge": "Keep a compacted prefix of unique elements.",
+    "step": "For each input value, search the retained prefix. Append it only if it has not appeared, and return the new length."
+  },
+  "q_csx02_mse2011_880be0_6": {
+    "nudge": "Operator precedence matters for pointers and pointed-to values.",
+    "step": "Parenthesise each increment and dereference, then track the string-pointer array and character offsets after each statement."
+  },
+  "q_csx02_mse2011_880be0_7": {
+    "nudge": "Check switch-label syntax before tracing control flow.",
+    "step": "Each case and default label needs a colon. Inspect the printed code for the required punctuation."
+  },
+  "q_csx02_mse2011_880be0_8": {
+    "nudge": "Check the program for compile errors before evaluating expressions.",
+    "step": "Inspect declarations, operators, and format strings. Where the text is ambiguous, distinguish a syntax error from implementation-dependent behaviour."
+  },
+  "q_csx02_mse2011_880be0_9": {
+    "nudge": "An array object cannot be assigned a new address.",
+    "step": "Identify the declared type of $a$, then inspect the later assignment from malloc. Consider a pointer variable if dynamic allocation is intended."
+  },
+  "q_csx02_mse_9fcfe4_1": {
+    "nudge": "Use a common denominator for addition and subtraction.",
+    "step": "Write the sum as $(ad+bc)/(bd)$ and derive the difference similarly. Apply the requested reduction or formatting afterward."
+  },
+  "q_csx02_mse_9fcfe4_2": {
+    "nudge": "Track how array indices map into the matrix.",
+    "step": "If each row repeats the input array, the element at a column comes from the corresponding array index. Use loops within the stated bounds."
+  },
+  "q_csx02_mse_e20239_1": {
+    "nudge": "Check the function return type before tracing assignment.",
+    "step": "A call declared to return void produces no value for the right-hand side of an assignment."
+  },
+  "q_csx02_mse_e20239_10": {
+    "nudge": "Evaluate nested calls from the innermost expression outward.",
+    "step": "Trace the argument and return value of each call, while checking whether modifications of the same variable are properly sequenced in C."
+  }
+}

@@ -1,0 +1,202 @@
+{
+ "g_mental_maths_0084": {
+  "nudge": "Subtracting a whole number changes only the units part, so check where the decimal point sits.",
+  "step": "Write 2.00 as 2.0 and line up the decimal points. Subtract the whole-number part first, starting with the units digit of 3.2."
+ },
+ "g_mental_maths_0085": {
+  "nudge": "Write 1.50 with the same number of decimal places as 3.3 before you subtract.",
+  "step": "Write 1.50 as 1.5. Subtract the whole numbers 3 and 1 first. Then handle the tenths digits."
+ },
+ "g_mental_maths_0086": {
+  "nudge": "Line up the hundredths by padding 3.7 with a zero.",
+  "step": "Write 3.7 as 3.70. Subtract the hundredths digits first. Since 0 is smaller than 5, you will need to borrow one tenth."
+ },
+ "g_mental_maths_0087": {
+  "nudge": "Subtracting a whole number touches only the units column.",
+  "step": "Subtract 1 from the units digit 4 first. The decimal part stays as it is."
+ },
+ "g_mental_maths_0088": {
+  "nudge": "Pad 4.4 to two decimal places before subtracting.",
+  "step": "Write 4.4 as 4.40. Subtract the hundredths first, then the tenths, then the units."
+ },
+ "g_mental_maths_0089": {
+  "nudge": "Only the units column changes when you subtract a whole number.",
+  "step": "Take 1 from the units digit 4. Keep the tenths digit 5 unchanged."
+ },
+ "g_mental_maths_0090": {
+  "nudge": "Pad 4.8 to two decimals so the hundredths line up.",
+  "step": "Write 4.8 as 4.80. Subtract the hundredths first. Since 0 is smaller than 5, borrow one tenth from the 8."
+ },
+ "g_mental_maths_0091": {
+  "nudge": "Pad 1.50 so its tenths line up with 5.3.",
+  "step": "Write 1.50 as 1.5. Subtract the units first, then subtract the tenths."
+ },
+ "g_mental_maths_0092": {
+  "nudge": "Pad to two decimal places so the subtraction runs in the hundredths column first.",
+  "step": "Write 5.4 as 5.40. Start in the hundredths column and borrow from the tenths if you need to."
+ },
+ "g_mental_maths_0093": {
+  "nudge": "Subtract a whole number from the units digit only.",
+  "step": "Take 1 from the units digit 5. The tenths digit 9 stays unchanged."
+ },
+ "g_mental_maths_0094": {
+  "nudge": "6.0 has no hundredths yet, so give it some before subtracting.",
+  "step": "Write 6.0 as 6.00. Borrow from the units to get the hundredths and tenths, then subtract."
+ },
+ "g_mental_maths_0095": {
+  "nudge": "Subtracting 2.00 changes only the whole-number part.",
+  "step": "Subtract 2 from the units digit 6. Keep the decimal part .5 unchanged."
+ },
+ "g_mental_maths_0096": {
+  "nudge": "Pad 1.50 so the tenths line up.",
+  "step": "Write 1.50 as 1.5. Subtract the units first: 6 minus 1. Then take the tenths: 8 minus 5."
+ },
+ "g_mental_maths_0097": {
+  "nudge": "Pad 7.1 to two decimal places before subtracting.",
+  "step": "Write 7.1 as 7.10. Subtract the hundredths first, borrowing from the tenths if you need to."
+ },
+ "g_mental_maths_0098": {
+  "nudge": "Pad 1.50 so the tenths line up with 7.3.",
+  "step": "Write 1.50 as 1.5. Subtract the units first: 7 minus 1. Then subtract the tenths digits."
+ },
+ "g_mental_maths_0099": {
+  "nudge": "Check whether the decimal parts cancel before you subtract.",
+  "step": "Write 0.50 as 0.5. The tenths digits are equal, so the decimal parts cancel. Only the units column is left to work out."
+ },
+ "g_mental_maths_0100": {
+  "nudge": "Pad 7.9 to two decimal places so every column lines up.",
+  "step": "Write 7.9 as 7.90. Subtract the hundredths first, then the tenths with a borrow, then the units."
+ },
+ "g_mental_maths_0101": {
+  "nudge": "20% is one fifth, so think of dividing by 5 once you know the total.",
+  "step": "Add 22 and 2 first. Then find one fifth of that total by dividing by 5."
+ },
+ "g_mental_maths_0102": {
+  "nudge": "60% is six tenths. Work out the bracket before you take the percentage.",
+  "step": "Add 26 and 6 first. Then find one tenth of that total and multiply by 6."
+ },
+ "g_mental_maths_0103": {
+  "nudge": "50% is half, so halve the bracket once you have added it up.",
+  "step": "Add 27 and 5 first. Then halve the total."
+ },
+ "g_mental_maths_0104": {
+  "nudge": "70% is seven tenths. Add the bracket before you take the percentage.",
+  "step": "Add 31 and 7 to get the total. Find one tenth of that total, then multiply by 7."
+ },
+ "g_mental_maths_0105": {
+  "nudge": "60% is six tenths, so start with one tenth of the bracket.",
+  "step": "Add 35 and 6 first. Find one tenth of that total."
+ },
+ "g_mental_maths_0106": {
+  "nudge": "Use 10% of the bracket, then scale it up.",
+  "step": "Add 38 and 7 to get the total. Find one tenth of that total, then multiply by 7 to finish."
+ },
+ "g_mental_maths_0107": {
+  "nudge": "40% is four tenths, so start with one tenth.",
+  "step": "Add 41 and 4 first. Then find one tenth of the total and multiply by 4."
+ },
+ "g_mental_maths_0108": {
+  "nudge": "60% is six tenths. The bracket adds up to a round number.",
+  "step": "Add 44 and 6 first. Then take one tenth of that total and multiply by 6."
+ },
+ "g_mental_maths_0109": {
+  "nudge": "80% is eight tenths. Add the bracket before taking the percentage.",
+  "step": "Add 46 and 8. Find one tenth of that total and multiply by 8."
+ },
+ "g_mental_maths_0110": {
+  "nudge": "30% is three tenths, so find one tenth of the bracket first.",
+  "step": "Add 50 and 3 first. Find one tenth of 53 and multiply by 3."
+ },
+ "g_mental_maths_0111": {
+  "nudge": "Half of a bracket: add up the bracket first, then halve it.",
+  "step": "Add 51 and 5 first, then halve the result."
+ },
+ "g_mental_maths_0112": {
+  "nudge": "70% is seven tenths, so start with one tenth.",
+  "step": "Add 56 and 7. Find one tenth of that total and multiply by 7."
+ },
+ "g_mental_maths_0113": {
+  "nudge": "50% is half. Add the bracket first.",
+  "step": "Add 57 and 5 first, then halve the total."
+ },
+ "g_mental_maths_0114": {
+  "nudge": "90% is nine tenths, so start with one tenth of the bracket.",
+  "step": "Add 60 and 9. Find one tenth of that total, then multiply by 9."
+ },
+ "g_mental_maths_0115": {
+  "nudge": "80% is eight tenths. Add the bracket before taking the percentage.",
+  "step": "Add 64 and 8 to get the total. Then find one tenth and multiply by 8."
+ },
+ "g_mental_maths_0116": {
+  "nudge": "Add the bracket first, then take eight tenths of it.",
+  "step": "Add 66 and 8. Find one tenth of the total, then multiply by 8."
+ },
+ "g_mental_maths_0117": {
+  "nudge": "Add the bracket first, then take 80% of the result.",
+  "step": "Add 71 and 8. Find one tenth of that total and multiply by 8."
+ },
+ "g_mental_maths_0118": {
+  "nudge": "20% is one fifth, so think about dividing by 5.",
+  "step": "Add 74 and 2 first. Then divide that total by 5."
+ },
+ "g_mental_maths_0119": {
+  "nudge": "90% is nine tenths. Add the bracket first.",
+  "step": "Add 75 and 9. Find one tenth of the total and multiply by 9."
+ },
+ "g_mental_maths_0120": {
+  "nudge": "60% is six tenths, so start with one tenth of the bracket.",
+  "step": "Add 78 and 6 first. Find one tenth of that total, then multiply by 6."
+ },
+ "g_mental_maths_sprint_0001": {
+  "nudge": "Subtract 7 in two steps, using a round ten as the stopping point.",
+  "step": "Take 6 from 26 to reach a round ten. Then take the last 1 from that round number."
+ },
+ "g_mental_maths_sprint_0002": {
+  "nudge": "Find how far 28 is from the next multiple of ten, then compare with the 2 you add.",
+  "step": "Look at 28 and find the next multiple of ten above it. Then check how much of the 2 is still left to add after that."
+ },
+ "g_mental_maths_sprint_0003": {
+  "nudge": "Subtract 5 by first going down to a round ten.",
+  "step": "Take 2 from 32 to reach 30. Then subtract the rest of the 5 from 30."
+ },
+ "g_mental_maths_sprint_0004": {
+  "nudge": "Adding 5 to a number that ends in 5 may carry into the tens.",
+  "step": "Add 5 to the units digit 5 and see whether it carries into the tens column."
+ },
+ "g_mental_maths_sprint_0005": {
+  "nudge": "Adding 5 is easiest in two steps, going through the next ten.",
+  "step": "Take 4 from 41 first to reach 45. Then add the last 1."
+ },
+ "g_mental_maths_sprint_0006": {
+  "nudge": "Subtracting 9 is the same as subtracting 10 and then adding 1 back.",
+  "step": "Subtract 10 from 43 first, then add 1 back to the result."
+ },
+ "g_mental_maths_sprint_0007": {
+  "nudge": "Add 5 to reach a round ten, then finish with what is left.",
+  "step": "Add 5 to 45 to reach 50. Then add the last 1 of the 6."
+ },
+ "g_mental_maths_sprint_0008": {
+  "nudge": "Subtract from the units digit, which is close to 10.",
+  "step": "Subtract 4 from the units digit 8. Keep the tens digit 4 unchanged."
+ },
+ "g_mental_maths_sprint_0009": {
+  "nudge": "Take 6 first to reach a round ten.",
+  "step": "Take 6 from 56 to reach 50. Then take the last 1 from 50."
+ },
+ "g_mental_maths_sprint_0010": {
+  "nudge": "Adding 9 is adding 10 and then subtracting 1.",
+  "step": "Add 10 to 57 first, then take 1 away from the result."
+ },
+ "g_mental_maths_sprint_0011": {
+  "nudge": "The ones digit 1 is too small for a direct subtraction of 5.",
+  "step": "Take 1 from 61 to reach 60. Then take the remaining 4 from 60."
+ },
+ "g_mental_maths_sprint_0012": {
+  "nudge": "Add 8 by bridging the next ten.",
+  "step": "Add 5 to 65 to reach 70. Then add the remaining 3."
+ },
+ "g_mental_maths_sprint_0013": {
+  "nudge": "69 is one short of 70, so a round-up trick helps.",
+  "step": "Add 1 to 69 to reach 70. Then add the remaining 7 to that round number."
+ }
+}

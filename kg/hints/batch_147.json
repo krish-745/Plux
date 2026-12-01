@@ -1,0 +1,162 @@
+{
+ "g_ai_numeric2_0001": {
+  "nudge": "Mean imputation replaces missing entries with the average of the observed values.",
+  "step": "Ignore the None entries, sum the remaining numbers, and divide by how many observed values there are."
+ },
+ "g_ai_numeric2_0002": {
+  "nudge": "Mean imputation replaces missing entries with the average of the observed values.",
+  "step": "Ignore the None entries, sum the remaining numbers, and divide by how many observed values there are."
+ },
+ "g_ai_numeric2_0003": {
+  "nudge": "dropna(thresh=k) keeps only rows that have at least k non-missing values.",
+  "step": "Count the non-None entries in each row and count how many rows meet or exceed thresh."
+ },
+ "g_ai_numeric2_0004": {
+  "nudge": "dropna(thresh=k) keeps only rows that have at least k non-missing values.",
+  "step": "Count the non-None entries in each row and count how many rows meet or exceed thresh."
+ },
+ "g_ai_numeric2_0005": {
+  "nudge": "Group-wise mean imputation fills a missing entry using only the observed values from its own group.",
+  "step": "Compute the mean of group A's observed values, substitute it for the missing entry, then average all five values."
+ },
+ "g_ai_numeric2_0006": {
+  "nudge": "Group-wise mean imputation fills a missing entry using only the observed values from its own group.",
+  "step": "Compute the mean of group A's observed values, substitute it for the missing entry, then average all five values."
+ },
+ "g_ai_numeric2_0007": {
+  "nudge": "Grid search evaluates the Cartesian product of all hyperparameter lists across every CV fold.",
+  "step": "Multiply the number of choices for each hyperparameter together, then multiply by the number of CV folds."
+ },
+ "g_ai_numeric2_0008": {
+  "nudge": "Grid search evaluates the Cartesian product of all hyperparameter lists across every CV fold.",
+  "step": "Multiply the number of choices for each hyperparameter together, then multiply by the number of CV folds."
+ },
+ "g_ai_numeric2_0009": {
+  "nudge": "The probability of at least one hit in independent trials is 1 minus the probability that all trials miss.",
+  "step": "Compute (1 - q)^N for all N trials missing the target region, then subtract from 1."
+ },
+ "g_ai_numeric2_0010": {
+  "nudge": "The probability of at least one hit in independent trials is 1 minus the probability that all trials miss.",
+  "step": "Compute (1 - q)^N for all N trials missing the target region, then subtract from 1."
+ },
+ "g_ai_numeric2_0011": {
+  "nudge": "Successive halving trains all configs briefly, then repeatedly promotes a fraction for longer budgets.",
+  "step": "Multiply configs by epochs for each of the three rungs separately, then sum the three products."
+ },
+ "g_ai_numeric2_0012": {
+  "nudge": "Successive halving trains all configs briefly, then repeatedly promotes a fraction for longer budgets.",
+  "step": "Multiply configs by epochs for each of the three rungs separately, then sum the three products."
+ },
+ "g_ai_numeric2_0013": {
+  "nudge": "Gradient descent updates a parameter by subtracting the learning rate times the derivative.",
+  "step": "Differentiate f(x) to get 2*a*x + b, evaluate at x_0, multiply by eta, and subtract from x_0."
+ },
+ "g_ai_numeric2_0014": {
+  "nudge": "Gradient descent updates a parameter by subtracting the learning rate times the derivative.",
+  "step": "Differentiate f(x) to get 2*a*x + b, evaluate at x_0, multiply by eta, and subtract from x_0."
+ },
+ "g_ai_numeric2_0015": {
+  "nudge": "For squared error (wx + b - y)^2, the gradient with respect to w is 2*(wx + b - y)*x.",
+  "step": "Compute the prediction error (w_0*x + b_0 - y), multiply by 2*x*eta, and subtract from w_0."
+ },
+ "g_ai_numeric2_0016": {
+  "nudge": "For squared error (wx + b - y)^2, the gradient with respect to w is 2*(wx + b - y)*x.",
+  "step": "Compute the prediction error (w_0*x + b_0 - y), multiply by 2*x*eta, and subtract from w_0."
+ },
+ "g_ai_numeric2_0017": {
+  "nudge": "Multi-step gradient descent recomputes the gradient at each new iterate before taking the next step.",
+  "step": "Compute x_1 = x_0 - eta*(a*x_0 + b), then evaluate the gradient at x_1 to take the step to x_2."
+ },
+ "g_ai_numeric2_0018": {
+  "nudge": "Multi-step gradient descent recomputes the gradient at each new iterate before taking the next step.",
+  "step": "Compute x_1 = x_0 - eta*(a*x_0 + b), then evaluate the gradient at x_1 to take the step to x_2."
+ },
+ "g_ai_numeric2_0019": {
+  "nudge": "Arithmetic intensity is the ratio of floating-point operations to bytes transferred.",
+  "step": "Divide total GFLOPs by total GB transferred to obtain FLOPs per byte."
+ },
+ "g_ai_numeric2_0020": {
+  "nudge": "Arithmetic intensity is the ratio of floating-point operations to bytes transferred.",
+  "step": "Divide total GFLOPs by total GB transferred to obtain FLOPs per byte."
+ },
+ "g_ai_numeric2_0021": {
+  "nudge": "Model FLOPs Utilization (MFU) expresses achieved throughput as a percentage of hardware peak throughput.",
+  "step": "Divide achieved TFLOPS/s by peak TFLOPS/s and multiply by 100."
+ },
+ "g_ai_numeric2_0022": {
+  "nudge": "Model FLOPs Utilization (MFU) expresses achieved throughput as a percentage of hardware peak throughput.",
+  "step": "Divide achieved TFLOPS/s by peak TFLOPS/s and multiply by 100."
+ },
+ "g_ai_numeric2_0023": {
+  "nudge": "The roofline model caps attainable performance at the minimum of peak compute and bandwidth times arithmetic intensity.",
+  "step": "Multiply memory bandwidth by arithmetic intensity, then take the smaller of that product and peak compute."
+ },
+ "g_ai_numeric2_0024": {
+  "nudge": "The roofline model caps attainable performance at the minimum of peak compute and bandwidth times arithmetic intensity.",
+  "step": "Multiply memory bandwidth by arithmetic intensity, then take the smaller of that product and peak compute."
+ },
+ "g_ai_numeric2_0025": {
+  "nudge": "In PyTorch, view(k, -1) preserves total element count and infers the -1 dimension by division.",
+  "step": "Multiply all four original shape dimensions to get total elements, then divide by the specified first dimension."
+ },
+ "g_ai_numeric2_0026": {
+  "nudge": "In PyTorch, view(k, -1) preserves total element count and infers the -1 dimension by division.",
+  "step": "Multiply all four original shape dimensions to get total elements, then divide by the specified first dimension."
+ },
+ "g_ai_numeric2_0027": {
+  "nudge": "nn.Linear(in_features, out_features) has in_features * out_features weights plus out_features biases if bias=True.",
+  "step": "Multiply d_in by d_out, and add d_out only if bias is True."
+ },
+ "g_ai_numeric2_0028": {
+  "nudge": "nn.Linear(in_features, out_features) has in_features * out_features weights plus out_features biases if bias=True.",
+  "step": "Multiply d_in by d_out, and add d_out only if bias is True."
+ },
+ "g_ai_numeric2_0029": {
+  "nudge": "PyTorch accumulates gradients in .grad across multiple backward() calls unless zero_grad() is called.",
+  "step": "Compute the derivative of each loss term with respect to x and sum both contributions."
+ },
+ "g_ai_numeric2_0030": {
+  "nudge": "PyTorch accumulates gradients in .grad across multiple backward() calls unless zero_grad() is called.",
+  "step": "Compute the derivative of each loss term with respect to x and sum both contributions."
+ },
+ "g_ai_numeric2_0031": {
+  "nudge": "Without gradient accumulation, DDP global batch size equals per-GPU batch size times the number of GPUs.",
+  "step": "Multiply the local batch size by world_size (number of GPUs)."
+ },
+ "g_ai_numeric2_0032": {
+  "nudge": "Without gradient accumulation, DDP global batch size equals per-GPU batch size times the number of GPUs.",
+  "step": "Multiply the local batch size by world_size (number of GPUs)."
+ },
+ "g_ai_numeric2_0033": {
+  "nudge": "Ring-AllReduce sends 2*(N-1)/N times the tensor size per GPU across its reduce-scatter and all-gather phases.",
+  "step": "Multiply 2*(N - 1)/N by the gradient tensor size in MB."
+ },
+ "g_ai_numeric2_0034": {
+  "nudge": "Ring-AllReduce sends 2*(N-1)/N times the tensor size per GPU across its reduce-scatter and all-gather phases.",
+  "step": "Multiply 2*(N - 1)/N by the gradient tensor size in MB."
+ },
+ "g_ai_numeric2_0035": {
+  "nudge": "Gradient accumulation amortizes one AllReduce communication cost across k compute micro-batches.",
+  "step": "Compute total time k*t_comp + t_comm for one optimizer step, then divide by k."
+ },
+ "g_ai_numeric2_0036": {
+  "nudge": "Gradient accumulation amortizes one AllReduce communication cost across k compute micro-batches.",
+  "step": "Compute total time k*t_comp + t_comm for one optimizer step, then divide by k."
+ },
+ "g_ai_numeric2_0037": {
+  "nudge": "In k-fold cross-validation, each fold trains on (k - 1)/k of the dataset.",
+  "step": "Divide N by k to find one fold's size, then subtract that from N."
+ },
+ "g_ai_numeric2_0038": {
+  "nudge": "In k-fold cross-validation, each fold trains on (k - 1)/k of the dataset.",
+  "step": "Divide N by k to find one fold's size, then subtract that from N."
+ },
+ "g_ai_numeric2_0039": {
+  "nudge": "Stratified k-fold cross-validation preserves the class ratio by splitting positives evenly across folds.",
+  "step": "Divide the total number of positive examples by the number of folds."
+ },
+ "g_ai_numeric2_0040": {
+  "nudge": "Stratified k-fold cross-validation preserves the class ratio by splitting positives evenly across folds.",
+  "step": "Divide the total number of positive examples by the number of folds."
+ }
+}

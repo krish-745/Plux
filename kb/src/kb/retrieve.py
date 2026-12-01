@@ -194,10 +194,11 @@ def rrf(lists: list[list[str]], k: int = RRF_K) -> list[tuple[str, float]]:
 
 
 def question_vector(text: str):
-    """(model, vector) for the question, or None: no model set, no vectors loaded for it yet, or the call failed."""
+    """(model, vector) for the question, or None: no model set, no vectors loaded for it yet or still being made, or
+    the call failed."""
     from kb import vectors
     model = vectors.model_key()
-    if not model:
+    if not model or model in vectors.building:
         return None
     with db.cursor() as cur:
         cur.execute("SELECT EXISTS (SELECT 1 FROM kg_vectors WHERE model = %s) AS x", (model,))
@@ -207,7 +208,7 @@ def question_vector(text: str):
 
 
 def _vector_ids(cur, qv, graphs, kinds, n=POOL, within=None) -> list[str]:
-    if qv is None:
+    if not qv:
         return []
     model, vec = qv
     cur.execute(
@@ -221,7 +222,7 @@ def _vector_ids(cur, qv, graphs, kinds, n=POOL, within=None) -> list[str]:
 def _part_note_ids(cur, qv, graphs, n=POOL, within=None) -> list[str]:
     """Notes ordered by their best part's distance to the question (kg_part_vectors, migration 014). A long note is
     found by the piece that answers; notes without parts are only in the other lists."""
-    if qv is None:
+    if not qv:  # None or False: no question vector
         return []
     model, vec = qv
     cur.execute(
@@ -246,35 +247,42 @@ WHERE r.v @@ q.q ORDER BY rank DESC, r.level DESC, r.item_id LIMIT %(k)s"""
 
 
 def find_nodes(graph: str | list[str], text: str, limit: int = 10, config: str | None = None, mode: str | None = None,
-               k: int = RRF_K, qv=None) -> list[dict]:
+               k: int = RRF_K, qv=None, lists: bool = False) -> list[dict] | dict:
     """Courses/areas (level 1), topics (2) and skills (3) matching the text, one ranked list, so a student never picks a
     level. Word match (find_nodes' weighted rows) and vector match over the same rows, fused by RRF; with no vectors the
-    rank is the word rank. Each row: id, level, kind, graph, name, rank. `graph` may be a list (R1): rows merge by rank."""
-    if isinstance(graph, (list, tuple)):
-        qv = qv if qv is not None else question_vector(text or "")
+    rank is the word rank. Each row: id, level, kind, graph, name, rank. `graph` may be a list (R1): rows merge by rank.
+    qv: the question's vector; None embeds it here, False searches by words only.
+    lists=True returns {hits, words, vec}, the two ranked id lists beside the fused rows, for a caller that fuses a
+    third one (kb.ground); a list of graphs is then searched as one set, so ranks run across them."""
+    if qv is None:
+        qv = question_vector(text or "") or False  # once: a failed call is not retried per graph
+    if isinstance(graph, (list, tuple)) and not lists:
         return merge([find_nodes(g, text, limit, config, mode, k, qv) for g in graph], limit)
     config, mode = config or FTS_CONFIG, mode or FTS_MODE
     if config not in ("english", "simple"):
         raise ValueError(config)
-    graphs = list(visible(graph))
+    graphs = list(dict.fromkeys(v for g in ([graph] if isinstance(graph, str) else graph) for v in visible(g)))
     q = _tsquery(text or "", mode)
-    qv = qv if qv is not None else question_vector(text or "")
     with db.cursor() as cur:
         words = []
         if q:
             cur.execute(_NODE_WORDS.format(cfg=config, rank=NODE_RANK, c="ctx"), {"g": graphs, "q": q, "k": POOL})
             words = [(r["id"], float(r["rank"])) for r in cur.fetchall()]
         vec = _vector_ids(cur, qv, graphs, ("skill", "topic", "course", "area"))
-        if vec:
-            fused = rrf([[i for i, _ in words], vec], k)[:limit]
-        else:
-            fused = words[:limit]
-        if not fused:
-            return []
+    word_ids = [i for i, _ in words]
+    hits = node_rows((rrf([word_ids, vec], k) if vec else words)[:limit])
+    return {"hits": hits, "words": word_ids, "vec": vec} if lists else hits
+
+
+def node_rows(scored: list[tuple[str, float]]) -> list[dict]:
+    """find_nodes rows for (id, rank) pairs, in their order; an id that is not a course, topic or skill is left out."""
+    if not scored:
+        return []
+    with db.cursor() as cur:
         cur.execute("SELECT item_id AS id, level, kind, graph, name FROM kg_search_rows "
-                    "WHERE level IS NOT NULL AND item_id = ANY(%s)", ([i for i, _ in fused],))
+                    "WHERE level IS NOT NULL AND item_id = ANY(%s)", ([i for i, _ in scored],))
         info = {r["id"]: dict(r) for r in cur.fetchall()}
-    return [{**info[i], "rank": sc} for i, sc in fused if i in info]
+    return [{**info[i], "rank": sc} for i, sc in scored if i in info]
 
 
 def skills_under(graph: str | list[str], node: str) -> list[str]:
@@ -295,7 +303,11 @@ def resolve(graph: str | list[str], text: str, limit: int = 20, qv=None, k: int 
     """What the student's words name, at any level, and the skills it stands for: {id, level, kind, graph, name, rank,
     skills}. A skill stands for itself; a topic or course for the skills under it, the ones the search also found
     first, then the rest in id order. None when nothing matches."""
-    hits = find_nodes(graph, text, POOL, k=k, qv=qv)
+    return resolve_hits(graph, find_nodes(graph, text, POOL, k=k, qv=qv), limit)
+
+
+def resolve_hits(graph: str | list[str], hits: list[dict], limit: int = 20) -> dict | None:
+    """resolve, from find_nodes rows already in hand: the first row and the skills it stands for."""
     if not hits:
         return None
     top = hits[0]
@@ -351,7 +363,8 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
     5. An empty scope falls back to the whole of the visible graphs.
     `qv` is a (model, vector) the caller already has for this text (the turn's one embedding); without it, it's made here."""
     graphs = list(dict.fromkeys(g for x in ([graph] if isinstance(graph, str) else graph) for g in visible(x)))
-    qv = qv if qv is not None else question_vector(text or "")
+    if qv is None:  # False: already tried, words only (no second call)
+        qv = question_vector(text or "") or False
     q = _tsquery(text or "", FTS_MODE)
     with db.cursor() as cur:
         if skills is None:

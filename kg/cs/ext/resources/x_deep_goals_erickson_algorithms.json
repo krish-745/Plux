@@ -1,0 +1,102 @@
+{
+ "course": {
+  "id": "x_deep_goals_erickson_algorithms",
+  "name": "Algorithms",
+  "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+  "licence": "book CC BY 4.0; lecture notes CC BY-NC-SA 4.0"
+ },
+ "resources": [
+  {
+   "id": "x_r_deep_goals_erickson_algorithms_text",
+   "title": "Algorithms textbook",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+   "licence": "CC BY 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.5
+    },
+    {
+     "skill": "dp_principles",
+     "w": 0.25
+    },
+    {
+     "skill": "greedy_choice_property",
+     "w": 0.15
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": false,
+   "as_of": "2026-11-30",
+   "source_key": "erickson_algorithms",
+   "sha256": "00295b82ff725c52a71351a0bb1ee1bdb1584e594a62395d3fb382aefd0f4d42",
+   "corpus_path": "erickson_algorithms/book/Algorithms-JeffE.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_erickson_algorithms_03_treaps",
+   "title": "Randomized search trees",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "bst_search_insert",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "erickson_algorithms",
+   "sha256": "311b27ee4f72922e1c14ad8e97f5e29dca569c16b35f6b36d5290bf6e1b5870c",
+   "corpus_path": "erickson_algorithms/notes/03-treaps.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_erickson_algorithms_05_hashing",
+   "title": "Hashing",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "hash_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_hashmap_hashset",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "erickson_algorithms",
+   "sha256": "dfa2b4c169b9ada0e76796acb219e4cc56e7f4b8f764952b41ab7ea6e8b6461c",
+   "corpus_path": "erickson_algorithms/notes/05-hashing.pdf"
+  }
+ ]
+}

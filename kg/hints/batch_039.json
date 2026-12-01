@@ -1,0 +1,202 @@
+{
+ "q_csx06_quiz2025_dff399_25": {
+  "nudge": "Think about how the interval changes on each pass of the loop.",
+  "step": "Check which bug stops the interval from shrinking on each pass. Rule out the choice about recursion, since the loop form is not what breaks the invariant."
+ },
+ "q_csx06_quiz2025_dff399_3": {
+  "nudge": "Think about what a loop invariant is used for.",
+  "step": "Recall the three steps used to prove an invariant. Rule out the choices about speed or comparisons, since an invariant is a proof device."
+ },
+ "q_csx06_quiz2025_dff399_4": {
+  "nudge": "Recall the standard rules for combining big-theta bounds.",
+  "step": "Think about what happens when two bounded functions are added, and why the bound is their maximum. Rule out the choices that do not name an operation on sums."
+ },
+ "q_csx06_quiz2025_dff399_8": {
+  "nudge": "Think about how the keys divide the range of an internal node.",
+  "step": "A node with k keys splits its range into intervals, so count the intervals and their child subtrees. Rule out m, which is the maximum allowed, not the count for a node with k keys."
+ },
+ "q_csx07_ese2012_8c9e04_1": {
+  "nudge": "Think about converting a count of ticks into hours, minutes and seconds.",
+  "step": "Divide the tick count by the ticks per second, then split the seconds into hours, minutes and seconds with division and remainders. State the word size assumption you use."
+ },
+ "q_csx07_ese2012_8c9e04_2_a": {
+  "nudge": "Compare the four addresses bit by bit, and see which bits are fixed.",
+  "step": "Find which address bits are fixed and which select the port. Build the chip-select logic from those bits in a PLD, then write the Boolean expression it implements."
+ },
+ "q_csx07_ese2012_8c9e04_2_b": {
+  "nudge": "Read the control word, the switch wiring, and the LED wiring.",
+  "step": "Set the control word for port A input and port B output, read port C to test PC3, then invert the switch byte for the LEDs and write it to port B."
+ },
+ "q_csx07_ese2012_8c9e04_3_a": {
+  "nudge": "Think about how four request lines can share one interrupt input.",
+  "step": "OR the request lines into INTR, then encode which line is active onto the data bus. Write the vector table entries that point to each device's ISR."
+ },
+ "q_csx07_ese2012_8c9e04_3_b": {
+  "nudge": "Think about how devices in a chain get served.",
+  "step": "List what a daisy chain needs in hardware, and what it means for priority and for adding devices. Then note what the chain costs in delay when many devices are connected."
+ },
+ "q_csx07_ese2012_8c9e04_4_a": {
+  "nudge": "Walk through the handshake between the device, the DMA controller and the CPU.",
+  "step": "Draw the steps in order: programming, DREQ, HRQ, HLDA, DACK, the transfer of each word, and release of the bus. Note which transfer mode is used."
+ },
+ "q_csx07_ese2012_8c9e04_4_b": {
+  "nudge": "Think about what happens to data if one device waits too long for the bus.",
+  "step": "Compare the cost of delaying each requester. Consider which one loses data if it waits, and how the arbiter should treat that requester."
+ },
+ "q_csx07_ese2012_8c9e04_5": {
+  "nudge": "List the blocks of the microcontroller: ports, memory, timers and serial port.",
+  "step": "Name the four ports, the internal RAM, the program memory, the timers and the serial port, with their key sizes."
+ },
+ "q_csx07_ese2012_8c9e04_6_a": {
+  "nudge": "Compare the two I/O addresses bit by bit, and note which address line differs.",
+  "step": "Connect the 8259 register select to the address line that differs. Drive the chip select with a decoder output for the high bits that the two addresses share."
+ },
+ "q_csx07_ese2012_8c9e04_6_b": {
+  "nudge": "Think about the initialisation words, and how the priority can be changed.",
+  "step": "Write the initialisation sequence, then the command that makes the printer's input the highest priority. Explain in two sentences why that lets the printer be served first."
+ },
+ "q_csx07_ese2012_8c9e04_7": {
+  "nudge": "List the functional blocks of a serial communication chip.",
+  "step": "Name the blocks for data buffering, control, transmit and receive. Then give the steps to send one byte: load the data, check the status, and write it."
+ },
+ "q_csx07_ese2017_4f7412_1_a": {
+  "nudge": "Place each minterm on a five-variable Karnaugh map, then group the ones.",
+  "step": "Use the variable order given to set up the map, find the prime implicants, and identify the essential ones. Then convert the sum of products to a NAND network."
+ },
+ "q_csx07_ese2017_4f7412_1_b": {
+  "nudge": "Write XOR as a sum of products, then convert it with NAND and NOR identities.",
+  "step": "Rewrite XOR, then build the NAND form from two-input gates. For the NOR form, use the product of sums and make the complements with NOR gates."
+ },
+ "q_csx07_ese2017_4f7412_2_a": {
+  "nudge": "Think about the transistor stages of a TTL gate, from input to output.",
+  "step": "Describe the multi-emitter input transistor, the phase splitter and the totem-pole output. Explain how the stages make the output low only when both inputs are high."
+ },
+ "q_csx07_ese2017_4f7412_2_b": {
+  "nudge": "Map the zeros and the don't-cares on a five-variable map for a product of sums.",
+  "step": "Group the zeros, using don't-cares where they help. Write the sum terms, then convert the reduced expression to a NOR network."
+ },
+ "q_csx07_ese2017_4f7412_3_a": {
+  "nudge": "Write the full-adder truth table, and read the sum and the carry as lists of minterms.",
+  "step": "Use a three-to-eight decoder with the inputs as selects, then OR the decoder outputs for the sum and for the carry. Repeat the design with a two-to-four decoder if asked."
+ },
+ "q_csx07_ese2017_4f7412_3_b": {
+  "nudge": "Consider which pairs of adjacent inputs must be checked, including the wrap-around pair.",
+  "step": "List the adjacent pairs and write the output as an OR of those pair products. Then convert the expression to NAND gates using the NAND-NAND form."
+ },
+ "q_csx07_ese2017_4f7412_4_a": {
+  "nudge": "Map each data input to its select value, using the stated order of select lines.",
+  "step": "For each data input, find the select value from C, B and A. Group the minterms that take each data input's value to form the output expression."
+ },
+ "q_csx07_ese2017_4f7412_4_b": {
+  "nudge": "Think about which bits toggle on each clock for a counter that only visits odd numbers.",
+  "step": "Keep Q0 at 1. Work out the next state of each higher bit from the present state, then write the D input equations from the flip-flop characteristic equation."
+ },
+ "q_csx07_ese2017_4f7412_5_a": {
+  "nudge": "Compare the forbidden input of an SR latch with the behaviour a JK flip-flop needs.",
+  "step": "Feed the JK inputs back through the output so that the forbidden SR case is never reached. Give the set and reset gates, and check each JK input case."
+ },
+ "q_csx07_ese2017_4f7412_5_b": {
+  "nudge": "Set up the multiplexer data inputs from the minterm list, for each select value.",
+  "step": "For each combination of the select inputs, find which minterms remain. Write the data input as 0, 1, c or c-bar accordingly."
+ },
+ "q_csx07_ese2017_4f7412_6_a": {
+  "nudge": "Think about a ripple chain of toggle flip-flops, and where the count has to reset.",
+  "step": "Use four T flip-flops in a ripple chain, then add feedback that clears the counter once the count passes nine. Check each state of the ten."
+ },
+ "q_csx07_ese2017_4f7412_6_b": {
+  "nudge": "Think about how data moves one stage at a time in a serial register.",
+  "step": "Connect the flip-flops in a chain on one clock. Describe how bits enter serially at one end and leave at the other."
+ },
+ "q_csx07_ese2017_4f7412_7_a": {
+  "nudge": "Recall what a programmable logic device is, and the blocks of a PLA.",
+  "step": "Define a PLD by its programmable connections. Then describe the input buffers, the programmable AND plane and the OR plane that forms the outputs."
+ },
+ "q_csx07_ese2017_4f7412_7_b": {
+  "nudge": "Plan the program as load, add the low bytes, add the high bytes with carry, then store.",
+  "step": "Set out the addresses and instructions in a table. Load the first operand, add the second with carry from the low byte, then store the sum and the carry."
+ },
+ "q_csx07_ese2017_4f7412_8_a": {
+  "nudge": "Group the 8085 pins by function: address, data, control, interrupts and power.",
+  "step": "List each group with its main pins. Then describe the addressing modes, giving one short example for each."
+ },
+ "q_csx07_ese2017_4f7412_8_b": {
+  "nudge": "Think about the two units of the 8086 and what each one does.",
+  "step": "Describe the bus interface unit and the execution unit with their registers. Group the instruction set into data transfer, arithmetic, logic, string and control."
+ },
+ "q_csx07_ese2019_fce636_1": {
+  "nudge": "Recall the single-precision layout of sign, exponent and mantissa.",
+  "step": "For the largest finite value, take the largest usable exponent with all mantissa bits set. For the smallest normal value, use exponent one and zero mantissa. Decode each hex word by its sign, exponent and mantissa fields."
+ },
+ "q_csx07_ese2019_fce636_10": {
+  "nudge": "Build the truth table, then split on one variable at a time.",
+  "step": "Write the function value for each row. Build the decision tree by splitting on a, then b, then c, and draw the reduced diagram for the given variable order."
+ },
+ "q_csx07_ese2019_fce636_11": {
+  "nudge": "Work out how many address lines the total capacity needs.",
+  "step": "Compute the total number of locations from the bytes, then the number of chips per bank from the data width. Divide the capacity by the chip size to get the number of banks."
+ },
+ "q_csx07_ese2019_fce636_12": {
+  "nudge": "State the theorem in terms of cofactors, then give examples.",
+  "step": "Write f as x times its cofactor with x equal to 1, plus x-bar times its cofactor with x equal to 0. Give the dual form, and an example that shows each cofactor."
+ },
+ "q_csx07_ese2019_fce636_2": {
+  "nudge": "Write each function as minterms and see which decoder outputs each one needs.",
+  "step": "For each decoder size, OR the decoder outputs needed for each function, using don't-cares only where they save a gate. Compare the number of decoders needed."
+ },
+ "q_csx07_ese2019_fce636_3": {
+  "nudge": "Use the minterm values to set the data inputs of the multiplexer.",
+  "step": "Assign each data input to the function value for its select value, using don't-care values where they help. Repeat the design with smaller multiplexers by splitting on one variable."
+ },
+ "q_csx07_ese2019_fce636_4": {
+  "nudge": "Map the on-set and the don't-cares, then find the prime implicants.",
+  "step": "Group the cells into prime implicants and find the essential ones. Check which other terms are needed to cover any cells that remain."
+ },
+ "q_csx07_ese2019_fce636_5": {
+  "nudge": "For a product of sums, group the zeros rather than the ones.",
+  "step": "List the zeros and don't-cares, find the largest groups of zeros, and write their sum terms. Check which combinations cover all the zeros."
+ },
+ "q_csx07_ese2019_fce636_7": {
+  "nudge": "Track the three flip-flop states after each clock pulse from the reset state.",
+  "step": "Work out the next state equations from the flip-flop inputs. Follow the sequence from all zeros, and stop when a state repeats."
+ },
+ "q_csx07_ese2019_fce636_8": {
+  "nudge": "Find the states from the longest suffix of the input that matches a prefix of the pattern.",
+  "step": "Build the Mealy machine first, counting the prefix matched so far. Then build the Moore machine with an extra state where the output must be shown, and compare the state counts."
+ },
+ "q_csx07_ese2019_fce636_9_a": {
+  "nudge": "Think about a multiplexer at each bit that selects hold, load, clear or complement.",
+  "step": "Give each bit a flip-flop and a four-input selector driven by the two controls, with inputs for hold, load, zero and complement. Write the D equation for one bit."
+ },
+ "q_csx07_ese_b882ba_1_a": {
+  "nudge": "Compare what each circuit's output depends on, and whether it has memory.",
+  "step": "State the differences, then build a D flip-flop from gates with feedback. Give its function table, excitation table and characteristic equation."
+ },
+ "q_csx07_ese_b882ba_1_b": {
+  "nudge": "Write the next-state equations as a table over the present states and inputs.",
+  "step": "Draw the logic from the equations. Fill the state table for each combination of A, B, x and y, then draw the state diagram from that table."
+ },
+ "q_csx07_ese_b882ba_2_a": {
+  "nudge": "Think about how load takes priority over shift in each bit's input.",
+  "step": "For each bit, combine the load input, the shift input and the neighbouring bit, with load taking priority. Give the D equations for the four bits."
+ },
+ "q_csx07_ese_b882ba_2_b": {
+  "nudge": "Trace each ripple stage using the clock edge that drives it.",
+  "step": "For each case, track the flip-flop outputs after each pulse. Note which output drives the next stage, and whether that stage triggers on the rising edge."
+ },
+ "q_csx07_ese_b882ba_3_a": {
+  "nudge": "Write each function in minterms, then look for groups that fit a PAL's product terms.",
+  "step": "Find product terms for each output, and check that each term covers only its own minterms. Then assign the terms to the outputs within the PAL limits."
+ },
+ "q_csx07_ese_b882ba_3_b": {
+  "nudge": "Think about how one bit is stored, and how a memory array is addressed.",
+  "step": "Describe a one-bit memory cell with a gated latch driven by write enable and data. Arrange the cells in a grid, with row and column selects."
+ },
+ "q_csx07_ese_b882ba_4_a": {
+  "nudge": "Track the input bits seen so far, and the state each pattern leads to.",
+  "step": "Build the states from the bits matched so far. Fill the next-state and output table for each input, noting when the output becomes 1."
+ },
+ "q_csx07_ese_b882ba_4_b": {
+  "nudge": "Write the shift sequence for a ring that feeds back the complement of its last bit.",
+  "step": "Start from all zeros, shift one place per clock, and list each state. Count how many distinct states appear before the sequence repeats."
+ }
+}

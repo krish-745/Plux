@@ -1,0 +1,162 @@
+{
+  "q_hsx41_assignment_0aadd1_5_a": {
+    "nudge": "A Bayesian game is defined by players, action sets, private type spaces, a common prior over types, and type-dependent payoff functions.",
+    "step": "Specify action set {Florentina, Trucks} for both players, private types w in [0,1] for player 1 and d in [0,1] for player 2 with independent Uniform(0,1) priors, and expect cutoff strategies."
+  },
+  "q_hsx41_assignment_0aadd1_5_b": {
+    "nudge": "Because payoffs are monotonic in private costs w and d, both players use threshold rules: go to Florentina if w <= w* (player 1) or d >= d* (player 2).",
+    "step": "Write player 1's indifference condition at w* given P(player 2 picks Florentina) = 1 - d* and player 2's indifference condition at d* given P(player 1 picks Florentina) = w*, solve for (w*, d*), then compute P(meet)."
+  },
+  "q_hsx41_assignment2005_04c319_1": {
+    "nudge": "MWG 3.D.5 tests properties of utility representations, indirect utility, and demand derived from rational preference relations.",
+    "step": "Write down the formal definitions of indirect utility v(p, w) and Walrasian demand x(p, w) from utility maximization, then check homogeneity, continuity, and Walras's law for parts (a), (c), and (d)."
+  },
+  "q_hsx41_assignment2005_04c319_2": {
+    "nudge": "MWG 3.G.6 explores integrability and recovering preferences/expenditure functions from demand systems via Slutsky symmetry and negative semidefiniteness.",
+    "step": "Verify the Slutsky matrix properties (symmetry and negative semidefiniteness) on the given demand system, then integrate the expenditure-function PDE system de/dp = x(p, e(p, u)) for parts (a)-(c)."
+  },
+  "q_hsx41_assignment2005_04c319_3_a": {
+    "nudge": "With quasi-linear utility u(x_1, x_{-1}) = x_1 + phi(x_{-1}) and unconstrained x_1 in R, changing wealth simply shifts x_1 one-for-one without altering the MRS for goods 2,...,n.",
+    "step": "Substitute x_1 = w - Sum_{k=2}^n p_k x_k into u(x_1, x_{-1}) = x_1 + v(x_2,...,x_n) and take FOCs with respect to x_2,...,x_n, noting w drops out completely."
+  },
+  "q_hsx41_assignment2005_04c319_3_b": {
+    "nudge": "In expenditure minimization min x_1 + Sum_{k>=2} p_k x_k subject to x_1 + v(x_{-1}) >= u, substituting x_1 = u - v(x_{-1}) removes target utility u from the FOCs for goods 2,...,n.",
+    "step": "Eliminate x_1 using the binding utility constraint so the objective becomes u - v(x_{-1}) + Sum_{k>=2} p_k x_k, and differentiate with respect to x_2,...,x_n."
+  },
+  "q_hsx41_assignment2005_04c319_3_c": {
+    "nudge": "Plug the wealth-independent demands x_2*(p), ..., x_n*(p) and x_1*(p, w) = w - Sum p_k x_k*(p) directly into u(x) = x_1 + v(x_{-1}) to separate w.",
+    "step": "Show v(p, w) = w + [v(x_{-1}*(p)) - Sum_{k>=2} p_k x_k*(p)] = w + phi(p), then invert v(p, e(p, u)) = u to obtain e(p, u) = u - phi(p)."
+  },
+  "q_hsx41_assignment2005_04c319_4_a": {
+    "nudge": "Split the first quadrant along the 45-degree ray y = x: for x > y, u = ax + y; for y > x, u = ay + x.",
+    "step": "Draw linear indifference segments of slope -a when x > y and slope -1/a when y > x, meeting at a sharp kink along the diagonal y = x."
+  },
+  "q_hsx41_assignment2005_04c319_4_b": {
+    "nudge": "Because indifference curves are piecewise linear with slopes -1/a (above y=x) and -a (below y=x), optimal bundles lie either on the axes or at the kink x = y.",
+    "step": "Compare the price ratio p_x / p_y against the two slopes a and 1/a to partition demand into corner solutions (x = 0 or y = 0) and the interior kink x = y = w / (p_x + p_y), then invert v(p, w) for Hicksian demands."
+  },
+  "q_hsx41_assignment2005_04c319_5": {
+    "nudge": "Purchased housing is both a durable consumption good and a financial asset whose price reflects discounted future rents plus expected capital gains.",
+    "step": "Model housing services in utility (with owner-occupied vs. rental as close substitutes or asset-user-cost pricing P = (r + delta - g)*Rent), and explain how falling interest rates or expected appreciation raise house prices relative to rents when supply is fixed."
+  },
+  "q_hsx41_assignment2005_8a01aa_2_a": {
+    "nudge": "Demand becomes less elastic (inelastic) with theta when d/d(theta) [-(p / Q) dQ/dp] <= 0, which matches the sign of the cross-partial d^2 (log Q) / (dp dtheta).",
+    "step": "Compute d/d(theta) [(p / Q) dQ/dp] = p * d^2(log Q)/(dp dtheta) and check that non-increasing elasticity magnitude |e_p| in theta is equivalent to d^2(log Q)/(dp dtheta) >= 0."
+  },
+  "q_hsx41_assignment2005_8a01aa_2_b": {
+    "nudge": "Taking logs of profit gives log(p - c) + log Q(p, theta); by Topkis's theorem, optimal price p*(theta) is weakly increasing if log-profit is supermodular.",
+    "step": "Check the cross-partial d^2 [log(p - c) + log Q(p, theta)] / (dp dtheta) = d^2(log Q)/(dp dtheta) >= 0, which matches the condition from part (a) without needing concavity."
+  },
+  "q_hsx41_assignment2005_8a01aa_2_c": {
+    "nudge": "Differentiate profit pi(p) = (p - c)Q(p) twice with respect to p, keeping in mind that Q'(p) < 0 and optimal pricing requires p > c.",
+    "step": "Compute pi''(p) = 2 Q'(p) + (p - c) Q''(p) to see why Q'' <= 0 makes pi'' < 0, note what falling marginal willingness to pay implies, and state whether concavity is needed for monotone comparative statics."
+  },
+  "q_hsx41_assignment2005_8a01aa_3_a": {
+    "nudge": "Profit is f(s, theta) - c(s); to guarantee higher skill s under computer technology regardless of c(s), f(s, theta) must satisfy increasing differences (G(s) - H(s) non-decreasing in s).",
+    "step": "Apply Topkis's monotonicity theorem: G(s') - G(s) >= H(s') - H(s) for s' > s (or G'(s) >= H'(s)) ensures s*(theta^H) >= s*(theta^L) for any cost function c(s), and state single-crossing as the weaker condition."
+  },
+  "q_hsx41_assignment2005_abedc5_2_a": {
+    "nudge": "Hicksian cross-price derivatives are entries of the Slutsky substitution matrix D_p h(p, u) = D_p^2 e(p, u).",
+    "step": "Invoke Young's theorem (symmetry of second partial derivatives of the expenditure function e(p, u)) to check whether dh_i/dp_j = dh_j/dp_i always holds."
+  },
+  "q_hsx41_assignment2005_abedc5_2_b": {
+    "nudge": "Two goods can be substitutes when budget or relative prices favor switching, yet become complements at another price regime (e.g., due to threshold or bundling effects).",
+    "step": "Construct a concrete consumer example—such as coffee and sugar or two modes of transport/energy—where raising one price induces substitution at low prices but complementarity at another price vector."
+  },
+  "q_hsx41_assignment2005_abedc5_2_c": {
+    "nudge": "By Euler's theorem on the degree-0 homogeneous Hicksian demand h_i(p, u), Sum_j p_j (dh_i / dp_j) = 0.",
+    "step": "Isolate the own-price term p_i (dh_i / dp_i) <= 0 from Sum_j p_j (dh_i / dp_j) = 0; if dh_i / dp_i < 0, at least one j != i must have dh_i / dp_j > 0 (and by symmetry, dh_j / dp_i > 0)."
+  },
+  "q_hsx41_assignment2005_abedc5_2_d": {
+    "nudge": "The willingness to pay to avoid losing tea is the compensating variation e(p_c, infinity, u) - e(p_c, p_t, u), whose derivative with respect to p_c depends on dh_t/dp_c.",
+    "step": "Use Shephard's lemma to write e(p_c, inf, u) - e(p_c, p_t, u) = Int_{p_t}^{inf} h_t(p_c, s, u) ds, then differentiate with respect to p_c (representing coffee's removal as p_c -> infinity)."
+  },
+  "q_hsx41_assignment2005_abedc5_3_a": {
+    "nudge": "The expenditure function e(p_1, p_2, u) is the inverse of the indirect utility function v(p_1, p_2, I) with respect to income I.",
+    "step": "Set v(p_1, p_2, e) = e / sqrt(p_1 p_2) equal to target utility u and solve for e(p_1, p_2, u)."
+  },
+  "q_hsx41_assignment2005_abedc5_3_b": {
+    "nudge": "By Shephard's lemma, each Hicksian demand equals the partial derivative of the expenditure function with respect to its own price.",
+    "step": "Differentiate e(p_1, p_2, u) from part (a) with respect to p_1 and p_2 separately to obtain h_1(p, u) and h_2(p, u)."
+  },
+  "q_hsx41_assignment2005_abedc5_3_d": {
+    "nudge": "Laspeyres weights prices by base-period quantities x(p^0, I), Paasche weights by new-period quantities x(p^1, I), and CV-based cost-of-living is e(p^1, u^0) / e(p^0, u^0).",
+    "step": "Compute Roy's identity demands x_i = I / (2 p_i) to evaluate Laspeyres and Paasche indexes for the price change, and compare them to the true Cobb-Douglas index sqrt((p_1^1 p_2^1)/(p_1^0 p_2^0)) via L >= True >= P."
+  },
+  "q_hsx41_assignment2005_abedc5_4": {
+    "nudge": "Write profit-maximization inequalities for q_1 optimal at marginal cost c_1 and q_2 optimal at c_2 > c_1, then add the two inequalities.",
+    "step": "Sum R(q_1) - c_1 q_1 >= R(q_2) - c_1 q_2 and R(q_2) - c_2 q_2 >= R(q_1) - c_2 q_1 so R(q_1) and R(q_2) cancel, leaving (c_2 - c_1)(q_1 - q_2) >= 0."
+  },
+  "q_hsx41_assignment2005_beab11_1_a": {
+    "nudge": "Sending p_2 -> infinity makes good 2 prohibitively expensive so the Hicksian demand h_2 = 0 and expenditure e(p_1, inf, u) buys only x_1.",
+    "step": "Take lim_{p_2 -> inf} e(p_1, p_2, u) = p_1 u to see that achieving utility u using only good 1 costs p_1 u (so x_1 = u), giving u(x_1, 0) = x_1 and symmetrically u(0, x_2) = x_2."
+  },
+  "q_hsx41_assignment2005_beab11_1_b": {
+    "nudge": "Use monotonicity of u(x_1, x_2) and the boundary values u(x_1, 0) = x_1 and u(0, x_2) = x_2 from part (a).",
+    "step": "Check whether u(x_1, x_2) = u_0 can have a nonnegative x_2 when x_1 > u_0 (since u(x_1, x_2) >= u(x_1, 0) = x_1), identifying the valid range 0 <= x_1 <= u_0."
+  },
+  "q_hsx41_assignment2005_beab11_1_c": {
+    "nudge": "Any bundle (x_1, x_2) costing no more than e(1, p_2, u_0) at prices (1, p_2) must satisfy u(x_1, x_2) <= u_0; the indifference curve is the upper envelope of these budget lines.",
+    "step": "Solve x_1 + p_2 x_2 <= [p_2 / (1 + p_2)] u_0 for x_2 as a function of p_2 > 0, and maximize that bound over p_2 > 0 (or minimize over p_2 to find the tightest upper bound) to obtain x_2(x_1, u_0)."
+  },
+  "q_hsx41_assignment2005_beab11_1_d": {
+    "nudge": "Once you have the indifference curve equation x_2(x_1, u_0) = (u_0 - x_1) / ... (check the exact formula from part (c)), simply solve that equation for u_0 in terms of x_1 and x_2.",
+    "step": "Isolate u_0 in the relation between x_1, x_2, and u_0 from part (c) to recover the closed-form utility function u(x_1, x_2) (which turns out to be a CES/harmonic form)."
+  },
+  "q_hsx41_assignment_cbd588_1": {
+    "nudge": "Pick a 2x2 or 3x3 normal-form game with no strictly dominated strategies for either player, yet a single intersection of best-response cells.",
+    "step": "Construct a small payoff matrix (for instance, a 2x2 coordination/matching modification or 3x3 matrix) where every row and column is a best response to at least one opponent action, while only one cell is mutual best response."
+  },
+  "q_hsx41_assignment_cbd588_1_8": {
+    "nudge": "With two office-seeking candidates on [0, 1], moving closer to the median voter 1/2 strictly increases vote share; with three candidates, test whether any triple can avoid a profitable unilateral move.",
+    "step": "Show (1/2, 1/2) is the unique pure-strategy NE for 2 candidates, then for 3 candidates check deviations around (1/2, 1/2, 1/2) or asymmetric clusters to see if a pure NE exists or why none can."
+  },
+  "q_hsx41_assignment_cbd588_2": {
+    "nudge": "Each firm's best response to opponent output q_j is BR(q_j) = (1 - q_j)/2; bounding q_j in [S_low, S_high] bounds non-dominated outputs to [BR(S_high), BR(S_low)].",
+    "step": "Show q_i > 1/2 is strictly dominated by 1/2, apply BR to [0, 1/2] to get [1/4, 1/2], prove the 2k-step bounds by induction using two applications of BR, and take k -> inf to converge to 1/3."
+  },
+  "q_hsx41_assignment_cbd588_3_a": {
+    "nudge": "Maximize u_i(e_1, e_2) over e_i >= 0 by setting du_i / de_i = 0 for an interior optimum and clamping at zero when negative.",
+    "step": "Solve k/(e_1 + e_2) - 1 = 0 for player 1 and 1/(e_1 + e_2) - 1 = 0 for player 2, yielding BR_1(e_2) = max(k - e_2, 0) and BR_2(e_1) = max(1 - e_1, 0)."
+  },
+  "q_hsx41_assignment_cbd588_3_b": {
+    "nudge": "Since k > 1, player 1's target total effort k strictly exceeds player 2's target total effort 1, pushing player 2 to a corner solution.",
+    "step": "Intersect BR_1(e_2) = max(k - e_2, 0) and BR_2(e_1) = max(1 - e_1, 0) to get (e_1*, e_2*) = (k, 0), and explain how the cleaner-preferring roommate ends up doing all the cleaning."
+  },
+  "q_hsx41_assignment_cbd588_4": {
+    "nudge": "A normal-form specification lists the player set {1, 2}, strategy spaces S_1 = S_2 = [0, 1], and piecewise vote-share payoff functions u_i(x_1, x_2).",
+    "step": "Write u_1(x_1, x_2) using the midpoint (x_1 + x_2)/2 when x_1 < x_2, 1 - (x_1 + x_2)/2 when x_1 > x_2, and 1/2 when x_1 = x_2 (winning = 1, tie = 1/2, loss = 0), then identify (1/2, 1/2)."
+  },
+  "q_hsx41_assignment_cbd588_5": {
+    "nudge": "Underline each player's best-response payoffs in every row and column (and check for strictly dominated strategies or mixed equilibria if needed).",
+    "step": "In each payoff table, mark the best responses for Player 1 (columns) and Player 2 (rows) to locate all pure-strategy Nash equilibria, then check if iterated dominance leaves any 2x2 subgame for mixed NE."
+  },
+  "q_hsx41_assignment_d2484e_1_a": {
+    "nudge": "With endowment w_bar = p . x_bar, differentiate x_i(p, p . x_bar) = h_i(p, v(p, p . x_bar)) with respect to p_j using the chain rule and Roy's identity.",
+    "step": "Apply d/dp_j to h_i(p, v(p, p.x_bar)) = x_i(p, p.x_bar), use dv/dp_j = (dv/dI)(x_bar_j - x_j) from Roy's identity, and obtain dx_i/dp_j = dh_i/dp_j + (x_bar_j - x_j)(dx_i/dI)."
+  },
+  "q_hsx41_assignment_d2484e_1_b": {
+    "nudge": "Plug x_1 = x_bar_1 and x_2 = x_bar_2 into the endowment Slutsky equation from part (a).",
+    "step": "Notice that when consumption equals endowment, the net-supply income effect (x_bar_j - x_j)(dx_i/dI) vanishes, leaving dx_1/dp_2 = dh_1/dp_2 = dh_2/dp_1 = dx_2/dp_1 by Slutsky symmetry."
+  },
+  "q_hsx41_assignment_d2484e_2_a": {
+    "nudge": "Let q be Year 2's Good 2 quantity, compute p^1.x^1 = 20000 and p^2.x^2 = 12000 + 80q, and test WARP via cross-expenditures.",
+    "step": "Find where p^1 . x^1 >= p^1 . x^2 (12000 + 100q <= 20000) AND p^2 . x^2 >= p^2 . x^1 (12000 + 80q >= 10000 + 8000) hold simultaneously with x^1 != x^2."
+  },
+  "q_hsx41_assignment_d2484e_2_b": {
+    "nudge": "Year 1's bundle x^1 is revealed preferred to Year 2's bundle x^2 whenever x^2 was affordable at Year 1 prices (p^1 . x^2 <= p^1 . x^1).",
+    "step": "Solve 100(120) + 100q <= 100(100) + 100(100) (and exclude any q that violates WARP if required) to find the range of q."
+  },
+  "q_hsx41_assignment_d2484e_2_c": {
+    "nudge": "Year 2's bundle x^2 is revealed preferred to Year 1's bundle x^1 whenever x^1 was affordable at Year 2 prices (p^2 . x^1 <= p^2 . x^2).",
+    "step": "Solve 100(100) + 80(100) <= 100(120) + 80q for the lower bound on q."
+  },
+  "q_hsx41_assignment_d2484e_2_d": {
+    "nudge": "If neither bundle was affordable under the other period's prices, neither is revealed preferred to the other and no WARP violation can occur.",
+    "step": "Check whether the intervals from parts (b) and (c) leave a gap where BOTH p^1 . x^2 > p^1 . x^1 and p^2 . x^1 > p^2 . x^2 hold simultaneously."
+  },
+  "q_hsx41_assignment_d2484e_2_e": {
+    "nudge": "From Year 1 to Year 2, p_1 stays at 100, p_2 drops from 100 to 80, and x_1 rises from 100 to 120; use the Hicksian/revealed-preference decomposition if Good 1 is normal vs. inferior.",
+    "step": "Under WARP, check whether the price fall in Good 2 and rising x_1 can only happen if Good 1 is inferior at some price when q is sufficiently small or large relative to the compensated substitution bound."
+  }
+}

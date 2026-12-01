@@ -1,0 +1,202 @@
+{
+  "q_csx03_quiz2011_434010_a40_f": {
+    "nudge": "Count heap construction and repeated removals separately.",
+    "step": "Building a heap can be linear. Each of the subsequent removals may require restoring heap order along a tree path."
+  },
+  "q_csx03_quiz2011_434010_a5": {
+    "nudge": "Update links on both sides of the inserted node.",
+    "step": "Name the current node, its old successor, and the new node. Draw the four next and previous links that must hold afterward."
+  },
+  "q_csx03_quiz2011_434010_a7": {
+    "nudge": "Choose each key in turn as the root.",
+    "step": "If $i$ keys lie to the left of a root, the remaining keys form the right subtree. Sum the products of the possible subtree counts."
+  },
+  "q_csx03_quiz2011_434010_a8": {
+    "nudge": "Compare dominant growth rates as $n$ grows.",
+    "step": "Use the fact that logarithms grow more slowly than any positive power, then compare polynomial exponents."
+  },
+  "q_csx03_quiz2011_434010_a9": {
+    "nudge": "Trace the recursive splitting and merging levels.",
+    "step": "Split the 14-element array into halves until singletons, then count or inspect the merges requested in the question."
+  },
+  "q_csx03_quiz2011_434010_b1": {
+    "nudge": "Consider node occupancy, the root, and leaf depths.",
+    "step": "List the allowed number of children for non-root internal nodes and check the special root condition and uniform leaf level."
+  },
+  "q_csx03_quiz2011_434010_b2": {
+    "nudge": "Delete using BST rules, then inspect balance factors.",
+    "step": "Check the input tree heights first. After deletion recompute heights upward and identify any rotation needed under the intended AVL assumptions."
+  },
+  "q_csx03_quiz2011_434010_b4": {
+    "nudge": "Insert one key at a time, maintaining colour and balance rules.",
+    "step": "For top-down insertion split a 4-node encountered on the descent. Record colour changes and rotations before inserting the next key."
+  },
+  "q_csx03_quiz2011_434010_b5": {
+    "nudge": "Use limits of ratios to compare asymptotic growth.",
+    "step": "For each pair examine $f(n)/g(n)$ as $n\\to\\infty$. A zero limit gives a stronger relation than a bounded ratio alone."
+  },
+  "q_csx03_quiz2011_434010_b6": {
+    "nudge": "Track discovery and finish order using the adjacency-list order.",
+    "step": "Start at the designated vertex, visit each unvisited neighbour recursively, and record when each call returns."
+  },
+  "q_csx03_quiz2011_434010_b7": {
+    "nudge": "Test for more than one simple path from each starting vertex.",
+    "step": "Run a search from each source while tracking alternative paths to a vertex. Consider cycles carefully so paths counted remain simple."
+  },
+  "q_csx03_quiz2026_3fbfab_i_1": {
+    "nudge": "An abstract data type describes behaviour independently of implementation.",
+    "step": "Look for the choice specifying a set of values and operations rather than the internal algorithm."
+  },
+  "q_csx03_quiz2026_3fbfab_i_10": {
+    "nudge": "Distinguish a proper tree from a perfect tree.",
+    "step": "A proper binary tree has zero or two children per internal node, but its levels need not all be full. Check the assumptions behind each formula."
+  },
+  "q_csx03_quiz2026_3fbfab_i_2": {
+    "nudge": "Track stack size after each token.",
+    "step": "An operand pushes one item; a binary operator pops two and pushes one. Compare the maximum size reached by each expression."
+  },
+  "q_csx03_quiz2026_3fbfab_i_3": {
+    "nudge": "Count operations per operand and operator.",
+    "step": "Each operand is pushed once. Each binary operator pops two operands and pushes one result; check whether a final result pop is included."
+  },
+  "q_csx03_quiz2026_3fbfab_i_4": {
+    "nudge": "Update the stack size after each block of operations.",
+    "step": "Pushes add to the size and pops subtract from it. Start at zero and check whether any intermediate size is invalid."
+  },
+  "q_csx03_quiz2026_3fbfab_i_5": {
+    "nudge": "Check which circular-buffer convention is assumed.",
+    "step": "If one array slot is reserved to distinguish full from empty, compare the next rear position modulo capacity with the front index."
+  },
+  "q_csx03_quiz2026_3fbfab_i_6": {
+    "nudge": "Input restriction applies to insertion, not removal.",
+    "step": "Identify the permitted insertion end and compare it with the operations offered at each end."
+  },
+  "q_csx03_quiz2026_3fbfab_i_7": {
+    "nudge": "Trace the standard iterative reversal once per node.",
+    "step": "Save the successor, reverse the current link, then advance the previous and current references. Clarify which assignments the question counts."
+  },
+  "q_csx03_quiz2026_3fbfab_i_8": {
+    "nudge": "Consider which operation needs direct access to the last node.",
+    "step": "A tail pointer avoids walking from the head to locate the end. Check whether the operation also needs the predecessor."
+  },
+  "q_csx03_quiz2026_3fbfab_i_9": {
+    "nudge": "Draw the links among the predecessor, new node, and given node.",
+    "step": "Both next and previous links must be updated. Count the assignments for an interior insertion and consider endpoint cases separately."
+  },
+  "q_csx03_quiz2026_3fbfab_ii_1": {
+    "nudge": "Convert the innermost operations first.",
+    "step": "In prefix notation the operator precedes its operands. Convert each parenthesised subexpression, then assemble the outer operations."
+  },
+  "q_csx03_quiz2026_3fbfab_ii_2": {
+    "nudge": "Evaluate postfix using a stack.",
+    "step": "Push operands; on an operator pop the right operand first and then the left. Apply the operation and push the result."
+  },
+  "q_csx03_quiz2026_3fbfab_iii_1": {
+    "nudge": "Trace which values are pushed before considering output order.",
+    "step": "Apply the condition and transformation to each input element, then pop the stack in last-in-first-out order."
+  },
+  "q_csx03_quiz2026_3fbfab_iii_2": {
+    "nudge": "Follow pointer advancement and value swaps.",
+    "step": "Trace two adjacent nodes at a time on a short list. Check the loop guard and what happens to an unpaired final node."
+  },
+  "q_csx17_mse2024_8bff22_1": {
+    "nudge": "Consider the work done to raw data before analysis.",
+    "step": "Look for the process that cleans and reshapes data into a usable form."
+  },
+  "q_csx17_mse2024_8bff22_10": {
+    "nudge": "Transformation changes the representation of data.",
+    "step": "Compare the options for an operation that makes values or features more useful for subsequent analysis."
+  },
+  "q_csx17_mse2024_8bff22_11": {
+    "nudge": "A sample is smaller than the population it represents.",
+    "step": "Consider why selecting a subset can make analysis practical while preserving relevant variation."
+  },
+  "q_csx17_mse2024_8bff22_12": {
+    "nudge": "Probability sampling gives units a known chance of selection.",
+    "step": "Compare the options for a selection process based on personal judgement rather than a random mechanism."
+  },
+  "q_csx17_mse2024_8bff22_13": {
+    "nudge": "The theorem concerns the sampling distribution of a mean.",
+    "step": "Consider the limiting shape under suitable independence and finite-variance assumptions as sample size grows."
+  },
+  "q_csx17_mse2024_8bff22_14": {
+    "nudge": "Descriptive statistics summarise observed data.",
+    "step": "Contrast describing the sample with making predictions or inferences about a population."
+  },
+  "q_csx17_mse2024_8bff22_15": {
+    "nudge": "Consider what happens when one value becomes extremely large.",
+    "step": "Order the data and compare how the middle position and arithmetic average respond to the extreme value."
+  },
+  "q_csx17_mse2024_8bff22_16": {
+    "nudge": "Use the endpoints of the data.",
+    "step": "Identify the largest and smallest observations and compare them by subtraction."
+  },
+  "q_csx17_mse2024_8bff22_17": {
+    "nudge": "Distinguish measures of location from measures of spread.",
+    "step": "Range and standard deviation describe variation. Check which remaining quantity identifies a central position."
+  },
+  "q_csx17_mse2024_8bff22_18": {
+    "nudge": "Look at how each measure uses the extreme observations.",
+    "step": "The measure based directly on the minimum and maximum can change when one endpoint becomes more extreme."
+  },
+  "q_csx17_mse2024_8bff22_19": {
+    "nudge": "Consider whether the two tails have similar shapes.",
+    "step": "Skewness describes asymmetry; compare the direction and relative length of the tails."
+  },
+  "q_csx17_mse2024_8bff22_2": {
+    "nudge": "Separate preparing data from presenting findings.",
+    "step": "Integration, imputation, and scaling alter or combine data. Compare these with producing a visual display."
+  },
+  "q_csx17_mse2024_8bff22_20": {
+    "nudge": "Consider the role of distribution tails.",
+    "step": "Kurtosis is related to the fourth standardised moment and sensitivity to extreme observations, rather than simply the centre."
+  },
+  "q_csx17_mse2024_8bff22_21": {
+    "nudge": "Location and dispersion answer different questions.",
+    "step": "Mean, median, and mode locate typical values. Identify the option that instead measures squared spread."
+  },
+  "q_csx17_mse2024_8bff22_22": {
+    "nudge": "Categorical values need not have meaningful numerical distances.",
+    "step": "Consider which measure can identify the most frequent category without averaging or ordering categories."
+  },
+  "q_csx17_mse2024_8bff22_23": {
+    "nudge": "The interquartile range uses two quantiles.",
+    "step": "Calculate $Q_3-Q_1$ and consider whether that describes location or spread."
+  },
+  "q_csx17_mse2024_8bff22_24": {
+    "nudge": "Standard deviation describes variation around the mean.",
+    "step": "Compare the typical magnitude of deviations from the mean when standard deviation is large versus small."
+  },
+  "q_csx17_mse2024_8bff22_25": {
+    "nudge": "Standardise the deviation from the mean.",
+    "step": "Use $z=(x-\\mu)/\\sigma$ and interpret the numerator and denominator."
+  },
+  "q_csx17_mse2024_8bff22_26": {
+    "nudge": "Distinguish variability of observations from variability of an estimator.",
+    "step": "The sample mean changes across repeated samples. Its standard deviation is the standard error; under independence it scales with sample size."
+  },
+  "q_csx17_mse2024_8bff22_27": {
+    "nudge": "A confidence interval is used for an unknown population quantity.",
+    "step": "Consider how a procedure based on repeated samples provides a range with a stated coverage property."
+  },
+  "q_csx17_mse2024_8bff22_28": {
+    "nudge": "Consider the shape of a normal density.",
+    "step": "Its density is symmetric around a central value. Compare this property with the statements offered."
+  },
+  "q_csx17_mse2024_8bff22_3": {
+    "nudge": "Missing values are a data-quality issue.",
+    "step": "Identify the preparation step concerned with detecting and correcting incomplete or inconsistent records."
+  },
+  "q_csx17_mse2024_8bff22_4": {
+    "nudge": "Imputation addresses absent observations.",
+    "step": "Consider replacing a missing value using a suitable estimate rather than simply visualising or rescaling the data."
+  },
+  "q_csx17_mse2024_8bff22_5": {
+    "nudge": "An outlier can be far from a typical value.",
+    "step": "Recall what each listed technique is for, then pick the one that measures how far a point lies from the mean."
+  },
+  "q_csx17_mse2024_8bff22_6": {
+    "nudge": "Consider the scale of numerical features.",
+    "step": "Rescaling can put variables with different units or ranges on comparable scales before analysis."
+  }
+}

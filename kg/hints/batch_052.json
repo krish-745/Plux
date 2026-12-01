@@ -1,0 +1,202 @@
+{
+  "q_csx31_mse2014_2104a3_3_b": {
+    "nudge": "Person-months measure effort, but tasks may not all run independently.",
+    "step": "Compare the nominal product of staff and time with dependencies, onboarding and communication overhead. Consider whether adding people can shorten every task."
+  },
+  "q_csx31_mse2014_2104a3_4_a": {
+    "nudge": "Compare causes and how failure rates change over time.",
+    "step": "Start with a defect in code versus physical deterioration in a component. Then discuss repair, replication and the effect of use on each."
+  },
+  "q_csx31_mse2014_2104a3_4_b": {
+    "nudge": "Both describe whole-part relationships, but their ownership semantics differ.",
+    "step": "Compare whether the part may have an independent lifecycle, and identify the diamond style used for each relation. Illustrate with examples."
+  },
+  "q_csx32_ese2025_8e9407_5": {
+    "nudge": "Multiply the likelihood and prior, grouping powers with the same base.",
+    "step": "Ignoring factors independent of theta, the product contains theta raised to z+a-1. Combine the powers of 1-theta and compare with the Beta density."
+  },
+  "q_csx32_ese2025_8e9407_7_a": {
+    "nudge": "Use Bayes' theorem and include both ways a flag can occur.",
+    "step": "Let P denote plagiarism and F a flag. The numerator is P(F|P)P(P); write the denominator using the law of total probability."
+  },
+  "q_csx32_ese2025_8e9407_8": {
+    "nudge": "Bayes' theorem normalises the likelihood times the prior over all possible x.",
+    "step": "Values below two have zero likelihood. For each x from two through five, multiply its binomial prior by the conditional probability of two sightings, then normalise."
+  },
+  "q_csx35_ese_41f10f_1": {
+    "nudge": "Explain how combining diverse predictions changes errors before comparing training methods.",
+    "step": "Define a voting ensemble, then contrast independently trained bootstrap models with sequentially reweighted models. For the weighted method, identify objectives, weight constraints and validation."
+  },
+  "q_csx35_ese_41f10f_2_a": {
+    "nudge": "Clustering groups observations without known class labels.",
+    "step": "Choose a distance or similarity measure and describe the desired relationship within and between groups."
+  },
+  "q_csx35_ese_41f10f_2_b": {
+    "nudge": "Choose and state initial centres, then alternate assignments and mean updates.",
+    "step": "One possible initialisation is the first three points. Assign each observation to its nearest centre using squared Euclidean distance, then recompute the centres."
+  },
+  "q_csx35_ese_41f10f_2_c": {
+    "nudge": "Compare what each method uses as a cluster representative.",
+    "step": "One uses the arithmetic mean; the other chooses an observed point. Consider consequences for outliers and allowable distance functions."
+  },
+  "q_csx35_ese_41f10f_3_a": {
+    "nudge": "Start with a distance threshold and a minimum neighbourhood size.",
+    "step": "Define the epsilon-neighbourhood as the points within the threshold. Use its size to distinguish core points, then build reachability and connectivity definitions."
+  },
+  "q_csx35_ese_41f10f_3_b": {
+    "nudge": "DBSCAN expands clusters from sufficiently dense neighbourhoods.",
+    "step": "Mark all points unvisited, choose one, and inspect its epsilon-neighbourhood. Decide whether it can start an expansion using MinPts."
+  },
+  "q_csx35_ese_41f10f_4_a": {
+    "nudge": "One method builds from individual points and the other splits a whole dataset.",
+    "step": "Compare their starting states and the direction in which the hierarchy is constructed, then describe one merge or split step."
+  },
+  "q_csx35_ese_41f10f_4_b": {
+    "nudge": "The linkages differ in how they reduce all cross-cluster distances to one number.",
+    "step": "Compute distances between every point in one cluster and every point in the other. Compare the minimum, maximum and mean of those distances."
+  },
+  "q_csx35_ese_41f10f_4_c": {
+    "nudge": "Start with singleton clusters and merge the closest pair by average inter-cluster distance.",
+    "step": "The distance between (1,2) and (1,1) is 1. Merge them, then recompute distances to other clusters by averaging all cross-pair distances."
+  },
+  "q_csx35_ese_41f10f_5_a": {
+    "nudge": "A chromosome must represent both the centres and a variable cluster count.",
+    "step": "Choose an encoding and initialise candidate solutions with different numbers of centres. Define a validity-based fitness, then apply selection and variation."
+  },
+  "q_csx35_ese_41f10f_5_b": {
+    "nudge": "Validity indices evaluate compactness, separation or agreement with labels.",
+    "step": "Compare indices requiring only the data and assignments with those requiring external labels. For one internal index, define its inputs and interpretation."
+  },
+  "q_csx36_ese_49104f_1_a": {
+    "nudge": "Separate gate behaviour from the wiring relation.",
+    "step": "Write the NAND truth table as facts or a function, then represent a connection as a relationship between an output wire and an input wire."
+  },
+  "q_csx36_ese_49104f_1_b": {
+    "nudge": "First express the majority condition as a Boolean function, then replace operations by NAND constructions.",
+    "step": "For four inputs, strict majority requires at least three ones. Build terms covering those cases, then use NAND identities to implement and encode the circuit."
+  },
+  "q_csx36_ese_49104f_2_a": {
+    "nudge": "A first-class value can be passed, returned and stored.",
+    "step": "Consider whether Haskell permits functions in each of those positions. Relate that flexibility to the principle that types should work uniformly across language constructs."
+  },
+  "q_csx36_ese_49104f_2_b": {
+    "nudge": "Apply f to an input of type A, then feed that result to g.",
+    "step": "For x of type A, f x has type B. Use it as the argument of g, then abstract over the functions and x and derive the full type."
+  },
+  "q_csx36_ese_49104f_2_c": {
+    "nudge": "Name the repeated inner lambda expression to make substitution manageable.",
+    "step": "Let M be the inner abstraction after applying Y to t. Reduce M M once by substituting M for x, then recognise the repeated term."
+  },
+  "q_csx36_ese_49104f_2_d": {
+    "nudge": "Determine scope before substitution, and rename bound variables when necessary.",
+    "step": "In the first expression, the argument b lies outside the inner binder. Rename that binder before beta reduction so the free occurrence cannot be captured."
+  },
+  "q_csx36_ese_49104f_3_a": {
+    "nudge": "Manual allocation requires matching each allocation with a correctly timed release.",
+    "step": "Consider what happens when memory is freed while another pointer still refers to it, or when it is never freed. Give a language example."
+  },
+  "q_csx36_ese_49104f_3_b": {
+    "nudge": "Compare recursion, nesting and the lifetime of values after a call returns.",
+    "step": "Fixed local storage can suffice without recursive activations. Next consider why recursive calls need separate frames and why escaping values may outlive frames."
+  },
+  "q_csx36_ese_49104f_3_c": {
+    "nudge": "Consider whether the implementation reuses the current activation record.",
+    "step": "In a tail call there is no work after the recursive call. Draw successive frames without optimisation, then compare with a compiler that replaces the current frame."
+  },
+  "q_csx36_ese_49104f_3_d": {
+    "nudge": "One link follows lexical nesting; the other follows the call chain.",
+    "step": "For a nested procedure accessing an outer variable, identify which frame contains the declaration. Separately identify the frame to which execution returns."
+  },
+  "q_csx36_ese_49104f_4_a": {
+    "nudge": "Trace each call twice, resolving n by lexical scope and then by the active call chain.",
+    "step": "Start with print_plus_n(7) inside test. Draw the global and test frames, and decide which n is visible under each scoping rule before continuing."
+  },
+  "q_csx36_ese_49104f_4_b": {
+    "nudge": "Find a program text that can have two valid parse trees.",
+    "step": "A nested conditional with one else is a useful example. Attach the else to different if statements and compare the resulting behaviour."
+  },
+  "q_csx36_ese_49104f_4_c": {
+    "nudge": "A variable's storage lifetime can outlast the lexical scope of its name.",
+    "step": "Consider a closure that captures a local variable and is returned from its defining function. Examine visibility outside the closure after the function returns."
+  },
+  "q_csx36_ese_49104f_4_d": {
+    "nudge": "One semantics maps programs to mathematical meanings; the other describes execution steps.",
+    "step": "For an assignment, consider both its state-transformer function and the transition from one machine configuration to another."
+  },
+  "q_csx36_mse_788dd7_1_a": {
+    "nudge": "Compare how each paradigm expresses computation and manages state.",
+    "step": "Begin with imperative commands that change state. Contrast them with function composition, object interaction and declarative rules using small examples."
+  },
+  "q_csx36_mse_788dd7_1_b": {
+    "nudge": "Match each domain with a language historically or currently suited to it.",
+    "step": "For scientific work, consider numerical computation. Then identify suitable languages for business records, symbolic AI and low-level system control."
+  },
+  "q_csx36_mse_788dd7_1_c": {
+    "nudge": "Compare one-time translation cost with repeated execution cost.",
+    "step": "Consider a compute-intensive program run many times. Explain how translating before execution can amortise its compilation cost."
+  },
+  "q_csx36_mse_788dd7_2_a": {
+    "nudge": "Define separate nonterminals for arithmetic, boolean expressions and statements.",
+    "step": "Start arithmetic expressions with numerals, variables and binary operations. Add boolean comparisons and statement forms such as assignment, sequencing and conditionals."
+  },
+  "q_csx36_mse_788dd7_2_b": {
+    "nudge": "Follow one short program from characters to tokens to a tree.",
+    "step": "Lexical syntax groups characters into tokens. Use the same example to distinguish the written grammatical form from its structural representation."
+  },
+  "q_csx36_mse_788dd7_3": {
+    "nudge": "Treat the statement as a function from an input state to an output state.",
+    "step": "For the first state compare x and y, select the appropriate branch, and update only the assigned variable. Repeat for each remaining state."
+  },
+  "q_csx36_mse_788dd7_4_a": {
+    "nudge": "Compare Prolog's operational conventions with classical logical entailment.",
+    "step": "Start with negation as failure versus classical negation. Give a small program and query, then examine other differences such as rule order and search."
+  },
+  "q_csx36_mse_788dd7_4_b": {
+    "nudge": "Negation by failure asks whether a goal can be proved from the program.",
+    "step": "Write a small fact and a query that cannot be proved, then evaluate its negation. For each sentence, identify predicates and the intended domain before encoding rules."
+  },
+  "q_csx38_ese2014_d78467_1_a": {
+    "nudge": "Consider where quantisation levels are most useful.",
+    "step": "A nonuniform source puts more probability in some ranges than others. Compare uniform spacing with placing more levels in high-probability regions."
+  },
+  "q_csx38_ese2014_d78467_1_b": {
+    "nudge": "Ask what the DC coefficient represents and how neighbouring blocks relate.",
+    "step": "The DC term tracks the block's average intensity. Consider whether adjacent block averages are correlated and how that affects differential coding."
+  },
+  "q_csx38_ese2014_d78467_1_c": {
+    "nudge": "Compare the number of candidate positions tested by each search.",
+    "step": "Full search checks all positions in the search window. Estimate how many positions logarithmic search checks per stage and how the step size changes."
+  },
+  "q_csx38_ese2014_d78467_1_e": {
+    "nudge": "Consider the cost of downloading segments that are never viewed.",
+    "step": "A user may stop or seek before consuming prefetched data. Compare the benefit of reduced waiting with bandwidth and storage costs."
+  },
+  "q_csx38_ese2014_d78467_2_a": {
+    "nudge": "Build a rooted spanning tree by giving each node one parent and a decreasing distance to the source.",
+    "step": "Start the source at distance zero and broadcast its label. A node can choose a neighbour offering a shorter distance, using a deterministic tie-break for equal candidates."
+  },
+  "q_csx38_ese2014_d78467_2_b": {
+    "nudge": "Compare load distribution and resilience when content travels through several trees.",
+    "step": "Imagine splitting a stream into parts and assigning peers different forwarding roles. Consider what happens when an internal peer fails."
+  },
+  "q_csx38_ese2014_d78467_2_c": {
+    "nudge": "Split viewing into continuous segments, then apply both factors in the supplied grade formula.",
+    "step": "Convert each elapsed interval to seconds and total the viewing time for each user. Remove the stated buffering fraction before computing the coverage factor and segment grades."
+  },
+  "q_csx38_ese2014_d78467_3_a": {
+    "nudge": "A power law becomes a straight line on logarithmic axes.",
+    "step": "Express the tail probability as a constant times a negative power of degree. Consider what this implies about the relative numbers of hubs and low-degree nodes."
+  },
+  "q_csx38_ese2014_d78467_3_b": {
+    "nudge": "Small-world networks combine short paths with local clustering.",
+    "step": "Compare their typical path lengths with network size and their clustering with a random network of similar size."
+  },
+  "q_csx38_ese2014_d78467_3_c_i": {
+    "nudge": "Every undirected link contributes to the degree of both endpoints.",
+    "step": "After n arrivals, estimate the number of links using m per new sensor. Divide twice that count by the number of sensors."
+  },
+  "q_csx38_ese2014_d78467_3_c_ii": {
+    "nudge": "Write the rate balance for nodes of minimum degree.",
+    "step": "Each new node enters at degree m; existing degree-m nodes leave that class when selected. Use preferential attachment and the total-degree estimate to set up the steady-state balance."
+  }
+}

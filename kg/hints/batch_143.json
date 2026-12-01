@@ -1,0 +1,170 @@
+{
+ "g_gate_numeric4_0001": {
+  "nudge": "Each unassigned C enum constant takes one more than the previous constant's value.",
+  "step": "Walk through the enum list from left to right to assign each identifier its integer value, then substitute those values into the final arithmetic expression."
+ },
+ "g_gate_numeric4_0002": {
+  "nudge": "Each unassigned C enum constant takes one more than the previous constant's value.",
+  "step": "Walk through the enum list from left to right to assign each identifier its integer value, then substitute those values into the final arithmetic expression."
+ },
+ "g_gate_numeric4_0003": {
+  "nudge": "Each unassigned C enum constant takes one more than the previous constant's value.",
+  "step": "Walk through the enum list from left to right to assign each identifier its integer value, then substitute those values into the final arithmetic expression."
+ },
+ "g_gate_numeric4_0004": {
+  "nudge": "Each unassigned C enum constant takes one more than the previous constant's value.",
+  "step": "Walk through the enum list from left to right to assign each identifier its integer value, then substitute those values into the final arithmetic expression."
+ },
+ "g_gate_numeric4_0005": {
+  "nudge": "Each unassigned C enum constant takes one more than the previous constant's value.",
+  "step": "Walk through the enum list from left to right to assign each identifier its integer value, then substitute those values into the final arithmetic expression."
+ },
+ "g_gate_numeric4_0006": {
+  "nudge": "Each unassigned C enum constant takes one more than the previous constant's value.",
+  "step": "Walk through the enum list from left to right to assign each identifier its integer value, then substitute those values into the final arithmetic expression."
+ },
+ "g_gate_numeric4_0007": {
+  "nudge": "Dereferencing a pointer reads or modifies the target variable's stored value in place.",
+  "step": "Identify which variable the pointer refers to, then trace each loop iteration's update to that variable before evaluating the printed expression."
+ },
+ "g_gate_numeric4_0008": {
+  "nudge": "Dereferencing a pointer reads or modifies the target variable's stored value in place.",
+  "step": "Identify which variable the pointer refers to, then trace each loop iteration's update to that variable before evaluating the printed expression."
+ },
+ "g_gate_numeric4_0009": {
+  "nudge": "Dereferencing a pointer reads or modifies the target variable's stored value in place.",
+  "step": "Identify which variable the pointer refers to, then trace each loop iteration's update to that variable before evaluating the printed expression."
+ },
+ "g_gate_numeric4_0010": {
+  "nudge": "Dereferencing a pointer reads or modifies the target variable's stored value in place.",
+  "step": "Identify which variable the pointer refers to, then trace each loop iteration's update to that variable before evaluating the printed expression."
+ },
+ "g_gate_numeric4_0011": {
+  "nudge": "Dereferencing a pointer reads or modifies the target variable's stored value in place.",
+  "step": "Identify which variable the pointer refers to, then trace each loop iteration's update to that variable before evaluating the printed expression."
+ },
+ "g_gate_numeric4_0012": {
+  "nudge": "Dereferencing a pointer reads or modifies the target variable's stored value in place.",
+  "step": "Identify which variable the pointer refers to, then trace each loop iteration's update to that variable before evaluating the printed expression."
+ },
+ "g_gate_numeric4_0013": {
+  "nudge": "In C, array indexing a[i] and pointer offset *(a + i) access the element at zero-based index i.",
+  "step": "Determine each selected zero-based index from the pointer or index expression, read the corresponding array elements, and combine them as shown."
+ },
+ "g_gate_numeric4_0014": {
+  "nudge": "In C, array indexing a[i] and pointer offset *(a + i) access the element at zero-based index i.",
+  "step": "Determine each selected zero-based index from the pointer or index expression, read the corresponding array elements, and combine them as shown."
+ },
+ "g_gate_numeric4_0015": {
+  "nudge": "In C, array indexing a[i] and pointer offset *(a + i) access the element at zero-based index i.",
+  "step": "Determine each selected zero-based index from the pointer or index expression, read the corresponding array elements, and combine them as shown."
+ },
+ "g_gate_numeric4_0016": {
+  "nudge": "In C, array indexing a[i] and pointer offset *(a + i) access the element at zero-based index i.",
+  "step": "Determine each selected zero-based index from the pointer or index expression, read the corresponding array elements, and combine them as shown."
+ },
+ "g_gate_numeric4_0017": {
+  "nudge": "In C, array indexing a[i] and pointer offset *(a + i) access the element at zero-based index i.",
+  "step": "Determine each selected zero-based index from the pointer or index expression, read the corresponding array elements, and combine them as shown."
+ },
+ "g_gate_numeric4_0018": {
+  "nudge": "In C, array indexing a[i] and pointer offset *(a + i) access the element at zero-based index i.",
+  "step": "Determine each selected zero-based index from the pointer or index expression, read the corresponding array elements, and combine them as shown."
+ },
+ "g_gate_numeric4_0019": {
+  "nudge": "Use -> to access a member through a struct pointer and . on a struct value.",
+  "step": "Follow each pointer and index step by step to locate the referenced inner struct field values, then compute their sum."
+ },
+ "g_gate_numeric4_0020": {
+  "nudge": "Use -> to access a member through a struct pointer and . on a struct value.",
+  "step": "Follow each pointer and index step by step to locate the referenced inner struct field values, then compute their sum."
+ },
+ "g_gate_numeric4_0021": {
+  "nudge": "Use -> to access a member through a struct pointer and . on a struct value.",
+  "step": "Follow each pointer and index step by step to locate the referenced inner struct field values, then compute their sum."
+ },
+ "g_gate_numeric4_0022": {
+  "nudge": "Use -> to access a member through a struct pointer and . on a struct value.",
+  "step": "Follow each pointer and index step by step to locate the referenced inner struct field values, then compute their sum."
+ },
+ "g_gate_numeric4_0023": {
+  "nudge": "Use -> to access a member through a struct pointer and . on a struct value.",
+  "step": "Follow each pointer and index step by step to locate the referenced inner struct field values, then compute their sum."
+ },
+ "g_gate_numeric4_0024": {
+  "nudge": "Use -> to access a member through a struct pointer and . on a struct value.",
+  "step": "Follow each pointer and index step by step to locate the referenced inner struct field values, then compute their sum."
+ },
+ "g_gate_numeric4_0025": {
+  "nudge": "An abstract syntax tree has one leaf per operand and one internal node per operator.",
+  "step": "Count the integer leaves and binary operators in the parenthesized expression, then add one node for each unary operator introduced."
+ },
+ "g_gate_numeric4_0026": {
+  "nudge": "An abstract syntax tree has one leaf per operand and one internal node per operator.",
+  "step": "Count the integer leaves and binary operators in the parenthesized expression, then add one node for each unary operator introduced."
+ },
+ "g_gate_numeric4_0027": {
+  "nudge": "An abstract syntax tree has one leaf per operand and one internal node per operator.",
+  "step": "Count the integer leaves and binary operators in the parenthesized expression, then add one node for each unary operator introduced."
+ },
+ "g_gate_numeric4_0028": {
+  "nudge": "An abstract syntax tree has one leaf per operand and one internal node per operator.",
+  "step": "Count the integer leaves and binary operators in the parenthesized expression, then add one node for each unary operator introduced."
+ },
+ "g_gate_numeric4_0029": {
+  "nudge": "Without subtree sharing, every occurrence of a subexpression creates its own separate AST nodes.",
+  "step": "Evaluate the synthesized attribute at each leaf first, then combine child attributes bottom-up at every operator occurrence."
+ },
+ "g_gate_numeric4_0030": {
+  "nudge": "Without subtree sharing, every occurrence of a subexpression creates its own separate AST nodes.",
+  "step": "Evaluate the synthesized attribute at each leaf first, then combine child attributes bottom-up at every operator occurrence."
+ },
+ "g_gate_numeric4_0031": {
+  "nudge": "A static local variable keeps its value across calls, while an inner block variable with the same name shadows it.",
+  "step": "Ignore the inner block's temporary x once the block ends, and apply the outer static variable's increment on each function call."
+ },
+ "g_gate_numeric4_0032": {
+  "nudge": "A static local variable keeps its value across calls, while an inner block variable with the same name shadows it.",
+  "step": "Ignore the inner block's temporary x once the block ends, and apply the outer static variable's increment on each function call."
+ },
+ "g_gate_numeric4_0033": {
+  "nudge": "A static local variable keeps its value across calls, while an inner block variable with the same name shadows it.",
+  "step": "Ignore the inner block's temporary x once the block ends, and apply the outer static variable's increment on each function call."
+ },
+ "g_gate_numeric4_0034": {
+  "nudge": "A static local variable keeps its value across calls, while an inner block variable with the same name shadows it.",
+  "step": "Ignore the inner block's temporary x once the block ends, and apply the outer static variable's increment on each function call."
+ },
+ "g_gate_numeric4_0035": {
+  "nudge": "A static variable persists across calls, while a pointer parameter lets the function update the caller's variable.",
+  "step": "Trace each call in order: update the static variable, record the value written through the pointer, and combine them at the end."
+ },
+ "g_gate_numeric4_0036": {
+  "nudge": "A static variable persists across calls, while a pointer parameter lets the function update the caller's variable.",
+  "step": "Trace each call in order: update the static variable, record the value written through the pointer, and combine them at the end."
+ },
+ "g_gate_numeric4_0037": {
+  "nudge": "In non-preemptive FCFS with context switches, total completion time is the sum of bursts plus all switch overheads.",
+  "step": "Order the processes P, Q, R on the timeline, insert a context switch between consecutive processes, and accumulate durations until R finishes."
+ },
+ "g_gate_numeric4_0038": {
+  "nudge": "In non-preemptive FCFS with context switches, total completion time is the sum of bursts plus all switch overheads.",
+  "step": "Order the processes P, Q, R on the timeline, insert a context switch between consecutive processes, and accumulate durations until R finishes."
+ },
+ "g_gate_numeric4_0039": {
+  "nudge": "In non-preemptive FCFS with context switches, total completion time is the sum of bursts plus all switch overheads.",
+  "step": "Order the processes P, Q, R on the timeline, insert a context switch between consecutive processes, and accumulate durations until R finishes."
+ },
+ "g_gate_numeric4_0040": {
+  "nudge": "In non-preemptive FCFS with context switches, total completion time is the sum of bursts plus all switch overheads.",
+  "step": "Order the processes P, Q, R on the timeline, insert a context switch between consecutive processes, and accumulate durations until R finishes."
+ },
+ "g_gate_numeric4_0041": {
+  "nudge": "When a running process blocks for I/O, it leaves the CPU and rejoins the back of the FCFS ready queue once I/O completes.",
+  "step": "Track the timeline of P's first burst, I/O completion, and the context switches around Q and R to find when P starts its second run."
+ },
+ "g_gate_numeric4_0042": {
+  "nudge": "When a running process blocks for I/O, it leaves the CPU and rejoins the back of the FCFS ready queue once I/O completes.",
+  "step": "Track the timeline of P's first burst, I/O completion, and the context switches around Q and R to find when P starts its second run."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "g_design_cases_0047": {
+  "stored": "B",
+  "both_solvers": "A",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "why": "both blind solves agree against the stored key; not yet read by a person",
+  "action": "not machine-checked; a person rewrites the stem, fixes the key or retires the item (QB-05)"
+ }
+}

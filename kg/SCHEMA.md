@@ -137,9 +137,10 @@ One table per kind of item, plus one table of all nodes and one of all edges. Ev
 | `kg_topics` | topic or area | `id`, `name`, `kind` (`topic` or `area`) |
 | `kg_goals` | career goal (`goal_software_engineer`, `goal_ai_engineer`) | `id`, `name` |
 | `kg_skills` | skill | `id`, `name`, `aliases` (text array), `course_id` (the course or external area whose file defines it; references `kg_nodes.id`), `source` (`syllabus` or `inferred`) |
-| `kg_questions` | question or stem | `id`, `source` (`pyq`, `tutorial`, `assignment`, `derived`: the JSON's `source_kind`, same values), `format`, `question_text`, `difficulty` (1 to 10), `stem_id` (references `kg_questions.id`) |
+| `kg_questions` | question or stem | `id`, `source` (`pyq`, `tutorial`, `assignment`, `derived`: the JSON's `source_kind`, same values; `generated`: a question from `bank/out/*.jsonl`, loaded into its family's graph (`bank.common.FAMILY_GRAPH`), written and keyed by code, `bank/SPEC.md`), `format`, `question_text`, `difficulty` (1 to 10), `stem_id` (references `kg_questions.id`) |
 | `kg_question_sources` | question from a past paper, tutorial or assignment (`source` is `pyq`, `tutorial` or `assignment`) | `question_id` (primary key, references `kg_questions.id`), `document_id` (the file, references `documents.id`), `exam` (MSE, ESE, quiz; empty for tutorials and assignments), `year`, `number`, `marks`, `paper_marks` (empty when the file gives none) |
 | `kg_answers` | question with an answer key; a question with none has no row | `question_id` (primary key, references `kg_questions.id`), `options` (text array, `mcq` and `msq` only), `answer` (not null), `solution` |
+| `kg_answer_grading` | generated question | `question_id` (primary key, references `kg_questions.id`), `tolerance` (numeric), `log_tolerance` (estimation), `distractor_reasons` (text array, mcq, empty for the key), `checked_by` (not null), `source` (jsonb, estimation: dataset, indicator, country, year, value, licence, attribution, url) |
 | `kg_resources` | external file or link | `id`, `kind` (`resource`), `name`, `role` (`teach`, `practice`, `video`, `discussion`, `platform`), `ord` (position in its course), `url`, `licence`, `document_id` (nullable: a link has no file), `solution_sha256` (a paired solution), `summary` (a video's transcript summary), `duration_s` (a video's length in seconds; nullable) |
 | `kg_notes` | note | `id`, `name`, `document_id` (the file, references `documents.id`; not null), `pages` (int array), `note_text` |
 
@@ -258,3 +259,9 @@ SDE and AI share the CSE skill pool. External courses, books and web pages sit b
 - The seed is `seed_data/kg/` (39 MB of plain JSON on 2026-11-30, with econ) plus one vectors folder per tested model (`seed_data/vectors/<model>/`). It holds no PDFs or page images, only anonymised text. The endterm guidelines' soft limit is about 2 GB for seed data and volumes together; no file may pass GitHub's 100 MB.
 - Vectors are `halfvec` at the size the sweep picks (kg-retrieval-plan step 5), with exact search; an index, if ever needed, is partial per model.
 - The text seed passes `scripts/anonymity-check.sh` before it is committed: notes can carry lecturer or institute names.
+
+**Releases (PRD v2 04f §5, 2026-12-01).** `build.py --release` writes `kg/releases/bank_vN.json` from `seed_data/kg` (`kg/release.py`): the bank sha, item counts per graph, source, format and trust tier, the gate report (G1 shape on every item, G4 for generated families whose key code computed, G3 where two blind solves agreed in `kg/<graph>/keys.json`; the other gates say "not built"), the 27 Nov go/no-go share per deep goal (units with 3 or more machine-checked items) and each item's difficulty band. It writes nothing when the bank sha equals the latest release.
+
+### Journey cards and anchors
+
+`kg/cards.json` defines the 53 journey cards, their levels and their CS 2023 or ESCO anchors. An anchor counts when its match is exact or close: 45 of 53 cards (85%) are anchored, below the 90% bar. Loose matches are retained but do not count.

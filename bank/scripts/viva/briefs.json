@@ -1,0 +1,758 @@
+[
+  {
+    "id": "viva_01",
+    "artefact": "design case study",
+    "skills": [
+      "des_research_planning"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "How did you make the design case study, from the first step to the finished version?",
+        "good_answer": [
+          "starting point",
+          "steps",
+          "your contribution"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "What research finding shaped the work, and how did you obtain it?",
+        "good_answer": [
+          "source",
+          "observation",
+          "influence"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Why did you choose the alternative concept over another option?",
+        "good_answer": [
+          "chosen option",
+          "alternative",
+          "trade-off"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "What failed or surprised you while making the design case study?",
+        "good_answer": [
+          "failure",
+          "cause",
+          "response"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "How did you check whether the design case study served its intended purpose?",
+        "good_answer": [
+          "check",
+          "evidence",
+          "result"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "What would you change next in the design case study, and why?",
+        "good_answer": [
+          "change",
+          "reason",
+          "limitation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viva_02",
+    "artefact": "design tool file",
+    "skills": [
+      "des_interactive_prototypes"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "How did you make the design tool file, from the first step to the finished version?",
+        "good_answer": [
+          "starting point",
+          "steps",
+          "your contribution"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "What component shaped the work, and how did you obtain it?",
+        "good_answer": [
+          "source",
+          "observation",
+          "influence"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Why did you choose the layout constraint over another option?",
+        "good_answer": [
+          "chosen option",
+          "alternative",
+          "trade-off"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "What failed or surprised you while making the design tool file?",
+        "good_answer": [
+          "failure",
+          "cause",
+          "response"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "How did you check whether the design tool file served its intended purpose?",
+        "good_answer": [
+          "check",
+          "evidence",
+          "result"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "What would you change next in the design tool file, and why?",
+        "good_answer": [
+          "change",
+          "reason",
+          "limitation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viva_03",
+    "artefact": "first version of a product",
+    "skills": [
+      "fnd_problem_solution_fit"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "How did you make the first version of a product, from the first step to the finished version?",
+        "good_answer": [
+          "starting point",
+          "steps",
+          "your contribution"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "What customer problem shaped the work, and how did you obtain it?",
+        "good_answer": [
+          "source",
+          "observation",
+          "influence"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Why did you choose the initial feature over another option?",
+        "good_answer": [
+          "chosen option",
+          "alternative",
+          "trade-off"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "What failed or surprised you while making the first version of a product?",
+        "good_answer": [
+          "failure",
+          "cause",
+          "response"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "How did you check whether the first version of a product served its intended purpose?",
+        "good_answer": [
+          "check",
+          "evidence",
+          "result"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "What would you change next in the first version of a product, and why?",
+        "good_answer": [
+          "change",
+          "reason",
+          "limitation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viva_04",
+    "artefact": "interactive prototype",
+    "skills": [
+      "des_testing_with_prototypes"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "How did you make the interactive prototype, from the first step to the finished version?",
+        "good_answer": [
+          "starting point",
+          "steps",
+          "your contribution"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "What test participant shaped the work, and how did you obtain it?",
+        "good_answer": [
+          "source",
+          "observation",
+          "influence"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Why did you choose the interaction over another option?",
+        "good_answer": [
+          "chosen option",
+          "alternative",
+          "trade-off"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "What failed or surprised you while making the interactive prototype?",
+        "good_answer": [
+          "failure",
+          "cause",
+          "response"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "How did you check whether the interactive prototype served its intended purpose?",
+        "good_answer": [
+          "check",
+          "evidence",
+          "result"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "What would you change next in the interactive prototype, and why?",
+        "good_answer": [
+          "change",
+          "reason",
+          "limitation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viva_05",
+    "artefact": "research report",
+    "skills": [
+      "des_research_planning"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "How did you make the research report, from the first step to the finished version?",
+        "good_answer": [
+          "starting point",
+          "steps",
+          "your contribution"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "What research question shaped the work, and how did you obtain it?",
+        "good_answer": [
+          "source",
+          "observation",
+          "influence"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Why did you choose the method over another option?",
+        "good_answer": [
+          "chosen option",
+          "alternative",
+          "trade-off"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "What failed or surprised you while making the research report?",
+        "good_answer": [
+          "failure",
+          "cause",
+          "response"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "How did you check whether the research report served its intended purpose?",
+        "good_answer": [
+          "check",
+          "evidence",
+          "result"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "What would you change next in the research report, and why?",
+        "good_answer": [
+          "change",
+          "reason",
+          "limitation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viva_06",
+    "artefact": "pitch deck",
+    "skills": [
+      "fnd_pitch_deck_structure"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "How did you make the pitch deck, from the first step to the finished version?",
+        "good_answer": [
+          "starting point",
+          "steps",
+          "your contribution"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "What evidence shaped the work, and how did you obtain it?",
+        "good_answer": [
+          "source",
+          "observation",
+          "influence"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Why did you choose the business model over another option?",
+        "good_answer": [
+          "chosen option",
+          "alternative",
+          "trade-off"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "What failed or surprised you while making the pitch deck?",
+        "good_answer": [
+          "failure",
+          "cause",
+          "response"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "How did you check whether the pitch deck served its intended purpose?",
+        "good_answer": [
+          "check",
+          "evidence",
+          "result"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "What would you change next in the pitch deck, and why?",
+        "good_answer": [
+          "change",
+          "reason",
+          "limitation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viva_07",
+    "artefact": "paper prototype",
+    "skills": [
+      "fnd_paper_prototypes"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "How did you make the paper prototype, from the first step to the finished version?",
+        "good_answer": [
+          "starting point",
+          "steps",
+          "your contribution"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "What test task shaped the work, and how did you obtain it?",
+        "good_answer": [
+          "source",
+          "observation",
+          "influence"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Why did you choose the paper screen over another option?",
+        "good_answer": [
+          "chosen option",
+          "alternative",
+          "trade-off"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "What failed or surprised you while making the paper prototype?",
+        "good_answer": [
+          "failure",
+          "cause",
+          "response"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "How did you check whether the paper prototype served its intended purpose?",
+        "good_answer": [
+          "check",
+          "evidence",
+          "result"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "What would you change next in the paper prototype, and why?",
+        "good_answer": [
+          "change",
+          "reason",
+          "limitation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viva_08",
+    "artefact": "customer interview synthesis",
+    "skills": [
+      "fnd_synthesis_and_affinity_mapping"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "How did you make the customer interview synthesis, from the first step to the finished version?",
+        "good_answer": [
+          "starting point",
+          "steps",
+          "your contribution"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "What interview observation shaped the work, and how did you obtain it?",
+        "good_answer": [
+          "source",
+          "observation",
+          "influence"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Why did you choose the theme over another option?",
+        "good_answer": [
+          "chosen option",
+          "alternative",
+          "trade-off"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "What failed or surprised you while making the customer interview synthesis?",
+        "good_answer": [
+          "failure",
+          "cause",
+          "response"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "How did you check whether the customer interview synthesis served its intended purpose?",
+        "good_answer": [
+          "check",
+          "evidence",
+          "result"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "What would you change next in the customer interview synthesis, and why?",
+        "good_answer": [
+          "change",
+          "reason",
+          "limitation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viva_09",
+    "artefact": "user flow",
+    "skills": [
+      "des_user_flows"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "How did you make the user flow, from the first step to the finished version?",
+        "good_answer": [
+          "starting point",
+          "steps",
+          "your contribution"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "What user goal shaped the work, and how did you obtain it?",
+        "good_answer": [
+          "source",
+          "observation",
+          "influence"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Why did you choose the transition over another option?",
+        "good_answer": [
+          "chosen option",
+          "alternative",
+          "trade-off"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "What failed or surprised you while making the user flow?",
+        "good_answer": [
+          "failure",
+          "cause",
+          "response"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "How did you check whether the user flow served its intended purpose?",
+        "good_answer": [
+          "check",
+          "evidence",
+          "result"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "What would you change next in the user flow, and why?",
+        "good_answer": [
+          "change",
+          "reason",
+          "limitation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viva_10",
+    "artefact": "market segment analysis",
+    "skills": [
+      "fnd_market_segmentation"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "How did you make the market segment analysis, from the first step to the finished version?",
+        "good_answer": [
+          "starting point",
+          "steps",
+          "your contribution"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "What segment criterion shaped the work, and how did you obtain it?",
+        "good_answer": [
+          "source",
+          "observation",
+          "influence"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Why did you choose the comparison segment over another option?",
+        "good_answer": [
+          "chosen option",
+          "alternative",
+          "trade-off"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "What failed or surprised you while making the market segment analysis?",
+        "good_answer": [
+          "failure",
+          "cause",
+          "response"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "How did you check whether the market segment analysis served its intended purpose?",
+        "good_answer": [
+          "check",
+          "evidence",
+          "result"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "What would you change next in the market segment analysis, and why?",
+        "good_answer": [
+          "change",
+          "reason",
+          "limitation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viva_11",
+    "artefact": "experiment plan",
+    "skills": [
+      "fnd_riskiest_assumption"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "How did you make the experiment plan, from the first step to the finished version?",
+        "good_answer": [
+          "starting point",
+          "steps",
+          "your contribution"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "What assumption shaped the work, and how did you obtain it?",
+        "good_answer": [
+          "source",
+          "observation",
+          "influence"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Why did you choose the measurement over another option?",
+        "good_answer": [
+          "chosen option",
+          "alternative",
+          "trade-off"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "What failed or surprised you while making the experiment plan?",
+        "good_answer": [
+          "failure",
+          "cause",
+          "response"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "How did you check whether the experiment plan served its intended purpose?",
+        "good_answer": [
+          "check",
+          "evidence",
+          "result"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "What would you change next in the experiment plan, and why?",
+        "good_answer": [
+          "change",
+          "reason",
+          "limitation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viva_12",
+    "artefact": "product launch plan",
+    "skills": [
+      "fnd_pitching_to_a_panel"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "How did you make the product launch plan, from the first step to the finished version?",
+        "good_answer": [
+          "starting point",
+          "steps",
+          "your contribution"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "What target audience shaped the work, and how did you obtain it?",
+        "good_answer": [
+          "source",
+          "observation",
+          "influence"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Why did you choose the launch channel over another option?",
+        "good_answer": [
+          "chosen option",
+          "alternative",
+          "trade-off"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "What failed or surprised you while making the product launch plan?",
+        "good_answer": [
+          "failure",
+          "cause",
+          "response"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "How did you check whether the product launch plan served its intended purpose?",
+        "good_answer": [
+          "check",
+          "evidence",
+          "result"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "What would you change next in the product launch plan, and why?",
+        "good_answer": [
+          "change",
+          "reason",
+          "limitation"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,202 @@
+{
+ "n_csx06_36ffa4_a4cb7fc5_d1": {
+  "nudge": "When the path through k is shorter, think about which vertex sits just before j on it.",
+  "step": "The new shortest path goes through k, so the vertex before j is the one before j on a shortest path from k. Rule out C: it uses the wrong indices for the predecessor."
+ },
+ "n_csx06_36ffa4_a50f2b45_d1": {
+  "nudge": "Recall which algorithms have a worst case of this form in the table.",
+  "step": "Check the table entry for each algorithm. Only two of the four list this bound. Rule out B: the finite automaton and KMP both have linear matching time."
+ },
+ "n_csx06_36ffa4_a786b851_d1": {
+  "nudge": "Kruskal takes the lightest edges that do not close a loop.",
+  "step": "Sort the edges by weight and add each one that joins separate parts. Add up the weights of the edges you keep."
+ },
+ "n_csx06_36ffa4_a9a8704a_d1": {
+  "nudge": "Dijkstra commits a vertex once it is removed from the queue. Ask what a later negative edge can then do.",
+  "step": "Ask whether a later negative edge could still lower a vertex that was already finalised. Rule out C: the array size is not the reason the answer goes wrong."
+ },
+ "n_csx06_36ffa4_aafe2039_d1": {
+  "nudge": "Decoding without separators needs a property about where each codeword starts.",
+  "step": "Read bits until one codeword matches, then restart. Think about what must hold for that to be unambiguous. Rule out C: S starts with 1 but E starts with 0."
+ },
+ "n_csx06_36ffa4_ac4e027e_d1": {
+  "nudge": "The forward residual is the capacity minus the flow. The reverse arc can only give back the flow.",
+  "step": "Compute the forward residual from the capacity and the flow on the arc from s to 1. The reverse residual equals the flow. Rule out C: it uses the capacity as the forward residual."
+ },
+ "n_csx06_36ffa4_ac884082_d1": {
+  "nudge": "Depth-first search needs the node found most recently to be processed first.",
+  "step": "Think about which data structure gives last-in, first-out order. Rule out A: a priority queue orders by weight, which is a different algorithm."
+ },
+ "n_csx06_36ffa4_ad4f59dd_d1": {
+  "nudge": "A decision problem asks a question with a yes or no answer.",
+  "step": "Check which statement matches that kind of question. Rule out B: an optimal output belongs to search or optimisation problems."
+ },
+ "n_csx06_36ffa4_ae53f4cb_d1": {
+  "nudge": "Polynomial-time reducibility needs a transformation that keeps the answer intact.",
+  "step": "Look for the condition that the transformed input gives the same yes or no answer. Rule out C: the transformation does not have to leave the input unchanged."
+ },
+ "n_csx06_36ffa4_b08ba654_d1": {
+  "nudge": "The expected cost depends on how many values a bucket holds on average.",
+  "step": "With n buckets and uniform input, each bucket holds about one value on average. Rule out A: bucket sort does not sort the whole array first."
+ },
+ "n_csx06_36ffa4_b0e63709_d1": {
+  "nudge": "One source and one sink can stand in for many terminals if you add new vertices that link them.",
+  "step": "Add one new vertex that feeds all the sources, and one that drains all the sinks. Make the new arcs large enough not to limit the flow. Rule out C: vertices are not added per arc."
+ },
+ "n_csx06_36ffa4_b1a2b322_d1": {
+  "nudge": "Count how many incoming edges node 2 has, and find when it first gets queued.",
+  "step": "Node 2 is queued the first time one of its parents is processed, and its status changes then. Later parents see that change and do not queue it again."
+ },
+ "n_csx06_36ffa4_b38daf29_d1": {
+  "nudge": "A source has outgoing arcs and no incoming arcs. Check each node against that.",
+  "step": "Check each node's incoming and outgoing arcs. Rule out B: B has incoming arcs, so it is not a source."
+ },
+ "n_csx06_36ffa4_b43e0cb7_d1": {
+  "nudge": "Schedule by working back from the latest deadline, and fill each slot with the best task that can meet it.",
+  "step": "Put the highest-profit tasks into the latest slots they can use, then fill earlier slots with the best remaining tasks that can meet their deadlines."
+ },
+ "n_csx06_36ffa4_b5232b62_d1": {
+  "nudge": "Think about what each pass must keep from the one before.",
+  "step": "A later pass keeps the order that earlier passes made for equal digits. Ask what an unstable pass would do to that order. Rule out D: a stable sort does not have to be in place."
+ },
+ "n_csx06_36ffa4_b54b747e_d1": {
+  "nudge": "Fill the cost table for the sub-chains first, then try each split of the full chain.",
+  "step": "For each split point of the full chain, add the two sub-chain costs and the cost of the outer multiply. Keep the smallest total."
+ },
+ "n_csx06_36ffa4_b5bfa110_d1": {
+  "nudge": "Squaring a matrix means multiplying it by itself.",
+  "step": "Check which single call gives M times M with no extra work. Rule out D: adding M to itself gives twice M, not M squared."
+ },
+ "n_csx06_36ffa4_b763da8c_d1": {
+  "nudge": "Find a cut that separates the source from the sink with a small total capacity.",
+  "step": "Pick a set that contains s and check which arcs cross into t. Add those capacities, then find a flow that meets the total."
+ },
+ "n_csx06_36ffa4_b89a17d4_d1": {
+  "nudge": "The cut that contains only the source gives an upper bound on the flow.",
+  "step": "Add the capacities of the arcs leaving the source. Then find paths that use all of that capacity."
+ },
+ "n_csx06_36ffa4_ba9eb605_d1": {
+  "nudge": "A path visits each vertex once and does not come back to where it began.",
+  "step": "Check each walk for all four vertices, for repeated vertices, and for whether it returns to its start. Rule out B: it returns to its start, so it is a cycle."
+ },
+ "n_csx06_36ffa4_baecd724_d1": {
+  "nudge": "Compare every route from A to E, including those with negative weights.",
+  "step": "Add up each route's weights and compare the totals. Check that no negative cycle changes the answer."
+ },
+ "n_csx06_36ffa4_bbc0598d_d1": {
+  "nudge": "A spanning tree touches every vertex, is connected, and has no loops.",
+  "step": "Count the edges a tree on seven vertices must have, then check each option for cycles and connectivity. Rule out A: it has a cycle, so it is not a tree."
+ },
+ "n_csx06_36ffa4_bc7d1c6b_d1": {
+  "nudge": "Add each line's exit time to its last-station time, then compare the two totals.",
+  "step": "Work out both totals and keep the smaller one."
+ },
+ "n_csx06_36ffa4_bd391285_d1": {
+  "nudge": "Follow the top of the stack after each visit, and skip nodes already on the stack.",
+  "step": "Visit node 3 next, then see what its neighbours push. Check which node is left on top. Rule out B: node 7 is never reached from node 5."
+ },
+ "n_csx06_36ffa4_bd808631_d1": {
+  "nudge": "The flow value equals the total leaving the source.",
+  "step": "Add the flows on the arcs leaving s, then check that the arcs entering t give the same total. Rule out D: 16 is the total capacity leaving s, not the flow."
+ },
+ "n_csx06_36ffa4_be338bea_d1": {
+  "nudge": "Row 5 changes only where a path through vertex 1 applies.",
+  "step": "Row 5 has a 1 in column 1, so OR the row with row 1. Check each column. Rule out B: the OR never removes a 1 already in column 1."
+ },
+ "n_csx06_36ffa4_bea590cc_d1": {
+  "nudge": "The count of bracketings grows in a known pattern. Ask whether that growth is polynomial or faster.",
+  "step": "Compare the growth with linear, polynomial and factorial patterns. Rule out A: linear growth is far too slow for this count."
+ },
+ "n_csx06_36ffa4_c0292f4e_d1": {
+  "nudge": "Sort by finish time, then step through the list and take an activity when it starts after the last finish.",
+  "step": "Mark each activity as taken or skipped by comparing its start with the finish of the last one taken."
+ },
+ "n_csx06_36ffa4_c1182d5e_d1": {
+  "nudge": "Floyd-Warshall tests whether going through vertex k shortens the path.",
+  "step": "Add the two known distances that go through vertex 4 and compare the sum with the current value."
+ },
+ "n_csx06_36ffa4_c25ccc4c_d1": {
+  "nudge": "Count the nodes one ring at a time, starting from node 5.",
+  "step": "List the nodes one edge away, then the nodes reached from those in one more step. Rule out D: it lists the nodes one edge away, not two."
+ },
+ "n_csx06_36ffa4_c3356e00_d1": {
+  "nudge": "The root of a Huffman tree holds the total frequency of all the leaves.",
+  "step": "Add up the counts of every character in the message, including spaces."
+ },
+ "n_csx06_36ffa4_c4c2c0b4_d1": {
+  "nudge": "Compare how many subsets backtracking explores with the size of the DP table.",
+  "step": "Backtracking explores subsets. The DP table has one entry per item and per sum. Rule out D: the two methods have different bounds."
+ },
+ "n_csx06_36ffa4_c4e794d7_d1": {
+  "nudge": "Sorting is the expensive step, and the scan after it is linear.",
+  "step": "Add the cost of the sort to the cost of the scan and keep the larger. Rule out C: the greedy scan does not compare every pair."
+ },
+ "n_csx06_36ffa4_c63fd2f3_d1": {
+  "nudge": "A tree with m nodes has one fewer edge than it has nodes.",
+  "step": "Subtract one from the number of nodes."
+ },
+ "n_csx06_36ffa4_c6afd573_d1": {
+  "nudge": "The entry time comes first, then the station time.",
+  "step": "Add the entry time for line 1 to the station time at station 1. Rule out B: it uses the entry time for line 2."
+ },
+ "n_csx06_36ffa4_c71c80d5_d1": {
+  "nudge": "Bellman-Ford's check depends on negative cycles, not on negative edges.",
+  "step": "Ask whether any negative cycle exists in the graph. Rule out C: parallel edges do not change that check."
+ },
+ "n_csx06_36ffa4_c7d7d7a6_d1": {
+  "nudge": "Two squares attack each other if they share a row, a column or a diagonal.",
+  "step": "Compare the row and column differences for each pair. Equal differences mean a diagonal. Rule out D: those two squares are not on a diagonal."
+ },
+ "n_csx06_36ffa4_c9e3304d_d1": {
+  "nudge": "Follow the arcs from vertex 4 and see where they lead.",
+  "step": "Trace the path from 4 through 3 to 2, and check which edges exist. Rule out C: there is no direct edge from 4 to 2."
+ },
+ "n_csx06_36ffa4_cad28a4d_d1": {
+  "nudge": "Huffman merges the two smallest frequencies at each step.",
+  "step": "Start with one tree per symbol and merge the two lightest. Rule out B: merging the largest trees gives a poor code."
+ },
+ "n_csx06_36ffa4_cb2fd5ce_d1": {
+  "nudge": "Kruskal adds the lightest edges that do not close a loop.",
+  "step": "Sort the edges, add each one that joins separate parts, and skip any that would close a loop. Then add up the weights you kept."
+ },
+ "n_csx06_36ffa4_ce14ad3b_d1": {
+  "nudge": "The reduction converts the input, runs the existing algorithm, and converts the result back.",
+  "step": "Put those three steps in order. Rule out C: running the algorithm on the original input skips the transformation."
+ },
+ "n_csx06_36ffa4_cea22037_d1": {
+  "nudge": "Test each shift by lining up the pattern against the text window.",
+  "step": "For each shift, place the pattern under that part of the text and compare letter by letter."
+ },
+ "n_csx06_36ffa4_d044145f_d1": {
+  "nudge": "Greedy commits to each choice and never reconsiders it.",
+  "step": "Think about whether a locally best choice can ever miss the best total. Rule out C: greedy does not use a recurrence, but dynamic programming does."
+ },
+ "n_csx06_36ffa4_d081c3c5_d1": {
+  "nudge": "Find the cut that contains only the source, and its capacity.",
+  "step": "Add the capacities of the arcs leaving the source. Then work out how many units each augmentation adds, and divide the total by that amount."
+ },
+ "n_csx06_36ffa4_d14fb31c_d1": {
+  "nudge": "Follow the arrows back from the bottom-right corner and collect the diagonal matches.",
+  "step": "Read the matched letters in forward order. Rule out B: the whole of Y is not a common subsequence."
+ },
+ "n_csx06_36ffa4_d1b4635f_d1": {
+  "nudge": "The superscript k limits which vertices may appear inside the path.",
+  "step": "Think about what allowing vertex k as an intermediate adds to the set of paths. Rule out C: transitive closure ignores the number of edges."
+ },
+ "n_csx06_36ffa4_d1e54318_d1": {
+  "nudge": "Multiply the cost of one Bellman-Ford run by the number of sources.",
+  "step": "One run costs V times E. Multiply that by the number of sources to get the total. Rule out C: V cubed is the Floyd-Warshall bound."
+ },
+ "n_csx06_36ffa4_d2d935cf_d1": {
+  "nudge": "Greedy by value per kilogram works when items can be split.",
+  "step": "Rank the items by value per kilogram, take whole items while they fit, then take a fraction of the next item."
+ },
+ "n_csx06_36ffa4_d2f19476_d1": {
+  "nudge": "Ask whether a yes answer from a polynomial-time solver can be checked in polynomial time.",
+  "step": "Any problem solved in polynomial time can also be checked that way. Rule out B: nobody has proven that every NP problem lies inside P."
+ },
+ "n_csx06_36ffa4_d3832536_d1": {
+  "nudge": "Breadth-first search processes nodes in order of their distance from the start.",
+  "step": "Work out each node's distance from A, then find the node with the largest distance. Rule out C: H is reached before I, so it is processed earlier."
+ }
+}

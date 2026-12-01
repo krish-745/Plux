@@ -1,0 +1,202 @@
+{
+ "n_csx07_fbd9fc_c29c33c1_d1": {
+  "nudge": "Think about whether the circuit's behaviour is tied to clock steps or follows input changes in continuous time.",
+  "step": "Check which kind of circuit is defined by its inputs at every instant and the order they change in. Rule out A: a synchronous circuit changes state only at clock pulses."
+ },
+ "n_csx07_fbd9fc_c9c2b4ac_d1": {
+  "nudge": "A T flip-flop holds when T is 0 and toggles when T is 1.",
+  "step": "Work out the D input needed in each case of T and Q, then check that the rule holds for all four cases. Rule out A: D equal to T would clear Q when T is 0."
+ },
+ "n_csx07_fbd9fc_d2f969b8_d1": {
+  "nudge": "In a master-slave pair, the two stages are enabled at opposite clock levels.",
+  "step": "Check when the slave stage is open and what it passes on to Q. Rule out C: Q holds its value while the clock is high."
+ },
+ "n_csx07_fbd9fc_d4847e75_d1": {
+  "nudge": "A glitch appears when a signal and its inverse change at slightly different times.",
+  "step": "Think about which gate turns off first, and how the inverter delay affects the other gate. Rule out B: the OR gate passes B only when its AND input is 1."
+ },
+ "n_csx07_fbd9fc_d5411bd6_d1": {
+  "nudge": "Flip-flops look at their inputs at only one kind of clock transition.",
+  "step": "Check which clock transition is the active one in this model. Rule out A: input changes between clock pulses do not change the state."
+ },
+ "n_csx07_fbd9fc_d8277f19_d1": {
+  "nudge": "The outputs of a sequential circuit depend on more than one kind of signal.",
+  "step": "Think about which two things set the output at a given moment. Rule out A: with no stored state the circuit would be combinational."
+ },
+ "n_csx07_fbd9fc_ddcf4cd4_d1": {
+  "nudge": "Look at what the inverter does to the two gate inputs of the latch.",
+  "step": "Work out the S and R values while the enable is 1, and check whether both can be 1 together. Rule out C: D is not wired to the outputs."
+ },
+ "n_csx07_fbd9fc_f8dc34c1_d1": {
+  "nudge": "Think about an inverter inside a loop that has no stable value.",
+  "step": "Count the inversions in the ring when S is 0, and ask whether the loop can settle. Rule out D: with S equal to 0, Y does not follow B."
+ },
+ "n_csx08_b402bc_00aeadcf_d1": {
+  "nudge": "Every learning problem has a task, data, background knowledge and a measure of improvement.",
+  "step": "Check which item is not on that list. Rule out C: background knowledge or bias is one of the listed components."
+ },
+ "n_csx08_b402bc_05bf631e_d1": {
+  "nudge": "Recall how many games AlphaGo won in the match against the professional.",
+  "step": "Count AlphaGo's wins in the five-game match and give the score as AlphaGo's wins first. Rule out D: 1-4 would be the reverse of what happened."
+ },
+ "n_csx08_b402bc_0b224b67_d1": {
+  "nudge": "DeepQA does not look up an answer or search the live Internet. It scores many candidate answers.",
+  "step": "Trace the steps: understand the question, find candidate answers, score each one using evidence, then rank them. Rule out C: DeepQA cannot access the Internet."
+ },
+ "n_csx08_b402bc_1243732e_d1": {
+  "nudge": "The agent improves from rewards and punishments, not from labelled answers.",
+  "step": "Match that idea to the right type of learning. Rule out A: supervised learning needs a target value for each example."
+ },
+ "n_csx08_b402bc_17886be7_d1": {
+  "nudge": "One network gives a move distribution, and another gives a single score for the board.",
+  "step": "Identify which network produces one number that estimates the result of the game. Rule out A: the policy network gives probabilities over moves."
+ },
+ "n_csx08_b402bc_18e8502a_d1": {
+  "nudge": "Compare the rough position counts for the two games, looking at the scale of each count.",
+  "step": "Judge how far apart the two counts are, not just their order. Rule out D: the difference is far more than a factor of two."
+ },
+ "n_csx08_b402bc_1c115afc_d1": {
+  "nudge": "The target here is a number that changes continuously.",
+  "step": "Check which problem type predicts a continuous numeric value. Rule out A: classification needs a small set of discrete classes."
+ },
+ "n_csx08_b402bc_44e2c49a_d1": {
+  "nudge": "Think about what the military used AI for in that period, and which task was described in the notes.",
+  "step": "Look for the option about planning and scheduling large movements of people and equipment. Rule out D: spam filtering has no link to that war in the notes."
+ },
+ "n_csx08_b402bc_4e6027e8_d1": {
+  "nudge": "Count how many positions a plain search would have to check in each game.",
+  "step": "Compare the size of Go's position count with chess. Rule out A: Go has far more legal moves, not fewer."
+ },
+ "n_csx08_b402bc_59f8db84_d1": {
+  "nudge": "Low bias and low variance means a model that follows the trend without chasing the noise.",
+  "step": "Compare each option with that picture. Rule out A: a horizontal line ignores the trend, which is high bias."
+ },
+ "n_csx08_b402bc_5ab96d8a_d1": {
+  "nudge": "Recall the board and the aim of the game.",
+  "step": "Check which option describes the board size and the aim. Rule out C: Go has perfect information, so nothing is hidden."
+ },
+ "n_csx08_b402bc_6055d147_d1": {
+  "nudge": "With four folds, each fold uses one partition for validation.",
+  "step": "Count the partitions used for training in each fold, then divide by the total number of partitions."
+ },
+ "n_csx08_b402bc_61225018_d1": {
+  "nudge": "Think about what made the quiz hard for the system.",
+  "step": "Check each option against the challenges of broad language, precision with confidence, and speed. Rule out D: the system was not allowed to search the live Internet."
+ },
+ "n_csx08_b402bc_6973c342_d1": {
+  "nudge": "Compare each reason with the four features that make the game hard for AI.",
+  "step": "Find the option whose claim is reversed. Rule out B: imperfect information is one of the listed reasons."
+ },
+ "n_csx08_b402bc_6c0390c7_d1": {
+  "nudge": "List the features that make a game hard for an agent.",
+  "step": "Check which option lists those features. Rule out A: perfect information and a small set of actions make a game easier."
+ },
+ "n_csx08_b402bc_6d1215f3_d1": {
+  "nudge": "The target takes a few discrete values, and the target is known for each past day.",
+  "step": "Check which problem type predicts a category from a known target. Rule out B: regression needs a continuous target."
+ },
+ "n_csx08_b402bc_6fd99ec1_d1": {
+  "nudge": "Think about what answering open questions needs, in terms of precision and speed.",
+  "step": "Check which option lists those requirements. Rule out C: the questions were delivered as text."
+ },
+ "n_csx08_b402bc_713d4ea1_d1": {
+  "nudge": "Counterfactual reasoning asks what would have happened with a different action.",
+  "step": "Check which option asks about that alternative action. Rule out D: that describes a chess method, not poker."
+ },
+ "n_csx08_b402bc_733c462a_d1": {
+  "nudge": "Checkers has been solved, so the result with perfect play is known.",
+  "step": "Think about what the first player can guarantee with perfect play from both sides. Rule out D: the game was solved, so its outcome is known."
+ },
+ "n_csx08_b402bc_7dc9b3d5_d1": {
+  "nudge": "The program sees only what a human player would see, plus the score.",
+  "step": "Check what input the program is given, and nothing more. Rule out A: no game-specific rules are given."
+ },
+ "n_csx08_b402bc_95a63e50_d1": {
+  "nudge": "A Nash equilibrium strategy in a two-player game is a safety guarantee, not a win guarantee.",
+  "step": "Check which option names the guarantee in expectation. Rule out D: hiding information is not a property of the strategy."
+ },
+ "n_csx08_b402bc_97102490_d1": {
+  "nudge": "Split the car's software into perception and decision making.",
+  "step": "Check which option lists algorithms used for route planning and avoiding obstacles. Rule out C: lane detection and sign recognition are perception tasks."
+ },
+ "n_csx08_b402bc_a490bd85_d1": {
+  "nudge": "Limited rationality is about making good decisions under limits.",
+  "step": "Check which option describes the best decision possible given limited knowledge and resources. Rule out D: value alignment requires respecting human values."
+ },
+ "n_csx08_b402bc_af269ee0_d1": {
+  "nudge": "Prefer the simpler explanation that still fits the data.",
+  "step": "Check which option states that rule. Rule out C: complex models tend to over-fit."
+ },
+ "n_csx08_b402bc_d1f15032_d1": {
+  "nudge": "Deep Blue combined search with a scoring function written by hand, and a game database.",
+  "step": "Check which option matches that combination. Rule out C: Deep Blue did not learn from raw pixels."
+ },
+ "n_csx08_b402bc_d3a1c2dd_d1": {
+  "nudge": "When the data is noisy, there is no single correct curve.",
+  "step": "Think about which assumptions decide the choice of curve. Rule out D: zero training error does not guarantee good predictions on new data."
+ },
+ "n_csx08_b402bc_d45ec8da_d1": {
+  "nudge": "Recall which program is associated with solving checkers.",
+  "step": "Match the program to the game it solved. Rule out D: that program plays multi-player poker."
+ },
+ "n_csx08_b402bc_da39704c_d1": {
+  "nudge": "Recall how many of the entrants finished the course.",
+  "step": "Compare the count you recall with the options. Rule out D: it did not happen that every vehicle finished."
+ },
+ "n_csx08_b402bc_e0c183d0_d1": {
+  "nudge": "A model that changes a lot when the training data changes is too flexible.",
+  "step": "Name the problem for flexible models that fit the training data closely. Rule out C: low bias and low variance is the goal, not a problem."
+ },
+ "n_csx08_b402bc_e3f24ad1_d1": {
+  "nudge": "The term concerns deriving general rules from particular cases.",
+  "step": "Check which option names that process. Rule out C: deontological ethics judges actions by moral rules."
+ },
+ "n_csx08_b402bc_ea2d0654_d1": {
+  "nudge": "Consider where AI has succeeded, and where a general agent is still missing.",
+  "step": "Check which option matches that picture. Rule out C: machines do not match humans in every domain."
+ },
+ "n_csx08_b402bc_f2d3a415_d1": {
+  "nudge": "Recall how many features the scoring function used.",
+  "step": "Use the notes on how the evaluation function was built."
+ },
+ "n_csx09_eb4f8f_0e1a38ac_d1": {
+  "nudge": "A component is a maximal set of vertices linked by edges. Isolated vertices count as their own components.",
+  "step": "Group the vertices by the edges, counting each isolated vertex as its own group."
+ },
+ "n_csx09_eb4f8f_0fd3484b_d1": {
+  "nudge": "An isomorphism keeps adjacency exactly, so check which vertex has two neighbours in G1.",
+  "step": "Find where that vertex must go in G2, then check each option's images of the edges. Rule out A: 2 goes to c, so edge 12 becomes a non-edge."
+ },
+ "n_csx09_eb4f8f_13ef698f_d1": {
+  "nudge": "Brooks' theorem gives a colour bound for connected graphs that are not complete.",
+  "step": "Use the maximum degree to find the colour bound, then check whether a smaller number could work for every such graph. Rule out A: a triangle in the graph needs three colours."
+ },
+ "n_csx09_eb4f8f_1eadcd6d_d1": {
+  "nudge": "A repeated vertex means the walk contains a closed loop.",
+  "step": "Remove the loop between the two occurrences, then check that the walk still goes from u to v. Rule out B: adding an edge changes the graph."
+ },
+ "n_csx09_eb4f8f_217a463c_d1": {
+  "nudge": "Each edge puts two entries into the adjacency matrix, because the matrix is symmetric.",
+  "step": "Count the entries each edge contributes, then multiply by the number of edges."
+ },
+ "n_csx09_eb4f8f_26c593d7_d1": {
+  "nudge": "A tree has leaves that can be stripped off one at a time.",
+  "step": "Think about the shape the reordered matrix takes after each leaf is removed. Rule out C: the matrix need not be symmetric."
+ },
+ "n_csx09_eb4f8f_292f0187_d1": {
+  "nudge": "The number of odd-degree vertices decides whether an Eulerian trail or tour exists.",
+  "step": "Check which option matches the rule for trails and the rule for tours. Rule out C: a complete graph on four vertices has four odd-degree vertices and no trail."
+ },
+ "n_csx09_eb4f8f_3d1c2ca4_d1": {
+  "nudge": "Use Euler's formula for connected planar graphs.",
+  "step": "Substitute the vertex and edge counts into the formula, then solve for the number of faces."
+ },
+ "n_csx09_eb4f8f_3eb064c6_d1": {
+  "nudge": "Compare vertex connectivity, edge connectivity and minimum degree.",
+  "step": "Check each option against small examples, such as two triangles sharing one vertex and two triangles joined by one edge. Rule out D: two triangles joined by one edge break that option."
+ },
+ "n_csx09_eb4f8f_4d42d0f6_d1": {
+  "nudge": "Menger's theorem links connectivity with disjoint paths between vertices.",
+  "step": "Check which option is the Menger condition for two. Rule out B: having every degree equal to 2 is not the same as being 2-connected."
+ }
+}

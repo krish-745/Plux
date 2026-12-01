@@ -1,0 +1,202 @@
+{
+  "n_csx03_09eb9e_de8682e0_d1": {
+    "nudge": "Keep track of where counting resumes after each removal.",
+    "step": "Count from 1: the third person is removed. Continue counting at the next remaining person and record each removal."
+  },
+  "n_csx03_09eb9e_f0573561_d1": {
+    "nudge": "Follow the order of the data values, then look up the corresponding address.",
+    "step": "The node containing 20 is followed by the node containing 30. Find the address associated with that next node."
+  },
+  "n_csx03_2ac938_021433d4_d1": {
+    "nudge": "Use the given definition of degree, counting children rather than neighbours.",
+    "step": "List the children of I as J, K and L, then count the entries in the list."
+  },
+  "n_csx03_2ac938_4a636da9_d1": {
+    "nudge": "Trace the path from I towards the root.",
+    "step": "I is included by the question. Its parent is H; continue upwards until the root and compare the resulting path with the choices."
+  },
+  "n_csx03_2ac938_50270596_d1": {
+    "nudge": "Think about how a binary tree connects a node to the structures below it.",
+    "step": "Each field is a pointer to another node, not an array index. Consider which nodes are reached by following the left and right links."
+  },
+  "n_csx03_2ac938_59004891_d1": {
+    "nudge": "Height is the greatest depth, measured in edges from the root.",
+    "step": "Start with A at depth 0; its children B and H have depth 1. Continue level by level and find the largest depth."
+  },
+  "n_csx03_2ac938_bc1e0ecf_d1": {
+    "nudge": "Each full level has twice as many nodes as the previous one.",
+    "step": "If the height is h, the leaf level contains $2^h$ nodes. Set $2^h=32$ and solve for h."
+  },
+  "n_csx03_2ac938_bfd2197a_d1": {
+    "nudge": "Match the reporting relationships to a parent-child hierarchy.",
+    "step": "Treat a manager as a parent and each direct report as a child. Compare that arrangement with the structures described."
+  },
+  "n_csx03_2ac938_cda34089_d1": {
+    "nudge": "Count only the levels above the leaves.",
+    "step": "The root is at level 0 and the leaves are at level 3. Levels 0 and 1 contain 1 and 2 nodes; count the remaining internal level."
+  },
+  "n_csx03_2ac938_dcd59329_d1": {
+    "nudge": "The number of nodes doubles from one full level to the next.",
+    "step": "A perfect tree of height h has $2^{h+1}-1$ nodes. Substitute 15 and solve for h."
+  },
+  "n_csx03_2ac938_e978ed9c_d1": {
+    "nudge": "Look at when the root is visited relative to its subtrees.",
+    "step": "The sequence starts at A and then enters B before visiting B's descendants. Compare that pattern with the traversal definitions."
+  },
+  "n_csx03_2ac938_ed64939a_d1": {
+    "nudge": "Distinguish operators from operands.",
+    "step": "The plus sign combines two expressions, so it is an internal node. Classify the remaining choices using the same rule."
+  },
+  "n_csx03_2ac938_ee61c8f5_d1": {
+    "nudge": "A rooted tree has a unique path from the root to any node.",
+    "step": "For a non-root node, consider the node immediately before it on that unique path. Use this to assess the possible parent counts."
+  },
+  "n_csx03_4aca85_0b92d5e6_d1": {
+    "nudge": "Sketch the rotation and preserve the order of the keys.",
+    "step": "A right rotation lifts the left child of 36. Place 36 beneath that child, then decide where its former right subtree must fit."
+  },
+  "n_csx03_4aca85_30307ebf_d1": {
+    "nudge": "The heavy path bends right and then left.",
+    "step": "First straighten the bend by rotating at the right child. Then consider which rotation at the unbalanced node restores balance."
+  },
+  "n_csx03_4aca85_38244400_d1": {
+    "nudge": "Balance compares subtree heights, not their numbers of nodes.",
+    "step": "Write the height of the left subtree minus that of the right. Check which choices constrain the difference at every node."
+  },
+  "n_csx03_4aca85_45bfb71c_d1": {
+    "nudge": "Compare the target with the current key and use the BST ordering rule.",
+    "step": "The target is greater than the current key. Identify the subtree whose keys can satisfy that comparison."
+  },
+  "n_csx03_4aca85_4c5c135c_d1": {
+    "nudge": "Consider how much a single new leaf can extend a path.",
+    "step": "Before rebalancing, only paths through the insertion point can become longer. Compare their old and new lengths, then consider the effect of rotations."
+  },
+  "n_csx03_4aca85_675ba687_d1": {
+    "nudge": "Rebalance immediately after each insertion, starting with the first three keys.",
+    "step": "After inserting 35, 50 and 40, the path bends right then left. Perform the corresponding double rotation before inserting the remaining keys."
+  },
+  "n_csx03_4aca85_6b70d26d_d1": {
+    "nudge": "Identify the direction of each link on the heavy path.",
+    "step": "The path goes right from 17 and then left from 27. Straighten that bend at 27 before rotating at 17."
+  },
+  "n_csx03_4aca85_74b58920_d1": {
+    "nudge": "Insert the key using BST comparisons, then inspect ancestors from the bottom up.",
+    "step": "Since 23 is greater than 17 but less than 27, it becomes a child of 27. Compare the subtree heights while moving upward."
+  },
+  "n_csx03_4aca85_782843ab_d1": {
+    "nudge": "Only ancestors of the inserted node can have changed subtree heights.",
+    "step": "Start at node 3 and compare its left and right heights. Repeat at each ancestor up to the root."
+  },
+  "n_csx03_4aca85_a4203a2e_d1": {
+    "nudge": "A balanced three-node BST puts the middle key between the smaller and larger keys.",
+    "step": "Start with the right-heavy chain and consider a left rotation at the original root. Sketch its result and compare the choices."
+  },
+  "n_csx03_4aca85_bdbc4b60_d1": {
+    "nudge": "The ordering condition applies beyond immediate children.",
+    "step": "For any node X, inspect both entire subtrees, not just the two child nodes. Compare their keys with X."
+  },
+  "n_csx03_4aca85_c15c59c0_d1": {
+    "nudge": "The heavy path bends left and then right.",
+    "step": "First rotate at the left child to straighten the bend. Then choose a rotation at the unbalanced node."
+  },
+  "n_csx03_4aca85_e026fe9f_d1": {
+    "nudge": "The heavy path goes in the same direction twice.",
+    "step": "The imbalance follows two right links. Consider which single rotation lifts the right child of the unbalanced node."
+  },
+  "n_csx03_4aca85_ef8a06c3_d1": {
+    "nudge": "The heavy path goes in the same direction twice.",
+    "step": "The imbalance follows two left links. Consider which single rotation lifts the left child of the unbalanced node."
+  },
+  "n_csx03_71739a_21f8489b_d1": {
+    "nudge": "Follow each adjacent comparison from left to right, updating the array after a swap.",
+    "step": "Compare 6 with 4 and swap them, giving 4, 6, 3, 5. Continue from the next adjacent pair."
+  },
+  "n_csx03_71739a_245bfb4b_d1": {
+    "nudge": "Look for an algorithm whose inner work can stop early on nearly sorted data.",
+    "step": "Consider how many elements must be shifted when inserting a key that is already close to its correct position. Compare that with fixed scans."
+  },
+  "n_csx03_71739a_2858fc8c_d1": {
+    "nudge": "Keep the processed prefix sorted and leave later values untouched.",
+    "step": "Insert 11 into the prefix containing 12, giving a prefix of 11, 12. Now process 13 and retain the unprocessed suffix."
+  },
+  "n_csx03_71739a_423c56ee_d1": {
+    "nudge": "Apply the stopping condition to the first pass.",
+    "step": "Each adjacent pair is already in increasing order. Determine whether the first pass swaps anything and what the stopping rule does next."
+  },
+  "n_csx03_71739a_ae0abe5f_d1": {
+    "nudge": "Count comparisons in each pass and add them.",
+    "step": "The first pass compares the current minimum with the other $n-1$ elements. The next scans one fewer; sum the decreasing counts."
+  },
+  "n_csx03_71739a_bd862986_d1": {
+    "nudge": "Check whether the while-loop condition is true for an already sorted pair.",
+    "step": "For each key, the preceding element is no larger than the key. Apply the loop condition before counting any shifts."
+  },
+  "n_csx03_71739a_efe87746_d1": {
+    "nudge": "Stability concerns the relative order of equal keys.",
+    "step": "Imagine two equal keys tagged with their original positions. Examine whether each algorithm can move the later tag ahead of the earlier one."
+  },
+  "n_csx03_71739a_ffb3ad71_d1": {
+    "nudge": "Selection sort finds a minimum and makes a single swap in the first pass.",
+    "step": "Scan the whole array for its smallest element. Swap that element with the first position, leaving the other positions alone."
+  },
+  "n_csx03_777739_32f182bf_d1": {
+    "nudge": "In postfix, write an operator after both of its operands.",
+    "step": "The innermost product becomes 4 5 *. Use that fragment to build the surrounding sum, then evaluate with a stack."
+  },
+  "n_csx03_777739_66e5059f_d1": {
+    "nudge": "Scan prefix expressions from right to left with a stack.",
+    "step": "Push 5, 4 and 2. The next operator is +: combine the two top values, then continue scanning left."
+  },
+  "n_csx03_777739_7a8d402d_d1": {
+    "nudge": "Respect multiplication precedence and left associativity.",
+    "step": "The first product is B * C, which becomes B C * in postfix. Extend that fragment with the next multiplication before handling addition."
+  },
+  "n_csx03_777739_9133cd19_d1": {
+    "nudge": "Push operands; for an operator, pop its two operands and push the result.",
+    "step": "Push 5, 1 and 2. The first + combines the top two values, leaving a shorter stack for the remaining tokens."
+  },
+  "n_csx03_777739_a72e8d68_d1": {
+    "nudge": "Group operators in the priority order given, from the smallest number upward.",
+    "step": "The multiplication B * C groups before the addition. Continue with the next applicable priority and preserve the remaining operators."
+  },
+  "n_csx03_777739_ce675d81_d1": {
+    "nudge": "Convert the parenthesized sum first, then build outward.",
+    "step": "The subexpression B + C becomes B C + in postfix. Attach the multiplication and division in their original order."
+  },
+  "n_csx03_a12a25_0ce28d5f_d1": {
+    "nudge": "Recall the defining relationship between trees and cycles.",
+    "step": "A tree is connected and has a restriction on cycles. Compare that restriction with each statement."
+  },
+  "n_csx03_a12a25_16a115f7_d1": {
+    "nudge": "Compare last-in-first-out with first-in-first-out.",
+    "step": "When several neighbours are pushed, the most recently pushed one is popped next. Consider what happens when it adds another neighbour."
+  },
+  "n_csx03_a12a25_375b4bad_d1": {
+    "nudge": "A vertex can be discovered through more than one route.",
+    "step": "Two different vertices may push the same unvisited neighbour before it is popped. Consider what a later copy should do."
+  },
+  "n_csx03_a12a25_5d78e57c_d1": {
+    "nudge": "Look at the collection holding vertices still waiting to be processed.",
+    "step": "BFS continues while there is a vertex waiting in its queue. Translate the opposite of that condition into a stopping condition."
+  },
+  "n_csx03_a12a25_6c332825_d1": {
+    "nudge": "The order of endpoints matters for a directed edge.",
+    "step": "Read the first ordered pair as an arrow from its first entry to its second. Draw the arrow for the reversed pair and compare them."
+  },
+  "n_csx03_a12a25_a734bdc4_d1": {
+    "nudge": "An adjacency matrix has one row and one column per vertex.",
+    "step": "With six vertices the matrix has six rows and six columns. Multiply the dimensions to count its cells."
+  },
+  "n_csx03_a12a25_b2b2a7a1_d1": {
+    "nudge": "Level order requires earlier discoveries to be processed before later ones.",
+    "step": "The start vertex is added first, then its neighbours. Determine which structure removes waiting entries in their arrival order."
+  },
+  "n_csx03_a12a25_c40e63b7_d1": {
+    "nudge": "Each edge joins a distinct unordered pair of vertices.",
+    "step": "Each vertex can connect to four others. Count those directed-looking connections and adjust for counting each pair twice."
+  },
+  "n_csx03_a12a25_d1023b64_d1": {
+    "nudge": "An undirected edge appears symmetrically in the matrix.",
+    "step": "For example, A-B contributes a 1 in row A, column B and another in row B, column A. Apply that count to the listed edges."
+  }
+}

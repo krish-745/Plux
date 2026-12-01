@@ -38,7 +38,7 @@
       {"id": "cluster_evaluation", "name": "Evaluating clusters: silhouette score", "requires": ["kmeans_algorithm"]}
     ]},
     {"id": "data_reduction_ensembles", "name": "Data reduction and ensemble learning", "source": "syllabus", "children": [
-      {"id": "pca", "name": "Principal component analysis", "requires": ["dimensionality_reduction_intro", "diagonalization"]},
+      {"id": "pca", "name": "Principal component analysis", "requires": ["diagonalization"]},
       {"id": "lda_fisher", "name": "Fisher's linear discriminant analysis", "requires": ["pca"]},
       {"id": "feature_selection_methods", "name": "Filter, wrapper and embedded feature selection", "requires": ["feature_selection"]},
       {"id": "bagging", "name": "Bagging and bootstrap samples", "requires": ["decision_tree_id3", "sampling_distributions"]},

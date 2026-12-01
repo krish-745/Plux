@@ -1,5 +1,6 @@
 [
 {"id":"fnd_x_18f_guides_guides","name":"18F Guides","course_code":"fnd_x_18f_guides_guides","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":null,"ltpc":null,"summer":false},
+{"id":"fnd_x_deep_goals_govuk_design_system","name":"GOV.UK Design System","course_code":"fnd_x_deep_goals_govuk_design_system","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":"OGL v3.0","ltpc":null,"summer":false},
 {"id":"fnd_x_digitalgov_digitalgov_gov","name":"Digital.gov resources (incl. usability.gov material)","course_code":"fnd_x_digitalgov_digitalgov_gov","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":null,"ltpc":null,"summer":false},
 {"id":"fnd_x_govuk_service_manual","name":"GOV.UK Service Manual","course_code":"fnd_x_govuk_service_manual","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":null,"ltpc":null,"summer":false},
 {"id":"fnd_x_links_100xvc","name":"100xvc (outside links)","course_code":"fnd_x_links_100xvc","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":null,"ltpc":null,"summer":false},

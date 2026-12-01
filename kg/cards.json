@@ -1,0 +1,1288 @@
+[
+  {
+    "id": "arrays",
+    "name": "Arrays",
+    "journeys": {
+      "sde": "C",
+      "ai": "C",
+      "higher_studies": "S"
+    },
+    "definition": "Using indexed collections and traversals.",
+    "levels": {
+      "beginner": "Answers easy quick items on using indexed collections and traversals correctly.",
+      "intermediate": "Proves proficiency on medium-band items on using indexed collections and traversals.",
+      "advanced": "Answers hard-band items on using indexed collections and traversals and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "AL",
+        "label": "Algorithmic Foundations",
+        "match": "close"
+      },
+      {
+        "standard": "CS 2023",
+        "code": "SDF",
+        "label": "Software Development Fundamentals",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "recursion",
+    "name": "Recursion",
+    "journeys": {
+      "sde": "C",
+      "ai": "C"
+    },
+    "definition": "Solving problems through base cases and recursive calls.",
+    "levels": {
+      "beginner": "Answers easy quick items on solving problems through base cases and recursive calls correctly.",
+      "intermediate": "Proves proficiency on medium-band items on solving problems through base cases and recursive calls.",
+      "advanced": "Answers hard-band items on solving problems through base cases and recursive calls and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "AL",
+        "label": "Algorithmic Foundations",
+        "match": "close"
+      },
+      {
+        "standard": "CS 2023",
+        "code": "SDF",
+        "label": "Software Development Fundamentals",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "search_trees",
+    "name": "Search trees",
+    "journeys": {
+      "sde": "C",
+      "ai": "S"
+    },
+    "definition": "Searching and updating ordered tree structures.",
+    "levels": {
+      "beginner": "Answers easy quick items on searching and updating ordered tree structures correctly.",
+      "intermediate": "Proves proficiency on medium-band items on searching and updating ordered tree structures.",
+      "advanced": "Answers hard-band items on searching and updating ordered tree structures and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "AL",
+        "label": "Algorithmic Foundations",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "graphs",
+    "name": "Graphs",
+    "journeys": {
+      "sde": "C",
+      "ai": "S",
+      "higher_studies": "S"
+    },
+    "definition": "Representing graphs and applying traversal algorithms.",
+    "levels": {
+      "beginner": "Answers easy quick items on representing graphs and applying traversal algorithms correctly.",
+      "intermediate": "Proves proficiency on medium-band items on representing graphs and applying traversal algorithms.",
+      "advanced": "Answers hard-band items on representing graphs and applying traversal algorithms and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "AL",
+        "label": "Algorithmic Foundations",
+        "match": "close"
+      },
+      {
+        "standard": "CS 2023",
+        "code": "MSF",
+        "label": "discrete mathematics",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "scheduling",
+    "name": "Scheduling",
+    "journeys": {
+      "sde": "C"
+    },
+    "definition": "Choosing and analysing operating-system scheduling policies.",
+    "levels": {
+      "beginner": "Answers easy quick items on choosing and analysing operating-system scheduling policies correctly.",
+      "intermediate": "Proves proficiency on medium-band items on choosing and analysing operating-system scheduling policies.",
+      "advanced": "Answers hard-band items on choosing and analysing operating-system scheduling policies and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "OS",
+        "label": "Operating Systems",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "databases",
+    "name": "Databases",
+    "journeys": {
+      "sde": "C"
+    },
+    "definition": "Modelling, querying and maintaining data.",
+    "levels": {
+      "beginner": "Answers easy quick items on modelling, querying and maintaining data correctly.",
+      "intermediate": "Proves proficiency on medium-band items on modelling, querying and maintaining data.",
+      "advanced": "Answers hard-band items on modelling, querying and maintaining data and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "DM",
+        "label": "Data Management",
+        "match": "exact"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "networks",
+    "name": "Networks",
+    "journeys": {
+      "sde": "S"
+    },
+    "definition": "Explaining communication across network layers.",
+    "levels": {
+      "beginner": "Answers easy quick items on explaining communication across network layers correctly.",
+      "intermediate": "Proves proficiency on medium-band items on explaining communication across network layers.",
+      "advanced": "Answers hard-band items on explaining communication across network layers and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "NC",
+        "label": "Networking and Communication",
+        "match": "exact"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "code_review",
+    "name": "Code review",
+    "journeys": {
+      "sde": "S",
+      "ai": "S"
+    },
+    "definition": "Reviewing code for correctness and maintainability.",
+    "levels": {
+      "beginner": "Answers easy quick items on reviewing code for correctness and maintainability correctly.",
+      "intermediate": "Proves proficiency on medium-band items on reviewing code for correctness and maintainability.",
+      "advanced": "Answers hard-band items on reviewing code for correctness and maintainability and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/9d1b08b3-ba1e-41f6-a466-1ac1e62eb5f0",
+        "label": "conduct ICT code review",
+        "match": "close"
+      },
+      {
+        "standard": "CS 2023",
+        "code": "SE",
+        "label": "Software Engineering",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "deployed_project",
+    "name": "A deployed project",
+    "journeys": {
+      "sde": "C"
+    },
+    "definition": "Building and deploying a working software project.",
+    "levels": {
+      "beginner": "Answers easy quick items on building and deploying a working software project correctly.",
+      "intermediate": "Proves proficiency on medium-band items on building and deploying a working software project.",
+      "advanced": "Answers hard-band items on building and deploying a working software project and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "SE",
+        "label": "Software Engineering",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "timed_sets",
+    "name": "Timed sets",
+    "journeys": {
+      "sde": "C",
+      "ai": "C"
+    },
+    "definition": "Solving algorithmic problems under a time limit.",
+    "levels": {
+      "beginner": "Answers easy quick items on solving algorithmic problems under a time limit correctly.",
+      "intermediate": "Proves proficiency on medium-band items on solving algorithmic problems under a time limit.",
+      "advanced": "Answers hard-band items on solving algorithmic problems under a time limit and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "AL",
+        "label": "Algorithmic Foundations",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "mock_rounds",
+    "name": "Mock rounds",
+    "journeys": {
+      "sde": "C",
+      "ai": "C"
+    },
+    "definition": "Performing in simulated technical interviews.",
+    "levels": {
+      "beginner": "Answers easy quick items on performing in simulated technical interviews correctly.",
+      "intermediate": "Proves proficiency on medium-band items on performing in simulated technical interviews.",
+      "advanced": "Answers hard-band items on performing in simulated technical interviews and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "AL",
+        "label": "Algorithmic Foundations",
+        "match": "close"
+      },
+      {
+        "standard": "CS 2023",
+        "code": "SE",
+        "label": "Software Engineering",
+        "match": "loose"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "linear_algebra",
+    "name": "Linear algebra",
+    "journeys": {
+      "ai": "C",
+      "quant": "S",
+      "higher_studies": "S"
+    },
+    "definition": "Using vectors, matrices and linear transformations.",
+    "levels": {
+      "beginner": "Answers easy quick items on using vectors, matrices and linear transformations correctly.",
+      "intermediate": "Proves proficiency on medium-band items on using vectors, matrices and linear transformations.",
+      "advanced": "Answers hard-band items on using vectors, matrices and linear transformations and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "MSF",
+        "label": "Mathematical and Statistical Foundations",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "probability",
+    "name": "Probability",
+    "journeys": {
+      "ai": "C",
+      "quant": "C",
+      "higher_studies": "S"
+    },
+    "definition": "Reasoning about uncertain events and distributions.",
+    "levels": {
+      "beginner": "Answers easy quick items on reasoning about uncertain events and distributions correctly.",
+      "intermediate": "Proves proficiency on medium-band items on reasoning about uncertain events and distributions.",
+      "advanced": "Answers hard-band items on reasoning about uncertain events and distributions and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "MSF",
+        "label": "Mathematical and Statistical Foundations",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "statistics",
+    "name": "Statistics",
+    "journeys": {
+      "ai": "S",
+      "quant": "C"
+    },
+    "definition": "Summarising data and drawing statistical inferences.",
+    "levels": {
+      "beginner": "Answers easy quick items on summarising data and drawing statistical inferences correctly.",
+      "intermediate": "Proves proficiency on medium-band items on summarising data and drawing statistical inferences.",
+      "advanced": "Answers hard-band items on summarising data and drawing statistical inferences and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "MSF",
+        "label": "Mathematical and Statistical Foundations",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "regression_classification",
+    "name": "Regression and classification",
+    "journeys": {
+      "ai": "C"
+    },
+    "definition": "Training models for numeric and categorical predictions.",
+    "levels": {
+      "beginner": "Answers easy quick items on training models for numeric and categorical predictions correctly.",
+      "intermediate": "Proves proficiency on medium-band items on training models for numeric and categorical predictions.",
+      "advanced": "Answers hard-band items on training models for numeric and categorical predictions and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "AI",
+        "label": "machine learning",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "evaluating_model",
+    "name": "Evaluating a model",
+    "journeys": {
+      "ai": "C"
+    },
+    "definition": "Measuring model performance and interpreting errors.",
+    "levels": {
+      "beginner": "Answers easy quick items on measuring model performance and interpreting errors correctly.",
+      "intermediate": "Proves proficiency on medium-band items on measuring model performance and interpreting errors.",
+      "advanced": "Answers hard-band items on measuring model performance and interpreting errors and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "AI",
+        "label": "machine learning",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "trained_model",
+    "name": "A trained model end to end",
+    "journeys": {
+      "ai": "C"
+    },
+    "definition": "Building, evaluating and delivering a trained model.",
+    "levels": {
+      "beginner": "Answers easy quick items on building, evaluating and delivering a trained model correctly.",
+      "intermediate": "Proves proficiency on medium-band items on building, evaluating and delivering a trained model.",
+      "advanced": "Answers hard-band items on building, evaluating and delivering a trained model and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "AI",
+        "label": "machine learning",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "framing_a_problem",
+    "name": "Framing a problem",
+    "journeys": {
+      "founder": "C",
+      "designer": "S"
+    },
+    "definition": "Defining a user problem and its context.",
+    "levels": {
+      "beginner": "Answers easy quick items on defining a user problem and its context correctly.",
+      "intermediate": "Proves proficiency on medium-band items on defining a user problem and its context.",
+      "advanced": "Answers hard-band items on defining a user problem and its context and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/6e16f998-7648-4ed0-8232-1b03722d1a53",
+        "label": "analyse problems for opportunities",
+        "match": "loose"
+      }
+    ],
+    "anchored": false
+  },
+  {
+    "id": "customer_interviews",
+    "name": "Customer interviews",
+    "journeys": {
+      "founder": "C",
+      "designer": "C"
+    },
+    "definition": "Planning and conducting interviews to learn user needs.",
+    "levels": {
+      "beginner": "Answers easy quick items on planning and conducting interviews to learn user needs correctly.",
+      "intermediate": "Proves proficiency on medium-band items on planning and conducting interviews to learn user needs.",
+      "advanced": "Answers hard-band items on planning and conducting interviews to learn user needs and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/4d313147-b39d-413f-a5e2-b12d5f0dc9e6",
+        "label": "perform interviews",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "picking_a_segment",
+    "name": "Picking a segment",
+    "journeys": {
+      "founder": "S"
+    },
+    "definition": "Selecting a customer segment using evidence.",
+    "levels": {
+      "beginner": "Answers easy quick items on selecting a customer segment using evidence correctly.",
+      "intermediate": "Proves proficiency on medium-band items on selecting a customer segment using evidence.",
+      "advanced": "Answers hard-band items on selecting a customer segment using evidence and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/136e0cab-0b19-48f7-9086-745d615f416b",
+        "label": "customer segmentation",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "metrics",
+    "name": "Metrics",
+    "journeys": {
+      "founder": "C"
+    },
+    "definition": "Choosing and interpreting product measures.",
+    "levels": {
+      "beginner": "Answers easy quick items on choosing and interpreting product measures correctly.",
+      "intermediate": "Proves proficiency on medium-band items on choosing and interpreting product measures.",
+      "advanced": "Answers hard-band items on choosing and interpreting product measures and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/8dcbcabe-09f7-4d11-940d-125af57bbc40",
+        "label": "track key performance indicators",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "prioritising",
+    "name": "Prioritising",
+    "journeys": {
+      "founder": "S"
+    },
+    "definition": "Ranking opportunities against explicit criteria.",
+    "levels": {
+      "beginner": "Answers easy quick items on ranking opportunities against explicit criteria correctly.",
+      "intermediate": "Proves proficiency on medium-band items on ranking opportunities against explicit criteria.",
+      "advanced": "Answers hard-band items on ranking opportunities against explicit criteria and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/f642d7ed-e8d7-4355-a747-b85094d4e2e3",
+        "label": "prioritise requests",
+        "match": "exact"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "prototyping",
+    "name": "Prototyping",
+    "journeys": {
+      "founder": "C",
+      "designer": "C"
+    },
+    "definition": "Building testable representations of a solution.",
+    "levels": {
+      "beginner": "Answers easy quick items on building testable representations of a solution correctly.",
+      "intermediate": "Proves proficiency on medium-band items on building testable representations of a solution.",
+      "advanced": "Answers hard-band items on building testable representations of a solution and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/07dd856d-6141-48a7-a228-918f88494812",
+        "label": "create prototype of user experience solutions",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "unit_economics",
+    "name": "Unit economics",
+    "journeys": {
+      "founder": "C"
+    },
+    "definition": "Calculating revenue and costs per customer or transaction.",
+    "levels": {
+      "beginner": "Answers easy quick items on calculating revenue and costs per customer or transaction correctly.",
+      "intermediate": "Proves proficiency on medium-band items on calculating revenue and costs per customer or transaction.",
+      "advanced": "Answers hard-band items on calculating revenue and costs per customer or transaction and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/99571e68-801f-49af-a897-5f75996642e1",
+        "label": "financial analysis",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "getting_users",
+    "name": "Getting users",
+    "journeys": {
+      "founder": "S"
+    },
+    "definition": "Finding and acquiring users for a product.",
+    "levels": {
+      "beginner": "Answers easy quick items on finding and acquiring users for a product correctly.",
+      "intermediate": "Proves proficiency on medium-band items on finding and acquiring users for a product.",
+      "advanced": "Answers hard-band items on finding and acquiring users for a product and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/6d97bf55-6fb6-4795-8282-3ef915ae0bb8",
+        "label": "prospect new customers",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "pitching",
+    "name": "Pitching",
+    "journeys": {
+      "founder": "C"
+    },
+    "definition": "Communicating a product proposition persuasively.",
+    "levels": {
+      "beginner": "Answers easy quick items on communicating a product proposition persuasively correctly.",
+      "intermediate": "Proves proficiency on medium-band items on communicating a product proposition persuasively.",
+      "advanced": "Answers hard-band items on communicating a product proposition persuasively and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/2f573ad6-1fa6-46c5-a48d-912368fe55aa",
+        "label": "deliver a sales pitch",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "first_version",
+    "name": "A first version",
+    "journeys": {
+      "founder": "C"
+    },
+    "definition": "Building a first usable product version.",
+    "levels": {
+      "beginner": "Answers easy quick items on building a first usable product version correctly.",
+      "intermediate": "Proves proficiency on medium-band items on building a first usable product version.",
+      "advanced": "Answers hard-band items on building a first usable product version and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176",
+        "label": "develop new products",
+        "match": "loose"
+      },
+      {
+        "standard": "CS 2023",
+        "code": "SE",
+        "label": "Software Engineering",
+        "match": "loose"
+      }
+    ],
+    "anchored": false
+  },
+  {
+    "id": "mock_investor_round",
+    "name": "Mock investor round",
+    "journeys": {
+      "founder": "C"
+    },
+    "definition": "Presenting a venture and answering investor questions.",
+    "levels": {
+      "beginner": "Answers easy quick items on presenting a venture and answering investor questions correctly.",
+      "intermediate": "Proves proficiency on medium-band items on presenting a venture and answering investor questions.",
+      "advanced": "Answers hard-band items on presenting a venture and answering investor questions and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/df4bbd2e-2403-4e45-aaaa-239b72386af4",
+        "label": "direct fundraising activities",
+        "match": "loose"
+      }
+    ],
+    "anchored": false
+  },
+  {
+    "id": "visual_hierarchy",
+    "name": "Visual hierarchy",
+    "journeys": {
+      "designer": "C"
+    },
+    "definition": "Organising visual elements by importance.",
+    "levels": {
+      "beginner": "Answers easy quick items on organising visual elements by importance correctly.",
+      "intermediate": "Proves proficiency on medium-band items on organising visual elements by importance.",
+      "advanced": "Answers hard-band items on organising visual elements by importance and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/7fb699d9-182a-430e-b7a0-6d8ed05c284b",
+        "label": "graphic design",
+        "match": "close"
+      },
+      {
+        "standard": "CS 2023",
+        "code": "HCI",
+        "label": "Human-Computer Interaction",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "layout_spacing",
+    "name": "Layout and spacing",
+    "journeys": {
+      "designer": "C"
+    },
+    "definition": "Arranging elements with consistent spacing and alignment.",
+    "levels": {
+      "beginner": "Answers easy quick items on arranging elements with consistent spacing and alignment correctly.",
+      "intermediate": "Proves proficiency on medium-band items on arranging elements with consistent spacing and alignment.",
+      "advanced": "Answers hard-band items on arranging elements with consistent spacing and alignment and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "HCI",
+        "label": "Human-Computer Interaction",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "colour_contrast",
+    "name": "Colour and contrast",
+    "journeys": {
+      "designer": "C"
+    },
+    "definition": "Using colour and contrast to support legibility.",
+    "levels": {
+      "beginner": "Answers easy quick items on using colour and contrast to support legibility correctly.",
+      "intermediate": "Proves proficiency on medium-band items on using colour and contrast to support legibility.",
+      "advanced": "Answers hard-band items on using colour and contrast to support legibility and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "HCI",
+        "label": "accessibility",
+        "match": "close"
+      },
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/3e23db60-0c3d-498a-a6ac-ffbed0ecb033",
+        "label": "ICT accessibility standards",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "laws_of_ux",
+    "name": "Laws of UX",
+    "journeys": {
+      "designer": "C"
+    },
+    "definition": "Applying UX principles to design decisions.",
+    "levels": {
+      "beginner": "Answers easy quick items on applying UX principles to design decisions correctly.",
+      "intermediate": "Proves proficiency on medium-band items on applying UX principles to design decisions.",
+      "advanced": "Answers hard-band items on applying UX principles to design decisions and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/7364cc39-b9c0-449f-9416-57723e2fd9c4",
+        "label": "utilise methodologies for user centered design",
+        "match": "close"
+      },
+      {
+        "standard": "CS 2023",
+        "code": "HCI",
+        "label": "Human-Computer Interaction",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "usability_testing",
+    "name": "Usability testing",
+    "journeys": {
+      "designer": "S"
+    },
+    "definition": "Observing users attempting tasks and analysing findings.",
+    "levels": {
+      "beginner": "Answers easy quick items on observing users attempting tasks and analysing findings correctly.",
+      "intermediate": "Proves proficiency on medium-band items on observing users attempting tasks and analysing findings.",
+      "advanced": "Answers hard-band items on observing users attempting tasks and analysing findings and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/be0ff6d8-5e61-4021-9c89-e40cf0b75cc6",
+        "label": "measure software usability",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "wireframing",
+    "name": "Wireframing",
+    "journeys": {
+      "designer": "C"
+    },
+    "definition": "Mapping interface structure and interactions in wireframes.",
+    "levels": {
+      "beginner": "Answers easy quick items on mapping interface structure and interactions in wireframes correctly.",
+      "intermediate": "Proves proficiency on medium-band items on mapping interface structure and interactions in wireframes.",
+      "advanced": "Answers hard-band items on mapping interface structure and interactions in wireframes and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/f0f5bb34-71df-4715-9c9e-03567b76ec8f",
+        "label": "create website wireframe",
+        "match": "exact"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "design_tool",
+    "name": "Working in a design tool",
+    "journeys": {
+      "designer": "S"
+    },
+    "definition": "Creating and editing designs in a design tool.",
+    "levels": {
+      "beginner": "Answers easy quick items on creating and editing designs in a design tool correctly.",
+      "intermediate": "Proves proficiency on medium-band items on creating and editing designs in a design tool.",
+      "advanced": "Answers hard-band items on creating and editing designs in a design tool and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/1bc718b6-ed90-4a9d-9fa7-8cec928a4581",
+        "label": "use creative suite software",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "case_study",
+    "name": "A case study",
+    "journeys": {
+      "designer": "C"
+    },
+    "definition": "Documenting a design problem, process and outcome.",
+    "levels": {
+      "beginner": "Answers easy quick items on documenting a design problem, process and outcome correctly.",
+      "intermediate": "Proves proficiency on medium-band items on documenting a design problem, process and outcome.",
+      "advanced": "Answers hard-band items on documenting a design problem, process and outcome and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/5739c341-114e-4059-919b-5abc0bc7291b",
+        "label": "preserve documentation about creative process",
+        "match": "loose"
+      }
+    ],
+    "anchored": false
+  },
+  {
+    "id": "design_critique",
+    "name": "Design critique round",
+    "journeys": {
+      "designer": "C"
+    },
+    "definition": "Evaluating design work and giving actionable feedback.",
+    "levels": {
+      "beginner": "Answers easy quick items on evaluating design work and giving actionable feedback correctly.",
+      "intermediate": "Proves proficiency on medium-band items on evaluating design work and giving actionable feedback.",
+      "advanced": "Answers hard-band items on evaluating design work and giving actionable feedback and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/b9bb1f03-15e2-4079-943e-7e483b21725b",
+        "label": "give constructive feedback",
+        "match": "exact"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "q_mental_arithmetic",
+    "name": "Mental arithmetic (80 in 8)",
+    "journeys": {
+      "quant": "C",
+      "upsc": "S"
+    },
+    "definition": "Performing calculations accurately under time pressure.",
+    "levels": {
+      "beginner": "Answers easy quick items on performing calculations accurately under time pressure correctly.",
+      "intermediate": "Proves proficiency on medium-band items on performing calculations accurately under time pressure.",
+      "advanced": "Answers hard-band items on performing calculations accurately under time pressure and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/f0f93b8b-0ee4-4452-945e-4a2272c0d8dd",
+        "label": "make numerical calculations",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "q_combinatorics_ev",
+    "name": "Combinatorics and expected value",
+    "journeys": {
+      "quant": "C"
+    },
+    "definition": "Counting outcomes and calculating expected values.",
+    "levels": {
+      "beginner": "Answers easy quick items on counting outcomes and calculating expected values correctly.",
+      "intermediate": "Proves proficiency on medium-band items on counting outcomes and calculating expected values.",
+      "advanced": "Answers hard-band items on counting outcomes and calculating expected values and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "MSF",
+        "label": "discrete mathematics, probability",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "q_estimation",
+    "name": "Estimation and Fermi problems",
+    "journeys": {
+      "quant": "S"
+    },
+    "definition": "Estimating quantities from stated assumptions.",
+    "levels": {
+      "beginner": "Answers easy quick items on estimating quantities from stated assumptions correctly.",
+      "intermediate": "Proves proficiency on medium-band items on estimating quantities from stated assumptions.",
+      "advanced": "Answers hard-band items on estimating quantities from stated assumptions and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "MSF",
+        "label": "Mathematical and Statistical Foundations",
+        "match": "loose"
+      }
+    ],
+    "anchored": false
+  },
+  {
+    "id": "q_market_making",
+    "name": "Market making",
+    "journeys": {
+      "quant": "C"
+    },
+    "definition": "Reasoning about bid-ask quotes and trading inventory.",
+    "levels": {
+      "beginner": "Answers easy quick items on reasoning about bid-ask quotes and trading inventory correctly.",
+      "intermediate": "Proves proficiency on medium-band items on reasoning about bid-ask quotes and trading inventory.",
+      "advanced": "Answers hard-band items on reasoning about bid-ask quotes and trading inventory and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/c4b5eec1-2da9-4353-acd4-fbbf929123e2",
+        "label": "trade securities",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "q_options_and_betting",
+    "name": "Options and betting",
+    "journeys": {
+      "quant": "S"
+    },
+    "definition": "Analysing option payoffs and betting decisions.",
+    "levels": {
+      "beginner": "Answers easy quick items on analysing option payoffs and betting decisions correctly.",
+      "intermediate": "Proves proficiency on medium-band items on analysing option payoffs and betting decisions.",
+      "advanced": "Answers hard-band items on analysing option payoffs and betting decisions and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "MSF",
+        "label": "probability",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "d_ux_research",
+    "name": "UX research",
+    "journeys": {
+      "designer": "C"
+    },
+    "definition": "Selecting research methods and synthesising user evidence.",
+    "levels": {
+      "beginner": "Answers easy quick items on selecting research methods and synthesising user evidence correctly.",
+      "intermediate": "Proves proficiency on medium-band items on selecting research methods and synthesising user evidence.",
+      "advanced": "Answers hard-band items on selecting research methods and synthesising user evidence and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/a4c2aa71-086f-4a46-b481-2619673c9dfe",
+        "label": "execute ICT user research activities",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "d_accessibility",
+    "name": "Accessibility",
+    "journeys": {
+      "designer": "C"
+    },
+    "definition": "Designing and evaluating interfaces for accessibility.",
+    "levels": {
+      "beginner": "Answers easy quick items on designing and evaluating interfaces for accessibility correctly.",
+      "intermediate": "Proves proficiency on medium-band items on designing and evaluating interfaces for accessibility.",
+      "advanced": "Answers hard-band items on designing and evaluating interfaces for accessibility and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/3e23db60-0c3d-498a-a6ac-ffbed0ecb033",
+        "label": "ICT accessibility standards",
+        "match": "exact"
+      },
+      {
+        "standard": "CS 2023",
+        "code": "HCI",
+        "label": "Human-Computer Interaction",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "d_agent_experience",
+    "name": "Agent experience (failure, hand-off, confirmation)",
+    "journeys": {
+      "designer": "C"
+    },
+    "definition": "Designing agent failures, handoffs and confirmations.",
+    "levels": {
+      "beginner": "Answers easy quick items on designing agent failures, handoffs and confirmations correctly.",
+      "intermediate": "Proves proficiency on medium-band items on designing agent failures, handoffs and confirmations.",
+      "advanced": "Answers hard-band items on designing agent failures, handoffs and confirmations and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/de0be6e8-644c-4cc9-9c8d-925dd98dda56",
+        "label": "software interaction design",
+        "match": "close"
+      },
+      {
+        "standard": "CS 2023",
+        "code": "HCI",
+        "label": "Human-Computer Interaction",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "f_market_sizing",
+    "name": "Market sizing",
+    "journeys": {
+      "founder": "C"
+    },
+    "definition": "Estimating market size from explicit assumptions.",
+    "levels": {
+      "beginner": "Answers easy quick items on estimating market size from explicit assumptions correctly.",
+      "intermediate": "Proves proficiency on medium-band items on estimating market size from explicit assumptions.",
+      "advanced": "Answers hard-band items on estimating market size from explicit assumptions and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/b011c8b4-76e1-4bbc-8bb9-1d205e7b618a",
+        "label": "market analysis",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "u_gs_prelims",
+    "name": "General studies (prelims)",
+    "journeys": {
+      "upsc": "C"
+    },
+    "definition": "Applying general studies knowledge to prelims questions.",
+    "levels": {
+      "beginner": "Answers easy quick items on applying general studies knowledge to prelims questions correctly.",
+      "intermediate": "Proves proficiency on medium-band items on applying general studies knowledge to prelims questions.",
+      "advanced": "Answers hard-band items on applying general studies knowledge to prelims questions and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/2be699a7-416a-4f32-967c-4edc65027b71",
+        "label": "government policy implementation",
+        "match": "loose"
+      }
+    ],
+    "anchored": false
+  },
+  {
+    "id": "u_csat",
+    "name": "CSAT aptitude and reasoning",
+    "journeys": {
+      "upsc": "C"
+    },
+    "definition": "Solving aptitude, comprehension and reasoning questions.",
+    "levels": {
+      "beginner": "Answers easy quick items on solving aptitude, comprehension and reasoning questions correctly.",
+      "intermediate": "Proves proficiency on medium-band items on solving aptitude, comprehension and reasoning questions.",
+      "advanced": "Answers hard-band items on solving aptitude, comprehension and reasoning questions and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+        "label": "think analytically",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "u_mains_writing",
+    "name": "Mains answer writing",
+    "journeys": {
+      "upsc": "C"
+    },
+    "definition": "Writing structured and supported mains answers.",
+    "levels": {
+      "beginner": "Answers easy quick items on writing structured and supported mains answers correctly.",
+      "intermediate": "Proves proficiency on medium-band items on writing structured and supported mains answers.",
+      "advanced": "Answers hard-band items on writing structured and supported mains answers and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/918f5211-b99f-4b29-9a34-6e475583ef55",
+        "label": "write work-related reports",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "u_interview",
+    "name": "Interview board",
+    "journeys": {
+      "upsc": "S"
+    },
+    "definition": "Answering questions in a simulated interview board.",
+    "levels": {
+      "beginner": "Answers easy quick items on answering questions in a simulated interview board correctly.",
+      "intermediate": "Proves proficiency on medium-band items on answering questions in a simulated interview board.",
+      "advanced": "Answers hard-band items on answering questions in a simulated interview board and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/87cadd76-4e3a-47e5-b66d-559fbc1e8993",
+        "label": "respond to enquiries",
+        "match": "loose"
+      }
+    ],
+    "anchored": false
+  },
+  {
+    "id": "h_gate_cs",
+    "name": "GATE CS mock",
+    "journeys": {
+      "higher_studies": "C"
+    },
+    "definition": "Solving computer science questions in a GATE mock.",
+    "levels": {
+      "beginner": "Answers easy quick items on solving computer science questions in a GATE mock correctly.",
+      "intermediate": "Proves proficiency on medium-band items on solving computer science questions in a GATE mock.",
+      "advanced": "Answers hard-band items on solving computer science questions in a GATE mock and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "AL",
+        "label": "Algorithmic Foundations",
+        "match": "close"
+      },
+      {
+        "standard": "CS 2023",
+        "code": "OS",
+        "label": "Operating Systems",
+        "match": "close"
+      },
+      {
+        "standard": "CS 2023",
+        "code": "DM",
+        "label": "Data Management",
+        "match": "close"
+      },
+      {
+        "standard": "CS 2023",
+        "code": "NC",
+        "label": "Networking and Communication",
+        "match": "close"
+      },
+      {
+        "standard": "CS 2023",
+        "code": "FPL",
+        "label": "Fundamentals of Programming Languages",
+        "match": "close"
+      },
+      {
+        "standard": "CS 2023",
+        "code": "AR",
+        "label": "Architecture and Organization",
+        "match": "close"
+      },
+      {
+        "standard": "CS 2023",
+        "code": "MSF",
+        "label": "Mathematical and Statistical Foundations",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "h_gre_quant",
+    "name": "GRE quant",
+    "journeys": {
+      "higher_studies": "S"
+    },
+    "definition": "Solving GRE quantitative reasoning questions.",
+    "levels": {
+      "beginner": "Answers easy quick items on solving GRE quantitative reasoning questions correctly.",
+      "intermediate": "Proves proficiency on medium-band items on solving GRE quantitative reasoning questions.",
+      "advanced": "Answers hard-band items on solving GRE quantitative reasoning questions and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "CS 2023",
+        "code": "MSF",
+        "label": "Mathematical and Statistical Foundations",
+        "match": "close"
+      }
+    ],
+    "anchored": true
+  },
+  {
+    "id": "h_research_and_sop",
+    "name": "Research reading and the SOP",
+    "journeys": {
+      "higher_studies": "C"
+    },
+    "definition": "Reading research and writing a statement of purpose.",
+    "levels": {
+      "beginner": "Answers easy quick items on reading research and writing a statement of purpose correctly.",
+      "intermediate": "Proves proficiency on medium-band items on reading research and writing a statement of purpose.",
+      "advanced": "Answers hard-band items on reading research and writing a statement of purpose and completes the related mock or open task."
+    },
+    "anchors": [
+      {
+        "standard": "ESCO",
+        "uri": "http://data.europa.eu/esco/skill/c3c2420c-ce9a-4371-8eed-1db479c3a562",
+        "label": "write scientific papers",
+        "match": "loose"
+      }
+    ],
+    "anchored": false
+  }
+]

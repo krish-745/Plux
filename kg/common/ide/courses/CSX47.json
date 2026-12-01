@@ -33,7 +33,7 @@
       {"id": "dav_knn", "name": "k-nearest neighbours", "source": "syllabus", "requires": ["r_basics"]},
       {"id": "dav_svm", "name": "Support vector machines", "source": "syllabus", "requires": ["dav_logistic_regression"]},
       {"id": "dav_decision_trees", "name": "Decision trees", "source": "syllabus", "requires": ["r_basics"]},
-      {"id": "dav_evaluation", "name": "Evaluation parameters for classifiers", "source": "syllabus", "requires": ["dav_logistic_regression"]}
+      {"id": "dav_evaluation", "name": "Evaluation parameters for classifiers", "source": "syllabus"}
     ]},
     {"id": "dav_unsupervised", "name": "Unsupervised data analysis", "source": "syllabus", "children": [
       {"id": "dav_kmeans", "name": "k-means", "source": "syllabus", "requires": ["r_basics"]},

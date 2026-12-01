@@ -1,0 +1,202 @@
+{
+ "n_csx06_36ffa4_d67cfce1_d1": {
+  "nudge": "The tables record where each route came from one station earlier. Use that record to step back.",
+  "step": "Use the line recorded for station j to step back one station at a time, printing the line and station on the way. Rule out C: always switching ignores the transfers the table records."
+ },
+ "n_csx06_36ffa4_d6d41828_d1": {
+  "nudge": "Think about what happens to an edge whose two ends become one vertex.",
+  "step": "Consider whether an edge between the two merged vertices would become a loop, and what the algorithm does with loops. Rule out D: the algorithm does not keep those loops."
+ },
+ "n_csx06_36ffa4_d7545fc8_d1": {
+  "nudge": "List the parts a membership proof needs, then see which part is not among them.",
+  "step": "A membership proof needs a certificate, a verifier, and an argument that the verifier is correct. Check which step is extra for this purpose."
+ },
+ "n_csx06_36ffa4_d76bd32c_d1": {
+  "nudge": "Check each shift by comparing the window of the text with the pattern.",
+  "step": "Test the shifts from 0 up to the last valid one, comparing letter by letter. Rule out D: shift 3 gives a window that does not match the pattern."
+ },
+ "n_csx06_36ffa4_d7fef5b9_d1": {
+  "nudge": "Think about whether a Bloom filter can ever clear a bit it has set.",
+  "step": "If the key had been inserted, all of its bits would be set, and insertions never clear bits. Rule out D: no error rate of one half applies to NO answers."
+ },
+ "n_csx06_36ffa4_d922d350_d1": {
+  "nudge": "Huffman merges the two least frequent trees each step. Each code length follows from the depth of the leaf.",
+  "step": "Build the tree, read each character's depth, then multiply each frequency by its depth and add the products."
+ },
+ "n_csx06_36ffa4_dc8d94c0_d1": {
+  "nudge": "Think about what the reachable vertices form when no augmenting path is left.",
+  "step": "Collect the vertices reachable from s in the residual network, then check whether the arcs leaving them are saturated. Rule out C: integer capacities do not prove that the flow is maximum."
+ },
+ "n_csx06_36ffa4_dcc0bc12_d1": {
+  "nudge": "The theorem is about a specific class of graphs. Check which class.",
+  "step": "Check which class of graphs the bound covers, and whether the claim is about all graphs or only that class. Rule out B: a complete graph on five vertices needs five colours."
+ },
+ "n_csx06_36ffa4_de7b12c4_d1": {
+  "nudge": "Think about the assumption behind Dijkstra's greedy step.",
+  "step": "Dijkstra fixes a vertex's distance once it is settled, which is only safe with nonnegative weights. Rule out B: Dijkstra works on directed graphs."
+ },
+ "n_csx06_36ffa4_dff19d97_d1": {
+  "nudge": "With only two matrices there is just one way to multiply them.",
+  "step": "The cost is the product of the three dimensions involved: the rows of the first matrix, the shared inner size, and the columns of the second."
+ },
+ "n_csx06_36ffa4_e21f7a23_d1": {
+  "nudge": "The codeword length equals the depth of the leaf in the tree.",
+  "step": "Follow the branch from the root down to S and count its edges."
+ },
+ "n_csx06_36ffa4_e3cc47e5_d1": {
+  "nudge": "Find the output position the loop uses for the first 3 it meets, starting from the end of A.",
+  "step": "Look up the running total for value 3 and use it as the output position. Remember the total is decreased after each placement. Rule out D: that is the position for value 5, not for 3."
+ },
+ "n_csx06_36ffa4_e40193a7_d1": {
+  "nudge": "Each index the search outputs is checked, so the output is never wrong.",
+  "step": "Consider what happens if every bit is 0: no index is ever accepted. Rule out D: this search is not a Monte Carlo algorithm."
+ },
+ "n_csx06_36ffa4_e64864a9_d1": {
+  "nudge": "Join two courses when they share a combination. Look for a group of courses that are all joined to each other.",
+  "step": "Find a set of courses in which every pair appears together in some combination. That set needs one period per course, so its size is a lower bound. Then check that the rest fit in that many periods."
+ },
+ "n_csx06_36ffa4_e6512e6c_d1": {
+  "nudge": "Count the distinct characters, with spaces included and letters counted without case.",
+  "step": "List each distinct character once, including the space, and count the list."
+ },
+ "n_csx06_36ffa4_e6e56b15_d1": {
+  "nudge": "The value of a flow is what leaves the source minus what enters it.",
+  "step": "Add the flows leaving S, then subtract any flow entering S. Rule out C: 21 is not the sum of the two flows."
+ },
+ "n_csx06_36ffa4_ea935b77_d1": {
+  "nudge": "The net flow across a cut counts arcs going one way and subtracts arcs going back.",
+  "step": "Add the flows on the arcs from S to T, then subtract the flow on the arc from T back into S. Rule out D: it counts an arc that lies inside T."
+ },
+ "n_csx06_36ffa4_eba7cead_d1": {
+  "nudge": "Kruskal adds edges in weight order and skips any that close a cycle.",
+  "step": "Sort the edges, then go through them one by one, noting which are accepted. Find the fourth accepted edge. Rule out A: that edge is rejected later, not added fourth."
+ },
+ "n_csx06_36ffa4_ee0e18ef_d1": {
+  "nudge": "Use the transition table: the next state depends on the longest match after the new letter.",
+  "step": "Find the current state's entry for b and check whether it completes the full pattern. Rule out A: the empty state is reached from the start state, not from this one."
+ },
+ "n_csx06_36ffa4_ee9474ee_d1": {
+  "nudge": "If the new letter cannot extend any prefix of the pattern, the match starts again.",
+  "step": "Check whether any prefix of the pattern can end at this new letter. Rule out D: Q3 needs the next letter to be b."
+ },
+ "n_csx06_36ffa4_eeb13101_d1": {
+  "nudge": "A spanning tree has a fixed number of edges, set by its vertex count.",
+  "step": "A tree on n vertices has one fewer edge than it has vertices. Apply that to nine vertices."
+ },
+ "n_csx06_36ffa4_eef36a56_d1": {
+  "nudge": "Think about what a node already on the stack would cause if pushed again.",
+  "step": "A node with two parents would be pushed again and processed twice. Rule out C: dead ends are normal and are handled by backtracking."
+ },
+ "n_csx06_36ffa4_f18d6b33_d1": {
+  "nudge": "Separate the two families: one has a fixed running time and may err, the other is always correct and has a random running time.",
+  "step": "Ask which family has a fixed running time. Rule out D: randomised quicksort is always correct, so it is not the family with fixed time."
+ },
+ "n_csx06_36ffa4_f1cfb0bc_d1": {
+  "nudge": "A contraction destroys a cut only when it picks one of that cut's edges.",
+  "step": "Compare how many edges each cut has, and how likely a random pick is to hit them. Rule out B: it reverses that reasoning."
+ },
+ "n_csx06_36ffa4_f1e092aa_d1": {
+  "nudge": "For the earliest-finish rule, first remove the activities that overlap the one already selected.",
+  "step": "Among the activities that remain, choose the one that finishes first. Rule out D: it starts before the selected activity finishes, so it overlaps."
+ },
+ "n_csx06_36ffa4_f34e2671_d1": {
+  "nudge": "Count the comparisons in each pass. The count falls by one each pass.",
+  "step": "Pass i compares the remaining elements, so add up the falling counts over all passes. Rule out A: n comparisons is far too few for a full selection."
+ },
+ "n_csx06_36ffa4_f3d754c9_d1": {
+  "nudge": "Path compression rewires every node on the path to the root.",
+  "step": "List the nodes on the path from 5 to the root, and check what each one points to after compression. Rule out D: find with compression changes parents."
+ },
+ "n_csx06_36ffa4_f4363db1_d1": {
+  "nudge": "After |V| minus 1 passes, correct distances should have settled.",
+  "step": "Ask what an edge that can still be relaxed implies about cycles reachable from the source. Rule out D: switching algorithms does not help when such a cycle is reachable."
+ },
+ "n_csx06_36ffa4_f48c71e2_d1": {
+  "nudge": "Kruskal takes edges lightest first and skips any that close a cycle.",
+  "step": "Sort the edges, add each edge that joins separate parts, and sum the weights you keep."
+ },
+ "n_csx06_36ffa4_f668ba2d_d1": {
+  "nudge": "The nearest-neighbour rule is fast but makes local choices.",
+  "step": "Ask whether those local choices always give the best total. Rule out C: dynamic programming is bottom-up, the reverse of what C says."
+ },
+ "n_csx06_36ffa4_f6f076c5_d1": {
+  "nudge": "Dijkstra always extracts the queued vertex with the smallest current estimate.",
+  "step": "Compare the three estimates in the queue and pick the smallest. Rule out B: it picks the largest estimate, the opposite of the rule."
+ },
+ "n_csx06_36ffa4_fba2a4ff_d1": {
+  "nudge": "The adjacency matrix entry counts edges in one direction only.",
+  "step": "Count the edges from v1 to v2 only. The edges in the other direction go in a different entry."
+ },
+ "n_csx06_36ffa4_fbc70c60_d1": {
+  "nudge": "Compare how many cells a matrix has with how many edges actually exist.",
+  "step": "A matrix stores every possible pair, but only a few pairs are edges. A list stores only the edges that exist. Rule out C: the list does not store missing edges."
+ },
+ "n_csx06_36ffa4_fe90e28a_d1": {
+  "nudge": "A decision problem's answer is only a yes or no.",
+  "step": "Check which option asks only a yes-or-no question. Rule out D: listing all spanning trees is a search output."
+ },
+ "n_csx06_36ffa4_feaad0c8_d1": {
+  "nudge": "Think about the expected number of comparisons between each pair of elements.",
+  "step": "Each pair of values is compared with a probability that falls off with their distance in sorted order. Sum over all pairs. Rule out A: that bound is the worst case of a bad fixed pivot."
+ },
+ "n_csx06_98a654_0809e838_d1": {
+  "nudge": "Count the pairs i and j with i at most j. That is how often the inner loop runs.",
+  "step": "For each i, count the values of j from i to n. Add the counts for all values of i."
+ },
+ "n_csx06_98a654_0c1c33a3_d1": {
+  "nudge": "A crossing subarray must include the elements on both sides of the midpoint.",
+  "step": "The left scan finds the best sum that ends at the midpoint, moving downwards. Rule out A: sorting the left half is not part of the scan."
+ },
+ "n_csx06_98a654_12b3398d_d1": {
+  "nudge": "Each pair needs a buy day and a later sell day.",
+  "step": "Count the ways to choose two distinct days from sixteen, keeping the earlier day as the buy day."
+ },
+ "n_csx06_98a654_1549b440_d1": {
+  "nudge": "Sort the array mentally to find the fourth smallest value, then check the median-of-medians result against it.",
+  "step": "Check the pivot's rank, then recurse on the correct side for the remaining rank. Rule out D: fifty is too large to be the fourth smallest value."
+ },
+ "n_csx06_98a654_95ed8182_d1": {
+  "nudge": "Kadane's idea is to track the best sum of a block that ends at each day.",
+  "step": "Walk through the changes and keep the running best sum that ends at each day. Record the largest value you see."
+ },
+ "n_csx06_98a654_a6fdd106_d1": {
+  "nudge": "Use the master theorem with a equal to 2, b equal to 2, and f(n) equal to n.",
+  "step": "Compare the work at the leaves with the linear work at each level, then decide which case applies. Rule out D: every level of the recursion does linear work, so a log n bound is too small."
+ },
+ "n_csx06_98a654_a9025874_d1": {
+  "nudge": "Think about how much of the input the pivot always leaves for the recursive call.",
+  "step": "Argue that a constant fraction of the elements lies on each side of the pivot. Rule out D: sorting five elements is constant work, and it is not what makes the pivot good."
+ },
+ "n_csx06_98a654_b0738f28_d1": {
+  "nudge": "A crossing subarray is a best suffix of the left half combined with a best prefix of the right half.",
+  "step": "Find the best sum ending at the midpoint on the left and the best sum starting just after it on the right, then combine them. Rule out D: the answer can cross the midpoint."
+ },
+ "n_csx06_98a654_b2c8088b_d1": {
+  "nudge": "The exponent comes from the number of products at each level compared with the quadratic work.",
+  "step": "Compare the exponent of the products term with the quadratic work term, and decide which one dominates. Rule out D: a three-way split would give a different exponent."
+ },
+ "n_csx06_98a654_e608a04b_d1": {
+  "nudge": "Count how many products each dot product needs, then how many entries the result has.",
+  "step": "Each entry is a dot product of length two, and there are four entries. Multiply the two counts."
+ },
+ "n_csx06_98a654_f400585d_d1": {
+  "nudge": "Kadane tracks the best sum of a block that ends at each index.",
+  "step": "Find the contiguous block with the largest sum, then add its values in order. Notice how the running total resets after negative stretches."
+ },
+ "n_csx06_997c3d_02b7abfb_d1": {
+  "nudge": "Only edges that go from S to T count toward a cut.",
+  "step": "List the edges from the source side to the sink side, and add their capacities. Ignore edges that lie inside one side."
+ },
+ "n_csx06_997c3d_0de10abe_d1": {
+  "nudge": "The forward residual is the capacity minus the flow. The backward residual is the flow itself.",
+  "step": "Compute the forward residual from the capacity and the flow. The backward residual is the flow that can be cancelled. Rule out C: it ignores the flow on the forward arc."
+ },
+ "n_csx06_997c3d_17f40ec9_d1": {
+  "nudge": "Use the running totals from the counting sort to see where each value lands.",
+  "step": "Read the sorted output by position: the lowest values come first, then the higher ones. Find which value occupies the last position. Rule out C: 3 occupies positions five to seven."
+ },
+ "n_csx06_997c3d_234d40fe_d1": {
+  "nudge": "If no path from s to t exists in the residual network, the algorithm has no way to add flow.",
+  "step": "Ask what that says about the current flow value. Rule out B: any route, long or short, would appear in the residual network."
+ }
+}

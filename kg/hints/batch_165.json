@@ -1,0 +1,162 @@
+{
+ "q_mex03_quiz_f24281_20": {
+  "nudge": "In down (climb) milling, the workpiece feeds in the same direction as the cutter tooth motion at the contact zone.",
+  "step": "Trace a cutter tooth entering the top of the uncut material and moving downward toward the finished surface to see how chip thickness starts thick and thins out."
+ },
+ "q_mex03_quiz_f24281_21": {
+  "nudge": "Standard 40:1 dividing-head indexing uses N_turns = 40 / D, where D is the desired number of divisions.",
+  "step": "Compute 40 / 17 as a mixed fraction (whole turns plus remainder/17) and scale the fractional remainder to one of the available hole circles."
+ },
+ "q_mex03_quiz_f24281_22": {
+  "nudge": "Gang milling mounts multiple milling cutters on the same arbor to machine several parallel surfaces or steps in one pass.",
+  "step": "Distinguish multi-cutter arbor setups from gear cutting, polygon generation, or combined turning-milling."
+ },
+ "q_mex03_quiz_f24281_23": {
+  "nudge": "The headstock on the left end of a lathe bed houses the main spindle, chuck drive, and spindle speed-change gearbox.",
+  "step": "Separate the main spindle drive housing (headstock) from the work-supporting tailstock, feed gearbox, and tool-carrying carriage."
+ },
+ "q_mex03_quiz_f24281_24": {
+  "nudge": "In milling, the cutter rotates in place while the worktable feeds the workpiece past it; in turning and drilling, the tool feeds.",
+  "step": "Compare which component (tool or workpiece) translates for feed motion in milling, turning, and drilling."
+ },
+ "q_mex03_quiz_f24281_25": {
+  "nudge": "CNC stands for Computer Numerical Control, where a dedicated computer executes coded part-program instructions.",
+  "step": "Expand the standard manufacturing acronym CNC word by word."
+ },
+ "q_mex03_quiz_f24281_26": {
+  "nudge": "Early hardwired Numerical Control (NC) machines read part programs directly from punched paper or mylar tape block by block.",
+  "step": "Distinguish tape-reading NC controllers from microprocessor-memory CNC and central-computer DNC architectures."
+ },
+ "q_mex03_quiz_f24281_30": {
+  "nudge": "In G-code, G00 is rapid positioning, G01 is controlled-feed linear interpolation, and G02/G03 are circular arcs.",
+  "step": "Match G01 to its standard straight-line cutting motion at programmed feed rate F."
+ },
+ "q_mex03_quiz_f24281_33": {
+  "nudge": "G20/G21 select inch vs metric units, while G94/G95 select feed per minute vs feed per spindle revolution.",
+  "step": "Pair G20 (inch) and G21 (metric) first, then match G94 (per minute) and G95 (per revolution)."
+ },
+ "q_mex03_quiz_f24281_34": {
+  "nudge": "In standard M-codes, M03/M04 control spindle CW/CCW, M06 triggers tool change, and M08/M09 turn coolant on/off.",
+  "step": "Match each of the four listed applications (CCW spindle, tool change, coolant off, coolant on) to its standard M-code number."
+ },
+ "q_mex03_quiz_f24281_35": {
+  "nudge": "Check every G01/G02 block's target coordinates and arc direction (G02 clockwise vs G03 counter-clockwise) against the plotted profile.",
+  "step": "Trace the tool path line by line from (-2, -1) to (0, 0), (0, 4), the arc to (2, 6), and onward to (9, 2.268), checking each X, Y, and R."
+ },
+ "q_mex03_quiz_f24281_36": {
+  "nudge": "G28 returns an axis to the machine home reference point via an intermediate coordinate, which must be incremental zero (G91 Z0) to avoid diving to Z = 0.",
+  "step": "Check why pairing G28 with G91 (incremental mode) and Z0 prevents an unintended rapid move to the work-coordinate origin."
+ },
+ "q_mex03_quiz_f24281_40": {
+  "nudge": "In CNC programming, address letter H specifies the tool length offset register (used with G43/G44), while D specifies cutter radius offset.",
+  "step": "Match address letter H to tool-height/length compensation rather than program halt or tool-change cancellation."
+ },
+ "q_mex03_quiz_f24281_41": {
+  "nudge": "In G-code, S sets spindle speed (RPM or surface speed), F sets feed rate, and T selects the tool.",
+  "step": "Match address letter S to its standard spindle-speed parameter."
+ },
+ "q_mex03_quiz_f24281_7": {
+  "nudge": "A standard general-purpose metric engine lathe commonly uses a coarse 6 mm pitch leadscrew.",
+  "step": "Recall the typical metric leadscrew pitch on conventional teaching/workshop lathes."
+ },
+ "q_mex03_quiz_f24281_8": {
+  "nudge": "Cutting speed V = pi * D * N / 1000 gives meters per minute when diameter D is in mm and N is in RPM.",
+  "step": "Multiply pi * 50 mm * 885 rpm and divide by 1000 to convert mm/min to m/min."
+ },
+ "q_mex04_assignment_53ea14_2_1": {
+  "nudge": "Force vectors add head-to-tail: the parallelogram law and triangle rule both represent R = P + Q.",
+  "step": "Draw P (75 N) and Q (125 N) at their given angles from point A to scale, complete the parallelogram or tip-to-tail triangle, and measure R and its angle."
+ },
+ "q_mex04_assignment_53ea14_2_10": {
+  "nudge": "When two forces sum to a known vertical resultant R, form the force triangle and apply the law of cosines and law of sines.",
+  "step": "Sketch the tip-to-tail triangle with the 1600 N force, P, and vertical R = 2500 N, identify the included angle, and use the law of cosines for P."
+ },
+ "q_mex04_assignment_53ea14_2_100": {
+  "nudge": "3D particle equilibrium at A requires sum(F_x) = 0, sum(F_y) = 0, and sum(F_z) = 0 using unit vectors along each cable.",
+  "step": "Write position vectors AB, AC, AD from A's coordinates, normalize each into unit vectors lambda, and solve the 3x3 equilibrium system with T_AC = 444 N."
+ },
+ "q_mex04_assignment_53ea14_2_101": {
+  "nudge": "Each cable force T_i = T_i * lambda_i contributes x, y, and z components to the 3D force balance at point A.",
+  "step": "Substitute T_AD = 481 N into the z-equilibrium equation first to find T_AC, then use x-equilibrium for T_AB and y-equilibrium for P."
+ },
+ "q_mex04_assignment_53ea14_2_102": {
+  "nudge": "With upward force P = 800 N known, the three scalar 3D equilibrium equations determine all three cable tensions.",
+  "step": "Express T_AB and T_AD in terms of T_AC from the x and z force-balance equations, then substitute into the vertical y-equilibrium equation."
+ },
+ "q_mex04_assignment_53ea14_2_103": {
+  "nudge": "Express each cable tension as magnitude times unit vector (r_AB / |r_AB|, etc.) and equate the sum of forces at A plus -W j to zero.",
+  "step": "Find the 3D direction cosines of cables AB, AC, and AD from the given inch coordinates, then solve the i and k equations with T_AB = 750 lb."
+ },
+ "q_mex04_assignment_53ea14_2_104": {
+  "nudge": "In 3D static equilibrium at pin A, the i and k component equations couple only the three cable tensions without W.",
+  "step": "Plug T_AD = 616 lb into the x- and z-equilibrium equations to find T_AB and T_AC, then solve the y-equilibrium equation for crate weight W."
+ },
+ "q_mex04_assignment_53ea14_2_105": {
+  "nudge": "Using the 3D unit-vector force balance at A, knowing one cable tension lets you solve the remaining two tensions and the crate weight.",
+  "step": "Substitute T_AC = 544 lb into the x and z equilibrium equations to obtain T_AB and T_AD, then sum vertical j-components for W."
+ },
+ "q_mex04_assignment_53ea14_2_106": {
+  "nudge": "With crate weight W = 1600 lb given, all three cable tensions follow from the 3x3 system sum(F_x)=0, sum(F_y)=0, sum(F_z)=0.",
+  "step": "Set up the three component equilibrium equations using the unit vectors along AB, AC, and AD, substitute W = 1600 lb, and solve simultaneously."
+ },
+ "q_mex04_assignment_53ea14_2_107": {
+  "nudge": "Write T_AB, T_AC, and T_AD in i, j, k components via their position vectors from A, then enforce sum(F_A) = 0 with P = P i and Q = 0.",
+  "step": "Compute T_AD's vector using T_AD = 305 N, solve the j and k equilibrium equations for T_AB and T_AC, and finally solve the i equation for P."
+ },
+ "q_mex04_assignment_53ea14_2_108": {
+  "nudge": "A cable remains taut as long as its required tension T_AD is strictly positive; the boundary occurs where T_AD = 0.",
+  "step": "Set T_AD = 0 in the 3D force-balance equations at A with P = 1200 N, solve the i and k equations for T_AB and T_AC, and find the threshold Q."
+ },
+ "q_mex04_assignment_53ea14_2_109": {
+  "nudge": "All three guy-wire tensions and the vertical tower force P j must satisfy sum(F) = 0 at pin A.",
+  "step": "Compute unit vectors lambda_AB, lambda_AC, and lambda_AD from the tower's 3D coordinates, substitute T_AB = 630 lb into the x and z equations, and solve for P."
+ },
+ "q_mex04_assignment_53ea14_2_11": {
+  "nudge": "For the resultant R to be vertical, draw the force triangle closing onto a vertical line and apply the law of sines.",
+  "step": "Find all three interior angles of the force triangle using alpha = 20 deg and the 30 deg angle, then use the law of sines with the 425 lb force."
+ },
+ "q_mex04_assignment_53ea14_2_110": {
+  "nudge": "Use the 3D equilibrium equations at pin A with known tension T_AC = 920 lb to determine the other two guy-wire tensions and P.",
+  "step": "Substitute T_AC = 920 lb into the i and k component equations to solve for T_AB and T_AD, then evaluate P from the j equation."
+ },
+ "q_mex04_assignment_53ea14_2_111": {
+  "nudge": "In equilibrium, the plate's weight equals the upward support force P j balancing the three cable tensions at A.",
+  "step": "Compute the unit vectors from A to B, C, and D, plug T_AC = 60 N into the i and k equilibrium equations for T_AB and T_AD, and solve the j equation for P."
+ },
+ "q_mex04_assignment_53ea14_2_112": {
+  "nudge": "Knowing T_AD = 520 N reduces the x and z equilibrium equations at A to two equations in T_AB and T_AC.",
+  "step": "Substitute T_AD = 520 N into the i and k force-balance equations to find T_AB and T_AC, then sum vertical components for plate weight P."
+ },
+ "q_mex04_assignment_53ea14_2_113": {
+  "nudge": "With upward tower force P = 2100 lb known, the three scalar equilibrium equations at A form a 3x3 linear system for the guy-wire tensions.",
+  "step": "Write the i, j, and k equilibrium equations from the unit vectors of AB, AC, and AD, set P = 2100 lb, and solve for T_AB, T_AC, and T_AD."
+ },
+ "q_mex04_assignment_53ea14_2_114": {
+  "nudge": "Each wire makes 30 degrees with the vertical, so its vertical component is T*cos(30) and its horizontal projection T*sin(30) resolves along the radial angles.",
+  "step": "Resolve all three wire tensions into i, j, k components using the 30-degree cone angle and horizontal angles 50, 40, and 60 degrees, then equate sum(F) = 0."
+ },
+ "q_mex04_assignment_53ea14_2_115": {
+  "nudge": "Equilibrium of the suspended plate at A requires the three cable tension vectors plus P j = (792 N) j to sum to zero.",
+  "step": "Substitute P = 792 N into the j-component equilibrium equation and solve the 3x3 linear system with the i and k equations."
+ },
+ "q_mex04_assignment_53ea14_2_116": {
+  "nudge": "Resolve each cable tension at A along its 3D unit vector and balance P = (2880 N) i with Q = 0.",
+  "step": "Write the unit vectors lambda_AB, lambda_AC, and lambda_AD, set up the i, j, and k equilibrium equations with P = 2880 N, and solve the 3x3 system."
+ },
+ "q_mex04_assignment_53ea14_2_117": {
+  "nudge": "With both P = 2880 N and Q = 576 N applied at A, include P i and Q j in the 3D vector equilibrium sum(F_A) = 0.",
+  "step": "Plug P = 2880 N into the i equation and Q = 576 N into the j equation alongside the k equation, then solve for the three cable tensions."
+ },
+ "q_mex04_assignment_53ea14_2_118": {
+  "nudge": "A downward Q = -576 N reverses the sign of the Q j term in the vertical y-equilibrium equation at A.",
+  "step": "Substitute P = 2880 N and Q = -576 N into the three 3D component equilibrium equations and solve for T_AB, T_AC, and T_AD."
+ },
+ "q_mex04_assignment_53ea14_2_119": {
+  "nudge": "A frictionless chute exerts only a normal force N perpendicular to its surface, which balances gravity W and the two rope tensions T_AB, T_AC.",
+  "step": "Find the unit normal vector to the chute and unit vectors along AB and AC from coordinates A, B, C, then write sum(F) = 0."
+ },
+ "q_mex04_assignment_53ea14_2_12": {
+  "nudge": "To make the resultant R vertical with P = 500 lb, construct the force triangle and apply the law of sines.",
+  "step": "Relate the triangle's interior angles to alpha and 30 deg + 60 deg, then use sin(beta)/425 = sin(60 deg)/500 to find alpha before solving for R."
+ }
+}

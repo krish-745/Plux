@@ -1,0 +1,162 @@
+{
+ "g_quant_numeric3_0081": {
+  "nudge": "Each value appearing c times contributes c*(c - 1)/2 unordered equal pairs.",
+  "step": "Count the frequency c of each unique value, compute c*(c - 1)/2 for each, and sum."
+ },
+ "g_quant_numeric3_0082": {
+  "nudge": "Each value appearing c times contributes c*(c - 1)/2 unordered equal pairs.",
+  "step": "Count the frequency c of each unique value, compute c*(c - 1)/2 for each, and sum."
+ },
+ "g_quant_numeric3_0083": {
+  "nudge": "Count Two-Sum pairs by pairing each element with previously seen occurrences of (target - x).",
+  "step": "Check all i < j pairs (or scan with a frequency map) and count how many sum to target."
+ },
+ "g_quant_numeric3_0084": {
+  "nudge": "Count Two-Sum pairs by pairing each element with previously seen occurrences of (target - x).",
+  "step": "Check all i < j pairs (or scan with a frequency map) and count how many sum to target."
+ },
+ "g_quant_numeric3_0085": {
+  "nudge": "The squared L2 norm of a gradient is the sum of squares of its partial derivatives.",
+  "step": "Compute f_x and f_y at (x_0, y_0), square each, and add them."
+ },
+ "g_quant_numeric3_0086": {
+  "nudge": "The squared L2 norm of a gradient is the sum of squares of its partial derivatives.",
+  "step": "Compute f_x and f_y at (x_0, y_0), square each, and add them."
+ },
+ "g_quant_numeric3_0087": {
+  "nudge": "The maximum rate of increase of a differentiable function at a point equals the Euclidean norm of its gradient.",
+  "step": "Find the gradient vector (f_x, f_y) at the point, then take sqrt(f_x^2 + f_y^2)."
+ },
+ "g_quant_numeric3_0088": {
+  "nudge": "The maximum rate of increase of a differentiable function at a point equals the Euclidean norm of its gradient.",
+  "step": "Find the gradient vector (f_x, f_y) at the point, then take sqrt(f_x^2 + f_y^2)."
+ },
+ "g_quant_numeric3_0089": {
+  "nudge": "Compute the gradient of f(x, y, z) componentwise, then take its dot product with v.",
+  "step": "Evaluate (y + z, x + z, x + y) at p and dot with v."
+ },
+ "g_quant_numeric3_0090": {
+  "nudge": "Compute the gradient of f(x, y, z) componentwise, then take its dot product with v.",
+  "step": "Evaluate (y + z, x + z, x + y) at p and dot with v."
+ },
+ "g_quant_numeric3_0091": {
+  "nudge": "Expected MSE decomposes into squared bias plus variance plus irreducible noise variance.",
+  "step": "Square the bias, then add variance and sigma^2."
+ },
+ "g_quant_numeric3_0092": {
+  "nudge": "Expected MSE decomposes into squared bias plus variance plus irreducible noise variance.",
+  "step": "Square the bias, then add variance and sigma^2."
+ },
+ "g_quant_numeric3_0093": {
+  "nudge": "Rearranging MSE = Bias^2 + Variance + sigma^2 lets you solve for |Bias|.",
+  "step": "Subtract variance and sigma^2 from MSE, then take the square root."
+ },
+ "g_quant_numeric3_0094": {
+  "nudge": "Rearranging MSE = Bias^2 + Variance + sigma^2 lets you solve for |Bias|.",
+  "step": "Subtract variance and sigma^2 from MSE, then take the square root."
+ },
+ "g_quant_numeric3_0095": {
+  "nudge": "A scaled estimator c*X has bias (c - 1)*theta and variance c^2 * sigma^2.",
+  "step": "Compute ((c - 1)*theta)^2 and add (c^2)*sigma^2."
+ },
+ "g_quant_numeric3_0096": {
+  "nudge": "A scaled estimator c*X has bias (c - 1)*theta and variance c^2 * sigma^2.",
+  "step": "Compute ((c - 1)*theta)^2 and add (c^2)*sigma^2."
+ },
+ "g_quant_numeric3_0097": {
+  "nudge": "The first-order Taylor approximation is the tangent plane f + f_x * dx + f_y * dy.",
+  "step": "Multiply f_x by dx and f_y by dy, then add both to f."
+ },
+ "g_quant_numeric3_0098": {
+  "nudge": "The first-order Taylor approximation is the tangent plane f + f_x * dx + f_y * dy.",
+  "step": "Multiply f_x by dx and f_y by dy, then add both to f."
+ },
+ "g_quant_numeric3_0099": {
+  "nudge": "The second-order Taylor quadratic term is 0.5 * (f_xx*dx^2 + 2*f_xy*dx*dy + f_yy*dy^2).",
+  "step": "Compute each second-partial term at (dx, dy), sum them, and divide by 2."
+ },
+ "g_quant_numeric3_0100": {
+  "nudge": "The second-order Taylor quadratic term is 0.5 * (f_xx*dx^2 + 2*f_xy*dx*dy + f_yy*dy^2).",
+  "step": "Compute each second-partial term at (dx, dy), sum them, and divide by 2."
+ },
+ "g_quant_numeric3_0101": {
+  "nudge": "For f(x, y) = exp(x + 2y), substitute u = x + 2y into the 1 + u + u^2/2 expansion.",
+  "step": "Evaluate u = x + 2y at the given point, then compute 1 + u + u^2 / 2."
+ },
+ "g_quant_numeric3_0102": {
+  "nudge": "For f(x, y) = exp(x + 2y), substitute u = x + 2y into the 1 + u + u^2/2 expansion.",
+  "step": "Evaluate u = x + 2y at the given point, then compute 1 + u + u^2 / 2."
+ },
+ "g_quant_numeric3_0103": {
+  "nudge": "When inner loop j runs from i to n - 1, total steps sum n + (n - 1) + ... + 1.",
+  "step": "Evaluate n*(n + 1) / 2."
+ },
+ "g_quant_numeric3_0104": {
+  "nudge": "When inner loop j runs from i to n - 1, total steps sum n + (n - 1) + ... + 1.",
+  "step": "Evaluate n*(n + 1) / 2."
+ },
+ "g_quant_numeric3_0105": {
+  "nudge": "A strictly ordered triple loop 0 <= i < j < k < n executes once for every 3-element subset.",
+  "step": "Compute the binomial coefficient C(n, 3) = n*(n - 1)*(n - 2)/6."
+ },
+ "g_quant_numeric3_0106": {
+  "nudge": "A strictly ordered triple loop 0 <= i < j < k < n executes once for every 3-element subset.",
+  "step": "Compute the binomial coefficient C(n, 3) = n*(n - 1)*(n - 2)/6."
+ },
+ "g_quant_numeric3_0107": {
+  "nudge": "When the outer loop halves i each iteration, add the inner-loop counts across all halving steps.",
+  "step": "Sum i + i//2 + i//4 + ... down to 1."
+ },
+ "g_quant_numeric3_0108": {
+  "nudge": "When the outer loop halves i each iteration, add the inner-loop counts across all halving steps.",
+  "step": "Sum i + i//2 + i//4 + ... down to 1."
+ },
+ "g_quant_numeric3_0109": {
+  "nudge": "Tukey's upper outlier fence is Q3 + 1.5 * IQR, where IQR = Q3 - Q1.",
+  "step": "Compute IQR = Q3 - Q1, multiply by 1.5, and add to Q3."
+ },
+ "g_quant_numeric3_0110": {
+  "nudge": "Tukey's upper outlier fence is Q3 + 1.5 * IQR, where IQR = Q3 - Q1.",
+  "step": "Compute IQR = Q3 - Q1, multiply by 1.5, and add to Q3."
+ },
+ "g_quant_numeric3_0111": {
+  "nudge": "Observations below Q1 - 1.5*IQR or above Q3 + 1.5*IQR are flagged as outliers.",
+  "step": "Compute the lower and upper fences from Q1 and Q3, then count values outside that range."
+ },
+ "g_quant_numeric3_0112": {
+  "nudge": "Observations below Q1 - 1.5*IQR or above Q3 + 1.5*IQR are flagged as outliers.",
+  "step": "Compute the lower and upper fences from Q1 and Q3, then count values outside that range."
+ },
+ "g_quant_numeric3_0113": {
+  "nudge": "The modified z-score scales (x - median) / MAD by the consistency constant 0.6745.",
+  "step": "Subtract the median from x, divide by MAD, and multiply by 0.6745."
+ },
+ "g_quant_numeric3_0114": {
+  "nudge": "The modified z-score scales (x - median) / MAD by the consistency constant 0.6745.",
+  "step": "Subtract the median from x, divide by MAD, and multiply by 0.6745."
+ },
+ "g_quant_numeric3_0115": {
+  "nudge": "The scalar projection of u onto v is the dot product u.v divided by the norm ||v||.",
+  "step": "Compute u.v and ||v|| = sqrt(v_1^2 + v_2^2), then divide u.v by ||v||."
+ },
+ "g_quant_numeric3_0116": {
+  "nudge": "The scalar projection of u onto v is the dot product u.v divided by the norm ||v||.",
+  "step": "Compute u.v and ||v|| = sqrt(v_1^2 + v_2^2), then divide u.v by ||v||."
+ },
+ "g_quant_numeric3_0117": {
+  "nudge": "By the Pythagorean theorem, ||u - proj_v(u)||^2 equals ||u||^2 - (u.v)^2 / ||v||^2.",
+  "step": "Compute ||u||^2 and subtract (u.v)^2 / ||v||^2."
+ },
+ "g_quant_numeric3_0118": {
+  "nudge": "By the Pythagorean theorem, ||u - proj_v(u)||^2 equals ||u||^2 - (u.v)^2 / ||v||^2.",
+  "step": "Compute ||u||^2 and subtract (u.v)^2 / ||v||^2."
+ },
+ "g_quant_numeric3_0119": {
+  "nudge": "Projecting onto an orthogonal basis sums the individual 1D projections onto each basis vector.",
+  "step": "Project u onto (1, 1, 0) and (0, 0, 1) separately and read the first coordinate of the sum."
+ },
+ "g_quant_numeric3_0120": {
+  "nudge": "Projecting onto an orthogonal basis sums the individual 1D projections onto each basis vector.",
+  "step": "Project u onto (1, 1, 0) and (0, 0, 1) separately and read the first coordinate of the sum."
+ }
+}

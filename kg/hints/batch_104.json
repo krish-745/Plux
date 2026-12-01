@@ -1,0 +1,202 @@
+{
+ "q_hsx41_assignment2023_25bd6f_1_4": {
+  "nudge": "Think about what firms do when they make losses, and what that does to supply.",
+  "step": "Consider whether firms with negative profits leave the market, and what happens to supply and price when they do. Check the claim against that chain of reasoning."
+ },
+ "q_hsx41_assignment2023_25bd6f_2_1": {
+  "nudge": "Use the elasticity formula: the derivative of quantity with respect to price, times price over quantity.",
+  "step": "Differentiate each market's demand with respect to p, multiply by p over that market's quantity, and simplify. Start with market 1 and repeat for market 2."
+ },
+ "q_hsx41_assignment2023_25bd6f_2_2": {
+  "nudge": "Think about how easily drivers can switch to alternatives when the price of driving rises.",
+  "step": "Compare how many substitutes each city offers. More substitutes means more elastic demand, so match each city to the curve with the matching elasticity."
+ },
+ "q_hsx41_assignment2023_25bd6f_2_3": {
+  "nudge": "Set demand equal to supply in each market and solve for the price.",
+  "step": "Write the supply equation for market 1 and set it equal to its demand. Solve for p, then get the quantity from either equation. Repeat the steps for market 2."
+ },
+ "q_hsx41_assignment2023_25bd6f_2_4": {
+  "nudge": "Consumer surplus is the triangle under demand above the price, and producer surplus is the triangle under the price above supply.",
+  "step": "Find the base and height of each triangle using the equilibrium price and quantity, then compute each area for market 1 before market 2."
+ },
+ "q_hsx41_assignment2023_25bd6f_2_5": {
+  "nudge": "Find the quantity demanded at the minimum price, and the quantity actually traded.",
+  "step": "Substitute the minimum price into each demand curve. Compare the quantity demanded with the quantity supplied at that price to see which quantity is traded."
+ },
+ "q_hsx41_assignment2023_25bd6f_2_6": {
+  "nudge": "Measure each surplus change as the difference between the new and old areas.",
+  "step": "Find consumer surplus at the new price and quantity, subtract the old value, then do the same for producer surplus. Find the deadweight loss as the triangle lost between the two quantities."
+ },
+ "q_hsx41_assignment2023_25bd6f_3_1": {
+  "nudge": "Set price equal to marginal cost, then add up the supply of the firms in the market.",
+  "step": "Write each firm's supply from p equal to marginal cost, then sum across the number of firms. Check whether the firm would ever shut down by comparing price with average cost."
+ },
+ "q_hsx41_assignment2023_25bd6f_3_2": {
+  "nudge": "Set demand equal to supply, then compute surpluses from the triangles.",
+  "step": "Write demand and supply, set them equal, and solve for p and Q. Compute consumer and producer surplus from the triangle formulas, then divide the producer surplus by the number of firms."
+ },
+ "q_hsx41_assignment2023_25bd6f_3_3": {
+  "nudge": "Compare the profit of one firm with the amount it would pay to keep rivals out.",
+  "step": "Find each firm's output and average cost at equilibrium, then compute profit per firm as output times price minus average cost."
+ },
+ "q_hsx41_assignment2023_25bd6f_3_4": {
+  "nudge": "Set the new supply equal to demand and solve for the new price and quantity.",
+  "step": "Write aggregate supply with the new coefficient, equate it to demand, solve for p and Q. Compute the new consumer and producer surplus with the triangle formula and compare them with the old values."
+ },
+ "q_hsx41_assignment2023_25bd6f_3_5": {
+  "nudge": "Check whether the gain to one group comes from a loss to another, or from a change in total surplus.",
+  "step": "Compare total surplus before and after entry, and recall that a transfer between groups leaves the total unchanged by itself. Decide what the example shows."
+ },
+ "q_hsx41_assignment2023_25bd6f_4_1": {
+  "nudge": "Set demand equal to the fixed supply, then compute the two surpluses.",
+  "step": "Solve the equilibrium with a vertical supply curve, then use the triangle for consumer surplus and the rectangle for producer surplus."
+ },
+ "q_hsx41_assignment2023_25bd6f_4_2": {
+  "nudge": "Shift the demand curve and keep the supply vertical, then solve again.",
+  "step": "Substitute the new demand into the fixed quantity to get the new price, then compute both surpluses at that price."
+ },
+ "q_hsx41_assignment2023_25bd6f_4_3": {
+  "nudge": "With a vertical supply curve, think about how quantity responds to a demand shift.",
+  "step": "Compare consumer surplus before and after the measure. Ask whether the quantity changed, and what that means for the price consumers pay."
+ },
+ "q_hsx41_assignment2023_25bd6f_4_4": {
+  "nudge": "Shift the demand curve in the other direction, then solve for the new equilibrium.",
+  "step": "Set the new demand equal to the new supply, solve for price and quantity, then compute the consumer and producer surplus."
+ },
+ "q_hsx41_assignment2023_25bd6f_4_5": {
+  "nudge": "Compare the change in each surplus, and note who pays for the measure.",
+  "step": "Compute the change in consumer and producer surplus between the two equilibria, then explain the change using the price and quantity effects."
+ },
+ "q_hsx41_assignment2023_25bd6f_4_6": {
+  "nudge": "Compare the two measures by their effect on the price consumers pay.",
+  "step": "Use the earlier results to see which measure lowers the price consumers pay the most, then explain why a supply-side or demand-side policy has that effect."
+ },
+ "q_hsx41_assignment2023_38cc9f_1_1": {
+  "nudge": "Start from total revenue as price times quantity, then differentiate.",
+  "step": "Write revenue as quantity times the inverse demand curve, differentiate with respect to quantity, and express the result in terms of the elasticity."
+ },
+ "q_hsx41_assignment2023_38cc9f_1_2": {
+  "nudge": "Set marginal revenue equal to marginal cost and look at the sign of the markup.",
+  "step": "Write the first-order condition, then use the revenue expression to find which range of the elasticity is needed for a positive markup."
+ },
+ "q_hsx41_assignment2023_38cc9f_1_3": {
+  "nudge": "Use the markup formula written in terms of the elasticity.",
+  "step": "Write the markup as a function of the elasticity, then see how it changes as the absolute value of the elasticity grows."
+ },
+ "q_hsx41_assignment2023_38cc9f_2_1": {
+  "nudge": "Think about how the rival's output changes this firm's best response.",
+  "step": "Consider the slope of the reaction function in Cournot competition, and how the other firm's output change feeds into this firm's marginal revenue."
+ },
+ "q_hsx41_assignment2023_38cc9f_2_2": {
+  "nudge": "Consider how different cost levels affect the outcome of price competition.",
+  "step": "Think about how one firm's lower cost changes the equilibrium price under Bertrand competition, and whether the efficient firm can earn profit."
+ },
+ "q_hsx41_assignment2023_38cc9f_2_3": {
+  "nudge": "Consider whether a natural monopoly can survive competition.",
+  "step": "Think about the shape of the cost curve for a natural monopoly, and whether competing firms could cover their costs at the competitive price."
+ },
+ "q_hsx41_assignment2023_38cc9f_2_4": {
+  "nudge": "Consider what policy can do when a market is a monopoly.",
+  "step": "Think about how a price cap changes the monopolist's choice of output, and what that does to total surplus."
+ },
+ "q_hsx41_assignment2023_38cc9f_3_1": {
+  "nudge": "Set price equal to marginal cost, then find the surplus triangles at the competitive outcome.",
+  "step": "Write demand and marginal cost, set them equal, and solve for price and quantity. Then compute the consumer surplus triangle and decide what the producer surplus is at that price."
+ },
+ "q_hsx41_assignment2023_38cc9f_3_2": {
+  "nudge": "Equate marginal revenue and marginal cost for a monopolist.",
+  "step": "Write the inverse demand, its marginal revenue, and set marginal revenue equal to marginal cost. Solve for quantity, then read the price off the demand curve."
+ },
+ "q_hsx41_assignment2023_38cc9f_3_3": {
+  "nudge": "Think about which area of the graph each surplus corresponds to.",
+  "step": "Identify the consumer surplus, producer surplus and deadweight loss on the monopoly diagram by comparing with the competitive case. Note which curve bounds each area."
+ },
+ "q_hsx41_assignment2023_38cc9f_3_4": {
+  "nudge": "Write each firm's profit and differentiate it with respect to its own output.",
+  "step": "Set up profit as price times own output minus cost, take the first-order condition with respect to own output, and solve for the best response."
+ },
+ "q_hsx41_assignment2023_38cc9f_3_5": {
+  "nudge": "Plot the two best-response lines and find where they cross.",
+  "step": "Put the two best-response functions on the axes, using their intercepts and slopes, and locate the point where they intersect."
+ },
+ "q_hsx41_assignment2023_38cc9f_3_6": {
+  "nudge": "Solve the two best responses simultaneously, then compute the surpluses.",
+  "step": "Substitute one best response into the other, solve for each output, then find total quantity and price. Use the triangles to get the surpluses and the deadweight loss."
+ },
+ "q_hsx41_assignment2023_38cc9f_3_7": {
+  "nudge": "Under collusion the firms act as a single monopolist, so start from the monopoly output.",
+  "step": "Find the monopoly quantity, split it equally between the two countries, and compare each firm's share with its Cournot quantity."
+ },
+ "q_hsx41_assignment2023_38cc9f_3_8": {
+  "nudge": "Plug the cartel quantity into the other country's best response.",
+  "step": "Substitute the cartel quantity into the best-response function of the country that defects, and read off its output."
+ },
+ "q_hsx41_assignment2023_38cc9f_3_9": {
+  "nudge": "Compute each strategy pair's outcome from the quantities and then the profits.",
+  "step": "For each pair of strategies, find each country's output, the market price, and each profit. Place the profits in a matrix with one cell per pair."
+ },
+ "q_hsx41_assignment2023_38cc9f_3_10": {
+  "nudge": "Look for the cells where neither country gains by changing its own strategy.",
+  "step": "Check each cell of the payoff matrix, and find the cells from which neither player wants to deviate on its own."
+ },
+ "q_hsx41_assignment2023_38cc9f_3_11": {
+  "nudge": "Write the profit of one OPEC member, taking the others' supply and the US supply as given.",
+  "step": "Write price times the member's own quantity minus its cost, with price depending on total output including the US. Then state the maximisation problem."
+ },
+ "q_hsx41_assignment2023_38cc9f_3_12": {
+  "nudge": "Take the first-order condition for an OPEC member and solve for its output.",
+  "step": "Differentiate the member's profit with respect to its own quantity, set the derivative to zero, and solve for the output in terms of the US quantity."
+ },
+ "q_hsx41_assignment2023_38cc9f_3_13": {
+  "nudge": "Substitute the US quantity into the OPEC best response, then into the demand curve.",
+  "step": "Find total output as OPEC output plus US output, then the price from the demand curve. Work through the algebra with the given US quantity, and compare with the no-cartel outcome."
+ },
+ "q_hsx41_assignment2023_5d5418_1_1": {
+  "nudge": "Ask whether the statement can be checked against data, or whether it involves a value judgement.",
+  "step": "Consider what makes a statement testable with evidence, and what makes a statement a recommendation. Decide which kind this sentence is."
+ },
+ "q_hsx41_assignment2023_5d5418_1_2": {
+  "nudge": "Ask whether the statement can be checked against data, or whether it recommends an action.",
+  "step": "Consider what makes a statement testable with evidence, and what makes a statement a recommendation about what should be done."
+ },
+ "q_hsx41_assignment2023_5d5418_1_3": {
+  "nudge": "Ask whether the statement makes a causal claim that data could test.",
+  "step": "Consider whether the sentence can be tested against evidence about the two variables it links, and decide which kind of statement it is."
+ },
+ "q_hsx41_assignment2023_5d5418_1_4": {
+  "nudge": "Ask whether the statement makes a causal claim that data could test.",
+  "step": "Consider whether the sentence can be tested against evidence about taxes and growth, and decide which kind of statement it is."
+ },
+ "q_hsx41_assignment2023_5d5418_1_5": {
+  "nudge": "Ask whether the statement is a prescription or a claim that evidence could settle.",
+  "step": "Consider whether the sentence tells the government what to do, or whether it describes something that data could confirm or refute."
+ },
+ "q_hsx41_assignment2023_5d5418_2_1": {
+  "nudge": "Think about whether the two goods are perfect substitutes or complements.",
+  "step": "Write the form of the utility function that matches the preference description, then sketch its indifference curves and check the slope they have."
+ },
+ "q_hsx41_assignment2023_5d5418_2_2": {
+  "nudge": "Consider goods that only work together in fixed proportions.",
+  "step": "Decide the shape of the indifference curves for goods used in a one-to-one set. Decide which quantity limits how useful a bundle is, and write a utility that reflects that limit."
+ },
+ "q_hsx41_assignment2023_5d5418_2_3": {
+  "nudge": "Work out how much of one good is worth a given amount of the other.",
+  "step": "Find the rate at which the consumer is willing to trade one good for the other, then write a utility function that reflects that fixed trade-off."
+ },
+ "q_hsx41_assignment2023_5d5418_2_4": {
+  "nudge": "Think about a consumer who cares only about the larger of the two quantities.",
+  "step": "Describe the indifference curves as sets of bundles with the same larger quantity, then write a utility that reflects which quantity counts."
+ },
+ "q_hsx41_assignment2023_5d5418_3_1": {
+  "nudge": "Write the spending on each good, and set the total equal to income.",
+  "step": "Multiply each price by its quantity and add the two terms. Set the sum equal to income to write the budget constraint."
+ },
+ "q_hsx41_assignment2023_5d5418_3_2": {
+  "nudge": "The MRS is the ratio of the marginal utilities, with a minus sign.",
+  "step": "Differentiate the utility with respect to each good, then take the negative of their ratio and simplify."
+ },
+ "q_hsx41_assignment2023_5d5418_3_3": {
+  "nudge": "At an optimum, the MRS equals the negative of the price ratio.",
+  "step": "Set the MRS from the previous part equal to the negative price ratio, then rearrange to express one quantity in terms of the other."
+ }
+}

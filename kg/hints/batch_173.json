@@ -1,0 +1,162 @@
+{
+  "q_mex04_mse2025_698dc7_1_b": {
+    "nudge": "A cable force in 3D equals its scalar tension multiplied by the unit vector pointing from the attachment point toward the anchor.",
+    "step": "Write the position coordinates of B and C from the 6 m boom and the y-z anchor offsets, subtract B from C to form r_BC, and divide by |r_BC| before scaling by 2.5 kN."
+  },
+  "q_mex04_mse2025_698dc7_1_c": {
+    "nudge": "The moment of a 3D force about a point equals the cross product r x F from the moment center to any point on the force's line of action.",
+    "step": "Use r_AB along the x-axis from A to B and take the cross product r_AB x F_BC using your Cartesian force components from part (b)."
+  },
+  "q_mex04_mse2025_698dc7_1_d": {
+    "nudge": "The magnitude of the moment about A equals the force magnitude multiplied by the perpendicular lever arm from A to the cable line.",
+    "step": "Divide the magnitude of the moment vector M_A found in part (c) by the cable tension magnitude 2.5 kN to obtain the perpendicular distance."
+  },
+  "q_mex04_mse2025_698dc7_1_e_i": {
+    "nudge": "Moving a force to a new reference point preserves the force vector itself without altering its Cartesian components.",
+    "step": "Copy the i, j, and k components of F_BC directly as the equivalent force components acting at point A."
+  },
+  "q_mex04_mse2025_698dc7_1_e_ii": {
+    "nudge": "An equivalent force-couple system at A requires a couple equal to the moment of the original force about A.",
+    "step": "Assign the i, j, and k components of M_A from part (c) as the components of the equivalent couple vector acting at A."
+  },
+  "q_mex04_mse2025_698dc7_1_f": {
+    "nudge": "A fixed support in 3D resists both translation and rotation, introducing three reaction force components and three reaction couple components.",
+    "step": "Isolate boom AB, draw the cable tension vector F_BC at B, and show unknown reactions A_x, A_y, A_z and couple components M_Ax, M_Ay, M_Az at A."
+  },
+  "q_mex04_mse2025_698dc7_1_g": {
+    "nudge": "Static equilibrium of a 3D body requires the net force and net moment about the fixed support to both equal zero.",
+    "step": "Set A_R + F_BC = 0 and M_AR + M_A = 0 so the fixed-support force and couple at A are the negatives of the equivalent system at A."
+  },
+  "q_mex04_mse2025_698dc7_2_a": {
+    "nudge": "A clear free-body diagram of the submerged triangular gate needs the pin reactions, roller normal force, and distributed water pressure.",
+    "step": "Place the origin at B, locate C, D, E, F, and A using the 0.4 m base, 0.75 m height, 0.6 m water depth, and h = 0.10 m offset, then draw A_x, A_y, B_x, and the pressure load on BDE."
+  },
+  "q_mex04_mse2025_698dc7_2_b": {
+    "nudge": "On an inclined submerged face, the horizontal pressure force equals the force on its vertical projection and the vertical force equals the weight of water above it.",
+    "step": "Compute P_H from the triangular pressure prism on the vertical projection BD of depth 0.6 m and 1 m width, compute P_V from the water volume above DE, and combine them as sqrt(P_H^2 + P_V^2)."
+  },
+  "q_mex04_mse2025_698dc7_2_c": {
+    "nudge": "The resultant hydrostatic force acts normal to the inclined face through a center of pressure determined by summing moments of P_H and P_V.",
+    "step": "Locate P_H at one-third of the 0.6 m depth above B and P_V at the centroid of the triangular water wedge, take moments about B to find where P crosses BE, and compare its y-coordinate with y_A."
+  },
+  "q_mex04_mse2025_698dc7_2_d": {
+    "nudge": "Taking moments about the pin A eliminates the unknown pin reactions and isolates the horizontal roller reaction at B.",
+    "step": "Write Sum(M_A) = 0 using the hydrostatic components P_H and P_V at their respective moment arms from A together with the normal reaction B_x at y = 0."
+  },
+  "q_mex04_mse2025_698dc7_2_e": {
+    "nudge": "Impending clockwise rotation occurs when the gate just lifts off the stop at B, making the reaction B_x drop to zero.",
+    "step": "Express the new hydrostatic moment about pin A as a function of water depth d_NEW, set B_x = 0 in Sum(M_A) = 0, and solve for d_NEW."
+  },
+  "q_mex04_mse2025_698dc7_3_a": {
+    "nudge": "A free-body diagram of frame ABC must expose the fixed-support reactions at C, the known external loads, and the cable tension at B.",
+    "step": "Sketch frame ABC alone with the 750 N and 450 N applied loads, the angled cable tension T_BD at B, and reaction components C_x, C_y, and M_C at the fixed base C."
+  },
+  "q_mex04_mse2025_698dc7_3_b": {
+    "nudge": "With known cable tension T_BD, the three 2D equilibrium equations directly determine the fixed-support reactions at C.",
+    "step": "Resolve the 1300 N tension along BD using the 150 mm, 250 mm, 500 mm, and 600 mm dimensions, then apply Sum(F_x)=0, Sum(F_y)=0, and Sum(M_C)=0."
+  },
+  "q_mex04_mse2025_698dc7_3_c": {
+    "nudge": "When cable BD breaks, its tension vanishes and the fixed support at C must carry the applied loads alone.",
+    "step": "Set T_BD = 0 in your three 2D equilibrium equations for frame ABC and recompute C_x, C_y, and the bending couple M_C."
+  },
+  "q_mex04_mse2025_698dc7_3_d": {
+    "nudge": "Requiring M_C = 0 gives one moment equation directly for the horizontal cable tension T at B.",
+    "step": "Take moments about C with a purely horizontal force T at B (moment arm equal to the vertical height of B above C), solve for T, and then update C_x and C_y from force equilibrium."
+  },
+  "q_mex04_mse2025_698dc7_3_e": {
+    "nudge": "Setting both C_x = 0 and C_y = 0 forces the cable tension at B to completely balance the applied 750 N and 450 N forces.",
+    "step": "Solve Sum(F_x) = 0 and Sum(F_y) = 0 with C_x = C_y = 0 to find T cos(theta) and T sin(theta), obtain theta and T, then sum moments about C to find M_C."
+  },
+  "q_mex04_mse2025_698dc7_4_a": {
+    "nudge": "A simple truss begins with a rigid three-bar triangle and grows by attaching each new joint with exactly two non-collinear bars.",
+    "step": "Check whether the truss A-J can be constructed step-by-step from a base triangle by adding two bars per joint, or if an internal diagonal pattern violates that rule."
+  },
+  "q_mex04_mse2025_698dc7_4_b": {
+    "nudge": "External static determinacy requires matching the number of independent support reactions to the three planar equilibrium equations without mechanism.",
+    "step": "Count the unknown reaction components at supports A and I and check whether their lines of action are independent and non-concurrent/non-parallel."
+  },
+  "q_mex04_mse2025_698dc7_4_c": {
+    "nudge": "If a truss has more support reactions than three planar equilibrium equations, external reactions cannot be found from statics alone without removing a constraint.",
+    "step": "Either solve Sum(M_A)=0, Sum(F_x)=0, Sum(F_y)=0 if there are three reactions, or state which redundant support component must be converted to a roller to make it determinate."
+  },
+  "q_mex04_mse2025_698dc7_4_d": {
+    "nudge": "The method of joints solves two equilibrium equations at each pin, starting at a joint with at most two unknown member forces.",
+    "step": "Draw joint-by-joint FBDs beginning at an end support, identify zero-force members by inspection, and solve Sum(F_x)=0 and Sum(F_y)=0 sequentially for tension or compression."
+  },
+  "q_mex04_mse2025_7ff209_1_a": {
+    "nudge": "A pulley simply redirects a continuous cable's tension, so both segments attached to the frame carry the same unknown magnitude T.",
+    "step": "Isolate frame ACED with pin reactions C_x and C_y at C(0,0), the 120 N load at E, and tension forces of magnitude T acting along AD and along BD at points A and D."
+  },
+  "q_mex04_mse2025_7ff209_1_b": {
+    "nudge": "Summing moments about pin C eliminates C_x and C_y immediately, leaving a single equation for the cable tension T.",
+    "step": "Determine the unit vectors from A to B and D to B using the 250 mm and 100 mm geometry, write Sum(M_C) = 0 with the downward 120 N load at E, and solve for T."
+  },
+  "q_mex04_mse2025_7ff209_1_c": {
+    "nudge": "Once cable tension T is known, planar force equilibrium yields both components of the pin reaction at C.",
+    "step": "Substitute T from part (b) into Sum(F_x) = 0 and Sum(F_y) = 0 for frame ACED to compute C_x and C_y."
+  },
+  "q_mex04_mse2025_7ff209_1_d": {
+    "nudge": "To minimize cable tension T, maximize the moment arm of the 120 N load about pin C—which occurs when the load acts perpendicular to CE.",
+    "step": "Express T from Sum(M_C) = 0 as a function of the load angle alpha relative to +x along CE, and see which angle minimizes T (or check whether upward vs downward minimizes T)."
+  },
+  "q_mex04_mse2025_7ff209_1_e": {
+    "nudge": "The pin reactions at C depend on both the minimum tension T_min and the optimal direction of the 120 N force.",
+    "step": "Plug T_min and its corresponding load angle from part (d) into Sum(F_x) = 0 and Sum(F_y) = 0 to calculate C_x and C_y."
+  },
+  "q_mex04_mse2025_7ff209_1_f": {
+    "nudge": "A flexible cable can only pull in tension; if reversing the load tries to put the cable into compression, the cable goes slack.",
+    "step": "Check the sign of T from Sum(M_C) = 0 when the 120 N load points upward; if T becomes negative, set T = 0 and solve for the reactions (noting if equilibrium is lost)."
+  },
+  "q_mex04_mse2025_7ff209_2_a": {
+    "nudge": "Setting the origin at B lets you assign exact coordinates to every corner of the triangular gate and locate the pin relative to centroid C.",
+    "step": "Draw the gate BEF with B at (0,0), E at (0, 0.75) m, F at (0.4, 0) m, locate centroid C, shift down 0.10 m for pin A, and add reactions A_x, A_y, B_x, and water pressure."
+  },
+  "q_mex04_mse2025_7ff209_2_b": {
+    "nudge": "Splitting the hydrostatic load on the sloped gate face into horizontal and vertical components avoids integrating along the incline.",
+    "step": "Find P_H from the pressure triangle on the 0.6 m vertical projection and P_V from the weight of the water prism above the wetted slope DE, then take sqrt(P_H^2 + P_V^2)."
+  },
+  "q_mex04_mse2025_7ff209_2_c": {
+    "nudge": "The resultant force P acts perpendicular to BE at a point whose moment about B matches the combined moments of P_H and P_V.",
+    "step": "Compute the moment of P_H (at 0.2 m above B) and P_V (at the wedge centroid) about B, divide by P to find its intercept along BE, and compare its height to pin A."
+  },
+  "q_mex04_mse2025_7ff209_2_d": {
+    "nudge": "Pin A carries two unknown forces, so taking moments about A is the cleanest way to isolate the stop reaction at B.",
+    "step": "Write Sum(M_A) = 0 including the moments of P_H, P_V, and the horizontal reaction B_x acting at y = 0, and solve for B_x."
+  },
+  "q_mex04_mse2025_7ff209_2_e": {
+    "nudge": "Tipping clockwise about pin A begins at the flood depth where the contact reaction at stop B first reaches zero.",
+    "step": "Write P_H(d_NEW), P_V(d_NEW), and their moment arms about A in terms of d_NEW, set B_x = 0 in Sum(M_A) = 0, and solve for the critical depth d_NEW."
+  },
+  "q_mex04_mse2025_7ff209_3_a": {
+    "nudge": "Treating the entire frame A-G as a single rigid body hides internal pin forces and reveals only the external support reactions.",
+    "step": "Draw the assembled outline of frame A-G with the 360 N load at F, the 240 N load at G, and the external support reactions at A and E."
+  },
+  "q_mex04_mse2025_7ff209_3_b": {
+    "nudge": "If the external supports provide exactly three independent reaction components, overall rigid-body equilibrium determines them directly.",
+    "step": "Sum moments about pin A to find the reaction at E, then apply Sum(F_x) = 0 and Sum(F_y) = 0 to solve for the components at A."
+  },
+  "q_mex04_mse2025_7ff209_3_c": {
+    "nudge": "Constraint classification compares the number and arrangement of support reactions against the three planar degrees of freedom.",
+    "step": "Verify whether the support reactions at A and E are statically determinate, statically indeterminate, or improperly constrained based on their count and lines of action."
+  },
+  "q_mex04_mse2025_7ff209_3_d": {
+    "nudge": "Counting rigid members m and connecting joints n sets up the internal determinacy check for a compound frame.",
+    "step": "List each continuous rigid bar in the frame A-G to get m, then count every pin connection and support joint to determine n."
+  },
+  "q_mex04_mse2025_7ff209_3_e": {
+    "nudge": "A bar pinned at only two points with no intermediate loads or couples is a two-force member whose force acts along the line between its pins.",
+    "step": "Sketch each member separately with equal-and-opposite pin forces at shared joints, and label which bars have only two loaded pins versus three or more."
+  },
+  "q_mex04_mse2025_7ff209_3_f": {
+    "nudge": "A planar frame is internally determinate when total unknown pin and support force components equal 3m, the number of rigid-body equations.",
+    "step": "Sum all unknown support reactions and internal pin force components (2 per single-pin connection between two bars), and compare that total against 3m."
+  },
+  "q_mex04_mse2025_7ff209_3_g": {
+    "nudge": "Solving the dismembered frame requires marching through 3m equilibrium equations, starting with two-force members and multi-force bars with fewest unknowns.",
+    "step": "If determinate, use two-force member directions and member equilibrium equations to find the pin forces; if indeterminate or unstable, identify which member or support must change."
+  },
+  "q_mex04_mse2025_7ff209_4_a": {
+    "nudge": "The centroid of a plane area equals the first moment of area divided by the total area, evaluated via direct integration.",
+    "step": "Choose a vertical strip dA = y dx (with y = sqrt(R^2 - x^2)) or a polar sector dA = r dr dtheta, integrate x_c dA and y_c dA from 0 to R (or 0 to pi/2), and divide by (pi R^2)/4."
+  }
+}

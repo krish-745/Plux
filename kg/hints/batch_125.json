@@ -1,0 +1,202 @@
+{
+ "g_me_numeric2_0803": {
+  "nudge": "Carnot efficiency uses absolute temperatures, so convert any Celsius values first.",
+  "step": "Use temperatures in kelvin. Divide the temperature difference by the hot temperature. Give a rounded decimal, as asked."
+ },
+ "g_me_numeric2_0811": {
+  "nudge": "Refrigerator coefficient of performance uses the cold temperature in the numerator.",
+  "step": "Take the cold reservoir temperature. Divide it by the difference between the room and cold temperatures, using kelvin values."
+ },
+ "g_me_numeric2_0812": {
+  "nudge": "The denominator is the temperature difference between the two reservoirs.",
+  "step": "Subtract the cold temperature from the room temperature. Divide the cold temperature by that difference, then reduce."
+ },
+ "g_me_numeric2_0813": {
+  "nudge": "Check which reservoir is the cold one and which is the room.",
+  "step": "The cold space is the numerator's temperature. Divide it by the difference of the room and cold temperatures."
+ },
+ "g_me_numeric2_0821": {
+  "nudge": "Heat pump coefficient uses the hot temperature in the numerator.",
+  "step": "Take the room temperature. Divide it by the difference between the room and outside temperatures. Give an exact fraction or a rounded decimal."
+ },
+ "g_me_numeric2_0822": {
+  "nudge": "It equals one over the Carnot efficiency, so compute the efficiency first.",
+  "step": "Find the Carnot efficiency from the two temperatures. Take its reciprocal. Reduce the fraction."
+ },
+ "g_me_numeric2_0823": {
+  "nudge": "Read which temperature is the room, since that goes in the numerator.",
+  "step": "Divide the room temperature by the difference between the room and outside temperatures. Use kelvin values."
+ },
+ "g_me_numeric2_0901": {
+  "nudge": "Change in internal energy is heat in minus work out, for a closed system.",
+  "step": "Subtract the work done by the gas from the heat added. Keep the signs as given in the question."
+ },
+ "g_me_numeric2_0902": {
+  "nudge": "Work done by the gas is subtracted from the heat input.",
+  "step": "Take the heat added, subtract the work done by the gas, and report the change in internal energy in kJ."
+ },
+ "g_me_numeric2_0903": {
+  "nudge": "Check the sign convention before subtracting work from heat.",
+  "step": "Subtract work from heat for a closed system. The result is the change in internal energy in kJ."
+ },
+ "g_me_numeric2_0911": {
+  "nudge": "With no work, heat equals the change in internal energy.",
+  "step": "Multiply mass, specific heat and temperature rise. Keep the units in kJ, and report the heat added."
+ },
+ "g_me_numeric2_0912": {
+  "nudge": "Heat added with no work equals mass times specific heat times the temperature rise.",
+  "step": "Multiply the mass by the specific heat, then by the temperature rise. Choose the option that matches this product."
+ },
+ "g_me_numeric2_0913": {
+  "nudge": "Use the same product of mass, specific heat and temperature rise.",
+  "step": "Multiply mass, specific heat and temperature rise. The product is the heat added in kJ."
+ },
+ "g_me_numeric2_0921": {
+  "nudge": "Work is the heat input minus the change in internal energy.",
+  "step": "Compute the internal energy change from mass, specific heat and temperature rise. Subtract it from the heat input."
+ },
+ "g_me_numeric2_0922": {
+  "nudge": "Find the internal energy change first, then subtract it from the heat.",
+  "step": "Multiply mass by specific heat and by the temperature rise. Subtract that from the given heat to get the work done by the gas."
+ },
+ "g_me_numeric2_0923": {
+  "nudge": "Work equals heat minus internal energy change.",
+  "step": "Compute m times cv times the temperature rise. Subtract that from the heat received, and report the work in kJ."
+ },
+ "g_me_numeric2_1001": {
+  "nudge": "Power is mass flow times the enthalpy drop.",
+  "step": "Multiply mass flow by the enthalpy drop. The units of kg per s times kJ per kg give kW directly."
+ },
+ "g_me_numeric2_1002": {
+  "nudge": "Multiply the mass flow by the enthalpy drop to get the power.",
+  "step": "Take the mass flow rate and the enthalpy drop. Their product in kg per s times kJ per kg is the power in kW."
+ },
+ "g_me_numeric2_1003": {
+  "nudge": "Use the same product of mass flow and enthalpy drop.",
+  "step": "Multiply the mass flow by the enthalpy drop. The product is the power output in kW."
+ },
+ "g_me_numeric2_1011": {
+  "nudge": "Steady-flow energy gives the outlet speed from the enthalpy drop.",
+  "step": "Convert the enthalpy drop from kJ per kg to J per kg. Add twice this to the square of the inlet speed, then take the square root."
+ },
+ "g_me_numeric2_1012": {
+  "nudge": "The outlet speed squared is the inlet speed squared plus twice the enthalpy drop in J per kg.",
+  "step": "Compute twice the enthalpy drop in J per kg. Add it to the square of the inlet speed. Take the square root of the sum."
+ },
+ "g_me_numeric2_1013": {
+  "nudge": "Do the unit conversion from kJ to J before using the energy balance.",
+  "step": "Change the enthalpy drop to J per kg. Add twice this value to the inlet speed squared. Take the square root and round."
+ },
+ "g_me_numeric2_1021": {
+  "nudge": "Area follows from continuity between mass flow, speed and specific volume.",
+  "step": "Multiply mass flow by specific volume. Divide by the outlet speed. Round as asked."
+ },
+ "g_me_numeric2_1022": {
+  "nudge": "Continuity gives area equal to mass flow times specific volume over speed.",
+  "step": "Compute the product of mass flow and specific volume. Divide by the outlet speed, then pick the matching option."
+ },
+ "g_me_numeric2_1023": {
+  "nudge": "Use continuity: area is mass flow times specific volume over speed.",
+  "step": "Multiply the mass flow by the specific volume and divide by the outlet speed. Round to 3 decimal places."
+ },
+ "g_me_numeric2_1101": {
+  "nudge": "Quality is the fraction of the volume range covered by the mixture.",
+  "step": "Subtract the liquid specific volume from the mixture value. Divide by the difference between gas and liquid specific volumes."
+ },
+ "g_me_numeric2_1102": {
+  "nudge": "Quality is the mixture volume above the liquid volume, over the volume range.",
+  "step": "Subtract the liquid volume from the mixture volume. Divide by the gas volume minus the liquid volume."
+ },
+ "g_me_numeric2_1103": {
+  "nudge": "Use the lever rule on specific volumes.",
+  "step": "Compute the mixture volume minus liquid volume, then divide by the gas volume minus liquid volume. Round as asked."
+ },
+ "g_me_numeric2_1111": {
+  "nudge": "Mixture volume is the liquid volume plus quality times the volume difference.",
+  "step": "Subtract liquid from gas specific volume. Multiply by the quality, then add the liquid volume. Give a fraction or a rounded decimal."
+ },
+ "g_me_numeric2_1112": {
+  "nudge": "Use the lever rule in reverse: the mixture volume is the liquid volume plus the quality share of the range.",
+  "step": "Compute the gas minus liquid volume, multiply by the quality, then add the liquid volume."
+ },
+ "g_me_numeric2_1113": {
+  "nudge": "The same formula works with a fraction-valued quality.",
+  "step": "Find the gas minus liquid volume difference. Multiply by the quality and add the liquid volume. Round to 3 decimal places."
+ },
+ "g_me_numeric2_1121": {
+  "nudge": "Mixture enthalpy follows the same lever rule as volume.",
+  "step": "Multiply the quality by the enthalpy of vaporisation. Add the liquid enthalpy to get the mixture enthalpy in kJ per kg."
+ },
+ "g_me_numeric2_1122": {
+  "nudge": "Add the liquid enthalpy to the quality share of the enthalpy of vaporisation.",
+  "step": "Compute quality times the enthalpy of vaporisation. Add the liquid enthalpy, then pick the matching option."
+ },
+ "g_me_numeric2_1123": {
+  "nudge": "Use the same lever rule for enthalpy.",
+  "step": "Multiply the quality by the enthalpy of vaporisation and add the liquid enthalpy. The sum is the mixture enthalpy."
+ },
+ "g_me_numeric2_1201": {
+  "nudge": "A forward difference on a quadratic has an error proportional to the step.",
+  "step": "Evaluate the function at x and at x plus h. Subtract, then divide by h. Keep the coefficients of the function as given."
+ },
+ "g_me_numeric2_1202": {
+  "nudge": "Evaluate the function at both points, then divide the change by the step.",
+  "step": "Find f at x plus h and at x. Subtract the second from the first, then divide by h."
+ },
+ "g_me_numeric2_1203": {
+  "nudge": "Use the forward difference formula with the given step.",
+  "step": "Evaluate f at x plus h and at x. Take the difference, divide by h, and report the result."
+ },
+ "g_me_numeric2_1211": {
+  "nudge": "A backward difference uses the point to the left of x.",
+  "step": "Evaluate the function at x and at x minus h. Subtract the second from the first, then divide by h. Round to 3 decimal places."
+ },
+ "g_me_numeric2_1212": {
+  "nudge": "Compare f at x with f at x minus h, then divide by h.",
+  "step": "Compute f(x) minus f(x minus h). Divide the difference by h. Pick the matching option."
+ },
+ "g_me_numeric2_1213": {
+  "nudge": "Use the backward formula, paying attention to the minus sign.",
+  "step": "Evaluate f at x and at x minus h. Subtract, divide by h, and round to 3 decimal places."
+ },
+ "g_me_numeric2_1221": {
+  "nudge": "The central second difference uses three points around x.",
+  "step": "Evaluate f at x plus h, at x, and at x minus h. Compute the outer values minus twice the centre, then divide by h squared."
+ },
+ "g_me_numeric2_1222": {
+  "nudge": "Use the central second difference formula with its three points.",
+  "step": "Find f at x plus h, at x and at x minus h. Sum the outer values, subtract twice the centre, and divide by h squared."
+ },
+ "g_me_numeric2_1223": {
+  "nudge": "The second difference of a quadratic is exact, so the step does not change the answer.",
+  "step": "Evaluate the three points around x. Compute the outer sum minus twice the centre value, then divide by h squared."
+ },
+ "g_me_numeric2_1301": {
+  "nudge": "Principal stresses come from the average normal stress and the Mohr radius.",
+  "step": "Find the average of the two normal stresses. Compute the Mohr radius from half their difference and the shear. Add the radius to the average."
+ },
+ "g_me_numeric2_1302": {
+  "nudge": "The maximum principal stress is the average plus the Mohr radius.",
+  "step": "Average the two normal stresses. Compute the radius from half their difference and the shear stress. Add the radius to the average."
+ },
+ "g_me_numeric2_1303": {
+  "nudge": "Use the same average and radius, and report the larger principal stress.",
+  "step": "Compute the average normal stress and the Mohr radius. Add the radius to the average, and round to 3 decimal places."
+ },
+ "g_me_numeric2_1311": {
+  "nudge": "Subtract the Mohr radius from the average normal stress.",
+  "step": "Find the average normal stress and the Mohr radius. The minimum principal stress is the average minus the radius."
+ },
+ "g_me_numeric2_1312": {
+  "nudge": "The minimum principal stress is the average minus the Mohr radius.",
+  "step": "Compute the average of the two normal stresses and the radius from the shear. Subtract the radius from the average and pick the matching option."
+ },
+ "g_me_numeric2_1313": {
+  "nudge": "Use the same average and radius, then subtract.",
+  "step": "Compute the average normal stress and the radius with the shear. Subtract the radius from the average and round."
+ },
+ "g_me_numeric2_1321": {
+  "nudge": "Maximum in-plane shear is the Mohr radius.",
+  "step": "Compute half the difference of the normal stresses. Then compute the radius with the shear stress. The radius is the maximum in-plane shear."
+ }
+}

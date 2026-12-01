@@ -1,0 +1,146 @@
+{
+ "g_swe_ai_numeric2_0037": {
+  "nudge": "BFS explores vertices in non-decreasing distance from the start, visiting reachable nodes layer by layer.",
+  "step": "Count the nodes along the main path and the dead-end neighbors explored before reaching the goal."
+ },
+ "g_swe_ai_numeric2_0038": {
+  "nudge": "BFS explores vertices in non-decreasing distance from the start, visiting reachable nodes layer by layer.",
+  "step": "Count the nodes along the main path and the dead-end neighbors explored before reaching the goal."
+ },
+ "g_swe_ai_numeric2_0039": {
+  "nudge": "BFS explores vertices in non-decreasing distance from the start, visiting reachable nodes layer by layer.",
+  "step": "Count the nodes along the main path and the dead-end neighbors explored before reaching the goal."
+ },
+ "g_swe_ai_numeric2_0040": {
+  "nudge": "BFS explores vertices in non-decreasing distance from the start, visiting reachable nodes layer by layer.",
+  "step": "Count the nodes along the main path and the dead-end neighbors explored before reaching the goal."
+ },
+ "g_swe_ai_numeric2_0041": {
+  "nudge": "BFS explores vertices in non-decreasing distance from the start, visiting reachable nodes layer by layer.",
+  "step": "Count the nodes along the main path and the dead-end neighbors explored before reaching the goal."
+ },
+ "g_swe_ai_numeric2_0042": {
+  "nudge": "BFS explores vertices in non-decreasing distance from the start, visiting reachable nodes layer by layer.",
+  "step": "Count the nodes along the main path and the dead-end neighbors explored before reaching the goal."
+ },
+ "g_swe_ai_numeric2_0043": {
+  "nudge": "Doubling capacity from 1 triggers copies at sizes 1, 2, 4, 8, ..., up to the largest power of 2 below N.",
+  "step": "Sum the powers of 2 copied before each resize, and add 1 for each element's initial insertion if counted."
+ },
+ "g_swe_ai_numeric2_0044": {
+  "nudge": "Doubling capacity from 1 triggers copies at sizes 1, 2, 4, 8, ..., up to the largest power of 2 below N.",
+  "step": "Sum the powers of 2 copied before each resize, and add 1 for each element's initial insertion if counted."
+ },
+ "g_swe_ai_numeric2_0045": {
+  "nudge": "Doubling capacity from 1 triggers copies at sizes 1, 2, 4, 8, ..., up to the largest power of 2 below N.",
+  "step": "Sum the powers of 2 copied before each resize, and add 1 for each element's initial insertion if counted."
+ },
+ "g_swe_ai_numeric2_0046": {
+  "nudge": "Doubling capacity from 1 triggers copies at sizes 1, 2, 4, 8, ..., up to the largest power of 2 below N.",
+  "step": "Sum the powers of 2 copied before each resize, and add 1 for each element's initial insertion if counted."
+ },
+ "g_swe_ai_numeric2_0047": {
+  "nudge": "Doubling capacity from 1 triggers copies at sizes 1, 2, 4, 8, ..., up to the largest power of 2 below N.",
+  "step": "Sum the powers of 2 copied before each resize, and add 1 for each element's initial insertion if counted."
+ },
+ "g_swe_ai_numeric2_0048": {
+  "nudge": "Doubling capacity from 1 triggers copies at sizes 1, 2, 4, 8, ..., up to the largest power of 2 below N.",
+  "step": "Sum the powers of 2 copied before each resize, and add 1 for each element's initial insertion if counted."
+ },
+ "g_swe_ai_numeric2_0049": {
+  "nudge": "In a B+ tree, all records live in the leaves, and internal nodes route keys to up to m children.",
+  "step": "Compute the number of leaves from the internal fanout and height, then multiply by max records per leaf."
+ },
+ "g_swe_ai_numeric2_0050": {
+  "nudge": "In a B+ tree, all records live in the leaves, and internal nodes route keys to up to m children.",
+  "step": "Compute the number of leaves from the internal fanout and height, then multiply by max records per leaf."
+ },
+ "g_swe_ai_numeric2_0051": {
+  "nudge": "In a B+ tree, all records live in the leaves, and internal nodes route keys to up to m children.",
+  "step": "Compute the number of leaves from the internal fanout and height, then multiply by max records per leaf."
+ },
+ "g_swe_ai_numeric2_0052": {
+  "nudge": "In a B+ tree, all records live in the leaves, and internal nodes route keys to up to m children.",
+  "step": "Compute the number of leaves from the internal fanout and height, then multiply by max records per leaf."
+ },
+ "g_swe_ai_numeric2_0053": {
+  "nudge": "In a B+ tree, all records live in the leaves, and internal nodes route keys to up to m children.",
+  "step": "Compute the number of leaves from the internal fanout and height, then multiply by max records per leaf."
+ },
+ "g_swe_ai_numeric2_0054": {
+  "nudge": "In a B+ tree, all records live in the leaves, and internal nodes route keys to up to m children.",
+  "step": "Compute the number of leaves from the internal fanout and height, then multiply by max records per leaf."
+ },
+ "g_swe_numeric3_0001": {
+  "nudge": "A LEFT JOIN preserves every customer row, even those with zero matching purchases.",
+  "step": "Group purchase amounts by customer_id, keeping customers with no purchases at 0, then compute the requested aggregate."
+ },
+ "g_swe_numeric3_0002": {
+  "nudge": "A LEFT JOIN preserves every customer row, even those with zero matching purchases.",
+  "step": "Group purchase amounts by customer_id, keeping customers with no purchases at 0, then compute the requested aggregate."
+ },
+ "g_swe_numeric3_0003": {
+  "nudge": "A LEFT JOIN preserves every customer row, even those with zero matching purchases.",
+  "step": "Group purchase amounts by customer_id, keeping customers with no purchases at 0, then compute the requested aggregate."
+ },
+ "g_swe_numeric3_0004": {
+  "nudge": "A LEFT JOIN preserves every customer row, even those with zero matching purchases.",
+  "step": "Group purchase amounts by customer_id, keeping customers with no purchases at 0, then compute the requested aggregate."
+ },
+ "g_swe_numeric3_0005": {
+  "nudge": "A LEFT JOIN preserves every customer row, even those with zero matching purchases.",
+  "step": "Group purchase amounts by customer_id, keeping customers with no purchases at 0, then compute the requested aggregate."
+ },
+ "g_swe_numeric3_0006": {
+  "nudge": "A LEFT JOIN preserves every customer row, even those with zero matching purchases.",
+  "step": "Group purchase amounts by customer_id, keeping customers with no purchases at 0, then compute the requested aggregate."
+ },
+ "g_swe_numeric3_0007": {
+  "nudge": "Join score rows to team rows on team_id before grouping or filtering by team name.",
+  "step": "Match each score row's team_id to its team name, then compute the requested sum or count."
+ },
+ "g_swe_numeric3_0008": {
+  "nudge": "Join score rows to team rows on team_id before grouping or filtering by team name.",
+  "step": "Match each score row's team_id to its team name, then compute the requested sum or count."
+ },
+ "g_swe_numeric3_0009": {
+  "nudge": "Join score rows to team rows on team_id before grouping or filtering by team name.",
+  "step": "Match each score row's team_id to its team name, then compute the requested sum or count."
+ },
+ "g_swe_numeric3_0010": {
+  "nudge": "Join score rows to team rows on team_id before grouping or filtering by team name.",
+  "step": "Match each score row's team_id to its team name, then compute the requested sum or count."
+ },
+ "g_swe_numeric3_0011": {
+  "nudge": "Join score rows to team rows on team_id before grouping or filtering by team name.",
+  "step": "Match each score row's team_id to its team name, then compute the requested sum or count."
+ },
+ "g_swe_numeric3_0012": {
+  "nudge": "Join score rows to team rows on team_id before grouping or filtering by team name.",
+  "step": "Match each score row's team_id to its team name, then compute the requested sum or count."
+ },
+ "g_swe_numeric3_0013": {
+  "nudge": "Unbalanced BST insertion order determines its height, whereas a balanced tree from sorted keys has height floor(log2(n)).",
+  "step": "Insert the keys in order to find the unbalanced BST height, then compare with the balanced height for n nodes."
+ },
+ "g_swe_numeric3_0014": {
+  "nudge": "Unbalanced BST insertion order determines its height, whereas a balanced tree from sorted keys has height floor(log2(n)).",
+  "step": "Insert the keys in order to find the unbalanced BST height, then compare with the balanced height for n nodes."
+ },
+ "g_swe_numeric3_0015": {
+  "nudge": "Unbalanced BST insertion order determines its height, whereas a balanced tree from sorted keys has height floor(log2(n)).",
+  "step": "Insert the keys in order to find the unbalanced BST height, then compare with the balanced height for n nodes."
+ },
+ "g_swe_numeric3_0016": {
+  "nudge": "Unbalanced BST insertion order determines its height, whereas a balanced tree from sorted keys has height floor(log2(n)).",
+  "step": "Insert the keys in order to find the unbalanced BST height, then compare with the balanced height for n nodes."
+ },
+ "g_swe_numeric3_0017": {
+  "nudge": "Unbalanced BST insertion order determines its height, whereas a balanced tree from sorted keys has height floor(log2(n)).",
+  "step": "Insert the keys in order to find the unbalanced BST height, then compare with the balanced height for n nodes."
+ },
+ "g_swe_numeric3_0018": {
+  "nudge": "Unbalanced BST insertion order determines its height, whereas a balanced tree from sorted keys has height floor(log2(n)).",
+  "step": "Insert the keys in order to find the unbalanced BST height, then compare with the balanced height for n nodes."
+ }
+}

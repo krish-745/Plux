@@ -1,0 +1,202 @@
+{
+  "q_csx24_mse2015_54a6d2_4": {
+    "nudge": "Scale around the stated centre.",
+    "step": "Translate the centre to the origin, scale by one half, then translate back. Multiply the homogeneous matrices in application order."
+  },
+  "q_csx24_mse2015_54a6d2_5": {
+    "nudge": "Rotate each vertex about the centroid.",
+    "step": "Average the three vertex coordinates, subtract the centroid, apply the rotation, then add the centroid back."
+  },
+  "q_csx24_mse2015_54a6d2_6": {
+    "nudge": "Use endpoint region codes.",
+    "step": "Accept when both outcodes are zero; reject if they share an outside bit. Otherwise intersect an outside endpoint with a window boundary and repeat."
+  },
+  "q_csx24_mse2015_54a6d2_7": {
+    "nudge": "Clip one boundary at a time.",
+    "step": "For each polygon edge classify its endpoints as inside or outside, emit the appropriate intersections and vertices, then repeat for the next boundary."
+  },
+  "q_csx24_mse2015_54a6d2_8": {
+    "nudge": "Parameterise the line segment.",
+    "step": "Write $P(t)=P_0+t(P_1-P_0)$ for $0\\le t\\le1$. Use each boundary inequality to update entering and leaving values of $t$."
+  },
+  "q_eex02_assignment_1e23c5_2": {
+    "nudge": "Find the current by each requested network theorem.",
+    "step": "For superposition activate one independent source at a time. For the terminal equivalents remove the load and retain dependent sources when finding resistance."
+  },
+  "q_eex02_assignment_1e23c5_3": {
+    "nudge": "Dependent sources remain active in equivalent-circuit calculations.",
+    "step": "Use superposition for independent sources, and an open-circuit voltage plus a test source as needed for the terminal equivalent."
+  },
+  "q_eex02_assignment_1e23c5_6": {
+    "nudge": "Use the Thevenin equivalent seen by the load.",
+    "step": "Remove $R_L$, find open-circuit voltage and terminal resistance, and apply the matching condition for maximum load power."
+  },
+  "q_eex02_assignment_1e23c5_7": {
+    "nudge": "Find the terminal equivalent at a-b.",
+    "step": "The divider establishes the controlling voltage. Keep the dependent source active when finding equivalent resistance with a test source."
+  },
+  "q_eex02_assignment_1e23c5_8": {
+    "nudge": "Treat the variable resistor as the load.",
+    "step": "Find the open-circuit voltage and equivalent resistance at its terminals, then use the maximum-power matching condition."
+  },
+  "q_eex02_assignment_2ee655_1": {
+    "nudge": "Write mesh equations and current-source constraints.",
+    "step": "Use a supermesh where a current source is shared, and express shared-resistor currents as differences of mesh currents."
+  },
+  "q_eex02_assignment_2ee655_2": {
+    "nudge": "Compare node potentials at A and B.",
+    "step": "Choose a common reference and use the source polarity and resistor network to calculate $V_A$ and $V_B$ separately."
+  },
+  "q_eex02_assignment_2ee655_3": {
+    "nudge": "Choose a reference node and apply current balance.",
+    "step": "Express each resistor current as a node-voltage difference divided by resistance. Include source currents with consistent signs."
+  },
+  "q_eex02_assignment_2ee655_4": {
+    "nudge": "Use nodal analysis with the bottom conductor as reference.",
+    "step": "Assign unknown node voltages and apply KCL, including any voltage-source constraints."
+  },
+  "q_eex02_assignment_2ee655_6": {
+    "nudge": "Assign consistent mesh-current directions.",
+    "step": "Apply KVL around each loop and use current differences for shared resistors. Add any current-source constraint."
+  },
+  "q_eex02_assignment_2ee655_7": {
+    "nudge": "Identify the output node and a reference.",
+    "step": "Write KCL at each unknown node using voltage differences across resistors, then solve for $V_o$."
+  },
+  "q_eex02_assignment_2ee655_8": {
+    "nudge": "Use the component values and source polarities in the figure.",
+    "step": "Assign mesh currents and apply KVL, expressing shared-branch currents as differences of those currents."
+  },
+  "q_eex02_assignment_2ee655_9": {
+    "nudge": "Branch current equals conductance times voltage difference.",
+    "step": "Write KCL at each non-reference node using $I=G(V_i-V_j)$, then calculate the requested branch current."
+  },
+  "q_eex02_assignment_aa7906_1": {
+    "nudge": "Inductor current is continuous at switching.",
+    "step": "Find the long-time DC current before switching, then determine the post-switch equivalent resistance and final current."
+  },
+  "q_eex02_assignment_aa7906_10": {
+    "nudge": "Add the voltages in phasor form.",
+    "step": "Convert both magnitude-angle phasors to rectangular components, add them, and convert the sum back."
+  },
+  "q_eex02_assignment_aa7906_2": {
+    "nudge": "Find the initial stored energy before solving the transient.",
+    "step": "At long-time DC treat the inductor as a short and capacitor as open. Preserve their current and voltage across switching."
+  },
+  "q_eex02_assignment_aa7906_3": {
+    "nudge": "Use the initial conditions and characteristic equation.",
+    "step": "Find pre-switch inductor current and capacitor voltage, then derive the post-switch differential equation and solve for its constants."
+  },
+  "q_eex02_assignment_aa7906_4": {
+    "nudge": "Combine node balance with the inductor voltage relation.",
+    "step": "Write KCL at the common node and substitute $v=L\\,di/dt$. Use the initial and final states to solve the resulting equation."
+  },
+  "q_eex02_assignment_aa7906_5": {
+    "nudge": "Preserve the initial capacitor voltage and inductor current.",
+    "step": "Write the post-switch KCL and component equations. Determine the characteristic roots and apply the initial conditions."
+  },
+  "q_eex02_assignment_aa7906_6": {
+    "nudge": "Compare the waveform with the standard cosine form.",
+    "step": "Read amplitude, angular frequency, and phase from $I_m\\cos(\\omega t+\\phi)$, then use $f=\\omega/(2\\pi)$."
+  },
+  "q_eex02_assignment_aa7906_7": {
+    "nudge": "Match the response to the underdamped standard form.",
+    "step": "Identify the exponential decay coefficient and damped angular frequency, then relate them to the natural frequency and components."
+  },
+  "q_eex02_assignment_aa7906_8": {
+    "nudge": "Average each piece over its duration.",
+    "step": "For rms, sum the time-weighted squared currents over a full period and take the square root of their average."
+  },
+  "q_eex02_assignment_aa7906_9": {
+    "nudge": "Write the waveform as piecewise linear functions.",
+    "step": "Use slope times time to find the peak, then express each segment and integrate over one period for the requested average."
+  },
+  "q_eex02_ese2025_416bc1_1": {
+    "nudge": "Average the conducting half-cycle over the entire period.",
+    "step": "For an ideal diode integrate $V_m\\sin\\theta$ from zero to $\\pi$ and divide by $2\\pi$."
+  },
+  "q_eex02_ese2025_416bc1_10": {
+    "nudge": "Perform subtraction in fixed-width binary.",
+    "step": "Subtract one from the eight-bit pattern, propagating the borrow where needed."
+  },
+  "q_eex02_ese2025_416bc1_11": {
+    "nudge": "The map has exactly one zero.",
+    "step": "Form the product term corresponding to that input combination, complement it, and apply De Morgan law."
+  },
+  "q_eex02_ese2025_416bc1_12": {
+    "nudge": "Find which select settings choose the specified input.",
+    "step": "Fix the select variables to the binary input index and compare the minterms for both values of the remaining variable."
+  },
+  "q_eex02_ese2025_416bc1_13": {
+    "nudge": "Find the non-inverting voltage before applying feedback.",
+    "step": "Use the voltage divider, set $V_-=V_+$ for ideal linear operation, and apply KCL at the inverting input."
+  },
+  "q_eex02_ese2025_416bc1_14": {
+    "nudge": "Find the base voltage and divider currents.",
+    "step": "Use $V_B=V_E+V_{BE}$ and $I_B=I_C/\\beta$, then apply current balance at the base."
+  },
+  "q_eex02_ese2025_416bc1_15": {
+    "nudge": "Use the voltage across the lower divider resistor.",
+    "step": "Calculate base voltage from emitter voltage and junction drop, then divide by the specified resistor current."
+  },
+  "q_eex02_ese2025_416bc1_16": {
+    "nudge": "Apply Ohm law to the emitter resistor.",
+    "step": "For high current gain, approximate $I_E$ by $I_C$ and divide the emitter voltage by that current."
+  },
+  "q_eex02_ese2025_416bc1_17": {
+    "nudge": "Calculate the collector-resistor voltage drop.",
+    "step": "Subtract collector voltage from supply voltage, then divide by collector current."
+  },
+  "q_eex02_ese2025_416bc1_18": {
+    "nudge": "Use the inverting summing-amplifier relation.",
+    "step": "With the non-inverting input grounded, apply KCL at the virtual-ground node to relate input and feedback currents."
+  },
+  "q_eex02_ese2025_416bc1_19": {
+    "nudge": "Analyse each NOR gate in sequence.",
+    "step": "Write the complement of the sum at each gate output. Substitute the intermediate expressions and simplify."
+  },
+  "q_eex02_ese2025_416bc1_2": {
+    "nudge": "Trace a reverse-biased diode during one half-cycle.",
+    "step": "Identify the conducting pair and determine the voltage across an off diode at peak input."
+  },
+  "q_eex02_ese2025_416bc1_20": {
+    "nudge": "Use optional cells to create larger K-map groups.",
+    "step": "Place required ones and optional cells on the map. Cover all required ones in maximal power-of-two groups, including edge adjacency."
+  },
+  "q_eex02_ese2025_416bc1_3": {
+    "nudge": "Convert each hexadecimal digit into four bits.",
+    "step": "Write the four-bit representation of each digit in order and concatenate the groups."
+  },
+  "q_eex02_ese2025_416bc1_4": {
+    "nudge": "Use a consistent binary width.",
+    "step": "Pad the subtrahend, invert its bits and add one, then add the resulting complement to the minuend."
+  },
+  "q_eex02_ese2025_416bc1_5": {
+    "nudge": "Expand and apply Boolean identities.",
+    "step": "Distribute the products and use idempotence such as $A^2=A$, then collect and factor the remaining terms."
+  },
+  "q_eex02_ese2025_416bc1_6": {
+    "nudge": "Count output pulses per input cycle.",
+    "step": "Compare the number of half-cycles used by half-wave and full-wave rectification."
+  },
+  "q_eex02_ese2025_416bc1_7": {
+    "nudge": "Introduce missing variables to form minterms.",
+    "step": "Multiply a term missing $D$ by $(D+D\\prime)$ and expand. Translate each complete product into its binary index."
+  },
+  "q_eex02_ese2025_416bc1_8": {
+    "nudge": "Find emitter current from the two specified currents.",
+    "step": "Use $I_E=I_C+I_B$, then calculate the common-base gain $\\alpha=I_C/I_E$."
+  },
+  "q_eex02_ese2025_416bc1_9": {
+    "nudge": "Calculate the sum and carry independently.",
+    "step": "Use the XOR of all three bits for the sum and check how many inputs are high for the carry."
+  },
+  "q_eex02_ese2025_416bc1_q1": {
+    "nudge": "Start with the DC bias voltages.",
+    "step": "Use the divider and stated base-emitter drop to find node voltages. Apply Ohm law and current balance to the branches."
+  },
+  "q_eex02_ese2025_416bc1_q3": {
+    "nudge": "Find the diode conduction intervals first.",
+    "step": "Compare input voltage with each bias threshold, derive the piecewise output, then integrate over a period for average and rms values."
+  }
+}

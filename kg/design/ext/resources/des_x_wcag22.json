@@ -1,0 +1,118 @@
+{
+ "course": {
+  "id": "des_x_wcag22",
+  "name": "Web Content Accessibility Guidelines 2.2",
+  "url": null,
+  "licence": "W3C Document License 2023"
+ },
+ "resources": [
+  {
+   "id": "des_r_1444e8463f22",
+   "title": "Success Criterion 1.4.3 Contrast (Minimum)",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+   "from_source": null,
+   "licence": "W3C Document License 2023",
+   "nc": false,
+   "sha256": "a841e416663b2c0bb21936744bb8bd3884bf21e21fd3e1c2961cb11cc415742d",
+   "as_of": "2026-11-30",
+   "source_key": "wcag22",
+   "covers": [
+    {
+     "skill": "des_wcag_contrast_ratios",
+     "w": 0.5
+    },
+    {
+     "skill": "des_visual_hierarchy_contrast",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_14d45a76062f",
+   "title": "Success Criterion 1.4.6 Contrast (Enhanced)",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://www.w3.org/TR/WCAG22/#contrast-enhanced",
+   "from_source": null,
+   "licence": "W3C Document License 2023",
+   "nc": false,
+   "sha256": "15b65a0013d44f0fabaf04d54b5c8d25fd52b2cbdafbb2ddb4956ae793a2cb70",
+   "as_of": "2026-11-30",
+   "source_key": "wcag22",
+   "covers": [
+    {
+     "skill": "des_wcag_contrast_ratios",
+     "w": 0.5
+    },
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_58e08548c456",
+   "title": "Success Criterion 1.4.11 Non-text Contrast",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://www.w3.org/TR/WCAG22/#non-text-contrast",
+   "from_source": null,
+   "licence": "W3C Document License 2023",
+   "nc": false,
+   "sha256": "93cf9f2a85fd65e8c56979243f905b7525d102dfabbb59af69d829ac0c0708ba",
+   "as_of": "2026-11-30",
+   "source_key": "wcag22",
+   "covers": [
+    {
+     "skill": "des_wcag_contrast_ratios",
+     "w": 0.5
+    },
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_a2bff8e97a2b",
+   "title": "Success Criterion 2.5.8 Target Size (Minimum)",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://www.w3.org/TR/WCAG22/#target-size-minimum",
+   "from_source": null,
+   "licence": "W3C Document License 2023",
+   "nc": false,
+   "sha256": "99e67705ed4d0cb6b996961fe364949735186baeae6893fc50e71961545e15e9",
+   "as_of": "2026-11-30",
+   "source_key": "wcag22",
+   "covers": [
+    {
+     "skill": "des_target_size",
+     "w": 0.5
+    },
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  }
+ ]
+}

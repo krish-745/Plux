@@ -1,0 +1,162 @@
+{
+  "q_mex04_other_4cec1a_e": {
+    "nudge": "A single pin support prevents translation in x and y, but it cannot supply a resisting couple against rotation.",
+    "step": "Check whether the pin provides three independent constraints; explain that while the current loading creates zero moment about the pin, any off-line disturbance causes free rotation."
+  },
+  "q_mex04_other_4cec1a_f": {
+    "nudge": "Once the plate is pinned on the resultant's line of action, two translational equilibrium equations suffice to find both pin reaction components.",
+    "step": "Write Sum(F_x) = 0 and Sum(F_y) = 0 at the pin joint to solve for R_kx and R_ky in terms of the resultant components R_x and R_y."
+  },
+  "q_mex04_other_88b836_1_a": {
+    "nudge": "Member BC is pinned at both ends with no intermediate load, so its force acts strictly along the line BC.",
+    "step": "Draw the FBD of AB with pin reactions A_x, A_y, the 20 N-m couple, and F_BC at 50 degrees, then take Sum(M_A) = 0 to solve for F_BC."
+  },
+  "q_mex04_other_88b836_1_b_i": {
+    "nudge": "When block C is about to slip upward, static friction F = mu_s N acts downward to oppose the impending upward motion.",
+    "step": "Draw C's FBD with F_BC = 311 N at 50 deg, normal force N, downward P, and downward friction mu_s N, solve Sum(F_x)=0 for N, and use Sum(F_y)=0 for P."
+  },
+  "q_mex04_other_88b836_1_b_ii": {
+    "nudge": "At the upper bound of P, block C tends to slip downward, so static friction flips upward to resist downward motion.",
+    "step": "Reverse the friction arrow to +mu_s N upward on C's FBD, keep N from Sum(F_x)=0, solve Sum(F_y)=0 for the maximum P, and state the equilibrium range."
+  },
+  "q_mex04_other_88b836_2_a": {
+    "nudge": "Isolating horizontal member EFG and summing moments about pin E directly yields the axial force in two-force link CF.",
+    "step": "Draw the FBD of EFG with F_BE at E, F_CF at 0.4 m, and 24 kN at 0.65 m, solve Sum(M_E) = 0 for F_CF, and check its direction for tension vs. compression."
+  },
+  "q_mex04_other_88b836_2_b": {
+    "nudge": "For two parallel tension links with pin holes, ultimate tensile capacity equals twice the net cross-sectional area times ultimate tensile stress.",
+    "step": "Subtract the 20 mm hole diameter from the 40 mm width, multiply by 10 mm thickness for one link's net area, then multiply by 2 and 400 MPa."
+  },
+  "q_mex04_other_88b836_2_c": {
+    "nudge": "A clevis pin connecting two parallel outer links to an inner bar fails across two shear planes in double shear.",
+    "step": "Compute the circular cross-sectional area of the 20 mm pin, multiply by 2 for double shear, and multiply by the 150 MPa ultimate shear stress."
+  },
+  "q_mex04_other_88b836_2_d": {
+    "nudge": "The governing ultimate capacity of the connection is the smaller of the link-tension limit and the pin-shear limit.",
+    "step": "Compare F_u from parts (b) and (c), take the smaller value, and divide it by the actual link force F_CF from part (a) to get the factor of safety."
+  },
+  "q_mex04_other_91816f_1_a": {
+    "nudge": "The unit vector from A to B equals the displacement vector B - A divided by its Euclidean length.",
+    "step": "Subtract A's coordinates from B's to write vector AB = (-2.2i + 3.2j + ak) m, and divide by sqrt(2.2^2 + 3.2^2 + a^2)."
+  },
+  "q_mex04_other_91816f_1_b": {
+    "nudge": "A rope pulling from B toward A acts along lambda_BA, which is the exact negative of lambda_AB.",
+    "step": "Negate lambda_AB from part (a) to obtain lambda_BA and multiply by the scalar tension magnitude |T_AB| to express vector T_BA."
+  },
+  "q_mex04_other_91816f_1_c": {
+    "nudge": "By the principle of transmissibility, the moment of T_BA about origin O can be computed using either r_A/O or r_B/O.",
+    "step": "Take the cross product r_A/O x T_BA (or r_B/O x T_BA) using T_BA from part (b) to express M_O in terms of |T_AB| and a."
+  },
+  "q_mex04_other_91816f_1_d": {
+    "nudge": "Matching the y- and z-components of M_O from part (c) to their given numerical values gives two equations for a and |T_AB|.",
+    "step": "Set the j-component and k-component of M_O equal to 120 N-m and -460 N-m respectively, divide or solve simultaneously for a, compute d_BA, and back-substitute for |T_AB|."
+  },
+  "q_mex04_other_91816f_2_b": {
+    "nudge": "A 2D beam is statically determinate when its support reaction unknowns equal three and are neither parallel nor concurrent.",
+    "step": "Count the three unknown reactions (A_x, A_y at pin A and B_y at roller B) against the three planar equilibrium equations Sum(F_x)=0, Sum(F_y)=0, and Sum(M)=0."
+  },
+  "q_mex04_other_91816f_2_c": {
+    "nudge": "Setting A_y = B_y combines with vertical force equilibrium and moment equilibrium about B to form a quadratic equation in distance a.",
+    "step": "Substitute the two triangular load resultants 900a and 300(4 - a) at their centroids into Sum(F_y)=0 (with A_y = B_y) and Sum(M_B)=0, equate expressions for A_y, and pick the root in [0, 4] m."
+  },
+  "q_mex04_other_91816f_2_d": {
+    "nudge": "With no horizontal external loads on the beam, horizontal force equilibrium determines A_x immediately.",
+    "step": "Apply Sum(F_x) = 0 to the beam's free-body diagram to find the horizontal pin reaction A_x."
+  },
+  "q_mex04_quiz_275564_1_a": {
+    "nudge": "A relative position vector r_{P/A} equals the coordinates of P minus those of A, converted from millimeters to meters.",
+    "step": "Read the (x, y, z) coordinates of A, B, C, and D relative to origin O in mm, subtract A from B, C, and D respectively, and divide by 1000."
+  },
+  "q_mex04_quiz_275564_1_b": {
+    "nudge": "Each force's unit vector comes from either normalizing a 3D segment vector (like BE) or resolving planar angles using sine and cosine.",
+    "step": "Normalize r_E - r_B for lambda_{F_B}, resolve the 45-degree angle in the xz-plane for lambda_{F_C}, and resolve the 30/60-degree angle in the xy-plane for lambda_{F_D}."
+  },
+  "q_mex04_quiz_275564_1_c": {
+    "nudge": "Each Cartesian force vector equals its scalar magnitude in newtons multiplied by its unit direction vector.",
+    "step": "Scale lambda_{F_B} by 700 N, lambda_{F_C} by 1000 N, and lambda_{F_D} by 1200 N from part (b) to obtain F_B, F_C, and F_D in vector form."
+  },
+  "q_mex04_quiz_275564_1_d": {
+    "nudge": "The moment of each force about point A equals the cross product r_{P/A} x F_P evaluated individually.",
+    "step": "Set up three 3x3 determinants using r_{B/A}, r_{C/A}, and r_{D/A} (in meters) from part (a) with F_B, F_C, and F_D (in newtons) from part (c)."
+  },
+  "q_mex04_quiz_275564_1_e": {
+    "nudge": "By the principle of transmissibility, you can compute the moment of F_B about A using any point on its line of action BE, such as E.",
+    "step": "Form the position vector r_{E/A} = r_E - r_A in meters and take the cross product r_{E/A} x F_B to obtain M_{A,new}^B."
+  },
+  "q_mex04_quiz_275564_1_f": {
+    "nudge": "Sliding a force along its own line of action changes r by a vector parallel to F, whose cross product with F vanishes.",
+    "step": "Compare M_A^B and M_{A,new}^B to verify they are identical, and explain this invariance using the principle of transmissibility and (r_{E/B} x F_B = 0)."
+  },
+  "q_mex04_quiz_275564_1_g": {
+    "nudge": "Moving a force to point A keeps the force vector unchanged while adding a free couple equal to its moment about A.",
+    "step": "Pair each force vector F_B, F_C, F_D (in N) from part (c) with its corresponding moment vector M_A^B, M_A^C, M_A^D (in N-m) from part (d) at point A."
+  },
+  "q_mex04_quiz_4168c6_1_a": {
+    "nudge": "Subtract point A's coordinates from each target point B, C, and D, then convert millimeters to meters.",
+    "step": "Compute B - A, C - A, and D - A component-by-component using the bracket dimensions and divide each coordinate by 1000 to report in meters."
+  },
+  "q_mex04_quiz_4168c6_1_b": {
+    "nudge": "Unit vectors along cables follow endpoint coordinate differences, whereas forces in coordinate planes resolve via trigonometry.",
+    "step": "Divide vector BE by its magnitude |BE| for F_B's direction, use 45-degree components in the xz-plane for F_C, and use 60/30-degree components in the xy-plane for F_D."
+  },
+  "q_mex04_quiz_4168c6_1_c": {
+    "nudge": "Multiplying a force's scalar magnitude by its unit vector gives its i, j, k components in newtons.",
+    "step": "Multiply lambda_{F_B} by 700 N, lambda_{F_C} by 1000 N, and lambda_{F_D} by 1200 N to write all three forces in Cartesian form."
+  },
+  "q_mex04_quiz_4168c6_1_d": {
+    "nudge": "Evaluate r x F via a 3x3 determinant for each force using its position vector from A in meters.",
+    "step": "Cross r_{B/A} with F_B, r_{C/A} with F_C, and r_{D/A} with F_D separately to obtain the three moment vectors in N-m."
+  },
+  "q_mex04_quiz_4168c6_1_e": {
+    "nudge": "An equivalent force-couple system at A consists of the original force vector placed at A plus the moment vector about A.",
+    "step": "List each force vector from part (c) together with its matching moment vector about A from part (d) as a separate force-couple pair."
+  },
+  "q_mex04_quiz_4168c6_1_f": {
+    "nudge": "The combined equivalent system at A simply sums the three force vectors for R and sums the three moment vectors about A for M_A^R.",
+    "step": "Add the i, j, and k components of F_B, F_C, and F_D to get resultant R, and add the three moment vectors from part (d) to get M_A^R."
+  },
+  "q_mex04_quiz_4168c6_1_g": {
+    "nudge": "To eliminate turning tendency about the y-axis, look at which force produces the j-component of the resultant moment about A.",
+    "step": "Inspect the j-components of M_A^B, M_A^C, and M_A^D from part (d) to identify the sole contributor, then set that force's magnitude to zero since its direction is fixed."
+  },
+  "q_mex04_quiz_44c3be_1_a": {
+    "nudge": "Position vectors from A to B, C, and D are obtained by subtracting A's coordinates from each endpoint and converting to meters.",
+    "step": "Read the mm coordinates of A, B, C, and D from the bracket sketch, form B - A, C - A, and D - A, and scale by 10^-3 m/mm."
+  },
+  "q_mex04_quiz_44c3be_1_b": {
+    "nudge": "Determine each unit vector by normalizing the cable's 3D vector or projecting its planar angle onto the coordinate axes.",
+    "step": "Normalize vector BE for F_B, take cos(45)i - sin(45)k in the xz-plane for F_C, and take cos(60)i + sin(60)j in the xy-plane for F_D."
+  },
+  "q_mex04_quiz_44c3be_1_c": {
+    "nudge": "A force vector in 3D is the product of its magnitude and the unit vector along its line of action.",
+    "step": "Multiply the unit vectors from part (b) by their respective magnitudes (700 N at B, 1000 N at C, 1200 N at D) to get F_B, F_C, and F_D."
+  },
+  "q_mex04_quiz_44c3be_1_d": {
+    "nudge": "Individual moments about A are computed using the cross product r x F with position vectors in meters.",
+    "step": "Compute r_{B/A} x F_B, r_{C/A} x F_C, and r_{D/A} x F_D using the vectors from parts (a) and (c) to report moments in N-m."
+  },
+  "q_mex04_quiz_44c3be_1_e": {
+    "nudge": "Any point along F_B's line of action—such as anchor point E—yields the same moment about A as point B does.",
+    "step": "Construct the position vector r_{E/A} from A to E in meters and evaluate r_{E/A} x F_B to find M_{A,new}^B without using r_{B/A}."
+  },
+  "q_mex04_quiz_44c3be_1_f": {
+    "nudge": "Because moments depend only on a force's line of action, choosing E instead of B leaves the moment vector unchanged.",
+    "step": "Compare M_A^B and M_{A,new}^B to confirm they match, and cite the principle of transmissibility (since r_{E/B} is parallel to F_B)."
+  },
+  "q_mex04_quiz_44c3be_1_g": {
+    "nudge": "Shifting a force to reference point A leaves the force vector intact and introduces a couple equal to its moment about A.",
+    "step": "Report each force vector (F_B, F_C, F_D in N) alongside its respective moment vector about A (in N-m) as three individual force-couple systems."
+  },
+  "q_mex04_quiz_66da5f_1_a": {
+    "nudge": "A 3D FBD isolates component ABDE, displays all four applied forces, and replaces the wall support at A with its reaction forces and couples.",
+    "step": "Identify the cantilevered/fixed support at A, draw ABDE with its three force reactions (A_x, A_y, A_z) and three couple reactions (M_Ax, M_Ay, M_Az) at A, plus the four loads."
+  },
+  "q_mex04_quiz_66da5f_1_b": {
+    "nudge": "For each of the four applied forces, write its position vector from A in meters and its force vector in newtons before taking r x F.",
+    "step": "Determine coordinates of the four load points relative to A, convert to meters, express each force in i, j, k components, and compute each cross product r x F."
+  },
+  "q_mex04_quiz_66da5f_1_c": {
+    "nudge": "Each force transfers to A unchanged with its moment M_i as a couple, and the net system at A sums all forces and all moments.",
+    "step": "List the four individual (F_i, M_i) pairs at A from part (b), then sum the four force vectors for R and sum the four moment vectors for M_A^R."
+  }
+}

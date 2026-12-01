@@ -331,6 +331,10 @@ def load_items():
     sources.sort(key=lambda s: s["id"])
     qfiles = {k: json.loads(p.read_text(encoding="utf-8")) for k, p in graph_files("*/questions/*.json").items()}
     nfiles = {k: json.loads(p.read_text(encoding="utf-8")) for k, p in graph_files("*/notes/*.json").items()}
+    from load_pg import bank_notes  # our own notes (bank/notes/), each its own source document
+    bsrc, bfiles, _ = bank_notes()
+    sources = sorted(sources + bsrc, key=lambda s: s["id"])
+    nfiles.update(bfiles)
     return sources, qfiles, nfiles
 
 
@@ -537,8 +541,8 @@ def items_view(view, qfiles, nfiles, sources, modules, goals=()):
     for e in edges:
         if e["type"] == "requires":
             index["skill_to_prereqs"].setdefault(e["from"], []).append(e["to"])
-    from load_pg import difficulty_ranks, ratings  # the same 1 to 10 rank the database gets, as a 0 to 1 weight
-    diff = difficulty_ranks(ratings())
+    from load_pg import frozen_ranks, ratings  # the same 1 to 10 rank the database gets, as a 0 to 1 weight
+    diff = frozen_ranks(ratings())
     questions = []
     for q, _ in qs:
         sk = [t["skill"] for t in q["tests"]]
@@ -569,6 +573,9 @@ def db_conn():
 
 def main(argv):
     global ROOT
+    if "--release" in argv:  # a frozen bank version from seed_data/kg (kg/release.py, PRD v2 04f §5)
+        from release import write
+        return write()
     if "--load-seed" in argv:  # no JSON, work/ or pipeline needed: seed_data/kg/ holds every graph as plain JSON
         only = [argv[argv.index("--graph") + 1]] if "--graph" in argv else None  # --graph g: that graph only
         if only:

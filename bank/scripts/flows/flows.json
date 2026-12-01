@@ -1,0 +1,1707 @@
+[
+  {
+    "id": "flow_01",
+    "product": "Lantern",
+    "level": "easy",
+    "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "start": "list",
+    "screens": [
+      {
+        "id": "list",
+        "title": "Lantern: saved recipes",
+        "kind": "list"
+      },
+      {
+        "id": "detail",
+        "title": "Lantern: item details",
+        "kind": "detail"
+      },
+      {
+        "id": "form",
+        "title": "Lantern: edit item",
+        "kind": "form"
+      },
+      {
+        "id": "confirm",
+        "title": "Lantern: confirm removal",
+        "kind": "confirm"
+      },
+      {
+        "id": "error",
+        "title": "Lantern: unable to save",
+        "kind": "error"
+      },
+      {
+        "id": "help",
+        "title": "Lantern: help",
+        "kind": "detail"
+      },
+      {
+        "id": "success",
+        "title": "Lantern: done",
+        "kind": "success"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "list",
+        "to": "detail",
+        "trigger": "open"
+      },
+      {
+        "from": "list",
+        "to": "help",
+        "trigger": "help"
+      },
+      {
+        "from": "detail",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "detail",
+        "to": "form",
+        "trigger": "edit"
+      },
+      {
+        "from": "detail",
+        "to": "confirm",
+        "trigger": "delete"
+      },
+      {
+        "from": "form",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "form",
+        "to": "success",
+        "trigger": "submit"
+      },
+      {
+        "from": "form",
+        "to": "error",
+        "trigger": "invalid"
+      },
+      {
+        "from": "confirm",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "confirm",
+        "to": "success",
+        "trigger": "confirm"
+      },
+      {
+        "from": "error",
+        "to": "form",
+        "trigger": "retry"
+      }
+    ],
+    "planted": [
+      {
+        "kind": "dead_end",
+        "screen": "help"
+      },
+      {
+        "kind": "missing_empty_state",
+        "screen": "list"
+      }
+    ]
+  },
+  {
+    "id": "flow_02",
+    "product": "Pebble",
+    "level": "easy",
+    "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "start": "list",
+    "screens": [
+      {
+        "id": "list",
+        "title": "Pebble: garden plans",
+        "kind": "list"
+      },
+      {
+        "id": "detail",
+        "title": "Pebble: item details",
+        "kind": "detail"
+      },
+      {
+        "id": "form",
+        "title": "Pebble: edit item",
+        "kind": "form"
+      },
+      {
+        "id": "confirm",
+        "title": "Pebble: confirm removal",
+        "kind": "confirm"
+      },
+      {
+        "id": "empty",
+        "title": "Pebble: no items yet",
+        "kind": "empty"
+      },
+      {
+        "id": "help",
+        "title": "Pebble: help",
+        "kind": "detail"
+      },
+      {
+        "id": "success",
+        "title": "Pebble: done",
+        "kind": "success"
+      },
+      {
+        "id": "orphan",
+        "title": "Pebble: hidden settings",
+        "kind": "detail"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "list",
+        "to": "detail",
+        "trigger": "open"
+      },
+      {
+        "from": "list",
+        "to": "empty",
+        "trigger": "no_items"
+      },
+      {
+        "from": "list",
+        "to": "help",
+        "trigger": "help"
+      },
+      {
+        "from": "detail",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "detail",
+        "to": "form",
+        "trigger": "edit"
+      },
+      {
+        "from": "detail",
+        "to": "confirm",
+        "trigger": "delete"
+      },
+      {
+        "from": "form",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "form",
+        "to": "success",
+        "trigger": "submit"
+      },
+      {
+        "from": "confirm",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "confirm",
+        "to": "success",
+        "trigger": "confirm"
+      },
+      {
+        "from": "empty",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "help",
+        "to": "list",
+        "trigger": "back"
+      }
+    ],
+    "planted": [
+      {
+        "kind": "missing_error_state",
+        "screen": "form"
+      },
+      {
+        "kind": "unreachable",
+        "screen": "orphan"
+      }
+    ]
+  },
+  {
+    "id": "flow_03",
+    "product": "Kite",
+    "level": "easy",
+    "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "start": "list",
+    "screens": [
+      {
+        "id": "list",
+        "title": "Kite: practice sessions",
+        "kind": "list"
+      },
+      {
+        "id": "detail",
+        "title": "Kite: item details",
+        "kind": "detail"
+      },
+      {
+        "id": "form",
+        "title": "Kite: edit item",
+        "kind": "form"
+      },
+      {
+        "id": "error",
+        "title": "Kite: unable to save",
+        "kind": "error"
+      },
+      {
+        "id": "help",
+        "title": "Kite: help",
+        "kind": "detail"
+      },
+      {
+        "id": "success",
+        "title": "Kite: done",
+        "kind": "success"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "list",
+        "to": "detail",
+        "trigger": "open"
+      },
+      {
+        "from": "list",
+        "to": "help",
+        "trigger": "help"
+      },
+      {
+        "from": "detail",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "detail",
+        "to": "form",
+        "trigger": "edit"
+      },
+      {
+        "from": "detail",
+        "to": "success",
+        "trigger": "delete"
+      },
+      {
+        "from": "form",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "form",
+        "to": "success",
+        "trigger": "submit"
+      },
+      {
+        "from": "form",
+        "to": "error",
+        "trigger": "invalid"
+      },
+      {
+        "from": "error",
+        "to": "form",
+        "trigger": "retry"
+      },
+      {
+        "from": "help",
+        "to": "list",
+        "trigger": "back"
+      }
+    ],
+    "planted": [
+      {
+        "kind": "destructive_without_confirm",
+        "screen": "detail"
+      },
+      {
+        "kind": "missing_empty_state",
+        "screen": "list"
+      }
+    ]
+  },
+  {
+    "id": "flow_04",
+    "product": "Moss",
+    "level": "easy",
+    "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "start": "list",
+    "screens": [
+      {
+        "id": "list",
+        "title": "Moss: reading lists",
+        "kind": "list"
+      },
+      {
+        "id": "detail",
+        "title": "Moss: item details",
+        "kind": "detail"
+      },
+      {
+        "id": "form",
+        "title": "Moss: edit item",
+        "kind": "form"
+      },
+      {
+        "id": "confirm",
+        "title": "Moss: confirm removal",
+        "kind": "confirm"
+      },
+      {
+        "id": "empty",
+        "title": "Moss: no items yet",
+        "kind": "empty"
+      },
+      {
+        "id": "help",
+        "title": "Moss: help",
+        "kind": "detail"
+      },
+      {
+        "id": "success",
+        "title": "Moss: done",
+        "kind": "success"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "list",
+        "to": "detail",
+        "trigger": "open"
+      },
+      {
+        "from": "list",
+        "to": "empty",
+        "trigger": "no_items"
+      },
+      {
+        "from": "list",
+        "to": "help",
+        "trigger": "help"
+      },
+      {
+        "from": "detail",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "detail",
+        "to": "form",
+        "trigger": "edit"
+      },
+      {
+        "from": "detail",
+        "to": "confirm",
+        "trigger": "delete"
+      },
+      {
+        "from": "form",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "form",
+        "to": "success",
+        "trigger": "submit"
+      },
+      {
+        "from": "confirm",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "confirm",
+        "to": "success",
+        "trigger": "confirm"
+      },
+      {
+        "from": "empty",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "help",
+        "to": "success",
+        "trigger": "finish"
+      }
+    ],
+    "planted": [
+      {
+        "kind": "no_back_path",
+        "screen": "help"
+      },
+      {
+        "kind": "missing_error_state",
+        "screen": "form"
+      }
+    ]
+  },
+  {
+    "id": "flow_05",
+    "product": "Orbit",
+    "level": "easy",
+    "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "start": "list",
+    "screens": [
+      {
+        "id": "list",
+        "title": "Orbit: travel plans",
+        "kind": "list"
+      },
+      {
+        "id": "detail",
+        "title": "Orbit: item details",
+        "kind": "detail"
+      },
+      {
+        "id": "form",
+        "title": "Orbit: edit item",
+        "kind": "form"
+      },
+      {
+        "id": "confirm",
+        "title": "Orbit: confirm removal",
+        "kind": "confirm"
+      },
+      {
+        "id": "error",
+        "title": "Orbit: unable to save",
+        "kind": "error"
+      },
+      {
+        "id": "empty",
+        "title": "Orbit: no items yet",
+        "kind": "empty"
+      },
+      {
+        "id": "help",
+        "title": "Orbit: help",
+        "kind": "detail"
+      },
+      {
+        "id": "success",
+        "title": "Orbit: done",
+        "kind": "success"
+      },
+      {
+        "id": "orphan",
+        "title": "Orbit: hidden settings",
+        "kind": "detail"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "list",
+        "to": "detail",
+        "trigger": "open"
+      },
+      {
+        "from": "list",
+        "to": "empty",
+        "trigger": "no_items"
+      },
+      {
+        "from": "list",
+        "to": "help",
+        "trigger": "help"
+      },
+      {
+        "from": "detail",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "detail",
+        "to": "form",
+        "trigger": "edit"
+      },
+      {
+        "from": "detail",
+        "to": "confirm",
+        "trigger": "delete"
+      },
+      {
+        "from": "form",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "form",
+        "to": "success",
+        "trigger": "submit"
+      },
+      {
+        "from": "form",
+        "to": "error",
+        "trigger": "invalid"
+      },
+      {
+        "from": "confirm",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "confirm",
+        "to": "success",
+        "trigger": "confirm"
+      },
+      {
+        "from": "error",
+        "to": "form",
+        "trigger": "retry"
+      },
+      {
+        "from": "empty",
+        "to": "list",
+        "trigger": "back"
+      }
+    ],
+    "planted": [
+      {
+        "kind": "dead_end",
+        "screen": "help"
+      },
+      {
+        "kind": "unreachable",
+        "screen": "orphan"
+      }
+    ]
+  },
+  {
+    "id": "flow_06",
+    "product": "Thimble",
+    "level": "medium",
+    "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "start": "list",
+    "screens": [
+      {
+        "id": "list",
+        "title": "Thimble: sewing projects",
+        "kind": "list"
+      },
+      {
+        "id": "detail",
+        "title": "Thimble: item details",
+        "kind": "detail"
+      },
+      {
+        "id": "form",
+        "title": "Thimble: edit item",
+        "kind": "form"
+      },
+      {
+        "id": "confirm",
+        "title": "Thimble: confirm removal",
+        "kind": "confirm"
+      },
+      {
+        "id": "help",
+        "title": "Thimble: help",
+        "kind": "detail"
+      },
+      {
+        "id": "success",
+        "title": "Thimble: done",
+        "kind": "success"
+      },
+      {
+        "id": "orphan",
+        "title": "Thimble: hidden settings",
+        "kind": "detail"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "list",
+        "to": "detail",
+        "trigger": "open"
+      },
+      {
+        "from": "list",
+        "to": "help",
+        "trigger": "help"
+      },
+      {
+        "from": "detail",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "detail",
+        "to": "form",
+        "trigger": "edit"
+      },
+      {
+        "from": "detail",
+        "to": "confirm",
+        "trigger": "delete"
+      },
+      {
+        "from": "form",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "form",
+        "to": "success",
+        "trigger": "submit"
+      },
+      {
+        "from": "confirm",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "confirm",
+        "to": "success",
+        "trigger": "confirm"
+      },
+      {
+        "from": "help",
+        "to": "list",
+        "trigger": "back"
+      }
+    ],
+    "planted": [
+      {
+        "kind": "missing_error_state",
+        "screen": "form"
+      },
+      {
+        "kind": "missing_empty_state",
+        "screen": "list"
+      },
+      {
+        "kind": "unreachable",
+        "screen": "orphan"
+      }
+    ]
+  },
+  {
+    "id": "flow_07",
+    "product": "Ripple",
+    "level": "medium",
+    "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "start": "list",
+    "screens": [
+      {
+        "id": "list",
+        "title": "Ripple: water reminders",
+        "kind": "list"
+      },
+      {
+        "id": "detail",
+        "title": "Ripple: item details",
+        "kind": "detail"
+      },
+      {
+        "id": "form",
+        "title": "Ripple: edit item",
+        "kind": "form"
+      },
+      {
+        "id": "error",
+        "title": "Ripple: unable to save",
+        "kind": "error"
+      },
+      {
+        "id": "help",
+        "title": "Ripple: help",
+        "kind": "detail"
+      },
+      {
+        "id": "success",
+        "title": "Ripple: done",
+        "kind": "success"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "list",
+        "to": "detail",
+        "trigger": "open"
+      },
+      {
+        "from": "list",
+        "to": "help",
+        "trigger": "help"
+      },
+      {
+        "from": "detail",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "detail",
+        "to": "form",
+        "trigger": "edit"
+      },
+      {
+        "from": "detail",
+        "to": "success",
+        "trigger": "delete"
+      },
+      {
+        "from": "form",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "form",
+        "to": "success",
+        "trigger": "submit"
+      },
+      {
+        "from": "form",
+        "to": "error",
+        "trigger": "invalid"
+      },
+      {
+        "from": "error",
+        "to": "form",
+        "trigger": "retry"
+      },
+      {
+        "from": "help",
+        "to": "success",
+        "trigger": "finish"
+      }
+    ],
+    "planted": [
+      {
+        "kind": "no_back_path",
+        "screen": "help"
+      },
+      {
+        "kind": "missing_empty_state",
+        "screen": "list"
+      },
+      {
+        "kind": "destructive_without_confirm",
+        "screen": "detail"
+      }
+    ]
+  },
+  {
+    "id": "flow_08",
+    "product": "Acorn",
+    "level": "medium",
+    "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "start": "list",
+    "screens": [
+      {
+        "id": "list",
+        "title": "Acorn: seed collections",
+        "kind": "list"
+      },
+      {
+        "id": "detail",
+        "title": "Acorn: item details",
+        "kind": "detail"
+      },
+      {
+        "id": "form",
+        "title": "Acorn: edit item",
+        "kind": "form"
+      },
+      {
+        "id": "empty",
+        "title": "Acorn: no items yet",
+        "kind": "empty"
+      },
+      {
+        "id": "help",
+        "title": "Acorn: help",
+        "kind": "detail"
+      },
+      {
+        "id": "success",
+        "title": "Acorn: done",
+        "kind": "success"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "list",
+        "to": "detail",
+        "trigger": "open"
+      },
+      {
+        "from": "list",
+        "to": "empty",
+        "trigger": "no_items"
+      },
+      {
+        "from": "list",
+        "to": "help",
+        "trigger": "help"
+      },
+      {
+        "from": "detail",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "detail",
+        "to": "form",
+        "trigger": "edit"
+      },
+      {
+        "from": "detail",
+        "to": "success",
+        "trigger": "delete"
+      },
+      {
+        "from": "form",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "form",
+        "to": "success",
+        "trigger": "submit"
+      },
+      {
+        "from": "empty",
+        "to": "list",
+        "trigger": "back"
+      }
+    ],
+    "planted": [
+      {
+        "kind": "dead_end",
+        "screen": "help"
+      },
+      {
+        "kind": "missing_error_state",
+        "screen": "form"
+      },
+      {
+        "kind": "destructive_without_confirm",
+        "screen": "detail"
+      }
+    ]
+  },
+  {
+    "id": "flow_09",
+    "product": "Cedar",
+    "level": "medium",
+    "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "start": "list",
+    "screens": [
+      {
+        "id": "list",
+        "title": "Cedar: shared chores",
+        "kind": "list"
+      },
+      {
+        "id": "detail",
+        "title": "Cedar: item details",
+        "kind": "detail"
+      },
+      {
+        "id": "form",
+        "title": "Cedar: edit item",
+        "kind": "form"
+      },
+      {
+        "id": "error",
+        "title": "Cedar: unable to save",
+        "kind": "error"
+      },
+      {
+        "id": "help",
+        "title": "Cedar: help",
+        "kind": "detail"
+      },
+      {
+        "id": "success",
+        "title": "Cedar: done",
+        "kind": "success"
+      },
+      {
+        "id": "orphan",
+        "title": "Cedar: hidden settings",
+        "kind": "detail"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "list",
+        "to": "detail",
+        "trigger": "open"
+      },
+      {
+        "from": "list",
+        "to": "help",
+        "trigger": "help"
+      },
+      {
+        "from": "detail",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "detail",
+        "to": "form",
+        "trigger": "edit"
+      },
+      {
+        "from": "detail",
+        "to": "success",
+        "trigger": "delete"
+      },
+      {
+        "from": "form",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "form",
+        "to": "success",
+        "trigger": "submit"
+      },
+      {
+        "from": "form",
+        "to": "error",
+        "trigger": "invalid"
+      },
+      {
+        "from": "error",
+        "to": "form",
+        "trigger": "retry"
+      },
+      {
+        "from": "help",
+        "to": "list",
+        "trigger": "back"
+      }
+    ],
+    "planted": [
+      {
+        "kind": "unreachable",
+        "screen": "orphan"
+      },
+      {
+        "kind": "missing_empty_state",
+        "screen": "list"
+      },
+      {
+        "kind": "destructive_without_confirm",
+        "screen": "detail"
+      }
+    ]
+  },
+  {
+    "id": "flow_10",
+    "product": "Tide",
+    "level": "medium",
+    "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "start": "list",
+    "screens": [
+      {
+        "id": "list",
+        "title": "Tide: walking routes",
+        "kind": "list"
+      },
+      {
+        "id": "detail",
+        "title": "Tide: item details",
+        "kind": "detail"
+      },
+      {
+        "id": "form",
+        "title": "Tide: edit item",
+        "kind": "form"
+      },
+      {
+        "id": "confirm",
+        "title": "Tide: confirm removal",
+        "kind": "confirm"
+      },
+      {
+        "id": "empty",
+        "title": "Tide: no items yet",
+        "kind": "empty"
+      },
+      {
+        "id": "help",
+        "title": "Tide: help",
+        "kind": "detail"
+      },
+      {
+        "id": "success",
+        "title": "Tide: done",
+        "kind": "success"
+      },
+      {
+        "id": "orphan",
+        "title": "Tide: hidden settings",
+        "kind": "detail"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "list",
+        "to": "detail",
+        "trigger": "open"
+      },
+      {
+        "from": "list",
+        "to": "empty",
+        "trigger": "no_items"
+      },
+      {
+        "from": "list",
+        "to": "help",
+        "trigger": "help"
+      },
+      {
+        "from": "detail",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "detail",
+        "to": "form",
+        "trigger": "edit"
+      },
+      {
+        "from": "detail",
+        "to": "confirm",
+        "trigger": "delete"
+      },
+      {
+        "from": "form",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "form",
+        "to": "success",
+        "trigger": "submit"
+      },
+      {
+        "from": "confirm",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "confirm",
+        "to": "success",
+        "trigger": "confirm"
+      },
+      {
+        "from": "empty",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "help",
+        "to": "success",
+        "trigger": "finish"
+      }
+    ],
+    "planted": [
+      {
+        "kind": "no_back_path",
+        "screen": "help"
+      },
+      {
+        "kind": "missing_error_state",
+        "screen": "form"
+      },
+      {
+        "kind": "unreachable",
+        "screen": "orphan"
+      }
+    ]
+  },
+  {
+    "id": "flow_11",
+    "product": "Flint",
+    "level": "hard",
+    "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "start": "list",
+    "screens": [
+      {
+        "id": "list",
+        "title": "Flint: study cards",
+        "kind": "list"
+      },
+      {
+        "id": "detail",
+        "title": "Flint: item details",
+        "kind": "detail"
+      },
+      {
+        "id": "form",
+        "title": "Flint: edit item",
+        "kind": "form"
+      },
+      {
+        "id": "confirm",
+        "title": "Flint: confirm removal",
+        "kind": "confirm"
+      },
+      {
+        "id": "help",
+        "title": "Flint: help",
+        "kind": "detail"
+      },
+      {
+        "id": "success",
+        "title": "Flint: done",
+        "kind": "success"
+      },
+      {
+        "id": "orphan",
+        "title": "Flint: hidden settings",
+        "kind": "detail"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "list",
+        "to": "detail",
+        "trigger": "open"
+      },
+      {
+        "from": "list",
+        "to": "help",
+        "trigger": "help"
+      },
+      {
+        "from": "detail",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "detail",
+        "to": "form",
+        "trigger": "edit"
+      },
+      {
+        "from": "detail",
+        "to": "confirm",
+        "trigger": "delete"
+      },
+      {
+        "from": "form",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "form",
+        "to": "success",
+        "trigger": "submit"
+      },
+      {
+        "from": "confirm",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "confirm",
+        "to": "success",
+        "trigger": "confirm"
+      }
+    ],
+    "planted": [
+      {
+        "kind": "dead_end",
+        "screen": "help"
+      },
+      {
+        "kind": "missing_error_state",
+        "screen": "form"
+      },
+      {
+        "kind": "missing_empty_state",
+        "screen": "list"
+      },
+      {
+        "kind": "unreachable",
+        "screen": "orphan"
+      }
+    ]
+  },
+  {
+    "id": "flow_12",
+    "product": "Nectar",
+    "level": "hard",
+    "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "start": "list",
+    "screens": [
+      {
+        "id": "list",
+        "title": "Nectar: meal plans",
+        "kind": "list"
+      },
+      {
+        "id": "detail",
+        "title": "Nectar: item details",
+        "kind": "detail"
+      },
+      {
+        "id": "form",
+        "title": "Nectar: edit item",
+        "kind": "form"
+      },
+      {
+        "id": "help",
+        "title": "Nectar: help",
+        "kind": "detail"
+      },
+      {
+        "id": "success",
+        "title": "Nectar: done",
+        "kind": "success"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "list",
+        "to": "detail",
+        "trigger": "open"
+      },
+      {
+        "from": "list",
+        "to": "help",
+        "trigger": "help"
+      },
+      {
+        "from": "detail",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "detail",
+        "to": "form",
+        "trigger": "edit"
+      },
+      {
+        "from": "detail",
+        "to": "success",
+        "trigger": "delete"
+      },
+      {
+        "from": "form",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "form",
+        "to": "success",
+        "trigger": "submit"
+      },
+      {
+        "from": "help",
+        "to": "success",
+        "trigger": "finish"
+      }
+    ],
+    "planted": [
+      {
+        "kind": "no_back_path",
+        "screen": "help"
+      },
+      {
+        "kind": "missing_error_state",
+        "screen": "form"
+      },
+      {
+        "kind": "missing_empty_state",
+        "screen": "list"
+      },
+      {
+        "kind": "destructive_without_confirm",
+        "screen": "detail"
+      }
+    ]
+  },
+  {
+    "id": "flow_13",
+    "product": "Dune",
+    "level": "hard",
+    "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "start": "list",
+    "screens": [
+      {
+        "id": "list",
+        "title": "Dune: packing lists",
+        "kind": "list"
+      },
+      {
+        "id": "detail",
+        "title": "Dune: item details",
+        "kind": "detail"
+      },
+      {
+        "id": "form",
+        "title": "Dune: edit item",
+        "kind": "form"
+      },
+      {
+        "id": "error",
+        "title": "Dune: unable to save",
+        "kind": "error"
+      },
+      {
+        "id": "help",
+        "title": "Dune: help",
+        "kind": "detail"
+      },
+      {
+        "id": "success",
+        "title": "Dune: done",
+        "kind": "success"
+      },
+      {
+        "id": "orphan",
+        "title": "Dune: hidden settings",
+        "kind": "detail"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "list",
+        "to": "detail",
+        "trigger": "open"
+      },
+      {
+        "from": "list",
+        "to": "help",
+        "trigger": "help"
+      },
+      {
+        "from": "detail",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "detail",
+        "to": "form",
+        "trigger": "edit"
+      },
+      {
+        "from": "detail",
+        "to": "success",
+        "trigger": "delete"
+      },
+      {
+        "from": "form",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "form",
+        "to": "success",
+        "trigger": "submit"
+      },
+      {
+        "from": "form",
+        "to": "error",
+        "trigger": "invalid"
+      },
+      {
+        "from": "error",
+        "to": "form",
+        "trigger": "retry"
+      }
+    ],
+    "planted": [
+      {
+        "kind": "dead_end",
+        "screen": "help"
+      },
+      {
+        "kind": "missing_empty_state",
+        "screen": "list"
+      },
+      {
+        "kind": "unreachable",
+        "screen": "orphan"
+      },
+      {
+        "kind": "destructive_without_confirm",
+        "screen": "detail"
+      }
+    ]
+  },
+  {
+    "id": "flow_14",
+    "product": "Sprout",
+    "level": "hard",
+    "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "start": "list",
+    "screens": [
+      {
+        "id": "list",
+        "title": "Sprout: plant logs",
+        "kind": "list"
+      },
+      {
+        "id": "detail",
+        "title": "Sprout: item details",
+        "kind": "detail"
+      },
+      {
+        "id": "form",
+        "title": "Sprout: edit item",
+        "kind": "form"
+      },
+      {
+        "id": "empty",
+        "title": "Sprout: no items yet",
+        "kind": "empty"
+      },
+      {
+        "id": "help",
+        "title": "Sprout: help",
+        "kind": "detail"
+      },
+      {
+        "id": "success",
+        "title": "Sprout: done",
+        "kind": "success"
+      },
+      {
+        "id": "orphan",
+        "title": "Sprout: hidden settings",
+        "kind": "detail"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "list",
+        "to": "detail",
+        "trigger": "open"
+      },
+      {
+        "from": "list",
+        "to": "empty",
+        "trigger": "no_items"
+      },
+      {
+        "from": "list",
+        "to": "help",
+        "trigger": "help"
+      },
+      {
+        "from": "detail",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "detail",
+        "to": "form",
+        "trigger": "edit"
+      },
+      {
+        "from": "detail",
+        "to": "success",
+        "trigger": "delete"
+      },
+      {
+        "from": "form",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "form",
+        "to": "success",
+        "trigger": "submit"
+      },
+      {
+        "from": "empty",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "help",
+        "to": "success",
+        "trigger": "finish"
+      }
+    ],
+    "planted": [
+      {
+        "kind": "no_back_path",
+        "screen": "help"
+      },
+      {
+        "kind": "missing_error_state",
+        "screen": "form"
+      },
+      {
+        "kind": "unreachable",
+        "screen": "orphan"
+      },
+      {
+        "kind": "destructive_without_confirm",
+        "screen": "detail"
+      }
+    ]
+  },
+  {
+    "id": "flow_15",
+    "product": "Harbor",
+    "level": "hard",
+    "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "start": "list",
+    "screens": [
+      {
+        "id": "list",
+        "title": "Harbor: repair requests",
+        "kind": "list"
+      },
+      {
+        "id": "detail",
+        "title": "Harbor: item details",
+        "kind": "detail"
+      },
+      {
+        "id": "form",
+        "title": "Harbor: edit item",
+        "kind": "form"
+      },
+      {
+        "id": "help",
+        "title": "Harbor: help",
+        "kind": "detail"
+      },
+      {
+        "id": "success",
+        "title": "Harbor: done",
+        "kind": "success"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "list",
+        "to": "detail",
+        "trigger": "open"
+      },
+      {
+        "from": "list",
+        "to": "help",
+        "trigger": "help"
+      },
+      {
+        "from": "detail",
+        "to": "list",
+        "trigger": "back"
+      },
+      {
+        "from": "detail",
+        "to": "form",
+        "trigger": "edit"
+      },
+      {
+        "from": "detail",
+        "to": "success",
+        "trigger": "delete"
+      },
+      {
+        "from": "form",
+        "to": "detail",
+        "trigger": "back"
+      },
+      {
+        "from": "form",
+        "to": "success",
+        "trigger": "submit"
+      }
+    ],
+    "planted": [
+      {
+        "kind": "dead_end",
+        "screen": "help"
+      },
+      {
+        "kind": "missing_error_state",
+        "screen": "form"
+      },
+      {
+        "kind": "missing_empty_state",
+        "screen": "list"
+      },
+      {
+        "kind": "destructive_without_confirm",
+        "screen": "detail"
+      }
+    ]
+  }
+]

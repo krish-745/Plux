@@ -1,0 +1,202 @@
+{
+  "q_csx20_other_3eb3fa_3": {
+    "nudge": "At convergence, compare link weights with shortest alternative routes.",
+    "step": "Choose a source and compute its shortest paths using the given weights. Mark each link used by a shortest path, then repeat for other sources."
+  },
+  "q_csx20_other_3eb3fa_5": {
+    "nudge": "Update distances using neighbours' previous-round vectors.",
+    "step": "After changing the stated link cost, update its endpoints first. For each affected destination compare direct cost and link-to-neighbour plus the advertised distance."
+  },
+  "q_csx20_other_3eb3fa_6": {
+    "nudge": "Use the vectors available at the start of the next round.",
+    "step": "At N3, calculate each neighbour's advertised cost to N1 plus the cost of reaching that neighbour. Exclude the failed link as specified and take the minimum."
+  },
+  "q_csx20_other_3eb3fa_7": {
+    "nudge": "A destination can match several routes; select the most specific matching prefix.",
+    "step": "Apply each mask to the first destination and compare with the network address. Among matches select the longest prefix; repeat for the second address."
+  },
+  "q_csx20_other_3eb3fa_8": {
+    "nudge": "Two hosts share a subnet when masking their addresses yields the same network.",
+    "step": "Write 113 and 91 in binary and apply each candidate mask to their last octets. Compare the resulting network portions."
+  },
+  "q_csx20_other_3eb3fa_9": {
+    "nudge": "The private exponent is a modular inverse of the public exponent.",
+    "step": "Compute phi(n) = (11-1)(13-1), then solve 7d congruent to 1 modulo phi(n) using the extended Euclidean algorithm."
+  },
+  "q_csx23_ese_a062ac_1_a": {
+    "nudge": "Entity spans often have grammatical patterns that provide useful clues.",
+    "step": "Use a sentence containing a person or organisation and label its parts of speech. Explain how proper-noun and surrounding tags help locate the entity."
+  },
+  "q_csx23_ese_a062ac_1_b": {
+    "nudge": "Represent each token, carry contextual information through the sequence, and predict a tag per token.",
+    "step": "Map words to embeddings, feed them to a recurrent hidden state with a nonlinear activation, and attach an output layer for the entity classes and outside tag."
+  },
+  "q_csx23_ese_a062ac_2": {
+    "nudge": "Compare one short answer span with an answer consisting of multiple items, then trace retrieval and attention.",
+    "step": "Begin with query construction and document retrieval. For BiDAF, form contextual question and passage vectors, calculate their similarity matrix and derive attentions in both directions."
+  },
+  "q_csx23_ese_a062ac_3_b": {
+    "nudge": "The encoder compresses context into states that initialise a decoder.",
+    "step": "Encode the first item to obtain a hidden state, then update it for the second and third items. Initialise the decoder from the final state and generate tokens sequentially."
+  },
+  "q_csx23_ese_a062ac_3_c": {
+    "nudge": "Separate the informational content of a response from its politeness style.",
+    "step": "Give a customer request and two differently phrased replies. Sketch an encoder, attention over the utterance and a decoder with a controllable style signal."
+  },
+  "q_csx23_ese_a062ac_4_a": {
+    "nudge": "Both mechanisms relate target words to relevant source words.",
+    "step": "For a translated word, identify the source positions that convey its meaning. Compare a discrete alignment in SMT with attention weights in neural translation."
+  },
+  "q_csx23_ese_a062ac_4_c": {
+    "nudge": "Subwords share evidence between rare words, while self-attention provides contextual interactions.",
+    "step": "Split a rare word into reusable pieces, then explain how this reduces unknown tokens. Compare transformer attention and parallelism with recurrent encoder-decoder processing."
+  },
+  "q_csx23_ese_a062ac_4_d": {
+    "nudge": "Pivot translation depends on the quality of both translation legs.",
+    "step": "Consider availability and domain match of source-pivot and pivot-target parallel data, as well as whether meanings survive the intermediate language."
+  },
+  "q_csx23_ese_a062ac_5_a": {
+    "nudge": "Choose a sentence with two aspects and opposite opinions.",
+    "step": "Encode the sentence in both directions and highlight the words surrounding each target aspect. Compare target-conditioned representations with a single sentence-wide representation."
+  },
+  "q_csx23_ese_a062ac_5_b": {
+    "nudge": "Look for a word whose evaluation depends on context.",
+    "step": "Use the same adjective in two reviews with different meanings, such as value for money versus poor quality. Explain why the sentiment changes."
+  },
+  "q_csx26_ese2024_e90d17_1_i": {
+    "nudge": "Gradient descent moves opposite the local slope.",
+    "step": "Write the weight update as the old weight minus learning rate times its partial derivative. Relate the direction and size of the derivative to the next step."
+  },
+  "q_csx26_ese2024_e90d17_1_ii": {
+    "nudge": "Limit unusually large gradient updates without changing their direction.",
+    "step": "Compute the gradient norm and compare it with a threshold. If it exceeds the threshold, rescale the vector before the update; consider what convergence still requires."
+  },
+  "q_csx26_ese2024_e90d17_1_iii": {
+    "nudge": "The learning rate controls the size of each gradient step.",
+    "step": "Compare a step that overshoots a minimum with a very small step that makes little progress. Relate each to the cost over iterations."
+  },
+  "q_csx26_ese2024_e90d17_2_i": {
+    "nudge": "Compose two affine transformations and inspect the result.",
+    "step": "Expand the second layer applied to the first: W2(W1x+b1)+b2. Determine whether the composite has introduced a nonlinear operation."
+  },
+  "q_csx26_ese2024_e90d17_2_ii": {
+    "nudge": "Dropout is a regularisation technique, but its strength must be chosen.",
+    "step": "Randomly masking activations reduces reliance on individual units. Consider the effect on variance and the possibility of excessive underfitting."
+  },
+  "q_csx26_ese2024_e90d17_2_iii": {
+    "nudge": "Distinguish an activation function from a regularisation mechanism.",
+    "step": "ReLU changes the mapping and gradient of a neuron. Consider whether that alone constrains model capacity or guarantees better generalisation."
+  },
+  "q_csx26_ese2024_e90d17_2_iv": {
+    "nudge": "Compare the range and interpretation of softmax outputs with a regression target.",
+    "step": "Softmax components are nonnegative and sum to one. Determine whether that restriction fits an arbitrary real-valued target."
+  },
+  "q_csx26_ese2024_e90d17_2_v": {
+    "nudge": "Distinguish the input tensor from the output feature map.",
+    "step": "Each filter produces one output channel. Consider whether changing the number of filters changes the supplied input or the resulting output depth."
+  },
+  "q_csx26_ese2024_e90d17_3_i": {
+    "nudge": "Compare the ranges and centres of the two activations.",
+    "step": "One activation produces positive and negative values around zero, while the other produces only positive values. Consider the effect on updates."
+  },
+  "q_csx26_ese2024_e90d17_3_ii": {
+    "nudge": "Compare which running moments the optimisers maintain.",
+    "step": "RMSprop tracks squared gradients for scaling. Examine what an additional running average of gradients contributes and how initial estimates are corrected."
+  },
+  "q_csx26_ese2024_e90d17_3_iii": {
+    "nudge": "Consider behaviour for negative inputs and the output distribution.",
+    "step": "For a negative preactivation, inspect the ReLU output and derivative. Also consider whether its outputs are centred around zero."
+  },
+  "q_csx26_ese2024_e90d17_3_iv": {
+    "nudge": "Compare how squaring and absolute value treat large residuals and derivatives.",
+    "step": "For a residual r, compare r squared with its absolute value. Consider smoothness near zero and sensitivity to an outlier."
+  },
+  "q_csx26_ese2024_e90d17_3_v": {
+    "nudge": "Relate model flexibility to systematic error and sensitivity to the training sample.",
+    "step": "A very simple model may miss structure; a highly flexible one may follow noise. Discuss the resulting bias and variance as complexity changes."
+  },
+  "q_csx26_ese2024_e90d17_4_i": {
+    "nudge": "Use the convolution output-size formula and match filter depth to input channels.",
+    "step": "For each layer write output = floor((input-filter+2 padding)/stride)+1. Start with the first 39-to-37 spatial change and the known input depth."
+  },
+  "q_csx26_ese2024_e90d17_4_ii": {
+    "nudge": "Count weights and biases for each convolutional layer separately.",
+    "step": "Each filter has filter height times width times input channels weights plus one bias. Multiply by the filter count and sum across layers."
+  },
+  "q_csx26_ese2024_e90d17_4_iii": {
+    "nudge": "Hyperparameters are chosen architecture settings rather than learned weights.",
+    "step": "Inspect filter sizes, strides, padding and filter counts. Distinguish those settings from parameters adjusted during training."
+  },
+  "q_csx26_ese2024_e90d17_4_iv": {
+    "nudge": "Flatten both endpoint tensors before counting fully connected connections.",
+    "step": "Multiply the dimensions of the first tensor to obtain input units and of the last tensor to obtain output units. Multiply those counts and add output biases."
+  },
+  "q_csx26_ese2024_e90d17_4_v": {
+    "nudge": "Check the padding value in each convolution.",
+    "step": "Compare zero padding with the definition of valid convolution, and compare the spatial input and output dimensions."
+  },
+  "q_csx26_ese2024_e90d17_5_i": {
+    "nudge": "The design matrix has one row per example and one column per parameter.",
+    "step": "Start with n rows and k feature columns. State whether an intercept column is included, then derive the matching dimensions of theta and y."
+  },
+  "q_csx26_ese2024_e90d17_5_ii": {
+    "nudge": "The sigmoid reaches the classification threshold when its linear input is zero.",
+    "step": "Set 5-x1-x2 equal to zero for the boundary. Evaluate the linear input at the origin to determine which side has the positive prediction."
+  },
+  "q_csx26_ese2024_e90d17_5_iii": {
+    "nudge": "Build the design matrix with an intercept column and apply the normal equation.",
+    "step": "Each row of X is [1,x_i]. Compute X transpose X and X transpose y from the data, then solve the two-parameter system."
+  },
+  "q_csx26_ese2024_e90d17_6_i": {
+    "nudge": "A gate controls the hidden state element by element.",
+    "step": "Compare the gate vector with the activation vector rather than the vocabulary size. Each hidden unit needs a corresponding gate entry."
+  },
+  "q_csx26_ese2024_e90d17_6_ii": {
+    "nudge": "Unroll a recurrent network in time to see the relation to ordinary backpropagation.",
+    "step": "Trace gradients through a feed-forward layer, then through repeated recurrent steps. Pay attention to shared weights and accumulated contributions."
+  },
+  "q_csx26_ese2024_e90d17_6_iii": {
+    "nudge": "Compare gates and state variables in each recurrent unit.",
+    "step": "An LSTM has a separate cell state and several gates. Contrast that with the GRU state and its update and reset gates."
+  },
+  "q_csx26_mse2024_ed2f59_1_a": {
+    "nudge": "Expand the squared norm into a sum and differentiate one term.",
+    "step": "For residual wx_i-y_i, the derivative of its square includes a factor of two. Sum over samples and compare the result with the proposed gradient."
+  },
+  "q_csx26_mse2024_ed2f59_1_b": {
+    "nudge": "Apply the chain rule from cross-entropy through sigmoid to the affine layer.",
+    "step": "Differentiate the loss with respect to one predicted probability. Multiply by the sigmoid derivative, then propagate through the matrix multiplication and sum over examples."
+  },
+  "q_csx26_mse2024_ed2f59_1_c": {
+    "nudge": "Plot the four binary inputs with their desired classes.",
+    "step": "A single perceptron uses one linear boundary. Check whether a line can separate the two XOR-positive corners, then consider combining multiple boundaries."
+  },
+  "q_csx26_mse2024_ed2f59_1_d": {
+    "nudge": "Draw the forward operations first, then traverse them backwards.",
+    "step": "Start with the affine hidden layer, ReLU, output affine layer and sigmoid loss. Apply the local derivative at each node in reverse order."
+  },
+  "q_csx26_mse2024_ed2f59_1_e": {
+    "nudge": "Set the first derivatives to zero, then use the Hessian for a local expansion.",
+    "step": "Differentiate each quadratic term with respect to its weight. Evaluate the gradient and Hessian at (2,2), then form the requested Taylor approximation."
+  },
+  "q_csx26_mse2024_ed2f59_2_a": {
+    "nudge": "Separate expected error from its sample estimate and consider training versus unseen data.",
+    "step": "Write a new target as f(x) plus zero-mean noise. Expand the squared prediction error and identify the irreducible noise and estimation terms."
+  },
+  "q_csx26_mse2024_ed2f59_2_b": {
+    "nudge": "A penalty trades some bias for reduced sensitivity to the training set.",
+    "step": "Add lambda times the squared weight norm to the loss. Consider how the gradient changes and whether a properly selected penalty can reduce overfitting."
+  },
+  "q_csx26_mse2024_ed2f59_2_c": {
+    "nudge": "Compare the shapes of L1 and L2 constraints near coordinate axes.",
+    "step": "The L1 penalty has corners where weights are zero. Consider where a loss contour first touches the constraint region and how that affects sparsity."
+  },
+  "q_csx26_mse2024_ed2f59_2_d": {
+    "nudge": "Consider how training time changes model fit to signal and noise.",
+    "step": "Compare validation loss across epochs: initially fit may improve, while later iterations can fit noise. Relate stopping before that point to limiting effective complexity."
+  },
+  "q_csx26_mse2024_ed2f59_2_e": {
+    "nudge": "Random masks create related subnetworks that share trained weights.",
+    "step": "Ask whether shared training data and parameters make their errors independent. Then compare explicit averaging of subnetworks with the standard inference-time approximation."
+  }
+}

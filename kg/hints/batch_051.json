@@ -1,0 +1,202 @@
+{
+  "q_csx26_mse2024_ed2f59_3_a": {
+    "nudge": "Group the observations by which factor of the probability mass function they contribute.",
+    "step": "Count occurrences of each value and multiply their probabilities. Take the log, differentiate with respect to theta and check the endpoints."
+  },
+  "q_csx26_mse2024_ed2f59_3_b": {
+    "nudge": "Look for genuine nonlinearities and usable gradients, accounting for the stated domains.",
+    "step": "Simplify the piecewise definitions first: check whether each condition can actually hold. For the remaining functions inspect slope changes and differentiability."
+  },
+  "q_csx26_mse2024_ed2f59_3_c": {
+    "nudge": "Apply the chain rule and bound the sigmoid derivative.",
+    "step": "The input gradient equals the incoming gradient times sigma(z)(1-sigma(z)). Determine the sign and maximum of that factor, including the zero-gradient edge case."
+  },
+  "q_csx26_mse2024_ed2f59_3_d": {
+    "nudge": "Express the weighted loss as a quadratic form.",
+    "step": "Let C be diagonal with entries c_i and write the loss as (Y-X theta) transpose C (Y-X theta). Differentiate and set the gradient to zero."
+  },
+  "q_csx28_ese2025_81be9e_1": {
+    "nudge": "Use homogeneous column vectors and distinguish affine from projective entries.",
+    "step": "Begin with the identity matrix; place translation in the last column. Construct rotations about coordinate axes, diagonal scaling and reflection matrices separately."
+  },
+  "q_csx28_ese2025_81be9e_2_a": {
+    "nudge": "Transform about the specified centre by moving it to the origin first.",
+    "step": "Translate the centre to the origin, apply the requested rotation and scale, then translate back. Write a matrix for each operation in that order."
+  },
+  "q_csx28_ese2025_81be9e_2_b": {
+    "nudge": "For column vectors, the first operation appears on the right of the matrix product.",
+    "step": "Form the product of translation back, scaling, rotation and translation to the origin. Multiply the inner matrices first."
+  },
+  "q_csx28_ese2025_81be9e_2_c": {
+    "nudge": "Apply the composite homogeneous transform to each original vertex.",
+    "step": "Append a homogeneous coordinate of 1 to the first vertex and multiply by the matrix from part (b). Repeat for the others."
+  },
+  "q_csx28_ese2025_81be9e_3": {
+    "nudge": "Slide the filter by two positions, then pool adjacent outputs.",
+    "step": "Apply the unflipped filter to the first three values: -1 times 1 plus 1 times 1 plus 0 times 2. Move two positions and continue."
+  },
+  "q_csx28_ese2025_81be9e_4": {
+    "nudge": "Calculate weighted sums and activations layer by layer.",
+    "step": "For each hidden node, multiply each input by its edge weight and sum the contributions. Apply the selected activation, then repeat at the output and compute the given error."
+  },
+  "q_csx28_ese2025_81be9e_5": {
+    "nudge": "Track height, width and channels independently through every layer.",
+    "step": "For a convolution use floor((input + 2 padding - kernel)/stride)+1 for each spatial dimension. Count kernel weights per input channel and one bias per filter."
+  },
+  "q_csx28_ese2025_81be9e_6": {
+    "nudge": "Work row by row, updating dimensions before counting the next layer.",
+    "step": "A valid stride-one convolution changes each spatial dimension to input minus kernel plus one. Multiply kernel area, input channels and filter count to count weights."
+  },
+  "q_csx28_ese2025_81be9e_7": {
+    "nudge": "Minimise expected squared error in the frequency domain.",
+    "step": "Substitute Y = HX+B into the error GY-X and expand its expected squared magnitude. Use the stated spectra and uncorrelated signal and noise before differentiating."
+  },
+  "q_csx28_ese2025_81be9e_8": {
+    "nudge": "Separate ambient, diffuse and specular components.",
+    "step": "The diffuse term depends on the light-normal angle; the specular term uses a power of the reflection-view cosine. Vary that exponent to sketch highlight width."
+  },
+  "q_csx28_ese2025_81be9e_9": {
+    "nudge": "Express the reflected direction using normal and tangential components.",
+    "step": "For unit vectors, decompose the source direction into its normal component and tangential component. Reflect the tangential direction and take the dot product with V."
+  },
+  "q_csx29_other_1166c6_1": {
+    "nudge": "Separate file metadata operations, stream behaviour and the scanner trace.",
+    "step": "Look up the File methods for existence, deletion, renaming, size and directory creation. Trace each scanner call in order, including the remaining line ending."
+  },
+  "q_csx29_other_1166c6_2": {
+    "nudge": "Count the execution frequency of each line using the number of while tests.",
+    "step": "For iteration j, let t_j count evaluations of the while condition. Express the total cost as a sum, then substitute the counts for sorted and reverse-sorted inputs."
+  },
+  "q_csx29_other_1166c6_3": {
+    "nudge": "Identify the stopping condition and follow calls before unwinding them.",
+    "step": "For the first program, xMethod(5) calls xMethod(4). Continue until its base case, then evaluate the returns in reverse order; repeat for the other program."
+  },
+  "q_csx29_other_1166c6_4a": {
+    "nudge": "Distinguish scheduling priority from managing a pool of reusable workers.",
+    "step": "Identify the thread priority setter and default constant. For a fixed pool, create an executor, submit tasks, then shut it down and await termination."
+  },
+  "q_csx29_other_1166c6_4b": {
+    "nudge": "Use a shared counter to illustrate a race before discussing coordination.",
+    "step": "Two threads can read the same value and overwrite each other's increments. Compare mutual exclusion with permit counting, then address deadlock, states and fork/join return values."
+  },
+  "q_csx29_other_1166c6_5a": {
+    "nudge": "Linear probing extends occupied runs; double hashing changes the step size.",
+    "step": "For key 34 compute its initial slot using modulo 11. If occupied, add the second hash modulo table size until a free slot appears; continue in order."
+  },
+  "q_csx29_other_1166c6_5b": {
+    "nudge": "Load factor is entries divided by capacity; rehashing needs an explicit policy.",
+    "step": "State the hash function and resizing assumptions because they are not specified. Insert the first key into the initial table, then apply the threshold and linear probing."
+  },
+  "q_csx29_other_1166c6_5c": {
+    "nudge": "Specify the hash and resizing policy before tracing quadratic probes.",
+    "step": "For each key test positions h(k)+i squared modulo capacity. Reinsert existing keys when the chosen load threshold triggers a resize."
+  },
+  "q_csx31_mse2010_d20da1_1_a": {
+    "nudge": "Think of observable project outcomes rather than underlying causes.",
+    "step": "Consider schedule, budget, delivered reliability and maintainability. Give examples of symptoms in those areas."
+  },
+  "q_csx31_mse2010_d20da1_1_b": {
+    "nudge": "Consider growth in complexity alongside processes, people and requirements.",
+    "step": "Explain how increasing system size and changing requirements can outpace informal development practices."
+  },
+  "q_csx31_mse2010_d20da1_1_c": {
+    "nudge": "Match potential remedies to the causes of unreliable or late projects.",
+    "step": "Consider requirements engineering, systematic design and testing. Explain how each selected practice reduces a specific difficulty."
+  },
+  "q_csx31_mse2010_d20da1_1_d": {
+    "nudge": "The spiral model makes risk analysis central to each iteration.",
+    "step": "Choose a project with uncertain technology or high consequences. Explain how repeated prototyping and risk evaluation help before major commitments."
+  },
+  "q_csx31_mse2010_d20da1_1_e": {
+    "nudge": "Consider whether every project has the same risks and release criteria.",
+    "step": "Each loop evaluates objectives and risks. Relate the number of iterations to the project's uncertainty and readiness."
+  },
+  "q_csx31_mse2010_d20da1_2_a": {
+    "nudge": "A prototype is an early representation built to learn about a proposed system.",
+    "step": "Describe what it models, who uses it and how it differs in scope from a finished product."
+  },
+  "q_csx31_mse2010_d20da1_2_b": {
+    "nudge": "Look for situations where early feedback can resolve expensive uncertainty.",
+    "step": "Consider unclear requirements or a difficult interface. Explain what a prototype lets users or developers test."
+  },
+  "q_csx31_mse2010_d20da1_2_c": {
+    "nudge": "Compare the cost of building a prototype with the rework it may prevent.",
+    "step": "A prototype consumes resources initially. Consider a requirement error discovered early versus after full implementation."
+  },
+  "q_csx31_mse2010_d20da1_2_d": {
+    "nudge": "Consider the cost of returning to earlier phases in a large product.",
+    "step": "Trace the effect of a late requirement error through design, implementation and testing. Discuss dependencies and the size of resulting rework."
+  },
+  "q_csx31_mse2010_d20da1_3_a": {
+    "nudge": "Planning detail is concentrated on a near-term horizon.",
+    "step": "Describe a fixed-length planning window, how near-term work is specified, and what happens when the window moves forward."
+  },
+  "q_csx31_mse2010_d20da1_3_b": {
+    "nudge": "Choose a project where future requirements cannot be forecast reliably.",
+    "step": "For example, consider a product released in increments with changing feedback. Explain why near-term details are more reliable than distant plans."
+  },
+  "q_csx31_mse2010_d20da1_3_c": {
+    "nudge": "Compare code size with the actual amount of functionality and effort.",
+    "step": "The same feature can take different numbers of lines in different languages. Consider reuse, coding style and the difficulty of estimating lines early."
+  },
+  "q_csx31_mse2010_d20da1_3_d": {
+    "nudge": "A requirement should be linked both to its origin and to its implementation.",
+    "step": "Trace one requirement forward to design and tests, then backward to its source. Describe those links as a maintained relationship."
+  },
+  "q_csx31_mse2010_d20da1_3_e": {
+    "nudge": "Consider coverage and the impact of a requirement change.",
+    "step": "Links from requirements to implementation and tests reveal missing work. They also show which artefacts must be reviewed when a requirement changes."
+  },
+  "q_csx31_mse2010_d20da1_4_a": {
+    "nudge": "Choose a process based on uncertainty and feedback needs for each application.",
+    "step": "For stable, well-understood requirements, consider a sequential model. For the other cases consider iteration, object modelling and early interface feedback."
+  },
+  "q_csx31_mse2010_d20da1_5_a": {
+    "nudge": "Rearrange the software equation while holding project size and technology factor fixed.",
+    "step": "Starting from size proportional to effort to the one-third power times duration to the four-thirds power, solve for effort as a function of duration."
+  },
+  "q_csx31_mse2010_d20da1_5_b": {
+    "nudge": "Examine assumptions and sensitivity of the model's input estimates.",
+    "step": "The technology factor is difficult to estimate and schedule compression affects effort nonlinearly. Consider whether team size and task dependencies obey the model at extremes."
+  },
+  "q_csx31_mse2010_d20da1_5_c": {
+    "nudge": "Address the estimation and applicability limitations of the model.",
+    "step": "Calibrate parameters using comparable completed projects, then compare model output with other estimates and assess whether the proposed schedule is feasible."
+  },
+  "q_csx31_mse2010_d20da1_5_d": {
+    "nudge": "Effort measured in person-months does not guarantee unlimited parallelism.",
+    "step": "The arithmetic product matches the estimated effort, but tasks have dependencies and new people incur communication and onboarding costs. Assess the proposed schedule."
+  },
+  "q_csx31_mse2010_d20da1_6_a": {
+    "nudge": "Use the activity list to draw each dependency as an arrow.",
+    "step": "Create one labelled node per activity with its duration. Add arrows from every listed predecessor to its successor and check for a start and finish."
+  },
+  "q_csx31_mse2010_d20da1_6_b": {
+    "nudge": "The minimum duration is determined by the longest dependency path.",
+    "step": "Perform a forward pass: each activity starts after all predecessors finish, and its finish equals start plus duration. Read the final earliest finish."
+  },
+  "q_csx31_mse2010_d20da1_6_c": {
+    "nudge": "Slack compares how late an activity may start with how early it can start.",
+    "step": "Use a forward pass to find earliest times and a backward pass for latest times. Subtract earliest start from latest start for each non-critical activity."
+  },
+  "q_csx31_mse2014_2104a3_1_a": {
+    "nudge": "Separate services the system performs from quality constraints.",
+    "step": "For the described system, identify a user action as a functional requirement and a performance or reliability constraint as a non-functional requirement."
+  },
+  "q_csx31_mse2014_2104a3_1_b": {
+    "nudge": "Identify external actors and their goals before writing scenarios.",
+    "step": "Draw the system boundary, link each actor to relevant use cases, then choose one use case and record its precondition, main path and alternatives."
+  },
+  "q_csx31_mse2014_2104a3_1_c": {
+    "nudge": "Look for vague terms, conflicting statements and missing behaviour.",
+    "step": "Select a requirement with an undefined threshold or outcome. Explain what a developer cannot decide from it, then inspect the rest for contradictions and gaps."
+  },
+  "q_csx31_mse2014_2104a3_2_a": {
+    "nudge": "Compare prototype cost with the rework that early feedback might prevent.",
+    "step": "A prototype uses effort up front. Consider how discovering a mistaken requirement before implementation can affect total project cost."
+  },
+  "q_csx31_mse2014_2104a3_2_b": {
+    "nudge": "Evolutionary development suits products whose requirements emerge through feedback.",
+    "step": "Choose a product where an early usable version can be extended in stages. Explain how successive releases inform the next set of features."
+  }
+}
