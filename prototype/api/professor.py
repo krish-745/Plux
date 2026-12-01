@@ -1232,8 +1232,8 @@ def tools_on(llm) -> bool:
 
 
 def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: list[dict]):
-    """The bounded tool loop (Part 4 §4.2): at most 3 model calls (2 tool rounds, then a forced text answer), at most
-    4 tool calls, one at a time. Tool results merge into the facts, so the sentence check still rejects anything no
+    """The bounded tool loop (Part 4 §4.2): at most LOOP_MAX_CALLS (4) model calls (3 tool rounds, then a forced text
+    answer), at most LOOP_MAX_TOOLS (5) tool calls, one at a time. Tool results merge into the facts, so the sentence check still rejects anything no
     record supplied. On a model failure the template stands; earlier writes in the turn stand and are listed."""
     from prototype.api import tools
 

@@ -284,7 +284,8 @@ def test_the_loop_holds_its_round_cap(client, monkeypatch):
     monkeypatch.setattr(professor, "tools_on", lambda llm: True)
     r = client.post("/api/professor/turn", json={"student_id": _sid(84),
                                                  "text": "if I drop a course can I still graduate on time?"}).json()
-    assert stub.tool_rounds == 2 and stub.text_calls == 1
+    # LOOP_MAX_CALLS 4 (6.4): three tool rounds (look-up, check, propose), then a forced text answer
+    assert stub.tool_rounds == professor.LOOP_MAX_CALLS - 1 == 3 and stub.text_calls == 1
     assert r["detail"]["loop_tools"] == ["look_up"]
 
 
