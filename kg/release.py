@@ -28,7 +28,7 @@ NOT_BUILT = ["G2", "G5", "G6", "G7", "G8", "G9"]
 G3_PINS = HERE / "gates" / "g3_legacy_pins.json"
 
 sys.path.insert(0, str(HERE / "gates"))
-from g1_shape import check as g1  # noqa: E402
+from g1_shape import check as g1, context_review_matches  # noqa: E402
 from keygates import receipt_matches  # noqa: E402
 
 
@@ -51,7 +51,8 @@ def bank_sha(graphs, seed=SEED):
                 h.update(f"{g}/{name}\n".encode())
                 h.update(k.read_bytes().replace(b"\r\n", b"\n"))
     # Changes to structural checks or the rules that grant trust also change the release.
-    for policy in ("gates/g1_shape.py", "gates/keygates.py", "gates/g3_legacy_pins.json", "release.py"):
+    for policy in ("gates/g1_shape.py", "gates/pyq_context_review.json", "gates/keygates.py",
+                   "gates/g3_legacy_pins.json", "release.py"):
         h.update(f"{policy}\n".encode())
         h.update((HERE / policy).read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
@@ -94,6 +95,8 @@ def manifest(version):
         legacy_receipts_matching_historical_bank=0, prompt_bound_receipts=0, rejected_or_unmatched_receipts=0,
     )
     quarantined = set()
+    prompt_bound = set()
+    context_reviewed = set()
     for g in graphs:
         receipts = g3_receipts(g)
         validated = 0
@@ -110,6 +113,8 @@ def manifest(version):
                 evidence = ("prompt_bound_receipts" if "prompt_sha256" in receipts[q["id"]]
                             else "legacy_receipts_matching_historical_bank")
                 g3_evidence[evidence] += 1
+                if evidence == "prompt_bound_receipts":
+                    prompt_bound.add(q["id"])
             elif q["id"] in disputed:
                 gates["G3"]["fail (both solvers against the key)"] += 1
             if q["id"] in receipts and not agreed and tier == "proposed":
@@ -120,6 +125,11 @@ def manifest(version):
             if q.get("difficulty") is not None:
                 bands[q["id"]] = q["difficulty"]
         g3_evidence["rejected_or_unmatched_receipts"] += len(receipts) - validated
+        questions = {q["id"]: q for q in read(g, "kg_questions")}
+        for q in questions.values():
+            parent_text = questions.get(q["stem_id"], {}).get("question_text") or ""
+            if context_review_matches(q, q["question_text"], parent_text):
+                context_reviewed.add(q["id"])
         counts[g] = [{"source": s, "format": f, "tier": t, "items": n} for (s, f, t), n in sorted(c.items())]
         edges = read(g, "kg_edges")
         tests = defaultdict(set)
@@ -138,7 +148,9 @@ def manifest(version):
         "tiers": dict(sorted(sum((Counter({r["tier"]: r["items"]}) for g in counts.values() for r in g), Counter()).items())),
         "counts": counts,
         "gates": {k: dict(sorted(v.items())) for k, v in sorted(gates.items())} | {k: "not built" for k in NOT_BUILT},
-        "g3_receipts": {**g3_evidence, "quarantined_item_ids": sorted(quarantined)},
+        "g3_receipts": {**g3_evidence, "quarantined_item_ids": sorted(quarantined),
+                        "prompt_bound_item_ids": sorted(prompt_bound)},
+        "context_reviewed_item_ids": sorted(context_reviewed),
         "quality_sample": {"sheet": "kg/audit/sheet.csv", "report": "kg/audit/REPORT.md",
                            "note": "the 04f §4 quality table comes from a person's verdicts on this sample (R-047, KG-19)"},
         "go_no_go": {"rule": "share of deep-goal units with 3 or more machine-checked items; 60% or more switches (04e §1)",

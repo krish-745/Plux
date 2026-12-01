@@ -300,6 +300,7 @@ def collect():
     slot_keys = {(slot["programme"], slot["slot"], slot["course_id"]) for slot in slots}
     with (ROOT / "kg" / "audit" / "sheet.csv").open(encoding="utf-8-sig", newline="") as stream:
         audit = list(csv.DictReader(stream))
+    audit_sample = [row for row in audit if row["kind"] in ("course_skill", "goal_skill", "frozen_skill")]
     return {
         "programme_coverage": skill_and_course_coverage(seed, bank_items),
         "bank": question_evidence(seed, bank_items),
@@ -324,10 +325,11 @@ def collect():
             "question_sources_with_document": sum(source["sha256"] in doc_hashes for source in source_rows),
         },
         "human_audit": {
-            "samples": len(audit),
-            "frozen_skills": sum(row["kind"] == "frozen_skill" for row in audit),
-            "first_labels": sum(text_present(row["label"]) for row in audit),
-            "paired_labels": sum(text_present(row["label"]) and text_present(row["label_b"]) for row in audit),
+            "samples": len(audit_sample),
+            "frozen_skills": sum(row["kind"] == "frozen_skill" for row in audit_sample),
+            "journey_skill_candidates": sum(row["kind"] == "journey_skill_candidate" for row in audit),
+            "first_labels": sum(text_present(row["label"]) for row in audit_sample),
+            "paired_labels": sum(text_present(row["label"]) and text_present(row["label_b"]) for row in audit_sample),
         },
     }
 
@@ -407,6 +409,13 @@ def render(data):
         "missing_context": "Missing figure or other required context",
     }
     lines.extend(f"- {names[reason]} — {len(ids):,}" for reason, ids in sorted(followup["pyq_review_ids"].items()))
+    audit = data["evidence"]["human_audit"]
+    lines.extend([
+        "", "## Human audit", "",
+        f"- {audit['samples']} sampled items, including {audit['frozen_skills']} ratified journey cards.",
+        f"- {audit['journey_skill_candidates']} journey card candidates.",
+        f"- {audit['first_labels']} primary labels and {audit['paired_labels']} paired reviewer labels.",
+    ])
     lines.extend(["", "See `data_quality.json` for exact IDs, the per-course inventory, source verification and bank SHA.", ""])
     return "\n".join(lines)
 

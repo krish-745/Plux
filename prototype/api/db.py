@@ -176,6 +176,8 @@ def ensure_ready() -> dict:
         loader = _load_pg("cs")
         with psycopg.connect(get_p1_settings().database_url, autocommit=False) as conn:
             loader.apply_g3_quarantine(conn)
+            loader.apply_pyq_review(conn, SEED)
+            loader.fill_verified_page_counts(conn)
             # A fresh CS graph receives the authored notes through load_seed.
             added = loader.load_new_course_notes(conn, SEED) if "cs" not in missing else 0
         if added:

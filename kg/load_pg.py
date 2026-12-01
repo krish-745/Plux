@@ -526,6 +526,85 @@ def apply_g3_quarantine(conn):
         record_bank_release(conn, new, current)
 
 
+def apply_pyq_review(conn, path=SEED):
+    """Apply the v35 trust and figure decisions to matching v34 rows."""
+    import release
+    from g1_shape import PYQ_CONTEXT_REVIEW, context_fingerprint
+
+    old, new = 34, 35
+    previous = _json(release.OUT / f"bank_v{old}.json")
+    current = _json(release.OUT / f"bank_v{new}.json")
+    if not current or not conn.execute(
+        """SELECT 1 FROM bank_releases WHERE version = %s AND sha = %s
+           AND EXISTS (SELECT 1 FROM kg_questions WHERE bank_version = %s) FOR UPDATE""",
+        (old, previous["bank_sha"], old),
+    ).fetchone():
+        return
+    graphs = sorted(folder.name for folder in path.iterdir() if folder.is_dir())
+    if release.bank_sha(graphs, path) != current["bank_sha"]:
+        return
+
+    verified = set(current["g3_receipts"]["prompt_bound_item_ids"])
+    context = set(current["context_reviewed_item_ids"])
+    review = verified | context
+    changed = 0
+    for graph in SEED_ORDER:
+        questions = {q["id"]: q for q in release.read(graph, "kg_questions", path)}
+        ids = review & questions.keys()
+        if not ids:
+            continue
+        answers = {a["question_id"]: a for a in release.read(graph, "kg_answers", path)}
+        for item_id in sorted(ids):
+            question = questions[item_id]
+            answer = answers.get(item_id, {})
+            stem_id = question.get("stem_id")
+            stem_text = questions.get(stem_id, {}).get("question_text")
+            promote = item_id in verified
+            clear_figure = item_id in context
+            new_text = question["question_text"]
+            old_text = new_text
+            previous_digest = PYQ_CONTEXT_REVIEW.get(item_id, {}).get("previous_context_sha256")
+            if clear_figure and previous_digest:
+                prior = conn.execute(
+                    "SELECT question_text FROM kg_questions WHERE id = %s AND bank_version = %s FOR UPDATE",
+                    (item_id, old),
+                ).fetchone()
+                if prior and context_fingerprint(prior[0], stem_text or "") == previous_digest:
+                    old_text = prior[0]
+            result = conn.execute(
+                """UPDATE kg_questions q
+                   SET trust = CASE WHEN %s AND q.trust = 'proposed' THEN 'machine-checked' ELSE q.trust END,
+                       needs_figure = q.needs_figure AND NOT %s,
+                       bank_version = %s,
+                       question_text = %s
+                   WHERE q.id = %s AND q.bank_version = %s AND q.source = 'pyq'
+                     AND q.format = %s AND q.question_text = %s
+                     AND q.stem_id IS NOT DISTINCT FROM %s
+                     AND (SELECT s.question_text FROM kg_questions s WHERE s.id = q.stem_id)
+                         IS NOT DISTINCT FROM %s
+                     AND (NOT %s OR ((NOT q.needs_figure OR %s) AND EXISTS (
+                         SELECT 1 FROM kg_answers a WHERE a.question_id = q.id AND a.answer = %s
+                             AND a.options IS NOT DISTINCT FROM %s::text[])))""",
+                (promote, clear_figure, new, new_text, item_id, old, question["format"], old_text,
+                 stem_id, stem_text, promote, clear_figure, answer.get("answer"), answer.get("options")),
+            )
+            changed += result.rowcount
+    changed += conn.execute(
+        "UPDATE kg_questions SET bank_version = %s WHERE bank_version = %s AND NOT (id = ANY(%s))",
+        (new, old, sorted(review)),
+    ).rowcount
+    if changed:
+        record_bank_release(conn, new, current)
+
+
+def fill_verified_page_counts(conn):
+    # Algorithms Lecture 9: exact source SHA-256 and 32 physical PDF pages.
+    conn.execute(
+        "UPDATE documents SET page_count = 32 WHERE sha256 = %s AND COALESCE(page_count, 0) = 0",
+        ("98a65423a8eb54cb6ca708ca50455ce230d7ec8b9e8127652d5cc51d2a3b7eeb",),
+    )
+
+
 def record_bank_release(conn, version, manifest):
     conn.execute("""INSERT INTO bank_releases (version, sha, manifest) VALUES (%s, %s, %s)
                     ON CONFLICT (version) DO UPDATE SET sha = EXCLUDED.sha, manifest = EXCLUDED.manifest, loaded_at = now()""",

@@ -13,13 +13,14 @@ def baseline():
 def test_seed_inventory_and_release_identity(baseline):
     assert baseline["bank"]["release_sha_matches"]
     assert sum(baseline["bank"]["questions_by_source"].values()) == 10830
-    assert baseline["bank"]["machine_checked_by_source"]["pyq"] == 190
+    assert baseline["bank"]["machine_checked_by_source"]["pyq"] == 278
     assert baseline["generated_keys"] == {"recorded_code_keys": 4317, "mismatch_ids": []}
     assert baseline["provenance"]["notes_with_text"] == 4950
     locations = baseline["note_citations"]["locations"]
-    assert locations["within_source_page_count"] == 4897
+    assert locations["within_source_page_count"] == 4908
     assert locations["outside_source_page_count"] == 1
-    assert len(baseline["question_followup"]["pyq_review_ids"]["key_only"]) == 422
+    assert len(baseline["question_followup"]["pyq_review_ids"]["key_only"]) == 423
+    assert len(baseline["question_followup"]["pyq_review_ids"]["missing_context"]) == 688
     courses = {row["code"]: row for row in baseline["programme_coverage"]["CSE"]["courses"]}
     assert courses["CSX19"]["notes"] == 2
     assert courses["CSX20"]["notes"] == 2
