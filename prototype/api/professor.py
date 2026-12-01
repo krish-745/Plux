@@ -1518,7 +1518,7 @@ def _aside_bodies(t: Turn) -> list[str]:
     try:
         from prototype.api import memory_store
 
-        bodies, _ = memory_store.bodies(t.sid, t.text, "side_question", turn_qvec(t))
+        bodies, _ = memory_store.bodies(t.sid, t.text, "side_question", memory_qvec(t))
         return [f"{b['type']}: {b['body']}" for b in bodies]
     except Exception:  # noqa: BLE001
         return []
@@ -2009,7 +2009,7 @@ def _turn_events(w: World, sid: str, text: str, session: str | None = None, scre
             if t.pending is not None:
                 from prototype.api import memory_store
 
-                qvec = turn_qvec(t)
+                qvec = memory_qvec(t)
                 t.bodies, mode = memory_store.bodies(sid, t.text, t.intent, qvec)
                 t.retrieval_mode = t.retrieval_mode if qvec is not None else mode
                 r = yield from words_events(w, t)
@@ -2031,19 +2031,41 @@ def _turn_events(w: World, sid: str, text: str, session: str | None = None, scre
                 threads.release(cur, th["id"])
 
 
-def turn_qvec(t: Turn) -> list[float] | None:
-    """The turn's one embedding of the student's message, waited on once (at most EMBED_TIMEOUT_MS; it started with the
-    turn, so most of that has passed) and kept on the turn, so the memory ranking and the kb passages use the same
-    vector. None when vectors are off, the message is short, or late."""
+def turn_qvec(t: Turn, wait_ms: int | None = None) -> list[float] | None:
+    """The turn's one embedding of the student's message, kept on the turn, so the memory ranking and the kb passages
+    use the same vector. None when vectors are off, the message is short, or late.
+
+    kb note search waits up to EMBED_TIMEOUT_MS (it would embed the question anyway). Memory passes `wait_ms`
+    (MEMORY_WAIT_MS, 150 ms: memory-architecture-v2 §9's latency bar, decided 2 Dec): if the vector isn't ready by then,
+    memory ranks by stemmed word match for this turn, and the future is kept so a later kb search can still use it."""
     if t.qfut is not None:
+        import concurrent.futures
+
         from prototype.api.config import get_memory_settings
 
-        fut, t.qfut = t.qfut, None
+        limit = get_memory_settings().embed_timeout_ms
+        if wait_ms is not None:
+            limit = min(limit, wait_ms)
         try:
-            t.qvec, t.retrieval_mode = fut.result(timeout=get_memory_settings().embed_timeout_ms / 1000.0)
+            res = t.qfut.result(timeout=limit / 1000.0)
+        except concurrent.futures.TimeoutError:
+            if wait_ms is not None:
+                return None  # memory's short wait ran out; the embedding goes on for kb
+            t.qfut, t.retrieval_mode = None, "fts_timeout"
+            return None
         except Exception:  # noqa: BLE001
-            t.retrieval_mode = "fts_timeout"
+            t.qfut, t.retrieval_mode = None, "fts_timeout"
+            return None
+        t.qfut = None
+        t.qvec, t.retrieval_mode = res
     return t.qvec
+
+
+def memory_qvec(t: Turn) -> list[float] | None:
+    """The vector for memory ranking: whatever is ready within MEMORY_WAIT_MS."""
+    from prototype.api.config import get_memory_settings
+
+    return turn_qvec(t, get_memory_settings().memory_wait_ms)
 
 
 def _thinking_of(r: dict, t: Turn):

@@ -240,10 +240,11 @@ Otherwise `MEMORY_RETRIEVAL=fts` ships and the vectors stay as an option. Report
 | --- | --- | --- |
 | `EMBEDDING_MODEL` | empty (PS) | Empty: no vectors anywhere; part 3 behaviour. Named in the README and `.env.example` once M1 and M2 are settled (PS §5) |
 | `EMBEDDING_DIM` | 1024 | Only if stream 4 has not added its size setting; otherwise use theirs |
-| `MEMORY_RETRIEVAL` | `hybrid` if the switch-on rule passed, else `fts` | Kill switch |
+| `MEMORY_RETRIEVAL` | `hybrid` (the rule passed on 2 Dec; `docs/backend/report-2026-12-01.md`) | Kill switch |
 | `EMBED_TIMEOUT_MS` | 700 | Waiting-path timeout for the message embedding |
-| `MEMORY_SIM_FLOOR` | 0.30, uncalibrated | Minimum cosine for a body to be eligible by meaning |
-| `MEMORY_DUP_COS` | 0.88, uncalibrated | Minimum cosine to nominate a duplicate |
+| `MEMORY_SIM_FLOOR` | 0.35 on `text-embedding-3-large@768` (2 Dec; code default 0.30) | Minimum cosine for a body to be eligible by meaning |
+| `MEMORY_DUP_COS` | 0.65 on `text-embedding-3-large@768` (2 Dec; code default 0.88) | Minimum cosine to nominate a duplicate |
+| `MEMORY_WAIT_MS` | 150 (2 Dec) | How long memory waits for the message vector before word match for that turn; kb keeps `EMBED_TIMEOUT_MS` |
 | `LLM_EMBED_DAILY_CAP` | 5000 | Separate cap for embedding calls; 0 = off |
 
 ## 11. Cost and load

@@ -176,7 +176,7 @@ The tech lead signs the gate. Until then the web app keeps calling the Professor
 | Writes | Explicit ("remember that…"); on the turn (rules, then a "worth remembering" call in a job after the reply, `scan_turn`); at fold and close (summary candidates). Up to 5 per turn |
 | Crash safety | The memory scan is queued in the turn's own transaction; jobs live in Postgres and go back to pending at start |
 | Read | The index (up to 40 lines) every turn; up to 3 bodies: a dated goal within a week, one by question type, then by rank |
-| Rank | Stemmed word match (`english` tsvector) now; plus meaning match (`MEMORY_RETRIEVAL=hybrid`, RRF of the two lists, a similarity floor) after the calibration sets `MEMORY_SIM_FLOOR` and `MEMORY_DUP_COS` on the production model |
+| Rank | Meaning + stemmed word match (`MEMORY_RETRIEVAL=hybrid`, on since 2 Dec): stemmed word match (`english` tsvector) and meaning match (cosine ≥ `MEMORY_SIM_FLOOR` 0.35) each rank, RRF merges them. Memory waits at most `MEMORY_WAIT_MS` (150 ms) for the turn's message vector, else word match that turn. Duplicate nomination at cosine ≥ `MEMORY_DUP_COS` 0.65, always confirmed by words or asked as "Replace?". Values are for `text-embedding-3-large@768` |
 | Student control | You page: see, edit, pin, confirm, reject, forget, forget all, pause, export |
 
 ## 6. Retrieval [E16]

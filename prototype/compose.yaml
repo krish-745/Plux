@@ -39,7 +39,13 @@ services:
       LINK_COS_FLOOR: ${LINK_COS_FLOOR:-}
       RERANK: ${RERANK:-off}
       EMBED_TIMEOUT_MS: ${EMBED_TIMEOUT_MS:-2500}  # 6.4, 1 Dec: large@768 via OpenRouter p50 0.76 s, p90 0.94 s, spikes 2-4 s
-      MEMORY_RETRIEVAL: ${MEMORY_RETRIEVAL:-}
+      # memory search: meaning + stemmed word match (DECISIONS §6, 2 Dec). Off by itself when EMBEDDING_MODEL is empty.
+      # The floor and duplicate cut were measured on text-embedding-3-large@768 (evals.memory_switch --door); another
+      # model needs its own run. Memory waits MEMORY_WAIT_MS for the message vector, then uses word match that turn.
+      MEMORY_RETRIEVAL: ${MEMORY_RETRIEVAL:-hybrid}
+      MEMORY_SIM_FLOOR: ${MEMORY_SIM_FLOOR:-0.35}
+      MEMORY_DUP_COS: ${MEMORY_DUP_COS:-0.65}
+      MEMORY_WAIT_MS: ${MEMORY_WAIT_MS:-150}
       LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-20}
       LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-700}
       LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-low}

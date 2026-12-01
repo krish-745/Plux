@@ -238,8 +238,9 @@ class MemorySettings:
     embedding_dim: int        # EMBEDDING_DIMENSIONS (stream 4's setting), else the older EMBEDDING_DIM
     retrieval: str            # MEMORY_RETRIEVAL: fts | hybrid (hybrid only after the switch-on rule passes)
     embed_timeout_ms: int     # EMBED_TIMEOUT_MS: the waiting-path timeout for the message embedding
-    sim_floor: float          # MEMORY_SIM_FLOOR: uncalibrated
-    dup_cos: float            # MEMORY_DUP_COS: uncalibrated
+    sim_floor: float          # MEMORY_SIM_FLOOR: per model; large@768 measured 0.35 (2 Dec, evals.memory_switch --door)
+    dup_cos: float            # MEMORY_DUP_COS: per model; large@768 measured 0.65 (same run). Set in compose
+    memory_wait_ms: int       # MEMORY_WAIT_MS: how long memory waits for the message vector before word match (v2 §9)
     embed_daily_cap: int      # LLM_EMBED_DAILY_CAP: 0 = off
 
 
@@ -260,5 +261,6 @@ def get_memory_settings() -> MemorySettings:
         embed_timeout_ms=max(50, _int_env("EMBED_TIMEOUT_MS", 1200)),  # 2026-11-30, OpenRouter large@256: p50 634, p90 749, p95 1110 ms
         sim_floor=f("MEMORY_SIM_FLOOR", 0.30),
         dup_cos=f("MEMORY_DUP_COS", 0.88),
+        memory_wait_ms=max(0, _int_env("MEMORY_WAIT_MS", 150)),
         embed_daily_cap=max(0, _int_env("LLM_EMBED_DAILY_CAP", 5000)),
     )
