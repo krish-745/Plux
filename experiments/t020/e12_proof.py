@@ -175,6 +175,33 @@ def run_job(job, *, student_reader=None, profile_adapter=None, extra_watcher=Non
     trackers, stats, seen = {}, {}, set()
 
     class WatchedStore(Store):
+        def _create(self):
+            super()._create()
+            self._raw_states = {}
+            self._projected = {}
+            self._dirty = set()
+            self._projected_day = None
+
+        def _write_states(self, student_id, states):
+            super()._write_states(student_id, states)
+            # One store serves one simulation. Project again only after the clock or a topic changes.
+            self._raw_states.update(states)
+            self._dirty.update(states)
+
+        def states(self, student_id):
+            return self._raw_states.copy()
+
+        def planning_states(self, student_id):
+            if self.now_days is None:
+                return self.states(student_id)
+            if self._projected_day != self.now_days:
+                self._projected_day = self.now_days
+                self._dirty.update(self._raw_states)
+            for node in self._dirty:
+                self._projected[node] = kt.project_state_at(self._raw_states[node], self.now_days, self.calib)
+            self._dirty.clear()
+            return {node: self._projected[node] for node in self._raw_states}
+
         def append_event(self, event):
             e, prev, new = super().append_event(event)
             if e.signal_type not in ("diagnostic_quiz", "active_exercise"):
