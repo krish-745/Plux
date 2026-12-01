@@ -27,3 +27,15 @@ def test_goal_groups_are_consistent():
                 l1 = KG / graph / "ext" / "courses" / f"{gid}.json"  # an L1 group counts L2s
                 units = len(json.loads(l1.read_text(encoding="utf-8"))["topics"]) if l1.exists() else len(members[gid])
                 assert 0 < n < units, (g["id"], gid)
+
+
+def test_sheet_goals_hold_only_sheet_skills():
+    """SDE and AI need only Skill Map L3s (2026-12-01): every goal skill is defined or referenced in an L1 file."""
+    sheet = set()
+    for p in (KG / "cs" / "ext" / "courses").glob("x_l1_*.json"):
+        for t in json.loads(p.read_text(encoding="utf-8"))["topics"]:
+            sheet |= {c.get("id") or c["ref"] for c in t["children"]}
+    for g in json.loads((KG / "cs" / "goals.json").read_text(encoding="utf-8")):
+        if g["id"] in ("goal_software_engineer", "goal_ai_engineer"):
+            extra = {s["skill"] for s in g["skills"]} - sheet
+            assert not extra, (g["id"], sorted(extra)[:5])

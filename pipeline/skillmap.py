@@ -338,7 +338,8 @@ def apply(files, l3):
     if dropped:  # a rerun drops nothing and must not empty the first run's list
         (OUT / "dropped_resources.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in dropped),
                                                  encoding="utf-8")
-    # 3. goals: internal edges stay; the external part becomes the sheet's L3s
+    # 3. goals: a sheet goal (SDE, AI, founder, design) is exactly its sheet's L3s (product lead, 2026-12-01: no CSE
+    # skill the sheet does not name); other goals (quant, GATE) keep their internal edges and gain the sheet's extra L3s
     gpath = KG / "goals.json"
     goals = json.loads(gpath.read_text(encoding="utf-8")) if gpath.exists() else []
     names = {"goal_software_engineer": "Software engineer", "goal_ai_engineer": "AI engineer", "goal_founder": "Founder",
@@ -354,7 +355,9 @@ def apply(files, l3):
                     old_w[t] = max(old_w[t], s["w"])
         kept = {s["skill"]: s["w"] for s in g["skills"] if s["skill"] not in old}
         sheet_goals = {g2 for _, g2 in SHEETS.get(GRAPH, {}).values()}
-        if g["id"] not in sheet_goals:
+        if g["id"] in sheet_goals:
+            kept = {s: w for s, w in kept.items() if g["id"] in l3.get(s, {}).get("goals", {})}
+        else:
             for sid, w_old in old_w.items():
                 if sid in l3:
                     kept[sid] = max(kept.get(sid, 0), w_old)
