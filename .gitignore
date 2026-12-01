@@ -34,3 +34,6 @@ funda_planner.egg-info/
 
 # private source manifests: real institute-named hosts and snapshots (brain constraints.data.institute)
 docs/sources/private/
+
+# local-only notes (over the docs size limit)
+local/

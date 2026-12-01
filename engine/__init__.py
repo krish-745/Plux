@@ -4,5 +4,6 @@ from engine.cards import card_state, readiness
 from engine.check import check
 from engine.diagnose import diagnose
 from engine.next_step import next_step
+from engine.review import schedule_review
 
-__all__ = ["card_state", "check", "diagnose", "next_step", "readiness"]
+__all__ = ["card_state", "check", "diagnose", "next_step", "readiness", "schedule_review"]

@@ -128,11 +128,13 @@ def candidates(
         considered.add(c)
         todo += kg.courses[c].prereqs
     cands, excluded = [], {}
+    req = requirements(profile, kg)
+    compulsory = set(req.cores) | set(req.backlog_cores)  # a rejection never removes one of these
     for code in sorted(considered):
         c = kg.courses[code]
         if code in profile.completed_courses:
             continue
-        if code in profile.locked_out_nodes:
+        if code in profile.locked_out_nodes and code not in compulsory:
             excluded[code] = "REJECTED_BY_STUDENT"
         elif profile.cgpa < c.min_cgpa:
             excluded[code] = f"CGPA_BELOW_MIN ({profile.cgpa} < {c.min_cgpa})"

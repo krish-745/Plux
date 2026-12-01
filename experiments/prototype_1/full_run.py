@@ -193,7 +193,7 @@ def main(argv=None) -> None:
     ap.add_argument("--forget-h", type=float, default=60.0)
     ap.add_argument("--engine", default="V7_floor_decay", help="a belief-update variant from kt_variants.VARIANTS")
     ap.add_argument("--out", default=str(OUT))
-    ap.add_argument("--preset", default="baseline", help="settings.PRESETS: baseline (as before) or d017 (the D017 picks)")
+    ap.add_argument("--preset", default="baseline", help="settings.PRESETS: baseline (as before), d017 (the D017 picks) or i502 (d017 plus I-502 #3 and #4)")
     ap.add_argument("--all-branches", action="store_true",
                     help="also run students outside the catalogue's programme; their plans use CSE rules (wrong, a demo only)")
     ap.add_argument("--llm", action="store_true", help="explain plan changes with OpenRouter (key in experiments/prototype_1/.env)")
