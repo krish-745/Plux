@@ -42,6 +42,7 @@ from prototype.api import (
     views,
 )
 from prototype.api.engine import world
+from prototype.api.ground import router as ground_router
 from prototype.api.llm import get_llm, preflight
 
 
@@ -64,6 +65,7 @@ app.include_router(strength.router)  # B3 S2
 app.include_router(feedback.router)  # B3 S5
 app.include_router(flags.router)  # B3 S6 (the flag route moved here)
 app.include_router(admin.router)  # p1.1 C1: the /admin console
+app.include_router(ground_router)  # T051 (tech-1): /api/ground for the eval lab; the agent calls kb.ground in-process
 app.include_router(timemachine.router)  # p1.1 D1: /api/admin/time
 app.include_router(livesim.router)  # live journey: simulated weeks on the real student
 app.include_router(digest.router)  # p1.1 C1: admin summaries, worded by a cheap model, checked by code
