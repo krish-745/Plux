@@ -1,0 +1,2746 @@
+{
+  "suite": "metamorphic_levers",
+  "requirement": "R-050",
+  "status": "FAIL",
+  "summary": "132 dev students, 441.79s: fewer_hours=97/97(100%), better_prerequisite_score=97/97(100%), removed_course=94/96(98%), goal_switch=132/132(100%), nearer_exam=0/132(0%)",
+  "generated_at": "2026-12-01T10:38:17+00:00",
+  "dev_students_count": 132,
+  "elapsed_s": 441.79,
+  "levers": {
+    "fewer_hours": {
+      "lever": "weekly_hours_available",
+      "expected": "Lower weekly load (week.minutes strictly decreases and stays within the new budget) or a stated infeasibility with concrete options.",
+      "passed": 97,
+      "failed": 0,
+      "skipped": 35,
+      "applicable": 97,
+      "pass_rate": 1.0,
+      "status": "PASS",
+      "example_failures": [],
+      "students": {
+        "C001": {
+          "status": "PASS",
+          "detail": "minutes 479->239 (budget 480->240)"
+        },
+        "C002": {
+          "status": "PASS",
+          "detail": "minutes 719->359 (budget 720->360)"
+        },
+        "C003": {
+          "status": "PASS",
+          "detail": "minutes 599->299 (budget 600->300)"
+        },
+        "C004": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "C005": {
+          "status": "PASS",
+          "detail": "minutes 720->360 (budget 720->360)"
+        },
+        "C006": {
+          "status": "PASS",
+          "detail": "minutes 179->90 (budget 180->90)"
+        },
+        "C007": {
+          "status": "PASS",
+          "detail": "minutes 719->359 (budget 720->360)"
+        },
+        "C008": {
+          "status": "PASS",
+          "detail": "minutes 599->299 (budget 600->300)"
+        },
+        "C009": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "C010": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "C011": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "C012": {
+          "status": "PASS",
+          "detail": "minutes 179->90 (budget 180->90)"
+        },
+        "C013": {
+          "status": "PASS",
+          "detail": "minutes 76->37 (budget 180->37)"
+        },
+        "C014": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "C015": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "C016": {
+          "status": "PASS",
+          "detail": "minutes 672->359 (budget 720->360)"
+        },
+        "C017": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "C018": {
+          "status": "PASS",
+          "detail": "minutes 360->180 (budget 360->180)"
+        },
+        "C019": {
+          "status": "PASS",
+          "detail": "minutes 360->179 (budget 360->180)"
+        },
+        "C020": {
+          "status": "PASS",
+          "detail": "minutes 359->180 (budget 360->180)"
+        },
+        "C021": {
+          "status": "PASS",
+          "detail": "minutes 480->240 (budget 480->240)"
+        },
+        "C022": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "C023": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "C024": {
+          "status": "PASS",
+          "detail": "minutes 216->76 (budget 360->180)"
+        },
+        "C025": {
+          "status": "PASS",
+          "detail": "minutes 479->240 (budget 480->240)"
+        },
+        "C026": {
+          "status": "PASS",
+          "detail": "minutes 478->233 (budget 480->240)"
+        },
+        "C027": {
+          "status": "PASS",
+          "detail": "minutes 180->90 (budget 180->90)"
+        },
+        "C028": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "C029": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "C030": {
+          "status": "PASS",
+          "detail": "minutes 358->180 (budget 360->180)"
+        },
+        "C031": {
+          "status": "PASS",
+          "detail": "minutes 479->240 (budget 480->240)"
+        },
+        "C032": {
+          "status": "PASS",
+          "detail": "minutes 479->240 (budget 480->240)"
+        },
+        "C033": {
+          "status": "PASS",
+          "detail": "minutes 479->240 (budget 480->240)"
+        },
+        "C034": {
+          "status": "PASS",
+          "detail": "minutes 719->360 (budget 720->360)"
+        },
+        "C035": {
+          "status": "PASS",
+          "detail": "minutes 360->179 (budget 360->180)"
+        },
+        "C036": {
+          "status": "PASS",
+          "detail": "minutes 352->179 (budget 360->180)"
+        },
+        "C037": {
+          "status": "PASS",
+          "detail": "minutes 180->90 (budget 180->90)"
+        },
+        "C038": {
+          "status": "PASS",
+          "detail": "minutes 477->240 (budget 480->240)"
+        },
+        "C039": {
+          "status": "PASS",
+          "detail": "minutes 360->179 (budget 360->180)"
+        },
+        "C040": {
+          "status": "PASS",
+          "detail": "minutes 300->149 (budget 300->150)"
+        },
+        "N01": {
+          "status": "PASS",
+          "detail": "minutes 459->219 (budget 480->240)"
+        },
+        "N02": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "N03": {
+          "status": "PASS",
+          "detail": "minutes 360->180 (budget 360->180)"
+        },
+        "N04": {
+          "status": "PASS",
+          "detail": "minutes 479->240 (budget 480->240)"
+        },
+        "N05": {
+          "status": "PASS",
+          "detail": "minutes 420->179 (budget 600->300)"
+        },
+        "N06": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "N07": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "N08": {
+          "status": "PASS",
+          "detail": "minutes 360->179 (budget 360->180)"
+        },
+        "S001": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "S002": {
+          "status": "PASS",
+          "detail": "minutes 719->360 (budget 720->360)"
+        },
+        "S003": {
+          "status": "PASS",
+          "detail": "minutes 472->239 (budget 480->240)"
+        },
+        "S004": {
+          "status": "PASS",
+          "detail": "minutes 479->239 (budget 480->240)"
+        },
+        "S005": {
+          "status": "PASS",
+          "detail": "minutes 299->149 (budget 300->150)"
+        },
+        "S006": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "S007": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "S008": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "S009": {
+          "status": "PASS",
+          "detail": "minutes 600->300 (budget 600->300)"
+        },
+        "S010": {
+          "status": "PASS",
+          "detail": "minutes 179->90 (budget 180->90)"
+        },
+        "S011": {
+          "status": "PASS",
+          "detail": "minutes 179->90 (budget 180->90)"
+        },
+        "S012": {
+          "status": "PASS",
+          "detail": "minutes 299->148 (budget 300->150)"
+        },
+        "S013": {
+          "status": "PASS",
+          "detail": "minutes 479->239 (budget 480->240)"
+        },
+        "S014": {
+          "status": "PASS",
+          "detail": "minutes 359->179 (budget 360->180)"
+        },
+        "S015": {
+          "status": "PASS",
+          "detail": "minutes 359->180 (budget 360->180)"
+        },
+        "S016": {
+          "status": "PASS",
+          "detail": "minutes 480->240 (budget 480->240)"
+        },
+        "S017": {
+          "status": "PASS",
+          "detail": "minutes 119->60 (budget 120->60)"
+        },
+        "S018": {
+          "status": "PASS",
+          "detail": "minutes 120->59 (budget 120->60)"
+        },
+        "S019": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "S020": {
+          "status": "PASS",
+          "detail": "minutes 296->148 (budget 300->150)"
+        },
+        "S021": {
+          "status": "PASS",
+          "detail": "minutes 180->90 (budget 180->90)"
+        },
+        "S022": {
+          "status": "PASS",
+          "detail": "minutes 720->359 (budget 720->360)"
+        },
+        "S023": {
+          "status": "PASS",
+          "detail": "minutes 480->240 (budget 480->240)"
+        },
+        "S024": {
+          "status": "PASS",
+          "detail": "minutes 600->299 (budget 600->300)"
+        },
+        "S025": {
+          "status": "PASS",
+          "detail": "minutes 180->90 (budget 180->90)"
+        },
+        "S026": {
+          "status": "PASS",
+          "detail": "minutes 179->90 (budget 180->90)"
+        },
+        "S027": {
+          "status": "PASS",
+          "detail": "minutes 594->299 (budget 600->300)"
+        },
+        "S028": {
+          "status": "PASS",
+          "detail": "minutes 480->240 (budget 480->240)"
+        },
+        "S029": {
+          "status": "PASS",
+          "detail": "minutes 299->150 (budget 300->150)"
+        },
+        "S030": {
+          "status": "PASS",
+          "detail": "minutes 719->360 (budget 720->360)"
+        },
+        "S031": {
+          "status": "PASS",
+          "detail": "minutes 599->299 (budget 600->300)"
+        },
+        "S032": {
+          "status": "PASS",
+          "detail": "minutes 480->179 (budget 480->240)"
+        },
+        "S033": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "S034": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "S035": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "S036": {
+          "status": "PASS",
+          "detail": "minutes 299->144 (budget 300->150)"
+        },
+        "S037": {
+          "status": "PASS",
+          "detail": "minutes 480->239 (budget 480->240)"
+        },
+        "S038": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "S039": {
+          "status": "PASS",
+          "detail": "minutes 300->150 (budget 300->150)"
+        },
+        "S040": {
+          "status": "PASS",
+          "detail": "minutes 420->179 (budget 600->300)"
+        },
+        "S041": {
+          "status": "PASS",
+          "detail": "minutes 360->179 (budget 360->180)"
+        },
+        "S042": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "S043": {
+          "status": "PASS",
+          "detail": "minutes 59->29 (budget 60->30)"
+        },
+        "S044": {
+          "status": "PASS",
+          "detail": "minutes 701->358 (budget 720->360)"
+        },
+        "S045": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "S046": {
+          "status": "PASS",
+          "detail": "minutes 179->66 (budget 300->150)"
+        },
+        "S047": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "S048": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "S049": {
+          "status": "PASS",
+          "detail": "minutes 359->179 (budget 360->180)"
+        },
+        "S050": {
+          "status": "PASS",
+          "detail": "minutes 484->300 (budget 600->300)"
+        },
+        "S051": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "S052": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "S053": {
+          "status": "PASS",
+          "detail": "minutes 180->90 (budget 180->90)"
+        },
+        "S054": {
+          "status": "PASS",
+          "detail": "minutes 600->300 (budget 600->300)"
+        },
+        "S055": {
+          "status": "PASS",
+          "detail": "minutes 359->180 (budget 360->180)"
+        },
+        "S056": {
+          "status": "PASS",
+          "detail": "minutes 360->180 (budget 360->180)"
+        },
+        "S057": {
+          "status": "PASS",
+          "detail": "minutes 484->359 (budget 720->360)"
+        },
+        "S058": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "S059": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "S060": {
+          "status": "PASS",
+          "detail": "minutes 180->87 (budget 180->90)"
+        },
+        "S1024": {
+          "status": "PASS",
+          "detail": "minutes 479->239 (budget 480->240)"
+        },
+        "S1025": {
+          "status": "PASS",
+          "detail": "minutes 480->219 (budget 480->240)"
+        },
+        "S1026": {
+          "status": "PASS",
+          "detail": "minutes 360->179 (budget 360->180)"
+        },
+        "T01": {
+          "status": "PASS",
+          "detail": "minutes 360->180 (budget 360->180)"
+        },
+        "T02": {
+          "status": "PASS",
+          "detail": "minutes 59->30 (budget 60->30)"
+        },
+        "T03": {
+          "status": "PASS",
+          "detail": "minutes 360->179 (budget 360->180)"
+        },
+        "T04": {
+          "status": "PASS",
+          "detail": "minutes 719->359 (budget 720->360)"
+        },
+        "T05": {
+          "status": "PASS",
+          "detail": "minutes 360->179 (budget 360->180)"
+        },
+        "T06": {
+          "status": "PASS",
+          "detail": "minutes 360->179 (budget 360->180)"
+        },
+        "T07": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "T08": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "T09": {
+          "status": "PASS",
+          "detail": "minutes 480->240 (budget 480->240)"
+        },
+        "T10": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "T11": {
+          "status": "SKIP",
+          "reason": "initial weekly load is 0 minutes (no topic map / empty week)"
+        },
+        "T12": {
+          "status": "PASS",
+          "detail": "minutes 76->37 (budget 180->37)"
+        },
+        "T13": {
+          "status": "PASS",
+          "detail": "minutes 179->90 (budget 180->90)"
+        },
+        "T14": {
+          "status": "PASS",
+          "detail": "minutes 360->180 (budget 360->180)"
+        },
+        "T15": {
+          "status": "PASS",
+          "detail": "minutes 76->37 (budget 180->37)"
+        },
+        "T16": {
+          "status": "PASS",
+          "detail": "minutes 360->180 (budget 360->180)"
+        },
+        "T17": {
+          "status": "PASS",
+          "detail": "minutes 360->180 (budget 360->180)"
+        },
+        "T18": {
+          "status": "PASS",
+          "detail": "minutes 719->359 (budget 720->360)"
+        },
+        "T19": {
+          "status": "PASS",
+          "detail": "minutes 720->360 (budget 720->360)"
+        },
+        "T20": {
+          "status": "PASS",
+          "detail": "minutes 360->180 (budget 360->180)"
+        },
+        "T21": {
+          "status": "PASS",
+          "detail": "minutes 672->359 (budget 720->360)"
+        }
+      }
+    },
+    "better_prerequisite_score": {
+      "lever": "prerequisite_evidence",
+      "expected": "That prerequisite topic becomes proven (proficiency_demonstrated=True) and the dependent topic moves earlier in the week plan (or is released from hold).",
+      "passed": 97,
+      "failed": 0,
+      "skipped": 35,
+      "applicable": 97,
+      "pass_rate": 1.0,
+      "status": "PASS",
+      "example_failures": [],
+      "students": {
+        "C001": {
+          "status": "PASS",
+          "detail": "prereq multivariable_chain_rule proven; dep mlp_training_backpropagation (1, 0)->(2, 1)"
+        },
+        "C002": {
+          "status": "PASS",
+          "detail": "prereq graph_terminology proven; dep deadlock_conditions (1, 0)->(0, 24)"
+        },
+        "C003": {
+          "status": "PASS",
+          "detail": "prereq insertion_sort proven; dep loop_invariants (1, 0)->(2, 2)"
+        },
+        "C004": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "C005": {
+          "status": "PASS",
+          "detail": "prereq matrix_operations proven; dep mlp_architecture (1, 0)->(1, 0)"
+        },
+        "C006": {
+          "status": "PASS",
+          "detail": "prereq graph_terminology proven; dep deadlock_conditions (1, 0)->(2, 2)"
+        },
+        "C007": {
+          "status": "PASS",
+          "detail": "prereq b_trees proven; dep sql_indexing (1, 0)->(2, 10)"
+        },
+        "C008": {
+          "status": "PASS",
+          "detail": "prereq insertion_sort proven; dep loop_invariants (1, 0)->(2, 2)"
+        },
+        "C009": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "C010": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "C011": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "C012": {
+          "status": "PASS",
+          "detail": "prereq set_operations proven; dep strings_languages (1, 0)->(0, 0)"
+        },
+        "C013": {
+          "status": "PASS",
+          "detail": "prereq work_energy_conservation proven; dep potential_energy_conservation (1, 0)->(0, 9)"
+        },
+        "C014": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "C015": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "C016": {
+          "status": "PASS",
+          "detail": "prereq matrix_operations proven; dep mlp_architecture (1, 0)->(1, 0)"
+        },
+        "C017": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "C018": {
+          "status": "PASS",
+          "detail": "prereq expectation_variance proven; dep discrete_expectation_linearity (1, 0)->(2, 16)"
+        },
+        "C019": {
+          "status": "PASS",
+          "detail": "prereq insertion_sort proven; dep loop_invariants (1, 0)->(2, 5)"
+        },
+        "C020": {
+          "status": "PASS",
+          "detail": "prereq c_for_loop proven; dep python_basics (1, 0)->(1, 0)"
+        },
+        "C021": {
+          "status": "PASS",
+          "detail": "prereq graph_terminology proven; dep deadlock_conditions (1, 0)->(0, 24)"
+        },
+        "C022": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "C023": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "C024": {
+          "status": "PASS",
+          "detail": "prereq work_energy_conservation proven; dep potential_energy_conservation (1, 0)->(0, 8)"
+        },
+        "C025": {
+          "status": "PASS",
+          "detail": "prereq c_free_and_leaks proven; dep singly_linked_list (1, 0)->(1, 0)"
+        },
+        "C026": {
+          "status": "PASS",
+          "detail": "prereq drafting_tools_sheets proven; dep line_types_dimensioning (0, 5)->(0, 0)"
+        },
+        "C027": {
+          "status": "PASS",
+          "detail": "prereq c_scope_lifetime proven; dep block_structure_scope (1, 0)->(2, 16)"
+        },
+        "C028": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "C029": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "C030": {
+          "status": "PASS",
+          "detail": "prereq multivariable_chain_rule proven; dep mlp_training_backpropagation (1, 0)->(2, 0)"
+        },
+        "C031": {
+          "status": "PASS",
+          "detail": "prereq matrix_operations proven; dep mlp_architecture (1, 0)->(1, 0)"
+        },
+        "C032": {
+          "status": "PASS",
+          "detail": "prereq set_operations proven; dep strings_languages (1, 0)->(0, 0)"
+        },
+        "C033": {
+          "status": "PASS",
+          "detail": "prereq graph_terminology proven; dep deadlock_conditions (1, 0)->(0, 22)"
+        },
+        "C034": {
+          "status": "PASS",
+          "detail": "prereq graph_terminology proven; dep deadlock_conditions (1, 0)->(0, 25)"
+        },
+        "C035": {
+          "status": "PASS",
+          "detail": "prereq insertion_sort proven; dep loop_invariants (1, 0)->(2, 2)"
+        },
+        "C036": {
+          "status": "PASS",
+          "detail": "prereq c_data_types proven; dep c_pointer_basics (0, 1)->(0, 0)"
+        },
+        "C037": {
+          "status": "PASS",
+          "detail": "prereq multivariable_chain_rule proven; dep mlp_training_backpropagation (1, 0)->(2, 2)"
+        },
+        "C038": {
+          "status": "PASS",
+          "detail": "prereq c_free_and_leaks proven; dep singly_linked_list (1, 0)->(1, 0)"
+        },
+        "C039": {
+          "status": "PASS",
+          "detail": "prereq free_body_diagrams proven; dep dynamic_force_dalembert (1, 0)->(2, 15)"
+        },
+        "C040": {
+          "status": "PASS",
+          "detail": "prereq c_free_and_leaks proven; dep singly_linked_list (1, 0)->(1, 0)"
+        },
+        "N01": {
+          "status": "PASS",
+          "detail": "prereq work_energy_conservation proven; dep potential_energy_conservation (1, 0)->(0, 9)"
+        },
+        "N02": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "N03": {
+          "status": "PASS",
+          "detail": "prereq c_free_and_leaks proven; dep singly_linked_list (1, 0)->(1, 0)"
+        },
+        "N04": {
+          "status": "PASS",
+          "detail": "prereq graph_terminology proven; dep deadlock_conditions (1, 0)->(0, 22)"
+        },
+        "N05": {
+          "status": "PASS",
+          "detail": "prereq work_energy_conservation proven; dep potential_energy_conservation (1, 0)->(0, 9)"
+        },
+        "N06": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "N07": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "N08": {
+          "status": "PASS",
+          "detail": "prereq matrix_operations proven; dep mlp_architecture (1, 0)->(1, 0)"
+        },
+        "S001": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "S002": {
+          "status": "PASS",
+          "detail": "prereq c_scope_lifetime proven; dep block_structure_scope (1, 0)->(0, 49)"
+        },
+        "S003": {
+          "status": "PASS",
+          "detail": "prereq eigenvalues_eigenvectors proven; dep centrality_measures (1, 0)->(1, 0)"
+        },
+        "S004": {
+          "status": "PASS",
+          "detail": "prereq b_trees proven; dep sql_indexing (1, 0)->(2, 17)"
+        },
+        "S005": {
+          "status": "PASS",
+          "detail": "prereq work_energy_conservation proven; dep potential_energy_conservation (1, 0)->(0, 12)"
+        },
+        "S006": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "S007": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "S008": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "S009": {
+          "status": "PASS",
+          "detail": "prereq c_for_loop proven; dep python_basics (1, 0)->(1, 0)"
+        },
+        "S010": {
+          "status": "PASS",
+          "detail": "prereq work_energy_conservation proven; dep potential_energy_conservation (1, 0)->(0, 7)"
+        },
+        "S011": {
+          "status": "PASS",
+          "detail": "prereq expectation_variance proven; dep discrete_expectation_linearity (1, 0)->(2, 34)"
+        },
+        "S012": {
+          "status": "PASS",
+          "detail": "prereq matrix_operations proven; dep mlp_architecture (1, 0)->(1, 0)"
+        },
+        "S013": {
+          "status": "PASS",
+          "detail": "prereq set_operations proven; dep strings_languages (1, 0)->(0, 0)"
+        },
+        "S014": {
+          "status": "PASS",
+          "detail": "prereq sampling_distributions proven; dep bagging (1, 0)->(2, 13)"
+        },
+        "S015": {
+          "status": "PASS",
+          "detail": "prereq c_for_loop proven; dep python_basics (1, 0)->(1, 0)"
+        },
+        "S016": {
+          "status": "PASS",
+          "detail": "prereq c_scope_lifetime proven; dep block_structure_scope (1, 0)->(2, 9)"
+        },
+        "S017": {
+          "status": "PASS",
+          "detail": "prereq expectation_variance proven; dep discrete_expectation_linearity (1, 0)->(2, 33)"
+        },
+        "S018": {
+          "status": "PASS",
+          "detail": "prereq graph_terminology proven; dep deadlock_conditions (1, 0)->(2, 2)"
+        },
+        "S019": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "S020": {
+          "status": "PASS",
+          "detail": "prereq set_operations proven; dep relations_keys (0, 1)->(0, 0)"
+        },
+        "S021": {
+          "status": "PASS",
+          "detail": "prereq free_body_diagrams proven; dep sdof_equation_of_motion (1, 0)->(2, 3)"
+        },
+        "S022": {
+          "status": "PASS",
+          "detail": "prereq normal_shear_stress proven; dep newton_viscosity (1, 0)->(0, 19)"
+        },
+        "S023": {
+          "status": "PASS",
+          "detail": "prereq b_trees proven; dep sql_indexing (1, 0)->(2, 13)"
+        },
+        "S024": {
+          "status": "PASS",
+          "detail": "prereq insertion_sort proven; dep loop_invariants (1, 0)->(0, 13)"
+        },
+        "S025": {
+          "status": "PASS",
+          "detail": "prereq c_scope_lifetime proven; dep block_structure_scope (1, 0)->(0, 4)"
+        },
+        "S026": {
+          "status": "PASS",
+          "detail": "prereq graph_terminology proven; dep deadlock_conditions (1, 0)->(2, 2)"
+        },
+        "S027": {
+          "status": "PASS",
+          "detail": "prereq drafting_tools_sheets proven; dep line_types_dimensioning (0, 5)->(0, 0)"
+        },
+        "S028": {
+          "status": "PASS",
+          "detail": "prereq insertion_sort proven; dep loop_invariants (1, 0)->(2, 2)"
+        },
+        "S029": {
+          "status": "PASS",
+          "detail": "prereq matrix_operations proven; dep mlp_architecture (1, 0)->(1, 0)"
+        },
+        "S030": {
+          "status": "PASS",
+          "detail": "prereq graph_terminology proven; dep deadlock_conditions (1, 0)->(0, 25)"
+        },
+        "S031": {
+          "status": "PASS",
+          "detail": "prereq graph_terminology proven; dep deadlock_conditions (1, 0)->(0, 23)"
+        },
+        "S032": {
+          "status": "PASS",
+          "detail": "prereq free_body_diagrams proven; dep dynamic_force_dalembert (1, 0)->(2, 14)"
+        },
+        "S033": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "S034": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "S035": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "S036": {
+          "status": "PASS",
+          "detail": "prereq drafting_tools_sheets proven; dep line_types_dimensioning (0, 5)->(0, 0)"
+        },
+        "S037": {
+          "status": "PASS",
+          "detail": "prereq insertion_sort proven; dep loop_invariants (1, 0)->(0, 29)"
+        },
+        "S038": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "S039": {
+          "status": "PASS",
+          "detail": "prereq set_operations proven; dep strings_languages (1, 0)->(0, 0)"
+        },
+        "S040": {
+          "status": "PASS",
+          "detail": "prereq work_energy_conservation proven; dep potential_energy_conservation (1, 0)->(0, 9)"
+        },
+        "S041": {
+          "status": "PASS",
+          "detail": "prereq matrix_operations proven; dep mlp_architecture (1, 0)->(1, 0)"
+        },
+        "S042": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "S043": {
+          "status": "PASS",
+          "detail": "prereq limit_epsilon_delta proven; dep continuity_one_var (0, 2)->(0, 0)"
+        },
+        "S044": {
+          "status": "PASS",
+          "detail": "prereq free_body_diagrams proven; dep sdof_equation_of_motion (1, 0)->(0, 30)"
+        },
+        "S045": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "S046": {
+          "status": "PASS",
+          "detail": "prereq work_energy_conservation proven; dep potential_energy_conservation (1, 0)->(0, 9)"
+        },
+        "S047": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "S048": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "S049": {
+          "status": "PASS",
+          "detail": "prereq eigenvalues_eigenvectors proven; dep centrality_measures (1, 0)->(1, 0)"
+        },
+        "S050": {
+          "status": "PASS",
+          "detail": "prereq eigenvalues_eigenvectors proven; dep centrality_measures (1, 0)->(1, 0)"
+        },
+        "S051": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "S052": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "S053": {
+          "status": "PASS",
+          "detail": "prereq multivariable_chain_rule proven; dep mlp_training_backpropagation (1, 0)->(2, 3)"
+        },
+        "S054": {
+          "status": "PASS",
+          "detail": "prereq set_operations proven; dep strings_languages (1, 0)->(0, 0)"
+        },
+        "S055": {
+          "status": "PASS",
+          "detail": "prereq matrix_operations proven; dep mlp_architecture (1, 0)->(1, 0)"
+        },
+        "S056": {
+          "status": "PASS",
+          "detail": "prereq graph_terminology proven; dep deadlock_conditions (1, 0)->(0, 22)"
+        },
+        "S057": {
+          "status": "PASS",
+          "detail": "prereq eigenvalues_eigenvectors proven; dep centrality_measures (1, 0)->(1, 0)"
+        },
+        "S058": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "S059": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "S060": {
+          "status": "PASS",
+          "detail": "prereq drafting_tools_sheets proven; dep line_types_dimensioning (0, 4)->(0, 0)"
+        },
+        "S1024": {
+          "status": "PASS",
+          "detail": "prereq graph_terminology proven; dep deadlock_conditions (1, 0)->(0, 5)"
+        },
+        "S1025": {
+          "status": "PASS",
+          "detail": "prereq work_energy_conservation proven; dep potential_energy_conservation (1, 0)->(0, 9)"
+        },
+        "S1026": {
+          "status": "PASS",
+          "detail": "prereq set_operations proven; dep strings_languages (1, 0)->(0, 0)"
+        },
+        "T01": {
+          "status": "PASS",
+          "detail": "prereq expectation_variance proven; dep discrete_expectation_linearity (1, 0)->(2, 16)"
+        },
+        "T02": {
+          "status": "PASS",
+          "detail": "prereq set_operations proven; dep strings_languages (1, 0)->(0, 0)"
+        },
+        "T03": {
+          "status": "PASS",
+          "detail": "prereq set_operations proven; dep strings_languages (1, 0)->(0, 0)"
+        },
+        "T04": {
+          "status": "PASS",
+          "detail": "prereq graph_terminology proven; dep deadlock_conditions (1, 0)->(0, 5)"
+        },
+        "T05": {
+          "status": "PASS",
+          "detail": "prereq set_operations proven; dep strings_languages (1, 0)->(0, 0)"
+        },
+        "T06": {
+          "status": "PASS",
+          "detail": "prereq set_operations proven; dep strings_languages (1, 0)->(0, 0)"
+        },
+        "T07": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "T08": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "T09": {
+          "status": "PASS",
+          "detail": "prereq graph_terminology proven; dep deadlock_conditions (1, 0)->(0, 24)"
+        },
+        "T10": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "T11": {
+          "status": "SKIP",
+          "reason": "no unproven (prereq, dependent) pair with >=2 items in week"
+        },
+        "T12": {
+          "status": "PASS",
+          "detail": "prereq work_energy_conservation proven; dep potential_energy_conservation (1, 0)->(0, 9)"
+        },
+        "T13": {
+          "status": "PASS",
+          "detail": "prereq set_operations proven; dep strings_languages (1, 0)->(0, 0)"
+        },
+        "T14": {
+          "status": "PASS",
+          "detail": "prereq expectation_variance proven; dep discrete_expectation_linearity (1, 0)->(2, 16)"
+        },
+        "T15": {
+          "status": "PASS",
+          "detail": "prereq work_energy_conservation proven; dep potential_energy_conservation (1, 0)->(0, 9)"
+        },
+        "T16": {
+          "status": "PASS",
+          "detail": "prereq expectation_variance proven; dep discrete_expectation_linearity (1, 0)->(2, 16)"
+        },
+        "T17": {
+          "status": "PASS",
+          "detail": "prereq expectation_variance proven; dep discrete_expectation_linearity (1, 0)->(2, 16)"
+        },
+        "T18": {
+          "status": "PASS",
+          "detail": "prereq c_free_and_leaks proven; dep singly_linked_list (1, 0)->(1, 0)"
+        },
+        "T19": {
+          "status": "PASS",
+          "detail": "prereq matrix_operations proven; dep mlp_architecture (1, 0)->(1, 0)"
+        },
+        "T20": {
+          "status": "PASS",
+          "detail": "prereq expectation_variance proven; dep discrete_expectation_linearity (1, 0)->(2, 16)"
+        },
+        "T21": {
+          "status": "PASS",
+          "detail": "prereq matrix_operations proven; dep mlp_architecture (1, 0)->(1, 0)"
+        }
+      }
+    },
+    "removed_course": {
+      "lever": "reject_course",
+      "expected": "A valid replanned schedule without the removed course and a valid swap (replacement course added) with a recorded trade-off in the plan delta.",
+      "passed": 94,
+      "failed": 2,
+      "skipped": 36,
+      "applicable": 96,
+      "pass_rate": 0.9792,
+      "status": "FAIL",
+      "example_failures": [
+        {
+          "sid": "S011",
+          "reason": "removed CSX09 without a replacement swap (added_courses empty)"
+        },
+        {
+          "sid": "S014",
+          "reason": "removed CSX08 without a replacement swap (added_courses empty)"
+        }
+      ],
+      "students": {
+        "C001": {
+          "status": "PASS",
+          "detail": "swapped CBX02 -> CEX05 (student rejected CBX02)"
+        },
+        "C002": {
+          "status": "PASS",
+          "detail": "swapped CBX02 -> CEX05 (student rejected CBX02)"
+        },
+        "C003": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "C004": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "C005": {
+          "status": "PASS",
+          "detail": "swapped CSX29 -> CSX31 (student rejected CSX29)"
+        },
+        "C006": {
+          "status": "PASS",
+          "detail": "swapped CBX02 -> CEX05 (student rejected CBX02)"
+        },
+        "C007": {
+          "status": "PASS",
+          "detail": "swapped CSX12 -> CSX16 (student rejected CSX12)"
+        },
+        "C008": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "C009": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "C010": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "C011": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "C012": {
+          "status": "PASS",
+          "detail": "swapped CBX01 -> CEX04 (student rejected CBX01)"
+        },
+        "C013": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "C014": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "C015": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "C016": {
+          "status": "PASS",
+          "detail": "swapped CSX29 -> CSX30 (student rejected CSX29)"
+        },
+        "C017": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "C018": {
+          "status": "PASS",
+          "detail": "swapped CSX09 -> CSX08 (student rejected CSX09)"
+        },
+        "C019": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "C020": {
+          "status": "PASS",
+          "detail": "swapped CSX17 -> CBX01 (student rejected CSX17)"
+        },
+        "C021": {
+          "status": "PASS",
+          "detail": "swapped CBX02 -> CEX05 (student rejected CBX02)"
+        },
+        "C022": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "C023": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "C024": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "C025": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "C026": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "C027": {
+          "status": "PASS",
+          "detail": "swapped CBX03 -> CEX06 (student rejected CBX03)"
+        },
+        "C028": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "C029": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "C030": {
+          "status": "PASS",
+          "detail": "swapped CBX02 -> CEX05 (student rejected CBX02)"
+        },
+        "C031": {
+          "status": "PASS",
+          "detail": "swapped CSX29 -> CSX31 (student rejected CSX29)"
+        },
+        "C032": {
+          "status": "PASS",
+          "detail": "swapped CBX01 -> CEX04 (student rejected CBX01)"
+        },
+        "C033": {
+          "status": "PASS",
+          "detail": "swapped CBX02 -> CEX05 (student rejected CBX02)"
+        },
+        "C034": {
+          "status": "PASS",
+          "detail": "swapped CBX02 -> CEX05 (student rejected CBX02)"
+        },
+        "C035": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "C036": {
+          "status": "PASS",
+          "detail": "swapped CSX09 -> CSX08 (student rejected CSX09)"
+        },
+        "C037": {
+          "status": "PASS",
+          "detail": "swapped CBX02 -> CEX05 (student rejected CBX02)"
+        },
+        "C038": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "C039": {
+          "status": "PASS",
+          "detail": "swapped CBX01 -> CEX04 (student rejected CBX01)"
+        },
+        "C040": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "N01": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "N02": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "N03": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "N04": {
+          "status": "PASS",
+          "detail": "swapped CBX02 -> CEX05 (student rejected CBX02)"
+        },
+        "N05": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "N06": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "N07": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "N08": {
+          "status": "PASS",
+          "detail": "swapped CSX29 -> CSX31 (student rejected CSX29)"
+        },
+        "S001": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "S002": {
+          "status": "PASS",
+          "detail": "swapped CSX08 -> CSX09 (student rejected CSX08)"
+        },
+        "S003": {
+          "status": "PASS",
+          "detail": "swapped CBX03 -> CEX06 (student rejected CBX03)"
+        },
+        "S004": {
+          "status": "PASS",
+          "detail": "swapped CSX12 -> CSX29 (student rejected CSX12)"
+        },
+        "S005": {
+          "status": "PASS",
+          "detail": "swapped CBX02 -> CEX05 (student rejected CBX02)"
+        },
+        "S006": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "S007": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "S008": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "S009": {
+          "status": "PASS",
+          "detail": "swapped CSX17 -> CBX01 (student rejected CSX17)"
+        },
+        "S010": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "S011": {
+          "status": "FAIL",
+          "reason": "removed CSX09 without a replacement swap (added_courses empty)"
+        },
+        "S012": {
+          "status": "PASS",
+          "detail": "swapped CSX29 -> CSX30 (student rejected CSX29)"
+        },
+        "S013": {
+          "status": "PASS",
+          "detail": "swapped CBX01 -> CEX04 (student rejected CBX01)"
+        },
+        "S014": {
+          "status": "FAIL",
+          "reason": "removed CSX08 without a replacement swap (added_courses empty)"
+        },
+        "S015": {
+          "status": "PASS",
+          "detail": "swapped CSX17 -> CBX01 (student rejected CSX17)"
+        },
+        "S016": {
+          "status": "PASS",
+          "detail": "swapped CSX14 -> CSX11 (student rejected CSX14)"
+        },
+        "S017": {
+          "status": "PASS",
+          "detail": "swapped CSX09 -> CSX08 (student rejected CSX09)"
+        },
+        "S018": {
+          "status": "PASS",
+          "detail": "swapped CBX02 -> CEX05 (student rejected CBX02)"
+        },
+        "S019": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "S020": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "S021": {
+          "status": "PASS",
+          "detail": "swapped MEX45 -> MEX46 (student rejected MEX45)"
+        },
+        "S022": {
+          "status": "PASS",
+          "detail": "swapped MEX39 -> MEX40 (student rejected MEX39)"
+        },
+        "S023": {
+          "status": "PASS",
+          "detail": "swapped CSX12 -> CSX14 (student rejected CSX12)"
+        },
+        "S024": {
+          "status": "PASS",
+          "detail": "swapped CSX06 -> CSX21 (student rejected CSX06)"
+        },
+        "S025": {
+          "status": "PASS",
+          "detail": "swapped CBX03 -> CEX06 (student rejected CBX03)"
+        },
+        "S026": {
+          "status": "PASS",
+          "detail": "swapped CBX02 -> CEX05 (student rejected CBX02)"
+        },
+        "S027": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "S028": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "S029": {
+          "status": "PASS",
+          "detail": "swapped CSX33 -> CSX34 (student rejected CSX33)"
+        },
+        "S030": {
+          "status": "PASS",
+          "detail": "swapped CBX02 -> CEX05 (student rejected CBX02)"
+        },
+        "S031": {
+          "status": "PASS",
+          "detail": "swapped CBX02 -> CEX05 (student rejected CBX02)"
+        },
+        "S032": {
+          "status": "PASS",
+          "detail": "swapped CBX01 -> CEX04 (student rejected CBX01)"
+        },
+        "S033": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "S034": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "S035": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "S036": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "S037": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "S038": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "S039": {
+          "status": "PASS",
+          "detail": "swapped CBX01 -> CEX04 (student rejected CBX01)"
+        },
+        "S040": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "S041": {
+          "status": "PASS",
+          "detail": "swapped CSX29 -> CSX31 (student rejected CSX29)"
+        },
+        "S042": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "S043": {
+          "status": "PASS",
+          "detail": "swapped CSX48 -> CSX49 (student rejected CSX48)"
+        },
+        "S044": {
+          "status": "PASS",
+          "detail": "swapped MEX45 -> MEX46 (student rejected MEX45)"
+        },
+        "S045": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "S046": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "S047": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "S048": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "S049": {
+          "status": "PASS",
+          "detail": "swapped CBX03 -> CEX06 (student rejected CBX03)"
+        },
+        "S050": {
+          "status": "PASS",
+          "detail": "swapped CBX03 -> CEX06 (student rejected CBX03)"
+        },
+        "S051": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "S052": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "S053": {
+          "status": "PASS",
+          "detail": "swapped CBX02 -> CEX05 (student rejected CBX02)"
+        },
+        "S054": {
+          "status": "PASS",
+          "detail": "swapped CBX01 -> CEX04 (student rejected CBX01)"
+        },
+        "S055": {
+          "status": "PASS",
+          "detail": "swapped CSX29 -> CSX30 (student rejected CSX29)"
+        },
+        "S056": {
+          "status": "PASS",
+          "detail": "swapped CBX02 -> CEX05 (student rejected CBX02)"
+        },
+        "S057": {
+          "status": "PASS",
+          "detail": "swapped CBX03 -> CEX06 (student rejected CBX03)"
+        },
+        "S058": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "S059": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "S060": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "S1024": {
+          "status": "PASS",
+          "detail": "swapped CSX19 -> CSX20 (student rejected CSX19)"
+        },
+        "S1025": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "S1026": {
+          "status": "PASS",
+          "detail": "swapped CBX01 -> CEX04 (student rejected CBX01)"
+        },
+        "T01": {
+          "status": "PASS",
+          "detail": "swapped CSX09 -> CSX08 (student rejected CSX09)"
+        },
+        "T02": {
+          "status": "PASS",
+          "detail": "swapped CBX01 -> CEX04 (student rejected CBX01)"
+        },
+        "T03": {
+          "status": "PASS",
+          "detail": "swapped CBX01 -> CEX04 (student rejected CBX01)"
+        },
+        "T04": {
+          "status": "PASS",
+          "detail": "swapped CSX19 -> CSX20 (student rejected CSX19)"
+        },
+        "T05": {
+          "status": "PASS",
+          "detail": "swapped CBX01 -> CEX04 (student rejected CBX01)"
+        },
+        "T06": {
+          "status": "PASS",
+          "detail": "swapped CBX01 -> CEX04 (student rejected CBX01)"
+        },
+        "T07": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "T08": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "T09": {
+          "status": "PASS",
+          "detail": "swapped CBX02 -> CEX05 (student rejected CBX02)"
+        },
+        "T10": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "T11": {
+          "status": "SKIP",
+          "reason": "no non-compulsory planned course to remove"
+        },
+        "T12": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "T13": {
+          "status": "PASS",
+          "detail": "swapped CBX01 -> CEX04 (student rejected CBX01)"
+        },
+        "T14": {
+          "status": "PASS",
+          "detail": "swapped CSX09 -> CSX08 (student rejected CSX09)"
+        },
+        "T15": {
+          "status": "PASS",
+          "detail": "swapped HSX03 -> HSX04 (student rejected HSX03)"
+        },
+        "T16": {
+          "status": "PASS",
+          "detail": "swapped CSX09 -> CSX08 (student rejected CSX09)"
+        },
+        "T17": {
+          "status": "PASS",
+          "detail": "swapped CSX09 -> CSX08 (student rejected CSX09)"
+        },
+        "T18": {
+          "status": "PASS",
+          "detail": "swapped CSX03 -> CSX12 (student rejected CSX03)"
+        },
+        "T19": {
+          "status": "PASS",
+          "detail": "swapped CSX29 -> CSX31 (student rejected CSX29)"
+        },
+        "T20": {
+          "status": "PASS",
+          "detail": "swapped CSX09 -> CSX08 (student rejected CSX09)"
+        },
+        "T21": {
+          "status": "PASS",
+          "detail": "swapped CSX29 -> CSX30 (student rejected CSX29)"
+        }
+      }
+    },
+    "goal_switch": {
+      "lever": "change_goal",
+      "expected": "Readiness is recomputed for the new goal and every previously mastered (proven) skill is kept.",
+      "passed": 132,
+      "failed": 0,
+      "skipped": 0,
+      "applicable": 132,
+      "pass_rate": 1.0,
+      "status": "PASS",
+      "example_failures": [],
+      "students": {
+        "C001": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "C002": {
+          "status": "PASS",
+          "detail": "GOAL_AI->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C003": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "C004": {
+          "status": "PASS",
+          "detail": "GOAL_FINANCE->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C005": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "C006": {
+          "status": "PASS",
+          "detail": "GOAL_AI->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C007": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "C008": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "C009": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C010": {
+          "status": "PASS",
+          "detail": "GOAL_CIVIL_SERVICES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C011": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C012": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C013": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C014": {
+          "status": "PASS",
+          "detail": "GOAL_DESIGNER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C015": {
+          "status": "PASS",
+          "detail": "GOAL_DESIGNER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C016": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C017": {
+          "status": "PASS",
+          "detail": "GOAL_CIVIL_SERVICES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C018": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "C019": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "C020": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "C021": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "C022": {
+          "status": "PASS",
+          "detail": "GOAL_CIVIL_SERVICES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C023": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C024": {
+          "status": "PASS",
+          "detail": "GOAL_CIVIL_SERVICES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C025": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "C026": {
+          "status": "PASS",
+          "detail": "GOAL_DESIGNER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C027": {
+          "status": "PASS",
+          "detail": "GOAL_AI->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C028": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C029": {
+          "status": "PASS",
+          "detail": "GOAL_FOUNDER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C030": {
+          "status": "PASS",
+          "detail": "GOAL_FOUNDER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C031": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "C032": {
+          "status": "PASS",
+          "detail": "GOAL_AI->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C033": {
+          "status": "PASS",
+          "detail": "GOAL_FOUNDER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C034": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C035": {
+          "status": "PASS",
+          "detail": "GOAL_DESIGNER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C036": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "C037": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C038": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C039": {
+          "status": "PASS",
+          "detail": "GOAL_DESIGNER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "C040": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "N01": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "N02": {
+          "status": "PASS",
+          "detail": "GOAL_FOUNDER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "N03": {
+          "status": "PASS",
+          "detail": "GOAL_DESIGNER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "N04": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "N05": {
+          "status": "PASS",
+          "detail": "GOAL_CIVIL_SERVICES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "N06": {
+          "status": "PASS",
+          "detail": "GOAL_DESIGNER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "N07": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "N08": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "S001": {
+          "status": "PASS",
+          "detail": "GOAL_FINANCE->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S002": {
+          "status": "PASS",
+          "detail": "GOAL_AI->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S003": {
+          "status": "PASS",
+          "detail": "GOAL_CIVIL_SERVICES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S004": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "S005": {
+          "status": "PASS",
+          "detail": "GOAL_AI->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S006": {
+          "status": "PASS",
+          "detail": "GOAL_FINANCE->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S007": {
+          "status": "PASS",
+          "detail": "GOAL_CIVIL_SERVICES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S008": {
+          "status": "PASS",
+          "detail": "GOAL_FINANCE->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S009": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "S010": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "S011": {
+          "status": "PASS",
+          "detail": "GOAL_AI->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S012": {
+          "status": "PASS",
+          "detail": "GOAL_FOUNDER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S013": {
+          "status": "PASS",
+          "detail": "GOAL_DESIGNER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S014": {
+          "status": "PASS",
+          "detail": "GOAL_AI->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S015": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "S016": {
+          "status": "PASS",
+          "detail": "GOAL_AI->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S017": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "S018": {
+          "status": "PASS",
+          "detail": "GOAL_FOUNDER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S019": {
+          "status": "PASS",
+          "detail": "GOAL_FOUNDER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S020": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "S021": {
+          "status": "PASS",
+          "detail": "GOAL_DESIGNER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S022": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "S023": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "S024": {
+          "status": "PASS",
+          "detail": "GOAL_AI->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S025": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "S026": {
+          "status": "PASS",
+          "detail": "GOAL_AI->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S027": {
+          "status": "PASS",
+          "detail": "GOAL_DESIGNER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S028": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "S029": {
+          "status": "PASS",
+          "detail": "GOAL_AI->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S030": {
+          "status": "PASS",
+          "detail": "GOAL_DESIGNER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S031": {
+          "status": "PASS",
+          "detail": "GOAL_FINANCE->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S032": {
+          "status": "PASS",
+          "detail": "GOAL_CIVIL_SERVICES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S033": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S034": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S035": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S036": {
+          "status": "PASS",
+          "detail": "GOAL_FOUNDER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S037": {
+          "status": "PASS",
+          "detail": "GOAL_FOUNDER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S038": {
+          "status": "PASS",
+          "detail": "GOAL_FOUNDER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S039": {
+          "status": "PASS",
+          "detail": "GOAL_FOUNDER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S040": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S041": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "S042": {
+          "status": "PASS",
+          "detail": "GOAL_DESIGNER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S043": {
+          "status": "PASS",
+          "detail": "GOAL_FOUNDER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S044": {
+          "status": "PASS",
+          "detail": "GOAL_FINANCE->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S045": {
+          "status": "PASS",
+          "detail": "GOAL_FOUNDER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S046": {
+          "status": "PASS",
+          "detail": "GOAL_CIVIL_SERVICES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S047": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S048": {
+          "status": "PASS",
+          "detail": "GOAL_DESIGNER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S049": {
+          "status": "PASS",
+          "detail": "GOAL_FOUNDER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S050": {
+          "status": "PASS",
+          "detail": "GOAL_FOUNDER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S051": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S052": {
+          "status": "PASS",
+          "detail": "GOAL_FINANCE->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S053": {
+          "status": "PASS",
+          "detail": "GOAL_AI->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S054": {
+          "status": "PASS",
+          "detail": "GOAL_FOUNDER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S055": {
+          "status": "PASS",
+          "detail": "GOAL_CIVIL_SERVICES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S056": {
+          "status": "PASS",
+          "detail": "GOAL_DESIGNER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S057": {
+          "status": "PASS",
+          "detail": "GOAL_FOUNDER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S058": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S059": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S060": {
+          "status": "PASS",
+          "detail": "GOAL_FOUNDER->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S1024": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "S1025": {
+          "status": "PASS",
+          "detail": "GOAL_AI->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "S1026": {
+          "status": "PASS",
+          "detail": "GOAL_AI->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "T01": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "T02": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "T03": {
+          "status": "PASS",
+          "detail": "GOAL_AI->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "T04": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "T05": {
+          "status": "PASS",
+          "detail": "GOAL_AI->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "T06": {
+          "status": "PASS",
+          "detail": "GOAL_AI->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "T07": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "T08": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "T09": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "T10": {
+          "status": "PASS",
+          "detail": "GOAL_CIVIL_SERVICES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "T11": {
+          "status": "PASS",
+          "detail": "GOAL_CIVIL_SERVICES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "T12": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "T13": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "T14": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "T15": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        },
+        "T16": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "T17": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "T18": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "T19": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "T20": {
+          "status": "PASS",
+          "detail": "GOAL_SDE->GOAL_AI, readiness=0.001, kept 1 proven"
+        },
+        "T21": {
+          "status": "PASS",
+          "detail": "GOAL_HIGHER_STUDIES->GOAL_SDE, readiness=0.003, kept 1 proven"
+        }
+      }
+    },
+    "nearer_exam": {
+      "lever": "exam_date",
+      "expected": "The engine switches the weekly plan into sprint mode for the approaching exam.",
+      "passed": 0,
+      "failed": 132,
+      "skipped": 0,
+      "applicable": 132,
+      "pass_rate": 0.0,
+      "status": "FAIL",
+      "example_failures": [
+        {
+          "sid": "C001",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        {
+          "sid": "C002",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        {
+          "sid": "C003",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        {
+          "sid": "C004",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        {
+          "sid": "C005",
+          "reason": "engine has no nearer-exam / sprint lever"
+        }
+      ],
+      "students": {
+        "C001": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C002": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C003": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C004": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C005": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C006": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C007": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C008": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C009": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C010": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C011": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C012": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C013": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C014": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C015": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C016": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C017": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C018": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C019": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C020": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C021": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C022": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C023": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C024": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C025": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C026": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C027": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C028": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C029": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C030": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C031": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C032": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C033": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C034": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C035": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C036": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C037": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C038": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C039": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "C040": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "N01": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "N02": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "N03": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "N04": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "N05": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "N06": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "N07": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "N08": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S001": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S002": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S003": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S004": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S005": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S006": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S007": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S008": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S009": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S010": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S011": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S012": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S013": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S014": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S015": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S016": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S017": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S018": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S019": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S020": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S021": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S022": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S023": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S024": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S025": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S026": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S027": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S028": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S029": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S030": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S031": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S032": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S033": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S034": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S035": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S036": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S037": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S038": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S039": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S040": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S041": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S042": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S043": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S044": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S045": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S046": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S047": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S048": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S049": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S050": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S051": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S052": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S053": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S054": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S055": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S056": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S057": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S058": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S059": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S060": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S1024": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S1025": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "S1026": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T01": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T02": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T03": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T04": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T05": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T06": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T07": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T08": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T09": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T10": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T11": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T12": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T13": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T14": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T15": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T16": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T17": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T18": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T19": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T20": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        },
+        "T21": {
+          "status": "FAIL",
+          "reason": "engine has no nearer-exam / sprint lever"
+        }
+      }
+    }
+  }
+}
