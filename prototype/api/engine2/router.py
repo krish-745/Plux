@@ -7,7 +7,7 @@ from fastapi import APIRouter, HTTPException
 from prototype.api import engine as live, flags, kg_read
 from prototype.api.engine2 import item_params, mastery, picker, shadow, store
 
-router = APIRouter(prefix="/api", tags=["engine2-shadow"])
+router = APIRouter(prefix="/engine2", tags=["engine2-shadow"])
 PROOF_WORD = {"new": "Not started", "practising": "In progress", "proven": "Proven", "due": "Shaky"}
 
 
@@ -42,7 +42,7 @@ def _level(state, status, evidence, bands, now):
     return "Beginner" if len(state.passed_items) >= 2 else None
 
 
-@router.get("/engine2/{sid}/state")
+@router.get("/{sid}/state")
 def state(sid: str):
     world = _live_student(sid)
     _, plan = world.latest(sid)
@@ -77,7 +77,7 @@ def state(sid: str):
     return {"units": summary, "calibration": {"version": engine.item_version, "units": calibration}}
 
 
-@router.get("/engine2/{sid}/next")
+@router.get("/{sid}/next")
 def next_item(sid: str):
     world = _live_student(sid)
     _, plan = world.latest(sid)
@@ -120,7 +120,7 @@ def next_item(sid: str):
         return first
 
 
-@router.get("/admin/engine2/shadow")
+@router.get("/shadow")
 def verdicts(limit: int = 100):
     with shadow.connect() as conn:
         shadow.ensure_ready(conn)

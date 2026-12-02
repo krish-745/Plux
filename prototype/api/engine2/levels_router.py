@@ -1,4 +1,4 @@
-"""GET /api/engine2/{sid}/levels (R-024) and GET /api/engine2/{sid}/evidence (R-031: the student's evidence view).
+"""Admin lab views of a student's levels (R-024) and answer evidence (R-031).
 
 Read-only. Levels come from `levels.compute` (pure); this file only gathers its inputs: the student's answers from
 `p2_attempt_events`, the proof rule's result from v1 (`views.proven_set`), the bank's band counts from the graph, and
@@ -13,7 +13,7 @@ from prototype.api import db, explain, views
 from prototype.api.engine import world
 from prototype.api.engine2 import events_v2, levels
 
-router = APIRouter(prefix="/api/engine2", tags=["engine2-levels"])
+router = APIRouter(prefix="/engine2", tags=["engine2-levels"])
 
 
 def _bank_counts(topics: list[str]) -> dict[str, levels.Bank]:
@@ -42,7 +42,7 @@ def _passes(rows: list[dict]) -> dict[str, list[levels.Pass]]:
 
 
 @router.get("/{sid}/levels")
-def student_levels(sid: str) -> dict:
+def lab_levels(sid: str) -> dict:
     w = world()
     if sid not in w.student_ids:
         raise HTTPException(404, f"unknown student {sid}")
@@ -59,7 +59,7 @@ def student_levels(sid: str) -> dict:
 
 
 @router.get("/{sid}/evidence")
-def student_evidence(sid: str) -> dict:
+def lab_evidence(sid: str) -> dict:
     if sid not in world().student_ids:
         raise HTTPException(404, f"unknown student {sid}")
     return {"student": sid, "rows": events_v2.evidence_rows(sid)}

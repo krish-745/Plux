@@ -8,8 +8,8 @@ never raises, so it can't break an answer (same rule as behaviour.record).
 R-031: confidence changes how much a *right* answer counts: right and not sure (1) counts 0.6, everything else 1.0, and
 a missing tap is 1.0, so today's behaviour is unchanged. The factor is the same f_conf as docs/prd_v2/04e section 4
 and engine2/evidence.py. Prototype 1's evidence path lives in experiments/prototype_1_3 (outside this lane) and is not
-touched: this file records the factor with the row and shows it in the student's evidence (`rows`, and
-GET /api/engine2/{sid}/evidence in levels_router.py). engine2's belief reads the same factor when it takes over.
+touched: this file records the factor with the row for the admin lab's `/api/admin/engine2/{sid}/evidence` view.
+Engine2's shadow belief uses the same factor.
 """
 
 from __future__ import annotations
@@ -158,7 +158,7 @@ def clear(student_id: str) -> None:
 
 
 def evidence_rows(student_id: str) -> list[dict]:
-    """What the student's evidence shows for each answer: whether it was right, the tap, and how much it counted."""
+    """Lab view of each answer: whether it was right, the tap, and how much it counted."""
     out = []
     for r in rows(student_id):
         conf = r["confidence"]

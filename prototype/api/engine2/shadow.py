@@ -5,6 +5,7 @@ import queue
 import threading
 from datetime import UTC, datetime, timedelta
 
+from psycopg import sql
 from psycopg.rows import tuple_row
 from psycopg.types.json import Jsonb
 
@@ -53,10 +54,17 @@ def _topic_prior(store_, profile, topic):
     return st
 
 
-def _v1_events(world, sid, topic, graded, since, held, plan=None):
+def _live_epoch(world):
+    # The Postgres live store recreates this relation on reset and reuses its event IDs.
+    return world.store.db.execute("SELECT 'evidence_log'::regclass::oid::integer").fetchone()[0]
+
+
+def _v1_events(world, sid, topic, graded, since, held, plan=None, expected_epoch=None):
     """Replay the live rule in memory to obtain verdicts at individual event boundaries."""
     with world.lock:
-        epoch = world.store.db.execute("PRAGMA schema_version").fetchone()[0]
+        epoch = _live_epoch(world)
+        if expected_epoch is not None and epoch != expected_epoch:
+            return epoch, [], plan
         events = [e for e in world.store.events(sid) if e.node_id == topic]
         profile = world.profile(sid)
         initial = _topic_prior(world.store, profile, topic)
@@ -96,14 +104,12 @@ def _v1_events(world, sid, topic, graded, since, held, plan=None):
 
 
 def _bind_live_epoch(conn, sid, epoch):
-    """The v1 SQLite reset recreates its tables and reuses their event IDs."""
+    """Discard the previous live generation before shadowing reused event IDs."""
     store.ensure_student(conn, sid)
     store.lock_student(conn, sid)
     (previous,) = conn.execute("SELECT live_epoch FROM p2_student WHERE student_id = %s", (sid,)).fetchone()
     if previous == epoch:
         return
-    if previous is not None and previous > epoch:
-        raise RuntimeError("live evidence belongs to an older reset")
     if previous is not None:
         conn.execute("""DELETE FROM p2_review_shadow WHERE review_id IN
                         (SELECT id FROM p2_answer_log WHERE student_id = %s)""", (sid,))
@@ -124,39 +130,44 @@ def _record_verdict(conn, sid, unit_state, at, event_id, v1, row):
         )
 
 
-def record_submit(world, sid, topic, graded, answers, since, held, plan=None):
+def record_submit(world, sid, topic, graded, answers, since, held, plan=None, expected_epoch=None):
     if not graded:
         return
-    epoch, events, plan = _v1_events(world, sid, topic, graded, since, held, plan)
+    epoch, events, plan = _v1_events(world, sid, topic, graded, since, held, plan, expected_epoch)
     if not events:
         return
     by_item = {answer.item_id: answer for answer in reversed(answers)}
     in_plan = any(b["micro"] == topic for b in plan["week"]["blocks"])
-    with connect() as conn:
+    evidence_log = sql.Identifier(world.store.db.schema, "evidence_log")
+    with connect() as conn, conn.transaction():
+        # Keep the generation stable while writing shadow rows. This lock allows live inserts.
+        conn.execute(sql.SQL("LOCK TABLE {} IN ACCESS SHARE MODE").format(evidence_log))
+        live_epoch = conn.execute("SELECT %s::regclass::oid::integer", (evidence_log.as_string(conn),)).fetchone()[0]
+        if live_epoch != epoch:
+            return
         engine = open_engine(conn)
-        with conn.transaction():
-            _bind_live_epoch(conn, sid, epoch)
-            for live, question, v1, review_day, rung in events:
-                answer = by_item[live.item_id]
-                at = live_at(live.timestamp_days)
-                mode = "M4" if live.signal_type == "final_exam" else "M1"
-                event = AnswerEvent(f"v1:{epoch}:{sid}:{live.event_id}", sid, question, live.raw_score >= 50, at,
-                                    hints=answer.hints, time_spent_s=answer.seconds or None,
-                                    expected_time_s=live.expected_time_mins * 60,
-                                    source=engine.kg.source(question), mode=mode,
-                                    confidence=getattr(answer, "confidence", None))
-                due = live_at(review_day) if review_day is not None else None
-                recall = conn.execute("SELECT avg(passed::int) FROM p2_review_shadow WHERE rung = %s", (rung,)).fetchone()[0]
-                _, units = engine.record(event, {"in_plan": in_plan, "ladder_recall": float(recall) if recall is not None else None,
-                                                 "review_due_at": due})
-                for state, row in units:
-                    _record_verdict(conn, sid, state, at, live.event_id, v1, row)
-                if units and due is not None and due <= at:
-                    conn.execute(
-                        """INSERT INTO p2_review_shadow (review_id, rung, ladder_recall, fsrs_r, passed)
-                           SELECT min(id), %s, %s, %s, %s FROM p2_answer_log WHERE event_id = %s""",
-                        (rung, recall, units[0][1]["recall_before"], event.correct, event.event_id),
-                    )
+        _bind_live_epoch(conn, sid, epoch)
+        for live, question, v1, review_day, rung in events:
+            answer = by_item[live.item_id]
+            at = live_at(live.timestamp_days)
+            mode = "M4" if live.signal_type == "final_exam" else "M1"
+            event = AnswerEvent(f"v1:{epoch}:{sid}:{live.event_id}", sid, question, live.raw_score >= 50, at,
+                                hints=answer.hints, time_spent_s=answer.seconds or None,
+                                expected_time_s=live.expected_time_mins * 60,
+                                source=engine.kg.source(question), mode=mode,
+                                confidence=getattr(answer, "confidence", None))
+            due = live_at(review_day) if review_day is not None else None
+            recall = conn.execute("SELECT avg(passed::int) FROM p2_review_shadow WHERE rung = %s", (rung,)).fetchone()[0]
+            _, units = engine.record(event, {"in_plan": in_plan, "ladder_recall": float(recall) if recall is not None else None,
+                                             "review_due_at": due})
+            for state, row in units:
+                _record_verdict(conn, sid, state, at, live.event_id, v1, row)
+            if units and due is not None and due <= at:
+                conn.execute(
+                    """INSERT INTO p2_review_shadow (review_id, rung, ladder_recall, fsrs_r, passed)
+                       SELECT min(id), %s, %s, %s, %s FROM p2_answer_log WHERE event_id = %s""",
+                    (rung, recall, units[0][1]["recall_before"], event.correct, event.event_id),
+                )
 
 
 # One worker, one queue: submits are recorded in the order they arrived, so replay stays deterministic, and the
@@ -184,13 +195,15 @@ def record_submit_async(world, sid, topic, graded, answers, since, held):
     global _worker
     if not graded:
         return
-    _, plan = world.latest(sid)
+    with world.lock:
+        _, plan = world.latest(sid)
+        epoch = _live_epoch(world)
     with _worker_lock:
         if _worker is None or not _worker.is_alive():
             _worker = threading.Thread(target=_work, name="engine2-shadow", daemon=True)
             _worker.start()
     try:
-        _jobs.put_nowait((world, sid, topic, graded, answers, since, held, plan))
+        _jobs.put_nowait((world, sid, topic, graded, answers, since, held, plan, epoch))
     except queue.Full:
         _log.warning("Engine v2 shadow queue is full; dropped a submit for %s", sid)
 
