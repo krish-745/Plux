@@ -4,10 +4,14 @@ import json
 from pathlib import Path
 from random import Random
 
+from kg.release import judge
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 SEED_CS = ROOT / "seed_data" / "kg" / "cs"
+SEED_ROOT = ROOT / "seed_data" / "kg"
 RATINGS_PATH = ROOT / "kg" / "cs" / "gate_ratings.jsonl"  # goal_gate_cs ratings with GATE sections (tracked; work/ is not)
 BANK_OUT = ROOT / "bank" / "out"
+HELD_ITEMS_PATH = ROOT / "kg" / "gates" / "held_generated_items.json"
 MOCKS_OUT = Path(__file__).resolve().parent / "out"
 
 TECH_SECTIONS = [
@@ -132,6 +136,25 @@ def _load_ga_pool():
     return buckets
 
 
+def _machine_checked_tiers() -> dict[str, str]:
+    tiers = {}
+    for graph in sorted(p.name for p in SEED_ROOT.iterdir() if p.is_dir()):
+        for q, _fails, _code_key, _agreed, tier in judge(graph):
+            tiers[q["id"]] = tier
+    return tiers
+
+
+def _machine_checked_pool(buckets, tiers: dict[str, str], held: set[str]):
+    return {
+        key: [
+            {**item, "tier": tiers[item["id"]]}
+            for item in items
+            if tiers.get(item["id"]) == "machine-checked" and item["id"] not in held
+        ]
+        for key, items in buckets.items()
+    }
+
+
 def _interleave_by_format(rng: Random, items: list[dict]) -> list[dict]:
     """Shuffle within each format and interleave msq, numeric, mcq for format diversity."""
     by_fmt = defaultdict(list)
@@ -150,10 +173,12 @@ def _interleave_by_format(rng: Random, items: list[dict]) -> list[dict]:
 
 def build_forms(seed: int = 0) -> list[dict]:
     rng = Random(seed)
-    tech_buckets = _load_technical_pool()
-    ga_buckets = _load_ga_pool()
+    tiers = _machine_checked_tiers()
+    held = set(json.loads(HELD_ITEMS_PATH.read_text(encoding="utf-8")).get("ids", []))
+    tech_buckets = _machine_checked_pool(_load_technical_pool(), tiers, held)
+    ga_buckets = _machine_checked_pool(_load_ga_pool(), tiers, held)
 
-    # Pre-order each bucket deterministically so 3 forms pop disjoint items first, wrapping only if exhausted.
+    # Pre-order each bucket deterministically so forms pop disjoint items; shortages remain empty.
     tech_queues = {k: _interleave_by_format(rng, v) for k, v in tech_buckets.items()}
     ga_queues = {k: _interleave_by_format(rng, v) for k, v in ga_buckets.items()}
     tech_used = defaultdict(int)
@@ -162,33 +187,43 @@ def build_forms(seed: int = 0) -> list[dict]:
     def draw(queues, used, key, count):
         if count == 0:
             return []
-        q = queues[key]
-        picked = []
-        for _ in range(count):
-            picked.append(q[used[key] % len(q)])
-            used[key] += 1
+        q = queues.get(key, [])
+        start = used[key]
+        picked = q[start : start + count]
+        used[key] += len(picked)
         return picked
 
     forms = []
     for idx, quota in enumerate(FORM_QUOTAS, 1):
         ga_items = []
+        short_slots = []
+        ga_short = defaultdict(int)
         for fam, (m1, m2) in GA_QUOTAS.items():
-            ga_items.extend(draw(ga_queues, ga_used, (fam, 1), m1))
-            ga_items.extend(draw(ga_queues, ga_used, (fam, 2), m2))
+            for marks, requested in ((1, m1), (2, m2)):
+                picked = draw(ga_queues, ga_used, (fam, marks), requested)
+                ga_items.extend(picked)
+                ga_short[marks] += requested - len(picked)
         ga_items.sort(key=lambda x: (x["marks"], x["id"]))
+        short_slots.extend(
+            {"section": "General Aptitude", "marks": marks, "count": count}
+            for marks, count in sorted(ga_short.items())
+            if count
+        )
 
         tech_items = []
         sec_counts = {}
         for sec in TECH_SECTIONS:
             m1, m2 = quota[sec]
-            sec_picked = draw(tech_queues, tech_used, (sec, 1), m1) + draw(tech_queues, tech_used, (sec, 2), m2)
+            sec_picked = []
+            for marks, requested in ((1, m1), (2, m2)):
+                picked = draw(tech_queues, tech_used, (sec, marks), requested)
+                sec_picked.extend(picked)
+                if requested > len(picked):
+                    short_slots.append({"section": sec, "marks": marks, "count": requested - len(picked)})
             sec_counts[sec] = len(sec_picked)
             tech_items.extend(sec_picked)
 
         total_marks = sum(it["marks"] for it in ga_items + tech_items)
-        assert len(ga_items) == 10 and sum(it["marks"] for it in ga_items) == 15
-        assert len(tech_items) == 55 and sum(it["marks"] for it in tech_items) == 85
-        assert total_marks == 100
 
         gaps = [
             "Compiler Design: 0 objective (mcq/msq/numeric) questions in seed_data/kg/cs (only 7 short-answer items exist); 0 slots allocated.",
@@ -207,6 +242,9 @@ def build_forms(seed: int = 0) -> list[dict]:
             "section_counts": sec_counts,
             "format_counts": dict(Counter(it["format"] for it in ga_items + tech_items)),
             "gaps": gaps,
+            "short_slots": short_slots,
+            "duration_minutes": None,
+            "duration_note": "set by the product lead (T193 blueprint)",
         })
     return forms
 

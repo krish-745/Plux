@@ -2,11 +2,13 @@ import json
 from pathlib import Path
 
 from bank.common import OUT as BANK_OUT, band, check_item
-from bank.mocks.gate import FORM_QUOTAS, TECH_SECTIONS, build_forms as build_gate_forms
+from bank.mocks.gate import FORM_QUOTAS, GA_QUOTAS, TECH_SECTIONS, build_forms as build_gate_forms
 from bank.mocks.quant import build_forms as build_quant_forms
+from kg.release import judge
 
 MOCKS_OUT = Path(__file__).resolve().parent / "out"
 SEED_CS = Path(__file__).resolve().parents[2] / "seed_data" / "kg" / "cs"
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def _load_all_bank_items():
@@ -27,31 +29,46 @@ def test_gate_mocks():
     seed_qs = {q["id"]: q for q in json.loads((SEED_CS / "kg_questions.json").read_text(encoding="utf-8"))}
     bank_items = _load_all_bank_items()
     valid_ids = set(seed_qs) | set(bank_items)
+    held_path = ROOT / "kg" / "gates" / "held_generated_items.json"
+    held_ids = set(json.loads(held_path.read_text(encoding="utf-8")).get("ids", []))
+    machine_checked_ids = set()
+    for graph_dir in sorted((ROOT / "seed_data" / "kg").iterdir()):
+        if graph_dir.is_dir():
+            machine_checked_ids.update(
+                q["id"] for q, _fails, _code_key, _agreed, tier in judge(graph_dir.name)
+                if tier == "machine-checked"
+            )
 
     seen_across_forms = set()
     for idx, form in enumerate(forms, 1):
         assert form["label"] == "reported format"
-        assert form["total_marks"] == 100
+        assert form["duration_minutes"] is None
+        assert form["duration_note"] == "set by the product lead (T193 blueprint)"
         assert form["gaps"]
+        short_slots = {(s["section"], s["marks"]): s["count"] for s in form["short_slots"]}
+        assert len(short_slots) == len(form["short_slots"])
+        assert all(count > 0 for count in short_slots.values())
         secs = {s["name"]: s["items"] for s in form["sections"]}
         assert set(secs) == {"General Aptitude", "Technical"}
 
         ga = secs["General Aptitude"]
         tech = secs["Technical"]
-        assert len(ga) == 10
-        assert sum(1 for x in ga if x["marks"] == 1) == 5
-        assert sum(1 for x in ga if x["marks"] == 2) == 5
-        assert len(tech) == 55
-        assert sum(1 for x in tech if x["marks"] == 1) == 25
-        assert sum(1 for x in tech if x["marks"] == 2) == 30
+        for marks in (1, 2):
+            ga_quota = sum(quota[marks - 1] for quota in GA_QUOTAS.values())
+            ga_filled = sum(1 for x in ga if x["marks"] == marks)
+            assert ga_filled + short_slots.get(("General Aptitude", marks), 0) == ga_quota
 
         all_items = ga + tech
-        assert len(all_items) == 65
-        assert sum(x["marks"] for x in all_items) == 100
+        short_marks = sum(s["marks"] * s["count"] for s in form["short_slots"])
+        assert form["total_marks"] == sum(x["marks"] for x in all_items)
+        assert form["total_marks"] + short_marks == 100
         ids = [x["id"] for x in all_items]
         assert len(ids) == len(set(ids))
         for x in all_items:
             assert x["id"] in valid_ids
+            assert x["tier"] == "machine-checked"
+            assert x["id"] in machine_checked_ids
+            assert x["id"] not in held_ids
             if x["format"] == "mcq":
                 assert abs(x["negative"] - round(x["marks"] / 3, 4)) < 1e-6
             else:
@@ -59,16 +76,20 @@ def test_gate_mocks():
                 assert x["negative"] == 0
 
         for sec in TECH_SECTIONS:
-            expected_n = sum(FORM_QUOTAS[idx - 1][sec])
-            assert form["section_counts"][sec] == expected_n
+            section_items = [x for x in tech if x["section"] == sec]
+            assert form["section_counts"][sec] == len(section_items)
+            for mark_index, marks in enumerate((1, 2)):
+                expected_n = FORM_QUOTAS[idx - 1][sec][mark_index]
+                filled_n = sum(1 for x in section_items if x["marks"] == marks)
+                assert filled_n + short_slots.get((sec, marks), 0) == expected_n
+        assert not seen_across_forms.intersection(ids)
         seen_across_forms.update(ids)
 
         written = (MOCKS_OUT / f"gate_form_{idx}.json").read_bytes()
         expected = (json.dumps(form, indent=2, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
         assert written == expected
 
-    # Zero overlap across the 3 forms (195 unique items)
-    assert len(seen_across_forms) == 195
+    # The filtered pools never repeat an item across forms, even when slots are short.
 
 
 def test_quant_mocks_and_sprint():
