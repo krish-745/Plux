@@ -63,8 +63,8 @@ DEFINITIONS = sorted([
      "credit and elective limits).",
      "input_schema": {"type": "object", "properties": {
          "what": {"type": "string", "enum": ["course", "plan_week", "plan_semester", "plan_history", "readiness",
-                                             "change", "goals", "profile"]},
-         "id": {"type": "string", "description": "course code, or plan version for 'change'"}},
+                                             "change", "goals", "profile", "path"]},
+         "id": {"type": "string", "description": "course code, topic id for 'path', or plan version for 'change'"}},
          "required": ["what"]}},
     {"name": "propose_change", "description": "Put one checked plan change in front of the student as a Change card. "
      "Ends the turn. Use only after check_change says it is valid.",
@@ -315,6 +315,10 @@ class _Impl:
             return {k: card.get(k) for k in ("programme", "year", "semester", "cgpa", "goal", "weekly_hours",
                                              "remaining_open_electives", "credit_headroom", "preferences",
                                              "completed_courses")} | {"limits": {"weekly_hours": [1, 40]}}
+        if what == "path":  # O6: the walk-back behind a topic; gated until its edges are checked
+            from experiments.prototype_1_3.micro import explain_path
+
+            return explain_path(w.kg, id or "")
         if what == "change":
             try:
                 return views.change_card(w, sid, int(id or 0)) or {"error": f"no plan version {id}"}

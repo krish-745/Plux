@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import math
 
+import networkx as nx
+
 from experiments.prototype_1_3 import settings, transcript_rules
 from experiments.prototype_1_3.graph import Goal, KnowledgeGraph
 from experiments.prototype_1_3.kt_engine import GATE_N, MISS_RESET_AT
@@ -482,7 +484,7 @@ def build_week(
     order = list(dict.fromkeys(order))
     blocks, interest = apply_interest(prereqs_first([chosen[k] for k in order], kg), kg, profile.interests)
     week = {
-        "blocks": blocks,
+        "blocks": exam_order(blocks, kg, first=reviews),
         "interest": interest,  # a separate signal from the evidence fields below (IVE-01)
         "minutes": used,
         "budget_minutes": budget,
@@ -543,3 +545,34 @@ def prereqs_first(blocks: list[dict], kg: KnowledgeGraph) -> list[dict]:
                 changed = True
                 break
     return out
+
+
+def exam_order(blocks: list[dict], kg: KnowledgeGraph, first=()) -> list[dict]:
+    """Earlier exams first, then every prerequisite (checked or not) still before its dependent.
+
+    A block's exam day is its course's `exam_day` (set on the lesson block as `course`). Blocks of the same day keep
+    their given order; blocks with no dated course follow the dated ones; `first` (due reviews) stay at the front.
+    With no dated block the order is untouched except for `prereqs_first`, so plans without dates keep their shape.
+    """
+    day = lambda b: getattr(kg.courses.get(b.get("course")), "exam_day", None)  # noqa: E731
+    if all(day(b) is None for b in blocks):
+        return prereqs_first(blocks, kg)
+    key = lambda b: (0, 0.0) if b["micro"] in first else (1, day(b)) if day(b) is not None else (2, 0.0)  # noqa: E731
+    return prereqs_first(sorted(blocks, key=key), kg)  # sorted is stable: ties keep the given order
+
+
+def explain_path(kg: KnowledgeGraph, target: str) -> dict:
+    """The route behind a topic, walked back along its prerequisite edges (O6).
+
+    `gated` while any edge on that route is unchecked (G-EDGE); the ordered path once every edge is checked.
+    """
+    if target not in kg.micro:
+        return {"error": f"no topic {target!r}"}
+    nodes = nx.ancestors(kg.G_kc, target) | {target}
+    edges = sorted([p, m] for p, m in kg.G_kc.edges if p in nodes and m in nodes)
+    unchecked = [e for e in edges if not kg.edge_checked(*e)]
+    if unchecked:
+        return {"status": "gated", "target": target, "unchecked": unchecked,
+                "reason": f"{len(unchecked)} prerequisite edge(s) on this route are not checked yet"}
+    path = sorted(nodes, key=lambda n: kg._topo_pos.get(n, 0))
+    return {"status": "ok", "target": target, "path": path, "edges": edges}

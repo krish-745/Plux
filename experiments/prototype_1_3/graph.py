@@ -33,6 +33,7 @@ class Course:
     teaches: dict[str, float] = field(default_factory=dict)  # micro -> coverage depth
     mode: str | None = None
     first_year_prereqs: list[str] = field(default_factory=list)
+    exam_day: float | None = None  # the day on the engine clock, if published
 
     def __post_init__(self) -> None:
         # The current catalogue uses zero for a course with no CGPA minimum on file.
@@ -113,6 +114,9 @@ class KnowledgeGraph:
         for a, b in seed.get("substitutes", []):
             self.substitutes.setdefault(a, []).append(b)
             self.substitutes.setdefault(b, []).append(a)
+        # T138 / O6: a prerequisite edge [prereq, dependent] is "checked" only when the seed lists it here. Plan order
+        # follows checked edges only; an edge nobody has checked is shown as a suggestion, never enforced.
+        self.checked_edges: set[tuple[str, str]] = {tuple(e) for e in seed.get("checked_edges", [])}
         self.rebuild()
 
     def follows_programme(self, name: str | None) -> bool:
@@ -141,6 +145,9 @@ class KnowledgeGraph:
             for p in self.micro[m].get("requires", []):
                 g.add_edge(p, m)  # prerequisite -> dependent
         self.G_kc = g
+        self.G_checked = nx.DiGraph()  # only the checked edges
+        self.G_checked.add_nodes_from(g.nodes)
+        self.G_checked.add_edges_from(e for e in g.edges if e in self.checked_edges)
         # one deterministic topological order; `prereqs` sorts by it instead of re-sorting the whole graph per call
         acyclic = nx.is_directed_acyclic_graph(g)
         self._topo_pos = {n: i for i, n in enumerate(nx.lexicographical_topological_sort(g))} if acyclic else {}
@@ -155,6 +162,14 @@ class KnowledgeGraph:
         if not self._topo_pos:  # a cycle: validate() reports it; keep the old behaviour of raising here
             return [n for n in nx.lexicographical_topological_sort(self.G_kc) if n in anc]
         return sorted(anc, key=self._topo_pos.__getitem__)
+
+    def edge_checked(self, prereq: str, micro: str) -> bool:
+        return (prereq, micro) in self.checked_edges and self.G_kc.has_edge(prereq, micro)
+
+    def checked_prereqs(self, micro: str) -> list[str]:
+        """Ancestors reachable through checked edges only, foundations first."""
+        anc = nx.ancestors(self.G_checked, micro)
+        return sorted(anc, key=lambda n: self._topo_pos.get(n, 0))
 
     def direct_prereqs(self, micro: str) -> list[str]:
         return sorted(self.G_kc.predecessors(micro))
@@ -421,6 +436,7 @@ def mock_seed() -> tuple[dict, list[dict]]:
     seed = dict(
         note="MOCK seed for experiments/prototype_1_3. Invented; not institute data.",
         micro=[dict(id=m, requires=r) for m, r in micro],
+        checked_edges=[[p, m] for m, r in micro for p in r],  # the mock's edges are marked checked
         courses=courses,
         resources=resources,
         goals=goals,
