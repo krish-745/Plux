@@ -3420,6 +3420,9 @@
 {"id":"normal_mode_vibration_summation","kind":"topic","origin":"internal","graph":"me"},
 {"id":"normal_tangential_components","kind":"skill","origin":null,"graph":"me"},
 {"id":"notch_bend_flexure_behaviour","kind":"skill","origin":null,"graph":"me"},
+{"id":"note_course_dynamics_work_energy","kind":"note","origin":"internal","graph":"me"},
+{"id":"note_course_materials_yield_strength","kind":"note","origin":"internal","graph":"me"},
+{"id":"note_course_thermodynamics_first_law","kind":"note","origin":"internal","graph":"me"},
 {"id":"npsh_cavitation_pumps","kind":"skill","origin":null,"graph":"me"},
 {"id":"nuclear_plant_steam_cycle","kind":"skill","origin":null,"graph":"me"},
 {"id":"nucleation_undercooling","kind":"skill","origin":null,"graph":"me"},
@@ -5082,8 +5085,5 @@
 {"id":"xrd_phase_identification","kind":"skill","origin":null,"graph":"me"},
 {"id":"yaw_roll_transient_rollover","kind":"skill","origin":null,"graph":"me"},
 {"id":"zero_order_static_gain","kind":"skill","origin":null,"graph":"me"},
-{"id":"zeroth_law_thermal_equilibrium","kind":"skill","origin":null,"graph":"me"},
-{"id":"note_course_dynamics_work_energy","kind":"note","origin":"internal","graph":"me"},
-{"id":"note_course_materials_yield_strength","kind":"note","origin":"internal","graph":"me"},
-{"id":"note_course_thermodynamics_first_law","kind":"note","origin":"internal","graph":"me"}
+{"id":"zeroth_law_thermal_equilibrium","kind":"skill","origin":null,"graph":"me"}
 ]

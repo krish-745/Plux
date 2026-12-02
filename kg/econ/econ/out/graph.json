@@ -17105,7 +17105,7 @@
       "type": "question",
       "course_id": "CSX02",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 4,
       "status": "proposed"
     },
