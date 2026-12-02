@@ -4,7 +4,7 @@
 # Expects $TASK_DIR/PACKET.md and $TASK_DIR/lanes/<LANE>.md. Report goes to $TASK_DIR/reports/<LANE>.md.
 # SUFFIX=-r2 relaunches under a new name (names must be unique among live and finished terminals).
 set -u
-LANE="$1"; MODEL="${2:-gpt-6-luna}"; EFFORT="${3:-xhigh}"
+LANE="$1"; MODEL="${2:-gpt-6-luna}"; if [ "$MODEL" = gpt-6-luna ]; then DEF_EFFORT=high; else DEF_EFFORT=medium; fi; EFFORT="${3:-$DEF_EFFORT}"  # product lead, 3 Dec: Luna high, Sol medium
 TASK_DIR="${TASK_DIR:?set TASK_DIR}"; COORD="${COORD:-$HC_TERMINAL_ID}"; WT="${WT:-$TASK_DIR/wt}"
 CODEX="$(command -v codex)"
 HERE="$(cd "$(dirname "$0")" && pwd)"

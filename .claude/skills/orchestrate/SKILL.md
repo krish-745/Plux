@@ -85,8 +85,8 @@ Tools live in this skill's `scripts/` folder (`S=.claude/skills/orchestrate/scri
 
 ```sh
 hc --skill                      # read once per session; templates: hc templates (luna, sol)
-TASK_DIR=/tmp/<task> bash $S/launch.sh L1-foo                  # Luna xhigh
-TASK_DIR=/tmp/<task> bash $S/launch.sh S1-bar gpt-6.2-sol      # Sol xhigh
+TASK_DIR=/tmp/<task> bash $S/launch.sh L1-foo                  # Luna high (default)
+TASK_DIR=/tmp/<task> bash $S/launch.sh S1-bar gpt-6.2-sol      # Sol medium (default)
 bash $S/peek.sh                 # what is every lane doing right now
 python3 $S/session-health.py    # context fill per session
 ```
