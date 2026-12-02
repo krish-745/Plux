@@ -60,7 +60,7 @@ def test_every_call_type_egress(monkeypatch, tmp_path, mode):
     def fake_completion(**kw):
         chat_calls.append(kw)
         name = (kw.get("response_format") or {}).get("json_schema", {}).get("name")
-        content = json.dumps(TREE) if name == "course_tree" else "Start with what you already know."
+        content = json.dumps(TREE) if name == "course_tree" else json.dumps({"word": "ok"}) if name == "probe" else "Start with what you already know."
         return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content), finish_reason="stop")],
                                usage=SimpleNamespace(cost=0))
 
