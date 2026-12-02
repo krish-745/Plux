@@ -275,7 +275,9 @@ class _Impl:
         if what == "plan_semester":
             v, plan = w.latest(sid)
             p = w.profile(sid)
-            return {"version": v, "ask": views.semester_ask(w, p, plan), "semesters": plan.get("semesters", {}),
+            plan = views.semester_eligibility(w, p, plan)
+            return {"version": v, "ask": plan.get("ask"),
+                    "semesters": plan.get("semesters", {}), "excluded": plan.get("excluded", {}),
                     "current_semester": p.current_semester}
         if what == "plan_history":
             return {"entries": [{k: e[k] for k in ("version", "who", "what", "why", "status")}

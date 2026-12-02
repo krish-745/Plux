@@ -32,6 +32,11 @@ class Course:
     prereqs: list[str] = field(default_factory=list)
     teaches: dict[str, float] = field(default_factory=dict)  # micro -> coverage depth
 
+    def __post_init__(self) -> None:
+        # The current catalogue uses zero for a course with no CGPA minimum on file.
+        if self.min_cgpa is None:
+            self.min_cgpa = 0.0
+
 
 @dataclass
 class Resource:

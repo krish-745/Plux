@@ -801,6 +801,8 @@ def profile_update(w: World, sid: str, body: ProfileUpdate, offer: bool = True) 
                 p.completed_courses.pop(c)  # an F is not a completed course (ordinance 13.2)
             else:
                 p.completed_courses[c] = round(gp / 10.0, 3)
+        if body.grades:
+            p.simulated_completed_courses = [c for c in p.simulated_completed_courses if c not in body.grades]
         for a, b in body.not_together:
             if a not in w.kg.courses or b not in w.kg.courses:
                 raise HTTPException(422, f"unknown course in {a} / {b}")

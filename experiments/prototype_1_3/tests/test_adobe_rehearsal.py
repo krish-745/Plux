@@ -10,13 +10,14 @@ import pytest
 from fastapi.testclient import TestClient
 from ortools.sat.python import cp_model
 
-from experiments.prototype_1_3 import coverage, macro, transcript_rules
+from experiments.prototype_1_3 import coverage, macro, realdata, transcript_rules
 from experiments.prototype_1_3.event_store import Store
 from experiments.prototype_1_3.graph import KnowledgeGraph
 from experiments.prototype_1_3.orchestrator import Buddy
 from experiments.prototype_1_3.schemas import Calibration, StudentProfile
 from experiments.prototype_1_3.verify import verify_plan
 from prototype.api import admin_edit, engine, explain, main, memory_store, planlog, tools, views
+from prototype.api.engine2 import levers_router
 
 
 SID = "synthetic"
@@ -232,6 +233,109 @@ def test_a3_unknown_allows_ungated_courses(tmp_path, monkeypatch):
     assert plan.get("ask") is None
     with closing(TestClient(main.app)) as client:
         assert client.get(f"/api/students/{SID}/plan/semester").json()["ask"] is None
+
+
+@pytest.mark.parametrize("cgpa_known", [False, True])
+def test_a3_null_minimum_is_ungated(tmp_path, monkeypatch, cgpa_known):
+    world, _ = setup_world(tmp_path, monkeypatch, course_semester=2, minimum=None, cgpa_known=cgpa_known)
+    world.buddy.initial_plan(SID)
+    _, plan = world.latest(SID)
+    assert placed(plan) == {"SYN101": 2}
+    assert "SYN101" not in plan["excluded"] and plan.get("ask") is None
+    assert verify(world, plan) == []
+
+
+@pytest.mark.parametrize("placeholder,admitted", [(0.0, False), (8.5, True)])
+def test_a3_legacy_cgpa_plan_is_projected_without_writing(tmp_path, monkeypatch, placeholder, admitted):
+    world, db_file = setup_world(tmp_path, monkeypatch, course_semester=1, minimum=7.5, cgpa=placeholder)
+    world.buddy.initial_plan(SID)
+    world.store.update_profile(world.profile(SID).model_copy(update={"cgpa_known": False}))
+    before = read_plan(db_file)
+    assert ("SYN101" in placed(before[1])) == admitted
+    assert before[1].get("ask") is None
+    profile = world.profile(SID)
+    monkeypatch.setattr(tools.db, "cursor", Mock(side_effect=AssertionError("offline tool log")))
+    with closing(TestClient(main.app)) as client:
+        response = client.get(f"/api/students/{SID}/plan/semester")
+    assert response.status_code == 200, response.text
+    body = response.json()
+    tool = tools.run(tools.Ctx(w=world, sid=SID), "look_up", {"what": "plan_semester"})
+    assert all(c["code"] != "SYN101" for term in body["semesters"] for c in term["courses"])
+    assert all(term["credits"] == 0 for term in body["semesters"])
+    assert "SYN101" not in placed(tool)
+    reason = "CGPA_UNKNOWN (min_cgpa 7.5)"
+    assert body["excluded"]["SYN101"] == tool["excluded"]["SYN101"] == reason
+    assert body["standing"] == {"level": "unknown"}
+    assert body["coverage"]["limits"] == [
+        {"course": "SYN101", "reason": reason, "topics": ["target"], "needs_cgpa": 7.5, "cgpa": None}
+    ]
+    assert body["ask"] == tool["ask"] == {
+        "field": "cgpa", "question": "I don't have your CGPA yet. Add it?",
+        "courses": [{"course": "SYN101", "min_cgpa": 7.5}],
+    }
+    assert body["version"] == tool["version"] == before[0]
+    assert read_plan(db_file) == before and world.profile(SID) == profile
+
+
+@pytest.mark.parametrize("cgpa_known,cgpa", [(False, 8.5), (True, 7.49), (True, 7.5)])
+def test_a3_offering_lever_preserves_cgpa_rule(tmp_path, monkeypatch, cgpa_known, cgpa):
+    world, db_file = setup_world(tmp_path, monkeypatch, course_semester=2, minimum=7.5,
+                                 cgpa_known=cgpa_known, cgpa=cgpa)
+    world.buddy.initial_plan(SID)
+    before = read_plan(db_file)
+    profile = world.profile(SID)
+    monkeypatch.setattr(levers_router, "world", lambda: world)
+    monkeypatch.setattr(world, "drop", lambda *_: None)
+    monkeypatch.setattr(world, "set_clock", lambda *_: None)
+    with closing(TestClient(main.app)) as client:
+        response = client.post(f"/api/engine2/{SID}/levers/offering", json={"course": "SYN101", "value": 2})
+    assert read_plan(db_file) == before and world.profile(SID) == profile
+    if cgpa_known and cgpa == 7.5:
+        assert response.status_code == 200, response.text
+        assert placed(response.json()["plan"]) == {"SYN101": 2}
+        return
+    assert response.status_code == 409, response.text
+    assert response.json()["error"] == "blocked"
+    detail = response.json()["detail"]
+    reason = "CGPA_BELOW_MIN (7.49 < 7.5)" if cgpa_known else "CGPA_UNKNOWN (min_cgpa 7.5)"
+    assert detail["blocked_by"] == reason and reason in detail["rule_text"]
+    assert detail["nearest"] is None
+    if cgpa_known:
+        assert "ask" not in detail
+    else:
+        assert detail["ask"] == before[1]["ask"]
+
+
+@pytest.mark.parametrize("cgpa_known", [False, True])
+def test_a3_semester_jump_counts_completion_without_a_grade(tmp_path, monkeypatch, cgpa_known):
+    world, _ = setup_world(tmp_path, monkeypatch, course_semester=1, cgpa=8.5, cgpa_known=cgpa_known)
+    world.buddy.initial_plan(SID)
+    assert placed(world.latest(SID)[1]) == {"SYN101": 1}
+    course = world.kg.courses["SYN101"]
+    dependent = type(course)(**{**vars(course), "code": "SYN102", "semester": 2, "prereqs": ["SYN101"]})
+    world.kg.courses[dependent.code] = dependent
+    baseline = world.profile(SID)
+    no_grade = baseline.model_copy(update={"completed_courses": {"SYN101": realdata.UNKNOWN_GRADE}})
+    baseline_prior = world.store.priors(baseline)["target"]
+    monkeypatch.setattr(engine, "_log_admin", lambda *_: None)
+    world.admin_set_profile(SID, {"current_semester": 2})
+    profile = world.profile(SID)
+    timing = transcript_rules.lesson_pct(dependent.code, world.kg, profile)
+    assert timing == transcript_rules.lesson_pct(dependent.code, world.kg, no_grade) == (0, [])
+    lesson = {"items": [{"minutes": 60}]}
+    assert transcript_rules.scale_bundle(lesson, *timing) == lesson
+    assert profile.completed_courses == {"SYN101": realdata.UNKNOWN_GRADE}
+    assert profile.simulated_completed_courses == ["SYN101"]
+    assert world.store.priors(profile) == world.store.priors(no_grade)
+    assert world.store.priors(profile)["target"] == baseline_prior.model_copy(update={"module_completed": True})
+    assert world.store.states(SID) == world.store.priors(no_grade)
+    assert placed(world.latest(SID)[1]) == {"SYN102": 2}
+    assert verify(world, world.latest(SID)[1]) == []
+    assert views.model(world, SID)["completed_courses"] == [{"code": "SYN101", "grade": None, "simulated": True}]
+    with closing(TestClient(main.app)) as client:
+        response = client.post(f"/api/students/{SID}/profile", json={"grades": {"SYN101": 9.0}})
+    assert response.status_code == 200, response.text
+    assert views.model(world, SID)["completed_courses"] == [{"code": "SYN101", "grade": 0.9}]
 
 
 def test_a3_one_relevant_cgpa_ask_is_available_to_plux(tmp_path, monkeypatch):
