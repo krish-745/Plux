@@ -3,10 +3,8 @@
 POST /api/engine2/{sid}/levers/{kind}   {value, ...}  -> the change card and the plan diff, or 409 + blocked shape
 GET  /api/engine2/{sid}/plan-or-blocked               -> the student's current plan, or "no plan yet" with a first step
 
-Every lever is tried on a throwaway copy of the student (the same copy the admin twins use), so the real student's
-plan and clock never move. The same snapshot and the same edit give the same answer (the engine is deterministic).
-No model is involved. The blocked body is 04h section 2: {"error": "blocked", "detail": {blocked_by, rule_text,
-nearest}}. A lever that needs data the prototype does not hold yet answers 503 with the same blocked shape.
+Levers solve against the current snapshot. Only a skill-score edit needs a throwaway copy to replay evidence.
+No model is involved. A lever that needs unpublished data or hits the solver budget answers 503.
 """
 
 from __future__ import annotations
@@ -19,14 +17,14 @@ from pydantic import BaseModel
 
 from experiments.prototype_1_3 import macro
 from experiments.prototype_1_3.orchestrator import PlanInvalid
+from experiments.prototype_1_3.outcomes import blocked_answer, planning_answer
 from prototype.api import admin
 from prototype.api.engine import World, world
 
 router = APIRouter(prefix="/api/engine2", tags=["engine2"])
 
 KINDS = ("study_time", "credits", "offering", "skill_score", "goal")
-CREDITS_NOT_WIRED = ("the credits lever needs the minimum remaining credits and elective slots from the rule table "
-                     "(T033), which the prototype does not hold yet")
+CREDITS_NOT_WIRED = "The minimum remaining credits and elective slots from the T033 rule table are not published."
 STRONG_EVIDENCE = 3  # answers recorded when the source says "stronger evidence" (case 6); one answer otherwise
 
 
@@ -42,21 +40,13 @@ class LeverBody(BaseModel):
     goal: str | None = None  # accepted and ignored: a prototype student always has a goal
 
 
-def blocked_answer(blocked_by: str, rule_text: str, nearest: str | None) -> dict[str, Any]:
-    return {"error": "blocked", "detail": {"blocked_by": blocked_by, "rule_text": rule_text, "nearest": nearest}}
-
-
-def _blocked(body: dict[str, Any]) -> JSONResponse:
-    return JSONResponse(status_code=409, content=body)
+def refusal_response(body: dict) -> JSONResponse:
+    rule = body["detail"]["blocked_by"]
+    return JSONResponse(status_code=503 if rule in ("solver_unknown", "missing_source") else 409, content=body)
 
 
 def planning_blocked(error: macro.RulesInfeasible | macro.PlanningTimeout) -> JSONResponse:
-    if isinstance(error, macro.PlanningTimeout):
-        body = blocked_answer("planning_timeout", "The planner ran out of time. Try again.", None)
-        return JSONResponse(status_code=503, content=body)
-    return _blocked(blocked_answer(
-        ", ".join(error.rules) or "academic_rules", "The academic rules conflict for this request.", None,
-    ))
+    return refusal_response(planning_answer(error))
 
 
 def _known(sid: str) -> World:
@@ -122,59 +112,50 @@ def diff_text(d: dict[str, Any]) -> str:
 # --- the edits, each on a copy ------------------------------------------------------------------------------------
 
 
-def _apply(w: World, cid: str, kind: str, b: LeverBody) -> str:
-    """Make the edit on the copy and return the words for it. Raises PlanInvalid or HTTPException."""
+def _preview(w: World, sid: str, kind: str, b: LeverBody) -> tuple[str, dict]:
     if kind == "study_time":
         _need(kind, value=b.value)
-        scale = float(b.value)
-        if scale <= 0:
-            raise HTTPException(422, "study_time needs a scale above zero")
-        before = w.profile(cid).weekly_hours_available
+        try:
+            scale = float(b.value)
+        except (TypeError, ValueError):
+            scale = float("nan")
+        profile = w.profile(sid)
+        before = profile.weekly_hours_available
         after = round(before * scale, 2)
-        w.admin_set_profile(cid, {"weekly_hours_available": after})
-        return f"study time x{scale:g} ({before:g} to {after:g} hours a week)"
+        return f"study time x{scale:g} ({before:g} to {after:g} hours a week)", w.preview_hours(profile, after)
     if kind == "goal":
         _need(kind, value=b.value)
+        if b.value == []:
+            raise HTTPException(422, "goal needs a goal id")
         gid = b.value[0] if isinstance(b.value, list) else str(b.value)
         if gid not in w.buddy.kg.goals:
             raise HTTPException(422, f"unknown goal {gid}")
-        old = w.profile(cid).goal_id
-        w.command(cid, "change_goal", gid)
-        return f"goal changed from {old} to {gid}"
-    if kind == "skill_score":
-        _need(kind, skill=b.skill, value=b.value)
-        if b.skill not in w.buddy.kg.micro:
-            raise HTTPException(422, f"unknown skill {b.skill}")
-        score = float(b.value)
-        if not 0 <= score <= 1:
-            raise HTTPException(422, "skill_score needs a score between 0 and 1")
-        n = STRONG_EVIDENCE if "stronger" in b.source else 1
-        with w.lock:
-            now = w._at(cid)
-            item = {"id": f"lever-{b.skill}", "activity": "quiz_item", "minutes": 5}
-            events = [w._event(cid, b.skill, item, score * 100.0, 1, 5.0, now + 0.01 * (k + 1)) for k in range(n)]
-            w.set_clock(cid, now + 0.01 * (n + 1))
-            w.buddy.process_events(events)
-        return f"score {score:g} for skill {b.skill}" + (f", {n} answers" if n > 1 else "")
+        old = w.profile(sid).goal_id
+        return f"goal changed from {old} to {gid}", w.buddy.preview_goal(sid, gid)
     if kind == "offering":
         _need(kind, course=b.course, value=b.value)
         sem = int(b.value)
         if b.course not in w.buddy.kg.courses:
             raise HTTPException(422, f"unknown course {b.course}")
-        with w.lock:
-            w._at(cid)
-            out = w.buddy.request_placement(cid, [macro.Request(b.course, sem)])
-        placed = _courses(w.latest(cid)[1]).get(b.course)
-        if placed != sem:
-            mus = list(getattr(out.get("delta"), "mus_conflicts", None) or [])
-            raise _Unplaceable(b.course, sem, placed, mus)
-        return f"{b.course} placed in semester {sem}"
-    raise HTTPException(404, f"unknown lever {kind}; one of {', '.join(KINDS)}")
-
-
-class _Unplaceable(Exception):
-    def __init__(self, course: str, sem: int, now: int | None, mus: list[str]) -> None:
-        self.course, self.sem, self.now, self.mus = course, sem, now, mus
+        return f"{b.course} placed in semester {sem}", w.buddy.preview_placement(sid, [macro.Request(b.course, sem)])
+    _need(kind, skill=b.skill, value=b.value)
+    if b.skill not in w.buddy.kg.micro:
+        raise HTTPException(422, f"unknown skill {b.skill}")
+    score = float(b.value)
+    if not 0 <= score <= 1:
+        raise HTTPException(422, "skill_score needs a score between 0 and 1")
+    n = STRONG_EVIDENCE if "stronger" in b.source else 1
+    cid = admin._copy(w, sid, "lv")
+    try:
+        now = w._at(cid)
+        item = {"id": f"lever-{b.skill}", "activity": "quiz_item", "minutes": 5}
+        events = [w._event(cid, b.skill, item, score * 100.0, 1, 5.0, now + 0.01 * (k + 1)) for k in range(n)]
+        w.set_clock(cid, now + 0.01 * (n + 1))
+        w.buddy.process_events(events)
+        words = f"score {score:g} for skill {b.skill}" + (f", {n} answers" if n > 1 else "")
+        return words, {"plan": w.latest(cid)[1]}
+    finally:
+        admin._drop(w, cid)
 
 
 @router.post("/{sid}/levers/{kind}")
@@ -183,28 +164,22 @@ def pull_lever(sid: str, kind: str, body: LeverBody) -> Any:
         raise HTTPException(404, f"unknown lever {kind}; one of {', '.join(KINDS)}")
     w = _known(sid)
     if kind == "credits":
-        return JSONResponse(status_code=503, content=blocked_answer("missing_source", CREDITS_NOT_WIRED, None))
+        return refusal_response(blocked_answer("missing_source", CREDITS_NOT_WIRED))
     with w.lock:
         before_v, before = w.latest(sid)
-        cid = admin._copy(w, sid, "lv")
+        w._at(sid)
         try:
-            base = w.latest(cid)[1]
-            try:
-                words = _apply(w, cid, kind, body)
-            except (macro.RulesInfeasible, macro.PlanningTimeout) as error:
-                return planning_blocked(error)
-            except PlanInvalid as e:
-                return _blocked(blocked_answer("plan_invalid", str(e)[:300], None))
-            except _Unplaceable as e:
-                why = ", ".join(e.mus) or f"USER_PLACE_{e.course}_S{e.sem}"
-                near = f"{e.course} stays in semester {e.now}" if e.now is not None else None
-                return _blocked(blocked_answer(why, f"{e.course} cannot be placed in semester {e.sem}", near))
-            after_v, after = w.latest(cid)
-            changes = diff_plans(base, after)
-            return {"ok": True, "kind": kind, "card": f"Edit: {words}. Plan: {diff_text(changes)}.",
-                    "changes": changes, "version_from": before_v, "plan": after, "week": after.get("week", {})}
-        finally:
-            admin._drop(w, cid)
+            words, outcome = _preview(w, sid, kind, body)
+        except (macro.RulesInfeasible, macro.PlanningTimeout) as error:
+            return planning_blocked(error)
+        except PlanInvalid:
+            return refusal_response(blocked_answer("plan_invalid", "The proposed plan failed verification."))
+        if "error" in outcome:
+            return refusal_response(outcome)
+        after = outcome["plan"]
+        changes = diff_plans(before, after)
+        return {"ok": True, "kind": kind, "card": f"Edit: {words}. Plan: {diff_text(changes)}.",
+                "changes": changes, "version_from": before_v, "plan": after, "week": after.get("week", {})}
 
 
 @router.get("/{sid}/plan-or-blocked")
