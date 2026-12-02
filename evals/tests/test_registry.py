@@ -1,3 +1,4 @@
+from dataclasses import replace
 import json
 import sys
 
@@ -121,3 +122,11 @@ def test_planted_not_implemented_turns_the_command_red(monkeypatch, tmp_path):
     assert registry.run(command="lab", selected=None, out=tmp_path) == 1
     assert (tmp_path / "latest.json").exists() or list(tmp_path.rglob("bundle.json"))
     assert registry.aggregate(_bundle(tmp_path)["gates"]) is False
+
+
+def test_real_metamorphic_not_implemented_lever_turns_lab_red(monkeypatch, tmp_path):
+    real = registry.REGISTRY["metamorphic"]
+    fake = {"status": "PASS", "levers": {"lever": {
+        "status": "PASS", "lever": "Example", "passed": 1, "applicable": 1, "not_implemented": 1, "skipped": 0}}}
+    monkeypatch.setitem(registry.REGISTRY, "metamorphic", replace(real, run=lambda: fake))
+    assert registry.run(command="lab", selected=["metamorphic"], out=tmp_path) == 1

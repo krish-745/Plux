@@ -61,3 +61,14 @@ def test_fixture_guard_and_frozen_input(monkeypatch):
     frozen = freeze.snapshot()
     monkeypatch.setattr(freeze, "snapshot", lambda: {**frozen, freeze.CASES: "changed"})
     assert freeze.main(["--check"]) == 1
+
+
+def test_named_profile_file_names_are_redacted(monkeypatch, tmp_path):
+    from evals import bundle
+
+    d = tmp_path / "evals" / "students" / "named"
+    d.mkdir(parents=True)
+    (d / "someone.yaml").write_text("x: 1", encoding="utf-8")
+    monkeypatch.setattr(bundle, "ROOT", tmp_path)
+    out = bundle.fixture_hashes(("evals/students/named/*.yaml",))
+    assert "someone" not in str(out) and out[0]["sha256"]
