@@ -6,7 +6,7 @@ stream: 6
 feeds: [2, 6]
 links: [T010, D009, E8]
 updated: 2026-12-02
-status: done, decision open (no team-marked answers yet; "right band" is the band each answer was written for)
+status: done, decided 2 Dec by the tech lead: code only (E8 stands); see "Decision" at the end
 ---
 # I-604: M1, open-answer grading. The code recipe is perfectly stable but marks correct answers in other words as near zero. Model ticks plus a code score is the best trade
 
@@ -71,3 +71,10 @@ band the answer was written for: high ≥ 0.7, mid 0.35 to 0.7, low < 0.35.
 
 **What changes in D009.** This needs the tech lead's call, because it changes E8. Until then, EXP M1 is recorded as
 "code recipe stable but fails reworded answers; rubric ticks + code score proposed" (DECISIONS §6, 2 Dec).
+
+**Decision (tech lead, 2 Dec).** Code only: E8 stands, and no model takes part in grading. The rubric option was
+weighed and not taken. What follows for the recipe, since it now carries grading alone:
+- more accepted phrasings for each required point, so a student who explains in their own words isn't marked near
+  zero;
+- the stuffing cap below the low band (for example 0.3);
+- agreement with 20 to 30 team-marked answers per kind, as 04i §6 plans, before the weights are frozen.
