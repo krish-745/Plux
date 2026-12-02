@@ -24,8 +24,12 @@ from bank.families.quick_systems.gen import FAMILY as SYSTEMS
 from kg import load_pg
 from kg.release import g1, g3_serving_quarantine
 
-# chunked families (bank v41+): each bank/out/quick_v4N_cNN.jsonl is one family named after its file
-CHUNKED = tuple(sorted(p.stem for p in (Path(__file__).resolve().parents[1] / "out").glob("quick_v4[0-9]_c[0-9][0-9].jsonl")))
+# Mixed non-CS chunks are selected separately after routing each item to its graph.
+CHUNKED = tuple(sorted(
+    path.stem
+    for path in (Path(__file__).resolve().parents[1] / "out").glob("quick_*_c[0-9][0-9].jsonl")
+    if not is_noncs_quick_family(path.stem)
+))
 FAMILIES = (ALGORITHMS, GRAPH_TERMINOLOGY, ML, MODEL_OPS, SYSTEMS, *CHUNKED)
 TABLES = {
     "kg_nodes": "nodes", "kg_questions": "questions", "kg_answers": "answers",
