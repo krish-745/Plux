@@ -14,10 +14,10 @@ from experiments.prototype_1_3.schemas import EvidenceEvent, SkillKTState
 
 TABLES_SQL = """
 CREATE TABLE review_log (student_id TEXT NOT NULL, event_id INTEGER NOT NULL, topic TEXT NOT NULL, item_id TEXT,
-                         day REAL NOT NULL, outcome TEXT NOT NULL, elapsed_days REAL NOT NULL, due_day REAL NOT NULL,
+                         day DOUBLE PRECISION NOT NULL, outcome TEXT NOT NULL, elapsed_days REAL NOT NULL, due_day DOUBLE PRECISION NOT NULL,
                          step_before INTEGER NOT NULL, step_after INTEGER NOT NULL, PRIMARY KEY (student_id, event_id));
 CREATE TABLE weak_to_checked (student_id TEXT NOT NULL, topic TEXT NOT NULL, weak_event_id INTEGER NOT NULL,
-                              weak_day REAL NOT NULL, checked_event_id INTEGER, checked_day REAL,
+                              weak_day DOUBLE PRECISION NOT NULL, checked_event_id INTEGER, checked_day DOUBLE PRECISION,
                               PRIMARY KEY (student_id, weak_event_id));
 """
 LOG_TABLES = ("review_log", "weak_to_checked")
@@ -54,11 +54,16 @@ class WeakToChecked(BaseModel):
 
 def review_queue(store, student_id: str, day: float) -> list[ReviewItem]:
     """Proven topics whose ladder day has come, soonest due first, ties by topic. Empty without a ladder."""
+    return due_reviews(store.states(student_id), day)
+
+
+def due_reviews(states: dict[str, SkillKTState], day: float) -> list[ReviewItem]:
+    """The one source of "what is due": the plan (micro.py) and the queue both call this."""
     if not settings.ACTIVE["review_ladder"]:
         return []
     items = [
         ReviewItem(topic=k, due_day=s.next_review_day, step=s.review_k, overdue_days=day - s.next_review_day)
-        for k, s in store.states(student_id).items()
+        for k, s in states.items()
         if s.proficiency_demonstrated and s.next_review_day is not None and s.next_review_day <= day
     ]
     return sorted(items, key=lambda i: (i.due_day, i.topic))
@@ -76,14 +81,16 @@ def record(db, e: EvidenceEvent, prev: SkillKTState, new: SkillKTState) -> None:
             due = prev.next_review_day
             started = due - ladder[min(prev.review_k, len(ladder) - 1)]
             passed = new.proficiency_demonstrated
+            db.execute("DELETE FROM review_log WHERE student_id=? AND event_id=?", (e.student_id, e.event_id))
             db.execute(
-                "INSERT OR REPLACE INTO review_log VALUES (?,?,?,?,?,?,?,?,?,?)",
+                "INSERT INTO review_log VALUES (?,?,?,?,?,?,?,?,?,?)",
                 (e.student_id, e.event_id, e.node_id, e.item_id, day, "pass" if passed else "fail",
                  day - started, due, prev.review_k, new.review_k),
             )
     if prev.proficiency_demonstrated and not new.proficiency_demonstrated:
+        db.execute("DELETE FROM weak_to_checked WHERE student_id=? AND weak_event_id=?", (e.student_id, e.event_id))
         db.execute(
-            "INSERT OR REPLACE INTO weak_to_checked (student_id, topic, weak_event_id, weak_day) VALUES (?,?,?,?)",
+            "INSERT INTO weak_to_checked (student_id, topic, weak_event_id, weak_day) VALUES (?,?,?,?)",
             (e.student_id, e.node_id, e.event_id, day),
         )
     elif new.proficiency_demonstrated and not prev.proficiency_demonstrated:

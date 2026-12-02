@@ -17,6 +17,7 @@ import threading
 from contextlib import ExitStack
 from pathlib import Path
 
+from experiments.prototype_1_3 import daily_review
 from experiments.prototype_1_3 import kt_variants as V
 from experiments.prototype_1_3 import realdata as R
 from experiments.prototype_1_3 import settings as engine_settings
@@ -48,7 +49,7 @@ CREATE TABLE plan_versions (student_id text, version int, trigger text, trigger_
                             plan_json text NOT NULL, delta_json text, rowid bigserial UNIQUE,
                             PRIMARY KEY (student_id, version));
 CREATE TABLE admin_log (id bigserial PRIMARY KEY, action text NOT NULL, payload_json text NOT NULL);
-"""
+""" + daily_review.TABLES_SQL  # T137: the review log and weak-to-checked
 
 
 class P1Store(Store):
@@ -127,19 +128,24 @@ class P1Store(Store):
 
         return flags.held_questions(sid)
 
-    def _rebuild(self, sid: str, skip: set[str]) -> dict:
+    def _rebuild(self, sid: str, skip: set[str], log: bool = False) -> dict:
         states = self.priors(self.profile(sid))
+        if log:
+            daily_review.clear(self.db, sid)  # T137: the review log is rebuilt from the same events
         for e in self.events(sid):
             if skip and kg_read.question_id(e.item_id) in skip:
                 continue
-            states[e.node_id] = self._apply(states[e.node_id], e, self.calib)
+            prev = states[e.node_id]
+            states[e.node_id] = self._apply(prev, e, self.calib)
+            if log:
+                daily_review.record(self.db, e, prev, states[e.node_id])
         return states
 
     def replay(self, student_id: str) -> dict:
         """The engine's replay, minus held answers, plus one guard: a topic with a held answer is Proven only if it
         is Proven with the held answers counted too, so flagging a miss can't earn proof."""
         held = self._held(student_id)
-        states = self._rebuild(student_id, held)
+        states = self._rebuild(student_id, held, log=True)
         if held:
             full = self._rebuild(student_id, set())
             for t in {e.node_id for e in self.events(student_id) if kg_read.question_id(e.item_id) in held}:
