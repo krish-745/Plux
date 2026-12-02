@@ -9,7 +9,7 @@ def test_levels_route_lists_units_with_what_the_goal_asks(client):
     client.post("/api/admin/reset")
     events_v2.clear("S026")
     client.post("/api/students/S026/goal", json={"goal_id": "GOAL_SDE"})
-    r = client.get("/api/engine2/S026/levels")
+    r = client.get("/api/admin/engine2/S026/levels")
     assert r.status_code == 200
     body = r.json()
     assert body["units"] and "advanced rule" in body["untested"]
@@ -29,7 +29,7 @@ def test_two_answers_right_show_beginner_only_when_both_are_passes(client):
     r = client.post(f"/api/students/S026/blocks/{topic}/answers", json={"answers": [
         {"item_id": q["item_id"], "response": 0 if q["format"] != "msq" else [0], "seconds": 20} for q in qs]}).json()
     rights = sum(1 for x in r["results"] if x["correct"])
-    unit = next(u for u in client.get("/api/engine2/S026/levels").json()["units"] if u["topic"] == topic)
+    unit = next(u for u in client.get("/api/admin/engine2/S026/levels").json()["units"] if u["topic"] == topic)
     if rights == 2:
         assert unit["level"] in {"beginner", "intermediate", "advanced"}
     else:
@@ -37,5 +37,5 @@ def test_two_answers_right_show_beginner_only_when_both_are_passes(client):
 
 
 def test_unknown_student_is_404(client):
-    assert client.get("/api/engine2/NOPE/levels").status_code == 404
-    assert client.get("/api/engine2/NOPE/evidence").status_code == 404
+    assert client.get("/api/admin/engine2/NOPE/levels").status_code == 404
+    assert client.get("/api/admin/engine2/NOPE/evidence").status_code == 404

@@ -128,17 +128,17 @@ app.include_router(behaviour.router)  # p1.1 C2
 app.include_router(strength.router)  # B3 S2
 app.include_router(feedback.router)  # B3 S5
 app.include_router(flags.router)  # B3 S6 (the flag route moved here)
+admin.router.include_router(levels_router.router)  # R-024 and R-031 lab reads
+admin.router.include_router(engine2_router)  # T052 shadow reads
 app.include_router(admin.router)  # p1.1 C1: the /admin console
 app.include_router(ground_router)  # T051 (tech-1): /api/ground for the eval lab; the agent calls kb.ground in-process
 app.include_router(timemachine.router)  # p1.1 D1: /api/admin/time
 app.include_router(livesim.router)  # live journey: simulated weeks on the real student
 app.include_router(gate_mock.router)  # R-368: opt-in GATE draft session
 app.include_router(quant_mock.router)  # R-363: compound Quant practice test
-app.include_router(levels_router.router)  # R-024 levels, R-031 evidence view
 app.include_router(loop_router.router)  # R-020 rapid fire, R-022 fit band
 app.include_router(digest.router)  # p1.1 C1: admin summaries, worded by a cheap model, checked by code
 app.include_router(lab.router)  # 6.4: the tech lead's test lab at /lab
-app.include_router(engine2_router)  # T052: read-only shadow routes
 app.include_router(levers_router.router)  # T056: the Adobe-case levers and the blocked answer
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
