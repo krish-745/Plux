@@ -516,3 +516,21 @@ On Docker's containerd store, `docker image ls` adds the compressed layers to th
 **Open**
 - The voice is English only.
 - The CPU cost is on our server: one line at a time per voice. With several students at once, a line waits up to 5 s and then shows as captions.
+
+**Trimmed to the final pick (2026-12-03, later).** The judged build is Parakeet in the browser and Supertonic 3 on the server, so the images now carry only what those two use:
+
+| Cut | Where | Saved, unpacked |
+| --- | --- | --- |
+| scipy: Supertonic's 44.1 kHz to 24 kHz resampling is now an FFT in numpy (`_resample`, tested on a 440 Hz tone) | tts image | 0.14 GB |
+| Transformers.js's runtime (`public/speech/ort/`): lean has no Whisper, Moonshine or browser voice | web image | 0.02 GB |
+| The hands-free detector's unused runtimes (jsep, jspi, asyncify) and the old Silero model: MicVAD loads only `onnxruntime-web/wasm` and model v5 | web image | 0.07 GB |
+
+| Image | Unpacked | `docker image ls` |
+| --- | --- | --- |
+| web (lean) | 1.07 GB | 1.69 GB |
+| tts (Supertonic only) | 0.69 GB | 1.18 GB |
+| api | 0.98 GB | 1.30 GB |
+| db, adminer | 0.59 GB | 0.84 GB |
+| **Stack** | **3.33 GB** | **5.01 GB** |
+
+The voice is unchanged: first sound 0.40 to 0.56 s at 5 steps, 554 MB of RAM. Speech alone (Parakeet's files and the tts image) is now about 1.35 GB unpacked. By the `docker image ls` reading the stack is still 0.01 GB over 5 GB; nothing speech-related is left to cut, so the next saving would be outside speech (adminer, 0.17 GB, is a dev tool).

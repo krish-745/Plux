@@ -69,12 +69,15 @@ def sentences(text: str) -> list[str]:
 
 
 def _resample(x: np.ndarray, src: int, dst: int = RATE) -> np.ndarray:
-    if src == dst:
+    """One sentence at a time, by FFT (what scipy.signal.resample does): drop the bins above the new Nyquist, then
+    invert at the new length. numpy only, so the image carries no scipy (0.15 GB, 3 Dec)."""
+    if src == dst or not len(x):
         return x
-    from scipy.signal import resample_poly
-
-    g = np.gcd(src, dst)
-    return resample_poly(x, dst // g, src // g).astype(np.float32)
+    n = len(x)
+    m = max(1, round(n * dst / src))
+    X = np.fft.rfft(x.astype(np.float64))
+    keep = min(len(X), m // 2 + 1)
+    return (np.fft.irfft(X[:keep], m) * (m / n)).astype(np.float32)
 
 
 # ---------------- Supertonic 3 ----------------

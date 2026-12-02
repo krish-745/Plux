@@ -13,7 +13,9 @@ os.environ["TTS_FAKE"] = "1"
 from fastapi.testclient import TestClient  # noqa: E402
 
 import app  # noqa: E402
-from engines import sentences  # noqa: E402
+import numpy as np  # noqa: E402
+
+from engines import _resample, sentences  # noqa: E402
 
 client = TestClient(app.app)
 
@@ -49,3 +51,12 @@ def test_a_long_sentence_with_no_stop_is_cut_at_a_space():
     words = " ".join(["word"] * 60)  # 299 characters, no punctuation
     out = sentences(words)
     assert len(out) >= 2 and all(len(s) <= 160 for s in out) and " ".join(out) == words
+
+
+def test_supertonic_audio_is_resampled_to_24k_without_scipy():
+    t = np.arange(44100) / 44100
+    y = _resample(np.sin(2 * np.pi * 440 * t).astype(np.float32), 44100)  # one second of A4
+    assert y.dtype == np.float32 and len(y) == 24000
+    peak = np.argmax(np.abs(np.fft.rfft(y)))  # 1 Hz bins over one second
+    assert peak == 440 and 0.9 < np.abs(y).max() < 1.1
+    assert len(_resample(np.zeros(0, np.float32), 44100)) == 0
