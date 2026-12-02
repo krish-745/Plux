@@ -37,7 +37,9 @@ def test_why_is_this_next_carries_the_topics_notes_and_sources(client, monkeypat
     professor.handle(w, t)
     assert t.facts["notes"] == ["MARKER note text"]
     assert t.sources == MARKER["sources"]
-    assert asked and professor.topic_name(step["topic"]).lower() in asked[0].lower()
+    # the search asks about the topic the answer is about: the next step, or a topic the message named
+    about = (t.facts.get("topic") or {}).get("id") or (t.facts.get("next_step") or {}).get("topic")
+    assert asked and about and professor.topic_name(about).lower() in asked[0].lower()
 
 
 def test_why_notes_never_breaks_the_answer(client, monkeypatch):
