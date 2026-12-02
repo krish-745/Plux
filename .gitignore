@@ -27,3 +27,7 @@ kg/*.pdf
 
 # private source manifests: real institute-named hosts and snapshots (brain constraints.data.institute)
 docs/sources/private/
+
+# new-data audit (Dec 2026): the 10 GB zip, its extract, the unused-file links and the reports: never commit
+Data_*.zip
+New Data Audit/
