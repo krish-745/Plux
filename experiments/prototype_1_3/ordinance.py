@@ -34,6 +34,10 @@ THIRD_YEAR_FIRST_SEM = 5
 # 13.1-13.2: grade points; DD (4) is the lowest pass, F (0) means not completed (I and X are transitional, 13.3)
 PASS_GRADE_POINT = 4
 
+# 8.4(c): from semester 5, a CPI of at least 8.0 may be allowed one extra course (needs the Dean's approval)
+OVERLOAD_FROM_SEM = 5
+OVERLOAD_MIN_CPI = 8.0
+
 # --- known, not enforced (each needs a call from the leads or data the graph lacks; see the handoff) ---
 # 12.1(a): a CPI under 5.0 at the end of a semester ends the programme unless DAPC recommends and IAPC approves;
 # two such semesters in a row may end it. 19.1(c): the degree needs a CPI of 5.00 or more.
@@ -42,9 +46,6 @@ MAX_CONSECUTIVE_LOW_CPI_SEMS = 2
 # How close to the line a student is warned. 12.1(a) sets the line, not a margin: 0.5 is this experiment's own choice
 # and needs the leads' yes. "Within 0.5 of 5.0" is a CPI under 5.5.
 WATCH_MARGIN = 0.5
-# 8.4(c): from semester 5, a CPI of at least 8.0 may be allowed one extra course (needs the Dean's approval)
-OVERLOAD_FROM_SEM = 5
-OVERLOAD_MIN_CPI = 8.0
 # 10.1: eight semesters normally, twelve consecutive at most
 NORMAL_SEMESTERS = 8
 MAX_SEMESTERS = 12
@@ -75,8 +76,30 @@ MAX_UNSANCTIONED_ABSENT_WEEKS = 6
 def real_rules() -> dict:
     """The rules the planner and the verifier enforce, in graph credits."""
     return {
+        "course_overload": True,
         "max_total_credits_per_sem": to_graph_credits(MAX_CREDITS_PER_SEM),
         "max_contact_hours_per_sem": float(MAX_CONTACT_HOURS_PER_SEM),
+    }
+
+
+def overload_status(profile, semester: int) -> dict:
+    """Section 8.4(c). Use the current transcript only for the current semester."""
+    approved = profile.approved_overloads.get(semester)
+    if semester < OVERLOAD_FROM_SEM:
+        status = "ineligible_semester"
+    elif semester == profile.current_semester and profile.cgpa_known and profile.cgpa < OVERLOAD_MIN_CPI:
+        status = "ineligible_cpi"
+    elif approved:
+        status = "approved"
+    elif semester != profile.current_semester or not profile.cgpa_known:
+        status = "cpi_required"
+    else:
+        status = "eligible_to_apply"
+    return {
+        "semester": semester, "status": status, "approved_course": approved if status == "approved" else None,
+        "max_extra_courses": 1, "clause": "8.4(c)",
+        "apply_through": ["Faculty Advisor", "Head of Department"],
+        "approval_authority": "Dean/Associate Dean (Academic)",
     }
 
 

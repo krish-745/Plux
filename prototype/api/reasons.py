@@ -21,7 +21,7 @@ TRIGGERS: dict[str, tuple[str, str, str]] = {
     "T1_FAST_FORWARD_SKIP": ("already_known", "you showed you already know it",
                              "You got these right fast, so we've stopped asking for more on this topic."),
     "T2_MICRO_STRUGGLE": ("hard_going", "these answers were hard going",
-                          "A few answers on this topic didn't land, so the plan adds a step back to make it easier."),
+                          "A few answers across this course didn't land, so the plan adds a step back to make it easier."),
     "T3_COMPLETED_UNVERIFIED": ("not_checked_yet", "a course is done but the skill isn't checked yet",
                                 "You've finished a course on this, but we haven't checked the skill yet. "
                                 "A short check will count it."),
@@ -50,7 +50,7 @@ BLOCK_WHY: dict[str, tuple[str, str]] = {  # code -> (short words, sentence)
     "REMEDIATION": ("a step back to make this easier", "A step back: it's something an earlier answer needed."),
     "BRIDGE_VERIFY": ("a quick check on something you've done",
                       "You've done a course on this. A quick check will count it."),
-    "REVIEW": ("a review, so it sticks", "A short review, so it stays with you."),
+    "REVIEW": ("review due, fresh question", "Review due. One fresh question checks it still holds and keeps it proven."),
     "OPTION_A": ("closing a gap you chose to close", "You chose to close this gap, so it's in your week."),
 }
 _REMEDIATE = ("a step back to make this easier", "A step back to make a harder topic easier.")

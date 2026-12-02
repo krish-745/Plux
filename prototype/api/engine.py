@@ -1,8 +1,10 @@
-"""The seam over tech-2's engine (experiments/prototype_1_3, unchanged): one Buddy, one Store, one clock per student.
+"""The seam over tech-2's engine (experiments/prototype_1_3: 2.5's copy plus tech-2's 5.1 commits up to 967ccc89, i.e.
+the i502 preset, per-course wheel-spin, compulsory courses and backlog recovery): one Buddy, one Store, one clock per
+student.
 
 Everything here mirrors how the engine's own runs drive it (full_run.py, real_run.py):
 - the world is real_run.make_world() on the CSE graph, with belief variant V7 installed for the process;
-- the D017 preset (proof rule, wheel-spin, review ladder, one re-plan per block);
+- the preset from P1_PRESET, i502 by default (D017's picks plus I-502 #3, #4, #7);
 - answers become EvidenceEvents the way real_run.run_student builds them.
 The Buddy is built with llm=None, so a re-plan never waits on a model (NFR-01). The model words the change later,
 in explain.py, through the LiteLLM wrapper.
@@ -51,6 +53,14 @@ class _ThreadConn:
         return getattr(self._conn(), name)
 
 
+def _p2_unproven(p2: dict | None) -> dict | None:
+    """The held-answer guard under P1_BELIEF=p2: the topic's prototype 2 state goes back to practising too, or the
+    planner's view would read it as proven again."""
+    if not p2:
+        return p2
+    return {**p2, "status": "practising", "due_at": None}
+
+
 class P1Store(Store):
     """The engine's Store drops its tables whenever it is built. Keep them when the file already has a run,
     so a restart doesn't wipe the students' history. reset_all() still drops and rebuilds, as the engine means."""
@@ -60,6 +70,8 @@ class P1Store(Store):
         self._raw_cache: dict[str, tuple] = {}
         self._plan_cache: dict[str, tuple] = {}
         self._keep = True
+        self._belief = get_p1_settings().belief  # p2: prototype 2 drives mastery, Proven and due (mastery_p2.py)
+        self._rebuilding: dict[str, dict] = {}  # sid -> the states a replay is building, for p2's starting guess
         super().__init__(kg, calib, path)
         self._keep = False
         self.db.close()
@@ -103,7 +115,14 @@ class P1Store(Store):
         hit = self._plan_cache.get(student_id)
         if hit is None or hit[0] != key:
             raw = self.states(student_id)
-            hit = (key, {k: kt.project_state_at(v, self.now_days, self.calib) for k, v in raw.items()})
+            if self._belief == "p2":
+                from prototype.api import mastery_p2
+
+                b = mastery_p2.bridge()
+                hit = (key, {k: b.project(v, self.now_days) if v.p2 else kt.project_state_at(v, self.now_days, self.calib)
+                             for k, v in raw.items()})
+            else:
+                hit = (key, {k: kt.project_state_at(v, self.now_days, self.calib) for k, v in raw.items()})
             self._plan_cache[student_id] = hit
         return dict(hit[1])
 
@@ -116,11 +135,29 @@ class P1Store(Store):
 
     def _rebuild(self, sid: str, skip: set[str]) -> dict:
         states = self.priors(self.profile(sid))
-        for e in self.events(sid):
-            if skip and kg_read.question_id(e.item_id) in skip:
-                continue
-            states[e.node_id] = self._apply(states[e.node_id], e, self.calib)
+        self._rebuilding[sid] = states
+        try:
+            for e in self.events(sid):
+                if skip and kg_read.question_id(e.item_id) in skip:
+                    continue
+                states[e.node_id] = self._apply(states[e.node_id], e, self.calib)
+        finally:
+            self._rebuilding.pop(sid, None)
         return states
+
+    def _apply(self, state, e, calib):
+        """Every belief change, live or replayed. Under P1_BELIEF=p2 prototype 2 fills mastery, Proven and due after
+        prototype 1's own update (mastery_p2.py); otherwise this is the engine's update unchanged."""
+        new = Store._apply(state, e, calib)
+        if self._belief != "p2":
+            return new
+        from prototype.api import mastery_p2
+
+        sid = e.student_id
+        others = self._rebuilding.get(sid)
+        if others is None:
+            others = self.states(sid)
+        return mastery_p2.bridge().apply(state, new, e, self.profile(sid), others)
 
     def replay(self, student_id: str) -> dict:
         """The engine's replay, minus held answers, plus one guard: a topic with a held answer is Proven only if it
@@ -132,13 +169,18 @@ class P1Store(Store):
             for t in {e.node_id for e in self.events(student_id) if kg_read.question_id(e.item_id) in held}:
                 if states[t].proficiency_demonstrated and not full[t].proficiency_demonstrated:
                     states[t] = states[t].model_copy(
-                        update={"proficiency_demonstrated": False, "next_review_day": None, "review_k": 0})
+                        update={"proficiency_demonstrated": False, "next_review_day": None, "review_k": 0,
+                                "p2": _p2_unproven(states[t].p2)})
         self._write_states(student_id, states)
         self.db.commit()
         return states
 
     def append_event(self, e):
         e, prev, new = super().append_event(e)
+        if self._belief == "p2":
+            from prototype.api import mastery_p2
+
+            mastery_p2.bridge().log(e)  # live answers only: the nightly p2 jobs learn from this log
         if self._held(e.student_id):  # a held answer must not move beliefs; rebuild so the next answer builds on that
             new = self.replay(e.student_id)[e.node_id]
         return e, prev, new
@@ -287,6 +329,10 @@ class World:
         self.kg = self.buddy.kg
         index_resources(self.kg)  # V8 latency
         db.reset_p1_tables()
+        if self.store._belief == "p2":
+            from prototype.api import mastery_p2
+
+            mastery_p2.bridge().forget_all()  # every timeline restarts at day 0: its old p2 log would replay out of order
         self._event_id = 0
         for sid in self.seed_ids:
             self.set_clock(sid, 0.0)

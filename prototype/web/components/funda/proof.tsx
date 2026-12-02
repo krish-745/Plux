@@ -14,14 +14,14 @@ export const PROOF: Record<ProofState, { label: string; hint: string; icon: type
   },
   practising: {
     label: "Practising",
-    hint: "You've answered checks; the bar for proof isn't met yet.",
+    hint: "Working toward proof. A proven topic also returns here if a review doesn't hold.",
     icon: CircleDotIcon,
     cls: "text-proof-practising",
   },
-  proven: { label: "Proven", hint: "Your answers meet the bar for proof.", icon: CircleCheckIcon, cls: "text-proof-proven" },
+  proven: { label: "Proven", hint: "Your answers met the bar. It stays proven until its next review is due.", icon: CircleCheckIcon, cls: "text-proof-proven" },
   review_due: {
     label: "Review due",
-    hint: "Proven before; it's time to check it still holds.",
+    hint: "Still proven. Time for a fresh question: pass to keep it proven, or it returns to Practising.",
     icon: RotateCcwIcon,
     cls: "text-proof-review",
   },

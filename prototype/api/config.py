@@ -46,7 +46,8 @@ class P1Settings:
     students: tuple[str, ...]  # empty: every profile in students_dir
     students_dir: Path
     onboarding_v: int  # 1: claims set the prior, questions by rising difficulty; 2: grades set the prior, mid-chain questions
-    kg_from_pg: bool  # the planner reads the graph from Postgres (pg_graph.py); off falls back to stream 4 files on disk
+    belief: str = "p2"  # p1: the engine's own belief (V7); p2: tech-2's prototype 2 (IRT + FSRS-6) drives mastery, Proven, due
+    kg_from_pg: bool = True  # the planner reads the graph from Postgres (pg_graph.py); off falls back to stream 4 files on disk
 
 
 def get_p1_settings() -> P1Settings:
@@ -59,12 +60,13 @@ def get_p1_settings() -> P1Settings:
         llm_max_tokens=int(env("LLM_MAX_TOKENS", "700")),
         llm_reasoning_effort=env("LLM_REASONING_EFFORT") or None,
         llm_send_temperature=env("LLM_SEND_TEMPERATURE", "") not in ("", "0", "false", "False"),
-        preset=env("P1_PRESET", "d017"),
+        preset=env("P1_PRESET", "i502"),  # tech-2 I-502: due-only review changes, fresh review questions, per-course wheel-spin
         # the seed: all 63 synthetic profiles in git (PS section 4 asks for 50 to 100 or more); P1_STUDENTS narrows it
         students=tuple(s for s in env("P1_STUDENTS", "").split(",") if s),
         students_dir=Path(env("P1_STUDENTS_DIR", str(ROOT / "evals" / "students"))),
         onboarding_v=2 if env("P1_ONBOARDING_V", "1") == "2" else 1,  # stays 1 until v2 beats v1 on E1 (I-p11-onboarding-v2)
         kg_from_pg=env("P1_KG_FROM_PG", "1") not in ("", "0", "false", "False"),
+        belief="p1" if env("P1_BELIEF", "p2") == "p1" else "p2",  # p2 since 2026-12-02 (63-student before/after)
     )
 
 

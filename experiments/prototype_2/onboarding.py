@@ -1,0 +1,153 @@
+"""Stage A of onboarding, end to end up to the first plan's input (ONBOARDING.md 1, 2, 3, 7).
+
+    ob = Onboarding(engine)
+    ob.save_facts(student, at, programme="cse", year=2, semester=3, goals=[("goal_software_engineer", True)],
+                  claims={"CSX02": "confident"}, grades=[...], hours_per_week=8)
+    pick = ob.next_question(student, at)                  # None when the check is over
+    ob.answer(student, pick.question_id, correct=True, at=at, time_spent_s=40)
+    ob.answer(student, q, correct=False, at=at, not_covered=True)   # "I haven't covered this"
+    maps = ob.skill_maps(student, at)                    # one per goal: Proven, Probably known, Ready, Locked
+    ob.reveal(maps)                                       # "You're N skills from Software engineer"
+
+Everything saved is a raw fact with its source and when we learned it; answers take the normal answer path.
+"""
+
+from __future__ import annotations
+
+import itertools
+from dataclasses import dataclass
+from datetime import datetime
+
+from experiments.prototype_2 import store
+from experiments.prototype_2.diagnostic import Diagnostic, Pick, Status
+from experiments.prototype_2.engine import Engine, View, utc
+from experiments.prototype_2.evidence import AnswerEvent
+from experiments.prototype_2.mastery import DUE, PROVEN
+from experiments.prototype_2.prior import CourseGrade
+
+PROVEN_G, KNOWN_G, READY_G, LOCKED_G = "proven", "probably_known", "ready", "locked"
+GROUPS = (PROVEN_G, KNOWN_G, READY_G, LOCKED_G)
+
+
+@dataclass(frozen=True)
+class Entry:
+    skill_id: str
+    group: str
+    weight: float
+    view: View
+    waiting_on: tuple[str, ...] = ()  # for Locked: the prerequisites not yet known
+
+
+@dataclass(frozen=True)
+class SkillMap:
+    goal_id: str
+    goal_name: str
+    mapped: bool  # False: the goal has no skill map in the graph yet
+    entries: tuple[Entry, ...]
+
+    def group(self, name: str) -> tuple[Entry, ...]:
+        return tuple(e for e in self.entries if e.group == name)
+
+    @property
+    def to_go(self) -> int:
+        """Skills between the student and the goal: Ready plus Locked (ONBOARDING.md 7.1)."""
+        return sum(e.group in (READY_G, LOCKED_G) for e in self.entries)
+
+
+class Onboarding:
+    def __init__(self, engine: Engine):
+        self.eng = engine
+        self.diag = Diagnostic(engine)
+        self._ids = itertools.count()
+
+    # -- Stage A facts (2) -----------------------------------------------------------------------------------------
+
+    def save_facts(self, student: str, at: datetime, *, programme: str | None = None, year: int | None = None,
+                   semester: int | None = None, not_passed: list[str] | None = None,
+                   goals: list[tuple[str, bool]] | None = None, claims: dict[str, str] | None = None,
+                   grades: list[CourseGrade] | None = None, grade_source: str = "you_said",
+                   hours_per_week: float | None = None, session_minutes: float | None = None,
+                   constraints: dict | None = None) -> None:
+        """Save what the student told us, each fact stamped `at` with its source. Fields left None are not touched."""
+        at = utc(at)
+        conn = self.eng.conn
+        known = set(self.eng.kg.goals())
+        with conn.transaction():
+            store.ensure_student(conn, student)
+            if any(x is not None for x in (programme, year, semester, not_passed, hours_per_week, session_minutes,
+                                           constraints)):
+                store.set_profile(conn, student, at, programme, year, semester, not_passed, hours_per_week,
+                                  session_minutes, constraints)
+            for goal_id, leading in goals or []:
+                if goal_id not in known:
+                    raise KeyError(f"unknown goal {goal_id!r}; the graph has {sorted(known)}")
+                store.set_goal(conn, student, goal_id, at, leading)
+            for target, level in sorted((claims or {}).items()):
+                store.set_claim(conn, student, target, level, at)
+            if grades:
+                store.set_grades(conn, student, grades, grade_source, at)
+
+    # -- the check (3, 5) ------------------------------------------------------------------------------------------
+
+    def next_question(self, student: str, at: datetime) -> Pick | None:
+        return self.diag.next(student, at)
+
+    def status(self, student: str, at: datetime) -> Status:
+        return self.diag.done(student, at)
+
+    def answer(self, student: str, question_id: str, correct: bool, at: datetime, *, time_spent_s: float | None = None,
+               expected_time_s: float | None = None, hints: int = 0, not_covered: bool = False,
+               event_id: str | None = None):
+        """One onboarding answer through the normal answer path, tagged `onboarding`."""
+        eid = event_id or f"onb-{student}-{question_id}-{utc(at).isoformat()}"
+        return self.eng.on_event(AnswerEvent(eid, student, question_id, correct and not not_covered, at, hints=hints,
+                                             time_spent_s=time_spent_s, expected_time_s=expected_time_s,
+                                             not_covered=not_covered, context="onboarding"))
+
+    # -- the first plan's input (7.1) ------------------------------------------------------------------------------
+
+    def skill_maps(self, student: str, now: datetime) -> list[SkillMap]:
+        """One map per goal (leading first). Only Engine.read is used: no planner reads raw answers."""
+        now = utc(now)
+        conn, kg, cfg = self.eng.conn, self.eng.kg, self.eng.cfg
+        names = dict(conn.execute("SELECT id, name FROM kg_goals").fetchall())
+        out = []
+        for g in store.goals_at(conn, student, now):
+            needs = kg.goal_needs(g.goal_id)
+            if not needs:
+                out.append(SkillMap(g.goal_id, names.get(g.goal_id, g.goal_id), False, ()))
+                continue
+            skills = sorted(set(needs) | {p for k in needs for p in kg.prereqs(k)})
+            views = dict(zip(skills, self.eng.read_many(student, skills, now), strict=True))
+
+            def proven(k: str, views=views) -> bool:
+                return views[k].status in (PROVEN, DUE)
+
+            def known(k: str, views=views) -> bool:
+                return proven(k, views) or views[k].cautious >= cfg.known_cautious
+
+            entries = []
+            for k in sorted(needs):
+                v = views[k]
+                if proven(k):
+                    group, waits = PROVEN_G, ()
+                elif known(k):
+                    group, waits = KNOWN_G, ()
+                else:
+                    waits = tuple(p for p in kg.prereqs(k) if not known(p))
+                    group = LOCKED_G if waits else READY_G
+                entries.append(Entry(k, group, needs[k], v, waits))
+            out.append(SkillMap(g.goal_id, names.get(g.goal_id, g.goal_id), True, tuple(entries)))
+        return out
+
+    @staticmethod
+    def reveal(maps: list[SkillMap]) -> list[str]:
+        """The reveal's line per goal (ONBOARDING.md 7.1, ONB-10)."""
+        out = []
+        for m in maps:
+            if not m.mapped:
+                out.append(f"{m.goal_name} has no skill map yet, so we'll plan from your courses for now.")
+            else:
+                n = m.to_go
+                out.append(f"You're {n} skill{'s' if n != 1 else ''} from {m.goal_name}.")
+        return out

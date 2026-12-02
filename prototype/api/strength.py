@@ -27,13 +27,14 @@ COPY = {
     "holding": "Holding",
     "fading": "Fading",
     "refresh": "Needs a refresh",
-    "faded_note": "This fades a little after some time away from the topic. A short review brings it back.",
+    "faded_note": "Strength fades with time away, though a proven topic stays proven until its review is due. When it's due, a fresh question checks it still holds.",
     "ready_title": "Ready next",
     "ready_note": "You've covered what these build on, so you can start any of them.",
     "ready_empty": "Nothing is ready to start yet. Finish a topic in your week and more will open up.",
     "not_counted": "{n} not counted yet. You flagged {them}.",
-    "proven": "Proven. This topic now meets the bar.",
+    "proven": "Proven. It stays proven until a review is due.",
     "toward": "{n} of {need} checks toward Proven",
+    "back_to_practising": "Back in Practising. That review didn't hold, so this topic needs another clear check to reach Proven again.",
     "toward_more": "{n} of {need} checks toward Proven. It also needs {p} different questions right, and your latest one right.",
 }
 
@@ -97,6 +98,8 @@ def moved(topic: str, before: dict, after: dict, held: int = 0) -> dict:
     n = min(after["checks"], after["checks_needed"])
     if after["proven"]:
         words = COPY["proven"]
+    elif before.get("proven"):  # i502: a due review that didn't hold sends a proven topic back (engine-copy Moment 2)
+        words = COPY["back_to_practising"]
     elif after["checks"] >= after["checks_needed"]:
         words = COPY["toward_more"].format(n=n, need=after["checks_needed"], p=after["passes_needed"])
     else:
