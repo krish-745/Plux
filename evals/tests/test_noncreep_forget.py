@@ -52,3 +52,15 @@ def test_e3_green_when_forget_scrubs_the_log_and_red_when_it_does_not(monkeypatc
     assert red["status"] == "FAIL" and red["canary_hits"] >= 9, red
 
 
+
+
+def test_offrecord_row_is_not_built():
+    assert nf.e3_offrecord()["status"] == "NOT_BUILT"
+
+
+def test_e3_leaves_the_environment_as_it_found_it(monkeypatch):
+    import os
+
+    before = dict(os.environ)
+    nf.e3_forget()
+    assert dict(os.environ) == before
