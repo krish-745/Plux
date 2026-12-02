@@ -30,6 +30,14 @@ The command forces fake model mode and prints a pass, fail or blocked result for
 
 Run `python -m evals.bank_readiness` with `DATABASE_URL` pointing to a seeded prototype database. It reads one PostgreSQL snapshot and counts distinct machine-checked or higher, gradable quiz questions per Software and AI route in each covered programme. It uses the planner's quick-format definition and also reports a count across all gradable quiz formats so numeric coverage is visible. A route with no mapped targets reports null coverage. This checks the running catalogue alongside the broader release manifest in `kg/releases/`.
 
+## Wrong-option feedback
+
+Run `python -m evals.distractor_feedback bank/out/priority_remaining.jsonl` from the repository root. The command reads bank-format JSONL and writes a JSON diagnostic to stdout. For existing in-memory generator output, call `evals.distractor_feedback.audit(items)`.
+
+The diagnostic compares wrong options within each four-choice MCQ, excluding the answer key. It trims and collapses whitespace while preserving case and punctuation. Absent, blank and non-text reasons count as missing. Findings give question IDs and option letters for each missing reason or group of identical nonempty reasons. The reused-choice count includes every member of a repeated group. Non-MCQs and MCQs without usable option positions or a valid key are counted separately. This checks text reuse only. Release gates and trust tiers do not use the report.
+
+On 2026-12-02, all 300 `priority_remaining` questions at `d8a92a00` repeated one reason across all three wrong options, affecting all 900 wrong choices. Zero were missing or unauditable. The fixture in `evals/tests/fixtures/distractor_feedback.jsonl` checks distinct reasons, full reuse, partial reuse and missing feedback. A first repair candidate is the six CAP theorem cases. Give each distractor its own explanation, keep the explanation paired with its option through shuffling, and use the diagnostic to check those six cases before expanding the repair.
+
 ## False-Proven replay
 
 Set `DATABASE_URL` to a dedicated, disposable prototype PostgreSQL database named `funda_test_<suffix>`. Run `python -m evals.proof_quality > dev.jsonl` with the prototype dependencies. The replay forces fake mode and uses temporary SQLite state. Its defaults cover all 132 development profiles, sim-1 and T020's difficulty-blind sim1b, three seeds and eight simulated weeks. `--students`, `--seeds` and `--weeks` allow a smoke run. For parallel runs use `--shard INDEX COUNT` with its own PostgreSQL database per shard. `python -m evals.proof_quality --report dev*.jsonl` reports the per-seed and pooled metrics and checks whether the full development protocol ran.
