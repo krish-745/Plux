@@ -839,7 +839,9 @@ def fill_verified_source_metadata(conn):
         "UPDATE documents SET page_count = 32 WHERE sha256 = %s AND COALESCE(page_count, 0) = 0",
         ("98a65423a8eb54cb6ca708ca50455ce230d7ec8b9e8127652d5cc51d2a3b7eeb",),
     )
-    for sha, evidence in _json(HERE / "gates" / "pyq_source_metadata.json").items():
+    dates = _json(HERE / "gates" / "pyq_source_metadata.json")
+    dates.update(_json(HERE / "gates" / "pyq_archive_exam_dates.json"))
+    for sha, evidence in dates.items():
         conn.execute(
             """UPDATE documents
                SET exam_year = COALESCE(exam_year, %s),
