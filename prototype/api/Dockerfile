@@ -17,8 +17,13 @@ RUN if [ "$TRACING" = "1" ]; then pip install "langfuse==4.18.0"; fi
 # Only what runs: the engine and its graph builder, the CSE graph seed, the stream-6 LLM wrapper, our API.
 COPY app ./app
 COPY engine/data ./engine/data
+# prototype 2 (the default engine since 2026-12-02, P1_BELIEF=p2) and the engine package it imports (fsrs, personal,
+# review): without them every student request fails with ModuleNotFoundError
+COPY engine/*.py ./engine/
+COPY experiments/prototype_2 ./experiments/prototype_2
 COPY experiments/kg ./experiments/kg
 COPY experiments/prototype_1_3 ./experiments/prototype_1_3
+COPY experiments/prototype_2 ./experiments/prototype_2
 COPY kg ./kg
 COPY kb/migrations ./kb/migrations
 COPY kb/src ./kb/src
