@@ -2,13 +2,9 @@
 
 from fractions import Fraction
 from itertools import product
-import json
-from pathlib import Path
-
-from bank.common import write_items
+from bank.common import OUT, PARTS, write_items
 
 FAMILY = "quick_v42_c47"
-OUT = Path(__file__).resolve().parents[2] / "out" / f"{FAMILY}.jsonl"
 
 
 def linear_regression(rows, at):
@@ -184,6 +180,7 @@ def generate():
     items = []
     for index, (skill, (stem, result, checked, solution, nudge, step)) in enumerate(cases(), 1):
         assert result == checked, (skill, stem, result, checked)
+        parts = dict(zip(PARTS, (2, 1, 1, 2), strict=True))
         answer = Fraction(result)
         assert answer.denominator == 1, (skill, stem, answer)
         value = answer.numerator
@@ -195,17 +192,15 @@ def generate():
             "solution": f"{solution} The result is {value}.",
             "hint": {"nudge": nudge, "step": step},
             "tests": [{"skill": skill, "w": 1.0}],
-            "difficulty_parts": {"reasoning": 2, "knowledge": 2, "steps": 1, "transfer": 1},
-            "difficulty_raw": 6, "format": "numeric", "answer": str(value),
+            "difficulty_parts": parts,
+            "difficulty_raw": sum(parts.values()), "format": "numeric", "answer": str(value),
             "answer_value": float(value), "tolerance": 0,
         })
     return items
 
 
 def main():
-    items = generate()
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("".join(json.dumps(item, sort_keys=True) + "\n" for item in items))
+    write_items(FAMILY, generate())
 
 
 if __name__ == "__main__":
