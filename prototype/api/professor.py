@@ -1101,6 +1101,10 @@ def _bad(sentence: str, facts: dict, item_id: str | None) -> list[str]:
     bad = N.check(re.sub(r"(\d),(\d{3})\b", r"\1\2", sentence), facts)
     if not bad and CLAIMS_DONE.search(sentence):  # 6.4: only code says a change is done
         bad = ["claims a change was made"]
+    if not bad:  # 04c section 6: a prerequisite the graph doesn't hold (off unless CLAIM_CHECK=1, DECISIONS O7)
+        from prototype.api import claims
+
+        bad = claims.bad(sentence)
     if not bad and item_id:
         bad = leak(sentence, item_id)
     return bad
