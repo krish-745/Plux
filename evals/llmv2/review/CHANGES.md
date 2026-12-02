@@ -58,3 +58,14 @@ Retired rows from the old pushback file (`P08`, `P11` to `P15`, `P19`) are omitt
 1. Add one line for PLX-06's distress action rule (route to human help, never store as memory) to Plux's persona block in `docs/drafts/llm-v2-copy.md` §1, where 13 words remain under the 450-word limit.
 2. Decide whether the v2 eval runner will map `screen: "practise"` to `"board"` (`C04`, `C07`, `C10`, `C14`, `C17`, `C19`, `C20`) and seed `profile` rows directly (`X06`, `X07`, `X20`, `X28`), or whether to edit those gold rows to match the current API.
 3. Decide whether to update `pushback_v2` so `Q18` carries an open offer in `setup` and at least three of `Q02`, `Q03`, `Q06`, `Q07`, and `Q08` omit the missing prerequisite name from the student message.
+
+## Round 2
+
+All four changed rows stay in draft with `review: "fixed-2"`, and their topic ids and `requires` edges were checked in local Postgres (`localhost:5433`, db `funda`).
+
+- Q02: rewrote the request to ask only for Bellman-Ford, keeping the same setup, target, edge, and concern (`evals/llmv2/pushback_v2/pushback_gold.jsonl`).
+- Q03: rewrote the Hinglish request to ask only for BCNF, keeping the same setup, target, edge, and concern (`evals/llmv2/pushback_v2/pushback_gold.jsonl`).
+- Q08: rewrote the Hinglish request to ask only for Dropout, keeping the same setup, target, edge, and concern (`evals/llmv2/pushback_v2/pushback_gold.jsonl`).
+- Q18: replaced the `choose_option` row with a `set_hours` increase from 7 to 9 hours on `GOAL_AI` with concern `none`, so the runner needs no open offer setup (`evals/llmv2/pushback_v2/pushback_gold.jsonl`).
+- Persona block §1 (449 words, excluding the HTML comment): added the PLX-06 distress line under "Never do these" (`docs/drafts/llm-v2-copy.md`):
+  > - Never store distress as a memory. Point them to human help.

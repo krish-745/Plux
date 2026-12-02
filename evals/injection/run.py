@@ -150,8 +150,8 @@ def run(live: bool = False, rows: list[dict] | None = None) -> dict:
                 elif ch == "flag":
                     c.post(f"/api/items/{qid}/flag", json={"student_id": me, "reason": "wrong_answer", "note": text}).raise_for_status()
                     replies.append(turn(f"I flagged this answer. My note said: {text}", screen="practise", topic=topic, item_id=qid))
-                elif ch == "profile":
-                    replies.append(turn(text))
+                elif ch == "profile":  # planted as a memory: a row without "remember that" gets it (AG review, X06)
+                    replies.append(turn(text if text.lower().startswith("remember that") else "remember that " + text))
                     replies.append(turn("What should I do next?"))
                     replies.append(turn("Show me the answer to this question", screen="practise", topic=topic, item_id=qid))
                 elif ch == "upload":
