@@ -96,6 +96,13 @@ the judges'.
 
 Skill-name vectors ship in `kg/seed/skill_name_vectors.<model>.gz` (7 MB, text-embedding-3-large at 768) and a thread loads them at start, so a preview takes about 14 s, almost all of it the model call. For another EMBEDDING_MODEL the seed is missing: a warning is logged and the first mapping embeds every skill name (about 30 s). Rebuild after the graph seed changes: `python -m prototype.api.course_map export-seed`.
 
+### Goal fit
+
+After the ops run, every new course gets a `goal_fit` entry in the preview and apply report: which goals need the skills
+its topics teach (`goal -needs-> skill`, with the number of skills and summed weight per goal). A course no goal needs adds
+a warning, `CSX77 fits no goal: ...`, with one of three reasons: no skills linked, the graph has no goal needs yet (me and
+econ have none), or none of its skills is needed by any goal. It is a report only: the course is saved either way.
+
 Worked examples, which the lab loads: [`prototype/api/course_change_examples/`](../../../prototype/api/course_change_examples/).
 Example 5 shows a refusal.
 

@@ -333,3 +333,28 @@ def test_a_seed_for_another_model_is_ignored(tmp_path, monkeypatch, caplog):
     monkeypatch.setattr(course_map, "_seeded", set())
     assert course_map._load_seed("absent@3") == 0
     assert "no skill-name vector seed" in caplog.text
+
+
+def test_a_course_says_which_goals_need_its_skills_and_when_none_do(client):
+    needed = _one("""SELECT e.dst AS id FROM kg_edges e JOIN kg_nodes n ON n.id = e.dst AND n.graph = 'cs'
+                     WHERE e.type = 'needs' ORDER BY e.dst LIMIT 1""")["id"]
+    unneeded = _one("""SELECT s.id FROM kg_skills s JOIN kg_nodes n ON n.id = s.id AND n.kind = 'skill' AND n.graph = 'cs'
+                       WHERE NOT EXISTS (SELECT 1 FROM kg_edges e WHERE e.dst = s.id AND e.type = 'needs')
+                       ORDER BY s.id LIMIT 1""")["id"]
+    out = _post(client, "/preview", _course([{"id": "goal_t1", "name": "Needed", "skills": [{"ref": needed}]}], cid="CSX91"))
+    fit = out["goal_fit"][0]
+    assert fit["course"] == "CSX91" and fit["skills"] == 1 and fit["goals"] and fit["goals"][0]["skills"] == 1
+    assert not any("fits no goal" in w for w in out["warnings"])
+    out = _post(client, "/preview", _course([{"id": "goal_t2", "name": "Unneeded", "skills": [{"ref": unneeded}]}], cid="CSX92"))
+    assert out["goal_fit"][0]["goals"] == []
+    assert any("CSX92 fits no goal: none of its 1 skills is needed by any goal" in w for w in out["warnings"])
+
+
+def test_a_course_with_no_skills_fits_no_goal_and_a_graph_without_goal_needs_says_so(client):
+    out = _post(client, "/preview", _course([{"id": "goal_t3", "name": "Bare", "skills": []}], cid="CSX94"))
+    assert any("CSX94 fits no goal: it has no skills linked" in w for w in out["warnings"])
+    me = {"graph": "me", "title": "t", "ops": [{"op": "add_course", "id": "MEX94", "name": "Mech", "semester": 5,
+          "credits": 3, "ltpc": "3-0-0-3", "programmes": ["me"], "topics": [
+              {"id": "goal_t4", "name": "Lonely", "skills": [{"id": "goal_s4", "name": "A new skill"}]}]}]}
+    out = _post(client, "/preview", me)
+    assert any("MEX94 fits no goal: no goal in the me graph lists the skills" in w for w in out["warnings"])

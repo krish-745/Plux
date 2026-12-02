@@ -763,6 +763,36 @@ def _world():
     return world()
 
 
+def _goal_fit(conn, graph: str, courses: list[str]) -> tuple[list[dict], list[str]]:
+    """Which goals need the skills a new course teaches? ([{course, skills, goals: [{goal, skills, weight}]}], warnings).
+    A course no goal needs is said so: students' goals will not steer them to it (brief 1.1: fits no goal)."""
+    if not courses:
+        return [], []
+    has_needs = conn.execute("""SELECT EXISTS (SELECT 1 FROM kg_edges e JOIN kg_nodes g ON g.id = e.src AND g.kind = 'goal'
+                                WHERE e.type = 'needs' AND g.graph = %s) AS x""", (graph,)).fetchone()["x"]
+    out, warns = [], []
+    for c in courses:
+        skills = [r["id"] for r in conn.execute(
+            """SELECT DISTINCT s.src AS id FROM kg_edges t JOIN kg_edges s ON s.dst = t.src AND s.type = 'part_of'
+               JOIN kg_nodes k ON k.id = s.src AND k.kind = 'skill'
+               WHERE t.dst = %s AND t.type = 'part_of' ORDER BY 1""", (c,)).fetchall()]
+        goals = conn.execute(
+            """SELECT e.src AS goal, count(*) AS n, round(sum(e.w)::numeric, 2) AS weight FROM kg_edges e
+               WHERE e.type = 'needs' AND e.dst = ANY(%s) GROUP BY e.src ORDER BY n DESC, e.src""", (skills,)).fetchall()
+        out.append({"course": c, "skills": len(skills),
+                    "goals": [{"goal": g["goal"], "skills": g["n"], "weight": float(g["weight"])} for g in goals]})
+        if goals:
+            continue
+        if not skills:
+            why = "it has no skills linked, so no goal can need it"
+        elif not has_needs:
+            why = f"no goal in the {graph} graph lists the skills it needs yet, so a fit cannot be checked"
+        else:
+            why = f"none of its {len(skills)} skills is needed by any goal"
+        warns.append(f"{c} fits no goal: {why}. Students' goals will not steer them to it.")
+    return out, warns
+
+
 def _run(cs: ChangeSet, commit: bool, mapping: list[dict] | None = None) -> dict:
     """Run a change set in one transaction. Preview rolls back; apply commits and logs. Raises Refused."""
     with db.connect(autocommit=False) as conn:
@@ -778,8 +808,10 @@ def _run(cs: ChangeSet, commit: bool, mapping: list[dict] | None = None) -> dict
                 r.warnings.insert(0, f"{course}: none of its new topics sent without skills fits an existing skill; "
                                      "they are saved unmapped.")
         search = _diff(before, _search_rows(conn, cs.graph))
+        goal_fit, goal_warnings = _goal_fit(conn, cs.graph, r.new_courses)
+        r.warnings.extend(goal_warnings)
         out = {"graph": cs.graph, "title": cs.title, "created": r.created, "search": search, "warnings": r.warnings,
-               "mapping": mapping,
+               "mapping": mapping, "goal_fit": goal_fit,
                "material": r.material, "planner": {"reload": r.planner, "new_courses": r.new_courses,
                                                    "courses_changed": sorted(r.courses)}}
         if not commit:
@@ -789,7 +821,7 @@ def _run(cs: ChangeSet, commit: bool, mapping: list[dict] | None = None) -> dict
             """INSERT INTO p1_course_changes (graph, title, author, ops, undo, created_ids, summary)
                VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING id, applied_at""",
             (cs.graph, cs.title, cs.author, Jsonb(cs.model_dump(mode="json")["ops"]), Jsonb(r.undo), r.created,
-             Jsonb({k: out[k] for k in ("search", "warnings", "mapping", "material", "planner")}))).fetchone()
+             Jsonb({k: out[k] for k in ("search", "warnings", "mapping", "goal_fit", "material", "planner")}))).fetchone()
         conn.commit()
         out.update({"id": row["id"], "applied_at": row["applied_at"].isoformat()})
         return out

@@ -117,6 +117,12 @@ function show(out, applied) {
         return `<tr><td>${esc(m.course)}</td><td>${esc(m.topic)}</td><td>${skills}</td><td>${how}</td></tr>`;
       }).join("") + "</table>";
   }
+  if (out.goal_fit && out.goal_fit.length) {
+    h += "<h2>Goals that need this course's skills</h2><table><tr><th>Course</th><th>Skills</th><th>Goals</th></tr>" +
+      out.goal_fit.map((g) => `<tr><td>${esc(g.course)}</td><td>${g.skills}</td><td>` +
+        (g.goals.length ? g.goals.map((x) => `<span class="chip">${esc(x.goal)} · ${x.skills} skills</span>`).join("") : '<span class="warn">fits no goal</span>') +
+        "</td></tr>").join("") + "</table>";
+  }
   h += `<h2>Warnings</h2>${list(out.warnings, "warn")}`;
   if (out.follow_up) h += `<h2>Follow-ups</h2><pre>${esc(JSON.stringify(out.follow_up, null, 2))}</pre>`;
   $("result").innerHTML = h;
