@@ -1,0 +1,17 @@
+# Experiment only (B-2d.7 tool rounds). Not committed. Separate ports, real model, cache off, loop cap raised in-process.
+services:
+  db:
+    ports: !override ["127.0.0.1:5443:5432"]
+  api:
+    ports: !override ["127.0.0.1:8011:8000"]
+    environment:
+      LLM_FAKE: "0"
+      LLM_CACHE: "0"
+      LLM_DAILY_CAP: "2000"
+      VOICE: "off"
+      EXP_LOOP_MAX_CALLS: "10"
+      EXP_LOOP_MAX_TOOLS: "12"
+    volumes:
+      - engine:/data
+      - ../evals:/exp_evals:ro
+    command: ["python", "/exp_evals/tool_rounds/serve.py"]
