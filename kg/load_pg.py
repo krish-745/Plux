@@ -897,6 +897,70 @@ def apply_pyq_repairs(conn, path=SEED):
     return changed
 
 
+def apply_t123_pyq_repairs(conn, path=SEED):
+    """Repair matching pre-v42 PYQs without changing active bank membership."""
+    import release
+    from g1_shape import context_fingerprint, context_review_matches
+    from keygates import prompt_fingerprint
+
+    repairs = _json(HERE / "gates" / "pyq_repairs_t123.json")
+    if not repairs:
+        return
+    rows = conn.execute(
+        """SELECT q.id, n.graph, q.format, q.question_text, s.question_text,
+                  q.needs_figure, a.answer, a.options
+           FROM kg_questions q JOIN kg_nodes n ON n.id = q.id
+           JOIN kg_answers a ON a.question_id = q.id
+           LEFT JOIN kg_questions s ON s.id = q.stem_id
+           WHERE q.id = ANY(%s) AND q.bank_version <= 41 AND q.source = 'pyq'
+             AND q.kind = 'question'
+           ORDER BY q.id FOR UPDATE OF q, a""",
+        (sorted(repairs.keys() - release.g3_serving_quarantine()),),
+    ).fetchall()
+    if not rows or not path.is_dir():
+        return
+    version, manifest = release.latest()
+    graphs = sorted(folder.name for folder in path.iterdir() if folder.is_dir())
+    if version < 43 or release.bank_sha(graphs, path) != _json(manifest)["bank_sha"]:
+        return
+
+    grading = {row["question_id"]: row for graph in {r["graph"] for r in repairs.values()}
+               for row in release.read(graph, "kg_answer_grading", path)}
+    for item, graph, fmt, question_text, stem_text, needs_figure, answer, options in rows:
+        evidence = repairs[item]
+        if graph != evidence["graph"] or not conn.execute(
+            """SELECT 1 FROM kg_question_sources s JOIN documents d ON d.id = s.document_id
+               WHERE s.question_id = %s AND d.sha256 = %s AND s.number = %s""",
+            (item, evidence["source_sha256"], evidence["source_question_number"]),
+        ).fetchone():
+            continue
+        if evidence["kind"] == "context_review":
+            stem_text = stem_text or ""
+            question = {"id": item, "source": "pyq"}
+            if (not needs_figure or context_fingerprint(question_text, stem_text) != evidence["context_sha256"]
+                    or not context_review_matches(question, question_text, stem_text)):
+                continue
+            conn.execute("UPDATE kg_questions SET needs_figure = false WHERE id = %s", (item,))
+        else:
+            digest = prompt_fingerprint(
+                {"format": fmt, "question_text": question_text},
+                {"answer": answer, "options": options},
+                {"question_text": stem_text},
+            )
+            if digest != evidence["prompt_sha256"]:
+                continue
+            after = evidence["after"]
+            if fmt != after["format"]:
+                conn.execute("UPDATE kg_questions SET format = %s WHERE id = %s", (after["format"], item))
+            if (answer, options) != (after["answer"], after["options"]):
+                conn.execute("UPDATE kg_answers SET answer = %s, options = %s WHERE question_id = %s",
+                             (after["answer"], after["options"], item))
+        conn.execute("DELETE FROM kg_answer_grading WHERE question_id = %s", (item,))
+        if item in grading:
+            cols = next(cols for table, _, cols in SEED_TABLES if table == "kg_answer_grading")
+            _load_block(conn, [("kg_answer_grading", cols.split(", "), json.dumps([grading[item]]), 1)])
+
+
 def fill_verified_source_metadata(conn):
     # Algorithms Lecture 9: exact source SHA-256 and 32 physical PDF pages.
     conn.execute(

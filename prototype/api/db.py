@@ -218,6 +218,7 @@ def ensure_ready() -> dict:
             added_questions += loader.apply_pyq_review(conn, SEED)
             added_questions += loader.load_priority_bank_batch(conn, SEED, version=37)
             loader.apply_pyq_repairs(conn, SEED)
+            loader.apply_t123_pyq_repairs(conn, SEED)
             loader.fill_verified_source_metadata(conn)
             loader.remove_held_generated_items(conn)
             loader.activate_bank_v39(conn, SEED)
