@@ -162,7 +162,7 @@ def _build(seed: int, slot: int) -> dict:
         "format": "mcq",
         "options": options,
         "answer": key,
-        "worked_solution": solution,
+        "solution": solution,
         "reasoning_form": form,
         "tests": [{"skill": SKILL, "w": 1.0}],
         "provenance": dict(_PROVENANCE),

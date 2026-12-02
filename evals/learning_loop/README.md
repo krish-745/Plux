@@ -123,3 +123,33 @@ The question priority queue counts distinct fixtures held behind each skill, the
 to break ties. The top gaps include programming paradigms (48 held, zero eligible), multivariable chain
 rule (46, two), preorder traversal (34, one), partial derivatives (31, two), and normal/shear stress (22,
 zero). These synthetic counts expose where the fixtures get stuck and inform what to generate and recover.
+
+## Cohort-priority generation and the review bottleneck
+
+```sh
+python -m evals.learning_loop.question_wave --wave priority --out /tmp/funda-priority-wave.json
+```
+
+The next batch uses the measured cohort priorities, adds an Economics-specific pool, and addresses the
+two exhausted review pools. Twelve drafts per skill passed shape, grading and graph staging.
+
+| Skill | Shipped eligible | With drafts |
+| --- | ---: | ---: |
+| Programming paradigms overview | 0 | 11 |
+| Multivariable chain rule | 2 | 14 |
+| Preorder traversal | 1 | 13 |
+| Stress–strain relation | 0 | 12 |
+| RNN introduction | 0 | 11 |
+| k-nearest neighbors | 0 | 11 |
+| GLM components (Economics) | 0 | 11 |
+| Memory hierarchy and locality | 3 | 15 |
+
+Of 96 drafts, 92 were built as eligible quizzes and four as worked exercises.
+Five targeted skills moved out of the zero-eligible group, and seven crossed the three-quiz inventory floor.
+Programming paradigms is a finite bank of 12 authored scenarios.
+
+The two cohort reviews still missing after the picker change had exhausted the memory-hierarchy pool.
+With the memory-hierarchy drafts staged and the same fresh-review picker, both C006 and S026 retained proof
+on their first due review within the same 135-minute return budget. This isolates a content gap after
+proof, before review. These results use assumed admission and perfect answers. Release review and
+reasoning-form holdouts remain necessary to establish item quality and transfer.

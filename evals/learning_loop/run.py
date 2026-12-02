@@ -106,6 +106,8 @@ def _return_review(world, student: str, topic: str, snapshot: dict) -> dict:
         return {"outcome": "target review is not due"}
     eligible = _fresh_review_pool(world, student, topic)
     stats = {"fresh_eligible_pool": len(eligible)}
+    if not eligible:
+        return {"outcome": "due target review has exhausted its fresh eligible pool", **stats}
     if not snapshot["target_review_due_in_plan"]:
         return {"outcome": "due target review is missing from the return plan", **stats}
 

@@ -36,7 +36,9 @@ def _verify_row(row: dict) -> None:
         block = target // 4
         assert actual == str(sum(x // 4 == block and x != target for x in trace))
     elif row["reasoning_form"] == "expected_access_time":
-        hit, miss, count = map(int, re.search(r"hit costs (\d+) ns and a miss costs (\d+) ns; (\d+) accesses miss", stem).groups())
+        hit, miss, count = map(
+            int, re.search(r"hit costs (\d+) ns and a miss costs (\d+) ns; (\d+) accesses miss", stem).groups()
+        )
         exact = Fraction((10 - count) * hit + count * miss, 10)
         expected = str(exact.numerator) if exact.denominator == 1 else f"{exact.numerator}/{exact.denominator}"
         assert actual == expected
@@ -69,11 +71,26 @@ def test_candidate_contract_forms_provenance_and_determinism():
 
 def test_twenty_pinned_seed_keys():
     expected = (
-        (0, 0, "3"), (1, 1, "3"), (2, 2, "3"), (3, 3, "2"), (4, 4, "2"),
-        (5, 5, "2"), (6, 6, "87/5"), (7, 7, "67/5"), (8, 8, "118/5"),
-        (9, 9, "M M M M M M"), (10, 10, "M M H M M M"), (11, 11, "M M M M M M"),
-        (12, 0, "3"), (13, 1, "3"), (14, 2, "3"), (15, 3, "2"), (16, 4, "2"),
-        (17, 5, "2"), (18, 6, "44/5"), (19, 7, "9"),
+        (0, 0, "3"),
+        (1, 1, "3"),
+        (2, 2, "3"),
+        (3, 3, "2"),
+        (4, 4, "2"),
+        (5, 5, "2"),
+        (6, 6, "87/5"),
+        (7, 7, "67/5"),
+        (8, 8, "118/5"),
+        (9, 9, "M M M M M M"),
+        (10, 10, "M M H M M M"),
+        (11, 11, "M M M M M M"),
+        (12, 0, "3"),
+        (13, 1, "3"),
+        (14, 2, "3"),
+        (15, 3, "2"),
+        (16, 4, "2"),
+        (17, 5, "2"),
+        (18, 6, "44/5"),
+        (19, 7, "9"),
     )
     actual = [(seed, seed % 12, _answer_value(generate(seed)[seed % 12])) for seed, _, _ in expected]
     assert actual == list(expected)

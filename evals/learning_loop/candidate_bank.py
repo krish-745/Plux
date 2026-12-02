@@ -35,6 +35,9 @@ def staged_generated_questions(items: list[dict], *, graph: str) -> Iterator[int
         checks = g1({**item, "kind": "question"}, item)
         if checks or not key.gradable or item.get("needs_figure"):
             raise ValueError(f"{item['id']} is not a gradable, figure-free objective question ({checks})")
+        solution = item.get("solution")
+        if not isinstance(solution, str) or not solution.strip():
+            raise ValueError(f"{item['id']} needs a worked solution")
         tags = item["tests"]
         weights = {tag["skill"]: tag["w"] for tag in tags}
         if (len(weights) != len(tags) or any(not 0 < w <= 1 for w in weights.values())

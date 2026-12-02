@@ -82,12 +82,13 @@ def _case(seed: int, slot: int) -> tuple[str, str, int, str]:
         trace, target = _locality_case(seed, slot, form == "temporal_locality")
         if form == "temporal_locality":
             answer = sum(value == target for value in trace[1:])
-            stem = (f"A word-addressed program accesses addresses {', '.join(map(str, trace))} in order. "
-                    f"For the word at address {target}, how many times is it reused after its first access? "
-                    "Count repeated references to that exact word; do not infer a cache size.")
+            stem = (
+                f"A word-addressed program accesses addresses {', '.join(map(str, trace))} in order. "
+                f"For the word at address {target}, how many times is it reused after its first access? "
+                "Count repeated references to that exact word; do not infer a cache size."
+            )
             solution = (
-                f"Address {target} occurs {answer + 1} times, so it is reused {answer} times "
-                "after the first access."
+                f"Address {target} occurs {answer + 1} times, so it is reused {answer} times after the first access."
             )
         else:
             # A 4-word aligned cache block is specified; count later accesses to other
@@ -113,9 +114,11 @@ def _case(seed: int, slot: int) -> tuple[str, str, int, str]:
         accesses = 10
         total = (accesses - misses) * hit + misses * miss
         answer = Fraction(total, accesses)
-        stem = (f"A processor makes {accesses} memory accesses. A cache hit costs {hit} ns and a miss costs {miss} ns; "
-                f"{misses} accesses miss. Treat these as the complete costs (no extra miss penalty). What is the expected "
-                "access time per request in ns?")
+        stem = (
+            f"A processor makes {accesses} memory accesses. A cache hit costs {hit} ns and a miss costs {miss} ns; "
+            f"{misses} accesses miss. Treat these as the complete costs (no extra miss penalty). What is the expected "
+            "access time per request in ns?"
+        )
         answer_text = _format_value(answer)
         solution = (
             f"Total time is {accesses - misses}×{hit} + {misses}×{miss} = {total} ns; "
@@ -147,31 +150,11 @@ def _build_row(seed: int, slot: int) -> dict:
         choices = [key]
         for index in range(3):
             wrong = key.split()
-            flip = index
-            wrong[flip] = "M" if wrong[flip] == "H" else "H"
-            candidate = " ".join(wrong)
-            if candidate not in choices:
-                choices.append(candidate)
-        while len(choices) < 4:
-            wrong = key.split()
-            wrong[len(choices) - 1] = "M" if wrong[len(choices) - 1] == "H" else "H"
-            candidate = " ".join(wrong)
-            if candidate not in choices:
-                choices.append(candidate)
+            wrong[index] = "M" if wrong[index] == "H" else "H"
+            choices.append(" ".join(wrong))
     else:
-        key = _format_value(key_number)
-        choices = [key]
-        distractor_values = (key_number - 1, key_number + 1, key_number + 2)
-        for value in distractor_values:
-            option = _format_value(value)
-            if option not in choices:
-                choices.append(option)
-        value = key_number + 3
-        while len(choices) < 4:
-            option = _format_value(value)
-            if option not in choices:
-                choices.append(option)
-            value += 1
+        key = str(key_number)
+        choices = [key, str(key_number - 1), str(key_number + 1), str(key_number + 2)]
     correct_index = _draw(seed, slot, "answer-position", 4)
     options = choices.copy()
     correct = options.pop(0)

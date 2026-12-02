@@ -14,8 +14,32 @@ from evals.learning_loop.proof import _inventory
 from evals.metamorphic import run as meta
 
 
-def generate_wave(seed: int = 0) -> dict[str, list[dict]]:
-    """Generate the first wave in graph ownership order using only quick formats."""
+def generate_wave(seed: int = 0, *, wave: str = "first") -> dict[str, list[dict]]:
+    """Generate a studied set of skill pools in graph ownership order."""
+    if wave == "priority":
+        from evals.learning_loop import (
+            chainrule_questions,
+            glm_questions,
+            knn_questions,
+            memory_questions,
+            paradigms_questions,
+            preorder_questions,
+            rnnintro_questions,
+            stressstrain_questions,
+        )
+
+        return {
+            "common": [
+                *chainrule_questions.generate(seed),
+                *preorder_questions.generate(seed),
+                *paradigms_questions.generate(seed),
+                *stressstrain_questions.generate(seed),
+            ],
+            "cs": [*knn_questions.generate(seed), *memory_questions.generate(seed), *rnnintro_questions.generate(seed)],
+            "econ": glm_questions.generate(seed),
+        }
+    if wave != "first":
+        raise ValueError(f"Unknown wave: {wave}")
     from evals.learning_loop import partials_questions, process_questions, question_families, separable_questions
 
     return {
@@ -76,6 +100,7 @@ def audit_wave(groups: dict[str, list[dict]]) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--wave", choices=("first", "priority"), default="first")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--out", type=Path, required=True, help="Write the coverage receipt as JSON")
     args = parser.parse_args()
@@ -85,7 +110,7 @@ def main() -> None:
         os.environ["P1_DATA_DIR"] = directory
         if not meta._ensure_env_and_db():
             parser.error("Could not connect to the disposable PostgreSQL server")
-        report = audit_wave(generate_wave(args.seed))
+        report = audit_wave(generate_wave(args.seed, wave=args.wave))
     args.out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 

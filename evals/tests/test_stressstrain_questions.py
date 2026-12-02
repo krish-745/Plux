@@ -38,7 +38,7 @@ def test_seed_pins_are_deterministic_and_well_formed(seed):
         assert all(isinstance(option, str) for option in row["options"])
         assert len(set(row["options"])) == 4
         assert row["answer"] in "ABCD"
-        assert row["worked_solution"]
+        assert row["solution"]
         assert row["tests"] == [{"skill": "stress_strain_relation", "w": 1.0}]
         assert row["needs_figure"] is False
         assert row["provenance"]["quote"] is False
