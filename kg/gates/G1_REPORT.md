@@ -4,27 +4,27 @@ Read-only checks of every question and stem. Stems may have no format; objective
 
 | Graph | Source | Total | Pass | Fail | schema | mcq_options | mcq_key | msq_key | numeric_answer | needs_figure | answer_in_text |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| common | assignment | 175 | 14 | 161 | 0 | 0 | 0 | 0 | 157 | 128 | 0 |
+| common | assignment | 175 | 18 | 157 | 0 | 0 | 0 | 0 | 157 | 4 | 0 |
 | common | derived | 727 | 723 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 |
-| common | pyq | 1378 | 583 | 795 | 0 | 251 | 174 | 8 | 259 | 413 | 0 |
-| common | tutorial | 183 | 84 | 99 | 0 | 0 | 0 | 0 | 30 | 77 | 0 |
-| common | unspecified | 185 | 100 | 85 | 0 | 0 | 0 | 0 | 0 | 85 | 0 |
+| common | pyq | 1378 | 632 | 746 | 0 | 251 | 174 | 8 | 259 | 288 | 0 |
+| common | tutorial | 183 | 138 | 45 | 0 | 0 | 0 | 0 | 30 | 19 | 0 |
+| common | unspecified | 185 | 107 | 78 | 0 | 0 | 0 | 0 | 0 | 78 | 0 |
 | cs | derived | 908 | 905 | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
-| cs | generated | 3319 | 3318 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| cs | pyq | 838 | 655 | 183 | 0 | 64 | 41 | 3 | 85 | 36 | 0 |
+| cs | generated | 3997 | 3996 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| cs | pyq | 838 | 669 | 169 | 0 | 64 | 41 | 3 | 80 | 26 | 0 |
 | cs | unspecified | 145 | 144 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | design | generated | 443 | 442 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
-| econ | assignment | 347 | 304 | 43 | 0 | 0 | 0 | 0 | 32 | 11 | 0 |
+| econ | assignment | 347 | 310 | 37 | 0 | 0 | 0 | 0 | 32 | 5 | 0 |
 | econ | generated | 261 | 261 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| econ | pyq | 386 | 292 | 94 | 0 | 58 | 54 | 1 | 22 | 16 | 0 |
-| econ | tutorial | 142 | 114 | 28 | 0 | 0 | 0 | 0 | 8 | 20 | 0 |
-| econ | unspecified | 154 | 144 | 10 | 6 | 0 | 0 | 0 | 0 | 4 | 0 |
+| econ | pyq | 386 | 304 | 82 | 0 | 58 | 54 | 1 | 22 | 1 | 0 |
+| econ | tutorial | 142 | 134 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 |
+| econ | unspecified | 154 | 147 | 7 | 6 | 0 | 0 | 0 | 0 | 1 | 0 |
 | founder | generated | 371 | 371 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| me | assignment | 234 | 101 | 133 | 0 | 0 | 0 | 0 | 77 | 69 | 0 |
+| me | assignment | 234 | 143 | 91 | 0 | 0 | 0 | 0 | 77 | 14 | 0 |
 | me | generated | 270 | 270 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| me | pyq | 666 | 239 | 427 | 0 | 16 | 11 | 1 | 268 | 233 | 0 |
-| me | tutorial | 182 | 78 | 104 | 0 | 0 | 0 | 0 | 61 | 82 | 0 |
-| me | unspecified | 103 | 89 | 14 | 0 | 0 | 0 | 0 | 0 | 14 | 0 |
+| me | pyq | 666 | 348 | 318 | 0 | 16 | 11 | 1 | 268 | 52 | 0 |
+| me | tutorial | 182 | 109 | 73 | 0 | 0 | 0 | 0 | 61 | 34 | 0 |
+| me | unspecified | 103 | 93 | 10 | 0 | 0 | 0 | 0 | 0 | 10 | 0 |
 
 ## Examples
 
@@ -92,15 +92,15 @@ Read-only checks of every question and stem. Stems may have no format; objective
 ### needs_figure
 
 - common/assignment: `q_eex02_assignment_1e23c5_6`
-- common/assignment: `q_mex04_assignment_53ea14_2_1`
-- common/assignment: `q_mex04_assignment_53ea14_2_10`
-- common/assignment: `q_mex04_assignment_53ea14_2_100`
 - common/assignment: `q_mex04_assignment_53ea14_2_101`
-- common/assignment: `q_mex04_assignment_53ea14_2_102`
-- common/assignment: `q_mex04_assignment_53ea14_2_103`
-- common/assignment: `q_mex04_assignment_53ea14_2_104`
-- common/assignment: `q_mex04_assignment_53ea14_2_105`
-- common/assignment: `q_mex04_assignment_53ea14_2_106`
+- common/assignment: `q_mex04_assignment_53ea14_2_113`
+- common/assignment: `q_mex04_assignment_53ea14_2_115`
+- common/derived: `n_cex01_628c6e_8eb35b31_d1`
+- common/derived: `n_cex01_f27422_4c0b8afe_d1`
+- common/derived: `n_chx02_020170_3a55ac3c_d1`
+- common/derived: `n_mex04_699a1f_26b784aa_d1`
+- common/pyq: `q_csx03_ese2014_024187_1e`
+- common/pyq: `q_csx17_ese2022_cdff1d_3`
 
 ### answer_in_text
 
