@@ -36,7 +36,12 @@ def confusion(rng, level, metric):
         work = f"Precision is {precision} and recall is {recall}. Use their harmonic mean, or 2 × {tp} / (2 × {tp} + {fp} + {fn})."
         step = "The harmonic mean gives equal weight to the reciprocal of precision and the reciprocal of recall."
         wrongs = ((precision, "This gives precision alone."), (recall, "This gives recall alone."),
-                  ((precision + recall) / 2, "This takes the arithmetic mean."))
+                  ((precision + recall) / 2, "This takes the arithmetic mean."),
+                  (F(2 * tp, 2 * tp + fp), "This drops the false negatives from the denominator."),
+                  (F(2 * tp, 2 * tp + fn), "This drops the false positives from the denominator."),
+                  (F(tp, tp + fp + fn), "This uses intersection over union instead of F1."),
+                  (F(tp, 2 * tp + fp + fn), "This doubles true positives in the denominator only."),
+                  (F(tp, len(rows)), "This divides true positives by all observations."))
         method = "confusion-count identity + precision/recall harmonic mean"
         name = "positive-class F1 score"
     return Case(f"A binary classifier produces {tp} true positives, {tn} true negatives, {fp} false positives and {fn} "
@@ -278,7 +283,11 @@ def low_rank(rng, level):
                 a, b, "factor dimensions + factor-index enumeration", "The product of the two factors must match the frozen shape.",
                 "The two outer dimensions match the original matrix. The shared inner dimension is the adapter rank.",
                 ((n * m, "This counts the frozen dense matrix."), (n * r, "This counts the first factor only."),
-                 (m * r, "This counts the second factor only.")), range(1, n * m + a + 1))
+                 (m * r, "This counts the second factor only."),
+                 (r * r, "This counts a single square matrix using the shared rank for both dimensions."),
+                 (n * m + a, "This counts the frozen matrix along with both trainable factors."),
+                 (a + r, "This also counts one trainable offset per adapter component despite the no-bias condition.")),
+                range(1, n * m + a + 1))
 
 
 def split(rng, level, *, training=False):

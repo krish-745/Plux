@@ -14,7 +14,7 @@ SKILL = "graph_terminology"
 def degree(rng, level):
     n = 5 + level
     u, v, predecessor, successor = rng.sample(range(n), 4)
-    arcs = {(predecessor, v), (v, u), (v, successor)}
+    arcs = {(predecessor, v), (v, predecessor), (v, u), (v, successor)}
     pairs = [pair for pair in permutations(range(n), 2) if pair not in arcs and pair[1] != v]
     arcs.update(rng.sample(pairs, 3 + 2 * level))
     weighted = [(a, b, rng.randrange(2, 10)) for a, b in sorted(arcs)]
@@ -55,20 +55,17 @@ def degree(rng, level):
 
 
 def reachability(rng, level):
-    n = 6 + 2 * level
+    n = 7 + 2 * level
     vertices = rng.sample(range(n), n)
-    source, a, b, c, d, unreachable, *extra = vertices
-    arcs = {(source, a), (a, b), (b, c), (c, a), (d, b), (unreachable, d)}
-    detached = {d, unreachable}
+    source, a, b, c, d, e, f, *extra = vertices
+    arcs = {(source, a), (a, b), (b, c), (c, a), (d, b), (e, c), (f, d)}
+    detached_branch = {f}
     for vertex in extra:
-        parent = rng.choice([a, b, c, *sorted(detached)])
+        parent = rng.choice([c, *sorted(detached_branch)])
         arcs.add((parent, vertex))
-        if parent in detached:
-            detached.add(vertex)
-    pool = [p for p in permutations(sorted(set(vertices) - detached - {source}), 2) if p not in arcs and p[1] in {a, b, c}]
-    arcs.update(rng.sample(pool, level + 1))
-    if rng.choice((False, True)):
-        arcs.add((rng.choice(sorted(detached)), source))
+        if parent in detached_branch:
+            detached_branch.add(vertex)
+    arcs.update(rng.sample([(b, a), (c, b)], level))
     listed = sorted(arcs)
     rng.shuffle(listed)
     distance = {source: 0}
@@ -92,6 +89,8 @@ def reachability(rng, level):
         (n - 1, "This ignores direction and counts every member of the weakly connected component."),
         (sum(row[source] for row in paths) - 1, "This counts vertices with paths to the source instead of paths from it."),
         (sum(0 < d <= 2 for d in distance.values()), "This stops after at most two arcs."),
+        (len((distance.keys() | {u for u, v in arcs if v in {a, b, c}}) - {source}),
+         "This follows arcs into the cycle backwards, then continues forward from their tails."),
     ]
     rng.shuffle(wrongs)
     return Case(
@@ -112,7 +111,7 @@ ALTERNATES = {SKILL: reachability}
 
 
 def generate(seed=0):
-    return generate_cases(FAMILY, BUILDERS, ALTERNATES, seed)
+    return generate_cases(FAMILY, BUILDERS, ALTERNATES, seed, require_mcq=True)
 
 
 if __name__ == "__main__":

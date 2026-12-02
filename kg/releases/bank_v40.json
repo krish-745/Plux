@@ -1,6 +1,6 @@
 {
  "version": "bank v40",
- "bank_sha": "939141652e6e46a3ed4e057cc9732da48507a4add193b08632130821ba6ce18f",
+ "bank_sha": "a38a3639234b199323879fb780f4bd02775d7d41f8250b8347713bc4d35df434",
  "tiers": {
   "machine-checked": 7345,
   "proposed": 4396
@@ -199,7 +199,7 @@
     "source": "generated",
     "format": "mcq",
     "tier": "machine-checked",
-    "items": 1821
+    "items": 1812
    },
    {
     "source": "generated",
@@ -211,7 +211,7 @@
     "source": "generated",
     "format": "numeric",
     "tier": "machine-checked",
-    "items": 2408
+    "items": 2417
    },
    {
     "source": "pyq",

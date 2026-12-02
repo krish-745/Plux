@@ -24,6 +24,7 @@ class Case:
 
 DECIMAL_PLACES = 4
 DECIMAL_INSTRUCTION = f" Enter the answer as a decimal rounded to {DECIMAL_PLACES} places."
+DECIMAL_TOLERANCE = 0.5 * 10 ** -DECIMAL_PLACES
 
 
 def numeric_key(value):
@@ -35,11 +36,56 @@ def numeric_key(value):
         return format(Decimal(value.numerator) / Decimal(value.denominator), f".{DECIMAL_PLACES}f")
 
 
-def generate(family, builders, alternates, seed):
+def option_pool(case):
+    wrongs = {value: reason for value, reason in case.distractors
+              if value != case.result and case.domain is not None and value in case.domain}
+    below = [(str(value), reason) for value, reason in wrongs.items() if value < case.result]
+    above = [(str(value), reason) for value, reason in wrongs.items() if value > case.result]
+    return below, above
+
+
+def balanced_ranks(pools, rng, require_mcq):
+    # A rank is possible when there are enough real misconceptions on both sides.
+    choices = [[i for i, (below, above) in enumerate(pools) if len(below) >= rank and len(above) >= 3 - rank]
+               for rank in range(4)]
+    for indexes in choices:
+        rng.shuffle(indexes)
+
+    def place(rank, assigned, seen):
+        for index in choices[rank]:
+            if index in seen or assigned.get(index) == rank:
+                continue
+            seen.add(index)
+            if index not in assigned or place(assigned[index], assigned, seen):
+                assigned[index] = rank
+                return True
+        return False
+
+    # Assign in groups containing each rank once. An augmenting path can move an
+    # earlier item to another rank when a later rank has fewer eligible items.
+    assigned = {}
+    for _ in range(min(map(len, choices))):
+        trial = assigned.copy()
+        if not all(place(rank, trial, set()) for rank in rng.sample(range(4), 4)):
+            break
+        assigned = trial
+    if require_mcq:
+        # A bridge family may need a fixed-size set whose size is not a multiple of four.
+        for rank in rng.sample(range(4), 4):
+            if len(assigned) == len(pools):
+                break
+            place(rank, assigned, set())
+        if len(assigned) != len(pools):
+            raise ValueError("required multiple-choice set cannot balance all ranks")
+    return assigned
+
+
+def generate(family, builders, alternates, seed, *, require_mcq=False):
     """Produce one of each skill's templates at every difficulty level."""
     if builders.keys() != alternates.keys():
         raise ValueError(f"{family}: each skill needs exactly two templates")
     items = []
+    cases = []
     for skill, primary in sorted(builders.items()):
         rng = Random(f"{seed}:{skill}")
         prompts = set()
@@ -65,22 +111,30 @@ def generate(family, builders, alternates, seed):
                 "tests": [{"skill": skill, "w": 1.0}], "difficulty_parts": parts,
                 "difficulty_raw": sum(parts.values()),
             }
-            wrongs = {
-                str(value): reason for value, reason in case.distractors
-                if value != case.result and case.domain is not None and value in case.domain
-            }
-            if len(wrongs) >= 3:
-                if case.result not in case.domain:
-                    raise ValueError(f"{skill}: answer is outside its domain")
-                options = [(str(case.result), ""), *list(wrongs.items())[:3]]
-                rng.shuffle(options)
-                item.update(format="mcq", options=[value for value, _ in options],
-                            answer="ABCD"[options.index((str(case.result), ""))],
-                            distractor_reasons=[reason for _, reason in options])
-            else:
-                answer = numeric_key(case.result)
-                if "." in answer:
-                    item["question_text"] += DECIMAL_INSTRUCTION
-                item.update(format="numeric", answer=answer, answer_value=float(answer), tolerance=0)
             items.append(item)
+            cases.append(case)
+
+    rng = Random(f"{seed}:{family}:choices")
+    pools = [option_pool(case) for case in cases]
+    ranks = balanced_ranks(pools, rng, require_mcq)
+    positions = iter([position for _ in range((len(ranks) + 3) // 4) for position in rng.sample(range(4), 4)])
+    for index, (item, case) in enumerate(zip(items, cases, strict=True)):
+        if index in ranks:
+            if case.result not in case.domain:
+                raise ValueError(f"{item['id']}: answer is outside its domain")
+            below, above = pools[index]
+            rank = ranks[index]
+            options = rng.sample(below, rank) + rng.sample(above, 3 - rank)
+            rng.shuffle(options)
+            position = next(positions)
+            options.insert(position, (str(case.result), ""))
+            item.update(format="mcq", options=[value for value, _ in options],
+                        answer="ABCD"[position], distractor_reasons=[reason for _, reason in options])
+        else:
+            answer = numeric_key(case.result)
+            tolerance = 0
+            if "." in answer:
+                item["question_text"] += DECIMAL_INSTRUCTION
+                tolerance = DECIMAL_TOLERANCE
+            item.update(format="numeric", answer=answer, answer_value=float(answer), tolerance=tolerance)
     return items

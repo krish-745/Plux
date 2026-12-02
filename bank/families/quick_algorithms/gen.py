@@ -49,7 +49,9 @@ def range_sum(rng, level, structure):
                 ((sum(changed[left:right]), "This excludes the right endpoint."),
                  (sum(changed[left + 1:right + 1]), "This excludes the left endpoint."),
                  (sum(xs[left:right + 1]), "This uses the original values before point additions."),
-                 (sum(changed[:right + 1]), "This returns the right prefix without subtracting the left prefix.")),
+                 (sum(changed[:right + 1]), "This returns the right prefix without subtracting the left prefix."),
+                 (sum(changed[left - 1:right + 1]), "This subtracts the prefix one position too early."),
+                 (sum(changed[left:]), "This includes everything from the left endpoint to the end of the array.")),
                 range(0, sum(changed) + 1))
 
 
@@ -84,7 +86,9 @@ def fenwick_cell(rng, level):
                 ((sum(initial[cell - width:cell]), "This asks what the cell stored before either update."),
                  (sum(changed[:cell]), "This returns the full prefix ending at the cell."),
                  (changed[cell - 1], "This returns one updated array entry rather than the Fenwick block."),
-                 (answer + updates[1][1], "This incorrectly propagates the outside delta into the specified cell.")),
+                 (answer + updates[1][1], "This incorrectly propagates the outside delta into the specified cell."),
+                 (sum(changed[max(0, cell - 2 * width):cell]), "This doubles the length of the block stored by the cell."),
+                 (sum(changed[cell - width + 1:cell]), "This excludes the first element of the cell's block.")),
                 range(1, sum(changed) + 1))
 
 

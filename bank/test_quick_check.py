@@ -15,6 +15,7 @@ from bank.families.quick_model_ops import gen as model_ops
 from bank.families.quick_systems import gen as systems
 from kg.gates.g1_shape import check as g1
 from kg.hint_check import leaks
+from kg.release import read
 from prototype.api.grading import grade, parse_key
 
 FAMILIES = [algorithms, graph_terminology, ml, model_ops, systems]
@@ -118,3 +119,44 @@ def test_options_only_predictor_cannot_recover_keys_above_chance_plus_ten_points
         # A uniform guess earns a quarter-point on cases where the predictor abstains.
         credit += Fraction(1, 4) if guess is None else int(guess == key)
     assert credit / len(mcqs) <= Fraction(35, 100)
+
+
+@pytest.mark.parametrize("seed", [0, 37, 192])
+def test_fixed_value_ranks_and_answer_positions_stay_below_35_percent(seed):
+    ranks, positions = Counter(), Counter()
+    for family in FAMILIES:
+        for item in family.generate(seed):
+            if item["format"] != "mcq":
+                continue
+            options = list(map(Fraction, item["options"]))
+            position = "ABCD".index(item["answer"])
+            ranks[sorted(options).index(options[position])] += 1
+            positions[position] += 1
+    for attacker in (ranks, positions):
+        scores = [attacker[i] for i in range(4)]
+        total = sum(scores)
+        assert total > 0
+        assert max(scores) - min(scores) <= 1
+        assert max(scores) / total < 0.35
+
+
+def test_published_numeric_tolerances_reject_both_adjacent_responses():
+    answers = {row["question_id"]: row["answer"] for row in read("cs", "kg_answers")}
+    grading = {row["question_id"]: row for row in read("cs", "kg_answer_grading")}
+    checked = Counter()
+    for row in read("cs", "kg_questions"):
+        qid = row["id"]
+        if not qid.startswith("g_quick_") or row["format"] != "numeric":
+            continue
+        precision = re.search(r"rounded to (\d+) places\.$", row["question_text"])
+        places = int(precision[1]) if precision else 0
+        step = Fraction(1, 10 ** places)
+        key = Fraction(answers[qid])
+        tolerance = Fraction(str(grading[qid]["tolerance"]))
+        assert tolerance == (step / 2 if places else 0), qid
+        assert grading[qid]["log_tolerance"] is None, qid
+        assert (key / step).denominator == 1, qid
+        for response in (key - step, key + step):
+            assert abs(response - key) > tolerance, qid
+        checked[places] += 1
+    assert checked[0] and checked[4]
