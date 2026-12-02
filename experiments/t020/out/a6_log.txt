@@ -1,0 +1,6 @@
+learned fit (-0.9804, -0.4991, 1.3636, -2.5959, -0.5876) 59535 struggle base rate 0.248
+engine_2of3  lead [2.33, 2.41, 2.33] alarms/100 [18.01, 17.81, 17.95] episodes 1046
+str03        lead [6.9, 6.95, 6.7] alarms/100 [7.07, 7.01, 7.05] episodes 1046
+str03_plus   lead [6.9, 6.94, 6.68] alarms/100 [7.45, 7.4, 7.45] episodes 1046
+wheel_spin   lead [8.86, 9.08, 8.64] alarms/100 [0.71, 0.8, 0.7] episodes 1046
+learned      lead [13.89, 13.68, 13.24] alarms/100 [0.5, 0.51, 0.48] episodes 1046

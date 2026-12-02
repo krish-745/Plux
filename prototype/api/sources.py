@@ -3,8 +3,8 @@
     Source = {kind: pyq|tutorial|assignment|derived|note|resource, label, course_code, exam, year, number,
               pages: [int], url, licence, graph, recorded: bool, from: [Source], doc_sha}
 
-Anonymity (R2): a label is built only from course_code, exam, year, number and pages. Never `documents.title` or
-`documents.dev_path`, because titles can name the institute. `doc_sha` is for tech-3's reply sources and is hidden
+Anonymity (R2): labels use course_code, exam, year, number, pages and a fixed label for project notes.
+`documents.title` and `documents.dev_path` can name the institute. `doc_sha` is for tech-3's reply sources and is hidden
 in the UI. A document marked `dev_only` gets a label but no link.
 
 Anything that doesn't resolve is `recorded: false` with the label "Source not recorded": never hidden, never guessed.
@@ -62,10 +62,19 @@ def _question_label(kind: str, exam, year, number, course) -> str:
 
 def _note_source(r: dict) -> dict:
     s = blank("note", r["graph"])
-    s["pages"] = [int(p) for p in (r["pages"] or [])]
+    raw_pages = r["pages"] or []
+    count = r.get("page_count") or 0
+    if all(type(p) is int and p > 0 and (count <= 0 or p <= count) for p in raw_pages):
+        s["pages"] = list(raw_pages)
     s["course_code"] = r["course_code"]
     s["doc_sha"] = r["sha256"]
-    if r["document_id"] is None or (not s["pages"] and not r["course_code"]):
+    if r["document_id"] is None:
+        return s
+    if r["doc_type"] == "project_note" and s["doc_sha"]:
+        s["recorded"] = True
+        s["label"] = "Project learning note"
+        return s
+    if not s["pages"] and not r["course_code"]:
         return s
     s["recorded"] = True
     s["label"] = " ".join(x for x in (r["course_code"], "notes") if x) + (" · " + pages_text(s["pages"]) if s["pages"] else "")
@@ -99,7 +108,7 @@ def _derived_source(qid: str, graph: str, notes: list[dict]) -> dict:
     s["course_code"] = got[0]["course_code"]
     s["pages"] = sorted({p for k in got if k["course_code"] == s["course_code"] for p in k["pages"]})
     where = " · ".join(x for x in (s["course_code"], pages_text(s["pages"])) if x)
-    s["label"] = f"Made by AI from notes: {where} ({AI_NOTE})"
+    s["label"] = f"Made by AI from notes: {where or got[0]['label']} ({AI_NOTE})"
     s["doc_sha"] = got[0]["doc_sha"]
     return s
 
@@ -143,7 +152,7 @@ def sources_of(ids: list[str]) -> dict[str, dict]:
         notes: dict[str, dict] = {}
         if note_ids:
             cur.execute(
-                """SELECT n.id, n.pages, n.document_id, d.course_code, d.sha256, nn.graph
+                """SELECT n.id, n.pages, n.document_id, d.course_code, d.sha256, d.doc_type, d.page_count, nn.graph
                    FROM kg_notes n LEFT JOIN documents d ON d.id = n.document_id
                    JOIN kg_nodes nn ON nn.id = n.id AND nn.kind = 'note'
                    WHERE n.id = ANY(%s)""",

@@ -653,8 +653,7 @@
       "items": [],
       "modality": "M20",
       "name": "Market-Making Round",
-      "note": "Market-making game (M20) is not built yet; listed as a placeholder section.",
-      "placeholder": true
+      "scenario_ref": "Abrupt price changes 2"
     }
   ],
   "total_marks": 105,

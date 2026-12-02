@@ -11,7 +11,9 @@ export function refreshAll() {
   listeners.forEach((l) => l())
 }
 
-export function useApi<T>(path: string | null) {
+// refreshOnFocus: reload when the tab comes back into view, so a student tab picks up weeks an admin ran
+// in another tab (the live journey moves the real student's clock). Off by default: a question mid-answer must not swap.
+export function useApi<T>(path: string | null, opts?: { refreshOnFocus?: boolean }) {
   const [tick, setTick] = React.useState(0)
   const [res, setRes] = React.useState<{ key: string; data?: T; error: Error | null } | null>(null)
   const key = path ? `${path}#${tick}` : ""
@@ -23,6 +25,16 @@ export function useApi<T>(path: string | null) {
       listeners.delete(l)
     }
   }, [])
+
+  const onFocus = !!opts?.refreshOnFocus
+  React.useEffect(() => {
+    if (!onFocus) return
+    const v = () => {
+      if (document.visibilityState === "visible") setTick((t) => t + 1)
+    }
+    document.addEventListener("visibilitychange", v)
+    return () => document.removeEventListener("visibilitychange", v)
+  }, [onFocus])
 
   React.useEffect(() => {
     if (!path) return

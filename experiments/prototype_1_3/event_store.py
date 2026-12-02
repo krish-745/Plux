@@ -110,7 +110,9 @@ class Store:
         y, w, completion = normalize_signal(e)
         if completion:
             return kt.mark_completed(state, e.timestamp_days)
-        return kt.update_skill(state, y, w, e.item_id, e.timestamp_days, calib)
+        if e.proof is None:
+            return kt.update_skill(state, y, w, e.item_id, e.timestamp_days, calib)
+        return kt.update_skill(state, y, w, e.item_id, e.timestamp_days, calib, proof=e.proof)
 
     # ---- events ----
 

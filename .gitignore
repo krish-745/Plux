@@ -30,3 +30,13 @@ pipeline/course_aliases.json
 kg/*.pdf
 # private source manifests: real institute-named hosts and snapshots (brain constraints.data.institute)
 docs/sources/private/
+# prototype 1 (T022): local envs, builds and pulled data
+.venv/
+node_modules/
+.next/
+prototype/data/
+prototype/*.log
+funda_planner.egg-info/
+
+# local-only notes (over the docs size limit)
+local/

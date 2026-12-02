@@ -46,6 +46,35 @@ Tests: `pytest prototype/api/tests` (needs the `db` service up). They include an
 
 Dev tracing (D015, never in the submission): put `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_HOST` in `prototype/.env`, then `docker compose -f compose.yaml -f compose.tracing.yaml up --build` from `prototype/`. Each API request becomes one trace with its model calls nested inside, with sizes and token counts but no prompt text. `/api/admin/status` says whether tracing is on and why. Tests always run with tracing off.
 
+## GATE CS draft session API
+
+For local development or evals, regenerate the three draft forms outside the
+checkout and run the API against that directory. Use a local Postgres database.
+
+```sh
+scratch=$(mktemp -d)
+python -m scripts.draft_gate_digital_logic.regenerate --out "$scratch/forms"
+GATE_DRAFT_FORMS_DIR="$scratch/forms" LLM_MODEL= EMBEDDING_MODEL= \
+  uvicorn prototype.api.main:app --port 8000
+```
+
+The API returns 404 by default. Results are for the draft session and stay
+separate from mastery and release readiness.
+
+Use `/api/students/{sid}/mock/gate` as the base path. Forms have IDs `1`, `2`
+and `3`.
+
+| Request | Behavior |
+| --- | --- |
+| `GET` the base path | List forms with duration, sections and maximum marks. |
+| `GET /{form_id}` | Read the current attempt or see that the form is ready. |
+| `POST /{form_id}` | Start or resume the same 180-minute attempt. |
+| `PUT /{form_id}/answers/{position}` | Save a response at a one-based question position. Send `attempt_id` and `response`. Use a zero-based integer for MCQ, an array of distinct zero-based integers for MSQ, a numeric string for NAT, or `null` to clear a response. |
+| `POST /{form_id}/submit` | Finalize using `attempt_id`. Repeated submissions return the saved result. At the deadline the server grades saved responses and rejects further edits. |
+
+Final marks use integer numerators and denominators to preserve exact thirds.
+The active session shows prompts, choices and the student's saved responses.
+
 ## New in prototype 1.1: onboarding, the check, and evals
 
 **Onboarding.** On the home page, press "I'm new". Eight short steps: consent, a first name, your semester (earlier core courses come pre-ticked; untick any you haven't passed), your goal, what you've already learned, a short adaptive check, your time, and the Professor's tone. Then the reveal shows what your answers showed, what you said that isn't checked yet, and your first plan. A refresh resumes where you were.

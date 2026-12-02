@@ -1,0 +1,199 @@
+"""Module 5: SQLite event store with replay and reset.
+
+The evidence log is the source of truth; student_skill_state is a cache that replay rebuilds.
+Change 1: replay uses the store's frozen Calibration, so replaying twice gives identical state.
+Change 3: onboarding claims seed priors from the profile and never enter the log.
+"""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+from pathlib import Path
+
+from experiments.prototype_1 import kt_engine as kt
+from experiments.prototype_1.graph import KnowledgeGraph
+from experiments.prototype_1.normalizer import normalize_signal
+from experiments.prototype_1.schemas import Calibration, EvidenceEvent, SkillKTState, StudentProfile
+
+SCHEMA = """
+CREATE TABLE students (student_id TEXT PRIMARY KEY, profile_json TEXT NOT NULL);
+CREATE TABLE evidence_log (event_id INTEGER PRIMARY KEY, student_id TEXT NOT NULL, payload_json TEXT NOT NULL);
+CREATE TABLE student_skill_state (student_id TEXT, skill_id TEXT, state_json TEXT NOT NULL,
+                                  PRIMARY KEY (student_id, skill_id));
+CREATE TABLE plan_versions (student_id TEXT, version INTEGER, trigger TEXT, trigger_event_id INTEGER,
+                            plan_json TEXT NOT NULL, delta_json TEXT, PRIMARY KEY (student_id, version));
+CREATE TABLE admin_log (id INTEGER PRIMARY KEY, action TEXT NOT NULL, payload_json TEXT NOT NULL);
+"""
+TABLES = ("students", "evidence_log", "student_skill_state", "plan_versions", "admin_log")
+
+
+class Store:
+    def __init__(self, kg: KnowledgeGraph, calib: Calibration, path: str | Path = ":memory:"):
+        self.kg = kg
+        self.calib = calib
+        self.now_days: float | None = None  # set by a simulation clock; None = no projection
+        self.db = sqlite3.connect(str(path))
+        self._create()
+
+    def _create(self) -> None:
+        for t in TABLES:
+            self.db.execute(f"DROP TABLE IF EXISTS {t}")
+        self.db.executescript(SCHEMA)
+
+    # ---- reset and students ----
+
+    def reset_all(self, students: list[dict]) -> None:
+        """Drop all runtime state and restore the seed students with fresh priors."""
+        self._create()
+        for s in students:
+            self.add_student(StudentProfile(**s))
+        self.db.commit()
+
+    def add_student(self, profile: StudentProfile) -> None:
+        self.db.execute("INSERT INTO students VALUES (?, ?)", (profile.student_id, profile.model_dump_json()))
+        self._write_states(profile.student_id, self.priors(profile))
+
+    def profile(self, student_id: str) -> StudentProfile:
+        row = self.db.execute("SELECT profile_json FROM students WHERE student_id=?", (student_id,)).fetchone()
+        if row is None:
+            raise KeyError(student_id)
+        return StudentProfile.model_validate_json(row[0])
+
+    def update_profile(self, profile: StudentProfile) -> None:
+        self.db.execute(
+            "UPDATE students SET profile_json=? WHERE student_id=?", (profile.model_dump_json(), profile.student_id)
+        )
+        self.db.commit()
+
+    def priors(self, profile: StudentProfile) -> dict[str, SkillKTState]:
+        out = {}
+        for m in sorted(self.kg.micro):
+            pairs = [
+                (g, self.kg.courses[c].teaches[m])
+                for c, g in sorted(profile.completed_courses.items())
+                if c in self.kg.courses and self.kg.courses[c].teaches.get(m, 0) >= 0.5
+            ]
+            grade = kt.combine_grades(pairs) if pairs else None
+            st = kt.init_skill(m, self.calib, profile, course_grade=grade)
+            # a passed course is "completed", not "proven" (T3): it needs a check before it counts
+            st.module_completed = grade is not None
+            out[m] = st
+        return out
+
+    # ---- state ----
+
+    def _write_states(self, student_id: str, states: dict[str, SkillKTState]) -> None:
+        self.db.executemany(
+            "INSERT OR REPLACE INTO student_skill_state VALUES (?, ?, ?)",
+            [(student_id, k, s.model_dump_json()) for k, s in sorted(states.items())],
+        )
+
+    def states(self, student_id: str) -> dict[str, SkillKTState]:
+        rows = self.db.execute(
+            "SELECT skill_id, state_json FROM student_skill_state WHERE student_id=? ORDER BY skill_id", (student_id,)
+        )
+        return {k: SkillKTState.model_validate_json(j) for k, j in rows}
+
+    def planning_states(self, student_id: str) -> dict[str, SkillKTState]:
+        """What the planner should believe now: the stored states, projected to `now_days` when a clock is set."""
+        raw = self.states(student_id)
+        if self.now_days is None:
+            return raw
+        return {k: kt.project_state_at(v, self.now_days, self.calib) for k, v in raw.items()}
+
+    def state(self, student_id: str, skill_id: str) -> SkillKTState:
+        return self.states(student_id)[skill_id]
+
+    @staticmethod
+    def _apply(state: SkillKTState, e: EvidenceEvent, calib: Calibration) -> SkillKTState:
+        y, w, completion = normalize_signal(e)
+        if completion:
+            return kt.mark_completed(state, e.timestamp_days)
+        if e.proof is None:
+            return kt.update_skill(state, y, w, e.item_id, e.timestamp_days, calib)
+        return kt.update_skill(state, y, w, e.item_id, e.timestamp_days, calib, proof=e.proof)
+
+    # ---- events ----
+
+    def append_event(self, e: EvidenceEvent) -> tuple[EvidenceEvent, SkillKTState, SkillKTState]:
+        """Log the event (the store assigns its id) and update the cached state. Returns (event, prev, new)."""
+        if e.node_id not in self.kg.micro:
+            raise ValueError(f"unknown micro-topic {e.node_id}")
+        nxt = self.db.execute("SELECT COALESCE(MAX(event_id), 0) + 1 FROM evidence_log").fetchone()[0]
+        e = e.model_copy(update={"event_id": nxt})
+        self.db.execute("INSERT INTO evidence_log VALUES (?, ?, ?)", (nxt, e.student_id, e.model_dump_json()))
+        prev = self.state(e.student_id, e.node_id)
+        new = self._apply(prev, e, self.calib)
+        self._write_states(e.student_id, {e.node_id: new})
+        self.db.commit()
+        return e, prev, new
+
+    def events(self, student_id: str) -> list[EvidenceEvent]:
+        rows = self.db.execute(
+            "SELECT payload_json FROM evidence_log WHERE student_id=? ORDER BY event_id", (student_id,)
+        )
+        return [EvidenceEvent.model_validate_json(r[0]) for r in rows]
+
+    def replay(self, student_id: str) -> dict[str, SkillKTState]:
+        """Rebuild a student's state from priors and the log, in event order."""
+        states = self.priors(self.profile(student_id))
+        for e in self.events(student_id):
+            states[e.node_id] = self._apply(states[e.node_id], e, self.calib)
+        self._write_states(student_id, states)
+        self.db.commit()
+        return states
+
+    def admin_edit_and_replay(self, student_id: str, event_id: int, new_score: float) -> dict[str, SkillKTState]:
+        row = self.db.execute(
+            "SELECT payload_json FROM evidence_log WHERE event_id=? AND student_id=?", (event_id, student_id)
+        ).fetchone()
+        if row is None:
+            raise KeyError(f"no event {event_id} for {student_id}")
+        e = EvidenceEvent.model_validate_json(row[0]).model_copy(update={"raw_score": new_score})
+        self.db.execute("UPDATE evidence_log SET payload_json=? WHERE event_id=?", (e.model_dump_json(), event_id))
+        self.log_admin("edit_score", {"student_id": student_id, "event_id": event_id, "new_score": new_score})
+        return self.replay(student_id)
+
+    def log_admin(self, action: str, payload: dict) -> None:
+        self.db.execute(
+            "INSERT INTO admin_log (action, payload_json) VALUES (?, ?)", (action, json.dumps(payload, sort_keys=True))
+        )
+
+    # ---- plans ----
+
+    def save_plan(self, student_id: str, plan: dict, trigger: str, event_id: int | None, delta: dict | None) -> int:
+        v = self.db.execute(
+            "SELECT COALESCE(MAX(version), 0) + 1 FROM plan_versions WHERE student_id=?", (student_id,)
+        ).fetchone()[0]
+        self.db.execute(
+            "INSERT INTO plan_versions VALUES (?, ?, ?, ?, ?, ?)",
+            (
+                student_id,
+                v,
+                trigger,
+                event_id,
+                json.dumps(plan, sort_keys=True),
+                json.dumps(delta, sort_keys=True) if delta is not None else None,
+            ),
+        )
+        self.db.commit()
+        return v
+
+    def latest_plan(self, student_id: str) -> tuple[int, dict] | None:
+        row = self.db.execute(
+            "SELECT version, plan_json FROM plan_versions WHERE student_id=? ORDER BY version DESC LIMIT 1",
+            (student_id,),
+        ).fetchone()
+        return (row[0], json.loads(row[1])) if row else None
+
+    def plan_history(self, student_id: str) -> list[dict]:
+        rows = self.db.execute(
+            "SELECT version, trigger, delta_json FROM plan_versions WHERE student_id=? ORDER BY version",
+            (student_id,),
+        )
+        return [{"version": v, "trigger": t, "delta": json.loads(d) if d else None} for v, t, d in rows]
+
+    def dump(self) -> str:
+        """Every runtime table as one string, to check that reset restores the exact start state."""
+        return "\n".join(f"{t}: {self.db.execute(f'SELECT * FROM {t} ORDER BY 1, 2').fetchall()}" for t in TABLES)

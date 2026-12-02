@@ -17,7 +17,7 @@ def render():
         raise ValueError('Labels must be empty, correct, wrong or unsure')
     grouped = defaultdict(list)
     for row in rows:
-        if row['kind'] != 'frozen_skill':
+        if row['kind'] in ('course_skill', 'goal_skill'):
             grouped[row['stratum']].append(row)
     if set(grouped) != set(metadata) or any(len(grouped[k]) != v['sample'] for k, v in metadata.items()):
         raise ValueError('Sheet does not match recorded strata and sample sizes')
@@ -47,13 +47,18 @@ def render():
     else:
         lines.append('- DQ-07 weighted accuracy and interval: unavailable until every stratum has at least one assessed label.')
     frozen = [r for r in rows if r['kind'] == 'frozen_skill']
-    lines.append(f"- Frozen skills verified: {sum(r['label'] == 'correct' for r in frozen)} / {len(frozen)}; " + ('the frozen list is missing (`evals/students/cards.yaml`).' if not frozen else 'correct labels count as verified.'))
+    candidates = [r for r in rows if r['kind'] == 'journey_skill_candidate']
+    lines.append(f"- Frozen skills verified: {sum(r['label'] == 'correct' for r in frozen)} / {len(frozen)}.")
+    if candidates:
+        lines.append(f"- {len(candidates)} journey cards are listed for review from [PRD Appendix A](../../docs/product/journeys.md#appendix-a-journeys-and-cards). The selection of 35 cards is pending.")
     lines.append('- DQ-06 in the measures document is a separate census of rule values against quoted clauses; this sheet does not establish its verification status.')
-    pairs = [(r['label'], r['label_b']) for r in rows if r['label'] and r['label_b']]
+    assessed_rows = [r for group in grouped.values() for r in group] + frozen
+    pairs = [(r['label'], r['label_b']) for r in assessed_rows if r['label'] and r['label_b']]
     value = kappa(pairs)
-    lines.append(f"- DQ-08 Cohen’s kappa: {value:.3f} across {len(pairs)} paired labels." if value is not None else f'- DQ-08 Cohen’s kappa: unavailable across {len(pairs)} paired labels (no pairs or no variation).')
+    lines.append(f"- Reviewer Cohen’s kappa: {value:.3f} across {len(pairs)} paired labels." if value is not None else f'- Reviewer Cohen’s kappa: unavailable across {len(pairs)} paired labels.')
+    lines.append('- DQ-08 requires a separate comparison between the model tagger and human review.')
     lines.append(f"- Unlabelled: {sum(not r['label'] for r in rows)} primary and {sum(not r['label_b'] for r in rows)} second-review labels; unsure: {sum(r['label'] == 'unsure' for r in rows)} primary labels.")
-    lines += ['', '## Verification', '', 'Test: `kb/.venv/Scripts/python.exe -m pytest -q kg/audit bank/test_common.py -p no:cacheprovider --basetemp=kg/audit/.test-tmp` ? 8 passed in 0.88s. Commit: `kg: add stratified audit sampler (tech-1)`.', '']
+    lines += ['']
     return '\n'.join(lines)
 
 

@@ -1,0 +1,29 @@
+---
+id: T056
+type: task
+owner: tech-2
+status: open
+stream: 5
+feeds: [2, 1, 6]
+assigned_by: tech-pm
+links: [T043, T044, T052, R-007, R-011, R-013, R-050, R-053, JDG-04, JDG-05, JDG-06, JDG-07, JDG-08, JDG-11]
+updated: 2026-12-01
+---
+# T056: Make the planner and engine do all eight Adobe cases
+
+Adobe's eight evaluation use cases are the evaluator's own list. The single table (case, JDG row, PRD rows, owners, what the plan must show) is `ops/handoffs/2026-12-01-tech-pm-adobe-eight-use-cases.md`; read it first and do not copy it here. Proposal for the leads to confirm.
+
+**Why:** the plan and engine behaviour behind every case is yours. Most of it exists as levers in the admin; the new parts are two levers and the infeasible result.
+
+**Do:**
+1. Cases 1, 4, 5, 6, 7: confirm each lever (study hours, a course's offering semester, a skill score, stronger evidence from the same snapshot, the goal) re-plans through the engine and writes a change card that names the edit.
+2. Case 2: add a lever for remaining credits and elective slots (R-007 has four levers and none for this). Read the limits from the rule table, with no constant in the planner code.
+3. Case 3: fold it into T043 and T044 (CGPA across a threshold, minor cut-off and seats). Do not open a new task. Use 7.5 only as test data until the source is verified. Blocked on T033's rule and minor tables: mark it blocked with the reason if they are not in the seed.
+4. Case 8: when no valid plan exists, return the existing `blocked` shape from `04h` §2 (`blocked_by`, `rule_text`, `nearest`). Never return an invalid plan. Also handle a student with no plan yet by saying so and offering the first step.
+5. Each lever is an endpoint in `docs/architecture/v2-contracts-2026-12-01.md` (ask tech-pm if a shape is missing).
+
+**Done when** (tech-pm's suite in T059 runs these; you do not build the suite):
+- Each of the eight cases passes the five invariants in the table: valid plan, changed only where it should, reason names the edit, same snapshot and edit give the same plan, no model computes it.
+- Case 3 twin: the same student at 7.4 and 7.6 gets different eligibility, with the CPI gap named.
+- Case 8 returns `blocked` with a rule and a nearest option, and a test finds no invalid plan returned.
+- Cases that wait on data say `blocked` and why, not a silent pass.

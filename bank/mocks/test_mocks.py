@@ -87,6 +87,9 @@ def test_quant_mocks_and_sprint():
     probs = {json.loads(l)["id"]: json.loads(l) for l in (BANK_OUT / "probability.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()}
     seqs = {json.loads(l)["id"]: json.loads(l) for l in (BANK_OUT / "sequences.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()}
     sprint_by_id = {it["id"]: it for it in sprint_items}
+    scenario_path = MOCKS_OUT.parents[1] / "games" / "market_making" / "scenarios.json"
+    scenarios = {s["description"]: s for s in json.loads(scenario_path.read_text(encoding="utf-8"))}
+    scenario_refs = set()
 
     seen_across_forms = set()
     for idx, form in enumerate(forms, 1):
@@ -101,7 +104,10 @@ def test_quant_mocks_and_sprint():
         assert len(pr) == 15 and all(x["id"] in probs for x in pr)
         assert sum(1 for x in pr if band(probs[x["id"]]["difficulty_raw"]) in ("medium", "hard")) >= 12
         assert len(sq) == 10 and all(x["id"] in seqs for x in sq)
-        assert mm["placeholder"] is True and mm["items"] == []
+        assert mm["modality"] == "M20" and mm["items"] == [] and "placeholder" not in mm
+        scenario_ref = mm["scenario_ref"]
+        assert scenarios[scenario_ref]["turns"] > 0
+        scenario_refs.add(scenario_ref)
 
         ids = [x["id"] for x in sp + pr + sq]
         assert len(ids) == 105 and len(set(ids)) == 105
@@ -113,6 +119,7 @@ def test_quant_mocks_and_sprint():
 
     # Zero overlap across the 3 forms (315 unique items)
     assert len(seen_across_forms) == 315
+    assert len(scenario_refs) == len(forms)
 
     # Verify mental_maths_sprint.jsonl matches written bytes
     written_sprint = (BANK_OUT / "mental_maths_sprint.jsonl").read_bytes()

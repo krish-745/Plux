@@ -1,7 +1,7 @@
-"""Kind A retrieval over the six graphs (tech-1's kg-retrieval-plan S3), plus 1.1's R1 graph choice, L6, L7 and L8.
+"""Kind A retrieval over the seed graphs (tech-1's kg-retrieval-plan S3), plus 1.1's R1 graph choice, L6, L7 and L8.
 
 Signatures follow S3, so tech-1 can lift this module into `kb/src/kb/retrieve.py`. `graph` is required on every
-function, with no default. A `cs`, `me` or `econ` call sees its own graph plus `common`; `founder` and `design` see only
+function, with no default. A programme graph sees its own rows plus `common`; `founder` and `design` see only
 themselves. Every result carries a `graph` tag (the graph that owns the row) and a Source (R4, see sources.py).
 """
 
@@ -15,9 +15,9 @@ from functools import lru_cache
 from prototype.api import db, sources
 from prototype.api.config import ROOT
 
-GRAPHS = ("common", "cs", "me", "econ", "founder", "design")  # kb's GRAPHS (4.1 d4eef18 added econ)
-VISIBLE = {"common": ("common",), "cs": ("cs", "common"), "me": ("me", "common"), "econ": ("econ", "common"),
-           "founder": ("founder",), "design": ("design",)}
+GRAPHS = db.GRAPHS
+VISIBLE = {"common": ("common",), "cs": ("cs", "common"), "me": ("me", "common"),
+           "econ": ("econ", "common"), "founder": ("founder",), "design": ("design",)}
 
 # Foreign-key indexes S3 asks for, for tech-1. IF NOT EXISTS, so migrate() can run it every start.
 SCHEMA = """
@@ -38,11 +38,12 @@ def visible(graph: str) -> tuple[str, ...]:
 # ---------------- R1: which graphs a student uses ----------------
 
 _ME = re.compile(r"\bmech|^\s*me\s*$|\bB\.?Tech\.?\s+(in\s+)?ME\b", re.I)
-_ECON = re.compile(r"\becon", re.I)  # not a bare "EC": that is often Electronics
+_ECON = re.compile(r"\beconomics\b|^\s*econ\s*$", re.I)
 
 
 ENGINE_GOALS = {"GOAL_SDE": "goal_software_engineer", "GOAL_AI": "goal_ai_engineer", "GOAL_FOUNDER": "goal_founder",
-                "GOAL_DESIGNER": "goal_designer"}  # the engine's goal ids -> the graph's goal nodes
+                "GOAL_DESIGNER": "goal_designer", "GOAL_GATE_CS": "goal_gate_cs",
+                "GOAL_QUANT": "goal_quant"}  # the engine's goal ids -> the graph's goal nodes
 
 
 @lru_cache(maxsize=64)
@@ -55,15 +56,16 @@ def goal_graph(goal_id: str) -> str | None:
 
 
 def programme_graph(programme: str | None) -> str:
-    """Mechanical reads `me`, Economics `econ`; every other programme (CSE, AIDS, IDE ...) reads `cs`, where prototype 1
-    starts."""
+    """Mechanical and Economics have their own programme graphs. Other profiles default to CS."""
     if programme and _ME.search(programme):
         return "me"
-    return "econ" if programme and _ECON.search(programme) else "cs"
+    if programme and _ECON.search(programme):
+        return "econ"
+    return "cs"
 
 
 def graphs_for(student) -> list[str]:
-    """R1. The programme picks `cs` or `me`; each goal picks its own graph. Merged by rank by `merge`.
+    """R1. The programme and each goal select their own graph. Merged by rank by `merge`.
     A CS student with a founder goal: ['cs', 'founder']. A Mechanical student with a Software or AI goal
     (D016): ['me', 'cs']. `student` is a dict or object with `programme` and `goal_id` (or `goal_ids`)."""
     get = (lambda k: student.get(k)) if isinstance(student, dict) else (lambda k: getattr(student, k, None))
@@ -96,23 +98,37 @@ def merge(per_graph: list[list[dict]], limit: int | None = None) -> list[dict]:
 # ---------------- S3 functions ----------------
 
 def questions_for(graph: str, skill: str, difficulty: tuple[int, int] = (0, 10), exclude: list[str] | None = None,
-                  limit: int = 10, with_sources: bool = True) -> list[dict]:
-    """Questions that test the skill or its `same_as` duplicates, by edge weight, then closeness to the wanted difficulty."""
+                  limit: int = 10, with_sources: bool = True, *, return_check: bool = False,
+                  item_id: str | None = None, source_kinds: tuple[str, ...] | None = None) -> list[dict]:
+    """Questions that test the skill or its `same_as` duplicates, by edge weight, then closeness to the wanted difficulty.
+    A question flagged needs_figure is never served (R-039). Return checks require a trusted, active question
+    directly testing the offered skill in the goal's own graph. An optional source filter applies before ranking."""
     lo, hi = difficulty
     mid = (lo + hi) / 2
+    graphs = [graph] if return_check else list(visible(graph))
+    kinds = list(source_kinds) if source_kinds is not None else None
     with db.cursor() as cur:
         cur.execute(
             """SELECT q.id, q.format, q.question_text AS text, q.difficulty, q.source, nq.graph, max(m.w) AS w
                FROM kg_skill_material m
-               JOIN kg_questions q ON q.id = m.item AND q.kind = 'question'
+               JOIN kg_questions q ON q.id = m.item AND q.kind = 'question' AND NOT q.needs_figure
                JOIN kg_nodes nq ON nq.id = q.id AND nq.kind = 'question'
                JOIN kg_nodes ns ON ns.id = m.skill AND ns.kind = 'skill'
                WHERE m.skill = %s AND m.type = 'tests' AND nq.graph = ANY(%s) AND ns.graph = ANY(%s)
                  AND q.id <> ALL(%s) AND (q.difficulty IS NULL OR q.difficulty BETWEEN %s AND %s)
+                 AND (%s::text IS NULL OR q.id = %s)
+                 AND (%s::text[] IS NULL OR q.source = ANY(%s::text[]))
+                 AND (NOT %s OR (
+                   q.format IN ('mcq', 'msq', 'numeric')
+                   AND q.trust IN ('machine-checked', 'person-checked', 'calibrated')
+                   AND q.bank_version = (SELECT max(version) FROM bank_releases)
+                   AND EXISTS (SELECT 1 FROM kg_edges e WHERE e.src = q.id AND e.type = 'tests' AND e.dst = m.skill)
+                   AND NOT EXISTS (SELECT 1 FROM p1_retired_questions retired WHERE retired.question_id = q.id)
+                 ))
                GROUP BY q.id, q.format, q.question_text, q.difficulty, q.source, nq.graph
                ORDER BY max(m.w) DESC NULLS LAST, abs(coalesce(q.difficulty, %s) - %s), q.id
                LIMIT %s""",
-            (skill, list(visible(graph)), list(visible(graph)), list(exclude or []), lo, hi, mid, mid, limit),
+            (skill, graphs, graphs, list(exclude or []), lo, hi, item_id, item_id, kinds, kinds, return_check, mid, mid, limit),
         )
         rows = [dict(r) for r in cur.fetchall()]
     srcs = sources.sources_of([r["id"] for r in rows]) if with_sources else {}
@@ -122,6 +138,12 @@ def questions_for(graph: str, skill: str, difficulty: tuple[int, int] = (0, 10),
         if with_sources:
             r["sources"] = [srcs[r["id"]]]
     return rows
+
+
+@lru_cache(maxsize=1)
+def resource_solutions() -> dict:
+    path = ROOT / "seed_data" / "resource_solutions.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
 def skill_materials(graph: str, skill: str, notes: int = 3, resources: int = 3, text_chars: int = 0) -> dict:
@@ -142,10 +164,10 @@ def skill_materials(graph: str, skill: str, notes: int = 3, resources: int = 3, 
         names: dict[str, dict] = {}
         if ids:
             cur.execute(
-                """SELECT n.id, n.name, n.pages, left(n.note_text, %s) AS text FROM kg_notes n WHERE n.id = ANY(%s)""",
+                """SELECT n.id, n.name, left(n.note_text, %s) AS text FROM kg_notes n WHERE n.id = ANY(%s)""",
                 (max(text_chars, 0), ids))
             names.update({r["id"]: dict(r) for r in cur.fetchall()})
-            cur.execute("SELECT id, name, url, licence, role FROM kg_resources WHERE id = ANY(%s)", (ids,))
+            cur.execute("SELECT id, name, url, licence, role, solution_sha256 FROM kg_resources WHERE id = ANY(%s)", (ids,))
             names.update({r["id"]: dict(r) for r in cur.fetchall()})
     srcs = sources.sources_of(ids)
     out = {"notes": [], "resources": [], "sources": []}
@@ -153,12 +175,22 @@ def skill_materials(graph: str, skill: str, notes: int = 3, resources: int = 3, 
         d = {**names.get(r["id"], {"id": r["id"]}), "rank": float(r["w"] or 0.0), "graph": r["graph"],
              "sources": [srcs[r["id"]]]}
         if r["kind"] == "note":
-            d["pages"] = [int(p) for p in (d.get("pages") or [])]
+            d["pages"] = srcs[r["id"]]["pages"]
             if not text_chars:
                 d.pop("text", None)
             out["notes"].append(d)
         else:
             d["url"] = srcs[r["id"]]["url"]  # a dev-only document's link stays hidden
+            solution_sha = d.pop("solution_sha256", None)
+            solution = resource_solutions().get(solution_sha) if solution_sha else None
+            if solution:
+                d["solution"] = dict(solution)
+                solution_source = sources.blank("resource", r["graph"])
+                solution_source.update(
+                    label=f"Solution · {solution['title']}", url=solution["url"],
+                    licence=solution["licence"], recorded=True, doc_sha=solution_sha,
+                )
+                d["sources"].append(solution_source)
             out["resources"].append(d)
     out["sources"] = sources.flatten([s for d in out["notes"] + out["resources"] for s in d["sources"]])
     return out
@@ -223,6 +255,8 @@ def skill_courses(graph: str, skill: str) -> list[dict]:
 FTS_CONFIG = "english"  # settled by evals/sources/fts_settle.py; see its output
 FTS_MODE = "any"        # "any": match any word, ranked by how many match; "all": every word required
 _WORD = re.compile(r"[a-z0-9]+")
+_EXACT_ALIAS = """EXISTS (SELECT 1 FROM unnest(k.aliases) AS a(alias)
+                          WHERE lower(btrim(a.alias)) = lower(%(text)s))"""
 
 
 def _tsquery(text: str, mode: str) -> str:
@@ -231,7 +265,7 @@ def _tsquery(text: str, mode: str) -> str:
 
 
 def find_skills(graph: str | list[str], text: str, limit: int = 5, config: str | None = None, mode: str | None = None) -> list[dict]:
-    """Full-text lookup over skill names and aliases, ranked. `graph` may be a list (R1): rows merge by rank."""
+    """Full-text lookup over skill names and aliases. Exact aliases precede the other ranked matches."""
     if isinstance(graph, (list, tuple)):
         return merge([find_skills(g, text, limit, config, mode) for g in graph], limit)
     config, mode = config or FTS_CONFIG, mode or FTS_MODE
@@ -240,30 +274,49 @@ def find_skills(graph: str | list[str], text: str, limit: int = 5, config: str |
     q = _tsquery(text or "", mode)
     if not q:
         return []
+    # Rank normalization (32) preserves relative order and lets exact aliases outrank incidental word matches.
     with db.cursor() as cur:
         cur.execute(
             f"""WITH d AS (
-                  SELECT k.id, k.name, n.graph,
+                  SELECT k.id, k.name, n.graph, {_EXACT_ALIAS} AS exact_alias,
                          setweight(to_tsvector('{config}', k.name), 'A')
                          || setweight(to_tsvector('{config}', coalesce(array_to_string(k.aliases, ' '), '')), 'B') AS v
-                  FROM kg_skills k JOIN kg_nodes n ON n.id = k.id AND n.kind = 'skill' WHERE n.graph = ANY(%s)),
-                q AS (SELECT to_tsquery('{config}', %s) AS q)
-                SELECT d.id, d.name, d.graph, ts_rank_cd(d.v, q.q) AS rank FROM d, q WHERE d.v @@ q.q
-                ORDER BY ts_rank_cd(d.v, q.q) DESC, d.id LIMIT %s""",
-            (list(visible(graph)), q, limit),
+                  FROM kg_skills k JOIN kg_nodes n ON n.id = k.id AND n.kind = 'skill' WHERE n.graph = ANY(%(graphs)s)),
+                q AS (SELECT to_tsquery('{config}', %(query)s) AS q)
+                SELECT d.id, d.name, d.graph, d.exact_alias::int + ts_rank_cd(d.v, q.q, 32) AS rank
+                FROM d, q WHERE d.exact_alias OR d.v @@ q.q
+                ORDER BY rank DESC, d.id LIMIT %(limit)s""",
+            {"text": text.strip(), "graphs": list(visible(graph)), "query": q, "limit": limit},
         )
         return [{**dict(r), "rank": float(r["rank"])} for r in cur.fetchall()]
 
 
 # ---------------- Search over all three levels: the kb version ----------------
-# find_nodes, resolve, skills_under and find_skill live in kb/src/kb/retrieve.py (one copy): L1/L2/L3 rows from the
+# find_nodes, resolve and skills_under live in kb/src/kb/retrieve.py: L1/L2/L3 rows from the
 # kg_search_rows view (kb/migrations/013_vectors.sql), keyword + vectors fused by RRF once vectors exist. kb reads
 # through the prototype's per-thread cursor (kb.db.use_cursor), so both use the prototype's database.
 sys.path.insert(0, str(ROOT / "kb" / "src"))
 from kb import db as _kb_db, retrieve as _kb  # noqa: E402
 
 _kb_db.use_cursor(db.cursor)
-find_nodes, resolve, skills_under, find_skill = _kb.find_nodes, _kb.resolve, _kb.skills_under, _kb.find_skill
+find_nodes, resolve, skills_under = _kb.find_nodes, _kb.resolve, _kb.skills_under
+
+
+def find_skill(graph: str | list[str], text: str) -> str | None:
+    """Resolve an explicit alias first, then search skills, topics and courses."""
+    if query := (text or "").strip():
+        requested = [graph] if isinstance(graph, str) else graph
+        graphs = list(dict.fromkeys(g for requested_graph in requested for g in visible(requested_graph)))
+        with db.cursor() as cur:
+            cur.execute(
+                f"""SELECT k.id FROM kg_skills k JOIN kg_nodes n ON n.id = k.id AND n.kind = 'skill'
+                    WHERE n.graph = ANY(%(graphs)s) AND {_EXACT_ALIAS}
+                    ORDER BY array_position(%(graphs)s, n.graph), k.id LIMIT 1""",
+                {"graphs": graphs, "text": query},
+            )
+            if row := cur.fetchone():
+                return row["id"]
+    return _kb.find_skill(graph, text)
 
 
 # ---------------- L6: course facts ----------------
@@ -359,9 +412,9 @@ def past_questions(graph: str | list[str], skill: str | list[str], limit: int = 
     exam and year as a Source."""
     graphs = [graph] if isinstance(graph, str) else list(graph)
     skills = [skill] if isinstance(skill, str) else list(skill)
-    rows = merge([questions_for(g, s, limit=limit * 3) for g in graphs for s in skills])
-    keep = [r for r in rows if r["source"] in ("pyq", "tutorial", "assignment")]
-    return keep[:limit]
+    kinds = ("pyq", "tutorial", "assignment")
+    rows = merge([questions_for(g, s, limit=limit, source_kinds=kinds) for g in graphs for s in skills])
+    return rows[:limit]
 
 
 # ---------------- Professor: the two facts-only intents (L6, L8) ----------------
@@ -432,7 +485,7 @@ def door_embedder(call_type: str, timeout_s: float, max_chars: int):
 
 
 def embed_on_start() -> dict:
-    """First start, in a background thread: load the vectors seed for EMBEDDING_MODEL (kg/seed/vectors.<model>.gz), then
+    """First start, in a background thread: load the vectors seed for EMBEDDING_MODEL (seed_data/vectors/<model>/), then
     embed only the rows it lacks (an admin rename, a new skill) through the model door. Search runs on word match alone
     until vectors exist, so nothing waits on this; with no EMBEDDING_MODEL it does nothing. A failure is logged and
     counted, never raised."""

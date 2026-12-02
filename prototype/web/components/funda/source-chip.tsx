@@ -77,7 +77,7 @@ export function SourceChip({ source, prefix, className }: { source: Source; pref
     <Dialog>
       <DialogTrigger
         className={cn(
-          "inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-full border bg-background px-2.5 py-1 text-left text-xs leading-snug transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+          "inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-[4px] border bg-background px-2 py-1 text-left text-xs leading-snug transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
           source.recorded ? "text-foreground" : "border-dashed text-muted-foreground",
           className
         )}

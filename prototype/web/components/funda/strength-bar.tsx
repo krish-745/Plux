@@ -18,17 +18,17 @@ export function StrengthBar({ bar, className }: { bar: Bar; className?: string }
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={pct}
-        className="relative h-2 overflow-hidden rounded-full bg-muted"
+        className="relative h-1 overflow-hidden rounded-[2px] bg-muted"
       >
         {bar.faded && (
           <div
-            className="absolute inset-y-0 left-0 rounded-full bg-proof-practising/30"
+            className="absolute inset-y-0 left-0 rounded-[2px] bg-proof-practising/30"
             style={{ width: `${was}%` }}
             aria-hidden
           />
         )}
         <div
-          className="absolute inset-y-0 left-0 rounded-full bg-proof-proven transition-[width] duration-300 ease-out motion-reduce:transition-none"
+          className="absolute inset-y-0 left-0 rounded-[2px] bg-proof-proven transition-[width] duration-300 ease-out motion-reduce:transition-none"
           style={{ width: `${pct}%` }}
         />
       </div>

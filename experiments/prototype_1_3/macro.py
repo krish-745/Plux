@@ -12,11 +12,22 @@ from dataclasses import dataclass, field
 
 from ortools.sat.python import cp_model
 
+from experiments.prototype_1_3 import transcript_rules
 from experiments.prototype_1_3.graph import Goal, KnowledgeGraph, fixed_load
 from experiments.prototype_1_3.rules import DEFAULT_RULES
 from experiments.prototype_1_3.schemas import SkillKTState, StudentProfile
 
 SCALE = 100
+
+
+class RulesInfeasible(RuntimeError):
+    def __init__(self, rules: list[str]) -> None:
+        super().__init__(f"rules alone are infeasible: {rules}")
+        self.rules = rules
+
+
+class PlanningTimeout(RuntimeError):
+    pass
 
 
 @dataclass
@@ -128,11 +139,13 @@ def candidates(
         considered.add(c)
         todo += kg.courses[c].prereqs
     cands, excluded = [], {}
+    req = requirements(profile, kg)
+    compulsory = set(req.cores) | set(req.backlog_cores)  # a rejection never removes one of these
     for code in sorted(considered):
         c = kg.courses[code]
         if code in profile.completed_courses:
             continue
-        if code in profile.locked_out_nodes:
+        if code in profile.locked_out_nodes and code not in compulsory:
             excluded[code] = "REJECTED_BY_STUDENT"
         elif profile.cgpa < c.min_cgpa:
             excluded[code] = f"CGPA_BELOW_MIN ({profile.cgpa} < {c.min_cgpa})"
@@ -239,6 +252,7 @@ class _Model:
         cap = rules.get("max_credits_per_sem", DEFAULT_RULES["max_credits_per_sem"])
         for s in sems:
             limit = profile.next_sem_credit_headroom if s == profile.current_semester else cap
+            limit = transcript_rules.extra_credit_limit(profile, limit)  # T043: no overload near the CGPA floor
             if limit is None:  # no institute cap set (real-data path until the ordinances are added)
                 continue
             # extra credits only: the programme's own courses do not use the headroom
@@ -260,7 +274,7 @@ class _Model:
                 tenths += sum(round(kg.courses[c].weekly_workload_hrs * 10) * left[c] for c in home)
                 m.Add(tenths + round(fx_hr * 10) <= round(hrs_cap * 10)).OnlyEnforceIf(group(f"CONTACT_HOURS_CAP_S{s}"))
         electives = [c for c in cands if kg.courses[c].course_type == "Open_Elective" and c not in own]
-        m.Add(sum(x[c, s] for c in electives for s in sems) <= profile.remaining_open_electives).OnlyEnforceIf(
+        m.Add(sum(x[c, s] for c in electives for s in sems) <= transcript_rules.open_elective_limit(profile)).OnlyEnforceIf(
             group("OPEN_ELECTIVE_SLOTS")
         )
         slots: dict[str, list[str]] = {}
@@ -309,7 +323,13 @@ class _Model:
         solver.parameters.max_deterministic_time = 5.0
         solver.parameters.stop_after_first_solution = first
         st = solver.Solve(self.m)
-        return st in (cp_model.OPTIMAL, cp_model.FEASIBLE), solver
+        if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            return True, solver
+        if st == cp_model.INFEASIBLE:
+            return False, solver
+        if st == cp_model.UNKNOWN:
+            raise PlanningTimeout("the solver did not finish within its search budget")
+        raise RuntimeError(f"invalid planning model: {solver.StatusName(st)}")
 
     def plan(self, solver) -> dict[int, list[str]]:
         return {s: sorted(c for c in self.cands if solver.Value(self.x[c, s])) for s in self.sems}
@@ -362,7 +382,7 @@ def solve_macro(
         conflict = sorted(set(conflict) | set(core))
         drop = [g for g in core if g.startswith("USER_")] or [g for g in core if g.startswith("PROGRAMME_")]
         if not drop:
-            raise RuntimeError(f"rules alone are infeasible: {core}")
+            raise RulesInfeasible(core)
         active.remove(drop[0])
         dropped.append(drop[0])
         ok, solver = model.solve(active)

@@ -20,12 +20,12 @@ from experiments.prototype_1_3.schemas import PlanDelta
 SYSTEM = (
     "You explain a student's study-plan change. Use only the facts in the JSON. Name courses by code "
     "and topics by id exactly as given. Say what changed, why, and any trade-off, in at most 5 sentences. "
-    "Never invent a course, topic, number or rule. Do not describe coverage, options or the student's CPI standing: those are added separately."
+    "Never invent a course, topic, number or rule. Do not describe coverage, options or the student's CPI standing or deferred study: those are added separately."
 )
 CODE = re.compile(r"\b[A-Z]{2,3}\d{2,3}\b")  # CSX06, HSX03, IKX01 on real data; the mock seed's CS101
 MICRO = re.compile(r"\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b")  # a topic id with an underscore: a_star_search, micro_x
 NUMBER = re.compile(r"(?<![A-Za-z_\d.])\d+(?:\.\d+)?%?")
-CODE_ONLY = ("options", "coverage", "standing")  # never left to the model
+CODE_ONLY = ("options", "coverage", "standing", "deferred_study")  # never left to the model
 LEVEL_WORDS = {"unreviewed": "not reviewed"}
 
 
@@ -109,8 +109,10 @@ def core(delta: PlanDelta) -> str:
             )
             + "."
         )
-    if delta.pruned_micro_bundles:
-        lines.append("Removed or moved later: " + ", ".join(delta.pruned_micro_bundles) + ".")
+    deferred = {study.micro for study in delta.deferred_study}
+    pruned = [bundle for bundle in delta.pruned_micro_bundles if bundle.split(" (", 1)[0] not in deferred]
+    if pruned:
+        lines.append("Removed or moved later: " + ", ".join(pruned) + ".")
     if delta.held:
         lines.append(
             "Waiting until a check is passed: "
@@ -179,6 +181,9 @@ def required(delta: PlanDelta) -> str:
         parts.append(coverage_statement(delta.coverage))
     if delta.standing:
         parts.append(standing_sentence(delta.standing))
+    if delta.deferred_study:
+        items = [f"{study.micro} ({study.minutes:g} min)" for study in delta.deferred_study]
+        parts.append("Study deferred from this week includes " + ", ".join(items) + ".")
     return " ".join(x for x in parts if x)
 
 

@@ -46,13 +46,15 @@ CLAIM_LEVEL = {
     "intermediate": 0.55,
     "advanced": 0.85,
 }  # midpoints of the generator's 0.35 / 0.70 cut-offs
-# harness goal type -> goal id. The last three are goals the product does not support; they get no topic map.
+# Harness goal type -> planner goal ID.
 TYPE_GOAL = {
     "sde": "GOAL_SDE",
     "ai_engineer": "GOAL_AI",
     "startup": "GOAL_FOUNDER",
     "product_role": "GOAL_FOUNDER",
     "designer": "GOAL_DESIGNER",
+    "quant": "GOAL_QUANT",
+    "gate_cs": "GOAL_GATE_CS",
     "higher_studies": "GOAL_HIGHER_STUDIES",
     "finance_consulting": "GOAL_FINANCE",
     "civil_services": "GOAL_CIVIL_SERVICES",
@@ -66,6 +68,8 @@ GOAL_NAMES = {
     "GOAL_AI": "AI engineer",
     "GOAL_DESIGNER": "Designer",
     "GOAL_HIGHER_STUDIES": "Higher studies",
+    "GOAL_GATE_CS": "GATE Computer Science",
+    "GOAL_QUANT": "Quantitative trading and research",
     "GOAL_FINANCE": "Finance or consulting",
     "GOAL_CIVIL_SERVICES": "Civil services",
 }
@@ -166,7 +170,12 @@ def _journey_weights(
     return out
 
 
-KG_GOAL = {"goal_software_engineer": "GOAL_SDE", "goal_ai_engineer": "GOAL_AI"}  # stream 4's goal nodes
+KG_GOAL = {  # stream 4's goal nodes
+    "goal_software_engineer": "GOAL_SDE",
+    "goal_ai_engineer": "GOAL_AI",
+    "goal_gate_cs": "GOAL_GATE_CS",
+    "goal_quant": "GOAL_QUANT",
+}
 
 
 def kg_goal_weights(graph: dict, leafset: set[str]) -> dict[str, dict[str, float]]:
@@ -211,13 +220,13 @@ def question_minutes(node: dict, medians: dict[str, float]) -> tuple[int, str]:
     return max(MIN_QUESTION_MINUTES, round(marks * MINUTES_PER_MARK)), basis
 
 
-def load_external(graph_dir: str = "cs") -> dict:
+def load_external(graph_dir: str = "cs", *, root: Path | None = None) -> dict:
     """External material (stream 4, D016): `<graph>/ext/`. Returns learning resources (by skill), the skills only the
     external areas define (with their prerequisites), and each goal's external targets from `goals.json`.
     Empty when the graph has no `ext/` folder."""
     from experiments.kg import kglib
 
-    root = kglib.BASE / graph_dir
+    root = root if root is not None else kglib.BASE / graph_dir
     if not (root / "ext").is_dir():
         return {"learning": [], "ext_skills": [], "ext_goal_targets": {}}
     skills: dict[str, dict] = {}
@@ -230,7 +239,9 @@ def load_external(graph_dir: str = "cs") -> dict:
         elif "ref" not in n:
             skills[n["id"]] = {"id": n["id"], "name": n["name"], "area": parent, "requires": list(n.get("requires", []))}
 
-    for f in sorted((root / "ext" / "courses").glob("area_*.json")):
+    # graph 4de3343 named these area_*.json; graph fa769de names them x_l1_*.json (same shape)
+    skill_files = sorted({*(root / "ext" / "courses").glob("area_*.json"), *(root / "ext" / "courses").glob("x_l1_*.json")})
+    for f in skill_files:
         for t in json.loads(f.read_text(encoding="utf-8"))["topics"]:
             walk(t, t.get("name", ""))
     learning = []
@@ -254,7 +265,7 @@ def load_external(graph_dir: str = "cs") -> dict:
     return {"learning": learning, "ext_skills": list(skills.values()), "ext_goal_targets": targets}
 
 
-EXT_GOAL = {"goal_software_engineer": "GOAL_SDE", "goal_ai_engineer": "GOAL_AI"}
+EXT_GOAL = KG_GOAL
 
 
 def build_seed(
@@ -263,6 +274,7 @@ def build_seed(
     goals_from: str = "kg",
     slots: dict[str, str] | None = None,
     external: bool = True,
+    external_root: Path | None = None,
 ) -> dict:
     """A full prototype seed from stream 4's graph: leaves, courses, resources and journey goals.
 
@@ -392,7 +404,7 @@ def build_seed(
         goals.append(
             dict(id=gid, name=GOAL_NAMES[gid], targets={lf: GOAL_LEVEL for lf in wts}, weights=dict(wts), milestones=[])
         )
-    ext = load_external() if external else {"learning": [], "ext_skills": [], "ext_goal_targets": {}}
+    ext = load_external(root=external_root) if external else {"learning": [], "ext_skills": [], "ext_goal_targets": {}}
     # a learning resource for a skill the graph knows (a CSE leaf or an external skill); anything else is dropped
     known = leafset | {s["id"] for s in ext["ext_skills"]}
     ext["learning"] = [r for r in ext["learning"] if r["skill"] in known]

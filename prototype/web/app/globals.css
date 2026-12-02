@@ -5,14 +5,16 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: "Nunito Variable", ui-rounded, system-ui, sans-serif;
-    --font-sans: "Nunito Variable", ui-rounded, system-ui, sans-serif;
-    --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+    --font-heading: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Inter Variable", ui-sans-serif, system-ui, sans-serif; /* numbers: Inter with tabular figures (review: whole phrases in a code font read as a terminal skin, and its slashed zero as Ø) */
+    --font-code: "JetBrains Mono Variable", ui-monospace, monospace;
     --color-proof-not-started: var(--proof-not-started);
     --color-proof-claimed: var(--proof-claimed);
     --color-proof-practising: var(--proof-practising);
     --color-proof-proven: var(--proof-proven);
     --color-proof-review: var(--proof-review);
+    --color-proof-retry: var(--proof-retry);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -53,104 +55,118 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Walnut and beige (PrototypePlan_v1 5.2). Light: beige paper, walnut ink. Dark: a walnut room, beige ink.
-   Proof-state colours are tokens too, always paired with a word on screen (ui-craft rule 9). */
+/* A tool for engineers: cool near-neutral greys, one indigo accent (primary action and "current" only).
+   Status colours are for status only and always sit beside a word (ui-craft rule 9). No lime, no gradients.
+   Contrast (AA): light primary #4F5BD5 on white 5.5:1; dark primary #7C8CFF on #0E1014 6.4:1;
+   muted text 5.6:1+ on its surface in both themes; proven #1A7F37 on white 5.1:1, #3FB950 on #15181E 7:1. */
 :root {
-    --background: #F7FAF5;
-    --foreground: #1B2A22;
+    --background: #F7F7F8;
+    --foreground: #18181B;
     --card: #FFFFFF;
-    --card-foreground: #1B2A22;
+    --card-foreground: #18181B;
     --popover: #FFFFFF;
-    --popover-foreground: #1B2A22;
-    --primary: #2F7D06;
+    --popover-foreground: #18181B;
+    --primary: #4F5BD5;
     --primary-foreground: #FFFFFF;
-    --secondary: #EAF3E2;
-    --secondary-foreground: #24361C;
-    --muted: #EEF2EC;
-    --muted-foreground: #5B6B62;
-    --accent: #E4F4D6;
-    --accent-foreground: #1B2A22;
-    --destructive: #D9483B;
-    --border: #DDE5D8;
-    --input: #CCD8C6;
-    --ring: #58CC02;
-    --chart-1: #3E9A0B;
-    --chart-2: #1CB0F6;
-    --chart-3: #E5A800;
-    --chart-4: #FF7A59;
-    --chart-5: #A0AEC0;
-    --radius: 1rem;
-    --sidebar: #F0F5EC;
-    --sidebar-foreground: #1B2A22;
-    --sidebar-primary: #2F7D06;
+    --secondary: #F1F1F4;
+    --secondary-foreground: #27272A;
+    --muted: #F1F1F4;
+    --muted-foreground: #5B5F6B;
+    --accent: #EEEFF3;
+    --accent-foreground: #18181B;
+    --destructive: #CF222E;
+    --border: #E2E3E8;
+    --input: #D3D5DC;
+    --ring: #4F5BD5;
+    --chart-1: #4F5BD5;
+    --chart-2: #0969DA;
+    --chart-3: #9A6700;
+    --chart-4: #BC4C00;
+    --chart-5: #8C929C;
+    --radius: 0.375rem;
+    --sidebar: #F1F1F4;
+    --sidebar-foreground: #18181B;
+    --sidebar-primary: #4F5BD5;
     --sidebar-primary-foreground: #FFFFFF;
-    --sidebar-accent: #E4F4D6;
-    --sidebar-accent-foreground: #1B2A22;
-    --sidebar-border: #DDE5D8;
-    --sidebar-ring: #58CC02;
-    --proof-not-started: #5F6B64;
-    --proof-claimed: #8C6510;
-    --proof-practising: #9A5F00;
-    --proof-proven: #2F7D06;
-    --proof-review: #A8432A;
-    /* admin charts: the dataviz reference categorical order, validated 17 Nov on --card (#fbf7f0), fixed order */
+    --sidebar-accent: #E8E9EE;
+    --sidebar-accent-foreground: #18181B;
+    --sidebar-border: #E2E3E8;
+    --sidebar-ring: #4F5BD5;
+    --proof-not-started: #6B7080;
+    --proof-claimed: #7A6A3A;
+    --proof-practising: #9A6700;
+    --proof-proven: #1A7F37;
+    --proof-review: #0969DA;
+    /* needs another go: amber-orange, distinct from practising */
+    --proof-retry: #BC4C00;
+    /* contribution graph: four green steps over --muted (GitHub-like) */
+    --heat-1: #ACE6B8;
+    --heat-2: #5FC27A;
+    --heat-3: #2DA44E;
+    --heat-4: #1A7F37;
+    /* admin charts: the dataviz reference categorical order, fixed order */
     --viz-1: #2a78d6;
     --viz-2: #eb6834;
     --viz-3: #1baf7a;
     --viz-4: #eda100;
     --viz-5: #e87ba4;
-    --viz-grid: #e6dccb;
-    --viz-axis: #b9a88f;
+    --viz-grid: #E2E3E8;
+    --viz-axis: #A1A4AD;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --duration-fast: 150ms;
-    --duration-base: 220ms;
+    --duration-base: 200ms;
 }
 
 .dark {
-    --background: #131F24;
-    --foreground: #EEF3F5;
-    --card: #1C2B33;
-    --card-foreground: #EEF3F5;
-    --popover: #1C2B33;
-    --popover-foreground: #EEF3F5;
-    --primary: #58CC02;
-    --primary-foreground: #0E1A06;
-    --secondary: #22343D;
-    --secondary-foreground: #EEF3F5;
-    --muted: #22343D;
-    --muted-foreground: #A3B4BC;
-    --accent: #2A3F49;
-    --accent-foreground: #EEF3F5;
-    --destructive: #FF6B5E;
-    --border: #2D424C;
-    --input: #37505B;
-    --ring: #7BE02A;
-    --chart-1: #58CC02;
-    --chart-2: #1CB0F6;
-    --chart-3: #FFC800;
-    --chart-4: #FF8A65;
-    --chart-5: #6B7F88;
-    --sidebar: #16242A;
-    --sidebar-foreground: #EEF3F5;
-    --sidebar-primary: #58CC02;
-    --sidebar-primary-foreground: #0E1A06;
-    --sidebar-accent: #22343D;
-    --sidebar-accent-foreground: #EEF3F5;
-    --sidebar-border: #2D424C;
-    --sidebar-ring: #7BE02A;
-    --proof-not-started: #7E9199;
-    --proof-claimed: #E5C26B;
-    --proof-practising: #FFC800;
-    --proof-proven: #7BE02A;
-    --proof-review: #FF9B7A;
-    /* the same five hues stepped for the dark card (#2a201a), validated 17 Nov */
+    --background: #0E1014;
+    --foreground: #E6E8EC;
+    --card: #15181E;
+    --card-foreground: #E6E8EC;
+    --popover: #15181E;
+    --popover-foreground: #E6E8EC;
+    --primary: #7C8CFF;
+    --primary-foreground: #0E1014;
+    --secondary: #1C2027;
+    --secondary-foreground: #E6E8EC;
+    --muted: #1C2027;
+    --muted-foreground: #9AA0AC;
+    --accent: #222630;
+    --accent-foreground: #E6E8EC;
+    --destructive: #F85149;
+    --border: #262A33;
+    --input: #323743;
+    --ring: #7C8CFF;
+    --chart-1: #7C8CFF;
+    --chart-2: #58A6FF;
+    --chart-3: #D29922;
+    --chart-4: #DB6D28;
+    --chart-5: #6E7681;
+    --sidebar: #121419;
+    --sidebar-foreground: #E6E8EC;
+    --sidebar-primary: #7C8CFF;
+    --sidebar-primary-foreground: #0E1014;
+    --sidebar-accent: #1C2027;
+    --sidebar-accent-foreground: #E6E8EC;
+    --sidebar-border: #262A33;
+    --sidebar-ring: #7C8CFF;
+    --proof-not-started: #8B919D;
+    --proof-claimed: #B8A878;
+    --proof-practising: #D29922;
+    --proof-proven: #3FB950;
+    --proof-review: #58A6FF;
+    --proof-retry: #DB6D28;
+    --heat-1: #0E4429;
+    --heat-2: #006D32;
+    --heat-3: #26A641;
+    --heat-4: #39D353;
+    /* the same five hues stepped for the dark card */
     --viz-1: #3987e5;
     --viz-2: #d95926;
     --viz-3: #199e70;
     --viz-4: #c98500;
     --viz-5: #d55181;
-    --viz-grid: #2D424C;
-    --viz-axis: #5E737C;
+    --viz-grid: #262A33;
+    --viz-axis: #5C6370;
 }
 
 @layer base {
@@ -167,13 +183,19 @@
     font-family: var(--font-heading);
     font-weight: 600;
     text-wrap: balance;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.011em;
   }
   p {
     text-wrap: pretty;
   }
-  .num {
+  .num, .font-mono, code, kbd {
     font-variant-numeric: tabular-nums;
+  }
+  code, kbd, pre, samp {
+    font-family: var(--font-code);
+  }
+  body {
+    font-feature-settings: "cv11", "ss01";
   }
 }
 
@@ -184,22 +206,10 @@
     transition-property: opacity !important;
   }
 }
-/* Fundu, the study buddy: a gentle idle bob and a happy hop (reduced motion: none, see buddy.tsx) */
-@keyframes buddy-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
-}
-@keyframes buddy-hop {
-  0%, 100% { transform: translateY(0) scale(1); }
-  35% { transform: translateY(-10px) scale(1.04, 0.96); }
-  60% { transform: translateY(0) scale(0.97, 1.03); }
-}
-
-/* a one-shot confetti burst when a topic is proven (celebrate.tsx; hidden under reduced motion) */
-@keyframes confetti {
-  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
-  15% { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--dx), 90px) rotate(var(--rot)); }
+/* Motion is cause and effect only: a 150-200ms fade with a 2px rise (reduced motion: opacity only, above). */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Part 9 §9.3: what `focus` outlines for 2 seconds. It never clicks. */

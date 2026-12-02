@@ -19,7 +19,7 @@ from prototype.api.config import ROOT, get_p1_settings
 
 QGEN_MIGRATIONS = ROOT / "app" / "qgen" / "migrations"  # question_candidates and friends (tech-3's qgen)
 MIGRATIONS = ROOT / "kb" / "migrations"  # tech-1's graph schema (4.1); stream 3's v1 tables are in experiments/kb-v1-ingest
-GRAPHS = ("common", "cs", "me", "econ", "founder", "design")  # load order: cs, me and econ sit on common
+GRAPHS = ("common", "cs", "me", "econ", "founder", "design")  # load order: programme graphs sit on common
 
 
 SEED = ROOT / "seed_data" / "kg"  # every graph as plain JSON (seed_data/kg/<graph>/<table>.json), in load order (tech-1's kg-retrieval-plan step 2)
@@ -73,6 +73,26 @@ CREATE TABLE IF NOT EXISTS p1_onboarding (
   created_at timestamptz NOT NULL DEFAULT now(),
   finished_at timestamptz
 );
+CREATE TABLE IF NOT EXISTS p1_quant_mock (
+  student_id text NOT NULL,
+  form_id integer NOT NULL,
+  started_at double precision NOT NULL,
+  form_fingerprint text NOT NULL,
+  actions jsonb NOT NULL DEFAULT '[]'::jsonb,
+  PRIMARY KEY (student_id, form_id)
+);
+CREATE TABLE IF NOT EXISTS p1_gate_mock (
+  student_id text NOT NULL,
+  form_id integer NOT NULL,
+  attempt_id uuid NOT NULL,
+  started_at double precision NOT NULL,
+  form_fingerprint text NOT NULL,
+  responses jsonb NOT NULL DEFAULT '{}'::jsonb,
+  submitted_at double precision,
+  reason text,
+  result jsonb,
+  PRIMARY KEY (student_id, form_id)
+);
 CREATE TABLE IF NOT EXISTS p1_flags (
   id bigserial PRIMARY KEY,
   student_id text,
@@ -84,7 +104,8 @@ CREATE TABLE IF NOT EXISTS p1_flags (
 """
 
 P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags", "p1_shown", "p1_onboarding", "p1_events",
-             "p1_sessions", "p1_change_feedback", "p1_flag_events", "p1_outside",
+             "p1_sessions", "p1_change_feedback", "p1_flag_events", "p1_outside", "p1_outside_checks",
+             "p1_sim_batches", "p1_week_log", "p1_quant_mock", "p1_gate_mock",  # 2.5 live sim, codex outside + mocks
              "p1_threads", "p1_session_notes", "p1_jobs",  # Part 2: threads, session notes, background jobs
              "p1_memory_log", "p1_memory_tombstones", "p1_instructions", "p1_vectors",  # memory version 2
              "p1_proposals", "p1_plan_meta", "p1_nudges", "p1_tool_calls",  # Part 4
@@ -124,7 +145,7 @@ def migrate() -> None:
         for f in sorted(MIGRATIONS.glob("*.sql")):
             conn.execute(f.read_text(encoding="utf-8"))
         conn.execute(P1_SCHEMA)
-        from prototype.api import admin_edit, behaviour, feedback, flags, perf, progress, rag, retrieve  # lazy: they import db
+        from prototype.api import admin_edit, behaviour, feedback, flags, livesim, outside, perf, progress, rag, retrieve  # lazy: they import db
 
         conn.execute(perf.SCHEMA)  # p1.1 V8: p1_request_perf
         if conn.execute("SELECT to_regclass('kg_notes')").fetchone()[0]:  # the graph seed may load later
@@ -135,7 +156,7 @@ def migrate() -> None:
         from prototype.api import degraded  # 6.4 audit leaks: p1_degraded
 
         conn.execute(degraded.SCHEMA)
-        for mod in (behaviour, feedback, flags, admin_edit, progress):  # C2: p1_events, p1_sessions; B3: S5 and S6; C1: audit log, queue, trigger
+        for mod in (behaviour, feedback, flags, admin_edit, progress, livesim, outside):  # C2, B3, C1; 2.5 live sim; codex outside checks
             conn.execute(mod.SCHEMA)
         from prototype.api import context, jobs, threads  # Part 2 (context registers the job handlers)
 
@@ -170,7 +191,7 @@ def graph_loaded(graph: str | None = None) -> bool:
 
 def load_graphs(graphs: list[str]) -> dict:
     """Fill these graphs' kg_* rows from the seed (tech-1's load_seed, one transaction, load order kept). A reset drops
-    the volume (`up.sh reset`), since common can't be emptied while cs or me sits on it."""
+    the volume (`up.sh reset`), since common can't be emptied while a programme graph depends on it."""
     lp = _load_pg(graphs[0])
     with psycopg.connect(get_p1_settings().database_url, autocommit=False) as conn:
         return lp.load_seed(conn, SEED, only=graphs)
@@ -180,7 +201,22 @@ def ensure_ready() -> dict:
     """Load every graph that isn't in the database yet (common first). Returns {graph: {table: rows}}."""
     migrate()
     missing = [g for g in GRAPHS if not graph_loaded(g)]
-    return load_graphs(missing) if missing else {}
+    counts = load_graphs(missing) if missing else {}
+    if len(missing) != len(GRAPHS):
+        loader = _load_pg("cs")
+        with psycopg.connect(get_p1_settings().database_url, autocommit=False) as conn:
+            loader.apply_g3_quarantine(conn)
+            # A fresh CS graph receives the authored notes through load_seed.
+            added_notes = loader.load_new_course_notes(conn, SEED) if "cs" not in missing else 0
+            added_questions = loader.load_priority_bank_batch(conn, SEED)
+            added_questions += loader.apply_pyq_review(conn, SEED)
+            added_questions += loader.load_priority_bank_batch(conn, SEED, version=37)
+            loader.fill_verified_source_metadata(conn)
+        if added_notes or added_questions:
+            cs_counts = counts.setdefault("cs", {})
+            cs_counts["kg_notes"] = cs_counts.get("kg_notes", 0) + added_notes
+            cs_counts["kg_questions"] = cs_counts.get("kg_questions", 0) + added_questions
+    return counts
 
 
 def reset_p1_tables() -> None:

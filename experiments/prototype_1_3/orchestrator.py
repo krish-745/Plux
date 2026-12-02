@@ -15,7 +15,7 @@ from collections import Counter
 
 import copy
 
-from experiments.prototype_1_3 import coverage, divergence, macro, micro, ordinance, triggers
+from experiments.prototype_1_3 import coverage, divergence, macro, micro, ordinance, settings, triggers
 from experiments.prototype_1_3.event_store import Store
 from experiments.prototype_1_3.graph import Course, KnowledgeGraph
 from experiments.prototype_1_3.narrate import narrate
@@ -176,6 +176,22 @@ class Buddy:
             raise RuntimeError(f"{student_id} has no plan yet: call initial_plan first")
         return latest[1]
 
+    def _unit(self, sid: str, node: str, states: dict[str, SkillKTState] | None = None) -> list[SkillKTState] | None:
+        """The states of the topics taught by the same current course as `node` (I-502 #7), or None when the rule is
+        per topic or no current course teaches it (then the topic is its own unit, as in e4)."""
+        if settings.ACTIVE["struggle_rule"] != "wheel_spin_course":
+            return None
+        p = self.store.profile(sid)
+        course = next(
+            (c for c in sorted(self.kg.courses.values(), key=lambda c: c.code)
+             if c.semester == p.current_semester and node in c.teaches),
+            None,
+        )
+        if course is None:
+            return None
+        states = states or self.store.states(sid)
+        return [states[t] for t in sorted(course.teaches) if t in states]
+
     # ---- evidence events ----
 
     def process_event(self, event: EvidenceEvent) -> dict:
@@ -184,7 +200,7 @@ class Buddy:
         event, prev, new = self.store.append_event(event)
         y_eff, _, _ = normalize_signal(event)
         p = self.store.profile(sid)
-        found = triggers.detect_triggers(prev, new, event, y_eff, self.kg.goals[p.goal_id])
+        found = triggers.detect_triggers(prev, new, event, y_eff, self.kg.goals[p.goal_id], self._unit(sid, event.node_id))
         states = self.store.planning_states(sid)
         remediation = _prune_remediation(old.get("remediation", {}), states)
         for t in found:
@@ -220,7 +236,7 @@ class Buddy:
             y_eff, _, _ = normalize_signal(ev)
             first_prev.setdefault(ev.node_id, prev)
             last[ev.node_id] = new
-            found_all += triggers.detect_triggers(prev, new, ev, y_eff, goal)
+            found_all += triggers.detect_triggers(prev, new, ev, y_eff, goal, self._unit(sid, ev.node_id))
             last_id = ev.event_id
         states = self.store.planning_states(sid)
         remediation = _prune_remediation(old.get("remediation", {}), states)
@@ -288,14 +304,26 @@ class Buddy:
         return self._finish(sid, plan, trig, reason, event_id, {}, mres.mus)
 
     def reject_course(self, sid: str, code: str) -> dict:
-        if code in self._current(sid).get("programme", {}).get("required", []):
-            raise ValueError(f"{code} is compulsory in the student's programme and cannot be rejected")
         p = self.store.profile(sid)
+        req = macro.requirements(p, self.kg)
+        if code in req.cores or code in req.backlog_cores:
+            when = "a backlog from an earlier semester" if code in req.backlog_cores else "still ahead"
+            raise ValueError(f"{code} is compulsory in the student's programme ({when}) and cannot be rejected")
         if code in p.registered_courses:
             raise ValueError(f"{code} is registered for this semester and cannot be changed until it ends")
         p.locked_out_nodes = set(p.locked_out_nodes) | {code}
         self.store.update_profile(p)
-        return self._replan_macro(sid, triggers.T5, f"student rejected {code}")
+        out = self._replan_macro(sid, triggers.T5, f"student rejected {code}")
+        # R-050 (for tech-2 review): when the solver finds no replacement, the delta must say so
+        # and what it costs, instead of leaving added_courses silently empty.
+        d = out.get("delta")
+        if d is not None and not d.added_courses:
+            d.no_swap = {
+                "reason": f"No other eligible course fits this semester after dropping {code}: "
+                "the remaining electives either have prerequisites not yet met or no free credits.",
+                "cost": f"The slot {code} held is left empty, so this semester carries fewer credits.",
+            }
+        return out
 
     def restore_course(self, sid: str, code: str) -> dict:
         """The inverse of reject_course (Part 4 §4.7.4): the course may be planned again. A new forward change, never
@@ -332,7 +360,13 @@ class Buddy:
         old = p.goal_id
         p.goal_id = goal_id
         self.store.update_profile(p)  # skill states are untouched: everything learned carries over
-        return self._replan_macro(sid, triggers.T6, f"goal changed from {old} to {goal_id}")
+        try:
+            if self.store.latest_plan(sid) is None:
+                return self.initial_plan(sid)
+            return self._replan_macro(sid, triggers.T6, f"goal changed from {old} to {goal_id}")
+        except (PlanInvalid, macro.RulesInfeasible, macro.PlanningTimeout):
+            self.store.update_profile(p.model_copy(update={"goal_id": old}))
+            raise
 
     def admin_edit_score(self, sid: str, event_id: int, new_score: float) -> dict:
         before = self.store.planning_states(sid)
@@ -344,7 +378,7 @@ class Buddy:
         remediation = _prune_remediation(old.get("remediation", {}), after)
         # a score edit can undo or create a struggle: same T2 predicate as a live event, on the latest result
         for k in changed:
-            if triggers.struggling(after[k], after[k].last_y_eff):
+            if triggers.struggling(after[k], after[k].last_y_eff, self._unit(sid, k, after)):
                 remediation[k] = micro.remediation_path(k, self.kg, after, self.method)["path"]
             else:
                 remediation.pop(k, None)
@@ -436,6 +470,14 @@ def diff(
     old_held = {h["micro"]: h for h in ow.get("held", [])}
     new_held = {h["micro"]: h for h in nw.get("held", [])}
     lessons = {m for m, r in nb if r in ("GOAL_PATH", "COURSE_PATH")}
+    deferred_study = []
+    old_budget, new_budget = ow.get("budget_minutes"), nw.get("budget_minutes")
+    if old_budget is not None and new_budget is not None and new_budget < old_budget:
+        deferred = set(nw.get("deferred", ())) - {micro for micro, _ in nb}
+        deferred_study = [
+            {"micro": micro, "minutes": mins(block)}
+            for (micro, _), block in sorted(ob.items()) if micro in deferred
+        ]
     oo, no = old.get("options", {}), new.get("options", {})
 
     def where(p):
@@ -460,6 +502,7 @@ def diff(
             {"micro": m, "reason": r, "minutes": mins(nb[(m, r)])} for (m, r) in nb if (m, r) not in ob
         ],
         pruned_micro_bundles=sorted(f"{m} ({r})" for (m, r) in ob if (m, r) not in nb),
+        deferred_study=deferred_study,
         updated_micro_bundles=updated,
         mus_conflicts=mus,
         unverified=sorted(set(nw.get("unverified", [])) - set(ow.get("unverified", []))),

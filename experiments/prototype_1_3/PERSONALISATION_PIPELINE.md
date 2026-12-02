@@ -260,7 +260,7 @@ The plan carries a `programme` record:
 }
 ```
 
-A compulsory course cannot be rejected (`Buddy.reject_course` raises). Rejecting a slot option swaps in another option of the same slot. If every option of a slot is rejected, the slot is reported as `ALL_OPTIONS_REJECTED`.
+A compulsory course cannot be rejected, whether it is still ahead or a backlog from an earlier semester. Three layers enforce this: `Buddy.reject_course` raises; the solver ignores a rejection of a compulsory course (`macro.candidates`), so one written straight into the profile (an admin edit, an import) does not drop it either; and the verifier refuses any plan that leaves one out with the reason `REJECTED_BY_STUDENT` (`verify._programme_violations`). Tested in `tests/test_real_data.py::test_no_path_removes_a_compulsory_course`. Rejecting a slot option swaps in another option of the same slot. If every option of a slot is rejected, the slot is reported as `ALL_OPTIONS_REJECTED`.
 
 ### 5.5 Example: S028 (CSE, semester 3, software engineer)
 

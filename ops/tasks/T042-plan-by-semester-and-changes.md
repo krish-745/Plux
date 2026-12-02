@@ -1,0 +1,50 @@
+---
+id: T042
+type: task
+owner: product-lead
+status: blocked
+stream: 1
+feeds: [6]
+assigned_by: tech-lead
+priority: high
+links: [T037]
+updated: 2026-12-01
+---
+# T042: Show the whole plan by semester, and what changed between versions
+
+**Why:** In the 1 Dec lab session the tech lead could not see what is in semester 6 or 7, or what a change did to the plan. The Professor now talks about the long-term plan (every semester ahead, not only this week), and a typed "go ahead" now applies a change. So the screens have to show the whole plan and what moved.
+
+**Blocked until** the backend branch `wbs/6.4-unified-backend` is pushed. It is local for now; the tech lead will update this task when it lands.
+
+**Reference, not design:** two dev pages on that branch show the behaviour to copy. They are plain lab pages, not the look we want.
+- `/lab/plan`: the full plan for one student, every semester, done and ahead.
+- `/lab`, then its **Plan** button: any plan version, and the diff between two.
+
+**What to build in `prototype/web`:**
+1. **Plan, Semester tab** (`plan?tab=semester`):
+   - every semester, done and ahead, with the current one marked;
+   - each course with its code, name, credits, and whether it's compulsory, an elective or a slot;
+   - a click on a course shows all its topics.
+
+   Data: `GET /api/students/{sid}/plan/semester` (courses, credits, type, compulsory, topics taught, completed courses, CPI line, goal coverage). A course's full topic list is only on a dev route for now (`GET /api/admin/lab/course-topics?code=`). Ask the tech lead for a student route if you need one.
+2. **What changed:** after a change is applied, show version n-1 to version n:
+   - this week's topics added, removed or resized;
+   - planned minutes and the weekly budget;
+   - courses added or removed in each semester;
+   - the goal, if it changed.
+
+   Data: `GET /api/admin/lab/plan-diff?student_id=&a=&b=` (dev route on 6.4), plus the existing `/api/students/{sid}/history` and plan-log routes.
+3. **Change cards in chat:**
+   - Accept and Reject call `POST /api/students/{sid}/proposals/{id}/approve` and `/decline`.
+   - A typed "go ahead" or "no" does the same from chat: the reply's intent is `approve_change` or `decline_change`, and an applied reply carries `applied.version`.
+   - After either, refresh the plan views and offer "See what changed".
+
+**Done when:**
+- a student can see every semester's courses and each course's topics;
+- after accepting a change, they can see exactly what moved in the week and in each semester.
+
+Check it on S028: hours 8 to 5 gives v1 to v2, with the weekly budget going from 480 to 300 minutes and no course changes.
+
+**Open for product-lead:**
+- whether the diff sits in the chat, in the Changes tab, or both;
+- how much of a course's topic list to show before "more".

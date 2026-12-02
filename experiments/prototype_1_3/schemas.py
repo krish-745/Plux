@@ -14,6 +14,14 @@ SignalType = Literal["diagnostic_quiz", "active_exercise", "tma_project", "final
 Domain = Literal["STEM", "Humanities"]
 
 
+class AssessmentProof(BaseModel):
+    question_id: str
+    trust: Literal["proposed", "machine-checked", "person-checked", "calibrated"] | None
+    eligible: bool
+    strong: bool
+    unseen: bool
+
+
 class EvidenceEvent(BaseModel):
     event_id: int
     student_id: str
@@ -26,6 +34,7 @@ class EvidenceEvent(BaseModel):
     expected_time_mins: float = Field(10.0, gt=0)
     assessment_weight: float = Field(0.0, ge=0, le=100)
     timestamp_days: float = Field(0.0, ge=0)
+    proof: AssessmentProof | None = None  # absent on evidence recorded before the bank check was introduced
 
 
 class SkillKTState(BaseModel):
@@ -50,6 +59,10 @@ class SkillKTState(BaseModel):
     # used by the D017 rules (settings.py); the baseline rules ignore them
     elo_theta: float = 0.0  # online Elo ability on the logit scale
     passed_items: list[str] = []  # distinct items answered at or above the pass line
+    proof_checks: int = 0
+    proof_passed_questions: list[str] = []
+    proof_unseen_pass: bool = False
+    proof_latest_pass: bool = False
     run: int = 0  # right answers in a row now
     ever_run: bool = False  # has the student ever had three right in a row on this topic
     review_k: int = 0  # steps up the review ladder
@@ -87,6 +100,11 @@ class Calibration(BaseModel):
     conformal_q: dict[str, float] = {"STEM": 0.18, "Humanities": 0.22}
 
 
+class DeferredStudy(BaseModel):
+    micro: str
+    minutes: float
+
+
 class PlanDelta(BaseModel):
     version_from: int
     version_to: int
@@ -98,6 +116,7 @@ class PlanDelta(BaseModel):
     moved_courses: list[dict] = []  # same course, different semester: {course, from, to}
     inserted_micro_bundles: list[dict] = []
     pruned_micro_bundles: list[str] = []
+    deferred_study: list[DeferredStudy] = []  # planned study minutes postponed by a smaller weekly budget
     updated_micro_bundles: list[dict] = []  # same block, different size (a check done, fewer left)
     mus_conflicts: list[str] = []
     # T3: completed-but-unproven topics, and the topics waiting on their checks
@@ -114,6 +133,8 @@ class PlanDelta(BaseModel):
     standing: dict | None = None
     # any other plan field that changed, so no version is ever saved with nothing to show
     other_changes: list[str] = []
+    # a rejected course that got no replacement: {reason, cost} (set by reject_course)
+    no_swap: dict | None = None
 
     def shows_a_plan_change(self) -> bool:
         return bool(

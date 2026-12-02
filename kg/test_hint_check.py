@@ -1,5 +1,7 @@
 """T048: a planted-fault fixture of 10 leaking hints, all caught; and no stored hint leaks its key."""
-from hint_check import leaks, stored
+import json
+
+from hint_check import ROOT, leaks, sources, stored
 
 OPTS = ["a binary heap", "a hash table", "a linked list", "a red-black tree"]
 
@@ -32,3 +34,12 @@ def test_no_stored_hint_leaks():
     found = [(qid, rung, why) for qid, fmt, ans, opts, h in stored() for rung in ("nudge", "step")
              for why in leaks(fmt, ans, opts, h[rung])]
     assert found == []
+
+
+def test_every_question_has_a_hint():
+    ids = [q["id"] for f in (ROOT / "seed_data" / "kg").glob("*/kg_questions.json")
+           for q in json.loads(f.read_text(encoding="utf-8")) if q["kind"] == "question"]
+    ids += [json.loads(line)["id"] for f in (ROOT / "bank" / "out").glob("*.jsonl")
+            for line in f.read_text(encoding="utf-8").splitlines()]
+    have = sources()
+    assert sorted({i for i in ids if i not in have}) == []

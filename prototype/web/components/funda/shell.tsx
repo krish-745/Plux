@@ -22,6 +22,23 @@ const NAV = [
   { href: "/you", label: "What you know" },
 ]
 
+/** A text tab with an underline when active (Linear/GitHub style). */
+function NavTab({ href, active, label }: { href: string; active: boolean; label: string }) {
+  return (
+    <Link
+      href={href}
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "relative flex items-center text-sm whitespace-nowrap text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        active &&
+          "font-medium text-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-primary"
+      )}
+    >
+      {label}
+    </Link>
+  )
+}
+
 function Header({ day }: { day?: number }) {
   const { sid, student, setDockOpen } = useStudent()
   const nudges = useApi<Nudge[]>(`students/${sid}/nudges`) // Part 4 §4.5: a chip, never an interruption
@@ -34,55 +51,47 @@ function Header({ day }: { day?: number }) {
     () => false
   )
   const base = `/s/${sid}`
+  const isActive = (href: string) => (href === "" ? path === base : path.startsWith(base + href))
   return (
-    <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur supports-backdrop-filter:bg-background/75">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
-        <Link href="/" className="flex items-center gap-2 rounded-md font-heading text-lg font-semibold">
-          <span className="grid size-7 place-items-center rounded-md bg-primary text-primary-foreground" aria-hidden>
+    <header className="sticky top-0 z-30 border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80">
+      <div className="mx-auto flex h-12 max-w-6xl items-center gap-4 px-4">
+        <Link href="/" className="flex items-center gap-1.5 rounded-sm text-sm font-semibold tracking-tight">
+          <span
+            className="grid size-5 place-items-center rounded-[4px] bg-primary text-[11px] font-semibold text-primary-foreground"
+            aria-hidden
+          >
             f
           </span>
           Funda
         </Link>
-        <nav aria-label="Main" className="ml-2 hidden items-center gap-1 sm:flex">
-          {NAV.map((n) => {
-            const href = base + n.href
-            const active = n.href === "" ? path === base : path.startsWith(href)
-            return (
-              <Link
-                key={n.href}
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground",
-                  active && "bg-muted font-medium text-foreground"
-                )}
-              >
-                {n.label}
-              </Link>
-            )
-          })}
+        <nav aria-label="Main" className="hidden h-full items-stretch gap-4 sm:flex">
+          {NAV.map((n) => (
+            <NavTab key={n.href} href={base + n.href} active={isActive(n.href)} label={n.label} />
+          ))}
         </nav>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1">
           {student && (
-            <span className="hidden items-center gap-2 text-sm md:flex">
-              <span className="font-medium">{student.id}</span>
-              <Badge variant="secondary">{student.goal}</Badge>
-              {day !== undefined && <span className="num text-xs text-muted-foreground">{dayLabel(day)}</span>}
+            <span className="mr-2 hidden items-center gap-2 text-xs text-muted-foreground md:flex">
+              <span className="font-mono text-foreground">{student.id}</span>
+              <Badge variant="outline" className="rounded-[4px] font-normal">
+                {student.goal}
+              </Badge>
+              {day !== undefined && <span className="num font-mono">{dayLabel(day)}</span>}
             </span>
           )}
           <Button
             variant="ghost"
-            size="icon"
+            size="icon-sm"
             aria-label="Switch light or dark"
             onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
           >
-            {mounted && resolvedTheme === "dark" ? <SunIcon /> : <MoonIcon />}
+            {mounted && resolvedTheme === "dark" ? <SunIcon strokeWidth={1.5} /> : <MoonIcon strokeWidth={1.5} />}
           </Button>
-          <Button variant="ghost" size="icon" aria-label="Pick another student" render={<Link href="/" />}>
-            <UsersIcon />
+          <Button variant="ghost" size="icon-sm" aria-label="Pick another student" render={<Link href="/" />}>
+            <UsersIcon strokeWidth={1.5} />
           </Button>
-          <Button variant="ghost" size="icon" aria-label="Admin" render={<Link href={`/admin?from=${sid}`} />}>
-            <SettingsIcon />
+          <Button variant="ghost" size="icon-sm" aria-label="Admin" render={<Link href={`/admin?from=${sid}`} />}>
+            <SettingsIcon strokeWidth={1.5} />
           </Button>
           <Button
             onClick={() => setDockOpen(true)}
@@ -100,24 +109,10 @@ function Header({ day }: { day?: number }) {
           </Button>
         </div>
       </div>
-      <nav aria-label="Main" className="flex gap-1 overflow-x-auto px-4 pb-2 sm:hidden">
-        {NAV.map((n) => {
-          const href = base + n.href
-          const active = n.href === "" ? path === base : path.startsWith(href)
-          return (
-            <Link
-              key={n.href}
-              href={href}
-              aria-current={active ? "page" : undefined}
-              className={cn(
-                "rounded-md px-2.5 py-1.5 text-sm whitespace-nowrap text-muted-foreground",
-                active && "bg-muted font-medium text-foreground"
-              )}
-            >
-              {n.label}
-            </Link>
-          )
-        })}
+      <nav aria-label="Main" className="flex h-9 items-stretch gap-4 overflow-x-auto px-4 sm:hidden">
+        {NAV.map((n) => (
+          <NavTab key={n.href} href={base + n.href} active={isActive(n.href)} label={n.label} />
+        ))}
       </nav>
     </header>
   )

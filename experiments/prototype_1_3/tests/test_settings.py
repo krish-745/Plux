@@ -7,7 +7,7 @@ import pytest
 from experiments.prototype_1_3 import kt_engine as kt
 from experiments.prototype_1_3 import settings
 from experiments.prototype_1_3.narrate import check
-from experiments.prototype_1_3.schemas import Calibration, SkillKTState
+from experiments.prototype_1_3.schemas import AssessmentProof, Calibration, SkillKTState
 
 
 @pytest.fixture(autouse=True)
@@ -55,6 +55,29 @@ def test_bar_elo_needs_more_than_three_passes_and_two_items():
     for i in range(20):
         one_item = _answer(one_item, 1.0, "same", i)
     assert len(one_item.passed_items) == 1 and not one_item.proficiency_demonstrated
+
+
+def test_d019_uses_fast_k_and_requires_distinct_strong_questions():
+    settings.use("d019")
+
+    def answer(state, qid, *, wrapper=None, eligible=True, strong=True, unseen=True):
+        proof = AssessmentProof(question_id=qid, trust="machine-checked", eligible=eligible,
+                                strong=strong, unseen=unseen)
+        return kt.update_skill(state, 1.0, 1.2, wrapper or qid, state.assessments_taken + 1,
+                               Calibration(), proof=proof)
+
+    state = answer(_fresh(), "one")
+    assert state.elo_theta == pytest.approx(0.5)
+    for _ in range(20):
+        state = answer(state, "one", wrapper="ex_one", strong=False, unseen=False)
+        state = answer(state, "proposed", eligible=False, strong=False)
+    assert state.elo_theta > 2 and state.proof_checks == 21
+    assert state.passed_items == ["one"] and not state.proficiency_demonstrated
+    state = answer(state, "two")
+    assert state.proof_passed_questions == ["one", "two"] and state.proficiency_demonstrated
+    due = state.next_review_day
+    state = answer(state, "repeated", eligible=False, strong=False)
+    assert state.proficiency_demonstrated and state.next_review_day == due
 
 
 def test_wheel_spin_is_quiet_for_two_misses_and_fires_after_ten_tries():

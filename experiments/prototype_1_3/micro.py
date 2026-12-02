@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 
-from experiments.prototype_1_3 import settings
+from experiments.prototype_1_3 import settings, transcript_rules
 from experiments.prototype_1_3.graph import Goal, KnowledgeGraph
 from experiments.prototype_1_3.kt_engine import GATE_N, MISS_RESET_AT
 from experiments.prototype_1_3.rules import DEFAULT_RULES, T3_UNLOCK_MODES
@@ -250,7 +250,7 @@ def t3_holds(kg: KnowledgeGraph, states: dict[str, SkillKTState], needed: list[s
     return {k: sorted(w) for k, w in waiting.items() if w}
 
 
-def bridge(micro: str, kg: KnowledgeGraph, s: SkillKTState) -> dict:
+def bridge(micro: str, kg: KnowledgeGraph, s: SkillKTState, fresh: bool = False) -> dict:
     """T3: a check of as many separate questions as checks are left (up to three), answered in one sitting.
 
     Questions come in the catalogue's order (quick formats first on real data) and rotate by the checks already
@@ -265,7 +265,10 @@ def bridge(micro: str, kg: KnowledgeGraph, s: SkillKTState) -> dict:
     # checks ask quick formats only (MCQ, short; product call 2026-11-14); a topic with none falls back to the rest
     quiz = [r for r in quiz if r.format in CHECK_FORMATS] or quiz
     start = s.assessments_taken % len(quiz) if quiz else 0
-    pick = (quiz[start:] + quiz[:start])[:left]
+    pick = quiz[start:] + quiz[:start]
+    if fresh:  # prerequisite checks and fresh reviews prefer unpassed items within the same rotation
+        pick = [r for r in pick if r.id not in s.passed_items] + [r for r in pick if r.id in s.passed_items]
+    pick = pick[:left]
     items = [
         {"id": r.id, "activity": r.activity, "minutes": r.minutes, "passive": False, "format": r.format, "time_basis": r.time_basis}
         for r in pick
@@ -376,9 +379,12 @@ def build_week(
             if k in waiting and not bridge_due(states[k]):
                 held.append({"micro": k, "waiting_on": waiting[k]})
                 continue
-            b = bridge(k, kg, states[k]) if bridge_due(states[k]) else bundle(k, kg, profile, reason)
+            due = bridge_due(states[k])
+            b = bridge(k, kg, states[k], fresh=True) if due else bundle(k, kg, profile, reason)
             if reason == "COURSE_PATH":
                 b["course"] = serves[k]
+                if not due:  # T043: the prerequisites' grades change the time, never the check
+                    b = transcript_rules.scale_bundle(b, *transcript_rules.lesson_pct(serves[k], kg, profile))
             mins = sum(i["minutes"] for i in b["items"])
             if used - start + mins > cap or not add(k, b):
                 deferred.append(k)
@@ -391,13 +397,13 @@ def build_week(
             if st.proficiency_demonstrated and st.next_review_day is not None and st.next_review_day <= today and k in kg.micro
         )
         for _, k in due[: settings.REVIEW_CAP_PER_WEEK]:
-            if add(k, bridge(k, kg, states[k])):
+            if add(k, bridge(k, kg, states[k], fresh=settings.ACTIVE["review_pick"] == "fresh")):
                 reviews.append(k)
     # 1. checks first: nothing may wait on a check that is not in the week. With current courses, each course's
     # checks come inside that course's own share (step 4), ahead of its lessons
     for k in [] if own else goal_needed:
         if bridge_due(states[k]) and k not in on_a_path and k not in behind_a_fix:
-            add(k, bridge(k, kg, states[k]))
+            add(k, bridge(k, kg, states[k], fresh=True))
     # 2. and 3. prescribed paths are sequences of their own, so their blocks are not held by T3
     def repair(side_paths: list[tuple[str, list[str]]], cap: int, course_of=None) -> None:
         """Repair paths in order while they stay under cap; a path cut short continues next week."""

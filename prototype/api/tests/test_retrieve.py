@@ -53,6 +53,26 @@ def test_questions_and_materials_return_real_rows_for_cs_and_me(graph):
                                       "WHERE e.type = 'requires' LIMIT 1", graph)[0]["src"])
 
 
+def test_public_resource_solution_links_resolve_to_their_exercises():
+    rows = _q(
+        """SELECT r.id, r.solution_sha256, m.skill
+           FROM kg_resources r JOIN kg_skill_material m ON m.item = r.id AND m.type = 'covers'
+           WHERE r.solution_sha256 IS NOT NULL ORDER BY r.id, m.skill""",
+    )
+    solutions = retrieve.resource_solutions()
+    assert len(solutions) == 55
+    assert {r["solution_sha256"] for r in rows} == solutions.keys()
+    row = rows[0]
+    material = retrieve.materials_for(["cs"], row["skill"], notes=0, resources=1000)
+    resource = next(r for r in material["resources"] if r["id"] == row["id"])
+    link = resource["solution"]
+    assert link == solutions[row["solution_sha256"]]
+    assert link["url"].startswith("https://ocw.mit.edu/courses/")
+    assert link["licence"] == "CC-BY-NC-SA-4.0"
+    assert link["attribution"] and link["retrieved_on"]
+    assert any(source["url"] == link["url"] for source in material["sources"])
+
+
 @pytest.mark.parametrize("graph", ["founder", "design"])
 def test_materials_and_goal_skills_return_real_rows_for_founder_and_design(graph):
     goal = _q("SELECT id FROM kg_nodes WHERE kind = 'goal' AND graph = %s", graph)[0]["id"]
@@ -93,7 +113,7 @@ def test_every_source_resolves_or_is_flagged_and_labels_stay_anonymous():
                 if s["kind"] in ("pyq", "tutorial", "assignment"):
                     assert s["number"] and s["doc_sha"], s
                 elif s["kind"] == "note":
-                    assert s["pages"] and s["doc_sha"], s
+                    assert s["doc_sha"] and (s["pages"] or s["label"] == "Project learning note"), s
                 elif s["kind"] == "derived":
                     assert s["from"] and any(k["recorded"] for k in s["from"]), s
                     assert sources.AI_NOTE in s["label"]
@@ -105,6 +125,30 @@ def test_every_source_resolves_or_is_flagged_and_labels_stay_anonymous():
 def test_an_unknown_id_is_not_recorded_never_guessed():
     s = sources.source_of("q_does_not_exist")
     assert s["recorded"] is False and s["label"] == sources.NOT_RECORDED and s["from"] == []
+
+
+@pytest.mark.parametrize(("graph", "skill", "note_id"), [
+    ("cs", "x_fermi_estimation", "note_estimation_units_and_millions"),
+    ("cs", "x_two_sided_quotes", "note_market_making_two_sided_quotes"),
+    ("design", "des_confirm_and_undo", "note_agent_experience_confirm_and_undo"),
+    ("cs", "x_analytical_reasoning", "note_gate_aptitude_analytical_and_spatial"),
+])
+def test_project_learning_notes_cite_the_document_without_inventing_pages(graph, skill, note_id):
+    result = retrieve.skill_materials(graph, skill, notes=20, text_chars=100)
+    note = next(note for note in result["notes"] if note["id"] == note_id)
+    citation = note["sources"][0]
+    assert note["text"] and citation["recorded"]
+    assert citation["label"] == "Project learning note"
+    assert citation["doc_sha"] and citation["pages"] == [] and citation["course_code"] is None
+    assert citation["url"] is None
+
+
+def test_unpaginated_document_without_project_provenance_is_not_recorded():
+    citation = sources._note_source({
+        "graph": "cs", "pages": [], "course_code": None, "document_id": "document",
+        "sha256": "a" * 64, "doc_type": "note",
+    })
+    assert citation["label"] == sources.NOT_RECORDED and not citation["recorded"]
 
 
 def test_label_shapes():
@@ -191,9 +235,11 @@ def test_find_skill_matches_words_not_substrings():
     assert retrieve.find_skill(["cs"], "verilog how do i test my module") is not None
     assert retrieve.find_skill(["cs"], "") is None
     assert retrieve.find_skill(["cs"], "zzzqqq") is None
-    sk = _q("SELECT s.id, s.aliases FROM kg_skills s JOIN kg_nodes n ON n.id = s.id AND n.graph = 'cs' "
-            "WHERE cardinality(s.aliases) > 0 ORDER BY s.id LIMIT 1")[0]
-    assert sk["id"] in {r["id"] for r in retrieve.find_skills(["cs"], sk["aliases"][0], 5)}  # an alias finds its skill
+    assert retrieve.find_skill(["cs"], "verilognotaword") is None
+    assert retrieve.find_skills(["cs"], "verilognotaword") == []
+    # This real alias must win over the many skills whose titles merely contain "algorithm".
+    assert retrieve.find_skills(["cs"], "A star algorithm", 1)[0]["id"] == "a_star_search"
+    assert retrieve.find_skill(["cs"], "  A STAR ALGORITHM  ") == "a_star_search"
 
 
 # ---- L6: course facts ----
@@ -212,13 +258,11 @@ def test_course_facts_come_from_kg_courses_with_the_course_as_source():
 # ---- L8: past papers ----
 
 def test_past_questions_carry_exam_and_year_sources():
-    skill = _q("""SELECT e.dst FROM kg_edges e JOIN kg_questions q ON q.id = e.src AND q.source = 'pyq'
-                  JOIN kg_question_sources s ON s.question_id = q.id AND s.year IS NOT NULL AND s.exam IN ('ESE', 'MSE')
-                  JOIN kg_nodes n ON n.id = e.dst AND n.graph = 'cs' WHERE e.type = 'tests' LIMIT 1""")[0]["dst"]
-    qs = retrieve.past_questions(["cs"], skill, 5)
+    # This skill has cited past papers below many higher-ranked generated practice questions.
+    qs = retrieve.past_questions(["cs"], "recurrence_from_code", 5)
     assert qs and all(q["source"] in ("pyq", "tutorial", "assignment") for q in qs)
-    assert all(q["sources"][0]["recorded"] and q["sources"][0]["number"] for q in qs)
-    assert any(q["sources"][0]["exam"] in ("ESE", "MSE") and q["sources"][0]["year"] for q in qs)
+    assert all(q["sources"][0]["recorded"] and q["sources"][0]["number"] and q["sources"][0]["doc_sha"] for q in qs)
+    assert ("MSE", 2025, "3") in {(s["exam"], s["year"], s["number"]) for q in qs for s in q["sources"]}
     assert retrieve.asks_past_questions("any past papers on binary trees?")
     assert not retrieve.asks_past_questions("what is a binary tree")
 

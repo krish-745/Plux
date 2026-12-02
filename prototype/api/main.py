@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import queue
 import threading
 import time
@@ -21,6 +22,9 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from app import tracing
+from experiments.prototype_1_3 import settings as engine_settings  # the engine 6.4 runs (DECISIONS N5)
+from experiments.prototype_1_3.macro import PlanningTimeout, RulesInfeasible
+from experiments.prototype_1_3.orchestrator import PlanInvalid
 from prototype.api import (
     config,  # noqa: F401  (pins LiteLLM's local price map before anything imports litellm)
     admin,
@@ -29,10 +33,14 @@ from prototype.api import (
     behaviour,
     db,
     explain,
+    gate_mock,
+    goal_graphs,
     grading,
     kg_read,
     lab,
+    livesim,
     onboarding,
+    outside,
     progress,
     mock,
     perf,
@@ -43,6 +51,7 @@ from prototype.api import (
     planlog,
     proposals,
     professor,
+    quant_mock,
     threads,
     reasons,
     retrieve,
@@ -51,6 +60,9 @@ from prototype.api import (
     views,
 )
 from prototype.api.engine import world
+from prototype.api.ground import router as ground_router
+from prototype.api.engine2 import events_v2, levels_router, levers_router, loop_router
+from prototype.api.engine2.router import router as engine2_router
 from prototype.api.llm import get_llm, preflight
 from prototype.api.modeldoor import effort_override
 
@@ -109,14 +121,23 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Funda prototype 1.1", lifespan=lifespan)
 app.include_router(onboarding.router)
+app.include_router(outside.router)
 app.include_router(behaviour.router)  # p1.1 C2
 app.include_router(strength.router)  # B3 S2
 app.include_router(feedback.router)  # B3 S5
 app.include_router(flags.router)  # B3 S6 (the flag route moved here)
 app.include_router(admin.router)  # p1.1 C1: the /admin console
+app.include_router(ground_router)  # T051 (tech-1): /api/ground for the eval lab; the agent calls kb.ground in-process
 app.include_router(timemachine.router)  # p1.1 D1: /api/admin/time
+app.include_router(livesim.router)  # live journey: simulated weeks on the real student
+app.include_router(gate_mock.router)  # R-368: opt-in GATE draft session
+app.include_router(quant_mock.router)  # R-363: compound Quant practice test
+app.include_router(levels_router.router)  # R-024 levels, R-031 evidence view
+app.include_router(loop_router.router)  # R-020 rapid fire, R-022 fit band
 app.include_router(digest.router)  # p1.1 C1: admin summaries, worded by a cheap model, checked by code
 app.include_router(lab.router)  # 6.4: the tech lead's test lab at /lab
+app.include_router(engine2_router)  # T052: read-only shadow routes
+app.include_router(levers_router.router)  # T056: the Adobe-case levers and the blocked answer
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 
@@ -198,6 +219,12 @@ def plan_semester(sid: str) -> dict:
     return views.semester(world(), _sid(sid))
 
 
+@app.get("/api/students/{sid}/plan/past")
+def plan_past(sid: str) -> dict:
+    """Finished weeks with each task's outcome (done, failed, missed), newest first."""
+    return {"weeks": livesim.past_weeks(_sid(sid))}
+
+
 @app.get("/api/students/{sid}/plan/week")
 def plan_week(sid: str) -> dict:
     w = world()
@@ -257,7 +284,8 @@ def block(sid: str, topic: str) -> dict:
         if pub and pub["question_id"] not in seen:  # one question once, even when two items wrap it
             seen.add(pub["question_id"])
             qs.append({**pub, "minutes": it["minutes"], "done": views.is_done(it["id"], done)})
-    return {**{k: b[k] for k in ("topic", "topic_name", "reason_words", "minutes", "recommended")}, "questions": qs}
+    return {**{k: b[k] for k in ("topic", "topic_name", "support", "reason_words", "minutes", "recommended")},
+            "questions": qs}
 
 
 @app.get("/api/topics/{skill_id}/past-papers")  # A3 hook (L8): a topic page's "Past papers on this topic"
@@ -284,6 +312,7 @@ class Answer(BaseModel):
     hints: int = Field(0, ge=0, le=3)
     session: str | None = None  # p1.1 C2: web session id
     shown: bool = False  # "Just show me": no evidence for this item (decision F)
+    confidence: Literal[1, 2, 3] | None = None  # R-031: 1 not sure .. 3 sure; None = not asked (v2 contracts, 3.3)
 
 
 class BlockAnswers(BaseModel):
@@ -325,6 +354,7 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
         k = kg_read.key_for(qid)
         correct = None if (k is None or was_shown) else grading.grade(k[0], a.response)
         behaviour.record(sid, "answer_given", a.session, item=a.item_id, correct=correct, seconds=a.seconds, attempts=1, hints=a.hints, dont_know=False, shown=was_shown)  # p1.1 C2
+        events_v2.record_answer(sid, a, topic=topic, question_id=qid, correct=correct)  # R-030, never raises
         results.append({"item_id": a.item_id, "correct": correct, "shown": was_shown, "held": qid in held_now,
                         **kg_read.item_reveal(a.item_id)})
         if correct is not None:
@@ -336,6 +366,15 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
         nudges.on_answers(sid, topic, graded, out)  # Part 4 §4.5: after the block, never during a question
     except Exception as e:  # noqa: BLE001
         log.warning("nudges: %s", type(e).__name__)
+    try:
+        # T052: the shadow run goes to a one-worker queue, off the request path. Off by default (DECISIONS F5:
+        # engine2 is shadow-only and admin-lab-only); ENGINE2_SHADOW=1 turns it on.
+        if os.environ.get("ENGINE2_SHADOW", "0") == "1":
+            from prototype.api.engine2 import shadow
+
+            shadow.record_submit_async(w, sid, topic, graded, body.answers, last_event, held_now)
+    except Exception:  # noqa: BLE001
+        log.warning("Engine v2 shadow submit failed", exc_info=True)
     card = views.change_card(w, sid, out["version"]) if out.get("changed") else None
     n_held = sum(1 for r in results if r["held"] and r["correct"] is not None)
     return {"results": results, "recorded": len(graded) - n_held, "changed": out.get("changed", False),
@@ -360,12 +399,15 @@ HINT_SYSTEM = (
 
 @app.post("/api/items/{item_id}/hint")
 def hint(item_id: str, body: HintReq) -> dict:
-    """Rung 1: a model nudge on model-written questions only (decision E), leak-checked. Rungs 2-3: stored solution."""
+    """Rungs 1 and 2: the stored hints (R-034). Rung 3: the stored solution. Only a question with no stored hint falls
+    back to a model nudge (model-written questions, leak-checked, decision E) or to the first solution steps."""
     pub = kg_read.item_public(item_id)
     if pub is None:
         raise HTTPException(404, "no such question")
     behaviour.record(body.student_id, "hint_given", body.session, item=item_id, rung=body.rung)  # p1.1 C2
     steps = kg_read.solution_steps(item_id)
+    if stored := kg_read.stored_hint(item_id, body.rung):
+        return {"rung": body.rung, "text": stored, "source": "stored"}
     if body.rung == 1:
         llm = get_llm()
         if llm and pub["source"] == "derived":
@@ -404,9 +446,19 @@ class GoalReq(BaseModel):
     goal_id: str
 
 
-@app.post("/api/students/{sid}/goal")
-def change_goal(sid: str, body: GoalReq) -> dict:
-    out = _ui_change(sid, "change_goal", {"goal_id": body.goal_id})
+@app.post("/api/students/{sid}/goal", response_model=dict)
+def change_goal(sid: str, body: GoalReq) -> dict | JSONResponse:
+    """6.4: a tap applies through `_ui_change` (change log, undo). Codex: an unknown goal is 422, and a goal no valid
+    plan can meet comes back as the blocked answer instead of an error."""
+    try:
+        out = _ui_change(sid, "change_goal", {"goal_id": body.goal_id})
+    except KeyError as e:
+        raise HTTPException(422, f"unknown goal {e}") from e
+    except (RulesInfeasible, PlanningTimeout) as error:
+        return levers_router.planning_blocked(error)
+    except PlanInvalid:
+        blocked = levers_router.blocked_answer("plan_invalid", "The proposed plan failed verification.", None)
+        return JSONResponse(blocked, status_code=409)
     if out.get("changed"):  # memory v2 (Part 3 §3.8): goals memories learned before the change ask "Still true?"
         from prototype.api import memory_store
 
@@ -467,8 +519,7 @@ def _ui_change(sid: str, kind: str, payload: dict) -> dict:
 @app.get("/api/goals")
 def goals() -> list[dict]:
     kg = world().kg  # a goal is mapped when the graph gives it topics to check or outside steps to take
-    return [{"id": g.id, "name": g.name, "mapped": bool(g.targets or kg.ext_goal_targets.get(g.id))}
-            for g in kg.goals.values()]
+    return [goal_graphs.plan_scope(kg, gid) for gid in kg.goals]
 
 
 @app.get("/api/students/{sid}/mock")
@@ -510,7 +561,10 @@ def mock_submit(sid: str, body: MockAnswers) -> dict:
             continue  # the server can't grade it for certain: no exam evidence either way
         seen.add(qid)
         topic, it = topic_of[a.item_id]
-        graded.append({"micro": topic, "item": it, "correct": correct, "minutes": round(a.seconds / 60.0, 2)})
+        if not a.shown:
+            graded.append({"micro": topic, "item": it, "correct": correct, "attempts": 1 + a.hints,
+                           "minutes": round(a.seconds / 60.0, 2)})
+        events_v2.record_answer(sid, a, topic=topic, question_id=qid, correct=correct, modality="mock")  # R-030
         results.append({"item_id": a.item_id, "topic": topic, "topic_name": explain.topic_name(topic),
                         "correct": correct, **kg_read.item_reveal(a.item_id)})
     within = body.seconds <= mock.MINUTES * 60 + 30
@@ -538,10 +592,9 @@ def student_progress(sid: str) -> dict:
 def outside_tick(sid: str, skill: str, body: OutsideTick) -> dict:
     """OUT-03: "I did this" on an outside step. Weak evidence ("you said so"), kept beside the engine, never in it."""
     w = world()
-    _sid(sid)
-    if skill not in w.kg.ext_skills:
-        raise HTTPException(404, "that isn't an outside step in your plan")
-    progress.set_outside(sid, skill, body.done, w.clock(sid))
+    with w.lock:
+        outside.offered_graph(w, sid, skill)
+        progress.set_outside(sid, skill, body.done, w.clock(sid))
     return {"skill": skill, "done": body.done}
 
 
@@ -1180,6 +1233,7 @@ def admin_status() -> dict:
             # 6.4 audit leaks: what quietly did less than it should (search, embedding, memory, jobs, slots, dropped
             # parameters, unknown cost, removed personal details), last 24 h, and jobs that gave up
             "degraded": degraded.summary(), "failed_jobs": jobs.failed(10),
+            "engine": {"preset": w.preset, "proof_rule": engine_settings.PRESETS[w.preset]["proof_rule"]},
             "tracing": {"on": on, "why": why},
             "explanations": expl, "flags": flags,
             "students": [{"id": s, "day": w.clock(s), "version": w.latest(s)[0]} for s in w.student_ids]}

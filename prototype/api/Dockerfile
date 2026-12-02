@@ -8,7 +8,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_
 WORKDIR /srv
 
 COPY prototype/api/requirements.lock /tmp/requirements.lock
-RUN pip install -r /tmp/requirements.lock
+RUN pip install --require-hashes -r /tmp/requirements.lock
 # Dev-only Langfuse tracing (D015): only compose.tracing.yaml sets TRACING=1. The submitted image never has it,
 # and app/tracing.py is a no-op without the package.
 ARG TRACING=0
@@ -24,6 +24,12 @@ COPY kg ./kg
 COPY seed_data ./seed_data
 COPY kb/migrations ./kb/migrations
 COPY kb/src ./kb/src
+# R-363: server-only Quant forms, objective answer bank and simulation.
+COPY bank/mocks/out/quant_form_*.json ./bank/mocks/out/
+COPY bank/out/mental_maths_sprint.jsonl bank/out/probability.jsonl bank/out/sequences.jsonl ./bank/out/
+# Raw difficulty for the packaged Software and AI priority question families.
+COPY bank/out/priority_software.jsonl bank/out/priority_ai.jsonl bank/out/priority_remaining.jsonl ./bank/out/
+COPY bank/games/market_making/engine.py bank/games/market_making/scenarios.json ./bank/games/market_making/
 COPY prototype/__init__.py ./prototype/__init__.py
 COPY prototype/api ./prototype/api
 # the real-code -> graph-alias map the seed students need (built by experiments.prototype_1_3.course_alias from git

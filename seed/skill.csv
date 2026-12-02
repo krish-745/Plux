@@ -1,0 +1,49 @@
+# SAMPLE DATA
+id,name,level,parent_id,source,description
+D-CS,Computer Science,domain,,institute,
+D-MATH,Mathematics,domain,,institute,
+D-PROD,Product,domain,,goal-prep,
+S-PY,Python programming,macro,D-CS,institute,Writing and reading Python programs
+S-OOP,Object-oriented design,macro,D-CS,institute,Classes interfaces and composition
+S-DEBUG,Debugging,macro,D-CS,institute,Finding and fixing faults systematically
+S-VCS,Version control,macro,D-CS,open,Git branching merging and history
+S-TEST,Software testing,macro,D-CS,institute,Unit integration and property tests
+S-ARR,Arrays and linked lists,macro,D-CS,institute,Linear data structures
+S-TREE,Trees,macro,D-CS,institute,Binary trees heaps and search trees
+S-GRAPH,Graph algorithms,macro,D-CS,institute,BFS DFS shortest paths spanning trees
+S-HASH,Hashing,macro,D-CS,institute,Hash tables and hash functions
+S-SORT,Sorting and searching,macro,D-CS,institute,Comparison sorts and binary search
+S-DP,Dynamic programming,macro,D-CS,institute,Memoisation and tabulation
+S-GREEDY,Greedy algorithms,macro,D-CS,institute,Exchange arguments and greedy choice
+S-COMPLEX,Complexity analysis,macro,D-CS,institute,Big-O and recurrences
+S-RECUR,Recursion,macro,D-CS,institute,Recursive decomposition
+S-LOGIC,Logic and proofs,macro,D-MATH,institute,Propositional logic and induction
+S-COMB,Combinatorics,macro,D-MATH,institute,Counting and pigeonhole
+S-PROB,Probability,macro,D-MATH,institute,Random variables and distributions
+S-STAT,Statistics,macro,D-MATH,institute,Estimation and hypothesis tests
+S-LINALG,Linear algebra,macro,D-MATH,institute,Vectors matrices eigenvalues
+S-PROC,Processes and threads,macro,D-CS,institute,Scheduling and process control
+S-MEM,Memory management,macro,D-CS,institute,Paging and virtual memory
+S-CONC,Concurrency,macro,D-CS,institute,Locks races and synchronisation
+S-FS,File systems,macro,D-CS,institute,Storage layout and journaling
+S-SQL,SQL,macro,D-CS,institute,Queries joins and aggregation
+S-DBDESIGN,Database design,macro,D-CS,institute,Normalisation and schema design
+S-TXN,Transactions,macro,D-CS,institute,ACID isolation and recovery
+S-TCPIP,TCP/IP networking,macro,D-CS,institute,Layers routing and transport
+S-HTTP,HTTP and the web,macro,D-CS,institute,Requests responses caching
+S-DIST,Distributed consensus,macro,D-CS,institute,Replication and consensus
+S-SCALE,Scalability,macro,D-CS,open,Load balancing sharding caching
+S-FRONTEND,Frontend development,macro,D-CS,open,HTML CSS and components
+S-API,API design,macro,D-CS,institute,REST resources and contracts
+S-SDLC,Software process,macro,D-CS,institute,Requirements planning and delivery
+S-ARCH,System design,macro,D-CS,open,Designing services and data flow
+S-CLOUD,Cloud deployment,macro,D-CS,open,Containers and managed services
+S-ML,Supervised learning,macro,D-CS,institute,Regression classification and trees
+S-EVAL,Model evaluation,macro,D-CS,institute,Validation metrics and leakage
+S-USER,User research,macro,D-PROD,goal-prep,Interviews and synthesis
+S-METRIC,Product metrics,macro,D-PROD,goal-prep,North-star and funnel metrics
+S-PRIOR,Prioritisation,macro,D-PROD,goal-prep,Trade-offs and roadmaps
+S-INTERVIEW,Coding interviews,macro,D-CS,goal-prep,Timed problem solving and communication
+S-DP-KNAP,Knapsack problems,micro,S-DP,institute,
+S-GRAPH-SP,Shortest paths,micro,S-GRAPH,institute,
+S-SQL-JOIN,SQL joins,micro,S-SQL,institute,

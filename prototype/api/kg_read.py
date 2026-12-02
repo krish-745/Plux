@@ -23,15 +23,17 @@ _ROWS: dict[str, dict] | None = None
 
 
 def preload() -> int:
-    """Every question with its stem and key, held in memory (3,700 rows): an item lookup never waits on the DB."""
+    """Cache displayable questions with their stems and keys for student item lookups."""
     global _ROWS
     with db.cursor() as cur:
         cur.execute(
             """SELECT q.id, q.format, q.question_text, q.difficulty, q.source, s.question_text AS stem_text,
-                      a.options, a.answer, a.solution
+                      a.options, a.answer, a.solution, h.nudge, h.step
                FROM kg_questions q
+               LEFT JOIN kg_hints h ON h.question_id = q.id
                LEFT JOIN kg_questions s ON s.id = q.stem_id
-               LEFT JOIN kg_answers a ON a.question_id = q.id"""
+               LEFT JOIN kg_answers a ON a.question_id = q.id
+               WHERE NOT q.needs_figure"""
         )
         _ROWS = {r["id"]: dict(r) for r in cur.fetchall()}
         # GENERATE_QUESTION=on adds judge-verified generated items to the same store; off (default) adds nothing
@@ -90,6 +92,12 @@ def item_reveal(item_id: str) -> dict:
     key, r = k
     return {"answer": answer_text(key, r["options"], r["answer"]), "solution": r["solution"],
             "sources": list(_sources(qid))}
+
+
+def stored_hint(item_id: str, rung: int) -> str | None:
+    """The pre-made hint for rung 1 (nudge) or 2 (worked step), from kg_hints (R-034); None when there is none."""
+    r = _row(question_id(item_id)) or {}
+    return r.get({1: "nudge", 2: "step"}.get(rung, ""))
 
 
 def solution_steps(item_id: str) -> list[str]:

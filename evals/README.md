@@ -21,6 +21,66 @@ Results print to the terminal and go to `evals/out/results.json` (gitignored) so
 | `retrieval_port/` | Retrieval gold set: 86 on-topic and 60 off-topic questions, scored in code against the note search; bars and Langfuse tracing in its README. Suite `retrieval_port` | tech-1, tech-3 |
 | `tracing.py`, `langfuse/` | Optional Langfuse traces of every run (dev only). Tests in `tests/test_tracing.py` | Every stream, once each opts in |
 
+## Adobe backend cases
+
+Run `python -m evals.adobe` from the repository root with the prototype's development dependencies and disposable PostgreSQL instance. The suite resets its database between replay arms and defaults to `funda_test_adobe`. Set `P1_TEST_DB_ADMIN` if PostgreSQL is outside the prototype's default Compose setup. For parallel runs use separate disposable `P1_TEST_DB` names starting with `funda_test_`.
+
+The command forces fake model mode and prints a pass, fail or blocked result for each of the eight cases. `--json` writes the report to stdout with persisted state digests, change reasons and verifier findings. Pytest diagnostics go to stderr. Exit 1 means a check failed. Use `--require-all` to get exit 2 when acceptance is blocked by missing inputs or coverage.
+
+## Loaded bank readiness
+
+Run `python -m evals.bank_readiness` with `DATABASE_URL` pointing to a seeded prototype database. It reads one PostgreSQL snapshot and counts distinct machine-checked or higher, gradable quiz questions per Software and AI route in each covered programme. It uses the planner's quick-format definition and also reports a count across all gradable quiz formats so numeric coverage is visible. A route with no mapped targets reports null coverage. This checks the running catalogue alongside the broader release manifest in `kg/releases/`.
+
+## Wrong-option feedback
+
+Run `python -m evals.distractor_feedback bank/out/priority_remaining.jsonl` from the repository root. The command reads bank-format JSONL and writes a JSON diagnostic to stdout. For existing in-memory generator output, call `evals.distractor_feedback.audit(items)`.
+
+The diagnostic compares wrong options within each four-choice MCQ, excluding the answer key. It trims and collapses whitespace while preserving case and punctuation. Absent, blank and non-text reasons count as missing. Findings give question IDs and option letters for each missing reason or group of identical nonempty reasons. The reused-choice count includes every member of a repeated group. Non-MCQs and MCQs without usable option positions or a valid key are counted separately. This checks text reuse only. Release gates and trust tiers do not use the report.
+
+On 2026-12-02, all 300 `priority_remaining` questions at `d8a92a00` repeated one reason across all three wrong options, affecting all 900 wrong choices. Zero were missing or unauditable. The fixture in `evals/tests/fixtures/distractor_feedback.jsonl` checks distinct reasons, full reuse, partial reuse and missing feedback.
+
+### CAP theorem feedback pilot
+
+Run `python -m pytest -q evals/tests/test_distractor_feedback.py evals/tests/test_cap_distractor_feedback.py` from the repository root. The pilot audits the six authored cases from `priority_remaining.generate()` before and after applying [18 option-specific explanations](tests/fixtures/cap_distractor_feedback.json). The fixture keys each explanation by question ID and option text. The test takes the correct option from the generated answer letter and places feedback in the generated option order.
+
+| Diagnostic measure | Before | After |
+| --- | ---: | ---: |
+| Audited questions | 6 | 6 |
+| Wrong options | 18 | 18 |
+| Questions with reused feedback across all three wrong options | 6 | 0 |
+| Wrong options with reused feedback | 18 | 0 |
+| Wrong options with missing feedback | 0 | 0 |
+
+The diagnostic measures text reuse. The conceptual review checked each explanation against the [authored cases](../bank/families/priority_remaining/software_cases.py#L4), using CAP availability as completion of the requested operation at a non-failing replica and CAP consistency as atomic read/write semantics. A rejection acknowledges the request but leaves the write unperformed. [Gilbert and Lynch (2002), §§2.1–2.3](https://doi.org/10.1145/564585.564601) · [Public explanation, Gilbert and Lynch (2012), §2](https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf)
+
+| Reviewed question ID | Generated key | Reasoning checked |
+| --- | --- | --- |
+| `g_priority_remaining_cap_theorem_01` | B | A live replica rejects a write. The request loses availability, with no evidence of lost committed data or a linearizability violation. |
+| `g_priority_remaining_cap_theorem_02` | A | A remote read can miss a completed write. Local persistence and eventual convergence after reconnection can still be possible. |
+| `g_priority_remaining_cap_theorem_03` | A | A read or write needs two of three replicas. Only the connected pair can reach two. |
+| `g_priority_remaining_cap_theorem_04` | B | The two sides can reach three and two replicas respectively. Each falls below the explicit four-acknowledgement threshold. |
+| `g_priority_remaining_cap_theorem_05` | B | The write of `x=7` completes before the read begins. Given the stated history, returning `x=0` violates real-time order and register semantics. |
+| `g_priority_remaining_cap_theorem_06` | D | With a local catalogue copy, stale reads can continue. The shared authoritative inventory requires coordination for competing claims, since reconciliation cannot undo two confirmations. |
+
+## False-Proven replay
+
+Set `DATABASE_URL` to a dedicated, disposable prototype PostgreSQL database named `funda_test_<suffix>`. Run `python -m evals.proof_quality > dev.jsonl` with the prototype dependencies. The replay forces fake mode and uses temporary SQLite state. Its defaults cover all 132 development profiles, sim-1 and T020's difficulty-blind sim1b, three seeds and eight simulated weeks. `--students`, `--seeds` and `--weeks` allow a smoke run. For parallel runs use `--shard INDEX COUNT` with its own PostgreSQL database per shard. `python -m evals.proof_quality --report dev*.jsonl` reports the per-seed and pooled metrics and checks whether the full development protocol ran.
+
+Arm c drives the live plan. Arm d applies Engine 2's shadow unit transition on the same persisted answers in the same order. The test counts only the first time a topic or unit becomes Proven. A proof is false below 0.80 simulated mastery immediately after its triggering answer. For grouped shadow units, the score uses the mean of all mapped members and reports proofs with missing member truth separately. Zero proofs produce a null rate. The replay uses gradable items from the plan issued at the start of each week and the live post-grade submission path. The evaluation reads only development profiles and keeps the held-out set sealed.
+
+### Half-weight repeat-evidence replay
+
+The eight-week seed-zero run used all 132 visible development profiles under both simulators (264 paired runs, zero blocked). D019 supplied the plans and recorded answers for both arms. The shadow applied half the Elo step to an eligible answer when the same learner had answered its canonical question ID earlier. The existing strong-evidence and review rules applied to both arms.
+
+| Simulator | D019 false / all proofs | Half-weight false / all proofs | Genuine proofs (D019 → half-weight) | Eligible repeats downweighted |
+| --- | ---: | ---: | ---: | ---: |
+| sim1 | 77 / 135 (57.0%) | 18 / 44 (40.9%) | 58 → 26 | 21,573 |
+| sim1b | 17 / 37 (45.9%) | 2 / 5 (40.0%) | 20 → 3 | 22,575 |
+
+The shadow dropped 74 of the 94 false proofs and 49 of the 78 genuine proofs across the two simulator runs. Both shadow rates exceed M-27's 5% ceiling. Retain the current behavior while comparing separate, fresh proof pools and improving the bank. A shadow evaluation measures scoring on the current plans. A candidate that changes proof eligibility or item selection needs its own plan replay. Seed zero completes the paired pilot. The release protocol still requires 792 runs across three seeds, followed by held-out verification.
+
+Reproduce using the disposable databases above. Prepare one independently seeded database per shard. From runtime base `d8a92a00` and bank v37, use the paired-replay eval on this branch, with `--compare-repeat-weight --seeds 0 --weeks 8 --shard INDEX 8` for each of the eight shards. Collect separate JSONL files and run `python -m evals.proof_quality --report shard-*.jsonl`. Check `complete_seed_zero_paired_coverage` and keep the two simulator denominators visible.
+
 ## The simulator (sim-1)
 
 - **Answers:** `P(correct) = 0.2 + 0.75 * Phi((mastery - difficulty) / 0.15)`, which gives a guessing floor of 0.2 and a slip rate of 0.05. A hint closes 30% of the gap to certain.

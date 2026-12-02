@@ -1,10 +1,26 @@
 # Funda: the full pipeline in detail (personalisation, mastery, adaptation)
 
-Stream 5 (tech-2) reference, written 2026-11-14 on `wbs/5.1-research`. It describes the whole chain from a student's words to a validated, explained, adapting plan: every method, every number, who decides what, what is built, and what is only proposed.
+Stream 5 (tech-2) reference, written 2026-11-14 on `wbs/5.1-research` and updated 2026-11-15 to the code at `9942153` and knowledge graph `fa769de`. It describes the whole chain from a student's words to a validated, explained, adapting plan: every method, every number, who decides what, what is built, and what is only proposed.
 
 **How to read the labels.** `BUILT` runs on this branch with tests. `PROTOTYPE` runs in `experiments/prototype_1_3/` and is a candidate for T010, not the product engine. `AGREED` is a dated decision in `ops/decisions/`. `PROPOSED` is a draft nobody has said yes to (D009 and D010 are still in this state). `NOT BUILT` is a gap. Where this file and a decision disagree, the decision wins and the drift should be flagged. Sources for every claim are listed in section 17.
 
-This file lives in `experiments/prototype_1_3/` and not in `docs/` because it is over the 40 KB limit for `docs/` (`scripts/context-budget.sh`). Read it by section; do not load it whole. The short version is `docs/reading/implemented_architecture.md`.
+This file lives in `experiments/prototype_1_3/` and not in `docs/` because it is over the 40 KB limit for `docs/` (`scripts/context-budget.sh`). Read it by section; do not load it whole. The short version is `docs/reading/implemented_architecture.md`. For the adaptation loop alone, checked line by line against the code, read `ADAPTIVITY_ARCHITECTURE.md` in this folder (formulas, the switches, the topic state machine, known gaps). For data counts and run results, `PROTOTYPE_FULL.md`. Sections 1 to 5, 7, 10 to 13 are unchanged from 14 Nov except where marked.
+
+---
+
+## 0. What changed since 14 Nov
+
+| Area | Then | Now (15 Nov) | Section |
+| --- | --- | --- | --- |
+| Knowledge graph | `1d32a5d`: 1,586 leaf topics | `fa769de`: 1,583 leaf topics, the three-level view (`levels.json`, D018 proposed), 448 external skills, 8,183 resources, founder and design graphs. External skill files are now `x_l1_*.json` and `realdata.load_external` reads both names | 3.1, 9 |
+| Rule sets | one set of rules | three presets: `baseline`, `d017` (proof by two passes and Elo, wheel-spin struggle, review ladder, re-plan once per block) and `i502` (adds a stricter failed-review rule, fresh review questions, wheel-spin per current course). `baseline` is still the default everywhere | 6.2a, 8.2 |
+| Belief | V0 to V6 | V7 floor decay added; the demo runner (`full_run.py`) uses it, the others use V0 | 6.5 |
+| The week | topics for the goal | the current semester's courses first (60% of the week), then the goal; lessons are note + exercise + questions until 65% active; checks are up to three separate quick questions | 8.3 |
+| Semester plan | credits, prerequisites, mutex | plus every compulsory course in its own semester, exactly one course per elective slot, and a relaxation order when rules cannot all be met; a compulsory course can never be rejected out of the plan | 8.4 |
+| Explanations | template or LLM, no timeout | LLM calls time out at 10 s and are capped per run; any course code, topic id or number not in the facts sends the text back to the template | 8.8 |
+| Tests | 199 in `prototype_1` | 247 | 16 |
+
+Open items that matter for anyone using the new rules are in section 14 (items 13 to 17) and in section 15 of `ADAPTIVITY_ARCHITECTURE.md`.
 
 ---
 
@@ -109,11 +125,11 @@ Langfuse traces LiteLLM calls, eval runs and backend surfaces. It is **off by de
 
 ### 3.1 The knowledge graph (stream 4; D004, D013, D014)
 
-A multi-level graph. For CSE (including AIDS) it holds about 1,586 leaf topics under course topics, 61 courses with credits (half credits exist), semester, type and L-T-P-C, prerequisite edges between skills (`requires`), question-to-skill edges (`tests`, with a weight and a `difficulty_weight` from 0 to 1), notes and resource tags. Stored in `kg_nodes` and `kg_edges` plus one table per item kind (`kg/SCHEMA.md`, `kb/migrations/004_graph.sql`); multi-hop queries are `WITH RECURSIVE`. On the CSE graph recursive SQL matched AGE Cypher on all 30 prerequisite closures at about 0.8 ms against about 21 ms (I-401). An ME graph is being built under D014 (T015).
+A multi-level graph, a tree of free depth (course, topics, leaf skills). Graph `fa769de` (CSE, as the prototype reads it): 1,583 leaf skills and 490 topics, 129 courses (33 compulsory, 33 DE, 63 IDE and HSS, of which 61 have content and 68 are stubs), 3,254 questions and 1,586 notes. Each course has credits (half credits exist), semester, type and L-T-P-C, prerequisite edges between skills (`requires`), question-to-skill edges (`tests`, with a weight and a `difficulty_weight` from 0 to 1), notes and resource tags. Stored in `kg_nodes` and `kg_edges` plus one table per item kind (`kg/SCHEMA.md`, `kb/migrations/004_graph.sql`); multi-hop queries are `WITH RECURSIVE`. On the CSE graph recursive SQL matched AGE Cypher on all 30 prerequisite closures at about 0.8 ms against about 21 ms (I-401). An ME graph exists under D014 (T015), and standalone founder and designer goal graphs. The prototype reads only the CSE graph. A strict three-level view (L1 course, L2 topic, L3 micro-topic; 390 L2s on CSE) is generated into `levels.json` and is D018, still proposed. The branch holding all of this is `origin/wbs/4.1-knowledge-graphs`; the institute rules are in `experiments/prototype_1_3/ordinance.py` on this branch. Structure and counts: section 4.1 of `ADAPTIVITY_ARCHITECTURE.md`.
 
 Important distinction: a skill-to-skill `requires` edge is **advice**. It is not an official course prerequisite. Official prerequisites, CGPA cut-offs, offerings and caps are rules as data from stream 3.
 
-Known defects (for stream 4, no task filed yet): questions tagged to skills missing from the programme's graph (7 in CSE, 35 in AIDS); 14 AIDS nodes from a course not in its course list. The graph has no goals, CGPA cut-offs, mutex pairs, substitutes, resource durations or `outside_catalogue` declarations.
+Known defects (for stream 4, no task filed yet): questions tagged to skills missing from the programme's graph (7 in CSE, 35 in AIDS); 14 AIDS nodes from a course not in its course list. Since 14 Nov the graph has goals (software engineer and AI engineer in the cs graph; founder and designer in their own) and external learning resources. It still has no CGPA cut-offs, mutex pairs, substitutes, resource durations or `outside_catalogue` declarations. 934 of the 1,583 leaf skills have no question, so they cannot be checked or proven.
 
 ### 3.2 `app/`'s own schema (BUILT, sample data)
 
@@ -284,12 +300,14 @@ Onboarding claims and prior grades seed the priors **once** and never enter the 
 - B. Forgetting: `P_F = 1 - exp(-0.002 * max(0, dt))`, `g = max(0.90, 1 - P_F)`.
 - C. Buckets: `alpha' = g*alpha + w*y_adj + 0.05`, `beta' = g*beta + w*(1-y_adj)`.
 - D. HMM mastery: decay `L- = P(L)*(1-P_F)`; tempering `kappa = clip(w/3, 0.25, 1.5)`; likelihoods `f1 = Beta(y_adj; 8.0, 1.8)^kappa` (mastered) and `f0 = Beta(y_adj; 2.2, 4.2)^kappa` (unmastered); posterior `L- f1 / (L- f1 + (1-L-) f0)`; then learning transition `P(L') = post + (1-post)*0.15`.
-- E. Outputs: mean `alpha'/(alpha'+beta')`; `lcb_25 = beta_ppf(0.25, alpha', beta')`; conformal interval `[mean - q_d, mean + q_d]` with q for STEM 0.18 and Humanities 0.22, updated online by `q += 0.02*(1[|y-yhat|>q] - 0.10)`.
+- E. Outputs: mean `alpha'/(alpha'+beta')`; `lcb_25 = beta_ppf(0.25, alpha', beta')`; conformal interval `[mean - q_d, mean + q_d]` with q for STEM 0.18 and Humanities 0.22,. The width is the frozen calibration value; the online update the notes describe (`q += 0.02*(1[|y-yhat|>q] - 0.10)`) is not built.
 
 **The two gates.**
 
 - `routine_unlocked = P(L) >= 0.85 and N >= 3`
 - `proficiency_demonstrated = routine_unlocked and lcb_25 >= 0.70`
+
+**Gates under the other presets (6.2a).** `baseline` is the gate above. `d017` and `i502` replace the proof rule (`proficiency_demonstrated`) with a bar: at least 3 assessments, two different items answered at 0.70 or better, no miss streak, and an Elo ability of at least 0.85. Elo is online per topic, K = 0.4 on the logit scale, starting at 0, so a topic needs many straight passes (16 in the unit test). A proven topic is then re-checked on a ladder of 1, 3, 7, 14, 30, 60 and 120 days. Under `d017` any later miss un-proves it; under `i502` only a failed due review does, and it goes back to Practising with Elo reset. The routine gate (P(L) >= 0.85 and N >= 3) is still what opens T3 holds under every preset. Detail and formulas: `ADAPTIVITY_ARCHITECTURE.md` sections 5.6 and 9.3.
 
 **Frozen calibration (change 1 of 2026-11-12).** Cohort mean, item difficulty and conformal widths are frozen at seed calibration in a `Calibration` object. Single-student updates and replays never change them, so replaying one student's log cannot drift the globals and a no-op admin edit plus replay is byte-identical. `calibrate()` exists but the pipeline never calls it: there is no seed cohort yet, so widths are the notes' constants.
 
@@ -310,11 +328,11 @@ Tau, instrument weights, HMM likelihoods, `P_T = 0.15` and the forgetting rate 0
 - **One weak quiz after good practice changes almost nothing** (two 88% exercises then a 35% quiz: P(L) 0.99 to 0.87). T2 does not fire. The state is N=3, P(L) at least 0.85, so `routine_unlocked` turns on **with a failed quiz as the latest result**. Cause: tempering and the 15% learning step. On a cold start the same quiz does fire T2.
 - **The dual gate can never be met by a student steady at the goal's own level.** A goal at 0.70 and a student at 70% per check: lcb_25 stays under 0.70 after 200 checks; at 75% it takes 15. A1 must set the lcb bar and goal level together.
 - **Four weak results cost about 7 strong ones to undo** (from 0.48, about 7 results at 90% to reach 0.75, about 11 once two more weak results land). Option A of T4 states this number to the student.
-- Closed-loop on real data (21 planned students, 6 weeks, 3 seeds): belief error 0.142 to 0.155 against a no-update baseline of 0.191 to 0.200, so evidence moves belief toward the truth. **Proof is the weak part:** about 8% of "proven" topics have true mastery under the goal's 0.70, and about 35% fall under the harness bar of 0.8. That is the first number for A1's false-Proven rate. An earlier smooth-score run showed zero false-proven, which was an artefact of the easy answer rule.
+- Closed-loop on real data (14 Nov, earlier rules: 21 planned students, 6 weeks, 3 seeds; newer runs are in `PROTOTYPE_FULL.md` sections 12 and 19): belief error 0.142 to 0.155 against a no-update baseline of 0.191 to 0.200, so evidence moves belief toward the truth. **Proof is the weak part:** about 8% of "proven" topics have true mastery under the goal's 0.70, and about 35% fall under the harness bar of 0.8. That is the first number for A1's false-Proven rate. An earlier smooth-score run showed zero false-proven, which was an artefact of the easy answer rule.
 
 ### 6.5 Alternative updates for A1 and A2 (PROTOTYPE, `kt_variants.py`, `kt_bench.py`)
 
-One generic update switched by a `Config`, so each is a named variant: V0 baseline (proved equal to `kt_engine` by a test); V1 power-law forgetting with stability, pulling (alpha, beta) and P(L) toward a weak prior together (fixes the proportional scaling that cannot lower the mean, the 0.90 cap at 53 days, and bucket-vs-P(L) disagreement); V2 V1 plus read-time projection of an idle student's state; V3 `P_TRANSIT` scaled by score and weight (fixes P(L) never falling below 0.15); V4 coverage-weighted mean of course grades instead of the best grade (a weak grade is no longer masked); V5 symmetric, no +0.05 on every event (fixes upward drift on a miss); V6 all of them. `app/student_state.py` stays untouched as the T010 baseline.
+One generic update switched by a `Config`, so each is a named variant: V0 baseline (proved equal to `kt_engine` by a test); V1 power-law forgetting with stability, pulling (alpha, beta) and P(L) toward a weak prior together (fixes the proportional scaling that cannot lower the mean, the 0.90 cap at 53 days, and bucket-vs-P(L) disagreement); V2 V1 plus read-time projection of an idle student's state; V3 `P_TRANSIT` scaled by score and weight (fixes P(L) never falling below 0.15); V4 coverage-weighted mean of course grades instead of the best grade (a weak grade is no longer masked); V5 symmetric, no +0.05 on every event (fixes upward drift on a miss); V6 all of them; **V7 floor decay**, which forgetting lowers the mean toward a retained floor of 0.30 with a 60-day half-life, at every update and at plan time (its floor and half-life are the simulator's own numbers, so its error is flattering). `full_run.py` uses V7; `real_run.py` and `Buddy` default to V0. With V2, V6 or V7 and a planner clock, an idle student's topics decay at read time. `app/student_state.py` stays untouched as the T010 baseline.
 
 ### 6.6 Roll-up to cards (BUILT on samples, `engine/cards.py`, D010 PROPOSED)
 
@@ -376,7 +394,7 @@ EvidenceEvent ─► normalizer ─► evidence_log (source of truth)
                           (never saved) │   PlanDelta ─► plan_versions ─► narrate
 ```
 
-`orchestrator.Buddy` is the single entry: `initial_plan`, `process_event`, `choose_option`, `reject_course`, `request_placement`, `change_goal`, and admin edit, rule change, add course and reset (`reset_all`). **One compose step builds every plan**, so a live event, an admin edit and a replay give the same plan, and tests check it. Carried from the previous version: the semester plan (a micro trigger leaves it alone), T2's remediation paths, and the student's decisions. A plan is saved only when it changes; an event that changes state but not the plan returns `changed: False`. Every field of a plan shows in the PlanDelta, including a course that only moves semester; if two plans differ and nothing else shows it, the delta names the differing keys.
+`orchestrator.Buddy` is the single entry: `initial_plan`, `process_event`, `choose_option`, `reject_course`, `request_placement`, `change_goal`, and admin edit, rule change, add course and reset (`reset_all`). **One compose step builds every plan**, so a live event, an admin edit and a replay give the same plan, and tests check it. Carried from the previous version: the semester plan (a micro trigger leaves it alone), T2's remediation paths, and the student's decisions. A plan is saved only when it changes; an event that changes state but not the plan returns `changed: False`. With `replan: block` (`d017`, `i502`) `Buddy.process_events` takes the answers of one sitting on one topic, updates and triggers per answer, and composes, verifies and saves once at the end (about three times fewer versions and run time). Due reviews need the planner clock (`Store.now_days`). Every field of a plan shows in the PlanDelta, including a course that only moves semester; if two plans differ and nothing else shows it, the delta names the differing keys.
 
 ### 8.2 The seven triggers (`triggers.py`)
 
@@ -385,14 +403,14 @@ Priority order: T7, T6, T5, T2, T3, T1, T4.
 | Code | Fires when | Layer |
 | --- | --- | --- |
 | T1 `FAST_FORWARD_SKIP` | `proficiency_demonstrated` goes false to true | micro |
-| T2 `MICRO_STRUGGLE` | 2 consecutive misses, or `y_eff < 0.50` and `P(L) < 0.60` (the prototype: 2 misses below 0.50, or P(L) under 0.60) | micro |
+| T2 `MICRO_STRUGGLE` | `baseline`: 2 consecutive misses, or `y_eff < 0.50` while `P(L) < 0.60`. `d017`: wheel-spin, 10 or more assessments on the topic and never 3 right in a row. `i502`: the same, summed over the topics of the current-semester course that teaches it | micro |
 | T3 `COMPLETED_UNVERIFIED` | a passed course or completed module is not yet proven | micro |
 | T4 `INTEREST_EVIDENCE_DIVERGENCE` | the goal skill has 4 or more assessed results and the chance of reaching the goal level is under 20% (`1 - betainc(G, alpha, beta) < 0.20`) | macro |
 | T5 `STUDENT_OVERRIDE` | the student rejects a course, or asks for a placement or a credit preference | macro |
 | T6 `GOAL_SWITCH` | the goal changes | macro |
 | T7 `ADMIN_EDIT` | an admin edits an earlier event or catalogue item; state is replayed | macro |
 
-On real data T2 fires on about 40% of events (about 850 of 2,100 per run). Some of that is right because hidden mastery is low for most cards, but the threshold has not been checked.
+On real data the 14 Nov baseline rule fired on about 40% of events (about 850 of 2,100 per run). Wheel-spin fires far less (it needs 10 tries), and counting it per course cut T2 from 72 to 37 on 3 students over 14 weeks (commit `9942153`). None of these thresholds is fitted.
 
 ### 8.3 Micro adaptation (`micro.py`)
 
@@ -404,11 +422,12 @@ On real data T2 fires on about 40% of events (about 850 of 2,100 per run). Some 
 - RA4KT builds an actionability mask `m_t = 1[r_orig,t < 0.70]` (only unmastered ancestors may change), starts counterfactual readiness `r_cf` at 0.50 on masked positions, and runs 25 fixed gradient steps (eta 0.25, projected to [0,1] and the mask, no randomness) on `f_KT(R_cf) = sigmoid(logit(P(L_target)) + beta_link * sum w_t (r_cf,t - r_orig,t))`, with influence `w_t = exp(-0.7 * hop_distance)`. Consistency and coherence terms (lambda_cons 0.1, lambda_coh 0.001) are in the full gradient.
 - **Selection** ranks masked topics by `w_t * (r_cf,t - r_orig,t)` and keeps the smallest prefix that lifts `f_KT` to at least 0.80 (all of them if none does). The notes' original rule selected every failed ancestor and matched the baseline, so this is a prototype choice. `beta_link = 2.0` is a default picked here because the spec gave none; "current level" is `lcb_25`, so a prior from a passed course is not treated as mastered.
 - **Path order:** nearest-first greedy walk over the node set (target plus selected prerequisites), reversed so foundations come first. `prereqs_first` fixes the order afterwards (a regression where a weak prerequisite was scheduled after its dependent in the same week was caught by the verifier).
+- **Exit.** A repair path is kept at each re-plan only while its target is not `routine_unlocked` and still has a miss streak above 0 (`_prune_remediation`). Under wheel-spin the streak is usually 0, so a path often lasts one version unless the same topic gets another answer.
 - **Finding:** RA4KT picks the same prerequisites as the baseline unless the target is already close (P(L) about 0.75). After two failed Recursion quizzes P(L) is about 0.19, and even with every prerequisite flipped to 1.0, `f_KT` reaches only 0.31. This rests on one scenario and one `beta_link`; A4 should sweep both.
 
-**Bundles.** For each topic: one instructional resource (at most 35% of bundle time), one active exercise (at least 50%), one checkpoint quiz (about 15%), fitted into `weekly_hours_available`. The verifier requires an active-to-passive ratio of at least 60%.
+**The week (real data, with current courses).** Time goes in this order: due reviews first (`d017`, `i502`, at most 8 a week); repairs that serve a current course (at most half of that side); each current course's equal slice of 60% of the week (`academic_share`), the course's topics in its own order, each after its unproven prerequisites; the rest of that 60%; goal repairs; goal lessons (unproven targets and their unproven ancestors, foundations first); leftover time. **Lesson** (`bundle`): the note (preferred modality first), one worked exercise, and questions added until the lesson is at least 65% active by minutes (the verifier requires 60% for the whole week); without enough questions the note is dropped. Each lesson also lists up to three recommended resources (read, video, practise) from the external material; they take no time and give no evidence. A goal's external skills have no questions, so they appear as a self-study list of at most five, not as blocks. Without current courses (the mock seed) the old order stands: checks, repairs, goal topics.
 
-**T3: completed but not proven.** A topic from a passed course, or a module marked complete, is flagged until proficiency is shown. While flagged it gets a **check** in place of a lesson (15 minutes for three quick items, shrinking as they are done; a failed check brings the lesson back). Lessons that depend on it are **held**, each naming the nearest check it waits on, and the hold follows the flag, so a failed check never releases anything. Checks get the week's time first so nothing waits on an unscheduled check. T2 and T4 paths are prescribed sequences and are not held. **Planned courses stay in the semester plan**: eligibility for CS201 is the institute's rule (CS101 passed), and T3 is a micro-level trigger.
+**T3: completed but not proven.** A topic from a passed course, or a module marked complete, is flagged until proficiency is shown. While flagged it gets a **check** in place of a lesson (up to three separate quick questions, MCQ or short, with minutes from the question's marks, shrinking as they are done and rotating so a new check asks questions not yet asked; a failed check brings the lesson back). Lessons that depend on it are **held**, each naming the nearest check it waits on, and the hold follows the flag, so a failed check never releases anything. Checks get the week's time first so nothing waits on an unscheduled check. T2 and T4 paths are prescribed sequences and are not held. **Planned courses stay in the semester plan**: eligibility for CS201 is the institute's rule (CS101 passed), and T3 is a micro-level trigger.
 
 The `t3_unlock` rule, admin-changeable, decides when dependents open. **The default `routine` is tech-2's proposal, awaiting the tech lead.**
 
@@ -424,7 +443,8 @@ Cost measured: Riya's first week drops from 480 planned minutes to 115 (three ch
 
 CP-SAT over the remaining semesters, every rule a named group.
 
-- Excludes completed courses, topics with `proficiency_demonstrated`, and courses the student rejected (T5).
+- Excludes completed courses, topics with `proficiency_demonstrated`, and courses the student rejected (T5), except that a compulsory course can never be rejected out of the plan (the command raises, the solver ignores such a rejection, and the verifier refuses a plan that drops one).
+- **Programme rules (a CSE student only, from the current semester).** Every compulsory course still ahead is planned in its own programme semester; every elective slot still ahead (DE-I to DE-VI, HSS, IDE) holds exactly one course, chosen by goal fit, else the first option; a course runs only in its programme semester, and a backlog may be retaken in a later semester of the same parity. Backlog courses and missed slots are reported, not forced. If the rules cannot all be met, programme requirements are added back one at a time and the ones that do not fit are named; then a minimal conflict set (deletion filter) drops student requests one at a time; institute rules are never dropped. Students of other branches are planned against the CSE catalogue (wrong; `full_run` skips them).
 - Hard rules: credits per semester at most the headroom (and `max_credits_per_sem`, default 8 in the mock; the real data uses the ordinance caps below); open electives at most the remaining slots; a course only in a semester its offering allows and at or above its `min_cgpa`; prerequisite courses in strictly earlier semesters; mutex pairs never in one semester.
 - The solver considers the prerequisites of every course it might plan, and an impossible request names why (for example `CS302: CGPA_BELOW_MIN`).
 - **Overflow:** a goal skill not covered by any selected course (for instance, because of the elective cap) is handed to the micro layer as self-paced bundles.
@@ -458,11 +478,11 @@ The boundary is data (unset is `unreviewed`, never `full`). Eligibility limits a
 
 ### 8.7 Storage and replay (`event_store.py`)
 
-SQLite tables: `students`, `evidence_log`, `student_skill_state`, `plan_versions` (version, trigger, trigger event id, plan JSON, delta JSON), `admin_log`. The catalogue is read-only to students. **The evidence log is the source of truth**; `student_skill_state` is a cache that `replay()` rebuilds with the frozen `Calibration`. Two admin bugs were found in review: an admin score edit used a different struggle rule from a live event, and reset kept admin-added courses and changed rules; both fixed with tests. Gaps: JSON blobs not columns; no migrations (target is Postgres with one Alembic chain, stream 7); forgetting applies only when an event arrives.
+SQLite tables: `students`, `evidence_log`, `student_skill_state`, `plan_versions` (version, trigger, trigger event id, plan JSON, delta JSON), `admin_log`. The catalogue is read-only to students. **The evidence log is the source of truth**; `student_skill_state` is a cache that `replay()` rebuilds with the frozen `Calibration`. Two admin bugs were found in review: an admin score edit used a different struggle rule from a live event, and reset kept admin-added courses and changed rules; both fixed with tests. Gaps: JSON blobs not columns; no migrations (target is Postgres with one Alembic chain, stream 7); forgetting is applied when an event arrives and, under V2, V6 and V7 with a clock, again when the planner reads the state (not stored).
 
 ### 8.8 Verifier (`verify.py`) and narration (`narrate.py`)
 
-`verify_plan` is independent of the solver (an import test keeps OR-Tools and the solvers out). It asserts zero invented course codes, zero credit, prerequisite, CGPA or mutex violations, zero already-proven skills re-assigned, the 60% active-practice ratio, the ordinance caps, and the coverage boundary. A plan that fails raises `PlanInvalid` and is never saved. Narration is a template by default; an LLM through `app/llm` only when passed in and only for the prose (`RUN_LIVE_LLM=1`); invented codes fall back to the template. The narration call has no timeout of its own, and the text check catches invented codes and topic ids but not wrong numbers.
+`verify_plan` is independent of the solver (an import test keeps OR-Tools and the solvers out). It asserts zero invented course codes, zero credit, prerequisite, CGPA or mutex violations, zero already-proven skills re-assigned, the 60% active-practice ratio, the ordinance caps, and the coverage boundary. A plan that fails raises `PlanInvalid` and is never saved. Narration is a template by default; an LLM through `app/llm` only when passed in and only for the prose (`RUN_LIVE_LLM=1`); invented codes fall back to the template. The narration call times out after 10 seconds, is capped per run (25 calls unless raised), and falls back to the template on any error. The text check catches course codes, topic ids and numbers that are not in the facts (whole numbers up to 10 pass as wording); it does not judge tone. In the live run on three students, 210 of 218 explanations passed and 8 fell back.
 
 ### 8.9 Measured behaviour
 
@@ -493,13 +513,13 @@ python -m experiments.prototype_1_3.real_run --n 63 --weeks 6 --seed 0
 
 | Piece | From | Result |
 | --- | --- | --- |
-| Topics and prerequisites | stream 4 graph, CSE | 1,586 leaf topics; validates |
-| Courses | same graph | 61 with credits, semester, type, hours from `ltpc` |
-| Resources | notes and past-question tags | 1,236: one reading, one exercise and one quiz item per tagged topic |
-| Goals | journeys in `cards.yaml`, topics from the card map | `GOAL_SDE` 74 topics, `GOAL_AI` 44; no map for product, designer, higher studies, finance, civil services |
+| Topics and prerequisites | stream 4 graph `fa769de`, CSE | 1,583 leaf topics; validates (0 errors) |
+| Courses | same graph, with `program.json` | 129, with credits, semester, type, elective slot and hours from `ltpc`; 61 have content |
+| Resources | notes and past-question tags | 3,918 quiz items in the 14 Nov seed; one note, one exercise and the quiz items per tagged topic |
+| Goals | the graph's `needs` edges (14 Nov onwards; earlier the card map) | `GOAL_SDE` 1,019 CSE topics and 232 external skills, `GOAL_AI` 1,001 and 264; no map for founder, designer, higher studies, finance, civil services in the prototype |
 | Students | stream 2 | 63 of 63 pass the verifier, but only 21 have anything planned (12 SDE, 9 AI); the other 42 get valid empty plans because their goals have no topic map, and the coverage statement says so |
 
-Findings: 14 of 21 planned students are not CSE (mechanical, chemical, EE, EP, economics) and were planned against a CSE-only catalogue (a branch-aware catalogue is for streams 3 and 4). `prereqs()` was 10 times too slow on 1,586 topics (a topological sort per call) and now uses one stored order. Choices that are the prototype's own, not the data's, are constants at the top of `realdata.py`: goal level 0.70, a support card counts half, claim levels 0.25/0.55/0.85, a completed course with no grade is a bare pass (0.5), undisclosed CGPA becomes 0.0, last semester fixed at 8, resource minutes and item difficulty. Unused profile fields: `diagnostic` scores (the only strong skill evidence a profile holds), `not_same_semester`, `eligibility` rules, the fallback goal, preferences.
+The 14 Nov figures in the rows above and in the findings that follow were measured on the older, smaller graph and on the card-map goals; the current counts are in section 0 and in `PROTOTYPE_FULL.md`. Findings: 14 of 21 planned students are not CSE (mechanical, chemical, EE, EP, economics) and were planned against a CSE-only catalogue (a branch-aware catalogue is for streams 3 and 4). `prereqs()` was 10 times too slow on 1,586 topics (a topological sort per call) and now uses one stored order. Choices that are the prototype's own, not the data's, are constants at the top of `realdata.py`: goal level 0.70, a support card counts half, claim levels 0.25/0.55/0.85, a completed course with no grade is a bare pass (0.5), undisclosed CGPA becomes 0.0, last semester fixed at 8, resource minutes and item difficulty. Unused profile fields: `diagnostic` scores (the only strong skill evidence a profile holds), `not_same_semester`, `eligibility` rules, the fallback goal, preferences.
 
 `experiments/kg/` builds seeded **graph variants** for robustness tests: `identity` (control), `no_prereqs` (drop `requires` edges at a rate), `noisy_tags` (retarget `tests` edges at a rate). `python -m experiments.kg.build <variant> [--program cse|aids] [--seed N] [--set k=v]` writes a graph and manifest and exits 1 if the variant adds validation errors.
 
@@ -548,15 +568,20 @@ Submission deadline 6 Dec 2026. Phase is `explore`: every task is a small resear
 1. Nothing above the engine is wired: no Postgres, HTTP API, Professor turn, event bus or frontend on this branch.
 2. Two belief models (`app/student_state.py` max-ratchet and `kt_engine`) coexist until A1 picks one.
 3. `update_mastery` and `adapt` signatures from D010 are not built.
-4. KT constants are unfitted; the routine gate can open on a failed quiz; the dual gate is unreachable for a student steady at the goal's level; about 35% of "proven" topics fall under the harness bar.
+4. KT constants are unfitted; under the `baseline` gate the routine gate can open on a failed quiz, the dual gate is unreachable for a student steady at the goal's level, and about 35% of "proven" topics fall under the harness bar. The `d017` bar and Elo proves far less (Elo is per topic, not per card) and its false-proven rate is not yet judged.
 5. RA4KT adds nothing over the baseline except near the target (one scenario, default `beta_link`); not checked against its paper; no frontier check run.
-6. No real item bank (mock has one quiz item per topic); 3-item checks repeat the item.
+6. 934 of 1,583 topics have no question and 1,281 have fewer than 3 quick ones, so they cannot be checked or proven, or their checks repeat a question. The question bank is stream 4's.
 7. Card ids differ between harness and engine; 17 of 37 harness cards have no engine card; goals exist only for SDE and AI; no branch-aware catalogue.
 8. Milestones loaded, never planned. Strengths not mapped to electives. SIMILAR_SUBSTITUTE edges loaded, unused. Conformal widths are constants.
 9. `replan()` in `app/` has no caller outside tests; `question` and `question_skill` are seeded but unread; `llm_pick` keeps picks alphabetically.
 10. Board answers: the prototype grades them in browser TypeScript, which grading and the leak check cannot trust. Default: grade on the server, the browser only draws (T008 note, ProfessorTurn_v1 Q10).
 11. `scripts/anonymity-check.sh` fails on five old commits carrying `Co-Authored-By` lines on main; clearing them means rewriting main's history before a submission push (T003).
-12. Live LLM runs: none yet. R1's two LLM arms need a key, a model and a call budget from the user.
+12. Live LLM runs: explanations were run live on three students (section 8.8). R1's two LLM arms still need a key, a model and a call budget from the user.
+13. Under `i502` with V7, the planner's read-time projection re-runs the proof rule and can show a topic as not proven that the store keeps as proven (checked 15 Nov). Not fixed.
+14. T3 holds, the repair prune and `t3_unlock` still read the baseline routine gate under `d017` and `i502`, so a topic can open its dependents under one rule and be proven under another.
+15. I-502 recommendation 2 says keep the V7 gate as the proof rule until the question bank grows; the `i502` preset uses the Elo bar. That is the leads' call.
+16. The simulator fixes each week's items at the start of the week and never sends a `module_completion` event, so mid-week re-plans and newly due reviews wait a week, and T3 comes only from a passed course in the prior.
+17. Other branches are planned with CSE rules, and the three-level view (D018) is not used by the prototype.
 
 ---
 
@@ -573,6 +598,8 @@ Submission deadline 6 Dec 2026. Phase is `explore`: every task is a small resear
 | Which CP-SAT is "R1's planner": `app/planner` or `prototype_1_3/macro.py` | T010 R1 |
 | Medium evidence earns half points; mock rounds in the MVP; cut-offs for strong and medium grades; card list; AI engineer as own journey | product lead and tech lead (`ops/status.md`) |
 | Half credits in the plan schema | tech-3 (T014) |
+| D016 (goal graphs) and D018 (three levels for the student, proposed 15 Nov by tech-2, taken by tech-1) need the product lead's yes on what the student sees | product lead |
+| D017 picks (Elo proof bar, wheel-spin, review ladder) and the `i502` additions: the cost is about 4 more checks per card, and I-502 #2 argues against switching the proof rule yet | tech-2, then tech lead |
 | ME graph: goal nodes, Datalab OCR override | product lead and tech lead (T015, D014) |
 
 ---
@@ -580,14 +607,14 @@ Submission deadline 6 Dec 2026. Phase is `explore`: every task is a small resear
 ## 16. How to run and check everything
 
 ```bash
-# tests (repo root)
+# tests (repo root; the app, engine and kg counts below are from 14 Nov and were not rerun)
 .venv/bin/python -m pytest -q tests                              # app/: 83 passed, 1 skipped
 .venv/bin/python -m pytest -q engine/tests                       # 23 passed (8 need the pulled graph and students)
-.venv/bin/python -m pytest -q experiments/prototype_1_3/tests      # 199 passed, about 20 s
+.venv/bin/python -m pytest -q experiments/prototype_1_3/tests      # 247 passed (15 Nov), about 4 minutes
 .venv/bin/python -m pytest -q experiments/kg/tests               # 23 passed
 
 # pull other streams' data
-experiments/kg/pull.sh [ref]                                     # default origin/wbs/4.1-skill-graph, into git-ignored base/
+experiments/kg/pull.sh [ref]                                     # default origin/wbs/4.1-knowledge-graphs, into git-ignored base/ (now fa769de)
 experiments/prototype_1_3/pull_students.sh
 
 # demos and runs
@@ -595,6 +622,7 @@ experiments/prototype_1_3/pull_students.sh
 .venv/bin/python -m experiments.prototype_1_3.demo --method baseline
 .venv/bin/python -m experiments.prototype_1_3.bench                # timings
 .venv/bin/python -m experiments.prototype_1_3.real_run --n 63 --weeks 6 --seed 0
+.venv/bin/python -m experiments.prototype_1_3.full_run --students S028 --weeks 4 --preset d017   # presets: baseline, d017, i502
 RUN_LIVE_LLM=1 LLM_MODEL=... .venv/bin/python -m experiments.prototype_1_3.demo
 ```
 
@@ -608,11 +636,11 @@ Repo checks: `scripts/overlap-check.sh`, `scripts/decisions-index.sh --check`, `
 | --- | --- |
 | Baseline pipeline | `app/pipeline.py`, `app/service.py`, `app/planner/{problem,model,solve,conflicts}.py`, `app/validator/check.py`, `app/llm/{client,parse,schemas,explain}.py`, `app/student_state.py`, `app/tagging.py`, `app/graph/store.py`, `app/models.py`, `app/seed.py`, `alembic/versions/0001_*` |
 | Engine contracts | `engine/{cards,diagnose,next_step,check,types}.py`, `engine/data/{cards,graph}.sample.json`, `engine/tests/` |
-| Adaptation prototype | `experiments/prototype_1_3/` (`orchestrator`, `kt_engine`, `kt_variants`, `kt_bench`, `normalizer`, `triggers`, `micro`, `macro`, `divergence`, `coverage`, `rules`, `ordinance`, `verify`, `narrate`, `event_store`, `graph`, `realdata`, `real_run`, `course_alias`, `stats`, `schemas`) |
+| Adaptation prototype | `experiments/prototype_1_3/` (`orchestrator`, `kt_engine`, `kt_variants`, `kt_bench`, `normalizer`, `triggers`, `micro`, `macro`, `divergence`, `coverage`, `rules`, `ordinance`, `verify`, `narrate`, `event_store`, `graph`, `realdata`, `real_run`, `full_run`, `settings`, `viewer_build`, `course_alias`, `stats`, `schemas`) |
 | Graph variants | `experiments/kg/` |
-| Decisions | `ops/decisions/` D009, D010, D011, D013, D014, D015; `docs/DECISIONS.md` (planner build decisions 1 to 34); `docs/LLM_VS_DETERMINISTIC.md` |
+| Decisions | `ops/decisions/` D009, D010, D011, D013, D014, D015, D016, D017, D018; `ops/insights/I-502-tier12-recommendations.md`; `docs/DECISIONS.md` (planner build decisions 1 to 34); `docs/LLM_VS_DETERMINISTIC.md` |
 | Research notes | `docs/reading/adaptation.md`, `docs/reading/adaptation_implementation.md` (include the six changes of 2026-11-12 and spec A for RA4KT) |
-| Prototype's own notes | `experiments/prototype_1_3/README.md` (T3, T4, coverage, findings, real data, not built) |
+| Prototype's own notes | `experiments/prototype_1_3/README.md` (T3, T4, coverage, findings, real data, not built); `ADAPTIVITY_ARCHITECTURE.md` (the adaptation loop, checked against the code); `PROTOTYPE_FULL.md` (data counts, runs, D017 pilots); `KG_THREE_LEVELS.md`, `KG_L3_AUDIT.md`, `KG_SPLIT_PLAN.md`, `EXTERNAL_DATA_NEEDS.md` (for stream 4) |
 | Short tracked map | `docs/reading/implemented_architecture.md` |
 | Architecture drafts (proposals) | `docs/architecture/` on `wbs/2.3-architecture-v1`: `architecture_overview_v1.md`, `architecture_deep_v1.md`, `deep/1` to `deep/4`, `ProfessorTurn_v1.md`, `ProfessorTurn_integration_v1.md`, `ProfessorTurn_v1_wiring.md` |
 | AI-native blueprint (proposal, untracked on tech-pm's laptop) | `docs/blueprint/ai-native-blueprint.md` |

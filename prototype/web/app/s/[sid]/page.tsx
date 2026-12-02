@@ -38,15 +38,13 @@ import {
   ItemGroup,
   ItemTitle,
 } from "@/components/ui/item"
-import { Progress } from "@/components/ui/progress"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { ChangeCard } from "@/components/funda/change-card"
+import { StatusGlyph } from "@/components/funda/path-view"
 import { ErrorState, Loading } from "@/components/funda/states"
 import { BuddySays, homeLine } from "@/components/funda/buddy"
 import {
   OutsideSteps,
   Ring,
-  StreakLine,
   StreakPoints,
 } from "@/components/funda/progress-bits"
 import { useDockContext, useStudent } from "@/components/funda/student-context"
@@ -60,6 +58,7 @@ import {
 import type { Nudge } from "@/lib/api"
 import { useApi } from "@/lib/use-api"
 import { focusMove, useScreenActions } from "@/lib/copilot/registry"
+import { cn } from "@/lib/utils"
 
 const MINUTES = [15, 30, 60, 90]
 const TIME_WORDS: Record<number, string> = {
@@ -67,6 +66,85 @@ const TIME_WORDS: Record<number, string> = {
   30: "a bus ride",
   60: "an evening slot",
   90: "a long sit",
+}
+
+/** A segmented control built on native radios: arrow keys move between options for free. */
+function TimePicker({ value, onChange }: { value: number; onChange: (m: number) => void }) {
+  return (
+    <fieldset className="flex flex-col items-start gap-1 sm:items-end">
+      <legend className="sr-only">How long have you got?</legend>
+      <span aria-hidden className="text-xs text-muted-foreground">
+        How long have you got?
+      </span>
+      <div className="inline-flex rounded-md border bg-muted/50 p-0.5">
+        {MINUTES.map((m) => (
+          <label
+            key={m}
+            title={TIME_WORDS[m]}
+            className={cn(
+              "relative flex h-7 cursor-pointer items-center rounded-[4px] px-2.5 text-xs text-muted-foreground transition-colors duration-150 select-none hover:text-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring",
+              value === m && "bg-background font-medium text-foreground shadow-xs"
+            )}
+          >
+            <input
+              type="radio"
+              name="minutes"
+              value={m}
+              checked={value === m}
+              onChange={() => onChange(m)}
+              aria-label={`${m} minutes, ${TIME_WORDS[m]}`}
+              className="sr-only"
+            />
+            <span className="num font-mono">{m}</span>&nbsp;min
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+
+/** Anki-style counts: what is waiting, what is done, what is proven. Numbers first. */
+function CountStrip({ data }: { data: Today }) {
+  const done = data.blocks_total - data.blocks_open
+  const r = data.readiness
+  const cells: { label: string; value: React.ReactNode; tone: string }[] = [
+    {
+      label: "Due for review",
+      value: data.reviews_due.length,
+      tone: data.reviews_due.length ? "text-sky-600 dark:text-sky-400" : "text-muted-foreground",
+    },
+    {
+      label: "This week done",
+      value: (
+        <>
+          {done}
+          <span className="text-muted-foreground">/{data.blocks_total}</span>
+        </>
+      ),
+      tone: "text-foreground",
+    },
+    {
+      // LeetCode-style: show the work under way, not only the strict count (a wall of zeros reads as "nothing done")
+      label: "In progress",
+      value: r.has_topic_map ? r.practising : "n/a",
+      tone: r.practising ? "text-amber-600 dark:text-amber-400" : "text-muted-foreground",
+    },
+    {
+      label: "Proven",
+      value: r.has_topic_map ? r.proven : "n/a",
+      tone: r.proven ? "text-[var(--proof-proven)]" : "text-muted-foreground",
+    },
+  ]
+  return (
+    <dl className="grid grid-cols-2 divide-x rounded-md border bg-card sm:grid-cols-4">
+      {cells.map((c) => (
+        <div key={c.label} className="flex flex-col gap-0.5 px-3 py-2">
+          <dt className="text-xs text-muted-foreground">{c.label}</dt>
+          <dd className={cn("num font-mono text-lg leading-6 font-medium", c.tone)}>{c.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
 }
 
 function Materials({ block }: { block: Block }) {
@@ -113,15 +191,15 @@ function StepCard({ sid, step }: { sid: string; step: Block }) {
   return (
     <Card className="ring-2 ring-primary/25" data-ai-id="today.next">
       <CardHeader>
-        <CardDescription className="min-w-0 [overflow-wrap:anywhere]">
-          Your next step · {step.reason_words}
+        <CardDescription className="min-w-0 text-xs [overflow-wrap:anywhere]">
+          <span className="font-medium text-primary">Your next step</span> · {step.reason_words}
         </CardDescription>
-        <CardTitle className="min-w-0 font-heading text-2xl leading-tight [overflow-wrap:anywhere]">
+        <CardTitle className="min-w-0 text-xl leading-tight font-semibold tracking-tight [overflow-wrap:anywhere]">
           {step.topic_name}
         </CardTitle>
         <CardAction>
-          <Badge variant="secondary" className="num">
-            <ClockIcon data-icon="inline-start" />
+          <Badge variant="outline" className="num rounded-[4px] font-mono">
+            <ClockIcon data-icon="inline-start" strokeWidth={1.5} />
             {step.minutes} min
           </Badge>
         </CardAction>
@@ -129,18 +207,15 @@ function StepCard({ sid, step }: { sid: string; step: Block }) {
       <CardContent className="flex flex-col gap-4">
         <p className="text-sm text-muted-foreground">
           {n > 0
-            ? `${n} question${n === 1 ? "" : "s"} to show what you know. Your answers are graded here and the plan re-plans once you submit.`
+            ? `${n} question${n === 1 ? "" : "s"} to show what you know. Graded here; the plan re-plans when you submit.`
             : "Material to read. No questions are on file for this topic yet."}
         </p>
         <Materials block={step} />
       </CardContent>
       <CardFooter>
-        <Button
-          size="lg"
-          render={<Link href={`/s/${sid}/practise/${step.topic}`} />}
-        >
+        <Button render={<Link href={`/s/${sid}/practise/${step.topic}`} />}>
           Start
-          <ArrowRightIcon data-icon="inline-end" />
+          <ArrowRightIcon data-icon="inline-end" strokeWidth={1.5} />
         </Button>
       </CardFooter>
     </Card>
@@ -158,8 +233,8 @@ function ReadinessCard({ r }: { r: Readiness }) {
   return (
     <Card>
       <CardHeader>
-        <CardDescription>Ready for your goal</CardDescription>
-        <CardTitle className="font-heading text-lg">{r.goal}</CardTitle>
+        <CardDescription className="text-xs">Ready for your goal</CardDescription>
+        <CardTitle className="text-base font-semibold tracking-tight">{r.goal}</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col items-center gap-3">
         {r.has_topic_map || outside ? (
@@ -170,7 +245,7 @@ function ReadinessCard({ r }: { r: Readiness }) {
               label={pct(share)}
               sub={r.has_topic_map ? "proven" : "outside steps done"}
             />
-            <p className="num text-center text-sm">
+            <p className="num text-center font-mono text-xs">
               {r.has_topic_map ? (
                 <>
                   <span className="font-medium">{r.proven}</span> of{" "}
@@ -191,7 +266,7 @@ function ReadinessCard({ r }: { r: Readiness }) {
             </p>
             <p className="text-center text-xs text-muted-foreground">
               {r.has_topic_map
-                ? "Proven means your answers met the bar. It takes a few checks, so it grows steadily."
+                ? "Proven means your answers met the bar. That takes a few checks per topic, so this moves slowly."
                 : "These are ticked by you, so they count as “you said so” until a check exists for them."}
             </p>
           </>
@@ -215,7 +290,8 @@ export default function TodayPage() {
   const { sid, setDockOpen } = useStudent()
   const [minutes, setMinutes] = React.useState(30)
   const { data, error, loading, reload } = useApi<Today>(
-    `students/${sid}/today?minutes=${minutes}`
+    `students/${sid}/today?minutes=${minutes}`,
+    { refreshOnFocus: true }
   )
   useDockContext({ screen: "today", topic: data?.step?.topic })
   useScreenActions([focusMove("today", "Highlight the next step card")])
@@ -226,46 +302,27 @@ export default function TodayPage() {
   const done = data.blocks_total - data.blocks_open
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-      <section className="flex flex-col gap-6" aria-labelledby="today-h">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+      <section className="flex flex-col gap-4" aria-labelledby="today-h">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-col gap-1">
-            <p className="num text-sm text-muted-foreground">
-              {dayLabel(data.day)}
-            </p>
-            <h1 id="today-h" className="text-3xl font-semibold">
-              Today
-            </h1>
-            <StreakPoints p={data.progress} className="mt-1" />
-            <p className="text-xs text-muted-foreground">
-              {data.blocks_total > 0 || data.progress.points > 0 ? (
-                <StreakLine p={data.progress} />
-              ) : (
-                "Points and runs start when your plan has checks for you."
-              )}
-            </p>
+            <div className="flex items-baseline gap-2">
+              <h1 id="today-h" className="text-xl font-semibold tracking-tight">
+                Today
+              </h1>
+              <span className="num font-mono text-xs text-muted-foreground">
+                {dayLabel(data.day)}
+              </span>
+            </div>
+            <StreakPoints p={data.progress} />
+            {/* the run is said once, in the note below; this line only covers a plan with no checks yet */}
+            {!(data.blocks_total > 0 || data.progress.points > 0) && (
+              <p className="text-xs text-muted-foreground">Points and runs start when your plan has checks for you.</p>
+            )}
           </div>
-          <div className="flex flex-col items-end gap-1">
-            <span id="minutes-label" className="text-xs text-muted-foreground">
-              How long have you got?
-            </span>
-            <ToggleGroup
-              aria-labelledby="minutes-label"
-              variant="outline"
-              value={[String(minutes)]}
-              onValueChange={(v) => v[0] && setMinutes(Number(v[0]))}
-            >
-              {MINUTES.map((m) => (
-                <ToggleGroupItem
-                  key={m}
-                  value={String(m)}
-                  aria-label={`${m} minutes, ${TIME_WORDS[m]}`}
-                >
-                  <span className="num">{m}</span> min
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </div>
+          <TimePicker value={minutes} onChange={setMinutes} />
         </div>
+
+        <CountStrip data={data} />
 
         {(() => {
           const g = homeLine(data.progress, data.student.name, data.blocks_total > 0)
@@ -281,7 +338,7 @@ export default function TodayPage() {
           {data.step ? (
             <StepCard sid={sid} step={data.step} />
           ) : !data.coverage.covered ? (
-            <Empty className="border">
+            <Empty className="rounded-md border">
               <EmptyHeader>
                 <EmptyTitle>We can&apos;t plan this goal yet</EmptyTitle>
                 <EmptyDescription>{data.coverage.missing}</EmptyDescription>
@@ -325,7 +382,7 @@ export default function TodayPage() {
               </EmptyContent>
             </Empty>
           ) : data.blocks_total === 0 && data.outside.length > 0 ? (
-            <Empty className="border">
+            <Empty className="rounded-md border">
               <EmptyHeader>
                 <EmptyTitle>Your next step is outside Funda</EmptyTitle>
                 <EmptyDescription>
@@ -337,12 +394,12 @@ export default function TodayPage() {
               </EmptyHeader>
             </Empty>
           ) : (
-            <Empty className="border">
+            <Empty className="rounded-md border">
               <EmptyHeader>
                 <EmptyTitle>This week&apos;s checks are done</EmptyTitle>
                 <EmptyDescription>
-                  Nice. Next week&apos;s plan starts when the week turns. In
-                  this demo, move the clock from Admin.
+                  Next week&apos;s plan starts when the week turns. In this
+                  demo, move the clock from Admin.
                 </EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
@@ -356,22 +413,25 @@ export default function TodayPage() {
 
         {data.alternatives.length > 0 && (
           <div className="flex flex-col gap-2">
-            <h2 className="text-sm font-medium text-muted-foreground">
+            <h2 className="text-xs font-medium text-muted-foreground">
               Or, instead
             </h2>
-            <ItemGroup className="gap-2">
+            <ItemGroup className="gap-0 overflow-hidden rounded-md border bg-card">
               {data.alternatives.map((b) => (
                 <Item
                   key={b.topic}
-                  variant="outline"
+                  size="sm"
+                  className="rounded-none border-0 border-b last:border-b-0"
                   render={<Link href={`/s/${sid}/practise/${b.topic}`} />}
                 >
-                  <ItemContent>
-                    <ItemTitle>{b.topic_name}</ItemTitle>
-                    <ItemDescription>{b.reason_words}</ItemDescription>
+                  <ItemContent className="min-w-0 sm:flex-row sm:items-baseline sm:gap-2">
+                    <ItemTitle className="truncate">{b.topic_name}</ItemTitle>
+                    <ItemDescription className="truncate text-xs">
+                      {b.reason_words}
+                    </ItemDescription>
                   </ItemContent>
                   <ItemActions>
-                    <span className="num text-sm text-muted-foreground">
+                    <span className="num font-mono text-xs text-muted-foreground">
                       {b.minutes} min
                     </span>
                     <ArrowRightIcon
@@ -388,7 +448,7 @@ export default function TodayPage() {
         {data.outside.length > 0 && (
           <div className="flex flex-col gap-3">
             <div className="flex flex-col gap-0.5">
-              <h2 className="text-lg font-semibold">Outside steps this week</h2>
+              <h2 className="text-sm font-semibold">Outside steps this week</h2>
               <p className="text-sm text-muted-foreground">
                 Your goal needs these, and the best material for them lives
                 outside Funda. Tick one when you&apos;ve done it.
@@ -415,7 +475,7 @@ export default function TodayPage() {
         <NudgeLine sid={sid} />
 
         <div className="flex flex-col gap-3">
-          <h2 className="text-lg font-semibold">What changed in your plan</h2>
+          <h2 className="text-sm font-semibold">What changed in your plan</h2>
           {data.changes.length === 0 ? (
             <p className="text-sm text-muted-foreground">
               Nothing yet. Your first answers will move it.
@@ -437,21 +497,33 @@ export default function TodayPage() {
         </div>
       </section>
 
-      <aside className="flex flex-col gap-6" aria-label="Your week at a glance">
+      <aside className="flex flex-col gap-4" aria-label="Your week at a glance">
         <ReadinessCard r={data.readiness} />
         {data.blocks_total > 0 && (
           <Card>
             <CardHeader>
-              <CardDescription>This week</CardDescription>
-              <CardTitle className="num font-heading text-lg">
-                {done} of {data.blocks_total} topics done
+              <CardDescription className="text-xs">This week</CardDescription>
+              <CardTitle className="text-sm font-medium">
+                <span className="num font-mono">
+                  {done} of {data.blocks_total}
+                </span>{" "}
+                topics done
               </CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col gap-2">
-              <Progress
-                value={data.blocks_total ? (done / data.blocks_total) * 100 : 0}
+              <div
+                role="meter"
                 aria-label="Topics done this week"
-              />
+                aria-valuemin={0}
+                aria-valuemax={data.blocks_total}
+                aria-valuenow={done}
+                className="h-1 overflow-hidden rounded-full bg-muted"
+              >
+                <div
+                  className="h-full bg-[var(--proof-proven)] transition-[width] duration-200 ease-out motion-reduce:transition-none"
+                  style={{ width: `${data.blocks_total ? (done / data.blocks_total) * 100 : 0}%` }}
+                />
+              </div>
               <p className="num text-xs text-muted-foreground">
                 About {Math.round(data.week_minutes / 60)} hours planned, inside
                 your {data.student.weekly_hours} h a week.
@@ -472,16 +544,23 @@ export default function TodayPage() {
           <Card size="sm">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-sm">
-                <RotateCcwIcon className="size-4" aria-hidden /> Reviews due
+                <RotateCcwIcon className="size-3.5 text-sky-600 dark:text-sky-400" strokeWidth={1.5} aria-hidden />
+                Reviews due
+                <span className="num font-mono text-xs font-normal text-muted-foreground">
+                  {data.reviews_due.length}
+                </span>
               </CardTitle>
               <CardDescription>
                 Proven before; worth a quick check that it still holds.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <ul className="flex flex-col gap-1 text-sm">
+              <ul className="flex flex-col text-sm">
                 {data.reviews_due.slice(0, 5).map((r) => (
-                  <li key={r.topic}>{r.name ?? r.topic}</li>
+                  <li key={r.topic} className="flex items-center gap-2 border-b py-1.5 last:border-b-0">
+                    <StatusGlyph state="review" label="review due" />
+                    <span className="truncate">{r.name ?? r.topic}</span>
+                  </li>
                 ))}
               </ul>
             </CardContent>

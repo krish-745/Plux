@@ -27,7 +27,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 
 from experiments.prototype_1_3 import kt_engine as kt
-from experiments.prototype_1_3.schemas import Calibration, SkillKTState, StudentProfile
+from experiments.prototype_1_3.schemas import AssessmentProof, Calibration, SkillKTState, StudentProfile
 from experiments.prototype_1_3.stats import beta_logpdf, clip, logit, sigmoid
 
 PRIOR_TAU = 2.0  # weight of the weak prior that idle time pulls toward
@@ -108,7 +108,8 @@ def init_skill(
 
 
 def update_skill(
-    cfg: Config, state: SkillKTState, y_eff: float, w: float, item_id: str | None, t_days: float, calib: Calibration
+    cfg: Config, state: SkillKTState, y_eff: float, w: float, item_id: str | None, t_days: float, calib: Calibration,
+    *, proof: AssessmentProof | None = None,
 ) -> SkillKTState:
     s = state.model_copy(deep=True)
     d_i = calib.item_difficulty.get(item_id, 0.0) if item_id else 0.0
@@ -154,7 +155,7 @@ def update_skill(
     s.assessments_taken += 1
     s.last_y_eff = y_eff
     s.last_timestamp_days = max(s.last_timestamp_days, t_days)
-    return kt.finish(s, state, y_eff, item_id, t_days, calib)
+    return kt.finish(s, state, y_eff, item_id, t_days, calib, proof=proof)
 
 
 def project_state_at(cfg: Config, state: SkillKTState, current_days: float, calib: Calibration) -> SkillKTState:
@@ -168,7 +169,10 @@ def project_state_at(cfg: Config, state: SkillKTState, current_days: float, cali
         s.alpha, s.beta, s.p_mastery = _decay_to_floor(cfg, s, dt)
     else:
         s.alpha, s.beta, s.p_mastery = _pull(s, retrievability(dt, s.stability_days))
-    return kt._gates(s, calib)
+    projected = kt._gates(s, calib)
+    if kt.settings.ACTIVE["proof_rule"] == "trusted_fast_elo":
+        projected.proficiency_demonstrated = state.proficiency_demonstrated
+    return projected
 
 
 def combine_grades(cfg: Config, pairs: list[tuple[float, float]]) -> float:

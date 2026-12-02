@@ -1,0 +1,248 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan Run Viewer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a header with run settings, student tabs, then three views (semester plan, weekly plans, versions) read top to bottom. */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --ink: #17202b;
+  --muted: #5d6877;
+  --line: #dde1e7;
+  --accent: #1d5fd1;
+  --accent-soft: #e3ecfb;
+  --add: #12703f;
+  --add-bg: #e2f4ea;
+  --del: #a3261f;
+  --del-bg: #fbe6e4;
+  --move: #8a5a00;
+  --move-bg: #fbf0d6;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161c; --surface: #1a2029; --ink: #e6eaf0; --muted: #98a3b3; --line: #2b3441;
+    --accent: #6ea2ff; --accent-soft: #1d2b46;
+    --add: #6fd49b; --add-bg: #15301f; --del: #ff9a92; --del-bg: #3a1b19; --move: #f0c565; --move-bg: #382d12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161c; --surface: #1a2029; --ink: #e6eaf0; --muted: #98a3b3; --line: #2b3441;
+  --accent: #6ea2ff; --accent-soft: #1d2b46;
+  --add: #6fd49b; --add-bg: #15301f; --del: #ff9a92; --del-bg: #3a1b19; --move: #f0c565; --move-bg: #382d12;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font: 14px/1.5 var(--sans);
+  padding-block: 24px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+h1 { font-size: 22px; line-height: 1.2; margin: 0; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: 15px; margin: 0 0 12px; font-weight: 600; }
+h3 { font-size: 13px; margin: 0; font-weight: 600; }
+.sub { color: var(--muted); margin: 4px 0 0; max-width: 70ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 12px; }
+.chip { font: 12px var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; color: var(--muted); }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; min-height: 38px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0; text-align: left;
+}
+.tab b { font: 600 14px var(--mono); }
+.tab span { font-size: 12px; color: var(--muted); }
+.tab[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.stat .k { font-size: 12px; color: var(--muted); }
+.stat .v { font: 500 18px var(--mono); font-variant-numeric: tabular-nums; }
+.stat .n { font-size: 12px; color: var(--muted); }
+.views { display: flex; gap: 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.view { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px; margin-bottom: -1px; color: var(--muted); font-weight: 500; }
+.view[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+section.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+.sem { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; min-width: 0; }
+.sem header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; gap: 8px; }
+.sem header span { font: 12px var(--mono); color: var(--muted); }
+.course { display: flex; gap: 8px; padding: 3px 6px; border-radius: 5px; align-items: baseline; min-width: 0; }
+.course code { font: 12px var(--mono); color: var(--muted); flex: none; }
+.course .t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.course .cr { font: 12px var(--mono); color: var(--muted); flex: none; }
+.slot { font: 11px var(--mono); background: var(--accent-soft); color: var(--accent); border-radius: 4px; padding: 0 5px; flex: none; }
+.course.add { background: var(--add-bg); }
+.course.move { background: var(--move-bg); }
+.course.del { background: var(--del-bg); text-decoration: line-through; color: var(--muted); }
+.none { color: var(--muted); font-style: italic; }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.change { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+.change ul { margin: 6px 0 0; padding-left: 18px; }
+.change li { margin: 2px 0; }
+.pill { font: 11px var(--mono); border-radius: 4px; padding: 1px 6px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.weeks { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.wk { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px; min-height: 32px; }
+.wk[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 6px 12px; }
+.topic { display: flex; justify-content: space-between; gap: 8px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+.topic code { font: 12px var(--mono); overflow-wrap: anywhere; }
+.topic small { color: var(--muted); font: 11px var(--mono); flex: none; text-align: right; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+.f { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 12px; min-height: 28px; }
+.f[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+input[type=search] { font: inherit; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; min-width: 0; flex: 1 1 200px; }
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--bg); font-weight: 600; font-size: 12px; position: sticky; top: 0; white-space: nowrap; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); }
+td.ev { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; min-width: 160px; }
+td.ch { min-width: 220px; color: var(--muted); }
+tr.cmd td { background: var(--move-bg); }
+.more { margin-top: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 14px; }
+.note { color: var(--muted); font-size: 12px; margin: 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Plan Run Viewer</h1>
+    <p class="sub" id="desc"></p>
+    <div class="meta" id="meta"></div>
+  </header>
+  <div class="tabs" id="students" role="tablist" aria-label="Students"></div>
+  <div class="stats" id="stats"></div>
+  <div class="views" role="tablist" aria-label="Views">
+    <button class="view" role="tab" data-v="sem">Semester plan</button>
+    <button class="view" role="tab" data-v="week">Weekly plans</button>
+    <button class="view" role="tab" data-v="ver">All versions</button>
+  </div>
+  <section class="panel" id="panel"></section>
+</div>
+
+<script>
+const D = __DATA__;
+const GOAL = {GOAL_SDE: "Software engineer", GOAL_AI: "AI engineer", GOAL_FOUNDER: "Founder", GOAL_DESIGNER: "Designer"};
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+let sid = "S028", view = "sem", week = 1, trig = "ALL", q = "", shown = 60;
+try { sid = localStorage.getItem("prv-sid") || sid; view = localStorage.getItem("prv-view") || view; } catch (e) {}
+if (!D.students[sid]) sid = Object.keys(D.students)[0];
+
+function head() {
+  const m = D.meta;
+  $("#desc").textContent = m.desc;
+  $("#meta").innerHTML = [`belief engine ${m.engine}`, `rules ${m.preset}`, `re-plan per ${m.replan}`, `LLM ${m.llm}`, `graph ${m.graph}`, `${m.weeks} weeks`, `seed ${m.seed}`, `${m.skip * 100}% weeks skipped`, `forgetting half-life ${m.half_life} days`]
+    .map(t => `<span class="chip">${esc(t)}</span>`).join("");
+  const box = $("#students"); box.innerHTML = "";
+  Object.values(D.students).forEach(s => {
+    const b = el("button", "tab", `<b>${s.id}</b><span>${GOAL[s.goal] || s.goal}, ${s.versions.length} versions</span>`);
+    b.setAttribute("role", "tab"); b.setAttribute("aria-selected", s.id === sid);
+    b.onclick = () => { sid = s.id; week = 1; trig = "ALL"; q = ""; shown = 60; save(); draw(); };
+    box.append(b);
+  });
+}
+function save() { try { localStorage.setItem("prv-sid", sid); localStorage.setItem("prv-view", view); } catch (e) {} }
+function stats(s) {
+  const sc = s.score, f = s.versions;
+  const n = t => f.filter(v => v.trigger === t).length;
+  const cells = [
+    ["Goal", GOAL[s.goal] || s.goal, s.final_goal !== s.goal ? `switched to ${GOAL[s.final_goal] || s.final_goal}` : ""],
+    ["Semesters planned", `${s.current_semester} to ${s.last_semester}`, "from the student's current semester"],
+    ["Versions saved", sc.versions, `${n("NO_TRIGGER")} plain, ${n("T2_MICRO_STRUGGLE")} struggle, ${n("T1_FAST_FORWARD_SKIP")} skip-ahead`],
+    ["Belief error", sc.mae_after, `no-update prior: ${sc.mae_prior}`],
+    ["Courses at the end", sc.courses_final, `DE slot clashes: ${sc.slot_violations}, DEs off-semester: ${sc.early_des}`],
+    ["Topics proven", sc.proven, `of ${sc.assessed} assessed; false (true mastery under 0.8): ${sc.false_proven}`],
+    ["Explanations by the model", `${sc.llm} of ${f.length}`, `${sc.rejected} rejected by the check, the rest template`],
+  ];
+  $("#stats").innerHTML = cells.map(([k, v, n]) => `<div class="stat"><div class="k">${k}</div><div class="v">${esc(v)}</div><div class="n">${esc(n)}</div></div>`).join("");
+}
+function semBlock(list, mark) {
+  return list.map(s => {
+    const cr = s.courses.reduce((a, c) => a + c.credits, 0);
+    const rows = s.courses.length ? s.courses.map(c => {
+      const k = mark(s.sem, c);
+      return `<div class="course ${k}"><code>${c.code}</code><span class="t">${esc(c.title)}</span>${c.slot ? `<span class="slot">${c.slot}</span>` : ""}<span class="cr">${c.credits}</span></div>`;
+    }).join("") : `<div class="none">none planned</div>`;
+    return `<div class="sem"><header><h3>Semester ${s.sem}</h3><span>${cr} credits</span></header>${rows}</div>`;
+  }).join("");
+}
+function semView(s) {
+  const where = l => { const m = {}; l.forEach(x => x.courses.forEach(c => m[c.code] = x.sem)); return m; };
+  const a = where(s.start), b = where(s.end);
+  const endMark = (sem, c) => !(c.code in a) ? "add" : a[c.code] !== sem ? "move" : "";
+  const startMark = (sem, c) => !(c.code in b) ? "del" : "";
+  let h = `<h2>Semester plan, first version against last</h2>
+    <div class="legend"><span><i style="background:var(--add-bg)"></i>added</span><span><i style="background:var(--move-bg)"></i>moved to another semester</span><span><i style="background:var(--del-bg)"></i>removed</span></div>
+    <div class="cols"><div><h3 style="margin-bottom:8px">Start (v${s.versions[0].v})</h3>${semBlock(s.start, startMark)}</div>
+    <div><h3 style="margin-bottom:8px">End (v${s.versions[s.versions.length - 1].v})</h3>${semBlock(s.end, endMark)}</div></div>`;
+  const pg = s.programme;
+  if (!pg.slots.length && !pg.required) {
+    h += `<h2 style="margin-top:8px">Programme requirements</h2><p class="note">This student is not in CSE, the only programme the catalogue holds, so no course or elective slot is compulsory. The plan picks CSE courses that serve the goal.</p>`;
+  } else
+  h += `<h2 style="margin-top:8px">Programme requirements, last version</h2><p class="note">${pg.required} compulsory courses still ahead, all planned in their own semester. Each elective slot holds exactly one course.</p>
+    <div class="tw" style="margin-top:8px"><table><thead><tr><th>Slot</th><th>Course</th><th>Why this one</th></tr></thead><tbody>
+    ${pg.slots.map(x => `<tr><td><span class="slot">${x.slot}</span></td><td><code>${x.code}</code> ${esc(x.title)}</td><td>${esc(x.pick)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="note" style="margin-top:8px">Not placed: ${Object.keys(pg.not_placed).length ? Object.entries(pg.not_placed).map(([k, w]) => `${k} (${esc(w)})`).join("; ") : "nothing"}. Backlog from past semesters, reported and not forced: ${pg.backlog.join(", ") || "none"}. Slots missed in past semesters: ${pg.missed.join(", ") || "none"}.</p>`;
+  h += `<h2 style="margin-top:16px">Every version where the semester plan changed</h2><p class="note">Answers to quiz items only change the week plan. The semester plan is solved again only by a command: a rejected course or a goal change.</p>`;
+  s.sem_changes.forEach(c => {
+    h += `<div class="change"><h3>v${c.from} to v${c.to} <span class="pill">${c.trigger}</span> ${esc(c.reason)}</h3><ul>${c.diff.map(d => `<li>${esc(d.replace(/^- /, ""))}</li>`).join("")}</ul></div>`;
+  });
+  return h;
+}
+function weekView(s) {
+  const w = s.weeks[week - 1];
+  let h = `<h2>Weekly plans</h2><p class="note">The plan the student faced at the start of each week: the last version saved before that week began. A check asks up to three separate MCQ or short questions. Question minutes are marks × 1.8; a * marks an estimate from the format's median marks or a default, where the question has no marks.</p><div class="weeks" style="margin-top:10px">`;
+  s.weeks.forEach(x => h += `<button class="wk" data-w="${x.week}" aria-selected="${x.week === week}">Week ${x.week}</button>`);
+  const acad = w.topics.filter(t => t.course).reduce((a, t) => a + t.mins, 0);
+  h += `</div><p><b>Week ${w.week}</b>, plan v${w.version}: ${w.topics.length} topics, ${w.minutes} minutes. Current courses ${acad} min, goal ${w.minutes - acad} min.</p><div class="topics">`;
+  const link = (r) => /^https?:/.test(r[2]) ? `<a href="${esc(r[2])}" target="_blank" rel="noopener noreferrer">${esc(r[1])}</a>` : esc(r[1]);
+  w.topics.forEach(t => h += `<div class="topic" style="flex-wrap:wrap"><span style="min-width:0"><code>${esc(t.micro)}</code><br>${t.course ? `<span class="slot">${t.course}</span>` : `<span class="pill">goal</span>`}</span><small>${t.reason.replace(/_/g, " ").toLowerCase()}<br>${esc(t.items)}</small>${t.rec && t.rec.length ? `<div class="note" style="flex-basis:100%">Learn from: ${t.rec.map(r => `${esc(r[0])}: ${link(r)}`).join(" · ")}</div>` : ""}</div>`);
+  h += `</div>`;
+  if (w.self_study && w.self_study.length) {
+    h += `<h3 style="margin-top:16px">Self-study this week</h3><p class="note">Topics the goal needs that only the external material covers. They have no questions yet, so they are not checked and take none of the week's minutes.</p><div class="topics" style="margin-top:8px">`;
+    w.self_study.forEach(s => h += `<div class="topic" style="flex-wrap:wrap"><span style="min-width:0">${esc(s[0])}<br><span class="pill">${esc(s[1])}</span></span><div class="note" style="flex-basis:100%">${s[2].map(r => `${esc(r[0])}: ${link(r)}`).join(" · ")}</div></div>`);
+    h += `</div>`;
+  }
+  return h;
+}
+function verView(s) {
+  const counts = {}; s.versions.forEach(v => counts[v.trigger] = (counts[v.trigger] || 0) + 1);
+  let h = `<h2>All versions</h2><div class="filters"><button class="f" data-t="ALL" aria-pressed="${trig === "ALL"}">All ${s.versions.length}</button>`;
+  Object.entries(counts).forEach(([t, n]) => h += `<button class="f" data-t="${t}" aria-pressed="${trig === t}">${t.replace(/_/g, " ").toLowerCase()} ${n}</button>`);
+  h += `<input type="search" id="q" placeholder="Search a topic, change or explanation" value="${esc(q)}" aria-label="Search versions"></div>`;
+  const rows = s.versions.filter(v => (trig === "ALL" || v.trigger === trig) && (!q || (v.event + " " + v.change + " " + v.reason + " " + v.expl).toLowerCase().includes(q.toLowerCase())));
+  h += `<div class="tw"><table><thead><tr><th class="num">v</th><th class="num">Day</th><th>Trigger</th><th>What the student did</th><th class="num">Courses</th><th class="num">Week topics</th><th class="num">Week min</th><th>What changed</th><th>Explanation shown to the student</th></tr></thead><tbody>`;
+  rows.slice(0, shown).forEach(v => {
+    const cmd = v.trigger.startsWith("T5") || v.trigger.startsWith("T6");
+    h += `<tr class="${cmd ? "cmd" : ""}"><td class="num">${v.v}</td><td class="num">${v.day === null ? "" : v.day.toFixed(2)}</td><td><span class="pill">${v.trigger.replace(/_/g, " ").toLowerCase()}</span></td><td class="ev">${esc(v.event || v.reason)}</td><td class="num">${v.courses}</td><td class="num">${v.topics}</td><td class="num">${v.minutes}</td><td class="ch">${esc(v.change)}</td><td class="ch" style="min-width:320px"><span class="pill">${v.src === "llm" ? "model" : v.rejected ? "template (model text rejected)" : "template"}</span> ${esc(v.expl)}</td></tr>`;
+  });
+  h += `</tbody></table></div><p class="note" style="margin-top:8px">Showing ${Math.min(shown, rows.length)} of ${rows.length}. Shaded rows are commands.</p>`;
+  if (rows.length > shown) h += `<button class="more" id="more">Show 100 more</button>`;
+  return h;
+}
+function draw() {
+  head(); const s = D.students[sid]; stats(s);
+  document.querySelectorAll(".view").forEach(b => b.setAttribute("aria-selected", b.dataset.v === view));
+  const p = $("#panel"); p.innerHTML = view === "sem" ? semView(s) : view === "week" ? weekView(s) : verView(s);
+  p.querySelectorAll(".wk").forEach(b => b.onclick = () => { week = +b.dataset.w; draw(); });
+  p.querySelectorAll(".f").forEach(b => b.onclick = () => { trig = b.dataset.t; shown = 60; draw(); });
+  const qi = $("#q"); if (qi) qi.oninput = e => { q = e.target.value; shown = 60; const pos = e.target.selectionStart; draw(); const n = $("#q"); n.focus(); n.setSelectionRange(pos, pos); };
+  const m = $("#more"); if (m) m.onclick = () => { shown += 100; draw(); };
+}
+document.querySelectorAll(".view").forEach(b => b.onclick = () => { view = b.dataset.v; save(); draw(); });
+draw();
+</script>
+
+</body></html>

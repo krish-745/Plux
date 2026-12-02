@@ -31,3 +31,8 @@ updated: 2026-11-29
    - DQ-01 to DQ-16 as `python -m evals data_quality`, with the report (scorecard, checks, known issues, changelog, Croissant manifest).
 
 **Done when:** the `06` §6.9 rows for interest vs evidence, multi-semester and the data quality suite run green, or fail with a named owner.
+
+## Data-quality audit checkpoint
+
+- The candidate's `python -m evals data_quality` writes a DQ-01–DQ-16 status report and a per-course JSON inventory against the packaged seed. It exits 1 when release evidence is incomplete. The DQ-11 count uses directly tagged machine-checked items and verifies goal denominators against the bank manifest.
+- The release still needs the human and source evidence, remaining validators, and Croissant and Croissant-RAI manifests. The simulator work has its own acceptance check. [Baseline report](../../docs/data-completeness-report.md)

@@ -8,8 +8,8 @@ so a reset, the time machine or an edited score always agree with what the stude
 - PTS-09/10/12: a day counts when at least one check passes; one missed day a week is a rest day and keeps the run.
   Multipliers 3 days x1.2, 7 days x1.3, 14 days x1.5. A broken run is stated once, calmly, by the screen.
   PTS-11's exam-day freeze waits on the institute calendar, which this build doesn't hold yet.
-- OUT-03: ticking an outside step records "you said so" in p1_outside. It is weak evidence and stays out of the
-  engine's beliefs until a check exists for it (OUT-04).
+- OUT-03: ticking an outside step records "you said so" in p1_outside. OUT-04 records the graded result in
+  p1_outside_checks as evidence about the step.
 """
 
 from __future__ import annotations
@@ -103,10 +103,18 @@ def compute(w, sid: str, since_event: int | None = None) -> dict:
     return out | ({"earned": earned} if since_event is not None else {})
 
 
-def outside_done(sid: str) -> dict[str, float]:
+def outside_status(sid: str) -> tuple[set[str], set[str]]:
+    """Outside skills claimed and checked, respectively."""
     with db.cursor() as cur:
-        cur.execute("SELECT skill, day FROM p1_outside WHERE student_id = %s", (sid,))
-        return {r["skill"]: r["day"] for r in cur.fetchall()}
+        cur.execute(
+            "SELECT skill, false AS checked FROM p1_outside WHERE student_id = %s "
+            "UNION ALL SELECT skill, true FROM p1_outside_checks WHERE student_id = %s AND correct",
+            (sid, sid),
+        )
+        claimed, checked = set(), set()
+        for row in cur.fetchall():
+            (checked if row["checked"] else claimed).add(row["skill"])
+        return claimed, checked
 
 
 def set_outside(sid: str, skill: str, done: bool, day: float) -> None:
@@ -119,7 +127,12 @@ def set_outside(sid: str, skill: str, done: bool, day: float) -> None:
 
 
 def outside_steps(plan_week: dict, sid: str, day: float) -> list[dict]:
-    """The week's outside steps (micro.self_study), due at the week's end, each with its done tick (OUT-01..03)."""
-    done = outside_done(sid)
+    """The week's outside steps, due at the week's end, with the claim and return-check result."""
+    offered = plan_week.get("self_study", [])
+    if not offered:
+        return []
+    claimed, checked = outside_status(sid)
+    done = claimed | checked  # the legacy "done" tick remains usable by older clients
     due = (day // 7.0) * 7.0 + 7.0
-    return [{**s, "done": s["skill"] in done, "due_day": due} for s in plan_week.get("self_study", [])]
+    return [{**s, "done": s["skill"] in done, "due_day": due,
+             "claimed": s["skill"] in claimed, "checked": s["skill"] in checked} for s in offered]

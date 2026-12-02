@@ -7,7 +7,9 @@
    "topics": [
     "c_arrays",
     "c_2d_arrays_pointers",
-    "linear_ds"
+    "stacks",
+    "queues",
+    "linked_lists"
    ],
    "journeys": [
     {
@@ -69,7 +71,11 @@
    "id": "balancing",
    "name": "Balancing",
    "topics": [
-    "balanced_trees"
+    "avl_insert_delete",
+    "avl_rotations",
+    "b_trees",
+    "red_black_trees",
+    "splay_trees"
    ],
    "journeys": [
     {

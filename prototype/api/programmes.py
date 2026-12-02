@@ -1,25 +1,42 @@
-"""One planner graph for several programmes (CSE and Mechanical), each student held to their own curriculum.
-
-The engine was built for one catalogue: `macro.requirements` and `verify.verify_plan` read every course in the graph
-as the student's own programme. The merged graph (pg_graph.make_world) holds both curricula, so those two calls get a
-*view* of the graph with only the student's programme's courses (`kg.seed["course_programmes"]`, from
-kg_courses.programmes). Everything else (topics, goals, outside material, electives a student may take from another
-department) stays shared. Students of a programme with no curriculum in the knowledge base see the graph unchanged,
-as before. Installed once at startup by engine.World, like the belief variant.
-"""
+"""Select the relevant curriculum from the shared planner graph."""
 
 from __future__ import annotations
 
 import copy
 import functools
+import re
+from dataclasses import replace
+
+from experiments.prototype_1_3 import ordinance
 
 MAIN = "cse"
-PROGRAMME_WORDS = {"cse": ("computer science",), "aids": ("artificial intelligence",), "me": ("mechanical",)}
+ECONOMICS_NOTE = "Economics specialisation choices still need verified requirements."
+PROGRAMME_WORDS = {
+    "aids": ("artificial intelligence", "ai & ds", "ai and data science"),
+    "cse": ("computer science",),
+    "me": ("mechanical",),
+    "econ": ("economics",),
+}
+OTHER_BTECH = "Other B.Tech branch"
+CHEMICAL = "B.Tech in Chemical Engineering"
+BTECH = re.compile(r"^(?:other\s+)?b\.?\s*tech\b", re.I)
+MTECH = "M.Tech"
 
 
 def key(programme: str | None) -> str | None:
-    p = (programme or "").lower()
+    p = (programme or "").strip().lower()
+    if p.startswith(("m.tech", "m tech", "mtech")):
+        return None
+    if p in PROGRAMME_WORDS:
+        return p
     return next((k for k, words in PROGRAMME_WORDS.items() if any(w in p for w in words)), None)
+
+
+def scope(kg, programme: str | None) -> str:
+    loaded = kg.seed.get("programmes_loaded", (MAIN,))
+    if key(programme) in loaded:
+        return "programme"
+    return "shared_btech" if kg.seed.get("course_programmes") and BTECH.search(programme or "") else "goal_only"
 
 
 def view(kg, programme: str | None):
@@ -28,14 +45,40 @@ def view(kg, programme: str | None):
     cp = seed.get("course_programmes")
     if not cp:
         return kg
-    k = key(programme)
-    if k not in seed.get("programmes_loaded", (MAIN,)):
-        k = None  # e.g. AI and Data Science: its catalogue is not in the merged graph, so it sees CSE's, as before
-    own = k or MAIN  # a programme with no curriculum here sees the main catalogue, exactly as before the merge
+    kind = scope(kg, programme)
     v = copy.copy(kg)
-    v.courses = {c: o for c, o in kg.courses.items() if own in cp.get(c, (own,))}
-    if k:
+    if kind == "programme":
+        code = key(programme)
+        v.courses = {c: course for c, course in kg.courses.items() if code in cp.get(c, ())}
         v.programme = programme
+        return v
+    if kind == "shared_btech":
+        v.courses = {}
+        for code, course in kg.courses.items():
+            membership = set(cp.get(code, ()))
+            if not {"cse", "me"} <= membership:
+                continue
+            if (course.course_type == "Core" and course.semester is not None
+                    and course.semester <= ordinance.FIRST_YEAR_LAST_SEM):
+                v.courses[code] = course
+            elif course.course_type == "Open_Elective":
+                v.courses[code] = replace(course, elective_slot=None)
+        v.programme = programme
+        return v
+    # Profiles outside all covered degrees can still use the shared goal resources.
+    v.courses = {}
+    v.programme = None
+    return v
+
+
+
+def registered_view(kg, profile):
+    """Keep existing registrations when a corrected curriculum becomes available."""
+    v = view(kg, profile.programme)
+    if v is not kg:
+        for code in profile.registered_courses:
+            if code not in v.courses and code in kg.courses:
+                v.courses[code] = replace(kg.courses[code], course_type="Registered", elective_slot=None)
     return v
 
 
@@ -83,13 +126,13 @@ def install() -> None:
 
     @functools.wraps(vp)
     def verify_plan(plan, profile, kg, states, rules):
-        return vp(plan, profile, view(kg, profile.programme), states, rules)
+        return vp(plan, profile, registered_view(kg, profile), states, rules)
 
     sm = macro.solve_macro
 
     @functools.wraps(sm)
     def solve_macro(profile, goal, kg, *a, **kw):  # credit caps, cores and slots: the student's own programme only
-        return sm(profile, goal, view(kg, profile.programme), *a, **kw)
+        return sm(profile, goal, registered_view(kg, profile), *a, **kw)
 
     bw = micro.build_week
 

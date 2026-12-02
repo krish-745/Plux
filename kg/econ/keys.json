@@ -758,5 +758,117 @@
    "gpt-6-luna low or medium"
   ],
   "agreed": "2026-12-01"
+ },
+ "q_hsx35_quiz_c92b4f_1": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "D",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "eea84d7256eb37ec2dcad686a44ec7423f8027b33273b9c4bca9cbb0bbc2d35e",
+  "blind_answers": [
+   "D",
+   "D"
+  ]
+ },
+ "q_hsx35_quiz_c92b4f_2": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "fdc5408abad3470a6a65d6697cf05ffd58cf1631c826e60d719dc43e5dc7939c",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "q_hsx35_quiz_c92b4f_4": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "d81f5cbb0d76c1574dd5edeff4756be9ceda14e09da2f7db0954e89eb4612969",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
+ },
+ "q_hsx35_quiz_c92b4f_5": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "fddf34e0cfe979e42f103e04fd7869518d8119e11410e27a30586d17a24709e5",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "q_hsx35_quiz_c92b4f_6": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "f97e84186401752882963b5ebcf88e645ae6160619cc99e6be901155d0cd82fe",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "q_hsx35_quiz_c92b4f_7": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "A",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "2352b9fe73994cd0f23b19b5c6217607edd8a83fc3d667d81eb13ce37c698f46",
+  "blind_answers": [
+   "A",
+   "A"
+  ]
+ },
+ "q_hsx35_quiz_c92b4f_8": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "C",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "4fb2b3309c5f66ddf7a4fcc149866b91496344eefa8cb0ec430d26190ff5d14f",
+  "blind_answers": [
+   "C",
+   "C"
+  ]
+ },
+ "q_hsx41_quiz_322434_11": {
+  "gate": "G3",
+  "format": "mcq",
+  "answer": "B",
+  "solvers": [
+   "GPT-5.6 Luna xhigh",
+   "GPT-5.6 Terra low"
+  ],
+  "prompt_sha256": "f7ea75386da4edd3352646367c2dee025bc0fc8131d0bc1f5b61c3bc22ca13b5",
+  "blind_answers": [
+   "B",
+   "B"
+  ]
  }
 }
