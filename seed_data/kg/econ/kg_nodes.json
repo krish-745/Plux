@@ -1696,6 +1696,10 @@
 {"id":"nonstationary_panels","kind":"skill","origin":null,"graph":"econ"},
 {"id":"normal_form_games","kind":"skill","origin":null,"graph":"econ"},
 {"id":"normal_inferior_goods","kind":"skill","origin":null,"graph":"econ"},
+{"id":"note_course_categorical_tables_odds","kind":"note","origin":"internal","graph":"econ"},
+{"id":"note_course_econometrics_ar_stationarity","kind":"note","origin":"internal","graph":"econ"},
+{"id":"note_course_probability_poisson_arrivals","kind":"note","origin":"internal","graph":"econ"},
+{"id":"note_course_trade_comparative_advantage","kind":"note","origin":"internal","graph":"econ"},
 {"id":"npv_investment_criteria","kind":"skill","origin":null,"graph":"econ"},
 {"id":"nuclear_power_economics","kind":"skill","origin":null,"graph":"econ"},
 {"id":"nuclear_safety_waste_externality","kind":"skill","origin":null,"graph":"econ"},
@@ -3183,9 +3187,5 @@
 {"id":"writing_paper_critique","kind":"skill","origin":null,"graph":"econ"},
 {"id":"yield_curve","kind":"skill","origin":null,"graph":"econ"},
 {"id":"yield_to_maturity","kind":"skill","origin":null,"graph":"econ"},
-{"id":"zero_sum_saddle_points","kind":"skill","origin":null,"graph":"econ"},
-{"id":"note_course_categorical_tables_odds","kind":"note","origin":"internal","graph":"econ"},
-{"id":"note_course_econometrics_ar_stationarity","kind":"note","origin":"internal","graph":"econ"},
-{"id":"note_course_probability_poisson_arrivals","kind":"note","origin":"internal","graph":"econ"},
-{"id":"note_course_trade_comparative_advantage","kind":"note","origin":"internal","graph":"econ"}
+{"id":"zero_sum_saddle_points","kind":"skill","origin":null,"graph":"econ"}
 ]
