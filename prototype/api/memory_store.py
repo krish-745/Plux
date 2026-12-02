@@ -525,9 +525,11 @@ def remember(sid: str, text: str, *, thread_id: str | None = None, untrusted: bo
     if not fact:
         return None, "Tell me what to remember, like \"remember that I study best in the evenings\"."
     proposed = None
-    from prototype.api.llm import get_llm
+    from prototype.api.llm import get_llm, note_off
 
     llm = get_llm()
+    if llm is None:
+        note_off("memory_extract")
     if llm is not None and not llm.ds.llm_fake:
         try:
             existing = [{"name": r["name"], "description": r["description"]} for r in rows(sid)]
@@ -684,9 +686,11 @@ def scan_turn(professor_turn_id: int) -> list[dict]:
         return []
     pasted = len(text) > mem.PASTE_CHARS
     cands: list[dict] = []
-    from prototype.api.llm import get_llm
+    from prototype.api.llm import get_llm, note_off
 
     llm = get_llm()
+    if llm is None:
+        note_off("memory_extract")
     if llm is not None and not llm.ds.llm_fake:
         try:
             existing = [{"name": r["name"], "description": r["description"]} for r in rows(sid)]

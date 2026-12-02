@@ -76,7 +76,7 @@ def forget_student(sid: str) -> int:
 
 def turn(w, sid: str, text: str, chat_id: str | None = None) -> dict:
     from prototype.api import context, professor
-    from prototype.api.llm import get_llm
+    from prototype.api.llm import get_llm, note_off
 
     chat_id, c = _chat(sid, chat_id)
     t = professor.Turn(sid=sid, session=chat_id, text=text or "")
@@ -87,7 +87,9 @@ def turn(w, sid: str, text: str, chat_id: str | None = None) -> dict:
         card = context.card_of(w, sid)
         llm = get_llm()
         txt = ""
-        if llm is not None:
+        if llm is None:
+            note_off("turn")
+        else:
             msgs = [{"role": "system", "content": professor.SYSTEM + SYSTEM_EXTRA
                      + "\n\nFacts on file (read only): " + context._dumps({"student": card})}]
             msgs += [{"role": "user" if who == "student" else "assistant", "content": x} for who, x in c["turns"]]
@@ -97,6 +99,8 @@ def turn(w, sid: str, text: str, chat_id: str | None = None) -> dict:
             if res.ok:
                 keep = [s for s in professor.stream.split_all(res.text or "") if not professor._bad(s, card, None)]
                 txt = " ".join(keep).strip()
+            if not txt:  # T156: the call failed, or every sentence failed the check: the fixed line, counted
+                llm.note_fallback("turn", ("rejected" if res.ok else (res.error_kind or "error")) + ":off_record")
         r = professor.reply("words", txt or FALLBACK_TEXT, intent="off_record", source="model" if txt else "rules")
     with _lock:
         c["turns"] = (c["turns"] + [("student", t.text), ("professor", r["text"])])[-OFF_TURNS:]
