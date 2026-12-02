@@ -1,0 +1,25 @@
+{
+  "forms": ["bonded_overlap", "eccentric_pin_pair", "pin_plane_comparison", "resized_axial_section", "section_components", "series_capacity"],
+  "keys": [
+    ["C|44.8 kN", "D|196 MPa", "A|520 MPa, 260 MPa", "74", "A|-232 MPa, 72 MPa", "C|26.8 kN"],
+    ["D|25.6 kN", "D|70 MPa", "C|210 MPa, 105 MPa", "128", "C|-130 MPa, 25 MPa", "C|13.6 kN"],
+    ["C|19.4 kN", "B|100 MPa", "C|92.5 MPa, 46.25 MPa", "102", "A|-212 MPa, 52 MPa", "B|16.8 kN"],
+    ["A|20.5 kN", "B|240 MPa", "A|68 MPa, 34 MPa", "136", "D|-112 MPa, 44 MPa", "B|14 kN"],
+    ["B|25.4 kN", "C|140 MPa", "B|77.5 MPa, 38.75 MPa", "105", "C|-145 MPa, 17.5 MPa", "A|14.6 kN"],
+    ["C|38.6 kN", "D|15 MPa", "A|120 MPa, 60 MPa", "39", "B|-310 MPa, 40 MPa", "B|13 kN"],
+    ["C|19.625 kN", "D|25 MPa", "D|240 MPa, 120 MPa", "100", "B|-720 MPa, 32 MPa", "C|13.4 kN"],
+    ["A|44.2 kN", "C|192 MPa", "D|84 MPa, 42 MPa", "185", "C|-100 MPa, 60 MPa", "B|21.2 kN"],
+    ["B|34.2 kN", "A|36 MPa", "A|105 MPa, 52.5 MPa", "76", "A|-448 MPa, 72 MPa", "B|21.5 kN"],
+    ["A|35 kN", "C|160 MPa", "B|280 MPa, 140 MPa", "78", "D|-750 MPa, 70 MPa", "D|7.75 kN"],
+    ["D|75 kN", "A|43.75 MPa", "A|72 MPa, 36 MPa", "45", "A|-96 MPa, 20 MPa", "C|14.25 kN"],
+    ["C|60.4 kN", "D|40 MPa", "C|130 MPa, 65 MPa", "108", "C|-96 MPa, 30 MPa", "D|9.6 kN"],
+    ["D|39.8 kN", "B|140 MPa", "B|392 MPa, 196 MPa", "90", "D|-132.5 MPa, 50 MPa", "B|10 kN"],
+    ["B|23 kN", "A|18.75 MPa", "A|216 MPa, 108 MPa", "44", "A|-292 MPa, 48 MPa", "A|19.2 kN"],
+    ["D|15.5 kN", "A|52.5 MPa", "D|120 MPa, 60 MPa", "57", "B|-656 MPa, 88 MPa", "D|11 kN"],
+    ["B|40.5 kN", "A|70 MPa", "D|320 MPa, 160 MPa", "78", "B|-610 MPa, 70 MPa", "C|19.2 kN"],
+    ["B|47.5 kN", "C|80 MPa", "B|470 MPa, 235 MPa", "63", "A|-208 MPa, 64 MPa", "B|10.8 kN"],
+    ["B|33.1 kN", "D|112 MPa", "C|310 MPa, 155 MPa", "46", "A|-632 MPa, 48 MPa", "B|12 kN"],
+    ["A|20 kN", "B|50 MPa", "C|175 MPa, 87.5 MPa", "30", "D|-75 MPa, 42.5 MPa", "D|7.4 kN"],
+    ["C|41.75 kN", "D|45 MPa", "A|80 MPa, 40 MPa", "78", "B|-124 MPa, 20 MPa", "C|19.5 kN"]
+  ]
+}
