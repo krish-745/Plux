@@ -74,9 +74,15 @@ def _json(p):
 
 
 BANK = HERE.parent / "bank" / "out"
+HELD_GENERATED_ITEMS = HERE / "gates" / "held_generated_items.json"
 # The archive audit used v35 before the priority branch assigned it a different payload.
 PYQ_ONLY_V35_SHA = "5c9f7941b931e3acd8851b9242f3b2d3a1012352ad148c1ea7f6363c96f432dc"
 FIRST_PRIORITY_FAMILIES = ("priority_software", "priority_ai")
+
+
+def held_generated_ids():
+    """Generated items kept out of the shipped bank until reviewed (Merge-7)."""
+    return set(_json(HELD_GENERATED_ITEMS).get("ids", []))
 
 
 def bank_items():
@@ -86,9 +92,7 @@ def bank_items():
         return []
     sys.path.insert(0, str(HERE.parent))
     from bank.common import check_item, graph_of
-    # held: generated items kept out of the shipped bank until checked (Merge-7); kg/gates/held_generated_items.json
-    held_path = HERE / "gates" / "held_generated_items.json"
-    held = set(json.loads(held_path.read_text(encoding="utf-8"))["ids"]) if held_path.exists() else set()
+    held = held_generated_ids()
     items = [it for p in sorted(BANK.glob("*.jsonl")) if graph_of(p.stem) == GRAPH
              for line in p.read_text(encoding="utf-8").splitlines() if line
              for it in [json.loads(line)] if it.get("id") not in held]
@@ -536,6 +540,18 @@ def load_seed(conn, path=SEED, reset=False, only=None):
     stamp(conn, graphs, path)
     conn.commit()
     return counts
+
+
+def remove_held_generated_items(conn):
+    """Remove held items imported before the packaging guard, including their bank rows and edges."""
+    held = held_generated_ids()
+    if not held:
+        return 0
+    return conn.execute(
+        """DELETE FROM kg_nodes n USING kg_questions q
+           WHERE n.id = q.id AND q.source = 'generated' AND n.id = ANY(%s)""",
+        (sorted(held),),
+    ).rowcount
 
 
 def load_new_course_notes(conn, path=SEED, *, graph="cs"):

@@ -140,3 +140,27 @@ def test_v38_packaged_paper_repairs_reach_student_grading(client):
     assert kg_read.item_public(program)["format"] == "short"
     assert not kg_read.item_public(program)["gradable"]
     assert kg_read.item_reveal(program)["answer"] == "125,65"
+
+
+def test_startup_removes_previously_packaged_held_questions(client):
+    from unittest.mock import patch
+
+    from kg import package_generated
+    from prototype.api import db
+
+    held = sorted(load_pg.held_generated_ids())
+    with patch.object(package_generated.load_pg, "held_generated_ids", set):
+        pending = package_generated.pending_rows(["priority_remaining"])
+    sections = [(table, cols.split(", "), json.dumps(rows), len(rows))
+                for table, _, cols in load_pg.SEED_TABLES
+                if (rows := pending.get(load_pg.SEED / "cs" / f"{table}.json"))]
+    with psycopg.connect(get_p1_settings().database_url, autocommit=True) as conn:
+        with conn.transaction():
+            load_pg._load_block(conn, sections)
+        try:
+            assert conn.execute("SELECT count(*) FROM kg_questions WHERE id = ANY(%s)", (held,)).fetchone() == (len(held),)
+            db.ensure_ready()
+            db.ensure_ready()
+            assert conn.execute("SELECT count(*) FROM kg_nodes WHERE id = ANY(%s)", (held,)).fetchone() == (0,)
+        finally:
+            load_pg.remove_held_generated_items(conn)
