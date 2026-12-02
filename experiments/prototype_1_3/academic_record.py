@@ -4,6 +4,7 @@ from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
+from experiments.prototype_1_3.ordinance import PASS_GRADE_POINT
 from experiments.prototype_1_3.schemas import StudentProfile
 
 ACADEMIC_RECORD_SCHEMA = """
@@ -21,6 +22,41 @@ CREATE TABLE IF NOT EXISTS academic_record (
     source TEXT NOT NULL CHECK (source IN ('student', 'transcript', 'admin')),
     PRIMARY KEY (student_id, term, course_code, revision)
 );
+"""
+
+# Adminer edits the current view. The trigger queues the proposed change against
+# the revision the viewer saw. The API validates and replans before publishing it.
+ACADEMIC_RECORD_VIEW_SCHEMA = """
+CREATE TABLE IF NOT EXISTS academic_record_pending (
+    id BIGSERIAL PRIMARY KEY,
+    student_id TEXT NOT NULL,
+    term INTEGER NOT NULL,
+    course_code TEXT NOT NULL,
+    expected_revision INTEGER NOT NULL,
+    changes JSONB NOT NULL
+);
+CREATE INDEX IF NOT EXISTS academic_record_pending_student ON academic_record_pending (student_id, id);
+CREATE OR REPLACE VIEW academic_record_current AS
+    SELECT DISTINCT ON (student_id, term, course_code) *
+    FROM academic_record ORDER BY student_id, term, course_code, revision DESC;
+CREATE OR REPLACE FUNCTION queue_academic_record_edit() RETURNS trigger AS $f$
+BEGIN
+    IF (NEW.student_id, NEW.term, NEW.course_code, NEW.revision, NEW.source)
+        IS DISTINCT FROM (OLD.student_id, OLD.term, OLD.course_code, OLD.revision, OLD.source) THEN
+        RAISE EXCEPTION 'Edit credits, grade scale, grade, result, backlog or repeat on this view';
+    END IF;
+    IF NEW IS DISTINCT FROM OLD THEN
+        EXECUTE format(
+            'INSERT INTO %I.academic_record_pending (student_id, term, course_code, expected_revision, changes)
+             VALUES ($1, $2, $3, $4, $5)', TG_TABLE_SCHEMA)
+        USING OLD.student_id, OLD.term, OLD.course_code, OLD.revision,
+            to_jsonb(NEW) - ARRAY['student_id', 'term', 'course_code', 'revision', 'source'];
+    END IF;
+    RETURN NEW;
+END $f$ LANGUAGE plpgsql;
+DROP TRIGGER IF EXISTS academic_record_edit ON academic_record_current;
+CREATE TRIGGER academic_record_edit INSTEAD OF UPDATE ON academic_record_current
+    FOR EACH ROW EXECUTE FUNCTION queue_academic_record_edit();
 """
 
 
@@ -47,6 +83,29 @@ class AcademicRecordEntry(BaseModel):
 class AcademicRecordRow(AcademicRecordEntry):
     student_id: str
     revision: int = Field(gt=0)
+
+
+class AcademicRecordConflict(ValueError):
+    """A record's expected revision no longer matches its current revision."""
+
+
+def transcript_entries(
+    completed_courses: dict[str, float], courses: list[dict], aliases: dict[str, str]
+) -> list[AcademicRecordEntry]:
+    """Seed documented passing marks using the seed transcript's original terms and credits."""
+    entries = {}
+    for course in courses:
+        code = aliases.get(course["code"], course["code"])
+        grade = course.get("grade_point")
+        if (code not in completed_courses or grade is None or grade < PASS_GRADE_POINT
+                or course.get("semester") is None or course.get("credits") is None):
+            continue
+        entries[course["semester"], code] = AcademicRecordEntry(
+            term=course["semester"], course_code=code, credits=course["credits"],
+            grade_scale=10, grade=grade, result="passed",
+            repeat=course.get("repeat", False), source="transcript",
+        )
+    return list(entries.values())
 
 
 def project_academic_record(profile: StudentProfile, latest: list[AcademicRecordRow]) -> StudentProfile:

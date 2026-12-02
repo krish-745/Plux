@@ -130,6 +130,8 @@ class Buddy:
         event_id: int | None,
         kt_changes: dict,
         mus: list[str],
+        *,
+        commit: bool = True,
     ) -> dict:
         p = self.store.profile(student_id)
         violations = verify_plan(plan, p, self.kg, self.store.planning_states(student_id), self.rules)
@@ -142,7 +144,7 @@ class Buddy:
         changed_offers = {k for k, o in plan["options"].items() if old.get("options", {}).get(k) != o}
         details = self._option_details(student_id, plan, changed_offers) if changed_offers else {}
         delta = diff(old, plan, v_from, v_from + 1, trig, reason, kt_changes, mus, details)
-        v = self.store.save_plan(student_id, plan, trig, event_id, delta.model_dump())
+        v = self.store.save_plan(student_id, plan, trig, event_id, delta.model_dump(), commit=commit)
         assert v == v_from + 1
         explanation = narrate(delta, self.llm)
         self.explanations.append({"version": v, "trigger": trig, **explanation})
@@ -300,13 +302,15 @@ class Buddy:
 
     # ---- commands: T5, T6, T7 ----
 
-    def _replan_macro(self, sid: str, trig: str, reason: str, requests=None, event_id=None, decisions=None) -> dict:
+    def _replan_macro(
+        self, sid: str, trig: str, reason: str, requests=None, event_id=None, decisions=None, *, commit: bool = True
+    ) -> dict:
         old = self._current(sid)
         states = self.store.planning_states(sid)
         mres = self._macro(sid, requests)
         decisions = old.get("decisions", {}) if decisions is None else decisions
         plan = self._compose(sid, mres, _prune_remediation(old.get("remediation", {}), states), decisions)
-        return self._finish(sid, plan, trig, reason, event_id, {}, mres.mus)
+        return self._finish(sid, plan, trig, reason, event_id, {}, mres.mus, commit=commit)
 
     def reject_course(self, sid: str, code: str) -> dict:
         p = self.store.profile(sid)

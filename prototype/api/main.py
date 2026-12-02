@@ -27,6 +27,7 @@ from experiments.prototype_1_3.macro import PlanningTimeout, RulesInfeasible
 from experiments.prototype_1_3.orchestrator import PlanInvalid
 from prototype.api import (
     config,  # noqa: F401  (pins LiteLLM's local price map before anything imports litellm)
+    academic_record,
     admin,
     admin_edit,
     digest,
@@ -120,6 +121,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Funda prototype 1.1", lifespan=lifespan)
+app.include_router(academic_record.router)
 app.include_router(onboarding.router)
 app.include_router(outside.router)
 app.include_router(behaviour.router)  # p1.1 C2
@@ -211,12 +213,16 @@ def students() -> list[dict]:
 
 @app.get("/api/students/{sid}/today")
 def today(sid: str, minutes: int = Query(30, ge=5, le=600)) -> dict:
-    return views.today(world(), _sid(sid), minutes)
+    w = world()
+    admin_edit.sync_record_edits(w, _sid(sid))
+    return views.today(w, sid, minutes)
 
 
 @app.get("/api/students/{sid}/plan/semester")
 def plan_semester(sid: str) -> dict:
-    return views.semester(world(), _sid(sid))
+    w = world()
+    admin_edit.sync_record_edits(w, _sid(sid))
+    return views.semester(w, sid)
 
 
 @app.get("/api/students/{sid}/plan/past")
@@ -228,7 +234,8 @@ def plan_past(sid: str) -> dict:
 @app.get("/api/students/{sid}/plan/week")
 def plan_week(sid: str) -> dict:
     w = world()
-    out = views.week(w, _sid(sid))
+    admin_edit.sync_record_edits(w, _sid(sid))
+    out = views.week(w, sid)
     done = views.answered_this_week(w, sid)
     for b in out["blocks"]:
         for it in b["items"]:
@@ -660,6 +667,7 @@ def professor_turn(body: TurnReq) -> dict:
         from prototype.api import offrecord
 
         return offrecord.turn(w, sid, body.text, body.off_record_id)
+    admin_edit.sync_record_edits(w, sid)
     try:
         with effort_override(body.effort):
             return professor.turn(w, sid, body.text, body.session_id, body.screen, body.topic, body.item_id,
@@ -695,6 +703,7 @@ def professor_turn_stream(body: TurnReq) -> StreamingResponse:
 
         return StreamingResponse(once(), media_type="text/event-stream",
                                  headers={"cache-control": "no-cache", "x-accel-buffering": "no"})
+    admin_edit.sync_record_edits(w, sid)
     if body.thread_id:
         th = threads.get(body.thread_id)
         if th is None or th["student_id"] != sid:

@@ -4,13 +4,13 @@ Every edit here goes through the engine, so the students it touches are re-plann
 and every edit leaves one row in `p1_admin_edits` (what, before, after, when, who was re-planned). An invalid edit is
 refused with a plain message and changes nothing.
 
-Four kinds: a student's profile, a score, a course's name and credits, a question's text, answer key or retired flag.
+Edits cover a student's profile, a score, a course, a question and an academic record.
 
 Edits made in the database viewer (Adminer) bypass this API, and the planner's graph lives in memory. So a trigger on
 kg_courses, kg_questions and kg_answers queues each changed value in `p1_edit_queue` (skipped for this module's own
 writes), and `sync()` reprocesses the queue on the next admin read: the same validation, the same re-plan, the same
-audit row. A value that fails validation is put back. The student profiles and scores live in the engine's own
-store, not in Postgres, so the database viewer can't reach them; there is nothing to catch there.
+audit row. A value that fails validation is put back. The academic-record viewer uses the engine's
+academic_record_current view and a student-scoped queue, with the same validation and replan as the record API.
 
 A reset (admin) restores the engine's own state. Edits written to the kg_* tables are undone by `sync()` too: it
 sees that the engine's log no longer holds the edit and writes the `before` value back.
@@ -26,11 +26,11 @@ from decimal import Decimal
 
 from fastapi import APIRouter, HTTPException
 from psycopg.types.json import Jsonb
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from experiments.prototype_1_3.orchestrator import PlanInvalid
 
-from prototype.api import db, grading, kg_read, reasons
+from prototype.api import academic_record, db, grading, kg_read, reasons
 from prototype.api.engine import World, world
 
 router = APIRouter(tags=["admin edits"])  # mounted under /api/admin by admin.router
@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS p1_admin_edits (
   id bigserial PRIMARY KEY,
   at timestamptz NOT NULL DEFAULT now(),
   source text NOT NULL,               -- admin (this API) | database (the viewer, via the trigger)
-  kind text NOT NULL,                 -- student | score | course | question
+  kind text NOT NULL,                 -- student | score | course | question | record
   target text NOT NULL,
   what text NOT NULL,                 -- one plain line
   before jsonb, after jsonb,
@@ -230,6 +230,59 @@ def _short(v) -> str:
     if isinstance(v, dict):
         return f"{len(v)} topic{'s' if len(v) != 1 else ''}"
     return str(v)
+
+
+# ---------------------------------------------------------------- academic record
+
+def _apply_record_edit(w: World, sid: str, body: academic_record.RecordEdit, source: str) -> dict:
+    before, saved = academic_record.write_record(w, sid, body, source="admin")
+    replans = {sid: saved.replan.model_dump()}
+    row = _audit(w, source, "record", sid, f"Record for {body.course_code}, term {body.term}",
+                 before.model_dump(), saved.row.model_dump(), replans)
+    return {**_result(row, replans), **saved.model_dump()}
+
+
+@router.patch("/edit/record/{sid}")
+def edit_record(sid: str, body: academic_record.RecordEdit) -> dict:
+    w = _world()
+    sync_record_edits(w, sid)
+    with w.lock:
+        return _apply_record_edit(w, sid, body, "admin")
+
+
+def sync_record_edits(w: World, sid: str) -> None:
+    """Apply only this student's viewer edits. An empty queue costs one indexed lookup."""
+    conn = w.store.db
+    pending = conn.execute(
+        "SELECT id, term, course_code, expected_revision, changes FROM academic_record_pending "
+        "WHERE student_id=? ORDER BY id", (sid,)
+    ).fetchall()
+    if not pending:
+        return
+    with w.lock:
+        for edit_id, term, code, revision, changes in pending:
+            try:
+                # Claim and remove the queue item in the same transaction as the record and new plan.
+                if conn.execute("DELETE FROM academic_record_pending WHERE id=?", (edit_id,)).rowcount == 0:
+                    conn.rollback()
+                    continue
+                body = academic_record.RecordEdit(
+                    term=term, course_code=code, expected_revision=revision, **changes
+                )
+                _apply_record_edit(w, sid, body, "database")
+            except (HTTPException, ValidationError) as exc:
+                conn.rollback()
+                if isinstance(exc, HTTPException) and exc.status_code >= 500:
+                    raise
+                detail = exc.detail if isinstance(exc, HTTPException) else exc.errors()[0]["msg"]
+                removed = conn.execute("DELETE FROM academic_record_pending WHERE id=?", (edit_id,)).rowcount
+                conn.commit()
+                if removed:
+                    _audit(w, "database", "record", sid, f"Record for {code}, term {term}", None, changes, {},
+                           "refused", str(detail))
+            except Exception:
+                conn.rollback()
+                raise
 
 
 # ---------------------------------------------------------------- a score

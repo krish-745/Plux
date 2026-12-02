@@ -9,11 +9,13 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from collections.abc import Callable
 from pathlib import Path
 
 from experiments.prototype_1_3 import kt_engine as kt
 from experiments.prototype_1_3.academic_record import (
     ACADEMIC_RECORD_SCHEMA,
+    AcademicRecordConflict,
     AcademicRecordEntry,
     AcademicRecordRow,
     project_academic_record,
@@ -34,6 +36,9 @@ CREATE TABLE admin_log (id INTEGER PRIMARY KEY, action TEXT NOT NULL, payload_js
 CORE_TABLES = ("students", "evidence_log", "student_skill_state", "plan_versions", "admin_log")
 TABLES = ("academic_record", *CORE_TABLES)
 RECORD_COLUMNS = tuple(AcademicRecordRow.model_fields)
+INSERT_RECORD = (
+    f"INSERT INTO academic_record ({', '.join(RECORD_COLUMNS)}) VALUES ({', '.join('?' for _ in RECORD_COLUMNS)})"
+)
 
 
 class Store:
@@ -101,18 +106,34 @@ class Store:
         )
         return [AcademicRecordRow(**dict(zip(RECORD_COLUMNS, row))) for row in rows]
 
-    def add_academic_record(self, student_id: str, entry: AcademicRecordEntry) -> AcademicRecordRow:
-        return self._write_academic_record(student_id, entry, expected_revision=0)
+    def seed_academic_record(self, student_id: str, entries: list[AcademicRecordEntry]) -> None:
+        """Install the initial transcript for a fresh student, and replay its priors once."""
+        if not entries:
+            return
+        rows = [AcademicRecordRow(**entry.model_dump(), student_id=student_id, revision=1) for entry in entries]
+        try:
+            self.db.executemany(INSERT_RECORD, [tuple(getattr(row, col) for col in RECORD_COLUMNS) for row in rows])
+            self.replay(student_id)
+        except Exception:
+            self.db.rollback()
+            raise
+
+    def add_academic_record(
+        self, student_id: str, entry: AcademicRecordEntry, *, before_commit: Callable[[], None] | None = None
+    ) -> AcademicRecordRow:
+        return self._write_academic_record(student_id, entry, 0, before_commit)
 
     def edit_academic_record(
-        self, student_id: str, entry: AcademicRecordEntry, *, expected_revision: int
+        self, student_id: str, entry: AcademicRecordEntry, *, expected_revision: int,
+        before_commit: Callable[[], None] | None = None,
     ) -> AcademicRecordRow:
         if expected_revision < 1:
             raise ValueError("expected revision must be positive")
-        return self._write_academic_record(student_id, entry, expected_revision)
+        return self._write_academic_record(student_id, entry, expected_revision, before_commit)
 
     def _write_academic_record(
-        self, student_id: str, entry: AcademicRecordEntry, expected_revision: int
+        self, student_id: str, entry: AcademicRecordEntry, expected_revision: int,
+        before_commit: Callable[[], None] | None,
     ) -> AcademicRecordRow:
         try:
             # Serialize record writes and their belief replays for this student.
@@ -124,16 +145,17 @@ class Store:
                 (student_id, entry.term, entry.course_code),
             ).fetchone()[0]
             if current and not expected_revision:
-                raise ValueError("academic record entry already exists")
+                raise AcademicRecordConflict("academic record entry already exists")
             if current != expected_revision:
-                raise ValueError(f"academic record revision is {current}, expected {expected_revision}")
+                raise AcademicRecordConflict(f"academic record revision is {current}, expected {expected_revision}")
             row = AcademicRecordRow(**entry.model_dump(), student_id=student_id, revision=current + 1)
-            self.db.execute(
-                f"INSERT INTO academic_record ({', '.join(RECORD_COLUMNS)}) "
-                f"VALUES ({', '.join('?' for _ in RECORD_COLUMNS)})",
-                tuple(getattr(row, col) for col in RECORD_COLUMNS),
-            )
-            self.replay(student_id)  # Rebuild from the new prior plus existing evidence, then commit both.
+            self.db.execute(INSERT_RECORD, tuple(getattr(row, col) for col in RECORD_COLUMNS))
+            if before_commit is None:
+                self.replay(student_id)
+            else:
+                self.replay(student_id, commit=False)
+                before_commit()
+                self.db.commit()
         except Exception:
             self.db.rollback()
             raise
@@ -222,13 +244,14 @@ class Store:
         )
         return [EvidenceEvent.model_validate_json(r[0]) for r in rows]
 
-    def replay(self, student_id: str) -> dict[str, SkillKTState]:
+    def replay(self, student_id: str, *, commit: bool = True) -> dict[str, SkillKTState]:
         """Rebuild a student's state from priors and the log, in event order."""
         states = self.priors(self.profile(student_id))
         for e in self.events(student_id):
             states[e.node_id] = self._apply(states[e.node_id], e, self.calib)
         self._write_states(student_id, states)
-        self.db.commit()
+        if commit:
+            self.db.commit()
         return states
 
     def admin_edit_and_replay(self, student_id: str, event_id: int, new_score: float) -> dict[str, SkillKTState]:
@@ -249,7 +272,9 @@ class Store:
 
     # ---- plans ----
 
-    def save_plan(self, student_id: str, plan: dict, trigger: str, event_id: int | None, delta: dict | None) -> int:
+    def save_plan(
+        self, student_id: str, plan: dict, trigger: str, event_id: int | None, delta: dict | None, *, commit: bool = True
+    ) -> int:
         v = self.db.execute(
             "SELECT COALESCE(MAX(version), 0) + 1 FROM plan_versions WHERE student_id=?", (student_id,)
         ).fetchone()[0]
@@ -264,7 +289,8 @@ class Store:
                 json.dumps(delta, sort_keys=True) if delta is not None else None,
             ),
         )
-        self.db.commit()
+        if commit:
+            self.db.commit()
         return v
 
     def latest_plan(self, student_id: str) -> tuple[int, dict] | None:

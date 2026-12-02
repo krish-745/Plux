@@ -183,7 +183,7 @@ def test_record_write_and_replay_roll_back_together(store, monkeypatch):
 @pytest.mark.parametrize("store", ["postgres"], indirect=True)
 def test_postgres_migrates_an_existing_engine_schema_without_reset(store):
     sid = profile(store, completed_courses={"CS101": 0.8})
-    store.db.execute("DROP TABLE IF EXISTS academic_record")
+    store.db.executescript("DROP VIEW academic_record_current; DROP TABLE academic_record_pending, academic_record;")
     store.db.commit()
     reopened = P1Store(store.kg, store.calib, dsn=TEST_URL, schema=store.db.schema)
     try:
