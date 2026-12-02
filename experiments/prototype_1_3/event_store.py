@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import contextmanager
 from pathlib import Path
 
 from experiments.prototype_1_3 import kt_engine as kt
@@ -41,6 +42,30 @@ class Store:
             self.db.execute(f"DROP TABLE IF EXISTS {t}")
         self.db.executescript(SCHEMA)
 
+    def proof_state_version(self) -> int:
+        return self.db.execute("PRAGMA user_version").fetchone()[0]
+
+    def mark_proof_state_version(self, version: int) -> None:
+        self.db.execute(f"PRAGMA user_version = {int(version)}")
+        self.db.commit()
+
+    @contextmanager
+    def write_batch(self):
+        """Commit an evidence replay and its verified plan together."""
+        self._batch = True
+        try:
+            yield
+            self.db.commit()
+        except BaseException:
+            self.db.rollback()
+            raise
+        finally:
+            self._batch = False
+
+    def _commit(self) -> None:
+        if not getattr(self, "_batch", False):
+            self.db.commit()
+
     # ---- reset and students ----
 
     def reset_all(self, students: list[dict]) -> None:
@@ -64,7 +89,7 @@ class Store:
         self.db.execute(
             "UPDATE students SET profile_json=? WHERE student_id=?", (profile.model_dump_json(), profile.student_id)
         )
-        self.db.commit()
+        self._commit()
 
     def topic_prior(self, profile: StudentProfile, topic: str) -> SkillKTState:
         completions = [
@@ -113,6 +138,12 @@ class Store:
         y, w, completion = normalize_signal(e)
         if completion:
             return kt.mark_completed(state, e.timestamp_days)
+        if e.assessment_edit is not None:
+            updated = kt.update_skill(state, y, w, None, e.timestamp_days, calib)
+            # A reported result informs planning but contributes no bank pass or proof Elo.
+            return updated.model_copy(update={name: getattr(state, name) for name in (
+                "elo_theta", "passed_items", "proficiency_demonstrated", "next_review_day", "review_k",
+            )})
         if e.proof is None:
             return kt.update_skill(state, y, w, e.item_id, e.timestamp_days, calib)
         return kt.update_skill(state, y, w, e.item_id, e.timestamp_days, calib, proof=e.proof)
@@ -133,21 +164,32 @@ class Store:
         prev = self.state(e.student_id, e.node_id)
         new = self._apply(prev, e, self.calib)
         self._write_states(e.student_id, {e.node_id: new})
-        self.db.commit()
+        self._commit()
         return e, prev, new
 
     def events(self, student_id: str) -> list[EvidenceEvent]:
         rows = self.db.execute(
             "SELECT payload_json FROM evidence_log WHERE student_id=? ORDER BY event_id", (student_id,)
         )
-        return [EvidenceEvent.model_validate_json(r[0]) for r in rows]
+        events = [EvidenceEvent.model_validate_json(r[0]) for r in rows]
+        return [e for e in events if not e.withdrawn]
 
-    def replayed_states(self, profile: StudentProfile) -> dict[str, SkillKTState]:
+    def replayed_states(self, profile: StudentProfile, *, events: list[EvidenceEvent] | None = None) -> dict[str, SkillKTState]:
         """Compute beliefs for a proposed profile using its existing event log."""
         states = self.priors(profile)
-        for e in self.events(profile.student_id):
+        for e in self.events(profile.student_id) if events is None else events:
             states[e.node_id] = self._apply(states[e.node_id], e, self.calib)
         return states
+
+    def withdraw_assessment(self, student_id: str, evidence: list[EvidenceEvent]) -> None:
+        self.db.executemany("UPDATE evidence_log SET payload_json=? WHERE student_id=? AND event_id=?", [
+            (e.model_copy(update={"withdrawn": True}).model_dump_json(), student_id, e.event_id) for e in evidence
+        ])
+
+    def plan_at(self, student_id: str, version: int) -> dict | None:
+        row = self.db.execute("SELECT plan_json FROM plan_versions WHERE student_id=? AND version=?",
+                              (student_id, version)).fetchone()
+        return json.loads(row[0]) if row else None
 
     def replay(self, student_id: str) -> dict[str, SkillKTState]:
         """Rebuild a student's state from priors and the log, in event order."""
@@ -157,7 +199,7 @@ class Store:
 
     def save_replayed_states(self, student_id: str, states: dict[str, SkillKTState]) -> None:
         self._write_states(student_id, states)
-        self.db.commit()
+        self._commit()
 
     def admin_edit_and_replay(self, student_id: str, event_id: int, new_score: float) -> dict[str, SkillKTState]:
         row = self.db.execute(
@@ -192,7 +234,7 @@ class Store:
                 json.dumps(delta, sort_keys=True) if delta is not None else None,
             ),
         )
-        self.db.commit()
+        self._commit()
         return v
 
     def latest_plan(self, student_id: str) -> tuple[int, dict] | None:

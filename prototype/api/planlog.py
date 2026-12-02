@@ -41,7 +41,8 @@ CREATE TABLE IF NOT EXISTS p1_plan_meta (
 """
 TABLES = ("p1_plan_meta",)
 
-INVERSE_KINDS = {"set_hours", "change_goal", "reject_course", "choose_option", "restore_course", "clear_option"}
+INVERSE_KINDS = {"set_hours", "change_goal", "reject_course", "choose_option", "restore_course", "clear_option",
+                 "set_placement", "record_assessment"}
 WHO = {"student_ui": "You", "student_chat": "You, in chat", "professor": "The Professor, approved by you",
        "evidence": "From your answers", "admin": "Changed by an admin", "system": "First plan"}
 WHY_NOT = {"evidence": "This follows from your answers, so it changes again as you practise.",
@@ -51,11 +52,14 @@ WHY_NOT = {"evidence": "This follows from your answers, so it changes again as y
 
 
 def inputs_of(w, sid: str) -> dict:
-    """The inputs a change can alter: hours, goal, rejected courses, option choices."""
+    """The profile and plan inputs needed by the change log and its inverses."""
     p = w.profile(sid)
     _, plan = w.latest(sid)
-    return {"weekly_hours_available": p.weekly_hours_available, "goal_id": p.goal_id,
-            "locked_out_nodes": sorted(p.locked_out_nodes or []), "decisions": dict(plan.get("decisions") or {})}
+    snapshot = {"weekly_hours_available": p.weekly_hours_available, "goal_id": p.goal_id,
+                "locked_out_nodes": sorted(p.locked_out_nodes or []), "decisions": dict(plan.get("decisions") or {})}
+    if p.placement_requests:
+        snapshot["placement_requests"] = p.placement_requests
+    return snapshot
 
 
 def record(w, sid: str, out: dict | None, *, origin: str, kind: str, control: str, before: dict | None = None,
@@ -98,6 +102,10 @@ def _input_key(m: dict) -> str | None:
         return f"course:{p.get('code')}"
     if k in ("choose_option", "clear_option"):
         return f"option:{p.get('topic')}"
+    if k == "set_placement":
+        return f"placement:{p['course']}"
+    if k == "record_assessment":
+        return f"assessment:{p['skill']}"
     return None
 
 
@@ -131,6 +139,8 @@ def _what(w, m: dict, h: dict) -> str:
         return f"Chose option {p.get('choice')} for {topic_name(p.get('topic')) if p.get('topic') else 'the open offer'}"
     if k == "clear_option":
         return f"Took back the choice for {topic_name(p['topic']) if p.get('topic') else 'a topic'}"
+    if k in ("set_placement", "record_assessment"):
+        return h["reason"]
     if k == "revert":
         return f"Put back the change from version {m.get('reverts')}"
     if k == "init":
@@ -183,7 +193,8 @@ def view(w, sid: str, before: int | None = None, limit: int = 20) -> dict:
         if m.get("reverted_by"):
             status = "put_back"
         key = _input_key(m)
-        later = key is not None and latest_by_input.get(key, v) != v
+        later = (key is not None and latest_by_input.get(key, v) != v
+                 or k == "record_assessment" and v != int(hist[0]["version"]))
         if later and status == "applied":
             status = "changed_again"
         can = (k in INVERSE_KINDS and m["control"] != "log_only" and not m.get("reverted_by") and not later)
@@ -226,6 +237,11 @@ def inverse_of(sid: str, version: int) -> tuple[str, dict] | tuple[None, str]:
         return "set_hours", {"hours_per_week": b.get("weekly_hours_available")}
     if k == "change_goal":
         return "change_goal", {"goal_id": b.get("goal_id")}
+    if k == "set_placement":
+        course = p["course"]
+        return "set_placement", {"course": course, "semester": b.get("placement_requests", {}).get(course)}
+    if k == "record_assessment":
+        return "undo_assessment", {"version": version}
     if k == "reject_course":
         return "restore_course", {"code": p.get("code")}
     if k == "restore_course":

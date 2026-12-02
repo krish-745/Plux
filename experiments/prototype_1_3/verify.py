@@ -112,6 +112,9 @@ def verify_plan(
         if a in placed and b in placed and placed[a] == placed[b]:
             v.append(f"{a} and {b} cannot be taken in the same semester")
 
+    for code, term in sorted(profile.placement_requests.items()):
+        if term >= profile.current_semester and code not in profile.completed_courses and placed.get(code) != term:
+            v.append(f"requested {code} is missing from semester {term}")
     week = plan.get("week", {})
     total = active = 0
     order = []
