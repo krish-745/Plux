@@ -91,12 +91,16 @@ python -m evals.learning_loop.route_matrix --out /tmp/funda-route-matrix.json
 ```
 
 The census planned all 132 visible development fixtures, including guidance and outside-goal cases.
-The 31 transcript-record fixtures have their own ordinance checks and are outside this census.
+It reads the visible `profiles/` and `named/` directories in v1 and cohort150.
+The separate 31 synthetic `evals/students/records/` fixtures include nine AI & Data Science students
+(R002, R005, R010, R013, R015, R018, R019, R025, R031). Their transcripts are checked by
+`evals/students/check_records.py` and were outside the learner-loop census and replay.
 All 132 first-week plans passed the verifier and respected their budget.
 There were 101 profiles with holds and 93 with at least one zero-eligible prerequisite.
 On weekly goals, 56 of 64 had an empty-pool hold.
 The files are synthetic and skew towards CSE (55) and Mechanical (25), followed by Economics (10).
-There is no visible AI & Data Science profile or standalone M.Tech profile in this corpus.
+Seventeen of the 132 fixtures have the AI Engineer goal, and one has a Data Analytics goal
+that maps to the runtime AI route. The nine AI & Data Science students above are in the transcript cohort.
 
 Longitudinal replay covered all 62 weekly-goal fixtures with a first-week hold and an alternate weekly goal.
 Two weekly fixtures had no held prerequisite. The other 68 fixtures were in guidance or outside modes.
