@@ -2,8 +2,8 @@
 title: v2 HTTP contracts for the one-day build
 owner: tech-pm (stream 2)
 status: frozen at W1 for the day; additive changes allowed (section 5)
-updated: 2026-12-01
-task: T054
+updated: 2026-12-02
+task: T054, T100
 ---
 # v2 HTTP contracts, 2026-12-01
 
@@ -18,7 +18,7 @@ This file lists **HTTP endpoints only**: path, request, response and error shape
 | Call types, timeouts and fallbacks | `04g` §1 |
 | `Page` (what the screen sends with a turn) | `04c` §3 and its A7 row |
 
-Drift: T054's "Done when" says "endpoints and schemas", while the own-tracks handoff says "endpoints only". This file goes by the handoff: request and response bodies are here, and model-facing schemas and tables stay in 04h. Base: `wbs/2.5-prototype-1-1` at the step-zero push.
+Drift: T054's "Done when" says "endpoints and schemas", while the own-tracks handoff says "endpoints only". This file goes by the handoff: request and response bodies are here, and model-facing schemas and tables stay in 04h. Base: `wbs/6.4-unified-backend` at `a25d2c3f` (D021, after Merge-1, 2 Dec). The first freeze was written against `wbs/2.5-prototype-1-1` at the step-zero push; section 6 is the list of what the base actually serves, and section 3 says per lane what is on the base and what is still proposed.
 
 ## 1. Rules every lane follows
 
@@ -105,7 +105,17 @@ Served but called by no screen: `GET /api/health` (the start-up probe, R-001), `
 
 ## 3. New today, by lane
 
-These are **proposed by tech-pm**. The owner confirms or edits them in this file before W1. After W1 they are frozen like section 2. The Python call is the contract between lanes; HTTP exists only where a screen, the admin eval lab or an eval needs it.
+These were **proposed by tech-pm** on 1 Dec. The owner confirms or edits them in this file. After W1 they are frozen like section 2.
+
+**On the base at `a25d2c3f` (2 Dec):**
+
+| Lane | Section | State on the base | Where it comes in |
+| --- | --- | --- | --- |
+| Agent: Plux | 3.1 `/api/plux/turn` and `/api/plux/voice/*` | **Proposed, not on the base.** No `/api/plux/*` route exists; `/api/professor/turn` and `/turn/stream` are served and stay what the web calls | T108; speech waits for E14 |
+| Grounding | 3.2 `POST /api/ground`, `GET /api/ground/events` | **Served** (`ground/router.py`) | none |
+| Engine v2 | 3.3 `state`, `next`, `admin/engine2/shadow` | **Served** (`engine2/router.py`, shadow off by default, Merge-4). The base also serves levels, evidence, fit band, levers, plan-or-blocked and rapid fire, listed in section 6 | T107 for the rest |
+| Evals and eval lab | 3.4 `/api/admin/evals/*` | **Proposed, not on the base.** The base has the tech lead's lab at `/api/admin/lab/*` and `/lab` instead | the tech lead decides whether 3.4 is still wanted |
+| Clock | section 4 `GET /api/clock` | **Not on the base**; the shell still calls `GET /api/admin/status` | tech-pm, with the frontend | The Python call is the contract between lanes; HTTP exists only where a screen, the admin eval lab or an eval needs it.
 
 ### 3.1 Agent: Plux (tech-3, T050, `prototype/api/plux/`)
 
@@ -172,3 +182,226 @@ Add one line per change: date and time, route, what changed, who agreed. Additiv
 | When | Route | Change | Agreed by |
 | --- | --- | --- | --- |
 | 2026-12-01 | all | First freeze from the base at the step-zero push | tech-pm |
+| 2026-12-02 | all | Re-pinned to the base `a25d2c3f` (T100). Section 3 now says per lane what is served and what is proposed. Section 6 added: every route the base serves, 168 operations, with its lane. No route changed | tech-pm |
+
+## 6. Every route the base serves, by lane (`a25d2c3f`)
+
+Read from the running app's OpenAPI (`app.openapi()["paths"]`) with `LLM_MODE=fake`: 168 operations. Each lane's endpoints are listed here, so this section is the one place to see who serves what. It gives method and path only. **Shapes** are in sections 2 and 3 where the route has a row there; for the rest, read the handler or `/openapi.json` on a running base. A shape here would be a guess, and this file lists no guesses.
+
+- **Not in OpenAPI on purpose:** `GET /lab` and `GET /lab/plan` (the test lab pages, `lab.py`), plus FastAPI's own `/docs`, `/redoc`, `/openapi.json`.
+- **Not on the base:** everything marked "proposed" in section 3. No `/api/plux/*`, no `/api/admin/evals/*`, no `GET /api/clock`.
+- **Keep it true:** when a lane adds or renames a route, it changes this section in the same commit and adds a line to section 5. `scripts/` has no route check yet; the tech lead decides whether to add one (a test that diffs this list against OpenAPI would do).
+
+**Student app**
+
+| Method | Path |
+| --- | --- |
+| GET | `/api/goals` |
+| GET | `/api/health` |
+| POST | `/api/items/{item_id}/flag` |
+| POST | `/api/items/{item_id}/hint` |
+| GET | `/api/models` |
+| POST | `/api/sim/{sid}/week` |
+| GET | `/api/students` |
+| GET | `/api/students/{sid}/blocks/{topic}` |
+| POST | `/api/students/{sid}/blocks/{topic}/answers` |
+| GET | `/api/students/{sid}/changes/{version}` |
+| GET | `/api/students/{sid}/changes/{version}/explanation` |
+| POST | `/api/students/{sid}/changes/{version}/feedback` |
+| POST | `/api/students/{sid}/clock/advance` |
+| POST | `/api/students/{sid}/goal` |
+| GET | `/api/students/{sid}/history` |
+| GET | `/api/students/{sid}/mock` |
+| POST | `/api/students/{sid}/mock/answers` |
+| GET | `/api/students/{sid}/model` |
+| GET | `/api/students/{sid}/options` |
+| POST | `/api/students/{sid}/options/choose` |
+| POST | `/api/students/{sid}/outside/{skill}` |
+| POST | `/api/students/{sid}/outside/{skill}/check` |
+| POST | `/api/students/{sid}/outside/{skill}/check/answer` |
+| GET | `/api/students/{sid}/plan/past` |
+| GET | `/api/students/{sid}/plan/semester` |
+| GET | `/api/students/{sid}/plan/week` |
+| POST | `/api/students/{sid}/profile` |
+| GET | `/api/students/{sid}/progress` |
+| GET | `/api/students/{sid}/ready-next` |
+| POST | `/api/students/{sid}/reject-course` |
+| POST | `/api/students/{sid}/sessions` |
+| GET | `/api/students/{sid}/today` |
+| GET | `/api/topics/{skill_id}/past-papers` |
+
+**Onboarding**
+
+| Method | Path |
+| --- | --- |
+| POST | `/api/onboarding` |
+| GET | `/api/onboarding/options` |
+| GET | `/api/onboarding/{draft_id}` |
+| PATCH | `/api/onboarding/{draft_id}` |
+| POST | `/api/onboarding/{draft_id}/ask` |
+| POST | `/api/onboarding/{draft_id}/check/answer` |
+| POST | `/api/onboarding/{draft_id}/check/next` |
+| POST | `/api/onboarding/{draft_id}/check/skip` |
+| POST | `/api/onboarding/{draft_id}/finish` |
+| POST | `/api/onboarding/{draft_id}/guide` |
+| GET | `/api/onboarding/{draft_id}/say` |
+
+**Admin console and clock (stream 2)**
+
+| Method | Path |
+| --- | --- |
+| GET | `/api/admin/attention` |
+| GET | `/api/admin/checks` |
+| POST | `/api/admin/checks/run` |
+| GET | `/api/admin/cost` |
+| GET | `/api/admin/coverage` |
+| GET | `/api/admin/coverage.csv` |
+| GET | `/api/admin/digest/cohort` |
+| GET | `/api/admin/digest/scenario/{scenario_id}` |
+| GET | `/api/admin/digest/student/{sid}` |
+| PATCH | `/api/admin/edit/course/{code}` |
+| PATCH | `/api/admin/edit/question/{qid}` |
+| POST | `/api/admin/edit/score` |
+| PATCH | `/api/admin/edit/student/{sid}` |
+| GET | `/api/admin/edits` |
+| GET | `/api/admin/feed` |
+| GET | `/api/admin/feedback` |
+| GET | `/api/admin/flags` |
+| POST | `/api/admin/flags/{question_id}/clear` |
+| GET | `/api/admin/journey/{sid}` |
+| POST | `/api/admin/journey/{sid}/fast-forward` |
+| GET | `/api/admin/live/{sid}` |
+| POST | `/api/admin/live/{sid}` |
+| POST | `/api/admin/live/{sid}/undo` |
+| GET | `/api/admin/lookup/courses` |
+| GET | `/api/admin/lookup/question/{qid}` |
+| GET | `/api/admin/lookup/questions` |
+| GET | `/api/admin/onboarding` |
+| GET | `/api/admin/overview` |
+| GET | `/api/admin/patterns` |
+| GET | `/api/admin/patterns/{sid}` |
+| POST | `/api/admin/reset` |
+| POST | `/api/admin/score` |
+| GET | `/api/admin/situations` |
+| POST | `/api/admin/situations/{key}/run` |
+| GET | `/api/admin/status` |
+| GET | `/api/admin/students` |
+| POST | `/api/admin/time/compare` |
+| GET | `/api/admin/time/personas` |
+| GET | `/api/admin/time/presets` |
+| GET | `/api/admin/time/scenarios` |
+| POST | `/api/admin/time/scenarios` |
+| DELETE | `/api/admin/time/scenarios/{sid}` |
+| GET | `/api/admin/time/scenarios/{sid}` |
+| POST | `/api/admin/twins` |
+
+**Agent, memory, threads, speech (stream 6)**
+
+| Method | Path |
+| --- | --- |
+| GET | `/api/admin/plan-log-stats` |
+| GET | `/api/admin/students/{sid}/conversation` |
+| PATCH | `/api/admin/students/{sid}/memory/{memory_id}` |
+| POST | `/api/professor/turn` |
+| POST | `/api/professor/turn/stream` |
+| GET | `/api/speech/config` |
+| GET | `/api/speech/say` |
+| GET | `/api/speech/tts` |
+| GET | `/api/students/{sid}/conversation` |
+| GET | `/api/students/{sid}/memory` |
+| POST | `/api/students/{sid}/memory` |
+| GET | `/api/students/{sid}/memory/export` |
+| POST | `/api/students/{sid}/memory/forget-all` |
+| POST | `/api/students/{sid}/memory/pause` |
+| DELETE | `/api/students/{sid}/memory/{memory_id}` |
+| PATCH | `/api/students/{sid}/memory/{memory_id}` |
+| POST | `/api/students/{sid}/memory/{memory_id}/confirm` |
+| POST | `/api/students/{sid}/memory/{memory_id}/pin` |
+| POST | `/api/students/{sid}/memory/{memory_id}/reject` |
+| GET | `/api/students/{sid}/nudges` |
+| POST | `/api/students/{sid}/nudges/{nid}/{status}` |
+| GET | `/api/students/{sid}/plan-log` |
+| POST | `/api/students/{sid}/plan-log/{version}/object` |
+| POST | `/api/students/{sid}/plan-log/{version}/put-back` |
+| GET | `/api/students/{sid}/proposals` |
+| POST | `/api/students/{sid}/proposals/{pid}/approve` |
+| POST | `/api/students/{sid}/proposals/{pid}/decline` |
+| GET | `/api/students/{sid}/speech` |
+| POST | `/api/students/{sid}/speech` |
+| GET | `/api/students/{sid}/speech/say` |
+| POST | `/api/students/{sid}/speech/spoken-upto` |
+| GET | `/api/students/{sid}/speech/tts` |
+| GET | `/api/students/{sid}/threads` |
+| POST | `/api/students/{sid}/threads` |
+| POST | `/api/students/{sid}/voice/pending/{pid}/cancel` |
+| POST | `/api/students/{sid}/voice/pending/{pid}/confirm` |
+| GET | `/api/threads/{tid}` |
+| POST | `/api/threads/{tid}/asides/{turn_id}/save` |
+| POST | `/api/threads/{tid}/close` |
+| POST | `/api/threads/{tid}/compact` |
+
+**Grounding (stream 4)**
+
+| Method | Path |
+| --- | --- |
+| POST | `/api/ground` |
+| GET | `/api/ground/events` |
+
+**Engine v2 (stream 5)**
+
+| Method | Path |
+| --- | --- |
+| GET | `/api/admin/engine2/shadow` |
+| GET | `/api/engine2/{sid}/evidence` |
+| GET | `/api/engine2/{sid}/fit-band` |
+| GET | `/api/engine2/{sid}/levels` |
+| POST | `/api/engine2/{sid}/levers/{kind}` |
+| GET | `/api/engine2/{sid}/next` |
+| GET | `/api/engine2/{sid}/plan-or-blocked` |
+| POST | `/api/engine2/{sid}/rapid-fire/answer` |
+| POST | `/api/engine2/{sid}/rapid-fire/next` |
+| GET | `/api/engine2/{sid}/state` |
+
+**Mock tests: GATE draft and Quant (stream 5)**
+
+| Method | Path |
+| --- | --- |
+| GET | `/api/students/{sid}/mock/gate` |
+| GET | `/api/students/{sid}/mock/gate/{form_id}` |
+| POST | `/api/students/{sid}/mock/gate/{form_id}` |
+| PUT | `/api/students/{sid}/mock/gate/{form_id}/answers/{position}` |
+| POST | `/api/students/{sid}/mock/gate/{form_id}/submit` |
+| GET | `/api/students/{sid}/mock/quant` |
+| GET | `/api/students/{sid}/mock/quant/{form_id}` |
+| POST | `/api/students/{sid}/mock/quant/{form_id}` |
+| POST | `/api/students/{sid}/mock/quant/{form_id}/action` |
+
+**Course changes (stream 6)**
+
+| Method | Path |
+| --- | --- |
+| GET | `/api/admin/course-changes` |
+| POST | `/api/admin/course-changes/apply` |
+| POST | `/api/admin/course-changes/draft` |
+| GET | `/api/admin/course-changes/examples` |
+| GET | `/api/admin/course-changes/export` |
+| GET | `/api/admin/course-changes/lab` |
+| POST | `/api/admin/course-changes/preview` |
+| POST | `/api/admin/course-changes/replay` |
+| POST | `/api/admin/course-changes/{change_id}/revert` |
+
+**Test lab (tech lead, stream 6)**
+
+| Method | Path |
+| --- | --- |
+| POST | `/api/admin/lab/assess` |
+| GET | `/api/admin/lab/calls` |
+| GET | `/api/admin/lab/course-topics` |
+| GET | `/api/admin/lab/goals` |
+| GET | `/api/admin/lab/last-call` |
+| GET | `/api/admin/lab/passages` |
+| GET | `/api/admin/lab/plan` |
+| GET | `/api/admin/lab/plan-diff` |
+| GET | `/api/admin/lab/students` |
+| GET | `/api/admin/lab/tools` |
+
