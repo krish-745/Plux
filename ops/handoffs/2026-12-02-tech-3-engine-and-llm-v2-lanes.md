@@ -74,23 +74,22 @@ Update (2026-12-02, later): `wbs/3.1-llm-v2-b` and `wbs/3.1-engine-t2` are **mer
 (merge commit `8d89c4f1`, no conflicts). Tested at `8d89c4f1`: app suite 1,011 passed, 2 skipped (prototype 2,
 the default); engine suite 269 passed; `tsc --noEmit` clean.
 
-1. **Register the six missing tools in `tools.py`** (Claude-A, task sent to its tab): the five in
-   `prototype/api/v2tools/` (see its `TODO.md`, "For every tool") and `start_check` from `prototype/api/checks.py`
-   (lanes: main; allowed on flagged turns). Keep the tool list under 1,400 tokens, and add a test that every PRD
-   tool in 04c §3 is offered on its lanes. Until this lands the model can't call them, though their code and
-   screens exist.
-2. **Claude-A's open question**: do small numbers in Plux's replies need proof? Its pick: keep the exemption.
-3. **Copy pass** on Claude-B's new lines: running in the Antigravity tab "AG Tool copy", writing
-   `docs/drafts/tool-copy.md` from `prototype/api/v2tools/COPY_TODO.md`. When the human accepts it, apply the
-   lines to `prototype/web/lib/tool-copy.ts` (a Claude lane).
-4. **Final LLM v2 eval run** (Claude-A, after step 1): three passes; report pass rates, first-sentence latency and
-   tokens per call type.
-5. **Full test run** after Claude-A's change: use your own `P1_TEST_DB` (the engine lane used
-   `funda_test_engine` and `funda_test_engine_p2`), about 45 minutes; `npx tsc --noEmit` in `prototype/web`.
-6. **Human decisions still open:** accept AG Engine gold's 25 rows (`evals/engine_p2/`); a handoff note to tech-2
-   (we wired prototype 2 under prototype 1's loop, which their `experiments/prototype_2/ONBOARDING.md` §0 says they
-   pulled back from); optional tech-2 designs (adaptive question picking, a reserved revision share; the share
-   needs the leads); the "back from a review" label on the You page (needs an API field).
+Done since: Claude-A registered the six tools (`652cdb14`; it raised the tool caps to 17 tools and 2,600 tokens,
+above the PRD's 12 and 1,400, so the PRD owner should know). AG Tool copy's pass is applied (`33361788`).
+
+Also done (2026-12-02, later): AG Engine gold's 25 rows accepted; AG Fix applied AG Review's corrections to the
+LLM v2 gold rows (`evals/llmv2/review/CHANGES.md`); the "back from a review" flag and its You line; tech-2's two
+designs built behind `P1_ADAPTIVE_PICK` and `P1_REVISION_SHARE`, both off (63-student numbers in the tech-2 note);
+the note to tech-2 is `ops/handoffs/2026-12-02-tech-3-to-tech-2-prototype-2-in-the-app.md`.
+
+1. **Claude-A waits on the human** (its tab): accept the LLM v2 gold rows from AG Review's list, then approve the
+   final eval run (three live passes, about 750 to 900 model calls, its estimate 3 to 6 dollars). Its other open
+   question: do small numbers in Plux's replies need proof? Its pick: keep the exemption.
+2. **Final LLM v2 eval** (Claude-A, after 1): report pass rates, first-sentence latency and tokens per call type.
+3. **Tech-2's reply** to the note, when it comes: whether the wiring is acceptable, and which findings go into
+   prototype 2 itself. The revision share stays off until the leads choose it.
+4. **Watcher tab** "Watcher: AG read-only allow" approves only read-only Antigravity commands; the rest wait for
+   the human. Its script and log live in the engine session's scratchpad (gone after a reboot).
 
 ## Gotchas that cost time
 
