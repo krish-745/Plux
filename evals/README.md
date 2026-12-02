@@ -36,7 +36,30 @@ Run `python -m evals.distractor_feedback bank/out/priority_remaining.jsonl` from
 
 The diagnostic compares wrong options within each four-choice MCQ, excluding the answer key. It trims and collapses whitespace while preserving case and punctuation. Absent, blank and non-text reasons count as missing. Findings give question IDs and option letters for each missing reason or group of identical nonempty reasons. The reused-choice count includes every member of a repeated group. Non-MCQs and MCQs without usable option positions or a valid key are counted separately. This checks text reuse only. Release gates and trust tiers do not use the report.
 
-On 2026-12-02, all 300 `priority_remaining` questions at `d8a92a00` repeated one reason across all three wrong options, affecting all 900 wrong choices. Zero were missing or unauditable. The fixture in `evals/tests/fixtures/distractor_feedback.jsonl` checks distinct reasons, full reuse, partial reuse and missing feedback. A first repair candidate is the six CAP theorem cases. Give each distractor its own explanation, keep the explanation paired with its option through shuffling, and use the diagnostic to check those six cases before expanding the repair.
+On 2026-12-02, all 300 `priority_remaining` questions at `d8a92a00` repeated one reason across all three wrong options, affecting all 900 wrong choices. Zero were missing or unauditable. The fixture in `evals/tests/fixtures/distractor_feedback.jsonl` checks distinct reasons, full reuse, partial reuse and missing feedback.
+
+### CAP theorem feedback pilot
+
+Run `python -m pytest -q evals/tests/test_distractor_feedback.py evals/tests/test_cap_distractor_feedback.py` from the repository root. The pilot audits the six authored cases from `priority_remaining.generate()` before and after applying [18 option-specific explanations](tests/fixtures/cap_distractor_feedback.json). The fixture keys each explanation by question ID and option text. The test takes the correct option from the generated answer letter and places feedback in the generated option order.
+
+| Diagnostic measure | Before | After |
+| --- | ---: | ---: |
+| Audited questions | 6 | 6 |
+| Wrong options | 18 | 18 |
+| Questions with reused feedback across all three wrong options | 6 | 0 |
+| Wrong options with reused feedback | 18 | 0 |
+| Wrong options with missing feedback | 0 | 0 |
+
+The diagnostic measures text reuse. The conceptual review checked each explanation against the [authored cases](../bank/families/priority_remaining/software_cases.py#L4), using CAP availability as completion of the requested operation at a non-failing replica and CAP consistency as atomic read/write semantics. A rejection acknowledges the request but leaves the write unperformed. [Gilbert and Lynch (2002), §§2.1–2.3](https://doi.org/10.1145/564585.564601) · [Public explanation, Gilbert and Lynch (2012), §2](https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf)
+
+| Reviewed question ID | Generated key | Reasoning checked |
+| --- | --- | --- |
+| `g_priority_remaining_cap_theorem_01` | B | A live replica rejects a write. The request loses availability, with no evidence of lost committed data or a linearizability violation. |
+| `g_priority_remaining_cap_theorem_02` | A | A remote read can miss a completed write. Local persistence and eventual convergence after reconnection can still be possible. |
+| `g_priority_remaining_cap_theorem_03` | A | A read or write needs two of three replicas. Only the connected pair can reach two. |
+| `g_priority_remaining_cap_theorem_04` | B | The two sides can reach three and two replicas respectively. Each falls below the explicit four-acknowledgement threshold. |
+| `g_priority_remaining_cap_theorem_05` | B | The write of `x=7` completes before the read begins. Given the stated history, returning `x=0` violates real-time order and register semantics. |
+| `g_priority_remaining_cap_theorem_06` | D | With a local catalogue copy, stale reads can continue. The shared authoritative inventory requires coordination for competing claims, since reconciliation cannot undo two confirmations. |
 
 ## False-Proven replay
 
