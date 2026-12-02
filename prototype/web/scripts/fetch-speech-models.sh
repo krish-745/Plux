@@ -8,8 +8,10 @@
 #   public/speech/manifest.json       what was fetched; the client offers speech only if its models are listed, and
 #                                     Admin > System shows each file's size for its download progress
 # SPEECH_MODELS picks which lock rows go in the image (the 5 GB limit, PS section 5):
-#   lean  Parakeet (speech in) and Kokoro fp32 with af_heart (speech out): about 0.99 GB, the default since 2 Dec (§5.19)
-#   lean-supertonic  Parakeet and Supertonic 3 (speech out, SPEECH_TTS=supertonic): about 1.06 GB, to try instead of Kokoro
+#   lean  Parakeet only (speech in), about 0.66 GB: the default since 3 Dec, when the voice moved to the tts container
+#         (§5.20). With the tts container down, the voice is captions only.
+#   lean-kokoro  Parakeet and Kokoro fp32 with af_heart, about 0.99 GB: the browser voice as a fallback (§5.19)
+#   lean-supertonic  Parakeet and Supertonic 3, about 1.06 GB: the same, with Supertonic as the browser voice
 #   all   every row, for comparing models in the speech playground (Admin > Speech); about 2.1 GB
 #   en    the old name for all
 #   none  no models (the manifest then lists none, and no speech control renders)
@@ -28,12 +30,12 @@ if [ "${SPEECH_MODELS:-en}" = "none" ]; then
   echo '{"models": [], "files": []}' > "$OUT/manifest.json"; echo "speech models skipped"; exit 0
 fi
 SET="${SPEECH_MODELS:-lean}"
-case "$SET" in lean|lean-supertonic|all|en) ;; *) echo "SPEECH_MODELS must be lean, lean-supertonic, all, en or none (got $SET)" >&2; exit 1 ;; esac
+case "$SET" in lean|lean-kokoro|lean-supertonic|all|en) ;; *) echo "SPEECH_MODELS must be lean, lean-kokoro, lean-supertonic, all, en or none (got $SET)" >&2; exit 1 ;; esac
 ROWS="$OUT/.rows"
-# lean keeps Parakeet and Kokoro's fp32 build; lean-supertonic keeps Parakeet and Supertonic; Whisper and Moonshine stay out
+# lean keeps Parakeet; lean-kokoro adds Kokoro's fp32 build; lean-supertonic adds Supertonic; Whisper and Moonshine stay out
 grep -v '^#' speech-models.lock | grep -v '^\s*$' | awk -v set="$SET" \
-  '(set != "lean" && set != "lean-supertonic") || $1 ~ /^ysdede\/parakeet-/ \
-   || (set == "lean" && $1 ~ /^onnx-community\/Kokoro-/ && $3 != "onnx/model_quantized.onnx") \
+  '(set !~ /^lean/) || $1 ~ /^ysdede\/parakeet-/ \
+   || (set == "lean-kokoro" && $1 ~ /^onnx-community\/Kokoro-/ && $3 != "onnx/model_quantized.onnx") \
    || (set == "lean-supertonic" && $1 ~ /^Supertone\/supertonic-/)' > "$ROWS"
 LIST="$OUT/.files"; : > "$LIST"
 while read -r repo rev path sha; do

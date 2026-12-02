@@ -1,7 +1,8 @@
 // The Professor's voice in the browser (Part 5 v4 §5.5 step 6, v3 §5.3): one stored line at a time, by reference.
 // Two sources behind one interface:
-//   IndusSource   16-bit PCM at 24 kHz streamed from our API (which streams it from the voice container); chunks play
-//                 as they arrive, so the first words play before the line is finished.
+//   ServerSource  16-bit PCM at 24 kHz streamed from our API, which streams it from the tts container (Supertonic 3 or
+//                 Kokoro, one sentence per chunk, §5.20) or the voice container (Indus); chunks play as they arrive,
+//                 so the first sentence plays while the rest are still being made.
 //   KokoroSource  the line's stored text from our API (by ref), synthesised in the TTS worker on this device. While
 //                 line n plays, line n+1 is synthesised (prefetch, §5.5 step 8).
 // Queueing, stop() (barge-in) and the `played` count are the same for both. A line that fails stays a caption.
@@ -41,26 +42,88 @@ function lineUrl(kind: "tts" | "say", l: Line) {
   return l.sid ? `/api/students/${encodeURIComponent(l.sid)}/speech/${kind}?${q}` : `/api/speech/${kind}?${q}`
 }
 
-export class IndusSource implements Source {
-  async audio(line: Line, signal: AbortSignal, play: (pcm: Float32Array) => void) {
-    const r = await fetch(lineUrl("tts", line), { signal, cache: "no-store" })
-    if (!r.ok || !r.body) throw new Error(`voice ${r.status}`)
-    const reader = r.body.getReader()
-    let carry = new Uint8Array(0)
-    for (;;) {
-      const { done, value } = await reader.read()
-      if (done) break
-      const bytes = new Uint8Array(carry.length + value.length)
-      bytes.set(carry)
-      bytes.set(value, carry.length)
-      const even = bytes.length - (bytes.length % 2)
-      carry = bytes.slice(even)
-      if (!even) continue
-      const pcm = new Int16Array(bytes.buffer, bytes.byteOffset, even / 2)
-      const f = new Float32Array(pcm.length)
-      for (let i = 0; i < pcm.length; i++) f[i] = pcm[i] / 32768
-      play(f)
+type Buffered = { chunks: Float32Array[]; done: boolean; error: unknown; wake: (() => void) | null; ctrl: AbortController }
+
+/** 16-bit PCM from our API, decoded as it arrives. Lines are fetched ahead (prefetch) one at a time, in queue order:
+ *  while line n plays, line n+1's audio is already arriving (2026-12-03, e2e/voice-gaps.mjs: fetching each line only
+ *  when its turn came left 0.5-0.8 s of silence between lines, the server's time to its first sentence). One at a time,
+ *  because the server makes one line at a time per voice and answers 503 after 5 s of waiting. */
+export class ServerSource implements Source {
+  private pending = new Map<string, Buffered>()
+  private order: Promise<unknown> = Promise.resolve()
+  private now: Buffered | null = null // the line playing: a barge-in stops its download too, so the next line can start
+
+  private key(l: Line) {
+    return `${l.sid ?? ""}|${l.ref}`
+  }
+
+  private start(line: Line): Buffered {
+    const b: Buffered = { chunks: [], done: false, error: null, wake: null, ctrl: new AbortController() }
+    const poke = () => {
+      const w = b.wake
+      b.wake = null
+      w?.()
     }
+    this.order = this.order.then(async () => {
+      try {
+        if (b.ctrl.signal.aborted) throw new Error("cancelled")
+        const r = await fetch(lineUrl("tts", line), { signal: b.ctrl.signal, cache: "no-store" })
+        if (!r.ok || !r.body) throw new Error(`voice ${r.status}`)
+        const reader = r.body.getReader()
+        let carry = new Uint8Array(0)
+        for (;;) {
+          const { done, value } = await reader.read()
+          if (done) break
+          const bytes = new Uint8Array(carry.length + value.length)
+          bytes.set(carry)
+          bytes.set(value, carry.length)
+          const even = bytes.length - (bytes.length % 2)
+          carry = bytes.slice(even)
+          if (!even) continue
+          const pcm = new Int16Array(bytes.buffer, bytes.byteOffset, even / 2)
+          const f = new Float32Array(pcm.length)
+          for (let i = 0; i < pcm.length; i++) f[i] = pcm[i] / 32768
+          b.chunks.push(f)
+          poke()
+        }
+      } catch (e) {
+        b.error = e
+      } finally {
+        b.done = true
+        poke()
+      }
+    })
+    this.pending.set(this.key(line), b)
+    while (this.pending.size > 12) { // lines made ahead and never played (barge-in): drop the oldest
+      const [k, old] = this.pending.entries().next().value as [string, Buffered]
+      old.ctrl.abort()
+      this.pending.delete(k)
+    }
+    return b
+  }
+
+  prefetch(line: Line) {
+    if (!this.pending.has(this.key(line))) this.start(line)
+  }
+
+  async audio(line: Line, signal: AbortSignal, play: (pcm: Float32Array) => void) {
+    const k = this.key(line)
+    const b = this.pending.get(k) ?? this.start(line)
+    this.pending.delete(k)
+    this.now = b
+    let i = 0
+    for (;;) {
+      while (i < b.chunks.length) play(b.chunks[i++])
+      if (b.done || signal.aborted) break
+      await new Promise<void>((res) => (b.wake = res))
+    }
+    if (b.error && !signal.aborted) throw b.error
+  }
+
+  cancel() {
+    this.now?.ctrl.abort()
+    for (const b of this.pending.values()) b.ctrl.abort()
+    this.pending.clear()
   }
 }
 
@@ -150,7 +213,7 @@ export class Player {
   played = 0 // lines finished, for spoken_upto
   onState: (playing: boolean) => void = () => {}
 
-  constructor(private source: Source = new IndusSource()) {}
+  constructor(private source: Source = new ServerSource()) {}
 
   get playing() {
     return this.busy

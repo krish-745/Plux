@@ -455,3 +455,63 @@ With `all`, the web image is 5.2 GB, so `all` is for testing only.
 **Open**
 - **CPU voices run slower than real time in the browser.** On a GPU-less machine, Kokoro's RTF is above 1, so the pieces of a line arrive with gaps between them.
 - **The fix is to make the voice on the server, natively,** as the 6.2 demo spike did, streamed sentence by sentence. Native Supertonic runs at RTF 0.3 on 4 threads.
+
+## 5.20 The voice moves to the server (2026-12-03)
+
+**Why.** In the browser, on a laptop without a GPU, Kokoro ran slower than real time (RTF 0.6–1.3, depending on the run). The student heard gaps between the pieces of a line. Each browser also downloaded 0.3–0.4 GB and waited for the model to load. The 6.2 voice demo spike (`origin/wbs/6.2-voice-tts-demo`, `professor/voice-tts-demo/`) had none of this, because it:
+- made the voice on the server, natively;
+- loaded each model once, with a warm-up line;
+- streamed the reply a sentence at a time, cutting the first piece early at a comma.
+
+We took all three. We did **not** take its speech input, Chrome's `SpeechRecognition`, which sends the student's audio to the browser maker's servers (PS §5). Our speech input stays Parakeet, in the browser.
+
+**What changed**
+- **A new `tts` container** (`prototype/tts/`) runs Supertonic 3 and Kokoro-82M on onnxruntime alone, with no PyTorch.
+  - It uses the same model files and SHA-256s as the web lock, fetched at build.
+  - It loads and warms up both engines at start, with 4 threads each (`TTS_THREADS_*`) and compose `cpus: 8`, like the judging machine.
+  - `POST /tts/stream` returns 24 kHz 16-bit PCM, one sentence per chunk, which is the same contract as Indus's `voice` container.
+  - The 64 MB cache and the 503-after-5-s rule are as before.
+- **API settings.**
+  - `SPEECH_TTS_WHERE=server` is the default, and `SPEECH_TTS=supertonic` is now the default voice.
+  - If the container is down, the same voice runs in the browser, provided the image has it (`fallback_from: "server"`). Otherwise the line shows as captions.
+- **Playground endpoints:** `GET /api/admin/speech/server` and `POST /api/admin/speech/say`, which takes any text up to 400 characters and has `fresh` set so it times the model, not the cache.
+- **Browser.** `ServerSource` (formerly `IndusSource`) fetches lines ahead, one at a time and in order. While line n plays, line n+1 is already arriving. Fetching each line only when its turn came had left 0.5–0.8 s of silence between lines.
+- **Web image.** `SPEECH_MODELS=lean` now carries Parakeet only. `lean-kokoro` and `lean-supertonic` add a browser voice as a fallback.
+- **Admin > Speech lab** offers "Supertonic 3, voice F1/M1, on the server" and "Kokoro-82M, on the server", with the server's threads and load time.
+
+**Measured on an M4, Chrome with WebGPU off, Docker on Linux arm64** (the judges' platform). Times are per line, from `e2e/speech-bench.mjs`.
+
+| Voice | First sound | Whole line (6–8 s of audio) | RTF |
+| --- | --- | --- | --- |
+| Supertonic 3 F1, server | 0.40–0.67 s | 1.2–1.5 s | 0.18–0.23 |
+| Supertonic 3 M1, server | 0.36–0.59 s | 1.1–1.3 s | 0.17–0.19 |
+| Kokoro af_heart, server | 0.49–1.1 s | 1.7–2.5 s | 0.34–0.41 |
+| Supertonic 3 F1, browser CPU | 1.2–1.7 s, plus 5.4 s to load | 2.3–2.9 s | 0.36–0.42 |
+| Kokoro fp32, browser CPU | 1.8–2.5 s, plus 6.0 s to load | 3.5–4.4 s | 0.58–0.69 |
+
+- **Gaps** (`e2e/voice-gaps.mjs`): the longest silence inside a spoken reply is 53 ms, against a 300 ms bar. Before the fetch-ahead fix, it was 0.5–0.8 s.
+  - The script now reports the wait between the reflex line and the reply on its own line (3.2–3.4 s, the model writing) and doesn't hold it to the bar.
+- **Reflex line:** p50 66 ms.
+- **Egress:** 0 requests to other hosts. The `tts` container's `egress_check.py` shows no connections.
+
+**Image sizes, arm64**
+
+| Image | Unpacked on disk | `docker image ls` | Compressed |
+| --- | --- | --- | --- |
+| web (lean, Parakeet only) | 1.14 GB | 1.82 GB | 0.62 GB |
+| tts | 1.16 GB | 2.04 GB | 0.82 GB |
+| api | 0.96 GB | 1.30 GB | 0.29 GB |
+| db | 0.48 GB | 0.67 GB | 0.16 GB |
+| adminer | 0.11 GB | 0.17 GB | 0.05 GB |
+| **Stack** | **3.85 GB** | 6.0 GB | 1.94 GB |
+
+On Docker's containerd store, `docker image ls` adds the compressed layers to the unpacked ones, so it counts each image about twice. The organisers haven't said which measure the 5 GB limit uses (`docs/organiser-answers.md`). The stack is under 5 GB unpacked and compressed, and over it only by the `ls` figure. If that figure turns out to be the one that counts, dropping Kokoro from `tts` (`TTS_ENGINES=supertonic` and its model rows) saves about 0.4 GB.
+
+**Licences**
+- Supertonic 3 weights are OpenRAIL-M; their LICENSE ships in the image, and their use restrictions apply.
+- Kokoro-82M is Apache-2.0.
+- kokoro-onnx is MIT. Its phonemiser, espeak-ng, is GPL-3.0 and ships as a separate shared library (espeakng-loader).
+
+**Open**
+- The voice is English only.
+- The CPU cost is on our server: one line at a time per voice. With several students at once, a line waits up to 5 s and then shows as captions.

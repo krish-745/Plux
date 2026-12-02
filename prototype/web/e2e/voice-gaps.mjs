@@ -3,7 +3,7 @@
 // player's own timings (the funda.debug.voice flag, lib/speech/player.ts mark) and prints, per line: when it was
 // queued, how long its audio took to make, how long it plays, and the silence before it.
 //
-//   node e2e/voice-gaps.mjs [http://localhost:3000] [S024]
+//   node e2e/voice-gaps.mjs [http://localhost:3000] [S024]       E2E_DUMP=1 also prints every raw mark
 import { chromium } from "playwright"
 import { fileURLToPath } from "node:url"
 import path from "node:path"
@@ -44,6 +44,7 @@ for (let i = 0; i < 240; i++) {
 const log = await page.evaluate(() => window.__fundaVoiceLog ?? [])
 const asked = await page.locator("#dock-input").inputValue().catch(() => "")
 await browser.close()
+if (process.env.E2E_DUMP) for (const e of log) console.log(JSON.stringify(e)) // every mark, for a gap this table can't explain
 
 const lines = new Map()
 for (const e of log) {
@@ -61,11 +62,14 @@ if (!rows.length) {
   process.exit(1)
 }
 const t0 = Math.min(...rows.map((r) => r.queued ?? r.start))
-let maxGap = 0, made = 0, audio = 0
+let maxGap = 0, made = 0, audio = 0, modelWait = null
 console.log("line  queued  ready(ms after queued)  audio(ms)  chars  silence-before(ms)")
 rows.forEach((r, i) => {
   const gap = i ? r.start - rows[i - 1].end : r.start - (r.queued ?? r.start)
-  if (i) maxGap = Math.max(maxGap, gap)
+  // after the reflex line (R-101) the wait is the model writing its reply, not the voice: reported, not barred
+  const afterReflex = i && rows[i - 1].ref.startsWith("tpl:reflex.")
+  if (afterReflex) modelWait = Math.round(r.start - rows[i - 1].end)
+  else if (i) maxGap = Math.max(maxGap, gap)
   const m = r.made && r.queued !== undefined ? r.made - r.queued : 0
   audio += r.audio_ms ?? 0
   console.log(`${String(i + 1).padStart(4)}  ${String((r.queued ?? 0) - t0).padStart(6)}  ${String(m).padStart(21)}  ${String(r.audio_ms ?? "").padStart(9)}  ${String(r.chars ?? "").padStart(5)}  ${String(Math.round(gap)).padStart(8)}${i ? "" : "  (first sound)"}`)
@@ -78,11 +82,14 @@ console.log(`real-time factor (time to make all of it ÷ time to play it; includ
 // every piece's sound in order (a line can be several pieces): the silences inside lines count too
 const plays = log.filter((e) => e.what === "start" || e.what === "end")
 const spans = []
-for (let i = 0; i + 1 < plays.length; i += 2) spans.push([plays[i].t_audio, plays[i + 1].t_audio])
+for (let i = 0; i + 1 < plays.length; i += 2) spans.push([plays[i].t_audio, plays[i + 1].t_audio, plays[i].ref])
 spans.sort((a, b) => a[0] - b[0])
 let pieceGap = 0
-for (let i = 1; i < spans.length; i++) pieceGap = Math.max(pieceGap, spans[i][0] - spans[i - 1][1])
+for (let i = 1; i < spans.length; i++)
+  if (!(spans[i - 1][2].startsWith("tpl:reflex.") && spans[i][2] !== spans[i - 1][2])) // the model's wait, as above
+    pieceGap = Math.max(pieceGap, spans[i][0] - spans[i - 1][1])
 console.log(`${spans.length} pieces; the longest silence between any two pieces is ${Math.round(pieceGap)} ms`)
+if (modelWait != null) console.log(`after the reflex line, ${modelWait} ms until the reply's first sound (the model writing; not barred here)`)
 maxGap = Math.max(maxGap, pieceGap)
 // On a device that makes the voice faster than it plays (rtf <= 1), nothing should be heard as a gap. Slower than
 // that, some silence between sentences can't be avoided; what must never come back is the multi-second stall of

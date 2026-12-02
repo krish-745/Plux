@@ -1,5 +1,5 @@
-// Speech benchmark in a real browser, through Admin > Speech lab (§5.19): every speech-to-text model and voice the
-// image carries, timed on this device. Prints a table; audio stays in the browser and no transcript is sent anywhere.
+// Speech benchmark in a real browser, through Admin > Speech lab (§5.19, §5.20): every speech-to-text model and voice
+// the image carries, and the server voices (the tts container), timed on this device. Prints a table; audio stays in the browser and no transcript is sent anywhere.
 //
 //   node e2e/speech-bench.mjs [http://localhost:3000] [runs=3]
 //   E2E_ARGS="--disable-gpu --disable-features=WebGPU,Vulkan" times the CPU-only path (what judges' machines get)
@@ -44,7 +44,7 @@ const lastRun = () => page.locator("table tbody tr").first().locator("td").allIn
 
 async function pickDevice(name) {
   const r = page.locator(`input[name="${name}"][value="${DEVICE}"]`)
-  if (await r.isEnabled()) await r.check()
+  if ((await r.count()) && (await r.isEnabled())) await r.check() // a server voice has no device to pick
 }
 
 const rows = []

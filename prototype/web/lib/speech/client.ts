@@ -1,5 +1,6 @@
-// The speech client (Part 5 v4 §5.3, v3): speech to text in a worker; the Professor's voice is Kokoro in a second
-// worker (tts.ts) or Indus streamed from our own API. Audio from the mic never leaves the device; the browser only
+// The speech client (Part 5 v4 §5.3, v3): speech to text in a worker; the Professor's voice is streamed from our own
+// API (Supertonic 3 or Kokoro from the tts container, §5.20, or Indus), or made on this device in a second worker
+// (tts.ts). Audio from the mic never leaves the device; the browser only
 // ever asks for lines the server stored, by reference.
 
 export type SttDevice = "wasm" | "webgpu"
@@ -7,8 +8,11 @@ export type SttEngine = "whisper_hinglish" | "whisper_swift" | "whisper_small_en
   | "parakeet"
 export type TtsEngine = "kokoro" | "supertonic" | "indus" | "off"
 
-/** Voices made in the browser from the web image's files (the TTS worker), as opposed to Indus on our server. */
-export const browserVoice = (engine?: TtsEngine | null) => engine === "kokoro" || engine === "supertonic"
+/** Is the voice made in this browser from the web image's files (the TTS worker)? Kokoro and Supertonic are, unless
+ *  the server makes them (`where: "server"`, §5.20); Indus is always the server's. */
+export const browserVoice = (tts?: { engine?: TtsEngine | null; where?: TtsWhere | null } | null) =>
+  !!tts && (tts.engine === "kokoro" || tts.engine === "supertonic") && tts.where !== "server"
+export type TtsWhere = "server" | "browser"
 
 export type SttConfig = {
   engine?: SttEngine
@@ -27,8 +31,9 @@ export type SpeechConfig = {
   stt: SttConfig
   tts: {
     engine: TtsEngine
+    where?: TtsWhere | null // server: streamed from our API as 24 kHz PCM; browser: made in this tab
     available: boolean
-    fallback_from: TtsEngine | null
+    fallback_from: TtsEngine | "server" | null
     model?: string
     voice?: string
     dtype?: string
@@ -57,7 +62,7 @@ export type SpeechPrefs = {
 /** What the speech card says the device downloads: speech in, plus Kokoro when it is the voice (Indus runs on our
  *  server). About 157 MB with the defaults. */
 export function downloadMb(cfg: SpeechConfig): number {
-  return (cfg.stt.download_mb ?? 0) + (browserVoice(cfg.tts.engine) ? cfg.tts.download_mb : 0)
+  return (cfg.stt.download_mb ?? 0) + (browserVoice(cfg.tts) ? cfg.tts.download_mb : 0)
 }
 
 /** Can this browser run a WebGPU model with fp16 weights (Whisper turbo q4f16)? An adapter alone isn't enough: without

@@ -967,6 +967,35 @@ def speech_tts_fixed(ref: str = Query(..., pattern="^tpl:[a-z_.]+$")):
     return _tts_response(ref, None)
 
 
+class ServerSay(BaseModel):
+    """Admin > Speech lab only (§5.20): any text, to time the server voice. Never reached by a student's page."""
+    engine: str = Field(pattern="^(supertonic|kokoro)$")
+    voice: str | None = Field(None, max_length=20)
+    steps: int | None = Field(None, ge=2, le=10)
+    text: str = Field(min_length=1, max_length=400)
+
+
+@app.get("/api/admin/speech/server")
+def admin_speech_server() -> dict:
+    """The tts container: is it up, which engines it loaded, their threads and load times."""
+    from prototype.api.speech import config as speech_cfg
+
+    s = speech_cfg.get_speech_settings()
+    body = speech_cfg.server_voice()
+    return {"up": body is not None, "where": s.tts_where, "engine": s.tts_engine,
+            "engines": (body or {}).get("engines", {})}
+
+
+@app.post("/api/admin/speech/say")
+def admin_speech_say(body: ServerSay):
+    from prototype.api.speech import tts
+
+    it = tts.open_stream(body.text, "en", body.engine, body.voice, body.steps, fresh=True)  # time the model, not the cache
+    if it is None:
+        raise HTTPException(503, "the server voice is not running")
+    return StreamingResponse(it, media_type="audio/L16;rate=24000;channels=1", headers={"cache-control": "no-cache"})
+
+
 def _say_response(ref: str, sid: str | None) -> dict:
     from prototype.api.speech import spoken
 

@@ -1,8 +1,9 @@
 """Speech settings (Part 5 v4 §5.3, v3 §5.9), all from env and read at run time: changing engine needs
 `docker compose up -d`, never a rebuild.
 
-Speech in always runs in the browser (SPEECH_STT picks the model). Speech out (SPEECH_TTS) is Kokoro in the browser by
-default, or Indus in the `voice` container (compose profile `indus`), which only the API reaches, or off. Everything is
+Speech in always runs in the browser (SPEECH_STT picks the model). Speech out (SPEECH_TTS) is Supertonic 3 or Kokoro,
+made on the server by the `tts` container by default (SPEECH_TTS_WHERE=server, §5.20) or in the student's browser,
+or Indus in the `voice` container (compose profile `indus`), or off. Only the API reaches either container. Everything is
 optional: SPEECH=off hides every speech control, VOICE=off or an engine that fails leaves captions only.
 Unknown values fall back to the defaults with one log line, never an error at start.
 """
@@ -47,7 +48,13 @@ SUPERTONIC_MB = 398
 # Kokoro q8 has no WebGPU build, so it always runs on the CPU. Parakeet stays on the CPU: its int8 build was 2x slower
 # on WebGPU, and its GPU build (fp16, 1.24 GB) does not fit the 1.5 GB speech budget.
 TTS_DEVICES = ("webgpu", "wasm")  # only the voice files the web image carries (web/speech-models.lock)
-DEFAULT_STT, DEFAULT_TTS, DEFAULT_VOICE, DEFAULT_DTYPE = "whisper_hinglish", "kokoro", "af_heart", "q8"
+DEFAULT_STT, DEFAULT_TTS, DEFAULT_VOICE, DEFAULT_DTYPE = "whisper_hinglish", "supertonic", "af_heart", "q8"
+# §5.20: where Kokoro and Supertonic run. server (default): the `tts` container makes the voice natively on the CPU
+# and streams it sentence by sentence (Supertonic ~0.12x real time, Kokoro ~0.22x on 4 threads, first sound ~0.3-0.5 s),
+# so the browser downloads no voice model and a CPU-only laptop doesn't fall behind. browser: the student's device
+# makes it (§5.19). With server set and the container down, the same voice runs in the browser if the image has it.
+TTS_WHERE = ("server", "browser")
+SERVER_RATE = 24000
 
 CREDIT = {
     "kokoro": "Kokoro-82M by hexgrad, Apache-2.0",
@@ -92,7 +99,9 @@ def _choice(name: str, value: str, allowed, default: str) -> str:
 class SpeechSettings:
     speech: str  # local | off
     stt_engine: str  # whisper_hinglish | whisper_swift | whisper_small_en | whisper_turbo | moonshine | parakeet
-    tts_engine: str  # kokoro | indus | off
+    tts_engine: str  # supertonic | kokoro | indus | off
+    tts_where: str  # SPEECH_TTS_WHERE: server | browser, for Kokoro and Supertonic
+    tts_url: str  # TTS_URL: the tts container
     kokoro_voice: str
     kokoro_dtype: str
     supertonic_voice: str  # SPEECH_SUPERTONIC_VOICE: F1 | M1
@@ -113,6 +122,8 @@ def get_speech_settings() -> SpeechSettings:
         speech=_flag("SPEECH", "local"),
         stt_engine=_choice("SPEECH_STT", _flag("SPEECH_STT", DEFAULT_STT), tuple(STT_MODELS), DEFAULT_STT),
         tts_engine=_choice("SPEECH_TTS", _flag("SPEECH_TTS", DEFAULT_TTS), TTS_ENGINES, DEFAULT_TTS),
+        tts_where=_choice("SPEECH_TTS_WHERE", _flag("SPEECH_TTS_WHERE", "server"), TTS_WHERE, "server"),
+        tts_url=(os.environ.get("TTS_URL") or "http://tts:8020").rstrip("/"),
         kokoro_voice=_choice("SPEECH_KOKORO_VOICE", _flag("SPEECH_KOKORO_VOICE", DEFAULT_VOICE), KOKORO_VOICES,
                              DEFAULT_VOICE),
         kokoro_dtype=_choice("SPEECH_KOKORO_DTYPE", _flag("SPEECH_KOKORO_DTYPE", DEFAULT_DTYPE), tuple(KOKORO_DTYPES),
@@ -159,6 +170,39 @@ def voice_up() -> bool:
     return ok
 
 
+_server: dict = {"at": 0.0, "body": None}
+
+
+def server_voice() -> dict | None:
+    """The tts container's /health body ({"engines": {...}}), or None when it isn't there. Cached for 20 s like
+    voice_up(). VOICE_FAKE answers for it, with both engines, so tests and CI need no container."""
+    s = get_speech_settings()
+    if s.voice != "on":
+        return None
+    if s.voice_fake:
+        return {"ok": True, "fake": True, "engines": {e: {"voices": [], "threads": 0, "load_s": 0, "warm_s": 0}
+                                                     for e in BROWSER_TTS}}
+    with _lock:
+        if time.monotonic() - _server["at"] < HEALTH_TTL_S:
+            return _server["body"]
+    body = None
+    try:
+        import httpx
+
+        r = httpx.get(f"{s.tts_url}/health", timeout=1.5)
+        body = r.json() if r.status_code == 200 else None
+    except Exception:  # noqa: BLE001 - absent or starting: the browser voice
+        body = None
+    with _lock:
+        _server.update(at=time.monotonic(), body=body)
+    return body
+
+
+def server_has(engine: str) -> bool:
+    body = server_voice()
+    return bool(body and engine in (body.get("engines") or {}))
+
+
 def startup_check() -> None:
     """One warning at start when Indus is asked for but its container isn't there (§5.12: COMPOSE_PROFILES lives in
     prototype/.env, so compose run from elsewhere silently leaves Indus off)."""
@@ -172,20 +216,30 @@ def _tts(s: SpeechSettings, enabled: bool) -> dict:
     fallback_from = None
     if engine == "indus" and not voice_up():
         engine, fallback_from = "kokoro", "indus"  # the browser confirms Kokoro is in the image (manifest.json)
+    if engine in BROWSER_TTS and s.tts_where == "server" and fallback_from is None:
+        if server_has(engine):
+            voice = s.supertonic_voice if engine == "supertonic" else s.kokoro_voice
+            return {"engine": engine, "where": "server", "available": True, "fallback_from": None,
+                    "model": SUPERTONIC_MODEL if engine == "supertonic" else KOKORO_MODEL, "voice": voice,
+                    "steps": s.supertonic_steps if engine == "supertonic" else None, "languages": ["en"],
+                    "rate": SERVER_RATE, "format": "audio/L16", "download_mb": 0}
+        fallback_from = "server"  # the browser makes the same voice, if the image carries it (manifest.json)
     if engine == "kokoro":
-        return {"engine": "kokoro", "available": True, "fallback_from": fallback_from, "model": KOKORO_MODEL,
+        return {"engine": "kokoro", "where": "browser", "available": True, "fallback_from": fallback_from,
+                "model": KOKORO_MODEL,
                 "voice": s.kokoro_voice, "dtype": s.kokoro_dtype,
                 "device": s.tts_device if s.kokoro_dtype == "fp32" else "wasm", "languages": ["en"], "rate": 24000,
                 "download_mb": KOKORO_DTYPES[s.kokoro_dtype]}
     if engine == "supertonic":
-        return {"engine": "supertonic", "available": True, "fallback_from": None, "model": SUPERTONIC_MODEL,
+        return {"engine": "supertonic", "where": "browser", "available": True, "fallback_from": fallback_from,
+                "model": SUPERTONIC_MODEL,
                 "voice": s.supertonic_voice, "steps": s.supertonic_steps, "device": s.tts_device,
                 "languages": ["en"], "rate": 44100,
                 "download_mb": SUPERTONIC_MB}
     if engine == "indus":
-        return {"engine": "indus", "available": True, "fallback_from": None, "voice": "inaya",
+        return {"engine": "indus", "where": "server", "available": True, "fallback_from": None, "voice": "inaya",
                 "languages": ["en", "hi"], "rate": 24000, "format": "audio/L16", "download_mb": 0}
-    return {"engine": "off", "available": False, "fallback_from": None, "languages": [], "rate": 24000,
+    return {"engine": "off", "where": None, "available": False, "fallback_from": None, "languages": [], "rate": 24000,
             "download_mb": 0}
 
 

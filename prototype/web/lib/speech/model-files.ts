@@ -36,15 +36,22 @@ export const STT_CHOICES = [
 export type SttChoice = (typeof STT_CHOICES)[number]
 
 /** Mirrors config.py's Kokoro dtypes and Supertonic voices. */
+// where: server voices come from the tts container through our API (§5.20): nothing to download, 24 kHz PCM.
 export const TTS_CHOICES = [
+  { id: "server_supertonic_F1", name: "Supertonic 3, voice F1, on the server", engine: "supertonic", model: "Supertone/supertonic-3",
+    dtype: "fp32", gpu: "no", where: "server", voice: "F1", rate: 24000, files: [] },
+  { id: "server_supertonic_M1", name: "Supertonic 3, voice M1, on the server", engine: "supertonic", model: "Supertone/supertonic-3",
+    dtype: "fp32", gpu: "no", where: "server", voice: "M1", rate: 24000, files: [] },
+  { id: "server_kokoro", name: "Kokoro-82M, on the server", engine: "kokoro", model: "onnx-community/Kokoro-82M-v1.0-ONNX",
+    dtype: "fp32", gpu: "no", where: "server", voice: "af_heart", rate: 24000, files: [] },
   { id: "kokoro_fp32", name: "Kokoro-82M fp32", engine: "kokoro", model: "onnx-community/Kokoro-82M-v1.0-ONNX", dtype: "fp32", gpu: "yes",
-    voice: "af_heart", rate: 24000, files: ["onnx/model.onnx", "voices/af_heart.bin"] },
+    where: "browser", voice: "af_heart", rate: 24000, files: ["onnx/model.onnx", "voices/af_heart.bin"] },
   { id: "kokoro_q8", name: "Kokoro-82M q8", engine: "kokoro", model: "onnx-community/Kokoro-82M-v1.0-ONNX", dtype: "q8", gpu: "no",
-    voice: "af_heart", rate: 24000, files: ["onnx/model_quantized.onnx", "voices/af_heart.bin"] },
+    where: "browser", voice: "af_heart", rate: 24000, files: ["onnx/model_quantized.onnx", "voices/af_heart.bin"] },
   { id: "supertonic_F1", name: "Supertonic 3, voice F1", engine: "supertonic", model: "Supertone/supertonic-3", dtype: "fp32", gpu: "yes",
-    voice: "F1", rate: 44100, files: supertonicFiles("F1") },
+    where: "browser", voice: "F1", rate: 44100, files: supertonicFiles("F1") },
   { id: "supertonic_M1", name: "Supertonic 3, voice M1", engine: "supertonic", model: "Supertone/supertonic-3", dtype: "fp32", gpu: "yes",
-    voice: "M1", rate: 44100, files: supertonicFiles("M1") },
+    where: "browser", voice: "M1", rate: 44100, files: supertonicFiles("M1") },
 ] as const
 export type TtsChoice = (typeof TTS_CHOICES)[number]
 

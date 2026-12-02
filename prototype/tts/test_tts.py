@@ -1,0 +1,51 @@
+"""The server voice without models (TTS_FAKE=1): the contract the API relies on, and the sentence splitter.
+
+    cd prototype/tts && TTS_FAKE=1 uv run --python 3.12 --no-project --with fastapi --with httpx --with numpy \\
+        --with onnxruntime --with pytest python -m pytest -q test_tts.py
+"""
+
+from __future__ import annotations
+
+import os
+
+os.environ["TTS_FAKE"] = "1"
+
+from fastapi.testclient import TestClient  # noqa: E402
+
+import app  # noqa: E402
+from engines import sentences  # noqa: E402
+
+client = TestClient(app.app)
+
+
+def test_the_stream_is_24k_pcm_and_unknown_engines_are_refused():
+    r = client.post("/tts/stream", json={"text": "Hi.", "engine": "supertonic", "voice": "F1", "steps": 5})
+    assert r.status_code == 200 and r.headers["content-type"] == "audio/L16;rate=24000;channels=1"
+    assert len(r.content) == 24000 // 5 * 2  # 200 ms of silence
+    assert client.post("/tts/stream", json={"text": "Hi.", "engine": "indus"}).status_code == 422
+    assert client.post("/tts/stream", json={"text": "", "engine": "kokoro"}).status_code == 422
+    assert client.post("/tts/stream", json={"text": "Hi.", "engine": "kokoro", "steps": 11}).status_code == 422
+    assert client.get("/health").json()["ok"] is True
+
+
+def test_the_first_piece_is_cut_early_so_the_first_sound_comes_sooner():
+    assert sentences("Recursion is when a function calls itself, with a smaller piece of the problem each time. "
+                     "That is the idea.") == ["Recursion is when a function calls itself,",
+                                              "with a smaller piece of the problem each time.", "That is the idea."]
+
+
+def test_only_the_first_sentence_is_cut_at_a_comma():
+    assert sentences("Hi. You scored 14 out of 20 on graphs! Let us spend 25 minutes on paths before Friday, then rest.") \
+        == ["Hi. You scored 14 out of 20 on graphs!", "Let us spend 25 minutes on paths before Friday, then rest."]
+
+
+def test_short_lines_and_empty_text():
+    assert sentences("Yes.") == ["Yes."]
+    assert sentences("  ") == []
+    assert sentences("...") == []
+
+
+def test_a_long_sentence_with_no_stop_is_cut_at_a_space():
+    words = " ".join(["word"] * 60)  # 299 characters, no punctuation
+    out = sentences(words)
+    assert len(out) >= 2 and all(len(s) <= 160 for s in out) and " ".join(out) == words

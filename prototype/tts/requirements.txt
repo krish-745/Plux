@@ -1,0 +1,7 @@
+# The server voice (§5.20). onnxruntime only: no PyTorch. Pinned to what §5.20's numbers were measured with.
+onnxruntime==1.32.0
+numpy==2.5.5
+scipy==1.18.1
+kokoro-onnx==0.6.1
+fastapi>=0.110
+uvicorn>=0.29

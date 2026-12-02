@@ -12,8 +12,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { PageHead, Section, TableBox, msgOf, td, th } from "@/components/admin/a-shared"
 import { openMic, recordClip, to16k } from "@/lib/speech/client"
 import {
-  STT_CHOICES, TTS_CHOICES, canRun, choiceBytes, hasWebgpu, manifest, play, sttLab, to16kFrom, ttsLab,
-  type Device, type SttChoice, type TtsChoice,
+  STT_CHOICES, TTS_CHOICES, canRun, choiceBytes, hasWebgpu, manifest, play, serverLab, serverStatus, sttLab, to16kFrom,
+  ttsLab, type Device, type ServerStatus, type SttChoice, type TtsChoice,
 } from "@/lib/speech/lab"
 import { mb } from "@/lib/speech/models"
 import { splitForVoice } from "@/lib/speech/voice-split"
@@ -23,7 +23,7 @@ type Run = {
   at: string; kind: "speech to text" | "voice"; model: string; audio_s: number; load_s: number | null
   first_s: number | null; total_s: number; rtf: number; text: string; dropped?: string | null
 }
-type Avail<T> = { c: T; bytes: number | null; runnable: boolean }
+type Avail<T> = { c: T; bytes: number | null; runnable: boolean; note?: string } // note: shown instead of the size
 
 const SAMPLES = [
   "Recursion is when a function calls itself, with a smaller piece of the problem each time.",
@@ -60,10 +60,10 @@ function Picker<T extends { name: string }>({ id, label, items, value, onChange,
       <Label htmlFor={id}>{label}</Label>
       <select id={id} value={value} onChange={(e) => onChange(e.target.value)}
               className="h-9 rounded-md border bg-background px-2.5 text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
-        {items.map(({ c, bytes, runnable }) => (
+        {items.map(({ c, bytes, runnable, note }) => (
           <option key={keyOf(c)} value={keyOf(c)} disabled={bytes == null || !runnable}>
             {c.name}
-            {bytes == null ? " (not in this image)" : !runnable ? " (needs WebGPU)" : ` (${mb(bytes)})`}
+            {note ? ` (${note})` : bytes == null ? " (not in this image)" : !runnable ? " (needs WebGPU)" : ` (${mb(bytes)})`}
           </option>
         ))}
       </select>
@@ -114,6 +114,7 @@ export function SpeechLab() {
   const [ttsKey, setTtsKey] = React.useState("")
   const [steps, setSteps] = React.useState(5)
   const [gpu, setGpu] = React.useState(false) // this browser has WebGPU with f16
+  const [server, setServer] = React.useState<ServerStatus | null>(null) // the tts container (§5.20)
   const [sttPick, setSttPick] = React.useState<Device>("webgpu")
   const [ttsPick, setTtsPick] = React.useState<Device>("webgpu")
   const [sttLoad, setSttLoad] = React.useState<Load>({ state: "idle" })
@@ -131,15 +132,19 @@ export function SpeechLab() {
   React.useEffect(() => {
     let live = true
     void hasWebgpu().then((g) => live && setGpu(g))
-    void manifest().then(async (files) => {
+    void Promise.all([manifest(), serverStatus()]).then(async ([files, srv]) => {
       const s = await Promise.all(STT_CHOICES.map(async (c) => ({
         c, bytes: choiceBytes(files, c.model, c.files, c.engine !== "parakeet"), runnable: await canRun(c) })))
-      const t = TTS_CHOICES.map((c) => ({ c, bytes: choiceBytes(files, c.model, c.files, false), runnable: true }))
+      const t: Avail<TtsChoice>[] = TTS_CHOICES.map((c) => c.where === "server"
+        ? srv.engines[c.engine] ? { c, bytes: 0, runnable: true, note: "nothing to download" }
+          : { c, bytes: null, runnable: false, note: "the server voice isn't running" }
+        : { c, bytes: choiceBytes(files, c.model, c.files, false), runnable: true })
       if (!live) return
+      setServer(srv)
       setStts(s)
       setTtss(t)
       setSttKey(s.find((x) => x.bytes != null && x.runnable)?.c.engine ?? "")
-      setTtsKey(t.find((x) => x.bytes != null)?.c.id ?? "")
+      setTtsKey(t.find((x) => x.bytes != null && x.runnable)?.c.id ?? "")
     })
     return () => {
       live = false
@@ -153,6 +158,9 @@ export function SpeechLab() {
   const ttsChoice = ttss?.find((x) => x.c.id === ttsKey)?.c
   const sttDev = deviceFor(sttChoice?.gpu, gpu, sttPick)
   const ttsDev = deviceFor(ttsChoice?.gpu, gpu, ttsPick)
+  const onServer = ttsChoice?.where === "server"
+  const engineInfo = onServer && ttsChoice ? server?.engines[ttsChoice.engine] : undefined
+  const ttsWhere = onServer ? "server CPU" : DEV[ttsDev]
 
   async function sttReady() {
     if (!sttChoice) throw new Error("No speech-to-text model in this image.")
@@ -176,10 +184,10 @@ export function SpeechLab() {
 
   async function ttsReady() {
     if (!ttsChoice) throw new Error("No voice model in this image.")
-    const key = `${ttsKey}|${steps}|${ttsDev}`
+    const key = `${ttsKey}|${steps}|${onServer ? "server" : ttsDev}`
     if (tts.current?.key !== key) {
       tts.current?.lab.close()
-      tts.current = { key, lab: ttsLab(ttsChoice, steps, ttsDev), loadMs: null }
+      tts.current = { key, lab: onServer ? serverLab(ttsChoice, steps) : ttsLab(ttsChoice, steps, ttsDev), loadMs: null }
       setTtsLoad({ state: "loading", pct: null })
       try {
         const ms = await tts.current.lab.load((pct) => setTtsLoad({ state: "loading", pct }))
@@ -262,8 +270,9 @@ export function SpeechLab() {
       play(r.pcm, r.rate)
       const audio_s = r.pcm.length / r.rate
       setRuns((rs) => [{ at: new Date().toLocaleTimeString(), kind: "voice",
-        model: ttsChoice!.name + (ttsChoice!.engine === "supertonic" ? `, ${steps} steps` : "") + `, ${DEV[ttsDev]}`, audio_s,
-        load_s: firstLoad == null ? null : firstLoad / 1000, first_s: r.firstMs / 1000, total_s: r.totalMs / 1000,
+        model: ttsChoice!.name + (ttsChoice!.engine === "supertonic" ? `, ${steps} steps` : "") + `, ${ttsWhere}`, audio_s,
+        // a server voice loaded once, when the container started: no load in this tab
+        load_s: firstLoad == null || onServer ? null : firstLoad / 1000, first_s: r.firstMs / 1000, total_s: r.totalMs / 1000,
         rtf: r.totalMs / 1000 / audio_s, text: text.trim() }, ...rs])
     } catch (e) {
       toast.error(msgOf(e))
@@ -277,7 +286,7 @@ export function SpeechLab() {
       .then(() => toast.success(`Copied ${runs.length} runs`), () => toast.error("The browser didn't allow copying."))
   }
 
-  const imageBytes = [...(stts ?? []), ...(ttss ?? [])]
+  const imageBytes = [...(stts ?? []), ...(ttss ?? []).filter((x) => x.c.where !== "server")]
   return (
     <div className="flex flex-col gap-5">
       <PageHead title="Speech lab"
@@ -331,8 +340,15 @@ export function SpeechLab() {
         <Section title="The Professor's voice" hint="Speaks in the same short pieces the app uses, so 'first sound' is when a student would start hearing it.">
           {ttss && <Picker id="lab-tts" label="Voice" items={ttss} value={ttsKey} keyOf={(c) => c.id}
                            onChange={(k) => { setTtsKey(k); setTtsLoad({ state: "idle" }) }} />}
-          <DevicePick name="lab-tts-dev" can={ttsChoice?.gpu} gpu={gpu} value={ttsDev}
-                      onChange={(d) => { setTtsPick(d); setTtsLoad({ state: "idle" }) }} />
+          {onServer ? (
+            <p className="text-sm text-muted-foreground tabular-nums">
+              Made on the server&apos;s CPU and streamed a sentence at a time. Nothing downloads to this browser.
+              {engineInfo && ` It uses ${engineInfo.threads} threads and loaded once, in ${engineInfo.load_s.toFixed(1)} s, when the container started.`}
+            </p>
+          ) : (
+            <DevicePick name="lab-tts-dev" can={ttsChoice?.gpu} gpu={gpu} value={ttsDev}
+                        onChange={(d) => { setTtsPick(d); setTtsLoad({ state: "idle" }) }} />
+          )}
           {ttsChoice?.engine === "supertonic" && (
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="lab-steps">Steps: <span className="tabular-nums">{steps}</span> (fewer is faster, more is cleaner)</Label>
@@ -340,7 +356,7 @@ export function SpeechLab() {
                      className="accent-primary" />
             </div>
           )}
-          <LoadLine load={ttsLoad} />
+          {!onServer && <LoadLine load={ttsLoad} />}
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="lab-text">Text to speak</Label>
             <Textarea id="lab-text" value={text} onChange={(e) => setText(e.target.value)} rows={3} />

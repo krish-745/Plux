@@ -4,7 +4,7 @@
 //   kokoro-voices       kokoro-js keys each voice file by its Hugging Face URL, though the file comes from our copy
 // Downloading here fills those caches straight from our own origin, with byte-level progress, without starting an
 // ONNX session. The Professor then loads from the cache with no download. Remove deletes the same entries.
-import type { SpeechConfig } from "@/lib/speech/client"
+import { browserVoice, type SpeechConfig } from "@/lib/speech/client"
 import { HF_VOICES } from "@/lib/speech/offline-fetch"
 import { PARAKEET_FILES } from "@/lib/speech/parakeet"
 import { supertonicFiles } from "@/lib/speech/supertonic"
@@ -44,8 +44,8 @@ export const sttOnnx = (dtype?: string) => ({
 })
 export const kokoroOnnx = (dtype?: string) => `onnx/model${suffix(dtype)}.onnx`
 
-/** The models this configuration uses: speech in always, and Kokoro when it is the voice. Indus runs on our server,
- *  so it has nothing to download. */
+/** The models this configuration uses: speech in always, and the voice when this browser makes it. A server voice
+ *  (the tts container, §5.20, or Indus) has nothing to download. */
 export async function localModels(cfg: SpeechConfig): Promise<LocalModel[]> {
   const files = await manifestFiles()
   const out: LocalModel[] = []
@@ -65,7 +65,7 @@ export async function localModels(cfg: SpeechConfig): Promise<LocalModel[]> {
     out.push({ id: "stt", role: "in", name: STT_NAMES[cfg.stt.engine] ?? cfg.stt.engine, repo: cfg.stt.model, files: fs,
                bytes: fs.reduce((a, f) => a + f.bytes, 0) })
   }
-  if (cfg.tts.engine === "kokoro" && cfg.tts.model) {
+  if (cfg.tts.engine === "kokoro" && cfg.tts.model && browserVoice(cfg.tts)) {
     const fs: ModelFile[] = []
     for (const f of files.filter((x) => x.repo === cfg.tts.model)) {
       if (f.path.startsWith("voices/")) {
@@ -76,7 +76,7 @@ export async function localModels(cfg: SpeechConfig): Promise<LocalModel[]> {
     out.push({ id: "tts", role: "out", name: `Kokoro-82M, voice ${cfg.tts.voice}`, repo: cfg.tts.model, files: fs,
                bytes: fs.reduce((a, f) => a + f.bytes, 0) })
   }
-  if (cfg.tts.engine === "supertonic" && cfg.tts.model && cfg.tts.voice) {
+  if (cfg.tts.engine === "supertonic" && cfg.tts.model && cfg.tts.voice && browserVoice(cfg.tts)) {
     const want = new Set(supertonicFiles(cfg.tts.voice))
     const fs = files.filter((f) => f.repo === cfg.tts.model && want.has(f.path)).map(tf)
     out.push({ id: "tts", role: "out", name: `Supertonic 3, voice ${cfg.tts.voice}`, repo: cfg.tts.model, files: fs,

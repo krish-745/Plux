@@ -875,7 +875,7 @@ export function ProfessorDock() {
           {speech.on && (
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
               {!speech.voiceUp && (
-                <span>{browserVoice(speech.cfg?.tts.engine) ? COPY.speech.noVoiceDevice : COPY.speech.noVoice}</span>
+                <span>{browserVoice(speech.cfg?.tts) ? COPY.speech.noVoiceDevice : COPY.speech.noVoice}</span>
               )}
               {speech.missed > 0 && speech.micState === "idle" && (
                 <span key={speech.missed} aria-live="polite">{COPY.speech.notHeard}</span>

@@ -104,6 +104,63 @@ export function ttsLab(c: TtsChoice, steps: number, device: Device) {
 }
 
 
+export type ServerStatus = { up: boolean; engines: Record<string, { voices: string[]; threads: number; load_s: number; warm_s: number }> }
+
+/** The tts container, through our API (§5.20): which engines it loaded, with their threads and load times. */
+export async function serverStatus(): Promise<ServerStatus> {
+  try {
+    const r = await fetch("/api/admin/speech/server", { cache: "no-store" })
+    return r.ok ? ((await r.json()) as ServerStatus) : { up: false, engines: {} }
+  } catch {
+    return { up: false, engines: {} }
+  }
+}
+
+/** A voice made on the server: the whole text goes in one request (the server splits it into sentences itself) and
+ *  firstMs is when its first sentence's audio arrived, which is when a student starts hearing it. */
+export function serverLab(c: TtsChoice, steps: number): ReturnType<typeof ttsLab> {
+  let ctrl = new AbortController()
+  return {
+    async load() {
+      const t = performance.now()
+      const s = await serverStatus()
+      if (!s.engines[c.engine]) throw new Error("The server voice isn't running. Start the tts container (docker compose up -d tts).")
+      return performance.now() - t
+    },
+    async say(pieces: string[]): Promise<TtsRun> {
+      ctrl = new AbortController()
+      const t = performance.now()
+      const r = await fetch("/api/admin/speech/say", {
+        method: "POST", headers: { "content-type": "application/json" }, signal: ctrl.signal,
+        body: JSON.stringify({ engine: c.engine, voice: c.voice, steps: c.engine === "supertonic" ? steps : null, text: pieces.join(" ") }),
+      })
+      if (!r.ok || !r.body) throw new Error(r.status === 503 ? "The server voice isn't running." : `The server voice failed (${r.status}).`)
+      const reader = r.body.getReader()
+      const parts: Uint8Array[] = []
+      let firstMs = 0
+      for (;;) {
+        const { done, value } = await reader.read()
+        if (done) break
+        if (!parts.length) firstMs = performance.now() - t
+        parts.push(value)
+      }
+      const totalMs = performance.now() - t
+      const bytes = new Uint8Array(parts.reduce((a, p) => a + p.length, 0))
+      let at = 0
+      for (const p of parts) {
+        bytes.set(p, at)
+        at += p.length
+      }
+      const pcm16 = new Int16Array(bytes.buffer, 0, bytes.length >> 1)
+      const pcm = new Float32Array(pcm16.length)
+      for (let i = 0; i < pcm16.length; i++) pcm[i] = pcm16[i] / 32768
+      return { pcm, rate: c.rate, firstMs, totalMs }
+    },
+    close: () => ctrl.abort(),
+  }
+}
+
+
 export function play(pcm: Float32Array, rate: number): () => void {
   const ctx = new AudioContext()
   const buf = ctx.createBuffer(1, pcm.length, rate)
