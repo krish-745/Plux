@@ -273,6 +273,19 @@ def graded_block(w, sid, block, student, observer):
     return graded, truth_after
 
 
+class MissingReplayPlan(RuntimeError):
+    """The world has no issued plan for this particular T144 replay."""
+
+
+def _latest_replay_plan(w, learner):
+    try:
+        return w.latest(learner)[1]
+    except KeyError as error:
+        if error.args != (learner,):
+            raise
+        raise MissingReplayPlan("T144 replay has no saved plan") from error
+
+
 def replay(w, engine2, sid, truth, seed, simulator, weeks, *, compare_repeat_weight=False, compare_t144=False,
            trace_records=None):
     from experiments.prototype_1_3 import verify
@@ -289,7 +302,7 @@ def replay(w, engine2, sid, truth, seed, simulator, weeks, *, compare_repeat_wei
         with patch.object(w.store, "append_event", observer.record):
             for _ in range(weeks):
                 # As in e12, the answers for each week come from the plan issued at its start.
-                _, plan = w.latest(learner)
+                plan = _latest_replay_plan(w, learner) if compare_t144 else w.latest(learner)[1]
                 for block in plan["week"]["blocks"]:
                     graded, truth_after = graded_block(w, learner, block, student, observer)
                     observer.record_pool(graded)
@@ -311,7 +324,7 @@ def replay(w, engine2, sid, truth, seed, simulator, weeks, *, compare_repeat_wei
                                 shadow.record(event)
                         observer.persisted.clear()
                 w.advance(learner, DAYS_PER_WEEK)
-        _, plan = w.latest(learner)
+        plan = _latest_replay_plan(w, learner) if compare_t144 else w.latest(learner)[1]
         violations = verify.verify_plan(plan, w.profile(learner), w.kg, issued_states, w.buddy.rules)
         verification = {"invalid_plans": invalid, "final_verifier_violations": violations}
         if compare_t144:
@@ -359,9 +372,12 @@ def dev_rows(w, engine2, profiles, seeds, weeks, *, compare_repeat_weight=False,
                 if reason is not None:
                     row["blocked"] = reason
                 else:
-                    row.update(replay(w, engine2, sid, truth, seed, simulator, weeks,
-                                      compare_repeat_weight=compare_repeat_weight,
-                                      compare_t144=registration is not None, trace_records=records))
+                    try:
+                        row.update(replay(w, engine2, sid, truth, seed, simulator, weeks,
+                                          compare_repeat_weight=compare_repeat_weight,
+                                          compare_t144=registration is not None, trace_records=records))
+                    except MissingReplayPlan as error:
+                        row["blocked"] = str(error)
                 if trace_dir is not None:
                     row.update(write_trace_sidecar(trace_dir, row, records))
                 yield row

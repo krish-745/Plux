@@ -287,6 +287,40 @@ def test_blocked_replay_trace_contains_no_answers(tmp_path):
     assert header["blocked"] is True
 
 
+def test_missing_t144_plan_emits_blocked_rows_and_keeps_the_shard(monkeypatch, tmp_path):
+    from evals import proof_quality
+    from experiments.prototype_1_3.schemas import Calibration
+
+    (tmp_path / "visible").mkdir()
+    (tmp_path / "hidden").mkdir()
+    profile = tmp_path / "visible" / "fixture.yaml"
+    profile.write_text("{}\n")
+    (tmp_path / "hidden" / profile.name).write_text("{}\n")
+    dropped = []
+
+    def latest(learner):
+        raise KeyError(learner)
+
+    w = SimpleNamespace(store=SimpleNamespace(append_event=lambda event: None, calib=Calibration()),
+                        states=lambda learner: {}, latest=latest)
+    monkeypatch.setattr(proof_quality, "_ensure_student_loaded", lambda *args: None)
+    monkeypatch.setattr(proof_quality, "_clone_student", lambda *args: "cloned")
+    monkeypatch.setattr(proof_quality, "_drop_student", lambda world, learner: dropped.append(learner))
+    monkeypatch.setattr(proof_quality, "make_student", lambda *args: None)
+
+    rows = list(proof_quality.dev_rows(w, None, [("fixture", profile)], [0, 1], 8,
+                                      registration={"protocol": "T144"}, trace_dir=tmp_path,
+                                      fixture_hashes={"fixture": hashlib.sha256(profile.read_bytes()).hexdigest()}))
+    assert len(rows) == len(dropped) == 4
+    for row in rows:
+        assert row["blocked"] == "T144 replay has no saved plan" and "arms" not in row
+        trace = read_trace_sidecar(tmp_path, row)
+        assert trace[0]["blocked"] and [part["type"] for part in trace] == ["replay", "calibration"]
+
+    with pytest.raises(KeyError, match="other"):
+        proof_quality._latest_replay_plan(SimpleNamespace(latest=lambda _: {}["other"]), "cloned")
+
+
 def test_shadow_gates_require_eligible_unhinted_passes_and_distinct_canonical_questions():
     gates = t144.ShadowGates()
     current = SimpleNamespace(proficiency_demonstrated=True)
