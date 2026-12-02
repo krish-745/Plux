@@ -26,3 +26,5 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T017 (kept for history, marked superseded).
+
+**Note 2026-12-03 (tech-pm):** Measured on `wbs/2.12-harden-image`: default set (API, web, Postgres, Adminer) **3.84 GB amd64 / 3.92 GB arm64**, under 5 GB. With the opt-in Indus voice image, **6.57 / 6.51 GB**, over the cap. Seed and volumes 0.98 GB (under 2 GB). Both architectures build and start, with no GPU. Needs: **tech lead**: is voice in the submitted set? If yes, it must shrink by about 1.6 GB. **Tech-3**: the first `compose up --wait` fails because the API healthcheck has a 3 s timeout while the probe takes about 3.9 s, and API startup is about 98 s on amd64 and 845 s on emulated arm64. Raise the timeout and start_period. Also review the web Dockerfile change (`--onnxruntime-node-install-cuda=skip`).
