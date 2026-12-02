@@ -8,7 +8,7 @@ feeds: [4, 5, 2]
 assigned_by: product-lead
 priority: top
 links: [R-349, R-350, KG-08, Q-HOST]
-updated: 2026-12-01
+updated: 2026-12-03
 ---
 # T033: Minors, open electives, academic rules and online credit as sourced tables
 
@@ -52,3 +52,7 @@ Their output isn't in git.
 - Paths/base: stream 3 `scraping/*`, `docs/sources/*`; loader stays in stream 4. Feed T044/T057, T035 census. Block DQ-dependent cases until acknowledged, loaded and verified. Product lead owns organizer answer on masked locators (Q-HOST); online source fetching remains as decided, not assumed approved.
 - Check S+H: every hard rule has the clause/page, date, masked locator, hash and human verification; DQ-01/02/06/12/14 pass, DQ-12 4/4 present or explicitly unpublished. Version the dataset; reject a synthetic stale/out-of-programme clause, wrong source hash and unlabeled unknown. A 7.5 synthetic row tests compare mechanics only, never makes case 3 pass.
 - Handoff: Data/Personalisation. Give read-only schema, masked manifest hash, coverage by kind/programme and an explicit unknown list. Independent fallback if private snapshots unavailable: schema and synthetic import/unknown test; no harvest or fake academic values.
+
+## Progress (tech-3, 2026-12-03)
+
+Steps 1 to 4 and the hand check are done on `wbs/3.6-rules-tables` (pushed): 14 minors, 50 rules and 320 elective rows, all verified, and `check.py --release` passes with DQ-12 at 4 of 4. Step 5 and the kg load now sit with tech-2 and tech-1: see `ops/handoffs/2026-12-03-tech-3-t033-tables.md`. Still not built: `online_course`, elective syllabi and the new `course` columns.
