@@ -1,0 +1,291 @@
+[
+ {
+  "id": "n_csx14_557451_f62fed2d",
+  "course_id": "CSX14",
+  "from_source": "src_55745177dee6",
+  "title": "Regex basics: atoms, single characters and dot",
+  "pages": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "text_processing_tools",
+    "w": 0.5
+   },
+   {
+    "skill": "regular_expressions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx14_557451_05fdfdd3",
+  "course_id": "CSX14",
+  "from_source": "src_55745177dee6",
+  "title": "Character classes and ranges",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "text_processing_tools",
+    "w": 0.5
+   },
+   {
+    "skill": "regular_expressions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx14_557451_497b4f2e",
+  "course_id": "CSX14",
+  "from_source": "src_55745177dee6",
+  "title": "Anchors in regular expressions",
+  "pages": [
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "text_processing_tools",
+    "w": 0.5
+   },
+   {
+    "skill": "regular_expressions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx14_557451_fee42091",
+  "course_id": "CSX14",
+  "from_source": "src_55745177dee6",
+  "title": "Regex operators: sequence and alternation",
+  "pages": [
+   22,
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "text_processing_tools",
+    "w": 0.5
+   },
+   {
+    "skill": "regular_expressions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx14_557451_b5827e0a",
+  "course_id": "CSX14",
+  "from_source": "src_55745177dee6",
+  "title": "Repetition operators: star, plus, question, braces",
+  "pages": [
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "text_processing_tools",
+    "w": 0.5
+   },
+   {
+    "skill": "regular_expressions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx14_557451_26417868",
+  "course_id": "CSX14",
+  "from_source": "src_55745177dee6",
+  "title": "grep command and its options",
+  "pages": [
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "text_processing_tools",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx14_557451_e73e2991",
+  "course_id": "CSX14",
+  "from_source": "src_55745177dee6",
+  "title": "grep -E with alternation, repetition and capture groups",
+  "pages": [
+   40,
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "text_processing_tools",
+    "w": 0.5
+   },
+   {
+    "skill": "regular_expressions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx14_d333cf_e15cf188",
+  "course_id": "CSX14",
+  "from_source": "src_d333cf675a61",
+  "title": "sed multiple instructions, addresses and w command",
+  "pages": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "text_processing_tools",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx14_d333cf_661fa333",
+  "course_id": "CSX14",
+  "from_source": "src_d333cf675a61",
+  "title": "sed insert, delete and substitute commands",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "text_processing_tools",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx14_d333cf_42c7461c",
+  "course_id": "CSX14",
+  "from_source": "src_d333cf675a61",
+  "title": "File attributes shown by ls -l",
+  "pages": [
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "unix_filesystem_basics",
+    "w": 0.7
+   },
+   {
+    "skill": "shell_commands_utilities",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx14_d333cf_0811bb6f",
+  "course_id": "CSX14",
+  "from_source": "src_d333cf675a61",
+  "title": "File ownership, permissions and chmod",
+  "pages": [
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "unix_filesystem_basics",
+    "w": 0.7
+   },
+   {
+    "skill": "shell_commands_utilities",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

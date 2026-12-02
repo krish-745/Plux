@@ -1,0 +1,1092 @@
+graph,id,source,text_start
+common,n_cex01_628c6e_8eb35b31_d1,derived,All the surfaces of a solid are unfolded and laid flat on a plane. What is the flat figure obtained called?
+common,n_cex01_f27422_4c0b8afe_d1,derived,"A line AB is 30 mm long. Point P is marked so that BP is perpendicular to AB and equal to AB, and AP is joined. Point 4 is where the perpend"
+common,n_chx02_020170_3a55ac3c_d1,derived,The solid-liquid boundary of water has a negative slope on a pressure-temperature diagram. Why?
+common,n_mex04_699a1f_26b784aa_d1,derived,"In a problem about a particle, which description of a free-body diagram is correct?"
+common,q_csx03_ese2014_024187_1e,pyq,e. Suppose you want to check whether a given tree is a binary search tree or not. Explain in not more than 4 lines how you can do the same. 
+common,q_csx17_ese2022_cdff1d_10,pyq,10. **PageRank:** Consider the following diagram that depicts the connectivity among 4 web pages (nodes 1-4). You need to compute the page-r
+common,q_csx17_ese2022_cdff1d_14,pyq,"14. **Linear algebra:** Consider the following set of points ( $x$ ) (below figure (Fig: LA), rectangular region) are transformed using the "
+common,q_csx17_ese2022_cdff1d_3,pyq,3. The average height of females in the freshman class of a certain college has historically been 162.5 centimeters with a standard deviatio
+common,q_csx17_mse2019_322334_1_f,pyq,(f) The graph below represents a regression line predicting Y from X. The values on the graph shows the residuals for each predictions value
+common,q_eex02_assignment_1e23c5_6,assignment,6) Determine the value of $R_L$ that will draw the maximum power from the rest of the circuit in Fig. Calculate the maximum power.
+common,q_eex02_ese2025_416bc1_14,pyq,14. Find the value of $R_1$
+common,q_eex02_ese2025_416bc1_15,pyq,15. Calculate the value of $R_2$
+common,q_eex02_ese2025_416bc1_16,pyq,6. Calculate the value of $R_E$
+common,q_eex02_mse2025_c467f3_5_i,pyq,"(i) Resonance frequency, Quality factor, Bandwidth. -"
+common,q_eex02_mse2025_c467f3_5_ii,pyq,(ii) Half-power frequencies -
+common,q_eex02_mse2025_c467f3_5_iii,pyq,(iii) Power dissipated at resonance frequency -
+common,q_eex02_mse_66247f_17_a,pyq,Draw the diagram of an NMOS transistor and discuss its operation and typical drain characteristics. (4 Marks) -
+common,q_mex03_quiz_e8bb33_16,pyq,Match List-I with List-II and select the correct answer using the option given below: (2 Points) | List-I | List-II | |--------|------------
+common,q_mex03_quiz_e8bb33_20,pyq,Which one of the following is/are not used for making patterns in metal casting process. (1 Point) - ☒ Cement - ☐ Plaster - ☐ Wood - ☐ Wax -
+common,q_mex03_quiz_e8bb33_21,pyq,Suggest a best suitable type of pattern for casting of the component shown in the figure. (1 Point) - ☐ Gated pattern - ☐ Loose piece patter
+common,q_mex03_quiz_f24281_15,pyq,"While the feed used is 0.1 mm/rev for one straight turning operation and the workpiece rotates at 300 rpm, the time required to complete tur"
+common,q_mex03_quiz_f24281_16,pyq,Name the type of the operation being performed in the figure given (1 Point) - ☐ Parting off - ☒ Facing - ☐ Turning <!-- page 6 --> ☐ Taper 
+common,q_mex03_quiz_f24281_35,pyq,"The following code (shown in figure) is some part of the program for generating the profile shown in the picture: Of this program, incorrect"
+common,q_mex04_assignment_53ea14_2_1,assignment,### PROBLEM 2.1 Two forces **P** and **Q** are applied as shown at Point *A* of a hook support. Knowing that $P = 75\text{ N}$ and $Q = 125\
+common,q_mex04_assignment_53ea14_2_10,assignment,### PROBLEM 2.10 A trolley that moves along a horizontal beam is acted upon by two forces as shown. Determine by trigonometry the magnitude 
+common,q_mex04_assignment_53ea14_2_100,assignment,### PROBLEM 2.100 $y$ $A$ 5.60 m $B$ $D$ 4.20 m $O$ 3.30 m $C$ 4.20 m 2.40 m > **Figure:** A diagram of a hot air balloon with a burner at p
+common,q_mex04_assignment_53ea14_2_101,assignment,### PROBLEM 2.101 Three cables are used to tether a balloon as shown. Determine the vertical force $\mathbf{P}$ exerted by the balloon at $A
+common,q_mex04_assignment_53ea14_2_102,assignment,"### PROBLEM 2.102 Three cables are used to tether a balloon as shown. Knowing that the balloon exerts an 800-N vertical force at $A$ , deter"
+common,q_mex04_assignment_53ea14_2_103,assignment,A crate is supported by three cables as shown. Determine the weight of the crate knowing that the tension in cable $AB$ is 750 lb. #### SOLU
+common,q_mex04_assignment_53ea14_2_104,assignment,knowing that the tension in cable $AD$ is 616 lb. #### SOLUTION See Problem 2.103 for the figure and the analysis leading to the linear alge
+common,q_mex04_assignment_53ea14_2_105,assignment,knowing that the tension in cable $AC$ is 544 lb. #### SOLUTION See Problem 2.103 for the figure and the analysis leading to the linear alge
+common,q_mex04_assignment_53ea14_2_106,assignment,A 1600-lb crate is supported by three cables as shown. Determine the tension in each cable. #### SOLUTION See Problem 2.103 for the figure a
+common,q_mex04_assignment_53ea14_2_108,assignment,determine the values of $Q$ for which cable $AD$ is taut. y 220 mm D 960 mm 320 mm C 360 mm Q O 240 mm B A z 960 mm P > **Figure:** A 3D coo
+common,q_mex04_assignment_53ea14_2_109,assignment,"### PROBLEM 2.109 A transmission tower is held by three guy wires attached to a pin at $A$ and anchored by bolts at $B$ , $C$ , and $D$ . If"
+common,q_mex04_assignment_53ea14_2_11,assignment,"### PROBLEM 2.11 A steel tank is to be positioned in an excavation. Knowing that $\alpha = 20^\circ$ , determine by trigonometry (a) the req"
+common,q_mex04_assignment_53ea14_2_110,assignment,"### PROBLEM 2.110 A transmission tower is held by three guy wires attached to a pin at $A$ and anchored by bolts at $B$ , $C$ , and $D$ . If"
+common,q_mex04_assignment_53ea14_2_111,assignment,"A rectangular plate is supported by three cables as shown. Knowing that the tension in cable $AC$ is 60 N, determine the weight of the plate"
+common,q_mex04_assignment_53ea14_2_112,assignment,"A rectangular plate is supported by three cables as shown. Knowing that the tension in cable $AD$ is 520 N, determine the weight of the plat"
+common,q_mex04_assignment_53ea14_2_113,assignment,"For the transmission tower of Problems 2.109 and 2.110, determine the tension in each guy wire knowing that the tower exerts on the pin at $"
+common,q_mex04_assignment_53ea14_2_114,assignment,### PROBLEM 2.114 A horizontal circular plate weighing 60 lb is suspended as shown from three wires that are attached to a support at $D$ an
+common,q_mex04_assignment_53ea14_2_115,assignment,"### PROBLEM 2.115 For the rectangular plate of Problems 2.111 and 2.112, determine the tension in each of the three cables knowing that the "
+common,q_mex04_assignment_53ea14_2_116,assignment,"### PROBLEM 2.116 For the cable system of Problems 2.107 and 2.108, determine the tension in each cable knowing that $P = 2880$ N and $Q = 0"
+common,q_mex04_assignment_53ea14_2_117,assignment,"### PROBLEM 2.117 For the cable system of Problems 2.107 and 2.108, determine the tension in each cable knowing that $P = 2880 \text{ N}$ an"
+common,q_mex04_assignment_53ea14_2_118,assignment,"### PROBLEM 2.118 For the cable system of Problems 2.107 and 2.108, determine the tension in each cable knowing that $P = 2880 \text{ N}$ an"
+common,q_mex04_assignment_53ea14_2_119,assignment,"### PROBLEM 2.119 Using two ropes and a roller chute, two workers are unloading a 200-lb cast-iron counterweight from a truck. Knowing that "
+common,q_mex04_assignment_53ea14_2_12,assignment,"### PROBLEM 2.12 A steel tank is to be positioned in an excavation. Knowing that the magnitude of $\mathbf{P}$ is 500 lb, determine by trigo"
+common,q_mex04_assignment_53ea14_2_120,assignment,### PROBLEM 2.120 Solve Problem 2.119 assuming that a third worker is exerting a force $\mathbf{P} = -(40 \text{ lb})\mathbf{i}$ on the coun
+common,q_mex04_assignment_53ea14_2_121,assignment,### PROBLEM 2.121 A container of weight $W$ is suspended from ring $A$ . Cable $BAC$ passes through the ring and is attached to fixed suppor
+common,q_mex04_assignment_53ea14_2_122,assignment,"### PROBLEM 2.122 For the system of Problem 2.121, determine $W$ and $Q$ knowing that $P = 164$ N. **PROBLEM 2.121** A container of weight $"
+common,q_mex04_assignment_53ea14_2_123,assignment,"A container of weight $W$ is suspended from ring $A$ , to which cables $AC$ and $AE$ are attached. A force $\mathbf{P}$ is applied to the en"
+common,q_mex04_assignment_53ea14_2_125,assignment,"### PROBLEM 2.125 $y$ $x$ P A O 20 in. Q B $z$ $z$ > **Figure:** A technical diagram showing two connected rods meeting at joint A, with for"
+common,q_mex04_assignment_53ea14_2_126,assignment,### PROBLEM 2.126 Collars $A$ and $B$ are connected by a 25-in.-long wire and can slide freely on frictionless rods. Determine the distances
+common,q_mex04_assignment_53ea14_2_127,assignment,"### PROBLEM 2.127 The direction of the 75-lb forces may vary, but the angle between the forces is always $50^\circ$ . Determine the value of"
+common,q_mex04_assignment_53ea14_2_128,assignment,### PROBLEM 2.128 A stake is being pulled out of the ground by means of two ropes as shown. Knowing the magnitude and direction of the force
+common,q_mex04_assignment_53ea14_2_129,assignment,### PROBLEM 2.129 Member $BD$ exerts on member $ABC$ a force $\mathbf{P}$ directed along line $BD$ . Knowing that $\mathbf{P}$ must have a 2
+common,q_mex04_assignment_53ea14_2_13,assignment,"### PROBLEM 2.13 For the hook support of Problem 2.7, determine by trigonometry (a) the magnitude and direction of the smallest force $\math"
+common,q_mex04_assignment_53ea14_2_130,assignment,"### PROBLEM 2.130 Two cables are tied together at $C$ and loaded as shown. Determine the tension ( $a$ ) in cable $AC$ , ( $b$ ) in cable $B"
+common,q_mex04_assignment_53ea14_2_131,assignment,"### PROBLEM 2.131 Two cables are tied together at $C$ and loaded as shown. Knowing that $P = 360$ N, determine the tension ( $a$ ) in cable "
+common,q_mex04_assignment_53ea14_2_132,assignment,### PROBLEM 2.132 Two cables are tied together at $C$ and loaded as shown. Determine the range of values of $P$ for which both cables remain
+common,q_mex04_assignment_53ea14_2_133,assignment,### PROBLEM 2.133 A force acts at the origin of a coordinate system in a direction defined by the angles $\theta_x = 69.3^\circ$ and $\theta
+common,q_mex04_assignment_53ea14_2_134,assignment,"Cable $AB$ is 65 ft long, and the tension in that cable is 3900 lb. Determine (a) the $x$ , $y$ , and $z$ components of the force exerted by"
+common,q_mex04_assignment_53ea14_2_135,assignment,"### PROBLEM 2.135 In order to move a wrecked truck, two cables are attached at $A$ and pulled by winches $B$ and $C$ as shown. Knowing that "
+common,q_mex04_assignment_53ea14_2_136,assignment,A container of weight $W = 1165$ N is supported by three cables as shown. Determine the tension in each cable. #### SOLUTION Free Body: $A$ 
+common,q_mex04_assignment_53ea14_2_137,assignment,Collars $A$ and $B$ are connected by a 525-mm-long wire and can slide freely on frictionless rods. If a force $\mathbf{P} = (341 \text{ N})\
+common,q_mex04_assignment_53ea14_2_14,assignment,"For the steel tank of Problem 2.11, determine by trigonometry (a) the magnitude and direction of the smallest force $\mathbf{P}$ for which t"
+common,q_mex04_assignment_53ea14_2_15,assignment,Solve Problem 2.2 by trigonometry. **PROBLEM 2.2** Two forces **P** and **Q** are applied as shown at Point *A* of a hook support. Knowing t
+common,q_mex04_assignment_53ea14_2_16,assignment,Solve Problem 2.3 by trigonometry. **PROBLEM 2.3** The cable stays $AB$ and $AD$ help support pole $AC$ . Knowing that the tension is 120 lb
+common,q_mex04_assignment_53ea14_2_17,assignment,Solve Problem 2.4 by trigonometry. **PROBLEM 2.4** Two forces are applied at Point $B$ of beam $AB$ . Determine graphically the magnitude an
+common,q_mex04_assignment_53ea14_2_18,assignment,### PROBLEM 2.18 Two structural members $A$ and $B$ are bolted to a bracket as shown. Knowing that both members are in compression and that 
+common,q_mex04_assignment_53ea14_2_19,assignment,### PROBLEM 2.19 Two structural members $A$ and $B$ are bolted to a bracket as shown. Knowing that both members are in compression and that 
+common,q_mex04_assignment_53ea14_2_2,assignment,"### PROBLEM 2.2 Two forces **P** and **Q** are applied as shown at Point *A* of a hook support. Knowing that $P = 60$ lb and $Q = 25$ lb, de"
+common,q_mex04_assignment_53ea14_2_20,assignment,"For the hook support of Problem 2.7, knowing that $P = 75\text{ N}$ and $\alpha = 50^\circ$ , determine by trigonometry the magnitude and di"
+common,q_mex04_assignment_53ea14_2_21,assignment,### PROBLEM 2.21 Determine the $x$ and $y$ components of each of the forces shown. $y$ 800 Dimensions in mm 500 N 600 O $x$ 424 N 405 N 900 
+common,q_mex04_assignment_53ea14_2_22,assignment,### PROBLEM 2.22 Determine the $x$ and $y$ components of each of the forces shown. $y$ 28 in. 84 in. 96 in. 50 lb 80 in. 29 lb O 51 lb $x$ 9
+common,q_mex04_assignment_53ea14_2_23,assignment,### PROBLEM 2.23 Determine the $x$ and $y$ components of each of the forces shown. #### SOLUTION | | | | |--------------|-------------------
+common,q_mex04_assignment_53ea14_2_24,assignment,### PROBLEM 2.24 Determine the $x$ and $y$ components of each of the forces shown. #### SOLUTION | | | | |--------------|-------------------
+common,q_mex04_assignment_53ea14_2_25,assignment,### PROBLEM 2.25 Member $BD$ exerts on member $ABC$ a force $\mathbf{P}$ directed along line $BD$ . Knowing that $\mathbf{P}$ must have a 30
+common,q_mex04_assignment_53ea14_2_26,assignment,### PROBLEM 2.26 The hydraulic cylinder $BD$ exerts on member $ABC$ a force $\mathbf{P}$ directed along line $BD$ . Knowing that $\mathbf{P}
+common,q_mex04_assignment_53ea14_2_27,assignment,### PROBLEM 2.27 The guy wire $BD$ exerts on the telephone pole $AC$ a force $\mathbf{P}$ directed along $BD$ . Knowing that $\mathbf{P}$ mu
+common,q_mex04_assignment_53ea14_2_28,assignment,### PROBLEM 2.28 The guy wire $BD$ exerts on the telephone pole $AC$ a force $\mathbf{P}$ directed along $BD$ . Knowing that $\mathbf{P}$ ha
+common,q_mex04_assignment_53ea14_2_29,assignment,### PROBLEM 2.29 Member $CB$ of the vise shown exerts on block $B$ a force $\mathbf{P}$ directed along line $CB$ . Knowing that $\mathbf{P}$
+common,q_mex04_assignment_53ea14_2_3,assignment,"### PROBLEM 2.3 The cable stays $AB$ and $AD$ help support pole $AC$ . Knowing that the tension is 120 lb in $AB$ and 40 lb in $AD$ , determ"
+common,q_mex04_assignment_53ea14_2_30,assignment,### PROBLEM 2.30 Cable $AC$ exerts on beam $AB$ a force $\mathbf{P}$ directed along line $AC$ . Knowing that $\mathbf{P}$ must have a 350-lb
+common,q_mex04_assignment_53ea14_2_31,assignment,### PROBLEM 2.31 Determine the resultant of the three forces of Problem 2.22. **PROBLEM 2.22** Determine the $x$ and $y$ components of each 
+common,q_mex04_assignment_53ea14_2_32,assignment,### PROBLEM 2.32 Determine the resultant of the three forces of Problem 2.24. **PROBLEM 2.24** Determine the $x$ and $y$ components of each 
+common,q_mex04_assignment_53ea14_2_33,assignment,### PROBLEM 2.33 Determine the resultant of the three forces of Problem 2.23. **PROBLEM 2.23** Determine the $x$ and $y$ components of each 
+common,q_mex04_assignment_53ea14_2_34,assignment,### PROBLEM 2.34 Determine the resultant of the three forces of Problem 2.21. **PROBLEM 2.21** Determine the $x$ and $y$ components of each 
+common,q_mex04_assignment_53ea14_2_35,assignment,"### PROBLEM 2.35 Knowing that $\alpha = 35^\circ$ , determine the resultant of the three forces shown. #### SOLUTION | | | |--------------|-"
+common,q_mex04_assignment_53ea14_2_36,assignment,"### PROBLEM 2.36 Knowing that the tension in cable $BC$ is 725 N, determine the resultant of the three forces exerted at Point $B$ of beam $"
+common,q_mex04_assignment_53ea14_2_37,assignment,"### PROBLEM 2.37 Knowing that $\alpha = 40^\circ$ , determine the resultant of the three forces shown. #### SOLUTION 60-lb Force: $$F_x = (6"
+common,q_mex04_assignment_53ea14_2_38,assignment,"### PROBLEM 2.38 Knowing that $\alpha = 75^\circ$ , determine the resultant of the three forces shown. #### SOLUTION 60-lb Force: $F_x = (60"
+common,q_mex04_assignment_53ea14_2_39,assignment,"### PROBLEM 2.39 For the collar of Problem 2.35, determine (a) the required value of $\alpha$ if the resultant of the three forces shown is "
+common,q_mex04_assignment_53ea14_2_4,assignment,### PROBLEM 2.4 Two forces are applied at Point $B$ of beam $AB$ . Determine graphically the magnitude and direction of their resultant usin
+common,q_mex04_assignment_53ea14_2_41,assignment,### PROBLEM 2.41 A $65^\circ$ C $25^\circ$ $35^\circ$ 75 lb 50 lb B > **Figure:** A structural diagram of a beam supported at points A and B
+common,q_mex04_assignment_53ea14_2_42,assignment,"### PROBLEM 2.42 For the block of Problems 2.37 and 2.38, determine (a) the required value of $\alpha$ if the resultant of the three forces "
+common,q_mex04_assignment_53ea14_2_43,assignment,"### PROBLEM 2.43 Two cables are tied together at $C$ and are loaded as shown. Knowing that $\alpha = 20^\circ$ , determine the tension ( $a$"
+common,q_mex04_assignment_53ea14_2_44,assignment,"### PROBLEM 2.44 Two cables are tied together at $C$ and are loaded as shown. Determine the tension ( $a$ ) in cable $AC$ , ( $b$ ) in cable"
+common,q_mex04_assignment_53ea14_2_45,assignment,"### PROBLEM 2.45 Two cables are tied together at $C$ and are loaded as shown. Knowing that $P = 500$ N and $\alpha = 60^\circ$ , determine t"
+common,q_mex04_assignment_53ea14_2_46,assignment,"### PROBLEM 2.46 Two cables are tied together at $C$ and are loaded as shown. Determine the tension ( $a$ ) in cable $AC$ , ( $b$ ) in cable"
+common,q_mex04_assignment_53ea14_2_47,assignment,"### PROBLEM 2.47 Knowing that $\alpha = 20^\circ$ , determine the tension ( $a$ ) in cable $AC$ , ( $b$ ) in rope $BC$ . #### SOLUTION Free-"
+common,q_mex04_assignment_53ea14_2_48,assignment,### PROBLEM 2.48 B $\alpha$ C $30^\circ$ $20^\circ$ 300 lb A > **Figure:** A structural diagram showing a pinned support at A connected to a
+common,q_mex04_assignment_53ea14_2_49,assignment,### PROBLEM 2.49 $F_A$ $A$ $50^\circ$ $F_B$ $B$ $40^\circ$ $Q$ $P$ > **Figure:** A mechanical linkage with a joint at point A subjected to f
+common,q_mex04_assignment_53ea14_2_5,assignment,### PROBLEM 2.5 The 300-lb force is to be resolved into components along lines $a-a'$ and $b-b'$ . (a) Determine the angle $\alpha$ by trigo
+common,q_mex04_assignment_53ea14_2_50,assignment,"### PROBLEM 2.50 $F_A$ $A$ $50^\circ$ $F_B$ $B$ $40^\circ$ $Q$ $P$ > **Figure:** A structural diagram of a beam pivoted at point A, showing "
+common,q_mex04_assignment_53ea14_2_51,assignment,### PROBLEM 2.51 A welded connection is in equilibrium under the action of the four forces shown. Knowing that $F_A = 8$ kN and $F_B = 16$ k
+common,q_mex04_assignment_53ea14_2_52,assignment,### PROBLEM 2.52 A welded connection is in equilibrium under the action of the four forces shown. Knowing that $F_A = 5$ kN and $F_D = 6$ kN
+common,q_mex04_assignment_53ea14_2_53,assignment,"### PROBLEM 2.53 Two cables tied together at $C$ are loaded as shown. Knowing that $Q = 60$ lb, determine the tension ( $a$ ) in cable $AC$ "
+common,q_mex04_assignment_53ea14_2_54,assignment,### PROBLEM 2.54 Two cables tied together at $C$ are loaded as shown. Determine the range of values of $Q$ for which the tension will not ex
+common,q_mex04_assignment_53ea14_2_55,assignment,### PROBLEM 2.55 A sailor is being rescued using a boatswain's chair that is suspended from a pulley that can roll freely on the support cab
+common,q_mex04_assignment_53ea14_2_56,assignment,"### PROBLEM 2.56 D A C B $\alpha$ $l$ $\beta$ > **Figure:** A person sits on a horizontal rope suspended from a pulley at point C, with rope"
+common,q_mex04_assignment_53ea14_2_57,assignment,"### PROBLEM 2.57 For the cables of Problem 2.45, it is known that the maximum allowable tension is 600 N in cable AC and 750 N in cable BC. "
+common,q_mex04_assignment_53ea14_2_58,assignment,"### PROBLEM 2.58 For the situation described in Figure P2.47, determine (a) the value of $\alpha$ for which the tension in rope $BC$ is as s"
+common,q_mex04_assignment_53ea14_2_59,assignment,### PROBLEM 2.59 B $\alpha$ C $30^{\circ}$ $20^{\circ}$ 300 lb A > **Figure:** A structural diagram showing a beam supported at points A and
+common,q_mex04_assignment_53ea14_2_6,assignment,### PROBLEM 2.6 The 300-lb force is to be resolved into components along lines $a-a'$ and $b-b'$ . (a) Determine the angle $\alpha$ by trigo
+common,q_mex04_assignment_53ea14_2_60,assignment,"### PROBLEM 2.60 Knowing that portions $AC$ and $BC$ of cable $ACB$ must be equal, determine the shortest length of cable that can be used t"
+common,q_mex04_assignment_53ea14_2_61,assignment,"### PROBLEM 2.61 Two cables tied together at $C$ are loaded as shown. Knowing that the maximum allowable tension in each cable is 800 N, det"
+common,q_mex04_assignment_53ea14_2_62,assignment,### PROBLEM 2.62 Two cables tied together at $C$ are loaded as shown. Knowing that the maximum allowable tension is 1200 N in cable $AC$ and
+common,q_mex04_assignment_53ea14_2_63,assignment,### PROBLEM 2.63 Collar *A* is connected as shown to a 50-lb load and can slide on a frictionless horizontal rod. Determine the magnitude of
+common,q_mex04_assignment_53ea14_2_64,assignment,### PROBLEM 2.64 Collar *A* is connected as shown to a 50-lb load and can slide on a frictionless horizontal rod. Determine the distance $x$
+common,q_mex04_assignment_53ea14_2_65,assignment,"### PROBLEM 2.65 A 160-kg load is supported by the rope-and-pulley arrangement shown. Knowing that $\beta = 20^\circ$ , determine the magnit"
+common,q_mex04_assignment_53ea14_2_66,assignment,"### PROBLEM 2.66 A 160-kg load is supported by the rope-and-pulley arrangement shown. Knowing that $\alpha = 40^\circ$ , determine (a) the a"
+common,q_mex04_assignment_53ea14_2_67,assignment,### PROBLEM 2.67 A 600-lb crate is supported by several rope-and-pulley arrangements as shown. Determine for each arrangement the tension in
+common,q_mex04_assignment_53ea14_2_68,assignment,"### PROBLEM 2.68 Solve Parts *b* and *d* of Problem 2.67, assuming that the free end of the rope is attached to the crate. **PROBLEM 2.67** "
+common,q_mex04_assignment_53ea14_2_69,assignment,"### PROBLEM 2.69 A load $Q$ is applied to the pulley $C$ , which can roll on the cable $ACB$ . The pulley is held in the position shown by a"
+common,q_mex04_assignment_53ea14_2_7,assignment,"### PROBLEM 2.7 Two forces are applied as shown to a hook support. Knowing that the magnitude of $\mathbf{P}$ is 35 N, determine by trigonom"
+common,q_mex04_assignment_53ea14_2_70,assignment,"### PROBLEM 2.70 An 1800-N load $\mathbf{Q}$ is applied to the pulley $C$ , which can roll on the cable $ACB$ . The pulley is held in the po"
+common,q_mex04_assignment_53ea14_2_71,assignment,"### PROBLEM 2.71 Determine (a) the $x$ , $y$ , and $z$ components of the 750-N force, (b) the angles $\theta_x$ , $\theta_y$ , and $\theta_z"
+common,q_mex04_assignment_53ea14_2_72,assignment,"### PROBLEM 2.72 Determine (a) the $x$ , $y$ , and $z$ components of the 900-N force, (b) the angles $\theta_x$ , $\theta_y$ , and $\theta_z"
+common,q_mex04_assignment_53ea14_2_73,assignment,### PROBLEM 2.73 A horizontal circular plate is suspended as shown from three wires that are attached to a support at $D$ and form $30^\circ
+common,q_mex04_assignment_53ea14_2_74,assignment,### PROBLEM 2.74 A horizontal circular plate is suspended as shown from three wires that are attached to a support at $D$ and form $30^\circ
+common,q_mex04_assignment_53ea14_2_75,assignment,### PROBLEM 2.75 A horizontal circular plate is suspended as shown from three wires that are attached to a support at $D$ and form $30^\circ
+common,q_mex04_assignment_53ea14_2_76,assignment,### PROBLEM 2.76 A horizontal circular plate is suspended as shown from three wires that are attached to a support at $D$ and form $30^\circ
+common,q_mex04_assignment_53ea14_2_77,assignment,"### PROBLEM 2.77 The end of the coaxial cable $AE$ is attached to the pole $AB$ , which is strengthened by the guy wires $AC$ and $AD$ . Kno"
+common,q_mex04_assignment_53ea14_2_8,assignment,"### PROBLEM 2.8 For the hook support of Problem 2.1, knowing that the magnitude of $\mathbf{P}$ is 75 N, determine by trigonometry (a) the r"
+common,q_mex04_assignment_53ea14_2_84,assignment,"### PROBLEM 2.84 A force $\mathbf{F}$ of magnitude 230 N acts at the origin of a coordinate system. Knowing that $\theta_x = 32.5^\circ$ , $"
+common,q_mex04_assignment_53ea14_2_85,assignment,"### PROBLEM 2.85 A transmission tower is held by three guy wires anchored by bolts at $B$ , $C$ , and $D$ . If the tension in wire $AB$ is 5"
+common,q_mex04_assignment_53ea14_2_86,assignment,"### PROBLEM 2.86 A transmission tower is held by three guy wires anchored by bolts at $B$ , $C$ , and $D$ . If the tension in wire $AD$ is 3"
+common,q_mex04_assignment_53ea14_2_87,assignment,### PROBLEM 2.87 A frame $ABC$ is supported in part by cable $DBE$ that passes through a frictionless ring at $B$ . Knowing that the tension
+common,q_mex04_assignment_53ea14_2_88,assignment,"### PROBLEM 2.88 For the frame and cable of Problem 2.87, determine the components of the force exerted by the cable on the support at $E$ ."
+common,q_mex04_assignment_53ea14_2_89,assignment,"### PROBLEM 2.89 Knowing that the tension in cable $AB$ is 1425 N, determine the components of the force exerted on the plate at $B$ . #### "
+common,q_mex04_assignment_53ea14_2_9,assignment,"### PROBLEM 2.9 A trolley that moves along a horizontal beam is acted upon by two forces as shown. (a) Knowing that $\alpha = 25^\circ$ , de"
+common,q_mex04_assignment_53ea14_2_90,assignment,"### PROBLEM 2.90 Knowing that the tension in cable $AC$ is 2130 N, determine the components of the force exerted on the plate at $C$ . #### "
+common,q_mex04_assignment_53ea14_2_91,assignment,### PROBLEM 2.91 Find the magnitude and direction of the resultant of the two forces shown knowing that $P = 300$ N and $Q = 400$ N. #### SO
+common,q_mex04_assignment_53ea14_2_92,assignment,### PROBLEM 2.92 Find the magnitude and direction of the resultant of the two forces shown knowing that $P = 400 \text{ N}$ and $Q = 300 \te
+common,q_mex04_assignment_53ea14_2_93,assignment,"### PROBLEM 2.93 Knowing that the tension is 425 lb in cable $AB$ and 510 lb in cable $AC$ , determine the magnitude and direction of the re"
+common,q_mex04_assignment_53ea14_2_94,assignment,"### PROBLEM 2.94 Knowing that the tension is 510 lb in cable $AB$ and 425 lb in cable $AC$ , determine the magnitude and direction of the re"
+common,q_mex04_assignment_53ea14_2_95,assignment,"### PROBLEM 2.95 For the frame of Problem 2.87, determine the magnitude and direction of the resultant of the forces exerted by the cable at"
+common,q_mex04_assignment_53ea14_2_96,assignment,"### PROBLEM 2.96 For the cables of Problem 2.89, knowing that the tension is 1425 N in cable *AB* and 2130 N in cable *AC*, determine the ma"
+common,q_mex04_assignment_53ea14_2_97,assignment,"### PROBLEM 2.97 The end of the coaxial cable $AE$ is attached to the pole $AB$ , which is strengthened by the guy wires $AC$ and $AD$ . Kno"
+common,q_mex04_assignment_53ea14_2_99,assignment,### PROBLEM 2.99 Three cables are used to tether a balloon as shown. Determine the vertical force $\mathbf{P}$ exerted by the balloon at $A$
+common,q_mex04_ese_07a1ea_2_a,pyq,"Replace each loading with an equivalent force-couple system at end A. Present your results in tabular form, specifying the magnitude and dir"
+common,q_mex04_ese_07a1ea_2_b,pyq,"Using the results of part (a), identify which of the loading cases are equivalent? **[3]** -"
+common,q_mex04_ese_07a1ea_2_c,pyq,"Let the pin support be denoted by **P** and the roller support by **Q**, located 0.5 m from ends A and B of the beam, respectively. Hence, t"
+common,q_mex04_ese_07a1ea_3_f,pyq,State whether the bent rod ABCDE is completely/improperly/partially constrained with proper justifications. **[3]** -
+common,q_mex04_ese2024_491f16_1_a,pyq,"(a) **Free Body Diagram (FBD):** Draw a detailed free body diagram for the beam showing all forces, distances, and reactions clearly labeled"
+common,q_mex04_ese2024_491f16_1_b,pyq,(b) **Reactions:** Calculate the magnitudes (in kN) and show directions of reactions at supports A and B. [3] -
+common,q_mex04_ese2024_491f16_1_c,pyq,(c) **Shear Force Diagram (SFD):** Construct the SFD for the entire span of the beam from point A to B. Include coordinates for each charact
+common,q_mex04_ese2024_491f16_1_d,pyq,(d) **Bending Moment Diagram (BMD):** Construct the BMD for the entire span of the beam from point A to B. Include coordinates for each char
+common,q_mex04_ese2024_491f16_1_e,pyq,(e) **Maximum Shear Force and Bending Moment:** Determine the maximum absolute value of the shear force (in kN) and maximum bending moment (
+common,q_mex04_ese2024_491f16_1_f,pyq,(f) **Revised Shear Force Diagram (SFD):** Replace the distributed load from point D to B with a single equivalent force of 50 kN acting at 
+common,q_mex04_ese2024_491f16_2_a,pyq,(a) the **FBD** of link ABC and determine the value of all unknown forces (in kN) due to other links. [2+2] <!-- page 2 --> ###### DEPARTMEN
+common,q_mex04_ese2024_491f16_2_b,pyq,(b) the **maximum value of the average normal stress** (in MPa) in the link connecting points B and D. Indicate whether the stress is in ten
+common,q_mex04_ese2024_491f16_2_c,pyq,(c) the **maximum value of the average normal stress** (in MPa) in the link connecting points C and E. Indicate whether the stress is in ten
+common,q_mex04_ese2024_491f16_2_d,pyq,"(d) the **average shearing stress** (in MPa) in the pin at B, and specify if the pin is under single shear, double shear, or other condition"
+common,q_mex04_ese2024_491f16_2_e,pyq,"(e) the **average bearing stress** (in MPa) at B in member BD, and the **average bearing stress** (in MPa) at B in member ABC, knowing that "
+common,q_mex04_ese2024_491f16_3_a,pyq,(a) the **torque** in shaft AB (in N-m) [3] -
+common,q_mex04_ese2024_491f16_3_b,pyq,(b) the **torque** in shaft CD (in N-m) [3] -
+common,q_mex04_ese2024_491f16_3_c,pyq,(c) the **torque** in shaft EF (in N-m) [3] -
+common,q_mex04_ese2024_491f16_3_d,pyq,(d) the **required diameter** of shaft AB (in mm) [3] -
+common,q_mex04_ese2024_491f16_3_e,pyq,(e) the **required diameter** of shaft CD (in mm) [3] -
+common,q_mex04_ese2024_491f16_3_f,pyq,(f) the **required diameter** of shaft EF (in mm) [3] -
+common,q_mex04_ese2024_491f16_3_g,pyq,(g) the **total angle** by which gear E rotates (in degrees) w.r.t. the fixed support F. [3] -
+common,q_mex04_ese2024_491f16_3_h,pyq,(h) the **total angle** by which gear D rotates (in degrees) w.r.t the fixed support at F. [4] 150 mm E C 150 mm D 60 mm 60 mm B A > **Figur
+common,q_mex04_ese2024_491f16_4_a,pyq,(a) Draw the **FBD** of the bottom plate. [2] -
+common,q_mex04_ese2024_491f16_4_b,pyq,(b) State whether the system is **statically determinate** or **indeterminate**. Justify your answer. [2+2] -
+common,q_mex04_ese2024_491f16_4_c,pyq,"(c) Determine which wire (steel or aluminum) would reach its **limiting strain** first, and why? [2+3] -"
+common,q_mex04_ese2024_491f16_4_d,pyq,"(d) Based on the results from part (c), calculate the value of **strain** in both types of wires. [3+3] -"
+common,q_mex04_ese2024_491f16_4_e,pyq,(e) Determine the corresponding value of **force** (in N) in each type of wire. [3+3] -
+common,q_mex04_ese2024_491f16_4_f,pyq,(f) Determine the corresponding **maximum load P** (in N) that can be safely exerted on the plate. [2] \*\*\*\*\*END\*\*\*\*\*
+common,q_mex04_ese2024_e8dd3c_1_a,pyq,"(a) **Free Body Diagram (FBD):** Draw a detailed free body diagram for the beam showing all forces, distances, and reactions clearly labeled"
+common,q_mex04_ese2024_e8dd3c_1_b,pyq,(b) **Reactions:** Calculate the magnitudes (in kN) and show directions of reactions at supports A and B. [3] -
+common,q_mex04_ese2024_e8dd3c_1_c,pyq,(c) **Shear Force Diagram (SFD):** Construct the SFD for the entire span of the beam from point A to B. Include coordinates for each charact
+common,q_mex04_ese2024_e8dd3c_1_d,pyq,(d) **Bending Moment Diagram (BMD):** Construct the BMD for the entire span of the beam from point A to B. Include coordinates for each char
+common,q_mex04_ese2024_e8dd3c_1_e,pyq,(e) **Maximum Shear Force and Bending Moment:** Determine the maximum absolute value of the shear force (in kN) and maximum bending moment (
+common,q_mex04_ese2024_e8dd3c_1_f,pyq,(f) **Revised Shear Force Diagram (SFD):** Replace the distributed load from point D to B with a single equivalent force of 50 kN acting at 
+common,q_mex04_ese2024_e8dd3c_2_a,pyq,(a) the **FBD** of link ABC and determine the value of all unknown forces (in kN) due to other links. [2+2] <!-- page 2 --> # DEPARTMENT OF 
+common,q_mex04_ese2024_e8dd3c_2_b,pyq,(b) the **maximum value of the average normal stress** (in MPa) in the link connecting points B and D. Indicate whether the stress is in ten
+common,q_mex04_ese2024_e8dd3c_2_c,pyq,(c) the **maximum value of the average normal stress** (in MPa) in the link connecting points C and E. Indicate whether the stress is in ten
+common,q_mex04_ese2024_e8dd3c_2_d,pyq,"(d) the **average shearing stress** (in MPa) in the pin at B, and specify if the pin is under single shear, double shear, or other condition"
+common,q_mex04_ese2024_e8dd3c_2_e,pyq,"(e) the **average bearing stress** (in MPa) at B in member BD, and the **average bearing stress** (in MPa) at B in member ABC, knowing that "
+common,q_mex04_ese2024_e8dd3c_3_a,pyq,(a) the **torque** in shaft AB (in N-m) [3] -
+common,q_mex04_ese2024_e8dd3c_3_b,pyq,(b) the **torque** in shaft CD (in N-m) [3] -
+common,q_mex04_ese2024_e8dd3c_3_c,pyq,(c) the **torque** in shaft EF (in N-m) [3] -
+common,q_mex04_ese2024_e8dd3c_3_d,pyq,(d) the **required diameter** of shaft AB (in mm) [3] -
+common,q_mex04_ese2024_e8dd3c_3_e,pyq,(e) the **required diameter** of shaft CD (in mm) [3] -
+common,q_mex04_ese2024_e8dd3c_3_f,pyq,(f) the **required diameter** of shaft EF (in mm) [3] -
+common,q_mex04_ese2024_e8dd3c_3_g,pyq,(g) the **total angle** by which gear E rotates (in degrees) w.r.t. the fixed support F. [3] -
+common,q_mex04_ese2024_e8dd3c_3_h,pyq,(h) the **total angle** by which gear D rotates (in degrees) w.r.t the fixed support at F. [4] 150 mm E C 150 mm D 60 mm 60 mm B A > **Figur
+common,q_mex04_ese2024_e8dd3c_4_a,pyq,(a) Draw the **FBD** of the bottom plate. [2] -
+common,q_mex04_ese2024_e8dd3c_4_b,pyq,(b) State whether the system is **statically determinate** or **indeterminate**. Justify your answer. [2+2] -
+common,q_mex04_ese2024_e8dd3c_4_c,pyq,"(c) Determine which wire (steel or aluminum) would reach its **limiting strain** first, and why? [2+3] -"
+common,q_mex04_ese2024_e8dd3c_4_d,pyq,"(d) Based on the results from part (c), calculate the value of **strain** in both types of wires. [3+3] -"
+common,q_mex04_ese2024_e8dd3c_4_e,pyq,(e) Determine the corresponding value of **force** (in N) in each type of wire. [3+3] -
+common,q_mex04_ese2024_e8dd3c_4_f,pyq,(f) Determine the corresponding **maximum load P** (in N) that can be safely exerted on the plate. [2] \*\*\*\*\*END\*\*\*\*\*
+common,q_mex04_ese2025_75ac63_1_a,pyq,"Using direct integration, determine the moment of inertia about the x-axis ( $I_x$ ). [3] - Using direct integration,"
+common,q_mex04_ese2025_75ac63_1_b,pyq,determine the moment of inertia about the y-axis ( $I_y$ ). [3] -
+common,q_mex04_ese2025_75ac63_1_c,pyq,"Using direct integration, determine the product of inertia about the x and y axes ( $I_{xy}$ ). [3] Now, consider the case where $a = 2$ m a"
+common,q_mex04_ese2025_75ac63_1_d,pyq,The maximum value (in $\text{m}^4$ ) of the product of inertia. [1+1] -
+common,q_mex04_ese2025_75ac63_1_e,pyq,"The orientation (in $^\circ$ ) of the principal axes ( $\theta_m$ ) of the shaded area about O. Additionally, provide a separate diagram of "
+common,q_mex04_ese2025_75ac63_1_f,pyq,"Based on plot of the principal axes in part (e), identify which of the principal axes, Oa or Ob, is associated with the maximum principal mo"
+common,q_mex04_ese2025_75ac63_1_g,pyq,The moments of inertia ( $I'_x$ and $I'_y$ ) and product of inertia ( $I'_{xy}$ ) with respect to the new axes obtained by rotating the x an
+common,q_mex04_ese2025_75ac63_2_a,pyq,Draw the FBD of link ABC and determine all the unknown forces (in kN) acting on it. [2+2] -
+common,q_mex04_ese2025_75ac63_2_b,pyq,The maximum value of average normal stress (in MPa) in the link connecting point B and D. Indicate the state of stress in member BD. [4+1] -
+common,q_mex04_ese2025_75ac63_2_c,pyq,"The average shearing stress (in MPa) in the pin at A, specify whether the pin is under single shear, double shear, or other conditions. [4+1"
+common,q_mex04_ese2025_75ac63_2_d,pyq,"The average shearing stress (in MPa) in the pin at B, specify whether the pin is under single shear, double shear, or other conditions. [4+1"
+common,q_mex04_ese2025_75ac63_2_e,pyq,The average bearing stress (in MPa) in the bracket at A. [3] -
+common,q_mex04_ese2025_75ac63_2_f,pyq,The average bearing stress (in MPa) in the bracket at D. [3] $y$ $x'$ $y'$ $y = kx^2$ $b$ $\theta$ $O$ $x$ $a$ > **Figure:** A Cartesian coo
+common,q_mex04_ese2025_75ac63_3_a,pyq,Draw the FBD of the rigid bar CDE. [2] -
+common,q_mex04_ese2025_75ac63_3_b,pyq,"Determine whether the unknown forces/reactions in the FBD are statically determinate. Justify your answer. [2] Subsequently, the temperature"
+common,q_mex04_ese2025_75ac63_3_c,pyq,"Calculate the free thermal elongation of the brass cylinder (in m) BD due to the temperature rise, assuming it is not constrained by the gro"
+common,q_mex04_ese2025_75ac63_3_d,pyq,"Based on your result from part (c), draw a schematic/diagram to illustrate how you would apply the *method of superposition* to analyze the "
+common,q_mex04_ese2025_75ac63_3_e,pyq,"Using the strategy outlined in (d), determine the reactions $R_A$ at A and $R_B$ at B (in kN) due to the ground. [4] -"
+common,q_mex04_ese2025_75ac63_3_f,pyq,Calculate the net change in length (in m) of both members BD and AC. Use a positive sign (+) for elongation and a negative sign (-) for comp
+common,q_mex04_ese2025_75ac63_4_a,pyq,"Draw the free-body diagrams (FBDs) of shafts AB and CD, indicating the reaction torques at the supports A as $T_A$ and at D as $T_D$ . [2] -"
+common,q_mex04_ese2025_75ac63_4_b,pyq,Are the reactions torques $T_A$ and $T_D$ statically determinate? Justify your answer. [2] Considering that the bolts are slightly undersize
+common,q_mex04_ese2025_75ac63_4_c,pyq,"Determine the maximum value of torque $T$ (in N·m) that can be applied at flange C without causing any twist in shaft AB. [3] - Now, suppose"
+common,q_mex04_ese2025_75ac63_4_d,pyq,"Determine the total twist $\phi_{C/D}$ (in °) at C w.r.t. fixed support D, under the new torque $T_{new}$ ? [3] -"
+common,q_mex04_ese2025_75ac63_4_e,pyq,"Determine the total twist $\phi_{B/A}$ (in °) at B w.r.t. fixed support A, due to torque $T_{new}$ ? [3] -"
+common,q_mex04_ese2025_75ac63_4_f,pyq,Calculate the reaction torques $T_A$ and $T_D$ (in N·m) due to the applied torque $T_{new}$ ? [4] -
+common,q_mex04_ese2025_75ac63_4_g,pyq,"Determine the value of maximum shearing stresses (in MPa), $\tau_{AB}$ in shaft AB, and $\tau_{CD}$ in CD. [4] - Now if the same torque $T_{"
+common,q_mex04_ese2025_75ac63_4_h,pyq,Determine the new values of torques $T_A$ and $T_D$ (in N·m) due to $T_{new}$ at B? [4] -
+common,q_mex04_ese2025_75ac63_4_i,pyq,"From the perspective of the rotational safety of the entire system, which loading scenario is better: applying $T_{new}$ at flange C or at f"
+common,q_mex04_ese2025_db20cc_1_a,pyq,"(a) Free Body Diagram (FBD): Draw a detailed free-body diagram for the beam showing all forces, distances, and reactions clearly labeled. [3"
+common,q_mex04_ese2025_db20cc_1_b,pyq,(b) Reactions: Calculate the magnitudes (in kN) and show directions of reactions at supports C and B. [3] -
+common,q_mex04_ese2025_db20cc_1_c,pyq,(c) Shear Force Diagram (SFD): Construct the SFD for the entire span of the beam from point A to B. Include coordinates for each characteris
+common,q_mex04_ese2025_db20cc_1_d,pyq,(d) Bending Moment Diagram (BMD): Construct the BMD for the entire span of the beam from point A to B. Include coordinates for each characte
+common,q_mex04_ese2025_db20cc_1_e,pyq,(e) Maximum Shear Force and Bending Moment: Determine the maximum absolute value of the shear force (in kN) and maximum bending moment (in k
+common,q_mex04_ese2025_db20cc_1_f,pyq,(f) Revised Shear Force Diagram (SFD): Replace the distributed load from A to C with a single equivalent force acting at the appropriate poi
+common,q_mex04_ese2025_db20cc_2_a,pyq,"(a) Free Body Diagram (FBD): Draw a detailed free-body diagram for the entire assembly/structure as one showing all applied forces, dimensio"
+common,q_mex04_ese2025_db20cc_2_b,pyq,"(b) Free Body Diagram (FBD): Draw the corresponding free-body diagrams for the individual rigid members ABC and DB, showing all applied forc"
+common,q_mex04_ese2025_db20cc_2_c,pyq,"(c) Member Forces: Using appropriate equilibrium equations, determine the internal axial force in link BD and the reaction forces transmitte"
+common,q_mex04_ese2025_db20cc_2_d,pyq,"(d) Pin Shear Stress Type: For each pin B, C, and D, determine the type of shear (single, double or else) experienced. [3] -"
+common,q_mex04_ese2025_db20cc_2_e,pyq,"(e) Pin Shear Stress Analysis: Given that the pin at C has a 6-mm diameter and the pins at B and D have 10-mm diameters, compute the average"
+common,q_mex04_ese2025_db20cc_2_f,pyq,"(f) Normal Stress in Link BD: Using the given cross-section of link BD (18-mm width and 6-mm thickness), calculate the average normal stress"
+common,q_mex04_ese2025_db20cc_2_g,pyq,(g) Allowable Stress and Failure Check: The ultimate shearing stress at all pins is 150 MPa and the ultimate normal stress in link BD is 400
+common,q_mex04_ese2025_db20cc_3_a,pyq,Draw the FBD of the portion AB of the rod. Specify the magnitude of the torque experienced by AB. [2] -
+common,q_mex04_ese2025_db20cc_3_b,pyq,Draw the FBD of the portion BC of the rod. Specify the magnitude of the torque experienced by BC. [2] -
+common,q_mex04_ese2025_db20cc_3_c,pyq,Draw the FBD of the portion CD of the rod. Specify the magnitude of the torque experienced by CD. [2] -
+common,q_mex04_ese2025_db20cc_3_d,pyq,Determine the angle of twist $\phi_{A/B}$ (in $^\circ$ ) and shearing stress $\tau_{AB}$ (in MPa) in the rod AB. [2] -
+common,q_mex04_ese2025_db20cc_3_e,pyq,Determine the angle of twist $\phi_{C/D}$ (in $^\circ$ ) and the maximum shearing stress $\tau_{CD}$ (in MPa) in the rod CD. [2] -
+common,q_mex04_ese2025_db20cc_3_f,pyq,Determine the angle of twist $\phi_{A/D}$ (in $^\circ$ ) of the end A with respect to the fixed support at D. [3] -
+common,q_mex04_ese2025_db20cc_3_g,pyq,"Now, assume that the 800 N-m torque is replaced by a fixed support at A. - Draw the FBD of the portion AB of the rod. Specify the magnitude "
+common,q_mex04_ese2025_db20cc_3_h,pyq,Determine the magnitude of the resisting/reaction torque $T_A'$ (in N-m) at the fixed support A. [3] -
+common,q_mex04_ese2025_db20cc_3_i,pyq,Determine the magnitude of the resisting/reaction torque $T_D'$ (in N-m) at the fixed support D. [3] 60 mm $T_B = 1600\text{ N} \cdot \text{
+common,q_mex04_ese2025_db20cc_4_a,pyq,"Using direct integration, determine the moment of inertia $I_x$ of the shaded area about x-axis in terms of a and b. [3] -"
+common,q_mex04_ese2025_db20cc_4_b,pyq,"Using direct integration, determine the moment of inertia $I_y$ of the shaded area about y-axis in terms of a and b. [3] -"
+common,q_mex04_ese2025_db20cc_4_c,pyq,"Using direct integration, determine the product of inertia $I_{xy}$ of the shaded area in terms of a and b. [3] - Now, consider the case whe"
+common,q_mex04_ese2025_db20cc_4_d,pyq,The maximum value (in $\text{m}^4$ ) of the product of inertia $(I_{xy})_{max}$ . [2] -
+common,q_mex04_ese2025_db20cc_4_e,pyq,"The orientation (in $^\circ$ ) of the principal axes ( $\theta_m$ ) of the shaded area about O. Additionally, provide a separate diagram of "
+common,q_mex04_ese2025_db20cc_4_f,pyq,"Based on the plot of the principal axes in part (e), identify which of the principal axes, Oa or Ob, is associated with the maximum principa"
+common,q_mex04_ese2025_db20cc_4_g,pyq,Find the maximum and minimum principal moment of inertia (in $\text{m}^4$ ). [2] -
+common,q_mex04_ese2025_db20cc_4_h,pyq,Find the moments of inertia ( $I_{x'}$ and $I_{y'}$ ) and product of inertia ( $I_{x'y'}$ ) (in $\text{m}^4$ ) with respect to the new axes 
+common,q_mex04_ese2026_6f28c4_1_a_i,pyq,i. Draw the free body diagram (FBD) of block A. [3] -
+common,q_mex04_ese2026_6f28c4_1_a_ii,pyq,ii. Draw the FBD of wedge B. [3] -
+common,q_mex04_ese2026_6f28c4_1_a_iii,pyq,iii. Determine the magnitude of **P** (in kN) [4] - (b) If it is required to determine the minimum force **P** for which the system remains 
+common,q_mex04_ese2026_6f28c4_1_b_i,pyq,"i. Draw the modified FBDs of block A and wedge B, clearly indicating the direction of friction forces. [3] -"
+common,q_mex04_ese2026_6f28c4_1_b_ii,pyq,"ii. Determine the the magnitude of **P** (in kN) [3] - (c) Now assume that **P** = 0 kN, and angle $\theta$ is unknown: -"
+common,q_mex04_ese2026_6f28c4_1_c_i,pyq,i. Draw the modified FBDs of block A and wedge B at which impending sliding occurs. [3] -
+common,q_mex04_ese2026_6f28c4_1_c_ii,pyq,ii. Determine the angle $\theta$ (in $^\circ$ ) at which impending sliding occurs. [3] -
+common,q_mex04_ese2026_6f28c4_1_c_iii,pyq,iii. The corresponding net/resultant force (in kN) exerted by the vertical wall on block A. [3] 13 kN A B N $\theta$ P > **Figure:** A block
+common,q_mex04_ese2026_6f28c4_2_a,pyq,(a) The free body diagram (FBD) of disk. [2] -
+common,q_mex04_ese2026_6f28c4_2_b,pyq,(b) The free body diagram (FBD) of the steel shaft. [2] -
+common,q_mex04_ese2026_6f28c4_2_c,pyq,(c) The free body diagram (FBD) of the aluminum tube. [2] -
+common,q_mex04_ese2026_6f28c4_2_d,pyq,"(d) Estimate the polar moment of inertias $J_1$ and $J_2$ (in $\text{m}^2$ ) of the tube and the shaft, respectively. [2] -"
+common,q_mex04_ese2026_6f28c4_2_e,pyq,"(e) Considering that the angular deformation in the tube and shaft will be equal since the disk is rigid, estimate the relation between torq"
+common,q_mex04_ese2026_6f28c4_2_f,pyq,"(f) If the allowable shear stresses are 120 MPa in the steel shaft and 70 MPa in the aluminum tube, determine the maximum torque $T_0$ (in k"
+common,q_mex04_ese2026_6f28c4_3,pyq,"3. Draw a detailed free-body diagram (FBD), clearly indicating all applied forces, dimensions, and support reactions for the entire structur"
+common,q_mex04_ese2026_6f28c4_4_a,pyq,"Draw a detailed free-body diagram for the entire assembly/structure as one unit, showing applied forces, reactions at A, D, and dimensions, "
+common,q_mex04_ese2026_6f28c4_4_b,pyq,"Draw individual free-body diagrams for the members ABC, and BD, showing all forces, reactions, and dimensions, as applicable. [4] - Forces o"
+common,q_mex04_ese2026_6f28c4_4_c,pyq,"Using appropriate equilibrium equations, determine the internal axial forces in links BD ( $F_{BD}$ ) and the reaction forces at A ( $R_A$ )"
+common,q_mex04_ese2026_6f28c4_4_d,pyq,"Load calculation considering Shearing of Pin:** It is given that an 8 mm diameter pin is used at A, and 12 mm diameter pins are used at B an"
+common,q_mex04_ese2026_6f28c4_4_e,pyq,Load calculation considering Normal stress of Links:** Noting the cross-section of each link joining B and D (each link of 20 mm width and 8
+common,q_mex04_ese2026_6f28c4_4_f,pyq,"From results of parts (d) and (e), determine overall allowable load P (in kN) for the entire assembly. [1] a. P d d C B w 45° A Surfaces at "
+common,q_mex04_ese2026_6f28c4_5_a,pyq,Estimate the average normal longitudinal stress ( $\sigma_y$ ) (in MPa) developed in the gage region. What is your comment on the other stre
+common,q_mex04_ese2026_6f28c4_5_b,pyq,"Write the general expressions for normal strain components ( $\epsilon_x, \epsilon_y, \epsilon_z$ ) in terms of the stress components $\sigm"
+common,q_mex04_ese2026_6f28c4_5_c,pyq,"From these expressions (of part b), calculate normal strains ( $\epsilon_x, \epsilon_y, \epsilon_z$ ) in the gage region. [3] - From the res"
+common,q_mex04_ese2026_6f28c4_5_d_i,pyq,change in length ( $\delta$ ) (in mm) at gage region AB. Mention increase or decrease in length. [2] -
+common,q_mex04_ese2026_6f28c4_5_d_ii,pyq,change in width ( $\delta_w$ ) (in mm) at gage region AB. Mention increase or decrease in width. [2] -
+common,q_mex04_ese2026_6f28c4_5_d_iii,pyq,change in thickness ( $\delta_t$ ) (in mm) at gage region AB. Mention increase or decrease in thickness. [2] -
+common,q_mex04_ese2026_6f28c4_5_d_iv,pyq,change in cross-sectional area ( $\Delta A$ ) (in mm<sup>2</sup>) of gage region AB. Mention increase/decrease in area. [4] -----END-----
+common,q_mex04_ese2026_d5568e_2_a,pyq,The free body diagram (FBD) of disk. [2] -
+common,q_mex04_ese2026_d5568e_2_b,pyq,The free body diagram (FBD) of the steel shaft. [2] -
+common,q_mex04_ese2026_d5568e_2_c,pyq,The free body diagram (FBD) of the aluminum tube. [2] -
+common,q_mex04_ese2026_d5568e_2_d,pyq,"Estimate the polar moment of inertias $J_1$ and $J_2$ (in $\text{m}^4$ ) of the tube and the shaft, respectively. [2] -"
+common,q_mex04_ese2026_d5568e_2_e,pyq,"Considering that the angular deformation in the tube and shaft will be equal since the disk is rigid, estimate the relation between torques "
+common,q_mex04_ese2026_d5568e_2_f,pyq,"If the allowable shear stresses are 120 MPa in the steel shaft and 70 MPa in the aluminum tube, determine the maximum torque $T_0$ (in kN-m)"
+common,q_mex04_ese2026_d5568e_5_a,pyq,Estimate the average normal longitudinal stress ( $\sigma_x$ ) (in MPa) developed in the gage region. What is your comment on the other stre
+common,q_mex04_ese2026_d5568e_5_b,pyq,"Write the general expressions for normal strain components ( $\epsilon_x, \epsilon_y, \epsilon_z$ ) in terms of the stress components ( $\si"
+common,q_mex04_ese2026_d5568e_5_c,pyq,"From these expressions (of part b), calculate normal strains ( $\epsilon_x, \epsilon_y, \epsilon_z$ ) in the gage region. [3] -"
+common,q_mex04_ese2026_d5568e_5_d,pyq,"From the results of part (c), calculate the - change in length ( $\delta_l$ ) (in mm) at gage region AB. Mention increase or decrease in len"
+common,q_mex04_mse2024_0e5dc6_1_a,pyq,(a) Determine the **unit vector** pointing from point *B* to *D*. [3] -
+common,q_mex04_mse2024_0e5dc6_1_b,pyq,(b) Determine the **vector form of force** exerted by the cable *BD* at point *B*. [3] -
+common,q_mex04_mse2024_0e5dc6_1_c,pyq,(c) Determine the **vector form of moment about origin *O*** of force exerted by the cable *BD* at *B*. [3] -
+common,q_mex04_mse2024_0e5dc6_1_d,pyq,(d) Determine the **perpendicular distance** between the origin *O* and the cable *BD*. [3] -
+common,q_mex04_mse2024_0e5dc6_1_e,pyq,(e) Replace the force exerted by the cable *BD* at *B* with an equivalent force-couple system at *O*. - i. Identify the **components of this
+common,q_mex04_mse2024_0e5dc6_1_f,pyq,(f) What should be the **magnitude of tension** (in kN) in cable BE such that the y-component of moment about origin *O* of the resultant of
+common,q_mex04_mse2024_0e5dc6_2_a,pyq,(a) Locate the x-coordinate (in mm) of the **centroid of the perimeter** of this plane area. [3] -
+common,q_mex04_mse2024_0e5dc6_2_b,pyq,(b) Locate the y-coordinate (in mm) of the **centroid of the perimeter** of this plane area. [3] -
+common,q_mex04_mse2024_0e5dc6_2_c,pyq,(c) Locate the x-coordinate (in mm) of the **centroid of this plane area**. [3] -
+common,q_mex04_mse2024_0e5dc6_2_d,pyq,(d) Locate the y-coordinate (in mm) of the **centroid of this plane area**. [3] -
+common,q_mex04_mse2024_0e5dc6_2_e,pyq,(e) Determine **outer surface area** (in mm<sup>2</sup>) of the solid obtained by rotating the area about x-axis. [3] -
+common,q_mex04_mse2024_0e5dc6_2_f,pyq,(f) Determine the **outer surface area** (in mm<sup>2</sup>) of the solid obtained by rotating the area about the line $y = 72$ mm. [3] -
+common,q_mex04_mse2024_0e5dc6_2_g,pyq,(g) Determine the volume (in mm<sup>3</sup>) of the solid obtained by rotating the plane area about x axis. [3] -
+common,q_mex04_mse2024_0e5dc6_2_h,pyq,(h) Determine the equation of a **line parallel to x-axis** about which plane area should be rotated such that the volume of the solid obtai
+common,q_mex04_mse2024_0e5dc6_3_c,pyq,"Illustrate the line of action** of this resultant by **redrawing Fig. 3** in your answer script. Using the axes defined in part (b), determi"
+common,q_mex04_mse2024_0e5dc6_3_f,pyq,"Is it possible to estimate the reactions at K? Provide your answer as YES or NO, along with a proper explanation. [2+2] 340 N 500 N A B 375 "
+common,q_mex04_mse2024_0e5dc6_4_a,pyq,"Is this a **simple truss**? Answer as YES or NO, along with a proper explanation. [1+1] -"
+common,q_mex04_mse2024_0e5dc6_4_b,pyq,Are the reactions **statically determinate**? Explain your answer. [2] -
+common,q_mex04_mse2024_0e5dc6_4_c,pyq,"If your answer to part (b) is YES, estimate the **reactions at supports A and B**. If your answer to part (b) is NO, state **what changes wo"
+common,q_mex04_mse2024_0e5dc6_4_d,pyq,Identify the members that are in **compression**. [3] -
+common,q_mex04_mse2024_0e5dc6_4_e,pyq,Determine the **compressive force** (in kN) in these members. [3] -
+common,q_mex04_mse2024_0e5dc6_4_f,pyq,Identify the members that are in **tension**. [3] -
+common,q_mex04_mse2024_0e5dc6_4_g,pyq,Determine the **tensile force** (in kN) experienced by these members. [3] -
+common,q_mex04_mse2024_0e5dc6_4_h,pyq,"Draw the **Free Body Diagram (FBD)** of pin D, clearly showing the direction and magnitude of all forces acting on it. [2] -"
+common,q_mex04_mse2024_0e5dc6_4_i,pyq,Is it possible to remove any member **without disturbing the equilibrium** of the structure under the current loading conditions? Explain yo
+common,q_mex04_mse2025_698dc7_1_a,pyq,(a) Determine the unit vector pointing from point B to C. [2] -
+common,q_mex04_mse2025_698dc7_1_b,pyq,(b) Determine the vector form of force/tension (in kN) exerted by the cable BC at point B. [2] -
+common,q_mex04_mse2025_698dc7_1_c,pyq,(c) Determine the vector form of moment (in kN-m) about origin A of force exerted by the cable BC at B. [3] -
+common,q_mex04_mse2025_698dc7_1_d,pyq,(d) Determine the perpendicular distance (in m) between the origin A and the cable BC. [3] - (e) Replace the force exerted by the cable BC a
+common,q_mex04_mse2025_698dc7_1_e_i,pyq,i. Identify the components of this equivalent force (in kN) at A along the three-axes. [3] -
+common,q_mex04_mse2025_698dc7_1_e_ii,pyq,ii. Identify the components of this equivalent couple (in kN-m) along the three-axes. [3] -
+common,q_mex04_mse2025_698dc7_1_f,pyq,(f) Draw the FBD of boom AB showing the coordinate axes and dimensions as applicable. [3] -
+common,q_mex04_mse2025_698dc7_1_g,pyq,(g) Estimate the reactions due to the fixed support A. [6] $y$ $4\text{ m}$ $C$ $2.4\text{ m}$ $A$ $z$ $6\text{ m}$ $B$ > **Figure:** A 3D c
+common,q_mex04_mse2025_698dc7_2_a,pyq,(a) Draw the FBD of the gate including the distributed load due to freshwater. Specify the coordinates (in m using the axes shown in Fig. 2)
+common,q_mex04_mse2025_698dc7_2_b,pyq,(b) Calculate the magnitude of the resultant hydrostatic pressure force P (in kN) on inclined face BDE. Estimate its horizontal component $P
+common,q_mex04_mse2025_698dc7_2_c,pyq,(c) Determine the coordinates (in m) of the point on the inclined face BDE from where the line of action of the resultant/equivalent hydrost
+common,q_mex04_mse2025_698dc7_2_d,pyq,(d) Determine the reaction force on the gate due to frictionless support at B (in kN). [5] -
+common,q_mex04_mse2025_698dc7_2_e,pyq,(e) Now assume that the water depth increases to $d_{\text{NEW}}$ due to flooding such that the gate is just about to open (Hint: impending 
+common,q_mex04_mse2025_698dc7_3_a,pyq,(a) Draw the FBD of the frame ABC. [3] -
+common,q_mex04_mse2025_698dc7_3_b,pyq,"(b) Given the tension T in the cable BD is 1300 N, determine the reactions at the fixed support C. [4] -"
+common,q_mex04_mse2025_698dc7_3_c,pyq,"(c) Now assume that the cable BD breaks due to ageing and does not carry any tension, determine the updated reactions offered by the fixed s"
+common,q_mex04_mse2025_698dc7_3_d,pyq,(d) What horizontal force/tension T (in N) should be applied using the broken portion of the cable hanging from B such that the moment $M_C$
+common,q_mex04_mse2025_698dc7_3_e,pyq,(e) At what angle $\theta$ (see Fig. 3) should the tension T be applied using the same broken cable hanging from B such that the reaction fo
+common,q_mex04_mse2025_698dc7_4_a,pyq,"(a) Is this a simple truss? Answer as YES or NO, along with a proper explanation. [1+1.5] -"
+common,q_mex04_mse2025_698dc7_4_b,pyq,(b) Are the reactions statically determinate? Explain your answer. [1+1.5] -
+common,q_mex04_mse2025_698dc7_4_c,pyq,"(c) If your answer to part (b) is YES, estimate the reactions at supports A and I. If your answer to part (b) is NO, state what changes you "
+common,q_mex04_mse2025_698dc7_4_d,pyq,"(d) Draw the FBD of each joint, subsequently estimate the loading (type and magnitude) for all members of the truss shown in Fig. 4 using th"
+common,q_mex04_mse2025_7ff209_1_a,pyq,Draw the free body diagram (FBD) of the ACED following all conventions specified in the class. [+] -
+common,q_mex04_mse2025_7ff209_1_b,pyq,Determine the tension T (in N) in cable ABD when the 120 N force acts vertically downward at E. [+] -
+common,q_mex04_mse2025_7ff209_1_c,pyq,Estimate the reactions at C (in N or N-m as applicable) for this loading. [+] -
+common,q_mex04_mse2025_7ff209_1_d,pyq,"Next, identify the angle (in degrees ° measured from the +x-axis) at which the 120 N force at E must act such that the cable tension T is mi"
+common,q_mex04_mse2025_7ff209_1_e,pyq,"For this minimum-tension case, calculate the corresponding reactions at C (in N or N-m as applicable). [+] -"
+common,q_mex04_mse2025_7ff209_1_f,pyq,"Finally, calculate the reactions at C and tension T in cable when the 120 N force at E acts vertically upward. [5] B D 250 mm 120 N C A E 10"
+common,q_mex04_mse2025_7ff209_2_a,pyq,Draw the FBD of the gate including the distributed load due to freshwater. Specify the coordinates (in m using the axes shown in Fig. 2) of 
+common,q_mex04_mse2025_7ff209_2_b,pyq,Calculate the magnitude of the resultant hydrostatic pressure force P (in kN) on inclined face BDE. Estimate its horizontal component $P_H$ 
+common,q_mex04_mse2025_7ff209_2_c,pyq,Determine the coordinates (in m) of the point on the inclined face BDE from where the line of action of the resultant equivalent hydrostatic
+common,q_mex04_mse2025_7ff209_2_d,pyq,(d) Determine the reaction force on the gate due to the frictionless support at B (in kN). [5] -
+common,q_mex04_mse2025_7ff209_2_e,pyq,(e) Now assume that the water depth increases to $d_{NEW}$ due to flooding such that the gate is just about to open (Hint: impending clockwi
+common,q_mex04_mse2025_7ff209_3_a,pyq,(a) Draw the detailed free-body diagram (FBD) of the whole structure as one unit. [3] -
+common,q_mex04_mse2025_7ff209_3_b,pyq,"(b) Are the support reactions statically determinate or not? If yes, evaluate support reactions at A and E (in N). If not, suggest what chan"
+common,q_mex04_mse2025_7ff209_3_c,pyq,(c) State whether the structure is completely/improperly/partially constrained with proper justifications. [2] -
+common,q_mex04_mse2025_7ff209_3_d,pyq,(d) Specify the names and number of members ( $m$ ) and joints ( $n$ ) in this structure? [2] -
+common,q_mex04_mse2025_7ff209_3_e,pyq,"(e) Dismember the structure into $m$ members and draw the FBD of each member, showing internal/holding forces. Identify the two force member"
+common,q_mex04_mse2025_7ff209_3_f,pyq,"(f) Based-on FBD of each member of the structure drawn in part (e), specify the total number of unknown forces (internal/holding forces) in "
+common,q_mex04_mse2025_7ff209_3_g,pyq,"(g) If answer to part (g) is Yes, determine the magnitude (in N) and direction (sense) of all internal forces acting on all ( $m$ ) members."
+common,q_mex04_mse2025_7ff209_4_b,pyq,(b) **Derive** the generalized expressions for the $\bar{x}_b$ and the $\bar{y}_b$ coordinates of the centroid of the quarter circular area 
+common,q_mex04_mse2026_99c804_1_a,pyq,"(a) Replace each loading case with an equivalent force-couple system at end B. Present your results in tabular form, specifying the magnitud"
+common,q_mex04_mse2026_99c804_1_b,pyq,"(b) Using the results of part (a), identify which of the loading cases are equivalent? [2] -"
+common,q_mex04_mse2026_99c804_1_c,pyq,"(c) Let the pin support be denoted by P and the roller support by Q, located 0.5 m from ends A and B of the beam, respectively. Hence, the d"
+common,q_mex04_mse2026_99c804_1_d,pyq,"(d) For the system defined in (i), replace the current loading (two forces and a couple moment) with a single resultant force $F_{eq}$ . Det"
+common,q_mex04_mse2026_99c804_2_a,pyq,(a) Draw the detailed free-body diagram (FBD) of the rectangular plate showing all applied forces and applicable hinge-reaction components. 
+common,q_mex04_mse2026_99c804_2_b,pyq,"(b) Based on the support constraints specified above, determine whether the system is statically determinate. Answer as Yes or No and briefl"
+common,q_mex04_mse2026_99c804_2_c,pyq,(c) Determine the unit vector $\vec{\lambda}_{CD}$ directed from C to D and the vector form of force $\vec{T}_{CD}$ exerted by the CD portio
+common,q_mex04_mse2026_99c804_2_d,pyq,(d) Determine the unit vector $\vec{\lambda}_{CE}$ directed from C to E and the vector form of force $\vec{T}_{CE}$ exerted by the CE portio
+common,q_mex04_mse2026_99c804_2_e,pyq,(e) Determine the magnitude of tensions $|\vec{T}_{CD}|$ and $|\vec{T}_{CE}|$ (in N). Briefly explain the relationship between the two tensi
+common,q_mex04_mse2026_99c804_2_f,pyq,"(f) Determine the vector form of reactions at hinge A (in N). [3] <!-- page 2 --> ## DEPARTMENT OF MECHANICAL ENGINEERING, [institute] DEPAR"
+common,q_mex04_mse2026_99c804_3_f,pyq,"(f) It is now required that the gate remains closed until the water level reaches the top of the dam E, i.e. $d_{final} = 0.75$ m. If the on"
+common,q_mex04_mse2026_99c804_3_h_2,pyq,"(h) Independently of part (h), suppose that hinge B is capable of exerting an axial thrust, while all other conditions remain as stated in t"
+common,q_mex04_mse2026_99c804_4_a,pyq,(a) Is this a simple truss or not? Explain with proper justifications. [2] -
+common,q_mex04_mse2026_99c804_4_b,pyq,(b) State whether the truss is completely/partially/improperly constrained with proper justifications. [2] -
+common,q_mex04_mse2026_99c804_4_c,pyq,"(c) Are the support reactions statically determinate or not? If YI, draw the free-body diagram (FBD) of the truss and evaluate that changes "
+common,q_mex04_mse2026_99c804_4_d,pyq,(d) Determine the force in each of the 11 members of the truss in kN) using the Method of Joints. State whether each member is in tension (T
+common,q_mex04_mse2026_99c804_4_e,pyq,"(e) Now assume that the roller support at C is replaced with a pin joint, and the member CE is removed from the truss shown in Fig. 4. State"
+common,q_mex04_mse2026_99c804_4_f,pyq,"(f) Going back to the original structure in Fig. 4, if we now remove member (s) under this modified loading conditions. [2] -"
+common,q_mex04_mse2026_99c804_4_g,pyq,"(g) Assuming that the zero-force member(s) identified in part (f) are now removed, draw the FBD of the modified truss and determine the revi"
+common,q_mex04_mse2026_af85dd_2_b,pyq,"- Using the results of part (a), identify which of the loading cases are equivalent? [3]"
+common,q_mex04_mse2026_af85dd_2_c,pyq,"- Let the pin support be denoted by **P** and the roller support by **Q**, located 0.5 m from ends A and B of the beam, respectively. Hence,"
+common,q_mex04_mse2026_b9f5c8_1_a,pyq,"Using the concept of composite areas, represent the shaded planar region as a combination of standard geometric shapes. Draw appropriate sch"
+common,q_mex04_mse2026_b9f5c8_1_b,pyq,"Selecting the origin at **O** and axes along the directions shown in **Fig. 1**, determine the area, $x$ and $y$ coordinates of the centroid"
+common,q_mex04_mse2026_b9f5c8_1_c,pyq,"Using the results of part (b), calculate the coordinates of the centroid ( $\bar{X}$ , $\bar{Y}$ ) of the shaded planar area. Report your an"
+common,q_mex04_mse2026_b9f5c8_1_d,pyq,"If the centroid of the planar area is required to coincide with point E, determine the corresponding value(s) of the ratio $\frac{a}{r}$ [6]"
+common,q_mex04_mse2026_b9f5c8_1_e,pyq,"Now, consider a thin, homogeneous wire bent to form the perimeter of the planar area ABCDEA, where the radius $r = 10$ cm and the side $a = "
+common,q_mex04_mse2026_b9f5c8_1_f,pyq,"Using the results of part (c), estimate the location of the centroid ( $\bar{X}_w$ , $\bar{Y}_w$ ), in cm, of the wireframe ABCDEA thus form"
+common,q_mex04_mse2026_b9f5c8_2_a,pyq,"Replace each loading with an equivalent force-couple system at end A. Present your results in tabular form, specifying the magnitude and dir"
+common,q_mex04_mse2026_b9f5c8_2_b,pyq,"Using the results of part (a), identify which of the loading cases are equivalent? [3] -"
+common,q_mex04_mse2026_b9f5c8_2_c,pyq,"1 is the pin support be denoted by **P** and the roller support by **Q**, located 0.5 m from ends A and B of the beam, respectively. Hence, "
+common,q_mex04_mse2026_b9f5c8_3_a,pyq,"Draw the detailed free-body diagram (FBD) of ABCDE, including the coordinates of all important points (in cm) with origin as defined in the "
+common,q_mex04_mse2026_b9f5c8_3_b,pyq,Estimate the unit vector $\lambda_{DF}$ from D to F [2] -
+common,q_mex04_mse2026_b9f5c8_3_c,pyq,"Calculate the moment $M_{300,A}$ of 300 N load about point A in N·m. Determine the component of moment $M_{300,AE}$ along the axis AE. [4] -"
+common,q_mex04_mse2026_b9f5c8_3_d,pyq,Write and simplify the expression for the tension $T_{DF}$ in N·m. Please note that the only unknown in this expression allowed is the magni
+common,q_mex04_mse2026_b9f5c8_3_e,pyq,Determine the magnitude $|T_{DF}|$ of the tension in the cable DF in N. [6] -
+common,q_mex04_mse2026_b9f5c8_3_f,pyq,State whether the bent rod ABCDE is completely/improperly/partially constrained with proper justification. [3] -
+common,q_mex04_mse2026_b9f5c8_3_g,pyq,Are the reactions at A and **E** statically determinate? Explain your answer. [3] 6) Are the reactions at A and B shown? 5 cm 9 F 7 cm 0 cm 
+common,q_mex04_mse2026_b9f5c8_4_a,pyq,"Is this a simple truss? Answer as YES or NO, along with a proper explanation. [1+1] -"
+common,q_mex04_mse2026_b9f5c8_4_b,pyq,Are the reactions statically determinate? Explain your answer. [1+1] -
+common,q_mex04_mse2026_b9f5c8_4_c,pyq,"If your answer to part (b) is YES, estimate the reactions at supports A and **H**. If your answer to part (b) is NO, state what changes you "
+common,q_mex04_mse2026_b9f5c8_4_d,pyq,Identify the members that are in compression. [3] -
+common,q_mex04_mse2026_b9f5c8_4_e,pyq,Determine the compressive force (in kN) in these members. [3] -
+common,q_mex04_mse2026_b9f5c8_4_f,pyq,Identify the members that are in tension. [3] -
+common,q_mex04_mse2026_b9f5c8_4_g,pyq,Determine the tensile force (in kN) experienced by these members. [3] -
+common,q_mex04_mse2026_b9f5c8_4_h,pyq,"Draw the Free Body Diagram (FBD) of pin D, clearly showing the direction and magnitude of all forces acting on it. [2] -"
+common,q_mex04_mse2026_b9f5c8_4_i,pyq,Is it possible to remove any member without disurbang the equilibrium of the structure under the current loading conditions? Explain your an
+common,q_mex04_mse_489910_3_a,pyq,Draw the FBD of the rigid bar CDE. [2] -
+common,q_mex04_mse_489910_3_b,pyq,"Determine whether the unknown forces/reactions in the FBD are statically determinate. Justify your answer. [2] - Subsequently, the temperatu"
+common,q_mex04_mse_489910_3_d,pyq,"Based on your result from part (c), draw a schematic/diagram to illustrate how you would apply the *method of superposition* to analyze the "
+common,q_mex04_mse_489910_4_a,pyq,"Draw the free-body diagrams (FBDs) of shafts AB and CD, indicating the reaction torques at the supports A as $T_A$ and at D as $T_D$ . [2] -"
+common,q_mex04_mse_489910_4_b,pyq,Are the reactions torques $T_A$ and $T_D$ statically determinate? Justify your answer. [2] - Considering that the bolts are slightly undersi
+common,q_mex04_other_0ab504_1_a,pyq,## ◆ 1(a) Minimum force $P$ to raise block A 1(a)i — FBD of Block A $$\mu = \mu_s = 0.25$$ 3 kN A N₁ F₁ F₂ 45° = θ N₂ > **Figure:** A hand-d
+common,q_mex04_other_0ab504_1_b,pyq,## ◆ 1(b) Minimum $P$ for equilibrium ## 1(b)i — Modified FBDs Motion tendency reverses: - On A: - Wall friction upward - Wedge friction up 
+common,q_mex04_other_0ab504_1_c,pyq,◆ 1(c) Case $P = 0$ 1(c)i — Modified FBDs — EXACTLY SANE AS PART b EXCEPT THAT $P = 0$ 3 kN P F1 F2 N1 N2 > **Figure:** A hand-drawn blue ou
+common,q_mex04_other_0ab504_2_a,pyq,◆ The free body diagram (FBD) of disk - Applied torque: $T_0$ - Resisting torques: - $T_1$ (aluminum tube) - $T_2$ (steel shaft) of disk $T_
+common,q_mex04_other_0ab504_2_b,pyq,◆ The free body diagram (FBD) of the steel shaft 0.5 m T = T\_2 ← FROM FIXED SUPPORT STEEL SHAFT \frac{d\_2}{2} = \delta\_2 = 25\text{mm} T\
+common,q_mex04_other_0ab504_2_c,pyq,◆ The free body diagram (FBD) of the aluminum tube the weld body diagram (2B) of the aluminum tube 0.5 m T = T\_1 ALUMINUM TUBE FROM FIXED S
+common,q_mex04_other_0ab504_3_a,pyq,"Q3) (a) (a) a a Cx B C a 45° y A T x Ay > **Figure:** A hand-drawn structural diagram showing a frame with nodes A, B, and C, dimensioned a,"
+common,q_mex04_other_0ab504_3_b,pyq,"(b) A 12 kN 1.2m C D B Fy Fy 0.6m E F F2 \lambda 0.9m 0.9m 0.3m > **Figure:** A handwritten schematic of a triangular frame with vertices A,"
+common,q_mex04_other_29e6b8_1_a,pyq,"a) Using the concept of composite area, the shaded region is combination of Quarter circle of radius 'r' & square of side 'a' (subtractive)."
+common,q_mex04_other_29e6b8_1_d,pyq,"(d) It is seen by symmetry $X = Y$ . y E x a r > **Figure:** A handwritten sketch of a quarter-plane in the xy-plane with axes x and y, show"
+common,q_mex04_other_29e6b8_2_a,pyq,Case ii) SOLUTION y 300N 200N 3m x A B 400N-m > **Figure:** A handwritten schematic of a horizontal beam of length 3 m supported at points A
+common,q_mex04_other_29e6b8_2_c,pyq,(c) For Case (i) Case (i) y 300 N 200 N A P Q B 400 N-m x 0.5m 2 m 0.5m > **Figure:** A handwritten schematic of a beam fixed at A and suppo
+common,q_mex04_other_29e6b8_3_a,pyq,"(a) FBD WITH ALL FORCES, REACTIONS & COORDINATES Y - COORDINATES OF ALL POINTS MUST BE LISTED - ALL 6 REACTIONS MUST BE SHOWT - T & 300N FOR"
+common,q_mex04_other_29e6b8_3_f,pyq,The bent rod is improperly constrained. [1 MARK] #### Explanation / Justification: The ball-and-socket joint at A provides three reaction co
+common,q_mex04_other_2b738b_1_1,pyq,### PROBLEM 1.1 Two solid cylindrical rods $AB$ and $BC$ are welded together at $B$ and loaded as shown. Knowing that the average normal str
+common,q_mex04_other_2b738b_1_10,pyq,"### PROBLEM 1.10 Three forces, each of magnitude $P = 4 \text{ kN}$ , are applied to the mechanism shown. Determine the cross-sectional area"
+common,q_mex04_other_2b738b_1_11,pyq,"### PROBLEM 1.11 The frame shown consists of *four* wooden members, $ABC$ , $DEF$ , $BE$ , and $CF$ . Knowing that each member has a $2 \tim"
+common,q_mex04_other_2b738b_1_12,pyq,"### PROBLEM 1.12 For the Pratt bridge truss and loading shown, determine the average normal stress in member $BE$ , knowing that the cross-s"
+common,q_mex04_other_2b738b_1_13,pyq,### PROBLEM 1.13 An aircraft tow bar is positioned by means of a single hydraulic cylinder connected by a 25-mm-diameter steel rod to two id
+common,q_mex04_other_2b738b_1_14,pyq,### PROBLEM 1.14 A couple $\mathbf{M}$ of magnitude $1500 \text{ N} \cdot \text{m}$ is applied to the crank of an engine. For the position s
+common,q_mex04_other_2b738b_1_15,pyq,"reached 8 kN, the wooden specimen shown failed in shear along the surface indicated by the dashed line. Determine the average shearing stres"
+common,q_mex04_other_2b738b_1_16,pyq,"The wooden members $A$ and $B$ are to be joined by plywood splice plates, that will be fully glued on the surfaces in contact. As part of th"
+common,q_mex04_other_2b738b_1_17,pyq,is applied to a steel rod supported as shown by an aluminum plate into which a 0.6-in.-diameter hole has been drilled. Knowing that the shea
+common,q_mex04_other_2b738b_1_18,pyq,"### PROBLEM 1.18 Two wooden planks, each 22 mm thick and 160 mm wide, are joined by the glued mortise joint shown. Knowing that the joint wi"
+common,q_mex04_other_2b738b_1_19,pyq,applied to a steel rod is distributed to a timber support by an annular washer. The diameter of the rod is 22 mm and the inner diameter of t
+common,q_mex04_other_2b738b_1_2,pyq,### PROBLEM 1.2 Two solid cylindrical rods $AB$ and $BC$ are welded together at $B$ and loaded as shown. Knowing that $d_1 = 50$ mm and $d_2
+common,q_mex04_other_2b738b_1_20,pyq,### PROBLEM 1.20 The axial force in the column supporting the timber beam shown is $P = 20$ kips. Determine the smallest allowable length $L
+common,q_mex04_other_2b738b_1_21,pyq,distributed to a concrete foundation by a square plate as shown. Knowing that the average normal stress in the column must not exceed 30 ksi
+common,q_mex04_other_2b738b_1_22,pyq,### PROBLEM 1.22 A 40-kN axial load is applied to a short wooden post that is supported by a concrete footing resting on undisturbed soil. D
+common,q_mex04_other_2b738b_1_23,pyq,"is fitted to a round hole near end $C$ of the wooden member $CD$ . For the loading shown, determine (a) the maximum average normal stress in"
+common,q_mex04_other_2b738b_1_24,pyq,"the smallest allowable diameter of the pin at $B$ if the average shearing stress in the pin is not to exceed 120 MPa, (b) the corresponding "
+common,q_mex04_other_2b738b_1_25,pyq,"Determine the largest load $P$ which may be applied at $A$ when $\theta = 60^\circ$ , knowing that the average shearing stress in the 10-mm-"
+common,q_mex04_other_2b738b_1_26,pyq,"is used to support the end of a horizontal beam. Knowing that the average normal stress in the link is $-140$ MPa, and that the average shea"
+common,q_mex04_other_2b738b_1_27,pyq,"### PROBLEM 1.27 For the assembly and loading of Prob. 1.7, determine (a) the average shearing stress in the pin at $B$ , (b) the average be"
+common,q_mex04_other_2b738b_1_28,pyq,"The hydraulic cylinder $CF$ , which partially controls the position of rod $DE$ , has been locked in the position shown. Member $BD$ is $\fr"
+common,q_mex04_other_2b738b_1_29,pyq,The 1.4-kip load **P** is supported by two wooden members of uniform cross section that are joined by the simple glued scarf splice shown. D
+common,q_mex04_other_2b738b_1_3,pyq,### PROBLEM 1.3 Two solid cylindrical rods $AB$ and $BC$ are welded together at $B$ and loaded as shown. Determine the magnitude of the forc
+common,q_mex04_other_2b738b_1_30,pyq,### PROBLEM 1.30 Two wooden members of uniform cross section are joined by the simple scarf splice shown. Knowing that the maximum allowable
+common,q_mex04_other_2b738b_1_31,pyq,### PROBLEM 1.31 Two wooden members of uniform rectangular cross section are joined by the simple glued scarf splice shown. Knowing that $P 
+common,q_mex04_other_2b738b_1_32,pyq,### PROBLEM 1.32 Two wooden members of uniform rectangular cross section are joined by the simple glued scarf splice shown. Knowing that the
+common,q_mex04_other_2b738b_1_33,pyq,Knowing that the maximum allowable normal and shearing stresses in the directions respectively normal and tangential to the weld are $\sigma
+common,q_mex04_other_2b738b_1_34,pyq,"Knowing that a 66 kip axial force **P** is applied to the pipe, determine the normal and shearing stresses in directions respectively normal"
+common,q_mex04_other_2b738b_1_35,pyq,"### PROBLEM 1.35 A 1060-kN load **P** is applied to the granite block shown. Determine the resulting maximum value of (a) the normal stress,"
+common,q_mex04_other_2b738b_1_36,pyq,### PROBLEM 1.36 A centric load $\mathbf{P}$ is applied to the granite block shown. Knowing that the resulting maximum value of the shearing
+common,q_mex04_other_2b738b_1_37,pyq,"is 6 mm thick, has a width $w = 25$ mm, and is made of a steel with a 480-MPa ultimate strength in tension. What was the safety factor used "
+common,q_mex04_other_2b738b_1_38,pyq,is 6 mm thick and is made of a steel with a 450-MPa ultimate strength in tension. What should be its width $w$ if the structure shown is bei
+common,q_mex04_other_2b738b_1_39,pyq,made of the same material as rods $AC$ and $AD$ in the truss shown was tested to failure and an ultimate load of 29 kips was recorded. Using
+common,q_mex04_other_2b738b_1_4,pyq,"In Prob. 1.3, knowing that $P = 40$ kips, determine the average normal stress at the midsection of (a) rod $AB$ , (b) rod $BC$ . **PROBLEM 1"
+common,q_mex04_other_2b738b_1_40,pyq,"### PROBLEM 1.40 In the truss shown, members $AC$ and $AD$ consist of rods made of the same metal alloy. Knowing that $AC$ is of 1-in. diame"
+common,q_mex04_other_2b738b_1_41,pyq,is to be made of a steel for which the ultimate normal stress is 450 MPa. Determine the cross-sectional area for $AB$ for which the factor o
+common,q_mex04_other_2b738b_1_42,pyq,### PROBLEM 1.42 A steel loop $ABCD$ of length 1.2 m and of 10-mm diameter is placed as shown around a 24-mm-diameter aluminum rod $AC$ . Ca
+common,q_mex04_other_2b738b_1_43,pyq,"### PROBLEM 1.43 Two wooden members shown, which support a 3.6 kip load, are joined by plywood splices fully glued on the surfaces in contac"
+common,q_mex04_other_2b738b_1_44,pyq,"### PROBLEM 1.44 Two plates, each $\frac{1}{8}$ in. thick, are used to splice a plastic strip as shown. Knowing that the ultimate shearing s"
+common,q_mex04_other_2b738b_1_45,pyq,### PROBLEM 1.45 A load $\mathbf{P}$ is supported as shown by a steel pin that has been inserted in a short wooden member hanging from the c
+common,q_mex04_other_2b738b_1_46,pyq,"### PROBLEM 1.46 For the support of Prob. 1.45, knowing that the diameter of the pin is $d = 16$ mm and that the magnitude of the load is $P"
+common,q_mex04_other_2b738b_1_47,pyq,### PROBLEM 1.47 Three steel bolts are to be used to attach the steel plate shown to a wooden beam. Knowing that the plate will support a 11
+common,q_mex04_other_2b738b_1_48,pyq,### PROBLEM 1.48 Three 18-mm-diameter steel bolts are to be used to attach the steel plate shown to a wooden beam. Knowing that the plate wi
+common,q_mex04_other_2b738b_1_49,pyq,### PROBLEM 1.49 A steel plate $\frac{5}{16}$ in. thick is embedded in a horizontal concrete slab and is used to anchor a high-strength vert
+common,q_mex04_other_2b738b_1_5,pyq,### PROBLEM 1.5 Two steel plates are to be held together by means of 16-mm-diameter high-strength steel bolts fitting snugly inside cylindri
+common,q_mex04_other_2b738b_1_50,pyq,"### PROBLEM 1.50 Determine the factor of safety for the cable anchor in Prob. 1.49 when $P = 3$ kips, knowing that $a = 2$ in. and $b = 7.5$"
+common,q_mex04_other_2b738b_1_51,pyq,"### PROBLEM 1.51 In the steel structure shown, a 6-mm-diameter pin is used at $C$ and 10-mm-diameter pins are used at $B$ and $D$ . The ulti"
+common,q_mex04_other_2b738b_1_52,pyq,"### PROBLEM 1.52 Solve Prob. 1.51, assuming that the structure has been redesigned to use 12-mm-diameter pins at $B$ and $D$ and no other ch"
+common,q_mex04_other_2b738b_1_53,pyq,### PROBLEM 1.53 Each of the two vertical links $CF$ connecting the two horizontal members $AD$ and $EG$ has a uniform rectangular cross sec
+common,q_mex04_other_2b738b_1_54,pyq,"### PROBLEM 1.54 Solve Prob. 1.53, assuming that the pins at $C$ and $F$ have been replaced by pins with a $\frac{3}{4}$ -in. diameter. **PR"
+common,q_mex04_other_2b738b_1_55,pyq,"### PROBLEM 1.55 In the structure shown, an 8-mm-diameter pin is used at $A$ , and 12-mm-diameter pins are used at $B$ and $D$ . Knowing tha"
+common,q_mex04_other_2b738b_1_56,pyq,"### PROBLEM 1.56 In an alternative design for the structure of Prob. 1.55, a pin of 10-mm-diameter is to be used at $A$ . Assuming that all "
+common,q_mex04_other_2b738b_1_57,pyq,### PROBLEM 1.57 The Load and Resistance Factor Design method is to be used to select the two cables that will raise and lower a platform su
+common,q_mex04_other_2b738b_1_58,pyq,"### PROBLEM 1.58 A 40-kg platform is attached to the end $B$ of a 50-kg wooden beam $AB$ , which is supported as shown by a pin at $A$ and b"
+common,q_mex04_other_2b738b_1_59,pyq,### PROBLEM 1.59 A strain gage located at $C$ on the surface of bone $AB$ indicates that the average normal stress in the bone is 3.80 MPa w
+common,q_mex04_other_2b738b_1_6,pyq,"### PROBLEM 1.6 Two brass rods $AB$ and $BC$ , each of uniform diameter, will be brazed together at $B$ to form a nonuniform rod of total le"
+common,q_mex04_other_2b738b_1_60,pyq,### PROBLEM 1.60 Two horizontal 5-kip forces are applied to pin $B$ of the assembly shown. Knowing that a pin of 0.8-in. diameter is used at
+common,q_mex04_other_2b738b_1_61,pyq,"### PROBLEM 1.61 For the assembly and loading of Prob. 1.60, determine (a) the average shearing stress in the pin at $C$ , (b) the average b"
+common,q_mex04_other_2b738b_1_62,pyq,"### PROBLEM 1.62 In the marine crane shown, link $CD$ is known to have a uniform cross section of $50 \times 150$ mm. For the loading shown,"
+common,q_mex04_other_2b738b_1_63,pyq,"### PROBLEM 1.63 Two wooden planks, each $\frac{1}{2}$ in. thick and 9 in. wide, are joined by the dry mortise joint shown. Knowing that the"
+common,q_mex04_other_2b738b_1_64,pyq,### PROBLEM 1.64 Two wooden members of uniform rectangular cross section of sides $a = 100$ mm and $b = 60$ mm are joined by a simple glued 
+common,q_mex04_other_2b738b_1_65,pyq,"### PROBLEM 1.65 Member $ABC$ , which is supported by a pin and bracket at $C$ and a cable $BD$ , was designed to support the 16-kN load $P$"
+common,q_mex04_other_2b738b_1_66,pyq,### PROBLEM 1.66 The 2000-lb load can be moved along the beam $BD$ to any position between stops at $E$ and $F$ . Knowing that $\sigma_{\tex
+common,q_mex04_other_2b738b_1_67,pyq,"### PROBLEM 1.67 Knowing that a force $\mathbf{P}$ of magnitude 750 N is applied to the pedal shown, determine (a) the diameter of the pin a"
+common,q_mex04_other_2b738b_1_68,pyq,# PROBLEM 1.68 A force $\mathbf{P}$ is applied as shown to a steel reinforcing bar that has been embedded in a block of concrete. Determine 
+common,q_mex04_other_2b738b_1_69,pyq,# PROBLEM 1.69 The two portions of member $AB$ are glued together along a plane forming an angle $\theta$ with the horizontal. Knowing that 
+common,q_mex04_other_2b738b_1_7,pyq,### PROBLEM 1.7 Each of the four vertical links has an $8 \times 36$ -mm uniform rectangular cross section and each of the four pins has a 1
+common,q_mex04_other_2b738b_1_8,pyq,"### PROBLEM 1.8 Knowing that the link $DE$ is $\frac{1}{8}$ in. thick and 1 in. wide, determine the normal stress in the central portion of "
+common,q_mex04_other_2b738b_1_9,pyq,normal stress in the central portion of the link. #### SOLUTION ##### Free Body Diagram of Plate By Bx B 240 lb 10 in. 6 in. 240 lb A 30° FA
+common,q_mex04_other_4cec1a_b,pyq,"(b) EDGES/SIDES OF RECTANGULAR PLATES INTERSECTED BY THE RESULTANT. INITIALLY, THE MOMENT ABOUT 'C' OF ALL FORCES ORIGINALLY ACTING ON PLATE"
+common,q_mex04_other_4cec1a_c,pyq,"(C) THE NEW LINE OF ACTION IS SHOWN AS, THE COORDINATE OF POINT 'K' ON CE IS ALREADY EVALUATED IN PART (B), $\rightarrow (250, 0)$ in mm 5 R"
+common,q_mex04_other_4cec1a_d,pyq,(d) OPTION 1 OPTION 2 K G CASE-I CASE-II THES IS ALSO CORRECT. > **Figure:** A handwritten diagram showing two rectangular panels labeled Op
+common,q_mex04_other_4cec1a_f,pyq,"(f) YES, 2 EXPLANATION: THE REACTIONS OFFERED BY THE SUPPORT CAN BE EASILY DETERMINED, BY, $$\sum F_x = 0 : \boxed{R_{kx} = R_x}$$ $$\sum F_"
+common,q_mex04_other_63b958_3_d,pyq,"(d) FOR ESTIMATING $B_y$ , WE CAN WRITE MOMENT BALANCE EQUATION ABOUT A SUCH THAT WE DO NOT HAVE TO WORRY ABOUT, $w$ , $A_x$ & $A_y$ . $\sum"
+common,q_mex04_other_88b836_1_a,pyq,"(a) Free body diagram of AB Since, member BC is a two-fence member, $F_{BC}$ is along the member BC. Ay Ax M = 20 N-m 2 Marks 100 mm FBc 50°"
+common,q_mex04_other_88b836_1_b_i,pyq,Motion of C impending upward P C $F = M_s N$ N 50° $F_{BC} = 311 N$ > **Figure:** A handwritten schematic of a vertical column labeled C sub
+common,q_mex04_other_88b836_1_b_ii,pyq,(ii) Motion of C impending downward $$\begin{aligned} \Rightarrow \sum F_x = 0 &\Rightarrow 311 \times \cos 50^\circ - N = 0 \\ &\Rightarrow
+common,q_mex04_other_88b836_2_a,pyq,Q2) (a) Free body diagram of EF4: $$\Rightarrow \sum M_E = 0$$ $$\Rightarrow F_{cf} \times 0.4 - 24 \times 0.65 = 0$$ $$\Rightarrow F_{cf} =
+common,q_mex04_other_91816f_2_b,pyq,"(b) YES, they are statically determinate. (1) REASON:- There are three unknowns, i.e., three support reactions $A_x$ , $A_y$ and $B_y$ and t"
+common,q_mex04_other_91816f_2_c,pyq,(C) Using $\sum F_y = 0 \Rightarrow A_y + B_y = 900a + 300(4-a)$ $$A_y + B_y = 900a + 1200 - 300a$$ (1) $A_y + B_y = 1200 + 600a$ Given $A_y
+common,q_mex04_other_91816f_2_d,pyq,d Reactions at support A: Use $\sum F_x = 0 \Rightarrow A_x = 0$ N ①
+common,q_mex04_quiz2026_610164_1_a,pyq,(a) Write the expression for the unit vector $\vec{\lambda}_{AB}$ from A to B in terms of the unknown dimension **a**. [2] -
+common,q_mex04_quiz2026_610164_1_b,pyq,"(b) Using the notation $|T_{AB}|$ for the magnitude of the tension in rope AB, write the vector expression for force $\vec{T}_{BA}$ exerted "
+common,q_mex04_quiz2026_610164_1_c,pyq,"(c) Next, derive an expression for the moment $\vec{M}_O$ of the force $\vec{T}_{BA}$ about the origin O. [2] -"
+common,q_mex04_quiz2026_610164_1_d,pyq,"(d) Knowing that the moments about the y and the z axes due to the force $\vec{T}_{BA}$ exerted by rope segment AB at B are, respectively, 1"
+common,q_mex04_quiz2026_610164_2_b,pyq,(b) Are the forces and support reactions under the given loading conditions (and $a \neq 0$ ) statically determinate? Answer as Yes or No wi
+common,q_mex04_quiz2026_d9193c_1_a,pyq,(a) Write the expression for the unit vector $\vec{\lambda}_{AB}$ from A to B in terms of the unknown dimension **a**. [2] -
+common,q_mex04_quiz2026_d9193c_1_b,pyq,"(b) Using the notation $|T_{AB}|$ for the magnitude of the tension in rope AB, write the vector expression for force $\vec{T}_{BA}$ exerted "
+common,q_mex04_quiz2026_d9193c_1_c,pyq,"(c) Next, derive an expression for the moment $\vec{M}_O$ of the force $\vec{T}_{BA}$ about the origin O. [2] -"
+common,q_mex04_quiz2026_d9193c_2_a,pyq,(a) Draw the detailed free-body diagram (FBD) of the beam by converting the distributed loads into two concentrated loads acting at appropri
+common,q_mex04_quiz2026_d9193c_2_b,pyq,(b) Are the forces and support reactions under the given loading conditions (and **a** $\neq 0$ ) statically determinate? Answer as Yes or N
+common,q_mex04_quiz2026_d9193c_2_c,pyq,(c) Determine the distance **a** so that the vertical reactions at supports A and B are equal. [4] -
+common,q_mex04_quiz_275564_1_a,pyq,"(a) Estimate the position vectors $\vec{r}_{B/A}$ , $\vec{r}_{C/A}$ , and $\vec{r}_{D/A}$ (in m). [3 Marks] -"
+common,q_mex04_quiz_275564_1_b,pyq,"(b) Estimate the unit vectors ( $\vec{\lambda}_{F_B}$ , $\vec{\lambda}_{F_C}$ , and $\vec{\lambda}_{F_D}$ ) along the line of action of thre"
+common,q_mex04_quiz_275564_1_c,pyq,"(c) Estimate the vector form of the three forces $F_B$ , $F_C$ , and $F_D$ (in N) applied at points B, C and D, respectively. [4.5 Marks] -"
+common,q_mex04_quiz_275564_1_d,pyq,"(d) Determine the moment vectors ( $M_A^B$ , $M_A^C$ , $M_A^D$ in N·m) of each force $F_B$ , $F_C$ , and $F_D$ about point A, taken individu"
+common,q_mex04_quiz_275564_1_e,pyq,"(e) Using a position vector different from that used in part (d), determine the moment vector $M_{A,new}^B$ of force $F_B$ about point A (in"
+common,q_mex04_quiz_275564_1_f,pyq,"(f) Compare the moment vectors of the force $F_B$ about point A obtained in parts (d- $M_A^B$ ) and (e- $M_{A,new}^B$ ). Comment on whether "
+common,q_mex04_quiz_275564_1_g,pyq,"(g) Replace each of the three forces ( $F_B$ , $F_C$ , and $F_D$ ) one-by-one by **an equivalent force-couple system at A**. NOTE: Force vec"
+common,q_mex04_quiz_44c3be_1_a,pyq,"(a) Estimate the position vectors $\vec{r}_{B/A}$ , $\vec{r}_{C/A}$ , and $\vec{r}_{D/A}$ (in m). [3 Marks] -"
+common,q_mex04_quiz_44c3be_1_b,pyq,"(b) Estimate the unit vectors ( $\vec{\lambda}_{F_B}$ , $\vec{\lambda}_{F_C}$ , and $\vec{\lambda}_{F_D}$ ) along the line of action of thre"
+common,q_mex04_quiz_44c3be_1_c,pyq,"(c) Estimate the vector form of the three forces $F_B$ , $F_C$ , and $F_D$ (in N) applied at points B, C and D, respectively. [4.5 Marks] -"
+common,q_mex04_quiz_44c3be_1_d,pyq,"(d) Determine the moment vectors ( $M_A^B$ , $M_A^C$ , $M_A^D$ in N-m) of each force $F_B$ , $F_C$ , and $F_D$ about point A, taken individu"
+common,q_mex04_quiz_44c3be_1_e,pyq,"(e) Using a position vector different from that used in part (d), determine the moment vector $M_{A,new}^B$ of force $F_B$ about point A (in"
+common,q_mex04_quiz_44c3be_1_f,pyq,"(f) Compare the moment vectors of the force $F_B$ about point A obtained in parts (d- $M_A^B$ ) and (e- $M_{A,new}^B$ ). Comment on whether "
+common,q_mex04_quiz_44c3be_1_g,pyq,"(g) Replace each of the three forces ( $F_B$ , $F_C$ , and $F_D$ ) one-by-one by **an equivalent force–couple system at A**. NOTE: Force vec"
+common,q_mex04_quiz_66da5f_1_a,pyq,(a) Draw the detailed Free Body Diagram (FBD) of ABDE. State the name/type of support structure holding ABDE at A. [3 Marks] -
+common,q_mex04_quiz_66da5f_1_b,pyq,"(b) Determine the moment of each force (in N-m) about point A, taken individually. For each force, clearly write the position vector (in m) "
+common,q_mex04_quiz_66da5f_1_c,pyq,"(c) Replace each of the four forces one-by-one by an equivalent force-couple system at A. Next, determine the resultant force vector (in N) "
+common,q_mex04_quiz_66da5f_1_d,pyq,(d) Draw a revised FBD of an equivalent system with all these four external forces moved/shifted to point A. [2 Marks] -
+common,q_mex04_quiz_66da5f_1_e,pyq,(e) Estimate the scalar component of reactions (in cartesian coordinates) exerted by the support at A on the machine component. [6 Marks] V 
+common,q_mex04_quiz_9ec101_a,pyq,"Firstly, we need to find the position vectors $\vec{r}_{B/A}$ , $\vec{r}_{C/A}$ and $\vec{r}_{D/A}$ $$\vec{r}_{B/A} = \vec{AB} = (75 - 0)\ma"
+common,q_mex04_tutorial_025cf9_1_d,tutorial,(d) the moment about $y$ -axis of the force/tension exerted by the cable at B. $y$ $4\text{ m}$ $C$ $2.4\text{ m}$ $A$ $z$ $6\text{ m}$ $B$ 
+common,q_mex04_tutorial_025cf9_2_d,tutorial,"(d) Compare and discuss the answer to part (c) with the answer to part (d) in Problem 1, solved earlier in the tutorial. [2] $y$ $4\text{ m}"
+common,q_mex04_tutorial_1aacbc_1,tutorial,"Three cables are used to tether a balloon, as shown. Determine the vertical force $P$ exerted by the balloon at $A$ , knowing that the tensi"
+common,q_mex04_tutorial_1aacbc_2_b,tutorial,"(b) Determine the vector form of force exerted by the cable on the support at E. Find the components ( $x$ , $y$ and $z$ ) of the force (in "
+common,q_mex04_tutorial2026_6b088e_1_a,tutorial,"(a) **Free Body Diagram (FBD):** Draw a detailed free body diagram for the beam showing all forces, distances, and reactions clearly labeled"
+common,q_mex04_tutorial2026_6b088e_1_b,tutorial,(b) **Reactions:** Calculate the magnitudes (in kN) and show directions of reactions at supports A and B. -
+common,q_mex04_tutorial2026_6b088e_1_c,tutorial,(c) **Shear Force Diagram (SFD):** Construct the SFD for the entire span of the beam from point A to B. Include coordinates for each charact
+common,q_mex04_tutorial2026_6b088e_1_d,tutorial,(d) **Bending Moment Diagram (BMD):** Construct the BMD for the entire span of the beam from point A to B. Include coordinates for each char
+common,q_mex04_tutorial2026_6b088e_2_e,tutorial,**Revised Shear Force Diagram (SFD):** Replace the distributed load from point D to B with a single equivalent force of 50 kN acting at the 
+common,q_mex04_tutorial2026_809809_1_a,tutorial,"(a) **Free Body Diagram (FBD):** Draw a detailed free body diagram for the beam showing all forces, distances, and reactions clearly labeled"
+common,q_mex04_tutorial2026_809809_1_b,tutorial,(b) **Reactions:** Calculate the magnitudes (in kN) and show directions of reactions at supports A and B. -
+common,q_mex04_tutorial2026_809809_1_c,tutorial,(c) **Shear Force Diagram (SFD):** Construct the SFD for the entire span of the beam from point A to B. Include coordinates for each charact
+common,q_mex04_tutorial2026_809809_1_d,tutorial,(d) **Bending Moment Diagram (BMD):** Construct the BMD for the entire span of the beam from point A to B. Include coordinates for each char
+common,q_mex04_tutorial2026_809809_2_e,tutorial,(e) **Revised Shear Force Diagram (SFD):** Replace the distributed load from point D to B with a single equivalent force of 50 kN acting at 
+common,q_mex04_tutorial2026_bf95ac_1_a,tutorial,"(a) **Free Body Diagram (FBD):** Draw a detailed free body diagram for the beam showing all forces, distances, and reactions clearly labeled"
+common,q_mex04_tutorial2026_bf95ac_1_b,tutorial,(b) **Reactions:** Calculate the magnitudes (in kN) and show directions of reactions at supports A and B. -
+common,q_mex04_tutorial2026_bf95ac_1_c,tutorial,(c) **Shear Force Diagram (SFD):** Construct the SFD for the entire span of the beam from point A to B. Include coordinates for each charact
+common,q_mex04_tutorial2026_bf95ac_1_d,tutorial,(d) **Bending Moment Diagram (BMD):** Construct the BMD for the entire span of the beam from point A to B. Include coordinates for each char
+common,q_mex04_tutorial2026_bf95ac_2_a,tutorial,(a) **Free Body Diagram (FBD):** Draw a detailed free bod clearly labeled. -
+common,q_mex04_tutorial2026_bf95ac_2_b,tutorial,(b) **Reactions:** Calculate the magnitudes (in kN) and show c -
+common,q_mex04_tutorial2026_bf95ac_2_c,tutorial,"(c) **Shear Force Diagram (SFD):** Construct the SFD for t for each characteristic point (A, B, C and D) on the diagram, such as A (0 m, 46 "
+common,q_mex04_tutorial2026_bf95ac_2_d,tutorial,(d) **Bending Moment Diagram (BMD):** Construct the BMD for the entire span of the beam from point A to B. Include coordinates for each char
+common,q_mex04_tutorial2026_bf95ac_2_e,tutorial,(e) **Revised Shear Force Diagram (SFD):** Replace the distributed load from point D to B with a single equivalent force of 50 kN acting at 
+common,q_mex04_tutorial_2970f1_1_a,tutorial,Is this a simple truss? P A B C $\frac{a}{2}$ D E F G $\frac{a}{2}$ L H I J K $a$ $a$ $a$ $a$ > **Figure:** A structural truss diagram with 
+common,q_mex04_tutorial_2970f1_1_b,tutorial,"For the given loading, determine the zero-force members in this truss. P A B C $\frac{a}{2}$ D E F G $\frac{a}{2}$ L H I J K $a$ $a$ $a$ $a$"
+common,q_mex04_tutorial_2970f1_1_c,tutorial,Determine the zero-force members in this truss now that load P has been moved from A to B. P A B C $\frac{a}{2}$ D E F G $\frac{a}{2}$ L H I
+common,q_mex04_tutorial_2970f1_1_d,tutorial,"If an additional vertical forced is applied at the following joints one at a time, state if AI will cease/stop to be zero-force member or no"
+common,q_mex04_tutorial_2970f1_2,tutorial,"Question 2: P 4.59 in book [institute][name] O/P > - Eight identical $500 \text{ mm} \times 750 \text{ mm}$ rectangular plates, each of mass"
+common,q_mex04_tutorial_3ecc5d_1,tutorial,Determine by direct integration the centroid of the area shown. Express your answer in terms of $a$ and $h$ . $y$ $y = 2b - cx^2$ $2b$ $b$ $
+common,q_mex04_tutorial_3ecc5d_2,tutorial,"Question 2 (For submission) O/π > Knowing that two equal caps have been removed from a 10 cm diameter wooden sphere, determine the total sur"
+common,q_mex04_tutorial_45057f_1,tutorial,"Two cables are tied together at C and are loaded as shown. Determine the tension (a) in cable AC, (b) in cable BC. B $75^{\circ}$ $75^{\circ"
+common,q_mex04_tutorial_45057f_2,tutorial,A post $BC$ is rigidly fixed in the vertical position on a flat horizontal surface. A rope is attached from point $A$ on the ground to point
+common,q_mex04_tutorial_45057f_3,tutorial,A crate is supported by three cables as shown. Determine the weight of the crate knowing that the tension in cable AB is 750 N. Also find th
+common,q_mex04_tutorial_4a98a9_1_a,tutorial,(a) Draw the free body diagram (FBD) following standard conventions. -
+common,q_mex04_tutorial_4a98a9_1_b,tutorial,(b) Determine the tension T (in N) in cable ADB. -
+common,q_mex04_tutorial_4a98a9_1_c,tutorial,(c) Estimate the reactions at C (in N or N-m as applicable) for this loading. D 150 mm E A 120 N B C 200 mm 80 mm 80 mm > **Figure:** A stru
+common,q_mex04_tutorial_4a98a9_2_a,tutorial,(a) Draw the free body diagram (FBD) -
+common,q_mex04_tutorial_4a98a9_2_b,tutorial,(b) Determine the tension in each cable (in kN). -
+common,q_mex04_tutorial_4a98a9_2_c,tutorial,(c) Calculate the reaction (in kN) at the ball-and-socket joint at A for the applied loading. $y$ 6 m $E$ 6 m $D$ $B$ 7 m $A$ 6 m $C$ $x$ 4 
+common,q_mex04_tutorial_4bae0f_1_b,tutorial,(b) What is the corresponding magnitude of the resultant? $15^\circ$ A 1600 N $\alpha$ P > **Figure:** A triangular plate is pinned at point
+common,q_mex04_tutorial_4bae0f_2_b,tutorial,(b) in the traction cable $CD$ . D A C $\alpha$ $\beta$ E > **Figure:** A diagram of a pulley system with a central pulley labeled C connect
+common,q_mex04_tutorial_601d5c_1_a,tutorial,(a) Draw the free body diagram (FBD). -
+common,q_mex04_tutorial_601d5c_1_b,tutorial,(b) Determine the tension in each cable (in kN). -
+common,q_mex04_tutorial_601d5c_1_c,tutorial,(c) Calculate the reaction (in kN) at the ball-and-socket joint at A for the applied loading. $y$ 6 m $E$ 6 m $D$ $B$ 7 m $A$ 6 m $C$ $z$ 4 
+common,q_mex04_tutorial_601d5c_2,tutorial,Determine by direct integration the centroid of the area shown. Express your answer in terms of $a$ and $b$ . $y$ $y = 2b - cx^2$ $2b$ $b$ $
+common,q_mex04_tutorial_6bf497_1_a,tutorial,(a) The moment about point $O$ of the force exerted by the cable $BD$ at $B$ . -
+common,q_mex04_tutorial_6bf497_1_b,tutorial,(b) Determine the perpendicular distance from point $C$ to cable $BD$ . $y$ $2.5\text{ m}$ $A$ $B$ $E$ $2\text{ m}$ $O$ $C$ $z$ $D$ $2\text{
+common,q_mex04_tutorial_6bf497_2_a,tutorial,(a) Determine the unit vector pointing from point $B$ to $E$ . -
+common,q_mex04_tutorial_6bf497_2_b,tutorial,(b) Determine the vector form of force exerted by the cable $BE$ at point $B$ . -
+common,q_mex04_tutorial_6bf497_2_c,tutorial,(c) What should be the magnitude of tension (in N) in cable $BE$ such that the y-component of moment about origin $O$ of the resultant of th
+common,q_mex04_tutorial_6bf497_2_d,tutorial,(d) Determine the perpendicular distance from point $O$ to cable $BE$ . $y$ $2.5\text{ m}$ $A$ $B$ $E$ $2\text{ m}$ $O$ $C$ $x$ $z$ $D$ $2\t
+common,q_mex04_tutorial_7e1a53_1_a,tutorial,(a) The moment about point $O$ of the force exerted by the cable $BD$ at $B$ . -
+common,q_mex04_tutorial_7e1a53_1_b,tutorial,(b) Determine the perpendicular distance from point $C$ to cable $BD$ . $y$ $2.5\text{ m}$ $A$ $B$ $E$ $2\text{ m}$ $O$ $C$ $z$ $D$ $2\text{
+common,q_mex04_tutorial_7e1a53_2_a,tutorial,(a) Determine the unit vector pointing from point $B$ to $E$ . -
+common,q_mex04_tutorial_7e1a53_2_b,tutorial,(b) Determine the vector form of force exerted by the cable $BE$ at point $B$ . -
+common,q_mex04_tutorial_7e1a53_2_c,tutorial,(c) What should be the magnitude of tension (in N) in cable $BE$ such that the y-component of moment about origin $O$ of the resultant of th
+common,q_mex04_tutorial_7e1a53_2_d,tutorial,(d) Determine the perpendicular distance from point $O$ to cable $BE$ . $y$ $2.5\text{ m}$ $A$ $B$ $E$ $2\text{ m}$ $O$ $C$ $x$ $z$ $D$ $2\t
+common,q_mex04_tutorial_922f4f_1,tutorial,"Three cables are used to tether a balloon, as shown. Determine the vertical force $P$ exerted by the balloon at $A$ , knowing that the tensi"
+common,q_mex04_tutorial_922f4f_2_b,tutorial,"(b) Determine the vector form of force exerted by the cable on the support at E. Find the components ( $x$ , $y$ and $z$ ) of the force (in "
+common,q_mex04_tutorial_9d06d8_1_a,tutorial,(a) Draw the free body diagram (FBD). -
+common,q_mex04_tutorial_9d06d8_1_b,tutorial,(b) Determine the tension in each cable (in kN). -
+common,q_mex04_tutorial_9d06d8_1_c,tutorial,(c) Calculate the reaction (in kN) at the ball-and-socket joint at A for the applied loading. $y$ 6 m $E$ 6 m $D$ $B$ 7 m $A$ 6 m $C$ $x$ 4 
+common,q_mex04_tutorial_9d06d8_2,tutorial,Determine by direct integration the centroid of the area shown. Express your answer in terms of $a$ and $b$ . $y$ $y = 2b - cx^2$ $2b$ $b$ $
+common,q_mex04_tutorial_a2644e_1,tutorial,A post $BC$ is rigidly fixed in the vertical position on a flat horizontal surface. A rope is attached from point $A$ on the ground to point
+common,q_mex04_tutorial_cfeb2b_1,tutorial,"For the given loading, determine the zero-force members in this truss. P A B C $\frac{a}{2}$ D E F G $\frac{a}{2}$ L H I J K $a$ $a$ $a$ $a$"
+common,q_mex04_tutorial_cfeb2b_2,tutorial,Determine the zero-force members in this truss now that load P has been moved from A to B. P A B C $\frac{a}{2}$ D E F G $\frac{a}{2}$ L H I
+common,q_mex04_tutorial_cfeb2b_3,tutorial,"If an additional vertical forced is applied at the following joints one at a time, state if AI will cease/stop to be zero-force member or no"
+common,q_mex04_tutorial_cfeb2b_4,tutorial,Determine the force in members EH and GI of the truss shown. Use method of section approach. B E H J M 1.6 m C F K N 1.6 m P A D G I L O 3 m
+common,q_mex04_tutorial_cfeb2b_5,tutorial,"For the frame and loading shown, determine the components of all forces acting on member ABD. 6 cm 9 cm 9 cm 9 cm 360 N 240 N C 12 cm B D A "
+common,q_mex04_tutorial_ed5fe8_1a,tutorial,Is this a simple truss? P A B C $\frac{a}{2}$ D E F G $\frac{a}{2}$ L H I J K $a$ $a$ $a$ $a$ > **Figure:** A truss structure with nodes A t
+common,q_mex04_tutorial_ed5fe8_1b,tutorial,"For the given loading, determine the zero-force members in this truss. P A B C $\frac{a}{2}$ D E F G $\frac{a}{2}$ L H I J K $a$ $a$ $a$ $a$"
+common,q_mex04_tutorial_ed5fe8_1c,tutorial,Determine the zero-force members in this truss now that load P has been moved from A to B. P A B C $\frac{a}{2}$ D E F G $\frac{a}{2}$ L H I
+common,q_mex04_tutorial_ed5fe8_1d,tutorial,"If an additional vertical forced is applied at the following joints one at a time, state if AI will cease/stop to be zero-force member or no"
+common,q_mex04_tutorial_ed5fe8_2,tutorial,"Eight identical $500 \text{ mm} \times 750 \text{ mm}$ rectangular plates, each of mass $m = 40 \text{ kg}$ , are held in a vertical plane a"
+common,q_phx01_tutorial2025_e6a978_4_a,tutorial,"a. Show that the radius at the potential minimum is $r_0$ , and that the depth of the potential well is $\epsilon$ . -"
+common,q_phx01_tutorial2025_e6a978_5_a,tutorial,a. Find the potential energy of the bead. -
+common,q_phx01_tutorial2025_e6a978_5_b,tutorial,b. The bead is released at $x = 3a$ with velocity $V_0$ toward the origin. Find the speed as it passes the origin. -
+cs,n_csx07_46eb6c_1e195060_d1,derived,"A seven-state circuit is given as a state diagram. Before applying a state-reduction procedure, what should be built, and why?"
+cs,n_csx07_46eb6c_95bb7683_d1,derived,"In a simple CPU block diagram, one block takes the constant 4 and the current PC, and produces the next PC address. Which block is it?"
+cs,n_csx07_de11ed_2d190980_d1,derived,Two states p and q in a state diagram can be merged into one state without changing the input-output behaviour of the machine when they are 
+cs,q_csx07_ese2017_4f7412_1_b,pyq,(b) Realize the X-OR function using (a) NAND logic (b) NOR logic with diagram. **(3+3 marks)**
+cs,q_csx07_ese2017_4f7412_5_a,pyq,(a) Convert an S-R flip flop to J-K flip flop and draw its logic diagram.
+cs,q_csx07_ese2017_4f7412_7_a,pyq,(a) What is PLD? Explain the structure of PLA circuit with diagram.
+cs,q_csx07_ese2017_4f7412_8_b,pyq,(b) Draw the functional block diagram of 8086. Explain the instruction set of 8086 in detail. **(4+4 marks)**
+cs,q_csx07_ese2019_fce636_10,pyq,"**Q10:** For the following function $f(a,b,c) = \sum m(0, 3, 6, 7)$ - (a) Build Binary Decision Tree - (b) Binary Decision Diagram for the v"
+cs,q_csx07_ese2019_fce636_4,pyq,"**Q4:** Use Karnaugh map to simplify function $f(a, b, c, d) = \sum m(0,4,5,10,11,13,15) + \sum d(2, 8, 9, 12)$ . List all possible minimal "
+cs,q_csx07_ese2019_fce636_5,pyq,"**Q5:** Use Karnaugh map to simplify function $f(a,b,c) = \sum m(1,6) + \sum d(2,7)$ . List all possible minimal product of sums expressions"
+cs,q_csx07_ese_b882ba_1_a,pyq,(a). What are the differences between combinational and sequential circuits? Draw the circuit diagram of D Flip Flop using only the combinat
+cs,q_csx07_ese_b882ba_1_b,pyq,"(b) A sequential circuit with two D flip-flops A and B, two inputs x and y, and one output z is specified by the following next-state and ou"
+cs,q_csx07_mse2011_594b30_8,pyq,8. Write the address and contents of memory (through an appropriate diagram) as well as the register values that get changed after executing
+cs,q_csx07_mse2025_457873_7,pyq,7. Draw a schematic diagram of a ring counter with five states using D Flip Flops. The ring counter should start its counting from 00100. As
+cs,q_csx07_mse_67c1a7_2,pyq,2. Draw the logic diagram for a 3 input NORgate using 2 input NOR gates.**[2]**
+cs,q_csx07_mse_67c1a7_4,pyq,"4. Simplify and express the four variable expression $F(A,B,C,D)$ in SOP form Where, $F(A,B,C,D) = (A+C'+D')(A'+B'+D')(A'+B+D')(A'+B+C')$ . "
+cs,q_csx07_mse_67c1a7_5,pyq,"5. Draw the logic diagram for $F = (A \text{ XOR } B)(C \text{ XOR } D)$ using only NOR gates. (Assume that both complemented ( $A', B', C',"
+cs,q_csx07_mse_67c1a7_8,pyq,8. Draw the logic diagram to convert the <sup>4-bit</sup> binary code to Gray code using 2x4 decoders. **[8]**
+cs,q_csx07_mse_67c1a7_9,pyq,9. Draw the logic diagram for sum (output) of a full adder using 4x1 multiplexer. **[4]**
+cs,q_csx07_mse_7b0d72_6,pyq,"**Q6(10 pts):** An $8 \times 8$ register file contains 8 registers, each 8 bits wide. Register (R\_0) is hardwired to zero and therefore doe"
+cs,q_csx10_mse_08ea04_a13,pyq,13. The solution presented in the Fig. 1 is [2 marks] | | | To=> | | | | <b>Supply</b> | | | | | | | | | | | | | | | | | |---------------|--
+cs,q_csx10_mse_08ea04_b3,pyq,3. The initial tableau for the Dakota problem is shown below. $$\begin{aligned} Z - 60x_1 - 30x_2 - 20x_3 &= 0 \\ 8x_1 + 6x_2 + x_3 + s_1 &=
+cs,q_csx11_mse_950b79_a8,pyq,8. Which one of the following regular expressions is equivalent to the language accepted by the DFA in figure 1? [2 marks] - (a) $0^*1(0 + 1
+cs,q_csx12_mse2023_c32fb4_4,pyq,"4. Design an E/R diagram for a database of documents, authors, and readers. The database has the following entities and relationships: 8 - D"
+cs,q_csx12_mse_eb3623_1_a,pyq,a. Draw an ER Diagram for Banking Enterprise based on the following requirements: - The bank is organised into branches. Each branch is loca
+cs,q_csx12_mse_eb3623_1_b,pyq,"b. Map the above ER diagram into a relational database schema, mentioning all steps that you have followed. -"
+cs,q_csx12_mse_eb3623_1_c,pyq,"c. Suppose that every customer must have at least one account but is restricted to at most two loans at a time, and that a bank branch canno"
+cs,q_csx19_ese_fc7618_12,pyq,12. What are the steps in handling an interrupt (Explain with a figure)? Explain the steps of direct memory access. 5+3 -
+cs,q_csx19_mse_6e1e59_1_c,pyq,"c) Draw the complete state diagram, including the ALL the states in which processes may be waiting for resources. | 4 | |"
+cs,q_csx20_ese2013_19d33e_1_c,pyq,"(c) In figure 1(c), each node runs Dijkstra's technique to calculate the minimum cost routes to all other destination. In what order does *C"
+cs,q_csx20_ese2013_19d33e_7_d,pyq,(d) Consider the AODV network shown in figure 7(d) where node A has setup a path to D. After sometime node C detects the link to D has faile
+cs,q_csx20_mse2016_bfb8cc_2_d,pyq,(d) Suppose a pipelined transport layer protocol uses a sliding window of size 3 along with Selective Repeat Request (SR). Explain with prop
+cs,q_csx23_ese_a062ac_2,pyq,**(Q2).** Explain with intuition why factoid type questions are easier to answer compared to the list type of questions? Mention the basic s
+cs,q_csx26_ese2024_e90d17_4_ii,pyq,(ii) What is the number of parameters needed to be learned here? -
+cs,q_csx26_ese2024_e90d17_4_iii,pyq,(iii) Which hyperparameters are used here? -
+cs,q_csx26_ese2024_e90d17_4_iv,pyq,"(iv) If the first layer (i.e., $39 \times 39 \times 3$ ) is connected with the last layer (i.e., $i \times j \times k$ ) using a fully conne"
+cs,q_csx26_ese2024_e90d17_4_v,pyq,(v) What kind of padded convolution is used here: Valid or Same? 5.
+cs,q_csx31_mse2014_2104a3_1_b,pyq,"(b) Develop the use case diagram. For each of the use case, maintain a table with the information such as *Use Case Name, Precondition, Acto"
+cs,q_csx38_mse2014_9bc627_2_a,pyq,"2. (a) Suppose a 24 bit color image (each R, G and B values are represented using 8 bits) is to be converted into a 5 bit representation, wh"
+me,q_mex13_ese2022_8f8513_7,pyq,7. A tank of 0.1 m<sup>3</sup> volume is connected to a high-pressure air line; both line and tank are initially at a uniform temperature of
+me,q_mex13_ese2023_461503_1,pyq,"1. Water flows steadily in apipe and exits as a free jet through an end cap that contains a filter, as shown in Fig P1. The flow is in a hor"
+me,q_mex13_ese2023_461503_5,pyq,"5. Consider two long, horizontal, parallel plates with a viscous incompressible fluid placed between them. The two plates move in two opposi"
+me,q_mex13_ese2023_461503_6,pyq,6. Find the flow rate from the pipe shown in Fig. P6. Take loss coefficient of screwed elbow and that at the pipe entrance as 1 and 0.5 resp
+me,q_mex13_ese2023_461503_7,pyq,7. A boundary layer develops along the walls of a rectangular wind tunnel. The air is at $20^{\circ}\text{C}$ and atmospheric pressure ( $\r
+me,q_mex13_mse2017_32f115_4,pyq,"4. A tank of volume 0.05 m<sup>3</sup>, shown in Fig. P4, contains air at pressure 800 kPa (abs) and temperature 15°C. At time $t = 0$ , air"
+me,q_mex13_mse2017_32f115_5,pyq,"5. A 2.0 m long conical diffuser 20 cm in diameter at upstream and 80 cm diameter at downstream side, as shown in Fig. P5. At a certain inst"
+me,q_mex13_mse2017_32f115_6,pyq,"6. A cross-section of a boat is modeled by the curve $y = ax^2$ where $a = 3.89 \text{ m}^{-1}$ and the coordinates are in meters, as shown "
+me,q_mex13_mse2017_32f115_7,pyq,7. A dam is to be constructed across the river using the cross-section shown in Fig. P7. Assume dam width is 50 m. For water height $H = 2.5
+me,q_mex13_mse2017_32f115_8,pyq,"8. A U-tube manometer, shown in Fig. P8, contains a liquid of specific gravity 1.25 to a height of 25 cm in both the columns. If it is rotat"
+me,q_mex13_mse2022_b1b3d1_1,pyq,"1. A cheap accelerometer is made from a U-tube manometer as shown in Fig. P1. If $L = 18$ cm, $D = 5$ mm, what will $h$ and $y$ be? [4] -"
+me,q_mex13_mse2022_b1b3d1_4,pyq,4. Gate ABC in Fig. P4 has a fixed hinge line at B and is 2 m wide into the paper. The gate will open at A to release water if the water dep
+me,q_mex13_mse2022_b1b3d1_5,pyq,5. Determine the force tending to lift the Quonset hut (shown in Fig. P5) off its foundation during a storm when the wind speed reaches 100 
+me,q_mex13_mse2022_b1b3d1_6,pyq,"6. Derive Reynolds transport equation, i.e. $$\frac{dN_s}{dt} = \frac{\partial}{\partial t} \int_{CV} \eta \rho dV + \int_{CS} \eta \rho \ve"
+me,q_mex13_mse2023_9e30e5_3,pyq,"3. A cylindrical buoy, shown in Fig. P3, 1.8 m in diameter, 1.2 m high and weighing 10 kN floating in salt water of density 1025 kg/m<sup>3<"
+me,q_mex13_mse2023_9e30e5_4,pyq,"4. The face of a dam, shown in Fig. P4, is curved according to the relation $y = x^2/2.4$ where y and x are in metres. The height of the fre"
+me,q_mex13_mse2023_9e30e5_5,pyq,5. The velocity distribution in a 2D steady flow field is $\vec{V} = (2x - 5)\hat{i} + (3 - 2y)\hat{j}$ . Does the velocity field represent 
+me,q_mex13_mse2024_e0f2c5_3,pyq,"3. A cylindrical buoy, shown in Fig. P3, 1.8 m in diameter, 1.2 m high and weighing 10 kN floating in salt water of density 1025 kg/m<sup>3<"
+me,q_mex13_mse2024_e0f2c5_4,pyq,"4. The face of a dam, shown in Fig. P4, is curved according to the relation $y = x^2/2.4$ where y and x are in metres. The height of the fre"
+me,q_mex13_mse2024_e0f2c5_5,pyq,5. The velocity distribution in a 2D steady flow field is $\vec{V} = (2x - 5)\hat{i} + (3 - 2y)\hat{j}$ . Does the velocity field represent 
+me,q_mex13_other_9c3c7b_1,pyq,"**Given:** Two-dimensional, laminar boundary-layer flow along a flat plate. The boundary-layer velocity profile is $$\frac{u}{U} = \sin\left"
+me,q_mex13_quiz2022_20d92a_1,pyq,1. Air enters a 10-m-long section of a rectangular duct of cross section $15 \text{ cm} \times 20 \text{ cm}$ made of commercial steel at $1
+me,q_mex13_quiz2022_20d92a_4,pyq,4. The forming section of a plastics plant puts out a continuous sheet of plastic that is 1.2 m wide and 2 mm thick at a rate of 18 m/min. T
+me,q_mex13_tutorial_1579d3_2,tutorial,"2. Determine the moment of hydrostatic force for a gate defined by $y = 2x^2$ , as shown in Fig. 3.2. (Ans. 149.4 kN-m)"
+me,q_mex13_tutorial_1579d3_3,tutorial,3. An inclined circular gate with water on one side as shown in Fig. 3.3. Determine the total resultant force acting on the gate and the loc
+me,q_mex13_tutorial_1579d3_4,tutorial,4. Gate AB in Fig. 3.4 is 1.0 m long and 0.9 m wide. Calculate the force F on the gate and position X of its centre of pressure. (
+me,q_mex13_tutorial_1579d3_5,tutorial,5. Compute the air pressure to keep the gate of Fig. 3.5 closed. The gate is circular plate of diameter 0.8 m and weight 2.0 kN. (
+me,q_mex13_tutorial_1579d3_6,tutorial,6. Gate AB in Fig. 3.6 is 7 m wide into the paper. Compute the force F required to prevent rotation about the hinge at B. Neglect atmospheri
+me,q_mex13_tutorial_1579d3_7,tutorial,"7. A cylindrical barrier holds water, as shown in Fig. 3.7. The contact between cylinder and wall is smooth. Consider a 1 m length of cylind"
+me,q_mex13_tutorial_1579d3_8,tutorial,"8. Compute horizontal and vertical components of the hydrostatic force on the quarter circle face of the tank, shown in Fig. 3.8. ("
+me,q_mex13_tutorial_200409_1,tutorial,"1. The closed tank in Fig. 2.1 is at 20 °C. If the pressure at point A is 98 kPa abs, what is the absolute pressure at point B? What percent"
+me,q_mex13_tutorial_200409_2,tutorial,2. The system in Fig.2.2 is at 20 °C. If the atmospheric pressure is 101.03 kPa and the absolute pressure at the bottom of the tank is 231.3
+me,q_mex13_tutorial_200409_3_a,tutorial,(a) Determine $p_A - p_B$ .
+me,q_mex13_tutorial_200409_3_b,tutorial,"(b) If $p_B = 50$ kPa and the barometer reading is 730 mm of Hg, find the absolute pressure at A in meters of water. ("
+me,q_mex13_tutorial_200409_4,tutorial,"4. Find the difference in pressure between tanks A and B in Fig. 2.4, if $d_1 = 330$ mm, $d_2 = 160$ mm, $d_3 = 480$ mm and $d_4 = 230$ mm. "
+me,q_mex13_tutorial_200409_5,tutorial,5. Determine the pressure difference between A and B in Fig. 2.5. (
+me,q_mex13_tutorial_200409_6,tutorial,"6. A cylindrical tank contains water at height of 55 mm, as shown in Fig. 2.6. Inside is smaller open cylindrical tank containing cleaning f"
+me,q_mex13_tutorial_200409_7,tutorial,"7. A force of 460 N is exerted on lever AB, shown in Fig. 2.7. End B is connected to a piston which fits into a cylinder having a diameter o"
+me,q_mex13_tutorial_ccce1c_1,tutorial,1. What force components $F_x$ and $F_y$ are required to hold the black box in Fig. 6.1. stationary? Assume no mass to be accumulated inside
+me,q_mex13_tutorial_ccce1c_2,tutorial,2. A tank and trough are placed on trolley as shown in Fig. 6.2. Water issues from the tank through a 50 mm diameter nozzle at 5 m/s and str
+me,q_mex13_tutorial_ccce1c_3,tutorial,"3. In Fig. 6.3, water enters a bend of diameter 30 cm fitted with nozzle of diameter 15 cm at the end at a pressure 15 kPa (gauge). The disc"
+me,q_mex13_tutorial_ccce1c_4,tutorial,4. A jet of water issued from 10 mm diameter nozzle fitted at the end of pipe strikes the centre of a vertical circular plate of 100 mm diam
+me,q_mex13_tutorial_ccce1c_5,tutorial,5. A cylindrical tank of diameter 1 m is connected to a pipe of 10 cm in diameter as shown in Fig. 6.5. Initially if the water height inside
+me,q_mex13_tutorial_ccce1c_6,tutorial,"6. A 60 kW air compressor activates the atmospheric air from 300 K, 1 atm, 1 m/s to 600 K, 12 atm and 20 m/s. The compressed air then enters"
+me,q_mex13_tutorial_ce8fd1_4,tutorial,"4. In the Fig. 1.4, if the fluid is SAE 30 at 20 °C ( $\mu=0.44$ Pa-s; $\rho = 888$ kg/m<sup>3</sup>) and $h = 7$ mm, what shear stress is r"
+me,q_mex13_tutorial_ce8fd1_5,tutorial,"5. To damp oscillations, the pointer of galvanometer is fixed to a circular disk of 1 mm thickness, which turns in a container of oil, Fig. "
+me,q_mex13_tutorial_ce8fd1_8,tutorial,8. The glass tube in the adjacent figure is used to measure pressure $p_1$ in the water tank. The tube diameter is 1 mm and the water is at 
+me,q_mex17_assignment_06c31a_1_a,assignment,(a) > **Figure:** ``` > graph LR > A(( )) ---|3| B(( )) > B ---|4| C(( )) > C ---|2| D(( )) > D ---|1| E(( )) > E ---|5| F(( )) > ``` > > A 
+me,q_mex17_assignment_06c31a_1_b,assignment,"(b) 5 4 6 7 3 2 1 8 > **Figure:** A hand-drawn planar graph with eight circular vertices and edges, some of which are numbered from 1 to 8, "
+me,q_mex17_assignment_06c31a_1_c,assignment,"(c) 2 3 02 03 5 4 07 6 7 > **Figure:** A hand-drawn diagram showing several numbered circular regions (01, 02, 03, 07) connected by line seg"
+me,q_mex17_assignment_06c31a_1_d,assignment,"(d) 2 4 3 > **Figure:** A hand-drawn diagram showing a curved profile with a central circle, intersecting horizontal and vertical axes, and "
+me,q_mex17_assignment_06c31a_2_a,assignment,"(a) 7"" 3"" 5"" 6"" > **Figure:** A geometric shape consisting of a quadrilateral with a hatched base, showing side lengths of 3"", 7"", 5"", and 6"
+me,q_mex17_assignment_06c31a_2_b,assignment,"(b) 9 > **Figure:** A handwritten digit 9 is centered within a tilted, hand-drawn oval loop on a plain background. > > Illustration: Hand-dr"
+me,q_mex17_assignment2024_b795f9_2,assignment,"Q2. Since gear 2, 3 and 4, 5 and 11, 12 are compound gear. Possible meshes between 1st and 2nd shafts are :- <!-- page 2 --> | 1st shaft | 2"
+me,q_mex17_assignment2024_b795f9_3,assignment,"Given, $\omega_2 = 10\omega_5$ and minimum teeth = 15 hear ratio for given design, $$\frac{\omega_{in}}{\omega_{out}} = \frac{N_3}{N_2} \tim"
+me,q_mex17_assignment_442cb0_1,assignment,Q1 $$180 \text{ rpm} = \frac{180 \times 2\pi}{60} = 18.89 \text{ rad/s}$$ $$x = l \cos \phi - r \cos \phi (\pi - \theta)$$ $$x = l \cos \phi
+me,q_mex17_assignment_442cb0_2,assignment,"scale: 10 mm = 20 mm > **Figure:** A geometric sketch of triangle ABC with vertices labeled B, A, and C, showing an angle of 15° at vertex O"
+me,q_mex17_assignment_442cb0_3,assignment,Q3 D c A $\alpha_{2k}$ $135^\circ$ $C_2$ $O_B$ B Scale: 10mm = 50mm > **Figure:** A geometric diagram showing rays originating from point OB
+me,q_mex17_ese2023_8ce924_2,pyq,"Q2.** In a reverted gear train as shown in the following figure, two shafts A and B are in the same straight line and are geared together th"
+me,q_mex17_ese2023_8ce924_4,pyq,"Q4. Four masses 150, 250, 200 and 300 kg are rotating in the same plane at radii of 0.25, 0.2, 0.3 and 0.35 m, respectively. Their angular l"
+me,q_mex17_ese2023_8ce924_5,pyq,"Q5. A slider-crank mechanism shown below is subjected to piston load of 1 kN, $AB = 250$ mm, $BC = 600$ mm. Determine the input torque to li"
+me,q_mex17_ese2023_8ce924_6,pyq,Q6. A uniform disc of 150 mm diameter has a mass of 5 kg. It is mounted centrally in bearings which maintain its axle in a horizontal plane.
+me,q_mex17_ese2024_438f8c_2,pyq,"Q2.** The reciprocating offset roller follower of a plate cam is to rise 25 mm with simple harmonic motion in 180 degree of cam rotation, dw"
+me,q_mex17_ese2024_438f8c_3,pyq,"Q3. An epicyclic gear train is shown in the following figure. The number of teeth on the gears A, B and D are 20, 30 and 20, respectively. G"
+me,q_mex17_ese2024_438f8c_5,pyq,"Q5. In the mechanism shown, sketch a free-body diagram of each link and determine the force P that is necessary for equilibrium if $T_{12} ="
+me,q_mex17_ese2024_438f8c_6,pyq,Q6. Find the values of torque $T_{12}$ for coefficients of friction $\mu$ of 0.0 and 0.2. Consider friction at the slider only and neglect t
+me,q_mex17_ese2025_ad1b36_1,pyq,"Q1.** In the four-bar linkage shown in Figure 1, the shaft at $O_2$ exerts a torque of 0.6 Nm clockwise at link 2. Also, there is a 45 N for"
+me,q_mex17_ese2025_ad1b36_2,pyq,"Q2.** For the reciprocating engine mechanism in Figure 2, the following data is given: Length of the crank is 7.5 cm, Length of the connecti"
+me,q_mex17_ese2025_ad1b36_4,pyq,Q4. The Levai type-A train illustrated in the figure 3 has gears with module $m = 8$ mm/tooth. Gears 2 and 3 have 19 and 24 teeth respective
+me,q_mex17_ese2025_ad1b36_7,pyq,Q7. Figure 4 shows a cam-follower system used in an automotive valve actuation application. This is an overhead camshaft engine. The camshaf
+me,q_mex17_ese2025_ad1b36_8,pyq,Q8. Figure 5 illustrates the thread take-up lever and the classical needle bar mechanism of a typical lockstitch sewing machine by focusing 
+me,q_mex17_mse2018_58cf85_2,pyq,"Q2. The circular cam shown in Fig. 1 is driven at an angular velocity of 15 rad/s, clockwise. There is rolling contact between the cam and t"
+me,q_mex17_mse2018_58cf85_3,pyq,Q3. A four bar mechanism with ternary link is shown in Fig. 2. The length of various links is given as: $O_1O_2 = 600$ mm; $O_1A = 300$ mm; 
+me,q_mex17_mse2019_1047e9_2,pyq,"Q2. For the straight line mechanism shown in the figure, $O_2A = AB = AC = 100$ mm. If the slider moves to the left with a velocity of 2 m/s"
+me,q_mex17_mse2019_1047e9_4,pyq,"Q4. In an epicyclic gear train shown in the figure, the arm is fixed to shaft S. The wheel B having 90 teeth rotates freely on shaft S and w"
+me,q_mex17_mse2019_1047e9_5,pyq,Q5. A reciprocating radial roller follower of a plate cam rises 50 mm with simple harmonic motion in $120^\circ$ of cam rotation. The follow
+me,q_mex17_other_319fae_12_1,pyq,### Problem 12.1 Find the angular velocity of gear 8 if the angular velocity of gear 2 is 800 rpm in the direction shown. 3 5 7 8 4 6 15T 18
+me,q_mex17_other_319fae_12_10,pyq,### --- Problem 12.10 A gear reducer is to be designed as shown in the figure. Determine the diametral pitch and number of teeth on gears 4 
+me,q_mex17_other_319fae_12_13,pyq,### --- Problem 12.13 The gear train shown is a candidate for the spindle drive of a gear hobbing machine. The gear blank and the worm gear 
+me,q_mex17_other_319fae_12_20,pyq,### --- Problem 12.20 An alternative gear train is shown below as a candidate for the spindle drive of a gear hobbing machine. The gear blan
+me,q_mex17_other_319fae_12_22,pyq,"### Problem 12.22 In the gear train shown, gears 3 and 4 are integral. Gear 3 meshes with gear 2, and gear 4 meshes with gear 5. If gear 2 i"
+me,q_mex17_other_319fae_12_25,pyq,"### Problem 12.25 In the figure given, axis y-y is fixed while axes x-x and z-z move with the arm. Gear 7 is fixed to the carrier. Gears 3 a"
+me,q_mex17_other_319fae_12_28,pyq,"### --- Problem 12.28 In the gear train shown, gears 2 and 4, 6 and 7, and 3 and 9 are fixed together. If the angular velocity of the carrie"
+me,q_mex17_other_319fae_12_3,pyq,"### Problem 12.3 The gear train given is for a machine tool. Power is input to the gear box through the pulley indicated, and the output pow"
+me,q_mex17_other_319fae_12_31,pyq,"### Problem 12.31 The differential for a rear wheel-driven vehicle is shown schematically. If the drive shaft turns at 90 0 rpm, what is the"
+me,q_mex17_other_319fae_12_34,pyq,"### Problem 12.34 In the mechanism shown below, derive an expression for the angular velocity of gear 7 ( $\omega_7$ ) in terms of $\omega_2"
+me,q_mex17_other_319fae_12_36,pyq,### **Problem 12.36<sup>1</sup>** The figure shows a schematic diagram of a semiautomatic transmission from the Model-T automobile. This was
+me,q_mex17_other_319fae_12_38,pyq,"### --- **Problem 12.38** In the mechanism shown, let the input be gear 2 and assume that all of the gear tooth numbers ( $N_2$ , $N_3$ , $N"
+me,q_mex17_other_319fae_12_4,pyq,### **Problem 12.4** A simple three-speed transmission is shown. The power flow is as follows: (a) first gear: gear 4 is shifted to mesh wit
+me,q_mex17_other_319fae_12_5,pyq,### --- **Problem 12.5** Part of the gear train for a machine tool is shown. Compound gears 2 and 3 slide on a splined shaft so that gear 3 
+me,q_mex17_other_df51cd_1_a,pyq,"Draw the velocity diagram to a Scale of 1 cm = 10 m/s b 4b 2c a 2,04 c > **Figure:** A hand-drawn triangle with vertices labeled a, b, and c"
+me,q_mex17_other_df51cd_1_b,pyq,"Draw the acc diagram as shown in fig (to a scale of 1cm = 500 m/s<sup>2</sup>) $$O_2b = 6\text{ cm}, bc = 13\text{ cm}$$ $$O_4c = 14.31\text"
+me,q_mex17_other_df51cd_1_c,pyq,"Inertia Torque, $$T_3 = T_3 \alpha_3 = 12880 \text{ N} \\ = 0.07 \times 1000 \\ = 70 \text{ N-m (C.CW)}$$ Inertia torque $$\alpha_3 = -T_3 ="
+me,q_mex17_other_df51cd_1_d,pyq,"Draw the force bolgun link BC $f_{32}$ $f_2$ $(f_2 + f_{32})$ $f_{32}$ $f_2$ $f_{3,2}$ $f_3$ $f_{3,3}$ $f_{3,2}$ $f_{3,3}$ > **Figure:** A h"
+me,q_mex17_other_df51cd_2,pyq,10) Simple hormonic Motion 1) Displacement $$s = \frac{h}{2} \left( 1 - \cos \frac{\pi \theta}{\beta} \right)$$ $$\omega = 3 \text{ m/s} = \
+me,q_mex17_other_df51cd_3,pyq,$$O_2 B = 25 \text{ mm}$$ $$O_2 G_2 = 50 \text{ mm}$$ $$BC = 280 \text{ mm}$$ $$BG_3 = 125 \text{ mm}$$ $$M_2 = 2.25 \text{ kg}$$ $$M_3 = 3.
+me,q_mex17_quiz_3d950d_2,pyq,"Q2** Number of teeth on gear 2 and 3 are 60 and 30, respectively. If arm 1 rotates at 200 rpm (clockwise) and the gear 2 rotates at 100 rpm "
+me,q_mex17_quiz_3d950d_3,pyq,"Q3** In the following reverted gear train, number of teeth of gear $N_2$ , $N_3$ and $N_4$ are 16, 96 and 28, respectively. If gear 2 rotate"
+me,q_mex17_quiz_c74f06_1,pyq,"Q1. In an epicyclic gear train shown in figure, if both shafts A and B both rotate at 360 rpm ccw. What is the speed and direction of rotati"
+me,q_mex17_quiz_c74f06_2,pyq,Q2. Find the torque $T_{12}$ if the link 2 rotates at 50 rpm (ccw) Consider the coefficient of friction ( $\mu$ ) is 0.2 at the slider only 
+me,q_mex17_quiz_f5635c_2,pyq,"Q2.** In the four bar mechanism shown in the following figure, $r_1 = 400$ mm, $r_2 = 125$ mm, $r_3 = r_4 = 300$ mm, $\theta_2 = 120^\circ$ "
+me,q_mex18_tutorial_df2a08_1,tutorial,Determine view factors for the following configurations R 2 H 1 (a) 1 H 2 D (b) W H (c) W \alpha (d) H W (e) 1 2 (f) > **Figure:** A set of 
+me,q_mex18_tutorial_df2a08_4,tutorial,Consider two rectangular surfaces perpendicular to each other with a common edge which is $1.6 \text{ m}$ long. The horizontal surface is $0
+me,q_mex18_tutorial_f02db0_2,tutorial,$T_B = 100^{\circ}\text{C}$ B $1\text{m}$ $q$ $2\text{m}$ $k = 10\text{ W/m}\cdot\text{K}$ $y$ $x$ A $T_A = 0^{\circ}\text{C}$ $q$ > **Figur
+me,q_mex18_tutorial_f02db0_3,tutorial,"> **Figure:** A hand-drawn diagram of a cylinder with an input heat source $w_e$ , showing heat transfer to the surface $q_{\text{conv}}$ , "
+me,q_mex18_tutorial_fe6c7e_3,tutorial,A very long rod of 5 mm diameter and uniform thermal conductivity $k = 25 \text{ W/m. K}$ is subjected to heat treatment process. The center
+me,q_mex18_tutorial_fe6c7e_4,tutorial,Turbine blades mounted to a rotating disc in a gas turbine engine are exposed to a gas stream that is at $T_\alpha = 1200 \text{ }^\circ\tex
+me,q_mex19_ese2023_a05042_1,pyq,Q1. The layout of a transmission shaft carrying two pulleys B and C and supported on bearings A and D is shown in Figure 1. Power is supplie
+me,q_mex19_ese2023_a05042_2,pyq,Q2. Determine the reaction at the roller support and draw the bending moment diagram for the beam and loading shown in Figure 2. (20)
+me,q_mex19_ese2023_a05042_3,pyq,Q3. A disk of radius $a$ has been welded to end B of the solid shaft AB (Figure 3). A cable is wrapped around the disk and a vertical force 
+me,q_mex19_ese2023_a05042_4,pyq,"Q4. A 180 N-m couple is applied to a wooden beam, of rectangular cross section $40 \times 90 \text{ mm}$ ., in a plane forming an angle of $"
+me,q_mex19_ese2023_a05042_5,pyq,"Q5. Knowing that $P = 5.2 \text{ kN}$ , determine the factor of safety for the structure shown in Figure 5. Use $E = 200 \text{ GPa}$ and co"
+me,q_mex19_ese2023_a05042_6,pyq,"Q6. For a given state of stress (Figure 6), determine (a) the orientation of the planes of maximum in-plane shearing stress, (b) the maximum"
+me,q_mex19_ese2023_a05042_8_b,pyq,(b) Explain the possibility of shear failure under hydrostatic pressure. Explain with a proper diagram and calculation. (3) 10° B Figure 5 1
+me,q_mex19_ese_a27e37_2_a,pyq,"determine (a) the distance $d$ ,"
+me,q_mex19_ese_a27e37_2_b,pyq,(b) the magnitude of the force $P$ . (20) $P'$ $d$ $a$ $a$ Figure 1 > **Figure:** A three-dimensional diagram of a rectangular block with a 
+me,q_mex19_ese_a27e37_3_b,pyq,"(b) Using $E = 105 \text{ GPa}$ , determine the critical load of each rod. (10)"
+me,q_mex19_ese_a27e37_4,pyq,**Q4.** Determine the reaction at the roller support and draw the bending moment diagram for the beam and loading shown in Figure 4. (25) $M
+me,q_mex19_ese_a27e37_5,pyq,"Q5. What are the differences among normal-stress (maximum principal stress), distortion energy theory (DET/von Mises), and maximum shear str"
+me,q_mex19_ese_a27e37_7,pyq,"Q7. Using the method of work and energy, determine the slope at point D (Figure 5) caused by the couple $M_0$ . (15) $M_0$ D A B $a$ $L$ > *"
+me,q_mex19_ese_d698a9_3,pyq,Q3. The layout of a transmission shaft carrying two pulleys B and C and supported on bearings A and D is shown in Figure 1. Power is supplie
+me,q_mex19_ese_d698a9_4,pyq,"Q4. For the prismatic beam shown in Fig. 2, determine the deflection at point D. (15)"
+me,q_mex19_ese_d698a9_5,pyq,Q5. Determine the reactions at supports and draw the bending moment diagram for the beam and loading shown in Figure 3. (20)
+me,q_mex19_ese_d698a9_6,pyq,"Q6. A vertical 4.80-kN load is applied as shown on a wooden post of rectangular cross-section, 80 by 120 mm (Figure 4). (a) Determine the st"
+me,q_mex19_other_3fe1ec_2,pyq,"Q2. What are the differences among normal-stress (maximum principal stress), distortion energy theory (DET/von Mises), and maximum shear str"
+me,q_mex19_other_3fe1ec_3,pyq,Q3. Figure 1 shows a two-cell tubular section whose wall thicknesses are as shown. If the member is subjected to torque $T$ as shown in Figu
+me,q_mex19_other_3fe1ec_4,pyq,Q4. A torque of magnitude $T = 12$ kN-m is applied (Figure 2) to the end of a tank containing compressed air under a pressure of 8 MPa. Know
+me,q_mex19_other_3fe1ec_5,pyq,"Q5. A stress system has three principal values $\sigma_1 = 220\text{MPa}$ , $\sigma_2 = 169\text{MPa}$ , and $\sigma_3 = 70\text{MPa}$ . Fin"
+me,q_mex19_other_5e12e5_sp_3_5,pyq,A steel shaft and an aluminum tube are connected to a fixed support and to a rigid disk as shown in the cross section. Knowing that the init
+me,q_mex19_other_b3f0d7_11_71,pyq,"Problem 11.71 11.71 and 11.72 Each member of the truss shown has a uniform cross-sectional area $A$ . Using the method of work and energy, d"
+me,q_mex19_other_b3f0d7_11_72,pyq,"Problem 11.72 11.71 and 11.72 Each member of the truss shown has a uniform cross-sectional area $A$ . Using the method of work and energy, d"
+me,q_mex19_other_b3f0d7_11_83,pyq,"11.83 and 11.85 For the prismatic beam shown, determine the deflection of point D. F D E F A B $L/2$ $L/2$ $L/2$ > **Figure:** A horizontal "
+me,q_mex19_other_b3f0d7_q4,pyq,Problem 11.65 11.65 The 20-mm-diameter steel rod $BC$ is attached to the lever $AB$ and to the fixed support $C$ . The uniform steel lever i
+me,q_mex19_quiz2023_7da01c_2,pyq,Q2. The state of plane stress at point on a body is represented on the element shown in Fig. 1. Represent this stress state in terms of the 
+me,q_mex19_quiz2023_7da01c_3,pyq,"Q3. If normal-stress (maximum principal stress) theory is mistakenly applied for mild steel, then what will be its implication in the design"
+me,q_mex19_quiz2023_f69094_2,pyq,"Q2. A steel bar ( $E_s = 210 \text{ GPa}$ ) and an aluminum bar ( $E_a = =70 \text{ GPa}$ ) are bonded together to form the composite bar, a"
+me,q_mex19_tutorial2025_563c0d_1,tutorial,"A bar having the cross section shown has been formed by securely bonding brass and aluminum stock. Using the data given below, determine the"
+me,q_mex20_mse2025_d6dfc8_4,pyq,4. The power measurement is to be conducted by measuring voltage and current across the resistor with circuit shown in figure below. The vol
+me,q_mex22_ese2025_2826df_a2,pyq,"**A2.** Describe your model design, including: - the input shape **(1 mark)**, - the sequence of intermediate layers **(1 mark)**, - the act"
+me,q_mex22_tutorial2025_05aa77_3,tutorial,Q3 – Implementing a Simple RNN [10] #### Tasks: 1. Create overlapping sequences from the time-series data. | Python | Matlab | |------------
+me,q_mex22_tutorial2025_05aa77_4,tutorial,Q4 – Implementing a Simple RNN [10] #### Tasks: 1. Label sequences as normal or faulty (1 if $t \geq t\_fault$ ). 2. Train an RNN classifier
+me,q_mex22_tutorial2025_05aa77_5,tutorial,Q5 – LSTM Networks for Long-Term Dependencies** [10] #### **Tasks:** 1. Implement an LSTM using MATLAB’s Deep Learning Toolbox/python. | Pyt
+me,q_mex22_tutorial2025_29d941_1_3,tutorial,### 1.3 Matrix Operations Code snippet: ``` % 1.3 Matrix Operations A = [1 2 3; 4 5 6; 7 8 10]; A_T = A'; % Transpose A_det = det(A); % Dete
+me,q_mex22_tutorial2025_29d941_2_2,tutorial,"### 2.2 Binary Thresholding Thresholds: 50, 100, 150, 200 Code snippet: ``` % 2.2 Binary Thresholding cat_img = imread('cat.png'); % Replace"
+me,q_mex22_tutorial2025_29d941_3,tutorial,"Part 3 – Audio Signal Operations (10 marks) #### Code snippet: ``` [audio_data, fs] = audioread('sample.wav'); % Replace with your file dura"
+me,q_mex22_tutorial2025_29d941_4_1,tutorial,4.1 Filtered Data Table (Status = OK & Temp > 25) Code snippet: ``` filename = 'temp_data.xlsx'; % Ensure this file exists in working direct
+me,q_mex22_tutorial2025_29d941_4_2,tutorial,"4.2 Time Series Plot (Sensor\_ID = 'A1') Code snippet: ``` A1_data = T(strcmp(T.Sensor_ID, 'A1'), :); time = datetime(A1_data.DateTime, 'Inp"
+me,q_mex22_tutorial2025_29d941_4_3,tutorial,4.3 Humidity Statistics (Sensor\_ID = 'A1' & Status = OK) #### Code snippet: ``` % Filter table for Sensor_ID = 'A1' with 'OK' status. A1_OK
+me,q_mex22_tutorial2025_4205aa_2_2,tutorial,2.2 Binary Thresholding** - Read the image from the **/cat** folder and **convert it to grayscale** (if not already) - For each of the thres
+me,q_mex22_tutorial2025_4205aa_4,tutorial,Part 4: Data Analysis with Excel [10]** A file **temp\_data.xlsx** contains thousands of sensor readings with the following columns: Date & 
+me,q_mex22_tutorial2025_5d13fc_3,tutorial,Q3 – Correlation Evaluation and Interpretation** **[10]** 1. **Compute the correlation coefficient** between the *Load* and *Life* variables
+me,q_mex22_tutorial2025_9e0f40_2_a,tutorial,"Part 1: Unconstrained Optimization** **[10]** For the fixed area $A = 0.002 \text{ m}^2$ , determine the width $w$ and height $h$ that minim"
+me,q_mex22_tutorial_8e8a47_2,tutorial,Problem 2 — Understanding Gradient Descent **Time:** 30 min | **Concept:** Role of learning rate and convergence **Task:** 1. Modify learnin
+me,q_mex22_tutorial_8e8a47_3,tutorial,Problem 3 — Try Different Loss Functions and activations **Time:** 35 min | **Concept:** Comparing loss formulations **Task:** 1. Replace th
+me,q_mex23_assignment_f759df_2a,assignment,2) $K_j = \frac{E \cdot A}{l} = \frac{710 \times 10^3 \left( \frac{\pi}{4} \cdot (2d)^2 - \frac{l^2}{4} d^2 \right)}{50}$ $K_f = \frac{E \cd
+me,q_mex23_assignment_f759df_2c,assignment,"Secondary shear force, } P'' = P_3'' = P_4'' = P_6'' = \frac{P_x e \times \tau_1}{(r_1^2 + \tau_2^2 + \tau_3^2 + \tau_4^2 + \tau_5^2 + \tau_"
+me,q_mex23_assignment_f759df_7,assignment,7) $T = \frac{500 \text{ MPa}}{2\pi l^2}$ $56 = \frac{1800}{2\pi \times t \cdot 25^2}$ $t = 6.82 \text{ mm}$ $h = \frac{0.702 t}{0.707} = 9.
+me,q_mex23_ese2025_2b0b3f_4,pyq,"Q4. The problem is shown in the given figure. A pulley drive is transmitting power to pinion, which in turn is transmitting power to some ot"
+me,q_mex23_lab2024_8a6b8a_1,assignment,"Using Solid works software, draw a 3D part model of the single plate dry clutch components; assemble the parts as shown in Fig.1. Make a dra"
+me,q_mex23_lab_295d2d_1,assignment,"Using Solidworks software, draw a 3D part model of the gear box, gear box cover, worm wheel, worm wheel center, worm wheel shaft, worm shaft"
+me,q_mex23_lab_4ef2ab_1,assignment,Testing of magnetorheological (MR) Clutch on a customized test rig using MR fluid. **Theory:** - MR clutch is one of the parts of electromec
+me,q_mex23_lab_90bd3d_1,assignment,"Using SOLIDWORKS software, draw a 3D part model of the following parts; assemble the parts as shown in Fig.1. Make a drawing file of assembl"
+me,q_mex23_lab_ae58cb_1,assignment,"Using CREO software, draw a 3D part model of the following parts; make the parts, assemble the parts as shown in Fig.1. Make a drawing file "
+me,q_mex23_lab_b69189_1,assignment,"Using Solidworks software, draw a 3D part model of the drum, brake cam, brake lever, brake panel, spring, brake shoe and assembled the parts"
+me,q_mex23_other_8c8ac5_4,pyq,4. A cold drawn steel rod is subjected to a constant longitudinal force 5 kN and a varying torque (T) of 100 Nm to 500 Nm is shown in Fig. 2
+me,q_mex23_other_8c8ac5_6,pyq,"6. Write a short note on Adhesive Wear explaining wear mechanism, quantification of wear volume. [3+3 marks] <!-- page 2 --> Fig. A > **Figu"
+me,q_mex23_other_df7d6f_3,pyq,**Q3.** The brake shown in the Fig. 1 has a coefficient of friction of 0.30 and is to operate using a maximum force $F$ of 400 N. If the ban
+me,q_mex23_other_df7d6f_5,pyq,"**Q5.** Based on the gear arrangement shown in Fig. 2, and for an input power of 4.25 kW, determine the forces on each of the gears assuming"
+me,q_mex23_other_df7d6f_6,pyq,**Q6.** Draw a schematic of ball on three plates arrangement for tribology cell experiment with free-body diagram considering the load actin
+me,q_mex23_quiz_86d2dc_6,pyq,6. A cold drawn steel rod is subjected to a constant longitudinal force 5 kN and a varying torque (T) of 100 Nm to 500 Nm is shown in **Fig.
+me,q_mex23_tutorial_05ce9f_1,tutorial,"Two circular plates with width '2d' and 'd' as outer and inner diameter respectively, are clamped together by means of a bolt as shown in Fi"
+me,q_mex23_tutorial_05ce9f_2,tutorial,Figure 2 shows the arrangement of a support bracket where the detachable plate is secured to the fixed plate by six M 20 bolts. The bracket 
+me,q_mex23_tutorial_7f7713_1,tutorial,1. Find the maximum stress developed in a stepped shaft subjected to a twisting moment of 100 Nm as shown in Fig. 1. What would be the maxim
+me,q_mex23_tutorial_7f7713_2,tutorial,2. In the plate shown in Fig. 5 it is required that the stress concentration at Hole does not exceed that at the fillet. Determine the hole 
+me,q_mex23_tutorial_7f7713_3,tutorial,3. The flat bar shown in Fig. 7 is 10 mm thick and is pulled by a force P producing a total change in length of 0.2 mm. Determine the maximu
+me,q_mex23_tutorial_7f7713_4,tutorial,4. A rectangular stepped steel bar is shown in **Fig. 8**. The bar is loaded in bending. Determine the fatigue stress-concentration factor i
+me,q_mex23_tutorial_7f7713_5,tutorial,5. A cold drawn steel rod is subjected to a constant longitudinal force 5 kN and a varying torque (T) of 100 Nm to 500 Nm is shown in **Fig.
+me,q_mex23_tutorial_7f7713_6,tutorial,6. A vertical load $P_y = 20$ KN is applied at the free end of a cylindrical bar of radius 50 mm as shown in Fig. 5. Determine the principal
+me,q_mex23_tutorial_7f7713_9,tutorial,9. The state of stress at a point for a material is shown in the **Fig. 6**. Find the factor of safety using (a) Maximum shear stress theory
+me,q_mex24_assignment_278702_11,assignment,## Question-11 Cylinder 300mm 1m > **Figure:** A hand-drawn sketch of a cylindrical container with a top diameter labeled 300mm and a height
+me,q_mex24_assignment_278702_12,assignment,## Question-12 ### Given data Rectangular parallelopiped riser having Square c/s to the side of steel plate having dimension (25cm x 12.5cm 
+me,q_mex24_assignment_278702_13,assignment,"## Question-13 Given data rectangular Casting ( $L=200\text{mm}$ , $w=100$ , $t=18\text{mm}$ ) riser (sphere) rectangular Casting > **Figure"
+me,q_mex24_assignment_278702_2,assignment,## question-2 Given Spoule length = 200mm c/s area upper end = $650\text{mm}^2$ metal flow rate = $6.5 \times 10^5 \text{mm}^3/\text{s}$ acc
+me,q_mex24_assignment_278702_4,assignment,## Question-4 ### Given Area of gate = $5\text{cm}^2$ Density = $7800 \text{ kg/m}^3$ $\text{K in } \cdot \text{viscosity} \quad \eta = 0.00
+me,q_mex24_assignment_278702_5,assignment,## Question-5 Given dimension ligmetal $\leftarrow 15\text{cm} \rightarrow$ $18\text{cm}$ Ag $=10\text{sec}$ $A_3$ $5\text{cm}$ $t$ $20\text
+me,q_mex24_assignment_278702_7,assignment,## Question-7 - a) Calculate time required to empty the ladle (Al-Si alloy at $704^{\circ}\text{C}$ ) 1m 1.2 h 45° \*\* 75mm e is 75% empty.
+me,q_mex24_assignment_278702_8,assignment,"Show that $(t_s)$ of a large cast in an insulating mould is proportional to $\left(\frac{V}{A}\right)^2$ , i.e. $t_s \propto \left(\frac{V}{"
+me,q_mex24_assignment_278702_9,assignment,find out ( $t_s$ ) in casting when resistance of mould-solid interface greater than other resistance — $\theta_f$ mould Solid $\theta_f$ liq
+me,q_mex24_mse2025_65b7e0_2,pyq,Q2 Estimate the time to fill up the mound shown in the following figure. Assume the liquid metal maintained a constant level in the pouring 
+me,q_mex24_other_0af276_11,pyq,Q11:- Constitutional supercooling:- Occurs when the temperature gradient in the liquid ahead of the solid-liquid interface ( $G_l$ ) is smal
+me,q_mex24_other_420e29_11,pyq,Show that $P_{av} = 2k \left( 1 + \frac{b}{4h} \right)$ Slab Analysis in plane strain compression g=10 P $\mu P$ 2 4a h $\mu P$ p b > **Figu
+me,q_mex24_other_420e29_2,pyq,Consider sheet drawing. Force balance $\cdot \lambda \text{ axis}$ > **Figure:** A very faint pencil sketch showing the outline of a buildin
+me,q_mex24_other_420e29_6,pyq,How to rolling maximum drift $d_{min} = \mu^2 R$ R \theta b p p\_1 t+t L > **Figure:** A hand-drawn sketch showing a curved surface with a p
+me,q_mex24_other_c10fd2_4,pyq,Q4 A mould of $40 \text{ cm} \times 20 \text{ cm} \times 20 \text{ cm}$ is shown below. The mould is connected with a vertical cylindrical r
+me,q_mex24_other_c10fd2_6,pyq,Q6 A mould along with the riser for casting a plate $20 \text{ cm} \times 20 \text{ cm} \times 5 \text{ cm}$ is shown in the following figur
+me,q_mex24_other_c10fd2_7,pyq,Q7 Estimate the time to fill up the mound shown in the following figure. Assume that the liquid metal level at X-X is maintained constant an
+me,q_mex24_other_c10fd2_8,pyq,Q8 The following figure shows a ladle having an internal diameter of 1m with a capacity of height 1.2 m. It has a $45^\circ$ tapered nozzle 
+me,q_mex24_other_c10fd2_9,pyq,"Q9 Find out the solidification time in casting when the mould-solid interface resistance is significantly higher than the other resistance, "
+me,q_mex24_quiz2025_88521e_1,pyq,Estimate the time to fill up the mould shown in the figure. Assume the liquid metal maintained a constant level in the pouring basin and the
+me,q_mex25_assignment_bc3882_1,assignment,"1. Make **similar** two separate mesh, as shown below, using ANSYS Meshing for unit length cube. > **Figure:** A black-and-white perspective"
+me,q_mex25_assignment_bc3882_2,assignment,2. Make a **similar** mesh containing rectangular elements as shown below for backward facing step problem. Portion of 4-zone structured gri
+me,q_mex25_lab_4aab07_1_a,assignment,(A) Determine the overall heat transfer coefficient for two cases (i) Hot water flow rate is 50 kg/s and cold-water flow rate is 40 kg/s (ii
+me,q_mex25_lab_4aab07_1_b,assignment,(B) Show the plot of hot and cold water temperature versus length of the heat exchanger for cases (i) and (ii). (Use $T_{h1}=80^\circ\text{C
+me,q_mex25_mse2023_d42e20_1,pyq,Q.1 Flow Between Rotating and Stationary Concentric Cylinders:** You are supposed to simulate steady laminar flow between two concentric cyl
+me,q_mex25_mse2023_d42e20_6,pyq,"Q.6 Out of plane 1 and 2, shown in Figure 1, which one will you choose to place the general velocity inlet boundary condition in ANSYS Fluen"
+me,q_mex25_other_2c926f_1,pyq,"# Unstructured Grids: Further Example (a) > **Figure:** A three-dimensional wireframe mesh surface with shaded regions, intersected by two p"
+me,q_mex25_other_93ddfc_1,pyq,"# Orthogonal vs Non-Orthogonal > **Figure:** A blue wireframe mesh forming a symmetric, curved surface with a V-shaped or concave-down profi"
+me,q_mex25_other_991a55_1,pyq,# Structured Grids: An Example > **Figure:** Two side-by-side wireframe mesh models showing a spiral and curved geometric structure with var
+me,q_mex25_other_c40996_1,pyq,Conversion of a 2D circular domain into a circular mesh with an inflation layer. 2. A tiny hole > **Figure:** A 3D rendering of an L-shaped 
+me,q_mex25_other_c40996_2,pyq,"Use adaptive sizing, curvature, proximity, and curvature-proximity and show the differences observed and comment on what one should choose? "
+me,q_mex25_tutorial_23cb02_1,tutorial,"To implement parabolic inflow profile either using expression or the user-defined function (UDF), the center of the large-inlet must be at t"
+me,q_mex25_tutorial_23cb02_2,tutorial,### 5.4.1. Parabolic Inflow Profile The following example shows you how to define a parabolic inlet profile for laminar pipe flow which resu
+me,q_mex25_tutorial_23cb02_3,tutorial,#### Parabolic inflow profile using interpreted UDF User-Defined → Functions → Interpreted File Edit Domain Physics User-Defined Solution Re
+me,q_mex26_ese2025_8d02c1_2,pyq,"(Q2) The work produced by a constant temperature, pressure-volume thermodynamic process can be computed as: [10] $$W = \int p \, dV$$ where "
+me,q_mex26_mse2025_45ed6b_1_b,pyq,(b) \quad \begin{aligned} 3x_1 + 2x_2 + x_3 &= 9 \\ 2x_1 + x_2 + 3x_3 &= 9 \\ x_1 + 3x_2 + 2x_3 &= 9 \end{aligned}$$ Write the answers for (
+me,q_mex31_assignment_7428ad_9_i,assignment,(i) Intercooling and regeneration -
+me,q_mex31_assignment_7428ad_9_ii,assignment,(ii) Intercooling and reheating -
+me,q_mex31_assignment_7428ad_9_iii,assignment,(iii) Reheating and regeneration -
+me,q_mex31_assignment_7428ad_9_iv,assignment,"(iv) Intercooling, reheating and regeneration"
+me,q_mex31_assignment_a15d97_9_i,assignment,(i) Intercooling and regeneration -
+me,q_mex31_assignment_a15d97_9_ii,assignment,(ii) Intercooling and reheating -
+me,q_mex31_assignment_a15d97_9_iii,assignment,(iii) Reheating and regeneration -
+me,q_mex31_assignment_a15d97_9_iv,assignment,"(iv) Intercooling, reheating and regeneration"
+me,q_mex31_ese2024_b1684f_1,pyq,1 The velocity of steam leaving the nozzle of an impulse turbine is 900 m/s and the nozzle <sup>nozzle velocity</sup> angle is 20°. The <sup
+me,q_mex31_ese2024_b1684f_5_a,pyq,5 (a) Draw $P$ - $v$ diagram for two stage air compressor having clearance volume equal to the 2 10% of swept volume for both cylinders. Ass
+me,q_mex31_ese2024_b1684f_7_b,pyq,(b) Draw *T-S* diagram of actual Brayton cycle and find out the expression for net work output and optimum work output condition. 7 -
+me,q_mex31_ese2024_b1684f_8,pyq,8 A Pelton wheel has a mean bucket speed of 35 m/s with a jet of water flowing at the rate of $1 \text{ m}^3/\text{s}$ under a head of 270 m
+me,q_mex31_ese2025_eb4184_4_a,pyq,"4 (a) Show dry bulb temperature, web bulb temperature and dew point temperature on T-s diagram of water-vapor. If moist air has DBT of $40 \"
+me,q_mex31_ese2025_eb4184_4_b,pyq,(b) Draw $P$ - $h$ and $T$ - $s$ diagram of the reversed Brayton cycle. **2** -
+me,q_mex31_ese2025_eb4184_6_a,pyq,6 (a) Draw a *P-V* and *T-S* diagram of the actual Brayton cycle. Derive the equation for net work output and thermal efficiency. Also find 
+me,q_mex31_ese2025_eb4184_6_b,pyq,"(b) In a gas turbine plant air at 18 °C and 1 bar is compressed to 8 bar. Air is then heated to a maximum temperature 1050 °C, first in the "
+me,q_mex31_mse2025_618c1d_2,pyq,2. Draw schematic of a cogeneration cycle consists of various components including an expansion (throttle) valve. Mention all the processes 
+me,q_mex31_mse2025_618c1d_4,pyq,4. Draw valve-timing diagram of four stroke Petrol and Diesel engines. 3
+me,q_mex31_mse2025_f8a207_2,pyq,2. Draw schematic of a cogeneration cycle consists of various components including an expansion (throttle) valve. Mention all the processes 
+me,q_mex31_mse2025_f8a207_4,pyq,4. Draw valve-timing diagram of four stroke Petrol and Diesel engines. 3
+me,q_mex31_quiz2025_b98ff6_3,pyq,3. Draw the P-V diagram of 2-stage Reciprocating compressor having 10% clearance volume in respect of swept volume for each compressor. [2]
+me,q_mex31_quiz_51c308_2,pyq,2. A gas turbine takes air at 1 bar and 300 K with mass flow of 10 kg/s. The pressure ratio is 6. The compression takes place in two stages 
+me,q_mex32_assignment_2fb50a_10,assignment,Problem 10.** Consider the control system shown in the Figure below. Determine the gain value $K$ so the phase margin is $60^\circ$ . What i
+me,q_mex32_assignment_2fb50a_16,assignment,Problem 16.** Consider the system shown in Figure below. Sketch the root loci for the system. Observe that for small or large values of $K$ 
+me,q_mex32_assignment_2fb50a_18,assignment,"Problem 18.** Find the free-vibration response of the system shown in Figure below with $k_1 = 30, k_2 = 5, k_3 = 0, m_1 = 10, m_2 = 1$ , an"
+me,q_mex32_assignment_2fb50a_2,assignment,Problem 2.** A closed-loop control system is shown in the figure below. The system is to have a damping ratio of R(s) + - K s(s + 6) C(s) 0.
+me,q_mex32_assignment_2fb50a_20,assignment,"Problem 20.** Find the free-vibration solution of the unrestrained system shown in Figure below for the following data: $m_1 = 1 \text{ kg},"
+me,q_mex32_assignment_2fb50a_21,assignment,Problem 21.** Find the flexibility influence coefficients of the system shown in Figure below. $k_1$ $x_1$ $k_2$ $x_2$ $k_3$ $x_3$ $m_1$ $m_
+me,q_mex32_assignment_2fb50a_22,assignment,"Problem 22.** Derive the equations of motion for the 2-DOF planar manipulator attached to the human arm, as shown below. Define your general"
+me,q_mex32_assignment_2fb50a_23,assignment,Problem 23.** Find the natural frequencies and mode shapes of the system shown in Figure below for $k_1 = k_2 = k_3 = k$ and $m_1 = m_2 = m_
+me,q_mex32_assignment_2fb50a_24,assignment,"Problem 24.** Three freight cars are coupled by two springs, as shown in Fig. below Find the natural frequencies and mode shapes of the syst"
+me,q_mex32_assignment_2fb50a_25,assignment,Problem 25.** The force acting on the workpiece of the forging hammer shown below due to impact by the hammer can be approximated as a recta
+me,q_mex32_assignment_2fb50a_26,assignment,"Problem 26.** For the system shown below, (a) determine the characteristic polynomial $\Delta(\omega^2) = \det |[k] - \omega^2[m]|$ , (b) pl"
+me,q_mex32_assignment_2fb50a_27,assignment,Problem 27.** A simplified model of a bicycle with its rider is shown below. Find the vertical motion of the rider when the bicycle hits an 
+me,q_mex32_assignment_94ddf3_1,assignment,"Problem 1.** The system shown in Fig. 1 has a natural frequency of 5 Hz for the following data: $m = 10$ kg, $J_0 = 5$ kg – m<sup>2</sup>, $"
+me,q_mex32_assignment_94ddf3_10,assignment,Problem 10.** Reduce the system shown below in Fig. 4 to a single-block representation. G\_2 R + G\_1 + G\_3 + G\_4 C H\_1 - - H\_2 H\_3 > *
+me,q_mex32_assignment_94ddf3_12,assignment,Problem 12.** The state block diagram of a control system is shown below (Fig. 5). Write state equations and determine the transfer matrix. 
+me,q_mex32_assignment_94ddf3_14,assignment,"Problem 14.** Consider the second order system, where $\zeta = 0.6$ and $\omega_n = 5$ rad/sec. Let us obtain the rise time $t_r$ , peak tim"
+me,q_mex32_assignment_94ddf3_14b,assignment,"Problem 14.** When the system shown in Fig. 6(a) is subjected to a unit-step input, the system output responds as shown in Fig 6(b). Determi"
+me,q_mex32_assignment_94ddf3_15,assignment,"Problem 15.** In the system shown in Fig. 7, the numerical values of $m$ , $b$ , and $k$ are given as $m = 1 \text{ kg}$ , $b = 2 \text{ N-s"
+me,q_mex32_assignment_94ddf3_5,assignment,"Problem 5.** A single-story building frame is modeled by a rigid floor of mass $m$ and columns of stiffness $k$ , as shown in Fig. 3. It is "
+me,q_mex32_ese2023_0c7728_1,pyq,$$1 \quad m \ddot{x} + kx = 0 \Rightarrow m \frac{d}{dt}(\dot{x}) + kx = 0$$ $$\Rightarrow m \frac{d\dot{x}}{dx} \frac{dx}{dt} + kx = 0$$ $$
+me,q_mex32_ese2023_0c7728_2,pyq,$$2. \quad G(f\omega) = \frac{100}{(\frac{n}{5} + 1)(\frac{n}{20} + 1)}$$ 100 $\frac{1}{\left(\frac{D}{20} + 1\right)}$ $\frac{1}{\left(\fra
+me,q_mex32_ese2023_0c7728_5,pyq,Q5 Solved in the class. x K2 C2 K1 C1 C A B Z in all the marks > **Figure:** A handwritten schematic of an electrical circuit showing a resi
+me,q_mex32_ese2023_0c7728_9,pyq,"syn = $tf([1], [1 \ 4])$ zlows (syn) $j \omega$ $k=0$ $k \rightarrow \infty$ $0$ $-4$ > **Figure:** A hand-drawn complex plane with axes lab"
+me,q_mex32_ese2025_0e5c0b_1_iii,pyq,(iii) Consider the unity feedback system which employs rate feedback as shown in Figure 1. Obtain the **undamped oscillation frequency** of 
+me,q_mex32_ese2025_0e5c0b_2,pyq,"2. A simplified model of a human joint as a mass-spring-damper system, shown in Figure 2(a), is subjected to a 2-lb step input force. The ap"
+me,q_mex32_ese2025_0e5c0b_3,pyq,"3. In developing a pitch control system for the quadcopter shown in Figure 3, where the pitch angle $\theta$ denotes the angular deviation o"
+me,q_mex32_ese2025_0e5c0b_5,pyq,"5. Imagine you are working with a 2-degrees-of-freedom lower limb exoskeleton robot, as shown in Figure 4, designed to assist patients in re"
+me,q_mex32_ese2025_0e5c0b_6,pyq,6. A feedback-controlled steering system for an autonomous ground robot is modeled as shown in Figure 5. The goal is to analyze how the syst
+me,q_mex32_ese2025_0e5c0b_7,pyq,"7. In a high-precision material handling system on a factory floor, three identical carts are connected in series using identical linear spr"
+me,q_mex32_mse2025_b86de1_1,pyq,"1. Imagining yourself as an aerospace engineer, your task is to design the **landing gear suspension system** to minimize vibrations during "
+me,q_mex32_mse2025_b86de1_3,pyq,3. Convert the system in Figure 2 to a **signal flow graph** and apply **Mason's formula** to determine $\frac{C(s)}{H(s)}$ . (10 points) R 
+me,q_mex32_mse2025_b86de1_4,pyq,"4. Derive the equations of motion for a **cart-inverted pendulum system**, where a cart of mass $M$ moves on a frictionless surface with an "
+me,q_mex32_mse2025_b86de1_5_a,pyq,"(a) derive the **state-space representation**,"
+me,q_mex32_mse2025_b86de1_5_c,pyq,"(c) analyze the system for **controllability**, and"
+me,q_mex32_mse2025_b86de1_5_d,pyq,(d) verify the **observability** of the system. (10 points) 1 $\dot{x}_2 = x_3$ $\dot{x}_1 = x_2$ + + + + + + + + $u$ $\dot{x}_3$ $\int$ $y_
+me,q_mex32_other_993f54_12b,pyq,(12) eqn for undamped case $\omega = \left( \frac{2\pi V}{P} \right)$ . $$m^2 x(s) + Kx(s) = \cancel{\Delta A \sin(2\pi t)} K A \sin(\omega 
+me,q_mex32_other_993f54_17,pyq,(< 17) $TF = \frac{ms^2}{ms^2 + cs + K} = \frac{-m\omega^2}{-m\omega^2 + cj\omega + K} = \frac{-\omega^2}{-\omega^2 + 28j\omega(j\omega + \o
+me,q_mex32_other_993f54_1b,pyq,"Non-conservative force is there so, I cannot use lagrange. $m\vec{x}$ $\vec{x}$ $8\vec{x}$ $K_2$ $\vec{x}$ > **Figure:** A hand-drawn diagra"
+me,q_mex32_other_993f54_5,pyq,5) $(i + m\ddot{x} + kx) = f \sin \omega t$ $$m^2 x(s) + kx(s) = F$$ $$\frac{X(s)}{F(s)} = \frac{1}{ms^2 + k + ss}$$ $$\frac{X}{F}(j\omega) 
+me,q_mex32_other_993f54_8,pyq,8.) ~~$\frac{1}{2}kx^3 + \frac{1}{2}mx^2 = 0$~~ $$\frac{1}{2}kx^2 + \frac{1}{2}mx \quad m\ddot{x} + Kx = 0$$ (EOM for Undamped system) $$\be
+me,q_mex32_other_ff7b94_1,pyq,Q1 > **Figure:** A blue ink sketch on paper showing a curved line with a pointed triangular shape containing a circle and a smaller circle t
+me,q_mex32_other_ff7b94_3,pyq,Q3 $x_m$ 3 $x_0$ $x_i$ $-x(x_i - x_m) + C$ > **Figure:** A hand-drawn diagram showing a central rectangular block in a 2D coordinate system 
+me,q_mex32_other_ff7b94_8,pyq,"8. $H = tf([1], [0.25 \quad 1])$ step(H). If you perform the inverse Taplace $$p_0(t) = 1 - e^{-t/2}$$ $p_0$ $\rightarrow t$ > **Figure:** A"
+me,q_mex32_quiz_38bfae_1_i,pyq,(i) natural frequency of the system. -
+me,q_mex32_quiz_38bfae_1_ii,pyq,(ii) stiffness of the spring. -
+me,q_mex32_quiz_38bfae_1_iii,pyq,"(iii) damping coefficient of the isolator. 5 mm x 2.00 0.75 0.30 0.10 0 t in seconds 1.2 0.60s 3.75 > **Figure:** x: t (in seconds), 0 to 3."
+me,q_mex32_quiz_38bfae_2,pyq,"2. The tension $T$ in the spring, as shown in the figure given below, can be assumed to be constant for small displacements. Determine the n"
+me,q_mex32_quiz_38bfae_3,pyq,3. Find the closed-loop transfer function $C(s)/R(s)$ of the system represented by the block diagram in the figure below. Please show all in
+me,q_mex32_quiz_3b04f8_2,pyq,2. A controller $D(s)$ of the form $(1 + K_D s)$ is to be designed for the plant $$G(s) = \frac{1000\sqrt{2}}{s(s+10)^2}$$ as shown in the f
+me,q_mex32_quiz_3b04f8_3,pyq,"3. A satellite attitude control system, as shown below, has a plant with transfer function $G(s) = \frac{1}{s^2}$ cascaded with a compensato"
+me,q_mex32_tutorial_d5d2b0_1,tutorial,1. Mems type sensors uses differential Capacitor as a sensing element. The schematic representation is shown below. The null position is sho
+me,q_mex32_tutorial_d5d2b0_11,tutorial,11. Derive the transfer function from the following block diagram: $H_2(s)$ $X(s)$ $+$ $-$ $G_1(s)$ $-$ $+$ $G_2(s)$ $+$ $G_3(s)$ $G_4(s)$ $
+me,q_mex32_tutorial_d5d2b0_14,tutorial,14. For the unity feedback system shown below specify the gain K of the proportional controller so that the output has an overshoot of no mo
+me,q_mex32_tutorial_d5d2b0_15,tutorial,15. Please note that you can directly take care block diagram in series or parallel with the following command SYS=G1\*G2 or SYS = series(G1
+me,q_mex32_tutorial_d5d2b0_16,tutorial,16. Compute the closed loop transfer function for the following system in Matlab. R(s) + - $\frac{1}{s+1}$ $\frac{s+2}{s+3}$ Y(s) > **Figure
+me,q_mex32_tutorial_d5d2b0_3,tutorial,3. Obtain the TF of a hydraulic ram presented below: Pivot point during ram feedback Input Pressure oil Drain to tank Link Servo valve Drain
+me,q_mex32_tutorial_d5d2b0_5,tutorial,5. Derive the TF of the following systems along with the state space model: $y$ (input) $k_1$ $C$ $k_2$ $k_1$ $C$ $x$ (output) $C_2$ $k_2$ $
+me,q_mex32_tutorial_d5d2b0_7,tutorial,"7. Consider perfect insulation and uniform temperature in the below chamber. At time $t < 0$ , the temperature was $\Theta$ °C and heat inpu"
+me,q_mex32_tutorial_d5d2b0_9,tutorial,9. Obtain the TF between output $\theta_2$ and input $e_a$ for DC servo motor system. The armature inductance is neglected. $R_a$ Gear 1 $\t
+me,q_mex32_tutorial_d5d2b0_m2,tutorial,2. Watch the video: <https://www.youtube.com/watch?v=XWhGjxdugOo> (Swing-up and balancing control of an inverted pendulum mechanism) The EOM
+me,q_mex32_tutorial_e9620b_2,tutorial,2. The cannon fires a 10 lb cannon ball with an absolute velocity of 250 ft/s at 20° to the horizontal. The combined weight of the cannon an
+me,q_mex32_tutorial_e9620b_20,tutorial,"20. Simulate the following system for your assumed parameters. a a > **Figure:** A cart with two wheels is positioned between two walls, wit"
+me,q_mex32_tutorial_e9620b_4,tutorial,4. Can you derive the equation of motion of the following system. It is given that all the springs are of stiffness $k$ and mass of the trol
+me,q_mex33_assignment_35b1ba_11,assignment,11. Coefficient of friction <!-- page 8 --> ### Solution Coven data Pg-1 An orthogonal cutting operation is being carried out under the foll
+me,q_mex33_assignment_35b1ba_38,assignment,"38. As shown in Fig., during the metal cutting process, there is a relative motion between the workpiece and the cutting tool. Write down th"
+me,q_mex33_assignment_35b1ba_39,assignment,"39. As shown in Fig., the geometric shape of a turning tool, part 1 is the mounting surface, part 8 is the shank, parts 2-7 belong to the wo"
+me,q_mex33_assignment_35b1ba_4_c,assignment,"- (c) The time in minutes before each tooth needs to be changed, if the life of the cutting edge of each tooth is given by Taylor's Tool Lif"
+me,q_mex33_assignment_35b1ba_7_3,assignment,"3. Calculate cutting forces ( $F_H$ , $F_V$ ) using the Lee-Shafer's equation, when Shear yield stress $k=200\text{MPa}$ , Width of a chip $"
+me,q_mex33_ese2025_c755e9_1,pyq,1. Explain the five important differences between traditional and non-traditional machining methods. Your comparison should include feed rat
+me,q_mex33_ese2025_c755e9_4,pyq,4. Why can't Electric Discharge Machining (EDM) be applied to most non-conducting materials? Explain with reasons. How can the material remo
+me,q_mex33_ese2025_c755e9_7,pyq,7. How does an SLA (Stereolithography) 3D printer work? List five important differences between FDM and Stereolithography. A stereolithograp
+me,q_mex33_mse2022_cef47a_2_a,pyq,(a) Find out the best possible intermediate speeds (considering arithmetic progression or geometric progression) for the economic production
+me,q_mex33_mse2022_cef47a_2_b,pyq,(b) Find out the minimum power (including consumption of power due to feed motion) of the lathe if the power transmission efficiency (exclud
+me,q_mex33_mse2022_cef47a_2_c,pyq,(c) Find out the production rate i.e. number of components manufactures per hour. Consider the job changing time is 1 min and machining allo
+me,q_mex33_other_021f57_example,pyq,"Problem In an ECM process with a piece ion workpiece, a removal rate of $5 \text{ cm}^3/\text{min}$ is desired. Determine the current requir"
+me,q_mex33_other_1a425c_2,pyq,# Kinematics and Dynamics of ECM Process electrolyte flow with velocity $v$ . $y$ $y$ $A$ $\downarrow f'$ Work (Anode surface) $V = IR$ $V$ 
+me,q_mex33_other_1a425c_3,pyq,"## Case II : constant feed rate An ever increasing inter electrode gap is not desirable in an ECM process. so, in real practice, the electro"
+me,q_mex33_other_317f97_1,pyq,$$y^2 = y_0^2 + 2\alpha t$$ $$y = \sqrt{y_0^2 + 2\alpha t}$$ Stabilized $y(t)$ $t = 0$ $y = y_{\max}$ $y_0 = y$ $t^{\infty}$ time (t) t > **
+me,q_mex33_other_317f97_2,pyq,"# Composition for Ni superalloy, Ni = 70.0% Cr = 20.0% Fe = 5.0% Ti = Rest Area of tool = 1500 mm<sup>2</sup> I = 2000 A A<sub>Ni</sub> = 58"
+me,q_mex33_other_3b376a_1,pyq,"An MS shaft shown in figure is to be turned from a 25 mm diameter bar. speed is 60 m/min, feed is 0.2 mm/rev. calculate the machining time, "
+me,q_mex33_other_3b376a_2,pyq,calculate the machining time required to produce a component shown in figure. Take cutting speed as 40 m/min and 8 m/min for turning and thr
+me,q_mex33_other_3b376a_3,pyq,A mild steel bar 100 mm long and 40 m in diameter is turned to 38 mm diameter and was again turned to a diameter of 35 mm over a length of 4
+me,q_mex33_other_3b376a_4,pyq,Calculate the machining time to dull four 8 mm dia holes and one 40 mm diameter central hole in the flange shown in figure 10 40 40 10 40 $\
+me,q_mex33_other_546d6d_1_iv,pyq,- (iv) Resultant cutting force $t_c =$ > **Figure:** A hand-drawn diagram showing a flat rectangular base with a curved or notched section a
+me,q_mex33_other_546d6d_2,pyq,The following data related to orthogonal cutting of mild steel part are given. $$V_c = \text{cutting speed} = 195 \text{ m/min}$$ $$\alpha =
+me,q_mex33_other_546d6d_3,pyq,"in an orthogonal metal cutting operation depth of cut $t_0 = 0.13 \text{ mm}$ , $V_c = 120 \text{ m/min}$ , $\alpha = 10^\circ$ and the widt"
+me,q_mex33_other_546d6d_4,pyq,"Example 3. In an orthogonal cutting operation, the following data have been observed | | | |------------------------|-----------------------"
+me,q_mex33_other_546d6d_5,pyq,determine the maximum temperature along the seake face of the tool when machining muld steel work material shear stress = $400 \times 10^6 \
+me,q_mex33_other_546d6d_6_d,pyq,"- (d) Maximum production rate, <sup>for 500 lots</sup> corresponding cost per component, and lead time. <!-- page 48 --> Chip $t_q$ $w_2$ $w"
+me,q_mex33_other_5be5b7_1,pyq,Speed of the mixture = $\frac{1}{2} \text{ gal/min}$ → gallon water + abreasive 30° F 2043.52 sin 45° 1226.112 sin 45° t 0 0 0 0 0 45° abbre
+me,q_mex33_other_5be5b7_2,pyq,# Solution 2 $d = 1.50\text{ mm}$ . entry. $1.57 = L$ $L = 4.54\text{ mm}$ exit $d = 0.10\text{ mm}$ . Pressure at exit is atmospheric > **F
+me,q_mex33_other_5be5b7_4,pyq,$$(MRR) = \frac{KI}{T_i^{1.23}} = \frac{664 \times 220}{3410^{1.23}} = 0.5997 \frac{\text{mm}^3}{\text{sec}}$$ $$(MRB)_{5n} = \frac{KI}{T_{5
+me,q_mex33_other_5be5b7_7,pyq,Resistivity = 140 Ohm - mm. $$R = \rho \frac{l}{\text{Area}} \quad \text{resistivity}$$ $$V = I R \quad \text{resistivity}$$ $$V = I \rho l 
+me,q_mex33_other_5be5b7_8,pyq,$(MRR)_{\text{volume}} = \frac{\dot{m}}{\rho}$ $= \frac{IA}{f z \rho}$ $= \frac{I}{F f \sum \frac{z}{A} x_i}$ $f_{\text{avoy}} = \frac{I}{f_
+me,q_mex33_other_6b8cdd_1,pyq,"Also, we can say, EDM, spark machining, spark Servo Motor to provide Cathode feed Excusing Tool works on thermal energy Principle Thermod- e"
+me,q_mex33_other_6b8cdd_10,pyq,"H = 0.5 J. 2a = 0.08cm. Zn Al Cu > **Figure:** x: Discharge time (td) in sec, 10^-8 to 10^-2; y: Z(cm), 0.008 to 0.032 > > | Discharge time "
+me,q_mex33_other_6b8cdd_11,pyq,"H = 0.5 J. 2a = 0.08cm Zn Al Cu > **Figure:** x: Discharge time (t\_d) in sec, 10^-8 to 10^-2; y: Z(cm), 0.008 to 0.032 > > | Discharge time"
+me,q_mex33_other_6b8cdd_2,pyq,"DC-unized water (as a dielectric fluid) → means ions are mostly removed, means less ions are present millions of - Kinetic energy of $e^-$ c"
+me,q_mex33_other_6b8cdd_4,pyq,Dielectric breakdown is the failure of an insulating material to prevent the flow of current. material to Prevent the flow of cursom. Tool U
+me,q_mex33_other_6b8cdd_7,pyq,"Let us now formulate the heat conducion equation for the cylindrical geometry, assuming no variation with angle $\phi$ . (circular symmetry)"
+me,q_mex33_other_6b8cdd_8,pyq,"2a = Kw^{n_1}(t_d)^{n_2} \quad \text{--- (cm)} \quad [\text{emporical}]$$ $w$ = total pulse energy (Joules) $n_1, n_2$ and $k$ are the const"
+me,q_mex33_other_6b8cdd_9,pyq,"Switch off time Curve comes down Boot J. 3J Crater (sea) > **Figure:** x: Discharge time, t\_d(sec), 10^-6 to 10^-1; y: V\_C (Cm^3) x 10^3, "
+me,q_mex33_other_880779_1,pyq,"1. Figure 1 shows the model of chip-tool friction in orthogonal cutting, where $\sigma_{f_{max}}$ is the maximum normal stress, $\sigma_f$ i"
+me,q_mex33_other_880779_2,pyq,2. Draw the Merchant's circle diagram showing the various forces and angles involved in metal cutting operation. Write the expression for th
+me,q_mex33_other_880779_6,pyq,6. How turning in lathe is different from slab or horizontal milling. Explain with neat sketch at least seven lathe operations. A 60 mm rod 
+me,q_mex33_other_9aa990_1,pyq,1. The normal and frictional stress distribution over the rake face of the tool is shown in Fig. 1. Develop the expression for coefficient o
+me,q_mex33_other_9aa990_2,pyq,2. Draw the Merchant's Circle Diagram for the different forces and angles shown in Figs. 2a and b. What is the main limitation of the Mercha
+me,q_mex33_other_9aa990_5,pyq,5. The figure below shows the tool life values for the three wear curves plotted on a natural log-log graph of cutting speed versus tool lif
+me,q_mex33_other_9e5a68_6,pyq,6. Explain the working principle of the Carbon dioxide laser with a neat sketch of the energy level diagram. Consider a $\text{CO}_2$ laser 
+me,q_mex33_other_9e5a68_7,pyq,"7. How the material removal rate in EDM process changes (explain using the diagrams) with respect to (i) resistance, (ii) mean current, (iii"
+me,q_mex33_other_9e5a68_8,pyq,8. Derive the condition for maximum power to be delivered to the discharging side of the circuit shown below. During an electric discharge d
+me,q_mex33_other_b22237_1_2,pyq,For 20 mm drill $$N = \frac{1000 \times 10}{\pi \times 20}$$ $$N = 159.23 \text{ rpm.}$$ $$f_{feed} = 0.2 \frac{\text{mm}}{\text{rev.}}$$ Fo
+me,q_mex33_other_b22237_2_a,pyq,"- Materials used for USM. tool must be ductile and strong as it has to hit abrasive slurry as many times as the workpiece has to, so it must"
+me,q_mex33_other_b22237_2_b,pyq,## Particle threowing Model displacement amplitude time w/p mg > **Figure:** A handwritten physics diagram showing a sinusoidal displacement
+me,q_mex33_other_b22237_2_c,pyq,"**Explanation:-** Abrasive jet machine is generally used in Surface finishing. ""The Basic principle of Abrasive erosion, In this machining p"
+me,q_mex33_other_b22237_2_d,pyq,MRR(AJM) = \frac{2}{3} \pi r^3 \times \frac{\dot{M}}{\left( \frac{4}{3} \pi r^3 p_a \right)}$$ volume of one abrasive ← density of one abras
+me,q_mex33_other_b22237_2_e,pyq,"Section 2 MRK stable MRK NTD > **Figure:** A hand-drawn plot with vertical axis labeled MRK and horizontal axis labeled NTD, showing a curve"
+me,q_mex33_other_b22237_3_a,pyq,Capacitance of the conductor $$\frac{dCV_{ct}}{dt} = \frac{V_0 - V_{ct}}{R_c}$$ $$\int \frac{dCV_{ct}}{V_0 - V_{ct}} = \int \frac{1}{CR_c} d
+me,q_mex33_other_b22237_3_b,pyq,MRR = \frac{K}{2R_c} \frac{v_d^2}{\log_e\left[\frac{v_0}{v_0-v_d}\right]}$ $MRR \approx K\left[\frac{1}{2} C v_d^2\right] v$ $R_c \rightarro
+me,q_mex33_other_b22237_3_c,pyq,"When spark gap is small, $V_d$ is small $MRR \propto \frac{1}{2} C V_d^2 V$ $\leftarrow$ discharge voltage in the beginning $V_d$ is small, "
+me,q_mex33_other_b22237_5,pyq,"The main advantages of Stereolithography over other low-cost 3D printing technologies, such as Fused Deposition Modelling, can be summarized"
+me,q_mex33_other_d01632_1,pyq,A carbide face Milling cutter of 300 mm diameter is used to make one cut across the face of a block of aluminium of 300 mm wide. The lengths
+me,q_mex33_other_d01632_4,pyq,Problem Given (slab/horizontal Mulling) over board is some approach long Given Length = 400 mm 40 mm 40 40 40 > **Figure:** A handwritten en
+me,q_mex33_other_d01632_5,pyq,treaver problem (2) (Face Milling) $\text{Slot} = 25 \times 25 \text{ mm}^2$ $L = 300 \text{ mm}$ $D = 10 \text{ mm}$ Cutter 100 mm Workpiec
+me,q_mex33_other_d272fc_1,pyq,"During electrodischarge drilling of a 10mm square hole in a steel plate of ~~5~~ 5mm thickness, the brass tool and kerosene is used. The Res"
+me,q_mex33_other_d272fc_2,pyq,"During an electric discharge drilling of a 10mm square hole in a low carbon steel plate of 5mm thickness, brass tool and kerosene are used. "
+me,q_mex33_other_fd0bf8_1,pyq,"In an ECM operation with the flat surfaces, a 10-V DC supply is used. The conductivity of the electrolyte is $0.2 \text{ Si}^1\text{cm}^{-1}"
+me,q_mex33_other_fd0bf8_2,pyq,The surface irregularities of the electrodes (with flat surfaces) are 5 microns and 8 microns. These are the heights of the peaks of the asp
+me,q_mex33_other_fd0bf8_3,pyq,"During an ECM process operation on an iron workpiece with a square face copper tool (using brine as the electrolyte), both having a flat sur"
+me,q_mex33_tutorial_29b823_1_a,tutorial,Calculate the chip thickness ratio. $$r = \frac{t_0}{t_c} = \frac{0.50}{1.125}$$ $$r = 0.444$$ Calculate the shear plane angle. $$\tan \phi 
+me,q_mex33_tutorial_29b823_1_b,tutorial,Calculate the shear area. $$A = \frac{l_0 \times w}{\sin \phi} = \frac{0.5 \times 3}{\sin(25.35)}$$ $$A = 3.503 \text{ mm}^2$$ Calculate the
+me,q_mex33_tutorial_29b823_1_c,tutorial,Calculate the friction angle. $$\tan(\beta - \alpha) = \frac{F_t}{F_c}$$ $$\beta = \tan^{-1}\left(\frac{F_t}{F_c}\right) + \alpha = \tan^{-1
+me,q_mex33_tutorial_29b823_2,tutorial,$$\Rightarrow 160 \times 5^n = 130 \times 12^n$$ $$\Rightarrow \left(\frac{5}{12}\right)^n = \frac{130}{160}$$ $$\Rightarrow \left(\frac{12}
+me,q_mex33_tutorial_29b823_3,tutorial,a) Actual machining time for one pass $$T_m = \frac{L+A}{f_r} = \frac{300 + 22.0454}{638.8333}$$ $$\boxed{T_m = 0.5045 \text{ sec}}$$ b) Max
+me,q_mex33_tutorial_29b823_4,tutorial,The cutting edge of the tool remains normal to the direction of tool feed or work feed. - The direction of the chip flow velocity is normal 
+me,q_mex33_tutorial_29b823_5,tutorial,## Tool Designation by Orthogonal Rake System (ORS) $\lambda; \gamma_0; \alpha_0; \alpha_0'; \Phi_1; \Phi; r$ (mm) Nose radius Principal cut
+me,q_mex33_tutorial_4fcc1f_1,tutorial,"Solution 1 ① a a volume = 1 a d > **Figure:** A hand-drawn 3D cube with side lengths a, with a cloud positioned inside its center, and dimen"
+me,q_mex33_tutorial_4fcc1f_2_a,tutorial,$$\frac{1}{2} F_{max}' h_w' = \frac{1}{2} \pi^3 f_a d^3 v^2 A^2.$$ $$h_w' = \pi v A d \sqrt{\frac{2}{3} \frac{f_a}{H_w}}$$ $\downarrow$ ampl
+me,q_mex33_tutorial_4fcc1f_2_b,tutorial,$$I_{ct} = \frac{V_0 - V_{ct}}{R_c}$$ $$I_{ct} = \frac{dv}{dt} = \frac{d(V_{ct})}{dt}$$ $$\left( \frac{dV_{ct}}{dt} \right) = \frac{V_0 - V_
+me,q_mex33_tutorial_4fcc1f_3,tutorial,# Solution 3 ~~dia~~ diameter of cavity = 2.25 mm Depth of cavity = 3.5 mm Resistance = 150 $\Omega$ capacitance = 100 $\mu F$ — microfarads
+me,q_mex34_assignment_9b9107_18_a,assignment,"(a) Which of the following pairs of corner points cannot represent successive simplex iterations: (A, B), (H, I), (E, H), and (A, I)? Explai"
+me,q_mex34_assignment_9b9107_18_b_i,assignment,i. $A \rightarrow B \rightarrow G \rightarrow H$ . -
+me,q_mex34_assignment_9b9107_18_b_ii,assignment,ii. $A \rightarrow D \rightarrow F \rightarrow C \rightarrow A \rightarrow B \rightarrow G \rightarrow H$ <!-- page 5 -->
+me,q_mex34_assignment_9b9107_18_b_iii,assignment,"iii. $A \rightarrow C \rightarrow I \rightarrow H$ . $x_3$ $G$ $D$ $H$ $J$ $F$ $B$ $x_1$ $I$ $A$ $C$ $E$ $A: (0, 0, 0)$ $B: (1, 0, 0)$ $C: ("
+me,q_mex34_ese2025_0401a5_4_a,pyq,"94. (4) LOQ without discount, $Q = 1225$ TC at $Q=1000 = 205000$ TC at $EOQ = 202875204898.98$ $Q > 2000$ $EOQ = 1236 < 2000$ $TC = 201426$ "
+me,q_mex34_mse2025_917f1c_5_b,pyq,(b) Ninety-five units of end item E are needed at the beginning of week 7. Prepare a material requirements plan for component D. Take into a
+me,q_mex34_mse2025_917f1c_8_b_v,pyq,"(v) If the process mean shifts to 20.04 mm in case(iv), compute the probability of Type II error. [2] \*\*\* \*\*\* > **Figure:** A faded ci"
+econ,q_hsx35_ese2024_5c0ac1_8_ii,pyq,"(ii) Assume that IQ scores for a certain population have normal $N(\mu, 100)$ distribution. Test the null hypothesis $H_0 : \mu = 110$ again"
+econ,q_hsx35_mse2024_5344c6_6,pyq,"6. Suppose that $X_1, X_2, \dots, X_{25}$ is a random sample from normal $N(\mu, 16)$ distribution where $\mu$ is unknown. Then find the pro"
+econ,q_hsx35_mse2024_77fd64_6,pyq,"Suppose that $X_1, X_2, \dots, X_{25}$ is a random sample from normal $N(\mu, 16)$ distribution where $\mu$ is unknown. Then find the probab"
+econ,q_hsx35_tutorial_080930_109,tutorial,109. Javier and Ercilia are supervisors at a shopping mall. Each was given the task of estimating the mean distance that shoppers live from 
+econ,q_hsx35_tutorial_080930_example_2_33,tutorial,## Example 2.33 Use the following data (first exam scores) from Susan Dean's spring pre-calculus class: 33; 42; 49; 49; 53; 55; 55; 61; 63; 
+econ,q_hsx36_ese2025_e141a9_4,pyq,"4. In an AD-AS diagram, show how an increase in capital stock affects: - LRAS, - Potential (full-employment) output . Explain the shift. toc"
+econ,q_hsx36_ese2025_e141a9_7_d,pyq,"(d) Show the final long-run equilibrium outcome with a labeled diagram of AD, SRAS, and LRAS once all price adjustments occur. (2 Marks)"
+econ,q_hsx40_mse_215ffa_1_a,pyq,A. What does the 45° line in the Lorenz Curve represent? -
+econ,q_hsx40_mse_215ffa_1_b,pyq,B. What does it indicate if the Lorenz curve is farther from the line of equality? -
+econ,q_hsx40_mse_215ffa_1_c,pyq,C. Which country has greater income inequality if its Lorenz curve is more bowed? -
+econ,q_hsx40_mse_215ffa_1_d,pyq,D. Define the Gini Coefficient using the Lorenz Curve. -
+econ,q_hsx40_mse_215ffa_1_e,pyq,"E. If the Lorenz curve shifts closer to the line of equality over time, what does it indicate? -"
+econ,q_hsx41_assignment_e61215_3_a,assignment,"(a) Write out a complete description of the set of nodes, information sets, action, successor and payoff functions, etc. in the game below. "
+econ,q_hsx41_assignment_e61215_4_a,assignment,"(a) A game is said to have perfect recall if whenever $x$ and $x'$ are in the same information set neither is a predecessor of the other, an"
+econ,q_hsx41_assignment_e61215_4_b,assignment,(b) How many pure strategies does player 1 have in this game. What is the set of mixed (behavior) strategies available to him?
+econ,q_hsx41_assignment_e61215_4_c,assignment,(c) What payoff does player 1 receive from each of his pure strategies? What payoff does player 1 receive from mixing and getting off with p
+econ,q_hsx41_assignment_e61215_4_d,assignment,(d) I've repeated many times in this class that players utility functions are a linear function of the probabilities with which they mix ove
+econ,q_hsx41_mse2026_667663_4_d,pyq,"d. What is the market equilibrium quantity $Q^*$ and price $p^*$ ? How do they depend on the size of the population, $N$ , and the number of"
+econ,q_hsx41_other_85e50f_1,pyq,1. For each of the extensive forms below say whether the set of successors of the indicated nodes are or are not subgames. Street of subgram
+econ,q_hsx41_other_85e50f_2,pyq,2. Find all of the subgame perfect equilibria of the following extensive form game and give the payoffs obtained by the players in each of t
+econ,q_hsx41_quiz_83962b_9,pyq,9. Examine the Fig 1 and Fig 2. Which of the following analytical steps are required to correctly identify the SPE? (Select all that apply) 
+econ,q_hsx41_tutorial_1161ab_11,tutorial,"Qu $U(x,y) = x^{1/3} y^{2/3}$ , $I = 150$ , $p_y = 1$ , $p_x = \text{③} \rightarrow \text{①}$ SE, IE Sol<sup>n</sup> y D $x_1$ 150 B(50, 100"
+econ,q_hsx41_tutorial_1161ab_12,tutorial,"Q Calculate SE Demand fun. of milk $$a_1 = 10 + \frac{m}{10p_1}$$ $I = 120$ per week, $20\delta$ trice of milk $= \begin{cases} 3 \text{ per"
+econ,q_hsx41_tutorial_1161ab_13,tutorial,"Qu Cal IE? $$x_1(p_1', m) = x_1(2, 120) = 16$$ $$x_2(p_2', m') = x_2(2, 106) = 15.3$$ $$IE = 2 - 1.3 = 0.7 \quad \checkmark$$ Substitution E"
+econ,q_hsx41_tutorial_1161ab_14,tutorial,Qu Consider again Eric's demand fun. $x = \frac{5I}{\sqrt{p_x} - 3py}$ . Salve for I to find his Engle curve. Is its slope positive or negat
+econ,q_hsx41_tutorial_1161ab_15,tutorial,"Qu A Consumer has utility function $U(x,y) = x + 2y^{1/2}$ . The price of good $x$ is 2 and the price of good $y$ rises to 2, The Consumer I"
+econ,q_hsx41_tutorial_1161ab_19,tutorial,"Q5 $(p_1, p_2) = (4, 1) \rightarrow (10, 20)$ Bundle $(p_1', p_2') = (1, 4) \rightarrow (4, 14)$ $(p_1'', p_2'') \Rightarrow \rightarrow (x_"
+econ,q_hsx41_tutorial_1161ab_24,tutorial,⇒ Q4 $TC = 5 + 30q^2$ $$\varepsilon_{TC} = \frac{\left( \frac{\partial TC}{\partial q} \right)}{\left( \frac{\partial q}{\partial T} \right)
+econ,q_hsx41_tutorial_1161ab_26_b,tutorial,b Derive the probability distribution over the four outcome under these criteria then by using utility fun. in part A decide which criterion
+econ,q_hsx41_tutorial_1161ab_27_a,tutorial,① Profit Maximization $$\pi = R - C \rightarrow \frac{\partial \pi}{\partial q} \Rightarrow \boxed{MR = MC = P}$$ $$20 + 2q^2 = 40 \rightarr
+econ,q_hsx41_tutorial_1161ab_27_b,tutorial,③ Shutdown or Continue at $q^2 = 10$ $AVC = 30$ $$40 > AVC$$ Do NOT Shutdown
+econ,q_hsx41_tutorial_1161ab_27_c,tutorial,② Should the firm produce? Shutdown rule $\rightarrow P < AVC_{min}$ firm will produce $\boxed{P \geq AVC_{min}}$ $$P = 40 \quad AVC_{min} =
+econ,q_hsx41_tutorial_1161ab_27_d,tutorial,④ Exit the industry? Long run decision $AC(q^2 = 10) = 40 = P$ $P < AC \leftarrow$ Exit in long run Long run Eqm $P > AC \leftarrow$ Firm En
+econ,q_hsx41_tutorial_1161ab_27_e,tutorial,C) ① Derive short run supply function of firm $$P = MC = 20 + 2q \Rightarrow \boxed{\frac{P-20}{2} = q}$$ ② At what price does firm login to
+econ,q_hsx41_tutorial_1161ab_27_f,tutorial,D) ① Market supply worse. $\Rightarrow$ horizontal sum of individual supply $$Q_S = 100 \times q(P) = \begin{cases} 0 & ; P < 20 \\ S_0(P-20
+econ,q_hsx41_tutorial_1161ab_27_g,tutorial,E) ① Profit of Single Arm $$TR = P \cdot q = 31.4 \times 5.71 = 179.5$$ $$TC = C(5.71) = 0.9618$$ $$\boxed{\pi = 61.5}$$ ③ Industry Profit $
+econ,q_hsx41_tutorial_1161ab_28,tutorial,"Q In a world with only two goods, can it be that both of these goods are inferior? , can both of them be normal? Sain Marshallian demand $x("
+econ,q_hsx41_tutorial_1161ab_3,tutorial,"Qu 1 Eric Faces prices $P_x = 13$ and $P_y = 18$ and Income $I = 250$ . Plot Budget line, find Vertical and Horizontal Interrupts. Soln $13x"
+econ,q_hsx41_tutorial_1161ab_4,tutorial,"Qu 2 If Eric's Income increases to $I = 540$ , find his budget line. What are the new Vertical and Horizontal Interrupts? Does the slope of "
+econ,q_hsx42_assignment2023_949baf_1_4,assignment,4. [10 Points] Suppose now that the foreign interest rate $i_t^*$ declines to $i_t^{*'} = i_t^* - \Delta i^*$ . Assume that the domestic int
+econ,q_hsx42_assignment2023_949baf_1_6,assignment,6. [8 Points] Now suppose that the domestic central bank reduces the domestic interest rate by the same amount as the drop in the foreign in
+econ,q_hsx42_assignment2023_949baf_2_2,assignment,"2. [10 Points] Assume that there is only one other country, and that its central bank cuts its interest rate by an amount $\Delta i^*$ . If "
+econ,q_hsx42_assignment2023_949baf_3_1,assignment,"1. [10 Points] In an IS-LM-UIP diagram, show the short-run effect of the fall in business confidence on output and the exchange rate when th"
+econ,q_hsx42_assignment2023_be2b6a_4_5,assignment,"5. [5 Points] Now assume that instead of $\delta$ rising in period $t$ , $\delta$ remains fixed at 0.1 but $s$ rises to 0.2 starting in peri"
+econ,q_hsx43_ese2026_3aab7c_5_d,pyq,How Durbin Watson test helps us to detect AR(1) type autocorrelation in error? 2+2+2+2=8 Marks > **Figure:** A close-up photograph showing a
+econ,q_hsx43_quiz_b76e80_4,pyq,4) What is central limit theorem? Discuss the problem of multicollinearity in a linear regression model and explain the method of LASSO (L1 
+econ,q_hsx53_assignment_c56263_3,assignment,Consider the three-player coordination game shown below. | | $A$ | $B$ | | $A$ | $B$ | | |-----|-------|-------|--|-----|-------|-------| | 
+design,g_design_cases_0063,generated,"An analytics summary card in Nuvio displays 5 elements on a `#FFFFFF` surface: — Card H1: 'Monthly Revenue', 22px, weight 700, `#111111`. — "

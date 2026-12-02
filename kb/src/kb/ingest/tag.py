@@ -66,40 +66,85 @@ def _lines(groups):
         "\n" + g["_bad"] for g in groups if "_bad" in g)
 
 
+def shape_errors(groups: list[dict]) -> list[str]:
+    """Wrong types in the model's answer, found before anything else reads it (check() and split_oversized() assume
+    the shapes are right): pids a list of strings, a string title, covers a list of {skill: str, w: number}."""
+    errors = []
+    for n, g in enumerate(groups, 1):
+        if "_bad" in g:
+            errors.append(f"line {n}: not JSON")
+            continue
+        pids, covers = g.get("pids"), g.get("covers") or []
+        if not isinstance(pids, list) or not all(isinstance(p, str) for p in pids):
+            errors.append(f"line {n}: pids must be a list of strings")
+        if not isinstance(g.get("title", ""), str):
+            errors.append(f"line {n}: title must be a string")
+        if not isinstance(g.get("sha", ""), str):
+            errors.append(f"line {n}: sha must be a string")
+        if not isinstance(covers, list) or not all(
+                isinstance(c, dict) and isinstance(c.get("skill"), str)
+                and isinstance(c.get("w"), (int, float)) and not isinstance(c.get("w"), bool) for c in covers):
+            errors.append(f'line {n}: covers must be a list of {{"skill": "<id>", "w": <number>}}')
+    return errors
+
+
+def validate(text: str, bt: str, words: dict, leaves: set[str]) -> tuple[list[dict], list[str]]:
+    """(groups after the code fixes, errors): shapes first, then oversized groups split in code, then check()."""
+    groups = parse(text)
+    errors = shape_errors(groups)
+    if errors:
+        return groups, errors
+    groups = split_oversized(groups, words)
+    return groups, check(bt, _lines(groups), leaves)
+
+
 def tag_batch(conn, sha: str, pieces: list[dict], list_text: str, leaves: set[str]) -> tuple[list[dict], dict]:
-    """Groups for one batch (empty when the model's answer fails twice) and the batch's stats."""
+    """Groups for one batch (empty when the model's answer fails twice) and the batch's stats.
+    Only a batch's final good answer is stored, under its first request's key: reprocessing then reads it back, even
+    when it took a retry (the model would answer the first request differently next time). A dropped batch stores
+    nothing, so trying again asks the model again."""
     bt = batch_text(sha, pieces)
     words = {p["pid"]: p["words"] for p in pieces}
     user = f"# Skill list\n{list_text}\n\n# Pieces\n{bt}"
+    first = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
     stats = Counter()
+    stored = model.get(conn, "tag", PROMPT_VERSION, first)
+    if stored is not None:
+        groups, errors = validate(stored["text"], bt, words, leaves)
+        if not errors:
+            stats["cached"] += 1
+            return groups, dict(stats)
 
     def ask(messages):
-        r = model.cached(conn, "tag", PROMPT_VERSION, messages, lambda: model.complete(messages))
+        r = model.complete(messages)
+        model.beat()
         stats["calls"] += 1
         stats["secs"] += r.get("secs", 0)
         stats["tokens_in"] += r.get("in", 0)
         stats["tokens_out"] += r.get("out", 0)
-        groups = split_oversized(parse(r["text"]), words)
-        return groups, check(bt, _lines(groups), leaves)
+        return r
 
-    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
-    groups, errors = ask(messages)
+    r = ask(first)
+    groups, errors = validate(r["text"], bt, words, leaves)
     if errors:
         stats["retried"] += 1
-        messages = messages + [{"role": "assistant", "content": _lines(groups)},
-                               {"role": "user", "content": "A checker found these mistakes. Answer again in full, fixed:\n"
-                                + "\n".join(errors[:30])}]
-        groups, errors = ask(messages)
+        r = ask(first + [{"role": "assistant", "content": r["text"]},
+                         {"role": "user", "content": "A checker found these mistakes. Answer again in full, fixed:\n"
+                          + "\n".join(errors[:30])}])
+        groups, errors = validate(r["text"], bt, words, leaves)
     if errors:
         stats["dropped_batches"] += 1
         stats["dropped_pieces"] += len(pieces)
         return [], dict(stats, errors=errors[:10])
+    final = model.put(conn, "tag", PROMPT_VERSION, first, r)
+    if final["text"] != r["text"]:  # another worker stored its answer first: use that one, so both agree
+        groups, _ = validate(final["text"], bt, words, leaves)
     return groups, dict(stats)
 
 
 def tag(conn, sha: str, pieces: list[dict], list_text: str, leaves: set[str]) -> tuple[list[dict], dict]:
     """All groups of the file, in order, tidied: unknown skills and weights under MIN_W dropped, weights summing to at
-    most 1. Returns (groups, stats)."""
+    most 1. Returns (groups, stats); stats["dropped_pieces"] counts pieces of batches that failed twice."""
     groups, stats = [], Counter()
     for i in range(0, len(pieces), BATCH):
         g, s = tag_batch(conn, sha, pieces[i:i + BATCH], list_text, leaves)

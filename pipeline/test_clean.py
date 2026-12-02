@@ -12,6 +12,13 @@ class CleanTest(unittest.TestCase):
         self.assertNotIn(AT, out)
         self.assertEqual(out.count("[email]"), 2)
 
+    def test_phone_numbers_removed_but_data_numbers_kept(self):
+        digits = "98" + "76543210"
+        out = clean(f"TA phone: {digits}\nCall +91-{digits} now\nmarks 9876 5432 10 12345678\n")
+        self.assertNotIn(digits, out)
+        self.assertEqual(out.count("[phone]"), 2)
+        self.assertIn("marks 9876 5432 10 12345678", out)
+
     def test_institute_name_removed_in_every_form(self):
         city, short = "Pa" + "tna", "II" + "TP"
         for text in (f"Indian Institute of Technology {city}", f"IIT {city}", f"IIT-{city}", short, f"{city} campus"):

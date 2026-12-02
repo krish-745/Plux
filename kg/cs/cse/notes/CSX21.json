@@ -1,0 +1,522 @@
+[
+ {
+  "id": "n_csx21_7e8908_5f0d4190",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Definitions of AI, data science, ML and DL",
+  "pages": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "ai_ml_dl_ds_relations",
+    "w": 0.6
+   },
+   {
+    "skill": "ai_definitions",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_a8d5156c",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Data analytics and five-field comparison table",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "ai_ml_dl_ds_relations",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_e60b644a",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Digital data types and big data",
+  "pages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "data_collection",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_ab900f12",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Defining machine learning in plain words",
+  "pages": [
+   18,
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "ml_definition_tasks",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_f828c483",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Forms of data and ML applications",
+  "pages": [
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "data_collection",
+    "w": 0.5
+   },
+   {
+    "skill": "ai_applications",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_1341508c",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Images are numerical data: pixel grids",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "data_collection",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_51f2ccd5",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Text data applications: sentiment and topics",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_625bbe5b",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Programming versus ML and when to use ML",
+  "pages": [
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "ml_definition_tasks",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_0f7f271d",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Example tasks and sample ML applications",
+  "pages": [
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.5
+   },
+   {
+    "skill": "ml_definition_tasks",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_40c36072",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Defining the learning task with T, P, E",
+  "pages": [
+   33
+  ],
+  "covers": [
+   {
+    "skill": "ml_definition_tasks",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_4d3e5af7",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Autonomous cars: sensors, planning, learning",
+  "pages": [
+   34,
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_71240885",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Deep learning in the news",
+  "pages": [
+   38
+  ],
+  "covers": [
+   {
+    "skill": "ai_history",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_e6201b70",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Deep belief nets learn object parts",
+  "pages": [
+   39,
+   40,
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "cnn_intro",
+    "w": 0.5
+   },
+   {
+    "skill": "neural_network_intro",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_88dd5eba",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Deep learning in speech recognition",
+  "pages": [
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_a6c80b7e",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Types of learning: supervised, unsupervised, RL",
+  "pages": [
+   46,
+   47,
+   48
+  ],
+  "covers": [
+   {
+    "skill": "supervised_vs_unsupervised",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_ad042dd3",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Supervised learning: regression and classification",
+  "pages": [
+   49,
+   50,
+   51,
+   52,
+   53
+  ],
+  "covers": [
+   {
+    "skill": "linear_regression_intro",
+    "w": 0.4
+   },
+   {
+    "skill": "logistic_regression_intro",
+    "w": 0.3
+   },
+   {
+    "skill": "supervised_vs_unsupervised",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_e013eba2",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Unsupervised learning: clustering and ICA",
+  "pages": [
+   54,
+   55,
+   56,
+   57,
+   58
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_intro",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_b39c13f4",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Neural network layers and architecture diagram",
+  "pages": [
+   59
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_728f07fd",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "RNN, CNN and autoencoder architectures",
+  "pages": [
+   60
+  ],
+  "covers": [
+   {
+    "skill": "rnn_intro",
+    "w": 0.35
+   },
+   {
+    "skill": "cnn_intro",
+    "w": 0.35
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_b444213a",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Reinforcement learning: agents, rewards, policies",
+  "pages": [
+   61,
+   62,
+   63,
+   64
+  ],
+  "covers": [
+   {
+    "skill": "agent_types",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_8f95d47e",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "Framing a learning system: components and lessons",
+  "pages": [
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73
+  ],
+  "covers": [
+   {
+    "skill": "train_test_split_cv",
+    "w": 0.4
+   },
+   {
+    "skill": "ml_definition_tasks",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7e8908_a7c25a12",
+  "course_id": "CSX21",
+  "from_source": "src_7e890890eca5",
+  "title": "History of machine learning, 1950s to 2010s",
+  "pages": [
+   74,
+   75,
+   76,
+   77
+  ],
+  "covers": [
+   {
+    "skill": "ai_history",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]
