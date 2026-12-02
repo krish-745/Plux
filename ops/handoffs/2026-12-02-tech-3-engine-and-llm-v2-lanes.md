@@ -22,9 +22,9 @@ Plans, for the full reasoning:
 
 | Lane | Agent and session | Checkout | Branch | State |
 | --- | --- | --- | --- | --- |
-| Engine | Claude, session `3c40b060-0b3d-4993-a863-3828a0fb7066` (cmux tab "integrate-tech-2-engine-prototype") | `.claude/worktrees/engine-t2` | `wbs/3.1-engine-t2` at `ced201d8` | Done and committed. **Not merged.** |
-| Claude-A (LLM v2 lead) | Claude, session `d33251ae-e6a3-4020-99c6-ebdeaf45850f` (tab "Claude-A") | main checkout | `wbs/3.1-kb-ingest` at `6d6fefa9` | Steps 2 to 13 built; waiting on one decision, then the final eval |
-| Claude-B | Claude, session `188f67b7-774b-45f5-a4d6-7e6c51928ff6` (tab "Claude-B") | `.claude/worktrees/llm-v2-b` | `wbs/3.1-llm-v2-b` at `b005a296` | Tool screens done; 2 commits **not merged** |
+| Engine | Claude, session `3c40b060-0b3d-4993-a863-3828a0fb7066` (cmux tab "integrate-tech-2-engine-prototype") | `.claude/worktrees/engine-t2` | `wbs/3.1-engine-t2` at `ced201d8` | Done; merged into `wbs/3.1-kb-ingest` (`8d89c4f1`) |
+| Claude-A (LLM v2 lead) | Claude, session `d33251ae-e6a3-4020-99c6-ebdeaf45850f` (tab "Claude-A") | main checkout | `wbs/3.1-kb-ingest` | Steps 2 to 13 built; now registering the six missing tools, then the final eval |
+| Claude-B | Claude, session `188f67b7-774b-45f5-a4d6-7e6c51928ff6` (tab "Claude-B") | `.claude/worktrees/llm-v2-b` | `wbs/3.1-llm-v2-b` at `b005a296` | Tool screens done; merged into `wbs/3.1-kb-ingest` |
 | AG Engine gold | Antigravity (tab "AG Engine gold") | main checkout, writes `evals/engine_p2/` only | none (untracked) | 25 draft rows, S18 fixed; waiting for the human to accept |
 | AG Engine copy | Antigravity (tab "AG Engine copy") | main checkout | none | Done; its draft is applied (`docs/drafts/engine-copy.md`) |
 | AG Review | Antigravity (tab "AG Review") | main checkout, writes `evals/llmv2/review/` | none | Done: review of the LLM v2 gold rows |
@@ -70,28 +70,27 @@ Commits, oldest first: `8ec190c0` tech-2's engine port, `5e42809e` start_check, 
 
 ## What's left, in order
 
-1. **Claude-A's open question** (its tab): do small numbers in Plux's replies need proof? Its pick: keep the
-   exemption and list it as a known gap.
-2. **Merge the engine branch** into `wbs/3.1-kb-ingest`, after Claude-A's current work is committed. Expect small
-   conflicts in `prototype/api/config.py`, `prototype/compose.yaml` and `prototype/api/main.py`. Before merging,
-   the main checkout's untracked `evals/engine_p2/scenarios.jsonl` and `NOTES.md` are AG's and identical in kind
-   to the worktree copies; don't commit the worktree copies.
-3. **Register `start_check`** in `tools.py` (Claude-A's file): one line with `checks.TOOL` and `checks.run`; ctx
-   needs `.w` and `.sid`. Keep the tool list under 1,400 tokens (step 10's check).
-4. **Merge Claude-B's two commits** (`3ce69ba5` check screen, `b005a296` tool cards and lesson screen).
-5. **Copy pass** on Claude-B's new lines: open an Antigravity tab on `prototype/api/v2tools/COPY_TODO.md` (strings
-   in `prototype/web/lib/tool-copy.ts`), same method as `docs/drafts/engine-copy.md`. Then apply after the human
-   accepts.
-6. **Full test run** on the merged branch: `P1_TEST_DB=funda_test_<name> PYTHONPATH=. uv run --no-project -p 3.12
-   --with-requirements prototype/api/requirements.lock --with pytest python -m pytest prototype/api/tests`
-   (about 45 minutes; use your own `P1_TEST_DB` so lanes don't collide), and `npx tsc --noEmit` in
-   `prototype/web`.
-7. **Final LLM v2 eval run** (Claude-A's last step): three passes, report pass rates, first-sentence latency and
+Update (2026-12-02, later): `wbs/3.1-llm-v2-b` and `wbs/3.1-engine-t2` are **merged** into `wbs/3.1-kb-ingest`
+(merge commit `8d89c4f1`, no conflicts). The merged branch was tested in a throwaway worktree,
+`.claude/worktrees/merge-check` (detached at `8d89c4f1`; delete it with `git worktree remove` when done).
+
+1. **Register the six missing tools in `tools.py`** (Claude-A, task sent to its tab): the five in
+   `prototype/api/v2tools/` (see its `TODO.md`, "For every tool") and `start_check` from `prototype/api/checks.py`
+   (lanes: main; allowed on flagged turns). Keep the tool list under 1,400 tokens, and add a test that every PRD
+   tool in 04c §3 is offered on its lanes. Until this lands the model can't call them, though their code and
+   screens exist.
+2. **Claude-A's open question**: do small numbers in Plux's replies need proof? Its pick: keep the exemption.
+3. **Copy pass** on Claude-B's new lines: running in the Antigravity tab "AG Tool copy", writing
+   `docs/drafts/tool-copy.md` from `prototype/api/v2tools/COPY_TODO.md`. When the human accepts it, apply the
+   lines to `prototype/web/lib/tool-copy.ts` (a Claude lane).
+4. **Final LLM v2 eval run** (Claude-A, after step 1): three passes; report pass rates, first-sentence latency and
    tokens per call type.
-8. **Human decisions still open:** accept AG Engine gold's 25 rows; a handoff note to tech-2 (we wired prototype
-   2 under prototype 1's loop, which their `experiments/prototype_2/ONBOARDING.md` §0 says they had pulled back
-   from); optional tech-2 designs (adaptive question picking, a reserved revision share; the share needs the
-   leads); the "back from a review" label on the You page (needs an API field).
+5. **Full test run** after Claude-A's change: use your own `P1_TEST_DB` (the engine lane used
+   `funda_test_engine` and `funda_test_engine_p2`), about 45 minutes; `npx tsc --noEmit` in `prototype/web`.
+6. **Human decisions still open:** accept AG Engine gold's 25 rows (`evals/engine_p2/`); a handoff note to tech-2
+   (we wired prototype 2 under prototype 1's loop, which their `experiments/prototype_2/ONBOARDING.md` §0 says they
+   pulled back from); optional tech-2 designs (adaptive question picking, a reserved revision share; the share
+   needs the leads); the "back from a review" label on the You page (needs an API field).
 
 ## Gotchas that cost time
 
