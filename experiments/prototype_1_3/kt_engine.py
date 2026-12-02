@@ -82,7 +82,7 @@ def _gates(s: SkillKTState, calib: Calibration) -> SkillKTState:
         # Lab: two passes on different items, the latest not a miss, and we are sure enough the score is high.
         # A steady student gets there in fewer answers; a right-wrong-right student needs more.
         s.proficiency_demonstrated = (
-            len(s.passed_items) >= 2
+            len(s.passed_items) >= settings.CONF_DISTINCT_PASSES
             and s.consecutive_misses == 0
             and confident_low(s) >= settings.CONF_BAR
         )
@@ -113,7 +113,8 @@ def proof_line(s: SkillKTState) -> dict | None:
     theta, var, more = s.elo_theta, s.elo_var, None
     for k in range(1, 31):
         theta, var = confident_update(theta, var, 1.0, 0.0, 1.0)
-        if passes + k >= 2 and sigmoid(theta - settings.CONF_Z * math.sqrt(var)) >= settings.CONF_BAR:
+        if (passes + k >= settings.CONF_DISTINCT_PASSES
+                and sigmoid(theta - settings.CONF_Z * math.sqrt(var)) >= settings.CONF_BAR):
             more = k
             break
     if more is None:

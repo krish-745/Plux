@@ -2,6 +2,7 @@
 
 import time
 from dataclasses import replace
+from types import SimpleNamespace
 
 import pytest
 
@@ -27,6 +28,39 @@ def payload(response, status=200):
     error = body.get("detail", str(body)[:500]) if isinstance(body, dict) else str(body)[:500]
     assert response.status_code == status, error
     return body
+
+
+@pytest.mark.parametrize("preset", ["confident", "d017"])
+def test_admin_lab_proof_rule_describes_the_running_preset(monkeypatch, preset):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from experiments.prototype_1_3 import settings
+    from experiments.prototype_1_3.kt_engine import GATE_N
+    from prototype.api import admin_lab
+
+    monkeypatch.setattr(admin_lab, "world", lambda: SimpleNamespace(preset=preset))
+    app = FastAPI()
+    app.include_router(admin_lab.router)
+    with TestClient(app) as http:
+        rule = payload(http.get(f"{LAB}/proof-rule"))
+
+    assert rule["preset"] == preset
+    assert rule["rule_text"]
+    assert rule["topics"] == []
+    if preset == "confident":
+        assert rule["params"] == {
+            "CONF_Z": settings.CONF_Z, "CONF_BAR": settings.CONF_BAR,
+            "CONF_PRIOR_VAR": settings.CONF_PRIOR_VAR, "CONF_DRIFT_PER_DAY": settings.CONF_DRIFT_PER_DAY,
+            "distinct_passes_needed": 2, "latest_not_miss": True,
+        }
+    else:
+        assert rule["rule"] == "D017"
+        assert rule["params"] == rule["gates"] == {
+            "checks_needed": GATE_N, "distinct_passes_needed": 2,
+            "latest_not_miss": True, "ability_needed": settings.ELO_PROVEN,
+        }
+        assert rule["shadow"] == {"fast_k": "not in this build"}
 
 
 @pytest.fixture
@@ -158,8 +192,12 @@ def test_admin_lab_one_question_never_proves_or_jumps_readiness(client, isolated
     assert after["proven_share"] == 0.5
 
 
-def test_admin_lab_proof_is_d017_and_count_alone_never_proves(client, isolated_student):
+def test_admin_lab_proof_is_d017_and_count_alone_never_proves(client, isolated_student, monkeypatch):
+    from experiments.prototype_1_3 import settings
+
     w, sid = isolated_student
+    monkeypatch.setattr(w, "preset", "d017")
+    monkeypatch.setattr(settings, "ACTIVE", dict(settings.PRESETS["d017"]))
     params = {"student_id": sid}
     rule = payload(client.get(f"{LAB}/proof-rule"))
     assert rule["rule"] == "D017"

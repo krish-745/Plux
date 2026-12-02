@@ -305,8 +305,8 @@ def bank_coverage(graph: str, skill: str) -> dict:
 @router.get("/proof-rule")
 def proof_rule(student_id: str | None = None, topic: str | None = None) -> dict:
     w = _known(student_id) if student_id is not None else world()
-    if w.preset != "d017":
-        raise HTTPException(503, "the running proof preset is outside this D017 contract")
+    if w.preset not in {"confident", "d017"}:
+        raise HTTPException(503, "proof rule metadata is unavailable for the running preset")
     if topic is not None and student_id is None:
         raise HTTPException(422, "topic needs a student_id")
     rows = []
@@ -321,6 +321,23 @@ def proof_rule(student_id: str | None = None, topic: str | None = None) -> dict:
                     rows.append({"topic": name, "state": views.proof_state(state, state.assessments_taken > 0,
                                                                             claimed, now),
                                  "progress": views.progress(state)})
-    return {"rule": "D017", "gates": {"checks_needed": GATE_N, "distinct_passes_needed": 2,
-                                      "latest_not_miss": True, "ability_needed": settings.ELO_PROVEN},
-            "shadow": {"fast_k": "not in this build"}, "topics": rows}
+    if w.preset == "confident":
+        passes = settings.CONF_DISTINCT_PASSES
+        return {
+            "preset": w.preset,
+            "rule_text": f"Proven requires right answers on {passes} different questions, no miss on the latest "
+                         f"answer, and a confidence lower bound of at least {settings.CONF_BAR:.0%}.",
+            "params": {"CONF_Z": settings.CONF_Z, "CONF_BAR": settings.CONF_BAR,
+                       "CONF_PRIOR_VAR": settings.CONF_PRIOR_VAR, "CONF_DRIFT_PER_DAY": settings.CONF_DRIFT_PER_DAY,
+                       "distinct_passes_needed": passes, "latest_not_miss": True},
+            "topics": rows,
+        }
+    gates = {"checks_needed": GATE_N, "distinct_passes_needed": 2,
+             "latest_not_miss": True, "ability_needed": settings.ELO_PROVEN}
+    return {
+        "preset": w.preset,
+        "rule_text": f"Proven requires {GATE_N} checks, right answers on two different questions, no miss on "
+                     f"the latest answer, and an ability estimate of at least {settings.ELO_PROVEN:.0%}.",
+        "params": gates, "rule": "D017", "gates": gates,
+        "shadow": {"fast_k": "not in this build"}, "topics": rows,
+    }
