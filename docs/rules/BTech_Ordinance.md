@@ -2,7 +2,7 @@
 
 This planning reference combines four sources. O is the supplied B.Tech ordinance (cited by clause number). C is the revised curriculum (cited by printed PDF page). N is a student-body notice (8 Jan) on applying for a minor degree. G is the institute's guidelines on credit transfer for NPTEL online courses (cited by item number).
 
-The machine-readable tables built from this reference are in `seed/rules/` (minors, rules and their sources).
+The machine-readable tables built from this reference are in `seed/rules/` (minors, rules, electives and their sources). The **Electives** section is read from each programme's curriculum PDF.
 
 O is the supplied 10-page Markdown transcription. Its heading says 2015 batch onwards and its filename says 2019 onwards. C describes the Senate’s NEP-2020 curriculum revision. Use the student’s approved programme and curriculum version when selecting a semester table. The documents alone do not resolve every cohort’s effective date.
 
@@ -90,6 +90,174 @@ Example: a Chemical Engineering student with CPI 9.6 and an Engineering Physics 
 - Minor courses sit beside the student's own semester load. The caps in §§7.3 and 8.4(b) apply unless the HoD, Faculty Advisor and course instructor approve going above them (see **Backlogs and credit caps**).
 - **Still unknown:** seat counts per minor, the semester in which applications open, how ties are broken, and whether a minor course counts as an overload under §8.4(c). Mark these as unknown. Do not fill them in with guesses.
 - The minor cutoff of 7.5 is a separate rule. The 7.5 CPI on O p. 9 is about student representatives on DAPC, and it happens to be the same number.
+
+## Electives
+
+Every elective slot and the courses that fill it, as printed in each programme's curriculum PDF (the elective groups page). Credits are in brackets. The machine-readable rows are `seed/rules/open_elective.jsonl`. When this section and a row disagree, fix this section first, then the row.
+
+Slots by semester, the same in every programme: HSS Elective-I in semester III, IDE-I in IV, IDE-II in V, IDE-III and HSS Elective-II in VII. Departmental electives (DE) sit in semesters VI to VIII; the table gives each programme's semester. Mode, seats and most prerequisites are not published. Electives need at least 10 registrations to run (open, science and HSS) or 6 (departmental) (§8.9).
+
+### Departmental electives, by programme
+
+#### Artificial Intelligence and Data Science
+
+| Slot | Sem | Courses | PDF page |
+|---|---:|---|---:|
+| DE-I | 6 | CS3205 Object-Oriented Programming (3); CS3206 Agile Computing (3); CS3207 Software Engineering (3); CS3208 Bayesian Data Analysis (3); CS3209 Data Mining (3); CS3210 Information Retrieval (3) | 4 |
+| DE-II | 7 | CS4101 Pattern Recognition (3); CS4102 Principles of Programming Languages (3); CS4103 Social Networks (3); CS4104 Multimedia System (3); CS4105 Nature Inspired Algorithms (3) | 4 |
+| DE-III | 7 | CS4106 Graph Machine Learning (3); CS4107 Bioinformatics (3); CS4108 Time Series Analysis (3); CS4109 Computational Data Analysis (3); CS4110 Blockchain Technology (3); CS4111 Evolutionary Computing (3) | 4 |
+| DE-IV | 8 | CS4201 Multivariate Analysis (3); CS4202 Generative AI (3); CS4203 Statistical Machine Learning (3); CS4204 Text Mining (3) | 4 |
+| DE-V | 8 | CS4205 Cloud Computing (3); CS4206 Quantum Computing (3); CS4207 Drone Data Processing (3); CS4208 Edge Computing (3); CS4209 Wireless Networks (3) | 4 |
+| DE-VI | 8 | CS4210 Computer Security (3); CS4211 Cryptography (3); CS4212 Big Data Analytics (3); CS4213 Computer Forensics (3) | 5 |
+
+#### Chemical Engineering
+
+| Slot | Sem | Courses | PDF page |
+|---|---:|---|---:|
+| DE-I | 6 | CB3206 Catalysis Science and Engineering (3); CB3207 Biopharmaceutical Downstream Processing (3); CB3208 Material Science and Engineering (3); CB3209 Introduction to Microfluidics Technology (3) | 4 |
+| DE-II | 7 | CB4101 Industrial Pollution Control (3); CB4102 Introduction to Computational Biology (3); CB4103 Molecular Modeling and Simulation (3) | 4 |
+| DE-III | 7 | CB4104 Electrochemical Energy Systems (3); CB4105 Fertilizer Technology (3); CB4106 Nanomaterials (3); CB4107 Combustion Engineering and Technology (3) | 4 |
+| DE-IV | 8 | CB4201 Membrane Separation (3); CB4202 Energy Storage: Technologies and Applications (3); CB4203 Process Integration (3) | 4 |
+| DE-V | 8 | CB4204 Renewable Energy Sources (3); CB4205 Advanced Separation Processes (3); CB4206 Fluidization Engineering (3) | 4 |
+| DE-VI | 8 | CB4207 Energy Management (3); CB4208 Heterogeneous Catalysis: Fundamentals and Applications (3); CB4209 Polymer Science and Technology (3); CB4210 Petroleum Refinery Engineering (3) | 5 |
+
+#### Chemical Science and Technology
+
+| Slot | Sem | Courses | PDF page |
+|---|---:|---|---:|
+| DE-I | 6 | CH3206 Metal Ions in Chemical Biology (3); CH3207 Petroleum and Petrochemicals (3) | 5 |
+| DE-II | 7 | CH4107 Drug Design and Development (3); CH4108 Dyes, Paints and Pigments (3) | 5 |
+| DE-III | 7 | CH4109 Group Theory and Spectroscopy (3); CH4110 Application of Statistical Mechanics in Chemistry (3) | 5 |
+| DE-IV | 8 | CH4207 Catalysis (3); CH4208 Colloids and Interface Chemistry (3) | 5 |
+| DE-V | 8 | CH4209 Food Chemistry (3); CH4210 Green and Sustainable Chemistry (3) | 5 |
+| DE-VI | 8 | CH4211 Materials Chemistry (3); CH4212 Organic Semiconductors: Fundamentals to Applications (3) | 6 |
+
+#### Civil Engineering
+
+| Slot | Sem | Courses | PDF page |
+|---|---:|---|---:|
+| DE-I | 7 | CE4101 Introduction to Bridge Engineering (3); CE4102 Prestressed and Precast Concrete Structures (3); CE4103 Fundamentals of Solid Mechanics (3); CE4104 Matrix Method for Structural Analysis (3) | 4 |
+| DE-II | 7 | CE4105 Stochastic Hydrology (3); CE4106 Irrigation Engineering and Hydraulic Structures (3); CE4107 Elementary Soil Behaviour (3); CE4108 Fundamentals of Geoenvironmental Engg. (3); CE4109 Biogeotechnical Engineering (3); CE4110 Pavement Geotechnology (3) | 4–5 |
+| DE-III | 8 | CE4201 Elements of Remote Sensing and GIS (3); CE4202 Introduction to Soil Structure Interaction (3); CE4203 Introduction to Underground Excavation (3); CE4204 Multiphysical Processes in fractured rocks (3); CE4205 Rock Engineering for Hydropower Projects (3); CE4206 Fundamentals of Forensic Geotech Engineering (3); CE4207 Ground Improvement for Civil Engineering Structures (3) | 5 |
+| DE-IV | 8 | CE4208 Solid Waste Engineering (3); CE4209 Air Pollution Engineering (3); CE4210 Pavement Evaluation and Management (3); CE4211 Pavement Materials (3); CE4212 Introduction to Traffic Flow Modelling and Intelligent Transportation systems (3); CE4213 Design of Transportation Facilities and Safety (3) | 5 |
+| DE-V | 8 | CE4214 Introduction to Geotechnical Earthquake Engineering (3); CE4215 Structural Dynamics and Earthquake Engineering (3); CE4216 Rehabilitation of Structures (3); CE4217 Introduction to Structural Health Monitoring (3) | 5 |
+
+#### Computer Science and Engineering
+
+| Slot | Sem | Courses | PDF page |
+|---|---:|---|---:|
+| DE-I | 6 | CS3205 Object-Oriented Programming (3); CS3206 Agile Computing (3); CS3207 Software Engineering (3); CS3208 Bayesian Data Analysis (3); CS3209 Data Mining (3); CS3210 Information Retrieval (3) | 4 |
+| DE-II | 7 | CS4101 Pattern Recognition (3); CS4102 Principles of Programming Languages (3); CS4103 Social Networks (3); CS4104 Multimedia System (3); CS4105 Program Analysis and Verification (3) | 5 |
+| DE-III | 7 | CS4106 Graph Machine Learning (3); CS4107 Bioinformatics (3); CS4108 Time Series Analysis (3); CS4109 Computational Data Analysis (3); CS4110 Blockchain Technology (3); CS4112 Graph Theory (3) | 5 |
+| DE-IV | 8 | CS4201 Multivariate Analysis (3); CS4202 Generative AI (3); CS4203 Statistical Machine Learning (3); CS4204 Text Mining (3); CS4214 Combinatorial Optimization (3) | 5 |
+| DE-V | 8 | CS4205 Cloud Computing (3); CS4206 Quantum Computing (3); CS4207 Drone Data Processing (3); CS4208 Edge Computing (3); CS4209 Wireless Networks (3); CS4215 Distributed Computing (3); CS4216 Parallel Computing (3) | 5 |
+| DE-VI | 8 | CS4210 Computer Security (3); CS4211 Cryptography (3); CS4212 Big Data Analytics (3); CS4213 Computer Forensics (3) | 5 |
+
+#### Electrical and Electronics Engineering
+
+| Slot | Sem | Courses | PDF page |
+|---|---:|---|---:|
+| DE-I | 7 | EC4102 Deep Learning for Video Surveillance Systems (3); EC4103 FPGA based System Design (3); EE4101 Electrical Traction and Propulsion (3) | 4 |
+| DE-II | 7 | EC4101 Introduction to Quantum Computing (3); EC4105 Digital Image Processing (3); EE4102 Power System Reliability (3) | 4 |
+| DE-III | 8 | EE4201 Power System Protection (3); EE4202 Digital Control Systems (3); EE4203 Introduction to Energy Storage Techniques (3) | 4 |
+| DE-IV | 8 | EE4204 Special Electrical Machines (3); EE4205 High Voltage Engineering (3); EE4206 Fundamentals of Electrical Vehicle Technology (3) | 4 |
+| DE-V | 8 | EC4205 Biomedical Signal Processing (3); EC4206 High Power Semiconductor Devices (3); EC4207 Biomedical Instrumentation (3) | 4 |
+
+#### Electronics and Communication Engineering
+
+| Slot | Sem | Courses | PDF page |
+|---|---:|---|---:|
+| DE-I | 7 | EC4101 Introduction to Quantum Computing (3); EC4102 Deep Learning for Video Surveillance Systems (3); EC4103 FPGA based System Design (3) | 4 |
+| DE-II | 7 | EC4104 Introduction to Information Theory (3); EC4105 Digital Image Processing (3); EC4106 Graph Signal Processing (3) | 4 |
+| DE-III | 8 | EC4201 Mobile Communications (3); EC4202 Opto Electronic Devices (3); EE4203 Introduction to Energy Storage Techniques (3) | 4 |
+| DE-IV | 8 | EC4203 Introduction to Optical Communications (3); EC4204 Low Power Circuits (3); EE4206 Fundamentals of Electrical Vehicle Technology (3) | 4 |
+| DE-V | 8 | EC4205 Biomedical Signal Processing (3); EC4206 High Power Semiconductor Devices (3); EC4207 Biomedical Instrumentation (3) | 4 |
+
+#### Engineering Physics
+
+| Slot | Sem | Courses | PDF page |
+|---|---:|---|---:|
+| DE-I | 6 | PH3201 Engineering Optics (3); PH3202 Cryogenic Engineering (3); PH3203 Advanced Quantum Mechanics (3); PH3204 Power Sources for Electric Vehicles (4); PH3205 Engineering Electromagnetics (3) | 4 |
+| DE-II | 6 | PH3206 Laser Physics (3); PH3207 Advanced Mathematical Methods (3); PH3208 Electron Microscopy (3); PH3209 Quantum Computation (3); PH3210 Device Modeling and Design (3) | 4 |
+| DE-III | 7 | PH4106 Science and Technology of Nanomaterials (3); PH4107 Optical Quantum Communication (3); PH4108 Photovoltaics: Concepts and Applications (3); PH4109 Electronic Devices and Circuits (3) | 4 |
+| DE-IV | 8 | PH4205 Quantum Mechanics - II (3); PH4206 Thin Film Technology (3); PH4209 Solar Energy and Photovoltaics (3); PH4210 Modeling Complex Systems (3); PH4211 AC Network Analysis (3) | 4 |
+| DE-V | 8 | PH4212 X-ray and Applications (3); PH4213 Materials Engineering (3); PH4214 Superconducting Qubits: Fundamentals and Operation (3); PH4215 Analytical Techniques (3) | 4 |
+| DE-VI | 8 | PH4216 Computational Methods for Classical and Quantum Physics (3); PH4217 LASER Technology (3); PH4218 Atomtronics & Quantum Technology (3); PH4219 Nanoscale Devices (3) | 5 |
+| DE-VII | 8 | PH4220 Medical Physics and Applications (3); PH4221 Emerging Technologies in Photonics (3); PH4222 Micro Nano Fabrication (3); PH4223 Nanogenerators and Application in Self-powered System (3) | 5 |
+
+#### Mathematics and Computing
+
+| Slot | Sem | Courses | PDF page |
+|---|---:|---|---:|
+| DE-I | 7 | MA4101 Advanced Algorithms (3); MA4102 Cryptography and Network Security (3); MA4103 Rings and Modules (3) | 3 |
+| DE-II | 7 | MA4104 Deep Learning (3); MA4105 Fields and Galois theory (3); MA4106 Mathematical Finance (3) | 3 |
+| DE-III | 8 | MA4201 Topology (3); MA4206 Control Theory (3); MA4207 Finite Element Analysis (3); MA4208 Introduction to Coding Theory (3); MA4209 Portfolio Theory and Risk Management (3) | 4 |
+| DE-IV | 8 | MA4210 Differential Geometry (3); MA4211 Introduction to Mathematical Biology (3); MA4212 Statistical Decision Theory (3); MA4213 Applied Computational Techniques (3) | 4 |
+| DE-V | 8 | MA4212 Discrete Differential Geometry (3) †; MA4214 Deep Learning for Computer Vision (3); MA4216 Integral Equations and Calculus of Variations (3) | 5 |
+
+#### Mechanical Engineering
+
+| Slot | Sem | Courses | PDF page |
+|---|---:|---|---:|
+| DE-I | 7 | ME4101 Tribology and Surface Engineering (3) †; ME4102 Basics of Computational Fluid Dynamics (3) †; ME4103 Industrial Automation (3) † | 4 |
+| DE-II | 7 | ME4104 Vehicle Dynamics (3) †; ME4105 Mathematical Modelling of Computer Aided Design (3) †; ME4106 Energy Engineering (3) † | 4 |
+| DE-III | 8 | ME4201 Finite Element Method (3) †; ME4202 Refrigeration and Cryogenics (3) †; ME4203 Mechanics, Processing and failure of Composite Materials (3) † | 4 |
+| DE-IV | 8 | ME4204 Mechanical Characterization of Materials (3) †; ME4205 Internal Combustion Engines (3) †; ME4206 Micro-manufacturing (3) † | 4 |
+| DE-V | 8 | ME4207 Energy Methods and Variational Principles in Applied Mechanics (3) †; ME4208 Failure Analysis of Engineering Materials (3) †; ME4209 Hydraulic Machines (3) † | 4 |
+
+#### Metallurgical and Materials Engineering
+
+| Slot | Sem | Courses | PDF page |
+|---|---:|---|---:|
+| DE-I | 7 | MM4101 Environmental Sustainability and Industrial Safety (3); MM4102 Glass Science and Technology (3); MM4103 Semiconductor Materials and Devices (3) | 4 |
+| DE-II | 7 | MM4104 Thin Films (3); MM4105 Heat Treatment of Steel (3); MM4106 Creep, Fatigue and Fracture (3) | 4 |
+| DE-III | 8 | MM4201 Smart Polymers (3); MM4202 Energy Materials (3) | 4 |
+| DE-IV | 8 | MM4203 Electroceramics (3); MM4204 Biomaterials (3) | 5 |
+| DE-V | 8 | MM4205 Crystallographic Texture and Analysis (3); MM4206 Furnace and Refractories (3); MM4207 Composite Science and Technology (3) | 5 |
+
+### Interdisciplinary electives (IDE), by offering department
+
+Open to every B.Tech / BS programme except the offering department's own.
+
+| Offering department | IDE-I (sem IV) | IDE-II (sem V) | IDE-III (sem VII) |
+|---|---|---|---|
+| Chemical Engineering | CB2206 Environmental Science and Engineering (3) | CB3106 Introduction to Sustainable Engineering (3) | CB4108 Bioprocess Engineering (3) |
+| Chemistry | CH2206 Green Science and Technology (3) | CH3106 Synthesis of Industrially Important Inorganic Molecules (3) | CH4111 Analytical Chemistry (3) |
+| Civil and Environmental Engineering | CE2206 Construction Technology and Management (3) | CE3105 Green Building (3) | CE4111 Smart Transportation (3); CE4112 Industrial Pollution and Control (3) |
+| Computer Science and Engineering | CS2207 Introduction to Data Science (3) | CS3106 Computer Graphics (3) | CS4113 Data Analysis and Visualization (3) |
+| Electrical Engineering | EE2203 Introduction to Electric Vehicle Technology (3) | EC3106 Introduction to Communication System (3) | EC4107 Quantum Computing Fundamentals (3) |
+| Humanities and Social Sciences | HS2205 Science, Technology and Society (3); HS2206 Healthcare Management (3); HS2207 Entrepreneurship (3); HS2208 Operations Management (3); HS2209 People Management (3) | HS3105 Gender and Women’s Studies: An Introduction (3); HS3106 Fundamentals of Speech Acoustics (3); HS3107 Globalization and Social Change (3); HS3108 Innovation and Entrepreneurship (3); HS3109 Financial Economics (3); HS3110 Development Economics (3) | HS4121 Critical and Creative Writing (3); HS4122 Forensic Linguistics (3); HS4123 Supply Chain Management (3) |
+| Mathematics | MA2206 Introduction to Numerical Methods (3); MA2207 Complex Analysis (3) | MA3106 An Introduction to Computational Commutative Algebra (3); MA3107 Partial Differential Equations (3) | MA4112 Number Theory and Algebra (3); MA4113 Theory of Relativity (3) |
+| Mechanical Engineering | ME2205 Manufacturing Processes for Metallic Materials (3) | ME3106 Automotive Technology (3) | ME4103 Nonlinear Dynamics and Chaos (3) |
+| Metallurgical and Materials Engineering | MM2206 Structure and Properties of Materials (3) | MM3106 Microscopy and X-ray Diffraction (3) | MM4107 Nanomaterials (3) |
+| Physics | PH2201 Fundamentals of Electromagnetism (3); PH2202 Waves and Particles (3); PH2203 Fuel Cell Fundamentals (3) | PH3101 Energy Materials Processing (3); PH3102 Mechanics in Physics (3) | PH4110 Photovoltaics and Fuel Cell Technology (3) |
+
+### HSS electives, for every programme
+
+| Slot | Sem | Courses |
+|---|---:|---|
+| HSS-I | 3 | HS2106 Literature: Voices and Culture (3); HS2107 Diasporic Literature from South Asia (3); HS2108 Soft Skills (3); HS2109 Feminist Writing in India (3); HS2110 Language Human Mind and Indian Society (3); HS2111 Introductory Sociology (3); HS2112 Introduction to Demography (3); HS2113 Fundamentals of Management (3); HS2114 Data Science (3); HS2115 Introductory Microeconomics (3); HS2116 International Economics (3) |
+| HSS-II | 7 | HS4114 IPR: Introduction, Application and Protection (3); HS4115 3Ls: Leadership, Literature and Life (3); HS4116 Gender in Indian Cinema (3); HS4117 Media and Linguistics (3); HS4118 Sociology of Development (3); HS4119 Industrial Psychology (3); HS4120 Business Ethics (3) |
+
+Courses marked as needing a prerequisite with an outside partner in the source: HS2114, HS2115, HS4119 (HSS), HS2208, HS2209, HS3108, HS4123 (IDE).
+
+### BS Economics specialisation tracks (semesters VII and VIII)
+
+Choose at least four courses; for a named specialisation, all four come from one track (rule R049).
+
+| Track | Semester VII | Semester VIII |
+|---|---|---|
+| Data Analytics | HS4106 Financial Analytics (4); HS4110 Programming/ Coding (4); HS4111 HR Analytics (4); HS4112 Big Data Analytics (4) | HS4208 Artificial Intelligence (4); HS4209 Statistical Decision Theory (4); HS4210 Algorithm with Lab (4); HS4211 Machine Learning and DS (4) |
+| Economic Theories | HS4101 Game Theory (4); HS4102 Energy Economics (4); HS4103 Labour Economics (4); HS4104 Business Law and Economics (4); HS4105 Advanced Macroeconomics (4) | HS4201 Institutional Economics (4); HS4202 Public Finance and Policy (4); HS4203 Agrarian Economics (4); HS4204 Political Economy and Development (4); HS4205 Mechanism Design (4) |
+| Finance and Risk Management | HS4106 Financial Analytics (4); HS4107 Behavioural Economics and Finance (4); HS4108 Programming/ Coding (4); HS4109 Corporate Finance (4) | HS4206 Financial Markets and Derivatives (4); HS4207 Wealth Management (4) |
+
+### Still to settle in the source
+
+- † Mechanical Engineering: the PDF text has no group headings, so DE-I to DE-V follow the printed list order (three courses each). Check against the PDF.
+- † Mathematics and Computing DE-V: the row for Discrete Differential Geometry prints two codes, MA4212 and MA4215. MA4212 is also Statistical Decision Theory in DE-IV.
+- CS4105 is Program Analysis and Verification in the CSE list and Nature Inspired Algorithms in the AI and Data Science list.
+- ME4103 is Industrial Automation (DE) and Nonlinear Dynamics and Chaos (IDE).
+- Engineering Physics DE-IV: the starred entry is valid only for PH4206 (rule R050).
 
 ## Backlogs and credit caps
 
