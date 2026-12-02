@@ -43,3 +43,7 @@ updated: 2026-12-01
 - Paths/base: `evals/*` at T054, T055 sealed split, T038 policies, exact T033/T034/T035/T057 seed outputs. Timeline UI moves to T042.
 - Check B→S: `python evals/students/check_cohort150.py` confirms ≥10 drifters and ≥2 returns; then fixed 20-dev/three-semester A→B→A scenario with failure, rejected elective, changed offering/clock, no future data or duplicate credits, no evidence lost. Verify every term against raw rules; a wrong-term mutation fails. `python -m evals data_quality` writes DQ-01–16 report, scorecard, known issues, changelog and Croissant manifest; one failing/missing gate blocks.
 - Handoff: Adaptation/Data. Per-term snapshots/typed changes to T042, exact quality report to T093. Fallback: synthetic calendar fixture with explicit assumptions; mark data gate blocked.
+
+## Learning-loop eval note (2026-12-02)
+
+The cross-branch census found 163 distinct visible fixtures, comprising 63 frozen v1 profiles, 69 additional cohort profiles, and 31 ordinance transcript records. Thirty separate sealed holdouts are documented. The original PostgreSQL learner-loop replay used the 132 v1/cohort profiles. The transcript lane specifically covers the nine AI & Data Science fixtures the original cohort missed. Keep this lane separate from the three-semester simulator and its hidden truth. Evidence branch `codex/prd-v2-learning-loop` at `60132607`.

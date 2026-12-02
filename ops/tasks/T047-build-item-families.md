@@ -42,3 +42,7 @@ updated: 2026-12-01
 - Paths/base: graph reconciliation branch and T057 release loader; T034 edges and T041 source permissions; no runtime planner writes.
 - Check B→S: 20 pinned seeds, solve vs independently implemented check on 1,000; independent tiny enumeration or planted wrong solver; no family can call network; priority queue reproducible by goal weight × direct dependents, signal references rejected if not direct. On a real released question select a planted distractor and log the misconception; teach-back on a proposed edge stays gated.
 - Handoff: Data/Mastery. Family IDs, fixed bands, check receipts and item release/version to T052/T070; fallback complete purely synthetic families before source data.
+
+## Learning-loop eval note (2026-12-02)
+
+`codex/prd-v2-learning-loop` at `60132607` adds a paired PostgreSQL bank experiment and a first-week gap queue by distinct learners held. Assuming admission, 144 pilot drafts reduced 93 to 76 learners with an empty prerequisite pool and 1,524 to 829 held-topic–empty-pool pairs, across 132 development fixtures. Use the gap receipts to prioritize product review and reuse suitable draft reasoning forms. The release still requires QB-01/02 review, versioning and independent transfer checks. The experiment holds the picker fixed to isolate the bank change.

@@ -30,3 +30,5 @@ updated: 2026-12-02
   - **Tech lead:** confirm the app reads `kg_questions` here and not the runtime branch's own `question` table, and accept practice-only.
   - **Known limits:** reworded duplicates can pass (G6 report: 1 of 10 planted rewordings caught); the restricted-marker list holds only a test string until T041's policy supplies real markers; skill suggestions come from word match and can be weak, so the admin picks the skill.
   - **Not done:** a web admin page; `overlap-check.sh` did not run in the build environment.
+
+- 2026-12-02 (learning-loop eval): The generated-prerequisite batches are authored evaluation candidates staged in a disposable bank. The student opt-in queue and student-written question eligibility stay under T076/T052. Reuse the inventory and replay as an intake-to-release test for code-keyed families while keeping student-submitted items in their own trust path.
