@@ -1,4 +1,5 @@
 import json
+import re
 from collections import Counter
 from fractions import Fraction
 from unittest.mock import patch
@@ -7,6 +8,7 @@ import pytest
 
 from bank.common import check_item, check_spread, write_items
 from bank.families.quick_algorithms import gen as algorithms
+from bank.families.quick_check import DECIMAL_INSTRUCTION, numeric_key
 from bank.families.quick_ml import gen as ml
 from bank.families.quick_model_ops import gen as model_ops
 from bank.families.quick_systems import gen as systems
@@ -21,25 +23,34 @@ FAMILIES = [algorithms, ml, model_ops, systems]
 @pytest.mark.parametrize("seed", [0, 37, 192])
 def test_all_items_agree_with_independent_solver(family, seed):
     cases = {}
-    checked_builders = {}
-    for skill, builder in family.BUILDERS.items():
-        def remember(rng, level, *, skill=skill, builder=builder):
+    def record(skill, builder):
+        def remember(rng, level):
             case = builder(rng, level)
             cases[skill, case.prompt] = case
             return case
+        return remember
 
-        checked_builders[skill] = remember
-
-    with patch.object(family, "BUILDERS", checked_builders):
+    with (
+        patch.object(family, "BUILDERS", {skill: record(skill, builder) for skill, builder in family.BUILDERS.items()}),
+        patch.object(family, "ALTERNATES", {skill: record(skill, builder) for skill, builder in family.ALTERNATES.items()}),
+    ):
         items = family.generate(seed)
 
     assert not check_spread(items)
     assert Counter(item["tests"][0]["skill"] for item in items) == dict.fromkeys(family.BUILDERS, 6)
     assert len({item["question_text"] for item in items}) == len(items)
     for item in items:
-        case = cases[item["tests"][0]["skill"], item["question_text"]]
+        case = cases[item["tests"][0]["skill"], item["question_text"].removesuffix(DECIMAL_INSTRUCTION)]
         key = item["answer"] if item["format"] == "numeric" else item["options"]["ABCD".index(item["answer"])]
-        assert Fraction(key) == case.checked == case.result
+        assert case.checked == case.result
+        if item["format"] == "numeric":
+            assert key == numeric_key(case.checked)
+        else:
+            assert Fraction(key) == case.checked
+            assert all(Fraction(option) in case.domain for option in item["options"])
+            expected = {str(value): reason for value, reason in case.distractors}
+            assert all(reason == ("" if option == key else expected[option])
+                       for option, reason in zip(item["options"], item["distractor_reasons"], strict=True))
         assert item["key_receipt"] == {"method": case.method, "value": str(case.checked)}
         assert item["source_kind"] == "generated" and not item["needs_figure"]
         assert not check_item(item)
@@ -60,3 +71,41 @@ def test_generation_is_byte_deterministic_and_matches_packaged_output(family, mo
     second = write_items(family.FAMILY, family.generate(0)).read_bytes()
     assert first == second == (bank.common.ROOT / "bank" / "out" / f"{family.FAMILY}.jsonl").read_bytes()
     assert first != write_items(family.FAMILY, family.generate(1)).read_bytes()
+
+
+def options_only_guess(options):
+    """D-S2's fingerprint of the retired arithmetic distractor fallback."""
+    choices = {Fraction(option) for option in options}
+    matches = []
+    for value in choices:
+        old_options = dict.fromkeys([value, value + 1, value - 1, value * 2, value + 2])
+        if set(list(old_options)[:4]) == choices:
+            matches.append(value)
+    return matches[0] if len(matches) == 1 else None
+
+
+def test_each_skill_has_two_stem_shapes_per_difficulty():
+    shapes = {}
+    for family in FAMILIES:
+        for item in family.generate():
+            text = item["question_text"].removesuffix(DECIMAL_INSTRUCTION)
+            text = re.sub(r"\[[^\[\]]*\]", "@", text)
+            while re.search(r"\[\s*@\s*(,\s*@\s*)*\]", text):
+                text = re.sub(r"\[\s*@\s*(,\s*@\s*)*\]", "@", text)
+            shape = re.sub(r"(?<!\w)[+-]?\d+(?:/\d+)?", "#", text)
+            group = item["tests"][0]["skill"], item["difficulty_raw"]
+            shapes.setdefault(group, set()).add(shape)
+    assert all(len(group) == 2 for group in shapes.values())
+
+
+@pytest.mark.parametrize("seed", [0, 37, 192])
+def test_options_only_predictor_cannot_recover_keys_above_chance_plus_ten_points(seed):
+    mcqs = [item for family in FAMILIES for item in family.generate(seed) if item["format"] == "mcq"]
+    assert mcqs
+    credit = 0
+    for item in mcqs:
+        guess = options_only_guess(item["options"])
+        key = Fraction(item["options"]["ABCD".index(item["answer"])])
+        # A uniform guess earns a quarter-point on cases where the predictor abstains.
+        credit += Fraction(1, 4) if guess is None else int(guess == key)
+    assert credit / len(mcqs) <= Fraction(35, 100)

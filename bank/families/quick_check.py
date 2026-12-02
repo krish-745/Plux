@@ -1,8 +1,10 @@
 """Build objective exercises from a worked result and an independent reference computation."""
 
 from dataclasses import dataclass
+from decimal import Decimal, localcontext
 from fractions import Fraction
 from random import Random
+from typing import Container
 
 from bank.common import PARTS
 
@@ -17,16 +19,33 @@ class Case:
     nudge: str
     step: str
     distractors: tuple[tuple[int | Fraction, str], ...] = ()
+    domain: Container[int | Fraction] | None = None
 
 
-def generate(family, builders, seed):
-    """Produce six variants per skill, two at each of three difficulty levels."""
+DECIMAL_PLACES = 4
+DECIMAL_INSTRUCTION = f" Enter the answer as a decimal rounded to {DECIMAL_PLACES} places."
+
+
+def numeric_key(value):
+    value = Fraction(value)
+    if value.denominator == 1:
+        return str(value.numerator)
+    with localcontext() as context:
+        context.prec = len(str(abs(value.numerator))) + len(str(value.denominator)) + DECIMAL_PLACES
+        return format(Decimal(value.numerator) / Decimal(value.denominator), f".{DECIMAL_PLACES}f")
+
+
+def generate(family, builders, alternates, seed):
+    """Produce one of each skill's templates at every difficulty level."""
+    if builders.keys() != alternates.keys():
+        raise ValueError(f"{family}: each skill needs exactly two templates")
     items = []
-    for skill, builder in sorted(builders.items()):
+    for skill, primary in sorted(builders.items()):
         rng = Random(f"{seed}:{skill}")
         prompts = set()
         for variant in range(6):
             level = variant // 2
+            builder = (primary, alternates[skill])[variant % 2]
             for _ in range(32):
                 case = builder(rng, level)
                 if case.result != case.checked:
@@ -46,25 +65,22 @@ def generate(family, builders, seed):
                 "tests": [{"skill": skill, "w": 1.0}], "difficulty_parts": parts,
                 "difficulty_raw": sum(parts.values()),
             }
-            # The live practice grader accepts integers but treats fraction strings as multi-part keys.
-            numeric = Fraction(case.result).denominator == 1 and "exact fraction" not in case.prompt.lower()
-            if numeric and variant % 2 == 0:
-                item.update(format="numeric", answer=str(case.result), answer_value=float(case.result), tolerance=0)
-            else:
-                wrongs = {str(value): reason for value, reason in case.distractors if value != case.result}
-                candidates = (
-                    (case.result + 1, "This exceeds the computed result by one."),
-                    (case.result - 1, "This is one below the computed result."),
-                    (case.result * 2, "This doubles the computed result."),
-                    (case.result + 2, "This exceeds the computed result by two."),
-                )
-                for value, reason in candidates:
-                    if value != case.result:
-                        wrongs.setdefault(str(value), reason)
+            wrongs = {
+                str(value): reason for value, reason in case.distractors
+                if value != case.result and case.domain is not None and value in case.domain
+            }
+            if len(wrongs) >= 3:
+                if case.result not in case.domain:
+                    raise ValueError(f"{skill}: answer is outside its domain")
                 options = [(str(case.result), ""), *list(wrongs.items())[:3]]
                 rng.shuffle(options)
                 item.update(format="mcq", options=[value for value, _ in options],
                             answer="ABCD"[options.index((str(case.result), ""))],
                             distractor_reasons=[reason for _, reason in options])
+            else:
+                answer = numeric_key(case.result)
+                if "." in answer:
+                    item["question_text"] += DECIMAL_INSTRUCTION
+                item.update(format="numeric", answer=answer, answer_value=float(answer), tolerance=0)
             items.append(item)
     return items

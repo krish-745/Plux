@@ -8,6 +8,7 @@ from math import prod
 
 from bank.common import write_items
 from bank.families.quick_check import Case, generate as generate_cases
+from bank.families.quick_ml.alternate import ALTERNATES as SECONDARY
 
 FAMILY = "quick_ml"
 
@@ -39,8 +40,9 @@ def confusion(rng, level, metric):
         method = "confusion-count identity + precision/recall harmonic mean"
         name = "positive-class F1 score"
     return Case(f"A binary classifier produces {tp} true positives, {tn} true negatives, {fp} false positives and {fn} "
-                f"false negatives. Give its {name} as an exact fraction.", work, a, checked, method,
-                "Identify which outcomes enter the numerator and denominator.", step, wrongs)
+                f"false negatives. What is its {name}?", work, a, checked, method,
+                "Identify which outcomes enter the numerator and denominator.", step, wrongs,
+                frozenset(F(i, n) for n in range(1, 2 * len(rows) + 1) for i in range(n + 1)))
 
 
 def ranking(rng, level, metric):
@@ -53,7 +55,7 @@ def ranking(rng, level, metric):
         wins = p * n + p * (p + 1) // 2 - sum(ranks)
         a = F(wins, p * n)
         b = F(sum(left == 1 and right == 0 for i, left in enumerate(labels) for right in labels[i + 1:]), p * n)
-        prompt = "What is the ROC-AUC? Give an exact fraction."
+        prompt = "What is the ROC-AUC?"
         work = f"Positives occur at ranks {ranks}. Each one beats the lower-ranked negatives. Sum those wins and divide by {p * n}."
         step = "Each positive-negative pair contributes if the positive appears earlier in the ranking."
         method = "positive rank-sum identity + pair enumeration"
@@ -65,7 +67,7 @@ def ranking(rng, level, metric):
             total += F(tp, i) * (recall - previous_recall)
             previous_recall = recall
         b = total
-        prompt = "What is the area under the step precision-recall curve (average precision, no trapezoid interpolation)? Give an exact fraction."
+        prompt = "What is the area under the step precision-recall curve (average precision, no trapezoid interpolation)?"
         work = f"Recall increases only at positive ranks {ranks}. Average the precision measured at those ranks."
         step = "At each ranked prefix, multiply its precision by the increase in recall from the previous prefix. Sum the products."
         method = "positive-rank average + threshold area integration"
@@ -80,8 +82,8 @@ def mae(rng, level):
     a = F(sum(errors), len(errors))
     b = F(sum(sum(lo <= t < hi for t in range(min(actual + predicted), max(actual + predicted)))
               for lo, hi in (sorted(pair) for pair in zip(actual, predicted))), len(errors))
-    return Case(f"Actual values are {actual}; predictions in matching order are {predicted}. What is the mean absolute error? "
-                "Give an exact fraction.", f"The absolute errors are {errors}. Add them and divide by {len(errors)}.",
+    return Case(f"Actual values are {actual}; predictions in matching order are {predicted}. What is the mean absolute error?",
+                f"The absolute errors are {errors}. Add them and divide by {len(errors)}.",
                 a, b, "absolute residuals + unit-interval distance count", "Calculate errors for paired positions.",
                 "Replace every residual by its magnitude before averaging.",
                 ((F(sum(x - y for x, y in zip(actual, predicted)), len(errors)), "This keeps signs on the residuals."),
@@ -95,7 +97,7 @@ def disparity(rng, level):
     left, right = [[1] * k + [0] * (n - k) for k, n in zip(positive, totals)]
     b = F(abs(sum(x - y for x, y in product(left, right))), len(left) * len(right))
     return Case(f"A classifier makes positive decisions for {positive[0]} of {totals[0]} people in group A and {positive[1]} "
-                f"of {totals[1]} people in group B. What is the absolute demographic parity gap as an exact fraction?",
+                f"of {totals[1]} people in group B. What is the absolute demographic parity gap?",
                 f"The group selection rates are {positive[0]}/{totals[0]} and {positive[1]}/{totals[1]}. "
                 "Subtract them and take the magnitude.", a, b, "difference of rates + cross-group pair enumeration",
                 "Normalize each positive count by its own group size.", "Use predicted positive rates. The gap is their absolute difference.")
@@ -108,8 +110,8 @@ def scaling(rng, level, mode):
     if mode == "scale":
         a = F(value - lower, upper - lower)
         b = F(sum(x < value for x in range(lower, upper)), len(range(lower, upper)))
-        return Case(f"A fitted min-max scaler maps {lower} to 0 and {upper} to 1 linearly. What does it map {value} to? "
-                    "Give an exact fraction.", f"Translate the lower end to zero, then divide by width: "
+        return Case(f"A fitted min-max scaler maps {lower} to 0 and {upper} to 1 linearly. What does it map {value} to?",
+                    f"Translate the lower end to zero, then divide by width: "
                     f"({value} − ({lower})) / ({upper} − ({lower})).", a, b,
                     "affine transformation + count of unit intervals", "Find the width of the fitted range.",
                     "Subtract the fitted minimum from the value and divide by the fitted range.")
@@ -118,7 +120,7 @@ def scaling(rng, level, mode):
     a = lower + F(k, steps) * (upper - lower)
     b = F((steps - k) * lower + k * upper, steps)
     return Case(f"Two minority-class examples have one feature equal to {lower} and {upper}. SMOTE places a synthetic "
-                f"point {k}/{steps} of the way from the first example to the second. What exact feature value is generated?",
+                f"point {k}/{steps} of the way from the first example to the second. What feature value is generated?",
                 f"The difference is {upper - lower}. Add {k}/{steps} of that distance to the first value.", a, b,
                 "incremental interpolation + endpoint-weighted average", "Use the orientation from the first example to the second.",
                 "The first endpoint has the complementary weight to the distance fraction; the second has that fraction.")
@@ -139,7 +141,7 @@ def features(rng, level, mode):
     a = sum(dims[:field]) + flags[field]
     b = [int(i == category) for d, category in zip(dims, flags) for i in range(d)]
     column = [i for i, value in enumerate(b) if value][field]
-    return Case(f"For one record, categories in successive fields are indexed {flags}, with category counts {dims}. "
+    return Case(f"For one record, the zero-based category IDs in successive fields are {flags}, with category counts {dims}. "
                 "One-hot encode every field, keeping every category, and concatenate encodings left to right. "
                 f"What is the zero-based column index of the active bit for field {field} (fields are zero-based)?",
                 f"The preceding fields occupy {sum(dims[:field])} columns. Add the field’s within-block index {flags[field]}.",
@@ -164,7 +166,7 @@ def neural(rng, level, mode):
     a = max(F(total), F(total, alpha))
     b = F(expanded, alpha) if expanded < 0 else F(expanded)
     return Case(f"A neuron with inputs {xs}, weights {ws} and bias {bias} passes its preactivation through leaky ReLU with "
-                f"negative slope 1/{alpha}. What is its exact output?", f"The weighted sum with bias is {total}. "
+                f"negative slope 1/{alpha}. What is its output?", f"The weighted sum with bias is {total}. "
                 "Nonnegative values pass unchanged, while negative values are multiplied by the slope.", a, b,
                 "maximum-of-lines form + signed addition and piecewise activation", "First find the preactivation’s sign.",
                 "Apply the negative slope only when the sum of paired products and the bias is negative.")
@@ -181,25 +183,40 @@ def penalty(rng, level, mode):
         label = f"elastic-net penalty α · L1 + (1 − α) · L2² with α = {mix}"
     else:
         label = "L1 penalty" if mode else "squared L2 penalty"
-    return Case(f"Weights are {ws}. What is their unscaled {label}? Enter the exact value.",
+    return Case(f"Weights are {ws}. What is their unscaled {label}?",
                 f"The sum of magnitudes is {sum(map(abs, ws))}, and the sum of squares is {sum(w * w for w in ws)}. "
                 f"The magnitude term has weight {mix}; the square term has the complementary weight.", a, b,
                 "norm totals + per-coefficient unit expansion", "Separate magnitudes and squares.",
                 "Sum magnitudes for L1. Sum squared coefficients for squared L2. Use the specified weights if mixing them.")
 
 
-def q_update(rng, level):
+def q_update(rng, level, *, terminal=False):
     initial, reward = rng.randrange(0, 11), rng.randrange(-5, 8)
     futures = rng.sample(range(-4, 18), 3 + level)
     alpha, gamma = F(1, rng.randrange(2, 7)), F(rng.randrange(2, 6), 6)
+    # Count equally weighted learning tickets; the terminal target never earns a future-value ticket.
+    def replay(target):
+        return F(sum(initial if i >= alpha.numerator else target for i in range(alpha.denominator)),
+                 alpha.denominator)
+
+    if terminal:
+        updated = initial + alpha * (reward - initial)
+        return Case(f"A Q-learning transition ends the episode. The old Q is {initial}, terminal reward is "
+                    f"{reward}, and learning rate is {alpha}. How much does Q change (new minus old)?",
+                    "There is no next-state action in a terminal transition. Move toward the immediate reward only.",
+                    updated - initial, replay(reward) - initial, "terminal error update + learning-ticket replay",
+                    "Terminal transitions never bootstrap.", "Multiply the immediate reward prediction error by the learning rate.")
     target = reward + gamma * max(futures)
     a = initial + alpha * (target - initial)
-    b = (1 - alpha) * initial + alpha * (reward + gamma * sorted(futures)[-1])
+    states = [(value, action) for action, value in enumerate(futures)]
+    states.sort(reverse=True)
+    returns = [reward + states[0][0]] * gamma.numerator + [reward] * (gamma.denominator - gamma.numerator)
+    b = sum(map(replay, returns), F()) / len(returns)
     return Case(f"One nonterminal Q-learning transition has current Q = {initial}, reward {reward}, next-state action "
-                f"values {futures}, α = {alpha}, and γ = {gamma}. What exact value replaces the current Q?",
+                f"values {futures}, α = {alpha}, and γ = {gamma}. What value replaces the current Q?",
                 f"The maximum next-state value is {max(futures)}. The target is reward plus its discounted value, or {target}. "
                 "Move the old estimate toward that target by the learning-rate fraction.", a, b,
-                "temporal-difference update + convex-combination identity", "The next-state maximum enters the target.",
+                "temporal-difference update + independent finite ticket enumeration", "The next-state maximum enters the target.",
                 "Discount the largest next value, add reward, then blend that target with the current estimate.")
 
 
@@ -211,7 +228,7 @@ def mdp(rng, level):
     for reward in reversed(path):
         b = reward + discount * b
     return Case(f"A deterministic policy in a finite-horizon MDP yields rewards {path} in order, then ends. With discount "
-                f"γ = {discount}, what exact return does it assign to the starting state?",
+                f"γ = {discount}, what return does it assign to the starting state?",
                 f"The first reward is undiscounted. Apply powers of {discount} starting at exponent zero, then sum.", a, b,
                 "discounted series + backward Bellman recursion", "Begin discounting after the first reward.",
                 "From the final reward back to the first, add the current reward to the discounted value of what follows.")
@@ -225,7 +242,7 @@ def bandit(rng, level):
     a = old + (new - old) / (n + 1)
     b = F(sum([*rewards, new]), n + 1)
     return Case(f"An arm of a bandit has observed rewards {rewards}. Its estimate is their arithmetic mean. Its next reward is "
-                f"{new}. What exact estimate does the sample-average incremental update give?",
+                f"{new}. What estimate does the sample-average incremental update give?",
                 f"The old estimate is {old}. The update adds the prediction error divided by the new sample count, {n + 1}.",
                 a, b, "incremental sample-average update + full-history recomputation",
                 "The new reward is another sample from the same arm.", "Divide prediction error by the number of rewards including the latest one.")
@@ -239,7 +256,7 @@ def momentum(rng, level):
         a = decay * a + g
     b = sum((g * decay ** i for i, g in enumerate(reversed(grads))), F())
     return Case(f"Momentum starts at v = 0. The gradient values in order are {grads}. Each step sets v ← {decay}v + g. "
-                "What is the exact final velocity?", f"Substitute the gradient values in order. Equivalently, expand the "
+                "What is the final velocity?", f"Substitute the gradient values in order. Equivalently, expand the "
                 f"recurrence so the newest term has weight 1 and older terms receive successive powers of {decay}.",
                 a, b, "momentum recurrence + expanded geometric weights", "The earlier gradients decay over more steps.",
                 "Starting from zero, multiply the running state by the decay each time and add the next gradient.")
@@ -256,22 +273,37 @@ def low_rank(rng, level):
                 a, b, "factor dimensions + factor-index enumeration", "The product of the two factors must match the frozen shape.",
                 "The two outer dimensions match the original matrix. The shared inner dimension is the adapter rank.",
                 ((n * m, "This counts the frozen dense matrix."), (n * r, "This counts the first factor only."),
-                 (m * r, "This counts the second factor only.")))
+                 (m * r, "This counts the second factor only.")), range(1, n * m + a + 1))
 
 
-def split(rng, level):
-    n = rng.randrange(6, 27) * (10 + 10 * level)
-    share = F(rng.randrange(1, 4), 10)
-    validation = F(rng.randrange(1, 7), 10)
-    held = int(n * share)
-    a = int((n - held) * validation)
-    rest = range(n)[held:]
-    b = sum(1 for i in range(len(rest)) if (i + 1) * validation.denominator <= len(rest) * validation.numerator)
-    return Case(f"Start with {n} examples. Reserve {share} of all examples for test, rounding down. Reserve {validation} of "
-                "the remainder for validation, also rounding down. How many validation examples are reserved?",
-                f"Remove the {held} test examples first. Multiply the remaining {n - held} examples by {validation} and round down.",
-                a, b, "successive floor products + whole-example enumeration", "The validation fraction applies to the remainder.",
-                "Compute the integer holdout first, subtract it, then take the integer validation share of what is left.")
+def split(rng, level, *, training=False):
+    counts = [rng.randrange(6, 22) for _ in range(3 + level)]
+    test_divisor, val_divisor = rng.choice((3, 4)), rng.choice((2, 3))
+    validation = [(n - n // test_divisor) // val_divisor for n in counts]
+    # Determine both holdout sizes by growing whole groups, without sharing the test counts.
+    checked = 0
+    for count in counts:
+        remaining = list(range(count))
+        for _ in range(0, count - test_divisor + 1, test_divisor):
+            remaining.pop()
+        quota = len(remaining) // val_divisor
+        checked += len(remaining) - quota if training else quota
+    if training:
+        held = sum(n // test_divisor for n in counts)
+        return Case(f"A stratified dataset has class counts {counts}. Within each class, put one in test per "
+                    f"{test_divisor} original examples and one in validation per {val_divisor} examples remaining after "
+                    "test. Round both quotas down separately per class. How many examples remain for training?",
+                    "Remove both holdout quotas from every class. Sum the unreserved examples.",
+                    sum(counts) - held - sum(validation), checked, "holdout complement + per-class allocation replay",
+                    "Never take validation cases from the test set.", "Keep each class's remainder after both quota removals.")
+    return Case(f"Class counts are {counts}. A stratified split reserves one test example per complete group of "
+                f"{test_divisor} original examples within each class. From the remaining examples of each class, reserve one "
+                f"validation example per complete group of {val_divisor}. Discard incomplete groups only when counting the quota; "
+                "unreserved examples stay available. How many examples go into validation across all classes?",
+                f"Compute the test and validation quotas within each class before adding the validation counts {validation}.",
+                sum(validation), checked, "per-class floor quotas + independent whole-group enumeration",
+                "Pooling the classes before rounding changes the quotas.",
+                "Remove each class’s test quota before grouping that class’s remaining examples for validation.")
 
 
 def normalization(rng, level, mode):
@@ -285,23 +317,39 @@ def normalization(rng, level, mode):
     a = xs[i] - center
     b = F(sum(xs[i] - x for x in xs), len(xs))
     return Case(f"{axis} In {mode} normalization, after subtracting the mean and before scaling by standard deviation, "
-                f"what exact centered value is at zero-based position {i}?",
+                f"what centered value is at zero-based position {i}?",
                 f"The mean across the stated axis is {center}. Subtract it from {xs[i]}.", a, b,
                 "mean subtraction + mean pairwise difference", "Identify the axis whose mean is removed.",
                 "Average all values along the stated axis and subtract that average from the selected entry.")
 
 
-def pooling(rng, level):
+def pooling(rng, level, *, count=False):
     width = 2 + level
     xs = [rng.sample(range(1, 60), width + 2) for _ in range(width + 1)]
     col = rng.randrange(3)
     window = [row[col:col + width] for row in xs[1:]]
     a = max(map(max, window))
-    vals = sorted((x for row in window for x in row), reverse=True)
+    # Scatter each input into all output windows to avoid sharing a cropped slice.
+    outputs = [[0] * 3 for _ in range(2)]
+    for y, row in enumerate(xs):
+        for x, value in enumerate(row):
+            for r in range(max(0, y - width + 1), min(y, 1) + 1):
+                for c in range(max(0, x - width + 1), min(x, 2) + 1):
+                    outputs[r][c] = max(outputs[r][c], value)
+    if count:
+        threshold = rng.randrange(33, 56)
+        direct = sum(max(max(row[c:c + width]) for row in xs[r:r + width]) >= threshold
+                     for r in range(2) for c in range(3))
+        return Case(f"Max-pool grid {xs} with square width {width}, unit stride and no padding. How many output "
+                    f"cells are at least {threshold}?",
+                    "A pooled location qualifies if any pixel in its complete window reaches the threshold.",
+                    direct, sum(value >= threshold for row in outputs for value in row),
+                    "direct window maxima + scattered input-to-output maxima",
+                    "An input pixel can qualify several output positions.", "Count output windows rather than qualifying input pixels.")
     return Case(f"Apply {width} × {width} max pooling with unit stride and no padding to grid {xs}. What is the pooled value "
                 f"at zero-based output (row, column) = (1, {col})?",
-                f"The active input block is {window}. Max pooling retains its largest element.", a, vals[0],
-                "row maxima + flattened ordering", "With unit stride the output coordinates give the input window’s top left.",
+                f"The active input block is {window}. Max pooling retains its largest element.", a, outputs[1][col],
+                "direct row maxima + scattered input-to-output maxima", "With unit stride the output coordinates give the input window’s top left.",
                 "Extract the full square from the stated coordinates and ignore input entries outside it.")
 
 
@@ -331,23 +379,41 @@ def bootstrap(rng, level):
     a = F((n - 1) ** draws, n ** draws)
     b = F(sum(0 not in sample for sample in product(range(n), repeat=draws)), n ** draws)
     return Case(f"One bagged model’s bootstrap sample draws {draws} times from {n} training examples, uniformly and with "
-                "replacement. What is the probability that a particular named training example is out of bag? Give an exact fraction.",
+                "replacement. What is the probability that a particular named training example is out of bag?",
                 f"On each draw {n - 1} of the {n} choices avoid the example. Multiply those independent probabilities across the draws.",
                 a, b, "independent-draw formula + complete sample enumeration",
                 "Out of bag means the example was absent from every draw.", "Compute the probability of missing it on one draw and raise it to the sample size.")
 
 
-def drift(rng, level):
+def drift(rng, level, *, first=False):
     n = 6 + level * 3
     before = [rng.randrange(2) for _ in range(n)]
     after = [rng.randrange(2) for _ in range(n + level + 1)]
-    relative = F(sum(after), len(after)) - F(sum(before), len(before))
-    b = F(sum(y - x for x, y in product(before, after)), len(before) * len(after))
-    return Case(f"A binary production feature has reference observations {before} and current observations {after}. "
-                "What is the signed change (current minus reference) in the observed prevalence of value 1? Give an exact fraction.",
-                f"The reference prevalence is {sum(before)}/{len(before)} and the current prevalence is {sum(after)}/{len(after)}. Subtract.",
-                relative, b, "prevalence difference + cross-window enumeration", "Divide each count by its own window size.",
-                "Compare feature distributions operationally by comparing the relative frequency of the selected value in each window.")
+    windows = [after, [rng.randrange(2) for _ in after], [rng.randrange(2) for _ in before]]
+    threshold = F(rng.randrange(1, 4), 10)
+    gaps = [abs(F(sum(window), len(window)) - F(sum(before), len(before))) for window in windows]
+    a = sum(gap >= threshold for gap in gaps)
+    flagged = []
+    for window in windows:
+        pairs = list(product(before, window))
+        imbalance = sum(x != y and y == 1 for x, y in pairs) - sum(x != y and x == 1 for x, y in pairs)
+        flagged.append(abs(imbalance) * threshold.denominator >= len(pairs) * threshold.numerator)
+    if first:
+        return Case(f"Binary feature reference observations are {before}; chronological monitoring windows are {windows}. "
+                    f"An alarm fires if the absolute prevalence shift of value 1 reaches {threshold}. What is the first "
+                    "one-based window that triggers an alarm? Enter 0 if none does.",
+                    f"The shift magnitudes in chronological order are {', '.join(map(str, gaps))}. Use the first meeting the threshold.",
+                    next((i for i, gap in enumerate(gaps, 1) if gap >= threshold), 0),
+                    next((i for i, flag in enumerate(flagged, 1) if flag), 0),
+                    "chronological rate comparison + cross-window pair enumeration",
+                    "Compare each window to the same frozen reference.", "Stop at the first window that reaches the inclusive threshold.")
+    return Case(f"A binary production feature has reference observations {before}; new monitoring windows are {windows}. "
+                f"A drift alert fires for a window if its prevalence of value 1 differs from the reference by at least {threshold}. "
+                "How many windows trigger an alert?",
+                f"The reference prevalence is {sum(before)}/{len(before)}. Subtract it from each window's prevalence "
+                f"and take magnitudes, giving {', '.join(map(str, gaps))}. Count those meeting the threshold.",
+                a, sum(flagged), "prevalence threshold + cross-window enumeration", "Divide counts by their own window sizes.",
+                "Find each window's absolute prevalence change, then apply the inclusive alert threshold.")
 
 
 def seasonality(rng, level):
@@ -396,8 +462,15 @@ BUILDERS = {
 }
 
 
+ALTERNATES = {
+    **SECONDARY, "q_learning": partial(q_update, terminal=True),
+    "x_train_val_test_split": partial(split, training=True),
+    "x_cnns_pooling": partial(pooling, count=True), "x_data_drift": partial(drift, first=True),
+}
+
+
 def generate(seed=0):
-    return generate_cases(FAMILY, BUILDERS, seed)
+    return generate_cases(FAMILY, BUILDERS, ALTERNATES, seed)
 
 
 if __name__ == "__main__":

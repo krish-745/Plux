@@ -8,6 +8,7 @@ from math import comb
 from statistics import median
 
 from bank.common import write_items
+from bank.families.quick_algorithms.alternate import ALTERNATES as SECONDARY
 from bank.families.quick_check import Case, generate as generate_cases
 
 FAMILY = "quick_algorithms"
@@ -22,27 +23,7 @@ def range_sum(rng, level, structure):
     for index, count in updates:
         changed[index] += count
     a = sum(changed[left:right + 1])
-    if structure == "Fenwick":
-        tree = [0] * (len(xs) + 1)
-
-        def add(i, delta):
-            while i < len(tree):
-                tree[i] += delta
-                i += i & -i
-
-        def prefix(i):
-            count = 0
-            while i:
-                count += tree[i]
-                i -= i & -i
-            return count
-
-        for i, count in enumerate(xs, 1):
-            add(i, count)
-        for i, delta in updates:
-            add(i + 1, delta)
-        b = prefix(right + 1) - prefix(left)
-    elif structure == "segment":
+    if structure == "segment":
         def visit(lo, hi):
             if lo > right or hi < left:
                 return 0
@@ -56,10 +37,9 @@ def range_sum(rng, level, structure):
         totals = list(accumulate(xs, initial=0))
         b = totals[right + 1] - totals[left]
     operation = f" Apply these point additions in order as (index, amount): {updates}." if updates else ""
-    names = {"prefix": "a prefix-sum array", "Fenwick": "a Fenwick tree", "segment": "a sum segment tree"}
+    names = {"prefix": "a prefix-sum array", "segment": "a sum segment tree"}
     steps = {
         "prefix": "Subtract the sum through the position before the left endpoint from the sum through the right endpoint.",
-        "Fenwick": "Convert the update positions to one-based indices. Subtract the two prefix queries that enclose the range.",
         "segment": "During the query, stop on fully covered tree nodes and skip disjoint nodes.",
     }
     return Case(f"Build {names[structure]} for the zero-indexed values {xs}.{operation} "
@@ -69,6 +49,34 @@ def range_sum(rng, level, structure):
                 ((sum(changed[left:right]), "This excludes the right endpoint."),
                  (sum(changed[left + 1:right + 1]), "This excludes the left endpoint."),
                  (sum(xs[left:right + 1]), "This uses the original values before point additions.")))
+
+
+def fenwick_cell(rng, level):
+    n = 8 + 4 * level
+    initial = rng.sample(range(1, 18), n)
+    cell = rng.choice([i for i in range(2, n + 1, 2) if i & (i - 1)])
+    width = cell & -cell
+    position = rng.randrange(cell - width + 1, cell + 1)
+    outside = rng.randrange(1, cell - width + 1)
+    updates = [(position, rng.randrange(2, 12)), (outside, rng.randrange(2, 12))]
+    changed = initial.copy()
+    for i, delta in updates:
+        changed[i - 1] += delta
+    answer = sum(changed[cell - width:cell])
+
+    tree = [0] * (n + 1)
+    for source, delta in [*enumerate(initial, 1), *updates]:
+        i = source
+        while i <= n:
+            tree[i] += delta
+            i += i & -i
+    return Case(f"A Fenwick sum tree is built from one-based array values {initial}. Apply point additions "
+                f"(one-based position, delta) {updates}. What value is stored in internal tree cell {cell} after both additions?",
+                f"Cell {cell} covers array positions {cell - width + 1} through {cell}, inclusive. Only the first update "
+                "is in its block; sum the updated block.", answer, tree[cell],
+                "covered block calculation + full point-update propagation",
+                "An internal Fenwick cell stores a block ending at its index.",
+                "The block length is the value of the index's lowest set bit.")
 
 
 def kmp(rng, level):
@@ -127,18 +135,21 @@ def row_tradeoff(rng, level):
 
 
 def assignment(rng, level):
-    n = 3 + level
+    n = 4 + level
     costs = [rng.sample(range(2, 32), n) for _ in range(n)]
+    jobs = sorted(rng.sample(range(n), n - 1))
+    target = sum(1 << job for job in jobs)
     dp = [float("inf")] * (1 << n)
     dp[0] = 0
     for mask in range(1, 1 << n):
         worker = mask.bit_count() - 1
         dp[mask] = min(dp[mask ^ (1 << job)] + costs[worker][job] for job in range(n) if mask & (1 << job))
-    answer, order = min((sum(costs[i][job] for i, job in enumerate(p)), p) for p in permutations(range(n)))
-    return Case(f"Assign {n} workers to distinct jobs, one each. Row i in {costs} lists worker i’s costs for the jobs in "
-                "zero-based order. What minimum total cost does a bitmask DP find?",
+    answer, order = min((sum(costs[i][job] for i, job in enumerate(p)), p) for p in permutations(jobs))
+    return Case(f"Assign workers to distinct jobs, one each. Rows of {costs} give costs in zero-based worker and job order. "
+                "In the bitmask DP, bit j (bit 0 is the least significant) means job j is assigned, and a state with k "
+                f"set bits assigns the first k workers. What is the minimum cost stored at mask 0b{target:0{n}b}?",
                 f"Let DP[mask] store the minimum assigning the first popcount(mask) workers. Try each set bit as their last job. "
-                f"An optimal assignment sends workers in order to jobs {list(order)}.", answer, dp[-1],
+                f"An optimal assignment sends the workers in the state to jobs {list(order)}.", answer, dp[target],
                 "permutation exhaustion + bitmask dynamic programming", "Use a mask to represent the set of assigned jobs.",
                 "For each set bit, try adding its cost for the current last worker to the best value of the smaller mask.")
 
@@ -163,26 +174,6 @@ def grid_paths(rng, level):
                 "Each other cell gets the total arriving from above and from the left. Start with one at the origin.",
                 ((all_paths, "This includes paths through the blocked cell."),
                  (blocked, "This counts the paths to exclude.")))
-
-
-def deadlines(rng, level):
-    n = 4 + level
-    durations = [rng.randrange(2, 13) for _ in range(n)]
-    limits = rng.sample(range(3, 31), n)
-    jobs = tuple(zip(durations, limits))
-
-    def late(order):
-        return max(end - limit for end, (_, limit) in zip(accumulate(t for t, _ in order), order))
-
-    order = sorted(jobs, key=lambda job: job[1])
-    return Case(f"One machine must run all jobs shown as (duration, deadline): {list(jobs)}. No preemption or waiting. "
-                "Lateness is finish time minus deadline (it may be negative). What is the smallest possible maximum lateness?",
-                f"An adjacent pair with reversed deadlines can be swapped without increasing the maximum. "
-                f"The earliest-deadline schedule is {order}; its latenesses are "
-                f"{[end - due for end, (_, due) in zip(accumulate(t for t, _ in order), order)]}.",
-                late(order), min(map(late, permutations(jobs))), "earliest-deadline exchange argument + permutation exhaustion",
-                "Compare two adjacent jobs whose deadlines appear in reverse order.",
-                "Run jobs in deadline order, record each finish time minus its deadline, then take the maximum.")
 
 
 def jumps(rng, level):
@@ -252,12 +243,26 @@ def heap_query(rng, level, mode):
         text = f"A stream contains these scores in arrival order: {xs}. What is the lowest score among its top {rank}?"
         work = f"Descending sorting gives {sorted(xs, reverse=True)}. Take the last score in the retained prefix."
         step = "Use a min-heap capped at the requested size. If the heap grows beyond it, discard the minimum."
+        ordered = sorted(xs, reverse=True)
+        wrongs = (
+            (ordered[rank], "This reads the cutoff rank as a zero-based index in descending order."),
+            (ordered[rank - 2], "This retains one too few scores."),
+            (sorted(xs)[rank - 1], "This selects the cutoff among the smallest scores."),
+            (max(xs), "This reports the best score instead of the cutoff."),
+            (min(xs), "This takes the minimum over all scores instead of only the retained scores."),
+        )
+        return Case(text, work, a, b, "sorting + fixed-size heap",
+                    "Track only values relevant to the requested rank.", step, wrongs, frozenset(xs))
     return Case(text, work, a, b, f"sort-based result + {mode} heap trace", "Track only values relevant to the requested rank.", step)
 
 
-def cycle(rng, level):
+def cycle(rng, level, *, meeting=False):
     tail, loop = rng.randrange(1, 6) + level, rng.randrange(2, 7) + level
-    links = [*range(1, tail + loop), tail]
+    n = tail + loop + 3
+    order = [0, *rng.sample(range(1, n), tail + loop - 1)]
+    links = [rng.randrange(n) for _ in range(n)]
+    for current, following in zip(order, [*order[1:], order[tail]], strict=True):
+        links[current] = following
     seen = {}
     i = 0
     while i not in seen:
@@ -269,12 +274,22 @@ def cycle(rng, level):
         slow, fast = links[slow], links[links[fast]]
         if slow == fast:
             break
+    if meeting:
+        first_round = next(turn for turn in range(1, len(order) + 1)
+                           if turn >= tail and turn % loop == 0)
+        answer = order[tail + (first_round - tail) % loop]
+        return Case(f"The zero-based successor array is {links}. Two pointers start at node 0. Each round, advance "
+                    "one by one edge and the other by two edges. At which node ID do they first meet after a round?",
+                    "The pointers first coincide in the cycle, when the distance between them is a multiple of the cycle length.",
+                    slow, answer, "Floyd step replay + distance congruence in generated graph",
+                    "Ignore the initial shared position before either pointer moves.",
+                    "Track both successors in every round, including the fast pointer's intermediate edge.")
     b = 1
     fast = links[slow]
     while fast != slow:
         fast = links[fast]
         b += 1
-    return Case(f"At each index in {links}, the value gives the next node’s index. Start from node 0. "
+    return Case(f"In the zero-based successor array {links}, the value at each index is the next node ID. Start from node 0. "
                 "How many nodes are in the loop found by fast and slow pointers?",
                 f"The first repeated node is {i}, reached initially after {seen[i]} moves and again after {len(seen)}. "
                 "Their difference is the loop length.", a, b, "visited positions + Floyd cycle-length trace",
@@ -313,7 +328,7 @@ def capacity(rng, level):
 
 def stack_query(rng, level, mode):
     n = 6 + 3 * level
-    xs = rng.sample(range(2, 54), n)
+    xs = rng.choices(range(2, 15), k=n)
     index = rng.randrange(1, n - 1)
     if mode == "window":
         w = 2 + level
@@ -338,7 +353,7 @@ def stack_query(rng, level, mode):
                   else next((j for j in range(index - 1, -1, -1) if xs[j] < xs[index]), -1))
         stack = []
         for i in (range(n - 1, index - 1, -1) if right else range(index + 1)):
-            while stack and (xs[stack[-1]] < xs[i] if right else xs[stack[-1]] > xs[i]):
+            while stack and (xs[stack[-1]] <= xs[i] if right else xs[stack[-1]] >= xs[i]):
                 stack.pop()
             b = stack[-1] if stack else -1
             stack.append(i)
@@ -359,20 +374,31 @@ def tree(rng, level, mode):
     for i, parent in enumerate(parents, 1):
         ancestors.append([*ancestors[parent], i])
     if mode == "lca":
-        u, v = rng.sample(range(1, n), 2)
-        a = max(set(ancestors[u]) & set(ancestors[v]))
+        labels = [0, *rng.sample(range(1, n), n - 1)]
+        old_to_new = dict(enumerate(labels))
+        new_parents = dict(sorted((labels[child], labels[parent]) for child, parent in enumerate(parents, 1)))
+        x, y = rng.sample(range(1, n), 2)
+        u, v = labels[x], labels[y]
+        paths = [[old_to_new[i] for i in ancestors[node]] for node in (x, y)]
+        a = [left for left, right in zip(*paths) if left == right][-1]
+        children = [[] for _ in range(n)]
+        for child, parent in new_parents.items():
+            children[parent].append(child)
+        def search(node):
+            hits = int(node in (u, v))
+            found = None
+            for child in children[node]:
+                count, candidate = search(child)
+                hits += count
+                if candidate is not None:
+                    found = candidate
+            return hits, found if found is not None else node if hits == 2 else None
+        b = search(0)[1]
         question = f"What is the node ID of the lowest common ancestor of nodes {u} and {v}?"
-        work = f"The root paths are {ancestors[u]} and {ancestors[v]}. Keep their last common node."
-        step = "Align the nodes by depth and lift them until their ancestor IDs agree."
-        method = "root path intersection + depth alignment"
-        depth_u, depth_v = len(ancestors[u]) - 1, len(ancestors[v]) - 1
-        while depth_u > depth_v:
-            u, depth_u = parents[u - 1], depth_u - 1
-        while depth_v > depth_u:
-            v, depth_v = parents[v - 1], depth_v - 1
-        while u != v:
-            u, v = parents[u - 1], parents[v - 1]
-        b = u
+        work = f"The root paths are {paths[0]} and {paths[1]}. Keep their last common node."
+        step = "Compare the paths from the root in order. Labels do not indicate depth."
+        method = "common root-path prefix + bottom-up subtree membership search"
+        parents = list(new_parents.values())
     else:
         def length(u, v):
             return len(ancestors[u]) + len(ancestors[v]) - 2 * len(set(ancestors[u]) & set(ancestors[v]))
@@ -441,7 +467,7 @@ def serialization(rng, level):
                 "After each value, emit the entire left subtree before the right subtree, including each missing child.")
 
 
-def sudoku(rng, level):
+def sudoku(rng, level, *, count=False):
     labels = rng.sample(range(1, 5), 4)
     original = tuple(tuple(labels[(r * 2 + r // 2 + c) % 4] for c in range(4)) for r in range(4))
     missing = set(rng.sample(list(product(range(4), repeat=2)), 4 + 2 * level))
@@ -463,29 +489,36 @@ def sudoku(rng, level):
             yield from solve(i + 1)
         puzzle[r][c] = 0
 
-    a = max(solve(0))
+    solutions = list(solve(0))
     rows = [[p for p in permutations(range(1, 5)) if all(not clue or clue == value for clue, value in zip(row, p))]
             for row in puzzle]
-    b = max(board[target[0]][target[1]] for board in product(*rows)
+    checked = [board[target[0]][target[1]] for board in product(*rows)
             if all(len(set(col)) == 4 for col in zip(*board))
             and all(len({board[y][x] for y in (r, r + 1) for x in (c, c + 1)}) == 4
-                    for r, c in product((0, 2), repeat=2)))
+                    for r, c in product((0, 2), repeat=2))]
+    if count:
+        return Case(f"A 4 × 4 Sudoku has clues {puzzle}, with zero for a blank. Every row, column and aligned "
+                    "2 × 2 box must contain digits 1 through 4, once each. How many complete boards satisfy the clues?",
+                    "Backtrack through the blanks and count every branch that reaches a complete legal board.",
+                    len(solutions), len(checked), "cell backtracking + row-permutation board enumeration",
+                    "One valid completion does not establish uniqueness.",
+                    "Try every still-legal digit at each blank and add the completions from all branches.")
     return Case(f"Solve this 4 × 4 Sudoku, with zeros for blanks: {puzzle}. Each row, column and aligned 2 × 2 box "
                 f"must contain the digits 1–4 once each. What is the largest possible digit at zero-based row "
                 f"{target[0]}, column {target[1]}, among all completions?",
                 "Try legal digits at the target in descending order. For each, backtrack through the other blanks and "
                 "discard any branch whose next blank has no legal digit. Keep the first value with a full completion.",
-                a, b, "cell constraint backtracking + row permutation exhaustion",
+                max(solutions), max(checked), "cell constraint backtracking + row permutation exhaustion",
                 "A blank’s candidates must be missing from its row, column and box.",
                 "Try target candidates from largest to smallest and reject a choice if every completion of it fails.",
                 tuple((value, "This is not the largest digit that allows a full legal completion.") for value in sorted(digits)))
 
 
 BUILDERS = {
-    "x_fenwick_tree": partial(range_sum, structure="Fenwick"), "x_segment_tree": partial(range_sum, structure="segment"),
+    "x_fenwick_tree": fenwick_cell, "x_segment_tree": partial(range_sum, structure="segment"),
     "x_prefix_sum": partial(range_sum, structure="prefix"), "x_string_matching_kmp": kmp, "x_two_pointers": pairs,
     "x_space_time_trade_offs": row_tradeoff, "x_bitmask_dp": assignment, "x_dp_on_grids_and_trees": grid_paths,
-    "x_exchange_argument": deadlines, "x_jump_game": jumps, "x_rolling_hash": rolling_hash,
+    "x_jump_game": jumps, "x_rolling_hash": rolling_hash,
     "x_median_of_stream": partial(heap_query, mode="median"), "x_merge_k_sorted": partial(heap_query, mode="merge"),
     "x_top_k": partial(heap_query, mode="top"), "x_fast_and_slow_pointers": cycle, "x_binary_search_on_answer": capacity,
     "x_monotonic_stack": partial(stack_query, mode="smaller"), "x_next_greater_element": partial(stack_query, mode="greater"),
@@ -495,8 +528,14 @@ BUILDERS = {
 }
 
 
+ALTERNATES = {
+    **SECONDARY, "x_fast_and_slow_pointers": partial(cycle, meeting=True),
+    "x_recursion_and_backtracking_sudoku": partial(sudoku, count=True),
+}
+
+
 def generate(seed=0):
-    return generate_cases(FAMILY, BUILDERS, seed)
+    return generate_cases(FAMILY, BUILDERS, ALTERNATES, seed)
 
 
 if __name__ == "__main__":

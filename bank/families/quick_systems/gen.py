@@ -4,12 +4,13 @@ from collections import Counter, OrderedDict, defaultdict, deque
 from contextlib import closing
 from fractions import Fraction as F
 from functools import partial
-from itertools import accumulate, groupby
+from itertools import combinations, groupby
 from math import ceil
 import sqlite3
 
 from bank.common import write_items
 from bank.families.quick_check import Case, generate as generate_cases
+from bank.families.quick_systems.alternate import ALTERNATES
 
 FAMILY = "quick_systems"
 
@@ -19,14 +20,24 @@ def sql(rng, level, mode):
     akey = rng.choice(rows)[0]
     limit = rng.randrange(4, 9)
     if mode == "join":
-        ranks = [(i, rng.randrange(1, 5)) for i in range(1, 5)]
-        a = sum(r for owner, cost in rows for i, r in ranks if owner == i and cost >= limit)
-        command = f"SELECT COALESCE(SUM(weight), 0) FROM events JOIN accounts ON events.k = accounts.id WHERE units >= {limit}"
-        setup = f"Accounts rows `(id, weight)` are {ranks}. "
-        steps = "Look up an account for each event that survives the filter. The same account may match several rows."
-        weights = dict(ranks)
-        work = (f"Filter to events with units at least {limit}. The corresponding event weights are "
-                f"{[weights[k] for k, units in rows if units >= limit]}. Sum them.")
+        ranked = [(i, k, units) for i, (k, units) in enumerate(rows)]
+        by_key = {}
+        for i, k, units in sorted(ranked, key=lambda row: (row[2], -row[0])):
+            by_key[k] = i
+        command = ("SELECT SUM(id) FROM (SELECT DISTINCT ON (k) id FROM events "
+                   "ORDER BY k, units DESC, id ASC) AS chosen")
+        reference = ("SELECT SUM(id) FROM (SELECT id, ROW_NUMBER() OVER "
+                     "(PARTITION BY k ORDER BY units DESC, id ASC) AS r FROM events) WHERE r = 1")
+        with closing(sqlite3.connect(":memory:")) as conn:
+            conn.execute("CREATE TABLE events (id INTEGER, k INTEGER, units INTEGER)")
+            conn.executemany("INSERT INTO events VALUES (?, ?, ?)", ranked)
+            b, = conn.execute(reference).fetchone()
+        return Case(f"PostgreSQL table events has rows (id, k, units) {ranked}. What scalar does this query return?\n\n"
+                    f"```sql\n{command}\n```", f"PostgreSQL keeps the first row for each k under the given order. Its "
+                    f"chosen IDs by key are {dict(sorted(by_key.items()))}. Sum the IDs.", sum(by_key.values()), b,
+                    "ordered overwrite model + equivalent SQLite window-function query",
+                    "The first row for each k is determined by the complete ORDER BY.",
+                    "Keep the row with the greatest units for each key, using the smaller ID to break ties.")
     elif mode == "group":
         ranks = []
         totals = {k: sum(cost for owner, cost in rows if owner == k) for k in {row[0] for row in rows}}
@@ -88,7 +99,11 @@ def round_robin(rng, level):
                 f"to server {start}, then advances by one server each time. Out of {jobs} requests, how many go to server {server}?",
                 f"The first zero-based request index for server {server} is {offset}. The other eligible indices are separated by {n}.",
                 a, assigned[server], "arithmetic progression + deque rotation", "Each full cycle assigns one request to each server.",
-                "Find the target server’s offset from the starting server, then count the matching positions less than the request total.")
+                "Find the target server’s offset from the starting server, then count matching positions less than the request total.",
+                ((len(range(server, jobs, n)), "This starts routing at server zero."),
+                 (len(range(offset, jobs + 1, n)), "This includes a request at the exclusive upper bound."),
+                 (len(range((-offset) % n, jobs, n)), "This steps through servers in decreasing order."),
+                 (jobs, "This sends every request to the same server.")), range(jobs + 1))
 
 
 def ring(rng, level):
@@ -186,13 +201,14 @@ def replication(rng, level):
     needed = nodes // 2 + 1
     a = max(0, nodes - len(unavailable) - needed)
     remaining = set(range(nodes)) - set(unavailable)
-    b = sum(i > needed for i in range(1, len(remaining) + 1))
+    b = max((len(remaining) - size for size in range(len(remaining) + 1)
+             if any(len(group) * 2 > nodes for group in combinations(remaining, size))), default=0)
     return Case(f"A replicated service has {nodes} replicas numbered from zero. A write needs responses from a strict "
                 f"majority of the original replica set. Replicas {unavailable} are down. How many additional replicas can fail "
                 "while writes remain possible? If writes are already impossible, enter 0.",
                 f"A strict majority needs {needed} responses. There are {len(remaining)} replicas up. "
                 "Only available replicas above the threshold can fail while maintaining the quorum.", a, b,
-                "quorum arithmetic + counting live replicas above threshold", "The quorum is based on the original set size.",
+                "quorum arithmetic + exhaustive live acknowledgment sets", "The quorum is based on the original set size.",
                 "Subtract the current outages from the original count, then compare it with the strict-majority threshold.")
 
 
@@ -216,24 +232,32 @@ def queue(rng, level, mode):
 
 
 def channels(rng, level):
-    n = rng.randrange(5, 11) + level * 2
-    capacity = rng.randrange(2, 5) + level
-    values = rng.sample(range(1, 70), n)
-    known = rng.randrange(1, capacity)
-    a = sum(values[:known])
-    pipeline = deque(maxlen=capacity)
-    for value in values[:capacity]:
-        pipeline.append(value)
-    consumed = []
-    for value in [*values[capacity:], *([None] * known)][:known]:
-        consumed.append(pipeline.popleft())
-        if value is not None:
-            pipeline.append(value)
-    return Case(f"A single Go sender sends {values} in order on an initially empty buffered channel of capacity {capacity}. "
-                f"A single receiver starts only after the buffer first fills, reads {known} values, and sums them. What is the sum?",
-                f"A single sender’s values are received in order. The first receives give {values[:known]} regardless of whether later sends fill freed slots.",
-                a, sum(consumed), "FIFO order property + bounded-buffer replay", "The receive order follows the send order.",
-                "Each receive removes the oldest buffered value. Appending later values cannot change the current front.")
+    capacity = 2 + level
+    ops = ["R", *(["S"] * (capacity + 1)), *rng.choices("SR", k=8 + 3 * level)]
+    size = a = 0
+    for op in ops:
+        if op == "R":
+            size = max(0, size - 1)
+        elif size == capacity:
+            a += 1
+        else:
+            size += 1
+    queue = deque()
+    b = 0
+    for i, op in enumerate(ops):
+        if op == "R" and queue:
+            queue.popleft()
+        elif op == "S":
+            if len(queue) < capacity:
+                queue.append(i)
+            else:
+                b += 1
+    return Case(f"A Go channel has buffer capacity {capacity} and starts empty. Execute these nonblocking select attempts "
+                f"in order: {''.join(ops)} (S = send, R = receive). When the operation cannot proceed, its default branch "
+                "runs and changes nothing. How many send attempts take the default branch?",
+                "Only sends on a full channel take the send default. A successful receive frees one slot.",
+                a, b, "occupancy recurrence + FIFO message replay", "A default branch never queues a pending operation.",
+                "On each attempt check the current occupancy before changing the buffer.")
 
 
 def streams(rng, level):
@@ -276,12 +300,14 @@ def rate_limit(rng, level):
     limit = rng.randrange(1, 4)
     timestamps = sorted(rng.randrange(0, period * (3 + level)) for _ in range(10 + 6 * level))
     a = sum(min(len(list(group)), limit) for _, group in groupby(timestamps, key=lambda t: t // period))
-    seen = Counter()
-    b = 0
+    b = used = 0
+    end = period
     for t in timestamps:
-        window = t // period
-        if seen[window] < limit:
-            seen[window] += 1
+        while t >= end:
+            end += period
+            used = 0
+        if used < limit:
+            used += 1
             b += 1
     return Case(f"A fixed-window rate limiter accepts at most {limit} requests in each window of {period} seconds. Windows "
                 "start at time zero and include their left endpoint, excluding the right. "
@@ -313,16 +339,31 @@ def circuit_breaker(rng, level):
 
 
 def lock(rng, level):
-    begin, duration = rng.randrange(1, 7), rng.randrange(3, 14) + level
-    arrive = rng.randrange(begin, begin + duration + 3)
-    a = max(0, begin + duration - arrive)
-    b = len(set(range(begin, begin + duration)).intersection(range(arrive, begin + duration + 1)))
-    return Case(f"Writer A holds an exclusive lock on a row from time {begin} until release at time {begin + duration}. "
-                f"Writer B asks for a conflicting lock at time {arrive}, after A acquires if they arrive at the same time. "
-                "Locks are granted immediately when available, and there are no other writers. How many time units must B wait?",
-                f"If B arrives before release, it waits from {arrive} to {begin + duration}; otherwise the lock is immediately available.",
-                a, b, "timestamp subtraction + occupied time-slot enumeration", "A conflicting request waits while the earlier lock is held.",
-                "Find the overlap of B’s wait interval with A’s holding interval, ending at release.")
+    duration = rng.randrange(6, 13) + level
+    arrivals = sorted(rng.sample(range(1, duration), 2 + level))
+    lengths = [duration, *[rng.randrange(2, 7) for _ in arrivals]]
+    requests = list(zip([0, *arrivals], lengths, strict=True))
+    a = sum(lengths[:-1]) - arrivals[-1]
+    pending = deque(enumerate(requests))
+    waiting = deque()
+    occupied_until = 0
+    for time in range(sum(lengths) + 1):
+        while pending and pending[0][1][0] == time:
+            waiting.append(pending.popleft())
+        if time == occupied_until and waiting:
+            i, (arrival, hold) = waiting.popleft()
+            occupied_until = time + hold
+            if i == len(requests) - 1:
+                b = time - arrival
+                break
+    return Case(f"Transactions request the same exclusive row lock at times and for durations {requests}, as (request time, "
+                "hold time after grant). They queue FIFO. At release, the first waiter acquires immediately. "
+                "How many time units does the last requester wait before acquiring?",
+                "Every later request arrives while the first lock is still held. Add the holding times of all earlier "
+                "transactions to get the grant time, then subtract the last request time.", a, b,
+                "FIFO consecutive holding intervals + independent tick-based lock queue",
+                "The request time can precede the grant time by several other transactions.",
+                "Do not start a queued transaction's hold clock until it owns the lock.")
 
 
 def rate_capacity(rng, level, mode):
@@ -353,15 +394,19 @@ def batches(rng, level):
     batch = 2 + level
     chunks = [times[i:i + batch] for i in range(0, len(times), batch)]
     a = sum(max(chunk) for chunk in chunks)
-    round_ends = defaultdict(int)
-    for i, time in enumerate(times):
-        round_ends[i // batch] = max(round_ends[i // batch], time)
-    b = list(accumulate(round_ends.values()))[-1]
-    return Case(f"An inference server groups jobs {times} (each entry is milliseconds of work) into successive groups of "
-                f"up to {batch}, preserving order. Jobs in a group start together and run in parallel. Groups run sequentially "
+    pending = deque(times)
+    b = 0
+    while pending:
+        active = [pending.popleft() for _ in range(min(batch, len(pending)))]
+        while active:
+            b += 1
+            active = [duration - 1 for duration in active if duration > 1]
+    return Case(f"An inference server groups jobs {times} (each entry is milliseconds of work), in the listed order. "
+                f"Each group takes the next {batch} jobs or all remaining jobs if fewer remain. Jobs in a group start together "
+                "and run in parallel. Groups run sequentially "
                 "with zero setup time. How many milliseconds until all jobs finish?", f"Batch durations are {[max(chunk) for chunk in chunks]}. "
                 "Every batch takes its slowest job’s time, so sum the batch durations.", a, b,
-                "maximum of consecutive chunks + per-job batch index schedule", "Jobs overlap only within the same group.",
+                "maximum of consecutive chunks + tick-based parallel job replay", "Jobs overlap only within the same group.",
                 "Find each group’s final completion time relative to its own start, then add these durations.")
 
 
@@ -429,6 +474,8 @@ def invalidation(rng, level):
 
 
 def pipeline(rng, level, mode):
+    if mode == "airflow":
+        return airflow(rng, level)
     n = 5 + level
     predecessors = {i: sorted(rng.sample(range(i), rng.randrange(0, min(i, 2) + 1))) for i in range(n)}
     times = [rng.randrange(2, 13) for _ in range(n)]
@@ -440,8 +487,7 @@ def pipeline(rng, level, mode):
         return at >= times[i] and all(finishes(parent, at - times[i]) for parent in predecessors[i])
 
     b = next(at for at in range(sum(times) + 1) if all(finishes(i, at) for i in range(n)))
-    system = "an Airflow DAG run" if mode == "airflow" else "a Jenkins pipeline of parallel build jobs"
-    return Case(f"For {system}, task durations are {times} minutes in task ID order, starting at ID zero. "
+    return Case(f"For a Jenkins pipeline of parallel build jobs, task durations are {times} minutes in task ID order, starting at ID zero. "
                 f"Direct predecessors by task ID are {predecessors}. With unlimited workers, every task begins as soon as "
                 "all its predecessors finish. What is the earliest minute all tasks have finished?",
                 f"For each task, add its duration to its latest predecessor’s finish, or zero if it has none. "
@@ -450,17 +496,54 @@ def pipeline(rng, level, mode):
                 "Compute predecessors first. Add the task duration to the latest predecessor’s finish time.")
 
 
+def airflow(rng, level):
+    outcomes = rng.choices(("S", "F"), k=5 + level)
+    outcomes[0] = "F"
+    triggers = ["all_done", "all_success", "all_done", *rng.choices(("all_done", "all_success"), k=len(outcomes) - 3)]
+    parents = [[], [0], [1], *[sorted(rng.sample(range(i), 2)) for i in range(3, len(outcomes))]]
+    states = []
+    for rule, own, deps in zip(triggers, outcomes, parents, strict=True):
+        states.append(own if rule == "all_done" or all(states[i] == "S" for i in deps) else "-")
+    runs = set(range(len(outcomes)))
+    for i, (rule, deps) in enumerate(zip(triggers, parents, strict=True)):
+        succeeded = {j for j in runs if outcomes[j] == "S"}
+        if rule == "all_success" and set(deps) - succeeded:
+            runs.remove(i)
+    return Case(f"An Airflow DAG numbers tasks from zero. Their direct upstream IDs are {parents}, trigger rules are "
+                f"{triggers}, and their own outcomes if run are {outcomes} (S = success, F = failure). Every task waits "
+                "for all direct parents to finish or be skipped by its trigger rule. all_success requires every parent to "
+                "succeed. all_done requires only terminal states. How many tasks actually start?",
+                f"Task states in ID order are {states}, with '-' for tasks that never start. Count the remaining states.",
+                sum(state != "-" for state in states), len(runs), "topological state propagation + eligible-run elimination",
+                "An all_done task may start after a parent that never ran.",
+                "Visit tasks in ID order and evaluate the trigger against their parents' final states.")
+
+
 def http_queue(rng, level, mode):
-    requests = rng.choices(("/api/items", "/api/users", "/assets/a", "/assets/b", "/docs"), k=9 + 4 * level)
-    prefix = rng.choice(("/api/", "/assets/"))
-    a = sum(path.startswith(prefix) for path in requests)
-    b = sum(count for path, count in Counter(requests).items() if path.split("/")[1] == prefix.split("/")[1])
-    subject = "A layer-7 HTTP load balancer" if mode == "l7" else "An API gateway"
-    return Case(f"{subject} routes requests whose URL path starts with `{prefix}` to service A and other requests to "
-                f"service B. Each request has the same destination IP and port. Paths are {requests}. How many requests reach service A?",
-                f"Inspect the HTTP path for each request. Those starting with `{prefix}` go to A, even though the transport destinations match.",
-                a, b, "direct path-prefix test + path component count by route", "Look at the HTTP request path used by the routing rule.",
-                "Group requests by the first path segment and count entries in the requested route group.")
+    paths = ("/api", "/api/items", "/apis/items", "/assets/logo", "/docs")
+    inputs = [(rng.choice(paths), rng.randrange(2)) for _ in range(7 + 3 * level)]
+    inputs[:3] = [("/api", 0), ("/api/items", 1), ("/apis/items", 1)]
+    def api(path):
+        return path == "/api" or path.startswith("/api/")
+
+    if mode == "l7":
+        a = sum(not api(path) for path, _ in inputs)
+        b = sum(count for (path, _), count in Counter(inputs).items() if path.split("/")[1] != "api")
+        prompt = (f"All requests share a destination IP and port. Their paths are {[p for p, _ in inputs]}. "
+                  "An L4 balancer sends this transport destination to A. An L7 balancer sends paths whose first "
+                  "segment is exactly 'api' to A and all others to B. For how many requests would the two configurations disagree?")
+        work = "L4 always chooses A for this destination. An HTTP path outside the api segment goes to B only under L7."
+        hint = "L4 does not route by the path inside the HTTP request."
+    else:
+        a = sum(api(path) and allowed for path, allowed in inputs)
+        b = sum(count for (path, allowed), count in Counter(inputs).items() if allowed and path.split("/")[1] == "api")
+        prompt = (f"An API gateway receives {inputs} as (HTTP path, valid credential flag, 1 means valid). It forwards "
+                  "only requests with a valid credential whose first path segment is exactly 'api'. It rejects other "
+                  "requests without contacting the backend. How many calls reach the backend?")
+        work = "The gateway enforces both conditions. It rejects invalid credentials and paths outside the named route."
+        hint = "A prefix-like path can be a different segment and fail routing."
+    return Case(prompt, work, a, b, "per-request predicates + grouped parsed-route tally",
+                hint, "Split at slashes and compare the entire first segment before making the routing decision.")
 
 
 BUILDERS = {
@@ -482,7 +565,7 @@ BUILDERS = {
 
 
 def generate(seed=0):
-    return generate_cases(FAMILY, BUILDERS, seed)
+    return generate_cases(FAMILY, BUILDERS, ALTERNATES, seed)
 
 
 if __name__ == "__main__":
