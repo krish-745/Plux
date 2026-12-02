@@ -2,7 +2,11 @@
 // Same lock, same decode options, same guard.ts; only the ONNX runtime differs (onnxruntime-node, not WASM), so treat a
 // result within a point of a browser run as the same. Never reaches the network: models load from public/speech/.
 //
-//   node evals/speech/transcribe.mjs <clips-dir> <out.jsonl> [whisper_hinglish|whisper_swift|whisper_small_en|moonshine]
+//   node evals/speech/transcribe.mjs <clips-dir> <out.jsonl> [engine] [--quiet]
+//   engine: whisper_hinglish | whisper_swift | whisper_small_en | moonshine | whisper_turbo | whisper_medium_en
+// whisper_turbo (q4) and whisper_medium_en (q8) are R-100's candidates (PRD v2 05b). They aren't in the web image, so
+// fetch them first (sh evals/speech/fetch-eval-models.sh) and set SPEECH_MODELS_DIR=evals/out/speech-models.
+// --quiet prints scores-safe lines only (no transcript text): use it on the team's own recordings (CLAUDE.md).
 //
 // Clips: 16-bit PCM or 32-bit float WAV, any rate, mono or stereo. Out: one {file, text, dropped, seconds, ms} per clip.
 // Then: python -m evals.speech.score stt|confirm <out.jsonl> (see score.py).
@@ -20,7 +24,10 @@ const MODELS = {
   whisper_swift: "Hirecentive-D3l/Whisper-Hindi2Hinglish-Swift-ONNX",
   whisper_small_en: "onnx-community/whisper-small.en",
   moonshine: "onnx-community/moonshine-base-ONNX",
+  whisper_turbo: "onnx-community/whisper-large-v3-turbo",
+  whisper_medium_en: "Xenova/whisper-medium.en",
 }
+const DTYPE = { whisper_turbo: "q4" } // the rest q8, as in the browser
 const WHISPER_OPTS = { language: "en", task: "transcribe", return_timestamps: false, no_repeat_ngram_size: 3,
                        repetition_penalty: 1.1 } // as web/lib/speech/worker.ts
 const EN_ONLY_OPTS = { return_timestamps: false, no_repeat_ngram_size: 3, repetition_penalty: 1.1 }
@@ -29,6 +36,8 @@ const OPTS = {
   whisper_swift: WHISPER_OPTS, // "en", as Oriserve's card says; "hi" garbled English in a side-by-side run
   whisper_small_en: EN_ONLY_OPTS, // an English-only model refuses language and task
   moonshine: null,
+  whisper_turbo: WHISPER_OPTS, // multilingual, as in web/lib/speech/worker.ts
+  whisper_medium_en: EN_ONLY_OPTS,
 }
 
 export function readWav(buf) {
@@ -63,15 +72,18 @@ export function readWav(buf) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [dir, out, engine = "whisper_hinglish"] = process.argv.slice(2)
+  const quiet = process.argv.includes("--quiet")
+  const [dir, out, engine = "whisper_hinglish"] = process.argv.slice(2).filter((a) => a !== "--quiet")
   if (!dir || !out || !MODELS[engine]) {
-    console.error("usage: node evals/speech/transcribe.mjs <clips-dir> <out.jsonl> [whisper_hinglish|whisper_swift|whisper_small_en|moonshine]")
+    console.error(`usage: node evals/speech/transcribe.mjs <clips-dir> <out.jsonl> [${Object.keys(MODELS).join("|")}] [--quiet]`)
     process.exit(2)
   }
   env.allowLocalModels = true
   env.allowRemoteModels = false
-  env.localModelPath = path.join(WEB, "public/speech/models/")
-  const asr = await pipeline("automatic-speech-recognition", MODELS[engine], { dtype: "q8" })
+  env.localModelPath = process.env.SPEECH_MODELS_DIR
+    ? path.resolve(process.env.SPEECH_MODELS_DIR) + "/"
+    : path.join(WEB, "public/speech/models/")
+  const asr = await pipeline("automatic-speech-recognition", MODELS[engine], { dtype: DTYPE[engine] ?? "q8" })
   const rows = []
   for (const f of readdirSync(dir).filter((x) => x.toLowerCase().endsWith(".wav")).sort()) {
     const audio = readWav(readFileSync(path.join(dir, f)))
@@ -83,8 +95,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       ;({ text, dropped } = guardText(Array.isArray(o) ? o.map((x) => x.text).join(" ") : o.text, stats))
     }
     rows.push({ file: f, engine, text, dropped, seconds: +stats.seconds.toFixed(2), ms: Math.round(performance.now() - t0) })
-    console.log(`${f}\t${dropped ?? ""}\t${text}`)
+    if (!quiet) console.log(`${f}\t${dropped ?? ""}\t${text}`)
   }
   writeFileSync(out, rows.map((r) => JSON.stringify(r)).join("\n") + "\n")
-  console.log(`${rows.length} clips -> ${out}`)
+  const ms = rows.map((r) => r.ms).sort((a, b) => a - b)
+  console.log(`${rows.length} clips -> ${out}; per clip p50 ${ms[Math.floor(ms.length / 2)] ?? 0} ms, ` +
+              `p90 ${ms[Math.floor(ms.length * 0.9)] ?? 0} ms (Node CPU, not the browser)`)
 }
