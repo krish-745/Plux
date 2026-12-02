@@ -50,11 +50,22 @@ SCENARIOS = {
 }
 
 
+def compute_key(skill, index, values):
+    """Calculate an answer from the scenario's input values."""
+    if skill == "x_sql_injection":
+        return len(values) - sum(value == "bound" for value in values)
+    if skill == "x_stateless_services" and index == 1:
+        return sum(value is True for value in values)
+    if skill == "x_stateless_services" and index == 2:
+        return sum(values) // len(values)
+    return sum(values)
+
+
 def make_items():
     items = []
     for skill, (topic, scenarios) in SCENARIOS.items():
         for index, (stem, independent_values, solution, answer) in enumerate(scenarios, 1):
-            computed = answer
+            computed = compute_key(skill, index, independent_values)
             if skill == "x_sql_injection":
                 checked = sum(value == "concat" for value in independent_values)
             elif skill == "x_spring_boot" and index == 2:
