@@ -58,7 +58,7 @@ services:
       SPEECH: ${SPEECH:-local}
       SPEECH_DEFAULT_ON: ${SPEECH_DEFAULT_ON:-on}
       CONTROL_CHAT_APPLY_UNDO: ${CONTROL_CHAT_APPLY_UNDO:-0}
-      SPEECH_STT: ${SPEECH_STT:-whisper_hinglish}
+      SPEECH_STT: ${SPEECH_STT:-parakeet}
       SPEECH_TTS: ${SPEECH_TTS:-supertonic}
       SPEECH_TTS_WHERE: ${SPEECH_TTS_WHERE:-server}   # server: the tts container makes the voice (§5.20); browser: the student's device
       TTS_URL: ${TTS_URL:-http://tts:8020}
@@ -108,10 +108,10 @@ services:
     build:
       context: tts
       args:
-        TTS_MODELS: ${TTS_MODELS:-all}   # all | supertonic (no Kokoro in the image)
+        TTS_MODELS: ${TTS_MODELS:-supertonic}   # supertonic (the default since 3 Dec) | all (adds Kokoro, +0.33 GB)
     environment:
       TTS_FAKE: ${TTS_FAKE:-0}
-      TTS_ENGINES: ${TTS_ENGINES:-supertonic,kokoro}   # with TTS_MODELS=supertonic, set this to supertonic
+      TTS_ENGINES: ${TTS_ENGINES:-supertonic}   # supertonic,kokoro needs TTS_MODELS=all
       TTS_THREADS_SUPERTONIC: ${TTS_THREADS_SUPERTONIC:-4}
       TTS_THREADS_KOKORO: ${TTS_THREADS_KOKORO:-4}
     healthcheck:
