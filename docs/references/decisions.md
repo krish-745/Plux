@@ -6,19 +6,21 @@ The decision file is the truth; read it before acting on a line here.
 
 | Decision | Status | In one line |
 | --- | --- | --- |
-| [D003: The database no longer counts towards the 5 GB image limit](../../ops/decisions\D003-db-outside-5gb-cap.md) | agreed by stream owner |  |
-| [D004: Multi-level educational knowledge graph, as one typed graph with verification layers](../../ops/decisions\D004-multilevel-kg.md) | proposed |  |
-| [D005: Store the KG in Apache AGE on Postgres, not Neo4j](../../ops/decisions\D005-kg-store-age-over-neo4j.md) | superseded by D013 |  |
-| [D007: Seven streams, WBS branches, one trail per stream](../../ops/decisions\D007-workstreams-wbs-branches.md) | agreed |  |
-| [D008: How an idea reaches the PRD, how quality is gated, who merges](../../ops/decisions\D008-ideas-quality-gate-merges.md) | proposed |  |
-| [D009: The backend workflow](../../ops/decisions\D009-backend-workflow.md) | proposed | One backend in five layers, three shared records and one event bus. |
-| [D011: The frontend is Next.js](../../ops/decisions\D011-frontend-nextjs.md) | agreed | `frontend/` is a Next.js app: App Router, React and TypeScript, with exact versions and a committed lockfile. |
-| [D012: The third goal family is Design and UX](../../ops/decisions\D012-third-goal-family-design.md) | agreed | The third goal family is Design and UX (the Designer journey). |
-| [D013: The skill graph lives in plain Postgres tables, queried with recursive SQL, without Apache AGE](../../ops/decisions\D013-graph-recursive-sql-no-age.md) | agreed |  |
-| [D014: The ME graph is a second root next to CSE, with a shared first year and one Postgres schema](../../ops/decisions\D014-me-graph-roots.md) | agreed |  |
-| [D015: Langfuse traces LiteLLM calls, evals and backend surfaces, off unless keys are set](../../ops/decisions\D015-langfuse-tracing.md) | agreed |  |
-| [D016: SDE and AI share the CSE skill pool with external resources; Founder and Design get their own graphs](../../ops/decisions\D016-goal-graphs.md) | proposed |  |
-| [D017: engine picks from T020 (checks budget, struggle, review)](../../ops/decisions\D017-engine-picks-t020.md) | agreed |  |
-| [D018: three levels for the student (course, topic, micro-topic), stored as exactly that tree](../../ops/decisions\D018-three-levels-view.md) | proposed |  |
-| [D019 (proposed): which proof rule runs while most topics have no questions](../../ops/decisions\D019-proof-rule-until-the-bank-grows.md) | proposed |  |
-| [D020: what a skill-tree row says when it is searched and embedded](../../ops/decisions\D020-search-row-text.md) | proposed |  |
+| [D003: The database no longer counts towards the 5 GB image limit](../../ops/decisions/D003-db-outside-5gb-cap.md) | agreed by stream owner |  |
+| [D004: Multi-level educational knowledge graph, as one typed graph with verification layers](../../ops/decisions/D004-multilevel-kg.md) | proposed |  |
+| [D005: Store the KG in Apache AGE on Postgres, not Neo4j](../../ops/decisions/D005-kg-store-age-over-neo4j.md) | superseded by D013 |  |
+| [D007: Seven streams, WBS branches, one trail per stream](../../ops/decisions/D007-workstreams-wbs-branches.md) | agreed |  |
+| [D008: How an idea reaches the PRD, how quality is gated, who merges](../../ops/decisions/D008-ideas-quality-gate-merges.md) | proposed |  |
+| [D009: The backend workflow](../../ops/decisions/D009-backend-workflow.md) | proposed | One backend in five layers, three shared records and one event bus. |
+| [D011: The frontend is Next.js](../../ops/decisions/D011-frontend-nextjs.md) | agreed | `frontend/` is a Next.js app: App Router, React and TypeScript, with exact versions and a committed lockfile. |
+| [D012: The third goal family is Design and UX](../../ops/decisions/D012-third-goal-family-design.md) | agreed | The third goal family is Design and UX (the Designer journey). |
+| [D013: The skill graph lives in plain Postgres tables, queried with recursive SQL, without Apache AGE](../../ops/decisions/D013-graph-recursive-sql-no-age.md) | agreed |  |
+| [D014: The ME graph is a second root next to CSE, with a shared first year and one Postgres schema](../../ops/decisions/D014-me-graph-roots.md) | agreed |  |
+| [D015: Langfuse traces LiteLLM calls, evals and backend surfaces, off unless keys are set](../../ops/decisions/D015-langfuse-tracing.md) | agreed |  |
+| [D016: SDE and AI share the CSE skill pool with external resources; Founder and Design get their own graphs](../../ops/decisions/D016-goal-graphs.md) | agreed |  |
+| [D017: engine picks from T020 (checks budget, struggle, review)](../../ops/decisions/D017-engine-picks-t020.md) | agreed |  |
+| [D018: three levels for the student (course, topic, micro-topic), stored as exactly that tree](../../ops/decisions/D018-three-levels-view.md) | agreed |  |
+| [D019 (proposed): which proof rule runs while most topics have no questions](../../ops/decisions/D019-proof-rule-until-the-bank-grows.md) | proposed |  |
+| [D020: what a skill-tree row says when it is searched and embedded](../../ops/decisions/D020-search-row-text.md) | proposed |  |
+| [D021: `wbs/6.4-unified-backend` is the one backend base](../../ops/decisions/D021-one-backend-base.md) | agreed |  |
+| [D022: parts freeze when they're ready; phase L is built beside the core](../../ops/decisions/D022-freeze-by-readiness-and-phase-l-in-parallel.md) | agreed |  |
