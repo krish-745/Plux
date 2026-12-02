@@ -205,7 +205,7 @@ def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkey
             assert timed_out.status_code == 503
             timeout = timed_out.json()
             assert timeout["error"] == "blocked" and set(timeout) == {"error", "detail"}
-            assert timeout["detail"]["blocked_by"] == "planning_timeout" and timeout["detail"]["nearest"] is None
+            assert timeout["detail"]["blocked_by"] == "solver_unknown" and timeout["detail"]["nearest"] is None
             assert persisted(w) == baseline
 
         missing = _missing_credit_source(client)

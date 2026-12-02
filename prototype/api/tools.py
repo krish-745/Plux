@@ -14,10 +14,12 @@ from __future__ import annotations
 import json
 import time
 from dataclasses import dataclass, field
+from math import isfinite
 from typing import Any
 
 from psycopg.types.json import Jsonb
 
+from experiments.prototype_1_3.outcomes import blocked_answer
 from prototype.api import copilot, db
 
 RESULT_TOKENS = 1500
@@ -204,27 +206,6 @@ GOAL_HINTS = {
 }
 
 
-def _limits_check(ctx: Ctx, kind: str, payload: dict) -> dict | None:
-    """A change that can't be right, refused with the reason and what would work, so the model can talk it through
-    (PS §7: say clearly when a request is not possible and offer the best valid option)."""
-    if kind == "set_hours":
-        try:
-            h = float(payload.get("hours_per_week"))
-        except (TypeError, ValueError):
-            return {"valid": False, "blocked_by": "hours_per_week must be a number", "valid_range": [1, 40]}
-        if h > 168:
-            return {"valid": False, "blocked_by": f"a week has only 168 hours, so {h:g} can't be right",
-                    "valid_range": [1, 40], "ask": "how many hours a week they really have"}
-        if not 1 <= h <= 40:
-            return {"valid": False, "blocked_by": f"the planner plans 1 to 40 hours a week; {h:g} is outside that",
-                    "valid_range": [1, 40], "nearest": 40 if h > 40 else 1}
-    if kind == "change_goal" and payload.get("goal_id") not in ctx.w.kg.goals:
-        return {"valid": False, "blocked_by": f"no goal {payload.get('goal_id')!r} on file",
-                "goals": [{"goal_id": g.id, "name": g.name, "also_called": GOAL_HINTS.get(g.id, "")}
-                          for g in ctx.w.kg.goals.values()]}
-    return None
-
-
 def _goal_payload(ctx: Ctx, kind: str, payload: dict | None) -> dict:
     """6.4 (1 Dec, lab): the model sent change_goal {goal_id: "GOAL_PRODUCT_OR_FOUNDER"}, an id it made up from the
     name, and then told the student the goal didn't exist. A goal given by its name, or an id that names one goal,
@@ -239,6 +220,37 @@ def _goal_payload(ctx: Ctx, kind: str, payload: dict | None) -> dict:
     if len(named) == 1:
         payload["goal_id"] = named[0]
     return payload
+
+
+def _preview_change(ctx: Ctx, kind: str, payload: dict) -> dict:
+    """Add model-facing guidance to a planning refusal without changing the HTTP contract."""
+    hours = None
+    if kind == "set_hours":
+        try:
+            hours = float(payload.get("hours_per_week"))
+        except (TypeError, ValueError):
+            pass
+    impossible_week = hours is not None and isfinite(hours) and hours > 168
+    if impossible_week:
+        preview = blocked_answer("WEEKLY_HOURS", f"a week has only 168 hours, so {hours:g} can't be right")
+    else:
+        preview = ctx.w.preview(ctx.sid, kind, payload)
+    if preview.get("valid"):
+        return preview
+
+    detail = preview["detail"].copy()
+    if kind == "set_hours" and detail["blocked_by"] == "WEEKLY_HOURS":
+        from prototype.api.engine import MAX_WEEKLY_HOURS, MIN_WEEKLY_HOURS
+
+        detail["valid_range"] = [MIN_WEEKLY_HOURS, MAX_WEEKLY_HOURS]
+        if impossible_week:
+            detail["ask"] = "how many hours a week they really have"
+    elif kind == "change_goal" and str(payload.get("goal_id")) not in ctx.w.kg.goals:
+        detail["rule_text"] = f"no goal {payload.get('goal_id')!r} on file"
+        detail["goals"] = [{"goal_id": g.id, "name": g.name, "also_called": GOAL_HINTS.get(g.id, "")}
+                           for g in ctx.w.kg.goals.values()]
+    return {"error": preview["error"], "detail": detail,
+            "say": "explain why in plain words and offer the nearest valid option, or ask what they'd accept"}
 
 
 class _Impl:
@@ -314,12 +326,9 @@ class _Impl:
         if kind not in KINDS:
             return {"error": f"kind must be one of {KINDS}"}
         payload = _goal_payload(ctx, kind, payload)
-        if (bad := _limits_check(ctx, kind, payload)) is not None:
-            return bad
-        pv = ctx.w.preview(ctx.sid, kind, payload or {})
-        if not pv["valid"]:
-            return {"valid": False, "blocked_by": pv.get("blocked_by"), "nearest": pv.get("nearest"),
-                    "say": "explain why in plain words and offer the nearest valid option, or ask what they'd accept"}
+        pv = _preview_change(ctx, kind, payload)
+        if "error" in pv:
+            return pv
         ctl, found = control.decide(kind, ctx.origin, ctx.request_text, payload, pv)
         return {"valid": True, "preview": control.preview_summary(pv.get("delta"), proposals._name),
                 "control": ctl, "surprise": control.surprise_words(kind, payload, found, proposals._name),
@@ -334,8 +343,10 @@ class _Impl:
         if kind not in KINDS:
             return {"error": f"kind must be one of {KINDS}"}
         payload = _goal_payload(ctx, kind, payload)
-        if (bad := _limits_check(ctx, kind, payload)) is not None:
-            return bad
+        if kind in ("set_hours", "change_goal"):
+            pv = _preview_change(ctx, kind, payload)
+            if "error" in pv:
+                return pv
         out = proposals.create(ctx.w, ctx.sid, kind, payload or {}, origin=ctx.origin, reason=str(reason)[:200],
                                thread_id=(ctx.thread or {}).get("id"), request_text=ctx.request_text,
                                untrusted=ctx.untrusted)

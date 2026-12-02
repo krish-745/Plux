@@ -98,7 +98,9 @@ class Store:
 
     def planning_states(self, student_id: str) -> dict[str, SkillKTState]:
         """What the planner should believe now: the stored states, projected to `now_days` when a clock is set."""
-        raw = self.states(student_id)
+        return self.project_states(self.states(student_id))
+
+    def project_states(self, raw: dict[str, SkillKTState]) -> dict[str, SkillKTState]:
         if self.now_days is None:
             return raw
         return {k: kt.project_state_at(v, self.now_days, self.calib) for k, v in raw.items()}
@@ -116,6 +118,10 @@ class Store:
         return kt.update_skill(state, y, w, e.item_id, e.timestamp_days, calib, proof=e.proof)
 
     # ---- events ----
+
+    def prepare_event(self, event: EvidenceEvent, pending: list[EvidenceEvent]) -> EvidenceEvent:
+        """Attach store-specific evidence metadata before planning from pending events."""
+        return event
 
     def append_event(self, e: EvidenceEvent) -> tuple[EvidenceEvent, SkillKTState, SkillKTState]:
         """Log the event (the store assigns its id) and update the cached state. Returns (event, prev, new)."""
@@ -136,14 +142,22 @@ class Store:
         )
         return [EvidenceEvent.model_validate_json(r[0]) for r in rows]
 
+    def replayed_states(self, profile: StudentProfile) -> dict[str, SkillKTState]:
+        """Compute beliefs for a proposed profile using its existing event log."""
+        states = self.priors(profile)
+        for e in self.events(profile.student_id):
+            states[e.node_id] = self._apply(states[e.node_id], e, self.calib)
+        return states
+
     def replay(self, student_id: str) -> dict[str, SkillKTState]:
         """Rebuild a student's state from priors and the log, in event order."""
-        states = self.priors(self.profile(student_id))
-        for e in self.events(student_id):
-            states[e.node_id] = self._apply(states[e.node_id], e, self.calib)
+        states = self.replayed_states(self.profile(student_id))
+        self.save_replayed_states(student_id, states)
+        return states
+
+    def save_replayed_states(self, student_id: str, states: dict[str, SkillKTState]) -> None:
         self._write_states(student_id, states)
         self.db.commit()
-        return states
 
     def admin_edit_and_replay(self, student_id: str, event_id: int, new_score: float) -> dict[str, SkillKTState]:
         row = self.db.execute(
