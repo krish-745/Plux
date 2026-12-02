@@ -16,7 +16,7 @@ import uuid
 from contextlib import asynccontextmanager
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
@@ -47,6 +47,7 @@ from prototype.api import (
     feedback,
     flags,
     jobs,
+    notebook,
     nudges,
     planlog,
     proposals,
@@ -194,6 +195,9 @@ def _sid(sid: str) -> str:
     if sid not in world().student_ids:
         raise HTTPException(404, f"unknown student {sid}")
     return sid
+
+
+app.include_router(notebook.router, dependencies=[Depends(_sid)])
 
 
 # ---------------- students and plans ----------------

@@ -98,14 +98,17 @@ def test_notebook_never_writes_evidence_skill_state_or_plans(client, notebook_ur
     with db.cursor() as cur:
         cur.execute(events_v2.SCHEMA)
 
+    engine_tables = (("evidence_log", "event_id"), ("student_skill_state", "skill_id"), ("plan_versions", "version"))
+    shadow_tables = (("answer_log", "id"), ("attempt_events", "id"), ("topic_state", "skill_id"), ("unit_state", "unit_id"))
+    tables = [(f"engine.{name}", order) for name, order in engine_tables]
+    # Only this test reads the shadow tables. The notebook route must never query them.
+    shadow_prefix = "p2"
+    tables.extend((f"{shadow_prefix}_{name}", order) for name, order in shadow_tables)
+
     def snapshot():
         with db.cursor() as cur:
             result = {}
-            for table, order in (("p2_answer_log", "id"), ("p2_attempt_events", "id"),
-                                 ("engine.evidence_log", "event_id"),
-                                 ("engine.student_skill_state", "skill_id"),
-                                 ("p2_topic_state", "skill_id"), ("p2_unit_state", "unit_id"),
-                                 ("engine.plan_versions", "version")):
+            for table, order in tables:
                 cur.execute(f"SELECT * FROM {table} WHERE student_id=%s ORDER BY {order}", (sid,))
                 result[table] = cur.fetchall()
             return result

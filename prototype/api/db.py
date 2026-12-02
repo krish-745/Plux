@@ -107,6 +107,7 @@ P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags",
              "p1_sessions", "p1_change_feedback", "p1_flag_events", "p1_outside", "p1_outside_checks",
              "p1_sim_batches", "p1_week_log", "p1_quant_mock", "p1_gate_mock",  # 2.5 live sim, codex outside + mocks
              "p1_threads", "p1_session_notes", "p1_jobs",  # Part 2: threads, session notes, background jobs
+             "p1_notebook_versions",  # T167: the student's notebook and version history
              "p1_memory_log", "p1_memory_tombstones", "p1_instructions", "p1_vectors",  # memory version 2
              "p1_proposals", "p1_plan_meta", "p1_nudges", "p1_tool_calls",  # Part 4
              "p1_spoken", "p1_voice_pending",  # Part 5
@@ -162,6 +163,9 @@ def migrate() -> None:
 
         conn.execute(threads.SCHEMA)
         conn.execute(jobs.SCHEMA)
+        from prototype.api import notebook  # T167
+
+        conn.execute(notebook.SCHEMA)
         from prototype.api import memory_store, vectors  # memory version 2 (Part 3, memory-architecture-v2)
 
         conn.execute(memory_store.SCHEMA)

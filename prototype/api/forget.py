@@ -146,9 +146,9 @@ def forget(sid: str, memory_id: int) -> bool:
 
 
 def forget_all(sid: str) -> int:
-    """'Forget everything' on You: every memory (as above), every session note and summary, open threads closed
-    without a note, and any off-the-record chat still in memory."""
-    from prototype.api import memory_store, offrecord, threads, vectors
+    """'Forget everything' on You: every memory (as above), notebook version, session note and summary, open
+    threads closed without a note, and any off-the-record chat still in memory."""
+    from prototype.api import memory_store, notebook, offrecord, threads, vectors
 
     with db.cursor() as cur:
         with cur.connection.transaction():
@@ -164,6 +164,7 @@ def forget_all(sid: str) -> int:
                                 "ON CONFLICT DO NOTHING", (sid, tomb(r["name"])))
             _scrub(cur, sid, [r["source_turn_id"] for r in rows if r["source_turn_id"]], words)
             cur.execute("DELETE FROM p1_session_notes WHERE student_id=%s", (sid,))
+            notebook.forget_all(cur, sid)
             cur.execute("UPDATE p1_threads SET summary='', summary_upto=0, frozen=NULL WHERE student_id=%s", (sid,))
             vectors.forget(cur, sid, None)
             cur.execute("SELECT id FROM p1_threads WHERE student_id=%s AND status='open'", (sid,))
