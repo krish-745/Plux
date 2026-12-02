@@ -29,6 +29,7 @@ from prototype.api import (
     config,  # noqa: F401  (pins LiteLLM's local price map before anything imports litellm)
     admin,
     admin_edit,
+    admin_lab,
     digest,
     behaviour,
     db,
@@ -136,6 +137,7 @@ app.include_router(levels_router.router)  # R-024 levels, R-031 evidence view
 app.include_router(loop_router.router)  # R-020 rapid fire, R-022 fit band
 app.include_router(digest.router)  # p1.1 C1: admin summaries, worded by a cheap model, checked by code
 app.include_router(lab.router)  # 6.4: the tech lead's test lab at /lab
+app.include_router(admin_lab.router)
 app.include_router(engine2_router)  # T052: read-only shadow routes
 app.include_router(levers_router.router)  # T056: the Adobe-case levers and the blocked answer
 
