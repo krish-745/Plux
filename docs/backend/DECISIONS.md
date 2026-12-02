@@ -77,6 +77,7 @@ Status words: **decided** (an owner said yes), **default** (set at the freeze fr
 
 ## 5. Later (agreed to wait)
 
+**2 Dec: the items below are now planned tasks (PLAN Phase L, L.1 to L.8); only their timing and owners are open.**
 Board command runtime and its lints (`04b` A), proactive to-dos (`04b` B), talk and role-play lanes, Studio and the
 deep-goal open-work grading, milestone scheduling, voice, student note uploads, 4 to 8 job workers, the dev MCP
 server, PPR, LLM rerank (measured worse on 30 Nov).
@@ -100,3 +101,4 @@ server, PPR, LLM rerank (measured worse on 30 Nov).
 | 2 Dec | **Merge-5: a goal change from a tap goes through `_ui_change`** (change log, undo, memory "Still true?"). A goal that no valid plan meets returns the blocked answer (rule plus nearest), not an error. Part of O2 | Tech lead |
 | 2 Dec | **Merge-6: the student web app keeps 6.4's pages** (copilot hooks, memory panel, speech card). codex's restyle of the plan, You and shell screens is deferred to the frontend owner | Tech lead |
 | 2 Dec | **Merge-7: `codex/prd-v2-learning-loop`'s unreviewed question drafts stay out of the shipped bank** until a person reviews them. The rest of that branch, plus `codex/prd-v2-source-intake`, `codex/prd-v2-delivery-tracker` and `codex/team-ops-branch-discovery`, are not merged: each needs its own yes (PLAN B-1.10) | Tech lead |
+| 2 Dec | **Phase L is in the plan** (overrides N3's "later" and §5): Board, proactive to-dos, talk and role-play, Studio, milestones, voice, note uploads and job workers are planned tasks L.1 to L.8 with done-when checks. **Open:** when they run (F11 still holds until changed), owners, and the product lead's order. The agent redesign G-1 to G-8 (one agent for typed messages, a real conversation, full context, conversation state, observed habits, claims as evidence, goal switch as a conversation, explain the plan) is recorded as proposed; each item's open questions are in PLAN Phase L and are decided by the tech lead with the product lead before work starts | Tech lead |

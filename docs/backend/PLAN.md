@@ -25,7 +25,7 @@ messaged by an agent. Existing task ids (T0xx in `ops/tasks/`) are kept where a 
 | 2 Plux and the core | 2 to 4 Dec | Plux v2 on the base; retrieval, engine, memory, door items | Cut-over gate (ARCHITECTURE §4.9) by 4 Dec 17:00 |
 | 3 Freeze and harden | 4 Dec 22:00 to 5 Dec | No new features; clean clone; docs; key rotation | Submission gate (§3.3) |
 | 4 Submit | 6 Dec | Snapshot, anonymity, push with the tech lead's yes | Submitted |
-| L Later | Only if the core gate is green by noon 4 Dec [F11]; otherwise after submission | Board, to-dos, talk and role-play, Studio, milestones, voice | Product lead's call on order |
+| L Guidance build (in the plan since 2 Dec) | When and in what order: open (DECISIONS §6, 2 Dec; F11 still says after a green core gate at noon 4 Dec until the tech lead changes it) | Board, to-dos, talk and role-play, Studio, milestones, voice, note uploads, workers, plus the agent redesign (G-1 to G-7) | Each task's own done-when; the product lead orders the L items |
 
 ## 2. Tasks
 
@@ -139,12 +139,41 @@ messaged by an agent. Existing task ids (T0xx in `ops/tasks/`) are kept where a 
 | B-4.2 | Submission snapshot from the base | tech-pm | Tag on the snapshot |
 | B-4.3 | Push and merge to main | tech lead's yes | Done |
 
-### Phase L: later [N3, N9, E14]
+### Phase L: the guidance build [N3, N9, E14; DECISIONS §6, 2 Dec]
 
-Order set by the product lead. Each starts with its own short plan; none touches the core gate.
-L.1 Board command runtime and lints (`04b` A) · L.2 Proactive to-dos and seed tables (`04b` B) · L.3 Talk and role-play
-lanes · L.4 Studio and open-answer marking wired into mock, viva and role-play (after weights are tuned on 20-30
-team-marked answers) · L.5 Milestone scheduling · L.6 Voice · L.7 Student note uploads · L.8 4-8 job workers.
+In the plan as tasks since 2 Dec (tech lead), no longer "later". What is still open for each is in the last column;
+the tech lead and product lead settle those before a task starts. The product lead orders the L items. None may break
+the core gate: each lands behind its own flag or route until its done-when check is green.
+
+**L. The deferred features**
+
+| Id | Task | Already on 6.4 | Spec | Done when | Open |
+| --- | --- | --- | --- | --- | --- |
+| L.1 | Board command runtime and lints: the agent drives the Board with a fixed command set and component catalogue; focus tags move the pointer; lessons generated on demand | `show` tool (`copilot.py`), stock lesson scenes | `04b` A.1-A.7 | `04b` A.7 evals pass | Owner; frontend owner's part; whether lesson generation needs key spend |
+| L.2 | Proactive to-dos: kinds, seed tables, pipeline, how students see them | `nudges.py` (code-timed chips, templates) is the base to grow | `04b` B.1-B.6 | `04b` B.6 evals pass | Owner; the new seed data (`04b` B.3) and who writes it |
+| L.3 | Talk and role-play lanes (or tools, see G-1): talk is the front door for a student with no goal; role-play plays a character inside a mock or viva | Mock tests (`mock.py`, `gate_mock.py`, `quant_mock.py`) | `04c` lanes table (AGT-01) | Talk sets a goal through `update_profile`; role-play ends on End, 12 turns or 15 min; no write tools in role-play | Whether these stay lanes or become tools under G-1; caps are [untested] |
+| L.4 | Studio and open-answer marking in mock, viva and role-play | `open_marks.py` (code marks, model only gives feedback after, E8) | `03g`, `04i` §6, T039, T040 | Same answer, same score; weights tuned on 20-30 team-marked answers | Who marks the 20-30 answers; content packs (T040) |
+| L.5 | Milestone scheduling: projects, internships, exam timelines as planner constraints | Milestones as hard-when-reachable constraints in `experiments/deterministic_engine/app/planner` (not the live engine) | DECISIONS N9 | A milestone moves the plan; an unreachable one is named with the reason | Port into `prototype_1_3` or keep separate; owner (tech-2) |
+| L.6 | Voice | `speech/`, `voice/` (deferred, untouched) | E14 | Tech lead's own plan when voice returns | Whether voice is in this build at all |
+| L.7 | Student note uploads | — | `notes-and-course-pipeline-plan.md` (outside the repo) | Upload, check, tag to skills, searchable | Product lead (F8); OCR and the privacy rule (T004) |
+| L.8 | 4-8 job workers and a pool | One worker thread (`jobs.py`) | F9 | Load test shows no queue | Only if a load test shows a queue |
+
+**G. The agent redesign (tech lead, 2 Dec; proposed, to be decided)**
+
+From the tech lead's review of the live turn on 2 Dec: the model is boxed in by build choices (word rules before the
+model, a one-action four-sentence prompt, six turns of context, a tight tool loop), not by E1. E1 stays: code owns
+every plan, number, rule and write; the validator and the ledger stay.
+
+| Id | Task | Replaces or changes | Done when | Open |
+| --- | --- | --- | --- | --- |
+| G-1 | One agent for every typed message: taps stay code routes (path A); every typed message goes to one agent with the tools. Teach, explain the plan, check and propose changes, quiz, remember, mock, talk and role-play become tools or add-on instructions, not paths | ARCHITECTURE §4.1-4.2 (paths B to E), PLAN B-2a.2, B-2a.3; tech-3's router and lanes | `evals.behaviour` and the Adobe suite pass through the one agent; latency inside the agreed bar | Cost and latency bar per message; tech-3's work changes shape; routing eval rewritten |
+| G-2 | A real conversation: drop the "one action, at most 4 sentences" instruction; the agent asks follow-up questions until it knows enough, then acts | `professor.CONVERSE_INSTRUCTION`, Plux prompt | Vague-goal and goal-switch scripts reach a clear goal in a few turns without guessing | How long a reply may be; when to stop asking |
+| G-3 | Full context: the whole session (within E4's 50K), the profile, plan, memories and observed habits, instead of 6 turns and 10 memory lines | `professor.base_context`, `context.py` | Context test shows the blocks and sizes; E4 caps hold | None beyond E4 |
+| G-4 | Conversation state per thread: the goal guess and how sure it is, what is still unknown, what the student claimed. Code decides when there is enough to commit | New table | A goal is committed only when code says enough is known | The rule for "enough"; whether two goals can stay open |
+| G-5 | Observed habits: from `p1_events` and `p1_sessions`, said hours vs done hours, start times, regularity, help-seeking, as "observed" facts on the You page, described as patterns, never trait labels (IVE-06, `03f` part 5) | Memory gate refuses these today | A student who plans 8 h and does 12 gets an observed fact and the planner sees it | Whether to store emotions at all (today: one-turn only, PLX-06); whether observed facts may change the plan |
+| G-6 | Claims become evidence: "I'm in semester 5", "I've done DP" are captured as said-not-proven and checked (`update_profile`, `start_check`) | B-2a.5 | A claim is weak evidence (capped at 0.3) until a check proves it | Check right away, or store and check later |
+| G-7 | Goal switch as a conversation: code builds the comparison (what carries over, hours needed, the IVE case), the agent explains it and asks why, the card comes after; it notices a switch that follows friends against the student's evidence (IVE-01 to IVE-06, T038) | `professor.plan_request` (`change_goal` card in one turn) | IVE evals (`06` interest vs evidence: 11 of 11) pass | Always talk first, or only when evidence disagrees; may the agent ask about friends (the memory gate blocks other people) |
+| G-8 | Explain the plan: the forward part of `explain_path` now; the back path waits for G-EDGE (O6) | B-2a.5 | A why-answer names the engine's rule and cites the plan | None |
 
 ## 3. Gates
 
