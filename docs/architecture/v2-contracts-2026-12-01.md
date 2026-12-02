@@ -246,7 +246,7 @@ Read from the running app's OpenAPI (`app.openapi()["paths"]`) with `LLM_MODE=fa
 | POST | `/api/onboarding/{draft_id}/guide` |
 | GET | `/api/onboarding/{draft_id}/say` |
 
-**Admin console and clock (stream 2)**
+**Admin console and clock**
 
 | Method | Path |
 | --- | --- |
@@ -295,7 +295,7 @@ Read from the running app's OpenAPI (`app.openapi()["paths"]`) with `LLM_MODE=fa
 | GET | `/api/admin/time/scenarios/{sid}` |
 | POST | `/api/admin/twins` |
 
-**Agent, memory, threads, speech (stream 6)**
+**Agent, memory, threads, speech** (the Plux lane; ARCHITECTURE §4.8 and section 3.1 above name the same routes)
 
 | Method | Path |
 | --- | --- |
@@ -362,7 +362,7 @@ Read from the running app's OpenAPI (`app.openapi()["paths"]`) with `LLM_MODE=fa
 | POST | `/api/engine2/{sid}/rapid-fire/next` |
 | GET | `/api/engine2/{sid}/state` |
 
-**Mock tests: GATE draft and Quant (stream 5)**
+**Mock tests: GATE draft and Quant**
 
 | Method | Path |
 | --- | --- |
@@ -376,7 +376,7 @@ Read from the running app's OpenAPI (`app.openapi()["paths"]`) with `LLM_MODE=fa
 | POST | `/api/students/{sid}/mock/quant/{form_id}` |
 | POST | `/api/students/{sid}/mock/quant/{form_id}/action` |
 
-**Course changes (stream 6)**
+**Course changes**
 
 | Method | Path |
 | --- | --- |
@@ -390,7 +390,7 @@ Read from the running app's OpenAPI (`app.openapi()["paths"]`) with `LLM_MODE=fa
 | POST | `/api/admin/course-changes/replay` |
 | POST | `/api/admin/course-changes/{change_id}/revert` |
 
-**Test lab (tech lead, stream 6)**
+**Test lab (tech lead)**
 
 | Method | Path |
 | --- | --- |
