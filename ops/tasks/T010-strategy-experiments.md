@@ -72,4 +72,4 @@ The tech lead's five rows are settled; reports in `ops/insights/`, runners and r
 | M1 open-answer grading | Code only, E8 stands (tech lead's call). The recipe needs more accepted phrasings and a lower stuffing cap; check against team-marked answers | I-604 |
 | A5 teaching approach | Not run (no approaches to compare yet); keep the fixed approach, revisit with real usage logs | I-605 |
 
-The other owners' rows (R1, A1-A4, A6, D1, D2) are theirs and were settled through T020 and stream 4's work.
+The other owners' rows (R1, A1-A4, A6 for tech-2; D1, D2 for tech-1) are theirs and are not covered by this close.
