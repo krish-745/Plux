@@ -46,7 +46,9 @@ def generate(family, builders, seed):
                 "tests": [{"skill": skill, "w": 1.0}], "difficulty_parts": parts,
                 "difficulty_raw": sum(parts.values()),
             }
-            if variant % 2 == 0:
+            # The live practice grader accepts integers but treats fraction strings as multi-part keys.
+            numeric = Fraction(case.result).denominator == 1 and "exact fraction" not in case.prompt.lower()
+            if numeric and variant % 2 == 0:
                 item.update(format="numeric", answer=str(case.result), answer_value=float(case.result), tolerance=0)
             else:
                 wrongs = {str(value): reason for value, reason in case.distractors if value != case.result}

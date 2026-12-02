@@ -12,6 +12,7 @@ from bank.families.quick_model_ops import gen as model_ops
 from bank.families.quick_systems import gen as systems
 from kg.gates.g1_shape import check as g1
 from kg.hint_check import leaks
+from prototype.api.grading import grade, parse_key
 
 FAMILIES = [algorithms, ml, model_ops, systems]
 
@@ -43,6 +44,9 @@ def test_all_items_agree_with_independent_solver(family, seed):
         assert item["source_kind"] == "generated" and not item["needs_figure"]
         assert not check_item(item)
         assert not g1({**item, "kind": "question", "source": "generated"}, item)
+        serving_key = parse_key(item["format"], item["answer"], item.get("options"))
+        correct_response = key if item["format"] == "numeric" else "ABCD".index(item["answer"])
+        assert grade(serving_key, correct_response) is True
         for hint in item["hint"].values():
             assert not leaks(item["format"], item["answer"], item.get("options"), hint)
 
