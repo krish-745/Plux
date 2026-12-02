@@ -67,6 +67,19 @@ Set `DATABASE_URL` to a dedicated, disposable prototype PostgreSQL database name
 
 Arm c drives the live plan. Arm d applies Engine 2's shadow unit transition on the same persisted answers in the same order. The test counts only the first time a topic or unit becomes Proven. A proof is false below 0.80 simulated mastery immediately after its triggering answer. For grouped shadow units, the score uses the mean of all mapped members and reports proofs with missing member truth separately. Zero proofs produce a null rate. The replay uses gradable items from the plan issued at the start of each week and the live post-grade submission path. The evaluation reads only development profiles and keeps the held-out set sealed.
 
+### Half-weight repeat-evidence replay
+
+The eight-week seed-zero run used all 132 visible development profiles under both simulators (264 paired runs, zero blocked). D019 supplied the plans and recorded answers for both arms. The shadow applied half the Elo step to an eligible answer when the same learner had answered its canonical question ID earlier. The existing strong-evidence and review rules applied to both arms.
+
+| Simulator | D019 false / all proofs | Half-weight false / all proofs | Genuine proofs (D019 → half-weight) | Eligible repeats downweighted |
+| --- | ---: | ---: | ---: | ---: |
+| sim1 | 77 / 135 (57.0%) | 18 / 44 (40.9%) | 58 → 26 | 21,573 |
+| sim1b | 17 / 37 (45.9%) | 2 / 5 (40.0%) | 20 → 3 | 22,575 |
+
+The shadow dropped 74 of the 94 false proofs and 49 of the 78 genuine proofs across the two simulator runs. Both shadow rates exceed M-27's 5% ceiling. Retain the current behavior while comparing separate, fresh proof pools and improving the bank. A shadow evaluation measures scoring on the current plans. A candidate that changes proof eligibility or item selection needs its own plan replay. Seed zero completes the paired pilot. The release protocol still requires 792 runs across three seeds, followed by held-out verification.
+
+Reproduce using the disposable databases above. Prepare one independently seeded database per shard. From runtime base `d8a92a00` and bank v37, use the paired-replay eval on this branch, with `--compare-repeat-weight --seeds 0 --weeks 8 --shard INDEX 8` for each of the eight shards. Collect separate JSONL files and run `python -m evals.proof_quality --report shard-*.jsonl`. Check `complete_seed_zero_paired_coverage` and keep the two simulator denominators visible.
+
 ## The simulator (sim-1)
 
 - **Answers:** `P(correct) = 0.2 + 0.75 * Phi((mastery - difficulty) / 0.15)`, which gives a guessing floor of 0.2 and a slip rate of 0.05. A hint closes 30% of the gap to certain.
