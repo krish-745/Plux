@@ -637,6 +637,8 @@ class TurnReq(BaseModel):
     page: PageReq | None = None
     voice: VoiceReq | None = None
     effort: Literal["low", "medium", "high"] | None = None  # the dock's switch; None = the server default
+    off_record: bool = False  # T154: this message is off the record: answered, stored nowhere (offrecord.py)
+    off_record_id: str | None = Field(None, max_length=24)  # the off-the-record chat to continue, from the last reply
 
 
 def _turn_kwargs(body: TurnReq) -> dict:
@@ -656,6 +658,10 @@ def _turn_kwargs(body: TurnReq) -> dict:
 def professor_turn(body: TurnReq) -> dict:
     w = world()
     sid = _sid(body.student_id)
+    if body.off_record:
+        from prototype.api import offrecord
+
+        return offrecord.turn(w, sid, body.text, body.off_record_id)
     try:
         with effort_override(body.effort):
             return professor.turn(w, sid, body.text, body.session_id, body.screen, body.topic, body.item_id,
@@ -675,6 +681,22 @@ def professor_turn_stream(body: TurnReq) -> StreamingResponse:
 
     w = world()
     sid = _sid(body.student_id)
+    if body.off_record:  # T154: one reply, sent as the same events a streamed turn sends; nothing is stored
+        from prototype.api import offrecord
+
+        r = offrecord.turn(w, sid, body.text, body.off_record_id)
+
+        def once():
+            yield stream.sse("ack", {"turn_id": None, "thread_id": None, "kind": "off_record", "intent": r["intent"],
+                                     "off_record_id": r["off_record_id"]}, 1)
+            n = 1
+            for s in stream.split_all(r["text"]):
+                n += 1
+                yield stream.sse("sentence", {"n": n, "text": s}, n)
+            yield stream.sse("final", r, n + 1)
+
+        return StreamingResponse(once(), media_type="text/event-stream",
+                                 headers={"cache-control": "no-cache", "x-accel-buffering": "no"})
     if body.thread_id:
         th = threads.get(body.thread_id)
         if th is None or th["student_id"] != sid:
