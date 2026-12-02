@@ -70,7 +70,7 @@ services:
       VOICE_SILENCE_MS: ${VOICE_SILENCE_MS:-700}
       P1_DATA_DIR: /data
       P1_PRESET: ${P1_PRESET:-i502}
-      P1_BELIEF: ${P1_BELIEF:-p1}
+      P1_BELIEF: ${P1_BELIEF:-p2}
       LITELLM_LOCAL_MODEL_COST_MAP: "True"
       HF_HUB_OFFLINE: "1"
       TRANSFORMERS_OFFLINE: "1"

@@ -21,6 +21,7 @@ and diagnostic). Until then a topic never answered keeps prototype 1's prior for
 from __future__ import annotations
 
 import math
+import os
 import threading
 from dataclasses import asdict, replace
 from datetime import UTC, datetime, timedelta
@@ -135,15 +136,15 @@ class Bridge:
         if s.updated_at is not None and at < s.updated_at:
             at = s.updated_at  # an admin edit replays in log order; time never runs backwards for a topic
         qid = kg_read.question_id(e.item_id)
-        answer = evidence.AnswerEvent(
+        answer = evidence.AnswerEvent(  # the app sends attempts = 1 + hints (main.submit): hints, never a retry
             event_id=str(e.event_id), student_id=e.student_id, question_id=qid,
-            correct=e.raw_score / 100.0 >= p1_settings.PASS_AT, at=at, attempt=max(1, e.attempts),
+            correct=e.raw_score / 100.0 >= p1_settings.PASS_AT, at=at, hints=max(0, e.attempts - 1),
             time_spent_s=e.time_spent_mins * 60.0 if e.time_spent_mins > 0 else None,
             expected_time_s=e.expected_time_mins * 60.0 if e.expected_time_mins > 0 else None)
         new, rows = s, []
         known = self._known(qid)  # the calibration job can only learn questions the graph holds
         for o in evidence.from_answer(answer, self._item(qid), {skill: 1.0}, self.cfg):  # this topic only
-            new, row = self.core.step(new, o, at, True, self.fsrs)
+            new, row = self.core.step(new, card09(o, new, answer.hints), at, True, self.fsrs)
             row.update(event_id=log_id(e), student_id=e.student_id, at=at, kind=answer.kind, event=answer.to_json(),
                        fsrs_scale=SCALE, item_version=self.item_version, context=answer.context,
                        config_version=self.config_version, fsrs_version=self.fsrs_version)
@@ -194,6 +195,20 @@ class Bridge:
             "elo_theta": max(-LOGIT_CAP, min(LOGIT_CAP, math.log(m / (1 - m)))),
             "passed_items": list(v.passed_items),
         })
+
+
+def card09(o, s: SkillState, hints: int):
+    """CARD-09 on top of prototype 2's evidence (decided 2026-12-02): proof needs strong, unhinted passes on
+    different questions. A hinted answer still moves ability (prototype 2's 0.7 per hint) but never counts as a pass
+    toward proof. Optional, off by default: a question this topic has already passed adds nothing more."""
+    # "repeats" is off by default (decided 2026-12-02): with today's bank (most topics have under 3 quick questions)
+    # it cut proven topics from 44 to 3 on the 63-student run. P2_CARD09=hints,repeats turns it on to measure again.
+    parts = os.environ.get("P2_CARD09", "hints")
+    if "repeats" in parts and o.question_id and o.question_id in s.passed_items:
+        return replace(o, w=0.0, passed=False, memory_event=False, note="repeat of a passed question")
+    if "hints" in parts and hints > 0 and o.passed:
+        return replace(o, passed=False, note=(o.note + "; " if o.note else "") + "hinted: not a proof pass")
+    return o
 
 
 def faded(mastery: float, recall: float) -> float:

@@ -115,7 +115,7 @@ def test_flagging_a_miss_cannot_earn_proof_under_p2(p2):
     assert w.store.planning_states(SID)[topic].proficiency_demonstrated == after.proficiency_demonstrated
 
 
-@pytest.mark.skipif(__import__("os").environ.get("P1_BELIEF") == "p2", reason="the whole suite runs under p2")
+@pytest.mark.skipif(__import__("os").environ.get("P1_BELIEF", "p2") != "p1", reason="only when the suite runs on the old engine")
 def test_the_p1_world_is_untouched_when_the_flag_is_off(client):
     from prototype.api import engine
 

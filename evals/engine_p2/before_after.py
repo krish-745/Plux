@@ -116,11 +116,17 @@ def main() -> int:
     ap.add_argument("--students", type=int, default=20)
     ap.add_argument("--days", type=int, default=28)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--only", choices=["p1", "p2"], help="run one engine and print its totals (no report files)")
     args = ap.parse_args()
     os.environ["DATABASE_URL"] = _setup_db()
     os.environ.setdefault("LLM_MODEL", "")
     os.environ.setdefault("EMBEDDING_MODEL", "")
     os.environ["P1_JOBS_WORKER"] = "0"
+    if args.only:
+        r = run(args.only, args.students, args.days, args.seed)
+        keys = ("proven", "wrong_proven", "stuck", "proven_planned_again", "answers")
+        print(args.only, {k: _sum(r["students"], k) for k in keys}, os.environ.get("P2_CARD09"))
+        return 0
     a = run("p1", args.students, args.days, args.seed)
     b = run("p2", args.students, args.days, args.seed)
     (HERE / "before_after.json").write_text(json.dumps({"p1": a, "p2": b}, indent=1))
