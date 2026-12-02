@@ -58,6 +58,7 @@ class SkillKTState(BaseModel):
     proficiency_demonstrated: bool = False
     # used by the D017 rules (settings.py); the baseline rules ignore them
     elo_theta: float = 0.0  # online Elo ability on the logit scale
+    elo_var: float = 2.0  # confident_elo: the uncertainty (variance) of elo_theta; shrinks with every answer
     passed_items: list[str] = []  # distinct items answered at or above the pass line
     proof_checks: int = 0
     proof_passed_questions: list[str] = []
