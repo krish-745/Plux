@@ -14,6 +14,8 @@ Refresh at every merge window (tech-pm, [T181](tasks/T181-nobody-works-blind.md)
 
 ## Live branches by stream (2 Dec, base tip `a25d2c3f`)
 
+**Refreshed 2 Dec 2026** from `scripts/branch-map.sh --since 2026-11-25` after `git fetch --prune` (tech-pm, [T181](tasks/T181-nobody-works-blind.md)). Next refresh at the 12:00 IST window. Counts below are commits not on 6.4, by ancestry.
+
 "Fold into" is where the work lands. Nothing merges whole when the table says "port by path".
 
 | Stream | Branch | Tip | State | Fold into, by ticket |
@@ -21,7 +23,7 @@ Refresh at every merge window (tech-pm, [T181](tasks/T181-nobody-works-blind.md)
 | 6 tech-lead | `wbs/6.4-unified-backend` | `a25d2c3f` | The base. Merge-1 took `codex/prd-v2-eval-stack` (merge `4acbef08`); the merge gate is open (B-1.6 to B-1.9) | Close the gate ([T101](tasks/T101-merge-prototype-1-1-into-the-base.md)) |
 | 6 tech-lead | `wbs/6.4-merge-codex` | `a25d2c3f` | Same commit as 6.4 | Retire the alias ([T102](tasks/T102-retire-the-duplicate-and-superseded-backend-branches.md)) |
 | 6 tech-lead | `wbs/6.6-backend-base` | `a084a0de` | 426 commits behind 6.4 after Merge-1 | Retire ([T102](tasks/T102-retire-the-duplicate-and-superseded-backend-branches.md)) |
-| 6 tech-lead | `wbs/6.5-course-change-pipeline` | `9ca0000c` | Already on 6.4 (`41af2eca`, `e30f9fc4`, `6959c0a9`) | Retire ([T102](tasks/T102-retire-the-duplicate-and-superseded-backend-branches.md)) |
+| 6 tech-lead | `wbs/6.5-course-change-pipeline` | `9ca0000c` | Three commits on 6.4 (`41af2eca`, `e30f9fc4`, `6959c0a9`); 2 commits still not on 6.4, the tech lead decides what to do with them | Retire ([T102](tasks/T102-retire-the-duplicate-and-superseded-backend-branches.md)) |
 | 6 tech-lead | `wbs/6.3-prd-v2-agent-memory` | `67c563f0` | 04i decisions; on 6.4 via B-0.3 | Main, with the PRD catch-up ([T182](tasks/T182-prd-v2-catches-up-with-the-tech-leads-register.md)) |
 | 2 tech-pm | `wbs/2.5-prototype-1-1` | `38d630cd` | Frozen; in 6.4 since Merge-1 | Retire after the merge gate ([T101](tasks/T101-merge-prototype-1-1-into-the-base.md)) |
 | 2 tech-pm | `wbs/2.7-t089-agent-suite`, `wbs/2.7-t089-try-skeleton` | `1edb26c1`, `0cfcb06e` | Prototype 1.1 base (allowlisted); 21 commits not on 6.4 | Port the suite by path ([T109](tasks/T109-port-the-agent-and-eval-harnesses-onto-the-base.md)) |
@@ -32,11 +34,11 @@ Refresh at every merge window (tech-pm, [T181](tasks/T181-nobody-works-blind.md)
 | 3 tech-3 | `wbs/3.6-rules-tables` | `1a455d68` | Rule and minor tables, T033 steps 1–4 and 6 | Onto 6.4 for the Adobe cases ([T033](tasks/T033-minors-rules-online-credit.md), [T121](tasks/T121-data-behind-the-adobe-cases.md)) |
 | 3 tech-3 | `wbs/3.4-t041-deep-goal-collect`, `wbs/3.3-source-registry`, `wbs/3.2-site-scraper` | `2fdcbc43`, `661e3ea0`, `cee91fb6` | Specs and tooling | [T124](tasks/T124-one-source-path-with-rights-checked.md) |
 | 3 tech-3 | `wbs/3.4-t041-corpus` | `d7f472e0` | Quarantined: sources in Git, rights open | Never merge; [T124](tasks/T124-one-source-path-with-rights-checked.md) |
-| 4 tech-1 | `wbs/4.1-knowledge-graphs` | `4658f0cc` | Stream 4 trunk (v34 graphs, newest families); 16 commits not on 6.4. 6.4 now carries Codex's v35 to v37, a separate lineage | One stream 4 release onto 6.4 ([T103](tasks/T103-one-stream-4-release-on-the-base.md)) |
+| 4 tech-1 | `wbs/4.1-knowledge-graphs` | `4658f0cc` | Stream 4 trunk (v34 graphs, newest families); 16 commits not on 6.4 (checked 2 Dec). 6.4 now carries Codex's v35 to v37, a separate lineage | One stream 4 release onto 6.4 ([T103](tasks/T103-one-stream-4-release-on-the-base.md)) |
 | 4 tech-1 | `wbs/4.1-student-items`, `wbs/4.1-past-papers` | `13435599`, `27da04c8` | Merge clean in rehearsal | Same release; T071 stays off ([T103](tasks/T103-one-stream-4-release-on-the-base.md)) |
-| 4 tech-1 | `wbs/4.1-base-reconcile` | `e9a6d702` | Older v33 snapshot; carries the T051 ground router and the R-039 filter | Port the router ([T120](tasks/T120-ground-on-the-base.md)); figure rule ([T105](tasks/T105-settle-the-figure-rule.md)) |
+| 4 tech-1 | `wbs/4.1-base-reconcile` | `e9a6d702` | Older v33 snapshot; its tip is an ancestor of 6.4 (0 commits not on it) and 6.4 serves `/api/ground`; the R-039 filter is the open part | Port the router ([T120](tasks/T120-ground-on-the-base.md)); figure rule ([T105](tasks/T105-settle-the-figure-rule.md)) |
 | 4 tech-1 | `wbs/4.1-course-skill-mapping` | `5b4fff8e` | Mapper on the old course-change path; 888 behind 6.4 | Port the mapper onto 6.4's pipeline ([T106](tasks/T106-port-the-course-skill-mapper-onto-the-base-pipeline.md)) |
-| 5 product-lead | `wbs/5.8-engine2-w1` (contains `5.5-t043-grade-rules`) | `03ab78c5` | engine2 is on 6.4 since Merge-1 (shadow off); 6 engine2 files still differ | Finish on the base ([T107](tasks/T107-port-engine2-onto-the-base-in-shadow-off-by-default.md)); levers and transcript rules ([T130](tasks/T130-adobe-levers-on-the-base-service-path.md), [T133](tasks/T133-a-grade-is-not-mastery.md)) |
+| 5 product-lead | `wbs/5.8-engine2-w1` (contains `5.5-t043-grade-rules`) | `03ab78c5` | Tip is an ancestor of 6.4 (0 commits not on it) since Merge-1, shadow off; 6 engine2 files still differ in content | Finish on the base ([T107](tasks/T107-port-engine2-onto-the-base-in-shadow-off-by-default.md)); levers and transcript rules ([T130](tasks/T130-adobe-levers-on-the-base-service-path.md), [T133](tasks/T133-a-grade-is-not-mastery.md)) |
 | 5 tech-2 (companion) | `wbs/5.1-research`, `wbs/5.3-t045-level-sweep`, `wbs/5.3-t046-review-timing` | `6807ddb2`, `2ac2dbd3`, `08c599af` | Experiments and receipts; new on 2 Dec: Prototype 2 semester-planning fixtures | Results by path ([T136](tasks/T136-decision-packet-for-levels-proof-and-review-timing.md)); new tests go on `wbs/5.lab-*` |
 | 1 product-lead | local `wbs/1.11-prd-v2-build` | `b07337d0` | `/mvp` frontend on sample data; merges clean | Main, as a product-owned change ([T113](tasks/T113-land-the-frontend-on-main.md)) |
 | 1 product-lead | `wbs/1.20-local-main-archive` | `8694b383` | The product lead's old local `main` (30 Nov frontend work, 196 commits never pushed), kept so nothing is lost | Archive only; never merge |
@@ -68,4 +70,4 @@ Retire a branch only when its work is on the base (ancestry or a reviewed port),
 | `wbs/4.1-student-items`, `4.1-knowledge-graphs`, `4.1-past-papers` | The stream 4 release lands on 6.4 with seed parity and retrieval green |
 | `wbs/3.5-plux-evals` | The harness runs on 6.4 with the right seed path |
 | `shared/anonymity-check-roll-email`, `shared/t003-attribution-off` | Already in 6.4; confirm the check still runs |
-| Stale (older than 25 Nov, prototype 1.x line): `2.1`, `2.2-*`, `2.3`, `2.4`, `2.5-find-nodes`, `5.2`, `6.1-*`, `6.2-voice-tts-demo`, `7.1`, `1.1`/`1.2`/`1.3` UI | Owner confirms nothing unported; the 1.x UI branches stay as design references until the frontend freezes |
+| Stale (older than 25 Nov, prototype 1.x line, plus `2.2-cohort-150` from 29 Nov, evals/students only): `2.1`, `2.2-*`, `2.3`, `2.4`, `2.5-find-nodes`, `5.2`, `6.1-*`, `6.2-voice-tts-demo`, `7.1`, `1.1`/`1.2`/`1.3` UI | Owner confirms nothing unported; the 1.x UI branches stay as design references until the frontend freezes |
