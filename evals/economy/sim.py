@@ -22,7 +22,7 @@ import random
 from dataclasses import dataclass, field
 
 from evals.economy.config import DEFAULT
-from evals.economy.points import PrdReference
+from evals.economy.points import ComebackRule, PrdReference
 
 DAYS = 70
 GAP_START, GAP_END = 29, 42
@@ -107,6 +107,7 @@ def simulate(
     days: int = DAYS,
     *,
     inputs: AssumptionInputs = DEFAULT_INPUTS,
+    comeback_rule: ComebackRule = ComebackRule.DAY_DIFFERENCE,
 ) -> Result:
     rules = rules or PrdReference()
     res = Result(kind, days)
@@ -130,7 +131,7 @@ def simulate(
             if proof_days:
                 gaps = [b - a for a, b in zip(proof_days, proof_days[1:])]
                 gap = day - proof_days[-1]
-                if gap >= rules.lapse_line(gaps) and day - last_comeback >= DEFAULT.comeback_once_in_days:
+                if comeback_rule.reached(rules, gap, gaps) and day - last_comeback >= DEFAULT.comeback_once_in_days:
                     last_comeback = day
                     warm_left = rules.warm_start_days()
                     frozen = last_m

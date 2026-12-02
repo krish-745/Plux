@@ -6,8 +6,28 @@ methods as `PrdReference`, so the engine's code can be swapped in once it lands.
 from __future__ import annotations
 
 import math
+from enum import Enum
 
 from evals.economy.config import DEFAULT, EconomyConfig
+
+
+class ComebackRule(Enum):
+    DAY_DIFFERENCE = "day-difference"
+    MISSED_DAYS = "missed-days"
+    STRICT = "strict"
+
+    def lapse_line(self, rules, day_gaps: list[int]) -> int:
+        if self is ComebackRule.MISSED_DAYS:
+            day_gaps = [gap - 1 for gap in day_gaps]
+        return rules.lapse_line(day_gaps)
+
+    def reached(self, rules, day_gap: int, history: list[int]) -> bool:
+        line = self.lapse_line(rules, history)
+        if self is ComebackRule.STRICT:
+            return day_gap > line
+        if self is ComebackRule.MISSED_DAYS:
+            return day_gap - 1 >= line
+        return day_gap >= line
 
 
 class PrdReference:

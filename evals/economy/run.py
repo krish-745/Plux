@@ -95,8 +95,13 @@ def main(argv=None) -> int:
         from evals.economy.sweep import main as sweep_main
 
         return sweep_main(argv[1:])
+    if argv and argv[0] == "comebacks":
+        from evals.economy.comebacks import main as comebacks_main
+
+        return comebacks_main(argv[1:])
+
     ap = argparse.ArgumentParser(prog="python -m evals.economy")
-    ap.epilog = "Run 'python -m evals.economy sweep --help' for the sensitivity sweep."
+    ap.epilog = "Opt-in analyses: sweep and comebacks. Run either with --help for details."
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default=str(OUT))
     a = ap.parse_args(argv)
