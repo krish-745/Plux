@@ -157,10 +157,7 @@ def _apply(w: World, cid: str, kind: str, b: LeverBody) -> str:
             w.buddy.process_events(events)
         return f"score {score:g} for skill {b.skill}" + (f", {n} answers" if n > 1 else "")
     if kind == "offering":
-        _need(kind, course=b.course, value=b.value)
         sem = int(b.value)
-        if b.course not in w.buddy.kg.courses:
-            raise HTTPException(422, f"unknown course {b.course}")
         with w.lock:
             w._at(cid)
             out = w.buddy.request_placement(cid, [macro.Request(b.course, sem)])
@@ -186,6 +183,18 @@ def pull_lever(sid: str, kind: str, body: LeverBody) -> Any:
         return JSONResponse(status_code=503, content=blocked_answer("missing_source", CREDITS_NOT_WIRED, None))
     with w.lock:
         before_v, before = w.latest(sid)
+        if kind == "offering":
+            _need(kind, course=body.course, value=body.value)
+            sem = int(body.value)
+            course = w.buddy.kg.courses.get(body.course)
+            if course is None:
+                raise HTTPException(422, f"unknown course {body.course}")
+            profile = w.profile(sid)
+            if (reason := macro.cgpa_exclusion(profile, course)) is not None:
+                result = blocked_answer(reason, f"{course.code} cannot be placed in semester {sem}: {reason}", None)
+                if not profile.cgpa_known:
+                    result["detail"]["ask"] = macro.cgpa_question([{"course": course.code, "min_cgpa": course.min_cgpa}])
+                return _blocked(result)
         cid = admin._copy(w, sid, "lv")
         try:
             base = w.latest(cid)[1]

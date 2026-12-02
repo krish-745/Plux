@@ -13,9 +13,9 @@ from dataclasses import dataclass, field
 from ortools.sat.python import cp_model
 
 from experiments.prototype_1_3 import transcript_rules
-from experiments.prototype_1_3.graph import Goal, KnowledgeGraph, fixed_load
+from experiments.prototype_1_3.graph import Course, Goal, KnowledgeGraph, fixed_load
 from experiments.prototype_1_3.rules import DEFAULT_RULES
-from experiments.prototype_1_3.schemas import SkillKTState, StudentProfile
+from experiments.prototype_1_3.schemas import CgpaAsk, CgpaGate, SkillKTState, StudentProfile
 
 SCALE = 100
 
@@ -115,6 +115,34 @@ def allowed_in(course, sem: int, current: int) -> bool:
     return sem >= current and (sem - course.semester) % 2 == 0
 
 
+def cgpa_exclusion(profile: StudentProfile, course: Course) -> str | None:
+    minimum = course.min_cgpa
+    if not profile.cgpa_known:
+        return f"CGPA_UNKNOWN (min_cgpa {minimum})" if minimum > 0 else None
+    if profile.cgpa < minimum:
+        return f"CGPA_BELOW_MIN ({profile.cgpa} < {minimum})"
+    return None
+
+
+def cgpa_question(courses: list[CgpaGate]) -> CgpaAsk:
+    return {"field": "cgpa", "question": "I don't have your CGPA yet. Add it?", "courses": courses}
+
+
+def cgpa_ask(profile: StudentProfile, kg: KnowledgeGraph, excluded: dict[str, str]) -> CgpaAsk | None:
+    """Ask once for the missing profile field when a considered course runs within the plan horizon."""
+    if profile.cgpa_known:
+        return None
+    terms = semesters(profile)
+    courses: list[CgpaGate] = []
+    for code, reason in sorted(excluded.items()):
+        if not reason.startswith("CGPA_UNKNOWN ("):
+            continue
+        course = kg.courses.get(code)
+        if course and course.min_cgpa > 0 and any(allowed_in(course, term, profile.current_semester) for term in terms):
+            courses.append({"course": code, "min_cgpa": course.min_cgpa})
+    return cgpa_question(courses) if courses else None
+
+
 def unmet_targets(goal: Goal, states: dict[str, SkillKTState], profile: StudentProfile) -> list[str]:
     return sorted(
         t for t in goal.targets if not states[t].proficiency_demonstrated and t not in profile.locked_out_nodes
@@ -147,8 +175,8 @@ def candidates(
             continue
         if code in profile.locked_out_nodes and code not in compulsory:
             excluded[code] = "REJECTED_BY_STUDENT"
-        elif profile.cgpa < c.min_cgpa:
-            excluded[code] = f"CGPA_BELOW_MIN ({profile.cgpa} < {c.min_cgpa})"
+        elif (reason := cgpa_exclusion(profile, c)) is not None:
+            excluded[code] = reason
         elif any(p not in profile.completed_courses and p not in kg.courses for p in c.prereqs):
             excluded[code] = "PREREQ_UNKNOWN"
         else:

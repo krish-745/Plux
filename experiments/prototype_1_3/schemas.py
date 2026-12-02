@@ -6,12 +6,23 @@ StudentProfile and seed priors once. EvidenceEvent only carries what happens aft
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Literal, TypedDict
 
 from pydantic import BaseModel, Field
 
 SignalType = Literal["diagnostic_quiz", "active_exercise", "tma_project", "final_exam", "module_completion"]
 Domain = Literal["STEM", "Humanities"]
+
+
+class CgpaGate(TypedDict):
+    course: str
+    min_cgpa: float
+
+
+class CgpaAsk(TypedDict):
+    field: Literal["cgpa"]
+    question: str
+    courses: list[CgpaGate]
 
 
 class AssessmentProof(BaseModel):
@@ -77,7 +88,8 @@ class StudentProfile(BaseModel):
     cgpa_known: bool = True  # False when the student did not disclose it and cgpa is a placeholder
     consecutive_low_cpi_semesters: int = 0  # earlier semesters that ended with a CPI under 5.0 (12.1(a))
     goal_id: str
-    completed_courses: dict[str, float] = {}  # course code -> grade in [0, 1]
+    completed_courses: dict[str, float | None] = {}  # course code -> grade in [0, 1], or unknown
+    simulated_completed_courses: list[str] = []  # completions created by the admin lab
     self_declared_skills: dict[str, float] = {}  # micro id -> claimed level in [0, 1]
     remaining_open_electives: int = 2
     next_sem_credit_headroom: int = 20

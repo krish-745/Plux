@@ -66,20 +66,21 @@ class Store:
         )
         self.db.commit()
 
+    def topic_prior(self, profile: StudentProfile, topic: str) -> SkillKTState:
+        completions = [
+            (grade, self.kg.courses[code].teaches[topic])
+            for code, grade in sorted(profile.completed_courses.items())
+            if code in self.kg.courses and self.kg.courses[code].teaches.get(topic, 0) >= 0.5
+        ]
+        grades = [(grade, depth) for grade, depth in completions if grade is not None]
+        prior = kt.combine_grades(grades) if grades else None
+        state = kt.init_skill(topic, self.calib, profile, course_grade=prior)
+        # A passed course still needs a check (T3). Its grade can be unknown.
+        state.module_completed = bool(completions)
+        return state
+
     def priors(self, profile: StudentProfile) -> dict[str, SkillKTState]:
-        out = {}
-        for m in sorted(self.kg.micro):
-            pairs = [
-                (g, self.kg.courses[c].teaches[m])
-                for c, g in sorted(profile.completed_courses.items())
-                if c in self.kg.courses and self.kg.courses[c].teaches.get(m, 0) >= 0.5
-            ]
-            grade = kt.combine_grades(pairs) if pairs else None
-            st = kt.init_skill(m, self.calib, profile, course_grade=grade)
-            # a passed course is "completed", not "proven" (T3): it needs a check before it counts
-            st.module_completed = grade is not None
-            out[m] = st
-        return out
+        return {topic: self.topic_prior(profile, topic) for topic in sorted(self.kg.micro)}
 
     # ---- state ----
 

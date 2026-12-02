@@ -39,18 +39,8 @@ def live_at(day: float) -> datetime:
 
 
 def _topic_prior(store_, profile, topic):
-    """The live store's prior for one topic. store.priors(profile) builds every skill's prior (about 60% of the old
-    hook's time) and only this one is read; the body is the same loop step, and a test pins the two together."""
-    kg = store_.kg
-    pairs = [
-        (g, kg.courses[c].teaches[topic])
-        for c, g in sorted(profile.completed_courses.items())
-        if c in kg.courses and kg.courses[c].teaches.get(topic, 0) >= 0.5
-    ]
-    grade = kt.combine_grades(pairs) if pairs else None
-    st = kt.init_skill(topic, store_.calib, profile, course_grade=grade)
-    st.module_completed = grade is not None
-    return st
+    """Use the live prior for this topic without building the full prior table."""
+    return store_.topic_prior(profile, topic)
 
 
 def _v1_events(world, sid, topic, graded, since, held, plan=None):

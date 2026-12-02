@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
-from experiments.prototype_1_3 import settings as engine_settings
+from experiments.prototype_1_3 import macro, ordinance, settings as engine_settings
+from experiments.prototype_1_3.coverage import coverage as plan_coverage
 from experiments.prototype_1_3.kt_engine import GATE_N
+from experiments.prototype_1_3.schemas import StudentProfile
 from experiments.prototype_1_3.stats import sigmoid
 
 from prototype.api import db, feedback, kg_read, outside, reasons, retrieve, sources, strength
@@ -160,12 +162,36 @@ def week(w: World, sid: str) -> dict:
     }
 
 
+def semester_eligibility(w: World, profile: StudentProfile, plan: dict) -> dict:
+    """Project saved semester eligibility using the current profile, without updating the snapshot."""
+    if profile.cgpa_known:
+        return {**plan, "ask": None} if plan.get("ask") else plan
+    semesters = plan.get("semesters", {})
+    excluded = plan.get("excluded") or {}
+    candidates = {code for codes in semesters.values() for code in codes}
+    candidates.update(code for code, reason in excluded.items() if reason.startswith("CGPA_BELOW_MIN"))
+    blocked = {
+        code: reason for code in sorted(candidates)
+        if (course := w.kg.courses.get(code)) and (reason := macro.cgpa_exclusion(profile, course)) is not None
+    }
+    projected = {**plan, "standing": ordinance.standing(None)}
+    if blocked:
+        semesters = {term: [code for code in codes if code not in blocked] for term, codes in semesters.items()}
+        excluded = {**excluded, **blocked}
+        projected.update(semesters=semesters, excluded=excluded)
+        if (goal := w.kg.goals.get(plan.get("goal_id"))) is not None:
+            projected["coverage"] = plan_coverage(goal, w.kg, profile, semesters, excluded)
+    projected["ask"] = macro.cgpa_ask(profile, w.kg, excluded)
+    return projected
+
+
 def semester(w: World, sid: str) -> dict:
     from prototype.api import goal_graphs, programmes
 
     v, plan = w.latest(sid)
     names = kg_read.course_names()
     p = w.profile(sid)
+    plan = semester_eligibility(w, p, plan)
     programme_courses = programmes.view(w.kg, p.programme).courses
     sems = []
     for s, codes in sorted(plan["semesters"].items(), key=lambda x: int(x[0])):
@@ -197,6 +223,7 @@ def semester(w: World, sid: str) -> dict:
         "goal_id": plan.get("goal_id"),
         "goal": goal_name(plan.get("goal_id", "")),
         "semesters": sems,
+        "ask": plan.get("ask"),
         "goal_scope": goal_graphs.plan_scope(w.kg, p.goal_id),
         "completed": sorted(p.completed_courses),
         "completed_named": [{"code": c, "name": _course(c)["name"]} for c in sorted(p.completed_courses)],
@@ -299,7 +326,9 @@ def model(w: World, sid: str) -> dict:
     return {"topics": rows, "readiness": readiness(w, sid), "strength_note": strength.COPY["faded_note"],
             "goal_topics_untouched": sum(1 for t in g.targets if t in states and states[t].assessments_taken == 0
                                          and t not in p.self_declared_skills),
-            "completed_courses": [{"code": c, "grade": round(gp, 2)} for c, gp in sorted(p.completed_courses.items())]}
+            "completed_courses": [{"code": c, "grade": round(gp, 2) if gp is not None else None,
+                                   **({"simulated": True} if c in p.simulated_completed_courses else {})}
+                                  for c, gp in sorted(p.completed_courses.items())]}
 
 
 def evidence(w: World, sid: str, limit: int = 30) -> list[dict]:

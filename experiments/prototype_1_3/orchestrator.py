@@ -79,7 +79,7 @@ class Buddy:
         goal = self.kg.goals[p.goal_id]
         decisions = divergence.settle(decisions, goal, states)
         gaps = divergence.gap_paths(decisions, goal, self.kg, states)
-        return {
+        plan = {
             "goal_id": p.goal_id,
             "coverage": coverage.coverage(goal, self.kg, p, mres.semesters, mres.excluded),
             "standing": ordinance.standing(p.cgpa if p.cgpa_known else None, p.consecutive_low_cpi_semesters),
@@ -104,6 +104,9 @@ class Buddy:
             "decisions": decisions,
             "method": self.method,
         }
+        if (ask := macro.cgpa_ask(p, self.kg, mres.excluded)) is not None:
+            plan["ask"] = ask
+        return plan
 
     def _option_details(self, student_id: str, plan: dict, topics=None) -> dict:
         p = self.store.profile(student_id)

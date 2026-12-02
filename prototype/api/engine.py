@@ -693,26 +693,29 @@ class World:
             if new.goal_id not in self.buddy.kg.goals:
                 raise KeyError(new.goal_id)
             moved = "year" in changes and (old.current_semester + 1) // 2 != new.year
+            replay = "self_declared_skills" in changes
             if moved:  # the planner works on the semester: a year edit moves her to that year's first semester
                 new = new.model_copy(update={"current_semester": min(2 * new.year - 1, new.last_semester),
                                              "registered_courses": []})
             if "current_semester" in changes and new.current_semester != old.current_semester:
-                # 6.4 (lab, 1 Dec): move straight to a semester. Forward, the plan's courses for the semesters passed
-                # count as done, graded at her CGPA (an assumption: 0.7 when the CGPA isn't known). Backward only
-                # moves the pointer: earlier semesters aren't in the plan, so nothing done is taken away.
+                # A forward lab jump simulates completions from the plan. It has no course grades.
+                # A backward jump only moves the semester pointer.
                 done = dict(old.completed_courses)
                 if new.current_semester > old.current_semester:
                     _, plan = self.latest(sid)
-                    grade = round(min(1.0, float(old.cgpa) / 10), 2) if getattr(old, "cgpa_known", False) and \
-                        old.cgpa else 0.7
+                    simulated = set(old.simulated_completed_courses)
                     for s in range(old.current_semester, new.current_semester):
                         for c in plan.get("semesters", {}).get(str(s), []):
-                            done.setdefault(c, grade)
+                            if c not in done:
+                                done[c] = R.UNKNOWN_GRADE
+                                simulated.add(c)
+                    new = new.model_copy(update={"simulated_completed_courses": sorted(simulated)})
+                    replay = replay or done != old.completed_courses
                 new = new.model_copy(update={"completed_courses": done, "registered_courses": [],
                                              "year": (new.current_semester + 1) // 2})
                 moved = True
             self.store.update_profile(new)
-            if "self_declared_skills" in changes:
+            if replay:
                 self.store.replay(sid)  # priors come from the profile
             reason = "admin edited the profile: " + ", ".join(sorted(changes))
             if changes.keys() == {"weekly_hours_available"}:
