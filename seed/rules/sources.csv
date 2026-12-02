@@ -12,5 +12,8 @@ C-ECO,S10,"B.S. Economics curriculum",minor lists,2026-11-09,8aaa0fde9b083b5a48f
 C-ME,S05,"B.Tech curriculum, Mechanical Engineering",minor list,2026-11-09,1bcba3a81e58638936e170634ca12fa36b43cf7bbf23dcd5ccd543b0eace5891,<institute-host>/revised_syllabus/…,
 C-MME,,"B.Tech curriculum, Metallurgical and Materials Engineering",minor list,2026-11-09,182a5de224a6cc5a2625bab8d405baa25f643f5914dc5c2ec87d8a682979ad6a,<institute-host>/revised_syllabus/…,
 C-EP,,"B.Tech curriculum, Engineering Physics",minor lists,2026-11-09,412d6c76f7c70cb1dba26f470929fdaa21373bac99b41591b28c9f3503ce0526,<institute-host>/revised_syllabus/…,
+C-EEE,,"B.Tech curriculum, Electrical and Electronics Engineering",elective groups,2026-11-09,f69527b7a6a4063a140a012c4632644f8d0d6401dd8bf13afc5afe155b7bbadb,<institute-host>/revised_syllabus/…,
+C-MNC,,"B.Tech curriculum, Mathematics and Computing",elective groups,2026-11-09,1f1ac310ba27c62948f220956f4392f86a105bb963da7778329abf6b3a0a285f,<institute-host>/revised_syllabus/…,
+C-CST,,"B.Tech curriculum, Chemical Science and Technology",elective groups,2026-11-09,ead629f91b1c4c1c1d05a17e71d6c30b6a9c2752994a96f508a47e49761d21ce,<institute-host>/revised_syllabus/…,
 N,,Student-body notice on applying for a minor degree,"how to apply, minimum CPI, seat ranking",2026-12-02,not on file,not on file,"Dated 8 Jan. No local snapshot; values are worded as in the reference doc. The issuer is not named, for anonymity"
 R,,B.Tech Ordinance reference,docs/rules/BTech_Ordinance.md,2026-12-02,in repo,docs/rules/BTech_Ordinance.md,"Consolidated B.Tech ordinance and curriculum planning reference"

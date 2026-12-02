@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def copy(tmp_path):
-    for f in ("minor.jsonl", "rule.jsonl", "sources.csv", "rule.csv"):
+    for f in ("minor.jsonl", "rule.jsonl", "sources.csv", "rule.csv", "open_elective.jsonl"):
         shutil.copy(HERE / f, tmp_path / f)
     return tmp_path
 
@@ -94,3 +94,25 @@ def test_planner_csv_has_the_four_limits():
     text = (HERE / "rule.csv").read_text()
     for kind in export_planner.KIND_MAP.values():
         assert f",{kind},institute," in text
+
+
+def test_elective_bad_slot_and_type_fail(tmp_path):
+    p = copy(tmp_path)
+    edit(p, "open_elective.jsonl", lambda rows: [dict(rows[0], slot="Elective 1", course_type="OPEN")] + rows[1:])
+    errors, _ = check.check(here=p)
+    assert any("slot 'Elective 1'" in e for e in errors)
+    assert any("course_type 'OPEN'" in e for e in errors)
+
+
+def test_elective_duplicate_and_unknown_source_fail(tmp_path):
+    p = copy(tmp_path)
+    edit(p, "open_elective.jsonl", lambda rows: rows + [dict(rows[0], source="C-NOPE")])
+    errors, _ = check.check(here=p)
+    assert any("duplicate id" in e for e in errors)
+    assert any("C-NOPE" in e for e in errors)
+
+
+def test_elective_rows_wait_for_a_person():
+    errors, waiting = check.check(release=True)
+    assert any(w.startswith("elective ") for w in waiting)
+    assert any(e.startswith("DQ-06: elective ") for e in errors)
