@@ -80,6 +80,8 @@ def test_summary_preserves_zero_denominators_and_rejects_duplicate_rows():
         summarize([row, row])
     with pytest.raises(ValueError, match="missing arm scores: d"):
         summarize([{**row, "arms": {"c": row["arms"]["c"]}}])
+    with pytest.raises(ValueError, match="arm c, has invalid proof counts"):
+        summarize([{**row, "arms": {**row["arms"], "c": {"proofs": 1}}}])
 
 
 @pytest.fixture
@@ -157,7 +159,7 @@ def test_legacy_release_verdict_requires_all_792_rows(seed_zero_paired_rows):
     rows = [
         {
             "student": row["student"], "simulator": row["simulator"], "seed": seed, "weeks": row["weeks"],
-            "arms": {arm: {"proofs": 1} for arm in ("c", "d")},
+            "arms": {arm: {"proofs": 1, "false_proofs": 0} for arm in ("c", "d")},
         }
         for seed in (0, 1, 2)
         for row in seed_zero_paired_rows

@@ -304,7 +304,7 @@ def _group_metrics(group, arm, *, paired):
         ("events", "eligible_evidence", "proofs", "false_proofs", "checks_on_proven_topics", "unscored_proofs"),
         0,
     ))
-    scored = [row for row in group if "blocked" not in row] if paired else group
+    scored = [row for row in group if "blocked" not in row]
     for row in scored:
         counts.update(row.get("arms", {}).get(arm, {}))
     proofs = counts["proofs"]
@@ -365,6 +365,11 @@ def summarize(rows):
             if missing:
                 mode = "Paired replay" if paired else "Replay"
                 raise ValueError(f"{mode} {identity} is missing arm scores: {', '.join(missing)}")
+            for arm in arms:
+                total = scores[arm].get("proofs")
+                false = scores[arm].get("false_proofs")
+                if type(total) is not int or type(false) is not int or not 0 <= false <= total:
+                    raise ValueError(f"Replay {identity}, arm {arm}, has invalid proof counts.")
         seen.add(identity)
         groups[identity[:2]].append(row)
     results = [
