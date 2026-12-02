@@ -18,8 +18,8 @@ step() {  # step <name> <cmd...>
 # 0. the db must be reachable, otherwise DB tests skip and "green" lies
 scripts/test-db.sh status >/dev/null 2>&1 || { echo "RED: test db not reachable (scripts/test-db.sh up)"; exit 2; }
 
-# 1. pytest. TODO: confirm the path set (prototype/api/tests + engine + bank + evals/tests?)
-"$PY" -m pytest -q -rs -p no:cacheprovider prototype/api/tests >"$LOG/pytest.log" 2>&1 || fails+=(pytest)
+# 1. pytest with the test db. PYTEST_ARGS narrows it for a quick try (the full suite takes over an hour)
+"$PY" -m pytest -q -rs -p no:cacheprovider ${PYTEST_ARGS:-prototype/api/tests} >"$LOG/pytest.log" 2>&1 || fails+=(pytest)
 skips=$(grep -Eo '[0-9]+ skipped' "$LOG/pytest.log" | grep -Eo '[0-9]+' || echo 0); skips=${skips:-0}
 # DB tests must run: any "Postgres not running" skip is a failure
 grep -q "Postgres not running" "$LOG/pytest.log" && fails+=(pytest-db-skipped)
@@ -28,16 +28,15 @@ grep -q "Postgres not running" "$LOG/pytest.log" && fails+=(pytest-db-skipped)
 step behaviour "$PY" -m evals.behaviour
 step journey   "$PY" -m evals.journey
 
-# 3. egress test (also inside step 1; run alone so a failure is named)
+# 3. egress DB test, run alone so a failure is named
 step egress "$PY" -m pytest -q -p no:cacheprovider prototype/api/tests/test_egress.py
 
-# 4. Adobe suite, all eight cases, blocked counts as a failure
-step adobe "$PY" -m evals.adobe --require-all
+# 4. Slots for suites that do not exist yet. NOT_BUILT is never a pass and never a skip: the line stays RED until each lands.
+slot() { echo "NOT_BUILT $1" >&2; fails+=("$1:NOT_BUILT"); }
+slot adobe-suite      # T140: replace with: step adobe "$PY" -m evals.adobe --require-all
+slot egress-ui        # T112b: replace with the browser egress test
 
-# TODO: evals.memory and evals.routing (PLAN B-1.7 lists them); not in the T111 brief, tech lead to say
-# TODO: check no *.sqlite file appeared (PLAN B-1.7)
-# TODO: pass/skip counts per step in the line; skip budget (fail if skips rise above a recorded number)
-# TODO: anonymity-check.sh and the CI egress test once they exist
+# TODO later: evals.memory and evals.routing (PLAN B-1.7), no *.sqlite check, per-step counts, skip budget
 
 if [ ${#fails[@]} -eq 0 ]; then echo "GREEN: pytest, behaviour, journey, egress, adobe all pass ($skips skipped)"; exit 0
 else echo "RED: ${fails[*]} ($skips skipped)"; exit 1; fi
