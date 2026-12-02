@@ -61,7 +61,7 @@ def gaussian_mean(rng, level):
     checked = sum(Fraction(value, len(values)) for value in values)
     return _case(
         f"Independent observations from a Gaussian with unknown mean are {values}; variance is known. "
-        "What is the maximum-likelihood estimate of the mean? Give a decimal to 4 places.",
+        "What is the maximum-likelihood estimate of the mean?",
         result, checked, "Gaussian mean MLE by arithmetic mean",
         f"The Gaussian mean MLE is the sample mean: sum {sum(values)} divided by {len(values)} observations.",
         "For known Gaussian variance, maximize the likelihood by averaging the observations.",
@@ -78,7 +78,7 @@ def gaussian_variance(rng, level):
     checked = Fraction(sum(value * value for value in values), len(values)) - mean * mean
     return _case(
         f"Gaussian observations with unknown mean and variance are {values}. "
-        "What is the maximum-likelihood variance estimate? Give a decimal to 4 places.",
+        "What is the maximum-likelihood variance estimate?",
         result, checked, "Gaussian variance MLE using centered squared deviations",
         f"The MLE divides squared deviations from mean {mean} by n={len(values)} (not n-1).",
         "For the maximum-likelihood variance, use the fitted sample mean and divide by n.",
@@ -100,8 +100,7 @@ def series_exponential(rng, level):
         result += term
     checked = sum((Fraction(x ** k, __import__("math").factorial(k)) for k in range(terms)), Fraction())
     return _case(
-        f"Using the power series for exp(x), what is the order-{terms - 1} partial sum at x={x}? "
-        "Give a decimal to 4 places.",
+        f"Using the power series for exp(x), what is the order-{terms - 1} partial sum at x={x}?",
         result, checked, "exponential power series recurrence",
         f"Start with term 1 and repeatedly multiply by x/k; sum the first {terms} terms.",
         "The exponential series is the sum of x^k/k! beginning with k=0.",
@@ -119,7 +118,7 @@ def series_geometric(rng, level):
     checked = (1 - x ** terms) / (1 - x)
     return _case(
         f"For the geometric power series 1 + x + x^2 + ..., what is the partial sum through "
-        f"degree {terms - 1} at x={x}? Give a decimal to 4 places.",
+        f"degree {terms - 1} at x={x}?",
         result, checked, "finite geometric power series sum",
         f"Add the {terms} terms from degree 0 through {terms - 1}.",
         "This is a finite geometric series with first term 1 and ratio x.",
@@ -140,7 +139,7 @@ def bernoulli_likelihood(rng, level):
         checked *= p if observation else 1 - p
     return _case(
         f"Binary data are {observations}, modeled as independent Bernoulli(p={p}). "
-        "What is the probability of this ordered data sequence? Give a decimal to 4 places.",
+        "What is the probability of this ordered data sequence?",
         result, checked, "Bernoulli sequence likelihood from success and failure counts",
         f"There are {successes} successes and {len(observations) - successes} failures.",
         "Multiply p once for each 1 and 1-p once for each 0.",
@@ -163,8 +162,7 @@ def noise_probability(rng, level):
     )
     return _case(
         f"Independent binary noise bits flip with probability {p}. For a specified sequence of "
-        f"{len(sequence)} bits containing exactly {flips} flips, what is the probability of that sequence? "
-        "Give a decimal to 4 places.",
+        f"{len(sequence)} bits containing exactly {flips} flips, what is the probability of that sequence?",
         result, checked, "independent binary noise sequence probability",
         f"The specified sequence has {flips} flips and {flips + 1} non-flips.",
         "For one specified sequence, multiply the flip and non-flip probabilities for its positions.",
@@ -193,8 +191,7 @@ def bayes_joint(rng, level):
     )
     return _case(
         f"In a two-node Bayesian network A -> B, P(A=1)={p_root}, P(B=1|A=0)={cond[0]}, "
-        f"and P(B=1|A=1)={cond[1]}. What is P(A={root_value}, B={child_value})? "
-        "Give a decimal to 4 places.",
+        f"and P(B=1|A=1)={cond[1]}. What is P(A={root_value}, B={child_value})?",
         result, checked, "Bayesian network joint factorization",
         "The joint probability is P(A) multiplied by P(B|A).",
         "Select the probability for the stated value of A, then the conditional probability for B.",
@@ -212,7 +209,7 @@ def bayes_marginal(rng, level):
     )
     return _case(
         f"A binary Bayesian network has P(A=1)={p_root}, P(B=1|A=0)={cond[0]}, and "
-        f"P(B=1|A=1)={cond[1]}. What is the marginal probability P(B=1)? Give a decimal to 4 places.",
+        f"P(B=1|A=1)={cond[1]}. What is the marginal probability P(B=1)?",
         result, checked, "Bayesian network marginal by total probability",
         "Marginalize A by summing the two mutually exclusive cases for A.",
         "Weight each conditional probability by the probability of its parent assignment.",
@@ -229,7 +226,7 @@ def phase_readout(rng, level):
     checked = Fraction(int(phase * (2 ** bits)), 2 ** bits)
     return _case(
         f"An ideal quantum phase estimation circuit uses {bits} readout qubits and returns bit pattern "
-        f"{numerator:0{bits}b}. What phase fraction in [0,1) does this pattern encode? Give a decimal to 4 places.",
+        f"{numerator:0{bits}b}. What phase fraction in [0,1) does this pattern encode?",
         result, checked, "binary phase readout conversion",
         f"Interpret the bit pattern as integer {numerator}; divide by 2^{bits}.",
         "The readout bits encode an integer m corresponding to phase m/2^t.",
@@ -245,7 +242,7 @@ def phase_resolution(rng, level):
     checked = min(b - a for a, b in zip(grid, grid[1:]))
     return _case(
         f"An ideal phase estimation circuit uses {bits} readout qubits. What is the spacing between "
-        "adjacent exactly representable phase values? Give a decimal to 4 places.",
+        "adjacent exactly representable phase values?",
         result, checked, "enumerated adjacent phase-grid spacing",
         f"There are 2^{bits} evenly spaced phase outcomes over an interval of length 1.",
         "The readout grid has 2^t equally spaced values.",
@@ -305,8 +302,7 @@ def decision_risk(rng, level):
     )
     return _case(
         f"A binary state is 1 with probability {p}. Action 0 has loss {loss0} only when the state is 1; "
-        f"action 1 has loss {loss1} only when the state is 0. What is the minimum expected loss? "
-        "Give a decimal to 4 places.",
+        f"action 1 has loss {loss1} only when the state is 0. What is the minimum expected loss?",
         result, checked, "Bayes risk by comparing action expected losses",
         f"Action 0 risk is p*{loss0}; action 1 risk is (1-p)*{loss1}.",
         "Compute expected loss separately for each available action.",
@@ -332,7 +328,7 @@ def decision_enumeration(rng, level):
     checked = min(enumerated)
     return _case(
         f"A binary state has P(state=1)={p}. Two actions have losses (state 0, state 1): "
-        f"{losses}. What is the minimum Bayes risk? Give a decimal to 4 places.",
+        f"{losses}. What is the minimum Bayes risk?",
         result, checked, "enumerated expected losses over state outcomes",
         "For each action, weight its two state-specific losses by the state probabilities.",
         "Expected loss is the probability-weighted sum across possible states.",
