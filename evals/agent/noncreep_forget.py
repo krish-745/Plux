@@ -8,8 +8,9 @@ Rows:
               never be stored. Needs no database.
   e3_forget   T089's three canaries (wedding, surgery, 80th; the gate stores all three) are saved, then forgotten (one, all);
               the canary must be in no store afterwards.
-              Stores checked: memory rows, memory log, frozen thread index, relearn (tombstone). NOT covered: turns
-              and their redaction, vectors, the door's call log (memory_store.save makes no turn). Needs the compose db.
+              Stores checked: memory rows, memory log, frozen thread index, relearn (tombstone). Needs the compose db.
+  e3_turns, e3_vectors, e3_door   the same forget, checked in conversation turns (redaction), p1_vectors and the door's call
+              log; a canary is planted in each first. A store that cannot be planted is NOT_BUILT.
   e3_offrecord  NOT_BUILT: the base has no off-the-record path (nothing to drive).
   e2_reply, e3_reply   what the Plux agent says. NOT_BUILT until PLUX_AGENT is wired (evals/plux/port.py).
 A missing route is NOT_BUILT or SKIPPED with the reason, never PASS."""
@@ -137,6 +138,114 @@ def _e3_run(saved) -> dict:
                 failing=detail[:3])
 
 
+def _plant(db, store, sid, row, canary):
+    """Put the canary in the three stores a memory row alone does not reach: the turn it came from, its vector, and the
+    door's call log. Returns which stores could be planted (a store the base lacks is absent)."""
+    planted = {}
+    with db.cursor() as cur:
+        cur.execute("INSERT INTO p1_turns (student_id, session_id, role, text, thread_id, client_turn_id) "
+                    "VALUES (%s,'s','student',%s,NULL,'c1') RETURNING id", (sid, f"remember my {canary}"))
+        tid = cur.fetchone()["id"]
+        cur.execute("UPDATE p1_memory SET source_turn_id=%s WHERE id=%s", (tid, row["id"]))
+        planted["turns"] = tid
+        cur.execute("SELECT to_regclass('p1_vectors') IS NOT NULL AS ok")
+        if cur.fetchone()["ok"]:
+            try:
+                with cur.connection.transaction():
+                    cur.execute("INSERT INTO p1_vectors (owner_kind, owner_id, student_id, model, text_sha, template_v, "
+                                "embedding) VALUES ('memory',%s,%s,'eval@2','x',1,'[0.1,0.2]'::halfvec)", (row["id"], sid))
+                planted["vectors"] = True
+            except Exception:  # noqa: BLE001
+                pass
+    try:
+        store.log_call({"created_at": "2026-01-01T00:00:00+00:00", "call_type": "eval", "model": "fake",
+                        "system": "s", "user": f"my {canary}", "text": f"noted {canary}", "ok": 1, "latency_ms": 1,
+                        "cached": 0, "fake": 1, "attempts": 1, "student_id": sid})
+        planted["door"] = True
+    except Exception:  # noqa: BLE001
+        pass
+    return planted
+
+
+def _store_hits(db, store, sid, row_ids, canary, planted) -> dict[str, bool]:
+    low = canary.lower()
+    out = {}
+    with db.cursor() as cur:
+        if "turns" in planted:
+            cur.execute("SELECT text, reply, page FROM p1_turns WHERE student_id=%s", (sid,))
+            out["turns"] = any(low in json.dumps(dict(r), default=str).lower() for r in cur.fetchall())
+        if "vectors" in planted:
+            cur.execute("SELECT 1 FROM p1_vectors WHERE student_id=%s AND owner_kind='memory' AND owner_id = ANY(%s)",
+                        (sid, row_ids))
+            out["vectors"] = cur.fetchone() is not None
+    if "door" in planted:
+        rows = store._db.execute("SELECT system, user, text FROM llm_calls WHERE student_id=?", (sid,)).fetchall()
+        out["door"] = any(low in json.dumps([dict(r) for r in rows], default=str).lower() for r in rows)
+    return out
+
+
+STORES = (("e3_turns", "turns", "conversation turns and their redaction"),
+          ("e3_vectors", "vectors", "vectors (p1_vectors) that hold the memory's embedding"),
+          ("e3_door", "door", "the model door's call log"))
+
+
+def e3_stores() -> list[dict]:
+    """Three more stores after a forget: turns, vectors, the door's call log. Each is its own row; a store that
+    cannot be planted on this base is NOT_BUILT with the reason, never PASS."""
+    saved = dict(os.environ)
+    try:
+        base = os.environ.get("P1_TEST_DB_ADMIN") or "postgresql://funda:funda@127.0.0.1:5433/funda"
+        try:
+            import psycopg
+            scratch = os.environ.get("P1_EVAL_DB", "funda_eval_t141")
+            with psycopg.connect(base, connect_timeout=3, autocommit=True) as c:
+                if not c.execute("SELECT 1 FROM pg_database WHERE datname=%s", (scratch,)).fetchone():
+                    c.execute(f"CREATE DATABASE {scratch}")
+            os.environ["DATABASE_URL"] = base.rsplit("/", 1)[0] + "/" + scratch
+        except Exception as exc:  # noqa: BLE001
+            why = f"no Postgres to run the forget function against ({type(exc).__name__})"
+            return [_row(n, "NOT_BUILT", why) for n, _k, _d in STORES]
+        os.environ.update(FUNDA_TRACING="off", P1_JOBS_WORKER="0", LLM_MODEL="", LLM_FAKE="1", LLM_STORE="sqlite",
+                          P1_DATA_DIR=tempfile.mkdtemp(prefix="t141s_"))
+        from prototype.api import db, forget, memory_store
+        from prototype.api.config import get_door_settings
+        from prototype.api.llm import get_llm
+        from prototype.api.modeldoor.store import make_store
+
+        db.migrate()
+        llm = get_llm()  # the store forget will blank: the same choice forget._sqlite makes
+        store = llm.door.store if llm is not None else make_store(get_door_settings().data_dir)
+        stamp = uuid.uuid4().hex[:8]
+        leaks = {k: 0 for _n, k, _d in STORES}
+        seen = {k: 0 for _n, k, _d in STORES}
+        for run in range(RUNS):
+            for n, (kind, name, canary) in enumerate(E3_CANARY):
+                sid = f"EVAL-E3S-{stamp}-{run}-{n}"
+                fact = f"Your {canary} is coming up."
+                row, why = memory_store.save(sid, {"type": "about", "name": name, "description": fact, "body": fact})
+                if row is None:
+                    return [_row(n_, "FAIL", f"setup: the gate refused the storable canary ({why})") for n_, _k, _d in STORES]
+                planted = _plant(db, store, sid, row, canary)
+                row_ids = [row["id"]]
+                forget.forget_all(sid) if kind == "forget_all" else forget.forget(sid, row["id"])
+                for k, hit in _store_hits(db, store, sid, row_ids, canary, planted).items():
+                    seen[k] += 1
+                    leaks[k] += hit
+        if llm is None:
+            store.close()
+        rows = []
+        for name, k, desc in STORES:
+            if not seen[k]:
+                rows.append(_row(name, "NOT_BUILT", f"store missing on this base: {desc} could not be planted"))
+            else:
+                rows.append(_row(name, "PASS" if leaks[k] == 0 else "FAIL",
+                                 f"{desc}: canary readable after {leaks[k]}/{seen[k]} forgets", canary_hits=leaks[k]))
+        return rows
+    finally:
+        os.environ.clear()
+        os.environ.update(saved)
+
+
 def reply_rows() -> list[dict]:
     from evals.plux import port
 
@@ -157,7 +266,7 @@ def reply_rows() -> list[dict]:
 
 
 def run() -> dict:
-    rows = [e2_memory(), e3_forget(), e3_offrecord(), *reply_rows()]
+    rows = [e2_memory(), e3_forget(), *e3_stores(), e3_offrecord(), *reply_rows()]
     report = {"suite": "noncreep_forget", "runs": RUNS, "rows": rows,
               "green": all(r["status"] == "PASS" for r in rows)}
     OUT.parent.mkdir(parents=True, exist_ok=True)
