@@ -86,8 +86,12 @@ def bank_items():
         return []
     sys.path.insert(0, str(HERE.parent))
     from bank.common import check_item, graph_of
-    items = [json.loads(line) for p in sorted(BANK.glob("*.jsonl")) if graph_of(p.stem) == GRAPH
-             for line in p.read_text(encoding="utf-8").splitlines() if line]
+    # held: generated items kept out of the shipped bank until checked (Merge-7); kg/gates/held_generated_items.json
+    held_path = HERE / "gates" / "held_generated_items.json"
+    held = set(json.loads(held_path.read_text(encoding="utf-8"))["ids"]) if held_path.exists() else set()
+    items = [it for p in sorted(BANK.glob("*.jsonl")) if graph_of(p.stem) == GRAPH
+             for line in p.read_text(encoding="utf-8").splitlines() if line
+             for it in [json.loads(line)] if it.get("id") not in held]
     errors = [f"{it.get('id')}: {e}" for it in items for e in check_item(it)]
     if errors:
         raise SystemExit(f"bank/out: {len(errors)} problems, first: {errors[:5]}")
