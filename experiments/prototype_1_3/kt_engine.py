@@ -78,9 +78,34 @@ def _gates(s: SkillKTState, calib: Calibration) -> SkillKTState:
             and s.consecutive_misses == 0
             and sigmoid(s.elo_theta) >= settings.ELO_PROVEN
         )
+    elif settings.ACTIVE["proof_rule"] == "confident_elo":
+        # Lab: two passes on different items, the latest not a miss, and we are sure enough the score is high.
+        # A steady student gets there in fewer answers; a right-wrong-right student needs more.
+        s.proficiency_demonstrated = (
+            len(s.passed_items) >= 2
+            and s.consecutive_misses == 0
+            and confident_low(s) >= settings.CONF_BAR
+        )
     else:
         s.proficiency_demonstrated = s.routine_unlocked and s.lcb_25 >= GATE_LCB
     return s
+
+
+def confident_low(s: SkillKTState) -> float:
+    """The lower edge of the band around P(right on a typical question), at CONF_Z."""
+    return sigmoid(s.elo_theta - settings.CONF_Z * math.sqrt(max(s.elo_var, 0.0)))
+
+
+def confident_update(theta: float, var: float, y: float, d_i: float, dt_days: float) -> tuple[float, float]:
+    """One Bayesian step for a logistic score with a normal belief (the Laplace step, Glicko without its g factor).
+
+    The uncertainty first grows with the days since the last answer, then shrinks by the answer's information
+    p(1-p). The score moves by var * (y - p): big moves while we know little, small ones once we are sure.
+    y is the effective result in [0, 1], so a hinted pass (a lower y) moves it less."""
+    var = var + settings.CONF_DRIFT_PER_DAY * max(0.0, dt_days)
+    p = sigmoid(theta + d_i)
+    var = 1.0 / (1.0 / var + p * (1.0 - p))
+    return theta + var * (y - p), var
 
 
 def finish(
@@ -106,6 +131,12 @@ def finish(
                     s.proof_passed_questions.append(proof.question_id)
                     if item_id:
                         s.passed_items.append(item_id)
+    elif settings.ACTIVE["proof_rule"] == "confident_elo":
+        s.elo_theta, s.elo_var = confident_update(
+            prev.elo_theta, prev.elo_var, y_eff, d_i, t_days - prev.last_timestamp_days
+        )
+        if right and item_id and item_id not in s.passed_items:
+            s.passed_items.append(item_id)
     else:
         s.elo_theta += settings.ELO_K * (y_eff - sigmoid(prev.elo_theta + d_i))
         if right and item_id and item_id not in s.passed_items:
@@ -127,6 +158,7 @@ def finish(
         else:
             s.proficiency_demonstrated = False
             s.elo_theta, s.passed_items, s.run = 0.0, [], 0
+            s.elo_var = settings.CONF_PRIOR_VAR
             s.review_k, s.next_review_day = 0, None
         return s
     if ladder:
