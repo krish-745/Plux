@@ -390,6 +390,13 @@ def comparison_bundle(rows, profiles):
             raise ValueError(f"Unexpected or duplicate T144 replay: {identity}")
         if row.get("visible_fixture_sha256") != fixture_hashes[student]:
             raise ValueError(f"T144 visible fixture digest differs: {identity}")
+        sidecar_sha = row.get("trace_sidecar_sha256")
+        sidecar_name = row.get("trace_sidecar_file")
+        if ("trace_sidecar_sha256" in row or "trace_sidecar_file" in row) and (
+            not _digest(sidecar_sha, 64) or not isinstance(sidecar_name, str)
+            or not re.fullmatch(r"[0-9a-f]{64}\.jsonl\.gz", sidecar_name)
+        ):
+            raise ValueError(f"Invalid T144 trace sidecar receipt: {identity}")
         if "blocked" not in row:
             scores = row["arms"]
             if (not set(ORIGINAL_ARMS) <= scores.keys() <= set(ARMS)
@@ -413,8 +420,11 @@ def comparison_bundle(rows, profiles):
                 raise ValueError(f"Missing T144 plan verification: {identity}")
             if not _digest(row.get("trace_sha256"), 64):
                 raise ValueError(f"Invalid T144 trace hash: {identity}")
-            pool_hashes.append({"simulator": simulator, "seed": seed, "student": student,
-                                "trace_sha256": row["trace_sha256"]})
+            trace_receipt = {"simulator": simulator, "seed": seed, "student": student,
+                             "trace_sha256": row["trace_sha256"]}
+            if sidecar_name is not None:
+                trace_receipt.update(trace_sidecar_sha256=sidecar_sha, trace_sidecar_file=sidecar_name)
+            pool_hashes.append(trace_receipt)
         seen.add(identity)
         groups[simulator, seed].append(row)
     required_cells = {(sim, seed) for sim in SIMULATORS for seed in SEEDS}

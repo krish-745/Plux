@@ -20,6 +20,7 @@ from unittest.mock import patch
 import yaml
 
 from evals import proof_quality_t144 as t144
+from evals.proof_quality_trace import write_trace_sidecar
 from evals.metamorphic.run import (
     _clone_student,
     _drop_student,
@@ -154,7 +155,7 @@ class HalfRepeatProofs:
 class FirstProofs:
     """Observe persisted evidence in order and count a topic's first proof once."""
 
-    def __init__(self, store, compare_repeat_weight=False, *, compare_t144=False):
+    def __init__(self, store, compare_repeat_weight=False, *, compare_t144=False, trace_records=None):
         self.append = store.append_event
         self.answers = deque()
         self.checks = Counter()
@@ -168,6 +169,9 @@ class FirstProofs:
         self.attempted, self.eligible_topics = set(), set()
         self.expected_pool_items = 0
         self.trace = hashlib.sha256() if compare_t144 else None
+        self.trace_records = trace_records
+        if trace_records is not None:
+            trace_records.append({"type": "calibration", "calibration": store.calib.model_dump(mode="json")})
 
     def record(self, event):
         item_id, truth_at_transition = self.answers.popleft()
@@ -179,8 +183,12 @@ class FirstProofs:
         if recorded.signal_type == "diagnostic_quiz":
             self.checks[recorded.node_id] += 1
         self.eligible += bool(recorded.proof and recorded.proof.eligible)
-        if not previous.proficiency_demonstrated and current.proficiency_demonstrated:
-            self.first.setdefault(recorded.node_id, (truth_at_transition, self.checks[recorded.node_id]))
+        first_reference_proof = (
+            not previous.proficiency_demonstrated and current.proficiency_demonstrated
+            and recorded.node_id not in self.first
+        )
+        if first_reference_proof:
+            self.first[recorded.node_id] = (truth_at_transition, self.checks[recorded.node_id])
         if self.candidate is not None:
             self.candidate.record(recorded, previous, truth_at_transition, self.checks[recorded.node_id])
         if self.gates is not None:
@@ -197,6 +205,15 @@ class FirstProofs:
                 recorded.proof.model_dump(), truth_at_transition,
             )
             self.trace.update((json.dumps(("answer", trace_row), sort_keys=True) + "\n").encode())
+            if self.trace_records is not None:
+                self.trace_records.append({
+                    "type": "answer",
+                    "event": recorded.model_dump(mode="json", exclude={"student_id", "event_id"}),
+                    "simulated_mastery": truth_at_transition,
+                    "diagnostic_checks": self.checks[recorded.node_id],
+                    "d019_proven": bool(current.proficiency_demonstrated),
+                    "d019_first_proof": first_reference_proof,
+                })
         return recorded, previous, current
 
     def result(self):
@@ -224,6 +241,8 @@ class FirstProofs:
             ids = [row["item"]["id"] for row in graded]
             self.expected_pool_items += len(ids)
             self.trace.update((json.dumps(("pool", ids)) + "\n").encode())
+            if self.trace_records is not None:
+                self.trace_records.append({"type": "pool", "item_ids": ids})
 
 
 def graded_block(w, sid, block, student, observer):
@@ -254,13 +273,15 @@ def graded_block(w, sid, block, student, observer):
     return graded, truth_after
 
 
-def replay(w, engine2, sid, truth, seed, simulator, weeks, *, compare_repeat_weight=False, compare_t144=False):
+def replay(w, engine2, sid, truth, seed, simulator, weeks, *, compare_repeat_weight=False, compare_t144=False,
+           trace_records=None):
     from experiments.prototype_1_3 import verify
 
     learner = _clone_student(w, sid, "proofeval")
     try:
         student = make_student(w, truth, seed, simulator)
-        observer = FirstProofs(w.store, compare_repeat_weight, compare_t144=compare_t144)
+        observer = FirstProofs(w.store, compare_repeat_weight, compare_t144=compare_t144,
+                               trace_records=trace_records)
         shadow = None if compare_repeat_weight or compare_t144 else ShadowProofs(engine2, student)
         invalid = 0
         # The cloned plan was issued at the source learner's clock.
@@ -308,7 +329,7 @@ def replay(w, engine2, sid, truth, seed, simulator, weeks, *, compare_repeat_wei
 
 
 def dev_rows(w, engine2, profiles, seeds, weeks, *, compare_repeat_weight=False, registration=None,
-             fixture_hashes=None):
+             fixture_hashes=None, trace_dir=None):
     from experiments.prototype_1_3.macro import PlanningTimeout, RulesInfeasible
     from experiments.prototype_1_3.orchestrator import PlanInvalid
 
@@ -334,12 +355,16 @@ def dev_rows(w, engine2, profiles, seeds, weeks, *, compare_repeat_weight=False,
                 if registration is not None:
                     row.update(registration)
                     row["visible_fixture_sha256"] = visible_sha
+                records = [] if trace_dir is not None else None
                 if reason is not None:
-                    yield {**row, "blocked": reason}
+                    row["blocked"] = reason
                 else:
-                    yield {**row, **replay(w, engine2, sid, truth, seed, simulator, weeks,
-                                           compare_repeat_weight=compare_repeat_weight,
-                                           compare_t144=registration is not None)}
+                    row.update(replay(w, engine2, sid, truth, seed, simulator, weeks,
+                                      compare_repeat_weight=compare_repeat_weight,
+                                      compare_t144=registration is not None, trace_records=records))
+                if trace_dir is not None:
+                    row.update(write_trace_sidecar(trace_dir, row, records))
+                yield row
 
 
 def _group_metrics(group, arm, *, paired):
@@ -474,7 +499,10 @@ def main(argv=None):
     modes.add_argument("--compare-t144", action="store_true", help="Replay the registered T144 shadow arms.")
     parser.add_argument("--bank-revision", help="Expected loaded question bank revision for T144 (e.g. v37).")
     parser.add_argument("--comparison-out", type=Path, help="Write the T144 comparison JSON instead of replay JSONL.")
+    parser.add_argument("--trace-dir", type=Path, help="Write one compressed evidence sidecar per T144 replay.")
     args = parser.parse_args(argv)
+    if args.trace_dir is not None and (not args.compare_t144 or args.report):
+        parser.error("--trace-dir requires a --compare-t144 replay.")
     if args.comparison_out and not (args.compare_t144 or args.report):
         parser.error("--comparison-out requires --compare-t144 or --report.")
     if args.report:
@@ -523,7 +551,7 @@ def main(argv=None):
                 "visible_roster_sha256": roster_sha,
             }
             rows = dev_rows(w, None, selected, args.seeds, args.weeks, registration=registration,
-                            fixture_hashes=fixture_hashes)
+                            fixture_hashes=fixture_hashes, trace_dir=args.trace_dir)
             if args.comparison_out:
                 return _write_report(t144.comparison_bundle(list(rows), profiles), args.comparison_out)
             else:

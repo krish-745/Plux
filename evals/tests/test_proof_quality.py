@@ -7,6 +7,7 @@ import pytest
 
 from evals import proof_quality_t144 as t144
 from evals.proof_quality import HALF_REPEAT_ARM, ROOT, FirstProofs, _verdict, _write_report, summarize
+from evals.proof_quality_trace import read_trace_sidecar, write_trace_sidecar
 
 
 def test_repeat_weight_applies_only_to_eligible_previously_answered_canonical_items():
@@ -220,7 +221,7 @@ def test_final_verifier_uses_the_saved_plan_snapshot(monkeypatch):
     assert result["final_verifier_violations"] == []
 
 
-def test_registered_shadows_share_sqlite_practice_trace_and_ignore_grade_priors(monkeypatch):
+def test_registered_shadows_share_sqlite_practice_trace_and_ignore_grade_priors(monkeypatch, tmp_path):
     from experiments.prototype_1_3 import settings
     from experiments.prototype_1_3.event_store import Store
     from experiments.prototype_1_3.schemas import AssessmentProof, Calibration, EvidenceEvent, StudentProfile
@@ -234,13 +235,15 @@ def test_registered_shadows_share_sqlite_practice_trace_and_ignore_grade_priors(
                                          completed_courses={"synthetic": 0.99}))
         assert store.state(student, topic).module_completed
         assert not store.state(student, topic).proficiency_demonstrated
-        observer = FirstProofs(store, compare_t144=True)
+        records = []
+        observer = FirstProofs(store, compare_t144=True, trace_records=records)
         for day in range(12):
             question = f"q{day % 3}"
             item = f"quiz_{question}__{topic}"
             event = EvidenceEvent(
                 event_id=0, student_id=student, node_id=topic, item_id=item, timestamp_days=3 * day,
                 signal_type="diagnostic_quiz", raw_score=100, attempts=1, time_spent_mins=1,
+                assessment_weight=12,
                 proof=AssessmentProof(question_id=question, trust="machine-checked", eligible=True,
                                       strong=day < 3, unseen=day < 3),
             )
@@ -255,8 +258,33 @@ def test_registered_shadows_share_sqlite_practice_trace_and_ignore_grade_priors(
             assert result["arms"][arm]["retained_genuine_proofs"] == 1
             assert result["arms"][arm]["attempted_topics"] == 1
         assert len(result["trace_sha256"]) == 64
+        row = {"student": student, "seed": 0, "simulator": "sim1", "weeks": 1, **result}
+        receipt = write_trace_sidecar(tmp_path, row, records)
+        assert receipt == write_trace_sidecar(tmp_path, row, records)
+        trace = read_trace_sidecar(tmp_path, {**row, **receipt})
+        assert [record["type"] for record in trace] == ["replay", "calibration"] + ["pool", "answer"] * 12
+        assert trace[1]["calibration"] == store.calib.model_dump(mode="json")
+        answers = trace[3::2]
+        assert [answer["event"]["timestamp_days"] for answer in answers] == list(range(0, 36, 3))
+        first_proof, = [answer for answer in answers if answer["d019_first_proof"]]
+        assert first_proof["d019_proven"] and first_proof["simulated_mastery"] == 0.90
+        assert first_proof["diagnostic_checks"] == observer.first[topic][1]
+        event = answers[0]["event"]
+        assert event == store.events(student)[0].model_dump(mode="json", exclude={"student_id", "event_id"})
+        (tmp_path / receipt["trace_sidecar_file"]).write_bytes(b"wrong evidence")
+        with pytest.raises(ValueError, match="SHA-256"):
+            read_trace_sidecar(tmp_path, {**row, **receipt})
+        with pytest.raises(ValueError, match="different evidence"):
+            write_trace_sidecar(tmp_path, row, records)
     finally:
         store.db.close()
+
+
+def test_blocked_replay_trace_contains_no_answers(tmp_path):
+    row = {"student": "fixture", "seed": 2, "simulator": "sim1b", "weeks": 8, "blocked": "no plan"}
+    row.update(write_trace_sidecar(tmp_path, row, []))
+    header, = read_trace_sidecar(tmp_path, row)
+    assert header["blocked"] is True
 
 
 def test_shadow_gates_require_eligible_unhinted_passes_and_distinct_canonical_questions():
