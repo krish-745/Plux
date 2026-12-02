@@ -391,46 +391,54 @@ def load(conn, data, sources, reset=False, *, commit=True):
 # already has other rows (stream 3). documents rows leave out dev_path and course_raw (raw paths and codes).
 SEED = HERE.parent / "seed_data" / "kg"
 SEED_ORDER = ("common", "cs", "me", "econ", "founder", "design")
+# Sort text keys bytewise in every export, regardless of the database's locale.
 SEED_TABLES = [  # (table, export query, columns on import); order respects the foreign keys
     ("documents", "SELECT sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"
                   " FROM documents WHERE id IN (SELECT document_id FROM kg_notes WHERE id IN {own}"
                   " UNION SELECT document_id FROM kg_question_sources WHERE question_id IN {own}"
                   " UNION SELECT document_id FROM kg_resources WHERE id IN {own})"
-                  " ORDER BY sha256",
+                  ' ORDER BY sha256 COLLATE "C"',
      "sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"),
     ("kg_nodes", "SELECT id, kind, origin, graph FROM kg_nodes WHERE graph = '{g}'"
-                 " AND origin IS DISTINCT FROM 'upload' ORDER BY id", "id, kind, origin, graph"),
+                 ' AND origin IS DISTINCT FROM \'upload\' ORDER BY id COLLATE "C"', "id, kind, origin, graph"),
     ("kg_courses", "SELECT id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence, ltpc, summer"
-                   " FROM kg_courses WHERE id IN {own} ORDER BY id",
+                   ' FROM kg_courses WHERE id IN {own} ORDER BY id COLLATE "C"',
      "id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence, ltpc, summer"),
-    ("kg_programme_slots", "SELECT programme, slot, course_id, graph FROM kg_programme_slots WHERE graph = '{g}' ORDER BY 1, 2, 3",
+    ("kg_programme_slots", "SELECT programme, slot, course_id, graph FROM kg_programme_slots WHERE graph = '{g}'"
+                           ' ORDER BY programme COLLATE "C", slot COLLATE "C", course_id COLLATE "C"',
      "programme, slot, course_id, graph"),
-    ("kg_topics", "SELECT id, kind, name FROM kg_topics WHERE id IN {own} ORDER BY id", "id, kind, name"),
-    ("kg_skills", "SELECT id, name, aliases, course_id, source FROM kg_skills WHERE id IN {own} ORDER BY id",
+    ("kg_topics", 'SELECT id, kind, name FROM kg_topics WHERE id IN {own} ORDER BY id COLLATE "C"', "id, kind, name"),
+    ("kg_skills", 'SELECT id, name, aliases, course_id, source FROM kg_skills WHERE id IN {own} ORDER BY id COLLATE "C"',
      "id, name, aliases, course_id, source"),
-    ("kg_goals", "SELECT id, name FROM kg_goals WHERE id IN {own} ORDER BY id", "id, name"),
+    ("kg_goals", 'SELECT id, name FROM kg_goals WHERE id IN {own} ORDER BY id COLLATE "C"', "id, name"),
     ("kg_questions", "SELECT id, kind, source, format, question_text, difficulty, stem_id FROM kg_questions"
-                     " WHERE id IN {own} ORDER BY kind DESC, id",  # stems first: questions point at them
+                     ' WHERE id IN {own} ORDER BY kind COLLATE "C" DESC, id COLLATE "C"',  # stems first
      "id, kind, source, format, question_text, difficulty, stem_id"),
     ("kg_question_sources", "SELECT s.question_id, d.sha256, s.exam, s.year, s.number, s.marks, s.paper_marks"
-                            " FROM kg_question_sources s JOIN documents d ON d.id = s.document_id WHERE s.question_id IN {own} ORDER BY 1",
+                            " FROM kg_question_sources s JOIN documents d ON d.id = s.document_id"
+                            ' WHERE s.question_id IN {own} ORDER BY s.question_id COLLATE "C"',
      "question_id, sha256, exam, year, number, marks, paper_marks"),
-    ("kg_answers", "SELECT question_id, options, answer, solution FROM kg_answers WHERE question_id IN {own} ORDER BY 1",
+    ("kg_answers", "SELECT question_id, options, answer, solution FROM kg_answers"
+                   ' WHERE question_id IN {own} ORDER BY question_id COLLATE "C"',
      "question_id, options, answer, solution"),
     ("kg_answer_grading", "SELECT question_id, tolerance, log_tolerance, distractor_reasons, checked_by, source, signals"
-                          " FROM kg_answer_grading WHERE question_id IN {own} ORDER BY 1",
+                          ' FROM kg_answer_grading WHERE question_id IN {own} ORDER BY question_id COLLATE "C"',
      "question_id, tolerance, log_tolerance, distractor_reasons, checked_by, source, signals"),
-    ("kg_hints", "SELECT question_id, nudge, step FROM kg_hints WHERE question_id IN {own} ORDER BY 1",
+    ("kg_hints", 'SELECT question_id, nudge, step FROM kg_hints WHERE question_id IN {own} ORDER BY question_id COLLATE "C"',
      "question_id, nudge, step"),
     ("kg_notes", "SELECT n.id, n.name, d.sha256, n.pages, n.note_text FROM kg_notes n"
-                 " JOIN documents d ON d.id = n.document_id WHERE n.id IN {own} ORDER BY 1", "id, name, sha256, pages, note_text"),
-    ("kg_note_parts", "SELECT note_id, ord, pages, part_text FROM kg_note_parts WHERE note_id IN {own} ORDER BY 1, 2",
+                 ' JOIN documents d ON d.id = n.document_id WHERE n.id IN {own} ORDER BY n.id COLLATE "C"',
+     "id, name, sha256, pages, note_text"),
+    ("kg_note_parts", 'SELECT note_id, ord, pages, part_text FROM kg_note_parts WHERE note_id IN {own}'
+                      ' ORDER BY note_id COLLATE "C", ord',
      "note_id, ord, pages, part_text"),
     ("kg_resources", "SELECT r.id, r.name, d.sha256, r.role, r.ord, r.url, r.licence, r.solution_sha256, r.summary, r.duration_s"
-                     " FROM kg_resources r LEFT JOIN documents d ON d.id = r.document_id WHERE r.id IN {own} ORDER BY 1",
+                     ' FROM kg_resources r LEFT JOIN documents d ON d.id = r.document_id'
+                     ' WHERE r.id IN {own} ORDER BY r.id COLLATE "C"',
      "id, name, sha256, role, ord, url, licence, solution_sha256, summary, duration_s"),
     ("kg_edges", "SELECT src, dst, type, w FROM kg_edges WHERE graph = '{g}' AND src NOT IN (SELECT id FROM kg_nodes"
-                 " WHERE origin = 'upload') ORDER BY type, src, dst", "src, dst, type, w"),
+                 " WHERE origin = 'upload')"
+                 ' ORDER BY type COLLATE "C", src COLLATE "C", dst COLLATE "C"', "src, dst, type, w"),
 ]
 BY_SHA = {"kg_question_sources": "document_id", "kg_notes": "document_id", "kg_resources": "document_id"}  # sha256 column -> uuid on import
 REQUIRED_TEXT = {"kg_notes": ("id", "note_text"), "kg_questions": ("id", "question_text")}
