@@ -1,0 +1,3 @@
+# Restricted source markers (case-insensitive, one per line).
+# Real markers come from the T041 source policy.
+FUNDA-RESTRICTED-CANARY-7f3a

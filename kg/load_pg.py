@@ -389,7 +389,7 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
                   " ORDER BY sha256",
      "sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"),
     ("kg_nodes", "SELECT id, kind, origin, graph FROM kg_nodes WHERE graph = '{g}'"
-                 " AND origin IS DISTINCT FROM 'upload' ORDER BY id", "id, kind, origin, graph"),
+                 " AND origin IS DISTINCT FROM 'upload' AND origin IS DISTINCT FROM 'student' ORDER BY id", "id, kind, origin, graph"),
     ("kg_courses", "SELECT id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence, ltpc, summer"
                    " FROM kg_courses WHERE id IN {own} ORDER BY id",
      "id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence, ltpc, summer"),
@@ -420,7 +420,7 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
                      " FROM kg_resources r LEFT JOIN documents d ON d.id = r.document_id WHERE r.id IN {own} ORDER BY 1",
      "id, name, sha256, role, ord, url, licence, solution_sha256, summary, duration_s"),
     ("kg_edges", "SELECT src, dst, type, w FROM kg_edges WHERE graph = '{g}' AND src NOT IN (SELECT id FROM kg_nodes"
-                 " WHERE origin = 'upload') ORDER BY type, src, dst", "src, dst, type, w"),
+                 " WHERE origin IN ('upload', 'student')) ORDER BY type, src, dst", "src, dst, type, w"),
 ]
 BY_SHA = {"kg_question_sources": "document_id", "kg_notes": "document_id", "kg_resources": "document_id"}  # sha256 column -> uuid on import
 
@@ -434,8 +434,8 @@ def export_seed(conn, path=SEED):
         (path / g).mkdir(parents=True, exist_ok=True)
         counts[g] = {}
         for table, query, _ in SEED_TABLES:
-            # live uploads (origin 'upload', kb/src/kb/ingest) are admin data, never part of the seed
-            query = query.format(g=g, own=f"(SELECT id FROM kg_nodes WHERE graph = '{g}' AND origin IS DISTINCT FROM 'upload')")
+            # uploads and student items are admin data, never part of the seed
+            query = query.format(g=g, own=f"(SELECT id FROM kg_nodes WHERE graph = '{g}' AND origin IS DISTINCT FROM 'upload' AND origin IS DISTINCT FROM 'student')")
             rws = [r for (r,) in conn.execute(f"SELECT row_to_json(t)::text FROM ({query}) t")]
             text = "[\n" + ",\n".join(rws) + "\n]\n" if rws else "[]\n"
             (path / g / f"{table}.json").write_bytes(text.encode("utf-8"))  # bytes: no CRLF on Windows
@@ -463,6 +463,7 @@ def load_seed(conn, path=SEED, reset=False, only=None):
     graphs = [g for g in SEED_ORDER if g in blocks and (only is None or g in only)]
     if reset:
         _clear_uploads(conn, graphs)  # first: it finds the uploads by their notes' graphs, which _clear deletes
+        _clear_student_submissions(conn, graphs)
         for g in reversed(graphs):  # cs and me go before the common they sit on
             _clear(conn, True, g)
     counts = {}
@@ -546,3 +547,8 @@ def _load_block(conn, sections):
                          f" FROM json_populate_recordset(NULL::{table}, %s::json){conflict}", (text,))
         counts[table] = n
     return counts
+
+
+def _clear_student_submissions(conn, graphs):
+    if conn.execute("SELECT to_regclass('bank_submissions') IS NOT NULL").fetchone()[0]:
+        conn.execute("DELETE FROM bank_submissions WHERE graph = ANY(%s)", (list(graphs),))

@@ -109,6 +109,8 @@ def test_every_source_resolves_or_is_flagged_and_labels_stay_anonymous():
                 elif s["kind"] == "derived":
                     assert s["from"] and any(k["recorded"] for k in s["from"]), s
                     assert sources.AI_NOTE in s["label"]
+                elif s["kind"] == "student":  # T076: recorded, but names no author and no document
+                    assert not (s["url"] or s["doc_sha"] or s["course_code"]), s
                 else:
                     assert s["url"] or s["doc_sha"] or s["course_code"], s
                 assert not any(t.search(s["label"].lower()) for t in titles), s["label"]
@@ -117,6 +119,20 @@ def test_every_source_resolves_or_is_flagged_and_labels_stay_anonymous():
 def test_an_unknown_id_is_not_recorded_never_guessed():
     s = sources.source_of("q_does_not_exist")
     assert s["recorded"] is False and s["label"] == sources.NOT_RECORDED and s["from"] == []
+
+
+def test_a_student_question_is_labelled_not_a_past_paper():
+    qid = "s_test_label"
+    with db.cursor() as cur:
+        cur.execute("INSERT INTO kg_nodes (id, kind, graph, origin) VALUES (%s, 'question', 'cs', 'student')", (qid,))
+        cur.execute("INSERT INTO kg_questions (id, kind, source, format, question_text) VALUES (%s, 'question', 'student', 'numeric', 'q')", (qid,))
+    try:
+        s = sources.source_of(qid)
+        assert s["kind"] == "student" and s["recorded"] is True and s["label"] == "Written by a student, reviewed by admin"
+        assert not (s["url"] or s["doc_sha"] or s["course_code"] or s["from"]), s
+    finally:
+        with db.cursor() as cur:
+            cur.execute("DELETE FROM kg_nodes WHERE id = %s", (qid,))
 
 
 def test_label_shapes():
