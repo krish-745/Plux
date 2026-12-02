@@ -13,6 +13,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -121,9 +122,31 @@ def metamorphic(**_) -> dict:
     return run()
 
 
+def learner_replay(**_) -> dict:
+    """T142 development reachability. PASS requires two complete, identical receipts."""
+    from evals.learning_loop.__main__ import DEFAULT_RELEASE
+
+    with TemporaryDirectory(prefix="funda-learner-replay-") as data_dir:
+        receipts = [Path(data_dir) / f"receipt-{i}.json" for i in range(2)]
+        for receipt in receipts:
+            result = subprocess.run(
+                [sys.executable, "-m", "evals.learning_loop", "replay", "--release", str(DEFAULT_RELEASE),
+                 "--seed", "0", "--policy", "candidate", "--out", str(receipt)],
+                cwd=ROOT, capture_output=True, text=True,
+                env={**os.environ, "LLM_FAKE": "1", "PYTHONDONTWRITEBYTECODE": "1"},
+            )
+            summary = result.stdout.strip() or result.stderr.strip()
+            if result.returncode or not receipt.is_file():
+                return {"status": "FAIL", "summary": summary or "learner replay did not write a receipt"}
+        if receipts[0].read_bytes() != receipts[1].read_bytes():
+            return {"status": "FAIL", "summary": "learner replay receipts differ across runs"}
+    return {"status": "PASS", "summary": summary}
+
+
 SUITES = {
     "invariants": invariants,
     "metamorphic": metamorphic,
+    "learner_replay": learner_replay,
     "onboarding": onboarding,
     "professor_gold": _slot("professor_gold", "the Professor gold set (E4)"),
     "sources": sources,
