@@ -32,6 +32,7 @@ from experiments.prototype_1_3.orchestrator import PlanInvalid
 
 from prototype.api import academic_record, db, grading, kg_read, reasons
 from prototype.api.engine import World, world
+from prototype.api.pgshim import PgConn
 
 router = APIRouter(tags=["admin edits"])  # mounted under /api/admin by admin.router
 
@@ -125,18 +126,23 @@ def _refresh_caches() -> None:
 # ---------------------------------------------------------------- the audit log
 
 def _audit(w: World, source: str, kind: str, target: str, what: str, before, after, replans: dict[str, dict],
-           status: str = "applied", message: str | None = None) -> dict:
+           status: str = "applied", message: str | None = None, *, conn: PgConn | None = None) -> dict:
     rows = [{"student": s, "status": r["status"], "version": r.get("version"), **({"error": r["error"]} if r.get("error") else {})}
             for s, r in replans.items()][:300]
-    with db.cursor() as cur:
-        cur.execute("INSERT INTO p1_admin_edits (source, kind, target, what, before, after, replans, status, message) "
-                    "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id, at",
-                    (source, kind, target, what, Jsonb(before), Jsonb(after), Jsonb(rows), status, message))
-        r = cur.fetchone()
+    sql = ("INSERT INTO public.p1_admin_edits (source, kind, target, what, before, after, replans, status, message) "
+           "VALUES (?,?,?,?,?,?,?,?,?) RETURNING id, at")
+    params = (source, kind, target, what, Jsonb(before), Jsonb(after), Jsonb(rows), status, message)
+    if conn is None:
+        with db.cursor() as cur:
+            cur.execute(sql.replace("?", "%s"), params)
+            r = cur.fetchone()
+    else:
+        r = conn.execute(sql, params).fetchone()
     if status == "applied":  # the engine's own log carries the marker, so a reset (which empties it) is noticed
         with w.lock:
             w.store.log_admin("p1_audit", {"audit": r["id"], "kind": kind})
-            w.store.db.commit()
+            if conn is None:
+                w.store.db.commit()
     return _row({"id": r["id"], "at": r["at"], "source": source, "kind": kind, "target": target, "what": what,
                  "before": before, "after": after, "replans": rows, "status": status, "message": message})
 
@@ -235,11 +241,17 @@ def _short(v) -> str:
 # ---------------------------------------------------------------- academic record
 
 def _apply_record_edit(w: World, sid: str, body: academic_record.RecordEdit, source: str) -> dict:
-    before, saved = academic_record.write_record(w, sid, body, source="admin")
-    replans = {sid: saved.replan.model_dump()}
-    row = _audit(w, source, "record", sid, f"Record for {body.course_code}, term {body.term}",
-                 before.model_dump(), saved.row.model_dump(), replans)
-    return {**_result(row, replans), **saved.model_dump()}
+    result = {}
+
+    def audit_record(before, saved: academic_record.RecordWrite) -> None:
+        assert before is not None
+        replans = {sid: saved.replan.model_dump()}
+        row = _audit(w, source, "record", sid, f"Record for {body.course_code}, term {body.term}",
+                     before.model_dump(), saved.row.model_dump(), replans, conn=w.store.db)
+        result.update(_result(row, replans))
+
+    _, saved = academic_record.write_record(w, sid, body, source="admin", before_commit=audit_record)
+    return {**result, **saved.model_dump()}
 
 
 @router.patch("/edit/record/{sid}")
@@ -254,32 +266,36 @@ def sync_record_edits(w: World, sid: str) -> None:
     """Apply only this student's viewer edits. An empty queue costs one indexed lookup."""
     conn = w.store.db
     pending = conn.execute(
-        "SELECT id, term, course_code, expected_revision, changes FROM academic_record_pending "
+        "SELECT id, term, course_code, expected_revision, changes, tableoid FROM academic_record_pending "
         "WHERE student_id=? ORDER BY id", (sid,)
     ).fetchall()
     if not pending:
         return
+    # Reset recreates the table. Its OID also distinguishes identical edits with reused IDs.
+    claim = ("DELETE FROM academic_record_pending WHERE id=? AND student_id=? AND term=? AND course_code=? "
+             "AND expected_revision=? AND changes=? AND tableoid=?::oid RETURNING id")
     with w.lock:
-        for edit_id, term, code, revision, changes in pending:
+        for edit_id, term, code, revision, changes, table_oid in pending:
+            key = (edit_id, sid, term, code, revision, Jsonb(changes), table_oid)
             try:
-                # Claim and remove the queue item in the same transaction as the record and new plan.
-                if conn.execute("DELETE FROM academic_record_pending WHERE id=?", (edit_id,)).rowcount == 0:
+                # Commit the claim with the record and the audit, or with the refusal audit alone.
+                if conn.execute(claim, key).fetchone() is None:
                     conn.rollback()
                     continue
-                body = academic_record.RecordEdit(
-                    term=term, course_code=code, expected_revision=revision, **changes
-                )
-                _apply_record_edit(w, sid, body, "database")
-            except (HTTPException, ValidationError) as exc:
-                conn.rollback()
-                if isinstance(exc, HTTPException) and exc.status_code >= 500:
-                    raise
-                detail = exc.detail if isinstance(exc, HTTPException) else exc.errors()[0]["msg"]
-                removed = conn.execute("DELETE FROM academic_record_pending WHERE id=?", (edit_id,)).rowcount
-                conn.commit()
-                if removed:
-                    _audit(w, "database", "record", sid, f"Record for {code}, term {term}", None, changes, {},
-                           "refused", str(detail))
+                try:
+                    body = academic_record.RecordEdit(
+                        term=term, course_code=code, expected_revision=revision, **changes
+                    )
+                    _apply_record_edit(w, sid, body, "database")
+                except (HTTPException, ValidationError) as exc:
+                    conn.rollback()
+                    if isinstance(exc, HTTPException) and exc.status_code >= 500:
+                        raise
+                    detail = exc.detail if isinstance(exc, HTTPException) else exc.errors()[0]["msg"]
+                    if conn.execute(claim, key).fetchone() is not None:
+                        _audit(w, "database", "record", sid, f"Record for {code}, term {term}", None, changes, {},
+                               "refused", str(detail), conn=conn)
+                    conn.commit()
             except Exception:
                 conn.rollback()
                 raise

@@ -1,5 +1,6 @@
 """The record entered on You and the one edit path shared with the admin viewer."""
 
+from collections.abc import Callable
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, Query
@@ -66,7 +67,8 @@ def _known(w: World, sid: str) -> None:
 
 
 def write_record(
-    w: World, sid: str, body: RecordAdd | RecordEdit, *, source: Literal["student", "admin"]
+    w: World, sid: str, body: RecordAdd | RecordEdit, *, source: Literal["student", "admin"],
+    before_commit: Callable[[AcademicRecordRow | None, RecordWrite], None] | None = None,
 ) -> tuple[AcademicRecordRow | None, RecordWrite]:
     """Validate the record, replay the priors and verify the new plan in one transaction."""
     with w.lock:
@@ -96,17 +98,24 @@ def write_record(
         w._at(sid)
         out = {}
 
-        def replan() -> None:
+        def replan(row: AcademicRecordRow) -> None:
+            nonlocal saved
             trigger = triggers.T7 if source == "admin" else triggers.T5
             out.update(w.buddy._replan_macro(
                 sid, trigger, f"{source} updated the academic record for {entry.course_code}", commit=False
             ))
+            saved = RecordWrite(
+                row=row, replan=Replan(status="replanned" if out["changed"] else "unchanged", version=out["version"])
+            )
+            if before_commit is not None:
+                before_commit(before, saved)
 
+        saved: RecordWrite | None = None
         try:
             if isinstance(body, RecordEdit):
-                row = w.store.edit_academic_record(sid, entry, expected_revision=body.expected_revision, before_commit=replan)
+                w.store.edit_academic_record(sid, entry, expected_revision=body.expected_revision, before_commit=replan)
             else:
-                row = w.store.add_academic_record(sid, entry, before_commit=replan)
+                w.store.add_academic_record(sid, entry, before_commit=replan)
         except AcademicRecordConflict as exc:
             raise HTTPException(409, str(exc)) from exc
         except (PlanInvalid, RulesInfeasible) as exc:
@@ -121,9 +130,8 @@ def write_record(
 
         if source == "admin":
             _log_admin(w, sid, out)
-        return before, RecordWrite(
-            row=row, replan=Replan(status="replanned" if out["changed"] else "unchanged", version=out["version"])
-        )
+        assert saved is not None
+        return before, saved
 
 
 @router.get("", response_model_exclude_none=True)

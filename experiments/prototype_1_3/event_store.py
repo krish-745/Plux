@@ -119,13 +119,14 @@ class Store:
             raise
 
     def add_academic_record(
-        self, student_id: str, entry: AcademicRecordEntry, *, before_commit: Callable[[], None] | None = None
+        self, student_id: str, entry: AcademicRecordEntry, *,
+        before_commit: Callable[[AcademicRecordRow], None] | None = None,
     ) -> AcademicRecordRow:
         return self._write_academic_record(student_id, entry, 0, before_commit)
 
     def edit_academic_record(
         self, student_id: str, entry: AcademicRecordEntry, *, expected_revision: int,
-        before_commit: Callable[[], None] | None = None,
+        before_commit: Callable[[AcademicRecordRow], None] | None = None,
     ) -> AcademicRecordRow:
         if expected_revision < 1:
             raise ValueError("expected revision must be positive")
@@ -133,7 +134,7 @@ class Store:
 
     def _write_academic_record(
         self, student_id: str, entry: AcademicRecordEntry, expected_revision: int,
-        before_commit: Callable[[], None] | None,
+        before_commit: Callable[[AcademicRecordRow], None] | None,
     ) -> AcademicRecordRow:
         try:
             # Serialize record writes and their belief replays for this student.
@@ -154,7 +155,7 @@ class Store:
                 self.replay(student_id)
             else:
                 self.replay(student_id, commit=False)
-                before_commit()
+                before_commit(row)
                 self.db.commit()
         except Exception:
             self.db.rollback()
