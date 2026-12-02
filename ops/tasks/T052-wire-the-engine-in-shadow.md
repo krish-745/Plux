@@ -43,3 +43,5 @@ Base is ready: `wbs/2.5-prototype-1-1` at d58d21c6 has the 132-student cohort, `
 ## Learning-loop eval note (2026-12-02)
 
 `codex/prd-v2-learning-loop` at `1a3444c2` compares the same 62 learner, prerequisite, and goal-switch cases across the released bank and staged drafts. The full candidate reached proof plus a fresh due review for 32 learners under perfect answers. Of 339 original holds cleared, 264 still had another prerequisite, 73 were deferred, and two were scheduled in the immediate replan. These counts measure reachability. For shadow evaluation, keep false Proven, release trust, fresh evidence, and actual scheduled progression as separate metrics.
+
+The 688-draft replay preserved those 62-case proof and scheduling results. In a separate three-case trial at `6259b78e`, checking C structs as a second prerequisite moved scheduled dependents from zero after first proof to 19 with stock selection and 20 with fresh eligible selection. That trial still needs cumulative study-time and due-review accounting before drawing scheduling or release conclusions.
