@@ -42,7 +42,7 @@ def test_graph_helpers(graph: GraphStore, session: Session) -> None:
     assert graph.course_prereq_closure("CS304") == {"CS203", "CS204", "CS102", "CS101"}
     assert graph.course_prereq_closure("CS101") == frozenset()
     gap = graph.gap(mastered_skills(session, "stu-a"), "G-SDE")
-    assert "S-ARR" not in gap  # CS102 passed with 0.8
+    assert "S-ARR" in gap  # a passing CS102 grade is not assessment evidence
     assert "S-GRAPH" in gap and "S-API" not in gap
 
 
