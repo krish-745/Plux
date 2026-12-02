@@ -32,6 +32,11 @@ def test_the_only_unconditional_install_is_the_hashed_lock():
     assert "requirements.lock" in DOCKERFILE and "--no-deps" not in DOCKERFILE  # a lock with its deps resolved, not skipped
 
 
+def test_image_turns_litellm_telemetry_off():
+    assert re.search(r"LITELLM_TELEMETRY_GROUPS=(\s|$)", DOCKERFILE), "04g section 4: an empty LITELLM_TELEMETRY_GROUPS"
+    assert "LITELLM_LOCAL_MODEL_COST_MAP=True" in DOCKERFILE
+
+
 def test_langfuse_is_gated_and_absent_from_the_lock():
     assert "ARG TRACING=0" in DOCKERFILE
     gated = [line for line in DOCKERFILE.splitlines() if "langfuse" in line.lower() and not line.lstrip().startswith("#")]
