@@ -33,8 +33,12 @@ def r_orig(s: SkillKTState) -> float:
 
 
 def _needs_remediation(s: SkillKTState) -> bool:
-    """Keep an unassessed prerequisite eligible even when its starting estimate is high."""
-    return not s.proficiency_demonstrated and (s.assessments_taken == 0 or r_orig(s) < MASK_BELOW)
+    """A weak prerequisite needs repair. A strong grade prior can still need a check."""
+    return not s.proficiency_demonstrated and (r_orig(s) < MASK_BELOW or _repair_bridge_due(s))
+
+
+def _repair_bridge_due(s: SkillKTState) -> bool:
+    return bool(s.course_credited) and s.assessments_taken == 0 and r_orig(s) >= MASK_BELOW and bridge_due(s)
 
 
 # ---- remediation path ----
@@ -281,6 +285,15 @@ def bridge(micro: str, kg: KnowledgeGraph, s: SkillKTState, fresh: bool = False)
     return {"micro": micro, "reason": "BRIDGE_VERIFY", "checks_left": left, "items": items}
 
 
+def repair_block(topic: str, kg: KnowledgeGraph, profile: StudentProfile, state: SkillKTState, reason: str) -> dict:
+    """Use an available bridge check for high, unassessed course credit on a repair path."""
+    if _repair_bridge_due(state):
+        check = bridge(topic, kg, state, fresh=True)
+        if check["items"]:
+            return check
+    return bundle(topic, kg, profile, reason)
+
+
 def needed_micro(goal: Goal, kg: KnowledgeGraph, states: dict[str, SkillKTState], profile: StudentProfile) -> list[str]:
     """Goal targets not yet proven, with their unproven ancestors, foundations first."""
     need = set()
@@ -417,7 +430,7 @@ def build_week(
             for k in path:
                 if states[k].proficiency_demonstrated or k in chosen:
                     continue
-                b = bundle(k, kg, profile, reason)
+                b = repair_block(k, kg, profile, states[k], reason)
                 if course_of:
                     b["course"] = course_of(reason)
                 if used - start + sum(i["minutes"] for i in b["items"]) > cap:

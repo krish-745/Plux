@@ -66,18 +66,26 @@ class Store:
         )
         self.db.commit()
 
+    def _course_grade_pairs(self, profile: StudentProfile) -> dict[str, list[tuple[float, float]]]:
+        pairs: dict[str, list[tuple[float, float]]] = {}
+        for code, grade in sorted(profile.completed_courses.items()):
+            course = self.kg.courses.get(code)
+            if course:
+                for skill, weight in course.teaches.items():
+                    if weight >= 0.5:
+                        pairs.setdefault(skill, []).append((grade, weight))
+        return pairs
+
     def priors(self, profile: StudentProfile) -> dict[str, SkillKTState]:
         out = {}
+        grades = self._course_grade_pairs(profile)
         for m in sorted(self.kg.micro):
-            pairs = [
-                (g, self.kg.courses[c].teaches[m])
-                for c, g in sorted(profile.completed_courses.items())
-                if c in self.kg.courses and self.kg.courses[c].teaches.get(m, 0) >= 0.5
-            ]
+            pairs = grades.get(m)
             grade = kt.combine_grades(pairs) if pairs else None
             st = kt.init_skill(m, self.calib, profile, course_grade=grade)
             # a passed course is "completed", not "proven" (T3): it needs a check before it counts
             st.module_completed = grade is not None
+            st.course_credited = grade is not None
             out[m] = st
         return out
 
@@ -93,7 +101,13 @@ class Store:
         rows = self.db.execute(
             "SELECT skill_id, state_json FROM student_skill_state WHERE student_id=? ORDER BY skill_id", (student_id,)
         )
-        return {k: SkillKTState.model_validate_json(j) for k, j in rows}
+        states = {k: SkillKTState.model_validate_json(j) for k, j in rows}
+        legacy = [s for s in states.values() if s.course_credited is None and s.module_completed]
+        if legacy:
+            credited = self._course_grade_pairs(self.profile(student_id))
+            for s in legacy:
+                s.course_credited = s.skill_id in credited
+        return states
 
     def planning_states(self, student_id: str) -> dict[str, SkillKTState]:
         """What the planner should believe now: the stored states, projected to `now_days` when a clock is set."""
