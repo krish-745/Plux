@@ -189,8 +189,8 @@ def replay(w, engine2, sid, truth, seed, simulator, weeks):
                             raise ValueError("The backend dropped simulated evidence")
                         if result.get("invalid"):
                             invalid += 1
-                        else:
-                            # Keep the state actually used for the accepted plan. Clock-only
+                        elif result["changed"]:
+                            # Keep the state actually used for the saved plan. Clock-only
                             # advances and rejected replans can change the current beliefs.
                             issued_states = w.store.planning_states(learner)
                         # A week-ending snapshot can conceal an intermediate proof. Feed each event to the

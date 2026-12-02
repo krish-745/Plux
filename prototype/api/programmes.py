@@ -10,6 +10,7 @@ from dataclasses import replace
 from experiments.prototype_1 import ordinance
 
 MAIN = "cse"
+ECONOMICS_NOTE = "Economics specialisation choices still need verified requirements."
 PROGRAMME_WORDS = {
     "aids": ("artificial intelligence", "ai & ds", "ai and data science"),
     "cse": ("computer science",),

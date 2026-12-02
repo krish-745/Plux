@@ -74,6 +74,12 @@ def for_student(w, profile) -> dict:
     for s in r["outside_steps"]:
         s["name"] = topic_name(s["skill"])
     gname = goal_name(profile.goal_id)
+    note = ""
+    if known and own == "econ":
+        note = programmes.ECONOMICS_NOTE
+    elif not known:
+        note = "The fit estimate uses the curriculum available for your route."
+    description = " ".join(filter(None, (words(r, gname), note)))
     r.update(goal_id=profile.goal_id, goal=gname, programme=profile.programme, programme_on_file=known,
-             words=words(r, gname) + ("" if known else " The fit estimate uses the curriculum available for your route."))
+             words=description)
     return r

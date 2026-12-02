@@ -193,14 +193,22 @@ def get(draft_id: str) -> dict:
     """The draft as saved, so a refresh resumes where the student was."""
     d = _load(draft_id)
     cs = d["check_state"] or {}
-    return {"id": d["id"], "student_id": d["student_id"], "facts": d["facts"], "reveal": d["reveal"],
+    facts = d["facts"]
+    w = world()
+    if not d["student_id"] and "goals" in facts:
+        goals = facts["goals"]
+        value = goals["value"]
+        facts = {**facts, "goals": {**goals, "value": {
+            **value, "lead_mapped": _lead_mapped(w, value.get("lead")),
+        }}}
+    return {"id": d["id"], "student_id": d["student_id"], "facts": facts, "reveal": d["reveal"],
             "check": {"started": bool(cs), "done": bool(cs.get("done")), "asked": len(cs.get("asked", []))},
-            "next_step": _next_step(d["facts"], cs)}
+            "next_step": _next_step(facts, cs, w)}
 
 
-def _next_step(facts: dict, cs: dict) -> str:
+def _next_step(facts: dict, cs: dict, w: World) -> str:
     for s in STEPS[:6]:  # up to claims
-        if s == "sharpen" and not _needs_sharpen(facts):
+        if s == "sharpen" and not _needs_sharpen(facts, w):
             continue
         if s not in facts:
             return s
@@ -212,9 +220,13 @@ def _next_step(facts: dict, cs: dict) -> str:
     return "finish"
 
 
-def _needs_sharpen(facts: dict) -> bool:
+def _lead_mapped(w: World, lead: str | None) -> bool:
+    return lead in w.kg.goals and goal_graphs.plan_scope(w.kg, lead)["plan_mode"] != "guidance"
+
+
+def _needs_sharpen(facts: dict, w: World) -> bool:
     g = (facts.get("goals") or {}).get("value") or {}
-    return bool(g) and (g.get("lead") in (None, "not_sure") or not g.get("lead_mapped", True))
+    return bool(g) and not _lead_mapped(w, g.get("lead"))
 
 
 class Step(BaseModel):
@@ -301,7 +313,7 @@ def _value(step: str, raw: dict, facts: dict, w: World) -> tuple[dict, str]:
             if v.lead != "not_sure" and v.lead not in ids:
                 raise HTTPException(422, f"unknown goal {v.lead!r}")
             others = [g for g in dict.fromkeys(v.others) if g in ids and g != v.lead]
-            lead_mapped = v.lead != "not_sure" and goal_graphs.plan_scope(w.kg, v.lead)["plan_mode"] != "guidance"
+            lead_mapped = _lead_mapped(w, v.lead)
             return {"lead": v.lead, "others": others, "lead_mapped": lead_mapped}, "you_said"
         if step == "sharpen":
             v = Sharpen(**raw)
@@ -381,6 +393,7 @@ def save_step(draft_id: str, body: Step) -> dict:
     d = _open(draft_id)
     w = world()
     facts = dict(d["facts"] or {})
+    previous_programme = _prog(w, facts)
     value, source = _value(body.step, body.value, facts, w)
     # p1.1 C1 (V2): keep what was offered and when, so the console can show the answer as chosen
     facts[body.step] = {"value": value, "source": source, "offered": _offered(body.step, value, facts, w), "at": _now()}
@@ -392,10 +405,14 @@ def save_step(draft_id: str, body: Step) -> dict:
         facts.pop("sharpen", None)
         facts.pop("claims", None)
     if body.step == "background":
+        if previous_programme != value["programme"]:
+            old_claims = facts.get("claims")
+            if old_claims and _claims(w, facts) != old_claims["value"]["levels"]:
+                facts.pop("claims")
         facts["passed"] = {"value": sorted({c["code"] for c in past_cores(w, value["semester"], value["programme"])}
                                            - set(value["not_passed"])), "source": "assumed"}
     _save(draft_id, facts=facts, check_state=cs)
-    return {"saved": body.step, "next_step": _next_step(facts, cs)}
+    return {"saved": body.step, "next_step": _next_step(facts, cs, w)}
 
 
 def _plan_goal(facts: dict) -> str | None:
@@ -406,6 +423,14 @@ def _plan_goal(facts: dict) -> str | None:
     g = (facts.get("goals") or {}).get("value") or {}
     lead = g.get("lead")
     return None if lead in (None, "not_sure") else lead
+
+
+def _claims(w: World, facts: dict) -> dict:
+    levels = ((facts.get("claims") or {}).get("value") or {}).get("levels", {})
+    if not levels:
+        return {}
+    courses = _courses(w, _prog(w, facts))
+    return {code: level for code, level in levels.items() if code in courses}
 
 
 # ---------------- the check ----------------
@@ -591,14 +616,14 @@ def build_profile(w: World, facts: dict, cs: dict, student_id: str,
         raise HTTPException(409, "the goal isn't settled yet: answer the sharpen step")
     tm = facts["time"]["value"]
     passed = facts.get("passed", {}).get("value") or []
-    claims = ((facts.get("claims") or {}).get("value") or {}).get("levels", {})
+    claims = _claims(w, facts)
     subs, cs = _state(w, facts, cs)
     sm = {r["code"]: r for r in summary(subs, cs)}
     bg_grades = (bg.get("grades") or {}) if v2 else {}
     goal_targets = w.kg.goals[goal].targets
     declared: dict[str, float] = {}
     for code, lv in claims.items():
-        if code in passed or code not in w.kg.courses:
+        if code in passed:
             continue  # a passed course's grade sets the starting belief; a claim on top would be ignored anyway
         c = w.kg.courses[code]
         level = D.claim_after_check(sm[code]["chance"]) if code in sm else CLAIM_VALUE[lv]
@@ -649,11 +674,11 @@ def finish(draft_id: str) -> dict:
     with _lock:
         d = _open(draft_id)
         facts = d["facts"] or {}
-        missing = [s for s in STEPS if s not in facts and not (s == "sharpen" and not _needs_sharpen(facts))]
+        w = world()
+        missing = [s for s in STEPS if s not in facts and not (s == "sharpen" and not _needs_sharpen(facts, w))]
         if missing:
             raise HTTPException(409, f"still to answer: {', '.join(missing)}")
         cs = d["check_state"] or {}
-        w = world()
         subs, cs = _state(w, facts, cs)
         if subs and not cs.get("done"):
             raise HTTPException(409, "finish the quick check first, or skip it")
@@ -673,7 +698,7 @@ def reveal(w: World, sid: str, facts: dict, subs: list[D.Subject], cs: dict) -> 
     g = (facts.get("goals") or {}).get("value") or {}
     checked = summary(subs, cs)
     checked_codes = {c["code"] for c in checked}
-    claims = ((facts.get("claims") or {}).get("value") or {}).get("levels", {})
+    claims = _claims(w, facts)
     names = {r["code"]: r["name"] for r in subjects(w, goal, _prog(w, facts))}
     said = [{"code": c, "name": names.get(c, c), "level": lv} for c, lv in claims.items() if c not in checked_codes]
     sem = views.semester(w, sid)

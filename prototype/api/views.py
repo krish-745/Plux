@@ -191,7 +191,7 @@ def semester(w: World, sid: str) -> dict:
         "goal_only": "This programme is outside the knowledge graph. The plan starts with your goal.",
     }.get(programme_coverage)
     if programme_coverage == "programme" and programmes.key(p.programme) == "econ":
-        programme_note = "Economics specialisation choices still need verified requirements."
+        programme_note = programmes.ECONOMICS_NOTE
     return {
         "version": v,
         "goal_id": plan.get("goal_id"),

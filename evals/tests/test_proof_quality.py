@@ -55,7 +55,7 @@ def test_development_verdict_uses_strict_live_bar_and_excludes_undefined_rates()
     assert _verdict(True, [{**live, "false_proven_rate": 0.04}, shadow]) == "pass"
 
 
-def test_final_verifier_uses_the_issued_snapshot_after_decay_and_a_rejected_replan(monkeypatch):
+def test_final_verifier_uses_the_saved_plan_snapshot(monkeypatch):
     from evals import proof_quality
     from experiments.prototype_1 import verify
 
@@ -63,7 +63,7 @@ def test_final_verifier_uses_the_issued_snapshot_after_decay_and_a_rejected_repl
     learner = SimpleNamespace(mastery={}, last_day={})
     clock = 0
     states = []
-    submissions = iter([{"changed": True}, {"invalid": "rejected"}])
+    submissions = iter([{"changed": True}, {"changed": False}, {"invalid": "rejected"}])
     store = SimpleNamespace(append_event=lambda event: None, planning_states=lambda sid: {"day": clock})
 
     def advance(sid, days):
@@ -86,8 +86,8 @@ def test_final_verifier_uses_the_issued_snapshot_after_decay_and_a_rejected_repl
     monkeypatch.setattr(proof_quality, "graded_block", lambda *args: ([{}], []))
     monkeypatch.setattr(verify, "verify_plan", lambda plan, profile, kg, snapshot, rules: states.append(snapshot) or [])
 
-    result = proof_quality.replay(w, None, "test", {}, 0, "sim1", weeks=2)
+    result = proof_quality.replay(w, None, "test", {}, 0, "sim1", weeks=3)
 
-    assert clock == 16 and states == [{"day": 1}]
+    assert clock == 24 and states == [{"day": 1}]
     assert result["invalid_plans"] == 1
     assert result["final_verifier_violations"] == []

@@ -3,7 +3,7 @@
 import pytest
 
 from experiments.prototype_1 import verify
-from prototype.api import programmes
+from prototype.api import onboarding, programmes
 from prototype.api.engine import world
 from prototype.api.tests.test_onboarding import _finish, _start
 
@@ -69,10 +69,17 @@ def test_onboarding_and_goal_switch_matrix(client, programme, scope, required, e
 
 
 @pytest.mark.parametrize("goal", ["GOAL_DESIGNER", "GOAL_FOUNDER", "GOAL_GATE_CS", "GOAL_QUANT"])
-def test_mapped_goal_can_be_selected_directly_during_onboarding(client, goal, monkeypatch):
+@pytest.mark.parametrize("legacy", [False, True])
+def test_mapped_goal_can_be_selected_directly_during_onboarding(client, goal, legacy, monkeypatch):
     monkeypatch.delenv("GATE_DRAFT_FORMS_DIR", raising=False)
     draft = _start(client, semester=4, programme=PROGRAMMES[1][0], goal=goal, claims={})
-    assert client.get(f"/api/onboarding/{draft}").raise_for_status().json()["next_step"] == "check"
+    if legacy:
+        facts = onboarding._load(draft)["facts"]
+        facts["goals"]["value"]["lead_mapped"] = False
+        onboarding._save(draft, facts=facts)
+    restored = client.get(f"/api/onboarding/{draft}").raise_for_status().json()
+    assert restored["facts"]["goals"]["value"]["lead_mapped"]
+    assert restored["next_step"] == "check"
     assert client.post(f"/api/onboarding/{draft}/check/skip").status_code == 200
     assert client.get(f"/api/onboarding/{draft}").raise_for_status().json()["next_step"] == "time"
     out = _finish(client, draft)
@@ -80,3 +87,37 @@ def test_mapped_goal_can_be_selected_directly_during_onboarding(client, goal, mo
     assert out["reveal"]["goal_id"] == goal
     assert out["reveal"]["wanted_goal"] is None
     assert world().profile(sid).goal_id == goal
+
+
+def test_programme_change_invalidates_ineligible_claims(client):
+    cse, economics = PROGRAMMES[0][0], PROGRAMMES[3][0]
+    w = world()
+    cse_subjects = client.get("/api/onboarding/options", params={
+        "programme": cse, "goal_id": "GOAL_SDE",
+    }).raise_for_status().json()["subjects"]
+    economics_courses = programmes.view(w.kg, economics).courses
+    claim = next(row["code"] for row in cse_subjects if row["code"] not in economics_courses)
+    draft = _start(client, semester=4, claims={claim: "comfortable"})
+    route = f"/api/onboarding/{draft}"
+    assert client.post(f"{route}/check/skip").status_code == 200
+    changed = client.patch(route, json={
+        "step": "background", "value": {"programme": economics, "semester": 4},
+    }).raise_for_status().json()
+    assert changed["next_step"] == "claims"
+    restored = client.get(route).raise_for_status().json()
+    assert "claims" not in restored["facts"]
+    assert not restored["check"]["started"]
+
+    # A draft edited before the fix can already have stale saved claims.
+    facts = restored["facts"]
+    facts["claims"] = {"value": {"levels": {claim: "comfortable"}}, "source": "you_said"}
+    onboarding._save(draft, facts=facts)
+    assert client.post(f"{route}/check/skip").status_code == 200
+    out = _finish(client, draft)
+    assert out["reveal"]["said"] == []
+    assert world().profile(out["student_id"]).self_declared_skills == {}
+    fit = client.get(f"/api/engine2/{out['student_id']}/fit-band").raise_for_status().json()
+    assert fit["programme_on_file"]
+    semester = client.get(f"/api/students/{out['student_id']}/plan/semester").raise_for_status().json()
+    assert semester["coverage"]["programme_note"] == programmes.ECONOMICS_NOTE
+    assert programmes.ECONOMICS_NOTE in fit["words"]
