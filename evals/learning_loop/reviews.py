@@ -72,6 +72,19 @@ def evaluate_review_slice() -> dict[str, Any]:
         row["repeat_read_identical"] = row == plan(base, now)
         boundaries[key] = row
 
+    before_return = plan(base, first_due - timedelta(seconds=1))
+    after_return = plan(base, first_due + timedelta(days=21))
+    plan_read_refresh = {
+        "model": "stateless_engine_recompute",
+        "previous_read": before_return["next_plan"],
+        "refreshed_read": after_return["next_plan"],
+        "changed": before_return["next_plan"] != after_return["next_plan"],
+        "evidence_unchanged": [e.id for e in base] == [e.id for e in _prototype()[2]],
+        "proof_before": before_return["proof"],
+        "proof_after": after_return["proof"],
+        "repeat_refreshed_read_identical": after_return == plan(base, first_due + timedelta(days=21)),
+    }
+
     budget_sweep = []
     for available in (5, 10, 20):
         step = next_step(_snapshot(base, first_due, first_due), available, cmap)
@@ -120,7 +133,8 @@ def evaluate_review_slice() -> dict[str, Any]:
             "fixture": {"proven_card": card.id, "proof_evidence_ids": [e.id for e in base],
                         "proof_at": PROOF_AT.isoformat(), "first_due": first_due.isoformat(),
                         "minutes_available": MINUTES},
-            "due_boundaries": boundaries, "available_time_sweep": budget_sweep,
+            "due_boundaries": boundaries, "plan_read_refresh": plan_read_refresh,
+            "available_time_sweep": budget_sweep,
             "steady_schedule": steady,
             "missed_return": missed, "failed_return": failed}
 

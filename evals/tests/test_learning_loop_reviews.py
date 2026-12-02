@@ -45,6 +45,16 @@ def test_missed_review_return_and_failed_review_are_distinct():
     assert failed["next_plan"]["kind"] == "practise"
 
 
+def test_clock_advance_refreshes_next_plan_without_changing_evidence():
+    refresh = evaluate_review_slice()["plan_read_refresh"]
+    assert refresh["model"] == "stateless_engine_recompute"
+    assert refresh["changed"] and refresh["evidence_unchanged"]
+    assert (refresh["previous_read"]["kind"], refresh["previous_read"]["card_id"]) == ("learn", "recursion")
+    assert (refresh["refreshed_read"]["kind"], refresh["refreshed_read"]["card_id"]) == ("review", "arrays")
+    assert (refresh["proof_before"], refresh["proof_after"]) == ("proven", "review_due")
+    assert refresh["repeat_refreshed_read_identical"]
+
+
 def test_evaluator_emits_repeatable_json_ready_result():
     result = evaluate_review_slice()
     assert result == evaluate_review_slice()
