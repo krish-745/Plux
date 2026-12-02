@@ -48,7 +48,9 @@ def range_sum(rng, level, structure):
                 f"array scan + {structure} query", "Identify the first and last elements included in the query.", steps[structure],
                 ((sum(changed[left:right]), "This excludes the right endpoint."),
                  (sum(changed[left + 1:right + 1]), "This excludes the left endpoint."),
-                 (sum(xs[left:right + 1]), "This uses the original values before point additions.")))
+                 (sum(xs[left:right + 1]), "This uses the original values before point additions."),
+                 (sum(changed[:right + 1]), "This returns the right prefix without subtracting the left prefix.")),
+                range(0, sum(changed) + 1))
 
 
 def fenwick_cell(rng, level):
@@ -76,7 +78,12 @@ def fenwick_cell(rng, level):
                 "is in its block; sum the updated block.", answer, tree[cell],
                 "covered block calculation + full point-update propagation",
                 "An internal Fenwick cell stores a block ending at its index.",
-                "The block length is the value of the index's lowest set bit.")
+                "The block length is the value of the index's lowest set bit.",
+                ((sum(initial[cell - width:cell]), "This asks what the cell stored before either update."),
+                 (sum(changed[:cell]), "This returns the full prefix ending at the cell."),
+                 (changed[cell - 1], "This returns one updated array entry rather than the Fenwick block."),
+                 (answer + updates[1][1], "This incorrectly propagates the outside delta into the specified cell.")),
+                range(1, sum(changed) + 1))
 
 
 def kmp(rng, level):

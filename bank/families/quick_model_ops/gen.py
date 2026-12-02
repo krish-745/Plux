@@ -145,7 +145,12 @@ def context(rng, level, mode, *, alternate=False):
                 f"overlap by {hold} tokens. Stop as soon as every token is covered and allow a shorter final chunk. How many chunks are built?",
                 f"After the first chunk, each new start advances by {stride} tokens. The zero-based starts are {starts}.", a, b,
                 "stride formula + token coverage simulation", "The first chunk contributes its full width.",
-                "Advance by width minus overlap until the last token appears in an emitted chunk.")
+                "Advance by width minus overlap until the last token appears in an emitted chunk.",
+                ((ceil(F(text, width)), "This uses disjoint chunks, ignoring the specified overlap."),
+                 (len(range(0, text - width + 1, stride)), "This counts complete chunks only and omits a required short tail."),
+                 (1 + ceil(F(text - width, hold)), "This advances starts by the overlap, rather than by width minus overlap."),
+                 (len(range(0, text, stride)), "This keeps starting more chunks after an earlier chunk already reaches the end.")),
+                range(1, text + 1))
 
 
 def text_units(rng, level, mode, *, alternate=False):

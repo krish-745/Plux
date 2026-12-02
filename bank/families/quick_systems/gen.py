@@ -407,7 +407,12 @@ def batches(rng, level):
                 "with zero setup time. How many milliseconds until all jobs finish?", f"Batch durations are {[max(chunk) for chunk in chunks]}. "
                 "Every batch takes its slowest job’s time, so sum the batch durations.", a, b,
                 "maximum of consecutive chunks + tick-based parallel job replay", "Jobs overlap only within the same group.",
-                "Find each group’s final completion time relative to its own start, then add these durations.")
+                "Find each group’s final completion time relative to its own start, then add these durations.",
+                ((sum(times), "This runs every job serially."),
+                 (max(times), "This starts every job together regardless of the batch size."),
+                 (sum(min(chunk) for chunk in chunks), "This measures each batch by its fastest job."),
+                 (sum(max(chunk) for chunk in chunks if len(chunk) == batch), "This ignores a partial final batch.")),
+                range(max(times), sum(times) + 1))
 
 
 def dns(rng, level):
@@ -425,12 +430,22 @@ def dns(rng, level):
         starts.append(first)
         while pending and pending[0] - first < ttl:
             pending.popleft()
+    inclusive = []
+    for time in times:
+        if not inclusive or time > inclusive[-1] + ttl:
+            inclusive.append(time)
     return Case(f"An empty DNS resolver cache gets queries for the same name at seconds {times}. An upstream lookup "
                 f"caches the reply for {ttl} seconds. Cache hits do not extend that TTL; at exact expiry the next query misses. "
                 "How many upstream lookups occur?", f"Lookups start at times {starts}. For each lookup, subsequent queries "
                 "strictly before its expiration are cache hits.", a, len(starts),
                 "expiration timestamp updates + greedy query grouping", "The first query has no cached reply.",
-                "Only misses reset the expiration time. A query at the expiration timestamp starts a new interval.")
+                "Only misses reset the expiration time. A query at the expiration timestamp starts a new interval.",
+                ((len(inclusive), "This counts an exact-expiry query as a hit."),
+                 (1 + sum(curr - prev >= ttl for prev, curr in zip(times, times[1:])),
+                  "This incorrectly renews the TTL on each hit."),
+                 (len({t // ttl for t in times}), "This uses windows aligned to time zero instead of resetting the interval on a miss."),
+                 (len(times) - a, "This reports cache hits rather than upstream lookups.")),
+                range(1, len(times) + 1))
 
 
 def redis(rng, level):

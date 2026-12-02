@@ -146,7 +146,12 @@ def features(rng, level, mode):
                 f"What is the zero-based column index of the active bit for field {field} (fields are zero-based)?",
                 f"The preceding fields occupy {sum(dims[:field])} columns. Add the field’s within-block index {flags[field]}.",
                 a, column, "column offset formula + explicit indicator vector", "Every field contributes a separate contiguous block.",
-                "Add the widths of all previous blocks, then add the requested category’s zero-based index.")
+                "Add the widths of all previous blocks, then add the requested category’s zero-based index.",
+                ((flags[field], "This returns the within-field category index without the block offset."),
+                 (sum(dims[:field]), "This points to the start of the field's block, ignoring the category."),
+                 (a + 1, "This numbers the concatenated columns starting at one."),
+                 (sum(dims[:field + 1]) + flags[field], "This includes the current block's width before adding its category.")),
+                range(sum(dims)))
 
 
 def neural(rng, level, mode):
@@ -284,9 +289,13 @@ def split(rng, level, *, training=False):
     checked = 0
     for count in counts:
         remaining = list(range(count))
-        for _ in range(0, count - test_divisor + 1, test_divisor):
-            remaining.pop()
-        quota = len(remaining) // val_divisor
+        original = remaining.copy()
+        for start in range(0, count, test_divisor):
+            group = original[start:start + test_divisor]
+            if len(group) == test_divisor:
+                remaining.remove(group[0])
+        quota = sum(len(remaining[start:start + val_divisor]) == val_divisor
+                    for start in range(0, len(remaining), val_divisor))
         checked += len(remaining) - quota if training else quota
     if training:
         held = sum(n // test_divisor for n in counts)

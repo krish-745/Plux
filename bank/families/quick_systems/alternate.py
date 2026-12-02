@@ -419,14 +419,19 @@ def gateway(rng, level, l7):
     data = [(rng.choice(("api", "docs")), rng.choice(("GET", "POST")), rng.randrange(2)) for _ in range(9 + level)]
     data[:3] = [("api", "GET", 0), ("api", "POST", 1), ("docs", "GET", 1)]
     if l7:
-        a = sum(method == "GET" for _, method, _ in data)
-        b = sum(count for (_, method, _), count in Counter(data).items() if method != "POST")
-        return Case(f"All requests share a TCP destination. HTTP requests as (route, method, valid-token flag) are "
-                    f"{data}. L4 forwards all to A. L7 forwards POST requests to A and GET requests to B. "
-                    "How many requests move from A to B when replacing L4 with L7?",
-                    "Under L4 none reaches B. Under the given L7 rule only GET requests do.",
-                    a, b, "per-request layer comparison + grouped method routing",
-                    "Transport metadata is identical across requests.", "The HTTP method is only inspected by the L7 rule.")
+        traces = [[rng.choice(("GET", "POST")) for _ in range(2 + i)] for i in range(3 + level)]
+        traces[0][:2] = ["POST", "GET"]
+        mixed = [i for i, trace in enumerate(traces) if "POST" in trace and "GET" in trace]
+        targets = {"GET": "A", "POST": "B"}
+        b = sum(len({targets[method] for method in trace}) > 1 for trace in traces)
+        return Case(f"At one shared destination IP and port, the HTTP methods in each persistent TCP connection "
+                    f"are {traces}. An L4 balancer must send each whole connection to a single backend, even if it "
+                    "may select a backend per connection. An L7 proxy would send each GET to backend A and each "
+                    "POST to B. For how many connections is it impossible to reproduce the L7 proxy's decisions with L4?",
+                    f"Connections at zero-based positions {mixed} mix methods. Their requests cannot all use the same backend.",
+                    len(mixed), b, "mixed-method classification + explicit set of L7 backend decisions",
+                    "L4 cannot route individual HTTP requests within a single connection.",
+                    "A connection is impossible to reproduce exactly if its L7 backend assignments are not all the same.")
     a = sum(route == "api" and method == "POST" and valid for route, method, valid in data)
     b = len([row for row in data if row == ("api", "POST", 1)])
     return Case(f"Gateway requests are {data}, as (route, HTTP method, valid-token flag where 1 is valid). "
