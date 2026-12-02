@@ -2,7 +2,8 @@
 id: T031
 type: task
 owner: tech-2
-status: open
+status: superseded
+superseded_by: [T120]
 stream: 5
 feeds: [4]
 assigned_by: tech-1
@@ -10,6 +11,8 @@ links: [T030, D018]
 updated: 2026-11-19
 ---
 # T031: The planner reads goal skills, prerequisites and courses from retrieve.py
+
+> **Superseded on 2 Dec 2026 by [T120](T120-ground-on-the-base.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** the retrieval plan, step 7. The graphs now live in Postgres with the graph rules enforced there (T030). `graph.json` is a build output and can drift from what an admin edits in the database.
 

@@ -1,0 +1,28 @@
+---
+id: T150
+type: task
+owner: tech-3
+status: open
+stream: 3
+approver: tech-lead
+plan: [B-2a.2, B-2a.3, B-2a.4, B-2a.5, B-2a.6, B-2a.7, B-2a.8, B-2a.9]
+replaces: [T032, T058]
+links: [T108, T120]
+assigned_by: product-lead
+updated: 2026-12-02
+---
+# T150: Plux v2: paths, 12 tools, the validator and the ledger
+
+**Why:** PLAN B-2a.2 to B-2a.9 (N2, §6 1 Dec: five-path turn).
+
+**Do:**
+1. Build the PLAN rows in order on the base: guard and path picker, paths A/B/C/E, 6 ported tools, 6 new tools, one validator, the ledger, persona and context blocks, and the Adobe explanations (old T058).
+2. The claim-validator lexicon is O7: tech-3 proposes, the tech lead signs.
+3. Retrieval comes through T120's `ground()`. Path C cites only returned passages (old T032).
+
+**Done when:**
+- A receipt on the base records: 20/20 path picking with zero model calls for routing; the 12 tool schemas and their refusals; the validator catching 95/100 or more planted claims with 4/200 or fewer false blocks; write tools absent on untrusted turns (E17); an injected failure in a path D turn leaves zero staged rows or jobs.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/3.6-plux-on-base`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Replaces:** T032, T058 (kept for history, marked superseded).

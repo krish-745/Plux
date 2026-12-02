@@ -2,7 +2,8 @@
 id: T023
 type: task
 owner: [tech-1, tech-2, tech-3]
-status: open
+status: superseded
+superseded_by: []
 stream: 2
 feeds: [4, 5, 7]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [T020, T022, D017, D019, T024, T025, T026]
 updated: 2026-11-15
 ---
 # T023: Common task: understand the 4C engine pipeline and how it joins the rest (overview only)
+
+> **Retired on 2 Dec 2026.** Kept for history; the PRD v2 ticket set (T100+) and the tech lead's plan on the base replace it.
 
 **What:** each of you reads enough to explain, in your own words and in under 10 minutes, how a student's answer travels through the 4C engine and where it meets the other parts. This is an overview, not a deep dive. The deep dive is your own task (T024, T025 or T026), which you start once this is done.
 

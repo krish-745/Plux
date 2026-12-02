@@ -2,14 +2,17 @@
 id: T036
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T183]
 stream: 1
 feeds: [2]
 assigned_by: product-lead
 links: [R-353, DQ-16, Q-INT]
-updated: 2026-11-29
+updated: 2026-12-01
 ---
 # T036: Quantitative student survey and `survey_summary.pdf`
+
+> **Superseded on 2 Dec 2026 by [T183](T183-survey-and-usefulness-with-students.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:**
 - The guidelines ask for a summary of the student survey.
@@ -86,3 +89,15 @@ The form below gives us the marginals that the 150 profiles are checked against 
 - The counts are in `ops/insights/`.
 - `survey_summary.pdf` passes `/humanizer` and `scripts/anonymity-check.sh`.
 - Stream 2 has the marginals for DQ-16.
+
+## PRD v2 delivery check
+
+**Delivery prerequisites and decisions** — consented collection
+
+**Survey and anonymized summary**
+
+**Rows:** R-353. **Owner:** product-lead.
+- Goal/boundary: know which goals and constraints matter; reuse the approved anonymous form and summary. Counts and CGPA bands by code; no personal records or transcripts to an agent.
+- Paths/base: T036's survey/summary outputs and PRD §6.8, separate from product state. Consent and external distribution stay with the lead.
+- Check H: include N ≥60 anonymous consented responses, missingness, counts and only aggregate context from the 30 interviews. Strip identifiers and unsafe tiny cross-tabs; verify band-only CGPA; run anonymity check and suggest `/humanizer` for judge-facing summary. Below N: report as exploratory, not a pass.
+- Handoff: Product Thinking/Data. `survey_summary.pdf` and marginal ranges to T037/T093. Fallback: test the aggregation with synthetic responses, not substitute responses.

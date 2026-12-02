@@ -2,7 +2,8 @@
 id: T022
 type: task
 owner: tech-pm
-status: open
+status: superseded
+superseded_by: [T113]
 stream: 2
 feeds: [1, 5, 6, 7]
 assigned_by: tech-2
@@ -10,6 +11,8 @@ links: [T020, D017, D009, T021]
 updated: 2026-11-14
 ---
 # T022: Prototype 1: a new front end on the updated pipeline, through the LLM wrapper
+
+> **Superseded on 2 Dec 2026 by [T113](T113-land-the-frontend-on-main.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **What:** build prototype 1 end to end. A student opens a new front end, sees their semester plan and this week's plan, answers questions, and watches the plan change with a plain-words explanation.
 

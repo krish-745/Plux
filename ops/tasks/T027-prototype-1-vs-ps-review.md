@@ -2,7 +2,8 @@
 id: T027
 type: task
 owner: tech-pm
-status: doing
+status: superseded
+superseded_by: []
 stream: 2
 feeds: [1, 4, 5, 6, 7]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [T022, T023, T024, T025, T026]
 updated: 2026-11-16
 ---
 # T027: Review prototype 1 against the PS, requirement by requirement
+
+> **Retired on 2 Dec 2026.** Kept for history; the PRD v2 ticket set (T100+) and the tech lead's plan on the base replace it.
 
 **What:** run prototype 1 yourself and check it against what `docs/PS.md` asks of the final product. For each requirement, decide by using the app, the API, the database and the repo: is it **met**, **partly met** or **not met**, and what is the evidence.
 

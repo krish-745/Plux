@@ -1,0 +1,26 @@
+---
+id: T181
+type: task
+owner: tech-pm
+status: open
+stream: 2
+replaces: [T013]
+assigned_by: product-lead
+updated: 2026-12-02
+---
+# T181: Nobody works blind: one branch map, refreshed every window
+
+**Why:** Teammates and agents couldn't see each other's branches, so work was duplicated (three Plux eval copies, two stream 4 lineages).
+
+**Do:**
+1. Refresh `ops/branches.md` at every window from `scripts/branch-map.sh`.
+2. `entire brain remember` each merge: what landed, which branch retired.
+3. The team-ops start step reads `ops/branches.md` (done in `wbs/1.14-team-realign`).
+4. Each handoff names its base SHA.
+
+**Done when:**
+- `ops/branches.md` is dated today at each window, and brain recall returns the base and the live branches.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Replaces:** T013 (kept for history, marked superseded).

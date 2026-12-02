@@ -1,0 +1,27 @@
+---
+id: T164
+type: task
+owner: product-lead
+status: open
+stream: 1
+replaces: [T064]
+links: [T143]
+assigned_by: product-lead
+updated: 2026-12-02
+---
+# T164: The admin and eval lab reads the bundle and the engine
+
+**Why:** The `/mvp` admin lab shows presets, before and after, the change card, levers, the clock, the bank by trust, the proof rule beside its shadow, the model grid and held-out. Today it reads sample data.
+
+**Do:**
+1. Each panel reads T143's bundle or an engine route, never frontend logic.
+2. The product-owned presets and weak/strong split (old T064) stay product-owned.
+
+**Done when:**
+- Every admin panel's data comes from a route or the bundle.
+
+**Frontend:** built by the product lead with Claude. Codex may research and inventory; it never writes `frontend/` code.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/1.15-mvp-on-backend`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Replaces:** T064 (kept for history, marked superseded).

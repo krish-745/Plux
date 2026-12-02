@@ -2,7 +2,8 @@
 id: T016
 type: task
 owner: tech-lead
-status: open
+status: superseded
+superseded_by: [T152]
 stream: 6
 feeds: [2, 3]
 assigned_by: tech-pm (D015, agreed by both leads)
@@ -10,6 +11,8 @@ links: [D015, T008]
 updated: 2026-11-13
 ---
 # T016: Trace every LiteLLM call through the gateway (D015)
+
+> **Superseded on 2 Dec 2026 by [T152](T152-memory-context-and-the-model-door.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **What:**
 - **Switch on Langfuse tracing in the one LiteLLM gateway,** `app/llm/`, and in `kb/src/kb/llm.py` until the two merge.

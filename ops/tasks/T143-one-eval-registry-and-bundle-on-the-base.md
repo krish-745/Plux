@@ -1,0 +1,30 @@
+---
+id: T143
+type: task
+owner: tech-pm
+status: open
+stream: 2
+plan: [B-3.6]
+replaces: [T055, T013]
+links: [T109, T164]
+assigned_by: product-lead
+updated: 2026-12-02
+---
+# T143: One eval registry and one result bundle on the base
+
+**Why:** PRD §6.9 wants one mechanism map (`python -m evals mechanisms`). Three registries compete today, and one aggregate says PASS while a lever is NOT_IMPLEMENTED.
+
+**Do:**
+1. One registry; `python -m evals lab` and `mechanisms` call it.
+2. Fail closed: FAIL, NOT_BUILT, NOT_IMPLEMENTED, SKIPPED and missing labels on a required gate all make the aggregate non-green.
+3. Every run writes a JSON bundle, a short scorecard and a manifest: base SHA, suite IDs, fixture hashes, call type and model, cost, numerator and denominator.
+4. The held-out set stays sealed (hash only). The leads reconcile the register's 120 dev / 30 held-out with the built 132 / 30 before any number counts.
+5. The admin eval lab reads this bundle ([T164](T164-admin-and-eval-lab-reads-the-bundle.md)).
+6. Held-out run and final numbers at harden time (PLAN B-3.6).
+
+**Done when:**
+- One command writes the bundle on the base, and a planted NOT_IMPLEMENTED turns it red.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/2.15-eval-registry`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Replaces:** T055, T013 (kept for history, marked superseded).

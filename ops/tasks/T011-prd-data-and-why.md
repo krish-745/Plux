@@ -2,7 +2,8 @@
 id: T011
 type: task
 owner: product-lead
-status: doing
+status: superseded
+superseded_by: [T182]
 stream: 1
 feeds: [all]
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [docs/product.md, ops/tasks/T002-context-engineer-prd.md]
 updated: 2026-11-12
 ---
 # Finish the PRD restructure: why-file, data tables, fixtures, vocabulary
+
+> **Superseded on 2 Dec 2026 by [T182](T182-prd-v2-catches-up-with-the-tech-leads-register.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 Follows T002, which split the PRD into an index plus parts and gave every requirement an ID. The ideas left are listed in T002 under "Ideas, best first":
 

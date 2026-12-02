@@ -2,14 +2,17 @@
 id: T034
 type: task
 owner: tech-1
-status: open
+status: superseded
+superseded_by: [T126]
 stream: 4
 feeds: [2, 3, 5, 6]
 assigned_by: product-lead
 links: [R-351, R-354, R-363, R-365, R-366, R-367, R-368, R-369, R-378, KG-07, KG-09, Q-EDGES, T041]
-updated: 2026-11-29
+updated: 2026-12-01
 ---
 # T034: The knowledge graph and base for six deep goals
+
+> **Superseded on 2 Dec 2026 by [T126](T126-graphs-for-every-programme-and-goal.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:**
 - The knowledge base is 15% of the score: accurate, complete, consistent, current, traceable.
@@ -75,3 +78,21 @@ updated: 2026-11-29
 - 2026-11-30 (tech-1): **A.3:** the 438 broken goal edges and 84 goal skills in no graph are 0 and 0 in today's seed (the counts came from the 2026-11-19 seed cb07478). The D016 vs D018 skill size question is still open with the tech lead.
 - 2026-11-30 (tech-1): **B.8 and B.9, skills only.** From the map's cards: founder Market sizing (top-down, bottom-up, sanity check; refs TAM/SAM/SOM), design UX research (4), accessibility (+3) and agent experience (5). Founder 69 to 72 skills, design 71 to 83 (d70329ca, in the seed at 197f18a7). Material, tagging and questions wait for T041's hand-off.
 - 2026-11-30 (tech-1): `scripts/anonymity-check.sh` now reads the seed (plain JSON). An ME note's paper author line and an Econ OCR typo were fixed. It still flags "flourishing" in four Econ notes, a team first name inside an ordinary word; the check is left as it is for now.
+- 2026-11-30 (tech-1): **B.7 Quant goal.** `goal_quant` in the cs graph (D016: Quant reuses CS maths): 240 skills, 229 rated from existing cs and common skills plus 11 new under Mental arithmetic, Estimation, Market making, and Options and betting (55233b48).
+- 2026-11-30 (tech-1): **V6 corpus loaded.** T041's deep-goal resources are tagged into the graphs: founder +27, design +80, cs +156 (OCW 18.05 and 6.041SC learn and practice, Lane statistics, higher-studies books). The 593 OCW exercises are practice resources, not graded questions, per the source map. 288 new rows embedded at 768, 25,426 vectors (55233b48).
+- 2026-11-30 (tech-1): **UPSC held.** No UPSC material is loaded until its licence is cleared; item 10 waits.
+- 2026-11-30 (tech-1): **Q-FAMILY question bank.** `bank/` (spec `bank/SPEC.md`): code writes each stem and computes each key, no model calls. 564 items: probability 150, statistics 90, sequences 60, mental maths 120, options and Kelly 104, estimation 40 (World Bank WDI figures, CC BY 4.0, attribution stored per item). mcq and numeric, every key cross-checked by a second method, 2+ items per band per skill. They load into the cs graph as source `generated`, testing 20 Quant skills; migration 014 adds `kg_answer_grading` (tolerance, distractor reasons, data source). On 4.1 at ee9bf6c1. Raw difficulty is being re-scored per item (it was one value per band); calibration from real answers replaces it later (MOD-02).
+
+## PRD v2 delivery check
+
+**Delivery prerequisites and decisions** — staged [T041](T041-deep-goal-source-map-collection.md)/[T057](T057-adobe-cases-data-behind-the-plan.md)/[T035](T035-data-quality-human-audit.md) artifacts; G-EDGE sign-off by programme before exposing graph dependence
+
+**Graph readiness, depth and safe campus seed**
+
+**Rows:** R-230 R-234 R-354 R-363 R-365 R-366 R-367 R-368 R-369. **Owner:** tech-1; stream 3 extracts campus data, product lead signs declared goal depth.
+- Goal/boundary: recommended routes reflect reviewed edges, priced electives, and what the bank can check. Reuse T006/T015/T019/T041, the 16 frozen cards, graph reconciliation `e2ee53fa` and `kg/gates/` artifacts. Code loads and counts; humans verify edges/licences; model judgements alone don't authorize a release.
+- Paths/base: `kg/*`, `seed_data/*`, `bank/*`; each build track in T034 can deliver independently; consume T041 manifest and T057 trusted-bank projection; runtime/UI consume only typed seed. Campus data comes through tech-3's T034 §C handoff, not through a new fetch.
+- Check B→S+H: run `pytest kg/gates/test_g_edge.py kg/gates/test_g_tag.py` on reconciliation, then verify 45/50 direct requires per programme and 18/20 tag gate where applicable on exact seed; proposed edges do not drive gated UI until reviewed. Compute fixed goal-card denominators, ≥90% anchored skills; compare CSE elective coverage, ME→AI and Econ against graph counts (skill threshold 0.7 when applicable). Check Quant families against enumeration and actual mock; Designer/Founder/GATE label Deep only after KG-02 and ≥80% graded-card bar; Founder needs real evidence beyond 8/12 from lint. Verify UPSC negative marking against sourced format, no paper copy; GRE/SOP, approved neutral faculty match. Scan uncompressed campus seed; planted literal-name marker fails. A missing mock, missing card or proposed edge cannot be hidden by an overall average.
+- Handoff: Data/Mastery. Per-route manifests with goal-depth gaps, graph/bank SHAs and reviewed/unreviewed splits; unblock T070, T071, T072, T093. Fallback: run link-only and code-only fixtures without touching unavailable sources.
+
+**PRD traceability** — R-201 is folded into R-363.

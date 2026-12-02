@@ -2,14 +2,17 @@
 id: T040
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T179]
 stream: 1
 feeds: [4, 2, 6]
 assigned_by: product-lead
 links: [R-357, R-358, R-361, R-362, R-366, R-367, R-370]
-updated: 2026-11-29
+updated: 2026-12-01
 ---
 # T040: Content packs and human labels for the deep goals
+
+> **Superseded on 2 Dec 2026 by [T179](T179-deep-goal-content-packs.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** Studio's tasks need a known answer (STU-01), and the rubric graders need people's labels before they count (STU-03). None of this can be generated blind. A person writes or checks every piece (`03g` §4, §6).
 
@@ -37,3 +40,15 @@ updated: 2026-11-29
 - No names.
 
 **Done when:** each pack loads into the seed, and each rubric task type has 50 labels with κ and exact agreement reported.
+
+## PRD v2 delivery check
+
+**Delivery prerequisites and decisions** — approved rubric versions, pack IDs and consent
+
+**Prepare content packs and human rubric labels**
+
+**Rows:** R-370. **Owner:** product-lead; tech-pm evaluates, tech lead signs rubric-use policy.
+- Goal/boundary: grade open work only to the validated scope. Reuse T040 packs for T039/T083; reviewers label independently before any model score is used, no identifiable work exported.
+- Paths/base: product-approved label/pack locations and synthetic release fixtures; do not alter bank/agent code. Consent, use and separate grade scales must be defined first.
+- Check H: 50 independently labelled artifacts per rubric task type; compare κ, exact agreement, abstentions and confusion matrix. Test seed-loading/license, planted wrong rubric mapping and hold out examples used for training. Report per modality, never pool a failed type into an average.
+- Handoff: Mastery. Versioned labels/aggregate receipt for T083 and T089; feasibility without labels: prepare anchors and synthetic known-answer cases only.

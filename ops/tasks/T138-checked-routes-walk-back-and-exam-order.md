@@ -1,0 +1,29 @@
+---
+id: T138
+type: task
+owner: product-lead
+status: open
+stream: 5
+approver: tech-lead
+replaces: [T070, T007]
+assigned_by: product-lead
+updated: 2026-12-02
+---
+# T138: Checked graph routes, walk-back and exam ordering
+
+**Why:** `explain_path`'s back path is gated until the G-EDGE edges are checked (O6).
+
+**Do:**
+1. Plan order follows checked prerequisite routes and exam dates (old T070).
+2. The walk-back returns `gated` until O6's edges pass.
+
+**Done when:**
+- Tests cover a checked route, a gated walk-back and exam ordering.
+
+Stream 5 paths, run by the product lead (D007 handover, 2 Dec). The tech lead approves merges. tech-2 reviews the maths as companion: they test on a lab branch, never merge, and report findings ([handoff](../handoffs/2026-12-02-tech-2-companion.md)).
+
+**Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/5.16-routes`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Replaces:** T070, T007 (kept for history, marked superseded).

@@ -2,12 +2,12 @@
 id: T010
 type: task
 owner: tech-lead
-status: open
+status: done
 stream: 2
 feeds: [4, 5, 6]
 assigned_by: tech-lead
 links: [D009, D007, docs/product.md]
-updated: 2026-11-11
+updated: 2026-12-02
 ---
 # T010: Strategy experiments that settle D009's EXP slots
 
@@ -58,3 +58,18 @@ Usable on `wbs/2.2-harness`: `python -m evals` runs simulator sim-1 (all nine va
 | 17 Nov | Winners written into D009; slice 1 builds on them |
 
 **Done when** every EXP slot in D009 names a winner (or "baseline, no clear winner") with a link to its report.
+
+## Closed (tech-lead, 2026-12-02)
+
+The tech lead's five rows are settled; reports in `ops/insights/`, runners and raw results on `wbs/6.4-unified-backend`
+(`evals/t010/`, `evals/t010/results/`). All on `gpt-5.6-terra`, synthetic students, about $1.30 in all.
+
+| Row | Result | Report |
+| --- | --- | --- |
+| P1 context per call | Keep as built: recent turns word for word + running summary. 0.94 correct, no stale answers, 40% of full history's tokens; a memory card alone 0.50 | I-602 |
+| P2 facts from conversation | Keep as built: save on the turn + summary candidates at close. Together recall 1.00, no false facts | I-601 |
+| P3 "why" explanations | Keep as built: code template + one model sentence + claim check. 40 of 40 passed, nothing invented | I-603 |
+| M1 open-answer grading | Code only, E8 stands (tech lead's call). The recipe needs more accepted phrasings and a lower stuffing cap; check against team-marked answers | I-604 |
+| A5 teaching approach | Not run (no approaches to compare yet); keep the fixed approach, revisit with real usage logs | I-605 |
+
+The other owners' rows (R1, A1-A4, A6 for tech-2; D1, D2 for tech-1) are theirs and are not covered by this close.

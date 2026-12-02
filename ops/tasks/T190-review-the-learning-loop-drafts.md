@@ -1,0 +1,28 @@
+---
+id: T190
+type: task
+owner: product-lead
+status: open
+stream: 2
+approver: tech-1
+links: [T103, T110, T196]
+assigned_by: product-lead
+updated: 2026-12-02
+---
+# T190: Review the learning-loop question drafts
+
+**Why:** Merge-7 keeps about 500 question drafts from `codex/prd-v2-learning-loop` out of the shipped bank until people review them.
+
+**Do:**
+1. Codex lanes run the code checks first (key, format, duplicates against v37, source) and sort drafts into pass, fix and drop.
+2. People review the passing drafts in batches; each item records a reviewer handle and a verdict.
+3. Reviewed items enter the stream 4 release as candidates ([T103](T103-one-stream-4-release-on-the-base.md)); tech-1 signs.
+
+**Done when:**
+- Every draft has a code verdict and, if kept, a person's verdict; kept items are in the release with trust set to match.
+
+**Data work:** the product lead runs Codex lanes that generate with a code verifier, port from a branch, or source from the manifest. People do the labels; agents never label for a gate. Stream 4 paths need tech-1's sign-off (D007). Never open or send exam papers, answer scripts or student data.
+
+**Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/4.4-learning-loop-review`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
