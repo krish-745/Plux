@@ -70,6 +70,9 @@ def setup_world(tmp_path, monkeypatch, *, course_semester=None, minimum=0, cgpa=
     monkeypatch.setattr(explain, "world", lambda: world)
     monkeypatch.setattr(admin_edit, "world", lambda: world)
     monkeypatch.setattr(admin_edit, "sync", lambda *_: None)
+    if store_factory is None:
+        # The in-process SQLite fixture has no Postgres viewer edit queue.
+        monkeypatch.setattr(admin_edit, "sync_record_edits", lambda *_: None)
     monkeypatch.setattr(planlog, "record", lambda *_, **__: None)
     monkeypatch.setattr(views, "cached", lambda *_: None)
     monkeypatch.setattr(views.feedback, "get", lambda *_: None)
