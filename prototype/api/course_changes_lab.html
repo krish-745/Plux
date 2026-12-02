@@ -106,6 +106,17 @@ function show(out, applied) {
         (m.skills.length ? m.skills.map((k) => `<span class="chip">${esc(k.name)} · ${k.w}</span>`).join("") : '<span class="warn">no skill matched</span>') +
         "</td></tr>").join("") + "</table>";
   }
+  if (out.mapping && out.mapping.length) {
+    h += '<h2>Topic-to-skill mapping</h2><p style="color:var(--muted);margin:0 0 8px">Links are chosen and applied automatically (nobody confirms them).</p>' +
+      "<table><tr><th>Course</th><th>Topic</th><th>Skills</th><th>How</th></tr>" +
+      out.mapping.map((m) => {
+        const skills = (m.skills || []).length ? m.skills.map((k) => `<span class="chip">${esc(k)}</span>`).join("") : '<span class="warn">unmapped</span>';
+        const how = m.how === "unmapped"
+          ? `<span class="warn">unmapped</span>${m.why ? `<br><small>${esc(m.why)}</small>` : ""}`
+          : `${esc(m.how || "")}${m.why ? `<br><small>${esc(m.why)}</small>` : ""}`;
+        return `<tr><td>${esc(m.course)}</td><td>${esc(m.topic)}</td><td>${skills}</td><td>${how}</td></tr>`;
+      }).join("") + "</table>";
+  }
   h += `<h2>Warnings</h2>${list(out.warnings, "warn")}`;
   if (out.follow_up) h += `<h2>Follow-ups</h2><pre>${esc(JSON.stringify(out.follow_up, null, 2))}</pre>`;
   $("result").innerHTML = h;

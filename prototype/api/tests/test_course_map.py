@@ -1,0 +1,304 @@
+"""6.5: reusing existing skills and topics (`ref`), required L-T-P-C, and mapping new topics (course_map.py). Needs the
+compose db. The model and the embedder are fakes; each test reverts what it applied."""
+
+from __future__ import annotations
+
+import json
+
+import numpy as np
+import pytest
+
+from prototype.api import course_map, db
+
+API = "/api/admin/course-changes"
+
+
+def _all(sql, args=()):
+    with db.cursor() as cur:
+        cur.execute(sql, args)
+        return cur.fetchall()
+
+
+def _one(sql, args=()):
+    rows = _all(sql, args)
+    return rows[0] if rows else None
+
+
+def _course(topics, cid="CSX93", **kw):
+    return {"graph": "cs", "title": "t", "ops": [{"op": "add_course", "id": cid, "name": "Mapped course", "semester": 6,
+            "credits": 3, "ltpc": "3-0-0-3", "programmes": ["cse"], "topics": topics, **kw}]}
+
+
+def _post(client, path, body):
+    r = client.post(API + path, json=body)
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def _refusal(client, body):
+    r = client.post(API + "/preview", json=body)
+    assert r.status_code == 422, r.text
+    return " | ".join(e["message"] for e in r.json()["detail"]["errors"])
+
+
+def _parents(skill):
+    return {r["dst"] for r in _all("SELECT dst FROM kg_edges WHERE src = %s AND type = 'part_of'", (skill,))}
+
+
+@pytest.fixture
+def two_skills(client):
+    """Two cs skills and one existing topic (with its skills) that none of them sits under."""
+    topic = _all("""SELECT e.dst AS id FROM kg_edges e JOIN kg_nodes s ON s.id = e.src AND s.kind = 'skill'
+                    JOIN kg_nodes t ON t.id = e.dst AND t.kind = 'topic' AND t.graph = 'cs'
+                    WHERE e.type = 'part_of' ORDER BY e.dst LIMIT 1""")[0]["id"]
+    rows = _all("""SELECT s.id, s.name FROM kg_skills s JOIN kg_nodes n ON n.id = s.id AND n.kind = 'skill' AND n.graph = 'cs'
+                   WHERE NOT EXISTS (SELECT 1 FROM kg_edges e WHERE e.src = s.id AND e.dst = %s) ORDER BY s.id LIMIT 2""",
+                (topic,))
+    return rows[0], rows[1], topic
+
+
+def test_a_course_needs_ltpc(client):
+    for bad in (None, "", "3-0-3", "3-0-x-4", "a-b-c-d"):
+        assert "L-T-P-C" in _refusal(client, _course([], ltpc=bad))
+
+
+def test_ltpc_with_lab_is_accepted(client):
+    out = _post(client, "/apply", _course([], ltpc="3-0-2-4", cid="CSX94"))
+    try:
+        row = _all("SELECT has_lab, ltpc FROM kg_courses WHERE id = 'CSX94'")[0]
+        assert row["has_lab"] is True and row["ltpc"] == "3-0-2-4"
+    finally:
+        _post(client, f"/{out['id']}/revert", None)
+
+
+def test_refs_link_existing_nodes_and_revert_restores_them(client, two_skills):
+    a, b, topic = two_skills
+    before = {a["id"]: _parents(a["id"])}
+    weights = _all("SELECT src, w FROM kg_edges WHERE dst = %s AND type = 'part_of' ORDER BY src", (topic,))
+    out = _post(client, "/apply", _course(
+        [{"id": "map_new_topic", "name": "Reuse", "skills": [{"ref": a["id"]}, {"ref": b["id"]}]}, {"ref": topic}]))
+    try:
+        assert _parents(a["id"]) == before[a["id"]] | {"map_new_topic"}
+        assert out["created"] == ["CSX93", "map_new_topic"]  # nothing duplicated
+        assert [float(r["w"]) for r in _all("SELECT w FROM kg_edges WHERE dst = 'map_new_topic' AND type = 'part_of'")] \
+            == [0.5, 0.5]
+        assert _all("SELECT 1 AS x FROM kg_edges WHERE src = %s AND dst = 'CSX93'", (topic,))
+        assert "error" not in out["follow_up"]  # the planner reloads with a shared topic and shared skills
+        extra = _post(client, "/apply", {"graph": "cs", "title": "one more", "ops": [
+            {"op": "add_ref", "parent_id": topic, "ref": a["id"]}]})
+        assert topic in _parents(a["id"])
+        _post(client, f"/{extra['id']}/revert", None)
+        assert _all("SELECT src, w FROM kg_edges WHERE dst = %s AND type = 'part_of' ORDER BY src", (topic,)) == weights
+    finally:
+        _post(client, f"/{out['id']}/revert", None)
+    assert _parents(a["id"]) == before[a["id"]]
+
+
+def test_bad_refs_are_refused(client, two_skills):
+    a, _, topic = two_skills
+    one = lambda parent, ref: _refusal(client, {"graph": "cs", "title": "t",
+                                                "ops": [{"op": "add_ref", "parent_id": parent, "ref": ref}]})
+    assert "no skill has that id" in one(topic, "no_such_skill")
+    assert "no skill has that id" in one(topic, topic)  # a topic never goes inside a topic
+    assert "no topic has that id" in one("CSX06", a["id"])
+    assert "already under" in one(topic, _all(
+        "SELECT src FROM kg_edges e JOIN kg_nodes n ON n.id = e.src AND n.kind = 'skill' WHERE dst = %s", (topic,))[0]["src"])
+    me = _all("SELECT id FROM kg_nodes WHERE graph = 'me' AND kind = 'skill' LIMIT 1")[0]["id"]
+    assert "can't reach" in one(topic, me)
+
+
+def test_topic_ref_bad_ids_graph_and_parent_kind_are_refused(client, two_skills):
+    a, _, topic = two_skills
+    one = lambda parent, ref: _refusal(client, {"graph": "cs", "title": "t",
+                                                "ops": [{"op": "add_ref", "parent_id": parent, "ref": ref}]})
+    assert "no topic has that id" in one("CSX06", "no_such_topic")
+    assert "no topic has that id" in one("CSX06", a["id"])  # wrong kind
+    assert "no skill has that id" in one(topic, "hashing")  # wrong kind
+    home = _one("SELECT dst FROM kg_edges WHERE src = %s AND type = 'part_of' AND dst IN (SELECT id FROM kg_courses) LIMIT 1", (topic,))["dst"]
+    assert "already under" in one(home, topic)
+
+
+def test_refs_replay_restores_only_the_removed_links(client, two_skills):
+    a, _, topic = two_skills
+    course = _all("""SELECT c.id FROM kg_courses c JOIN kg_nodes n ON n.id = c.id AND n.graph = 'cs'
+                    WHERE NOT EXISTS (SELECT 1 FROM kg_edges e WHERE e.src = %s AND e.dst = c.id AND e.type = 'part_of')
+                    ORDER BY c.id LIMIT 1""", (topic,))[0]["id"]
+    ids = [a["id"], topic]
+    baseline = _all("SELECT src, dst, w FROM kg_edges WHERE type = 'part_of' AND (src = ANY(%s) OR dst = ANY(%s)) ORDER BY src, dst",
+                    (ids, ids))
+    out = _post(client, "/apply", {"graph": "cs", "title": "ref replay", "ops": [
+        {"op": "add_ref", "parent_id": course, "ref": topic},
+        {"op": "add_ref", "parent_id": topic, "ref": a["id"]},
+    ]})
+    try:
+        assert _one("SELECT 1 AS x FROM kg_edges WHERE src = %s AND dst = %s AND type = 'part_of'", (topic, course))
+        assert _one("SELECT 1 AS x FROM kg_edges WHERE src = %s AND dst = %s AND type = 'part_of'", (a["id"], topic))
+        # Remove only the two added edges to model a graph reload, then replay the logged refs.
+        with db.cursor() as cur:
+            cur.execute("DELETE FROM kg_edges WHERE (src = %s AND dst = %s OR src = %s AND dst = %s) AND type = 'part_of'",
+                        (topic, course, a["id"], topic))
+            for r in baseline:  # a reload brings the seed weights back too
+                cur.execute("UPDATE kg_edges SET w = %s WHERE src = %s AND dst = %s AND type = 'part_of'", (r["w"], r["src"], r["dst"]))
+        replayed = _post(client, "/replay?graph=cs", None)
+        assert out["id"] in replayed["replayed"]
+        assert _one("SELECT 1 AS x FROM kg_edges WHERE src = %s AND dst = %s AND type = 'part_of'", (topic, course))
+        assert _one("SELECT 1 AS x FROM kg_edges WHERE src = %s AND dst = %s AND type = 'part_of'", (a["id"], topic))
+    finally:
+        _post(client, f"/{out['id']}/revert", None)
+    after = _all("SELECT src, dst, w FROM kg_edges WHERE type = 'part_of' AND (src = ANY(%s) OR dst = ANY(%s)) ORDER BY src, dst",
+                 (ids, ids))
+    assert after == baseline
+
+
+def _fake_embed(close_to: dict[str, str]):
+    """Skill texts and queries become one-hot vectors: a query is close to the skill its topic name is mapped to."""
+    names: list[str] = []
+
+    def embed(texts):
+        out = np.zeros((len(texts), 4096 * 4), dtype=np.float32)
+        for i, t in enumerate(texts):
+            topic = t.split(": ", 1)[-1]
+            key = close_to.get(topic, t.split(" · ")[0])
+            if key not in names:
+                names.append(key)
+            out[i, names.index(key)] = 1.0
+        return out
+
+    return embed
+
+
+def test_empty_topics_are_mapped_and_the_rest_reported_unmapped(client, two_skills, monkeypatch):
+    a, b, _ = two_skills
+    asked = []
+
+    def ask(body):
+        asked.append(body)
+        return "```\n" + json.dumps({"topic": "map_known", "reason": "same idea", "picks": [
+            {"skill": a["id"], "score": 3}, {"skill": b["id"], "score": 2}, {"skill": "invented", "score": 3}]}) + "\n```"
+
+    monkeypatch.setattr(course_map, "_embed", _fake_embed({"Known thing": a["name"]}))
+    monkeypatch.setattr(course_map, "_ask", ask)
+    cs = _course([{"id": "map_known", "name": "Known thing"}, {"id": "map_alien", "name": "Pottery glazes"}])
+
+    seen = _post(client, "/preview", cs)
+    assert [m["skills"] for m in seen["mapping"]] == [[a["id"]], []]  # score 2 and the invented id are dropped
+    assert any("map_alien" in w and "unmapped" in w for w in seen["warnings"])
+    assert any("no skill is close enough" in w for w in seen["warnings"])
+    assert "map_alien" not in asked[0]  # below the gate: never sent to the model
+    assert not _all("SELECT 1 AS x FROM kg_nodes WHERE id = 'CSX93'")
+
+    out = _post(client, "/apply", cs)
+    try:
+        assert "map_known" in _parents(a["id"])
+        logged = _all("SELECT ops FROM p1_course_changes WHERE id = %s", (out["id"],))[0]["ops"]
+        assert logged[0]["topics"][0]["skills"] == [{"ref": a["id"]}]  # replay needs no model
+    finally:
+        _post(client, f"/{out['id']}/revert", None)
+
+
+def test_a_course_that_fits_nothing_is_saved_and_says_so(client, monkeypatch):
+    monkeypatch.setattr(course_map, "_embed", _fake_embed({}))
+    monkeypatch.setattr(course_map, "_ask", lambda body: pytest.fail("nothing passes the gate"))
+    out = _post(client, "/preview", _course([{"id": "map_alien", "name": "Pottery glazes"}]))
+    assert out["warnings"][0].startswith("CSX93: none of its new topics")
+    assert "CSX93" in out["created"]
+
+
+def test_without_a_model_only_an_exact_name_links(client, two_skills):
+    a, _, _ = two_skills  # the test app has no LLM_MODEL and no EMBEDDING_MODEL
+    out = _post(client, "/preview", _course(
+        [{"id": "map_exact", "name": a["name"].upper()}, {"id": "map_alien", "name": "Pottery glazes"}]))
+    assert out["mapping"][0]["how"] == "exact name" and a["id"] in out["mapping"][0]["skills"]
+    assert out["mapping"][1]["how"] == "unmapped"
+
+
+def test_topics_a_later_op_fills_are_left_alone(client, monkeypatch):
+    monkeypatch.setattr(course_map, "map_topics", lambda *a: pytest.fail("the teacher gives the skill"))
+    cs = _course([{"id": "map_later", "name": "Filled below"}])
+    cs["ops"].append({"op": "add_skill", "topic_id": "map_later", "id": "map_later_skill", "name": "A new skill"})
+    assert _post(client, "/preview", cs)["mapping"] == []
+
+
+def test_a_later_skill_keeps_the_topic_out_of_mapping(client, monkeypatch):
+    monkeypatch.setattr(course_map, "map_topics", lambda *a: pytest.fail("the later op fills the topic"))
+    cs = _course([{"id": "map_later", "name": "Filled below"}])
+    cs["ops"].append({"op": "add_skill", "topic_id": "map_later", "id": "map_later_skill", "name": "A new skill"})
+    assert _post(client, "/preview", cs)["mapping"] == []
+
+
+def test_a_topic_with_skills_is_not_mapped(client, monkeypatch):
+    monkeypatch.setattr(course_map, "map_topics", lambda *a: pytest.fail("the topic already has a skill"))
+    cs = _course([{"id": "map_filled", "name": "Already filled", "skills": [
+        {"id": "map_filled_skill", "name": "Given skill"}]}])
+    assert _post(client, "/preview", cs)["mapping"] == []
+
+
+def test_a_later_ref_keeps_the_topic_out_of_mapping(client, two_skills, monkeypatch):
+    a, _, _ = two_skills
+    monkeypatch.setattr(course_map, "map_topics", lambda *a: pytest.fail("the later op fills the topic"))
+    cs = _course([{"id": "map_later_ref", "name": "Filled by ref"}])
+    cs["ops"].append({"op": "add_ref", "parent_id": "map_later_ref", "ref": a["id"]})
+    assert _post(client, "/preview", cs)["mapping"] == []
+
+
+def test_preview_and_apply_fill_all_topics_with_one_call_per_course(client, two_skills, monkeypatch):
+    a, b, _ = two_skills
+    calls = []
+
+    def ask(body):
+        calls.append(body)
+        return "\n".join(json.dumps({"topic": tid, "picks": [{"skill": sid, "score": 3}], "reason": "clearly taught"})
+                         for tid, sid in (("map_one", a["id"]), ("map_two", b["id"])))
+
+    monkeypatch.setattr(course_map, "_embed", _fake_embed({"One": a["name"], "Two": b["name"]}))
+    monkeypatch.setattr(course_map, "_ask", ask)
+    cs = _course([{"id": "map_one", "name": "One"}, {"id": "map_two", "name": "Two"},
+                  {"id": "map_alien", "name": "No match"}])
+    preview = _post(client, "/preview", cs)
+    assert len(calls) == 1
+    applied = _post(client, "/apply", cs)
+    try:
+        assert len(calls) == 2  # one whole-course request for preview and one for apply
+        assert preview["mapping"] == applied["mapping"]
+        assert [m["skills"] for m in applied["mapping"]] == [[a["id"]], [b["id"]], []]
+    finally:
+        _post(client, f"/{applied['id']}/revert", None)
+
+
+def test_invalid_and_partial_model_replies_stay_unmapped_with_reasons(client, two_skills, monkeypatch):
+    a, _, _ = two_skills
+
+    def ask(_body):
+        return "\n".join([
+            json.dumps({"topic": "map_invalid", "picks": [{"skill": "invented", "score": 3}], "reason": "not a candidate"}),
+            "not json",
+        ])
+
+    monkeypatch.setattr(course_map, "get_llm", lambda: object())  # a model is configured; its reply is the fake
+    monkeypatch.setattr(course_map, "_embed", _fake_embed({"Invalid": a["name"], "Partial": a["name"]}))
+    monkeypatch.setattr(course_map, "_ask", ask)
+    out = _post(client, "/preview", _course([{"id": "map_invalid", "name": "Invalid"},
+                                               {"id": "map_partial", "name": "Partial"}]))
+    by_id = {m["topic"]: m for m in out["mapping"]}
+    assert by_id["map_invalid"]["skills"] == [] and by_id["map_invalid"]["why"] == "not a candidate"
+    assert by_id["map_partial"]["skills"] == [] and "did not answer" in by_id["map_partial"]["why"]
+
+
+def test_model_down_uses_exact_name_fallback(client, two_skills, monkeypatch):
+    a, _, _ = two_skills
+    monkeypatch.setattr(course_map, "get_llm", lambda: object())
+    monkeypatch.setattr(course_map, "_embed", _fake_embed({a["name"]: a["name"]}))
+    monkeypatch.setattr(course_map, "_ask", lambda _body: None)
+    out = _post(client, "/preview", _course([{"id": "map_down", "name": a["name"]}]))
+    assert out["mapping"][0]["skills"] == [a["id"]]
+    assert out["mapping"][0]["how"] == "exact name" and out["mapping"][0]["why"] == "model reply unavailable"
+
+
+def test_a_topic_added_to_a_course_of_the_same_set_is_mapped(client, monkeypatch):
+    seen = []
+    monkeypatch.setattr(course_map, "map_topics", lambda graph, course, topics: seen.append(course) or {
+        t: {"skills": [], "how": "unmapped", "why": "none"} for t, _ in topics})
+    cs = _course([])
+    cs["ops"].append({"op": "add_topic", "course_id": "CSX93", "id": "map_added", "name": "Added after"})
+    assert [m["topic"] for m in _post(client, "/preview", cs)["mapping"]] == ["map_added"]
+    assert seen == ["Mapped course"]

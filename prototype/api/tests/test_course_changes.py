@@ -67,7 +67,7 @@ def test_preview_checks_everything_and_writes_nothing(client):
     ([{"op": "add_skill", "topic_id": "linear_time_sorting", "id": "t_loop_a", "name": "Loop A"},
       {"op": "add_skill", "topic_id": "linear_time_sorting", "id": "t_loop_b", "name": "Loop B", "requires": ["t_loop_a"]},
       {"op": "add_requires", "skill": "t_loop_a", "requires": "t_loop_b"}], "loop"),
-    ([{"op": "add_course", "id": "CSX92", "name": "Early course", "semester": 1, "credits": 3,
+    ([{"op": "add_course", "id": "CSX92", "name": "Early course", "semester": 1, "credits": 3, "ltpc": "3-0-0-3",
        "topics": [{"id": "t_early", "name": "Early", "skills": [{"id": "t_early_skill", "name": "Early skill",
                                                                  "requires": ["sorting"]}]}]}], "same or an earlier semester"),
     ([{"op": "rename", "id": "hashing", "name": "Hashing CS301"}], "real-looking course code"),

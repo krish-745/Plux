@@ -10,7 +10,9 @@ Design: docs/architecture/course-data-pipeline/README.md. In short:
                         follow-ups: caches, notes index, re-embed job (kg_reembed), planner reload + re-plan
 
 - A change set is for one graph and holds ops in order: add_course, add_topic, add_skill, rename, set_course,
-  add_requires, remove_requires, add_material. Every op is checked by code against the database as the earlier ops of
+  add_requires, remove_requires, add_ref, add_material. A `{"ref": id}` reuses an existing skill under a topic, or an
+  existing topic under a course (kg/SCHEMA.md). A new topic sent without skills is mapped to existing skills first
+  (course_map.py); what fits nothing is reported as unmapped. Every op is checked by code against the database as the earlier ops of
   the same set left it. One bad op refuses the whole set; nothing is written.
 - Preview runs the very same code inside a transaction and rolls it back, so what it reports is what apply would do:
   rows added or changed, search rows whose text changed (their vectors go stale), students who would be re-planned,
@@ -41,7 +43,7 @@ from fastapi.responses import HTMLResponse
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
 
-from prototype.api import db, jobs
+from prototype.api import course_map, db, jobs
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS p1_course_changes (
@@ -87,10 +89,14 @@ class SkillIn(_Op):
     requires: list[str] = []
 
 
+class Ref(_Op):
+    ref: str  # an existing node: a skill under a topic, or a topic under a course
+
+
 class TopicIn(_Op):
     id: str
     name: str
-    skills: list[SkillIn] = []
+    skills: list[SkillIn | Ref] = []
 
 
 class AddCourse(_Op):
@@ -101,8 +107,8 @@ class AddCourse(_Op):
     credits: float
     course_type: Literal["Core", "DE", "IDE"] = "Core"
     programmes: list[str] = []
-    ltpc: str | None = None
-    topics: list[TopicIn] = []
+    ltpc: str | None = None  # required (add_course checks it): the planner computes hours from it
+    topics: list[TopicIn | Ref] = []
 
 
 class AddTopic(_Op):
@@ -110,7 +116,13 @@ class AddTopic(_Op):
     course_id: str
     id: str
     name: str
-    skills: list[SkillIn] = []
+    skills: list[SkillIn | Ref] = []
+
+
+class AddRef(_Op):
+    op: Literal["add_ref"]
+    parent_id: str  # a topic (ref is a skill) or a course (ref is a topic)
+    ref: str
 
 
 class AddSkill(_Op):
@@ -150,7 +162,7 @@ class AddMaterial(_Op):
     text: str
 
 
-Op = Annotated[Union[AddCourse, AddTopic, AddSkill, Rename, SetCourse, Requires, AddMaterial], Field(discriminator="op")]
+Op = Annotated[Union[AddCourse, AddTopic, AddSkill, Rename, SetCourse, Requires, AddRef, AddMaterial], Field(discriminator="op")]
 
 
 class ChangeSet(BaseModel):
@@ -173,7 +185,8 @@ class Refused(Exception):
 class _Run:
     """Applies ops on one open transaction. Collects what it created, an undo list, warnings and touched courses."""
 
-    def __init__(self, conn, cs: ChangeSet):
+    def __init__(self, conn, cs: ChangeSet, unmapped: dict[str, str] | None = None):
+        self.unmapped = unmapped or {}  # topic id -> why course_map linked nothing
         self.c = conn
         self.cs = cs
         self.graph = cs.graph
@@ -293,15 +306,16 @@ class _Run:
         bad = [p for p in progs if p not in allowed]
         if bad:
             return self.err(f"Programmes {bad} are not in the {self.graph} graph (allowed: {sorted(allowed)}).")
-        has_lab = False
-        if op.ltpc:
-            parts = op.ltpc.split("-")
-            if len(parts) != 4:
-                return self.err("L-T-P-C looks like 3-0-2-4.")
-            try:
-                has_lab = float(parts[2]) > 0
-            except ValueError:
-                return self.err("L-T-P-C looks like 3-0-2-4.")
+        if not op.ltpc:
+            return self.err("A course needs its L-T-P-C (like 3-0-2-4): the planner computes hours from it.")
+        parts = op.ltpc.split("-")
+        try:
+            hours = [float(x) for x in parts]
+        except ValueError:
+            hours = []
+        if len(hours) != 4:
+            return self.err("L-T-P-C looks like 3-0-2-4.")
+        has_lab = hours[2] > 0
         self.add_node(op.id, "course")
         self.c.execute("""INSERT INTO kg_courses (id, name, course_code, programmes, semester, course_type, credits, has_lab, ltpc)
                           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)""",
@@ -314,7 +328,10 @@ class _Run:
             self.warnings.append(f"{op.id} is {op.course_type}: add it to an elective slot (kg_programme_slots) or the "
                                  "planner never picks it for a slot.")
         for t in op.topics:
-            self._topic(op.id, t.id, t.name, t.skills)
+            if isinstance(t, Ref):
+                self._ref(op.id, "course", t.ref)
+            else:
+                self._topic(op.id, t.id, t.name, t.skills)
 
     def add_topic(self, op: AddTopic) -> None:
         c = self.one("SELECT c.id FROM kg_courses c JOIN kg_nodes n ON n.id = c.id WHERE c.id = %s", (op.course_id,))
@@ -325,7 +342,7 @@ class _Run:
         self._topic(op.course_id, op.id, op.name, op.skills)
         self.courses.add(op.course_id)
 
-    def _topic(self, course: str, tid: str, name: str, skills: list[SkillIn]) -> None:
+    def _topic(self, course: str, tid: str, name: str, skills: list[SkillIn | Ref]) -> None:
         if not self.new_id(tid, NODE_ID, "Topic"):
             return
         name = self.check_name(name, "Topic")
@@ -336,10 +353,42 @@ class _Run:
         self.add_edge(tid, course, "part_of")
         self.planner = True
         if not skills:
-            self.warnings.append(f"Topic {tid} has no skills: a student sees an empty module.")
+            why = self.unmapped.get(tid)
+            self.warnings.append(f"Topic {tid} has no skills: " + (
+                f"unmapped, it fits no existing skill ({why}). Add one with add_skill to extend the taxonomy."
+                if why is not None else "a student sees an empty module."))
         for s in skills:
-            self._skill(tid, course, s.id, s.name, s.aliases, s.requires)
+            if isinstance(s, Ref):
+                self._ref(tid, "topic", s.ref)
+            else:
+                self._skill(tid, course, s.id, s.name, s.aliases, s.requires)
         self.reweigh(tid)
+
+    def add_ref(self, op: AddRef) -> None:
+        parent = self.node(op.parent_id)
+        if not parent or parent["kind"] not in ("course", "topic"):
+            return self.err(f"No course or topic {op.parent_id!r}.")
+        if parent["graph"] != self.graph:
+            return self.err(f"{op.parent_id} is in the {parent['graph']} graph; send this change set for that graph.")
+        course = ({"id": op.parent_id} if parent["kind"] == "course" else self.course_of(op.parent_id))
+        self._ref(op.parent_id, parent["kind"], op.ref)
+        if parent["kind"] == "topic":
+            self.reweigh(op.parent_id)
+        if course:
+            self.courses.add(course["id"])
+
+    def _ref(self, parent: str, parent_kind: str, ref: str) -> None:
+        """Reuse an existing node: a skill under a topic, or a topic under a course. Never a topic under a topic."""
+        want = "skill" if parent_kind == "topic" else "topic"
+        n = self.node(ref)
+        if not n or n["kind"] != want:
+            return self.err(f"{parent} can't reuse {ref!r}: no {want} has that id.")
+        if not self.visible(n["graph"]):
+            return self.err(f"{ref} is in the {n['graph']} graph, which {self.graph} can't reach.")
+        if self.one("SELECT 1 FROM kg_edges WHERE src = %s AND dst = %s AND type = 'part_of'", (ref, parent)):
+            return self.err(f"{ref} is already under {parent}.")
+        self.add_edge(ref, parent, "part_of")
+        self.planner = True
 
     def add_skill(self, op: AddSkill) -> None:
         t = self.node(op.topic_id)
@@ -522,7 +571,7 @@ class _Run:
         self.c.execute("SELECT set_config('funda.api_edit', 'on', true)")  # admin_edit's triggers skip our own writes
         handlers = {"add_course": self.add_course, "add_topic": self.add_topic, "add_skill": self.add_skill,
                     "rename": self.rename, "set_course": self.set_course, "add_requires": self.requires,
-                    "remove_requires": self.requires, "add_material": self.add_material}
+                    "remove_requires": self.requires, "add_ref": self.add_ref, "add_material": self.add_material}
         for self.i, op in enumerate(self.cs.ops):
             n = len(self.errors)
             self.c.execute("SAVEPOINT op")
@@ -653,6 +702,60 @@ def _diff(before: dict[str, str], after: dict[str, str], show: int = 25) -> dict
             "vectors_to_embed": len(added) + len(changed)}
 
 
+# ---------------------------------------------------------------- map new, empty topics onto existing skills
+
+def _fill(cs: ChangeSet) -> tuple[ChangeSet, list[dict]]:
+    """A copy of the change set with refs added to every new topic sent without skills (unless a later op fills it), and
+    the mapping report. Runs before the transaction: a slow model call holds no locks."""
+    if cs.graph not in GRAPHS:
+        return cs, []
+    cs = cs.model_copy(deep=True)
+    filled_later = {getattr(o, "topic_id", None) or getattr(o, "parent_id", None) for o in cs.ops}
+    report: list[dict] = []
+    new_names = {o.id: o.name for o in cs.ops if isinstance(o, AddCourse)}  # not in the database yet
+    for op in cs.ops:
+        name_error = False
+        if isinstance(op, AddCourse):
+            course, name, topics = op.id, op.name, [t for t in op.topics if isinstance(t, TopicIn)]
+        elif isinstance(op, AddTopic):
+            course, topics = op.course_id, [op]
+            name = new_names.get(course)
+            if not name:
+                try:
+                    name = course_map.course_name(course)
+                except Exception:  # noqa: BLE001  report an unavailable course-name lookup as unmapped
+                    import logging
+
+                    logging.getLogger(__name__).exception("course-name lookup for topic mapping failed")
+                    name_error = True
+        else:
+            continue
+        empty = [t for t in topics if not t.skills and t.id not in filled_later and t.name.strip()]
+        if not empty:
+            continue
+        if not name:
+            found = {t.id: {"skills": [], "how": "unmapped", "why": "course-name lookup failed"}
+                     for t in empty} if name_error else {}
+            if not found:
+                continue
+            for t in empty:
+                report.append({"course": course, "topic": t.id, **found[t.id]})
+            continue
+        try:
+            found = course_map.map_topics(cs.graph, name.strip()[:160], [(t.id, t.name.strip()[:160]) for t in empty])
+        except Exception:  # noqa: BLE001  a mapper outage must not lose the course change or go unreported
+            import logging
+
+            logging.getLogger(__name__).exception("course topic mapping failed")
+            found = {t.id: {"skills": [], "how": "unmapped", "why": "mapping failed; no match was made"}
+                     for t in empty}
+        for t in empty:
+            m = found.get(t.id, {"skills": [], "how": "unmapped", "why": "the mapper returned no topic result"})
+            t.skills = [Ref(ref=s) for s in m.get("skills", [])]
+            report.append({"course": course, "topic": t.id, **m})
+    return cs, report
+
+
 # ---------------------------------------------------------------- preview, apply, revert, replay
 
 def _world():
@@ -660,17 +763,23 @@ def _world():
     return world()
 
 
-def _run(cs: ChangeSet, commit: bool) -> dict:
+def _run(cs: ChangeSet, commit: bool, mapping: list[dict] | None = None) -> dict:
     """Run a change set in one transaction. Preview rolls back; apply commits and logs. Raises Refused."""
     with db.connect(autocommit=False) as conn:
         before = _search_rows(conn, cs.graph) if cs.graph in GRAPHS else {}
-        r = _Run(conn, cs)
+        mapping = mapping or []
+        r = _Run(conn, cs, {m["topic"]: m["why"] for m in mapping if not m["skills"]})
         r.run()
         if r.errors:
             conn.rollback()
             raise Refused(r.errors)
+        for course in sorted({m["course"] for m in mapping}):
+            if not any(m["skills"] for m in mapping if m["course"] == course):
+                r.warnings.insert(0, f"{course}: none of its new topics sent without skills fits an existing skill; "
+                                     "they are saved unmapped.")
         search = _diff(before, _search_rows(conn, cs.graph))
         out = {"graph": cs.graph, "title": cs.title, "created": r.created, "search": search, "warnings": r.warnings,
+               "mapping": mapping,
                "material": r.material, "planner": {"reload": r.planner, "new_courses": r.new_courses,
                                                    "courses_changed": sorted(r.courses)}}
         if not commit:
@@ -680,7 +789,7 @@ def _run(cs: ChangeSet, commit: bool) -> dict:
             """INSERT INTO p1_course_changes (graph, title, author, ops, undo, created_ids, summary)
                VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING id, applied_at""",
             (cs.graph, cs.title, cs.author, Jsonb(cs.model_dump(mode="json")["ops"]), Jsonb(r.undo), r.created,
-             Jsonb({k: out[k] for k in ("search", "warnings", "material", "planner")}))).fetchone()
+             Jsonb({k: out[k] for k in ("search", "warnings", "mapping", "material", "planner")}))).fetchone()
         conn.commit()
         out.update({"id": row["id"], "applied_at": row["applied_at"].isoformat()})
         return out
@@ -698,15 +807,17 @@ def _students(courses: list[str]) -> list[str]:
 
 
 def preview(cs: ChangeSet) -> dict:
-    out = _run(cs, commit=False)
+    cs, mapping = _fill(cs)
+    out = _run(cs, commit=False, mapping=mapping)
     out["planner"]["students_to_replan"] = _students(out["planner"]["courses_changed"])
     return out
 
 
 def apply(cs: ChangeSet, follow_up: bool = True) -> dict:
+    cs, mapping = _fill(cs)  # the log keeps the refs, so a replay asks no model
     with _lock:
         sids = _students(_run(cs, commit=False)["planner"]["courses_changed"])  # who plans these courses, before
-        out = _run(cs, commit=True)
+        out = _run(cs, commit=True, mapping=mapping)
         if follow_up:
             out["follow_up"] = _safe_after(cs.graph, out["planner"]["reload"], sids, f"the catalogue changed: {cs.title}")
         return out

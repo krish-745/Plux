@@ -60,13 +60,41 @@ change set ──► checks (code) ──► preview (dry run) ──► apply �
 
 | Op | Fields | Notes |
 |---|---|---|
-| `add_course` | `id`, `name`, `semester`, `credits`, `course_type` (Core, DE, IDE), `programmes`, `ltpc`, `topics` (each with `skills`) | `programmes` empty means every programme of the graph. A DE or IDE course also needs an elective slot (warned). |
+| `add_course` | `id`, `name`, `semester`, `credits`, `course_type` (Core, DE, IDE), `programmes`, `ltpc`, `topics` (each with `skills`) | `programmes` empty means every programme of the graph. `ltpc` is required (the planner computes hours from it). A topic with no `skills` is mapped for you (below). A DE or IDE course also needs an elective slot (warned). |
 | `add_topic` | `course_id`, `id`, `name`, `skills` | An L2 under a course |
 | `add_skill` | `topic_id`, `id`, `name`, `aliases`, `requires` | An L3 leaf. Topic weights are re-balanced so they still sum to 1. |
 | `rename` | `id`, `name` | A course, topic or skill |
 | `set_course` | `id`, any of `credits`, `semester`, `course_type`, `programmes` | A new semester re-checks every prerequisite of the course |
 | `add_requires` / `remove_requires` | `skill`, `requires` | `requires` may be a skill or a topic (a topic means all its skills) |
+| `add_ref` | `parent_id`, `ref` | Reuse an existing node: a skill under a topic, or a topic under a course |
 | `add_material` | `course_id`, `title`, `text` | Cleaned (emails and roll numbers), cut at headings into chunks of up to 600 words, then tagged to **that course's** skills by code: does the chunk name the skill or one of its aliases? Each chunk becomes a `kg_notes` row with `covers` edges. |
+
+**Reuse (`ref`).** Anywhere a new skill goes, `{"ref": "<skill_id>"}` puts an existing skill under the topic; anywhere
+a new topic goes, `{"ref": "<topic_id>"}` puts an existing topic under the course. The node must be in the change set's
+graph or in `common`, and a topic never goes inside a topic.
+
+## Mapping a new course's topics
+
+A new topic sent **without `skills`** is mapped to existing skills before the change is checked (`course_map.py`). No
+person approves the picks. A course with no topics is still accepted with an explicit warning that it has nothing to
+teach yet.
+
+1. The 30 skills nearest to "course name: topic name" by embedding, from the graph and `common`.
+2. A topic whose best cosine is under 0.45 stops here.
+3. One model call per course picks up to 5 of each topic's candidates; code keeps only listed ids with score 3.
+4. The picks become `ref` entries in the change set, so the log, replay and export need no model.
+5. What fits nothing is saved and reported: each `mapping` entry has `course`, `topic`, `skills`, `how` and `why`;
+   unmapped topics also get a warning.
+
+If mapping fails, the course is still saved and the topic is reported as unmapped. Without a model or embeddings, only
+an exact skill name or alias links. Preview and apply get the same picks through the model door's cache (`LLM_CACHE`,
+on by default). Measured on held-out courses
+([results](../../../kg/eval_course_map/RESULTS.md)): about 7 in 10 links match the seed's own, under half of the seed's
+links are found, and off-subject topics got a link 10 to 14% of the time against a target of 8%, mostly skills that
+`common` really teaches. The 0.45 cut-off fits `text-embedding-3-large` at 768; mapping tests used another model than
+the judges'.
+
+The first mapping after a start embeds the whole pool (about 30 s for cs and common); later ones take a few seconds.
 
 Worked examples, which the lab loads: [`prototype/api/course_change_examples/`](../../../prototype/api/course_change_examples/).
 Example 5 shows a refusal.
@@ -110,6 +138,8 @@ Adminer bypasses the checks and the log. **Prefer change sets.**
 | File | What |
 |---|---|
 | `prototype/api/course_changes.py` | Ops, checks, preview, apply, revert, replay, export, follow-ups, `kg_reembed` job, API, command line |
+| `prototype/api/course_map.py` | Maps new topics onto existing skills |
+| `prototype/api/tests/test_course_map.py` | `ref`, required L-T-P-C and mapping, with a fake model and embedder |
 | `prototype/api/course_changes_lab.html` | The lab page |
 | `prototype/api/course_change_examples/*.json` | Example change sets |
 | `prototype/api/tests/test_course_changes.py` | Contract tests (need the compose `db`, like the others) |
@@ -124,6 +154,10 @@ Adminer bypasses the checks and the log. **Prefer change sets.**
   - credits and rename changes re-plan students and revert cleanly
   - material is cleaned, cut, tagged to the course's own skills and indexed
   - revert order, replay, and export
+- **Tested** (`test_course_map.py`, 8 tests): refs and their revert, refused refs, required L-T-P-C, the mapper's
+  filtering, unmapped topics, the no-model fallback.
+- **One live run** on `gpt-5.6-luna`: a five-topic course mapped, applied and reverted. Not checked: whether the planner
+  *picks* such a course for a student.
 - **Replay was tested against a simulated reload** (deleting the created nodes), **not against a real
   `build.py --load-seed --reset`.** Run that once before relying on it.
 - **`kg_reembed` only ran as a no-op.** Tests have no `EMBEDDING_MODEL`. The job calls `retrieve.embed_on_start()`,
@@ -143,8 +177,8 @@ Adminer bypasses the checks and the log. **Prefer change sets.**
   pipeline plan, behind one reader interface. Course material at build time keeps the D002/D007 route.
 - **Elective slots, goal links (`needs`), questions, aliases on existing skills, `same_as`.** These are ops to add
   once we agree the shape.
-- **Model help.** Tagging is code-only. A model could *propose* tags or skills for material that matched nothing,
-  shown for approval, never applied on its own.
+- **Model help for material.** Material tagging is code-only. A model could *propose* tags or skills for material that
+  matched nothing, shown for approval, never applied on its own.
 - **Several admins at once.** A module lock serialises changes; that is enough for the demo.
 - **Planner reload** builds the planner's world again (a few seconds). Fine for admin edits, not for a hot path.
 
