@@ -72,10 +72,14 @@ def test_summary_preserves_zero_denominators_and_rejects_duplicate_rows():
     report = summarize([row])
     first, second = report["groups"]
     assert first["false_proven_rate"] is None and first["checks_per_proof"] is None
+    assert first["false_proven_wilson95"] is None
     assert second["false_proven_rate"] == 0.5 and second["unscored_proofs"] == 1
+    assert second["false_proven_wilson95"] == pytest.approx([0.09453, 0.90547], abs=1e-5)
     assert not report["complete_development_protocol"]
     with pytest.raises(ValueError, match="Duplicate replay"):
         summarize([row, row])
+    with pytest.raises(ValueError, match="missing arm scores: d"):
+        summarize([{**row, "arms": {"c": row["arms"]["c"]}}])
 
 
 @pytest.fixture

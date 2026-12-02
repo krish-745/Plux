@@ -121,9 +121,13 @@ class Reports:
 
 
 def main(argv=None):
+    from experiments.prototype_1_3.settings import PRESETS
+    from prototype.api.config import get_p1_settings
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="Write results as JSON to stdout.")
     parser.add_argument("--require-all", action="store_true", help="Exit nonzero for blocked cases as well as failures.")
+    parser.add_argument("--preset", choices=sorted(PRESETS), default=get_p1_settings().preset)
     args = parser.parse_args(argv)
     test_db = os.environ.get("P1_TEST_DB", "funda_test_adobe")
     if not re.fullmatch(r"funda_test(?:_[a-z0-9_]+)?", test_db):
@@ -132,7 +136,7 @@ def main(argv=None):
     os.environ.update(
         P1_TEST_DB=test_db,
         P1_STUDENTS="S014,S026",
-        P1_PRESET="d019",
+        P1_PRESET=args.preset,
         P1_KG_FROM_PG="1",
         ENGINE2_SHADOW="0",
         LLM_FAKE="1",
@@ -153,7 +157,7 @@ def main(argv=None):
         code = pytest.main(["-q", "-rs", "--disable-warnings", "-p", "no:cacheprovider", *nodes], plugins=[reports])
     rows = [reports.case(number, *case) for number, case in CASES.items()]
     if args.json:
-        print(json.dumps({"mode": "fake", "cases": rows}, indent=2))
+        print(json.dumps({"mode": "fake", "preset": args.preset, "cases": rows}, indent=2))
     else:
         for row in rows:
             print(f"{row['case']} {row['status'].upper():7} {row['title']}. {row['reason']}")

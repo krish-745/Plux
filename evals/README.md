@@ -23,7 +23,7 @@ Results print to the terminal and go to `evals/out/results.json` (gitignored) so
 
 ## Adobe backend cases
 
-Run `python -m evals.adobe` from the repository root with the prototype's development dependencies and disposable PostgreSQL instance. The suite resets its database between replay arms and defaults to `funda_test_adobe`. Set `P1_TEST_DB_ADMIN` if PostgreSQL is outside the prototype's default Compose setup. For parallel runs use separate disposable `P1_TEST_DB` names starting with `funda_test_`.
+Run `python -m evals.adobe` from the repository root with the prototype's development dependencies and disposable PostgreSQL instance. It follows the API's configured preset. Use `--preset d019` or `--preset d017` to replay a previous setting. The suite resets its database between replay arms and defaults to `funda_test_adobe`. Set `P1_TEST_DB_ADMIN` if PostgreSQL is outside the prototype's default Compose setup. For parallel runs use separate disposable `P1_TEST_DB` names starting with `funda_test_`.
 
 The command forces fake model mode and prints a pass, fail or blocked result for each of the eight cases. `--json` writes the report to stdout with persisted state digests, change reasons and verifier findings. Pytest diagnostics go to stderr. Exit 1 means a check failed. Use `--require-all` to get exit 2 when acceptance is blocked by missing inputs or coverage.
 
@@ -64,7 +64,7 @@ The diagnostic measures text reuse. The conceptual review checked each explanati
 
 ## False-Proven replay
 
-Set `DATABASE_URL` to a dedicated, disposable prototype PostgreSQL database named `funda_test_<suffix>`. Run `python -m evals.proof_quality > dev.jsonl` with the prototype dependencies. The replay forces fake mode and uses temporary SQLite state. Its defaults cover all 132 development profiles, sim-1 and T020's difficulty-blind sim1b, three seeds and eight simulated weeks. `--students`, `--seeds` and `--weeks` allow a smoke run. For parallel runs use `--shard INDEX COUNT` with its own PostgreSQL database per shard. `python -m evals.proof_quality --report dev*.jsonl` reports the per-seed and pooled metrics and checks whether the full development protocol ran.
+Set `DATABASE_URL` to a dedicated, disposable prototype PostgreSQL database named `funda_test_<suffix>`. Run `python -m evals.proof_quality > dev.jsonl` with the prototype dependencies. The replay follows the API's configured preset unless `--preset` is given. It forces fake mode and uses temporary SQLite state. Its defaults cover all 132 development profiles, sim-1 and T020's difficulty-blind sim1b, three seeds and eight simulated weeks. `--students`, `--seeds` and `--weeks` allow a smoke run. For parallel runs use `--shard INDEX COUNT` with its own PostgreSQL database per shard. `python -m evals.proof_quality --report dev*.jsonl` reports the per-seed and pooled metrics, including 95% Wilson intervals for false Proven, and checks whether the full development protocol ran. Combine shards from the same preset only.
 
 Arm c drives the live plan. Arm d applies Engine 2's shadow unit transition on the same persisted answers in the same order. The test counts only the first time a topic or unit becomes Proven. A proof is false below 0.80 simulated mastery immediately after its triggering answer. For grouped shadow units, the score uses the mean of all mapped members and reports proofs with missing member truth separately. Zero proofs produce a null rate. The replay uses gradable items from the plan issued at the start of each week and the live post-grade submission path. The evaluation reads only development profiles and keeps the held-out set sealed.
 
@@ -79,7 +79,7 @@ The eight-week seed-zero run used all 132 visible development profiles under bot
 
 The shadow dropped 74 of the 94 false proofs and 49 of the 78 genuine proofs across the two simulator runs. Both shadow rates exceed M-27's 5% ceiling. Retain the current behavior while comparing separate, fresh proof pools and improving the bank. A shadow evaluation measures scoring on the current plans. A candidate that changes proof eligibility or item selection needs its own plan replay. Seed zero completes the paired pilot. The release protocol still requires 792 runs across three seeds, followed by held-out verification.
 
-Reproduce using the disposable databases above. Prepare one independently seeded database per shard. From runtime base `d8a92a00` and bank v37, use the paired-replay eval on this branch, with `--compare-repeat-weight --seeds 0 --weeks 8 --shard INDEX 8` for each of the eight shards. Collect separate JSONL files and run `python -m evals.proof_quality --report shard-*.jsonl`. Check `complete_seed_zero_paired_coverage` and keep the two simulator denominators visible.
+Reproduce using the disposable databases above. Prepare one independently seeded database per shard. From runtime base `d8a92a00` and bank v37, use the paired-replay eval with `--preset d019 --compare-repeat-weight --seeds 0 --weeks 8 --shard INDEX 8` for each of the eight shards. Collect separate JSONL files and run `python -m evals.proof_quality --report shard-*.jsonl`. Check `complete_seed_zero_paired_coverage` and keep the two simulator denominators visible.
 
 ## The simulator (sim-1)
 
