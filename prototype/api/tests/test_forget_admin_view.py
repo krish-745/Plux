@@ -18,7 +18,12 @@ def _sid(i: int) -> str:
 
 
 def _clean(sid: str) -> None:
+    import os
+
     with db.cursor() as cur:
+        # never the shared database: every test here writes, so check where this thread's connection points first
+        cur.execute("SELECT current_database() AS d")
+        assert cur.fetchone()["d"] == os.environ.get("P1_TEST_DB", "funda_test")
         for t in ("p1_memory", "p1_memory_tombstones", "p1_memory_log", "p1_instructions"):
             cur.execute(f"DELETE FROM {t} WHERE student_id=%s", (sid,))
 
