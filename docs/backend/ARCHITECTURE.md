@@ -50,6 +50,18 @@ Rules:
   until code has checked it against the record.
 - **Personal details** never reach the provider: `modeldoor/redact.py` strips contacts, roll numbers and names from
   every message; the memory gate refuses grades, health, family, money, religion, other people and identifiers.
+- **Review status is carried for questions only (T103, open for the tech lead's review).** Every question has a
+  `trust` column (`kb/migrations/019_bank_trust.sql`: proposed, machine-checked, person-checked, calibrated), and
+  engine2's picker drops anything outside `TRUSTED` (`prototype/api/engine2/picker.py:11,42`). So an unreviewed
+  *question* cannot reach a student. Notes and goals are different. Their source JSON carries `review.status`
+  (proposed or approved: `kg/*/goals.json` and `kg/*/*/notes/*.json`), but `kg_notes` and `kg_goals` have no status
+  column and `prototype/api/pg_graph.py:13` leaves it out, so the planner cannot tell an unapproved note or goal from
+  an approved one (R-023). `q.trust` does not cover them. Why it is left open today: in the source JSON 6,395 notes
+  and 5 of 6 goals are `proposed` (1 goal is `approved`), so gating on status now would hide almost all of them until a
+  person reviews them. To close it: add `review_status text NOT NULL DEFAULT 'proposed'` to `kg_notes` and `kg_goals`
+  (one migration), have `kg/load_pg.py` write `review.status`, have `pg_graph.py` pass it through as `status`, and
+  decide which statuses the planner may use (a setting, as `TRUSTED` is for questions). Counts are from the source
+  JSON on this branch, not from the database.
 
 ## 4. The turn: Plux v2 [N2, E2]
 
