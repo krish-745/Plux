@@ -53,7 +53,8 @@ def for_change(w, sid: str, kind: str, payload: dict) -> list[dict]:
                 if "GOAL_PATH" in str(b)]
         named = (goal or dropped)[:2]
         return [{"kind": "hours_short", "asked": asked, "now": now, "dropped": dropped, "goal_dropped": goal,
-                 "words": f"At {asked:g} hours a week, {len(dropped)} topics drop out of your plan, including "
+                 "words": f"At {asked:g} hour{'' if asked == 1 else 's'} a week, {len(dropped)} topics drop out of "
+                          f"your plan, including "
                           f"{_names(named)}" + (", which your goal needs." if goal else ".")}]
     return []
 
