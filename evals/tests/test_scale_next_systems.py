@@ -1,8 +1,9 @@
 """Quality and disposable-loader checks for the next-systems question batch."""
+
 from __future__ import annotations
 
-from collections import Counter
 import os
+from collections import Counter
 
 import pytest
 
@@ -48,7 +49,9 @@ def test_all_candidates_have_fixed_independent_answer_pins():
 
 def test_networking_items_are_textbook_local_and_layer_correct():
     items = generate(0)["osi_tcpip_layers"] + generate(0)["socket_programming"]
-    assert any("localhost" in item["question_text"].lower() or "loopback" in item["question_text"].lower() for item in items)
+    assert any(
+        "localhost" in item["question_text"].lower() or "loopback" in item["question_text"].lower() for item in items
+    )
     for item in items:
         text = item["question_text"].lower()
         assert not any(term in text for term in ("exploit", "scan", "internet host", "remote target"))
@@ -65,8 +68,12 @@ def test_disposable_loader_audit_admits_batch_as_exercises_or_eligible(tmp_path,
 
     monkeypatch.setenv("P1_DATA_DIR", str(tmp_path))
     assert meta._ensure_env_and_db(), "Disposable PostgreSQL server is unavailable"
-    report = audit_wave({"cs": [item for skill, rows in generate(0).items() if skill != "c_free_and_leaks" for item in rows],
-                         "common": generate(0)["c_free_and_leaks"]})
+    report = audit_wave(
+        {
+            "cs": [item for skill, rows in generate(0).items() if skill != "c_free_and_leaks" for item in rows],
+            "common": generate(0)["c_free_and_leaks"],
+        }
+    )
     assert report["draft_questions"] == 56
     assert set(report["skills"]) == set(SKILLS)
     for skill, result in report["skills"].items():

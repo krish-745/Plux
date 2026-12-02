@@ -1,8 +1,13 @@
 """Item quality and deterministic-generation checks for the next physics wave."""
+
 from collections import Counter
 
 from evals.learning_loop.scale_next_physics import (
-    FORMS, GRAPH_SKILLS, SOURCE_ANCHORS, _BANK, generate,
+    _BANK,
+    FORMS,
+    GRAPH_SKILLS,
+    SOURCE_ANCHORS,
+    generate,
 )
 from kg.release import g1
 from prototype.api.grading import parse_key

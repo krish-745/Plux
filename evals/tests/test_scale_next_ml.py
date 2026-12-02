@@ -1,4 +1,5 @@
 """Item quality and disposable planner admission for the scale-next batch."""
+
 from collections import Counter
 
 from evals.learning_loop.scale_next_ml import FORMS, SKILLS, generate
@@ -37,8 +38,10 @@ def test_seeded_manifest_and_item_quality():
 
 def test_independent_sample_keys_and_numeric_pins():
     groups = generate(0)
-    by_skill = {skill: [item for rows in groups.values() for item in rows if item["tests"][0]["skill"] == skill]
-                for skill in SKILLS}
+    by_skill = {
+        skill: [item for rows in groups.values() for item in rows if item["tests"][0]["skill"] == skill]
+        for skill in SKILLS
+    }
     pins = {
         "ai_history": "Symbolic AI",
         "decision_tree_intro": "0",
@@ -60,6 +63,7 @@ def test_independent_sample_keys_and_numeric_pins():
 
 def test_disposable_loader_audit_admits_all_batch_items(tmp_path, monkeypatch):
     import os
+
     import pytest
 
     if not os.environ.get("P1_TEST_DB_ADMIN") or not os.environ.get("P1_TEST_DB", "").startswith("funda_test_"):

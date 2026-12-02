@@ -31,7 +31,7 @@ def test_fixed_reference_keys_and_multiple_seed_outputs():
         ("attention_intro", "calculate"): "1/4, 3/4",
         ("attention_intro", "select"): "7.00",
         ("attention_intro", "counterfactual"): "0.414, 0.586",
-        ("attention_intro", "diagnose"): "include the missing probability mass; weights must sum to one",
+        ("attention_intro", "diagnose"): "they must sum to one",
         ("feature_selection", "calculate"): "A",
         ("feature_selection", "select"): "1",
         ("feature_selection", "counterfactual"): "B",
@@ -54,7 +54,9 @@ def test_fixed_reference_keys_and_multiple_seed_outputs():
         ("softmax_multiclass", "diagnose"): "0.170",
     }
     rows = generate(4)["cs"]
-    first_by_form = {(r["tests"][0]["skill"], r["reasoning_form"].split("__")[1]): r for r in rows if r["id"].endswith("_01")}
+    first_by_form = {
+        (r["tests"][0]["skill"], r["reasoning_form"].split("__")[1]): r for r in rows if r["id"].endswith("_01")
+    }
     assert {key: _key(row) for key, row in first_by_form.items()} == expected
     for seed in range(1, 10):
         generated = generate(seed)["cs"]

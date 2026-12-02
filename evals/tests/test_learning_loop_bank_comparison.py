@@ -14,11 +14,15 @@ def test_same_learner_and_skill_in_each_bank_arm(tmp_path, monkeypatch):
         pytest.skip("Set a disposable P1_TEST_DB_ADMIN and funda_test_ database for the bank comparison")
     monkeypatch.setenv("P1_DATA_DIR", str(tmp_path))
     assert meta._ensure_env_and_db(), "Disposable PostgreSQL server is unavailable"
-    report = compare_banks(generate_wave(wave="priority"), students=("S026", "C001"), replay_limit=-1)
+    report = compare_banks(
+        generate_wave(wave="priority"), students=("S026", "C001"),
+        reference_groups=generate_wave(wave="first"), replay_limit=-1,
+    )
     selected = {row["student"]: row for row in report["selection"]["selected"]}
     assert set(selected) == {"S026", "C001"}
     for student, arms in report["journeys"].items():
-        assert arms["shipped"]["scenario"] == arms["with_drafts"]["scenario"] == selected[student]
+        assert set(arms) == {"shipped", "reference_drafts", "with_drafts"}
+        assert all(journey["scenario"] == selected[student] for journey in arms.values())
     before, after = (report["intake"][arm] for arm in ("shipped", "with_drafts"))
     assert before["profiles"] == after["profiles"] == 2
     assert before["budget_overruns"] == after["budget_overruns"] == 0

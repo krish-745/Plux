@@ -1,4 +1,4 @@
-"""Compare two proof banks on the same visible development learners."""
+"""Compare proof banks on the same visible development learners."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from unittest.mock import patch
 
 from evals.learning_loop.candidate_bank import staged_generated_questions
 from evals.learning_loop.cohort import _stratified_scenarios, build_intake
-from evals.learning_loop.question_wave import generate_wave
+from evals.learning_loop.question_wave import WAVES, generate_wave
 from evals.learning_loop.run import Scenario, build_report
 from evals.metamorphic import run as meta
 
@@ -30,7 +30,9 @@ def _intake_summary(rows: list[dict]) -> dict:
         "profiles": len(rows),
         "first_weeks": len(weeks),
         "intake_errors": sum(row["status"] == "error" for row in rows),
-        "learners_with_empty_held_pool": sum(any(skill["eligible_pool"] == 0 for skill in _held_pools(row)) for row in rows),
+        "learners_with_empty_held_pool": sum(
+            any(skill["eligible_pool"] == 0 for skill in _held_pools(row)) for row in rows
+        ),
         "held_on_empty_pool_pairs": sum(
             len(skill["held_skills"]) for row in rows for skill in _held_pools(row) if skill["eligible_pool"] == 0
         ),
@@ -49,7 +51,9 @@ def _fixed_scenarios(world, rows: list[dict], targets: set[str]) -> tuple[list[S
     for scenario in stock:
         tested = [skill for skill in held[scenario.student] if skill["skill"] in targets]
         if tested:
-            selected = min(tested, key=lambda skill: (skill["eligible_pool"], -len(skill["held_skills"]), skill["skill"]))
+            selected = min(
+                tested, key=lambda skill: (skill["eligible_pool"], -len(skill["held_skills"]), skill["skill"]),
+            )
             scenario = Scenario(scenario.student, selected["skill"], scenario.next_goal)
         scenarios.append(scenario)
     return scenarios, eligibility
@@ -107,11 +111,28 @@ def _replay_summary(results: dict[str, dict]) -> dict:
     return dict(counts)
 
 
+def _staged_arm(groups, students, cases, *, include_transcripts, progress):
+    with ExitStack() as stack:
+        for graph, items in sorted(groups.items()):
+            stack.enter_context(staged_generated_questions(items, graph=graph))
+        world = stack.enter_context(_new_world())
+        if include_transcripts:
+            from evals.learning_loop.transcripts import build_intake as transcript_intake
+
+            transcripts = transcript_intake(world, progress=progress)
+        else:
+            transcripts = None
+        intake = build_intake(world, students=students, progress=progress)
+        return intake, _replays(world, cases, progress=progress), transcripts
+
+
 def compare_banks(
     groups: dict[str, list[dict]],
     *,
     students: tuple[str, ...] = (),
+    reference_groups: dict[str, list[dict]] | None = None,
     replay_limit: int = 0,
+    include_transcripts: bool = False,
     shard: tuple[int, int] = (0, 1),
     progress: bool = False,
 ) -> dict:
@@ -123,29 +144,37 @@ def compare_banks(
     if not all_items:
         raise ValueError("at least one draft question is required")
     targets = {tag["skill"] for item in all_items for tag in item["tests"]}
+    if include_transcripts:
+        from evals.learning_loop.transcripts import build_intake as transcript_intake
+
     with _new_world() as shipped:
+        transcript_before = transcript_intake(shipped, progress=progress) if include_transcripts else None
         source = build_intake(shipped, students=students, progress=progress)
         cases, eligibility = _fixed_scenarios(shipped, source["profiles"], targets)
         run = cases if replay_limit < 0 else cases[:replay_limit]
         run = run[index::shards]
         before = _replays(shipped, run, progress=progress)
-    with ExitStack() as stack:
-        for graph, items in sorted(groups.items()):
-            stack.enter_context(staged_generated_questions(items, graph=graph))
-        staged = stack.enter_context(_new_world())
-        amended = build_intake(staged, students=students, progress=progress)
-        after = _replays(staged, run, progress=progress)
-
-    arms = ("shipped", "with_drafts")
+    outcomes = {"shipped": (source, before, transcript_before)}
+    if reference_groups:
+        outcomes["reference_drafts"] = _staged_arm(
+            reference_groups, students, run, include_transcripts=include_transcripts, progress=progress,
+        )
+    outcomes["with_drafts"] = _staged_arm(
+        groups, students, run, include_transcripts=include_transcripts, progress=progress,
+    )
+    arms = tuple(outcomes)
     by_stratum = defaultdict(list)
     details = {}
-    staged_rows = {row["student"]: row for row in amended["profiles"]}
+    all_rows = {
+        name: {row["student"]: row for row in outcome[0]["profiles"]}
+        for name, outcome in outcomes.items()
+    }
     for row in source["profiles"]:
         sid = row["student"]
         if students and sid not in students:
             continue
         by_stratum[row.get("original_programme"), row.get("original_goal")].append(sid)
-        details[sid] = dict(zip(arms, (row, staged_rows[sid]), strict=True))
+        details[sid] = {arm: all_rows[arm][sid] for arm in arms}
 
     def compare_intake(ids):
         return {arm: _intake_summary([details[sid][arm] for sid in ids]) for arm in arms}
@@ -153,14 +182,15 @@ def compare_banks(
     def compare_replays(ids):
         return {
             arm: _replay_summary({sid: results[sid] for sid in ids if sid in results})
-            for arm, results in zip(arms, (before, after), strict=True)
+            for arm, (_, results, _) in outcomes.items()
         }
 
     return {
         "assumed_admission_draft_questions": len(all_items),
         "targeted_skills": sorted(targets),
+        "reference_draft_questions": sum(map(len, reference_groups.values())) if reference_groups else 0,
         "scope": (
-            "Visible development profiles; candidate prerequisite and fresh-review selection fixed in both arms. "
+            "Visible development profiles; candidate prerequisite and fresh-review selection fixed across arms. "
             "Perfect answers test reachability. Pool counts assume admission; no release or learning inference."
         ),
         "selection": {
@@ -177,15 +207,28 @@ def compare_banks(
             for (programme, goal), ids in sorted(by_stratum.items(), key=lambda pair: str(pair[0]))
         ],
         "profiles": details,
-        "journeys": {sid: dict(zip(arms, (before[sid], after[sid]), strict=True)) for sid in before},
+        "transcripts": (
+            {arm: outcome[2] for arm, outcome in outcomes.items()} if include_transcripts else None
+        ),
+        "journeys": {sid: {arm: outcome[1][sid] for arm, outcome in outcomes.items()} for sid in before},
     }
+
+
+def _waves(names: list[str], seed: int) -> dict[str, list[dict]]:
+    groups = defaultdict(list)
+    for name in dict.fromkeys(names):
+        for graph, items in generate_wave(seed, wave=name).items():
+            groups[graph].extend(items)
+    return groups
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--wave", choices=("first", "priority"), action="append", required=True)
+    parser.add_argument("--wave", choices=WAVES, action="append", required=True)
+    parser.add_argument("--reference-wave", choices=WAVES, action="append", default=[])
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--student", action="append", default=[])
+    parser.add_argument("--transcripts", action="store_true", help="Compare first weeks for all 31 transcript records")
     parser.add_argument("--out", type=Path, required=True)
     replay = parser.add_mutually_exclusive_group()
     replay.add_argument("--replay-limit", type=int, default=0)
@@ -196,17 +239,16 @@ def main() -> None:
         parser.error("set the disposable PostgreSQL admin DSN and a funda_test_ database name")
     if args.replay_limit < 0:
         parser.error("--replay-limit must be nonnegative")
-    groups = defaultdict(list)
-    for wave in dict.fromkeys(args.wave):
-        for graph, items in generate_wave(args.seed, wave=wave).items():
-            groups[graph].extend(items)
+    groups = _waves(args.wave, args.seed)
+    reference_groups = _waves(args.reference_wave, args.seed)
     with TemporaryDirectory(prefix="funda-bank-comparison-") as data_dir:
         os.environ["P1_DATA_DIR"] = data_dir
         if not meta._ensure_env_and_db():
             parser.error("could not connect to the disposable PostgreSQL server")
         report = compare_banks(
-            groups, students=tuple(args.student), replay_limit=-1 if args.replay_all else args.replay_limit,
-            shard=tuple(args.shard), progress=True,
+            groups, students=tuple(args.student), reference_groups=reference_groups,
+            replay_limit=-1 if args.replay_all else args.replay_limit,
+            shard=tuple(args.shard), include_transcripts=args.transcripts, progress=True,
         )
     args.out.write_text(json.dumps(report, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
 

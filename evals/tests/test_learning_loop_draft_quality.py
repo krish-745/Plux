@@ -10,6 +10,21 @@ def test_rejects_relabelled_duplicates_and_placeholder_options():
         "drafts": 3,
         "duplicate_ids": [],
         "duplicate_stems": [["a", "b"]],
+        "shared_templates_across_forms": [],
         "matches_existing_stems": {"a": ["shipped"], "b": ["shipped"]},
         "placeholder_options": {"a": ["Alternative 2"]},
     }
+
+
+
+def test_reports_number_only_changes_between_named_reasoning_forms():
+    rows = [
+        {
+            "id": item, "question_text": f"Add {number} and 2.", "reasoning_form": form,
+            "tests": [{"skill": "addition", "w": 1}],
+        }
+        for item, number, form in (("a", 1, "compute"), ("b", 3, "compute"), ("c", 4, "transfer"))
+    ]
+    assert check_drafts(rows)["shared_templates_across_forms"] == [
+        {"skill": "addition", "forms": {"compute": ["a", "b"], "transfer": ["c"]}},
+    ]

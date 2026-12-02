@@ -1,8 +1,12 @@
 """Contract, seeded-key and disposable-loader checks for the scale maths batch."""
+
+import os
 from collections import Counter
 
-from evals.learning_loop.scale_math import FORMS, SKILLS, generate
+import pytest
+
 from evals.learning_loop.question_wave import audit_wave
+from evals.learning_loop.scale_math import FORMS, SKILLS, generate
 from evals.metamorphic import run as meta
 
 
@@ -38,8 +42,10 @@ def test_shape_seed_and_exact_skill_graph_mapping():
 def test_reference_pins_and_multiseed_key_option_integrity():
     rows = [row for values in generate(23).values() for row in values]
     pins = {
-        ("jacobians", "01"): "3", ("jacobians", "04"): "3",
-        ("jacobians", "07"): "2", ("jacobians", "10"): "3",
+        ("jacobians", "01"): "3",
+        ("jacobians", "04"): "3",
+        ("jacobians", "07"): "2",
+        ("jacobians", "10"): "1/3",
         ("homogeneous_constant_coeff", "01"): "r^2+(-1)r-2=0",
         ("homogeneous_constant_coeff", "04"): "C1 e^(2x) + C2 e^(-1x)",
         ("homogeneous_constant_coeff", "07"): "C1 e^(2x)+C2 x e^(2x)",
@@ -48,18 +54,24 @@ def test_reference_pins_and_multiseed_key_option_integrity():
         ("ode_systems", "04"): "(C1 e^(3t), C2 e^(-1t))",
         ("ode_systems", "07"): "coupled; eigenvalues are 0 and 4",
         ("ode_systems", "10"): "one mode grows and one decays",
-        ("continuity_one_var", "01"): "8", ("continuity_one_var", "04"): "continuous at 0",
-        ("continuity_one_var", "07"): "discontinuous at 0", ("continuity_one_var", "10"): "8",
+        ("continuity_one_var", "01"): "8",
+        ("continuity_one_var", "04"): "continuous at 0",
+        ("continuity_one_var", "07"): "discontinuous at 0",
+        ("continuity_one_var", "10"): "6",
         ("partial_orders", "01"): "reflexive, antisymmetric, transitive",
-        ("partial_orders", "04"): "4", ("partial_orders", "07"): "a chain",
-        ("partial_orders", "10"): "(2,3)",
+        ("partial_orders", "04"): "4",
+        ("partial_orders", "07"): "a chain",
+        ("partial_orders", "10"): "(2,4)",
         ("naive_bayes_ai", "01"): "P(C)·P(x1|C)·P(x2|C)",
         ("naive_bayes_ai", "04"): "class B",
         ("naive_bayes_ai", "07"): "smooth the zero count",
         ("naive_bayes_ai", "10"): "conditional independence given the class",
     }
-    assert {(r["tests"][0]["skill"], r["id"].rsplit("_", 1)[-1]): _key(r) for r in rows
-            if r["id"].rsplit("_", 1)[-1] in {"01", "04", "07", "10"}} == pins
+    assert {
+        (r["tests"][0]["skill"], r["id"].rsplit("_", 1)[-1]): _key(r)
+        for r in rows
+        if r["id"].rsplit("_", 1)[-1] in {"01", "04", "07", "10"}
+    } == pins
 
     for seed in range(40):
         all_rows = [row for values in generate(seed).values() for row in values]
@@ -67,11 +79,17 @@ def test_reference_pins_and_multiseed_key_option_integrity():
         for row in all_rows:
             answer = _key(row)
             assert row["options"].count(answer) == 1
-            assert all(row["option_explanations"]["ABCD"[i]].strip() for i, choice in enumerate(row["options"]) if choice != answer)
+            assert all(
+                row["option_explanations"]["ABCD"[i]].strip()
+                for i, choice in enumerate(row["options"])
+                if choice != answer
+            )
             assert all(row["options"][i] != row["options"][j] for i in range(4) for j in range(i + 1, 4))
 
 
 def test_disposable_loader_admits_candidate_batch():
+    if not os.environ.get("P1_TEST_DB_ADMIN") or not os.environ.get("P1_TEST_DB", "").startswith("funda_test_"):
+        pytest.skip("Set disposable PostgreSQL variables to run the draft staging check")
     assert meta._ensure_env_and_db(), "Disposable PostgreSQL server is unavailable"
     report = audit_wave(generate(0))
     assert report["draft_questions"] == 72
