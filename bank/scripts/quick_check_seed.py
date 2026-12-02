@@ -48,6 +48,11 @@ def seed_rows():
         result[table] = [dict(zip(columns[table], row, strict=True)) for row in sorted(tuples)]
         if Counter(row[columns[table][0]] for row in result[table]) != dict.fromkeys(ids, 1):
             raise ValueError(f"{table} must have exactly one row per generated item")
+    for edge in result["kg_edges"]:
+        weight = edge["w"]
+        if isinstance(weight, float) and weight.is_integer():
+            # PostgreSQL row_to_json renders integral float8 values without a decimal point.
+            edge["w"] = int(weight)
     for row in result["kg_answer_grading"]:
         if row["source"] is not None:
             row["source"] = json.loads(row["source"])
