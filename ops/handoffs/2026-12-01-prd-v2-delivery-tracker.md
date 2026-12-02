@@ -111,7 +111,7 @@ The comparison leaves the development accuracy gate open. The prior 792-replay r
 
 Entire candidate `da17aaff` on `codex/prd-v2-cross-programme-practice` adds the Mechanical → AI return-check path described by SCO-12. The learner kept their Mechanical programme and registration, received an offered check from the CS bank, and saw the graded result in Today. The mastery evidence log stayed unchanged. Offered steps with no usable question no longer advertise a return check. Founder and Designer still grade their own offered checks. GATE and Quant use their timed mock routes.
 
-`python -m evals.bank_readiness` now includes the Mechanical programme-only AI graph and a separate count of active-bank return-check supply for outside targets that have learning resources. The Mechanical-only AI graph has zero mapped AI planner targets. The learner's AI route uses the CS goal graph for outside checks. The live planner currently loads the CSE and Mechanical curricula. The standalone AI & DS catalogue reports measure its graph independently, and AI & DS still falls back to the CSE curriculum in the live planner.
+`python -m evals.bank_readiness` now includes the Mechanical programme-only AI graph and a separate count of active-bank return-check supply for outside targets that have learning resources. The Mechanical-only AI graph has zero mapped AI planner targets. The learner's AI route uses the CS goal graph for outside checks. At `da17aaff`, the live planner loaded the CSE and Mechanical curricula and used the CSE fallback for AI & DS. The programme matrix candidate below changes the live curriculum selection.
 
 | Outside goal | With three eligible questions at weight ≥0.7 | With any eligible question, all weights |
 | --- | ---: | ---: |
@@ -121,6 +121,16 @@ Entire candidate `da17aaff` on `codex/prd-v2-cross-programme-practice` adds the 
 | Founder | 26/47 | 34/57 |
 
 An individual learner's offered steps depend on their plan and prior attempts. The v37 programme quiz counts above remain separate from return checks. Eligible outside checks do not satisfy Studio proof or a goal mock by themselves. The two readiness runs matched byte for byte. Retiring all items on one priority AI skill removed that skill's supply and rollback restored it. The focused 38-test coverage and retrieval suite and the separate 32-test learner, mock, and assessment suite passed on disposable PostgreSQL.
+
+## Programme and goal matrix
+
+The Entire branch `codex/prd-v2-programme-goal-matrix` carries backend candidate `2170422f`. The 102-test PostgreSQL and offline regression run passed. Six programme profiles each ran all nine selectable goals through onboarding, goal switching, semester and Today views, and the independent planner verifier. The matrix covers CSE, AI & DS, Mechanical, Economics, Chemical under the shared B.Tech scope, and goal-only M.Tech.
+
+- The planner uses AI & DS and Economics course membership. Economics includes its core and general elective slots. Its specialisation groups span terms, and one course belongs to two groups. The current solver leaves those group requirements pending verified rules. The Chemical route uses the shared first year and open-elective catalogue. The M.Tech route uses goal resources.
+- Onboarding can start directly on Designer, Founder, GATE CS, or Quant. Designer and Founder use outside steps. GATE and Quant have goal maps. Quant exposes its three timed forms. The GATE draft is reported as available only when the existing loader accepts the opt-in artifacts. Higher studies, civil services, and finance provide attributed guidance links and a stated weekly-plan gap.
+- A restart crossing from `da17aaff` retained an existing Economics learner's current registration and profile plus another learner's complete recorded assessment history. The default 63-profile cohort also bootstrapped and served verified plans or a stated coverage gap for each learner. Its first run logged a missing dependency metadata error in the background preflight thread. The subsequent regression run used the restored locked dependency.
+- Two `python -m evals.bank_readiness` reports matched byte for byte. The report has 32 rows for four programme catalogues and four goal maps, including high-weight cuts. It also has 12 active outside-bank supply rows. Of resource-backed priority outside skills, GATE has 33/49 and Quant has 14/15 with at least three eligible return checks. These are question-supply counts.
+- The development replay now verifies a plan against the belief state used when it was issued. It still counts rejected replans. A targeted eight-week replay for S026 at seed 0 had zero rejected replans and no final verifier findings on either simulator. Live D019 recorded one false proof out of one on sim-1. Sim1b recorded zero live proofs. Both shadow runs recorded zero proofs. The full matrix-candidate accuracy replay, held-out evaluation, and human accuracy review remain open.
 
 ## Requirement map
 
