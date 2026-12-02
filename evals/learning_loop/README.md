@@ -94,7 +94,7 @@ The census planned all 132 visible development fixtures, including guidance and 
 It reads the visible `profiles/` and `named/` directories in v1 and cohort150.
 The separate 31 synthetic `evals/students/records/` fixtures include nine AI & Data Science students
 (R002, R005, R010, R013, R015, R018, R019, R025, R031). Their transcripts are checked by
-`evals/students/check_records.py` and were outside the learner-loop census and replay.
+`evals/students/check_records.py`. The transcript intake below covers that separate group.
 All 132 first-week plans passed the verifier and respected their budget.
 There were 101 profiles with holds and 93 with at least one zero-eligible prerequisite.
 On weekly goals, 56 of 64 had an empty-pool hold.
@@ -268,3 +268,28 @@ turns transcript summaries into proof. The receipt preserves reported vs effecti
 grade history and constraint fields. Known gaps include use of 0.5 for both a passing CD and an
 undisclosed grade, and separate curriculum slot and credit semantics the prototype does not
 represent.
+
+### Residual first-week prerequisite pools
+
+```sh
+python -m evals.learning_loop.question_wave --wave residual --out /tmp/funda-residual-audit.json
+python -m evals.learning_loop.bank_comparison --wave first --wave priority --wave scale --wave residual \
+  --reference-wave first --reference-wave priority --reference-wave scale --transcripts --replay-all \
+  --out /tmp/funda-residual-comparison.json
+```
+
+The residual wave adds 50 original drafts for MIPS branches and procedures, data
+communication basics, rules of inference, structural induction and recursion, and
+logical clocks. All five had empty eligible pools in the shipped release. The disposable
+loader built 49 eligible quizzes and one worked exercise, with at least three reasoning
+forms and nine eligible items per skill. The audit found no normalized duplicate stems,
+active-bank collisions, or placeholders in the residual wave. The
+[source manifest](fixtures/residual_sources.json) resolves the curriculum nodes and
+supporting references. Seed values change item order and answer positions. Repeated seeds
+within the same reasoning form are unsuitable as independent transfer evidence.
+
+Across the 688 staged drafts and 68 targeted skills, the graph audit built 650 eligible
+quizzes and 38 worked exercises. Globally, empty prerequisite pools fell from 1,247 to
+1,199 of 1,733, and pools below three eligible quizzes fell from 1,350 to 1,283. All draft
+IDs were accounted for. The three duplicate stems in the 144-draft pilot are retained for
+historical replay and require correction before any release review.

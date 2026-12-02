@@ -89,12 +89,13 @@ def test_draft_memory_items_support_due_review_after_pool_exhaustion(tmp_path, m
         assert not review["after"]["violations"]
 
 
-def test_scale_wave_has_traceable_curriculum_and_supporting_sources():
+@pytest.mark.parametrize("wave", ["scale", "residual"])
+def test_wave_has_traceable_curriculum_and_supporting_sources(wave):
     root = Path(__file__).resolve().parents[2]
-    manifest = json.loads((root / "evals/learning_loop/fixtures/scale_sources.json").read_text())
+    manifest = json.loads((root / f"evals/learning_loop/fixtures/{wave}_sources.json").read_text())
     skills = {
         tag["skill"]
-        for rows in generate_wave(wave="scale").values()
+        for rows in generate_wave(wave=wave).values()
         for item in rows
         for tag in item["tests"]
     }

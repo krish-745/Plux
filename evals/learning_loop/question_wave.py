@@ -15,11 +15,15 @@ from evals.learning_loop.proof import _inventory
 from evals.metamorphic import run as meta
 
 
-WAVES = ("first", "priority", "scale")
+WAVES = ("first", "priority", "scale", "residual")
 
 
 def generate_wave(seed: int = 0, *, wave: str = "first") -> dict[str, list[dict]]:
     """Generate a studied set of skill pools in graph ownership order."""
+    if wave == "residual":
+        from evals.learning_loop import scale_residual
+
+        return scale_residual.generate(seed)
     if wave == "scale":
         from evals.learning_loop import (
             scale_discrete,
