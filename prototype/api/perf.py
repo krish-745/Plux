@@ -120,6 +120,8 @@ async def _peek(request: Request) -> dict:
     if not isinstance(body, dict):
         return {}
     out = {}
+    if body.get("off_record") is True:  # T154: an off-the-record request is timed, but tied to no student or session
+        return {}
     for key, names in (("student", ("student_id", "student")), ("session", ("session_id", "session"))):
         for nm in names:
             if isinstance(body.get(nm), str) and body[nm]:
