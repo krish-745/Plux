@@ -1,7 +1,7 @@
 """Where a question, note or resource came from: one `Source` shape for every result (kg-retrieval-plan step 3; lifted
 from prototype 1.1's prototype/api/sources.py, plan R2 and R4, Part 6 F).
 
-    Source = {kind: pyq|tutorial|assignment|derived|note|resource, label, course_code, exam, year, number,
+    Source = {kind: pyq|tutorial|assignment|derived|student|note|resource, label, course_code, exam, year, number,
               pages: [int], url, licence, graph, recorded: bool, from: [Source], doc_sha}
 
 Anonymity (R2): a label is built only from course_code, exam, year, number and pages. Never `documents.title` or
@@ -20,7 +20,7 @@ from kb import db
 
 NOT_RECORDED = "Source not recorded"
 AI_NOTE = "not checked by a person"
-QUESTION_KINDS = ("pyq", "tutorial", "assignment", "derived")
+QUESTION_KINDS = ("pyq", "tutorial", "assignment", "derived", "student")
 
 
 def pages_text(pages: list[int] | None) -> str:
@@ -175,7 +175,9 @@ def sources_of(ids: list[str]) -> dict[str, dict]:
                 out[i] = _derived_source(i, g, [notes[n] for n in derived.get(i, []) if n in notes])
                 continue
             s = blank(kind, g)
-            if r["document_id"] is not None:
+            if kind == "student":
+                s.update(recorded=True, label="Written by a student, reviewed by admin")
+            elif r["document_id"] is not None:
                 s.update(recorded=True, course_code=r["course_code"], exam=r["exam"], year=r["year"],
                          number=r["number"], doc_sha=r["sha256"],
                          label=_question_label(kind, r["exam"], r["year"], r["number"], r["course_code"]))
