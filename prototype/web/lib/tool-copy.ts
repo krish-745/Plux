@@ -1,0 +1,82 @@
+// Student-facing strings for the LLM v2 tool surfaces: the check screen, the forget card, show_cards' cards and map,
+// the lesson screen and the modality card. FIRST DRAFTS: every line here waits for a copy pass
+// (prototype/api/v2tools/COPY_TODO.md), the same way docs/drafts/engine-copy.md was done.
+
+export const TOOL_COPY = {
+  check: {
+    loading: "Getting your check ready",
+    kind: {
+      placement: "Where you stand",
+      prove_it: "Prove it",
+      review: "Quick review",
+      test_out: "Test out",
+    } as Record<string, string>,
+    intro: (n: number, topic: string) =>
+      `${n === 1 ? "One question" : `${n} questions`} on ${topic}. Answer them in one go; you'll see how you did at the end.`,
+    start: "Start",
+    of: (i: number, n: number) => `Question ${i} of ${n}`,
+    next: "Next",
+    skip: "Skip",
+    back: "Back",
+    finish: (done: number, n: number) => `Finish (${done} of ${n} answered)`,
+    grading: "Checking your answers…",
+    score: (right: number, of: number) =>
+      right === of ? `All ${of} right.` : `${right} of ${of} right.`,
+    counted: (n: number) => (n === 0 ? "None of these could be marked, so nothing changed." : "Your plan now knows how this went."),
+    unmarked: "Couldn't be marked",
+    answer: "Answer",
+    solution: "How it works",
+    done: "Back to today",
+    answeredAlready: "You've already answered this check.",
+    empty: "This check has no questions.",
+  },
+  forget: {
+    title: "Forget this?",
+    yes: "Forget it",
+    no: "Keep it",
+    working: "Forgetting…",
+    done: "Forgotten. Out of every chat, summary and plan.",
+    kept: "Kept.",
+    gone: "That's already gone.",
+  },
+  cards: {
+    title: "Your cards",
+    practise: "Practise",
+  },
+  map: {
+    title: (name: string) => `Around ${name}`,
+    before: "Feeds this one",
+    after: "Leans on this one",
+    none: "Nothing here",
+    step2: "Two steps away",
+    more: (n: number) => `and ${n} more`,
+    hedge: "These links come from the syllabus and haven't been checked by a person yet.",
+  },
+  lesson: {
+    card: "Lesson",
+    open: "Open the lesson",
+    level: { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" } as Record<string, string>,
+    goal: "By the end",
+    steps: "The plan",
+    check: "To finish",
+    notBuilt: "The board lesson isn't ready yet. Plux will walk you through it in the chat for now.",
+    askInChat: "Teach me in the chat",
+    lost: "This lesson isn't open any more. Ask Plux to open it again.",
+    backToday: "Back to today",
+  },
+  modality: {
+    card: "A way to prove it",
+    minutes: (m: number) => `About ${m} min`,
+    focus: "What it covers",
+    rubric: "What counts",
+    start: "Start",
+    notBuilt: "This one isn't ready yet.",
+    instead: "Do a quick check instead",
+  },
+  proof: {
+    Proven: "Proven",
+    Shaky: "Shaky",
+    "In progress": "In progress",
+    "Not started": "Not started",
+  } as Record<string, string>,
+}
