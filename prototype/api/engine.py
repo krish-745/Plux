@@ -597,13 +597,27 @@ class World:
             self._at(sid)
             p = self.profile(sid)
             before = p.model_copy(deep=True)
+            ordered_goal = kind == "change_goal" and "goal_ids" in payload
             try:
                 if kind == "reject_course":
                     out = self.buddy.reject_course(sid, str(payload["code"]))
                 elif kind == "restore_course":
                     out = self.buddy.restore_course(sid, str(payload["code"]))
                 elif kind == "change_goal":
-                    out = self.buddy.change_goal(sid, str(payload["goal_id"]))
+                    goal_id = str(payload["goal_id"])
+                    if ordered_goal and p.goal_ids == payload.get("if_goal_ids", p.goal_ids):
+                        if p.goal_ids != payload["goal_ids"]:
+                            p.goal_ids = payload["goal_ids"]
+                            self.store.update_profile(p)
+                    if ordered_goal and goal_id == p.goal_id:
+                        out = {"changed": False, "version": self.latest(sid)[0]}
+                    else:
+                        out = self.buddy.change_goal(sid, goal_id)
+                elif kind == "set_interests":
+                    if p.interests != payload["micro_ids"]:
+                        p.interests = payload["micro_ids"]
+                        self.store.update_profile(p)
+                    out = self.buddy.reorder_week(sid)
                 elif kind == "choose_option":
                     out = self.buddy.choose_option(sid, str(payload["choice"]), payload.get("topic"))
                 elif kind == "clear_option":
@@ -620,6 +634,8 @@ class World:
                     raise KeyError(f"unknown change {kind}")
             except (PlanInvalid, ValueError, KeyError, RuntimeError) as e:
                 if type(e) is RuntimeError and not infeasible_groups(e):
+                    if ordered_goal or kind == "set_interests":
+                        self.store.update_profile(before)
                     raise  # an unexpected engine error, not a refusal
                 self.store.update_profile(before)  # a refused change leaves no trace on the profile
                 msg = infeasible_words(e) or (e.args[0] if e.args else type(e).__name__)

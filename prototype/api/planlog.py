@@ -54,7 +54,7 @@ def inputs_of(w, sid: str) -> dict:
     """The inputs a change can alter: hours, goal, rejected courses, option choices."""
     p = w.profile(sid)
     _, plan = w.latest(sid)
-    return {"weekly_hours_available": p.weekly_hours_available, "goal_id": p.goal_id,
+    return {"weekly_hours_available": p.weekly_hours_available, "goal_id": p.goal_id, "goal_ids": p.goal_ids,
             "locked_out_nodes": sorted(p.locked_out_nodes or []), "decisions": dict(plan.get("decisions") or {})}
 
 
@@ -225,7 +225,11 @@ def inverse_of(sid: str, version: int) -> tuple[str, dict] | tuple[None, str]:
     if k == "set_hours":
         return "set_hours", {"hours_per_week": b.get("weekly_hours_available")}
     if k == "change_goal":
-        return "change_goal", {"goal_id": b.get("goal_id")}
+        inverse = {"goal_id": b.get("goal_id")}
+        if "goal_ids" in p:
+            inverse["goal_ids"] = b["goal_ids"]
+            inverse["if_goal_ids"] = m["inputs_after"]["goal_ids"]
+        return "change_goal", inverse
     if k == "reject_course":
         return "restore_course", {"code": p.get("code")}
     if k == "restore_course":

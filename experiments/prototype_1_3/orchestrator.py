@@ -303,6 +303,12 @@ class Buddy:
         plan = self._compose(sid, mres, _prune_remediation(old.get("remediation", {}), states), decisions)
         return self._finish(sid, plan, trig, reason, event_id, {}, mres.mus)
 
+    def reorder_week(self, sid: str) -> dict:
+        """Rebuild the week's ordering after the student changes declared interests."""
+        old = self._current(sid)
+        week = micro.order_week_by_interest(old["week"], self.kg, self.store.profile(sid).interests)
+        return self._finish(sid, {**old, "week": week}, triggers.T5, "student updated their interests", None, {}, [])
+
     def reject_course(self, sid: str, code: str) -> dict:
         p = self.store.profile(sid)
         req = macro.requirements(p, self.kg)
