@@ -22,7 +22,7 @@ status: "Written 2026-11-21 under the product lead's delegation; builds on T030 
 | `passages(graph, text, skills)` | Notes and resources for those skills: one recursive query widens to their prerequisites (2 steps) and topic siblings through `kg_skill_material` (so `same_as` twins count once), then ranks only that scope; each note cites the page of its best part | `KEEP_SKILLS = 10`, `k = 5` |
 | `questions_for`, `skill_materials`, `source_of`, `prereqs`, `goal_skills`, `skill_courses` | Kind A lookups | |
 
-Measured (I-405, 42 student-worded questions, `text-embedding-3-large` at 256 dimensions): skill recall@5 92.9, skill MRR 0.800, note recall@5 88.1, note MRR 0.602, against 83.3 / 0.738 / 64.3 / 0.448 for word match alone. Vectors ship in `kg/seed/vectors.openrouter_openai_text-embedding-3-large@256.gz` (14 MB), so nothing is embedded at start when the judge's model matches. **Target changes to 768 dimensions** (organisers' endterm guidelines: text-embedding-3 small or large at 768 through LiteLLM; settled 2026-11-29, `10` §10.1c). The numbers above were measured at 256 and must be **re-measured at 768** before they are quoted; the seed vectors are re-embedded to `…@768.gz` (about 42 MB) and the small-vs-large bake-off reruns at 768 (stream 4, T034; needs the tech lead).
+Older run, kept for history (I-405, 42 student-worded questions, `text-embedding-3-large` at 256 dimensions; publish the 768 receipts before quoting any number): skill recall@5 92.9, skill MRR 0.800, note recall@5 88.1, note MRR 0.602, against 83.3 / 0.738 / 64.3 / 0.448 for word match alone. Vectors ship in `kg/seed/vectors.openrouter_openai_text-embedding-3-large@256.gz` (14 MB), so nothing is embedded at start when the judge's model matches. **Target changes to 768 dimensions** (organisers' endterm guidelines: text-embedding-3 small or large at 768 through LiteLLM; settled 2026-11-29, `10` §10.1c). The numbers above were measured at 256 and must be **re-measured at 768** before they are quoted; the seed vectors are re-embedded to `…@768.gz` (about 42 MB) and the small-vs-large bake-off reruns at 768 (stream 4, T034; needs the tech lead).
 
 ## 2. The grounding call the turn uses
 
@@ -50,7 +50,7 @@ class Grounding(BaseModel):
 
 - `EMBEDDING_MODEL` and `EMBEDDING_DIMENSIONS=768` (was 256; endterm guidelines) through LiteLLM only (PS §5). The query vector is cached in process by sha256 of the text (10,000 entries, LRU).
 - Timeout 1 s, under `search_notes`' 2 s, so the word-only path still answers in time (`04h` §4) [untested]. On a timeout, an error or an unset `EMBEDDING_MODEL`, the vector list is empty and `find_nodes` already falls back to word rank (built). The turn's trace says `no_vector`.
-- A judge running a different embedding model: the seed vectors don't match, so `kb/src/kb/vectors.py` embeds the missing rows on first start in the background (batch 64) and search is word-only until it finishes. The README states how long it takes [untested; measure on the full seed].
+- A judge running a different embedding model or dimension: the seed vectors don't match, so search runs word-only (lexical fallback) and nothing is embedded at start (organisers: embeddings can be built in advance). The README gives the bundled script that rebuilds the vectors, and how long it takes [untested; measure on the full seed].
 
 ## 4. Citations
 

@@ -47,6 +47,7 @@ One model, eight parts. Most of it already lives in a table; memory holds only w
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | **Goals** | The goal, why, deadline, decisions with reasons | `student_profiles` goal fields; `goals` memories | Student confirms (`proposed` first) | Until changed; re-asked at a semester landmark (KNW-24) | Edit on You; a change supersedes |
 | 2 | **Courses and timetable** | Courses this semester, slots | Profile plus `seed/timeslot.csv` | Onboarding, admin edits | The semester | Edit on You |
+| 2b | **Academic record** [new, 2026-12-02] | Every past term: course, credits, grade scale, result, term, backlogs and repeats, each with where it came from (student, transcript, admin) | `academic_record` rows (R-380) | The student on You, or an admin | Always | Edit on You; a grade shapes the plan, never proof (T133) |
 | 3 | **Exam calendar** | Real dates for this student's courses | Campus calendar (OUT-12), courses | Code | Until the date passes | Not deletable (it's the institute's), hideable |
 | 4 | **Proof state** | Proof words per skill, the frontier | Engine tables; DSY-02's frontier | Code from evidence | Always, decays by the engine's rules | Disputed on YOU-10, never deleted by hand |
 | 5 | **Habits** | When they study, session length, regularity, help-seeking | Events; ENG-06 signals | Code from in-product events only | Rolling 4 weeks [untested window] | Reset on You; never a label (YOU-06) |

@@ -2,7 +2,8 @@
 id: T080
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T162, T165]
 stream: 1
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-037, R-157, R-204, R-206, R-207, R-225, R-245, T034, T065, T070]
 updated: 2026-12-01
 ---
 # T080: Ordered goals, neighbourhood and next horizon
+
+> **Superseded on 2 Dec 2026 by [T162](T162-wire-mvp-to-the-backend.md), [T165](T165-ordered-goals-and-next-horizon.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T034](T034-kg-kb-endterm.md) G-EDGE, [T070](T070-checked-graph-routes-walk-back-and-exam-ordering.md) and [T065](T065-student-surfaces-read-the-same-decisions.md) readiness contract; owner selects format
 

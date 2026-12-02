@@ -2,7 +2,8 @@
 id: T034
 type: task
 owner: tech-1
-status: open
+status: superseded
+superseded_by: [T126]
 stream: 4
 feeds: [2, 3, 5, 6]
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-351, R-354, R-363, R-365, R-366, R-367, R-368, R-369, R-378, KG-07, KG
 updated: 2026-12-01
 ---
 # T034: The knowledge graph and base for six deep goals
+
+> **Superseded on 2 Dec 2026 by [T126](T126-graphs-for-every-programme-and-goal.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:**
 - The knowledge base is 15% of the score: accurate, complete, consistent, current, traceable.

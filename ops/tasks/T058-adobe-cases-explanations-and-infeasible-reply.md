@@ -2,7 +2,8 @@
 id: T058
 type: task
 owner: tech-3
-status: open
+status: superseded
+superseded_by: [T140, T150]
 stream: 6
 feeds: [2, 1, 5]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [T050, R-011, R-040, R-259, JDG-05, JDG-06, JDG-07, JDG-08, JDG-11, 04h]
 updated: 2026-12-01
 ---
 # T058: Plux explains each Adobe change and the infeasible reply
+
+> **Superseded on 2 Dec 2026 by [T140](T140-adobe-eight-case-suite-on-the-base.md), [T150](T150-plux-paths-tools-validator-ledger.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 Adobe's eight evaluation use cases are the evaluator's own list. The single table (case, JDG row, PRD rows, owners, what the plan must show) is `ops/handoffs/2026-12-01-tech-pm-adobe-eight-use-cases.md`; read it first and do not copy it here. Proposal for the leads to confirm.
 

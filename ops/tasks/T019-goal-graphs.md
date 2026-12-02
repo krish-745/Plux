@@ -2,7 +2,8 @@
 id: T019
 type: task
 owner: tech-1
-status: open
+status: superseded
+superseded_by: [T126]
 stream: 4
 feeds: [1, 5, 6]
 assigned_by: tech-1
@@ -10,6 +11,8 @@ links: [D016, D014, T015, T007, T006]
 updated: 2026-11-14
 ---
 # T019: Add external resources and goal skills to the CSE graph; build the Founder and Design graphs
+
+> **Superseded on 2 Dec 2026 by [T126](T126-graphs-for-every-programme-and-goal.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 Build what D016 sets: external material from `External Scrapped Data/` linked into the CSE skill pool for SDE and AI, and two standalone graphs for Founder and Design.
 

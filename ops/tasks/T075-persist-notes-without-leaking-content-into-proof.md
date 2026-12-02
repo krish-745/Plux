@@ -2,7 +2,8 @@
 id: T075
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T167]
 stream: 1
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-178, R-186, T050, T052, T067, R-179, R-180, R-181, R-182, R-183, R-185
 updated: 2026-12-01
 ---
 # T075: Persist notes without leaking content into proof
+
+> **Superseded on 2 Dec 2026 by [T167](T167-notebook-that-never-leaks-into-proof.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T050](T050-plux-v2-agent-skeleton-and-guardrails.md) proposal seam, [T052](T052-wire-the-engine-in-shadow.md) saved-answer exclusion, [T067](T067-daily-review-calibration-and-weak-to-checked-capture.md) due-only replay contract, retention policy
 

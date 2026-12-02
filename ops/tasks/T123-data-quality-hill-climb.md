@@ -1,0 +1,37 @@
+---
+id: T123
+type: task
+owner: product-lead
+status: open
+stream: 2
+approver: tech-pm
+replaces: [T035, T037]
+links: [T103, T104]
+assigned_by: product-lead
+updated: 2026-12-02
+---
+# T123: Data quality hill climb on the release
+
+**Why:** Data and KB is 15% of the rubric. The v38 audit has 1 pass, 3 fails, 4 partial and 8 blocked, and zero human labels.
+
+**Do:**
+1. Run on the T103/T104 release, not on a branch snapshot.
+2. Climb the code checks with Codex lanes:
+   - 1,141 PYQs with no exam year
+   - 44 objective items with an unverified key
+   - 416 key-only structural failures
+   - 688 items missing context
+   Each fix lands as a proposed repair with a receipt; tech-1 accepts it into the bank.
+3. People do the human sample, never agents: G-EDGE needs 50 direct prerequisite edges per programme with 45 sensible (Q-EDGES), and G-TAG needs 18 of 20. The product lead runs it with the team.
+4. Report as PRD §6.10 asks: a scorecard, a machine-readable manifest and known issues.
+
+**Done when:**
+- The data-quality scorecard and manifest are on the base for the current release.
+- Human sample counts and κ are recorded.
+- Every repair has a receipt.
+
+**Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/2.11-data-quality-v38`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Replaces:** T035, T037 (kept for history, marked superseded).

@@ -1,0 +1,28 @@
+---
+id: T145
+type: task
+owner: product-lead
+status: open
+stream: 2
+approver: tech-pm
+replaces: [T092]
+links: [T109]
+assigned_by: product-lead
+updated: 2026-12-02
+---
+# T145: Judge calibration with human labels
+
+**Why:** T090's judge has no labels, so it can't score anything. PRD §6.3 needs κ ≥ 0.6 on about 50 labelled replies per judged type.
+
+**Do:**
+1. The product lead and the team label about 50 replies per judged type. People do it, not agents.
+2. Tech-pm runs the κ check with T090's judge sheet.
+3. Open answers stay code-marked (E8). The judge never grades them.
+4. Live comparison runs need the tech lead's approval (N4).
+
+**Done when:**
+- κ is recorded per type, and the judge counts only where κ ≥ 0.6.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Replaces:** T092 (kept for history, marked superseded).

@@ -54,3 +54,7 @@ source: T019; tech-1's calls on 2026-11-14 after an audit of External Scrapped D
 - Whether Founder and Design shipping on `ship_nc` material is acceptable. Needs the product lead.
 
 **Note (tech-1, 2026-11-19): separation is now enforced by the database.** `kb/migrations/010_graph_isolation.sql` (T030) gives every edge the graph of its ends and refuses one that crosses: cs, me and econ may point only into `common`, which they share; founder and design point nowhere outside themselves. All six graphs, ME and econ included, sit in one database and load from one seed, `kg/seed/kg.seed.gz`.
+
+**Answered 2026-12-02 (product lead, PRD `10b` D3 and D7):**
+- **Which CS courses a non-CS student may take:** the ones the institute's rules allow (open electives, minor-eligible courses), read from the rule rows (T199, R-381). Where a rule is unknown, outside sources fill the gap and the rule shows as unverified. The plan never lists a course the student can't register for.
+- **Founder and Design on `ship_nc`: no blanket yes.** Only what PS §2.1 allows enters the seed: public institute information, openly licensed content as the PS names it (NPTEL/SWAYAM, MIT OCW, other OER) and consented data. Nothing copyrighted, paywalled, behind a login, commercial or with an unclear licence; those stay links or stay out (R-388, T124).

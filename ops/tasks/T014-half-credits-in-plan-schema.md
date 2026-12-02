@@ -2,7 +2,8 @@
 id: T014
 type: task
 owner: tech-3
-status: open
+status: superseded
+superseded_by: [T130]
 stream: 7
 feeds: [5]
 assigned_by: tech-2
@@ -10,6 +11,8 @@ links: [T007, D010]
 updated: 2026-11-13
 ---
 # T014: Let plans carry half credits
+
+> **Superseded on 2 Dec 2026 by [T130](T130-adobe-levers-on-the-base-service-path.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 `check(plan)` (T007, D010) can't take real courses. The plan schema stores credits as whole numbers, but 18 of the 61 CSE courses in stream 4's graph have half credits (for example 4.5). Building a plan item for one of them fails validation before the validator runs.
 

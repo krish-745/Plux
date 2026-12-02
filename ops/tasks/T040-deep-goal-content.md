@@ -2,7 +2,8 @@
 id: T040
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T179]
 stream: 1
 feeds: [4, 2, 6]
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-357, R-358, R-361, R-362, R-366, R-367, R-370]
 updated: 2026-12-01
 ---
 # T040: Content packs and human labels for the deep goals
+
+> **Superseded on 2 Dec 2026 by [T179](T179-deep-goal-content-packs.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** Studio's tasks need a known answer (STU-01), and the rubric graders need people's labels before they count (STU-03). None of this can be generated blind. A person writes or checks every piece (`03g` §4, §6).
 

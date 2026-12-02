@@ -2,7 +2,8 @@
 id: T041
 type: task
 owner: tech-3
-status: open
+status: superseded
+superseded_by: [T124]
 stream: 3
 feeds: [4, 1, 2]
 assigned_by: product-lead
@@ -11,6 +12,8 @@ links: [R-378, KG-07, KG-09, T034, T040, T035, Q-HOST]
 updated: 2026-12-01
 ---
 # T041: Collect the deep-goal sources from the map
+
+> **Superseded on 2 Dec 2026 by [T124](T124-one-source-path-with-rights-checked.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** Quant, Designer, Founder, UPSC and higher studies need learn notes, graded proof and goal-format mocks (`docs/prd_v2/03g-studio-and-deep-goals.md` §4, `docs/prd_v2/02-scope-and-students.md` §2.3 depth rule). The map of what to collect, card by card, is `docs/sources/deep-goals/source-map.yaml`. Nothing in it has been downloaded yet. This task collects it, so that T034 can load it.
 

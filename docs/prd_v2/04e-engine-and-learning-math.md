@@ -133,7 +133,7 @@ A planned pause or an exam week declared in the calendar suppresses forgetting, 
 
 ## 9. Open answers (M5 to M8)
 
-Graded against a rubric of 3 to 5 criteria, each scored 0 to 3, by the `grade_open` call (`04g` §1) run **3 times** at temperature 0 with shuffled criterion order. The score per criterion is the median. **The answer counts only when all three gradings sit within 1 point on every criterion**; otherwise it is logged as `ungraded` with weight 0 and the student sees the rubric feedback without a score. Evidence weight is §4's w_mode. The grader is trusted (weight 0.6) only after κ ≥ 0.6 against 50 person-labelled answers per modality (`06` §6.3).
+**Changed 2026-12-02 (product lead, `10b` P2; the organisers rule out LLM-only grading).** A model never scores an open answer. Each task carries a reference list: the facts a good answer states, the planted items to find, or the measurable parts of the artefact. The `grade_open` call only **classifies** the student's text against that list, under a fixed schema; **code** scores the matches and applies the threshold. The same answer graded 10 times must give one score. Where a task has nothing checkable, the student gets rubric feedback logged as practice with weight 0, and the skill is proven by a separate code-scored task or a person's review. The matcher is trusted only after κ ≥ 0.6 against 50 person-labelled answers per modality (`06` §6.3). Evidence weight is §4's w_mode (R-391).
 
 ## 10. Plan ordering (DSY-06)
 

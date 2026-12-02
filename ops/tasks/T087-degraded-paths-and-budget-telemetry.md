@@ -2,7 +2,8 @@
 id: T087
 type: task
 owner: null
-status: blocked
+status: superseded
+superseded_by: [T156]
 stream: 7
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-273, R-274, T008, T051, T054]
 updated: 2026-12-01
 ---
 # T087: Degraded paths and budget telemetry
+
+> **Superseded on 2 Dec 2026 by [T156](T156-degraded-paths-and-budget-telemetry.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — Runtime role split; [T008](T008-one-llm-gateway.md), [T051](T051-ground-and-retrieval-api-for-the-agent.md), [T053](T053-speech-in-and-out.md) (voice if shipped), [T054](T054-contracts-freeze-and-daily-integration.md) pin
 

@@ -1,0 +1,30 @@
+---
+id: T166
+type: task
+owner: product-lead
+status: open
+stream: 5
+approver: tech-lead
+replaces: [T078, T079]
+assigned_by: product-lead
+updated: 2026-12-02
+---
+# T166: Stamps, chalk, streaks and challenges that come only from evidence
+
+**Why:** PRD v2's You screen. Rewards must never mint proof.
+
+**Do:**
+1. Backend for stamps, chalk tiers, streaks, the shop with its limits and the comeback (old T078).
+2. Optional daily challenge, stop line, ghost run and confidence bet (old T079), behind flags.
+3. A test shows no reward path writes proof.
+
+**Done when:**
+- Routes and tests are on the base, and the You screen reads them.
+- The 70-day economy simulation (ECO-14) passes for steady, light, irregular, lapsed and cramming students, with a fixed config and a replay receipt; prices match the PRD's ranges.
+- The daily deck is seeded by student and date (the same day gives the same 3–5 cards), the stop line holds, and confidence calibration starts at 20 judgments and moves the engine only after 50.
+
+**Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/5.18-rewards`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Replaces:** T078, T079 (kept for history, marked superseded).

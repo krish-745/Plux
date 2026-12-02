@@ -2,7 +2,8 @@
 id: T083
 type: task
 owner: tech-lead
-status: open
+status: superseded
+superseded_by: [T173]
 stream: 6
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-108, R-109, R-215, R-253, R-356, R-371, T008, T040, T052]
 updated: 2026-12-01
 ---
 # T083: Grade open work and verify an external artifact
+
+> **Superseded on 2 Dec 2026 by [T173](T173-phase-l-studio-and-open-work-marking.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T008](T008-one-llm-gateway.md) gateway, 50 approved labels per task type [T040](T040-deep-goal-content.md), typed evidence [T052](T052-wire-the-engine-in-shadow.md); [T039](T039-studio.md) task fixtures not UI closure
 

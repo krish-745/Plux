@@ -2,7 +2,8 @@
 id: T088
 type: task
 owner: null
-status: blocked
+status: superseded
+superseded_by: [T112]
 stream: 7
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-175, T018, T055]
 updated: 2026-12-01
 ---
 # T088: Dev-only inspection with no release egress
+
+> **Superseded on 2 Dec 2026 by [T112](T112-egress-test-for-every-call-type.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — Tech lead approves dev-only interface/owner, [T018](T018-gold-sets-as-langfuse-runs.md) and [T055](T055-eval-lab-admin-and-blocking-evals.md) release-mode exclusion
 

@@ -2,7 +2,8 @@
 id: T071
 type: task
 owner: tech-1
-status: open
+status: superseded
+superseded_by: [T103]
 stream: 4
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-165, R-191, R-199, T034, T041, T057]
 updated: 2026-12-02
 ---
 # T071: Historical paper signals and sourced practice
+
+> **Superseded on 2 Dec 2026 by [T103](T103-one-stream-4-release-on-the-base.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T034](T034-kg-kb-endterm.md)/[T041](T041-deep-goal-source-map-collection.md) data and terms, [T057](T057-adobe-cases-data-behind-the-plan.md) versioned items; [T068](T068-calendar-exam-windows-and-offline-bookings.md) real date input
 

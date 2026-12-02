@@ -2,7 +2,8 @@
 id: T063
 type: task
 owner: null
-status: blocked
+status: superseded
+superseded_by: [T106]
 stream: 7
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [T054, T062]
 updated: 2026-12-01
 ---
 # T063: Resolve and verify incremental course processing
+
+> **Superseded on 2 Dec 2026 by [T106](T106-port-the-course-skill-mapper-onto-the-base-pipeline.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — Product lead hold vs endterm; tech lead owner/seam; [T054](T054-contracts-freeze-and-daily-integration.md) pin and [T062](T062-boot-reset-and-measure-the-actual-image-set.md) reset boundary, Adobe 4 independent
 

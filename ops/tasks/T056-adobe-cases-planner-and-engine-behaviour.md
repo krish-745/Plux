@@ -2,7 +2,8 @@
 id: T056
 type: task
 owner: tech-2
-status: open
+status: superseded
+superseded_by: [T130]
 stream: 5
 feeds: [2, 1, 6]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [T043, T044, T052, R-007, R-011, R-013, R-050, R-053, JDG-04, JDG-05, JDG
 updated: 2026-12-01
 ---
 # T056: Make the planner and engine do all eight Adobe cases
+
+> **Superseded on 2 Dec 2026 by [T130](T130-adobe-levers-on-the-base-service-path.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 Adobe's eight evaluation use cases are the evaluator's own list. The single table (case, JDG row, PRD rows, owners, what the plan must show) is `ops/handoffs/2026-12-01-tech-pm-adobe-eight-use-cases.md`; read it first and do not copy it here. Proposal for the leads to confirm.
 

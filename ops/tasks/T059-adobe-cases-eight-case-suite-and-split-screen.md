@@ -2,7 +2,8 @@
 id: T059
 type: task
 owner: tech-pm
-status: open
+status: superseded
+superseded_by: [T140]
 stream: 2
 feeds: [5, 4, 6, 1]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [R-013, R-050, R-051, R-053, JDG-04, JDG-05, JDG-06, JDG-07, JDG-08, JDG-
 updated: 2026-12-01
 ---
 # T059: Independently replay the eight Adobe cases
+
+> **Superseded on 2 Dec 2026 by [T140](T140-adobe-eight-case-suite-on-the-base.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 Adobe's eight evaluation use cases are the evaluator's own list. The single table (case, JDG row, PRD rows, owners, what the plan must show) is `ops/handoffs/2026-12-01-tech-pm-adobe-eight-use-cases.md`; read it first and do not copy it here. Proposal for the leads to confirm.
 

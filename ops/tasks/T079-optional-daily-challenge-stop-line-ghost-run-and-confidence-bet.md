@@ -2,7 +2,8 @@
 id: T079
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T166]
 stream: 1
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-151, R-156, R-159, R-203, T057, T067, T068, T078]
 updated: 2026-12-01
 ---
 # T079: Optional daily challenge, stop line, ghost run and confidence bet
+
+> **Superseded on 2 Dec 2026 by [T166](T166-rewards-from-evidence.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T078](T078-evidence-backed-points-streaks-shop-and-comeback.md)/[T067](T067-daily-review-calibration-and-weak-to-checked-capture.md) outputs, [T057](T057-adobe-cases-data-behind-the-plan.md) optional items and [T068](T068-calendar-exam-windows-and-offline-bookings.md) session stop
 

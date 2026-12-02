@@ -2,7 +2,8 @@
 id: T037
 type: task
 owner: tech-pm
-status: open
+status: superseded
+superseded_by: [T123, T142]
 stream: 2
 feeds: [5, 7]
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-344, R-345, R-346, R-347, JDG-17]
 updated: 2026-12-01
 ---
 # T037: Dynamic profiles over 3 semesters, and the data quality suite
+
+> **Superseded on 2 Dec 2026 by [T123](T123-data-quality-hill-climb.md), [T142](T142-learner-replay-receipts.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** the rubric scores adaptation "over multiple semesters", including goal changes and interest that conflicts with evidence. Profiles fix the goal, and the simulator covers one semester. The guidelines also want a data quality report with real checks. PRD v2: `02` §2.4b and §2.6, `06` §6.10, `05d` R-344 to R-348.
 

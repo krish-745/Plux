@@ -2,7 +2,8 @@
 id: T082
 type: task
 owner: tech-lead
-status: open
+status: superseded
+superseded_by: [T172]
 stream: 6
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-106, R-107, R-110, R-120, R-122, R-255, T038, T050, T056, T083]
 updated: 2026-12-01
 ---
 # T082: Talk, role-play, modality routes and switch rehearsal
+
+> **Superseded on 2 Dec 2026 by [T172](T172-phase-l-talk-and-role-play.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T050](T050-plux-v2-agent-skeleton-and-guardrails.md) agent, [T056](T056-adobe-cases-planner-and-engine-behaviour.md)/[T038](T038-interest-vs-evidence-engine.md) trial and switch read, [T083](T083-grade-open-work-and-verify-an-external-artifact.md) typed rubric interface
 

@@ -2,7 +2,8 @@
 id: T055
 type: task
 owner: tech-pm
-status: open
+status: superseded
+superseded_by: [T143]
 stream: 2
 feeds: [6, 5, 4, 1]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [04g, 06, R-002, R-272, R-050, R-051, R-013, R-053, E2, E3]
 updated: 2026-12-01
 ---
 # T055: Egress test, blocking evals and the admin eval lab
+
+> **Superseded on 2 Dec 2026 by [T143](T143-one-eval-registry-and-bundle-on-the-base.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 Own plan: `ops/handoffs/2026-12-01-tech-pm-own-tracks.md`.
 

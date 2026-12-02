@@ -2,7 +2,8 @@
 id: T043
 type: task
 owner: tech-2
-status: doing
+status: superseded
+superseded_by: [T133]
 stream: 5
 feeds: [2, 1, 7]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [T037, T033, T044, JDG-04, JDG-17]
 updated: 2026-12-01
 ---
 # T043: The plan changes with the student's transcript: course grades, CGPA, time and weights
+
+> **Superseded on 2 Dec 2026 by [T133](T133-a-grade-is-not-mastery.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** a student gives us a transcript. Today PRD v2 uses grades in two small places only: a CGPA floor the plan must respect (`08` T3) and a grade that moves a skill's starting estimate (`04e` §2, `config.py`). It says nothing about a low grade in one course changing the time, order or weight of that course or its dependants in the semester plan. The PRD marks the 3-semester replan as not built (`02` §2.6, T037 step 2). This task closes that gap.
 

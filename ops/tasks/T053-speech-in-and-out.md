@@ -2,7 +2,8 @@
 id: T053
 type: task
 owner: tech-3
-status: open
+status: superseded
+superseded_by: [T176]
 stream: 6
 feeds: [1, 2]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [VOX-01, R-101, R-102, R-103, R-104, R-105, PRN-03, 04g]
 updated: 2026-12-01
 ---
 # T053: Speech to text and text to speech on CPU, behind a flag
+
+> **Superseded on 2 Dec 2026 by [T176](T176-phase-l-voice.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 One-day plan: `ops/handoffs/2026-12-01-tech-pm-one-day-plan.md`. Start after T050's skeleton and guardrails are green. The PRD allows voice as a demo video only if it slips.
 

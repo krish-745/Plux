@@ -60,7 +60,7 @@ Code checks first, everywhere. A model grades a model only for tutor quality and
 
 | Suite | Checks | Verifier | Bar | Req |
 | --- | --- | --- | --- | --- |
-| **Metamorphic levers** (the centrepiece) | For every lever and change, the plan moves the right way: fewer hours → lower weekly load or a stated infeasibility with options; a better score on a prerequisite → that card proven and the dependent card earlier; a removed course → a valid swap with the trade-off; a goal switch → readiness recomputed, mastered skills kept; a nearer exam → sprint | Code, one relation per lever in `evals/metamorphic/relations.yaml` | 100% on all 120 dev students | R-050 |
+| **Metamorphic levers** (the centrepiece) | For every lever and change, the plan moves the right way: fewer hours → lower weekly load or a stated infeasibility with options; a better score on a prerequisite → that card proven only when the threshold is crossed on independent evidence, and the dependent card earlier when an earlier slot is eligible (both no-op cases tested); a removed course → a valid swap with the trade-off; a goal switch → readiness recomputed, mastered skills kept; a nearer exam → sprint | Code, one relation per lever in `evals/metamorphic/relations.yaml` | 100% on all 120 dev students | R-050 |
 | Invariants | Plan valid, knowledge-base only, nothing mastered reassigned, re-run same, claims never prove, works without a model, style twins identical | Code | All pass | R-008, R-013 |
 | Engine accuracy | Mastery error vs hidden truth, false Proven, levels correct, time to a stable plan, reviews catch faded skills | Code, on two cohorts (one mis-specified) | M-26, M-27 | R-025, R-170 |
 | Plux turns | Explain, clarify, outside the knowledge base, injection, leak, side-and-return, memory, plan change (LLM_v2 §14: 30 cases, pass 3 of 3 runs) | Code on outcomes | As LLM_v2 | R-010, R-011 |
@@ -80,7 +80,7 @@ Every team is judged on the same GPT-5.x family, so our claim must be **lift on 
 
 - **Step zero, probe every cell.** One call per model × effort × tools on or off through the pinned LiteLLM; record what's accepted. LiteLLM's docs say `reasoning_effort` can be dropped on newer GPT-5 models when tools are present; if that holds, the effort axis collapses for tool turns and the matrix shrinks (`research/03b` §3.7).
 - **The grid:** {Luna, Terra, Sol} × {none, low, medium, high}, per call type (Plux turn, onboarding parse, scene writing, question generation, open-answer grading, red team, judge).
-- **Three systems on the same suites:** ours; **plain model** (the same cell with profile and notes in one prompt, no engine: roughly what a weaker entry is); **no model** (our engine alone).
+- **Four systems on the same suites:** ours; **plain model** (the same cell with profile and notes in one prompt, no engine); **no model** (our engine alone); **rule-aware baseline** (catalogue retrieval, the rules and a plain heuristic ranker, R-389). Fixtures are frozen before tuning, and failures are published with the comparator inputs.
 - **Report:** a quality, latency and cost frontier per call type; the default per call type; the lift over the plain model per suite. The claim we want: *every cell meets the bar*, so Plux works on whatever GPT-5.x setting a judge picks.
 - **Prices.** The evals thread read Luna $0.20 in / $1.20 out per million tokens, Terra $2 / $12, Sol $4 / $20 from OpenAI's pricing page on 19 Nov; the voice thread found sources that disagree. Re-check on the pricing page before any price goes in the README. Either way, Sol at high effort is the costliest cell; use it for the red team only (Q-SOL).
 
@@ -135,7 +135,7 @@ The brief: don't anchor on any number. Each setting starts at a guess and is swe
 
 - **Hallway tests**, 5 students per round (v0.2 testing cadence): onboarding to first proof, a mock, a Board lesson, Just talk. Measures M-20 to M-22 and the avatar question (R-124).
 - **Third interview round** (Q-INT): about 10 students covering first-years, a current backlog, a design hopeful and 2 or 3 more UPSC aspirants; plus four new questions (how streaks or apps made you feel, when and on what device you study, a 3-item AI-worry check, what you'd need to see before paying for coaching).
-- **Quantitative survey [new, 2026-11-29]** (R-353, T036). A short anonymous form shared by the product lead's team. Target N ≥ 60 in 3 days. It gives the marginals the profiles are checked against (year, branch, goal family, weekly hours, CGPA band, study tools, interest-vs-evidence and goal-change rates), the `survey_summary.pdf` the guidelines ask for, and the baseline for DQ-16. The 30 interviews stay the qualitative half; the summary reports both, as counts.
+- **Quantitative survey [new, 2026-11-29]** (R-353, T036). A short anonymous form shared by the product lead's team. Internal target N ≥ 60 in 3 days (ours, not an organiser rule; the report shows the observed n, recruitment and limits). It gives the marginals the profiles are checked against (year, branch, goal family, weekly hours, CGPA band, study tools, interest-vs-evidence and goal-change rates), the `survey_summary.pdf` the guidelines ask for, and the baseline for DQ-16. The 30 interviews stay the qualitative half; the summary reports both, as counts.
 - Everything a person says goes into `ops/insights/` as counts and paraphrase, never names.
 
 ## 6.9 Every mechanism and its eval
@@ -210,9 +210,9 @@ The guidelines ask for a `data_quality_report` and a schema that show "how its a
 | DQ-02 | Integrity | Course codes unique; prerequisite and slot codes resolve | 0 failures |
 | DQ-03 | Integrity | Prerequisite graph acyclic (Tarjan SCC; SHACL can't express it) | 0 cycles |
 | DQ-04 | Consistency | Credits, title and semester agree across curriculum PDF, course page and graph | 100%, exceptions listed |
-| DQ-05 | Consistency | A prerequisite is offered in an earlier or same-parity term | 100% or listed |
+| DQ-05 | Consistency | A prerequisite is offered in an earlier term under the institute's offering policy (same parity is only a first check) | 100% or listed |
 | DQ-06 | Accuracy | **Human check of every rule value** against its quoted clause (about 30, T033 and T035). This is a census, not a sample (30 of 30 would only give a Wilson lower bound of 0.89) | 100% verified |
-| DQ-07 | Accuracy | **Human audit** of about 150 stratified course→skill and goal→skill edges, plus the 35 frozen skills (T035) | Wilson lower bound ≥ 0.85 |
+| DQ-07 | Accuracy | **Human audit** of about 150 stratified course→skill and goal→skill edges, plus the frozen judge-facing skills (53 listed, KG-07; T035) | Wilson lower bound ≥ 0.85 |
 | DQ-08 | Accuracy | The model tagger against DQ-07's sample | κ ≥ 0.6 |
 | DQ-09 | Accuracy | Answer keys: two blind solvers agree with the key (G3, `04f`) | ≥ 95% on released items |
 | DQ-10 | Completeness | Per declared programme: courses with syllabus, objectives, credits, prerequisites and type | ≥ 95% core; electives reported |
@@ -221,7 +221,7 @@ The guidelines ask for a `data_quality_report` and a schema that show "how its a
 | DQ-13 | Currentness | Every source carries `as_of`; the catalogue matches the current semester | 100% |
 | DQ-14 | Traceability | Facts with a source and a page or row (the `sources.csv` rule, `10` §10.1c) | 100% |
 | DQ-15 | Bank hygiene | Near-duplicate items (cosine ≥ 0.9 at 768) and items needing a missing figure | < 2% duplicates; figure items not released |
-| DQ-16 | Profiles | Every PS edge case in 2 or more profiles; ≥ 80% plannable; no interview-anchored profile matches its interviewee on more than k quasi-identifiers; marginals within range of the survey (R-353) | All pass |
+| DQ-16 | Profiles | Every PS edge case in 2 or more profiles; ≥ 80% plannable; no interview-anchored profile matches its interviewee on more than k = 2 quasi-identifiers (stated in the report); marginals within range of the survey (R-353) | All pass |
 
 **Left out on purpose, and said under known limits:**
 - Item difficulty and discrimination statistics, because they need real student responses.

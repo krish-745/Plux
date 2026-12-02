@@ -2,7 +2,8 @@
 id: T068
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T174]
 stream: 1
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-143, R-160, R-162, R-192, R-220, R-228, T033, T050, T056]
 updated: 2026-12-01
 ---
 # T068: Calendar, exam windows and offline bookings
+
+> **Superseded on 2 Dec 2026 by [T174](T174-phase-l-milestone-scheduling.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T033](T033-minors-rules-online-credit.md) real dates, [T056](T056-adobe-cases-planner-and-engine-behaviour.md) calendar behavior, [T050](T050-plux-v2-agent-skeleton-and-guardrails.md) startup wording; [T067](T067-daily-review-calibration-and-weak-to-checked-capture.md) clock contract only
 

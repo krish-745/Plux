@@ -1,0 +1,30 @@
+---
+id: T104
+type: task
+owner: product-lead
+status: open
+stream: 4
+approver: tech-1
+links: [T103, T123]
+assigned_by: product-lead
+updated: 2026-12-02
+---
+# T104: Reconcile Codex's bank v38 into the stream 4 release
+
+**Why:** The base now has Codex's v37 (Merge-1). v38 is 6 commits past it, only on the product lead's machine: the same 11,129 items and 6,733 machine-checked as v37, with item-level source reconciliation and four repaired prompts. tech-1's v34 is a separate lineage, and neither is a drop-in winner.
+
+**Do:**
+1. Work on top of [T103](T103-one-stream-4-release-on-the-base.md)'s tree. The donor is `3cf6e9c0` (local, pinned by tag `archive/codex-prd-v2-data-quality-20261202`); v38's SHA is `bae3c3b8…` (11,129 items, 6,733 machine-checked).
+2. Bring v38's item-level source reconciliation and repairs in as candidates. Keep trust at "proposed" until a blind review. Reconcile IDs, keys, sources and duplicates against tech-1's bank.
+3. Keep the larger v34 graph outputs. Never restore the v33/v38 graph JSON over them.
+4. Write one new manifest and rerun the gates.
+
+**Done when:**
+- A keyed diff of v38 against v37 and tech-1's bank: items added, removed and changed, by key.
+- One combined manifest is on the base, with G1/G3/G4 receipts.
+- v38 repairs are still marked proposed.
+- Tech-1 signs the merge (stream 4 paths, D007).
+
+**Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/4.2-bank-v38-release`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.

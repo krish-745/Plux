@@ -2,7 +2,8 @@
 id: T052
 type: task
 owner: tech-2
-status: open
+status: superseded
+superseded_by: [T107]
 stream: 5
 feeds: [1, 2, 6]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [04e, 04h, R-246, R-247, R-248, R-249, R-250, R-252, T045, T046, Q-ENGINE
 updated: 2026-12-01
 ---
 # T052: Wire the v2 engine beside the live rule, in shadow
+
+> **Superseded on 2 Dec 2026 by [T107](T107-port-engine2-onto-the-base-in-shadow-off-by-default.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 One-day plan: `ops/handoffs/2026-12-01-tech-pm-one-day-plan.md`; your tracks: `ops/handoffs/2026-12-01-tech-pm-to-tech-2-one-day.md`.
 

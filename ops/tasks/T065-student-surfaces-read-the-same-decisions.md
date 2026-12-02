@@ -2,7 +2,8 @@
 id: T065
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T134]
 stream: 1
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-014, R-124, R-187, R-188, R-189, R-190, R-198, R-227, R-229, T052, T05
 updated: 2026-12-01
 ---
 # T065: Student surfaces read the same decisions
+
+> **Superseded on 2 Dec 2026 by [T134](T134-move-academic-logic-out-of-the-frontend.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T054](T054-contracts-freeze-and-daily-integration.md) typed contract and selected /mvp; [T052](T052-wire-the-engine-in-shadow.md)/[T056](T056-adobe-cases-planner-and-engine-behaviour.md)/[T058](T058-adobe-cases-explanations-and-infeasible-reply.md); proof/readiness and integration timing
 

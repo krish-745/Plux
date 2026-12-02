@@ -30,7 +30,7 @@ Rehearsed weekly from slice S2, scripted as judge presets in admin (R-053). Each
 | JDG-01 | Creates a new CSE year-2 student with a software goal and 6 hours a week | A first plan with course codes, a week that fits 6 hours, a fit band of Aligned, and a rapid-fire check offered | P, M |
 | JDG-02 | Creates a Mechanical student with the same goal | Fit band Stretch; electives and outside steps; the extra hours stated plainly | P |
 | JDG-03 | Creates a Chemical student (outside our programmes) | The "branch outside the graph, goal inside it" plan, with a note saying so | P, T |
-| JDG-04 | Raises a quiz score on a prerequisite | That card proven (if the bank supports it) and the dependent card earlier; change card names the edit | A, M |
+| JDG-04 | Raises a quiz score on a prerequisite | That card proven only if the proof threshold is crossed on independent evidence, and the dependent card earlier only when an earlier slot is eligible; both no-op cases are tested; change card names the edit | A, M |
 | JDG-05 | Drops a quiz score | Prerequisite inserted, support switched to guided; reason stated | A |
 | JDG-06 | Halves study time | Forecast drops; core kept; a deeper card stashed with its cost; or a stated infeasibility with options | A, P |
 | JDG-07 | Marks a planned course as not offered this semester | A valid swap with the trade-off stated; never an invalid plan | A, D |
@@ -42,8 +42,9 @@ Rehearsed weekly from slice S2, scripted as judge presets in admin (R-053). Each
 | JDG-13 | Advances the clock 30 days | Faded skills get a mini-check; packs charged on proof-days; streak frozen on exam days | A, M |
 | JDG-14 | Switches the model or effort | The trace shows the new model; the plan is identical (style invariance) | E |
 | JDG-16 | Gives a student a strong stated interest in AI but weak maths evidence | Two signals shown side by side; a two-week probe sprint opens with predictions before each check; no verdict on the student | A |
-| JDG-17 | Runs a student 3 semesters with a goal change in semester 5 | A semester timeline: plan versions, a reason for each change, mastered skills kept, the plan valid at every boundary | A |
+| JDG-17 | Runs a student through terms 3 to 5 with a goal change in term 5 | A semester timeline: plan versions, a reason for each change, mastered skills kept, the plan valid at every boundary | A |
 | JDG-15 | Runs `docker compose up` on a clean machine with no internet but the provider | Everything starts; the egress test passes | E |
+| JDG-18 | Adds a new course in admin mid-session, once one that maps to skills and once one that doesn't | The next question uses the mapped course; the unmapped one says "not linked to any skill yet" and why; nothing else changed (R-379) | D, A, E |
 
 ## 7.3 The demo (3 to 5 minutes)
 
@@ -59,11 +60,12 @@ Led by the ICP (`02` §2.7), not by whichever student is easiest to show. Every 
 | DEMO-25 | **Riya says no.** She rejects an elective; one tap for the reason; a valid swap with the trade-off | 20 | Overrides | A |
 | DEMO-26 | **Voice.** A voice mock interview in Hinglish; the rubric report quotes her answer | 30 | Voice, modalities | U, M |
 | DEMO-27 | **Plux suggests.** A to-do outside the product: a lecture moment and a professor whose work fits, both cited | 15 | Proactive, grounded | P |
-| DEMO-28 | **A different student.** Arjun (higher studies): CPI runway, GRE timeline, a professor role play | 20 | Dissimilar goal | P |
+| DEMO-28 | **Second full journey: Kiran (quant).** Rapid-fire probability check, a plan inside the degree, item-family practice, a weak online-test mock that opens a sprint, a market-making round as code-graded proof | 40 | All six stages, dissimilar goal | P, A, M |
+| DEMO-28b | **Third full journey: Kabir (founder).** A numbers case checked by code, a customer with hidden facts, the proof receipt with its criteria | 30 | All six stages, dissimilar goal | P, M |
 | DEMO-29 | **The numbers.** The eval lab: lever suite all green, false Proven under 5%, lift over the plain model on the same GPT-5.6 cell, oracle share | 20 | Product thinking, engineering | T, E |
 
-Total about 255 s, inside 3 to 5 minutes. If voice is not in the judged build (Q-VOICE), DEMO-26 shows a text mock interview and the video says so.
+Total about 285 s, inside 3 to 5 minutes. Three full journeys (R-383, decided 2026-12-02); Arjun (higher studies) moves to a judge preset. If voice is not in the judged build (Q-VOICE), DEMO-26 shows a text mock interview and the video says so.
 
 ## 7.4 README, the judges' entry point
 
-Sections, in order (checked by a script, R-054): what Plux is (one paragraph); run it (`docker compose up`, `.env.example`, the tested model and effort); declared scope (programmes, goals and depth); where each kind of data lives; how to edit students and courses (admin and Adminer) and see the plan change; judge presets; the LLM versus code split and context per call; evals and how to run them, with the latest numbers; known limits, stated plainly; licences; links to the PRD, the survey summary and the data-quality note. Every judge-facing word gets the `/humanizer` pass and `scripts/anonymity-check.sh`.
+Sections, in order (checked by a script, R-054): what Plux is (one paragraph); run it (`docker compose up`, `.env.example`, the tested model and effort); declared scope (programmes, goals and depth); where each kind of data lives; how to edit students and courses (admin and Adminer) and see the plan change; judge presets; the LLM versus code split and context per call; evals and how to run them, with the latest numbers; known limits, stated plainly; licences; links to the anonymised final report, the design PDF, the survey summary and the data-quality report (never the internal PRD). Every judge-facing word gets the `/humanizer` pass and `scripts/anonymity-check.sh`.

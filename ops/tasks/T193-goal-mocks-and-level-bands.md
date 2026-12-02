@@ -1,0 +1,28 @@
+---
+id: T193
+type: task
+owner: product-lead
+status: open
+stream: 5
+approver: tech-lead
+links: [T136, T138, T192]
+assigned_by: product-lead
+updated: 2026-12-02
+---
+# T193: Goal-format mocks and level-band receipts
+
+**Why:** Only Quant and GATE have mock forms (three each), and the released GATE forms fail their format check. Levels need two distinct items per band and two hard passes for Advanced, but the 1–10 to 4–16 band mapping is untested.
+
+**Do:**
+1. Map each declared goal to its mock blueprint (PRD `02` and `03g`) and build forms from checked items, graded on the server.
+2. Write band-count receipts per goal unit and replay the distinct-pass and Advanced rules. A band without supply shows no level.
+3. The band mapping and the Advanced rule go into the decision packet ([T136](T136-decision-packet-for-levels-proof-and-review-timing.md)).
+
+**Done when:**
+- Each goal has a form matching its blueprint with every item keyed; band receipts exist per unit; no level is shown without supporting items.
+
+**Data work:** the product lead runs Codex lanes that generate with a code verifier, port from a branch, or source from the manifest. People do the labels; agents never label for a gate. Stream 4 paths need tech-1's sign-off (D007). Never open or send exam papers, answer scripts or student data.
+
+**Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/5.22-goal-mocks`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.

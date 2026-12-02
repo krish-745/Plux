@@ -2,7 +2,8 @@
 id: T008
 type: task
 owner: tech-lead
-status: open
+status: superseded
+superseded_by: [T152]
 stream: 6
 feeds: [2, 3, 4, 7]
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [D007]
 updated: 2026-12-01
 ---
 # T008: One LLM gateway and the lesson scene schema
+
+> **Superseded on 2 Dec 2026 by [T152](T152-memory-context-and-the-model-door.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 `kb/src/kb/llm.py` is a good wrapper (env-only config, retries, cache). Make it the single gateway every stream imports, so nobody builds a second one, and settle embeddings through LiteLLM. Then draft the scene schema with stream 7 and product-lead.
 

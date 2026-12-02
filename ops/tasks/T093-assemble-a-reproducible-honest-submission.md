@@ -2,7 +2,8 @@
 id: T093
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T159]
 stream: 1
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-054, T003, T055, T059, T062, T064]
 updated: 2026-12-01
 ---
 # T093: Assemble a reproducible, honest submission
+
+> **Superseded on 2 Dec 2026 by [T159](T159-submit.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — Named candidate, release + anonymity, [T055](T055-eval-lab-admin-and-blocking-evals.md)/[T059](T059-adobe-cases-eight-case-suite-and-split-screen.md) and [T064](T064-product-owned-presets-weak-strong-split-and-eval-lab.md) receipts, two/three verified goal journeys and signed limitations; no permission to publish
 

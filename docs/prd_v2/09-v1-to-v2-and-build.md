@@ -89,11 +89,11 @@ Today is 19 Nov; submission is **6 Dec**. 17 days, four slices. v2 is not anchor
 
 Sizes, dependencies and the critical paths are in `05c` §5c.7; the bank's go/no-go is 27 Nov (`04f` §5b). The tech lead answers Q-UNIT, Q-TOOLS and Q-DATA-SYS by 23 Nov, and Q-ENGINE by 28 Nov from the shadow run (`04e` §1 runs either way).
 
-**2 Dec: P0 freeze.** Any P0 still red is escalated to both leads the same day, with the cut list in `08` §8.3.
+**2 Dec: P0 freeze.** Any P0 still red is escalated to both leads the same day, ranked by priority; nothing is cut (`10b`).
 
 ### S4 Freeze: 3 to 6 Dec
 
-No new features. Held-out run and benchmark table; README (R-054) with the latest numbers; demo video (`07` §7.3); `/humanizer` on every judge-facing word; `scripts/anonymity-check.sh`; `scripts/submission-snapshot.sh` (T003); a final clean-clone run on a second machine.
+No new features. Held-out run and benchmark table; README (R-054) with the latest numbers; demo video (`07` §7.3); `/humanizer` on every judge-facing word; `scripts/anonymity-check.sh`; `scripts/submission-snapshot.sh` (T003); a final clean-clone run on a second machine; the release check runs on the exact ZIP, unpacked and cold-booted on arm64 (R-387).
 
 ## 9.4 How to run this in auto mode
 

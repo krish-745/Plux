@@ -2,7 +2,8 @@
 id: T089
 type: task
 owner: tech-pm
-status: doing
+status: superseded
+superseded_by: [T109]
 stream: 2
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-123, R-276, R-317, R-372, T039, T050, T083, T084, T085]
 updated: 2026-12-01
 ---
 # T089: Independent agent, continuity and Studio suite outcomes
+
+> **Superseded on 2 Dec 2026 by [T109](T109-port-the-agent-and-eval-harnesses-onto-the-base.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — Active [T050](T050-plux-v2-agent-skeleton-and-guardrails.md), [T084](T084-consent-isolation-deletion-and-off-record-behavior.md)/[T085](T085-grounded-continuity-consented-follow-ups-and-weekly-arc.md) and [T039](T039-studio.md)/[T083](T083-grade-open-work-and-verify-an-external-artifact.md) by suite; no duplicate `T049` harness
 

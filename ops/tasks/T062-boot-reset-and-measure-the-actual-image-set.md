@@ -2,7 +2,8 @@
 id: T062
 type: task
 owner: null
-status: blocked
+status: superseded
+superseded_by: [T153]
 stream: 7
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-001, R-003, R-004, R-005, R-352, R-374, R-376, T008, T054, T055]
 updated: 2026-12-01
 ---
 # T062: Boot, reset and measure the actual image set
+
+> **Superseded on 2 Dec 2026 by [T153](T153-one-reset-covers-everything.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — Tech lead + tech-3 name stream 7 delivery; [T054](T054-contracts-freeze-and-daily-integration.md) pin, [T008](T008-one-llm-gateway.md), [T055](T055-eval-lab-admin-and-blocking-evals.md); reset and exact default/model/pin
 

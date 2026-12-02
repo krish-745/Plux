@@ -2,11 +2,11 @@
 id: D018
 type: decision
 owner: tech-1
-status: proposed
+status: agreed
 stream: 4
 feeds: [5, 1]
 links: [D004, D013]
-updated: 2026-11-18
+updated: 2026-12-02
 ---
 # D018: three levels for the student (course, topic, micro-topic), stored as exactly that tree
 
@@ -34,3 +34,5 @@ Proposed by tech-2 (stream 5) on 2026-11-15, taken by tech-1 on the same day. Th
 **Starting counts (CSE).**
 - 402 L2 topics. 73% hold 3 to 8 micro-topics, 14 hold one and 27 hold more than 8.
 - 1,587 L3 micro-topics.
+
+**Product lead's yes (2026-12-02, PRD `10b` D4):** the week plan leads with cards, each labelled with its course and topic. Progress rolls up micro-topic → topic → course. Stub courses (HSS, IDEs) stay on the plan, marked "syllabus not written yet".

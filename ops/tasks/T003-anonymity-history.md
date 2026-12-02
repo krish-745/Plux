@@ -2,7 +2,8 @@
 id: T003
 type: task
 owner: tech-pm
-status: open
+status: superseded
+superseded_by: [T159]
 stream: 2
 feeds: [all]
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [D007]
 updated: 2026-12-01
 ---
 # T003: Strip Co-Authored-By trailers from history before submission
+
+> **Superseded on 2 Dec 2026 by [T159](T159-submit.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 `scripts/anonymity-check.sh` fails on every branch because commit messages carry `Co-Authored-By: Claude` lines, which `docs/anonymity.md` forbids. From now on agents must not add them. Before the submission push, rewrite the submitted branch's history to drop the trailers (one squash or `git filter-repo --message-callback`), with both PS leads' yes, since it rewrites shared history.
 
