@@ -6,7 +6,7 @@ import pytest
 from sqlalchemy.orm import Session
 
 from app.db import make_engine
-from app.domain import PlanRequest
+from app.domain import KeepItem, PlanRequest
 from app.graph.store import GraphStore
 from app.llm.schemas import RuleKind, RuleSpec
 from app.service import EvidenceIn, ReplanRequest, StoredPlan, create_plan, load_plan, replan
@@ -16,8 +16,8 @@ NO_8AM = RuleSpec(kind=RuleKind.no_class_before, hour=9)
 REQ = PlanRequest(student_id="stu-a", goal_ids=["G-SDE"], rules=[NO_8AM])
 
 
-def first(session: Session, graph: GraphStore) -> StoredPlan:
-    v1 = create_plan(session, graph, REQ)
+def first(session: Session, graph: GraphStore, request: PlanRequest = REQ) -> StoredPlan:
+    v1 = create_plan(session, graph, request)
     assert v1.status == "feasible" and v1.version == 1 and v1.validator["ok"]
     return v1
 
@@ -42,11 +42,13 @@ def test_advance_a_term_with_grades(session: Session, graph: GraphStore) -> None
 
 
 def test_failed_core_course_comes_back(session: Session, graph: GraphStore) -> None:
-    v1 = first(session, graph)
-    done = term_items(v1, 3) + term_items(v1, 4)
+    # Put the course before the replan boundary independently of solver ties.
+    request = REQ.model_copy(update={"keep": [KeepItem(term=4, course_code="CS203")]})
+    v1 = first(session, graph, request)
     assert "CS203" in term_items(v1, 4)
-    ev = [EvidenceIn(kind="course_completed", course_code=c, term=3, score=0.2 if c == "CS203" else 0.8)
-          for c in done]
+    ev = [EvidenceIn(kind="course_completed", course_code=item.course_code, term=item.term,
+                     score=0.2 if item.course_code == "CS203" else 0.8)
+          for item in v1.plan.items if item.term < 5]
     v2 = replan(session, graph, v1.id, ReplanRequest(evidence=ev, current_term=5))
     assert {i.course_code: i.reason for i in v2.frozen_items}["CS203"] == "failed"
     assert "CS203" in {i.course_code for i in v2.plan.items}  # core backlog re-planned (term 6)

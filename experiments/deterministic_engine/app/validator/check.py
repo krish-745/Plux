@@ -1,20 +1,22 @@
 """Independent plan validator.
 
-Re-checks every hard constraint on a finished plan from the raw tables. It shares no code with the
-planner (it must not import app.planner or app.graph); a test enforces that. If both agree, the
-plan holds. If they disagree, the plan is refused.
+Re-checks hard constraints on a finished plan from the raw tables. It does not import the planner,
+graph or solver. Calendar checks share the date policy and evaluate the returned study days.
 """
 
 from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass, field, replace
+from datetime import date
 
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
-from app.domain import PlanContent, PlanRequest, Violation
+from app.config import milestones_enabled
+from app.domain import BlockedMilestone, PlanContent, PlanRequest, SkillMilestone, Violation
 from app.models import (
+    Calendar,
     Course,
     CoursePrereq,
     CourseSkill,
@@ -26,6 +28,7 @@ from app.models import (
     Student,
     Timeslot,
 )
+from app.study_calendar import WEEKDAYS, blocks_day, missed_deadline_reason
 
 PASS_SCORE = 0.4  # same policy as student_state, restated here on purpose
 AUTO_TAG_MIN = 0.5
@@ -52,6 +55,7 @@ class Facts:
     mastered: set[str]
     rules: list[tuple[str, str, dict, str]]  # (id, kind, params, description)
     milestones: list[Milestone] = field(default_factory=list)  # every goal's; filtered per request
+    term_dates: dict[int, tuple[date, date]] = field(default_factory=dict)
 
     def tested_out(self, code: str) -> bool:
         s = self.skills.get(code, set())
@@ -94,6 +98,8 @@ def load_facts(session: Session, student_id: str) -> Facts:
         mastered=mastered,
         rules=rules,
         milestones=list(session.scalars(select(Milestone).order_by(Milestone.id))),
+        term_dates={row.term: (date.fromisoformat(row.start_date), date.fromisoformat(row.end_date))
+                    for row in session.scalars(select(Calendar))} if milestones_enabled() else {},
     )
 
 
@@ -112,7 +118,12 @@ def validate(facts: Facts, req: PlanRequest, plan: PlanContent) -> list[Violatio
     v += _check_terms(f, plan)
     v += _check_rules(f, plan, rules)
     v += _check_core(f, req, plan)
-    v += _check_milestones(f, req, plan)
+    if milestones_enabled():
+        windows = sorted((m for m in req.milestones if isinstance(m, BlockedMilestone)), key=lambda m: m.id)
+        v += _check_calendar(f, plan, windows)
+        v += _check_milestone_statuses(f, req, plan, windows)
+    else:
+        v += _check_milestones(f, req, plan)
     v += _check_keep(req, plan)
     return sorted(v, key=lambda x: (x.kind, x.term or 0, x.course_code or "", x.detail))
 
@@ -300,6 +311,59 @@ def _check_milestones(f: Facts, req: PlanRequest, plan: PlanContent) -> list[Vio
         met = any(it.term <= deadline and m.skill_id in f.skills.get(it.course_code, set()) for it in plan.items)
         if reachable and not met:
             v.append(Violation(kind="milestone", detail=f"'{m.name}' ({m.skill_id}) not covered by term {deadline}"))
+    return v
+
+
+def _check_calendar(f: Facts, plan: PlanContent, windows: list[BlockedMilestone]) -> list[Violation]:
+    v = []
+    if plan.blocked_windows != windows:
+        v.append(Violation(kind="calendar", detail="Reported blocked windows differ from the request."))
+    for item in plan.items:
+        day = item.study_day
+        dates = f.term_dates.get(item.term)
+        slot = f.slots.get(f.offerings.get((item.course_code, item.term)) or "")
+        if (day is None or dates is None or not dates[0] <= day <= dates[1]
+                or (slot is not None and WEEKDAYS[day.weekday()] not in slot.days)
+                or any(blocks_day(window, day) for window in windows)):
+            v.append(Violation(kind="calendar", term=item.term, course_code=item.course_code,
+                               detail="Study day is missing or unavailable for the offering."))
+    return v
+
+
+def _check_milestone_statuses(f: Facts, req: PlanRequest, plan: PlanContent,
+                              windows: list[BlockedMilestone]) -> list[Violation]:
+    catalogue = [(m, "skill") for m in f.milestones if m.goal_id in req.goal_ids]
+    requested = [(m, m.kind) for m in req.milestones if isinstance(m, SkillMilestone)]
+    milestones = catalogue + requested
+    statuses = {m.milestone_id: m for m in plan.milestones}
+    expected = {m.id for m, _ in milestones}
+    if statuses.keys() != expected or len(statuses) != len(plan.milestones) or len(expected) != len(milestones):
+        return [Violation(kind="milestone", detail="Milestone statuses must match the requested and catalogue IDs.")]
+
+    v = []
+    w = _window(f, req)
+    for m, kind in milestones:
+        status = statuses[m.id]
+        deadline = w.start + m.within_terms - 1
+        met = {it.course_code for it in plan.items
+               if it.term <= deadline and m.skill_id in f.skills.get(it.course_code, set())}
+        if m.skill_id in f.mastered:
+            valid = status.status == "already_mastered" and status.reason_code is None and status.met_by is None
+        elif met:
+            valid = status.status == "met" and status.reason_code is None and status.met_by in met
+        else:
+            # Recheck offering and calendar facts. The planner's feasibility
+            # search proves any remaining conflict between admitted constraints.
+            offerings = [(t, f.slots.get(sid or "")) for (c, t), sid in f.offerings.items()
+                         if t in w and t in f.term_dates and m.skill_id in f.skills.get(c, set())
+                         and _eligible(f, c, t)]
+            timely = [(*f.term_dates[t], slot.days if slot else None) for t, slot in offerings if t <= deadline]
+            reason = missed_deadline_reason(timely, bool(offerings), windows)
+            valid = (status.status == "unreachable" and status.met_by is None
+                     and status.reason_code == reason and bool(status.note.strip()))
+        if (not valid or (status.name, status.kind, status.goal_id, status.skill_id, status.deadline_term)
+                != (m.name, kind, m.goal_id, m.skill_id, deadline)):
+            v.append(Violation(kind="milestone", detail=f"'{m.name}' has an invalid deadline or outcome."))
     return v
 
 
