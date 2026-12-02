@@ -65,3 +65,10 @@ def test_uncertainty_grows_back_after_a_gap():
     near = kt.update_skill(s, 1.0, 1.2, "q1", 2.0, Calibration())
     far = kt.update_skill(s, 1.0, 1.2, "q1", 200.0, Calibration())
     assert far.elo_var > near.elo_var
+
+
+def test_middle_setting_is_pinned():
+    """Proof-3 (3 Dec): the middle setting, chosen on simulated students only."""
+    assert settings.CONF_Z == 1.28
+    assert settings.CONF_BAR == 0.75
+    assert settings.PRESETS["confident"]["proof_rule"] == "confident_elo"
