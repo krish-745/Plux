@@ -228,7 +228,7 @@ The reveal (ONB-10): "You're N skills from {goal}", where N = Ready + Locked. On
 - Frontier first, ordered by goal weight, then prerequisite depth, then id.
 - Practice at about a 75–80% chance of a right answer (5.4's practice setting).
 - Placement checks for the Probably-known skills that sit in front of the frontier.
-- The week is sized by hours a week and session length. Constraints and the semester's courses are for the semester planner, a later step.
+- The week is sized by hours a week and session length. The [semester planner](SEMESTER_PLANNING.md) uses the student’s curriculum and semester constraints.
 - Every item names its reason (frontier, check, review), so the explanation step can word it.
 
 ### 7.3 Interface for the planner step

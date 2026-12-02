@@ -17,6 +17,7 @@ from __future__ import annotations
 import itertools
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Literal
 
 from experiments.prototype_2 import store
 from experiments.prototype_2.diagnostic import Diagnostic, Pick, Status
@@ -88,6 +89,20 @@ class Onboarding:
                 store.set_grades(conn, student, grades, grade_source, at)
 
     # -- the check (3, 5) ------------------------------------------------------------------------------------------
+
+    def semester_plan(self, student: str, at: datetime, *, placements: dict[str, int] | None = None) -> dict:
+        """Generate a verified course schedule from the student's current facts."""
+        from experiments.prototype_2.semester import semester_plan
+
+        return semester_plan(self, student, at, placements=placements)
+
+    def record_repeat_result(self, student: str, at: datetime, *, course: str, term: int,
+                             route: Literal["summer", "regular"], passed: bool, next_semester: int) -> dict:
+        """Record a backlog result and immediately regenerate the semester plan."""
+        from experiments.prototype_2.semester import record_repeat_result
+
+        return record_repeat_result(self, student, at, course=course, term=term, route=route,
+                                    passed=passed, next_semester=next_semester)
 
     def next_question(self, student: str, at: datetime) -> Pick | None:
         return self.diag.next(student, at)

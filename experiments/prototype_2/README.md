@@ -70,3 +70,7 @@ The onboarding evaluation (made-up students): `python -m experiments.prototype_2
 | `onboarding.py` | Stage A facts, onboarding answers, the skill map and the reveal |
 | `prior_fit.py` | Nightly re-fit of the starting-guess settings behind a held-out guard |
 | `eval_onboarding.py` | The onboarding evaluation on made-up students (`ONBOARDING.md` 9, 13) |
+
+## Semester course planner
+
+Use `Onboarding.semester_plan()` to generate the verified CP-SAT course schedule. See [Semester planning](SEMESTER_PLANNING.md) for inputs, examples, rules, and tests.

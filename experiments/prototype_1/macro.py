@@ -108,6 +108,19 @@ def allowed_in(course, sem: int, current: int) -> bool:
     return sem >= current and (sem - course.semester) % 2 == 0
 
 
+def semester_offerings(course, profile, recovery, rules) -> list[int]:
+    terms = recovery.regular_offerings(course, profile)
+    if (rules.get("keep_curriculum_terms") and course.semester is not None
+            and course.code not in recovery.pending and course.code not in recovery.affected):
+        return [term for term in terms if term == course.semester]
+    return terms
+
+
+def course_pair_group(pair, *, preference: bool = False) -> str:
+    a, b = sorted(pair)
+    return f"{'USER_' if preference else ''}MUTEX_{a}_{b}"
+
+
 def unmet_targets(goal: Goal, states: dict[str, SkillKTState], profile: StudentProfile) -> list[str]:
     return sorted(
         t for t in goal.targets if not states[t].proficiency_demonstrated and t not in profile.locked_out_nodes
@@ -210,8 +223,9 @@ class _Model:
         self.recovery = recovery
         recovery_courses = recovery.pending | recovery.affected.keys()
         self.offerings = {
-            c: recovery.regular_offerings(kg.courses[c], profile)
-            for c in cands if c in recovery_courses or kg.courses[c].offered_semesters is not None
+            c: semester_offerings(kg.courses[c], profile, recovery, rules)
+            for c in cands if (rules.get("keep_curriculum_terms") or c in recovery_courses
+                               or kg.courses[c].offered_semesters is not None)
         }
         own = req.courses  # the programme's courses: not extras, so the extra-credit and open-elective caps skip them
 
@@ -286,11 +300,13 @@ class _Model:
         tot_cap = rules.get("max_total_credits_per_sem", DEFAULT_RULES["max_total_credits_per_sem"])
         hrs_cap = rules.get("max_contact_hours_per_sem", DEFAULT_RULES["max_contact_hours_per_sem"])
         planned_or_deferred = set(cands) | recovery.affected.keys() | summer_repeats.keys()
+        if rules.get("planned_load_only"):
+            planned_or_deferred = set(kg.courses)
         for s in sems:
             fx_cr, fx_hr = fixed_load(kg, profile.completed_courses, s, planned_or_deferred)
             # a core course the programme puts here stays fixed load here while the plan leaves it out
             home = [c for c in cands if kg.courses[c].course_type == "Core" and kg.courses[c].semester == s
-                    and c not in recovery.affected]
+                    and c not in recovery.affected and not rules.get("planned_load_only")]
             left = {c: 1 - sum(x[c, t] for t in sems) for c in home}
             if tot_cap is not None:  # ordinance 8.4(b), fixed load counted
                 tenths = sum(round(kg.courses[c].credits * 10) * x[c, s] for c in counted[s])
@@ -300,11 +316,12 @@ class _Model:
                 tenths = sum(round(kg.courses[c].weekly_workload_hrs * 10) * x[c, s] for c in counted[s])
                 tenths += sum(round(kg.courses[c].weekly_workload_hrs * 10) * left[c] for c in home)
                 m.Add(tenths + round(fx_hr * 10) <= round(hrs_cap * 10)).OnlyEnforceIf(group(f"CONTACT_HOURS_CAP_S{s}"))
-        electives = [c for c in cands if kg.courses[c].course_type == "Open_Elective"
-                     and c not in own and not (c in recovery.pending and kg.courses[c].elective_slot)]
-        m.Add(sum(x[c, s] for c in electives for s in sems) <= profile.remaining_open_electives).OnlyEnforceIf(
-            group("OPEN_ELECTIVE_SLOTS")
-        )
+        if profile.remaining_open_electives is not None:
+            electives = [c for c in cands if kg.courses[c].course_type == "Open_Elective"
+                         and c not in own and not (c in recovery.pending and kg.courses[c].elective_slot)]
+            m.Add(sum(x[c, s] for c in electives for s in sems) <= profile.remaining_open_electives).OnlyEnforceIf(
+                group("OPEN_ELECTIVE_SLOTS")
+            )
         slots: dict[str, list[str]] = {}
         for c in cands:
             if kg.courses[c].elective_slot:
@@ -313,10 +330,12 @@ class _Model:
             used = sum(1 for k in profile.completed_courses.keys() | summer_repeats.keys()
                        if k in kg.courses and kg.courses[k].elective_slot == slot)
             m.Add(sum(x[c, s] for c in cs for s in sems) <= max(0, 1 - used)).OnlyEnforceIf(group(f"ONE_PER_SLOT_{slot}"))
-        pairs = {tuple(sorted(p)) for p in list(profile.mutex_course_pairs) + kg.mutex}
-        for a, b in sorted(pairs):
+        institute_pairs = {tuple(sorted(pair)) for pair in kg.mutex}
+        student_pairs = {tuple(sorted(pair)) for pair in profile.mutex_course_pairs}
+        for a, b in sorted(institute_pairs | student_pairs):
             if a in cands and b in cands:
-                g = group(f"MUTEX_{a}_{b}")
+                preference = rules.get("prefer_programme") and (a, b) not in institute_pairs
+                g = group(course_pair_group((a, b), preference=preference))
                 for s in sems:
                     m.Add(x[a, s] + x[b, s] <= 1).OnlyEnforceIf(g)
         for r in requests:
@@ -407,7 +426,7 @@ def _solve_macro(profile, goal, kg, states, requests, rules, recovery, summer_re
     ok, solver = model.solve(all_groups)
     conflict, dropped = [], []
     active = list(all_groups)
-    if not ok:
+    if not ok and not rules.get("prefer_programme"):
         # programme requirements first: keep each one that still fits, in course order (fast feasibility checks)
         prog = [g for g in all_groups if g.startswith("PROGRAMME_")]
         base = [g for g in all_groups if g not in prog]
@@ -425,7 +444,11 @@ def _solve_macro(profile, goal, kg, states, requests, rules, recovery, summer_re
         # then the student's requests: drop one in the conflict at a time; a rule of the institute is never dropped
         core = mus(model, active)
         conflict = sorted(set(conflict) | set(core))
-        drop = [g for g in core if g.startswith("USER_")] or [g for g in core if g.startswith("PROGRAMME_")]
+        drop = [g for g in core if g.startswith("USER_PLACE_")] or [g for g in core if g.startswith("USER_")]
+        if not drop and rules.get("prefer_programme"):
+            drop = [g for g in core if g.startswith("PROGRAMME_SLOT_")]
+        if not drop:
+            drop = [g for g in core if g.startswith("PROGRAMME_")]
         if not drop:
             raise RuntimeError(f"rules alone are infeasible: {core}")
         active.remove(drop[0])

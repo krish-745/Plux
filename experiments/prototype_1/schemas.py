@@ -70,8 +70,8 @@ class StudentProfile(BaseModel):
     goal_id: str
     completed_courses: dict[str, float] = {}  # course code -> grade in [0, 1]
     self_declared_skills: dict[str, float] = {}  # micro id -> claimed level in [0, 1]
-    remaining_open_electives: int = 2
-    next_sem_credit_headroom: int = 20
+    remaining_open_electives: int | None = 2
+    next_sem_credit_headroom: float | None = 20
     weekly_hours_available: float = 8.0
     mutex_course_pairs: list[tuple[str, str]] = []
     preferred_modalities: list[str] = ["short_video"]

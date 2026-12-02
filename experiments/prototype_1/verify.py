@@ -76,6 +76,9 @@ def verify_plan(
             offered = (s in recovery.regular_offerings(course, profile)
                        if c in recovery_courses or course.offered_semesters is not None
                        else _runs_in(course, s, profile.current_semester))
+            if (rules.get("keep_curriculum_terms") and course.semester is not None
+                    and c not in recovery_courses):
+                offered = offered and s == course.semester
             if not offered:
                 v.append(f"{c} is not offered in semester {s} (programme semester {course.semester})")
             if profile.cgpa < course.min_cgpa:
@@ -87,13 +90,13 @@ def verify_plan(
             if c in profile.locked_out_nodes and c not in compulsory:
                 v.append(f"{c} was rejected by the student")
         cap = profile.next_sem_credit_headroom if s == profile.current_semester else rules.get("max_credits_per_sem", 8)
-        if cap is not None and credits > cap:
+        if cap is not None and credits > cap + 1e-9:
             v.append(f"semester {s}: {credits} credits over the cap of {cap}")
     tot_cap, hrs_cap = rules.get("max_total_credits_per_sem"), rules.get("max_contact_hours_per_sem")
     planned_anywhere = {c for cs in sems.values() for c in cs}  # a course moved to another term is not fixed load here
     for s, cs in sorted(sems.items()):
-        fx_cr, fx_hr = fixed_load(kg, profile.completed_courses, s,
-                                  planned_anywhere | recovery.affected.keys() | summer_repeats.keys())
+        fx_cr, fx_hr = (0, 0) if rules.get("planned_load_only") else fixed_load(
+            kg, profile.completed_courses, s, planned_anywhere | recovery.affected.keys() | summer_repeats.keys())
         known = [kg.courses[c] for c in cs if c in kg.courses and not approved_extra(c, s)]
         load_cr, load_hr = fx_cr + sum(c.credits for c in known), fx_hr + sum(c.weekly_workload_hrs for c in known)
         if tot_cap is not None and load_cr > tot_cap + 1e-9:
@@ -114,12 +117,13 @@ def verify_plan(
         for code in recovery.pending:
             if code not in placed and code not in summer_repeats and code not in declared:
                 v.append(f"backlog {code} has no recovery plan")
-    electives = sum(
-        1 for c in placed if c in kg.courses and kg.courses[c].course_type == "Open_Elective" and c not in own
-        and not (c in recovery.pending and kg.courses[c].elective_slot)
-    )
-    if electives > profile.remaining_open_electives:
-        v.append(f"{electives} open electives, only {profile.remaining_open_electives} slots")
+    if profile.remaining_open_electives is not None:
+        electives = sum(
+            1 for c in placed if c in kg.courses and kg.courses[c].course_type == "Open_Elective" and c not in own
+            and not (c in recovery.pending and kg.courses[c].elective_slot)
+        )
+        if electives > profile.remaining_open_electives:
+            v.append(f"{electives} open electives, only {profile.remaining_open_electives} slots")
     by_slot: dict[str, list[str]] = {}
     for c in sorted(placed):
         if c in kg.courses and kg.courses[c].elective_slot:

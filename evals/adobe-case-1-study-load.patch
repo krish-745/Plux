@@ -1,0 +1,302 @@
+diff --git a/evals/fixtures/adobe_case_1_study_load.json b/evals/fixtures/adobe_case_1_study_load.json
+new file mode 100644
+index 0000000..0e11be1
+--- /dev/null
++++ b/evals/fixtures/adobe_case_1_study_load.json
+@@ -0,0 +1,38 @@
++{
++  "source": "T059 case 1 acceptance specification; synthetic workload and exam for replay",
++  "week": "2026-12-07",
++  "initial_weekly_hours": 8,
++  "admin_patch": {
++    "weekly_hours_available": 5
++  },
++  "scenarios": [
++    {
++      "id": "required_work_exceeds_reduced_budget",
++      "items": [
++        {"id": "required_coursework", "kind": "mandatory", "minutes": 180},
++        {"id": "exam_preparation", "kind": "exam", "exam_date": "2026-12-11", "minutes": 240},
++        {"id": "extra_practice", "kind": "optional", "minutes": 60}
++      ],
++      "expected": {
++        "required_minutes": 420,
++        "required_minutes_scheduled": 300,
++        "required_shortfall_minutes": 120,
++        "deferred_optional": [{"id": "extra_practice", "minutes": 60}]
++      }
++    },
++    {
++      "id": "required_work_fits_reduced_budget",
++      "items": [
++        {"id": "required_coursework", "kind": "mandatory", "minutes": 120},
++        {"id": "exam_preparation", "kind": "exam", "exam_date": "2026-12-11", "minutes": 120},
++        {"id": "extra_practice", "kind": "optional", "minutes": 60}
++      ],
++      "expected": {
++        "required_minutes": 240,
++        "required_minutes_scheduled": 240,
++        "required_shortfall_minutes": 0,
++        "deferred_optional": []
++      }
++    }
++  ]
++}
+diff --git a/experiments/prototype_1/micro.py b/experiments/prototype_1/micro.py
+index ce2762d..cb358e9 100644
+--- a/experiments/prototype_1/micro.py
++++ b/experiments/prototype_1/micro.py
+@@ -335,7 +335,21 @@ def build_week(
+     struggling topic, or no time left this week) or `no_material` (nothing in the catalogue to schedule).
+     """
+     gap_paths = gap_paths or {}
+-    budget = int(profile.weekly_hours_available * 60)
++    full_budget = max(0, int(profile.weekly_hours_available * 60))
++    remaining = full_budget
++    study_load = []
++    required_shortfall = 0
++    # Required work can carry a partial allocation when the week is over capacity.
++    for item in sorted(profile.weekly_study_load, key=lambda item: item.kind == "optional"):
++        if item.kind == "optional":
++            scheduled = item.minutes if not required_shortfall and item.minutes <= remaining else 0
++        else:
++            scheduled = min(item.minutes, remaining)
++            required_shortfall += item.minutes - scheduled
++        remaining -= scheduled
++        study_load.append({**item.model_dump(mode="json"), "scheduled_minutes": scheduled})
++    reserved = full_budget - remaining
++    budget = remaining
+     goal_needed = needed_micro(goal, kg, states, profile)
+     own = [c for c in (current_courses or []) if c in kg.courses and kg.courses[c].semester is not None]
+     per_course = course_topics(own, kg, states, profile) if own else {}
+@@ -455,8 +469,8 @@ def build_week(
+     order = list(dict.fromkeys(order))
+     week = {
+         "blocks": prereqs_first([chosen[k] for k in order], kg),
+-        "minutes": used,
+-        "budget_minutes": budget,
++        "minutes": used + reserved,
++        "budget_minutes": full_budget,
+         "deferred": deferred,
+         "held": held,
+         "unverified": [k for k in needed if flagged(states[k])],
+@@ -467,6 +481,9 @@ def build_week(
+             k for k in needed if bridge_due(states[k]) and not any(not r.passive for r in kg.resources_for(k))
+         ],
+     }
++    if study_load:
++        week["study_load"] = study_load
++        week["required_shortfall_minutes"] = required_shortfall
+     if reviews:  # only under the D017 ladder, so baseline plans keep their shape
+         week["reviews_due"] = reviews
+     return week
+diff --git a/experiments/prototype_1/schemas.py b/experiments/prototype_1/schemas.py
+index 1f2d196..5b7d6ab 100644
+--- a/experiments/prototype_1/schemas.py
++++ b/experiments/prototype_1/schemas.py
+@@ -6,6 +6,7 @@ StudentProfile and seed priors once. EvidenceEvent only carries what happens aft
+ 
+ from __future__ import annotations
+ 
++from datetime import date
+ from typing import Literal
+ 
+ from pydantic import BaseModel, Field
+@@ -69,6 +70,13 @@ class SkillKTState(BaseModel):
+     next_review_day: float | None = None  # when a proven topic is next due a check
+ 
+ 
++class StudyLoadItem(BaseModel):
++    id: str = Field(min_length=1)
++    kind: Literal["mandatory", "exam", "optional"]
++    minutes: int = Field(gt=0)
++    exam_date: date | None = None
++
++
+ class StudentProfile(BaseModel):
+     student_id: str
+     programme: str
+@@ -82,6 +90,8 @@ class StudentProfile(BaseModel):
+     remaining_open_electives: int = 2
+     next_sem_credit_headroom: int = 20
+     weekly_hours_available: float = 8.0
++    # Current week snapshot supplied by the workload source.
++    weekly_study_load: list[StudyLoadItem] = Field(default_factory=list)
+     mutex_course_pairs: list[tuple[str, str]] = []
+     preferred_modalities: list[str] = ["short_video"]
+     locked_out_nodes: set[str] = set()
+diff --git a/experiments/prototype_1/verify.py b/experiments/prototype_1/verify.py
+index 2abeb15..a83670e 100644
+--- a/experiments/prototype_1/verify.py
++++ b/experiments/prototype_1/verify.py
+@@ -125,6 +125,31 @@ def verify_plan(
+                 v.append(f"unknown resource {i['id']}")
+             total += i["minutes"]
+             active += 0 if i["passive"] else i["minutes"]
++    if profile.weekly_study_load or "study_load" in week:
++        load = week.get("study_load", [])
++        required = sum(item.minutes for item in profile.weekly_study_load if item.kind != "optional")
++        budget = max(0, int(profile.weekly_hours_available * 60))
++        expected_items = sorted(profile.weekly_study_load, key=lambda item: item.kind == "optional")
++        scheduled = [row.get("scheduled_minutes", -1) for row in load]
++        required_scheduled = sum(minutes for item, minutes in zip(expected_items, scheduled)
++                                 if item.kind != "optional")
++        if [{k: value for k, value in row.items() if k != "scheduled_minutes"} for row in load] != [
++            item.model_dump(mode="json") for item in expected_items
++        ]:
++            v.append("week does not preserve the saved study load")
++        if any(type(minutes) is not int or not 0 <= minutes <= item.minutes
++               or (item.kind == "optional" and minutes not in (0, item.minutes))
++               for item, minutes in zip(expected_items, scheduled)):
++            v.append("invalid study load allocation")
++        if required_scheduled != min(required, budget) or week.get("required_shortfall_minutes") != max(0, required - budget):
++            v.append("week does not account for the required study shortfall")
++        if required > budget and (total or any(minutes for item, minutes in zip(expected_items, scheduled)
++                                               if item.kind == "optional")):
++            v.append("optional work displaces required study")
++        if week.get("minutes") != total + sum(scheduled):
++            v.append("week total does not include the study load")
++        if total + sum(scheduled) > budget:
++            v.append("week exceeds the budget including saved study load")
+     if total > profile.weekly_hours_available * 60:
+         v.append(f"week uses {total} minutes, budget {profile.weekly_hours_available * 60:.0f}")
+     if total and active / total < ACTIVE_SHARE:
+diff --git a/prototype/api/tests/test_study_hours_edit.py b/prototype/api/tests/test_study_hours_edit.py
+index 6ba2f04..73ee732 100644
+--- a/prototype/api/tests/test_study_hours_edit.py
++++ b/prototype/api/tests/test_study_hours_edit.py
+@@ -3,18 +3,36 @@
+ import json
+ import sqlite3
+ from contextlib import closing
++from pathlib import Path
++
++import pytest
+ 
+ from evals.adobe import receipt
+ from experiments.prototype_1 import verify
+ from experiments.prototype_1.graph import KnowledgeGraph, mock_seed
+ from experiments.prototype_1.narrate import template
+ from experiments.prototype_1.schemas import PlanDelta, StudentProfile
+-from prototype.api import db, engine
++from prototype.api import admin_edit, db, engine, views
++
++
++LOAD_FIXTURE = json.loads(
++    (Path(__file__).resolve().parents[3] / "evals/fixtures/adobe_case_1_study_load.json").read_text()
++)
+ 
+ 
+-def test_reducing_study_time_replans_only_the_week(monkeypatch, tmp_path):
++@pytest.mark.parametrize("scenario", [None, *LOAD_FIXTURE["scenarios"]], ids=[
++    "legacy", *(scenario["id"] for scenario in LOAD_FIXTURE["scenarios"])
++])
++def test_reducing_study_time_replans_only_the_week(monkeypatch, tmp_path, scenario):
+     seed, students = mock_seed()
+     student = next(student for student in students if student["student_id"] == "kabir")
++    if scenario:
++        student = {
++            **student,
++            "weekly_hours_available": LOAD_FIXTURE["initial_weekly_hours"],
++            "weekly_study_load": scenario["items"],
++        }
++    target_hours = LOAD_FIXTURE["admin_patch"]["weekly_hours_available"] if scenario else 2.0
+     sid = student["student_id"]
+     monkeypatch.setenv("P1_STUDENTS", sid)
+     monkeypatch.setenv("P1_KG_FROM_PG", "0")
+@@ -27,6 +45,8 @@ def test_reducing_study_time_replans_only_the_week(monkeypatch, tmp_path):
+     monkeypatch.setattr(db, "reset_p1_tables", lambda: None)
+     monkeypatch.setattr(engine.World, "set_clock", lambda *_: None)
+     monkeypatch.setattr(engine.World, "clock", lambda *_: 0.0)
++    monkeypatch.setattr(engine.World, "_joined", lambda *_: [])
++    monkeypatch.setattr(views.retrieve, "graphs_for", lambda _: [])
+ 
+     def replay(path):
+         monkeypatch.setenv("P1_DATA_DIR", str(path))
+@@ -34,33 +54,56 @@ def test_reducing_study_time_replans_only_the_week(monkeypatch, tmp_path):
+         try:
+             original = w.profile(sid)
+             version, before = w.latest(sid)
+-            result = w.admin_set_profile(sid, {"weekly_hours_available": 2.0})
+-            assert result == {
+-                "before": {"weekly_hours_available": 4.0},
+-                "after": {"weekly_hours_available": 2.0},
+-                "replan": {"status": "replanned", "version": version + 1},
+-            }
+-
++            before_states = w.states(sid)
++            monkeypatch.setattr(admin_edit, "_world", lambda: w)
++            monkeypatch.setattr(admin_edit, "sync", lambda _: None)
++            monkeypatch.setattr(admin_edit, "_audit", lambda *args: {
++                "before": args[5], "after": args[6], "students_replanned": 1,
++            })
++            response = admin_edit.edit_student(sid, admin_edit.ProfileEdit(weekly_hours_available=target_hours))
++            assert response["audit"]["before"] == {"weekly_hours_available": original.weekly_hours_available}
++            assert response["audit"]["after"] == {"weekly_hours_available": target_hours}
++            assert w.states(sid) == before_states
+             with closing(sqlite3.connect(w.path)) as persisted:
+                 row = persisted.execute("SELECT profile_json FROM students WHERE student_id=?", (sid,)).fetchone()
+                 profile_json = row[0]
+             profile = StudentProfile.model_validate_json(profile_json)
+-            assert profile == original.model_copy(update={"weekly_hours_available": 2.0})
++            assert profile == original.model_copy(update={"weekly_hours_available": target_hours})
+ 
+             new_version, after = w.latest(sid)
+             assert new_version == version + 1
+             assert {key for key in before if before[key] != after[key]} == {"week"}
+             old_week, week = before["week"], after["week"]
+-            assert week["minutes"] < old_week["minutes"]
+-            assert week["minutes"] <= week["budget_minutes"] == 120
+-            removed = {block["micro"] for block in old_week["blocks"]} - {block["micro"] for block in week["blocks"]}
+-            assert removed and removed <= set(week["deferred"])
++            assert week["minutes"] <= week["budget_minutes"] == target_hours * 60
++            if scenario:
++                expected = scenario["expected"]
++                assert old_week["required_shortfall_minutes"] == 0
++                rows = week["study_load"]
++                required = [row for row in rows if row["kind"] != "optional"]
++                assert sum(row["minutes"] for row in required) == expected["required_minutes"]
++                assert sum(row["scheduled_minutes"] for row in required) == expected["required_minutes_scheduled"]
++                assert week["required_shortfall_minutes"] == expected["required_shortfall_minutes"]
++                assert [{"id": row["id"], "minutes": row["minutes"]} for row in rows
++                        if row["kind"] == "optional" and row["scheduled_minutes"] == 0] == expected["deferred_optional"]
++                shown = views.week(w, sid)
++                assert shown["study_load"] == rows
++                assert shown["required_shortfall_minutes"] == expected["required_shortfall_minutes"]
++                assert shown["minutes"] == week["minutes"]
++                amended = {**after, "week": {**week, "required_shortfall_minutes": 999}}
++                assert any("shortfall" in issue for issue in verify.verify_plan(
++                    amended, profile, w.kg, w.states(sid), w.buddy.rules
++                ))
++            else:
++                assert week["minutes"] < old_week["minutes"]
++                removed = {block["micro"] for block in old_week["blocks"]} - {block["micro"] for block in week["blocks"]}
++                assert removed and removed <= set(week["deferred"])
+             assert verify.verify_plan(after, profile, w.kg, w.states(sid), w.buddy.rules) == []
+             assert w.buddy.llm is None
+ 
+             history = w.store.plan_history(sid)[-1]
+             assert history["trigger"] == "T7_ADMIN_EDIT"
+-            assert "weekly study time from 4 to 2 hours" in template(PlanDelta.model_validate(history["delta"]))
++            reason = f"weekly study time from {original.weekly_hours_available:g} to {target_hours:g} hours"
++            assert reason in template(PlanDelta.model_validate(history["delta"]))
+             return before, after, history
+         finally:
+             w.store.db.close()
+diff --git a/prototype/api/views.py b/prototype/api/views.py
+index 35387df..4640b96 100644
+--- a/prototype/api/views.py
++++ b/prototype/api/views.py
+@@ -144,7 +144,11 @@ def week(w: World, sid: str) -> dict:
+     return {
+         "version": v,
+         "budget_minutes": wk.get("budget_minutes") or wk.get("budget"),
+-        "minutes": sum(b["minutes"] for b in blocks),
++        "minutes": sum(b["minutes"] for b in blocks) + sum(
++            item["scheduled_minutes"] for item in wk.get("study_load", [])
++        ),
++        "study_load": wk.get("study_load", []),
++        "required_shortfall_minutes": wk.get("required_shortfall_minutes", 0),
+         "blocks": blocks,
+         "reviews_due": wk.get("reviews_due", []),
+         "no_material": [{"topic": t, "name": topic_name(t)} for t in (wk.get("no_material") or [])][:50],
