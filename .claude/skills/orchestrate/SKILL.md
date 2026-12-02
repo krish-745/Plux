@@ -14,7 +14,7 @@ The user's own mode (product, design, taste) is different: they work directly wi
 Don't wait to be asked. The user wants completeness, quality and the whole context; your job is to see the gaps before they do.
 
 - **Launch research on your own** whenever a question would change a ticket, an owner or a decision: product (PRD coverage, PS compliance, rubric gaps, feature completeness in data and AI), engineering, data, evals or team alignment. Open new Codex sessions for it without asking; credits are plentiful. The one exception is frontend code, which Codex never writes. Research about the frontend is fine.
-- **After every deliverable, run a devil's-advocate lane** (Sol) over it: what's missing, what conflicts with a decision, who's overloaded, what has no owner. Fold in what survives your spot check.
+- **No devil's-advocate lanes after deliverables** (product lead, 3 Dec: over-engineering). Spot-check the deliverable yourself; when you find a class of bug, add it to the build's own tests.
 - **Keep a standing set of checks** and rerun them each work block: drift (below), PS compliance, feature completeness (data, AI, verifier questions, eval sets behind every feature), and the open-decision list.
 - When you find something, act inside the user's own stream; for another stream, write the ticket or the note, and tell the user in one line.
 
@@ -43,14 +43,42 @@ Report drift in a short table (who, what, evidence, suggested fix). Never messag
 | Tier | Who | Job | Size |
 | --- | --- | --- | --- |
 | 1 | Claude (you) | Judgement, packets, review, integration, cross-session coordination | — |
-| 2 | **Sol** (`gpt-6.2-sol`) | The long-lived worker: one Sol session per ticket or workstream. Builds, ports, hill climbs, fixes, devil's advocate | **Medium tasks cut into packets** (roughly 10-25 minutes each). Keep the session and `hc send` it the next packet when it reports, rather than launching a fresh Sol each time. Never one hour-long brief |
-| 3 | **Luna** (`gpt-6-luna`) | Short bursts: fetch and summarise files, answer one question, one web lookup, one set of inventory rows | **Short:** one question, a handful of files, a short answer, back in minutes. It should never fill its window or compact |
+| 2 | **Sol** (`gpt-6.2-sol`) | The long-lived worker: one Sol session per ticket or workstream. Builds, ports, hill climbs, fixes, and driving a Luna fan-out | **Medium tasks cut into packets** (roughly 10-25 minutes each). Keep the session and `hc send` it the next packet when it reports, rather than launching a fresh Sol each time. Never one hour-long brief |
+| 3 | **Luna** (`gpt-6-luna`) | Short bursts: fetch and summarise files, answer one question, one web lookup, one set of inventory rows. **Also narrow build chunks:** one shard of a bulk build (for example 8 units of generators), new files only, each with its own test | **Short:** one question, a handful of files, or one chunk, back in about 5-15 minutes. It should never fill its window or compact |
 
 The minutes are guides, not stopwatches. Don't cut a Sol off at 20 minutes when it's nearly done. The rule is the shape: medium packets for Sol, short bursts for Luna, nothing that runs for an hour.
 
 Luna is a reader, not a mini-Sol. On 2 Dec, 30 Luna lanes across three sessions ran 15-49 minutes (one ran 90), peaked at 183-257K of Luna's 258K window, and about two in three compacted, nearly every one over 25 minutes. That's the failure mode: a wide brief makes Luna explore, fill its window and compact, so the answer comes back late and lossy. Sol lanes ran 7-31 minutes with no compactions, so Sol can carry more, but builds past 20 minutes should be split into sequential packets.
 
-**Who launches Luna.** Prefer the Sol worker launching its own Luna bursts for the reading it needs (`COORD=$HC_TERMINAL_ID`, so the burst reports to the Sol, not to you). The Sol packet says which questions it may farm out and how many bursts at once (1-2). Bursts count toward the session's lane cap. Launch Luna yourself only for standalone questions (a drift check, one ticket audit).
+**The Sol drives the Lunas; you don't** (product lead, 3 Dec). Every Luna report that lands on you wakes the Claude session and spends the user's usage. So Lunas report to a Sol (`COORD=$HC_TERMINAL_ID`), and the Sol pings you once per packet. Launch Luna yourself only for a standalone question (a drift check, one ticket audit).
+
+- **Reading:** every Sol should have 1-2 Luna bursts working for it (reading, lookups) rather than reading everything itself.
+- **Bulk builds (fan-out):** when a job is many similar pieces (generators for 250 units, fixtures for 100 cases, ports of 30 modules), use the fan-out shape:
+  1. **You** split the work into chunks of about 8 pieces (`out/<job>_chunkNN.json`) and write one chunk contract as a lane file per chunk (`lanes/<PREFIX>NN.md`).
+  2. Each chunk contract says:
+     - write new files only, in a shared worktree, with no git
+     - the 2-3 files to copy as a model
+     - an independent check for every output
+     - its own test file, plus a ≤ 250-word report
+     - the rule: skip what can't be honestly built, and list it
+  3. **You** give one Sol a single packet to run the whole fan-out: start `scripts/feeder.sh` (up to 4 Lunas working, 45 s apart, pausing on proxy errors), and for each chunk:
+     - run its test
+     - spot-check 2 outputs
+     - commit only that chunk's files
+     - close the Luna
+     - send one fix message if the chunk is red; if it's still red, drop it and note it
+  4. The Sol then integrates (wiring, rebuild, receipts) and sends you **one** message at the end. You stay idle meanwhile.
+  
+  Example: DATA's bank v41, with 251 units in 32 chunks. The first chunk did 8 units and 24 tested items in about 5 minutes.
+- **Caps per session (product lead, 3 Dec, halved Luna after the fan-out burned the Codex quota in about 2 hours):** up to 3 Sols, one per open ticket, and **at most 4 Lunas in total** across them (each Sol 1-2 bursts; a fan-out Sol runs `feeder.sh` with `MAX=4`). So 7 lanes per session at most. Sols stay at 3: one Sol per session is under-use when a ticket queue exists.
+- **No devil's-advocate lanes** (product lead, 3 Dec: over-engineering). When a review finds a class of bug, add that attack to the build's own tests once, and keep shipping.
+- **Don't over-engineer** (product lead, 3 Dec). Build to the ticket's "Done when", and test that plus the bugs you actually found. Skip extra audits, extra receipts, a hardening pass nobody asked for, and edge-case suites beyond the AC. If a check really matters for the work, do it, and say why in one line.
+
+**Scavenging mode (Codex is out of quota).** Check with `python3 $S/proxy-quota.py 30`: it shows each Codex account's cooldown and when it frees up, plus requests and 429s in the last 30 minutes. When every Codex account is in cooldown:
+- **Do what needs no model first:** run tests, replays, grids, receipts and pushes yourself. Plain Python jobs spend no quota.
+- **Use Claude subagents** through the Agent tool. This session's `ANTHROPIC_BASE_URL` is the proxy, so they go through CLIProxyAPI like everything else. Use **Haiku** (`model: haiku`) for reading, searching, inventories and small mechanical edits. Use **Sonnet** (`model: sonnet`) for builds and fixes, one ticket each, with the same packet shape as a Sol (whole write path, one step, a test at the end). You coordinate both. A Sonnet doesn't need to drive Haikus; you decide who waits and who works.
+- **Watch the Claude session limit.** It's shared with you, the coordinator. Per session, run at most 2 Sonnet and 2 Haiku at once. Run `proxy-quota.py` before each wave; on any 429, drop to 1 of each.
+- **Return to Codex when it's back:** when `proxy-quota.py` shows an account "free again", go back to Sol and Luna lanes under the caps above.
 
 **Sizing rules.**
 - A Luna burst names the exact files or refs and one question, and fixes the output: a table with given columns, or ≤ 10 bullets. Never "inventory everything about X". If the answer needs more than about 8 files, it's two bursts or a Sol packet.
@@ -81,7 +109,9 @@ Tools live in this skill's `scripts/` folder (`S=.claude/skills/orchestrate/scri
 | `branch-survey.sh` | Every remote branch: date, ahead/behind main, stale-base flags, top dirs (edit the two base refs at the top per repo) |
 | `proxy-models.py` | Model ids the proxy serves |
 | `close-lanes.sh <lane> ...` | Ends and removes finished lanes once their report is read |
+| `feeder.sh` | Fan-out: the Sol runs it to keep up to `MAX` (4) Luna chunk lanes working, 90 s apart, pausing on proxy errors. `TASK_DIR=… WT=… COORD=$HC_TERMINAL_ID PREFIX=D-LC N=32 bash $S/feeder.sh` |
 | `lane-timings.py [YYYY/MM/DD]` | Reflect input: each lane's wall minutes, peak context, compactions, tier flags |
+| `proxy-quota.py [minutes]` | Each Codex account's quota cooldown and when it frees up (accounts masked), plus requests, 429s and 5xx in the last N minutes. Run before each wave, and to choose between Codex lanes and scavenging mode |
 
 ```sh
 hc --skill                      # read once per session; templates: hc templates (luna, sol)
@@ -119,7 +149,7 @@ python3 $S/session-health.py    # context fill per session
 
 Do this after each wave once 4 or more lanes have reported, at each milestone, and before ending a long session. It takes a few minutes and is how the skill gets better.
 
-1. **Measure:** `python3 $S/lane-timings.py` prints every lane's wall minutes, peak context, compactions and a flag (LONG-LUNA, FAT-LUNA, LONG-SOL). Add from memory: stream drops and relaunches, lanes you had to nudge, and how many devil's-advocate findings each deliverable drew.
+1. **Measure:** `python3 $S/lane-timings.py` prints every lane's wall minutes, peak context, compactions and a flag (LONG-LUNA, FAT-LUNA, LONG-SOL). Add from memory: stream drops and relaunches, lanes you had to nudge, and how many bugs the build's own tests caught.
 2. **Diagnose, at the level of the whole wave, not each line:** which packets were too wide, which lanes repeated discovery, which boot reads were wasted, which findings a better packet would have prevented, where you waited idle.
 3. **Change something:** edit this file (rules, numbers, gotchas) or a script in `scripts/`. A lesson seen twice becomes a check or a script default, not just a sentence.
 4. **Tell the sibling sessions:** append one dated line to the shared coordination file (in Funda, `/tmp/funda-orch/SHARED.md`): what changed in the skill, and one question ("are you seeing X?"). Fold their answers into the next reflect.
