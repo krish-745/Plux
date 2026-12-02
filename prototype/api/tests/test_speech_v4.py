@@ -16,10 +16,11 @@ from prototype.api.speech import config as sc
 
 PROTO = Path(__file__).resolve().parents[2]
 ENV = ("SPEECH", "SPEECH_STT", "SPEECH_TTS", "VOICE", "VOICE_FAKE", "VOICE_URL", "SPEECH_KOKORO_VOICE",
-       "SPEECH_KOKORO_DTYPE", "SPEECH_FAKE", "SPEECH_STT_EN")
+       "SPEECH_KOKORO_DTYPE", "SPEECH_FAKE", "SPEECH_STT_EN", "SPEECH_SUPERTONIC_VOICE", "SPEECH_SUPERTONIC_STEPS",
+       "SPEECH_TTS_DEVICE")
 
 KOKORO = {"engine": "kokoro", "available": True, "fallback_from": None, "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
-          "voice": "af_heart", "dtype": "q8", "languages": ["en"], "rate": 24000, "download_mb": 93}
+          "voice": "af_heart", "dtype": "q8", "device": "wasm", "languages": ["en"], "rate": 24000, "download_mb": 93}
 INDUS = {"engine": "indus", "available": True, "fallback_from": None, "voice": "inaya", "languages": ["en", "hi"],
          "rate": 24000, "format": "audio/L16", "download_mb": 0}
 OFF = {"engine": "off", "available": False, "fallback_from": None, "languages": [], "rate": 24000, "download_mb": 0}
@@ -31,6 +32,10 @@ SMALL_EN = {"engine": "whisper_small_en", "model": "onnx-community/whisper-small
             "script": "latin", "download_mb": 252}
 TURBO = {"engine": "whisper_turbo", "model": "onnx-community/whisper-large-v3-turbo", "dtype": "q4f16",
          "device": "webgpu", "languages": ["en", "hi"], "script": "latin", "download_mb": 564, "fallback": SMALL_EN}
+SUPERTONIC = {"engine": "supertonic", "available": True, "fallback_from": None, "model": "Supertone/supertonic-3",
+              "voice": "F1", "steps": 5, "device": "webgpu", "languages": ["en"], "rate": 44100, "download_mb": 398}
+PARAKEET = {"engine": "parakeet", "model": "ysdede/parakeet-tdt-0.6b-v2-onnx", "dtype": "int8", "device": "wasm",
+            "languages": ["en"], "script": "latin", "download_mb": 661}
 MOONSHINE = {"engine": "moonshine", "model": "onnx-community/moonshine-base-ONNX", "dtype": "q8", "device": "wasm", "languages": ["en"],
              "script": "latin", "download_mb": 63}
 
@@ -68,11 +73,13 @@ def _expected_tts(speech, tts, voice, indus_up):
         return OFF
     if tts == "indus":
         return INDUS if indus_up else {**KOKORO, "fallback_from": "indus"}
+    if tts == "supertonic":
+        return SUPERTONIC
     return KOKORO  # kokoro, and any unknown value
 
 
-CASES = list(itertools.product(["local", "off"], ["whisper_hinglish", "whisper_swift", "whisper_small_en", "whisper_turbo", "moonshine", "klingon"],
-                               ["kokoro", "indus", "off", "espeak"], ["on", "off"], [True, False]))
+CASES = list(itertools.product(["local", "off"], ["whisper_hinglish", "whisper_swift", "whisper_small_en", "whisper_turbo", "moonshine", "parakeet", "klingon"],
+                               ["kokoro", "supertonic", "indus", "off", "espeak"], ["on", "off"], [True, False]))
 
 
 @pytest.mark.parametrize("speech,stt,tts,voice,indus_up", CASES)
@@ -81,12 +88,12 @@ def test_v1_every_combination(env, speech, stt, tts, voice, indus_up):
     p = sc.payload()
     assert p["enabled"] is (speech == "local")
     want = {"moonshine": MOONSHINE, "whisper_swift": SWIFT, "whisper_small_en": SMALL_EN,
-            "whisper_turbo": TURBO}.get(stt, WHISPER)
+            "whisper_turbo": TURBO, "parakeet": PARAKEET}.get(stt, WHISPER)
     assert p["stt"] == ({} if speech != "local" else want)
     assert p["tts"] == _expected_tts(speech, tts, voice, indus_up)
     assert p["disclosure"] and isinstance(p["credit"], str)
     engine = p["tts"]["engine"]
-    if engine in ("kokoro", "indus"):
+    if engine in ("kokoro", "supertonic", "indus"):
         assert p["credit"].startswith(sc.CREDIT[engine])
 
 
@@ -224,9 +231,16 @@ def test_the_web_lock_carries_every_engine_the_switch_offers():
     for repo, _rev, path, _sha in rows:
         by_repo.setdefault(repo, set()).add(path)
     suffix = {"q8": "_quantized", "q4": "_q4", "q4f16": "_q4f16", "fp32": ""}  # Transformers.js's file name for each dtype
-    for model, *_, dtype in sc.STT_MODELS.values():  # every STT switch value works without a rebuild
+    for engine, (model, *_, dtype) in sc.STT_MODELS.items():  # every STT switch value has its rows in the lock
+        if engine == "parakeet":  # parakeet.js's layout, not Transformers.js's
+            assert {"vocab.txt", "encoder-model.int8.onnx", "decoder_joint-model.int8.onnx"} <= by_repo[model], model
+            continue
         x = suffix[dtype]
         assert {"tokenizer.json", f"onnx/encoder_model{x}.onnx", f"onnx/decoder_model_merged{x}.onnx"} <= by_repo[model], model
+    supertonic = by_repo[sc.SUPERTONIC_MODEL]  # its four ONNX files, configs, licence and every voice the switch takes
+    assert {"LICENSE", "onnx/tts.json", "onnx/unicode_indexer.json"} <= supertonic
+    assert {f"onnx/{n}.onnx" for n in ("duration_predictor", "text_encoder", "vector_estimator", "vocoder")} <= supertonic
+    assert {f"voice_styles/{v}.json" for v in sc.SUPERTONIC_VOICES} <= supertonic
     kokoro = by_repo[sc.KOKORO_MODEL]
     assert {"config.json", "tokenizer.json"} | {f"onnx/model{suffix[d]}.onnx" for d in sc.KOKORO_DTYPES} <= kokoro
     assert {f"voices/{v}.bin" for v in sc.KOKORO_VOICES} <= kokoro  # every voice the switch accepts is in the image
@@ -283,3 +297,47 @@ def test_speech_is_on_by_default_until_the_student_turns_it_off(client, monkeypa
     with db.cursor() as cur:
         cur.execute("UPDATE p1_instructions SET speech_chosen=false WHERE student_id=%s", (other,))
     assert client.get(f"/api/students/{other}/speech").json()["speech_on"] is False
+
+
+def test_parakeet_is_credited_with_its_cc_by_attribution(env):
+    env(SPEECH_STT="parakeet")
+    credit = sc.payload()["credit"]
+    assert "Parakeet TDT 0.6B v2 (NVIDIA), CC-BY-4.0" in credit and "parakeet.js" in credit
+
+
+def test_parakeet_and_full_kokoro_fit_the_speech_budget_on_any_cpu(env):
+    env(SPEECH_STT="parakeet", SPEECH_KOKORO_DTYPE="fp32")
+    p = sc.payload()
+    assert p["stt"]["device"] == "wasm" and "fallback" not in p["stt"]  # one model on every device, judges included
+    assert p["stt"]["download_mb"] + p["tts"]["download_mb"] <= 1500  # the 1.5 GB the human set for speech on 2 Dec
+
+
+def test_supertonic_is_a_browser_voice_with_its_own_voice_and_steps(env):
+    env(SPEECH_TTS="supertonic", SPEECH_SUPERTONIC_VOICE="m1", SPEECH_SUPERTONIC_STEPS="40")
+    p = sc.payload()
+    assert (p["tts"]["voice"], p["tts"]["steps"]) == ("M1", 10)  # case-insensitive voice; steps capped at 10
+    assert p["credit"].startswith("Supertonic 3 by Supertone, OpenRAIL-M")
+    env(SPEECH_STT="parakeet")
+    p = sc.payload()
+    assert p["stt"]["download_mb"] + p["tts"]["download_mb"] <= 1500  # Parakeet + Supertonic, per device
+
+
+def test_listening_replies_are_roman_under_supertonic_too(env):
+    from types import SimpleNamespace
+
+    from prototype.api import professor
+
+    env(SPEECH_TTS="supertonic")
+    assert professor._instr(SimpleNamespace(modality="speech"), "B").endswith(professor.ROMAN_ONLY)
+
+
+def test_the_browser_voice_runs_on_webgpu_by_default_and_q8_on_the_cpu(env):
+    env(SPEECH_KOKORO_DTYPE="fp32")
+    assert sc.payload()["tts"]["device"] == "webgpu"
+    env(SPEECH_KOKORO_DTYPE="q8")
+    assert sc.payload()["tts"]["device"] == "wasm"  # q8 has no WebGPU build
+    env(SPEECH_KOKORO_DTYPE="fp32", SPEECH_TTS_DEVICE="wasm")
+    assert sc.payload()["tts"]["device"] == "wasm"
+    env(SPEECH_TTS="supertonic", SPEECH_TTS_DEVICE=None)
+    assert sc.payload()["tts"]["device"] == "webgpu"
+    assert sc.payload()["stt"]["device"] == "wasm"  # speech in stays on the CPU (Parakeet and the Whispers but turbo)

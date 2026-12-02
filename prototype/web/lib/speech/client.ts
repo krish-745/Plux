@@ -4,7 +4,11 @@
 
 export type SttDevice = "wasm" | "webgpu"
 export type SttEngine = "whisper_hinglish" | "whisper_swift" | "whisper_small_en" | "whisper_turbo" | "moonshine"
-export type TtsEngine = "kokoro" | "indus" | "off"
+  | "parakeet"
+export type TtsEngine = "kokoro" | "supertonic" | "indus" | "off"
+
+/** Voices made in the browser from the web image's files (the TTS worker), as opposed to Indus on our server. */
+export const browserVoice = (engine?: TtsEngine | null) => engine === "kokoro" || engine === "supertonic"
 
 export type SttConfig = {
   engine?: SttEngine
@@ -28,6 +32,8 @@ export type SpeechConfig = {
     model?: string
     voice?: string
     dtype?: string
+    steps?: number // Supertonic's denoising steps
+    device?: SttDevice // webgpu by default for a browser voice; tts.ts uses the CPU where WebGPU isn't there or fails
     languages: string[]
     rate: number
     format?: string
@@ -51,12 +57,12 @@ export type SpeechPrefs = {
 /** What the speech card says the device downloads: speech in, plus Kokoro when it is the voice (Indus runs on our
  *  server). About 157 MB with the defaults. */
 export function downloadMb(cfg: SpeechConfig): number {
-  return (cfg.stt.download_mb ?? 0) + (cfg.tts.engine === "kokoro" ? cfg.tts.download_mb : 0)
+  return (cfg.stt.download_mb ?? 0) + (browserVoice(cfg.tts.engine) ? cfg.tts.download_mb : 0)
 }
 
 /** Can this browser run a WebGPU model with fp16 weights (Whisper turbo q4f16)? An adapter alone isn't enough: without
  *  shader-f16 the fp16 parts of the model don't load. */
-async function webgpuF16(): Promise<boolean> {
+export async function webgpuF16(): Promise<boolean> {
   try {
     const gpu = (navigator as Navigator & { gpu?: { requestAdapter(): Promise<{ features: Set<string> } | null> } }).gpu
     const adapter = gpu ? await gpu.requestAdapter() : null

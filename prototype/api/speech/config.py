@@ -25,18 +25,33 @@ STT_MODELS = {  # engine -> (model repo under /speech/models/, languages, script
     # browser without WebGPU (or without shader-f16) gets STT_FALLBACK instead
     "whisper_turbo": ("onnx-community/whisper-large-v3-turbo", ["en", "hi"], "latin", 564, "q4f16"),
     "moonshine": ("onnx-community/moonshine-base-ONNX", ["en"], "latin", 63, "q8"),
+    # NVIDIA Parakeet TDT 0.6B v2 int8 through parakeet.js (its own onnxruntime-web), WASM on any CPU. English only.
+    # About 0.1-0.2 s per question natively and well under Whisper small.en in the browser (§5.19). Not a Whisper,
+    # so the worker runs it on a separate path; its files are not Transformers.js's onnx/ layout.
+    "parakeet": ("ysdede/parakeet-tdt-0.6b-v2-onnx", ["en"], "latin", 661, "int8"),
 }
 STT_DEVICE = {"whisper_turbo": "webgpu"}  # engine -> device; the rest run on WASM (CPU)
 STT_FALLBACK = {"whisper_turbo": "whisper_small_en"}  # used where the device above isn't there or fails to load
-TTS_ENGINES = ("kokoro", "indus", "off")
+TTS_ENGINES = ("kokoro", "supertonic", "indus", "off")
+BROWSER_TTS = ("kokoro", "supertonic")  # voices made in the browser from the web image's files; Indus is our server
 KOKORO_MODEL = "onnx-community/Kokoro-82M-v1.0-ONNX"
 KOKORO_DTYPES = {"q8": 93, "fp32": 326}  # dtype -> download MB. fp32 is full precision (q8 can sound rough); it fits
 #   the 1.2 GB speech budget next to Whisper turbo q4. Transformers.js 3.8.1 has no q8f16 dtype.
-KOKORO_VOICES = ("af_heart",)  # only the voice files the web image carries (web/speech-models.lock)
+KOKORO_VOICES = ("af_heart",)
+# Supertonic 3 (Supertone): 4 ONNX files, OpenRAIL-M weights. Steps trade speed for quality (the vendor uses 5).
+SUPERTONIC_MODEL = "Supertone/supertonic-3"
+SUPERTONIC_VOICES = ("F1", "M1")  # only the style files the web image carries
+SUPERTONIC_MB = 398
+# Where the browser voice runs. webgpu (the default since 3 Dec) is 4x faster for Kokoro fp32 and ~13x for Supertonic
+# on an M4 (§5.19); a browser without WebGPU, or whose GPU fails to load it, uses the CPU (lib/speech/tts.ts).
+# Kokoro q8 has no WebGPU build, so it always runs on the CPU. Parakeet stays on the CPU: its int8 build was 2x slower
+# on WebGPU, and its GPU build (fp16, 1.24 GB) does not fit the 1.5 GB speech budget.
+TTS_DEVICES = ("webgpu", "wasm")  # only the voice files the web image carries (web/speech-models.lock)
 DEFAULT_STT, DEFAULT_TTS, DEFAULT_VOICE, DEFAULT_DTYPE = "whisper_hinglish", "kokoro", "af_heart", "q8"
 
 CREDIT = {
     "kokoro": "Kokoro-82M by hexgrad, Apache-2.0",
+    "supertonic": "Supertonic 3 by Supertone, OpenRAIL-M",
     "indus": "Indus Pocket TTS by Indus Labs, derived from Kyutai Pocket TTS, CC-BY-4.0",
 }
 STT_CREDIT = {
@@ -46,6 +61,7 @@ STT_CREDIT = {
     "whisper_turbo": "speech recognition by Whisper large-v3-turbo (OpenAI), MIT, or Whisper small.en (OpenAI), "
                      "Apache-2.0, on devices without WebGPU",
     "moonshine": "speech recognition by Moonshine (Useful Sensors), MIT",
+    "parakeet": "speech recognition by Parakeet TDT 0.6B v2 (NVIDIA), CC-BY-4.0, ONNX by ysdede, run with parakeet.js, MIT",
 }
 
 
@@ -75,10 +91,13 @@ def _choice(name: str, value: str, allowed, default: str) -> str:
 @dataclass(frozen=True)
 class SpeechSettings:
     speech: str  # local | off
-    stt_engine: str  # whisper_hinglish | whisper_swift | whisper_small_en | whisper_turbo | moonshine
+    stt_engine: str  # whisper_hinglish | whisper_swift | whisper_small_en | whisper_turbo | moonshine | parakeet
     tts_engine: str  # kokoro | indus | off
     kokoro_voice: str
     kokoro_dtype: str
+    supertonic_voice: str  # SPEECH_SUPERTONIC_VOICE: F1 | M1
+    supertonic_steps: int  # SPEECH_SUPERTONIC_STEPS: 2..10 denoising steps; more is slower and cleaner
+    tts_device: str  # SPEECH_TTS_DEVICE: webgpu (default, CPU where there is none) | wasm (always the CPU)
     default_on: bool  # SPEECH_DEFAULT_ON: speech is on for a student who hasn't turned it on or off themselves
     fake: bool  # SPEECH_FAKE: the browser workers return a fixed transcript and silence, no models
     voice: str  # on | off
@@ -98,6 +117,10 @@ def get_speech_settings() -> SpeechSettings:
                              DEFAULT_VOICE),
         kokoro_dtype=_choice("SPEECH_KOKORO_DTYPE", _flag("SPEECH_KOKORO_DTYPE", DEFAULT_DTYPE), tuple(KOKORO_DTYPES),
                              DEFAULT_DTYPE),
+        supertonic_voice=_choice("SPEECH_SUPERTONIC_VOICE", _flag("SPEECH_SUPERTONIC_VOICE", "F1").upper(),
+                                 SUPERTONIC_VOICES, "F1"),
+        supertonic_steps=min(10, max(2, _int("SPEECH_SUPERTONIC_STEPS", 5))),
+        tts_device=_choice("SPEECH_TTS_DEVICE", _flag("SPEECH_TTS_DEVICE", "webgpu"), TTS_DEVICES, "webgpu"),
         default_on=_flag("SPEECH_DEFAULT_ON", "on") in ("1", "true", "on"),
         fake=_flag("SPEECH_FAKE", "0") in ("1", "true", "on"),
         voice=_flag("VOICE", "on"),
@@ -151,8 +174,14 @@ def _tts(s: SpeechSettings, enabled: bool) -> dict:
         engine, fallback_from = "kokoro", "indus"  # the browser confirms Kokoro is in the image (manifest.json)
     if engine == "kokoro":
         return {"engine": "kokoro", "available": True, "fallback_from": fallback_from, "model": KOKORO_MODEL,
-                "voice": s.kokoro_voice, "dtype": s.kokoro_dtype, "languages": ["en"], "rate": 24000,
+                "voice": s.kokoro_voice, "dtype": s.kokoro_dtype,
+                "device": s.tts_device if s.kokoro_dtype == "fp32" else "wasm", "languages": ["en"], "rate": 24000,
                 "download_mb": KOKORO_DTYPES[s.kokoro_dtype]}
+    if engine == "supertonic":
+        return {"engine": "supertonic", "available": True, "fallback_from": None, "model": SUPERTONIC_MODEL,
+                "voice": s.supertonic_voice, "steps": s.supertonic_steps, "device": s.tts_device,
+                "languages": ["en"], "rate": 44100,
+                "download_mb": SUPERTONIC_MB}
     if engine == "indus":
         return {"engine": "indus", "available": True, "fallback_from": None, "voice": "inaya",
                 "languages": ["en", "hi"], "rate": 24000, "format": "audio/L16", "download_mb": 0}

@@ -606,9 +606,9 @@ def _instr(t: Turn, base: str) -> str:
     Indus, decision 13's Devanagari words still apply. Keyed on the engine; no stored data changes."""
     if t.modality != "speech":
         return base
-    from prototype.api.speech.config import payload
+    from prototype.api.speech.config import BROWSER_TTS, payload
 
-    roman = payload()["tts"]["engine"] == "kokoro"
+    roman = payload()["tts"]["engine"] in BROWSER_TTS  # Kokoro and Supertonic speak English only, as we run them
     return f"{base} {LISTENING}" + (f" {ROMAN_ONLY}" if roman else "")
 
 

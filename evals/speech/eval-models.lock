@@ -4,6 +4,7 @@
 #   Whisper large-v3-turbo q4 (CPU build; the image carries q4f16 for WebGPU), MIT.
 #   Whisper medium.en q8 (Xenova ONNX), a candidate CPU fallback, MIT.
 #   Whisper small.en q8, the current CPU fallback (same rows as the web lock), Apache-2.0.
+#   Parakeet TDT 0.6B v2 int8 (the same files the web image ships; scored with onnx-asr in transcribe_parakeet.py).
 # repo revision path sha256
 onnx-community/whisper-large-v3-turbo 360ebcde2559d60bb474678be3c1de9ef347d01a config.json 35cd83669f75bc2867f3b3a4461850392d5e308cd6ea951c3700539883c28df1
 onnx-community/whisper-large-v3-turbo 360ebcde2559d60bb474678be3c1de9ef347d01a generation_config.json 16f95291d2f47c944d3c2b19390bba7965666555c1ea2a0bdc850d1fab45612f
@@ -35,3 +36,7 @@ onnx-community/whisper-small.en 482fb8ba081b6e906f92efe103622316b2a0cc69 added_t
 onnx-community/whisper-small.en 482fb8ba081b6e906f92efe103622316b2a0cc69 normalizer.json bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd
 onnx-community/whisper-small.en 482fb8ba081b6e906f92efe103622316b2a0cc69 onnx/encoder_model_quantized.onnx dae677b93ca77f911d858238e277026fa8f95a94cb899ea443ec78ee62726edf
 onnx-community/whisper-small.en 482fb8ba081b6e906f92efe103622316b2a0cc69 onnx/decoder_model_merged_quantized.onnx 29132c41903c252d0f2b9e59ee1e7d75f7d0b64d37f3e36d1ecc4a1a1af62953
+ysdede/parakeet-tdt-0.6b-v2-onnx db4a768f5795e0f508187a34241fbeeef6ebb0d3 config.json 562aedb0b804acbeb4e04215de190846c37e0bb239b696376df69d555785373a
+ysdede/parakeet-tdt-0.6b-v2-onnx db4a768f5795e0f508187a34241fbeeef6ebb0d3 vocab.txt d5b4ca312b07f10cc89b6ff1f500201b5bd826dc3f9500c115caeb36c0b10831
+ysdede/parakeet-tdt-0.6b-v2-onnx db4a768f5795e0f508187a34241fbeeef6ebb0d3 encoder-model.int8.onnx 3e0581fda6ab843888b51e56d7ee78b6d5bc3237ec113af1f732d1d5286aa155
+ysdede/parakeet-tdt-0.6b-v2-onnx db4a768f5795e0f508187a34241fbeeef6ebb0d3 decoder_joint-model.int8.onnx a449f49acd68979d418651dd2dcb737cc0f1bf0225e009e29ee326354edbf7d3

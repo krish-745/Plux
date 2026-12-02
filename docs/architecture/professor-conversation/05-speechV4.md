@@ -406,3 +406,52 @@ A short fixed line plays the moment the student stops talking, while speech-to-t
 - **Measured** with `web/e2e/reflex.mjs` (5 holds each): release to first sound p50 **61 ms** on WebGPU and **70 ms** on CPU, against the 1.5 s bar. `speech-egress.mjs`: 0 requests to other hosts.
 - **Not covered by a probe:** the hands-free path is unit-tested only.
 - **Probe gotcha.** `explain.wav` is 6 s of speech and then 20 s of silence. A second hold in the same session records the silence, and the guard rightly drops it. That was the "second hold gives no transcript" in §5.17, so it wasn't a product bug. `reflex.mjs` loops `ask.wav` instead.
+
+## 5.19 Parakeet, Supertonic 3, WebGPU and the speech lab (2026-12-03)
+
+The judging machine has no GPU (linux/arm64, 8 cores), so speech-to-text has to be fast on a CPU. The speech budget is 1.5 GB per device.
+
+**What changed**
+- **Speech to text: Parakeet TDT 0.6B v2 int8** (NVIDIA, CC-BY-4.0; ONNX by ysdede; 661 MB) through parakeet.js 1.4.4 (MIT). Set with `SPEECH_STT=parakeet`. It runs on the CPU on every device.
+- **A second voice: Supertonic 3** (Supertone, OpenRAIL-M weights, 398 MB). Set with `SPEECH_TTS=supertonic`. The browser code (`lib/speech/supertonic.ts`) is a port of Supertone's MIT helper; their repo was archived in Sept 2026.
+- **The voice runs on WebGPU by default** (`SPEECH_TTS_DEVICE=webgpu`). Without WebGPU, or if loading fails, it uses the CPU (`lib/speech/tts.ts`).
+- **Image sets** (`SPEECH_MODELS`, a build arg):
+  - `lean` (the default): Parakeet + Kokoro fp32.
+  - `lean-supertonic`: Parakeet + Supertonic.
+  - `all`: every model.
+  - `none`: no models.
+- **Admin > Speech lab** (`/admin/speech`): try any model in the image, on CPU or GPU, and time it. `e2e/speech-bench.mjs` drives it.
+
+**Gotchas**
+- **parakeet.js 1.4.4 ignores `wasmPaths`** and points onnxruntime-web at jsDelivr. The page's CSP blocked it ("Failed to fetch", with no request on the network). The STT worker now rewrites that URL to `/speech/ort-parakeet/` (`offline-fetch.ts`). That folder must hold the **jsep** build, because its default bundle loads that build.
+- **parakeet.js takes every core by default** (10 on an M4). Capping it at 4 threads cut a 3 s question from 1.3–1.6 s to 0.8–1.0 s.
+- **The voice worker caches lines by text.** The lab passes `fresh` so its timings measure the model, not the cache.
+
+**Measured on an M4, Chrome, the browser path.** Timings are per question; RTF is how long the audio took to make divided by how long it plays.
+
+| Model | CPU | WebGPU |
+| --- | --- | --- |
+| Parakeet, 3 s question | 0.8–1.0 s (native sherpa-onnx: 0.12 s) | 1.8–2.1 s (int8 runs mostly off the GPU) |
+| Whisper small.en, 3 s question | 6.0–6.3 s | n/a (q8 gives garbage on WebGPU) |
+| Kokoro fp32 voice | RTF 1.1–1.3 | RTF 0.25–0.3 |
+| Kokoro q8 voice | RTF 1.6–1.8 | n/a |
+| Supertonic 3 voice, 5 steps | RTF 0.66–0.75 (native: 0.3) | RTF 0.05 (0.3–0.45 s a line) |
+
+- **Reflex line** (release to first sound): p50 60 ms on GPU, 62 ms on CPU only.
+- **Egress:** 0 requests to other hosts.
+
+**Image size (arm64), lean:**
+
+| Image | Size |
+| --- | --- |
+| web | 2.44 GB, of which 1.08 GB is speech |
+| api | 1.30 GB |
+| db | 0.67 GB |
+| adminer | 0.17 GB |
+| **Stack** | **about 4.57 GB** |
+
+With `all`, the web image is 5.2 GB, so `all` is for testing only.
+
+**Open**
+- **CPU voices run slower than real time in the browser.** On a GPU-less machine, Kokoro's RTF is above 1, so the pieces of a line arrive with gaps between them.
+- **The fix is to make the voice on the server, natively,** as the 6.2 demo spike did, streamed sentence by sentence. Native Supertonic runs at RTF 0.3 on 4 threads.

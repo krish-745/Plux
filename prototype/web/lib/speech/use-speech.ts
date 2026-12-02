@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { api, post } from "@/lib/api"
 import {
+  browserVoice,
   loadSpeech,
   manifestHas,
   meter,
@@ -125,8 +126,8 @@ export function useSpeech(
         setCfg(c)
         const stt = c.stt.model
         setAvailable(c.enabled && !!stt && (c.fake || (await manifestHas(stt))))
-        const tts = c.tts.engine === "kokoro" ? c.tts.model : null
-        setVoiceOk(c.tts.available && (c.tts.engine !== "kokoro" || c.fake || (!!tts && (await manifestHas(tts)))))
+        const tts = browserVoice(c.tts.engine) ? c.tts.model : null
+        setVoiceOk(c.tts.available && (!browserVoice(c.tts.engine) || c.fake || (!!tts && (await manifestHas(tts)))))
       })
       .catch(() => {})
     if (sid)
@@ -141,7 +142,7 @@ export function useSpeech(
 
   const getPlayer = React.useCallback(() => {
     if (!player.current) {
-      player.current = new Player(cfg?.tts.engine === "kokoro" ? new KokoroSource(cfg) : new IndusSource())
+      player.current = new Player(cfg && browserVoice(cfg.tts.engine) ? new KokoroSource(cfg) : new IndusSource())
       player.current.onState = setPlaying
     }
     return player.current
@@ -151,7 +152,7 @@ export function useSpeech(
    *  the first line added about 3 s of silence before the first word). Called when the student starts talking: the
    *  model's reply takes seconds anyway. Only once speech is on, so it is never a page-load download. */
   const warmVoice = React.useCallback(() => {
-    if (!cfg || cfg.tts.engine !== "kokoro" || !voiceOk || !prefs?.speech_on) return
+    if (!cfg || !browserVoice(cfg.tts.engine) || !voiceOk || !prefs?.speech_on) return
     void loadVoice(cfg).catch(() => setVoiceOk(false))
   }, [cfg, voiceOk, prefs])
 
@@ -200,7 +201,7 @@ export function useSpeech(
   const heldReflex = React.useRef(false) // a hold already said one: its draft's send mustn't say another
   const reflexLine = (k: ReflexKey): Line => ({ ref: `tpl:${k}`, sid: null })
   const primeReflex = React.useCallback(() => {
-    if (cfg?.tts.engine === "kokoro" && voiceOk && prefs?.speech_on) getPlayer().prefetch(reflexLine(nextReflex(lastReflex.current)))
+    if (browserVoice(cfg?.tts.engine) && voiceOk && prefs?.speech_on) getPlayer().prefetch(reflexLine(nextReflex(lastReflex.current)))
   }, [cfg, getPlayer, prefs, voiceOk])
   const playReflex = React.useCallback(() => {
     if (!cfg || !voiceOk || !prefs?.speech_on || getPlayer().playing) return false
@@ -550,7 +551,7 @@ export function useSpeech(
   const speak = React.useCallback(
     (lines: Line[], asked = false) => {
       if (!voiceOk || !(prefs?.speech_on || asked) || !cfg) return
-      if (cfg.tts.engine === "kokoro") {
+      if (browserVoice(cfg.tts.engine)) {
         // the voice loads on the first line, never at page load (§5.12); if it can't, the answers stay captions
         loadVoice(cfg, setProgress)
           .catch(() => setVoiceOk(false))

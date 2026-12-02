@@ -47,6 +47,7 @@ import { COUNTDOWN_MS, isTyping, MOVE_DELAY_MS, moveKey, movesOn, planMoves, sug
 import { useWide } from "@/lib/use-wide"
 import { availableActions } from "@/lib/copilot/registry"
 import { useStudent } from "@/components/funda/student-context"
+import { browserVoice } from "@/lib/speech/client"
 import { useSpeech } from "@/lib/speech/use-speech"
 import { handsFreeView } from "@/lib/speech/hands-free-state"
 import { useSpokenDraft } from "@/lib/speech/use-draft"
@@ -874,7 +875,7 @@ export function ProfessorDock() {
           {speech.on && (
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
               {!speech.voiceUp && (
-                <span>{speech.cfg?.tts.engine === "kokoro" ? COPY.speech.noVoiceDevice : COPY.speech.noVoice}</span>
+                <span>{browserVoice(speech.cfg?.tts.engine) ? COPY.speech.noVoiceDevice : COPY.speech.noVoice}</span>
               )}
               {speech.missed > 0 && speech.micState === "idle" && (
                 <span key={speech.missed} aria-live="polite">{COPY.speech.notHeard}</span>

@@ -6,6 +6,8 @@
 // ONNX session. The Professor then loads from the cache with no download. Remove deletes the same entries.
 import type { SpeechConfig } from "@/lib/speech/client"
 import { HF_VOICES } from "@/lib/speech/offline-fetch"
+import { PARAKEET_FILES } from "@/lib/speech/parakeet"
+import { supertonicFiles } from "@/lib/speech/supertonic"
 
 const BASE = "/speech/models/"
 const TF_CACHE = "transformers-cache"
@@ -30,6 +32,7 @@ const STT_NAMES: Record<string, string> = {
   whisper_small_en: "Whisper small.en",
   whisper_turbo: "Whisper large-v3-turbo",
   moonshine: "Moonshine base",
+  parakeet: "Parakeet TDT 0.6B v2 (NVIDIA)",
 }
 
 /** Transformers.js's file suffix for each dtype we ship (q8 is its "_quantized"; fp32 has none). */
@@ -51,9 +54,14 @@ export async function localModels(cfg: SpeechConfig): Promise<LocalModel[]> {
     return { url, cache: TF_CACHE, key: url, bytes: f.bytes }
   }
   if (cfg.stt.model && cfg.stt.engine) {
-    // only this dtype's ONNX files: the image may carry other builds of the same repo
+    // only this dtype's ONNX files: the image may carry other builds of the same repo. Parakeet keeps its files at the
+    // repo root (parakeet.js's layout), and reads them through the same cache (parakeet.ts).
     const onnx = new Set(Object.values(sttOnnx(cfg.stt.dtype)))
-    const fs = files.filter((f) => f.repo === cfg.stt.model && (!f.path.startsWith("onnx/") || onnx.has(f.path))).map(tf)
+    const keep = (f: ManifestFile) =>
+      cfg.stt.engine === "parakeet"
+        ? Object.values(PARAKEET_FILES).includes(f.path as never)
+        : !f.path.startsWith("onnx/") || onnx.has(f.path)
+    const fs = files.filter((f) => f.repo === cfg.stt.model && keep(f)).map(tf)
     out.push({ id: "stt", role: "in", name: STT_NAMES[cfg.stt.engine] ?? cfg.stt.engine, repo: cfg.stt.model, files: fs,
                bytes: fs.reduce((a, f) => a + f.bytes, 0) })
   }
@@ -66,6 +74,12 @@ export async function localModels(cfg: SpeechConfig): Promise<LocalModel[]> {
       } else if (!f.path.startsWith("onnx/") || f.path === kokoroOnnx(cfg.tts.dtype)) fs.push(tf(f))
     }
     out.push({ id: "tts", role: "out", name: `Kokoro-82M, voice ${cfg.tts.voice}`, repo: cfg.tts.model, files: fs,
+               bytes: fs.reduce((a, f) => a + f.bytes, 0) })
+  }
+  if (cfg.tts.engine === "supertonic" && cfg.tts.model && cfg.tts.voice) {
+    const want = new Set(supertonicFiles(cfg.tts.voice))
+    const fs = files.filter((f) => f.repo === cfg.tts.model && want.has(f.path)).map(tf)
+    out.push({ id: "tts", role: "out", name: `Supertonic 3, voice ${cfg.tts.voice}`, repo: cfg.tts.model, files: fs,
                bytes: fs.reduce((a, f) => a + f.bytes, 0) })
   }
   return out

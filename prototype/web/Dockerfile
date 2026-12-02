@@ -6,7 +6,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
 # Part 5: speech assets from our own lock files (models checked by SHA-256); SPEECH_MODELS=none builds without them
-ARG SPEECH_MODELS=en
+ARG SPEECH_MODELS=lean
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates && rm -rf /var/lib/apt/lists/* \
     && SPEECH_MODELS=$SPEECH_MODELS sh scripts/fetch-speech-models.sh
 RUN npm run build

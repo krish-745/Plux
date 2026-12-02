@@ -12,6 +12,13 @@
 #     accented English of the models we carry. A browser without WebGPU gets Whisper small.en instead (§5.17).
 #   Kokoro-82M q8 (92 MB) and fp32 (326 MB, SPEECH_KOKORO_DTYPE=fp32) (speech out, SPEECH_TTS=kokoro), Apache-2.0.
 #     Only the voice files we offer: af_heart.
+#   Parakeet TDT 0.6B v2 int8 (speech in, SPEECH_STT=parakeet, English only, WASM on any CPU): NVIDIA's FastConformer-TDT,
+#     ONNX by ysdede for parakeet.js, CC-BY-4.0 (attribution in the Admin credit line). About 661 MB (encoder 652 +
+#     decoder-joint 9). Measured 0.1-0.2 s per question on native CPU (§5.19).
+#   Supertonic 3 (speech out, SPEECH_TTS=supertonic, WASM): Supertone's 99M-parameter flow-matching voice, 31
+#     languages; we use English with voices F1 and M1. Weights OpenRAIL-M (use-based restrictions: LICENSE ships with
+#     the files), browser code MIT (lib/speech/supertonic.ts). About 398 MB. The vendor archived its code repo in
+#     Sept 2026. Sets: all, lean-supertonic.
 # repo revision path sha256
 onnx-community/moonshine-base-ONNX b1e9b6aae3c3c7298f10c3798393fdf38e8fbbad config.json fab7241d1e9fc6c2370c4c6dfb5da79bb54d67ed9ab6b507ac51d29d2abe01d1
 onnx-community/moonshine-base-ONNX b1e9b6aae3c3c7298f10c3798393fdf38e8fbbad generation_config.json f9b3f711b57be7def2e50a8942f64f36ee0a55fad5b84ff93a687b6c5bcc1d44
@@ -66,3 +73,16 @@ onnx-community/whisper-large-v3-turbo 360ebcde2559d60bb474678be3c1de9ef347d01a a
 onnx-community/whisper-large-v3-turbo 360ebcde2559d60bb474678be3c1de9ef347d01a normalizer.json bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd
 onnx-community/whisper-large-v3-turbo 360ebcde2559d60bb474678be3c1de9ef347d01a onnx/encoder_model_q4f16.onnx aafd3383f1aa372db0825a885730ebbbae7e34871ec0460428663c69641a63d0
 onnx-community/whisper-large-v3-turbo 360ebcde2559d60bb474678be3c1de9ef347d01a onnx/decoder_model_merged_q4f16.onnx 45981cdd958a4c8e1447839850d2e6e27e30974ccbe31b4a1e5ebe9ad8965a5f
+ysdede/parakeet-tdt-0.6b-v2-onnx db4a768f5795e0f508187a34241fbeeef6ebb0d3 config.json 562aedb0b804acbeb4e04215de190846c37e0bb239b696376df69d555785373a
+ysdede/parakeet-tdt-0.6b-v2-onnx db4a768f5795e0f508187a34241fbeeef6ebb0d3 vocab.txt d5b4ca312b07f10cc89b6ff1f500201b5bd826dc3f9500c115caeb36c0b10831
+ysdede/parakeet-tdt-0.6b-v2-onnx db4a768f5795e0f508187a34241fbeeef6ebb0d3 encoder-model.int8.onnx 3e0581fda6ab843888b51e56d7ee78b6d5bc3237ec113af1f732d1d5286aa155
+ysdede/parakeet-tdt-0.6b-v2-onnx db4a768f5795e0f508187a34241fbeeef6ebb0d3 decoder_joint-model.int8.onnx a449f49acd68979d418651dd2dcb737cc0f1bf0225e009e29ee326354edbf7d3
+Supertone/supertonic-3 3cadd1ee6394adea1bd021217a0e650ede09a323 LICENSE 0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f
+Supertone/supertonic-3 3cadd1ee6394adea1bd021217a0e650ede09a323 onnx/tts.json 42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09
+Supertone/supertonic-3 3cadd1ee6394adea1bd021217a0e650ede09a323 onnx/unicode_indexer.json 9bf7346e43883a81f8645c81224f786d43c5b57f3641f6e7671a7d6c493cb24f
+Supertone/supertonic-3 3cadd1ee6394adea1bd021217a0e650ede09a323 voice_styles/F1.json bbdec6ee00231c2c742ad05483df5334cab3b52fda3ba38e6a07059c4563dbc2
+Supertone/supertonic-3 3cadd1ee6394adea1bd021217a0e650ede09a323 voice_styles/M1.json e35604687f5d23694b8e91593a93eec0e4eca6c0b02bb8ed69139ab2ea6b0a5b
+Supertone/supertonic-3 3cadd1ee6394adea1bd021217a0e650ede09a323 onnx/duration_predictor.onnx c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db
+Supertone/supertonic-3 3cadd1ee6394adea1bd021217a0e650ede09a323 onnx/text_encoder.onnx c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff
+Supertone/supertonic-3 3cadd1ee6394adea1bd021217a0e650ede09a323 onnx/vector_estimator.onnx 883ac868ea0275ef0e991524dc64f16b3c0376efd7c320af6b53f5b780d7c61c
+Supertone/supertonic-3 3cadd1ee6394adea1bd021217a0e650ede09a323 onnx/vocoder.onnx 085de76dd8e8d5836d6ca66826601f615939218f90e519f70ee8a36ed2a4c4ba

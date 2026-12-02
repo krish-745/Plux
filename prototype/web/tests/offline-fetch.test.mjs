@@ -21,3 +21,9 @@ test("every other host throws", () => {
                    "https://huggingface.co/other/repo/resolve/main/voices/af_heart.bin"])
     assert.throws(() => rewrite(u, O), /blocked/)
 })
+
+test("parakeet.js's jsDelivr runtime URL becomes our copy", () => {
+  assert.equal(rewrite("https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.1/dist/ort-wasm-simd-threaded.jsep.wasm", "http://localhost:3000"),
+               "/speech/ort-parakeet/ort-wasm-simd-threaded.jsep.wasm")
+  assert.throws(() => rewrite("https://cdn.jsdelivr.net/npm/other@1/x.js", "http://localhost:3000"))
+})

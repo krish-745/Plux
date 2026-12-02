@@ -26,6 +26,8 @@ export function mark(ref: string, what: Mark, extra: Record<string, number> = {}
 
 /** Hands audio to `play` as it becomes available; resolves when the line's audio has all been handed over. */
 export interface Source {
+  /** the sample rate of the audio it hands over; the AudioContext resamples anything that isn't 24 kHz */
+  rate?: number
   audio(line: Line, signal: AbortSignal, play: (pcm: Float32Array) => void): Promise<void>
   prefetch?(line: Line): void
   cancel?(): void
@@ -62,12 +64,17 @@ export class IndusSource implements Source {
   }
 }
 
+/** A voice made in the browser's TTS worker: Kokoro (24 kHz) or Supertonic 3 (44.1 kHz). */
 export class KokoroSource implements Source {
   // per line, its pieces' audio, each a promise (made in the worker, one at a time, in queue order)
   private pending = new Map<string, Promise<Promise<Float32Array>[]>>()
   // lines are handed to the worker in the order they were queued, even if their text comes back out of order
   private order: Promise<unknown> = Promise.resolve()
   constructor(private cfg: SpeechConfig) {}
+
+  get rate() {
+    return this.cfg.tts.rate || RATE
+  }
 
   private key(l: Line) {
     return `${l.sid ?? ""}|${l.ref}`
@@ -117,7 +124,7 @@ export class KokoroSource implements Source {
       for (const piece of pieces) {
         const pcm = await piece
         if (signal.aborted) return
-        ms += (pcm.length / RATE) * 1000
+        ms += (pcm.length / this.rate) * 1000
         play(pcm) // pieces play back to back: Player.schedule queues each after the last
       }
       mark(line.ref, "made", { audio_ms: Math.round(ms) })
@@ -192,7 +199,7 @@ export class Player {
 
   private schedule(pcm: Float32Array) {
     const ctx = this.ctx!
-    const buf = ctx.createBuffer(1, pcm.length, RATE)
+    const buf = ctx.createBuffer(1, pcm.length, this.source.rate ?? RATE)
     buf.getChannelData(0).set(pcm)
     const src = ctx.createBufferSource()
     src.buffer = buf
