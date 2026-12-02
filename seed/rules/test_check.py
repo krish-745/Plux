@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def copy(tmp_path):
-    for f in ("minor.jsonl", "rule.jsonl", "sources.csv"):
+    for f in ("minor.jsonl", "rule.jsonl", "sources.csv", "rule.csv"):
         shutil.copy(HERE / f, tmp_path / f)
     return tmp_path
 
@@ -80,3 +80,17 @@ def test_real_address_fails(tmp_path):
     d = copy(tmp_path)
     edit(d, "minor.jsonl", lambda ms: [{**ms[0], "page": "https://example.org/x.pdf"}] + ms[1:])
     assert any("real web address" in e for e in check.check(here=d)[0])
+
+
+def test_planner_csv_drift_fails(tmp_path):
+    p = copy(tmp_path)
+    edit(p, "rule.jsonl", lambda rows: [dict(r, value=30) if r["rule_id"] == "R001" else r for r in rows])
+    errors, _ = check.check(here=p)
+    assert any("rule.csv is out of date" in e for e in errors)
+
+
+def test_planner_csv_has_the_four_limits():
+    import export_planner
+    text = (HERE / "rule.csv").read_text()
+    for kind in export_planner.KIND_MAP.values():
+        assert f",{kind},institute," in text

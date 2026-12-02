@@ -117,6 +117,12 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
             if URL.search(line):
                 errors.append(f"{f}:{i}: looks like a real web address; mask it as <institute-host>/…")
 
+    # The planner's rule.csv must match rule.jsonl
+    import export_planner
+    csv_path = here / "rule.csv"
+    if not csv_path.exists() or csv_path.read_text() != export_planner.render(rules):
+        errors.append("rule.csv is out of date; run python3 seed/rules/export_planner.py")
+
     if release:
         errors += [f"DQ-06: {w} has no verified_by" for w in waiting]
     return errors, waiting
