@@ -49,45 +49,55 @@ CREATE INDEX IF NOT EXISTS p1_tool_calls_student ON p1_tool_calls (student_id, i
 TABLES = ("p1_tool_calls",)
 
 TIER = {"search_notes": "read", "look_up": "read", "recall": "read", "check_change": "read", "ask_choice": "read",
+        "explain_path": "read",
         "propose_change": "propose", "remember": "write", "show": "ui",
         "list_open": "read", "request_decision": "propose"}  # the last two only on speech turns (Part 5 v3 §5.7)
 
-# One flat payload, strict-friendly (step 10): the fields a kind doesn't use come as null and run() drops them.
+# The change fields sit at the top level of check_change and propose_change (step 10, to stay within 1,400 tokens):
+# the ones a kind doesn't use come as null, run() drops them, and _payload() rebuilds the payload. An old-style call
+# with a `payload` object still works.
 _S, _N = {"type": "string"}, {"type": "number"}
-_PAYLOAD = {"type": "object", "description": "Only the kind's fields; others null.",
-            "properties": {"code": _S, "choice": {"type": "string", "enum": ["A", "B"]}, "topic": _S,
-                           "hours_per_week": _N, "goal_id": _S}, "required": []}
+_FIELDS = {"code": _S, "choice": {"type": "string", "enum": ["A", "B"]}, "topic": _S, "hours_per_week": _N,
+           "goal_id": _S}
+
+
+def _payload(payload: dict | None, fields: dict) -> dict:
+    out = dict(payload or {})
+    out.update({k: v for k, v in fields.items() if k in _FIELDS and v is not None})
+    return out
 
 # Short, non-overlapping descriptions (04c §3): the serialised list stays within 1,400 tokens (test_tool_tidy).
 DEFINITIONS = sorted([
-    {"name": "check_change", "description": "Dry-run a plan change, or start_topic (starting a topic now): allowed, "
-     "effect, whether the student is asked, concerns. Changes nothing.",
+    {"name": "check_change", "description": "Dry-run a change, or start_topic: allowed, effect, asked first, "
+     "concerns. Only the kind's fields. Changes nothing.",
      "input_schema": {"type": "object", "properties": {"kind": {"type": "string", "enum": KINDS + ["start_topic"]},
-                                                       "payload": _PAYLOAD}, "required": ["kind", "payload"]}},
-    {"name": "look_up", "description": "Read a record: course (id: code), plan_week, plan_semester, plan_history, "
-     "readiness, or change (id: version).",
+                                                       **_FIELDS}, "required": ["kind"]}},
+    {"name": "look_up", "description": "Read: course (id: code), plan_week, plan_semester, plan_history, readiness, "
+     "change (id: version).",
      "input_schema": {"type": "object", "properties": {
          "what": {"type": "string", "enum": ["course", "plan_week", "plan_semester", "plan_history", "readiness",
                                              "change"]}, "id": _S}, "required": ["what"]}},
     {"name": "propose_change", "description": "Show one valid plan change as a Change card the student accepts. "
      "Check it first. Ends the turn.",
-     "input_schema": {"type": "object", "properties": {"kind": {"type": "string", "enum": KINDS}, "payload": _PAYLOAD,
-                                                       "reason": _S}, "required": ["kind", "payload", "reason"]}},
-    {"name": "ask_choice", "description": "Too vague to act on? Ask one question with 2 to 4 short tap options. Once; "
-     "ends the turn.",
+     "input_schema": {"type": "object", "properties": {"kind": {"type": "string", "enum": KINDS}, **_FIELDS,
+                                                       "reason": _S}, "required": ["kind", "reason"]}},
+    {"name": "ask_choice", "description": "Too vague? Ask one question with 2 to 4 tap options. Ends the turn.",
      "input_schema": {"type": "object", "properties": {
          "question": _S, "options": {"type": "array", "items": _S, "minItems": 2, "maxItems": 4}},
          "required": ["question", "options"]}},
-    {"name": "recall", "description": "Search what the student told you before: memories and session notes.",
+    {"name": "explain_path", "description": "Why a skill (card: its id) is in the plan. Word it hedged.",
+     "input_schema": {"type": "object", "properties": {
+         "card": _S, "direction": {"type": "string", "enum": ["forward", "back"]}}, "required": ["card", "direction"]}},
+    {"name": "recall", "description": "Search what the student told you before (memories, session notes).",
      "input_schema": {"type": "object", "properties": {"query": _S}, "required": ["query"]}},
-    {"name": "remember", "description": "Save one lasting fact the student said about themselves. Code may refuse.",
+    {"name": "remember", "description": "Save one lasting fact the student said about themselves.",
      "input_schema": {"type": "object", "properties": {
          "type": {"type": "string", "enum": ["about", "learning", "goals", "pointers"]},
          "name": _S, "description": _S, "body": _S}, "required": ["type", "name", "description", "body"]}},
     {"name": "search_notes", "description": "Search the course notes: up to 4 passages, N1..N4, with sources.",
      "input_schema": {"type": "object", "properties": {"query": _S}, "required": ["query"]}},
-    {"name": "show", "description": "Show something on screen or as a button. tab and source only if can_show lists "
-     "them. Ends the turn.",
+    {"name": "show", "description": "Show it on screen or as a button (tab, source: only if can_show lists them). "
+     "Ends the turn.",
      "input_schema": {"type": "object", "properties": {
          "kind": {"type": "string", "enum": ["card", "step", "change", "check", "source", "tab"]},
          "ref": {"type": "string", "description": "id, version, code, tab or N1..N4"}}, "required": ["kind", "ref"]}},
@@ -98,7 +108,7 @@ SPEECH_DEFINITIONS = sorted(DEFINITIONS + [
     {"name": "list_open", "description": "What waits on the screen now: up to 3 numbered items.",
      "input_schema": {"type": "object", "properties": {}}},
     {"name": "request_decision", "description": "Ask the student to confirm a decision on a list_open item or the "
-     "focused card; applied only after they confirm. Ends the turn; never say it is done.",
+     "focused card. Ends the turn; never say it's done.",
      "input_schema": {"type": "object", "properties": {
          "target_kind": {"type": "string", "enum": ["proposal", "log_entry", "undo", "objection"]},
          "target_id": _S,
@@ -162,7 +172,7 @@ TOOL_TIMEOUT_S = 2.0  # each tool, on the wall clock [untested, 04c §3]; a time
 # Only read tools are timed. A tool that stages a write (propose_change, remember), changes the turn's buttons (show),
 # ends it (ask_choice) or writes at once (request_decision) could finish late in its thread after the model heard
 # "timeout", so those run untimed; their dry runs are short.
-TIMED = {"search_notes", "look_up", "recall", "check_change", "list_open"}
+TIMED = {"search_notes", "look_up", "recall", "check_change", "list_open", "explain_path"}
 
 
 def _code_for(message: str) -> str:
@@ -376,9 +386,10 @@ class _Impl:
         return {"found": memory_store.search(ctx.sid, query or "")}
 
     @staticmethod
-    def check_change(ctx: Ctx, kind: str, payload: dict) -> dict:
+    def check_change(ctx: Ctx, kind: str, payload: dict | None = None, **fields) -> dict:
         from prototype.api import concerns, control, proposals
 
+        payload = _payload(payload, fields)
         if kind == "start_topic":  # step 7: starting a topic changes no plan; its concerns are what Plux must say
             topic = str((payload or {}).get("topic") or "")
             if topic not in ctx.w.kg.micro:
@@ -396,9 +407,10 @@ class _Impl:
                 "concerns": concerns.for_change(ctx.w, ctx.sid, kind, payload or {})}
 
     @staticmethod
-    def propose_change(ctx: Ctx, kind: str, payload: dict, reason: str) -> dict:
+    def propose_change(ctx: Ctx, kind: str, reason: str, payload: dict | None = None, **fields) -> dict:
         from prototype.api import concerns, proposals
 
+        payload = _payload(payload, fields)
         if kind not in KINDS:
             return {"error": f"kind must be one of {KINDS}"}
         kw = dict(origin=ctx.origin, reason=str(reason)[:200], thread_id=(ctx.thread or {}).get("id"),
@@ -435,6 +447,21 @@ class _Impl:
 
         ctx.staged.append(("remember", write))
         return {"status": "staged", "note": "kept when this reply finishes"}
+
+    @staticmethod
+    def explain_path(ctx: Ctx, card: str, direction: str) -> dict:
+        """LLM v2 step 8 (04c §3 tool 12, DSY-03): Claude-B's path builder, read only. The goal maps from the
+        engine's id to the graph's (retrieve.ENGINE_GOALS); proof words come from views.model. `back` is gated."""
+        from prototype.api import explain_path as E
+        from prototype.api import retrieve, views
+
+        goal = retrieve.ENGINE_GOALS.get(ctx.w.profile(ctx.sid).goal_id)
+        rows = {r["topic"]: r for r in views.model(ctx.w, ctx.sid)["topics"]}
+        try:
+            codes = [c["code"] for s in views.semester(ctx.w, ctx.sid)["semesters"] for c in s["courses"]]
+        except Exception:  # noqa: BLE001 - the path still works without this semester's courses
+            codes = []
+        return E.explain_path(str(card), str(direction), goal=goal, rows=rows, semester_courses=codes)
 
     @staticmethod
     def ask_choice(ctx: Ctx, question: str, options: list) -> dict:

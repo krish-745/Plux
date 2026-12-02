@@ -162,6 +162,7 @@ class Turn:
     qvec: list | None = None  # its result, once waited on (turn_qvec): memory and the kb passages share it
     pending: tuple | None = None  # (facts, template, actions) when the reply still needs the model's words
     pending_side: dict | None = None  # LLM v2 step 2b: a notes answer still to stream (side_events)
+    claim_ctx: dict | None = None  # LLM v2 step 12: the lexicon and frontier for the claim check, built once a turn
 
 
 # ---------------- 1. guard ----------------
@@ -611,14 +612,57 @@ def _instr(t: Turn, base: str) -> str:
     return f"{base} {LISTENING}" + (f" {ROMAN_ONLY}" if roman else "")
 
 
-def _bad(sentence: str, facts: dict, item_id: str | None, *, seen: dict | None = None) -> list[str]:
+def _bad(sentence: str, facts: dict, item_id: str | None, *, seen: dict | None = None,
+         t: "Turn | None" = None) -> list[str]:
     """The checks on one sentence (llm_v2_a.md §2): numbers and codes against the facts plus `seen` (what else the
-    model was shown: seen_facts), then the leak check while a question is open."""
+    model was shown: seen_facts), then the leak check while a question is open, then (given the turn) the graph
+    claim check (step 12, 04c §6). A failed claim comes back prefixed "claim: "."""
     known = {**facts, "seen": seen} if seen else facts
     bad = N.check(re.sub(r"(\d),(\d{3})\b", r"\1\2", sentence), known)
     if not bad and item_id:
         bad = leak(sentence, item_id)
+    if not bad and t is not None:
+        bad = _claims_bad(sentence, facts, t)
     return bad
+
+
+CLAIM_LINE = "I can't back that from the graph yet. Want the path?"  # 04c §6's template line
+CLAIM_CHIP = {"type": "ask", "label": "Show me the path", "payload": {"text": "Why is this in my plan?"}}
+
+
+def _claims_bad(sentence: str, facts: dict, t: "Turn") -> list[str]:
+    """Step 12: Claude-B's claim matcher (claims.check) on one model sentence. The lexicon and the frontier are built
+    once a turn; explain_path results this turn add their edges, nodes and proof words. Never breaks a turn: if the
+    graph can't be read, nothing is checked."""
+    if t.claim_ctx is None:
+        try:
+            from prototype.api import claims
+            from prototype.api.engine import world
+
+            t.claim_ctx = {"lex": claims.lexicon(), "frontier": context.frontier_of(world(), t.sid, t.page)}
+        except Exception:  # noqa: BLE001
+            t.claim_ctx = {}
+    if not t.claim_ctx.get("lex"):
+        return []
+    from prototype.api import claims
+
+    edges, proof, named = [], {}, set()
+    for res in ((facts.get("tools") or {}).get("explain_path") or []):
+        path = (res.get("path") or []) if isinstance(res, dict) else []
+        for a, b in zip(path, path[1:]):
+            if (b.get("edge") or {}).get("type") == "part_of":
+                edges.append((a["id"], b["id"], "part_of"))
+        for step in path:
+            named.add(step["id"])
+            if step.get("proof_word"):
+                proof[step["id"]] = step["proof_word"]
+    return ["claim: " + x for x in claims.check(sentence, t.claim_ctx["lex"], allowed=frozenset(named),
+                                                frontier=t.claim_ctx.get("frontier") or (), tool_edges=edges,
+                                                known_proof=proof)]
+
+
+def _claim_failed(bad: list[str]) -> bool:
+    return any(str(b).startswith("claim: ") for b in bad or [])
 
 
 def seen_facts(w: World, t: Turn) -> dict:
@@ -712,7 +756,7 @@ def words_events(w: World, t: Turn):
                         continue
                     for s in sp.feed(piece):
                         clean = stream.strip_marks(s)
-                        bad = _bad(clean, facts, t.item_id)
+                        bad = _bad(clean, facts, t.item_id, t=t)
                         if bad:
                             break
                         raw.append(clean)
@@ -724,7 +768,7 @@ def words_events(w: World, t: Turn):
                 if not bad and getattr(cs.result, "finish_reason", None) != "deadline":
                     for s in sp.flush():
                         clean = stream.strip_marks(s)
-                        bad = _bad(clean, facts, t.item_id)
+                        bad = _bad(clean, facts, t.item_id, t=t)
                         if bad:
                             break
                         raw.append(clean)
@@ -747,6 +791,9 @@ def words_events(w: World, t: Turn):
                 yield ("sentence", s)
         if why == "timeout":
             template = {**template, "actions": list(template["actions"]) + [retry_action(t)]}
+        if _claim_failed(bad):  # step 12: an unbacked graph claim ends with the path offer, not the template
+            template = {**template, "text": CLAIM_LINE, "source": "rules",
+                        "actions": list(template["actions"]) + [CLAIM_CHIP]}
         return with_thinking({**template, "detail": {"rejected": bad, "llm_text": " ".join(raw)} if bad else None},
                              res, thought)
     text = " ".join(sent)
@@ -866,7 +913,7 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
     if ctx.choice is not None:  # step 6: one clarifying question, each option a chip that sends it as the next message
         q = stream.strip_marks(ctx.choice["question"]).strip()
         opts = ctx.choice["options"]
-        if not any(_bad(s, merged, t.item_id) for s in stream.split_all(q) + opts):
+        if not any(_bad(s, merged, t.item_id, t=t) for s in stream.split_all(q) + opts):
             for s in stream.split_all(q):
                 yield ("sentence", s)
             chips = [{"type": "ask", "label": o, "payload": {"text": o}} for o in opts]
@@ -899,13 +946,17 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
                 yield ("sentence", s)
             return with_thinking(r2, last_call, thought)
     clean = [stream.strip_marks(s) for s in stream.split_all(text)] if text.strip() else []
-    good = []
+    good, failed = [], []
     for s in clean:
-        if _bad(s, merged, t.item_id):
+        failed = _bad(s, merged, t.item_id, t=t)
+        if failed:
             good = []
             break
         good.append(humanize(s))
     if not good:
+        if _claim_failed(failed):  # step 12: an unbacked graph claim ends with the path offer
+            template = {**template, "text": CLAIM_LINE, "source": "rules"}
+            out_actions = out_actions + [CLAIM_CHIP]
         for s in stream.split_all(template["text"]):
             yield ("sentence", s)
         if timed_out:
@@ -1440,7 +1491,7 @@ def _aside_outcome(r, got, ps, base, res, actions, detail, done, fallback_reply,
             out["text"] = NO_RECORDS
         return out
     if src == "records":  # from the plan and the screen: the main reply's sentence check, and the leak check
-        bad = [b for s in stream.split_all(text) for b in _bad(s, records_facts, t.item_id)]
+        bad = [b for s in stream.split_all(text) for b in _bad(s, records_facts, t.item_id, t=t)]
         if bad:
             llm.note_fallback("side_question", "records answer failed the check")
             return fallback_reply(rejected=bad)
@@ -1562,7 +1613,7 @@ def aside_core(w: World, t: Turn):
 
                     def check_sentence(sentence: str) -> list[str]:
                         if src_of.get("src") == "records":
-                            return _bad(sentence, records_facts, t.item_id)
+                            return _bad(sentence, records_facts, t.item_id, t=t)
                         return leak(sentence, t.item_id) if t.item_id else []
 
                     streamed = yield from stream_json_answer(llm, "side_question", msgs, ASIDE_STREAM_SCHEMA,

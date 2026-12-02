@@ -54,6 +54,7 @@ export const COPY = {
       tool_show: "Opening that…",
       tool_list_open: "Checking your screen…",
       tool_request_decision: "Getting your yes…",
+      tool_explain_path: "Tracing the path…",
     } as Record<string, string>,
     slashHint: "/btw asks a side question. /new starts a new chat. /compact summarises. /remember keeps a fact.",
     cantAnswer: "I couldn't answer that just now.",
