@@ -14,13 +14,13 @@ The PS asks us to weigh "learning effectiveness, time, academic load, and conten
 | # | Trade-off | We chose | It costs | We'd change if |
 | --- | --- | --- | --- | --- |
 | T1 | Honest proof versus visible progress | "Not checkable yet" where the bank is thin; fast-K proof rule (D019) | The demo shows fewer Proven cards than a looser rule would | The bank reaches 3 or more questions on 60% of demo-goal topics; then plain bar + Elo |
-| T2 | Breadth of goals versus depth | Deep for Software, AI and Mechanical→Software; lighter tiers for the rest (`02` §2.3) | Higher studies and UPSC feel thinner than Software | Interviews or judges show they matter more, and the graph work fits in time |
+| T2 | Breadth of goals versus depth | Depth per goal as `02` §2.3 now states (raised 2026-11-29), each declared only once its evidence passes | Higher studies and UPSC feel thinner than Software | Interviews or judges show they matter more, and the graph work fits in time |
 | T3 | Extra electives for skills versus CGPA and load | One weekly hour budget across trunk and journeys, with a CGPA floor the student sets and a CPI runway (v0.2 CAL-07, R-142) | Some students get fewer goal hours in heavy semesters | The student lowers their floor or raises their hours |
 | T4 | Gamification versus seriousness | Points only from proof; packs never sold, never hold what the goal needs; no leaderboards; playful but never guilty | Less raw pull than chance rewards or ranked leagues | Real use shows engagement too low; then test near-me comparisons |
-| T5 | Help is free versus the brief's points-for-hints | Free on every goal card; points on optional cards only (Q-HINT) | A smaller points sink | The product lead prefers otherwise; PRN-06 would need rewriting |
+| T5 | Help is free versus our internal brief's points-for-hints (not an Adobe rule) | Free on every goal card; points on optional cards only (Q-HINT) | A smaller points sink | The product lead prefers otherwise; PRN-06 would need rewriting |
 | T6 | Character versus restraint | Plux is expressive in Just talk and quiet on the Board; one line of banter, then back to the plan | Less "fun chat" during lessons | Students say she feels cold in lessons |
 | T7 | Voice everywhere versus reliability | A cascade with a reflex lane; text always works; voice ships only if the spike passes | No true speech-to-speech | A CPU speech-to-speech model fits the image and our checks |
-| T8 | Live generation versus speed and correctness | Generate, validate, cache, pre-generate the next two; stock fallback | First open of an uncached card waits about 3 s | Cache hit rate is low in tests |
+| T8 | Live generation versus speed and correctness | Generate, validate, cache, pre-generate the next two; stock fallback | First open of an uncached card waits about 3 s [estimate; measure on the judged hardware] | Cache hit rate is low in tests |
 | T9 | Proactive to-dos versus noise | At most 3 open, grounded, eligibility-filtered, declinable | Some useful suggestions wait | Accept and return rates are high |
 | T10 | A woman persona versus the stereotype trap | Competence first; firm refusals; no companion behaviour; tested with students | Risk of more abusive messages (ConvAbuse 2021) and mixed effects on some male students | Student tests show a real cost; then adjust the avatar and voice, not the competence |
 | T11 | Interview-anchored profiles versus privacy | Perturbed profiles; counts and paraphrase only | Profiles are less vivid | Never: names never enter the repo |
@@ -41,11 +41,13 @@ The PS asks us to weigh "learning effectiveness, time, academic load, and conten
 | K9 | GPT-5.6 drops `reasoning_effort` with tools, so the effort picker does nothing on tool turns | Unknown | Probe at start-up; hide efforts that don't apply; report it | 6 |
 | K10 | Plux is harassed in front of a judge, or says something flirtatious | Low but costly | Guard with fixed replies; abuse eval 20 of 20 | 6, 2 |
 | K11 | The game layer reads as unserious | Medium | Lead the demo with the diagnostic and the plan; points only from proof | 1 |
-| K12 | Too much scope for 17 days | High | Slices with P0 gates; P1 starts only on green P0; cuts in §8.3 ready to take | Both leads |
+| K12 | Too much scope before 6 Dec | High | Slices with P0 gates, ranked by priority; nothing is cut (product lead, 2026-12-02) | Both leads |
 | K13 | Anonymity slips (a name, an institute domain, a faculty name) | Medium | `scripts/anonymity-check.sh` on every shipped file; images checked by eye | All |
 | K14 | No timed transcripts, so no timestamp citations | Already true | Whole-video citations; timestamps only if data arrives (Q-DATA) | 4 |
 
 ## 8.3 Cuts we'd propose if time runs short (product lead decides)
+
+**Superseded 2026-12-02: the product lead cuts nothing.** Work is ranked by priority only (`10b`). The list below is kept as history.
 
 Listed in the order we'd take them. Nothing is cut until the product lead says so.
 

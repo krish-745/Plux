@@ -37,3 +37,5 @@ source: T015; tech-1's calls on 2026-11-13, made after an audit of kg/, pipeline
 - **If ME's first year ever differs,** the identity test needs an explicit exception, and the shared-common load needs revisiting.
 
 **Open:** `pipeline/` still has no owning stream (open question in `ops/status.md`).
+
+**Answered 2026-12-02 (product lead, PRD `10b` D2):** ME gets no goal nodes of its own for now. Mechanical students reach the shared goals (software, AI, analytics, quant, GATE, higher studies) through the shared skill pool, as D016 routes them. T126 brings the ME graph to CSE quality. ME-only goals can come later as a ticket if survey students ask for them.

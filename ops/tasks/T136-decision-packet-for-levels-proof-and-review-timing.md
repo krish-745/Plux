@@ -21,6 +21,8 @@ updated: 2026-12-02
 **Done when:**
 - §6 rows are signed, or the packet says plainly which questions stay open.
 
+**Added 2 Dec (product lead, PRD `10b`):** the product lead's part is settled (D5): "Proven" means passed enough independent, unhinted, code-scored checks on this skill; it can fade to Shaky; the evidence line shows why; a grade, a finished lesson or a claim never makes it.
+
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T045, T046, T024, T025, T026 (kept for history, marked superseded).

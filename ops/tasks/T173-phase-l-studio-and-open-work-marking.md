@@ -26,6 +26,8 @@ Outside the core, still built (N3, D022). It runs on its own branch behind a fla
 
 **Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
 
+**Added 2 Dec (product lead, PRD `10b`):** PRD `04e` §9 and `03g` STU-03 now match E8 (P2, R-391): a model may classify text against a reference list, code scores it, and a model's rubric reading never moves proof.
+
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/1.17-studio`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T039, T083 (kept for history, marked superseded).

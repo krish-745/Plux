@@ -23,6 +23,8 @@ updated: 2026-12-02
 **Done when:**
 - The registry is on the base, the map and coverage agree, and the manifest is handed to tech-1.
 
+**Added 2 Dec (product lead, PRD `10b`):** only what PS §2.1 allows enters the seed (D7, R-388): public institute information reachable without a login, openly licensed content (NPTEL/SWAYAM, MIT OCW and other OER as the PS names them) and consented data. Nothing copyrighted, paywalled, behind a login, commercial or with an unclear licence. UPSC, GATE and NIOS papers, keys and text are `link_only`. The source check fails on any seed row whose licence isn't on the allowed list.
+
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/3.7-source-intake-reconcile`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T009, T041, T004, T029 (kept for history, marked superseded).

@@ -43,7 +43,7 @@ A call has a declared type, a prompt version, a schema, a timeout, a priority an
 | Board lesson first beat | Under 3 s cold, under 300 ms cached | `04b` A.7 |
 | Open-answer grade on screen | Under 10 s after submit, shown as a named wait | [untested] |
 
-## 3. Cost per student [untested; prices from `06` §6.4, to re-check]
+## 3. Cost per student [estimates, not measurements; prices from `06` §6.4, to re-check with the provider's price and date; measure on the final hardware with n, p50/p95 and the fallback share]
 
 An active day assumed at 20 turns, 3 lessons and one open-answer grade. A turn averages about 6,000 fresh input tokens, 2,700 cached (blocks 1 and 1b and the tool schemas, `04c` §5, billed at 0.1×) and 450 output over 1.5 rounds.
 

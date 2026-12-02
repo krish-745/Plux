@@ -24,4 +24,6 @@ updated: 2026-12-02
 
 **Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
 
+**Added 2 Dec (product lead, PRD `10b`):** the coverage receipt crosses every declared persona and goal with beginner, intermediate and strong incoming levels, plus thin goals inside a known programme and negative controls (R-386).
+
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/2.17-profile-set`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.

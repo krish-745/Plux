@@ -15,7 +15,7 @@ updated: 2026-12-02
 
 **Do:**
 1. Merge the two skill graphs into one (old T006).
-2. ME at CSE quality (old T015). ME goal nodes stay off until the product lead decides (D014).
+2. ME at CSE quality (old T015). No ME-only goal nodes for now: Mechanical students reach the shared goals through the shared skill pool (PRD `10b` D2).
 3. Add goal skills and external resources, and build Founder and Design (old T019, D016). D016's open product questions go to the product lead.
 4. Build the graph for the six deep goals (old T034); content packs are [T179](T179-deep-goal-content-packs.md).
 5. One displayable node contract: every node a screen shows has a name, a summary, a source locator and its graph. `ground()` returns only id, level, kind, graph, name and rank today.
@@ -23,6 +23,8 @@ updated: 2026-12-02
 
 **Done when:**
 - Each graph is in the T103 release with its gates, and G-EDGE's human sample is recorded (T123).
+
+**Added 2 Dec (product lead, PRD `10b`):** notes first (O8, D1): courses on the three demo journeys (software switcher, quant, founder) and the eight Adobe cases, plus the shared first year; then CSE and AI&DS core; then ME and Economics.
 
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 

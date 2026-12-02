@@ -74,9 +74,9 @@ The brief: show mastery as beginner, intermediate or hard, and push the student 
 | **Not started** | No tested evidence yet. A claim alone stays here | "Not tested yet." After a claim: "You said you know it. Not tested yet." with a test-out button |
 | **In progress** | Some tested evidence, below the bar (v0.2 Practising) | "{right} of {total} right, {hinted} with a hint." |
 | **Shaky** | Was proven; a review is due or the last one slipped (v0.2 Review due) | "Proven in {month}. {right} of {total} since." |
-| **Proven** | v0.2's bar (MOD-01, Intermediate) | "{right} of {total} without hints. {strength} evidence." |
+| **Proven** | v0.2's bar (MOD-01, Intermediate), on independent, unhinted, code-scored checks | "{right} of {total} without hints. {strength} evidence." |
 
-- "You said so" is no longer a word. A claim isn't evidence (PRN-01), so it reads as Not started, and the claim lives in the evidence line.
+- A claim, a grade or a finished lesson never makes Proven (`10b` D5); a claim reads as Not started.
 - The word says where the proof stands; the level (MOD-01) says how far it reaches. A card shows both: "Proven · Intermediate".
 - Shaky shows Plux's not-yet pose, never a sad one (PRN-08).
 - The prototype's cards still use the old five; design fixes that later (§10.5 drift).
@@ -268,7 +268,7 @@ The brief: work done outside is invisible, so the system can't tell who is ahead
 - **NAV-05 The Notebook is a place and a pane.** The page holds the goal and mix views; the side pane opens on the Board, from the dock and on Arena results. This settles Q-NB-SCREEN.
 - **NAV-07 Proof is the number on screen.** Today shows one number, proofs this week, plus the weekly ring. Points, tiers, stamps and packs live on You and in their own moments (the "+{points}" after a pass, a pack opening), never as a row of meters on Today. A student shouldn't have to read twelve numbers to know how they're doing.
 - **YOU-10 What Plux thinks you know** [new]. A page on You lists each skill with its proof word, Plux's current belief and why ("2 passes, the last one 18 days ago"). Every row has "That's wrong". Disagreeing never changes the belief by itself; it starts a 60-second check. A pass moves the belief up; a miss shows exactly what was missed. Agents should show what they believe and let people correct it, and every dispute adds evidence.
-- **YOU-11 Plux calls your bluff** [new]. A claim the student makes anywhere ("I know recursion", in chat, onboarding or the proof wallet) shows as Not started with "You said you know it" (MOD-08) and one offer: "60 seconds to prove it?" Never a block; "Later" costs nothing. Proving it gives the Called it stamp (ECO-11).
+- **YOU-11 Quick check?** [new]. A claim the student makes anywhere ("I know recursion", in chat, onboarding or the proof wallet) shows as Not started with "You said you know it" (MOD-08) and one offer: "60 seconds to prove it?" Never a block; "Later" costs nothing. Proving it gives the Called it stamp (ECO-11).
 - **NAV-06 Keyboard first.** `/` focuses the dock, `1` to `6` jump between places, `Esc` closes a pane. Shown once, on the first visit.
 
 ## 3.15 Notebook [new]

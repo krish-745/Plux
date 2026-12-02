@@ -25,6 +25,8 @@ updated: 2026-12-02
 **Done when:**
 - One command writes the bundle on the base, and a planted NOT_IMPLEMENTED turns it red.
 
+**Added 2 Dec (product lead, PRD `10b`):** add the rule-aware baseline (catalogue retrieval, the rules and a plain heuristic ranker, no model) as a fourth column beside ours, plain model and no model, with fixtures frozen before tuning, and a per-tier outcome table: expected against observed, valid/invalid/partial counts, diagnostic burden, judge-task success, latency and cost (R-389, R-052).
+
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/2.15-eval-registry`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T055, T013 (kept for history, marked superseded).
