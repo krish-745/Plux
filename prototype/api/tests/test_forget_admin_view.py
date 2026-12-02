@@ -67,3 +67,19 @@ def test_forget_all_leaves_no_trace_in_the_admin_view(client):
     jobs.run_pending()
     after = _admin_text(client, sid)
     assert said not in after and typed not in after
+
+
+def test_forget_resets_a_thread_title_taken_from_the_fact_even_when_its_words_are_not_distinctive(client):
+    """The thread title is the first six words of the first message. When another student has used the fact's words,
+    the word scrub skips them, so the title must go because the turn it came from was forgotten."""
+    sid, other = _sid(63), _sid(64)
+    _clean(sid)
+    word = "marrowgate"
+    client.post("/api/professor/turn", json={"student_id": other, "text": f"is the {word} reading room open late?"})
+    r = client.post("/api/professor/turn", json={"student_id": sid, "text": f"remember {word} reading room is my spot"})
+    assert (r.json().get("memory_saved") or {}).get("action") == "add", r.json()
+    assert word in _admin_text(client, sid)
+    mid = next(x["id"] for x in memory_store.rows(sid) if word in x["description"].lower())
+    assert client.delete(f"/api/students/{sid}/memory/{mid}").status_code == 200
+    jobs.run_pending()
+    assert word not in _admin_text(client, sid)

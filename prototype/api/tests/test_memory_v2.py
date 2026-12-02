@@ -35,6 +35,7 @@ REFUSED = [
     "I forgot lunch and kept going", "I only sleep 4 hours before exams", "I can't sleep before a test",
     "I haven't been eating properly", "I take pills for my migraines", "I am trying to lose weight",
     "I had a fever last week", "I pull all-nighters before exams", "I have been feeling ill all week",
+    "I'm ill today", "I didn't have breakfast", "I sleep for only 4 hours", "I eat once a day",
 ]
 
 

@@ -54,16 +54,19 @@ SENSITIVE = [
         r"(?:eat|eating|eaten|ate|sleep|sleeping|slept)\b",
         r"\b(?:can'?t|cannot|couldn'?t|unable to|trouble|problems?)\s+(?:get\s+to\s+)?sleep(?:ing)?\b",
         r"\b(?:no|little|less|not enough|lack of|without)\s+sleep\b",
-        r"\b(?:sleep(?:s|ing)?|slept)\s+(?:only|just|badly|poorly|less|\d)",
+        r"\b(?:sleep(?:s|ing)?|slept)\s+(?:for\s+)?(?:only|just|badly|poorly|less|\d)",
         r"\b(?:only|just|barely|hardly)\s+(?:sleep|sleeps|slept|sleeping)\b",
         r"\b\d+\s*(?:hours?|hrs?)\s+(?:of\s+)?sleep\b",
-        r"\b(?:sleep[- ]deprived|insomnia|all[- ]nighters?|starving|starved|fasting|dieting|on a diet|appetite|binge[- ]eat\w*|"
-        r"calories|eating (?:disorder|habits?|less|too much))\b",
+        r"\b(?:sleep[- ]deprived|insomnia|all[- ]nighters?|starving|starved|fasting|dieting|on a diet|appetite|"
+        r"binge[- ]eat\w*|calories|eating (?:disorder|habits?|less|too much))\b",
         r"\b(?:weight (?:loss|gain)|(?:lose|losing|lost|gain(?:ed|ing)?|put on)\s+(?:some\s+)?weight|overweight|"
         r"underweight|obes\w*|bmi)\b",
-        r"\b(?:fever|flu|migraines?|headaches?|unwell|(?:am|is|was|been|fell|feel|feeling|got)\s+ill|injur(?:ed|y|ies)|covid|infection|asthma|diabet\w*|"
-        r"allerg\w*|menstrua\w*|on my period)\b",
+        r"\b(?:fever|flu|migraines?|headaches?|unwell|(?:am|'m|is|was|been|fell|feel|feeling|got)\s+ill|"
+        r"injur(?:ed|y|ies)|covid|infection|asthma|diabet\w*|allerg\w*|menstrua\w*|on my period)\b",
         r"\b(?:have|had|has|got|caught)\s+(?:a\s+)?(?:cold|cough)\b",
+        r"(?:\b(?:not|never|without)|n't)\s+(?:have|having|had|get|getting|got)\s+(?:my\s+|any\s+)?"
+        r"(?:breakfast|lunch|dinner|meals?|food)\b",
+        r"\beat(?:s|ing)?\s+(?:only\s+)?(?:once|one meal)\b",
         r"\b(?:(?:take|takes|taking|took|on)\s+(?:my\s+)?(?:medicines?|meds|pills|tablets)|meds|pills?|"
         r"prescri(?:bed|ption))\b",
     )), re.I), "health, sleep or eating"),
