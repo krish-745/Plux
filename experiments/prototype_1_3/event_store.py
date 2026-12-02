@@ -11,6 +11,7 @@ import json
 import sqlite3
 from pathlib import Path
 
+from experiments.prototype_1_3 import daily_review
 from experiments.prototype_1_3 import kt_engine as kt
 from experiments.prototype_1_3.graph import KnowledgeGraph
 from experiments.prototype_1_3.normalizer import normalize_signal
@@ -24,8 +25,8 @@ CREATE TABLE student_skill_state (student_id TEXT, skill_id TEXT, state_json TEX
 CREATE TABLE plan_versions (student_id TEXT, version INTEGER, trigger TEXT, trigger_event_id INTEGER,
                             plan_json TEXT NOT NULL, delta_json TEXT, PRIMARY KEY (student_id, version));
 CREATE TABLE admin_log (id INTEGER PRIMARY KEY, action TEXT NOT NULL, payload_json TEXT NOT NULL);
-"""
-TABLES = ("students", "evidence_log", "student_skill_state", "plan_versions", "admin_log")
+""" + daily_review.TABLES_SQL
+TABLES = ("students", "evidence_log", "student_skill_state", "plan_versions", "admin_log", *daily_review.LOG_TABLES)
 
 
 class Store:
@@ -125,6 +126,7 @@ class Store:
         self.db.execute("INSERT INTO evidence_log VALUES (?, ?, ?)", (nxt, e.student_id, e.model_dump_json()))
         prev = self.state(e.student_id, e.node_id)
         new = self._apply(prev, e, self.calib)
+        daily_review.record(self.db, e, prev, new)
         self._write_states(e.student_id, {e.node_id: new})
         self.db.commit()
         return e, prev, new
@@ -138,8 +140,11 @@ class Store:
     def replay(self, student_id: str) -> dict[str, SkillKTState]:
         """Rebuild a student's state from priors and the log, in event order."""
         states = self.priors(self.profile(student_id))
+        daily_review.clear(self.db, student_id)
         for e in self.events(student_id):
-            states[e.node_id] = self._apply(states[e.node_id], e, self.calib)
+            prev = states[e.node_id]
+            states[e.node_id] = self._apply(prev, e, self.calib)
+            daily_review.record(self.db, e, prev, states[e.node_id])
         self._write_states(student_id, states)
         self.db.commit()
         return states
