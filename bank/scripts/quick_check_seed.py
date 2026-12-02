@@ -1,13 +1,17 @@
-"""Append the quick-check families using the same row builder as the KG loader.
+"""Package the quick-check families using the same row builder as the KG loader.
 
 Run from the repository root with `uv run --project kb python -m bank.scripts.quick_check_seed`.
-The PostgreSQL exporter globally sorts its output. This offline adapter preserves the
-packaged seed rows and appends only newly generated question material.
+When adding or removing keys, set QUICK_CHECK_SEED_DSN to a database with the production
+export collation. Replacing an already ordered batch preserves its existing key positions.
 """
 
 import json
+import os
 from collections import Counter
+from contextlib import nullcontext
 from unittest.mock import patch
+
+import psycopg
 
 from bank.families.quick_algorithms.gen import FAMILY as ALGORITHMS
 from bank.families.quick_ml.gen import FAMILY as ML
@@ -57,25 +61,62 @@ def seed_rows():
     return result
 
 
-def append_rows(rows_by_table, folder):
+def order_key(table, row):
+    if table == "kg_edges":
+        return row["type"], row["src"], row["dst"]
+    if table == "kg_questions":
+        return "0" if row["kind"] == "stem" else "1", row["id"]
+    return (next(iter(row.values())),)
+
+
+def export_order(retained, additions, conn):
+    candidates = [*retained, *additions]
+    columns = tuple(map(list, zip(*(order for order, _ in candidates), strict=True)))
+    args = ", ".join(["%s::text[]"] * len(columns))
+    order = ", ".join(str(i) for i in range(2, len(columns) + 2))
+    indexes = [row[0] - 1 for row in conn.execute(
+        f"SELECT ordinality, * FROM unnest({args}) WITH ORDINALITY ORDER BY {order}, ordinality",
+        columns,
+    )]
+    if [i for i in indexes if i < len(retained)] != list(range(len(retained))):
+        raise ValueError("non-quick rows are out of export order for this database collation")
+    return [candidates[i][1] for i in indexes]
+
+
+def package_rows(rows_by_table, folder, conn):
     payloads = {}
     for table, rows in rows_by_table.items():
         key = "src" if table == "kg_edges" else next(iter(rows[0]))
         path = folder / f"{table}.json"
         original = path.read_bytes()
-        old = json.loads(original)
-        by_id = {row[key]: row for row in rows}
-        existing = [row for row in old if row[key] in by_id]
-        if existing:
-            if {row[key]: row for row in existing} != by_id or len(existing) != len(rows):
-                raise ValueError(f"{table} has a partial or conflicting quick-check batch")
-            continue
-        if not old or not original.endswith(b"\n]\n"):
-            raise ValueError(f"{path} is not a nonempty exported seed array")
-        appended = ",\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows).encode()
-        payloads[path] = original[:-3] + b",\n" + appended + b"\n]\n"
-    if payloads and len(payloads) != len(rows_by_table):
-        raise ValueError("refusing a partial quick-check seed batch across tables")
+        if not original.startswith(b"[\n") or not original.endswith(b"\n]\n"):
+            raise ValueError(f"{path} is not an exported seed array")
+        retained = []
+        existing = {}
+        order_and_rows = []
+        for line in original[2:-3].split(b",\n"):
+            row = json.loads(line)
+            order = order_key(table, row)
+            if row[key].startswith("g_quick_"):
+                if order in existing:
+                    raise ValueError(f"{table} contains duplicate quick-check keys")
+                existing[order] = line
+            else:
+                retained.append((order, line))
+            order_and_rows.append((order, line))
+        additions = {order_key(table, row): json.dumps(row, ensure_ascii=False, separators=(",", ":")).encode()
+                     for row in rows}
+        if any(not row[key].startswith("g_quick_") for row in rows):
+            raise ValueError(f"{table} includes a non-quick addition")
+        if conn is not None:
+            arranged = export_order(retained, list(additions.items()), conn)
+        elif existing.keys() == additions.keys():
+            arranged = [additions.get(order, line) for order, line in order_and_rows]
+        else:
+            raise ValueError(f"{table}: set QUICK_CHECK_SEED_DSN to order the changed keys")
+        payload = b"[\n" + b",\n".join(arranged) + b"\n]\n"
+        if payload != original:
+            payloads[path] = payload
     for path, payload in payloads.items():
         path.write_bytes(payload)
     return len(payloads)
@@ -86,7 +127,9 @@ def main():
     skills = {row["id"] for graph in ("cs", "common") for row in read(graph, "kg_skills")}
     if any(edge["type"] != "tests" or edge["dst"] not in skills for edge in rows["kg_edges"]):
         raise ValueError("quick-check targets must be existing cs/shared leaf skills")
-    files = append_rows(rows, load_pg.SEED / "cs")
+    dsn = os.environ.get("QUICK_CHECK_SEED_DSN")
+    with psycopg.connect(dsn) if dsn else nullcontext() as conn:
+        files = package_rows(rows, load_pg.SEED / "cs", conn)
     print(f"{len(rows['kg_questions'])} quick-check questions, {files} seed files changed")
 
 
