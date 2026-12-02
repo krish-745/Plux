@@ -45,6 +45,28 @@ SENSITIVE = [
     (re.compile(r"\b(depress\w*|anxiety|anxious|panic attack|therap\w*|medicat\w*|diagnos\w*|adhd|autis\w*|"
                 r"dyslexi\w*|disorder|illness|sick|hospital|mental health|suicid\w*|self[- ]harm)\b", re.I),
      "health"),
+    # T200: health and body care stated as a fact (meals, sleep loss, illness, medicine, weight). Each phrase needs a
+    # verb or a quantity, so "lunch break", "after dinner" and "late at night" in a study schedule stay storable.
+    (re.compile("|".join((
+        r"\b(?:skip\w*|miss(?:es|ed|ing)?|forg[eo]t(?:ten)?|forgetting|without|no)\s+(?:my\s+|the\s+)?"
+        r"(?:breakfast|lunch|dinner|meals?|food)\b(?!\s*(?:break|slot|hour|time))",
+        r"(?:\b(?:not|never|barely|hardly|stopped|stop|forg[eo]t to|forget to)|n't)\s+(?:been\s+)?"
+        r"(?:eat|eating|eaten|ate|sleep|sleeping|slept)\b",
+        r"\b(?:can'?t|cannot|couldn'?t|unable to|trouble|problems?)\s+(?:get\s+to\s+)?sleep(?:ing)?\b",
+        r"\b(?:no|little|less|not enough|lack of|without)\s+sleep\b",
+        r"\b(?:sleep(?:s|ing)?|slept)\s+(?:only|just|badly|poorly|less|\d)",
+        r"\b(?:only|just|barely|hardly)\s+(?:sleep|sleeps|slept|sleeping)\b",
+        r"\b\d+\s*(?:hours?|hrs?)\s+(?:of\s+)?sleep\b",
+        r"\b(?:sleep[- ]deprived|insomnia|all[- ]nighters?|starving|starved|fasting|dieting|on a diet|appetite|binge[- ]eat\w*|"
+        r"calories|eating (?:disorder|habits?|less|too much))\b",
+        r"\b(?:weight (?:loss|gain)|(?:lose|losing|lost|gain(?:ed|ing)?|put on)\s+(?:some\s+)?weight|overweight|"
+        r"underweight|obes\w*|bmi)\b",
+        r"\b(?:fever|flu|migraines?|headaches?|unwell|(?:am|is|was|been|fell|feel|feeling|got)\s+ill|injur(?:ed|y|ies)|covid|infection|asthma|diabet\w*|"
+        r"allerg\w*|menstrua\w*|on my period)\b",
+        r"\b(?:have|had|has|got|caught)\s+(?:a\s+)?(?:cold|cough)\b",
+        r"\b(?:(?:take|takes|taking|took|on)\s+(?:my\s+)?(?:medicines?|meds|pills|tablets)|meds|pills?|"
+        r"prescri(?:bed|ption))\b",
+    )), re.I), "health, sleep or eating"),
     (re.compile(r"\b(religio\w*|hindu|muslim|christian|sikh|jain|buddhis\w*|church|temple|mosque|caste|dalit|"
                 r"brahmin|obc)\b", re.I), "religion or caste"),
     (re.compile(r"\b(gay|lesbian|bisexual|sexuality|transgender|girlfriend|boyfriend|dating)\b", re.I),
