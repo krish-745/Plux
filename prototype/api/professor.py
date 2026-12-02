@@ -567,6 +567,9 @@ def handle(w: World, t: Turn) -> dict:
         facts["log"] = [{k: e[k] for k in ("version", "who", "what", "status", "can_put_back")}
                         for e in planlog.view(w, t.sid, limit=3)["entries"]]
         last = hist[0] if hist else None
+        notes = why_notes(w, t, list(last["inserted"]) if last else [])
+        if notes:
+            facts["notes"] = notes  # the notes behind the topics the change brought in (B-2d.5)
         tmpl = (f"Your plan is on v{last['version']}. The last change happened because {last['trigger_words']}. "
                 + (last["explanation"] or template_for(t.sid, last["version"]))) if last else "Your plan hasn't changed yet."
         actions = [{"type": "open", "label": "See plan history", "target": "plan?tab=history"}]
@@ -605,10 +608,16 @@ def handle(w: World, t: Turn) -> dict:
                 f"{code.group(0)} isn't in your current plan."
         elif (tid := _asked_topic(w, t)) is not None:  # 6.4: "and how is that in my plan?" keeps the earlier topic
             facts["topic"], tmpl = topic_in_plan(w, t.sid, tid)
+            notes = why_notes(w, t, [tid])
+            if notes:
+                facts["notes"] = notes
         else:
             td = views.today(w, t.sid, 30)
             s = td["step"]
             facts["next_step"] = {"topic": s["topic"], "why": s["reason_words"]} if s else None
+            notes = why_notes(w, t, [s["topic"]] if s else [])
+            if notes:
+                facts["notes"] = notes
             tmpl = f"`{s['topic']}` is in your week because it's {s['reason_words']}." if s else \
                 "Ask me about a course code or a topic and I'll say why it's there."
     elif i == "explain_topic":
@@ -809,6 +818,30 @@ def _asked_topic(w: World, t: Turn) -> str | None:
             if tid:
                 break
     return tid
+
+
+def why_notes(w: World, t: Turn, tids: list[str], k: int = 2) -> list[str]:
+    """B-2d.5 (R7): the notes behind a plan or "why" answer. For the topics the answer is about, the same floored
+    search as an explanation (retrieval_port, to be swapped for ground() by B-2b.2), else the topic's own notes. Sets
+    the turn's sources, so the reply shows where each note comes from. [] when no topic or no note."""
+    tids = [x for x in dict.fromkeys(tids) if x][:3]
+    if not tids:
+        return []
+    try:
+        prof = w.profile(t.sid)
+        query = " ".join(topic_name(x) for x in tids)
+        ps = retrieval_port.passages(prof, query, k)
+        if ps:
+            t.sources = sources.flatten([s for p in ps for s in p["sources"]])
+            return [p["text"] for p in ps if p.get("text")]
+        gs = retrieve.graphs_for(prof)
+        notes = [n for n in retrieve.merge([retrieve.skill_materials(g, tids[0], k, 0, 1800)["notes"] for g in gs], k)
+                 if n.get("text")]
+        if notes:
+            t.sources = retrieve.materials_for(gs, tids[0], k, k)["sources"]
+        return [n["text"] for n in notes]
+    except Exception:  # noqa: BLE001 - a missing note never breaks the answer; it just has no citation
+        return []
 
 
 def topic_in_plan(w: World, sid: str, tid: str) -> tuple[dict, str]:
@@ -1068,6 +1101,10 @@ def _bad(sentence: str, facts: dict, item_id: str | None) -> list[str]:
     bad = N.check(re.sub(r"(\d),(\d{3})\b", r"\1\2", sentence), facts)
     if not bad and CLAIMS_DONE.search(sentence):  # 6.4: only code says a change is done
         bad = ["claims a change was made"]
+    if not bad:  # 04c section 6: a prerequisite the graph doesn't hold (off unless CLAIM_CHECK=1, DECISIONS O7)
+        from prototype.api import claims
+
+        bad = claims.bad(sentence)
     if not bad and item_id:
         bad = leak(sentence, item_id)
     return bad
