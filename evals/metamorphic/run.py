@@ -9,7 +9,7 @@ for every dev student (`evals/students/` and `evals/students/cohort150/`).
 Held-out students (`.heldout/`) are never read.
 
 Outputs `evals/out/metamorphic.json` and a one-screen summary; exits non-zero on
-any failure. Exposes `run() -> dict` returning `{status: PASS|FAIL|SKIP, summary}`
+non-PASS. Exposes `run() -> dict` returning `{status: PASS|FAIL|INCOMPLETE|SKIP, summary}`
 for the suite registry.
 """
 from __future__ import annotations
@@ -23,7 +23,7 @@ import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable, Literal, NotRequired, TypedDict
 
 import yaml
 
@@ -278,7 +278,22 @@ def _topic_position(week: dict, topic: str) -> tuple[int, int]:
 # ------------------------------------------------------------------ lever checks
 
 
-def check_fewer_hours(w, sid: str, params: dict) -> dict:
+class StudentLeverResult(TypedDict):
+    status: Literal["PASS", "FAIL", "SKIP", "NOT_IMPLEMENTED"]
+    reason: NotRequired[str]
+    detail: NotRequired[str]
+
+
+class LeverResult(TypedDict):
+    lever: str
+    status: Literal["PASS", "FAIL", "SKIP", "NOT_IMPLEMENTED"]
+    n_applicable: int
+    n_pass: int
+    n_fail: int
+    n_not_impl: int
+
+
+def check_fewer_hours(w, sid: str, params: dict) -> StudentLeverResult:
     """fewer hours -> lower weekly load or a stated infeasibility with options."""
     from experiments.prototype_1_3.orchestrator import PlanInvalid
 
@@ -333,7 +348,7 @@ def check_fewer_hours(w, sid: str, params: dict) -> dict:
         _drop_student(w, cid)
 
 
-def check_better_prerequisite_score(w, sid: str, params: dict) -> dict:
+def check_better_prerequisite_score(w, sid: str, params: dict) -> StudentLeverResult:
     """better prerequisite score -> that card proven and the dependent card earlier."""
     from prototype.api import views
 
@@ -407,7 +422,7 @@ def check_better_prerequisite_score(w, sid: str, params: dict) -> dict:
         _drop_student(w, cid)
 
 
-def check_removed_course(w, sid: str, params: dict) -> dict:
+def check_removed_course(w, sid: str, params: dict) -> StudentLeverResult:
     """removed course -> a valid swap with a trade-off."""
     from experiments.prototype_1_3 import macro
     from experiments.prototype_1_3.orchestrator import PlanInvalid
@@ -459,7 +474,7 @@ def check_removed_course(w, sid: str, params: dict) -> dict:
         _drop_student(w, cid)
 
 
-def check_goal_switch(w, sid: str, params: dict) -> dict:
+def check_goal_switch(w, sid: str, params: dict) -> StudentLeverResult:
     """goal switch -> readiness recomputed and mastered skills kept."""
     from prototype.api import views
 
@@ -519,34 +534,47 @@ def check_goal_switch(w, sid: str, params: dict) -> dict:
         _drop_student(w, cid)
 
 
-def check_nearer_exam(w, sid: str, params: dict) -> dict:
-    """nearer exam -> sprint."""
-    from experiments.prototype_1_3.schemas import StudentProfile
-
-    # Check whether the engine exposes an exam-date / sprint lever on Profile, Buddy, or World.
-    has_profile_field = any(k in StudentProfile.model_fields for k in ("exam_date", "exam_days", "days_to_exam"))
-    has_engine_hook = any(hasattr(w.buddy, m) for m in ("set_exam_date", "exam_soon", "enter_sprint"))
-    if not (has_profile_field or has_engine_hook):
-        return {
-            "status": "NOT_IMPLEMENTED",
-            "reason": "missing hook: exam_date on StudentProfile, Orchestrator.exam_near; "
-            "this lever flips to a real check once the engine has it",
-        }
-
-    _, plan = w.latest(sid)
-    wk = plan.get("week", {})
-    if wk.get("sprint") or wk.get("mode") == "sprint":
-        return {"status": "PASS", "detail": "sprint mode active"}
-    return {"status": "FAIL", "reason": "nearer exam did not activate sprint mode"}
+def check_nearer_exam(w, sid: str, params: dict) -> StudentLeverResult:
+    """Wait for T130's persisted exam-date change and sprint readback."""
+    return {
+        "status": "NOT_IMPLEMENTED",
+        "reason": "T130 must perturb the exam date on a twin plan and verify the saved sprint.",
+    }
 
 
-CHECKERS = {
+CHECKERS: dict[str, Callable[..., StudentLeverResult]] = {
     "fewer_hours": check_fewer_hours,
     "better_prerequisite_score": check_better_prerequisite_score,
     "removed_course": check_removed_course,
     "goal_switch": check_goal_switch,
     "nearer_exam": check_nearer_exam,
 }
+
+
+def _lever_result(lever: str, passed: int, failed: int, not_impl: int) -> LeverResult:
+    applicable = passed + failed
+    if not_impl:
+        status = "NOT_IMPLEMENTED"
+    elif failed:
+        status = "FAIL"
+    else:
+        status = "PASS" if applicable else "SKIP"
+    return {
+        "lever": lever,
+        "status": status,
+        "n_applicable": applicable,
+        "n_pass": passed,
+        "n_fail": failed,
+        "n_not_impl": not_impl,
+    }
+
+
+def _summarize_lever(rid: str, result: dict[str, Any]) -> str:
+    count = f"{result['n_pass']}/{result['n_applicable']}({result['pass_rate']:.0%})" if result["n_applicable"] else ""
+    if result["n_not_impl"]:
+        missing = f"NOT_IMPLEMENTED({result['n_not_impl']})"
+        return f"{rid}={missing}" + (f", {count} evaluated" if count else "")
+    return f"{rid}={count or result['status']}"
 
 
 def run_suite(
@@ -559,6 +587,9 @@ def run_suite(
     t0 = time.perf_counter()
     spec = load_relations(relations_path)
     relations = spec["relations"]
+    relation_ids = [rel["id"] for rel in relations]
+    if len(relation_ids) != len(CHECKERS) or set(relation_ids) != CHECKERS.keys():
+        return {"status": "INCOMPLETE", "summary": "INCOMPLETE: expected one relation for every required lever"}
 
     if world_obj is None:
         if not _ensure_env_and_db():
@@ -573,6 +604,9 @@ def run_suite(
     all_dev = discover_dev_students()
     if sids is not None:
         wanted = set(sids)
+        missing = wanted - {sid for sid, _ in all_dev}
+        if missing:
+            return {"status": "INCOMPLETE", "summary": f"INCOMPLETE: unknown dev students {', '.join(sorted(missing))}"}
         all_dev = [(sid, p) for sid, p in all_dev if sid in wanted]
 
     raw_by_sid = {sid: yaml.safe_load(p.read_text(encoding="utf-8")) for sid, p in all_dev}
@@ -586,7 +620,7 @@ def run_suite(
         params = rel.get("params") or {}
         passed, failed, skipped, not_impl = 0, 0, 0, 0
         examples_fail: list[dict[str, str]] = []
-        per_student: dict[str, dict[str, Any]] = {}
+        per_student: dict[str, StudentLeverResult] = {}
         for sid, _ in all_dev:
             res = checker(w, sid, params)
             per_student[sid] = res
@@ -599,12 +633,15 @@ def run_suite(
                 failed += 1
                 if len(examples_fail) < 5:
                     examples_fail.append({"sid": sid, "reason": res.get("reason", "")})
-            else:
+            elif st == "SKIP":
                 skipped += 1
-        applicable = passed + failed
+            else:
+                raise ValueError(f"{rid} returned unknown status {st!r} for {sid}")
+        result = _lever_result(rel["lever"], passed, failed, not_impl)
+        applicable = result["n_applicable"]
         pass_rate = round(passed / applicable, 4) if applicable else None
         per_lever[rid] = {
-            "lever": rel["lever"],
+            **result,
             "expected": rel["expected"].strip(),
             "passed": passed,
             "failed": failed,
@@ -612,21 +649,20 @@ def run_suite(
             "not_implemented": not_impl,
             "applicable": applicable,
             "pass_rate": pass_rate,
-            "status": "PASS" if failed == 0 and applicable > 0 else ("NOT_IMPLEMENTED" if not_impl and applicable == 0 else ("SKIP" if applicable == 0 else "FAIL")),
             "example_failures": examples_fail,
             "students": per_student,
         }
 
     elapsed_s = round(time.perf_counter() - t0, 2)
-    any_fail = any(v["failed"] > 0 for v in per_lever.values())
-    status = "FAIL" if any_fail else "PASS"
+    if any(v["n_fail"] for v in per_lever.values()):
+        status = "FAIL"
+    elif not per_lever or any(v["status"] != "PASS" for v in per_lever.values()):
+        status = "INCOMPLETE"
+    else:
+        status = "PASS"
 
-    parts = [
-        f"{rid}={v['passed']}/{v['applicable']}({v['pass_rate']:.0%})" if v["applicable"]
-        else (f"{rid}=NOT_IMPLEMENTED({v['not_implemented']})" if v["status"] == "NOT_IMPLEMENTED" else f"{rid}=SKIP")
-        for rid, v in per_lever.items()
-    ]
-    summary = f"{len(all_dev)} dev students, {elapsed_s}s: " + ", ".join(parts)
+    parts = [_summarize_lever(rid, v) for rid, v in per_lever.items()]
+    summary = f"{status}: {len(all_dev)} dev students, {elapsed_s}s: " + ", ".join(parts)
 
     report = {
         "suite": spec["suite"],
@@ -647,7 +683,7 @@ def run_suite(
 
 
 def run(**kwargs) -> dict[str, Any]:
-    """Suite registry entry point returning `{status: PASS|FAIL|SKIP, summary}`."""
+    """Return the suite's fail-closed status and summary to the registry."""
     rep = run_suite(**kwargs)
     return {"status": rep["status"], "summary": rep["summary"]}
 
@@ -655,15 +691,16 @@ def run(**kwargs) -> dict[str, Any]:
 def print_summary(report: dict[str, Any]) -> None:
     """Print a compact one-screen summary."""
     print(f"Metamorphic lever suite (R-050) — {report['status']} ({report.get('dev_students_count', 0)} dev students, {report.get('elapsed_s', 0)}s)")
-    print(f"{'Lever':<28} {'Pass':>6} {'Fail':>6} {'Skip':>6} {'Rate':>7}  Example failure")
-    print("-" * 88)
+    print(f"{'Lever':<28} {'Status':<15} {'Pass':>5} {'Fail':>5} {'Skip':>5} {'N/I':>5} {'Rate':>7}  Example failure")
+    print("-" * 96)
     for rid, v in (report.get("levers") or {}).items():
         rate = f"{v['pass_rate'] * 100:5.1f}%" if v["pass_rate"] is not None else "   N/A"
         ex = ""
         if v["example_failures"]:
             f0 = v["example_failures"][0]
             ex = f"{f0['sid']}: {f0['reason'][:42]}"
-        print(f"{rid:<28} {v['passed']:>6} {v['failed']:>6} {v['skipped']:>6} {rate:>7}  {ex}")
+        print(f"{rid:<28} {v['status']:<15} {v['n_pass']:>5} {v['n_fail']:>5} {v['skipped']:>5} "
+              f"{v['n_not_impl']:>5} {rate:>7}  {ex}")
 
 
 def main(argv: list[str] | None = None) -> int:

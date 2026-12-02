@@ -82,9 +82,62 @@ def test_metamorphic_suite_on_one_dev_student(tmp_path: Path):
 
     assert out_file.exists(), result.stderr or result.stdout
     data = json.loads(out_file.read_text(encoding="utf-8"))
-    assert data["status"] in ("PASS", "FAIL") and data["summary"]
+    assert data["status"] in ("PASS", "FAIL", "INCOMPLETE") and data["summary"]
     assert data["dev_students_count"] == 1
     assert set(data["levers"]) == EXPECTED_LEVERS
     for lever in ("fewer_hours", "better_prerequisite_score", "removed_course", "goal_switch"):
         assert data["levers"][lever]["status"] == "PASS", data["levers"][lever]
     assert data["levers"]["nearer_exam"]["status"] in ("PASS", "FAIL", "NOT_IMPLEMENTED")
+
+
+@pytest.mark.parametrize(("outcome", "expected"), [
+    ("NOT_IMPLEMENTED", "INCOMPLETE"), ("SKIP", "INCOMPLETE"), ("FAIL", "FAIL"), ("PASS", "PASS"),
+])
+def test_metamorphic_requires_all_levers_to_pass(monkeypatch, tmp_path, outcome, expected):
+    profile = tmp_path / "fixture.yaml"
+    profile.write_text("{}")
+    monkeypatch.setattr(meta, "discover_dev_students", lambda: [("fixture", profile)])
+    monkeypatch.setattr(meta, "_ensure_student_loaded", lambda *_: None)
+    monkeypatch.setattr(meta, "build_world", object)
+    monkeypatch.setattr(meta, "_ensure_env_and_db", lambda: True)
+    for lever in EXPECTED_LEVERS:
+        result = outcome if lever == "nearer_exam" else "PASS"
+        monkeypatch.setitem(meta.CHECKERS, lever, lambda *_, status=result: {"status": status})
+
+    out_path = tmp_path / "metamorphic.json"
+    exit_code = meta.main(["--out", str(out_path)])
+    report = json.loads(out_path.read_text())
+    assert report["status"] == expected
+    assert exit_code == (0 if expected == "PASS" else 1)
+    assert report["summary"].startswith(f"{expected}:")
+    if outcome == "NOT_IMPLEMENTED":
+        nearer = report["levers"]["nearer_exam"]
+        keys = ("lever", "status", "n_applicable", "n_pass", "n_fail", "n_not_impl")
+        assert tuple(nearer[key] for key in keys) == (nearer["lever"], "NOT_IMPLEMENTED", 0, 0, 0, 1)
+        assert "nearer_exam=NOT_IMPLEMENTED(1)" in report["summary"]
+        print(f"nearer-exam stub: {report['status']}, {nearer['status']}({nearer['n_not_impl']}), exit={exit_code}")
+
+
+def test_metamorphic_not_implemented_is_visible_with_some_passes(monkeypatch, tmp_path):
+    profile = tmp_path / "fixture.yaml"
+    profile.write_text("{}")
+    monkeypatch.setattr(meta, "discover_dev_students", lambda: [(sid, profile) for sid in ("a", "b")])
+    monkeypatch.setattr(meta, "_ensure_student_loaded", lambda *_: None)
+    for lever in EXPECTED_LEVERS:
+        monkeypatch.setitem(meta.CHECKERS, lever, lambda *_: {"status": "PASS"})
+    monkeypatch.setitem(meta.CHECKERS, "nearer_exam",
+                        lambda _, sid, __: {"status": "PASS" if sid == "a" else "NOT_IMPLEMENTED"})
+
+    report = meta.run(world_obj=object(), out_path=None)
+    assert report["status"] == "INCOMPLETE"
+    assert "nearer_exam=NOT_IMPLEMENTED(1), 1/1(100%) evaluated" in report["summary"]
+
+
+def test_metamorphic_missing_required_relation_is_incomplete(monkeypatch):
+    spec = meta.load_relations()
+    spec["relations"] = [rel for rel in spec["relations"] if rel["id"] != "nearer_exam"]
+    monkeypatch.setattr(meta, "load_relations", lambda _: spec)
+    assert meta.run(world_obj=object(), out_path=None) == {
+        "status": "INCOMPLETE",
+        "summary": "INCOMPLETE: expected one relation for every required lever",
+    }

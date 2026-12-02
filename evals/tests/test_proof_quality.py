@@ -1,8 +1,11 @@
+import hashlib
+import json
 from types import SimpleNamespace
 
 import pytest
 
-from evals.proof_quality import HALF_REPEAT_ARM, FirstProofs, _verdict, summarize
+from evals import proof_quality_t144 as t144
+from evals.proof_quality import HALF_REPEAT_ARM, ROOT, FirstProofs, _verdict, summarize
 
 
 def test_repeat_weight_applies_only_to_eligible_previously_answered_canonical_items():
@@ -214,3 +217,139 @@ def test_final_verifier_uses_the_saved_plan_snapshot(monkeypatch):
     assert clock == 24 and states == [{"day": 1}]
     assert result["invalid_plans"] == 1
     assert result["final_verifier_violations"] == []
+
+
+def test_registered_shadows_share_sqlite_practice_trace_and_ignore_grade_priors(monkeypatch):
+    from experiments.prototype_1_3 import settings
+    from experiments.prototype_1_3.event_store import Store
+    from experiments.prototype_1_3.schemas import AssessmentProof, Calibration, EvidenceEvent, StudentProfile
+
+    monkeypatch.setattr(settings, "ACTIVE", dict(settings.PRESETS["d019"]))
+    student, topic = "fixture", "topic"
+    course = SimpleNamespace(teaches={topic: 1.0})
+    store = Store(SimpleNamespace(micro={topic}, courses={"synthetic": course}), Calibration())
+    try:
+        store.add_student(StudentProfile(student_id=student, programme="CS", year=1, cgpa=9, goal_id="fixture",
+                                         completed_courses={"synthetic": 0.99}))
+        assert store.state(student, topic).module_completed
+        assert not store.state(student, topic).proficiency_demonstrated
+        observer = FirstProofs(store, compare_t144=True)
+        for day in range(12):
+            question = f"q{day % 3}"
+            item = f"quiz_{question}__{topic}"
+            event = EvidenceEvent(
+                event_id=0, student_id=student, node_id=topic, item_id=item, timestamp_days=3 * day,
+                signal_type="diagnostic_quiz", raw_score=100, attempts=1, time_spent_mins=1,
+                proof=AssessmentProof(question_id=question, trust="machine-checked", eligible=True,
+                                      strong=day < 3, unseen=day < 3),
+            )
+            observer.answers.append((item, 0.90))
+            observer.record(event)
+        result = observer.t144_result()
+        assert len(store.events(student)) == 12
+        assert result["arms"][t144.REFERENCE]["genuine_proofs"] == 1
+        for arm in (t144.THREE_DISTINCT, t144.SPACED_DISTINCT):
+            assert result["arms"][arm]["retained_genuine_proofs"] == 1
+            assert result["arms"][arm]["attempted_topics"] == 1
+        assert len(result["trace_sha256"]) == 64
+    finally:
+        store.db.close()
+
+
+def test_shadow_gates_require_eligible_unhinted_passes_and_distinct_canonical_questions():
+    gates = t144.ShadowGates()
+    current = SimpleNamespace(proficiency_demonstrated=True)
+    for check, (question, day, eligible, attempts, score) in enumerate((
+        ("a", 0, True, 1, 100),
+        ("b", 1, False, 1, 100),
+        ("b", 2, True, 2, 100),
+        ("b", 3, True, 1, 0),
+        ("a", 4, True, 1, 100),
+        ("b", 5, True, 1, 100),
+        ("c", 6, True, 1, 100),
+    ), 1):
+        event = SimpleNamespace(
+            proof=SimpleNamespace(eligible=eligible, question_id=question), attempts=attempts,
+            raw_score=score, node_id="topic", timestamp_days=day,
+        )
+        gates.record(event, current, 0.80, check)
+    assert gates.first[t144.SPACED_DISTINCT]["topic"].checks == 6
+    assert gates.first[t144.THREE_DISTINCT]["topic"].checks == 7
+
+
+@pytest.fixture
+def registered_rows(monkeypatch):
+    from evals.sim.model import Item
+    from experiments.t020.loop import make_sim
+
+    monkeypatch.setenv("HARNESS_PATH", str(ROOT))
+    profiles = {f"fixture-{n:03}" for n in range(t144.DEVELOPMENT_SIZE)}
+    mastery = {"known": .90, **{f"unknown-{n}": .20 for n in range(3)}}
+    hidden = {
+        "id": "fixture", "mastery": mastery, "claim_bias": 0,
+        "sim": {"half_life_days": 14, "retained_floor": .7, "learning_rate": .03,
+                "hint_propensity": .2, "misconceptions": {}},
+    }
+    attempted = set(mastery)
+    arm_scores = {}
+    for seed in t144.SEEDS:
+        for variant in t144.SIMULATORS:
+            sim = make_sim(hidden, seed, "proof-test", variant)
+            proof_everywhere = {}
+            for topic in mastery:
+                sim.answer(Item(f"fixture:{topic}", topic, .5), 1)
+                proof_everywhere[topic] = t144.FirstProof(sim.effective(topic, 1), 1)
+            first = {arm: {"known": t144.FirstProof(sim.effective("known", 1), 3)} for arm in t144.ARMS}
+            first[t144.THREE_DISTINCT] = proof_everywhere
+            first[t144.SPACED_DISTINCT] = {"unknown-0": t144.FirstProof(.85, 4)}
+            arm_scores[variant, seed] = t144.score_first_proofs(attempted, attempted, first)
+    rows = [
+        {"protocol": "T144", "simulator": sim, "seed": seed, "student": sid, "weeks": 8,
+         "bank_revision": "synthetic", "runtime_revision": "fixture", "python_version": "fixture",
+         "arms": arm_scores[sim, seed],
+         "invalid_plans": 0, "final_verifier_violations": [],
+         "trace_sha256": hashlib.sha256(f"{sim}:{seed}:{sid}".encode()).hexdigest()}
+        for sid in sorted(profiles) for seed in t144.SEEDS for sim in t144.SIMULATORS
+    ]
+    return rows, profiles
+
+
+def test_registered_comparison_rejects_prove_everywhere_fault_and_is_deterministic(registered_rows):
+    rows, profiles = registered_rows
+    report = t144.comparison_bundle(rows, profiles)
+    assert report["complete_development_protocol"]
+    assert report["arm_modes"]["fresh_proof_pool"] == "needs own plan replay"
+    assert "fresh_proof_pool" not in report["pooled"]["arms"]
+    fault = report["pooled"]["arms"][t144.THREE_DISTINCT]
+    assert fault["false_proven_rate"] == {
+        "numerator": 2376, "denominator": 3168, "value": 0.75,
+        "ci95": {"lower": 0.75, "upper": 0.75, "estimable_draws": 2000},
+    }
+    assert report["candidate_status"][t144.THREE_DISTINCT] == "FAIL"
+    alternate = report["pooled"]["arms"][t144.SPACED_DISTINCT]
+    assert alternate["counts"]["genuine_proofs"] == 792
+    assert alternate["genuine_retention"]["value"] == 0
+    assert report["candidate_status"][t144.SPACED_DISTINCT] == "FAIL"
+    assert report["eligible_candidates_ranked"] == [HALF_REPEAT_ARM]
+    payload = json.dumps(report, sort_keys=True).encode()
+    assert payload == json.dumps(t144.comparison_bundle(rows[::-1], profiles), sort_keys=True).encode()
+    print(f"proof-everywhere fixture: 2376/3168 false (75.0%), FAIL; sha256={hashlib.sha256(payload).hexdigest()}")
+
+
+def test_registered_comparison_fails_closed_on_missing_replay_or_truth(registered_rows):
+    rows, profiles = registered_rows
+    report = t144.comparison_bundle(rows[:-1], profiles)
+    assert not report["full_development_grid"]
+    assert set(report["candidate_status"].values()) == {"INCOMPLETE"}
+    changed = {
+        **rows[0], "arms": {**rows[0]["arms"], HALF_REPEAT_ARM: {
+            **rows[0]["arms"][HALF_REPEAT_ARM], "proofs": 0, "genuine_proofs": 0,
+            "unscored_proofs": 1, "checks_on_proven_topics": 0, "retained_genuine_proofs": 0,
+        }},
+    }
+    report = t144.comparison_bundle([changed, *rows[1:]], profiles)
+    assert report["full_development_grid"]
+    assert set(report["candidate_status"].values()) == {"INCOMPLETE"}
+    missing_score = {**rows[0], "arms": {arm: {} for arm in t144.ARMS}}
+    with pytest.raises(ValueError, match="Incomplete T144 arm scores"):
+        t144.comparison_bundle([missing_score, *rows[1:]], profiles)
