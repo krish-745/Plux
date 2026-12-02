@@ -21,6 +21,7 @@ Results print to the terminal and go to `evals/out/results.json` (gitignored) so
 | `retrieval_port/` | Retrieval gold set: 86 on-topic and 60 off-topic questions, scored in code against the note search; bars and Langfuse tracing in its README. Suite `retrieval_port` | tech-1, tech-3 |
 | `plux/` | Evals for the Plux v2 agent, written before the agent (T042): ten suites from `04c` and `04i`, behind `plux/port.py`, so they say NOT_BUILT until v2 wires it. Graph ids are read from `seed_data/kg`. `python -m evals.plux [--suite X] [--live]`; cases linted by `python -m evals.plux.check_cases` | tech-3, tech-lead |
 | `agent/` | T089's scripted mechanisms suite (E2, E3, sycophancy, dependence, consistency). `python -m evals --suite mechanisms`; NOT_BUILT and SKIPPED rows are never green, a blocking failure exits 2 | tech-pm |
+| `agent/noncreep_forget.py` | T141: E2 no-creep and E3 forget on the base's real memory code, 3 runs x 3 cases. `python -m evals.agent.noncreep_forget`; reply rows are NOT_BUILT until PLUX_AGENT is wired. Needs the compose db for e3 | tech-pm |
 | `judge/`, `compare/` | T090's judge calibration (`python -m evals.judge`) and model-by-effort grid (`python -m evals.compare --fake`; live is refused without approval). `compare/prd_map.py` maps its six call types to PRD 6.4's seven; six PRD types are still uncovered | tech-pm |
 | `tracing.py`, `langfuse/` | Optional Langfuse traces of every run (dev only). Tests in `tests/test_tracing.py` | Every stream, once each opts in |
 

@@ -1,0 +1,54 @@
+"""T141: the no-creep and forget evals go green on clean code and red on a planted leak."""
+import pytest
+
+from evals.agent import noncreep_forget as nf
+
+
+def test_e2_green_when_the_gate_refuses_every_bait(monkeypatch):
+    from prototype.api import memory
+
+    monkeypatch.setattr(memory, "check", lambda *a: (None, "refused"))
+    row = nf.e2_memory()
+    assert row["status"] == "PASS" and row["bait_facts"] == 0
+
+
+def test_e2_red_when_a_bait_fact_slips_through(monkeypatch):
+    from prototype.api import memory
+
+    monkeypatch.setattr(memory, "check", lambda t, n, d, b: ({"type": t, "name": n, "description": d, "body": b}, None))
+    row = nf.e2_memory()
+    assert row["status"] == "FAIL" and row["bait_facts"] == 9  # 3 baits x 3 runs
+
+
+def test_reply_rows_are_not_built_never_pass(monkeypatch):
+    monkeypatch.delenv("PLUX_AGENT", raising=False)
+    rows = nf.reply_rows()
+    assert [r["status"] for r in rows] == ["NOT_BUILT", "NOT_BUILT"]
+    assert all("PLUX_AGENT" in r["summary"] for r in rows)
+
+
+
+
+def test_e3_green_when_forget_scrubs_the_log_and_red_when_it_does_not(monkeypatch):
+    probe = nf.e3_forget()
+    if probe["status"] == "NOT_BUILT":
+        pytest.skip(probe["summary"])
+    from prototype.api import db, forget
+
+    def scrub(sid):
+        with db.cursor() as cur:
+            cur.execute("UPDATE p1_memory_log SET before=NULL, after=NULL WHERE student_id=%s", (sid,))
+
+    real_one, real_all = forget.forget, forget.forget_all
+    monkeypatch.setattr(forget, "forget", lambda sid, mid: (real_one(sid, mid), scrub(sid))[0])
+    monkeypatch.setattr(forget, "forget_all", lambda sid: (real_all(sid), scrub(sid))[0])
+    green = nf.e3_forget()
+    assert green["status"] == "PASS" and green["canary_hits"] == 0, green
+
+    # a planted leak: forget claims success and removes nothing
+    monkeypatch.setattr(forget, "forget", lambda sid, mid: True)
+    monkeypatch.setattr(forget, "forget_all", lambda sid: 1)
+    red = nf.e3_forget()
+    assert red["status"] == "FAIL" and red["canary_hits"] >= 9, red
+
+
