@@ -1,3 +1,5 @@
+Accepted by the human on 2026-12-02. Rows marked unsure stay unsure; the runner never counts them as failures.
+
 # Mastery engine prototype 2 gold set notes
 
 This folder holds 25 draft answer sequences for checking prototype 2 against what a careful teacher expects. Sixteen rows have a clear status across all four rule docs. Nine rows are marked unsure because the docs disagree or leave a gap (`S06`, `S07`, `S08`, `S11`, `S17`, `S19`, `S21`, `S23`, `S25`). Every row stays draft until accepted.

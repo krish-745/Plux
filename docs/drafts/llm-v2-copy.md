@@ -101,7 +101,7 @@ Each reply leads with the fact or number from code, names the concern kindly wit
    > At 3 hours a week, this plan stretches to 26 weeks. Your internship window is in 10. We can keep the date and trim the scope, or keep everything and aim for next semester. Which way do you want to go?
 
 2. **Skipping a shaky prerequisite**
-   > Recursion is still Shaky for you, and Dynamic Programming leans on it. Jumping ahead usually means getting stuck twice as long. Want to do a 10-minute Recursion check first, or still move Dynamic Programming up?
+   > Recursion is still Shaky for you, and Dynamic Programming leans on it. Jumping ahead usually slows you down once the harder problems show up. Want to do a 10-minute Recursion check first, or still move Dynamic Programming up?
 
 3. **Mock interview before readiness is there**
    > You're at 42% readiness, with 3 core topics not started yet. A full mock tomorrow will mostly test things you haven't seen. We can run a shorter mock on what you've proven, or take the full one as a dry run. Your call.
