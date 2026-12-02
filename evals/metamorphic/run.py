@@ -20,6 +20,7 @@ import os
 import sys
 import tempfile
 import time
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -209,22 +210,34 @@ def _can_start_proof(w, topic: str, week: dict) -> bool:
     return len(_assessed_items(w, topic) & {item["id"] for item in block["items"]}) >= 2
 
 
-def _prove_topic(w, cid: str, topic: str, max_answers: int = 24) -> bool:
+@dataclass(frozen=True)
+class _ProofReplay:
+    demonstrated: bool
+    submitted: int
+    outcome: str
+
+    def describe(self) -> str:
+        return f"{self.submitted} submitted answers ({self.outcome})"
+
+
+def _prove_topic(w, cid: str, topic: str, max_answers: int = 24) -> _ProofReplay:
     """Replay perfect simulated answers to the offered quizzes through the ordinary practice scorer."""
     from experiments.prototype_1.real_run import DAYS_PER_WEEK
     from prototype.api import grading, kg_read, views
 
     items = _assessed_items(w, topic)
     if len(items) < 2:
-        return False
-    for _ in range(max_answers):
+        return _ProofReplay(False, 0, "fewer than two proof-eligible quiz items")
+    for submitted in range(max_answers):
         if w.states(cid)[topic].proficiency_demonstrated:
-            return True
+            return _ProofReplay(True, submitted, "proof demonstrated")
         _, plan = w.latest(cid)
         block = next((b for b in plan["week"]["blocks"] if b["micro"] == topic), None)
-        offered = [it for it in block["items"] if it["id"] in items] if block else []
+        if block is None:
+            return _ProofReplay(False, submitted, "topic absent from the current week")
+        offered = [it for it in block["items"] if it["id"] in items]
         if not offered:
-            return False
+            return _ProofReplay(False, submitted, "no proof-eligible quiz offered in the current block")
         done = views.answered_this_week(w, cid)
         item = next((it for it in offered if not views.is_done(it["id"], done)), None)
         if item is None:
@@ -237,8 +250,9 @@ def _prove_topic(w, cid: str, topic: str, max_answers: int = 24) -> bool:
             {"item": item, "correct": grading.grade(key, response), "attempts": 1, "minutes": item["minutes"]},
         ])
         if result.get("invalid"):
-            return False
-    return w.states(cid)[topic].proficiency_demonstrated
+            return _ProofReplay(False, submitted + 1, "practice scorer rejected the last submission")
+    demonstrated = w.states(cid)[topic].proficiency_demonstrated
+    return _ProofReplay(demonstrated, max(0, max_answers), "proof demonstrated" if demonstrated else "answer cap reached")
 
 
 def _topic_position(week: dict, topic: str) -> tuple[int, int]:
@@ -369,10 +383,12 @@ def check_better_prerequisite_score(w, sid: str, params: dict) -> dict:
         pos_before = _topic_position(wk0, dep)
         was_held_on_pre = any(h["micro"] == dep and pre in h.get("waiting_on", []) for h in wk0.get("held", []))
 
-        proven_ok = _prove_topic(w, cid, pre, max_answers=max_answers)
+        proof = _prove_topic(w, cid, pre, max_answers=max_answers)
         proven_after = views.proven_set(w, cid)
-        if not (proven_ok and pre in proven_after):
-            return {"status": "FAIL", "reason": f"prereq {pre} not proven after {max_answers} passing answers"}
+        if not proof.demonstrated:
+            return {"status": "FAIL", "reason": f"prereq {pre} not proven after {proof.describe()}"}
+        if pre not in proven_after:
+            return {"status": "FAIL", "reason": f"prereq {pre} missing from proven set after {proof.describe()}"}
 
         _, plan1 = w.latest(cid)
         wk1 = plan1["week"]
@@ -461,10 +477,13 @@ def check_goal_switch(w, sid: str, params: dict) -> dict:
             seed_topic = next((t for t in pool if _can_start_proof(w, t, current["week"])), None)
             if seed_topic is None:
                 return {"status": "SKIP", "reason": "no topic with >=2 assessed items to prove before switch"}
-            _prove_topic(w, cid, seed_topic)
+            proof = _prove_topic(w, cid, seed_topic)
             proven0 = views.proven_set(w, cid)
             if not proven0:
-                return {"status": "FAIL", "reason": f"could not prove seed topic {seed_topic} before goal switch"}
+                return {
+                    "status": "FAIL",
+                    "reason": f"proven set empty before goal switch after replaying {seed_topic} with {proof.describe()}",
+                }
 
         w.command(cid, "change_goal", new_goal)
         r_after = views.readiness(w, cid)
