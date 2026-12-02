@@ -57,3 +57,16 @@ Added 120 original deterministic exercises and 20 cited lessons. Each of the 20 
 ## v37 priority coverage
 
 The audit now reports 61/61 Software and 58/58 AI priority units with at least three machine-checked questions. The second batch drafts six cases each for the remaining 50 distinct skills and packages 179 verified cases. Executable checks cover 59. Two separate Codex blind solves support 120 additional cases through prompt-bound receipts. Both solvers flagged one ambiguous item, which is held with the unverified cases. Reproduce with `python -m bank.families.priority_remaining.gen` and `python -m kg.package_generated priority_remaining --verified-only --check`. Keep the broader R-264 generator requirements open.
+## Loaded bank readiness, 2026-12-01
+
+Runtime `2904cc38` runs `python -m evals.bank_readiness` on one read-only snapshot of the seeded planner database. It counts distinct machine-checked or higher quiz questions with a usable grading key and no missing figure, using the planner’s quick formats. Two PostgreSQL 16.16 reports matched. A trust demotion inside a rolled-back transaction also confirmed that proposed items cannot contribute. The command reports the wider count across all gradable quiz formats as well.
+
+| Programme | Goal | All mapped targets with ≥3 quick quizzes | Targets weighted ≥0.7 with ≥3 quick quizzes |
+| --- | --- | ---: | ---: |
+| CSE | Software engineer | 6/21 | 1/14 |
+| CSE | AI engineer | 6/44 | 1/22 |
+| AI and Data Science | Software engineer | 6/20 | 1/13 |
+| AI and Data Science | AI engineer | 7/50 | 1/26 |
+| Mechanical | Software engineer | 15/28 | 15/28 |
+
+The strongest route reaches 53.6%, below the 60% D019 switch threshold. The broader v33 manifest lists 69/316 AI and 47/253 Software units with three machine-checked items across its goal maps. Its existing three manifest checks passed. The candidate retains fast-K pending the release decision and proof-quality replay.

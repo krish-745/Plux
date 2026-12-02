@@ -74,3 +74,17 @@ T034 loads them into the goal graphs (its steps 7 to 11) and builds the GEN fami
 - campus data (T034 step 13);
 - the planner;
 - new-course processing (on hold).
+
+## PRD v2 delivery check
+
+**Licence-aware deep-goal source collection**
+
+**Rows:** R-378. **Owner:** tech-3; product lead resolves disputed licence uses, tech-1 loads legally usable material.
+- Goal/boundary: every frozen card has lawful learn/prove/mock or a generation spec. Reuse source-map check passed at `038f7c7b`; mapping is not collection or licence authorization. Respect link-only and no permission asks per Nov 29; treat noncommercial restrictions against engineering's commercial-use gate as unresolved for redistribution. No non-notes external payload, including derivatives, embeddings and batch gates unless allowed by the stricter policy.
+- Paths/base: `docs/sources/*`; T009 source registry, T004 OCR follow-up, T033 citations; T034 consumes versioned manifest. No new network fetch approved here.
+- Check B→S: `python docs/sources/deep-goals/check_map.py` plus inspect `coverage.md` per card. Verify source-use decisions for display, local grade, remote generate/embed and ship (or explicit prohibited); planted link-only/verify/restricted marker absent from ship and fake provider captures. Run anonymity check on tracked and uncompressed exports.
+- Handoff: Data. Licensed/link-only/unavailable mapping with named code specs, masked hashes and caveats. Fallback: generate original synthetic specs or preserve official source links without copying content.
+
+## Bank-note reconciliation, 2026-12-01
+
+The source-intake commit `1fe65cb` maps the existing project notes for estimation, market making, agent experience and GATE aptitude. Runtime `dbbbe257` returned all 20 notes through `skill_materials` with matching Markdown text, document hashes and a recorded document citation for every declared skill link. Both an upgraded database and a fresh seed passed. The note metadata retains the original attribution. The source-map check passed and seven learning-source gaps remain.

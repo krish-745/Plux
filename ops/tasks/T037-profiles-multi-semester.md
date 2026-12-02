@@ -36,3 +36,12 @@ updated: 2026-11-29
 
 - The candidate's `python -m evals data_quality` writes a DQ-01–DQ-16 status report and a per-course JSON inventory against the packaged seed. It exits 1 when release evidence is incomplete. The DQ-11 count uses directly tagged machine-checked items and verifies goal denominators against the bank manifest.
 - The release still needs the human and source evidence, remaining validators, and Croissant and Croissant-RAI manifests. The simulator work has its own acceptance check. [Baseline report](../../docs/data-completeness-report.md)
+## PRD v2 delivery check
+
+**Replay across three semesters and report data quality**
+
+**Rows:** R-344 R-345 R-347. **Owner:** tech-pm; tech-2 supplies deterministic transition and independent planner check; product lead supplies human samples.
+- Goal/boundary: a goal switch or new term never invents proof or history. Reuse the branch-verified generator and T005 harness. Simulator reads truth; planner/tutor never sees it.
+- Paths/base: `evals/*` at T054, T055 sealed split, T038 policies, exact T033/T034/T035/T057 seed outputs. Timeline UI moves to T042.
+- Check B→S: `python evals/students/check_cohort150.py` confirms ≥10 drifters and ≥2 returns; then fixed 20-dev/three-semester A→B→A scenario with failure, rejected elective, changed offering/clock, no future data or duplicate credits, no evidence lost. Verify every term against raw rules; a wrong-term mutation fails. `python -m evals data_quality` writes DQ-01–16 report, scorecard, known issues, changelog and Croissant manifest; one failing/missing gate blocks.
+- Handoff: Adaptation/Data. Per-term snapshots/typed changes to T042, exact quality report to T093. Fallback: synthetic calendar fixture with explicit assumptions; mark data gate blocked.

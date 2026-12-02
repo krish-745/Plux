@@ -29,3 +29,13 @@ updated: 2026-12-01
 - Blocked on T033's `rule` and `minor` tables; mark `blocked` if they aren't in the seed when you start.
 
 **Blocked (tech-2, 2026-12-01):** no `minor` or `rule` table (cgpa_min, seats, credit limits) in the seed on main, the base or any 3.x or 4.x branch. Waits on T033. Test rows (7.5 as test data only) can be built meanwhile.
+
+## PRD v2 delivery check
+
+**Source-backed minor eligibility and seats**
+
+**Rows:** Adobe 2–3 leaf; R-349 consumed from T033. **Owner:** tech-2; stays blocked on T033.
+- Goal/boundary: code applies comparator and offering/term; eligibility isn't a seat forecast unless ranking/seats are published. Reuse blocked task/hard-rule checks; don't bake test values into production.
+- Paths/base: planner/validator as T043, T057 seed import, T056 admin/APIs. Tech lead confirms semantics of headroom, overload and slots, product lead handles unknown wording.
+- Check S: below/at/above source threshold and reverse; independent 3-credit-vs-2-credit and zero-slot scenarios; half-credit boundary; out-of-programme/expired/unpublished data cannot grant eligibility. Known rank/seat case shows scoped options; missing rank no promise. Fixture threshold 7.5 is not institution evidence; Adobe result reports blocked if authoritative rule missing.
+- Handoff: Personalisation/Data. Typed eligibility and reasons to T059/T058. Fallback: synthetic evaluator checks and missing-rule contract without a pass claim.

@@ -40,3 +40,23 @@ Own plan: `ops/handoffs/2026-12-01-tech-pm-own-tracks.md`.
 ## Data-quality audit on bank candidates
 
 Run `python -m evals data_quality` against the same seed and bank manifest used by the candidate. Archive its exit status, report, per-unit denominators and exact item queues. Compare releases on the fixed ≥0.7 Software and AI skill sets and show new three-question units per goal alongside the absolute coverage. The report may mark coverage measurement as passed while coverage still misses the R-027 target. Carry unresolved human-review, sourcing and release conditions forward with T035 and T057.
+## R-025 and R-170 development proof replay, 2026-12-02
+
+The development accuracy verdict is **fail**. The published backend at `2904cc38` ran all 792 combinations of 132 development profiles, three seeds and two simulator variants for eight simulated weeks. The command was `python -m evals.proof_quality` in fake mode, using isolated PostgreSQL databases and temporary SQLite state. The [aggregate receipt](../handoffs/2026-12-02-false-proven-development.json) records the exact seeds, inputs and per-seed counts. The 30 held-out profiles remain sealed.
+
+| Simulator | Seed | Live D019 false proofs / proofs | Engine 2 shadow false proofs / scored proofs |
+| --- | ---: | ---: | ---: |
+| sim-1 | 0 | 42/75 (56.0%) | 46/72 (63.9%) |
+| sim-1 | 1 | 40/79 (50.6%) | 46/75 (61.3%) |
+| sim-1 | 2 | 44/79 (55.7%) | 45/75 (60.0%) |
+| sim-1 | All three | 126/233 (54.1%) | 137/222 (61.7%) |
+| sim1b | 0 | 7/19 (36.8%) | 19/28 (67.9%) |
+| sim1b | 1 | 4/18 (22.2%) | 22/30 (73.3%) |
+| sim1b | 2 | 6/16 (37.5%) | 22/26 (84.6%) |
+| sim1b | All three | 17/53 (32.1%) | 63/84 (75.0%) |
+
+A proof is false when simulated mastery is below 0.80 immediately after the first proof-generating answer. The live rule drives the plan. The shadow rule observes the same ordered evidence and uses mean member truth for grouped units. The evaluation uses answers to gradable items issued at the start of each week and calls the production post-grade path. A synchronous control matched Engine 2’s persisted unit states after all 28 tested blocks. Shadow included 0 proofs whose grouped truth could not be scored.
+
+There were 0 blocked profile replays and 0 rejected plan writes. The final independent verifier flagged 53 stored plans against the advanced end-of-run clock. That check compares the most recent saved plan with the later projected state. The aggregate report exposes those findings separately. The check counts also use different denominators. Live D019 counts submitted diagnostics. The shadow count includes diagnostics with positive evidence weight.
+
+One development counterexample replayed twice. The live estimator proved a topic after nine distinct strong passes while simulated mastery was 0.714. The candidate initializes the live calibration without item-specific difficulty values. The proof result warrants reviewing that calibration and the exposure rule on development data before any held-out run.

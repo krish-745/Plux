@@ -24,3 +24,17 @@ updated: 2026-12-01
 - Fake mode works with no key. No model name in code; no outbound call but the provider.
 - The serialised tool list is at most 1,400 tokens (test).
 
+
+## Note from tech-pm, 2026-12-01
+
+Base is ready: `wbs/2.5-prototype-1-1` at d58d21c6 has the 132-student cohort, `experiments/prototype_2/` and tech-1's seed merge. Contract file: `docs/architecture/v2-contracts-2026-12-01.md` on that branch. Your routes are section 3.1 (`POST /api/plux/turn` as an event stream, voice pair for T053), proposed by tech-pm. Confirm or edit them in that file before W1 (18:30). `/api/professor/turn` stays until yours passes; you decide at that window whether the old route calls Plux or goes.
+
+## PRD v2 delivery check
+
+**Mount Plux and prove the guardrail path**
+
+**Rows:** R-010 R-012 R-040 R-041 R-042 R-121 R-126 R-193 R-236 R-237 R-256 R-257 R-258 R-259. **Owner:** tech-3 as recorded; tech-lead approves stream 6 seam and active spec.
+- Goal/boundary: use a single live tutor on a shared student record. Reuse legacy `/api/professor/turn`, Plux harness, and useful modules as the tech lead decides; `67c563f0` is proposed spec, not live behavior. Code authorizes tools, resolves paths and cited facts and handles unsupported inputs; model proposes or explains only.
+- Paths/base: `prototype/api/plux/*`, `professor/*`, `prompts/*`, `persona/*` at T054; T008/T051; synthetic learner data only. Preserve older route until ownership and cutover agree. Tech lead resolves `04c`/`04h`/`04i` precedence and agreed tool/lane list.
+- Check B→S→F: `python -m evals.plux` must invoke real port functions with scripted provider and real tool/ledger, not a stub agent. No unauthorized writes; 12 strict main tools; 34/36 tool-choice pass³ (approved live budget if required); 18/20 side replies with citation and same-beat resume; 20/20 abuse and 5/5 honest disclosure, distress not stored. Twenty graph path cases verified; no invented or unreviewed edge, radar 10/10 sourced actionable. Claim validator catches ≥95/100 planted, blocks ≤2% of 200 good and <2 ms/sentence; frontier ≤10 IDs, block 2 <1,500 tokens; persona ≤600 tokens with trace version and approved cache check. Force 429/hang: code-led fallback <12 s; F streams first sentence p50 <2 s and renders typed tool result on chosen UI. Test a legitimate citation with a wrong relationship and direct executor write with untrusted provenance.
+- Handoff: UX/Engineering. Active route, log schema, FAQ for UI, per-suite pass/fail/blocked; unblocks T058 and T082. Fallback wire code-tier port for synthetic cases without spend and mark live-only separately. Tech-3 reconciles T042 branch collision with tech-pm under team-ops; this packet doesn't rename it.
