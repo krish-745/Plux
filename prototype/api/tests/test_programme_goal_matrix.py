@@ -66,3 +66,17 @@ def test_onboarding_and_goal_switch_matrix(client, programme, scope, required, e
         if goal in {"GOAL_FINANCE", "GOAL_HIGHER_STUDIES", "GOAL_CIVIL_SERVICES"}:
             assert row["plan_mode"] == "guidance" and today["coverage"]["missing"]
             assert row["resources"] and all(link["url"].startswith("https://") for link in row["resources"])
+
+
+@pytest.mark.parametrize("goal", ["GOAL_DESIGNER", "GOAL_FOUNDER", "GOAL_GATE_CS", "GOAL_QUANT"])
+def test_mapped_goal_can_be_selected_directly_during_onboarding(client, goal, monkeypatch):
+    monkeypatch.delenv("GATE_DRAFT_FORMS_DIR", raising=False)
+    draft = _start(client, semester=4, programme=PROGRAMMES[1][0], goal=goal, claims={})
+    assert client.get(f"/api/onboarding/{draft}").raise_for_status().json()["next_step"] == "check"
+    assert client.post(f"/api/onboarding/{draft}/check/skip").status_code == 200
+    assert client.get(f"/api/onboarding/{draft}").raise_for_status().json()["next_step"] == "time"
+    out = _finish(client, draft)
+    sid = out["student_id"]
+    assert out["reveal"]["goal_id"] == goal
+    assert out["reveal"]["wanted_goal"] is None
+    assert world().profile(sid).goal_id == goal

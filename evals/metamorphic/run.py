@@ -36,7 +36,6 @@ DEFAULT_TEST_DB = "funda_test_lever"
 # engine goal id (0-target goals stay 0-target; data_analytics maps to GOAL_AI).
 EXTRA_GOAL_MAP: dict[str | None, str] = {
     "data_analytics": "GOAL_AI",
-    "quant": "GOAL_HIGHER_STUDIES",
     "undecided": "GOAL_DESIGNER",
     "robotics_hardware": "GOAL_HIGHER_STUDIES",
     "medical_pg": "GOAL_HIGHER_STUDIES",

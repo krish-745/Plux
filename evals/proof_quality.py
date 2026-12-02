@@ -175,6 +175,8 @@ def replay(w, engine2, sid, truth, seed, simulator, weeks):
         observer = FirstProofs(w.store)
         shadow = ShadowProofs(engine2, student)
         invalid = 0
+        # The cloned plan was issued at the source learner's clock.
+        issued_states = w.states(learner)
         with patch.object(w.store, "append_event", observer.record):
             for _ in range(weeks):
                 # As in e12, the answers for each week come from the plan issued at its start.
@@ -185,7 +187,12 @@ def replay(w, engine2, sid, truth, seed, simulator, weeks):
                         result = w.submit_block(learner, block["micro"], graded)
                         if observer.answers:
                             raise ValueError("The backend dropped simulated evidence")
-                        invalid += bool(result.get("invalid"))
+                        if result.get("invalid"):
+                            invalid += 1
+                        else:
+                            # Keep the state actually used for the accepted plan. Clock-only
+                            # advances and rejected replans can change the current beliefs.
+                            issued_states = w.store.planning_states(learner)
                         # A week-ending snapshot can conceal an intermediate proof. Feed each event to the
                         # shadow in persisted order, with truth as of that event rather than after the block.
                         for event, truth_at_answer in zip(observer.persisted, truth_after, strict=True):
@@ -194,7 +201,7 @@ def replay(w, engine2, sid, truth, seed, simulator, weeks):
                         observer.persisted.clear()
                 w.advance(learner, DAYS_PER_WEEK)
         _, plan = w.latest(learner)
-        violations = verify.verify_plan(plan, w.profile(learner), w.kg, w.states(learner), w.buddy.rules)
+        violations = verify.verify_plan(plan, w.profile(learner), w.kg, issued_states, w.buddy.rules)
         return {
             "arms": {"c": observer.result(), "d": shadow.result()},
             "invalid_plans": invalid, "final_verifier_violations": violations,

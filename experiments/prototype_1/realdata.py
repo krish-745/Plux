@@ -46,13 +46,15 @@ CLAIM_LEVEL = {
     "intermediate": 0.55,
     "advanced": 0.85,
 }  # midpoints of the generator's 0.35 / 0.70 cut-offs
-# harness goal type -> goal id. The last three are goals the product does not support; they get no topic map.
+# Harness goal type -> planner goal ID.
 TYPE_GOAL = {
     "sde": "GOAL_SDE",
     "ai_engineer": "GOAL_AI",
     "startup": "GOAL_FOUNDER",
     "product_role": "GOAL_FOUNDER",
     "designer": "GOAL_DESIGNER",
+    "quant": "GOAL_QUANT",
+    "gate_cs": "GOAL_GATE_CS",
     "higher_studies": "GOAL_HIGHER_STUDIES",
     "finance_consulting": "GOAL_FINANCE",
     "civil_services": "GOAL_CIVIL_SERVICES",
