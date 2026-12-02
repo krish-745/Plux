@@ -4,7 +4,7 @@
 
 export const TOOL_COPY = {
   check: {
-    loading: "Getting your check ready",
+    loading: "Getting your check ready…",
     kind: {
       placement: "Where you stand",
       prove_it: "Prove it",
@@ -12,7 +12,9 @@ export const TOOL_COPY = {
       test_out: "Test out",
     } as Record<string, string>,
     intro: (n: number, topic: string) =>
-      `${n === 1 ? "One question" : `${n} questions`} on ${topic}. Answer them in one go; you'll see how you did at the end.`,
+      n === 1
+        ? `1 question on ${topic}. Answer it and I'll show you how you did right after.`
+        : `${n} questions on ${topic}. Answer them in one go. I'll show you how you did at the end.`,
     start: "Start",
     of: (i: number, n: number) => `Question ${i} of ${n}`,
     next: "Next",
@@ -21,21 +23,21 @@ export const TOOL_COPY = {
     finish: (done: number, n: number) => `Finish (${done} of ${n} answered)`,
     grading: "Checking your answers…",
     score: (right: number, of: number) =>
-      right === of ? `All ${of} right.` : `${right} of ${of} right.`,
-    counted: (n: number) => (n === 0 ? "None of these could be marked, so nothing changed." : "Your plan now knows how this went."),
+      of === 1 ? (right === 1 ? "Got it right." : "Not this one.") : right === of ? `All ${of} right.` : `${right} of ${of} right.`,
+    counted: (n: number) => (n === 0 ? "I couldn't mark this check, so nothing changed." : "I've updated your progress."),
     unmarked: "Couldn't be marked",
     answer: "Answer",
     solution: "How it works",
     done: "Back to today",
     answeredAlready: "You've already answered this check.",
-    empty: "This check has no questions.",
+    empty: "I don't have any questions for this check.",
   },
   forget: {
     title: "Forget this?",
     yes: "Forget it",
     no: "Keep it",
     working: "Forgetting…",
-    done: "Forgotten. Out of every chat, summary and plan.",
+    done: "Removed from every chat, summary, and plan.",
     kept: "Kept.",
     gone: "That's already gone.",
     failed: "That didn't work. Try again.",
@@ -49,20 +51,20 @@ export const TOOL_COPY = {
     before: "Feeds this one",
     after: "Leans on this one",
     none: "Nothing here",
-    step2: "Two steps away",
+    step2: "2 steps away",
     more: (n: number) => `and ${n} more`,
-    hedge: "These links come from the syllabus and haven't been checked by a person yet.",
+    hedge: "These links come from the syllabus. No one has checked them yet.",
   },
   lesson: {
     card: "Lesson",
     open: "Open the lesson",
     level: { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" } as Record<string, string>,
     goal: "By the end",
-    steps: "The plan",
+    steps: "Steps",
     check: "To finish",
-    notBuilt: "The board lesson isn't ready yet. Plux will walk you through it in the chat for now.",
-    askInChat: "Teach me in the chat",
-    lost: "This lesson isn't open any more. Ask Plux to open it again.",
+    notBuilt: "This board lesson isn't ready yet. I'll walk you through it in chat for now.",
+    askInChat: "Teach me in chat",
+    lost: "This lesson isn't open any more. Ask me in chat to open it again.",
     backToday: "Back to today",
   },
   modality: {

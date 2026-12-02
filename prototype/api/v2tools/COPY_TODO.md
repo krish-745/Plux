@@ -1,5 +1,7 @@
 # Copy waiting for a pass
 
+Done 2026-12-02: AG Tool copy's pass (`docs/drafts/tool-copy.md`) is applied to `prototype/web/lib/tool-copy.ts`, all 12 changes, accepted by the human. The tables below show the first drafts.
+
 Every student-facing line on the LLM v2 tool screens is a first draft. An Antigravity tab reviews them the same way
 `docs/drafts/engine-copy.md` was done. The strings live in one file, `prototype/web/lib/tool-copy.ts`, under
 `TOOL_COPY.<group>.<key>`. A `{x}` in a line is filled in by code.
