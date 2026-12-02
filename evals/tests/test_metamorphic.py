@@ -6,6 +6,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -32,6 +33,41 @@ def test_relations_yaml_and_dev_discovery():
         assert ".heldout" not in path.parts
         assert "hidden" not in path.parts
         assert sid == path.stem
+
+
+
+def test_proof_replay_reports_submissions_before_eligible_offers_run_out(monkeypatch):
+    from prototype.api import grading, kg_read, views
+
+    topic = "prerequisite"
+    eligible = {f"quiz_{qid}__{topic}" for qid in ("q1", "q2")}
+    item_ids = [*sorted(eligible), f"quiz_practice_only__{topic}"]
+    plans = iter(
+        {"week": {"blocks": [{"micro": topic, "items": [{"id": item_id, "minutes": 1}]}]}}
+        for item_id in item_ids
+    )
+    submitted = []
+
+    def submit_block(_cid, _topic, answers):
+        submitted.extend(answer["item"]["id"] for answer in answers)
+        return {}
+
+    world = SimpleNamespace(
+        latest=lambda _cid: (1, next(plans)),
+        states=lambda _cid: {topic: SimpleNamespace(proficiency_demonstrated=False)},
+        submit_block=submit_block,
+    )
+    key = grading.parse_key("mcq", "A", ["Correct", "Incorrect"])
+    monkeypatch.setattr(meta, "_assessed_items", lambda _world, _topic: eligible)
+    monkeypatch.setattr(kg_read, "key_for", lambda _question: (key, {}))
+    monkeypatch.setattr(views, "answered_this_week", lambda _world, _cid: set())
+
+    replay = meta._prove_topic(world, "student", topic, max_answers=24)
+
+    assert not replay.demonstrated
+    assert submitted == item_ids[:2]
+    assert replay.submitted == len(submitted)
+    assert replay.outcome == "no proof-eligible quiz offered in the current block"
 
 
 def test_metamorphic_suite_on_one_dev_student(tmp_path: Path):
