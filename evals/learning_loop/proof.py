@@ -147,6 +147,21 @@ def _holds(week, topic):
     return {hold["micro"] for hold in week["held"] if topic in hold["waiting_on"]}
 
 
+def _released_dependents(week, topic, original_holds):
+    scheduled = {block["micro"] for block in week["blocks"]}
+    still_held = {hold["micro"]: hold["waiting_on"] for hold in week["held"]}
+    statuses = {
+        **dict.fromkeys(week["deferred"], "deferred"),
+        **dict.fromkeys(week["no_material"], "no_material"),
+        **dict.fromkeys(still_held, "held_by_other_prerequisite"),
+        **dict.fromkeys(scheduled, "scheduled"),
+    }
+    return [
+        {"skill": skill, "status": statuses.get(skill, "absent"), "waiting_on": still_held.get(skill, [])}
+        for skill in sorted(original_holds - _holds(week, topic))
+    ]
+
+
 def _plan_receipt(week, topic):
     minutes = Counter()
     scheduled = {}
@@ -284,6 +299,7 @@ def _replay(world, sid, topic, inventory, seen, baseline_holds, max_answers, *, 
         "rounds": rounds,
         "original_holds_cleared": sorted(baseline_holds - _holds(plan["week"], topic)),
         "original_holds_cleared_before_proof": sorted(cleared_before_proof),
+        "cleared_dependent_outcomes": _released_dependents(plan["week"], topic, baseline_holds),
         "original_dependents_scheduled": sorted(baseline_holds & {b["micro"] for b in plan["week"]["blocks"]}),
         "course_priority_moves": len(priority_moves),
     }

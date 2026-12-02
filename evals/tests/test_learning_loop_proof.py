@@ -7,7 +7,12 @@ from threading import local
 import pytest
 import yaml
 
-from evals.learning_loop.proof import compare_prerequisite, prerequisite_policy, replay_prerequisite
+from evals.learning_loop.proof import (
+    _released_dependents,
+    compare_prerequisite,
+    prerequisite_policy,
+    replay_prerequisite,
+)
 from evals.metamorphic import run as meta
 from experiments.prototype_1 import micro, settings
 from prototype.api import db, engine, grading, kg_read, llm
@@ -148,3 +153,22 @@ def test_candidate_replan_excludes_persisted_answer_hint_and_reveal(world):
     assert not paired["candidate"]["rounds"][0]["offered"][0]["rejections"]
     assert paired["candidate"]["submitted"] == 1
     assert len(world.store.events(sid)) == 1
+
+
+def test_released_dependents_report_their_actual_plan_disposition():
+    week = {
+        "blocks": [{"micro": "a"}],
+        "held": [
+            {"micro": "b", "waiting_on": ["other"]},
+            {"micro": "still_waiting", "waiting_on": ["target"]},
+        ],
+        "no_material": ["c"],
+        "deferred": ["d"],
+    }
+    assert _released_dependents(week, "target", {"a", "b", "c", "d", "e", "still_waiting"}) == [
+        {"skill": "a", "status": "scheduled", "waiting_on": []},
+        {"skill": "b", "status": "held_by_other_prerequisite", "waiting_on": ["other"]},
+        {"skill": "c", "status": "no_material", "waiting_on": []},
+        {"skill": "d", "status": "deferred", "waiting_on": []},
+        {"skill": "e", "status": "absent", "waiting_on": []},
+    ]

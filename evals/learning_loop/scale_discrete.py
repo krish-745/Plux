@@ -245,7 +245,7 @@ def _count_case(form: int, variant: int, nonce: int) -> tuple[str, str, list[tup
         stem = f"Let `A₁,…,A{k}` each be countable. What construction proves `A₁∪…∪A{k}` is countable, even when sets overlap?"
         ok = k in (2, 3, 4)
     else:
-        sets = (("ℕ", "P(ℕ)", "A"), ("the even integers", "P(2ℕ)", "x"), ("binary strings", "P({0,1}*)", "w"))
+        sets = (("ℕ", "P(ℕ)", "A"), ("the nonnegative even integers", "P(2ℕ)", "x"), ("binary strings", "P({0,1}*)", "w"))
         a, powerset, member = sets[variant]
         base = ("ℕ", "2ℕ", "{0,1}*")[variant]
         correct = f"Cantor's diagonal argument proves `{powerset}` is strictly larger than `{a}`; therefore an enumeration of `{powerset}` by `{a}` cannot be onto."
@@ -365,7 +365,7 @@ def _contradiction_case(form: int, variant: int, nonce: int) -> tuple[str, str, 
         correct = f"Assume `{claim}`. Then `{witness}` forces an impossibility, contradicting the assumption."
         wrong = [
             (f"Assume `{target}` and restate it without deriving anything.", "A contradiction proof starts by assuming the negation of the proposition to be proved."),
-            ("Assume both the proposition and its negation at the same time.", "The argument must use one explicit negated assumption and derive a contradiction from it."),
+            ("Assume both the proposition and its negation at the same time.", "A valid proof derives a contradiction from the negated claim together with established facts."),
             ("Show a related statement is true, then call that a contradiction.", "A contradiction must conflict with the assumed negation or an established fact."),
         ]
         solution = f"The proposition is `{target}`. Start from its negation `{claim}`; then use `{witness}` to reach a statement incompatible with the assumptions (for the largest-integer case, n+1 is larger; for parity, 2k=2m+1 equates even and odd; for √2, prime divisibility forces both numerator and denominator even)."

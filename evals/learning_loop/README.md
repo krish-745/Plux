@@ -198,38 +198,42 @@ python -m evals.learning_loop.bank_comparison --wave first --wave priority --wav
 python -m evals.learning_loop.transcripts --out /tmp/funda-transcript-intake.json
 ```
 
-The expanded wave adds 422 staged drafts across 45 skills. PostgreSQL constructed 395
-as proof-eligible quizzes and 27 as worked exercises. Each skill reached at least three
+The expanded wave adds 494 staged drafts across 51 skills. PostgreSQL constructed 463
+as proof-eligible quizzes and 31 as worked exercises. Each skill reached at least three
 eligible quizzes. The new drafts had no exact normalized stem collisions with the active
 release or with each other. Thirty-four variants whose differences were limited to labels
-or context wording were excluded from the systems export. This is a deterministic screening
-pass. The QB-02 release checks, source rights audit and transfer evaluation have separate bars.
+or context wording were excluded from the systems export. The scale wave alone reduced
+globally empty prerequisite pools from 1,247 to 1,212 of 1,733. The QB-02 release checks,
+source rights audit and transfer evaluation have separate bars.
 
-The new skills are existing curriculum topics. The batches use course definitions and
-graph-linked notes or past-paper IDs where available, with additional reference material for
-topics such as attention and feature selection. The stems use original scenarios. Coverage
-reports track eligibility against goal routes and prerequisite edges. A full provenance
-review of the active bank and its source maps is tracked with T041.
+[Source coverage for every scale-wave skill](fixtures/scale_sources.json) records the exact
+curriculum path and available graph route IDs. Thirty-eight skills have a directly linked note
+or past-paper item. The other 13 use supplemental references alongside the curriculum. The
+stems use original scenarios. A full provenance review of the active bank and its source maps
+is tracked with T041. The original 144-draft comparison arm retains three duplicate stems
+for reproducibility.
 
-| Same learner intake and replay cases | Shipped bank | 144 earlier drafts | 566 total drafts |
-| --- | ---: | ---: | ---: |
-| Profiles with a held skill behind an empty pool, of 132 | 93 | 76 | 23 |
-| Held-topic–empty-pool pairs | 1,524 | 829 | 162 |
-| Reached proof and passed the first due review, of 62 | 0 | 30 | 32 |
-| Original holds cleared | 0 | 263 | 339 |
-| Cleared topics scheduled in the immediate proof replan | 0 | 1 | 1 |
+| Same learner intake and replay cases | Shipped bank | 144 earlier drafts | 566 total drafts | 638 total drafts |
+| --- | ---: | ---: | ---: | ---: |
+| Profiles with a held skill behind an empty pool, of 132 | 93 | 76 | 23 | 12 |
+| Held-topic–empty-pool pairs | 1,524 | 829 | 162 | 12 |
+| Reached proof and passed the first due review, of 62 | 0 | 30 | 32 | 32 |
+| Original holds cleared | 0 | 263 | 339 | 339 |
+| Cleared topics scheduled in the immediate proof replan | 0 | 1 | 1 | 2 |
 
-The comparison uses the same prerequisite for each learner in all three arms and holds the
-prerequisite and review policies fixed. Sixty-eight guidance/outside-mode cases plus two
-weekly profiles without a held prerequisite are counted in intake. The 62 replays used
-perfect answers to measure reachability. They had zero state loss on goal change and zero
-reported verifier violations. A different target selection used in earlier runs answers a
-different question, so compare proof across the columns here.
+The two expanded runs used the same 62 learner, prerequisite and goal-switch cases and
+fixed prerequisite and review policies. The full wave covers every one of the 60 skills in
+the original shallow-pool queue. All 12 remaining empty-pool pairs in the synthetic cohort
+involve MIPS branches and procedures. In the full run, 264 of the 339 cleared holds still
+had another prerequisite, 73 were deferred, and two were scheduled. Sixty-eight
+guidance/outside-mode cases plus two weekly profiles without a held prerequisite are
+counted in intake. The 62 replays used perfect answers to measure reachability. They had
+zero state loss on goal change and zero reported verifier violations.
 
 The separate transcript lane loaded all 31 visible records with their actual registration,
 including all nine AI & Data Science fixtures. The planner saved 23 verified weeks, seven for
 AI & Data Science, and stopped on eight rule or offering conflicts. The shipped bank left all
-23 saved plans with at least one empty prerequisite pool. With all 566 drafts staged, 15 of the
+23 saved plans with at least one empty prerequisite pool. With all 638 drafts staged, 15 of the
 23 had such a hold. Registration conflicts and study budget results were identical. The fixture
 summaries lack item IDs and answers, so this lane verifies intake and week plans. It never
 turns transcript summaries into proof. The receipt preserves reported vs effective registration,

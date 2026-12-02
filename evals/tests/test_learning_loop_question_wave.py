@@ -1,6 +1,9 @@
 """The first candidate wave must reach real planner quiz pools through tests edges."""
 
+import json
 import os
+from functools import cache
+from pathlib import Path
 
 import pytest
 
@@ -84,3 +87,38 @@ def test_draft_memory_items_support_due_review_after_pool_exhaustion(tmp_path, m
         assert review["retained_proof_in_perfect_answer_replay"]
         assert review["after"]["budget_minutes"] == before["snapshots"]["after_budget_change"]["budget_minutes"]
         assert not review["after"]["violations"]
+
+
+def test_scale_wave_has_traceable_curriculum_and_supporting_sources():
+    root = Path(__file__).resolve().parents[2]
+    manifest = json.loads((root / "evals/learning_loop/fixtures/scale_sources.json").read_text())
+    skills = {
+        tag["skill"]
+        for rows in generate_wave(wave="scale").values()
+        for item in rows
+        for tag in item["tests"]
+    }
+    assert set(manifest) == skills
+
+    def ids(node):
+        if isinstance(node, dict):
+            if "id" in node:
+                yield node["id"]
+            for value in node.values():
+                yield from ids(value)
+        elif isinstance(node, list):
+            for item in node:
+                yield from ids(item)
+
+    @cache
+    def inventory(path):
+        return set(ids(json.loads((root / path).read_text())))
+
+    for skill, row in manifest.items():
+        assert skill in inventory(row["curriculum"]["path"])
+        assert row["evidence"]
+        for source in row["evidence"]:
+            if source["kind"] == "reference":
+                assert source["url"].startswith("https://") and source["section"]
+            else:
+                assert source["id"] in inventory(source["path"])

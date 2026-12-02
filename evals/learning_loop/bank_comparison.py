@@ -91,6 +91,7 @@ def _replay_summary(results: dict[str, dict]) -> dict:
         "cleared_topics_scheduled_after_proof", "fresh_return_review_passed", "lost_proof_on_goal_switch",
         "journeys_with_verifier_violations",
     ), 0))
+    dependent_outcomes = Counter()
     for row in results.values():
         counts["attempted"] += 1
         if "error" in row:
@@ -101,6 +102,9 @@ def _replay_summary(results: dict[str, dict]) -> dict:
         cleared = set(snapshots["initial"]["held_on_topic"]) - set(snapshots["after_proof"]["held_on_topic"])
         counts["cleared_any_initial_hold"] += bool(cleared)
         counts["initial_holds_cleared"] += len(cleared)
+        dependent_outcomes.update(
+            entry["status"] for entry in row["prerequisite_policy"]["cleared_dependent_outcomes"]
+        )
         scheduled = set(row["prerequisite_policy"]["original_dependents_scheduled"])
         counts["cleared_topics_scheduled_after_proof"] += len(cleared & scheduled)
         counts["fresh_return_review_passed"] += bool(
@@ -108,7 +112,7 @@ def _replay_summary(results: dict[str, dict]) -> dict:
         )
         counts["lost_proof_on_goal_switch"] += bool(row["lost_proven_on_goal_change"])
         counts["journeys_with_verifier_violations"] += any(snap["violations"] for snap in snapshots.values())
-    return dict(counts)
+    return {**counts, "cleared_dependent_outcomes": dict(sorted(dependent_outcomes.items()))}
 
 
 def _staged_arm(groups, students, cases, *, include_transcripts, progress):

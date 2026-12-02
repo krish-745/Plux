@@ -22,13 +22,26 @@ def generate_wave(seed: int = 0, *, wave: str = "first") -> dict[str, list[dict]
     """Generate a studied set of skill pools in graph ownership order."""
     if wave == "scale":
         from evals.learning_loop import (
-            scale_math, scale_mechanics, scale_ml, scale_next_ml, scale_next_physics, scale_next_systems, scale_systems,
+            scale_discrete,
+            scale_math,
+            scale_mechanics,
+            scale_ml,
+            scale_next_ml,
+            scale_next_physics,
+            scale_next_systems,
+            scale_systems,
         )
 
         groups: dict[str, list[dict]] = {}
         for generator in (
-            scale_math.generate, scale_ml.generate, scale_next_ml.generate, scale_next_physics.generate,
-            scale_mechanics.generate_by_graph, scale_next_systems.generate_by_graph, scale_systems.generate_distinct_cases,
+            scale_discrete.generate,
+            scale_math.generate,
+            scale_mechanics.generate_by_graph,
+            scale_ml.generate,
+            scale_next_ml.generate,
+            scale_next_physics.generate,
+            scale_next_systems.generate_by_graph,
+            scale_systems.generate_distinct_cases,
         ):
             for graph, rows in generator(seed).items():
                 groups.setdefault(graph, []).extend(rows)
