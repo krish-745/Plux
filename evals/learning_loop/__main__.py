@@ -152,6 +152,11 @@ def summary(receipt: dict) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    args_in = sys.argv[1:] if argv is None else argv
+    if args_in[:1] == ["held-prereqs"]:
+        from evals.learning_loop import held_prereqs
+
+        return held_prereqs.main(args_in[1:])
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("replay",))
     parser.add_argument("--mode", choices=MODES, help="Defaults to comparison with a reference, otherwise v37-membership")

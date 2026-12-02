@@ -165,7 +165,15 @@ def learner_replay(**_) -> dict:
     return {"status": "PASS", "summary": parsed.summary()}
 
 
+def bank_key_leak(**_) -> dict:
+    """Share of MCQ keys recoverable from the options alone. Reads KEY_LEAK_RELEASE (manifest) and KEY_LEAK_SEED_DIR."""
+    from evals.bank_quality.key_leak import run
+
+    return run()
+
+
 SUITES = {
+    "bank_key_leak": bank_key_leak,
     "invariants": invariants,
     "metamorphic": metamorphic,
     "learner_replay": learner_replay,
