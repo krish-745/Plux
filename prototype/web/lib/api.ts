@@ -491,6 +491,7 @@ export type StreamEvent =
   | { event: "sentence"; data: { n: number; text: string; say?: string; say_refs?: string[] } }
   | { event: "focus"; data: { kind: string; id: string } }
   | { event: "confirm"; data: { pending_id: number; readback_ref: string; strict: boolean; expires_at: string } }
+  | { event: "show"; data: Record<string, unknown> } // a card a tool put on screen (PRD v2 04c §3); the dock renders it from final.actions
   | { event: "final"; data: Turn }
 
 export type ConvRow = {

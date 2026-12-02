@@ -55,15 +55,21 @@ def test_optional_fields_are_nullable_and_nulls_are_dropped(client):
     assert "error" not in out
 
 
-def test_at_most_twelve_tools_within_1400_tokens():
+# 04c §3 / 04h §3 said 12 tools and 1,400 tokens [untested]. Raised 2026-12-02 at the human's request, to register all
+# twelve PRD tools next to the prototype's own (main lane: 15 typed, 17 spoken). The live eval is to show whether tool
+# choice suffers; the PRD and the product lead get the change noted (docs/drafts/llm-v2-tool-set.md).
+MAX_TOOLS, MAX_TOOL_TOKENS = 17, 2600
+
+
+def test_the_tool_list_stays_within_the_raised_caps():
     import litellm
 
     from prototype.api import tools
 
     for speech in (False, True):
         defs = tools.openai_tools(speech=speech)
-        assert len(defs) <= 12
-        assert litellm.token_counter(model="gpt-4o", text=json.dumps(defs)) <= 1400  # 04h §3, the serialised list
+        assert len(defs) <= MAX_TOOLS
+        assert litellm.token_counter(model="gpt-4o", text=json.dumps(defs)) <= MAX_TOOL_TOKENS
 
 
 def test_every_error_has_a_code_and_words(client):

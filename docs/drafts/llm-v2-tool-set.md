@@ -1,6 +1,8 @@
 # Which tools Plux sees: a decision for the product lead
 
-Written 2026-12-02 by Claude-A (tech-3's session) for the product lead. Nothing here is decided yet.
+Written 2026-12-02 by Claude-A (tech-3's session) for the product lead.
+
+**Update, same day.** At the human's request all six built tools are now registered, and the caps were raised to 17 tools and 2,600 tokens (option 1 below). Typed turns now see 15 tools (2,352 tokens), voice turns 17 (2,585). Each tool is offered only on its 04c §3 lanes. The live eval will show whether tool choice suffers. What's left for you: confirm the raised caps in `04c` §3 and `04h` §3, or ask for option 2 or 3 instead. The rest of this note is the original analysis.
 
 ## The short version
 

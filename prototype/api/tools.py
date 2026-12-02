@@ -14,6 +14,7 @@ Each definition keeps MCP's shape (name, description, JSON Schema input), so an 
 
 from __future__ import annotations
 
+import functools
 import json
 import logging
 import re
@@ -154,16 +155,56 @@ def strict_schema(schema: dict) -> dict:
     return {**schema, "properties": out, "required": list(props), "additionalProperties": False}
 
 
-def openai_tools(speech: bool = False, untrusted: bool = False) -> list[dict]:
+# PRD v2 04c §3 lanes for the tools defined here; the registered modules carry their own LANES. The prototype runs
+# "main" (and "side" in an aside); "talk" is offered for when that lane exists.
+OUR_LANES = {"search_notes": ("main", "side", "talk"), "recall": ("main", "side", "talk"),
+             "remember": ("main", "side", "talk")}
+DEFAULT_LANES = ("main", "talk")
+OUR_STATUS = {"search_notes": "Reading course notes", "recall": "Looking back", "remember": "Noting that",
+              "check_change": "Checking your plan", "propose_change": "Checking your plan", "look_up": "Looking it up",
+              "show": "Opening that", "list_open": "Checking your screen", "request_decision": "Getting your yes",
+              "explain_path": "Tracing the path"}
+
+
+@functools.lru_cache(maxsize=1)
+def registry() -> dict[str, dict]:
+    """The PRD tools built as their own modules (registered 2026-12-02 at the human's request): Claude-B's
+    v2tools and the engine tab's start_check. Each: {tool, lanes, on_untrusted, status, run(ctx, args)}."""
+    from prototype.api import checks
+    from prototype.api.v2tools import forget, open_lesson, show_cards, start_modality, update_profile
+
+    reg = {m.TOOL["name"]: {"tool": m.TOOL, "lanes": tuple(m.LANES), "on_untrusted": bool(m.ON_UNTRUSTED),
+                            "status": m.STATUS, "run": m.run}
+           for m in (forget, update_profile, show_cards, open_lesson, start_modality)}
+    # start_check: main only (04c §3); on a flagged turn too, since it writes only a check session, no evidence
+    reg[checks.TOOL["name"]] = {"tool": checks.TOOL, "lanes": ("main",), "on_untrusted": True,
+                                "status": "Picking questions", "run": checks.run}
+    return reg
+
+
+def status_line(name: str) -> str | None:
+    """The words the dock shows while a tool runs (copy.ts holds the same lines, keyed tool_<name>)."""
+    r = registry().get(name)
+    return r["status"] if r else OUR_STATUS.get(name)
+
+
+def _fn(name: str, description: str, parameters: dict) -> dict:
+    return {"type": "function", "function": {"name": name, "description": description,
+                                             "parameters": strict_schema(parameters), "strict": True}}
+
+
+def openai_tools(speech: bool = False, untrusted: bool = False, lane: str = "main") -> list[dict]:
     """The definitions in the provider's function format, byte-stable and sorted (they head the cached prefix), in
-    strict mode. Speech turns get a second, equally stable list with the two voice tools. An untrusted turn gets the
-    same list without the tools that act for the student."""
+    strict mode, for one lane. Speech turns add the two voice tools. An untrusted turn drops the tools that act for
+    the student (LOCKED_WHEN_UNTRUSTED, and registered tools whose ON_UNTRUSTED is false)."""
     defs = SPEECH_DEFINITIONS if speech else DEFINITIONS
-    if untrusted:
-        defs = [d for d in defs if d["name"] not in LOCKED_WHEN_UNTRUSTED]
-    return [{"type": "function", "function": {"name": d["name"], "description": d["description"],
-                                              "parameters": strict_schema(d["input_schema"]), "strict": True}}
-            for d in defs]
+    out = [_fn(d["name"], d["description"], d["input_schema"]) for d in defs
+           if lane in OUR_LANES.get(d["name"], DEFAULT_LANES) and not (untrusted and d["name"] in LOCKED_WHEN_UNTRUSTED)]
+    for name, r in registry().items():
+        if lane in r["lanes"] and not (untrusted and not r["on_untrusted"]):
+            t = r["tool"]
+            out.append(_fn(name, t["description"], t.get("parameters") or t.get("input_schema") or {}))
+    return sorted(out, key=lambda d: d["function"]["name"])
 
 
 # Step 10 (04c §3): every error is a result in one shape, {error: code, detail: words}.
@@ -196,6 +237,14 @@ def _timed(ctx: "Ctx", name: str, args: dict) -> Any:
     import contextvars
     import threading
 
+    reg = registry().get(name)
+    if reg is not None:  # registered tools stage or offer, so they run untimed like the other write tools
+        out = reg["run"](ctx, args)
+        # start_check answers a bad request as {none: "unsupported", why}; 04c §3 keeps {none: reason} for "no
+        # questions" and wants errors as {error, detail}, so an error code under `none` becomes one
+        if isinstance(out, dict) and out.get("none") in CODES and "error" not in out:
+            return {"error": out["none"], "detail": out.get("why") or out["none"]}
+        return out
     if name not in TIMED:
         return getattr(_Impl, name)(ctx, **args)
     box: dict[str, Any] = {}
@@ -237,6 +286,9 @@ class Ctx:
     focused: dict | None = None
     voice: dict | None = None  # a pending decision request_decision made
     available: list = field(default_factory=list)  # Part 9 §9.3: the moves the screen declared, checked
+    lane: str = "main"  # PRD v2 04c §2: main here; an aside is "side"
+    page: dict = field(default_factory=dict)  # the validated page, for the registered tools that read it
+    draft_id: str | None = None  # the onboarding draft (update_profile), from the onboarding thread
     concerns: list = field(default_factory=list)  # LLM v2 step 7: what the proposed change costs, said first
     choice: dict | None = None  # LLM v2 step 6: the one clarifying question ask_choice asked this turn
     staged: list = field(default_factory=list)  # LLM v2 step 5: (tool name, write) run once, when the turn commits
@@ -245,6 +297,16 @@ class Ctx:
 
 def allowed(name: str, ctx: Ctx) -> str | None:
     """None if the call may run, else why not (an error the model can read)."""
+    reg = registry().get(name)
+    if reg is not None:  # a registered PRD tool: its lanes, its untrusted rule; update_profile is for onboarding
+        lane = "side" if ctx.aside else (ctx.lane or "main")
+        if lane not in reg["lanes"]:
+            return f"there is no tool called {name} in this lane"
+        if ctx.untrusted and not reg["on_untrusted"]:
+            return "not available on this turn: it carries pasted text or notes that read like instructions"
+        if ctx.thread and ctx.thread.get("kind") == "onboarding" and name != "update_profile":
+            return "not available during onboarding: only reading tools work here"
+        return None
     tier = TIER.get(name)
     if name in ("list_open", "request_decision") and ctx.modality != "speech":
         tier = None

@@ -847,7 +847,9 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
     ctx = tools.Ctx(w=w, sid=t.sid, thread=t.thread, turn_key=t.client_turn_id, untrusted=t.untrusted,
                     aside=t.mode == "aside", origin="student_request" if t.intent == "plan_request" else "professor",
                     request_text=t.text, modality=t.modality, focused=t.voice_focus,
-                    available=list(t.page.get("available") or []))
+                    available=list(t.page.get("available") or []), lane="side" if t.mode == "aside" else "main",
+                    page=dict(t.page or {}),
+                    draft_id=(t.thread or {}).get("surface_key") if (t.thread or {}).get("kind") == "onboarding" else None)
     msgs, about = context.assemble(w, t.thread, message=t.text, page=page.for_model(w, t.sid, t.page),
                                    facts=_facts_for(w, t, facts), instruction=_instr(t, LOOP_INSTRUCTION), call_type="turn",
                                    focus=_focus(w, t))
@@ -897,8 +899,12 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
             else:
                 if c["name"] != "ask_choice":  # step 10: one status line per tool while it runs (the card is the
                     yield ("status", f"tool_{c['name']}")  # ask_choice line)
+                before = len(ctx.actions)
                 res = tools.run(ctx, c["name"], c["arguments"])
                 calls_made += 1
+                for a in ctx.actions[before:]:  # PRD v2 04c §3: a card a tool put on screen goes out as a show event
+                    if a.get("type") == "show" or a.get("type") == "forget_memory":
+                        yield ("show", a)
             msgs.append({"role": "tool", "tool_call_id": c["id"], "content": json.dumps(res, default=str)[:6000]})
         if ctx.ended:
             break

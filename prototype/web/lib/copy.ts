@@ -55,6 +55,13 @@ export const COPY = {
       tool_list_open: "Checking your screen…",
       tool_request_decision: "Getting your yes…",
       tool_explain_path: "Tracing the path…",
+      // PRD v2 tools registered 2026-12-02 (the modules' STATUS lines, from AG-4's draft)
+      tool_forget: "Forgetting that…",
+      tool_update_profile: "Saving that…",
+      tool_show_cards: "Pulling your cards…",
+      tool_open_lesson: "Opening the lesson…",
+      tool_start_modality: "Setting it up…",
+      tool_start_check: "Picking questions…",
     } as Record<string, string>,
     slashHint: "/btw asks a side question. /new starts a new chat. /compact summarises. /remember keeps a fact.",
     cantAnswer: "I couldn't answer that just now.",
