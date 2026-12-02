@@ -2,7 +2,10 @@
 
 The plan follows the transcript in two places, kept apart on purpose. The solver picks the courses.
 A study layer then splits each term's weekly minutes across them. All numbers sit in one file,
-`transcript_config.py`, and nowhere else in planner code. Scores are 0 to 1 (grade points / 10).
+`transcript_config.py`. Scores are 0 to 1 (grade points / 10).
+
+The grade bands, pacing values, and CGPA headroom thresholds below are planner code
+constants. Published institute requirements come from the academic rules layer.
 
 ## What each field feeds
 

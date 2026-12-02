@@ -1,6 +1,9 @@
-"""The one place the transcript rules keep their numbers (T043). Nothing else in planner code may hold a
-CGPA, grade or credit constant; `test_no_cgpa_or_credit_constant_outside_the_config_row` enforces it.
-Scores are 0 to 1 (grade points / 10), as in the evidence table. Each row is explained in TRANSCRIPT_RULES.md.
+"""T043 planner code constants for transcript pacing and CGPA headroom.
+
+Published institute requirements come from the academic rules layer. The transcript
+constants are centralized here, as checked by
+`test_no_cgpa_or_credit_constant_outside_the_config_row`. Scores are normalized
+to 0–1 (grade points / 10). See TRANSCRIPT_RULES.md for each constant's role.
 """
 
 from __future__ import annotations
