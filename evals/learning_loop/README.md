@@ -242,6 +242,20 @@ therefore produced zero additional scheduled topics under the protected allocati
 Run `evals/tests/test_learning_loop_continuation.py` against disposable PostgreSQL to
 reproduce the comparison.
 
+C structs accounted for 236 second-prerequisite holds across 24 learners in the full
+comparison. Three high-impact cases used the same saved plan after proving programming
+paradigms. The first-proof plan scheduled zero of 39 tracked dependents. The stock second
+check scheduled 19, and the fresh-item selection scheduled 20. The active routine gate
+opened after three answers in both arms. Stock hit an untrusted, ungradable item after
+four answers and reached second proof in none of the three cases. Fresh-item selection
+reached second proof in all three after nine answers each.
+
+The saved plans stayed within the unchanged weekly caps with no verifier violations.
+The replay estimates 61 answer minutes for both proofs with fresh-item selection. Each
+replan uses the full weekly cap, so cumulative effort and competition from due reviews
+remain untested. Run `evals/tests/test_learning_loop_prerequisite_sequence.py` against
+disposable PostgreSQL to reproduce the paired cases.
+
 ### Transcript intake
 
 The separate transcript lane loaded all 31 visible records with their actual registration,
