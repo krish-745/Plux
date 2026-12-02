@@ -99,6 +99,7 @@ def manifest(version):
     counts, gates, bands = {}, defaultdict(Counter), {}
     machine = set()
     goals = []
+    common_tests = {}
     g3_evidence = Counter(
         legacy_receipts_matching_historical_bank=0, prompt_bound_receipts=0, rejected_or_unmatched_receipts=0,
     )
@@ -144,6 +145,11 @@ def manifest(version):
         for e in edges:
             if e["type"] == "tests" and e["src"] in machine:
                 tests[e["dst"]].add(e["src"])
+        if g == "common":
+            common_tests = tests
+        elif g in ("cs", "me", "econ"):
+            for skill, ids in common_tests.items():
+                tests[skill].update(ids)
         for goal in sorted(r["id"] for r in read(g, "kg_goals")):
             units = sorted({e["dst"] for e in edges if e["type"] == "needs" and e["src"] == goal})
             ready = sum(len(tests[u]) >= 3 for u in units)

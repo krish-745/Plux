@@ -87,19 +87,18 @@ def held_generated_ids():
     return set(_json(HELD_GENERATED_ITEMS).get("ids", []))
 
 
-def bank_items(graph=None):
-    """Generated questions (bank/SPEC.md: code writes the stem and computes the key) of the families that belong to the
-    requested graph (the active graph by default). Each is checked against the bank contract."""
+def bank_items(graph=None, *, include_common=False):
+    """Return validated generated questions owned by the requested graph (the active graph by default)."""
     if not BANK.is_dir():
         return []
     sys.path.insert(0, str(HERE.parent))
-    from bank.common import check_item, graph_of, is_noncs_quick_family, item_graph
+    from bank.common import check_item, graph_of, is_quick_family, item_graph
     graph = graph or GRAPH
     held = held_generated_ids()
     items, errors = [], []
     for path in sorted(BANK.glob("*.jsonl")):
-        mixed = is_noncs_quick_family(path.stem)
-        if not mixed and graph_of(path.stem) != graph:
+        routed = is_quick_family(path.stem)
+        if not routed and graph_of(path.stem) != graph:
             continue
         for line in path.read_text(encoding="utf-8").splitlines():
             if not line:
@@ -107,7 +106,7 @@ def bank_items(graph=None):
             item = json.loads(line)
             if item.get("id") in held:
                 continue
-            if mixed:
+            if routed:
                 if item.get("family") != path.stem:
                     errors.append(f"{item.get('id')}: family does not match {path.name}")
                     continue
@@ -116,7 +115,7 @@ def bank_items(graph=None):
                 except ValueError as exc:
                     errors.append(f"{item.get('id')}: {exc}")
                     continue
-                if owner != graph:
+                if owner != graph and not (include_common and owner == "common"):
                     continue
             errors.extend(f"{item.get('id')}: {e}" for e in check_item(item))
             items.append(item)
@@ -223,7 +222,8 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
                 progs[c].add(p["program_id"])
     qtext, ntext, answers = _text("questions"), _text("notes"), _text("answers")
     ntext.update(bank_notes()[2])
-    bank = bank_items()
+    # The raw CS build includes common; load() filters rows already loaded there.
+    bank = bank_items(include_common=GRAPH == "cs")
     hint = hints()
     # generated items carry their raw score on the same 4-part rubric as the model ratings, so they rank on one scale
     diff = frozen_ranks({**ratings(), **{it["id"]: it["difficulty_raw"] for it in bank}})

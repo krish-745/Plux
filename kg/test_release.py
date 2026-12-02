@@ -31,6 +31,32 @@ def test_tiers_follow_the_gates():
     assert all(0 <= x["share"] <= 1 for x in m["go_no_go"]["goals"])
 
 
+def test_goal_coverage_counts_questions_owned_by_common(tmp_path, monkeypatch):
+    for graph in ("common", "cs", "design"):
+        (tmp_path / graph).mkdir()
+    common_questions = [
+        {"id": f"q{i}", "source": "generated", "format": "numeric", "question_text": "q", "stem_id": None}
+        for i in range(3)
+    ]
+    tables = {
+        ("common", "kg_questions"): common_questions,
+        ("common", "kg_edges"): [{"type": "tests", "src": q["id"], "dst": "shared"} for q in common_questions],
+        ("cs", "kg_goals"): [{"id": "cs_goal"}],
+        ("cs", "kg_edges"): [{"type": "needs", "src": "cs_goal", "dst": "shared", "w": 1}],
+        ("design", "kg_goals"): [{"id": "design_goal"}],
+        ("design", "kg_edges"): [{"type": "needs", "src": "design_goal", "dst": "shared", "w": 1}],
+    }
+    monkeypatch.setattr(release, "SEED", tmp_path)
+    monkeypatch.setattr(release, "read", lambda graph, table: tables.get((graph, table), []))
+    monkeypatch.setattr(release, "judge", lambda graph: (
+        (q, [], True, False, "machine-checked") for q in tables.get((graph, "kg_questions"), [])
+    ))
+    goals = release.manifest(1)["go_no_go"]["goals"]
+    assert {goal["goal"]: goal["units_with_3_machine_checked"] for goal in goals} == {
+        "cs_goal": 1, "design_goal": 0,
+    }
+
+
 def test_disputed_keys_are_listed_in_the_manifest_and_stamped_as_unservable():
     from unittest.mock import MagicMock
 

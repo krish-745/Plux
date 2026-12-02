@@ -36,13 +36,20 @@ def is_noncs_quick_family(family: str) -> bool:
     return bool(re.fullmatch(r"quick_noncs_c[0-9]{2}", family or ""))
 
 
+def is_quick_family(family: str) -> bool:
+    return (family or "").startswith("quick_")
+
+
 def item_graph(item: dict) -> str:
-    """Keep legacy families together and route the non-CS quick checks by their leaf targets."""
+    """Quick checks for shared leaves belong to common, including older CS families."""
     family = item.get("family")
-    if not is_noncs_quick_family(family):
+    if not is_quick_family(family):
         return graph_of(family)
     skills = {test.get("skill") for test in item.get("tests") or []}
-    # A shared-only item keeps the existing CS packaging path.
+    if skills and skills <= leaf_skills("common"):
+        return "common"
+    if not is_noncs_quick_family(family):
+        return graph_of(family)
     if skills and skills <= leaf_skills("cs"):
         return "cs"
     owners = [graph for graph in ("me", "econ", "founder", "design") if skills <= leaf_skills(graph)]

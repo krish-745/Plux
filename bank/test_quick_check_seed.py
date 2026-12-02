@@ -7,10 +7,10 @@ from bank.scripts.quick_check_seed import seed_rows
 from kg import load_pg
 
 
-def numeric_item(skill):
+def numeric_item(skill, family="quick_noncs_c00"):
     return {
-        "id": f"g_quick_noncs_c00_{skill}",
-        "family": "quick_noncs_c00",
+        "id": f"g_{family}_{skill}",
+        "family": family,
         "format": "numeric",
         "question_text": "A prototype has two tablet screens and one desktop screen. How many screens does it have?",
         "answer": "3",
@@ -26,7 +26,7 @@ def numeric_item(skill):
 
 def test_mixed_quick_family_routes_and_packages_each_item(tmp_path, monkeypatch):
     targets = {
-        "cs": "normal_shear_stress",
+        "common": "normal_shear_stress",
         "design": "des_interactive_prototypes",
         "founder": "fnd_market_segmentation",
     }
@@ -46,8 +46,21 @@ def test_mixed_quick_family_routes_and_packages_each_item(tmp_path, monkeypatch)
         assert all(len(table) == 1 for table in rows.values())
         assert rows["kg_nodes"][0]["graph"] == graph
         assert rows["kg_edges"] == [{"src": item["id"], "dst": targets[graph], "type": "tests", "w": 1}]
-    for graph in ("common", "me", "econ"):
+    for graph in ("cs", "me", "econ"):
         assert load_pg.bank_items(graph) == []
+
+
+def test_legacy_quick_check_on_shared_leaf_routes_to_common(tmp_path, monkeypatch):
+    shared = numeric_item("normal_shear_stress", "quick_v42_c00")
+    cs = numeric_item("page_replacement", "quick_v42_c00")
+    (tmp_path / "quick_v42_c00.jsonl").write_text(
+        "".join(json.dumps(item) + "\n" for item in (shared, cs)), encoding="utf-8"
+    )
+    monkeypatch.setattr(load_pg, "BANK", tmp_path)
+
+    assert load_pg.bank_items("common") == [shared]
+    assert load_pg.bank_items("cs") == [cs]
+    assert load_pg.bank_items("cs", include_common=True) == [shared, cs]
 
 
 def test_mixed_quick_item_rejects_cross_graph_targets():
