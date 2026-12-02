@@ -2,6 +2,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from bank.common import check_item
 from bank.families.quick_v42_c15.gen import CASES, generate
 
 
@@ -11,6 +12,7 @@ def test_numeric_items_match_independent_checks_and_production_shape():
     assert len({item["question_text"] for item in items}) == len(items)
     assert all(item["format"] == "numeric" for item in items)
     assert all(item["tolerance"] == 0 for item in items)
+    assert all(not check_item(item) for item in items)
     assert all(item["key_receipt"]["value"] == str(case[3]) == str(case[4])
                for item, case in zip(items, CASES, strict=True))
     counts = Counter(item["tests"][0]["skill"] for item in items)

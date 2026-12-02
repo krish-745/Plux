@@ -1,13 +1,9 @@
 """Numeric quick checks for selected bank v42 chunk 15 units."""
 
-import json
-from pathlib import Path
-
+from bank.common import PARTS, write_items
 from bank.families.quick_check import numeric_key
 
 FAMILY = "quick_v42_c15"
-ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / "bank" / "out" / f"{FAMILY}.jsonl"
 
 # Each tuple is (skill, stem, worked computation, key, independent key).
 CASES = [
@@ -46,6 +42,7 @@ def generate():
         if key != checked:
             raise ValueError(f"independent check mismatch in case {i}: {key} != {checked}")
         answer = numeric_key(key)
+        parts = dict(zip(PARTS, (2, 1, 1, 2), strict=True))
         items.append({
             "id": f"g_{FAMILY}_{skill}_{i:02d}", "family": FAMILY,
             "question_text": stem, "source_kind": "generated", "needs_figure": False,
@@ -54,12 +51,11 @@ def generate():
             "solution": f"{work} The result is {key}.",
             "hint": dict(zip(("nudge", "step"), HINTS[skill], strict=True)),
             "tests": [{"skill": skill, "w": 1.0}],
-            "difficulty_parts": {"recall": 2, "setup": 2, "execution": 1, "verification": 1},
-            "difficulty_raw": 6, "format": "numeric", "answer": answer,
+            "difficulty_parts": parts,
+            "difficulty_raw": sum(parts.values()), "format": "numeric", "answer": answer,
             "answer_value": float(answer), "tolerance": 0,
         })
     return items
 
 if __name__ == "__main__":
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("".join(json.dumps(item, ensure_ascii=False, sort_keys=True) + "\n" for item in generate()))
+    write_items(FAMILY, generate())
