@@ -27,3 +27,5 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T088 (kept for history, marked superseded).
+
+**Note 2026-12-03 (tech-pm):** Part a is on `wbs/2.11-egress-and-pin`. Needs: (1) **tech lead**: bind address for the API port 8001 (`prototype/compose.yaml:85`) and web 3000 (`:113`), both on all interfaces now. This is part of Done-when. (2) **tech-3**: LiteLLM's `token_counter` fetches `openaipublic.blob.core.windows.net` on a cold cache (an outside host, PS §5). Set `TIKTOKEN_CACHE_DIR` and bake the encodings into the prototype image (Dockerfile, stream 7), plus an empty `LITELLM_TELEMETRY_GROUPS`. A strict xfail in `test_egress_modes.py` turns red once fixed; drop it then. (3) **tech-3**: root `Dockerfile`/`pyproject.toml` still say `litellm>=1.40` unhashed. Confirm the judged image is the prototype one.

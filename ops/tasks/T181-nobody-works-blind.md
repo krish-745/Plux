@@ -24,3 +24,5 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T013 (kept for history, marked superseded).
+
+**Note 2026-12-03 (tech-pm):** Refresh rule (tech-pm, to save tokens): at a window, refresh `ops/branches.md` and regenerate the T161 feed only if the base SHA moved since the last refresh (`git rev-parse origin/wbs/6.4-unified-backend` vs the SHA in the file). Otherwise skip.

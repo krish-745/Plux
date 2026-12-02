@@ -26,3 +26,5 @@ updated: 2026-12-02
 **Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
 
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/4.4-learning-loop-review`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Note 2026-12-03 (tech-pm):** Reminder for the **product lead** and tech-1: the roughly 500 learning-loop question drafts are still unreviewed. They stay out of the bank until people review them (Merge-7), and T110 can't close the learning-loop decision until then.
