@@ -110,7 +110,7 @@ messaged by an agent. Existing task ids (T0xx in `ops/tasks/`) are kept where a 
 | B-2d.4 | Context blocks 6 (recalled past chat on "earlier / you said") and 7 (extra context by question type) | `context.py` | B-2a.8 | Tests: refer-back adds dated turns; Learn adds notes and past misses |
 | B-2d.5 | Plan and "why" answers can cite notes (R7) | `plux/`, `retrieval_port.py` | B-2b.2 | A why-answer shows a source |
 | B-2d.6 | Session goal: code proposes from the next plan step, model adjusts, validator checks | `context.py`, `plux/validate.py` | B-2a.6 | Test: a goal pointing outside the plan is refused |
-| B-2d.7 | **Tool rounds by measurement (Loop-1):** run the eval turns (behaviour, journey, Adobe eight, plan changes) on the real model with the ceiling raised for the run only; record model calls, tool calls, repeats, time and cost per turn; then set the ceiling and decide on a time budget and repeat guard. Key spend capped at $3, inside N4 | `prototype/api/professor.py`, `evals/tool_rounds/` | B-1.6 | A table per turn kind (mean, p95, max, loops, time, cost) and a §6 row with the number |
+| B-2d.7 | **Done 3 Dec (DECISIONS §6 Loop-2): 4 calls stay.** **Tool rounds by measurement (Loop-1):** run the eval turns (behaviour, journey, Adobe eight, plan changes) on the real model with the ceiling raised for the run only; record model calls, tool calls, repeats, time and cost per turn; then set the ceiling and decide on a time budget and repeat guard. Key spend capped at $3, inside N4 | `prototype/api/professor.py`, `evals/tool_rounds/` | B-1.6 | A table per turn kind (mean, p95, max, loops, time, cost) and a §6 row with the number |
 
 **2e. Evals and integration (tech-pm)**
 
