@@ -353,3 +353,25 @@ The tech lead set a 1.2 GB budget for speech in and out together. Research this 
 - **Why q4.** The q8 turbo is 1,085 MB, which leaves no room for the voice. q4f16 (564 MB) needs WebGPU, and our workers run on WASM (CPU).
 - **What changed.** `STT_MODELS` entries carry a dtype, sent to the worker in the load message. `models.ts` picks each model's ONNX files by dtype. The older models and Kokoro q8 stay in the image as `.env` switches, and the code defaults are unchanged.
 - **Risks to measure.** Turbo's encoder is about 5x small.en's compute, and small.en already took about 1.2 s per segment. Kokoro fp32 on WASM is likely slower than q8, which already ran at 1.13x real time (§5.16). The fallback is `.env`: `SPEECH_STT=whisper_small_en` or `SPEECH_KOKORO_DTYPE=q8`, then `docker compose up -d`.
+
+**Measured on 2026-12-02** (Apple M4, Chrome, `explain.wav`, model already loaded; Whisper encodes a full 30 s window, so the cost per ask hardly depends on how long the student spoke):
+
+| Model | Device | Per ask | Transcript |
+| --- | --- | --- | --- |
+| Whisper small.en q8 | CPU (WASM) | 3.1–3.7 s | "…with the **called** stack" |
+| Whisper turbo q4 | CPU (WASM) | 18.3–19.5 s | right |
+| Whisper turbo q4 | WebGPU | 6.6–7.9 s | right |
+| Whisper turbo q4f16 (not in the image) | WebGPU | 5.6–6.9 s | right |
+| Whisper small.en q8 | WebGPU | 37 s | garbage, a loop of random words: q8 is not safe on WebGPU |
+
+In the app, the first ask took 19–24 s from release to transcript.
+
+| Kokoro, one 6.8 s sentence, CPU (WASM) | Load | Time to make it ÷ time to play it |
+| --- | --- | --- |
+| q8 | 9.7 s | 0.98–1.21 |
+| fp32 | 14.0 s | 0.50–0.53 |
+
+So fp32 is about twice as fast as q8 on CPU, at the cost of a longer first load. Turbo on CPU is too slow for a live conversation on this machine, and a student laptop will be slower still.
+
+- **Image sizes after the change:** web 3.5 GB, api 1.3 GB, pgvector 0.67 GB, adminer 0.17 GB. That's about 5.6 GB, over the PS's 5 GB limit.
+- **Caching:** a real Chrome profile cached all 1,088 MB (11.8 GB quota).
