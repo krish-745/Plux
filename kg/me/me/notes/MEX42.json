@@ -1,0 +1,767 @@
+[
+ {
+  "id": "n_mex42_0311fd_16c8e0dd",
+  "course_id": "MEX42",
+  "from_source": "src_0311fdb85900",
+  "title": "Steering, cornering, and vehicle rollover tutorial sheet",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "steady_cornering_understeer",
+    "w": 0.4
+   },
+   {
+    "skill": "quasi_static_rollover_suspended",
+    "w": 0.3
+   },
+   {
+    "skill": "ackermann_steering_geometry",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_0ae05d_f9cb14ef",
+  "course_id": "MEX42",
+  "from_source": "src_0ae05de4e8b1",
+  "title": "Tutorial solutions on transmissibility, flywheel, and quarter-car",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "quarter_car_suspension_model",
+    "w": 0.5
+   },
+   {
+    "skill": "vibration_isolation_transmissibility",
+    "w": 0.3
+   },
+   {
+    "skill": "road_input_base_excitation",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_12f02a_b168baff",
+  "course_id": "MEX42",
+  "from_source": "src_12f02aa04b8d",
+  "title": "Rollover threshold analysis and roll stiffness problems",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "quasi_static_rollover_suspended",
+    "w": 0.6
+   },
+   {
+    "skill": "quasi_static_rollover_rigid",
+    "w": 0.2
+   },
+   {
+    "skill": "active_suspension_control",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_162cff_2af4c0fb",
+  "course_id": "MEX42",
+  "from_source": "src_162cff76cac5",
+  "title": "Chassis types, suspension types, and ride excitations",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "suspension_types_solid_independent",
+    "w": 0.6
+   },
+   {
+    "skill": "road_input_base_excitation",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_3079c1_0b504052",
+  "course_id": "MEX42",
+  "from_source": "src_3079c182bc7a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "tire_lateral_force_slip_angle",
+    "w": 0.5
+   },
+   {
+    "skill": "roll_center_analysis",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_31be05_c088b5b8",
+  "course_id": "MEX42",
+  "from_source": "src_31be052c9db5",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "aero_drag_force",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_38bc64_91a067f2",
+  "course_id": "MEX42",
+  "from_source": "src_38bc64df518d",
+  "title": "Braking performance, wheel lockup, and brake distribution tutorial",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "braking_wheel_lock_traction_limit",
+    "w": 0.5
+   },
+   {
+    "skill": "braking_constant_deceleration",
+    "w": 0.25
+   },
+   {
+    "skill": "braking_wind_resistance_deceleration",
+    "w": 0.25
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_391bb3_6f760322",
+  "course_id": "MEX42",
+  "from_source": "src_391bb316d03c",
+  "title": "MATLAB plot of steering angle versus squared velocity",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "steady_cornering_understeer",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_526cb7_90b65c5f",
+  "course_id": "MEX42",
+  "from_source": "src_526cb788d2c2",
+  "title": "MATLAB plot of steering angle versus velocity",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "steady_cornering_understeer",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_52a315_9eceae69",
+  "course_id": "MEX42",
+  "from_source": "src_52a3150254c5",
+  "title": "Bicycle handling model, understeer gradient, and steering dynamics",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "steady_cornering_understeer",
+    "w": 0.7
+   },
+   {
+    "skill": "steering_system_model",
+    "w": 0.2
+   },
+   {
+    "skill": "tire_lateral_force_slip_angle",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_5c6431_04ead0e6",
+  "course_id": "MEX42",
+  "from_source": "src_5c64314f5b22",
+  "title": "Four-wheel steering minimum turning radius problem",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ackermann_steering_geometry",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_5cd394_025750a4",
+  "course_id": "MEX42",
+  "from_source": "src_5cd3943d5b57",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "vehicle_coordinate_systems",
+    "w": 0.5
+   },
+   {
+    "skill": "quasi_static_rollover_suspended",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_63c3cd_b05560c2",
+  "course_id": "MEX42",
+  "from_source": "src_63c3cd6379b4",
+  "title": "MATLAB step response for single-DOF suspension model",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "road_input_base_excitation",
+    "w": 0.5
+   },
+   {
+    "skill": "vibration_isolation_transmissibility",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_63fb69_8cb6297b",
+  "course_id": "MEX42",
+  "from_source": "src_63fb698b2112",
+  "title": "Rollover causes, static stability factor, and tilt table",
+  "pages": [
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "quasi_static_rollover_rigid",
+    "w": 0.8
+   },
+   {
+    "skill": "tripping_rollover_standards",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_63fb69_a6f73cc8",
+  "course_id": "MEX42",
+  "from_source": "src_63fb698b2112",
+  "title": "Steering systems, low-speed Ackermann, and high-speed cornering",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "ackermann_steering_geometry",
+    "w": 0.4
+   },
+   {
+    "skill": "steady_cornering_understeer",
+    "w": 0.4
+   },
+   {
+    "skill": "steering_system_model",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_63fb69_c1c27e11",
+  "course_id": "MEX42",
+  "from_source": "src_63fb698b2112",
+  "title": "Understeer gradient derivation and rollover tire deflection",
+  "pages": [
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "steady_cornering_understeer",
+    "w": 0.6
+   },
+   {
+    "skill": "quasi_static_rollover_rigid",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_63fb69_d3f34bcd",
+  "course_id": "MEX42",
+  "from_source": "src_63fb698b2112",
+  "title": "Comparing TTR, SSF, side pull ratio, and RSC",
+  "pages": [
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "tripping_rollover_standards",
+    "w": 0.5
+   },
+   {
+    "skill": "quasi_static_rollover_suspended",
+    "w": 0.3
+   },
+   {
+    "skill": "quasi_static_rollover_rigid",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_69f938_6d2991ac",
+  "course_id": "MEX42",
+  "from_source": "src_69f938b8c504",
+  "title": "MATLAB calculation of understeer gradient and frequency",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "steady_cornering_understeer",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_6e5b69_43d76647",
+  "course_id": "MEX42",
+  "from_source": "src_6e5b692f7ef7",
+  "title": "MATLAB step response of lateral bicycle model",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "steady_cornering_understeer",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_7ca7a4_12c4785e",
+  "course_id": "MEX42",
+  "from_source": "src_7ca7a40a41e8",
+  "title": "Integrated handling, 4WS control, and standards tutorial",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "steady_cornering_understeer",
+    "w": 0.4
+   },
+   {
+    "skill": "steering_system_model",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_95858b_ce501adb",
+  "course_id": "MEX42",
+  "from_source": "src_95858b0de829",
+  "title": "Vehicle aerodynamic forces, moments, spoilers, and crosswinds",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "aero_drag_force",
+    "w": 0.4
+   },
+   {
+    "skill": "aero_drag_coefficient_frontal_area",
+    "w": 0.2
+   },
+   {
+    "skill": "vehicle_coordinate_systems",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_98281f_43c49a0f",
+  "course_id": "MEX42",
+  "from_source": "src_98281f48ae9b",
+  "title": "MATLAB quarter-car step and Bode response",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "quarter_car_suspension_model",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_9e3063_6ab8a06e",
+  "course_id": "MEX42",
+  "from_source": "src_9e3063074b4b",
+  "title": "MATLAB plot of yaw velocity gain versus speed",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "steady_cornering_understeer",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_c503ec_e092bfa0",
+  "course_id": "MEX42",
+  "from_source": "src_c503ec07f193",
+  "title": "Tire models, friction circle, and aerodynamics tutorial",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "tire_longitudinal_force_slip",
+    "w": 0.4
+   },
+   {
+    "skill": "tire_lateral_force_slip_angle",
+    "w": 0.3
+   },
+   {
+    "skill": "aero_drag_force",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_dca8ed_6dbfb6d3",
+  "course_id": "MEX42",
+  "from_source": "src_dca8ed36d753",
+  "title": "Rolling resistance and longitudinal slip in tires",
+  "pages": [
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "tire_longitudinal_force_slip",
+    "w": 0.6
+   },
+   {
+    "skill": "tire_construction_terminology",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_dca8ed_fb425a4e",
+  "course_id": "MEX42",
+  "from_source": "src_dca8ed36d753",
+  "title": "Tire construction, size notation, and wheel alignment angles",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "tire_construction_terminology",
+    "w": 0.8
+   },
+   {
+    "skill": "vehicle_coordinate_systems",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_dca8ed_fb4e633b",
+  "course_id": "MEX42",
+  "from_source": "src_dca8ed36d753",
+  "title": "Tire braking slip, cornering stiffness, and camber thrust",
+  "pages": [
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "tire_lateral_force_slip_angle",
+    "w": 0.5
+   },
+   {
+    "skill": "tire_longitudinal_force_slip",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex42_ee1fe9_6ba5f776",
+  "course_id": "MEX42",
+  "from_source": "src_ee1fe9dad925",
+  "title": "Suspension, quarter-car model, and ride vibration tutorial",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "quarter_car_suspension_model",
+    "w": 0.4
+   },
+   {
+    "skill": "road_input_base_excitation",
+    "w": 0.3
+   },
+   {
+    "skill": "vibration_isolation_transmissibility",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

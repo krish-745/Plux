@@ -997,5 +997,125 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_csx11_03db7b_a6b2929a",
+  "course_id": "CSX11",
+  "from_source": "src_03db7be51479",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "dfa",
+    "w": 0.5
+   },
+   {
+    "skill": "regular_expressions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_1f9663_900f63e7",
+  "course_id": "CSX11",
+  "from_source": "src_1f9663882dd5",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "regular_grammars",
+    "w": 0.5
+   },
+   {
+    "skill": "pumping_lemma_cfl",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_474522_fe5842da",
+  "course_id": "CSX11",
+  "from_source": "src_4745228aac33",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "chomsky_hierarchy",
+    "w": 0.5
+   },
+   {
+    "skill": "dfa",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_60dc14_a8c6938e",
+  "course_id": "CSX11",
+  "from_source": "src_60dc1483d85c",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "dfa",
+    "w": 0.5
+   },
+   {
+    "skill": "regular_expressions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_958c46_4f93d0dd",
+  "course_id": "CSX11",
+  "from_source": "src_958c4645150d",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "dfa",
+    "w": 0.5
+   },
+   {
+    "skill": "regular_expressions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

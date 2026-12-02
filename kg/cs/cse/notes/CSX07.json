@@ -8247,5 +8247,161 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_csx07_264584_f0793cd5",
+  "course_id": "CSX07",
+  "from_source": "src_26458487b007",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "hamming_code",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_495b27_1d8cfc3b",
+  "course_id": "CSX07",
+  "from_source": "src_495b273e2817",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "counters",
+    "w": 0.5
+   },
+   {
+    "skill": "addressing_modes",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_695a74_d7c7435b",
+  "course_id": "CSX07",
+  "from_source": "src_695a74fa68af",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cpu_performance_power",
+    "w": 0.5
+   },
+   {
+    "skill": "signed_number_representation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_94b8f7_77e69491",
+  "course_id": "CSX07",
+  "from_source": "src_94b8f795104d",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "counters",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_d79923_cc1f1fc0",
+  "course_id": "CSX07",
+  "from_source": "src_d7992377a7c7",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "espresso_heuristic",
+    "w": 0.5
+   },
+   {
+    "skill": "quine_mccluskey",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_debdee_83b0134e",
+  "course_id": "CSX07",
+  "from_source": "src_debdeea6ad99",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "comparators",
+    "w": 0.5
+   },
+   {
+    "skill": "cache_memory",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_fb0e5c_e756033b",
+  "course_id": "CSX07",
+  "from_source": "src_fb0e5c7920b1",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "quine_mccluskey",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

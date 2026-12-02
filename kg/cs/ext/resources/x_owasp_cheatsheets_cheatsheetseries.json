@@ -2369,6 +2369,29 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_7e298e2905c7",
+   "title": "XSS Filter Evasion Cheat Sheet",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/XSS_Filter_Evasion_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7e298e2905c7",
+   "covers": [
+    {
+     "skill": "x_web_security_xss",
+     "w": 0.8
+    },
+    {
+     "skill": "web_vulnerabilities",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

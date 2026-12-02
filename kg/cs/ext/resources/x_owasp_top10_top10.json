@@ -228,6 +228,63 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_3739748e2cb7",
+   "title": "A08 2025 Software or Data Integrity Failures",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/OWASP/Top10/blob/3a31f35346c3f4e90f350395124382fa53af2afe/2025/docs/en/A08_2025-Software_or_Data_Integrity_Failures.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3739748e2cb7",
+   "covers": [
+    {
+     "skill": "x_owasp_top_10",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4108c04991e",
+   "title": "A03 2025 Software Supply Chain Failures",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/OWASP/Top10/blob/3a31f35346c3f4e90f350395124382fa53af2afe/2025/docs/en/A03_2025-Software_Supply_Chain_Failures.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d4108c04991e",
+   "covers": [
+    {
+     "skill": "x_owasp_top_10",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2b2f572b43e",
+   "title": "A06 2025 Insecure Design",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/OWASP/Top10/blob/3a31f35346c3f4e90f350395124382fa53af2afe/2025/docs/en/A06_2025-Insecure_Design.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e2b2f572b43e",
+   "covers": [
+    {
+     "skill": "x_owasp_top_10",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

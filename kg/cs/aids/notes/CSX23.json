@@ -3980,5 +3980,305 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_csx23_077ced_1f498dae",
+  "course_id": "CSX23",
+  "from_source": "src_077ced35e2e6",
+  "title": "E X E C U T I O",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "spelling_correction",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_077ced_62e4fbb4",
+  "course_id": "CSX23",
+  "from_source": "src_077ced35e2e6",
+  "title": "E X E C U T I O",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "spelling_correction",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_077ced_9288b7cb",
+  "course_id": "CSX23",
+  "from_source": "src_077ced35e2e6",
+  "title": "0 1 2 3 4 5 6 7",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "machine_translation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1da6d4_066abe20",
+  "course_id": "CSX23",
+  "from_source": "src_1da6d474acf3",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "contextual_embeddings",
+    "w": 0.5
+   },
+   {
+    "skill": "glove",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_25c107_d6f3a20a",
+  "course_id": "CSX23",
+  "from_source": "src_25c10782b12f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "machine_translation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_649f99_acaf90bb",
+  "course_id": "CSX23",
+  "from_source": "src_649f997c8b2a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pos_tagging",
+    "w": 0.25
+   },
+   {
+    "skill": "text_summarization",
+    "w": 0.25
+   },
+   {
+    "skill": "x_vanishing_gradients",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_953306_c80418bf",
+  "course_id": "CSX23",
+  "from_source": "src_953306783991",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "text_summarization",
+    "w": 0.5
+   },
+   {
+    "skill": "machine_translation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_9ac377_fc880542",
+  "course_id": "CSX23",
+  "from_source": "src_9ac37732a4b2",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "machine_translation",
+    "w": 0.5
+   },
+   {
+    "skill": "sentiment_analysis",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_b39412_bce35595",
+  "course_id": "CSX23",
+  "from_source": "src_b3941292deed",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "contextual_embeddings",
+    "w": 0.5
+   },
+   {
+    "skill": "self_attention",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_b6f8b9_d6fcc6a3",
+  "course_id": "CSX23",
+  "from_source": "src_b6f8b9c85099",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pos_tagging",
+    "w": 0.5
+   },
+   {
+    "skill": "constituency_parsing",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_c05449_582d9a24",
+  "course_id": "CSX23",
+  "from_source": "src_c054498bae92",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "contextual_embeddings",
+    "w": 0.5
+   },
+   {
+    "skill": "self_attention",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_c05449_8a6acb5c",
+  "course_id": "CSX23",
+  "from_source": "src_c054498bae92",
+  "title": "y is the set of training outputs (labels)y(1),y(2),...,y(m)",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ngram_language_models",
+    "w": 0.5
+   },
+   {
+    "skill": "machine_translation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_de044a_d73ddad4",
+  "course_id": "CSX23",
+  "from_source": "src_de044a87711e",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "machine_translation",
+    "w": 0.5
+   },
+   {
+    "skill": "question_answering",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

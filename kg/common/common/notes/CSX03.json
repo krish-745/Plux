@@ -11631,5 +11631,609 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_csx03_031f91_75cf1a4c",
+  "course_id": "CSX03",
+  "from_source": "src_031f913a1aef",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.5
+   },
+   {
+    "skill": "doubly_linked_list",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_06cbf1_c9f292db",
+  "course_id": "CSX03",
+  "from_source": "src_06cbf1a26305",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.5
+   },
+   {
+    "skill": "singly_linked_list",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_12cb13_9a68d281",
+  "course_id": "CSX03",
+  "from_source": "src_12cb130bf08a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "recursion_with_explicit_stack",
+    "w": 0.5
+   },
+   {
+    "skill": "recursion_tracing",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_1f6737_8c65a1a2",
+  "course_id": "CSX03",
+  "from_source": "src_1f67377d89c3",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "deque",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_22c3af_dfe84bea",
+  "course_id": "CSX03",
+  "from_source": "src_22c3af1fba4d",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 0.5
+   },
+   {
+    "skill": "singly_linked_list",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_248507_aeaf396f",
+  "course_id": "CSX03",
+  "from_source": "src_248507818bd0",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "tree_terminology",
+    "w": 0.5
+   },
+   {
+    "skill": "tree_from_traversals",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_54e2bc_0bff7935",
+  "course_id": "CSX03",
+  "from_source": "src_54e2bc4d4bcc",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_615ae0_208a4ac3",
+  "course_id": "CSX03",
+  "from_source": "src_615ae01604ac",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "binary_search",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_6235d6_31db0878",
+  "course_id": "CSX03",
+  "from_source": "src_6235d6baec0f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "queue_operations",
+    "w": 0.5
+   },
+   {
+    "skill": "binary_heap",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_6cddbc_6a886da8",
+  "course_id": "CSX03",
+  "from_source": "src_6cddbcb2e1ab",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "adjacency_list",
+    "w": 0.5
+   },
+   {
+    "skill": "adjacency_matrix",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_743836_f873f6b2",
+  "course_id": "CSX03",
+  "from_source": "src_743836ce9c54",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.5
+   },
+   {
+    "skill": "doubly_linked_list",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_8a5b6e_cebcb6fa",
+  "course_id": "CSX03",
+  "from_source": "src_8a5b6e125c4f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "big_o",
+    "w": 0.5
+   },
+   {
+    "skill": "space_complexity",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_8e6969_20e88a77",
+  "course_id": "CSX03",
+  "from_source": "src_8e6969aaefac",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "avl_insert_delete",
+    "w": 0.5
+   },
+   {
+    "skill": "sort_properties",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_8f9b93_607d791e",
+  "course_id": "CSX03",
+  "from_source": "src_8f9b936122f9",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "inorder_traversal",
+    "w": 0.5
+   },
+   {
+    "skill": "postorder_traversal",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_96e370_1ca4571c",
+  "course_id": "CSX03",
+  "from_source": "src_96e3704b245f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "space_complexity",
+    "w": 0.5
+   },
+   {
+    "skill": "heap_sort",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_9d620c_deffc23a",
+  "course_id": "CSX03",
+  "from_source": "src_9d620c2d841a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "binary_search",
+    "w": 0.5
+   },
+   {
+    "skill": "linear_search",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_a02b23_c18e7429",
+  "course_id": "CSX03",
+  "from_source": "src_a02b23ca6203",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 0.5
+   },
+   {
+    "skill": "binary_tree_representation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_abf34c_6bc1650c",
+  "course_id": "CSX03",
+  "from_source": "src_abf34c8e8ac1",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "bfs",
+    "w": 0.5
+   },
+   {
+    "skill": "b_trees",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_b5a94a_0a183598",
+  "course_id": "CSX03",
+  "from_source": "src_b5a94a99c3f7",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "array_vs_linked_list",
+    "w": 0.5
+   },
+   {
+    "skill": "circular_linked_list",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_bb3b21_1b20eeff",
+  "course_id": "CSX03",
+  "from_source": "src_bb3b211c5a26",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "big_o",
+    "w": 0.5
+   },
+   {
+    "skill": "big_omega",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_bd16a4_c5fe83b2",
+  "course_id": "CSX03",
+  "from_source": "src_bd16a436a032",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "space_complexity",
+    "w": 0.5
+   },
+   {
+    "skill": "queue_operations",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_c6f1b1_2fcae3aa",
+  "course_id": "CSX03",
+  "from_source": "src_c6f1b1385217",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "inorder_traversal",
+    "w": 0.5
+   },
+   {
+    "skill": "binary_search",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_d4a537_a15f1198",
+  "course_id": "CSX03",
+  "from_source": "src_d4a53762962c",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "space_complexity",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e73722_a912be8f",
+  "course_id": "CSX03",
+  "from_source": "src_e73722b82180",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "b_trees",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e8c796_dda321bd",
+  "course_id": "CSX03",
+  "from_source": "src_e8c796510a5e",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "step_counting",
+    "w": 0.5
+   },
+   {
+    "skill": "recursion_with_explicit_stack",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_eb8722_ea6d6e60",
+  "course_id": "CSX03",
+  "from_source": "src_eb872217acff",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "inorder_traversal",
+    "w": 0.5
+   },
+   {
+    "skill": "binary_search",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

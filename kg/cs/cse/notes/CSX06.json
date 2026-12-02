@@ -13433,5 +13433,461 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_csx06_126a1c_912d66c5",
+  "course_id": "CSX06",
+  "from_source": "src_126a1cc56170",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "linear_search",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_2ef251_5a7f2c00",
+  "course_id": "CSX06",
+  "from_source": "src_2ef251322711",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "binary_search",
+    "w": 0.5
+   },
+   {
+    "skill": "linear_search",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_3bad2a_ee802e25",
+  "course_id": "CSX06",
+  "from_source": "src_3bad2abad93e",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "master_theorem",
+    "w": 0.5
+   },
+   {
+    "skill": "bloom_filter",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_41c2d9_d19db550",
+  "course_id": "CSX06",
+  "from_source": "src_41c2d981f18c",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.5
+   },
+   {
+    "skill": "doubly_linked_list",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_43e66e_7009540d",
+  "course_id": "CSX06",
+  "from_source": "src_43e66e56deec",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "branch_and_bound",
+    "w": 0.5
+   },
+   {
+    "skill": "hamiltonian_cycle",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_589ac9_0c69c37b",
+  "course_id": "CSX06",
+  "from_source": "src_589ac9e53736",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "insertion_sort",
+    "w": 0.5
+   },
+   {
+    "skill": "merge_sort",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_599ea5_62a760e1",
+  "course_id": "CSX06",
+  "from_source": "src_599ea5ed9574",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "hamiltonian_cycle",
+    "w": 0.5
+   },
+   {
+    "skill": "vertex_cover",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_87e2ee_2bbaff5d",
+  "course_id": "CSX06",
+  "from_source": "src_87e2eecbb835",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "activity_selection",
+    "w": 0.5
+   },
+   {
+    "skill": "assembly_line_scheduling",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_9988f3_10ce1cfc",
+  "course_id": "CSX06",
+  "from_source": "src_9988f3b23a40",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "bellman_ford",
+    "w": 0.5
+   },
+   {
+    "skill": "dijkstra",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_9f07d1_66bd51f5",
+  "course_id": "CSX06",
+  "from_source": "src_9f07d1211a51",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "master_theorem",
+    "w": 0.5
+   },
+   {
+    "skill": "recursion_tree_method",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_ae632e_9e2f217c",
+  "course_id": "CSX06",
+  "from_source": "src_ae632e69a365",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "big_o",
+    "w": 0.5
+   },
+   {
+    "skill": "big_omega",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_b29021_c4f447dd",
+  "course_id": "CSX06",
+  "from_source": "src_b290213b52b4",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "matrix_chain_multiplication",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_c1f044_4765579d",
+  "course_id": "CSX06",
+  "from_source": "src_c1f044b92a89",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "insertion_sort",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_c1f044_d544c47c",
+  "course_id": "CSX06",
+  "from_source": "src_c1f044b92a89",
+  "title": "Move elements of arr[0..i-1], that are greater than",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "loop_invariants",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_c33295_c24186ab",
+  "course_id": "CSX06",
+  "from_source": "src_c33295a57fdd",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "master_theorem",
+    "w": 0.5
+   },
+   {
+    "skill": "binary_search",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_d488a3_1785b5d2",
+  "course_id": "CSX06",
+  "from_source": "src_d488a3f63156",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "recursion_tree_method",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_dc34f8_c350abb3",
+  "course_id": "CSX06",
+  "from_source": "src_dc34f837fe3c",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "hamiltonian_cycle",
+    "w": 0.5
+   },
+   {
+    "skill": "n_queens",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_e6a6c0_47d30504",
+  "course_id": "CSX06",
+  "from_source": "src_e6a6c0658772",
+  "title": "Move elements of arr[0..i-1], that are greater than",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "insertion_sort",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_e6a6c0_ed61b648",
+  "course_id": "CSX06",
+  "from_source": "src_e6a6c0658772",
+  "title": "one position ahead of their current position",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "big_o",
+    "w": 0.5
+   },
+   {
+    "skill": "big_omega",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx06_f5bab0_ec328779",
+  "course_id": "CSX06",
+  "from_source": "src_f5bab0942cf0",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "disjoint_set_union",
+    "w": 0.5
+   },
+   {
+    "skill": "graph_colouring",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

@@ -2386,5 +2386,29 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_csx44_4afdc7_a2db903d",
+  "course_id": "CSX44",
+  "from_source": "src_4afdc7434638",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_history",
+    "w": 0.5
+   },
+   {
+    "skill": "merkle_trees",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

@@ -3051,5 +3051,173 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_csx22_23651f_53665053",
+  "course_id": "CSX22",
+  "from_source": "src_23651f0efd97",
+  "title": "C++ main driver invoking Flex yylex",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "lex_flex",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3f450c_d29b872d",
+  "course_id": "CSX22",
+  "from_source": "src_3f450ccb4295",
+  "title": "Recursive-descent calculator supporting variables and assignments",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "recursive_descent",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_52d3ce_6d6c7a47",
+  "course_id": "CSX22",
+  "from_source": "src_52d3ce4f1034",
+  "title": "Recursive-descent parser for arithmetic expressions",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "recursive_descent",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b6736_f3181edf",
+  "course_id": "CSX22",
+  "from_source": "src_6b6736a1ecd7",
+  "title": "Flex lexer specification for SQLScriptX language",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "lex_flex",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_91981f_ebb3adaa",
+  "course_id": "CSX22",
+  "from_source": "src_91981f41bfc1",
+  "title": "Flex lexer with regex definitions and statistics",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "lex_flex",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_d377c6_4c606aee",
+  "course_id": "CSX22",
+  "from_source": "src_d377c69f0f4d",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "retargetable_codegen",
+    "w": 0.5
+   },
+   {
+    "skill": "lexer_from_automata",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_d38f3c_a21f438a",
+  "course_id": "CSX22",
+  "from_source": "src_d38f3c103cd7",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "recursive_descent",
+    "w": 0.5
+   },
+   {
+    "skill": "shift_reduce",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_d3b53c_8682bc08",
+  "course_id": "CSX22",
+  "from_source": "src_d3b53c4ed9c9",
+  "title": "Flex lexer specification with nested comments",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "lex_flex",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

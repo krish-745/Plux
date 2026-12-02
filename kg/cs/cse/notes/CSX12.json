@@ -1733,5 +1733,117 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_csx12_1d9a3e_753ccc27",
+  "course_id": "CSX12",
+  "from_source": "src_1d9a3e1253f9",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "er_to_relational",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_439169_5249b60c",
+  "course_id": "CSX12",
+  "from_source": "src_439169dd9fb1",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "er_to_relational",
+    "w": 0.5
+   },
+   {
+    "skill": "integrity_constraints",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_46fad8_1d58dac7",
+  "course_id": "CSX12",
+  "from_source": "src_46fad8bd2e2f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "relational_algebra",
+    "w": 0.5
+   },
+   {
+    "skill": "relational_calculus",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_bed116_0b31d3f9",
+  "course_id": "CSX12",
+  "from_source": "src_bed11688f218",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "relational_algebra",
+    "w": 0.5
+   },
+   {
+    "skill": "sql_views",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_bfc41c_892929c1",
+  "course_id": "CSX12",
+  "from_source": "src_bfc41c23626c",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "sql_joins",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

@@ -943,5 +943,393 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_hsx41_005608_d1154233",
+  "course_id": "HSX41",
+  "from_source": "src_005608d7b484",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "nash_equilibrium",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_0434f1_951046f9",
+  "course_id": "HSX41",
+  "from_source": "src_0434f1c9bc75",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "nash_equilibrium",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_0d1ef9_58c7f1e4",
+  "course_id": "HSX41",
+  "from_source": "src_0d1ef9db367f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "transaction_cost_theory",
+    "w": 0.5
+   },
+   {
+    "skill": "shutdown_rule",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_1c15cd_dcc04f70",
+  "course_id": "HSX41",
+  "from_source": "src_1c15cd7674f9",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "utility_function",
+    "w": 0.5
+   },
+   {
+    "skill": "nash_equilibrium",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_591ba1_1756f67d",
+  "course_id": "HSX41",
+  "from_source": "src_591ba154da96",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "utility_function",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_59aca1_cb7914fc",
+  "course_id": "HSX41",
+  "from_source": "src_59aca12139b4",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "nash_equilibrium",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_5d082c_79e6be39",
+  "course_id": "HSX41",
+  "from_source": "src_5d082c570b77",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "budget_constraint",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_6c913f_bc637d8d",
+  "course_id": "HSX41",
+  "from_source": "src_6c913f7e71d7",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "monopoly_profit_maximisation",
+    "w": 0.5
+   },
+   {
+    "skill": "transaction_cost_theory",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_6ca2cd_31b46932",
+  "course_id": "HSX41",
+  "from_source": "src_6ca2cd863a21",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "normal_form_games",
+    "w": 0.5
+   },
+   {
+    "skill": "subgame_perfection_backward_induction",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_74a0b7_e04ae3d5",
+  "course_id": "HSX41",
+  "from_source": "src_74a0b7c3a29a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "nash_equilibrium",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_74b223_47ea8fdd",
+  "course_id": "HSX41",
+  "from_source": "src_74b223211760",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "utility_function",
+    "w": 0.5
+   },
+   {
+    "skill": "nash_equilibrium",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_8ede53_5eec6af4",
+  "course_id": "HSX41",
+  "from_source": "src_8ede538e7a62",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "normal_form_games",
+    "w": 0.5
+   },
+   {
+    "skill": "subgame_perfection_backward_induction",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_a0fde2_4b9cd949",
+  "course_id": "HSX41",
+  "from_source": "src_a0fde2e143fc",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "budget_constraint",
+    "w": 0.5
+   },
+   {
+    "skill": "utility_function",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_c66641_59eb7b40",
+  "course_id": "HSX41",
+  "from_source": "src_c66641886c7b",
+  "title": "sender types < # messages Maybe",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "utility_function",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_d66378_054007b9",
+  "course_id": "HSX41",
+  "from_source": "src_d66378e2445f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "nash_equilibrium",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_d9c59a_9f316c4e",
+  "course_id": "HSX41",
+  "from_source": "src_d9c59ab16150",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "utility_function",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_f81f82_c19ba67b",
+  "course_id": "HSX41",
+  "from_source": "src_f81f826db6fc",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "nash_equilibrium",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_fc718b_7c2edc02",
+  "course_id": "HSX41",
+  "from_source": "src_fc718bf8f6bb",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "nash_equilibrium",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

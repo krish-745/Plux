@@ -6999,7 +6999,10 @@
       "n_csx02_6b7373_64b0c315",
       "n_csx03_036950_992d430b",
       "n_csx03_ecb919_be5cd87c",
-      "n_csx06_da5781_34cfb8d7"
+      "n_csx03_9d620c_deffc23a",
+      "n_csx06_da5781_34cfb8d7",
+      "n_csx06_126a1c_912d66c5",
+      "n_csx06_2ef251_5a7f2c00"
     ],
     "binary_search": [
       "n_csx02_6b7373_91f6f22d",
@@ -7008,11 +7011,17 @@
       "n_csx02_6b7373_3a61629d",
       "n_csx03_ecb919_be5cd87c",
       "n_csx03_ecb919_7f8cbb3d",
+      "n_csx03_615ae0_208a4ac3",
+      "n_csx03_9d620c_deffc23a",
+      "n_csx03_c6f1b1_2fcae3aa",
+      "n_csx03_eb8722_ea6d6e60",
       "n_csx06_8d0216_503dcf0d",
       "n_csx06_8d0216_a8f1cd0e",
       "n_csx06_8d0216_7bb6d45a",
       "n_csx06_8d0216_42ff9f3b",
-      "n_csx06_f98d47_8a8bf7ce"
+      "n_csx06_f98d47_8a8bf7ce",
+      "n_csx06_2ef251_5a7f2c00",
+      "n_csx06_c33295_c24186ab"
     ],
     "case_analysis": [
       "n_csx02_6b7373_64b0c315",
@@ -7108,6 +7117,9 @@
       "n_csx02_e61c36_ebeeb25d",
       "n_csx02_e61c36_e709977c",
       "n_csx02_e61c36_b3f4c18d",
+      "n_csx02_4c0d41_2168cec9",
+      "n_csx02_6f85ea_bd471827",
+      "n_csx02_a56ee3_6fc53d98",
       "n_csx03_10dd53_a7a2abf1",
       "n_csx03_10dd53_d5919d36",
       "n_csx03_10dd53_e3fa1dae",
@@ -7127,6 +7139,9 @@
       "n_csx02_3f8fc5_2bfbd9e6",
       "n_csx02_e61c36_a64c321f",
       "n_csx02_e61c36_6995b09e",
+      "n_csx02_6e95dc_1a6d94b2",
+      "n_csx02_96bc95_695fe100",
+      "n_csx02_fc506c_5f1e3ce4",
       "n_csx03_10dd53_c27d73ed",
       "n_csx03_82acbf_f1752f49",
       "n_csx03_82acbf_e177ba66",
@@ -7183,7 +7198,8 @@
       "n_csx02_e61c36_b3f4c18d",
       "n_csx02_efe291_2b710772",
       "n_csx02_efe291_4df1c87e",
-      "n_csx02_fb1728_b8f4685a"
+      "n_csx02_fb1728_b8f4685a",
+      "n_csx02_382e81_c3850749"
     ],
     "c_malloc_calloc": [
       "n_csx02_9d3a8f_2c10637b",
@@ -7224,6 +7240,8 @@
       "n_csx02_72a99f_33fafe93",
       "n_csx02_72a99f_df5e86b9",
       "n_csx02_72a99f_40cea50a",
+      "n_csx02_b1b626_3bfb1e52",
+      "n_csx02_f565d1_84b0995c",
       "n_csx06_06cb0d_e38f20a1",
       "n_csx06_06cb0d_a39c6c78"
     ],
@@ -7234,6 +7252,8 @@
       "n_csx02_099e05_cdb940a5",
       "n_csx02_5b05e9_43262ae0",
       "n_csx02_fb1728_32dfdee6",
+      "n_csx02_120998_5adaf406",
+      "n_csx02_224732_9502ad95",
       "n_csx03_036950_b8931318",
       "n_csx03_036950_4afa2b8d"
     ],
@@ -7245,6 +7265,7 @@
       "n_csx02_74031a_ecd18a88",
       "n_csx02_82ce74_e3ed8b9d",
       "n_csx02_e61c36_dcc510cb",
+      "n_csx02_0174e1_e41de310",
       "n_csx03_036950_96b0c050"
     ],
     "recursion_call_stack": [
@@ -7278,6 +7299,8 @@
       "n_csx02_5b05e9_c932430c",
       "n_csx02_74031a_c0d526fc",
       "n_csx02_7f626f_ce69d9dc",
+      "n_csx02_2317f3_2cb96920",
+      "n_csx02_42700b_77ff31b7",
       "n_csx03_036950_96b0c050"
     ],
     "c_formatted_io": [
@@ -7289,13 +7312,22 @@
       "n_csx02_82ce74_1a4f5436",
       "n_csx02_82ce74_6490d6ff",
       "n_csx02_fb1728_a2cbd3a4",
+      "n_csx02_0174e1_e41de310",
+      "n_csx02_120998_5adaf406",
+      "n_csx02_2317f3_2cb96920",
+      "n_csx02_23be42_2347979b",
+      "n_csx02_42700b_77ff31b7",
+      "n_csx02_96bc95_695fe100",
+      "n_csx02_b1b626_3bfb1e52",
       "n_csx03_3a355c_9e74d018",
       "n_csx03_3a355c_10977674"
     ],
     "c_string_library": [
       "n_csx02_b4f3da_cad6c400",
       "n_csx02_ac9ae0_e3d94d62",
-      "n_csx02_ac9ae0_eeea356b"
+      "n_csx02_ac9ae0_eeea356b",
+      "n_csx02_4c0d41_2168cec9",
+      "n_csx02_dca8e2_80da8029"
     ],
     "c_function_definition_call": [
       "n_csx02_b4f3da_fa671c4a",
@@ -7315,6 +7347,7 @@
       "n_csx02_74031a_df3fdd69",
       "n_csx02_de7718_7ad1b25c",
       "n_csx02_fb1728_b8f4685a",
+      "n_csx02_6f85ea_bd471827",
       "n_csx03_077c14_6add86a7",
       "n_csx03_3a355c_df27a285",
       "n_csx03_e0ec54_aa2bd7f5"
@@ -7365,6 +7398,7 @@
       "n_csx02_099e05_b21ab4a2",
       "n_csx02_099e05_444d9b4b",
       "n_csx02_099e05_0c22c629",
+      "n_csx02_224732_9502ad95",
       "n_csx03_777739_a72e8d68",
       "n_csx03_777739_ce675d81"
     ],
@@ -7390,7 +7424,8 @@
     "c_file_open_close": [
       "n_csx02_7f626f_f1215a89",
       "n_csx02_7f626f_f9f7b338",
-      "n_csx02_7f626f_ef9e54c8"
+      "n_csx02_7f626f_ef9e54c8",
+      "n_csx02_496130_98321df1"
     ],
     "c_file_binary_io": [
       "n_csx02_7f626f_f1215a89",
@@ -7410,7 +7445,8 @@
       "n_csx02_7f626f_ef9e54c8",
       "n_csx02_7f626f_0913034e",
       "n_csx02_7f626f_09377943",
-      "n_csx02_7f626f_61d37c37"
+      "n_csx02_7f626f_61d37c37",
+      "n_csx02_496130_98321df1"
     ],
     "c_struct_basics": [
       "n_csx02_7f626f_61d37c37",
@@ -7435,7 +7471,8 @@
       "n_csx02_ac9ae0_0e0fff50",
       "n_csx02_ac9ae0_da9d71ca",
       "n_csx02_ac9ae0_bf8563d6",
-      "n_csx02_ac9ae0_94204791"
+      "n_csx02_ac9ae0_94204791",
+      "n_csx02_dca8e2_80da8029"
     ],
     "c_string_io": [
       "n_csx02_ac9ae0_5e04a423",
@@ -7457,6 +7494,7 @@
     "c_struct_pointers": [
       "n_csx02_de7718_15f266f1",
       "n_csx02_de7718_68549786",
+      "n_csx02_a56ee3_6fc53d98",
       "n_csx03_077c14_b37fed0b",
       "n_csx03_2ac938_50270596",
       "n_csx03_3a355c_92485ebf",
@@ -7464,13 +7502,16 @@
     ],
     "c_unions": [
       "n_csx02_de7718_68549786",
+      "n_csx02_23be42_2347979b",
+      "n_csx02_e31fe0_a211d0cb",
       "n_csx03_cf525a_dc1d413f"
     ],
     "c_pointer_arithmetic": [
       "n_csx02_fb1728_76225db8"
     ],
     "c_realloc": [
-      "n_csx02_fb1728_597c2c6a"
+      "n_csx02_fb1728_597c2c6a",
+      "n_csx02_c5b5fb_755405e6"
     ],
     "dijkstra": [
       "n_csx03_0667db_51270da2",
@@ -7520,12 +7561,14 @@
       "n_csx06_161533_b092cc2d",
       "n_csx06_3a6537_3077ac4b",
       "n_csx06_3a6537_130c3f2a",
-      "n_csx06_3a6537_54416b57"
+      "n_csx06_3a6537_54416b57",
+      "n_csx06_9988f3_10ce1cfc"
     ],
     "binary_heap": [
       "n_csx03_0667db_a1322502",
       "n_csx03_49d209_4188669c",
       "n_csx03_49d209_00ae0ce8",
+      "n_csx03_6235d6_31db0878",
       "n_csx06_539a65_ac55792d",
       "n_csx06_539a65_7e211ffd",
       "n_csx06_539a65_058bf332",
@@ -7562,6 +7605,8 @@
       "n_csx03_dee8be_626040ac",
       "n_csx03_df99f7_d5a182a7",
       "n_csx03_df99f7_2c0f7ae6",
+      "n_csx03_8a5b6e_cebcb6fa",
+      "n_csx03_bb3b21_1b20eeff",
       "n_csx06_3030cc_56f20e5f",
       "n_csx06_98a654_0809e838",
       "n_csx06_98a654_e608a04b",
@@ -7573,7 +7618,9 @@
       "n_csx06_6c2ce6_c6b377fa",
       "n_csx06_6c2ce6_9741b101",
       "n_csx06_6c2ce6_3dab8a79",
-      "n_csx06_6c2ce6_b49029b6"
+      "n_csx06_6c2ce6_b49029b6",
+      "n_csx06_ae632e_9e2f217c",
+      "n_csx06_e6a6c0_ed61b648"
     ],
     "stack_operations": [
       "n_csx03_077c14_f24afa77",
@@ -7633,7 +7680,8 @@
       "n_csx03_50b042_9d402ccf",
       "n_csx03_50b042_a27033d1",
       "n_csx03_50b042_26a9c642",
-      "n_csx03_e0ec54_1afb4a8d"
+      "n_csx03_e0ec54_1afb4a8d",
+      "n_csx03_b5a94a_0a183598"
     ],
     "stack_applications": [
       "n_csx03_077c14_3e6094f4",
@@ -7698,7 +7746,13 @@
       "n_csx03_d692cc_04980b1d",
       "n_csx03_d692cc_b0933bbf",
       "n_csx03_e0ec54_7cea391f",
-      "n_csx06_b63657_67dda0a0"
+      "n_csx03_031f91_75cf1a4c",
+      "n_csx03_06cbf1_c9f292db",
+      "n_csx03_54e2bc_0bff7935",
+      "n_csx03_743836_f873f6b2",
+      "n_csx03_b5a94a_0a183598",
+      "n_csx06_b63657_67dda0a0",
+      "n_csx06_41c2d9_d19db550"
     ],
     "doubly_linked_list": [
       "n_csx03_09eb9e_2c98d41e",
@@ -7758,7 +7812,12 @@
       "n_csx03_3f205d_7c52e44b",
       "n_csx03_50b042_da1acd1d",
       "n_csx03_e0ec54_7cea391f",
-      "n_csx06_b63657_67dda0a0"
+      "n_csx03_031f91_75cf1a4c",
+      "n_csx03_22c3af_dfe84bea",
+      "n_csx03_743836_f873f6b2",
+      "n_csx03_a02b23_c18e7429",
+      "n_csx06_b63657_67dda0a0",
+      "n_csx06_41c2d9_d19db550"
     ],
     "singly_linked_list": [
       "n_csx03_09eb9e_856872c5",
@@ -7810,6 +7869,8 @@
       "n_csx03_e0ec54_a6549a02",
       "n_csx03_e0ec54_2c0ca673",
       "n_csx03_e0ec54_e53cf740",
+      "n_csx03_06cbf1_c9f292db",
+      "n_csx03_22c3af_dfe84bea",
       "n_csx06_b63657_67dda0a0"
     ],
     "tree_terminology": [
@@ -7869,6 +7930,7 @@
       "n_csx03_e66cf7_75522723",
       "n_csx03_e66cf7_42ee38ee",
       "n_csx03_e66cf7_a2a95a30",
+      "n_csx03_248507_aeaf396f",
       "n_csx06_f0c467_3488d757",
       "n_csx06_b63657_7bf06795",
       "n_csx06_f98d47_1168521e",
@@ -7895,6 +7957,7 @@
       "n_csx03_e66cf7_788bdd01",
       "n_csx03_e66cf7_a2a95a30",
       "n_csx03_e66cf7_e17934ee",
+      "n_csx03_a02b23_c18e7429",
       "n_csx06_f98d47_1168521e",
       "n_csx06_f98d47_47d060f2",
       "n_csx06_f98d47_3880f699",
@@ -7917,6 +7980,9 @@
       "n_csx03_df99f7_45af4817",
       "n_csx03_e66cf7_700ed2d7",
       "n_csx03_e66cf7_59dc03c4",
+      "n_csx03_8f9b93_607d791e",
+      "n_csx03_c6f1b1_2fcae3aa",
+      "n_csx03_eb8722_ea6d6e60",
       "n_csx06_f98d47_14e9bba2"
     ],
     "postorder_traversal": [
@@ -7924,7 +7990,8 @@
       "n_csx03_c1c964_e49cb580",
       "n_csx03_c1c964_edbf3836",
       "n_csx03_e66cf7_700ed2d7",
-      "n_csx03_e66cf7_59dc03c4"
+      "n_csx03_e66cf7_59dc03c4",
+      "n_csx03_8f9b93_607d791e"
     ],
     "bst_search_insert": [
       "n_csx03_4aca85_bdbc4b60",
@@ -8021,6 +8088,7 @@
       "n_csx03_df99f7_91ba47e1",
       "n_csx03_df99f7_fcfe39a9",
       "n_csx03_df99f7_2c0f7ae6",
+      "n_csx03_8e6969_20e88a77",
       "n_csx06_a379d0_d1babece",
       "n_csx06_a379d0_c2843b82",
       "n_csx06_a379d0_33a7f512",
@@ -8077,6 +8145,7 @@
       "n_csx03_a12a25_a734bdc4",
       "n_csx03_a12a25_d1023b64",
       "n_csx03_d0f5fe_3b9a16bf",
+      "n_csx03_6cddbc_6a886da8",
       "n_csx06_e5ba27_e71b4223",
       "n_csx06_36ffa4_fba2a4ff",
       "n_csx09_eb4f8f_217a463c",
@@ -8086,6 +8155,7 @@
     "adjacency_list": [
       "n_csx03_a12a25_d1023b64",
       "n_csx03_d0f5fe_3b9a16bf",
+      "n_csx03_6cddbc_6a886da8",
       "n_csx06_e5ba27_d558a42d",
       "n_csx06_36ffa4_fbc70c60"
     ],
@@ -8097,6 +8167,7 @@
       "n_csx03_d0f5fe_93345ff2",
       "n_csx03_d0f5fe_109944a1",
       "n_csx03_d0f5fe_63e47cf0",
+      "n_csx03_abf34c_6bc1650c",
       "n_csx06_e5ba27_8b362c87",
       "n_csx06_e5ba27_6be3f5c3",
       "n_csx06_e5ba27_13f1c8b9",
@@ -8139,6 +8210,7 @@
       "n_csx03_71739a_ae0abe5f",
       "n_csx03_49d209_a325e1f2",
       "n_csx03_49d209_34865862",
+      "n_csx03_8e6969_20e88a77",
       "n_csx06_ddd68d_a7c9a3c9"
     ],
     "bubble_sort": [
@@ -8161,7 +8233,10 @@
       "n_csx06_347e56_96672f7a",
       "n_csx06_347e56_c5b5e631",
       "n_csx06_6c2ce6_05a9d994",
-      "n_csx06_6c2ce6_09045d12"
+      "n_csx06_6c2ce6_09045d12",
+      "n_csx06_589ac9_0c69c37b",
+      "n_csx06_c1f044_4765579d",
+      "n_csx06_e6a6c0_47d30504"
     ],
     "queue_operations": [
       "n_csx03_cf525a_f7744e2f",
@@ -8176,6 +8251,8 @@
       "n_csx03_a8cb64_14e6356f",
       "n_csx03_a8cb64_a0483392",
       "n_csx03_a8cb64_6ef706ba",
+      "n_csx03_6235d6_31db0878",
+      "n_csx03_bd16a4_c5fe83b2",
       "n_csx06_e5ba27_8b362c87",
       "n_csx06_e5ba27_6be3f5c3",
       "n_csx06_e5ba27_13f1c8b9",
@@ -8243,6 +8320,7 @@
       "n_csx03_6e098a_c72d6e9a",
       "n_csx03_6e098a_d8aa3208",
       "n_csx03_6e098a_477492a2",
+      "n_csx03_e8c796_dda321bd",
       "n_csx06_6c2ce6_05a9d994",
       "n_csx06_da5781_2d6de66f"
     ],
@@ -8266,13 +8344,16 @@
       "n_csx03_036950_a3127b3e",
       "n_csx03_036950_8e0ab91b",
       "n_csx03_6e098a_69e175c6",
+      "n_csx03_bb3b21_1b20eeff",
       "n_csx06_10ee33_a76855f8",
       "n_csx06_10ee33_5f231435",
       "n_csx06_6c2ce6_23c5c185",
       "n_csx06_6c2ce6_6e594328",
       "n_csx06_6c2ce6_49e29907",
       "n_csx06_6c2ce6_710eeccc",
-      "n_csx06_6c2ce6_b49029b6"
+      "n_csx06_6c2ce6_b49029b6",
+      "n_csx06_ae632e_9e2f217c",
+      "n_csx06_e6a6c0_ed61b648"
     ],
     "recursion_tracing": [
       "n_csx03_10dd53_d5919d36",
@@ -8281,7 +8362,8 @@
       "n_csx03_82acbf_7e9d311d",
       "n_csx03_dee8be_eee90356",
       "n_csx03_dee8be_fe7e428c",
-      "n_csx03_dee8be_626040ac"
+      "n_csx03_dee8be_626040ac",
+      "n_csx03_12cb13_9a68d281"
     ],
     "b_trees": [
       "n_csx03_1c3fea_cd03b993",
@@ -8314,6 +8396,8 @@
       "n_csx03_3a355c_552132ef",
       "n_csx03_3a355c_feb92c26",
       "n_csx03_3a355c_2dc6801a",
+      "n_csx03_abf34c_6bc1650c",
+      "n_csx03_e73722_a912be8f",
       "n_csx06_539a65_d14c203d",
       "n_csx06_539a65_c42a9335",
       "n_csx06_539a65_803032fe",
@@ -8344,7 +8428,8 @@
       "n_csx06_10ee33_40619c3f",
       "n_csx06_25c288_3fbee45c",
       "n_csx06_8d0216_9f0aa8e0",
-      "n_csx06_97a22c_13815ec2"
+      "n_csx06_97a22c_13815ec2",
+      "n_csx06_589ac9_0c69c37b"
     ],
     "quick_sort": [
       "n_csx03_49d209_7144f0b9",
@@ -8372,6 +8457,7 @@
       "n_csx03_49d209_5bea7d12",
       "n_csx03_49d209_8a9fa74b",
       "n_csx03_49d209_b4e34525",
+      "n_csx03_96e370_1ca4571c",
       "n_csx06_539a65_ac55792d",
       "n_csx06_539a65_058bf332",
       "n_csx06_539a65_5cf3c848",
@@ -8391,6 +8477,10 @@
       "n_csx03_82acbf_d9788ce4",
       "n_csx03_a5b64e_fbc93eaf",
       "n_csx03_a5b64e_288d0c6b",
+      "n_csx03_8a5b6e_cebcb6fa",
+      "n_csx03_96e370_1ca4571c",
+      "n_csx03_bd16a4_c5fe83b2",
+      "n_csx03_d4a537_a15f1198",
       "n_csx06_da5781_2d6de66f",
       "n_csx06_da5781_4d20c5fa"
     ],
@@ -8464,10 +8554,12 @@
       "n_csx06_3a6537_c0b59c0e",
       "n_csx06_3a6537_58b847ee",
       "n_csx06_3a6537_f55e3711",
-      "n_csx06_3a6537_a5f89690"
+      "n_csx06_3a6537_a5f89690",
+      "n_csx06_f5bab0_ec328779"
     ],
     "deque": [
-      "n_csx03_a8cb64_519f9bfe"
+      "n_csx03_a8cb64_519f9bfe",
+      "n_csx03_1f6737_8c65a1a2"
     ],
     "bst_delete": [
       "n_csx03_b30ea8_48630d0b",
@@ -8511,6 +8603,13 @@
       "n_csx06_02f259_b3074dbc",
       "n_csx06_02f259_78ebb765",
       "n_csx06_02f259_db0bb271"
+    ],
+    "recursion_with_explicit_stack": [
+      "n_csx03_12cb13_9a68d281",
+      "n_csx03_e8c796_dda321bd"
+    ],
+    "tree_from_traversals": [
+      "n_csx03_248507_aeaf396f"
     ],
     "phasors": [
       "n_eex02_0ca260_6ad14048",
@@ -8716,6 +8815,11 @@
     ],
     "intercultural_neutral_language": [
       "n_hsx01_36ac20_78235bbc"
+    ],
+    "statement_of_purpose": [
+      "n_hsx01_9358e7_7532a43f",
+      "n_hsx01_ecd564_77515be0",
+      "n_hsx05_de86ad_1c52c226"
     ],
     "linear_map_definition": [
       "n_max01_056b15_1ed077b3",
@@ -9703,7 +9807,8 @@
       "n_csx06_36ffa4_bea590cc",
       "n_csx06_36ffa4_92f2868d",
       "n_csx06_36ffa4_9e0275de",
-      "n_csx06_36ffa4_2875c4e5"
+      "n_csx06_36ffa4_2875c4e5",
+      "n_csx06_b29021_c4f447dd"
     ],
     "memoization_vs_tabulation": [
       "n_csx06_3030cc_1b0ce604",
@@ -9745,7 +9850,8 @@
       "n_csx06_507a2c_a78961f5",
       "n_csx06_507a2c_477cd8ae",
       "n_csx06_507a2c_ef154678",
-      "n_csx06_507a2c_71076b8b"
+      "n_csx06_507a2c_71076b8b",
+      "n_csx06_87e2ee_2bbaff5d"
     ],
     "class_np": [
       "n_csx06_36ffa4_9a02e019",
@@ -9826,7 +9932,8 @@
     ],
     "vertex_cover": [
       "n_csx06_36ffa4_5e4d2348",
-      "n_csx06_36ffa4_6d4ab16a"
+      "n_csx06_36ffa4_6d4ab16a",
+      "n_csx06_599ea5_62a760e1"
     ],
     "las_vegas_monte_carlo": [
       "n_csx06_36ffa4_f18d6b33",
@@ -9888,7 +9995,8 @@
       "n_csx06_36ffa4_4c488d9e",
       "n_csx06_507a2c_9178cf10",
       "n_csx06_507a2c_38e9a8d8",
-      "n_csx06_738367_e53f232e"
+      "n_csx06_738367_e53f232e",
+      "n_csx06_87e2ee_2bbaff5d"
     ],
     "travelling_salesman": [
       "n_csx06_f0c467_c33ee847",
@@ -9954,7 +10062,10 @@
       "n_csx06_97a22c_42519b0f",
       "n_csx06_97a22c_9631e93c",
       "n_csx06_97a22c_9cf72312",
-      "n_csx06_97a22c_13815ec2"
+      "n_csx06_97a22c_13815ec2",
+      "n_csx06_3bad2a_ee802e25",
+      "n_csx06_9f07d1_66bd51f5",
+      "n_csx06_c33295_c24186ab"
     ],
     "randomized_quicksort": [
       "n_csx06_36ffa4_feaad0c8"
@@ -9964,7 +10075,8 @@
     ],
     "bloom_filter": [
       "n_csx06_36ffa4_d7fef5b9",
-      "n_csx06_36ffa4_27e3c011"
+      "n_csx06_36ffa4_27e3c011",
+      "n_csx06_3bad2a_ee802e25"
     ],
     "hash_functions": [
       "n_csx06_36ffa4_d7fef5b9",
@@ -10090,7 +10202,8 @@
       "n_csx06_3a6537_130c3f2a",
       "n_csx06_3a6537_54416b57",
       "n_csx06_3a6537_c61f3c0b",
-      "n_csx06_3a6537_47732fde"
+      "n_csx06_3a6537_47732fde",
+      "n_csx06_9988f3_10ce1cfc"
     ],
     "state_space_tree": [
       "n_csx06_36ffa4_4150412a",
@@ -10106,19 +10219,24 @@
       "n_csx06_36ffa4_c7d7d7a6",
       "n_csx06_36ffa4_060ac8be",
       "n_csx06_36ffa4_712bfc68",
-      "n_csx06_36ffa4_7e73a53a"
+      "n_csx06_36ffa4_7e73a53a",
+      "n_csx06_dc34f8_c350abb3"
     ],
     "hamiltonian_cycle": [
       "n_csx06_36ffa4_975e2193",
       "n_csx06_36ffa4_5d4d16d4",
       "n_csx06_36ffa4_770589c7",
-      "n_csx06_36ffa4_ba9eb605"
+      "n_csx06_36ffa4_ba9eb605",
+      "n_csx06_43e66e_7009540d",
+      "n_csx06_599ea5_62a760e1",
+      "n_csx06_dc34f8_c350abb3"
     ],
     "graph_colouring": [
       "n_csx06_36ffa4_1db85ecf",
       "n_csx06_36ffa4_dcc0bc12",
       "n_csx06_36ffa4_e64864a9",
-      "n_csx06_36ffa4_31f9de0a"
+      "n_csx06_36ffa4_31f9de0a",
+      "n_csx06_f5bab0_ec328779"
     ],
     "euler_hamilton_paths": [
       "n_csx06_36ffa4_ba9eb605",
@@ -10181,11 +10299,14 @@
     ],
     "recursion_tree_method": [
       "n_csx06_25c288_0cd1ebd2",
-      "n_csx06_97a22c_f07caf25"
+      "n_csx06_97a22c_f07caf25",
+      "n_csx06_9f07d1_66bd51f5",
+      "n_csx06_d488a3_1785b5d2"
     ],
     "loop_invariants": [
       "n_csx06_347e56_c5b5e631",
-      "n_csx06_6c2ce6_09045d12"
+      "n_csx06_6c2ce6_09045d12",
+      "n_csx06_c1f044_d544c47c"
     ],
     "mathematical_induction": [
       "n_csx06_539a65_a19118cb",
@@ -10198,6 +10319,9 @@
     ],
     "modular_arithmetic_ops": [
       "n_csx06_da5781_848a0d87"
+    ],
+    "branch_and_bound": [
+      "n_csx06_43e66e_7009540d"
     ],
     "digital_vs_analog": [
       "n_csx07_46eb6c_5722865b",
@@ -10333,7 +10457,8 @@
       "n_csx07_46eb6c_76f678c5",
       "n_csx07_46eb6c_46b628ce",
       "n_csx07_3e7768_b98b8fdf",
-      "n_csx07_afc8a9_0363cd40"
+      "n_csx07_afc8a9_0363cd40",
+      "n_csx07_695a74_d7c7435b"
     ],
     "assembly_basics": [
       "n_csx07_46eb6c_aa15b812",
@@ -10417,7 +10542,9 @@
       "n_csx07_46eb6c_cb797666",
       "n_csx07_46eb6c_7f209a50",
       "n_csx07_46eb6c_1b9284f0",
-      "n_csx07_46eb6c_7614246d"
+      "n_csx07_46eb6c_7614246d",
+      "n_csx07_495b27_1d8cfc3b",
+      "n_csx07_94b8f7_77e69491"
     ],
     "latches_flipflops": [
       "n_csx07_46eb6c_831e7321",
@@ -10507,7 +10634,8 @@
       "n_csx07_46eb6c_e10d2797",
       "n_csx07_46eb6c_b5142f3d",
       "n_csx07_46eb6c_a9eeee82",
-      "n_csx07_46eb6c_e0d3b749"
+      "n_csx07_46eb6c_e0d3b749",
+      "n_csx07_495b27_1d8cfc3b"
     ],
     "byte_ordering_endianness": [
       "n_csx07_46eb6c_4e7806dd"
@@ -10522,7 +10650,8 @@
       "n_csx07_46eb6c_207309cb",
       "n_csx07_46eb6c_460280c4",
       "n_csx07_46eb6c_01fc3810",
-      "n_csx07_46eb6c_f1857ef1"
+      "n_csx07_46eb6c_f1857ef1",
+      "n_csx07_695a74_d7c7435b"
     ],
     "cache_memory": [
       "n_csx07_46eb6c_0ab102bf",
@@ -10541,7 +10670,8 @@
       "n_csx07_46eb6c_41e64973",
       "n_csx07_afc8a9_5864d17f",
       "n_csx07_afc8a9_f6af15be",
-      "n_csx07_afc8a9_0363cd40"
+      "n_csx07_afc8a9_0363cd40",
+      "n_csx07_debdee_83b0134e"
     ],
     "instruction_cycle": [
       "n_csx07_46eb6c_b4c544ea",
@@ -10675,7 +10805,8 @@
       "n_csx07_5f082b_7fac9fc8",
       "n_csx07_46eb6c_ae04d27b",
       "n_csx07_46eb6c_be9eb276",
-      "n_csx07_46eb6c_1eb50ba5"
+      "n_csx07_46eb6c_1eb50ba5",
+      "n_csx07_264584_f0793cd5"
     ],
     "fsm_state_reduction": [
       "n_csx07_de11ed_0d7990d6",
@@ -10721,7 +10852,8 @@
     ],
     "comparators": [
       "n_csx07_46eb6c_9f1e65d1",
-      "n_csx07_46eb6c_24f113c4"
+      "n_csx07_46eb6c_24f113c4",
+      "n_csx07_debdee_83b0134e"
     ],
     "encoders_decoders": [
       "n_csx07_46eb6c_ae7e908f",
@@ -10734,12 +10866,15 @@
       "n_csx07_46eb6c_6befc0f1",
       "n_csx07_46eb6c_402763db",
       "n_csx07_46eb6c_0236470b",
-      "n_csx07_46eb6c_95321c41"
+      "n_csx07_46eb6c_95321c41",
+      "n_csx07_d79923_cc1f1fc0",
+      "n_csx07_fb0e5c_e756033b"
     ],
     "espresso_heuristic": [
       "n_csx07_46eb6c_ab117279",
       "n_csx07_46eb6c_8e207133",
-      "n_csx07_46eb6c_e964dd8f"
+      "n_csx07_46eb6c_e964dd8f",
+      "n_csx07_d79923_cc1f1fc0"
     ],
     "multilevel_logic_factoring": [
       "n_csx07_46eb6c_60dd0c05",
@@ -10977,13 +11112,18 @@
       "n_csx11_abb2a8_76cb01d2",
       "n_csx11_abb2a8_c0699d3a",
       "n_csx11_abb2a8_24df795e",
+      "n_csx11_03db7b_a6b2929a",
+      "n_csx11_474522_fe5842da",
+      "n_csx11_60dc14_a8c6938e",
+      "n_csx11_958c46_4f93d0dd",
       "n_csx22_9c90dc_a5e705b9"
     ],
     "strings_languages": [
       "n_csx11_abb2a8_496d4ee9"
     ],
     "chomsky_hierarchy": [
-      "n_csx11_abb2a8_84d04975"
+      "n_csx11_abb2a8_84d04975",
+      "n_csx11_474522_fe5842da"
     ],
     "dfa_minimization": [
       "n_csx11_abb2a8_7bc9d3e4"
@@ -11005,7 +11145,8 @@
       "n_csx22_6b7332_5a5fafb9"
     ],
     "pumping_lemma_cfl": [
-      "n_csx11_b67f2e_4ed8e941"
+      "n_csx11_b67f2e_4ed8e941",
+      "n_csx11_1f9663_900f63e7"
     ],
     "regular_expressions": [
       "n_csx11_e388ef_b1e5c5d2",
@@ -11014,6 +11155,9 @@
       "n_csx11_e388ef_13d8727d",
       "n_csx11_e388ef_6fe2f3c8",
       "n_csx11_f15733_a89cdf39",
+      "n_csx11_03db7b_a6b2929a",
+      "n_csx11_60dc14_a8c6938e",
+      "n_csx11_958c46_4f93d0dd",
       "n_csx14_557451_f62fed2d",
       "n_csx14_557451_05fdfdd3",
       "n_csx14_557451_497b4f2e",
@@ -11039,12 +11183,16 @@
       "n_csx11_f15733_56e4a870",
       "n_csx11_f15733_d6068504"
     ],
+    "regular_grammars": [
+      "n_csx11_1f9663_900f63e7"
+    ],
     "relational_calculus": [
       "n_csx12_1212f8_70142241",
       "n_csx12_1212f8_094874a3",
       "n_csx12_1212f8_7fda3c02",
       "n_csx12_1212f8_dc899313",
-      "n_csx12_d668c9_309a636b"
+      "n_csx12_d668c9_309a636b",
+      "n_csx12_46fad8_1d58dac7"
     ],
     "relational_algebra": [
       "n_csx12_1212f8_70142241",
@@ -11063,7 +11211,9 @@
       "n_csx12_d668c9_b05475e9",
       "n_csx12_d668c9_8cd440f0",
       "n_csx12_d668c9_d0a6f4e2",
-      "n_csx12_d668c9_365a0a17"
+      "n_csx12_d668c9_365a0a17",
+      "n_csx12_46fad8_1d58dac7",
+      "n_csx12_bed116_0b31d3f9"
     ],
     "quantifiers": [
       "n_csx12_1212f8_094874a3"
@@ -11079,7 +11229,8 @@
       "n_csx12_8798f1_2ce9e291",
       "n_csx12_8798f1_74361f44",
       "n_csx12_8798f1_7afa4916",
-      "n_csx12_dab26a_24c9a67d"
+      "n_csx12_dab26a_24c9a67d",
+      "n_csx12_439169_5249b60c"
     ],
     "relations_keys": [
       "n_csx12_59d993_b3afd7cb",
@@ -11098,7 +11249,9 @@
       "n_csx12_59d993_bdfedef0",
       "n_csx12_59d993_e434b58d",
       "n_csx12_cec6ee_18305e0e",
-      "n_csx12_dab26a_830c5188"
+      "n_csx12_dab26a_830c5188",
+      "n_csx12_1d9a3e_753ccc27",
+      "n_csx12_439169_5249b60c"
     ],
     "er_relationships_cardinality": [
       "n_csx12_59d993_9699653d",
@@ -11125,7 +11278,8 @@
     ],
     "sql_views": [
       "n_csx12_59d993_013f56c8",
-      "n_csx12_5e0bb3_0d4b338b"
+      "n_csx12_5e0bb3_0d4b338b",
+      "n_csx12_bed116_0b31d3f9"
     ],
     "db_security_users": [
       "n_csx12_59d993_013f56c8"
@@ -11153,7 +11307,8 @@
       "n_csx12_8798f1_d4fc8178"
     ],
     "sql_joins": [
-      "n_csx12_5e0bb3_3b4fe339"
+      "n_csx12_5e0bb3_3b4fe339",
+      "n_csx12_bfc41c_892929c1"
     ],
     "sql_subqueries": [
       "n_csx12_5e0bb3_783b724c"
@@ -11212,7 +11367,8 @@
     ],
     "problem_formulation": [
       "n_csx13_64e5c4_5b06a45d",
-      "n_csx13_64e5c4_e509143e"
+      "n_csx13_64e5c4_e509143e",
+      "n_csx13_df793a_4fb464cd"
     ],
     "bfs_search_ai": [
       "n_csx13_64e5c4_b91b5f70",
@@ -11242,7 +11398,9 @@
       "n_csx13_7f40f8_98093a31",
       "n_csx13_7f40f8_781c16f6",
       "n_csx13_7f40f8_6a0946b1",
-      "n_csx13_7f40f8_57ec9001"
+      "n_csx13_7f40f8_57ec9001",
+      "n_csx13_1b7d6b_e6bd3238",
+      "n_csx13_219218_62e7ffee"
     ],
     "uniform_cost_search": [
       "n_csx13_64e5c4_6e77c834",
@@ -11250,7 +11408,9 @@
       "n_csx13_64e5c4_c2a37a17",
       "n_csx13_64e5c4_ff72a6f6",
       "n_csx13_64e5c4_e2db5a39",
-      "n_csx13_64e5c4_7ff38cbd"
+      "n_csx13_64e5c4_7ff38cbd",
+      "n_csx13_1b7d6b_e6bd3238",
+      "n_csx13_219218_62e7ffee"
     ],
     "ai_application_case_studies": [
       "n_csx13_6715dd_fce6d475",
@@ -11271,11 +11431,33 @@
       "n_csx13_8939bf_f97eca28",
       "n_csx13_8939bf_a8afc0fe",
       "n_csx13_8939bf_e6d45071",
+      "n_csx13_9576c2_af63e10a",
+      "n_csx13_dc2726_6ab7a06f",
+      "n_csx13_df793a_4fb464cd",
       "n_csx21_7e8908_b444213a"
     ],
     "environment_properties": [
       "n_csx13_8939bf_89796122",
       "n_csx13_8939bf_67ebfc32"
+    ],
+    "decision_tree_id3": [
+      "n_csx13_45208d_5780a3f9",
+      "n_csx13_dc2726_6ab7a06f",
+      "n_csx13_e276b6_22813962"
+    ],
+    "csp_formulation": [
+      "n_csx13_45208d_5780a3f9",
+      "n_csx13_fe63ce_bc028b06"
+    ],
+    "csp_backtracking": [
+      "n_csx13_9576c2_af63e10a",
+      "n_csx13_fe63ce_bc028b06"
+    ],
+    "forward_backward_chaining": [
+      "n_csx13_e276b6_22813962"
+    ],
+    "x_matrix_multiplication": [
+      "n_csx13_e276b6_22813962"
     ],
     "text_processing_tools": [
       "n_csx14_557451_f62fed2d",
@@ -11286,15 +11468,82 @@
       "n_csx14_557451_26417868",
       "n_csx14_557451_e73e2991",
       "n_csx14_d333cf_e15cf188",
-      "n_csx14_d333cf_661fa333"
+      "n_csx14_d333cf_661fa333",
+      "n_csx14_58869a_abd3a938"
     ],
     "unix_filesystem_basics": [
       "n_csx14_d333cf_42c7461c",
-      "n_csx14_d333cf_0811bb6f"
+      "n_csx14_d333cf_0811bb6f",
+      "n_csx14_58869a_abd3a938"
     ],
     "shell_commands_utilities": [
       "n_csx14_d333cf_42c7461c",
       "n_csx14_d333cf_0811bb6f"
+    ],
+    "deadlock_detection_recovery": [
+      "n_csx19_098b7a_b948c7c3"
+    ],
+    "deadlock_prevention": [
+      "n_csx19_098b7a_b948c7c3"
+    ],
+    "process_concept": [
+      "n_csx19_15dea1_4b34a169",
+      "n_csx19_926549_11bd778f",
+      "n_csx19_d1e4d4_db5176f5"
+    ],
+    "file_operations_access": [
+      "n_csx19_15dea1_4b34a169",
+      "n_csx19_ce8503_4b625abb"
+    ],
+    "ipc": [
+      "n_csx19_1ca8ac_c3545710",
+      "n_csx19_394130_7e6695dd",
+      "n_csx19_5026ea_89901d59",
+      "n_csx19_926549_11bd778f"
+    ],
+    "file_allocation_methods": [
+      "n_csx19_1ca8ac_c3545710"
+    ],
+    "critical_section_problem": [
+      "n_csx19_1dac5f_830f51ae"
+    ],
+    "process_creation": [
+      "n_csx19_394130_7e6695dd",
+      "n_csx19_5026ea_89901d59",
+      "n_csx19_65d7be_7fffb74b",
+      "n_csx19_aba5d4_55d84062",
+      "n_csx19_d1e4d4_db5176f5"
+    ],
+    "thread_synchronization": [
+      "n_csx19_5026ea_89901d59"
+    ],
+    "paging": [
+      "n_csx19_6046e3_169b6b77",
+      "n_csx19_8d44a0_d9b226a3",
+      "n_csx19_aba5d4_55d84062"
+    ],
+    "disk_scheduling": [
+      "n_csx19_6046e3_169b6b77",
+      "n_csx19_b9ca9c_c6643360"
+    ],
+    "context_switching": [
+      "n_csx19_65d7be_7fffb74b",
+      "n_csx19_f0db83_1d6c91e6"
+    ],
+    "contiguous_allocation": [
+      "n_csx19_8d44a0_d9b226a3"
+    ],
+    "free_space_management": [
+      "n_csx19_b9ca9c_c6643360"
+    ],
+    "classic_sync_problems": [
+      "n_csx19_ce8503_4b625abb"
+    ],
+    "priority_round_robin": [
+      "n_csx19_d1e4d4_db5176f5"
+    ],
+    "multilevel_queue_scheduling": [
+      "n_csx19_f0db83_1d6c91e6"
     ],
     "data_collection": [
       "n_csx21_7e8908_e60b644a",
@@ -11308,6 +11557,10 @@
       "n_csx21_7e8908_0f7f271d",
       "n_csx21_7e8908_40c36072",
       "n_csx21_7e8908_8f95d47e",
+      "n_csx21_4f2276_3d5ef252",
+      "n_csx21_4f2276_48959f21",
+      "n_csx21_4f2276_501d080a",
+      "n_csx21_4f2276_c43aa78c",
       "n_csx35_4fc899_ba80a715",
       "n_csx35_c7b86d_8c386619"
     ],
@@ -11319,6 +11572,53 @@
     ],
     "kmeans_intro": [
       "n_csx21_7e8908_e013eba2"
+    ],
+    "pca": [
+      "n_csx21_086144_bfb1496d",
+      "n_csx21_388f38_d80907be"
+    ],
+    "random_forest": [
+      "n_csx21_0bc986_03c90b65",
+      "n_csx21_3fca9a_68603a07",
+      "n_csx21_97b5bd_1c38a8de"
+    ],
+    "bagging": [
+      "n_csx21_0cd829_6bca3538",
+      "n_csx21_97b5bd_1c38a8de",
+      "n_csx21_f04f9f_29fb6f05",
+      "n_csx35_b7686b_33f61029",
+      "n_csx35_b7686b_f70ab65e",
+      "n_csx35_b7686b_b9e05dbe"
+    ],
+    "cluster_evaluation": [
+      "n_csx21_0dbf13_0ea7a26c"
+    ],
+    "dav_cluster_evaluation": [
+      "n_csx21_0dbf13_0ea7a26c"
+    ],
+    "max_margin_classifier": [
+      "n_csx21_13978d_428ba190"
+    ],
+    "kernel_trick": [
+      "n_csx21_13978d_428ba190"
+    ],
+    "semi_supervised_learning": [
+      "n_csx21_3fca9a_68603a07",
+      "n_csx21_4f2276_501d080a"
+    ],
+    "hierarchical_clustering": [
+      "n_csx21_68353e_b8438ed6",
+      "n_csx21_68353e_bd296b3f",
+      "n_csx21_7bb3e0_3807aa4f",
+      "n_csx21_a51bf2_d131ca01"
+    ],
+    "kmeans_algorithm": [
+      "n_csx21_68353e_b8438ed6"
+    ],
+    "dav_hierarchical": [
+      "n_csx21_7bb3e0_3807aa4f",
+      "n_csx21_a51bf2_d131ca01",
+      "n_csx21_cac6f1_65a1cd47"
     ],
     "three_address_code": [
       "n_csx22_3b4189_054d0cc7",
@@ -11429,7 +11729,10 @@
       "n_csx22_6b7332_8ec65a98",
       "n_csx22_6b7332_7c822fdb",
       "n_csx22_6b7332_0a86553f",
-      "n_csx22_6b7332_7ed14311"
+      "n_csx22_6b7332_7ed14311",
+      "n_csx22_3f450c_d29b872d",
+      "n_csx22_52d3ce_6d6c7a47",
+      "n_csx22_d38f3c_a21f438a"
     ],
     "first_follow_sets": [
       "n_csx22_6b7332_37ff0a31",
@@ -11449,7 +11752,8 @@
       "n_csx22_6b7332_7036afa8",
       "n_csx22_6b7332_4a32608c",
       "n_csx22_6b7332_505240ca",
-      "n_csx22_90547b_35c2ddfb"
+      "n_csx22_90547b_35c2ddfb",
+      "n_csx22_d38f3c_a21f438a"
     ],
     "parser_conflicts": [
       "n_csx22_6b7332_7798cd0d",
@@ -11524,10 +11828,20 @@
       "n_csx22_9c90dc_e5cb3ea8",
       "n_csx22_9c90dc_aa8ff07e",
       "n_csx22_9c90dc_940a6cda",
-      "n_csx22_9c90dc_7697e820"
+      "n_csx22_9c90dc_7697e820",
+      "n_csx22_d377c6_4c606aee"
     ],
     "lexer_conflict_resolution": [
       "n_csx22_9c90dc_e5cb3ea8"
+    ],
+    "lex_flex": [
+      "n_csx22_23651f_53665053",
+      "n_csx22_6b6736_f3181edf",
+      "n_csx22_91981f_ebb3adaa",
+      "n_csx22_d3b53c_8682bc08"
+    ],
+    "retargetable_codegen": [
+      "n_csx22_d377c6_4c606aee"
     ],
     "transfer_learning_vision": [
       "n_csx26_f09640_3c7ace7e"
@@ -11607,18 +11921,19 @@
       "n_csx35_b7686b_dce88d7d"
     ],
     "pr_system_design": [
-      "n_csx35_737fd8_bd5e49c9"
+      "n_csx35_737fd8_bd5e49c9",
+      "n_csx35_561a67_a2781e71",
+      "n_csx35_623c9b_3dd57d19",
+      "n_csx35_623c9b_94b55ecc",
+      "n_csx35_94759c_ee9185be",
+      "n_csx35_98541a_6d044601",
+      "n_csx35_ae0690_367d4a3a"
     ],
     "stacking_voting": [
       "n_csx35_b7686b_8f5f69ef",
       "n_csx35_b7686b_2fea212a",
       "n_csx35_b7686b_b9e05dbe",
       "n_csx35_b7686b_1ae98749"
-    ],
-    "bagging": [
-      "n_csx35_b7686b_33f61029",
-      "n_csx35_b7686b_f70ab65e",
-      "n_csx35_b7686b_b9e05dbe"
     ],
     "feature_selection_methods": [
       "n_csx35_b7686b_33f61029"
@@ -11631,7 +11946,8 @@
     "genetic_algorithm_basics": [
       "n_csx35_b7686b_9ff2c471",
       "n_csx35_b7686b_e1e1413c",
-      "n_csx35_b7686b_1ae98749"
+      "n_csx35_b7686b_1ae98749",
+      "n_csx35_ae0690_367d4a3a"
     ],
     "bayes_classifier": [
       "n_csx35_c7b86d_03dcbaa9",
@@ -11647,7 +11963,19 @@
       "n_csx35_c7b86d_03dcbaa9"
     ],
     "bayes_decision_theory": [
-      "n_csx35_c7b86d_204e859f"
+      "n_csx35_c7b86d_204e859f",
+      "n_csx35_94759c_ee9185be",
+      "n_csx35_98541a_6d044601"
+    ],
+    "structural_pr": [
+      "n_csx35_561a67_a2781e71",
+      "n_csx35_623c9b_94b55ecc"
+    ],
+    "parametric_density_estimation": [
+      "n_csx35_623c9b_3dd57d19"
+    ],
+    "x_ensemble_methods_stacking": [
+      "n_csx35_ae0690_367d4a3a"
     ],
     "blockchain_elements_features": [
       "n_csx44_5b71d4_fd6f27e3",
@@ -11732,7 +12060,8 @@
       "n_csx44_955603_c1df8ef0",
       "n_csx44_955603_05deee75",
       "n_csx44_955603_06141c7a",
-      "n_csx44_955603_45dba6d1"
+      "n_csx44_955603_45dba6d1",
+      "n_csx44_4afdc7_a2db903d"
     ],
     "blockchain_research_topics": [
       "n_csx44_5b71d4_6a04f218"
@@ -11805,7 +12134,8 @@
       "n_csx44_fdb52e_ca74a075"
     ],
     "blockchain_history": [
-      "n_csx44_fdb52e_e091ac6d"
+      "n_csx44_fdb52e_e091ac6d",
+      "n_csx44_4afdc7_a2db903d"
     ],
     "crypto_hash_properties": [
       "n_csx44_fdb52e_7fc1feb2",
@@ -11849,6 +12179,13 @@
     "pki_certificates": [
       "n_csx44_955603_2c5f9ab4",
       "n_csx44_955603_3cbce8c9"
+    ],
+    "x_key_papers_lora": [
+      "n_hsx05_0a0ebd_cd198a3e"
+    ],
+    "group_discussions": [
+      "n_hsx05_304138_6c779ff4",
+      "n_hsx05_5cae6f_ac18c62d"
     ]
   },
   "question_to_skills": {

@@ -2651,6 +2651,205 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_0f64c2311f5e",
+   "title": "compatibility matrix",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/kubeflow/website/blob/a7b22c962aeddfecb68d6cf747f8a1bbb0543018/content/en/docs/components/pipelines/legacy-v1/installation/compatibility-matrix.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0f64c2311f5e",
+   "covers": [
+    {
+     "skill": "x_ml_pipelines",
+     "w": 0.5
+    },
+    {
+     "skill": "x_containers_and_orchestration_kubeflow",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a05adcc1ede",
+   "title": "upgrade",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://github.com/kubeflow/website/blob/a7b22c962aeddfecb68d6cf747f8a1bbb0543018/content/en/docs/components/pipelines/legacy-v1/installation/upgrade.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1a05adcc1ede",
+   "covers": [
+    {
+     "skill": "x_containers_and_orchestration_kubeflow",
+     "w": 0.6
+    },
+    {
+     "skill": "x_ml_pipelines",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_24b99cb77a2f",
+   "title": "webapp",
+   "role": "teach",
+   "ord": 196,
+   "url": "https://github.com/kubeflow/website/blob/a7b22c962aeddfecb68d6cf747f8a1bbb0543018/content/en/docs/ecosystem/kserve/webapp.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_24b99cb77a2f",
+   "covers": [
+    {
+     "skill": "x_containers_and_orchestration_kubeflow",
+     "w": 0.7
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_28681ce1d7d8",
+   "title": "env variables",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/kubeflow/website/blob/a7b22c962aeddfecb68d6cf747f8a1bbb0543018/content/en/docs/components/katib/user-guides/env-variables.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_28681ce1d7d8",
+   "covers": [
+    {
+     "skill": "x_containers_and_orchestration_kubeflow",
+     "w": 0.7
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_46123a1209d1",
+   "title": "configure algorithm",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/kubeflow/website/blob/a7b22c962aeddfecb68d6cf747f8a1bbb0543018/content/en/docs/components/katib/user-guides/nas/configure-algorithm.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_46123a1209d1",
+   "covers": [
+    {
+     "skill": "x_containers_and_orchestration_kubeflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_765653576f63",
+   "title": "configure experiment",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/kubeflow/website/blob/a7b22c962aeddfecb68d6cf747f8a1bbb0543018/content/en/docs/components/katib/user-guides/nas/configure-experiment.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_765653576f63",
+   "covers": [
+    {
+     "skill": "x_containers_and_orchestration_kubeflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_81bce7f321a8",
+   "title": "version compatibility",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/kubeflow/website/blob/a7b22c962aeddfecb68d6cf747f8a1bbb0543018/content/en/docs/components/pipelines/reference/version-compatibility.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_81bce7f321a8",
+   "covers": [
+    {
+     "skill": "x_ml_pipelines",
+     "w": 0.5
+    },
+    {
+     "skill": "x_containers_and_orchestration_kubeflow",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8cfaab03a9ca",
+   "title": "notebook v1",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/kubeflow/website/blob/a7b22c962aeddfecb68d6cf747f8a1bbb0543018/content/en/docs/components/notebooks/api-reference/notebook-v1.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8cfaab03a9ca",
+   "covers": [
+    {
+     "skill": "x_containers_and_orchestration_kubeflow",
+     "w": 0.7
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae54a9740bb9",
+   "title": "benchmark examples",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/kubeflow/website/blob/a7b22c962aeddfecb68d6cf747f8a1bbb0543018/content/en/docs/components/pipelines/legacy-v1/tutorials/benchmark-examples.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ae54a9740bb9",
+   "covers": [
+    {
+     "skill": "x_ml_pipelines",
+     "w": 0.5
+    },
+    {
+     "skill": "x_containers_and_orchestration_kubeflow",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

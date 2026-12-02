@@ -162,6 +162,25 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_dbfbef524610",
+   "title": "banana widget",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/distillpub/post--momentum/blob/691048b9d00b4b49b830c602b970755781df332c/public/examples/banana_widget.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dbfbef524610",
+   "covers": [
+    {
+     "skill": "momentum_nag",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

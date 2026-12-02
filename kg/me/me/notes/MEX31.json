@@ -3890,5 +3890,1029 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_mex31_106a1c_ffdfab20",
+  "course_id": "MEX31",
+  "from_source": "src_106a1c87f750",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "mep_torque_power",
+    "w": 0.5
+   },
+   {
+    "skill": "ic_engine_classification",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_1780f5_e384bcca",
+  "course_id": "MEX31",
+  "from_source": "src_1780f5a0e13e",
+  "title": "Centrifugal pump test measurements and efficiency",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pump_performance_test",
+    "w": 0.8
+   },
+   {
+    "skill": "centrifugal_pump_head_power",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_235dc8_5bd77eed",
+  "course_id": "MEX31",
+  "from_source": "src_235dc896592e",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "vapour_compression_cop",
+    "w": 0.5
+   },
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_23b4d1_82555369",
+  "course_id": "MEX31",
+  "from_source": "src_23b4d1e5f965",
+  "title": "Centrifugal pump test rig observation table",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pump_performance_test",
+    "w": 0.8
+   },
+   {
+    "skill": "centrifugal_pump_head_power",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_23bca1_41ca36fb",
+  "course_id": "MEX31",
+  "from_source": "src_23bca1f3992a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turbine_specific_speed",
+    "w": 0.5
+   },
+   {
+    "skill": "pump_performance_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_23ef85_5ce3730d",
+  "course_id": "MEX31",
+  "from_source": "src_23ef85044151",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "air_standard_cycles",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_3168cd_384b9f01",
+  "course_id": "MEX31",
+  "from_source": "src_3168cd6fa7b3",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turbine_specific_speed",
+    "w": 0.5
+   },
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_342196_808669eb",
+  "course_id": "MEX31",
+  "from_source": "src_342196e660ea",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.5
+   },
+   {
+    "skill": "reheat_rankine_cycle",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_35b27c_4c578100",
+  "course_id": "MEX31",
+  "from_source": "src_35b27ccd5a45",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pump_performance_test",
+    "w": 0.5
+   },
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_3f7661_5fdef626",
+  "course_id": "MEX31",
+  "from_source": "src_3f76619aa523",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "air_standard_cycles",
+    "w": 0.5
+   },
+   {
+    "skill": "engine_emissions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_49cc55_7726cf46",
+  "course_id": "MEX31",
+  "from_source": "src_49cc55b7bc07",
+  "title": "Centrifugal pump performance characteristics lab report",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pump_performance_test",
+    "w": 0.5
+   },
+   {
+    "skill": "centrifugal_pump_head_power",
+    "w": 0.3
+   },
+   {
+    "skill": "pump_characteristic_curves",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_4e703f_fd1c0120",
+  "course_id": "MEX31",
+  "from_source": "src_4e703fdbbabd",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "francis_turbine_design",
+    "w": 0.5
+   },
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_4ed4af_628ab2b3",
+  "course_id": "MEX31",
+  "from_source": "src_4ed4affd8dd7",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.5
+   },
+   {
+    "skill": "reciprocating_pump_slip_power",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_514998_6e33898d",
+  "course_id": "MEX31",
+  "from_source": "src_514998893293",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "air_standard_cycles",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_51e1f1_81d31ee9",
+  "course_id": "MEX31",
+  "from_source": "src_51e1f1e5c2c3",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.5
+   },
+   {
+    "skill": "francis_turbine_design",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_5b0206_43b6b044",
+  "course_id": "MEX31",
+  "from_source": "src_5b0206b75ea8",
+  "title": "Engine Morse test and heat balance sheet",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "mep_torque_power",
+    "w": 0.5
+   },
+   {
+    "skill": "engine_efficiencies_sfc",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_6511e4_4dd78b7d",
+  "course_id": "MEX31",
+  "from_source": "src_6511e4ed0d6a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "engine_emissions",
+    "w": 0.5
+   },
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_66530d_578b9783",
+  "course_id": "MEX31",
+  "from_source": "src_66530d93607b",
+  "title": "Reciprocating pump test calculations and volumetric efficiency",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pump_performance_test",
+    "w": 0.6
+   },
+   {
+    "skill": "reciprocating_pump_slip_power",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_699942_63a29204",
+  "course_id": "MEX31",
+  "from_source": "src_69994288df85",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "reciprocating_compressor_work",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_702f3e_6571e36c",
+  "course_id": "MEX31",
+  "from_source": "src_702f3eaf8324",
+  "title": "Axial flow hydraulic turbine performance test report",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.8
+   },
+   {
+    "skill": "turbine_specific_speed",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_785c8c_e1ca40f4",
+  "course_id": "MEX31",
+  "from_source": "src_785c8c2c62ae",
+  "title": "IC engine disassembly, components, and valve timing",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ic_engine_classification",
+    "w": 0.5
+   },
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_7897d6_1b34547e",
+  "course_id": "MEX31",
+  "from_source": "src_7897d688bf3b",
+  "title": "Air conditioner COP and psychrometric lab experiment",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "vapour_compression_cop",
+    "w": 0.6
+   },
+   {
+    "skill": "psychrometric_processes",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_852086_8406c2b7",
+  "course_id": "MEX31",
+  "from_source": "src_852086e7ee7e",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "refrigerant_properties",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_8cdd9c_f7cd379f",
+  "course_id": "MEX31",
+  "from_source": "src_8cdd9c29f504",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "brayton_cycle_efficiency",
+    "w": 0.5
+   },
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_8d1791_93cca707",
+  "course_id": "MEX31",
+  "from_source": "src_8d1791b3376c",
+  "title": "Vapour compression refrigeration continuous test data",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "vapour_compression_cop",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_8dbf9a_635bddc8",
+  "course_id": "MEX31",
+  "from_source": "src_8dbf9a0a4924",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "psychrometric_processes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_996619_92638d4e",
+  "course_id": "MEX31",
+  "from_source": "src_9966195bc734",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turbojet_turbofan_thrust",
+    "w": 0.5
+   },
+   {
+    "skill": "axial_compressor_stage_loading",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_9c0c0d_4798811d",
+  "course_id": "MEX31",
+  "from_source": "src_9c0c0d203497",
+  "title": "Air conditioner test rig refrigeration and psychrometric data",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "vapour_compression_cop",
+    "w": 0.5
+   },
+   {
+    "skill": "psychrometric_processes",
+    "w": 0.4
+   },
+   {
+    "skill": "carnot_refrigeration_cop",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_9d7cc7_b43acdfa",
+  "course_id": "MEX31",
+  "from_source": "src_9d7cc7d0e79e",
+  "title": "Air conditioner COP and psychrometric test measurements",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "vapour_compression_cop",
+    "w": 0.6
+   },
+   {
+    "skill": "psychrometric_processes",
+    "w": 0.3
+   },
+   {
+    "skill": "carnot_refrigeration_cop",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a52f74_b3de6b32",
+  "course_id": "MEX31",
+  "from_source": "src_a52f7453ee59",
+  "title": "Hydraulic turbine constant head and speed data",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.8
+   },
+   {
+    "skill": "turbine_specific_speed",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a761c6_5e37e916",
+  "course_id": "MEX31",
+  "from_source": "src_a761c625a1e6",
+  "title": "Impact of jet on hemispherical and flat vanes",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "impact_of_jet_force",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_ac089b_7ec12325",
+  "course_id": "MEX31",
+  "from_source": "src_ac089b748d8f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pump_performance_test",
+    "w": 0.5
+   },
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_b2bb8f_25d5c085",
+  "course_id": "MEX31",
+  "from_source": "src_b2bb8f23c4b1",
+  "title": "Turbine constant head and constant speed test data",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.8
+   },
+   {
+    "skill": "turbine_specific_speed",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_bffb6e_d0e11757",
+  "course_id": "MEX31",
+  "from_source": "src_bffb6ee0cf54",
+  "title": "Reciprocating pump test data and efficiencies",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pump_performance_test",
+    "w": 0.6
+   },
+   {
+    "skill": "reciprocating_pump_slip_power",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_c13abf_17abdd04",
+  "course_id": "MEX31",
+  "from_source": "src_c13abf55ac7c",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turbine_specific_speed",
+    "w": 0.5
+   },
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_cff929_acb8a31b",
+  "course_id": "MEX31",
+  "from_source": "src_cff929494a74",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.5
+   },
+   {
+    "skill": "pump_performance_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_d1a0f3_5bdf5b79",
+  "course_id": "MEX31",
+  "from_source": "src_d1a0f31cfef1",
+  "title": "Impact of jet on flat and hemispherical vanes",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "impact_of_jet_force",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_d1e750_f92de602",
+  "course_id": "MEX31",
+  "from_source": "src_d1e75071d517",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "psychrometric_processes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_dbba80_ad42bae2",
+  "course_id": "MEX31",
+  "from_source": "src_dbba80f881a2",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turbine_specific_speed",
+    "w": 0.5
+   },
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_e4aaed_d7330c8f",
+  "course_id": "MEX31",
+  "from_source": "src_e4aaed19bb86",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "reheat_rankine_cycle",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_ecc1e2_a5e0206a",
+  "course_id": "MEX31",
+  "from_source": "src_ecc1e2898cfa",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "steam_nozzle_exit_velocity",
+    "w": 0.5
+   },
+   {
+    "skill": "reciprocating_pump_slip_power",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_ed7d95_8d20acec",
+  "course_id": "MEX31",
+  "from_source": "src_ed7d95054894",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "psychrometric_processes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_eec026_49b4ae35",
+  "course_id": "MEX31",
+  "from_source": "src_eec026e12750",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "vapour_compression_cop",
+    "w": 0.5
+   },
+   {
+    "skill": "reciprocating_compressor_work",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_f628b5_bc7da05b",
+  "course_id": "MEX31",
+  "from_source": "src_f628b541c0f6",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pump_performance_test",
+    "w": 0.5
+   },
+   {
+    "skill": "centrifugal_pump_head_power",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

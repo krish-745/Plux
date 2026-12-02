@@ -1580,6 +1580,1428 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_004e367ff62e",
+   "title": "usability",
+   "role": "teach",
+   "ord": 271,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/pagination/guidance/usability.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_004e367ff62e",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.4
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a658873b2b0",
+   "title": "implementation",
+   "role": "teach",
+   "ord": 197,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/input-mask/guidance/implementation.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_0a658873b2b0",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c7a03de616e",
+   "title": "overview",
+   "role": "teach",
+   "ord": 431,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/about/research/overview.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_0c7a03de616e",
+   "covers": [
+    {
+     "skill": "user_stories",
+     "w": 0.4
+    },
+    {
+     "skill": "testing_levels",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e15a33a4e99",
+   "title": "search",
+   "role": "teach",
+   "ord": 312,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/search/search.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_0e15a33a4e99",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.4
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_101b3136a211",
+   "title": "maturity model",
+   "role": "teach",
+   "ord": 476,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/documentation/maturity-model.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_101b3136a211",
+   "covers": [
+    {
+     "skill": "continuous_improvement",
+     "w": 0.35
+    },
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_14987825919e",
+   "title": "research",
+   "role": "teach",
+   "ord": 472,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/documentation/guidance/performance/research.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_14987825919e",
+   "covers": [
+    {
+     "skill": "user_stories",
+     "w": 0.3
+    },
+    {
+     "skill": "testing_levels",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_16a90cca9a66",
+   "title": "phone number",
+   "role": "teach",
+   "ord": 495,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/patterns/create-a-profile/phone-number.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_16a90cca9a66",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.4
+    },
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2173e4ffeb86",
+   "title": "validation",
+   "role": "teach",
+   "ord": 402,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/validation/validation.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_2173e4ffeb86",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_26ec573a2b87",
+   "title": "language preferences",
+   "role": "teach",
+   "ord": 501,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/patterns/select-language/language-preferences.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_26ec573a2b87",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a5b83b844d0",
+   "title": "two languages",
+   "role": "teach",
+   "ord": 506,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/patterns/select-language/two-languages.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_2a5b83b844d0",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e079f7c05e9",
+   "title": "site alert",
+   "role": "teach",
+   "ord": 333,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/site-alert/site-alert.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_2e079f7c05e9",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_337c8d7d88a2",
+   "title": "language selector",
+   "role": "teach",
+   "ord": 231,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/language-selector/language-selector.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_337c8d7d88a2",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.3
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_38c0c7f31d9e",
+   "title": "selected content",
+   "role": "teach",
+   "ord": 504,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/patterns/select-language/selected-content.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_38c0c7f31d9e",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f6559a83530",
+   "title": "research findings",
+   "role": "teach",
+   "ord": 237,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/link/guidance/research-findings.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_3f6559a83530",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.35
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_46ad2e54b7d6",
+   "title": "when to use",
+   "role": "teach",
+   "ord": 273,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/pagination/guidance/when-to-use.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_46ad2e54b7d6",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_472e4fbf6720",
+   "title": "when to consider something else",
+   "role": "teach",
+   "ord": 359,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/table/guidance/when-to-consider-something-else.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_472e4fbf6720",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f676ea36705",
+   "title": "race and ethnicity",
+   "role": "teach",
+   "ord": 496,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/patterns/create-a-profile/race-and-ethnicity.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_4f676ea36705",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50f621465261",
+   "title": "address",
+   "role": "teach",
+   "ord": 489,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/patterns/create-a-profile/address.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_50f621465261",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.4
+    },
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_584eb2bea2e9",
+   "title": "implementation",
+   "role": "teach",
+   "ord": 212,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/language-selector/guidance/variants/three-or-more/implementation.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_584eb2bea2e9",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c284e89c6b6",
+   "title": "when to consider something else",
+   "role": "teach",
+   "ord": 264,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/modal/guidance/when-to-consider-something-else.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_5c284e89c6b6",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.3
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5cf067d68233",
+   "title": "when to consider something else",
+   "role": "teach",
+   "ord": 206,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/input-prefix-suffix/guidance/when-to-consider-something-else.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_5cf067d68233",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5cf81adf648f",
+   "title": "modal",
+   "role": "teach",
+   "ord": 266,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/modal/modal.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_5cf81adf648f",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.45
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5e589f550e9d",
+   "title": "pagination",
+   "role": "teach",
+   "ord": 274,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/pagination/pagination.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_5e589f550e9d",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.35
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6040e1c0307d",
+   "title": "contact preferences",
+   "role": "teach",
+   "ord": 490,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/patterns/create-a-profile/contact-preferences.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_6040e1c0307d",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.3
+    },
+    {
+     "skill": "user_stories",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62ed28506cd6",
+   "title": "language selector  two languages",
+   "role": "teach",
+   "ord": 229,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/language-selector/language-selector--two-languages.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_62ed28506cd6",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.3
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c5e6b783d42",
+   "title": "usability",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/banner/guidance/variants/default/usability.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_6c5e6b783d42",
+   "covers": [
+    {
+     "skill": "user_stories",
+     "w": 0.3
+    },
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d813ce6e765",
+   "title": "usability",
+   "role": "teach",
+   "ord": 279,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/process-list/guidance/usability.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_6d813ce6e765",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_741075e2ef05",
+   "title": "usability",
+   "role": "teach",
+   "ord": 316,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/select/guidance/usability.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_741075e2ef05",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b644e42bb8d",
+   "title": "step indicator",
+   "role": "teach",
+   "ord": 340,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/step-indicator/step-indicator.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_7b644e42bb8d",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d5e9795c8de",
+   "title": "usability",
+   "role": "teach",
+   "ord": 372,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/text-input/guidance/usability.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_7d5e9795c8de",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.3
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e91f5760d71",
+   "title": "usability",
+   "role": "teach",
+   "ord": 379,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/time-picker/guidance/usability.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_7e91f5760d71",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.4
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_82930e504799",
+   "title": "link",
+   "role": "teach",
+   "ord": 243,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/link/link.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_82930e504799",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.4
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_82c6e24c8679",
+   "title": "implementation",
+   "role": "teach",
+   "ord": 269,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/pagination/guidance/implementation.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_82c6e24c8679",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.4
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_832051e94101",
+   "title": "input prefix suffix",
+   "role": "teach",
+   "ord": 208,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/input-prefix-suffix/input-prefix-suffix.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_832051e94101",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_848ff46569ce",
+   "title": "when to consider something else",
+   "role": "teach",
+   "ord": 295,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/radio-buttons/guidance/when-to-consider-something-else.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_848ff46569ce",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.35
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ca61c40eeac",
+   "title": "language",
+   "role": "teach",
+   "ord": 408,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_patterns/language/language.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_8ca61c40eeac",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.5
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_92fd914bab80",
+   "title": "when to use",
+   "role": "teach",
+   "ord": 265,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/modal/guidance/when-to-use.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_92fd914bab80",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c80be73a19f",
+   "title": "overview",
+   "role": "teach",
+   "ord": 500,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/patterns/overview.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_9c80be73a19f",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.3
+    },
+    {
+     "skill": "user_stories",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d456bf3fe4b",
+   "title": "when to consider something else",
+   "role": "teach",
+   "ord": 280,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/process-list/guidance/when-to-consider-something-else.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_9d456bf3fe4b",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.3
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e86b32f8e15",
+   "title": "usability",
+   "role": "teach",
+   "ord": 263,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/modal/guidance/usability.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_9e86b32f8e15",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a39da259f235",
+   "title": "usability",
+   "role": "teach",
+   "ord": 294,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/radio-buttons/guidance/usability.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_a39da259f235",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a486fd26b731",
+   "title": "overview",
+   "role": "teach",
+   "ord": 487,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/patterns/complex-form/overview.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_a486fd26b731",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.3
+    },
+    {
+     "skill": "user_stories",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a759995c89a9",
+   "title": "usability",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/alert/guidance/usability.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_a759995c89a9",
+   "covers": [
+    {
+     "skill": "user_stories",
+     "w": 0.35
+    },
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b145c5d01714",
+   "title": "radio buttons",
+   "role": "teach",
+   "ord": 297,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/radio-buttons/radio-buttons.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_b145c5d01714",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.45
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b2501e9e820c",
+   "title": "usability",
+   "role": "teach",
+   "ord": 358,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/table/guidance/usability.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_b2501e9e820c",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.35
+    },
+    {
+     "skill": "user_stories",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b33eaf98c54c",
+   "title": "banner",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/banner/banner.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_b33eaf98c54c",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.4
+    },
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bda4c14ecaec",
+   "title": "keep a record",
+   "role": "teach",
+   "ord": 486,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/patterns/complex-form/keep-a-record.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_bda4c14ecaec",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.4
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bdfbed2b0dc0",
+   "title": "language selector  three or more",
+   "role": "teach",
+   "ord": 228,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/language-selector/language-selector--three-or-more.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_bdfbed2b0dc0",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.3
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be9ab90f1e3c",
+   "title": "sex",
+   "role": "teach",
+   "ord": 497,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/patterns/create-a-profile/sex.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_be9ab90f1e3c",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf799bf5ee21",
+   "title": "implementation",
+   "role": "teach",
+   "ord": 398,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/validation/guidance/implementation.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_bf799bf5ee21",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.3
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c132b07bee75",
+   "title": "overview",
+   "role": "teach",
+   "ord": 494,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/patterns/create-a-profile/overview.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_c132b07bee75",
+   "covers": [
+    {
+     "skill": "user_stories",
+     "w": 0.3
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca149612f852",
+   "title": "date of birth",
+   "role": "teach",
+   "ord": 491,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/patterns/create-a-profile/date-of-birth.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_ca149612f852",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.4
+    },
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc96864c308d",
+   "title": "data visualizations",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/data-visualizations/data-visualizations.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_cc96864c308d",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.4
+    },
+    {
+     "skill": "data_design",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d626e5626eee",
+   "title": "when to use",
+   "role": "teach",
+   "ord": 207,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/input-prefix-suffix/guidance/when-to-use.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_d626e5626eee",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d797d89c95fa",
+   "title": "usability",
+   "role": "teach",
+   "ord": 302,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/range-slider/guidance/usability.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_d797d89c95fa",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.3
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de7bbf1753d5",
+   "title": "establish trust",
+   "role": "teach",
+   "ord": 485,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/patterns/complex-form/establish-trust.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_de7bbf1753d5",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.3
+    },
+    {
+     "skill": "risk_management",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e1714a669de1",
+   "title": "range slider",
+   "role": "teach",
+   "ord": 305,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/range-slider/range-slider.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_e1714a669de1",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e886e7cb6fc6",
+   "title": "overview",
+   "role": "teach",
+   "ord": 236,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/link/guidance/overview.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_e886e7cb6fc6",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea723985f5ab",
+   "title": "general public",
+   "role": "teach",
+   "ord": 433,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/about/research/recruitment/general-public.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_ea723985f5ab",
+   "covers": [
+    {
+     "skill": "testing_levels",
+     "w": 0.4
+    },
+    {
+     "skill": "user_stories",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f597bd8e7334",
+   "title": "email address",
+   "role": "teach",
+   "ord": 492,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/patterns/create-a-profile/email-address.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_f597bd8e7334",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.4
+    },
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa26b8069a90",
+   "title": "language selector  unstyled",
+   "role": "teach",
+   "ord": 230,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/language-selector/language-selector--unstyled.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_fa26b8069a90",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.25
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fbea02c1daad",
+   "title": "three or more languages",
+   "role": "teach",
+   "ord": 505,
+   "url": "https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/patterns/select-language/three-or-more-languages.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_fbea02c1daad",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

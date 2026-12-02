@@ -1747,5 +1747,201 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_csx13_1b7d6b_e6bd3238",
+  "course_id": "CSX13",
+  "from_source": "src_1b7d6b198e29",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.5
+   },
+   {
+    "skill": "uniform_cost_search",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_219218_62e7ffee",
+  "course_id": "CSX13",
+  "from_source": "src_219218705c80",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.5
+   },
+   {
+    "skill": "uniform_cost_search",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_45208d_5780a3f9",
+  "course_id": "CSX13",
+  "from_source": "src_45208dd405a6",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "decision_tree_id3",
+    "w": 0.5
+   },
+   {
+    "skill": "csp_formulation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_9576c2_af63e10a",
+  "course_id": "CSX13",
+  "from_source": "src_9576c2b9e18d",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "agent_types",
+    "w": 0.5
+   },
+   {
+    "skill": "csp_backtracking",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_dc2726_6ab7a06f",
+  "course_id": "CSX13",
+  "from_source": "src_dc272600ceba",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "agent_types",
+    "w": 0.5
+   },
+   {
+    "skill": "decision_tree_id3",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_df793a_4fb464cd",
+  "course_id": "CSX13",
+  "from_source": "src_df793afb0b6e",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "agent_types",
+    "w": 0.5
+   },
+   {
+    "skill": "problem_formulation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_e276b6_22813962",
+  "course_id": "CSX13",
+  "from_source": "src_e276b6189c1f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "forward_backward_chaining",
+    "w": 0.25
+   },
+   {
+    "skill": "decision_tree_id3",
+    "w": 0.25
+   },
+   {
+    "skill": "x_matrix_multiplication",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx13_fe63ce_bc028b06",
+  "course_id": "CSX13",
+  "from_source": "src_fe63ce5665a2",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "csp_formulation",
+    "w": 0.5
+   },
+   {
+    "skill": "csp_backtracking",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

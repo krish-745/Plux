@@ -4153,6 +4153,343 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_0a00ef71bb7d",
+   "title": "cgroups",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/architecture/cgroups.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0a00ef71bb7d",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    },
+    {
+     "skill": "x_linux_and_shell_processes",
+     "w": 0.3
+    },
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0cfae2d3de0c",
+   "title": " index",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/configuration/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0cfae2d3de0c",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ec3d32e655e",
+   "title": "linux kernel security constraints",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/security/linux-kernel-security-constraints.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0ec3d32e655e",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    },
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.3
+    },
+    {
+     "skill": "cloud_security_compliance",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b76d5ec911f",
+   "title": " index",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1b76d5ec911f",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    },
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_45ca489a133c",
+   "title": "linux security",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/security/linux-security.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_45ca489a133c",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    },
+    {
+     "skill": "cloud_security_compliance",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a8c404af0cf",
+   "title": "cron jobs",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/controllers/cron-jobs.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4a8c404af0cf",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_58b0afb10128",
+   "title": " index",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/controllers/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_58b0afb10128",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    },
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.3
+    },
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_72cb00d6355a",
+   "title": " index",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_72cb00d6355a",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_806981820335",
+   "title": " index",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/services-networking/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_806981820335",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    },
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8daed9825190",
+   "title": "compatibility version",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/cluster-administration/compatibility-version.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8daed9825190",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a672866ba3d2",
+   "title": "windows networking",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/services-networking/windows-networking.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a672866ba3d2",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0c1472ed6bc",
+   "title": "device plugins",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b0c1472ed6bc",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb3b84673bfd",
+   "title": "windows security",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/security/windows-security.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bb3b84673bfd",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    },
+    {
+     "skill": "cloud_security_compliance",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f640d0162a8f",
+   "title": " index",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/extend-kubernetes/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f640d0162a8f",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f92c6f06bae9",
+   "title": "windows storage",
+   "role": "teach",
+   "ord": 146,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/storage/windows-storage.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f92c6f06bae9",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

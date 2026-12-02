@@ -4454,5 +4454,317 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_csx15_08bbbf_1fa3da11",
+  "course_id": "CSX15",
+  "from_source": "src_08bbbfe36f1f",
+  "title": "Creating a numpy array with all values set",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "da_numpy_pandas",
+    "w": 0.5
+   },
+   {
+    "skill": "lifecycle_model_planning_building",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_08bbbf_726b9988",
+  "course_id": "CSX15",
+  "from_source": "src_08bbbfe36f1f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "supervised_vs_unsupervised",
+    "w": 0.5
+   },
+   {
+    "skill": "kmeans_intro",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_4f2ef7_ad679848",
+  "course_id": "CSX15",
+  "from_source": "src_4f2ef72646bf",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "exploratory_data_analysis",
+    "w": 0.5
+   },
+   {
+    "skill": "da_arma_arima",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_525096_a1e4e6d6",
+  "course_id": "CSX15",
+  "from_source": "src_525096d862aa",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "exploratory_data_analysis",
+    "w": 0.5
+   },
+   {
+    "skill": "exploration_vs_presentation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_554845_d4e07174",
+  "course_id": "CSX15",
+  "from_source": "src_554845fa8095",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "exploratory_data_analysis",
+    "w": 0.5
+   },
+   {
+    "skill": "lifecycle_model_planning_building",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_59c175_bb1a18c1",
+  "course_id": "CSX15",
+  "from_source": "src_59c175fba1ae",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "da_etl",
+    "w": 0.5
+   },
+   {
+    "skill": "lifecycle_model_planning_building",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_89193a_13afe007",
+  "course_id": "CSX15",
+  "from_source": "src_89193a8b7563",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "exploration_vs_presentation",
+    "w": 0.5
+   },
+   {
+    "skill": "da_numpy_pandas",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_90900b_f7b5e86b",
+  "course_id": "CSX15",
+  "from_source": "src_90900b89c4fc",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "exploratory_data_analysis",
+    "w": 0.5
+   },
+   {
+    "skill": "kmeans_intro",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_918d81_fd73c1b3",
+  "course_id": "CSX15",
+  "from_source": "src_918d814d4453",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "da_arma_arima",
+    "w": 0.5
+   },
+   {
+    "skill": "lifecycle_model_planning_building",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_a2fc02_460e8028",
+  "course_id": "CSX15",
+  "from_source": "src_a2fc021e004b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "exploration_vs_presentation",
+    "w": 0.5
+   },
+   {
+    "skill": "lifecycle_model_planning_building",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_be2f2a_a216ae88",
+  "course_id": "CSX15",
+  "from_source": "src_be2f2af85183",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "lifecycle_model_planning_building",
+    "w": 0.5
+   },
+   {
+    "skill": "exploratory_data_analysis",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_d8f591_3c60cad1",
+  "course_id": "CSX15",
+  "from_source": "src_d8f591c4a2a1",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "lifecycle_model_planning_building",
+    "w": 0.5
+   },
+   {
+    "skill": "lifecycle_discovery",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_e9bb4d_8a16ed08",
+  "course_id": "CSX15",
+  "from_source": "src_e9bb4d440a0b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "da_simple_multiple_regression",
+    "w": 0.5
+   },
+   {
+    "skill": "da_ts_components",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

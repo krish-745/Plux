@@ -287,5 +287,29 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_csx14_58869a_abd3a938",
+  "course_id": "CSX14",
+  "from_source": "src_58869a8467f5",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "unix_filesystem_basics",
+    "w": 0.5
+   },
+   {
+    "skill": "text_processing_tools",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

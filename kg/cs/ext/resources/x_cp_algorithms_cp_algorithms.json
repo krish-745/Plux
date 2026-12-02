@@ -1247,6 +1247,378 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_100a8e3d70cc",
+   "title": "schedule one machine",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/schedules/schedule_one_machine.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_100a8e3d70cc",
+   "covers": [
+    {
+     "skill": "activity_selection",
+     "w": 0.5
+    },
+    {
+     "skill": "dp_principles",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_15420a78f0dc",
+   "title": "deleting in log n",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/data_structures/deleting_in_log_n.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_15420a78f0dc",
+   "covers": [
+    {
+     "skill": "amortized_analysis",
+     "w": 0.5
+    },
+    {
+     "skill": "big_o",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_399ea01b845f",
+   "title": "inclusion exclusion",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/combinatorics/inclusion-exclusion.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_399ea01b845f",
+   "covers": [
+    {
+     "skill": "brute_force",
+     "w": 0.45
+    },
+    {
+     "skill": "binomial_theorem",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a3684c87e26",
+   "title": "fibonacci numbers",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/fibonacci-numbers.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3a3684c87e26",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.4
+    },
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a65093ef05a",
+   "title": "module inverse",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/module-inverse.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3a65093ef05a",
+   "covers": [
+    {
+     "skill": "fermat_euler",
+     "w": 0.4
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_428bac404e5f",
+   "title": "15 puzzle",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/others/15-puzzle.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_428bac404e5f",
+   "covers": [
+    {
+     "skill": "brute_force",
+     "w": 0.4
+    },
+    {
+     "skill": "branch_and_bound",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_623362f93e5b",
+   "title": "centroid decomposition",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/centroid_decomposition.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_623362f93e5b",
+   "covers": [
+    {
+     "skill": "dfs",
+     "w": 0.35
+    },
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.3
+    },
+    {
+     "skill": "big_o",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62d357330290",
+   "title": "chinese remainder theorem",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/chinese-remainder-theorem.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_62d357330290",
+   "covers": [
+    {
+     "skill": "fermat_euler",
+     "w": 0.35
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a19477df158",
+   "title": "nearest points",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/geometry/nearest_points.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8a19477df158",
+   "covers": [
+    {
+     "skill": "closest_pair_of_points",
+     "w": 0.5
+    },
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_921b351e7696",
+   "title": "randomized heap",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/data_structures/randomized_heap.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_921b351e7696",
+   "covers": [
+    {
+     "skill": "binary_heap",
+     "w": 0.5
+    },
+    {
+     "skill": "array_vs_linked_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b528c727a91f",
+   "title": "stoer wagner mincut",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/stoer_wagner_mincut.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b528c727a91f",
+   "covers": [
+    {
+     "skill": "adjacency_matrix",
+     "w": 0.3
+    },
+    {
+     "skill": "complex_networks",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd82b1e10c31",
+   "title": "euclid algorithm",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/euclid-algorithm.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_bd82b1e10c31",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d913d08d3577",
+   "title": "counting labeled graphs",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/combinatorics/counting_labeled_graphs.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d913d08d3577",
+   "covers": [
+    {
+     "skill": "complex_networks",
+     "w": 0.35
+    },
+    {
+     "skill": "adjacency_matrix",
+     "w": 0.3
+    },
+    {
+     "skill": "counting_sort",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f74e4992e913",
+   "title": "intersecting segments",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/geometry/intersecting_segments.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f74e4992e913",
+   "covers": [
+    {
+     "skill": "closest_pair_of_points",
+     "w": 0.4
+    },
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_faaf70e4d6ff",
+   "title": "desopo pape",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/desopo_pape.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_faaf70e4d6ff",
+   "covers": [
+    {
+     "skill": "dijkstra",
+     "w": 0.45
+    },
+    {
+     "skill": "bfs",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fbe2c90051ca",
+   "title": "bridge searching online",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/bridge-searching-online.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_fbe2c90051ca",
+   "covers": [
+    {
+     "skill": "dfs",
+     "w": 0.45
+    },
+    {
+     "skill": "adjacency_list",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

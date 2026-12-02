@@ -51593,6 +51593,97 @@
       "status": "proposed"
     },
     {
+      "id": "n_csx15_08bbbf_1fa3da11",
+      "type": "note",
+      "course_id": "CSX15",
+      "title": "Creating a numpy array with all values set",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx15_08bbbf_726b9988",
+      "type": "note",
+      "course_id": "CSX15",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx15_4f2ef7_ad679848",
+      "type": "note",
+      "course_id": "CSX15",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx15_525096_a1e4e6d6",
+      "type": "note",
+      "course_id": "CSX15",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx15_554845_d4e07174",
+      "type": "note",
+      "course_id": "CSX15",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx15_59c175_bb1a18c1",
+      "type": "note",
+      "course_id": "CSX15",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx15_89193a_13afe007",
+      "type": "note",
+      "course_id": "CSX15",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx15_90900b_f7b5e86b",
+      "type": "note",
+      "course_id": "CSX15",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx15_918d81_fd73c1b3",
+      "type": "note",
+      "course_id": "CSX15",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx15_a2fc02_460e8028",
+      "type": "note",
+      "course_id": "CSX15",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx15_be2f2a_a216ae88",
+      "type": "note",
+      "course_id": "CSX15",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx15_d8f591_3c60cad1",
+      "type": "note",
+      "course_id": "CSX15",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx15_e9bb4d_8a16ed08",
+      "type": "note",
+      "course_id": "CSX15",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
       "id": "n_csx23_9f3a01_5b6ef13f",
       "type": "note",
       "course_id": "CSX23",
@@ -52689,6 +52780,97 @@
       "type": "note",
       "course_id": "CSX23",
       "title": "Weighted edit distance recurrence",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx23_077ced_1f498dae",
+      "type": "note",
+      "course_id": "CSX23",
+      "title": "E X E C U T I O",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx23_077ced_62e4fbb4",
+      "type": "note",
+      "course_id": "CSX23",
+      "title": "E X E C U T I O",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx23_077ced_9288b7cb",
+      "type": "note",
+      "course_id": "CSX23",
+      "title": "0 1 2 3 4 5 6 7",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx23_1da6d4_066abe20",
+      "type": "note",
+      "course_id": "CSX23",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx23_25c107_d6f3a20a",
+      "type": "note",
+      "course_id": "CSX23",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx23_649f99_acaf90bb",
+      "type": "note",
+      "course_id": "CSX23",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx23_953306_c80418bf",
+      "type": "note",
+      "course_id": "CSX23",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx23_9ac377_fc880542",
+      "type": "note",
+      "course_id": "CSX23",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx23_b39412_bce35595",
+      "type": "note",
+      "course_id": "CSX23",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx23_b6f8b9_d6fcc6a3",
+      "type": "note",
+      "course_id": "CSX23",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx23_c05449_582d9a24",
+      "type": "note",
+      "course_id": "CSX23",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx23_c05449_8a6acb5c",
+      "type": "note",
+      "course_id": "CSX23",
+      "title": "y is the set of training outputs (labels)y(1),y(2),...,y(m)",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx23_de044a_d73ddad4",
+      "type": "note",
+      "course_id": "CSX23",
+      "title": "Core concepts and worked examples",
       "status": "proposed"
     },
     {
@@ -55930,6 +56112,139 @@
       "type": "note",
       "course_id": "CSX02",
       "title": "Releasing and resizing memory: free and realloc",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_0174e1_e41de310",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_120998_5adaf406",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_224732_9502ad95",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_2317f3_2cb96920",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_23be42_2347979b",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_382e81_c3850749",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_42700b_77ff31b7",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_496130_98321df1",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_4c0d41_2168cec9",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_6e95dc_1a6d94b2",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_6f85ea_bd471827",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_96bc95_695fe100",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_a56ee3_6fc53d98",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_b1b626_3bfb1e52",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_c5b5fb_755405e6",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_dca8e2_80da8029",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_e31fe0_a211d0cb",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_f565d1_84b0995c",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx02_fc506c_5f1e3ce4",
+      "type": "note",
+      "course_id": "CSX02",
+      "title": "Core concepts and worked examples",
       "status": "proposed"
     },
     {
@@ -59440,6 +59755,188 @@
       "status": "proposed"
     },
     {
+      "id": "n_csx03_031f91_75cf1a4c",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_06cbf1_c9f292db",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_12cb13_9a68d281",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_1f6737_8c65a1a2",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_22c3af_dfe84bea",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_248507_aeaf396f",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_54e2bc_0bff7935",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_615ae0_208a4ac3",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_6235d6_31db0878",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_6cddbc_6a886da8",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_743836_f873f6b2",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_8a5b6e_cebcb6fa",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_8e6969_20e88a77",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_8f9b93_607d791e",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_96e370_1ca4571c",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_9d620c_deffc23a",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_a02b23_c18e7429",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_abf34c_6bc1650c",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_b5a94a_0a183598",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_bb3b21_1b20eeff",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_bd16a4_c5fe83b2",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_c6f1b1_2fcae3aa",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_d4a537_a15f1198",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_e73722_a912be8f",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_e8c796_dda321bd",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx03_eb8722_ea6d6e60",
+      "type": "note",
+      "course_id": "CSX03",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
       "id": "n_eex02_0ca260_6ad14048",
       "type": "note",
       "course_id": "EEX02",
@@ -60193,6 +60690,20 @@
       "type": "note",
       "course_id": "HSX01",
       "title": "Physical distractions and chapter 2 exercises",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx01_9358e7_7532a43f",
+      "type": "note",
+      "course_id": "HSX01",
+      "title": "CV versus resume structure and bullet points",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx01_ecd564_77515be0",
+      "type": "note",
+      "course_id": "HSX01",
+      "title": "CV versus resume components and bullet points",
       "status": "proposed"
     },
     {
@@ -67679,6 +68190,146 @@
       "status": "proposed"
     },
     {
+      "id": "n_csx06_126a1c_912d66c5",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_2ef251_5a7f2c00",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_3bad2a_ee802e25",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_41c2d9_d19db550",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_43e66e_7009540d",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_589ac9_0c69c37b",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_599ea5_62a760e1",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_87e2ee_2bbaff5d",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_9988f3_10ce1cfc",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_9f07d1_66bd51f5",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_ae632e_9e2f217c",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_b29021_c4f447dd",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_c1f044_4765579d",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_c1f044_d544c47c",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Move elements of arr[0..i-1], that are greater than",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_c33295_c24186ab",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_d488a3_1785b5d2",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_dc34f8_c350abb3",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_e6a6c0_47d30504",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Move elements of arr[0..i-1], that are greater than",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_e6a6c0_ed61b648",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "one position ahead of their current position",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx06_f5bab0_ec328779",
+      "type": "note",
+      "course_id": "CSX06",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
       "id": "n_csx07_46eb6c_5722865b",
       "type": "note",
       "course_id": "CSX07",
@@ -70143,6 +70794,55 @@
       "status": "proposed"
     },
     {
+      "id": "n_csx07_264584_f0793cd5",
+      "type": "note",
+      "course_id": "CSX07",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx07_495b27_1d8cfc3b",
+      "type": "note",
+      "course_id": "CSX07",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx07_695a74_d7c7435b",
+      "type": "note",
+      "course_id": "CSX07",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx07_94b8f7_77e69491",
+      "type": "note",
+      "course_id": "CSX07",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx07_d79923_cc1f1fc0",
+      "type": "note",
+      "course_id": "CSX07",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx07_debdee_83b0134e",
+      "type": "note",
+      "course_id": "CSX07",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx07_fb0e5c_e756033b",
+      "type": "note",
+      "course_id": "CSX07",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
       "id": "n_csx08_b402bc_a490bd85",
       "type": "note",
       "course_id": "CSX08",
@@ -70864,6 +71564,41 @@
       "status": "proposed"
     },
     {
+      "id": "n_csx11_03db7b_a6b2929a",
+      "type": "note",
+      "course_id": "CSX11",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx11_1f9663_900f63e7",
+      "type": "note",
+      "course_id": "CSX11",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx11_474522_fe5842da",
+      "type": "note",
+      "course_id": "CSX11",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx11_60dc14_a8c6938e",
+      "type": "note",
+      "course_id": "CSX11",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx11_958c46_4f93d0dd",
+      "type": "note",
+      "course_id": "CSX11",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
       "id": "n_csx12_1212f8_70142241",
       "type": "note",
       "course_id": "CSX12",
@@ -71379,6 +72114,41 @@
       "type": "note",
       "course_id": "CSX12",
       "title": "Library database design exercise",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx12_1d9a3e_753ccc27",
+      "type": "note",
+      "course_id": "CSX12",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx12_439169_5249b60c",
+      "type": "note",
+      "course_id": "CSX12",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx12_46fad8_1d58dac7",
+      "type": "note",
+      "course_id": "CSX12",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx12_bed116_0b31d3f9",
+      "type": "note",
+      "course_id": "CSX12",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx12_bfc41c_892929c1",
+      "type": "note",
+      "course_id": "CSX12",
+      "title": "Core concepts and worked examples",
       "status": "proposed"
     },
     {
@@ -71914,6 +72684,62 @@
       "status": "proposed"
     },
     {
+      "id": "n_csx13_1b7d6b_e6bd3238",
+      "type": "note",
+      "course_id": "CSX13",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx13_219218_62e7ffee",
+      "type": "note",
+      "course_id": "CSX13",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx13_45208d_5780a3f9",
+      "type": "note",
+      "course_id": "CSX13",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx13_9576c2_af63e10a",
+      "type": "note",
+      "course_id": "CSX13",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx13_dc2726_6ab7a06f",
+      "type": "note",
+      "course_id": "CSX13",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx13_df793a_4fb464cd",
+      "type": "note",
+      "course_id": "CSX13",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx13_e276b6_22813962",
+      "type": "note",
+      "course_id": "CSX13",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx13_fe63ce_bc028b06",
+      "type": "note",
+      "course_id": "CSX13",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
       "id": "n_csx14_557451_f62fed2d",
       "type": "note",
       "course_id": "CSX14",
@@ -71988,6 +72814,118 @@
       "type": "note",
       "course_id": "CSX14",
       "title": "File ownership, permissions and chmod",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx14_58869a_abd3a938",
+      "type": "note",
+      "course_id": "CSX14",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx19_098b7a_b948c7c3",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx19_15dea1_4b34a169",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "Linux system and process inspection exercises",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx19_1ca8ac_c3545710",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx19_1dac5f_830f51ae",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx19_394130_7e6695dd",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "Bidirectional pipes and POSIX shared memory",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx19_5026ea_89901d59",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "Pipes, shared memory, and pthread synchronization",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx19_6046e3_169b6b77",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx19_65d7be_7fffb74b",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx19_8d44a0_d9b226a3",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx19_926549_11bd778f",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx19_aba5d4_55d84062",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx19_b9ca9c_c6643360",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx19_ce8503_4b625abb",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx19_d1e4d4_db5176f5",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "Process creation, states, and signal scheduling",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx19_f0db83_1d6c91e6",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "Core concepts and worked examples",
       "status": "proposed"
     },
     {
@@ -72142,6 +73080,132 @@
       "type": "note",
       "course_id": "CSX21",
       "title": "History of machine learning, 1950s to 2010s",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx21_086144_bfb1496d",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx21_0bc986_03c90b65",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx21_0cd829_6bca3538",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Custom and sklearn bagging classifier assignment solution",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx21_0dbf13_0ea7a26c",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "External cluster validity pair counting example",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx21_13978d_428ba190",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Support vector machine margin, hyperplane, and kernels",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx21_388f38_d80907be",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx21_3fca9a_68603a07",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx21_4f2276_3d5ef252",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Machine learning formal definition and data applications",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx21_4f2276_48959f21",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "When to use ML and task examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx21_4f2276_501d080a",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Supervised, unsupervised, regression, classification, and clustering",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx21_4f2276_c43aa78c",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Course overview and AI, ML, DS definitions",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx21_68353e_b8438ed6",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Hierarchical clustering use cases and algorithm comparison",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx21_68353e_bd296b3f",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Hierarchical clustering and single linkage worked example",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx21_7bb3e0_3807aa4f",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Now plot the corrected dendrogram",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx21_97b5bd_1c38a8de",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx21_a51bf2_d131ca01",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "DIANA divisive hierarchical clustering implementation",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx21_cac6f1_65a1cd47",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "DIANA clustering title and thank-you slide",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx21_f04f9f_29fb6f05",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Bagging classifier notebook on moons and cancer",
       "status": "proposed"
     },
     {
@@ -72695,6 +73759,48 @@
       "type": "note",
       "course_id": "CSX35",
       "title": "Learning HMM parameters with Baum-Welch",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx35_561a67_a2781e71",
+      "type": "note",
+      "course_id": "CSX35",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx35_623c9b_3dd57d19",
+      "type": "note",
+      "course_id": "CSX35",
+      "title": "of values of Xi",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx35_623c9b_94b55ecc",
+      "type": "note",
+      "course_id": "CSX35",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx35_94759c_ee9185be",
+      "type": "note",
+      "course_id": "CSX35",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx35_98541a_6d044601",
+      "type": "note",
+      "course_id": "CSX35",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx35_ae0690_367d4a3a",
+      "type": "note",
+      "course_id": "CSX35",
+      "title": "Core concepts and worked examples",
       "status": "proposed"
     },
     {
@@ -73416,6 +74522,41 @@
       "type": "note",
       "course_id": "CSX44",
       "title": "Transition to chapter 3 data structures",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx44_4afdc7_a2db903d",
+      "type": "note",
+      "course_id": "CSX44",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx05_0a0ebd_cd198a3e",
+      "type": "note",
+      "course_id": "HSX05",
+      "title": "untitled",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx05_304138_6c779ff4",
+      "type": "note",
+      "course_id": "HSX05",
+      "title": "untitled",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx05_5cae6f_ac18c62d",
+      "type": "note",
+      "course_id": "HSX05",
+      "title": "untitled",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx05_de86ad_1c52c226",
+      "type": "note",
+      "course_id": "HSX05",
+      "title": "untitled",
       "status": "proposed"
     },
     {
@@ -134613,6 +135754,162 @@
       "w": 1.0
     },
     {
+      "from": "n_csx15_08bbbf_1fa3da11",
+      "type": "covers",
+      "to": "da_numpy_pandas",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_08bbbf_1fa3da11",
+      "type": "covers",
+      "to": "lifecycle_model_planning_building",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_08bbbf_726b9988",
+      "type": "covers",
+      "to": "supervised_vs_unsupervised",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_08bbbf_726b9988",
+      "type": "covers",
+      "to": "kmeans_intro",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_4f2ef7_ad679848",
+      "type": "covers",
+      "to": "exploratory_data_analysis",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_4f2ef7_ad679848",
+      "type": "covers",
+      "to": "da_arma_arima",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_525096_a1e4e6d6",
+      "type": "covers",
+      "to": "exploratory_data_analysis",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_525096_a1e4e6d6",
+      "type": "covers",
+      "to": "exploration_vs_presentation",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_554845_d4e07174",
+      "type": "covers",
+      "to": "exploratory_data_analysis",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_554845_d4e07174",
+      "type": "covers",
+      "to": "lifecycle_model_planning_building",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_59c175_bb1a18c1",
+      "type": "covers",
+      "to": "da_etl",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_59c175_bb1a18c1",
+      "type": "covers",
+      "to": "lifecycle_model_planning_building",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_89193a_13afe007",
+      "type": "covers",
+      "to": "exploration_vs_presentation",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_89193a_13afe007",
+      "type": "covers",
+      "to": "da_numpy_pandas",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_90900b_f7b5e86b",
+      "type": "covers",
+      "to": "exploratory_data_analysis",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_90900b_f7b5e86b",
+      "type": "covers",
+      "to": "kmeans_intro",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_918d81_fd73c1b3",
+      "type": "covers",
+      "to": "da_arma_arima",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_918d81_fd73c1b3",
+      "type": "covers",
+      "to": "lifecycle_model_planning_building",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_a2fc02_460e8028",
+      "type": "covers",
+      "to": "exploration_vs_presentation",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_a2fc02_460e8028",
+      "type": "covers",
+      "to": "lifecycle_model_planning_building",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_be2f2a_a216ae88",
+      "type": "covers",
+      "to": "lifecycle_model_planning_building",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_be2f2a_a216ae88",
+      "type": "covers",
+      "to": "exploratory_data_analysis",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_d8f591_3c60cad1",
+      "type": "covers",
+      "to": "lifecycle_model_planning_building",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_d8f591_3c60cad1",
+      "type": "covers",
+      "to": "lifecycle_discovery",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_e9bb4d_8a16ed08",
+      "type": "covers",
+      "to": "da_simple_multiple_regression",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx15_e9bb4d_8a16ed08",
+      "type": "covers",
+      "to": "da_ts_components",
+      "w": 0.5
+    },
+    {
       "from": "n_csx23_9f3a01_5b6ef13f",
       "type": "covers",
       "to": "transformer_blocks",
@@ -135973,6 +137270,144 @@
       "type": "covers",
       "to": "dp_principles",
       "w": 0.4
+    },
+    {
+      "from": "n_csx23_077ced_1f498dae",
+      "type": "covers",
+      "to": "spelling_correction",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx23_077ced_62e4fbb4",
+      "type": "covers",
+      "to": "spelling_correction",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx23_077ced_9288b7cb",
+      "type": "covers",
+      "to": "machine_translation",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx23_1da6d4_066abe20",
+      "type": "covers",
+      "to": "contextual_embeddings",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx23_1da6d4_066abe20",
+      "type": "covers",
+      "to": "glove",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx23_25c107_d6f3a20a",
+      "type": "covers",
+      "to": "machine_translation",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx23_649f99_acaf90bb",
+      "type": "covers",
+      "to": "pos_tagging",
+      "w": 0.25
+    },
+    {
+      "from": "n_csx23_649f99_acaf90bb",
+      "type": "covers",
+      "to": "text_summarization",
+      "w": 0.25
+    },
+    {
+      "from": "n_csx23_649f99_acaf90bb",
+      "type": "covers",
+      "to": "x_vanishing_gradients",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx23_953306_c80418bf",
+      "type": "covers",
+      "to": "text_summarization",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx23_953306_c80418bf",
+      "type": "covers",
+      "to": "machine_translation",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx23_9ac377_fc880542",
+      "type": "covers",
+      "to": "machine_translation",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx23_9ac377_fc880542",
+      "type": "covers",
+      "to": "sentiment_analysis",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx23_b39412_bce35595",
+      "type": "covers",
+      "to": "contextual_embeddings",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx23_b39412_bce35595",
+      "type": "covers",
+      "to": "self_attention",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx23_b6f8b9_d6fcc6a3",
+      "type": "covers",
+      "to": "pos_tagging",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx23_b6f8b9_d6fcc6a3",
+      "type": "covers",
+      "to": "constituency_parsing",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx23_c05449_582d9a24",
+      "type": "covers",
+      "to": "contextual_embeddings",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx23_c05449_582d9a24",
+      "type": "covers",
+      "to": "self_attention",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx23_c05449_8a6acb5c",
+      "type": "covers",
+      "to": "ngram_language_models",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx23_c05449_8a6acb5c",
+      "type": "covers",
+      "to": "machine_translation",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx23_de044a_d73ddad4",
+      "type": "covers",
+      "to": "machine_translation",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx23_de044a_d73ddad4",
+      "type": "covers",
+      "to": "question_answering",
+      "w": 0.5
     },
     {
       "from": "n_cex01_138d46_b0cccb59",
@@ -139591,6 +141026,198 @@
       "type": "covers",
       "to": "c_realloc",
       "w": 0.5
+    },
+    {
+      "from": "n_csx02_0174e1_e41de310",
+      "type": "covers",
+      "to": "c_scope_lifetime",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_0174e1_e41de310",
+      "type": "covers",
+      "to": "c_formatted_io",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_120998_5adaf406",
+      "type": "covers",
+      "to": "c_formatted_io",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_120998_5adaf406",
+      "type": "covers",
+      "to": "c_data_types",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_224732_9502ad95",
+      "type": "covers",
+      "to": "c_data_types",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_224732_9502ad95",
+      "type": "covers",
+      "to": "c_operator_precedence",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_2317f3_2cb96920",
+      "type": "covers",
+      "to": "c_program_structure",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_2317f3_2cb96920",
+      "type": "covers",
+      "to": "c_formatted_io",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_23be42_2347979b",
+      "type": "covers",
+      "to": "c_formatted_io",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_23be42_2347979b",
+      "type": "covers",
+      "to": "c_unions",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_382e81_c3850749",
+      "type": "covers",
+      "to": "c_arrays_in_functions",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx02_42700b_77ff31b7",
+      "type": "covers",
+      "to": "c_program_structure",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_42700b_77ff31b7",
+      "type": "covers",
+      "to": "c_formatted_io",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_496130_98321df1",
+      "type": "covers",
+      "to": "c_file_text_io",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_496130_98321df1",
+      "type": "covers",
+      "to": "c_file_open_close",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_4c0d41_2168cec9",
+      "type": "covers",
+      "to": "recursion_base_and_recursive_case",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_4c0d41_2168cec9",
+      "type": "covers",
+      "to": "c_string_library",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_6e95dc_1a6d94b2",
+      "type": "covers",
+      "to": "recursion_vs_iteration",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx02_6f85ea_bd471827",
+      "type": "covers",
+      "to": "recursion_base_and_recursive_case",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_6f85ea_bd471827",
+      "type": "covers",
+      "to": "c_function_definition_call",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_96bc95_695fe100",
+      "type": "covers",
+      "to": "c_formatted_io",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_96bc95_695fe100",
+      "type": "covers",
+      "to": "recursion_vs_iteration",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_a56ee3_6fc53d98",
+      "type": "covers",
+      "to": "recursion_base_and_recursive_case",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_a56ee3_6fc53d98",
+      "type": "covers",
+      "to": "c_struct_pointers",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_b1b626_3bfb1e52",
+      "type": "covers",
+      "to": "c_if_else",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_b1b626_3bfb1e52",
+      "type": "covers",
+      "to": "c_formatted_io",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_c5b5fb_755405e6",
+      "type": "covers",
+      "to": "c_realloc",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx02_dca8e2_80da8029",
+      "type": "covers",
+      "to": "c_string_library",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_dca8e2_80da8029",
+      "type": "covers",
+      "to": "c_string_char_arrays",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx02_e31fe0_a211d0cb",
+      "type": "covers",
+      "to": "c_unions",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx02_f565d1_84b0995c",
+      "type": "covers",
+      "to": "c_if_else",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx02_fc506c_5f1e3ce4",
+      "type": "covers",
+      "to": "recursion_vs_iteration",
+      "w": 1.0
     },
     {
       "from": "n_csx03_0667db_51270da2",
@@ -143589,6 +145216,288 @@
       "w": 0.95
     },
     {
+      "from": "n_csx03_031f91_75cf1a4c",
+      "type": "covers",
+      "to": "circular_linked_list",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_031f91_75cf1a4c",
+      "type": "covers",
+      "to": "doubly_linked_list",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_06cbf1_c9f292db",
+      "type": "covers",
+      "to": "circular_linked_list",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_06cbf1_c9f292db",
+      "type": "covers",
+      "to": "singly_linked_list",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_12cb13_9a68d281",
+      "type": "covers",
+      "to": "recursion_with_explicit_stack",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_12cb13_9a68d281",
+      "type": "covers",
+      "to": "recursion_tracing",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_1f6737_8c65a1a2",
+      "type": "covers",
+      "to": "deque",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx03_22c3af_dfe84bea",
+      "type": "covers",
+      "to": "doubly_linked_list",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_22c3af_dfe84bea",
+      "type": "covers",
+      "to": "singly_linked_list",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_248507_aeaf396f",
+      "type": "covers",
+      "to": "tree_terminology",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_248507_aeaf396f",
+      "type": "covers",
+      "to": "tree_from_traversals",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_54e2bc_0bff7935",
+      "type": "covers",
+      "to": "circular_linked_list",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx03_615ae0_208a4ac3",
+      "type": "covers",
+      "to": "binary_search",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx03_6235d6_31db0878",
+      "type": "covers",
+      "to": "queue_operations",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_6235d6_31db0878",
+      "type": "covers",
+      "to": "binary_heap",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_6cddbc_6a886da8",
+      "type": "covers",
+      "to": "adjacency_list",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_6cddbc_6a886da8",
+      "type": "covers",
+      "to": "adjacency_matrix",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_743836_f873f6b2",
+      "type": "covers",
+      "to": "circular_linked_list",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_743836_f873f6b2",
+      "type": "covers",
+      "to": "doubly_linked_list",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_8a5b6e_cebcb6fa",
+      "type": "covers",
+      "to": "big_o",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_8a5b6e_cebcb6fa",
+      "type": "covers",
+      "to": "space_complexity",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_8e6969_20e88a77",
+      "type": "covers",
+      "to": "avl_insert_delete",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_8e6969_20e88a77",
+      "type": "covers",
+      "to": "sort_properties",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_8f9b93_607d791e",
+      "type": "covers",
+      "to": "inorder_traversal",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_8f9b93_607d791e",
+      "type": "covers",
+      "to": "postorder_traversal",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_96e370_1ca4571c",
+      "type": "covers",
+      "to": "space_complexity",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_96e370_1ca4571c",
+      "type": "covers",
+      "to": "heap_sort",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_9d620c_deffc23a",
+      "type": "covers",
+      "to": "binary_search",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_9d620c_deffc23a",
+      "type": "covers",
+      "to": "linear_search",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_a02b23_c18e7429",
+      "type": "covers",
+      "to": "doubly_linked_list",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_a02b23_c18e7429",
+      "type": "covers",
+      "to": "binary_tree_representation",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_abf34c_6bc1650c",
+      "type": "covers",
+      "to": "bfs",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_abf34c_6bc1650c",
+      "type": "covers",
+      "to": "b_trees",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_b5a94a_0a183598",
+      "type": "covers",
+      "to": "array_vs_linked_list",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_b5a94a_0a183598",
+      "type": "covers",
+      "to": "circular_linked_list",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_bb3b21_1b20eeff",
+      "type": "covers",
+      "to": "big_o",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_bb3b21_1b20eeff",
+      "type": "covers",
+      "to": "big_omega",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_bd16a4_c5fe83b2",
+      "type": "covers",
+      "to": "space_complexity",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_bd16a4_c5fe83b2",
+      "type": "covers",
+      "to": "queue_operations",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_c6f1b1_2fcae3aa",
+      "type": "covers",
+      "to": "inorder_traversal",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_c6f1b1_2fcae3aa",
+      "type": "covers",
+      "to": "binary_search",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_d4a537_a15f1198",
+      "type": "covers",
+      "to": "space_complexity",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx03_e73722_a912be8f",
+      "type": "covers",
+      "to": "b_trees",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx03_e8c796_dda321bd",
+      "type": "covers",
+      "to": "step_counting",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_e8c796_dda321bd",
+      "type": "covers",
+      "to": "recursion_with_explicit_stack",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_eb8722_ea6d6e60",
+      "type": "covers",
+      "to": "inorder_traversal",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx03_eb8722_ea6d6e60",
+      "type": "covers",
+      "to": "binary_search",
+      "w": 0.5
+    },
+    {
       "from": "n_eex02_0ca260_6ad14048",
       "type": "covers",
       "to": "phasors",
@@ -144529,6 +146438,18 @@
       "type": "covers",
       "to": "communication_barriers",
       "w": 0.8
+    },
+    {
+      "from": "n_hsx01_9358e7_7532a43f",
+      "type": "covers",
+      "to": "statement_of_purpose",
+      "w": 1.0
+    },
+    {
+      "from": "n_hsx01_ecd564_77515be0",
+      "type": "covers",
+      "to": "statement_of_purpose",
+      "w": 1.0
     },
     {
       "from": "n_max01_056b15_1ed077b3",
@@ -153597,6 +155518,210 @@
       "w": 0.1
     },
     {
+      "from": "n_csx06_126a1c_912d66c5",
+      "type": "covers",
+      "to": "linear_search",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx06_2ef251_5a7f2c00",
+      "type": "covers",
+      "to": "binary_search",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_2ef251_5a7f2c00",
+      "type": "covers",
+      "to": "linear_search",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_3bad2a_ee802e25",
+      "type": "covers",
+      "to": "master_theorem",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_3bad2a_ee802e25",
+      "type": "covers",
+      "to": "bloom_filter",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_41c2d9_d19db550",
+      "type": "covers",
+      "to": "circular_linked_list",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_41c2d9_d19db550",
+      "type": "covers",
+      "to": "doubly_linked_list",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_43e66e_7009540d",
+      "type": "covers",
+      "to": "branch_and_bound",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_43e66e_7009540d",
+      "type": "covers",
+      "to": "hamiltonian_cycle",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_589ac9_0c69c37b",
+      "type": "covers",
+      "to": "insertion_sort",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_589ac9_0c69c37b",
+      "type": "covers",
+      "to": "merge_sort",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_599ea5_62a760e1",
+      "type": "covers",
+      "to": "hamiltonian_cycle",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_599ea5_62a760e1",
+      "type": "covers",
+      "to": "vertex_cover",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_87e2ee_2bbaff5d",
+      "type": "covers",
+      "to": "activity_selection",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_87e2ee_2bbaff5d",
+      "type": "covers",
+      "to": "assembly_line_scheduling",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_9988f3_10ce1cfc",
+      "type": "covers",
+      "to": "bellman_ford",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_9988f3_10ce1cfc",
+      "type": "covers",
+      "to": "dijkstra",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_9f07d1_66bd51f5",
+      "type": "covers",
+      "to": "master_theorem",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_9f07d1_66bd51f5",
+      "type": "covers",
+      "to": "recursion_tree_method",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_ae632e_9e2f217c",
+      "type": "covers",
+      "to": "big_o",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_ae632e_9e2f217c",
+      "type": "covers",
+      "to": "big_omega",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_b29021_c4f447dd",
+      "type": "covers",
+      "to": "matrix_chain_multiplication",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx06_c1f044_4765579d",
+      "type": "covers",
+      "to": "insertion_sort",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx06_c1f044_d544c47c",
+      "type": "covers",
+      "to": "loop_invariants",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx06_c33295_c24186ab",
+      "type": "covers",
+      "to": "master_theorem",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_c33295_c24186ab",
+      "type": "covers",
+      "to": "binary_search",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_d488a3_1785b5d2",
+      "type": "covers",
+      "to": "recursion_tree_method",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx06_dc34f8_c350abb3",
+      "type": "covers",
+      "to": "hamiltonian_cycle",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_dc34f8_c350abb3",
+      "type": "covers",
+      "to": "n_queens",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_e6a6c0_47d30504",
+      "type": "covers",
+      "to": "insertion_sort",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx06_e6a6c0_ed61b648",
+      "type": "covers",
+      "to": "big_o",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_e6a6c0_ed61b648",
+      "type": "covers",
+      "to": "big_omega",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_f5bab0_ec328779",
+      "type": "covers",
+      "to": "disjoint_set_union",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx06_f5bab0_ec328779",
+      "type": "covers",
+      "to": "graph_colouring",
+      "w": 0.5
+    },
+    {
       "from": "n_csx07_46eb6c_5722865b",
       "type": "covers",
       "to": "digital_vs_analog",
@@ -156537,6 +158662,72 @@
       "w": 0.2
     },
     {
+      "from": "n_csx07_264584_f0793cd5",
+      "type": "covers",
+      "to": "hamming_code",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx07_495b27_1d8cfc3b",
+      "type": "covers",
+      "to": "counters",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx07_495b27_1d8cfc3b",
+      "type": "covers",
+      "to": "addressing_modes",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx07_695a74_d7c7435b",
+      "type": "covers",
+      "to": "cpu_performance_power",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx07_695a74_d7c7435b",
+      "type": "covers",
+      "to": "signed_number_representation",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx07_94b8f7_77e69491",
+      "type": "covers",
+      "to": "counters",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx07_d79923_cc1f1fc0",
+      "type": "covers",
+      "to": "espresso_heuristic",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx07_d79923_cc1f1fc0",
+      "type": "covers",
+      "to": "quine_mccluskey",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx07_debdee_83b0134e",
+      "type": "covers",
+      "to": "comparators",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx07_debdee_83b0134e",
+      "type": "covers",
+      "to": "cache_memory",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx07_fb0e5c_e756033b",
+      "type": "covers",
+      "to": "quine_mccluskey",
+      "w": 1.0
+    },
+    {
       "from": "n_csx08_b402bc_a490bd85",
       "type": "covers",
       "to": "ai_ethics_societal",
@@ -157293,6 +159484,66 @@
       "w": 1.0
     },
     {
+      "from": "n_csx11_03db7b_a6b2929a",
+      "type": "covers",
+      "to": "dfa",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx11_03db7b_a6b2929a",
+      "type": "covers",
+      "to": "regular_expressions",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx11_1f9663_900f63e7",
+      "type": "covers",
+      "to": "regular_grammars",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx11_1f9663_900f63e7",
+      "type": "covers",
+      "to": "pumping_lemma_cfl",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx11_474522_fe5842da",
+      "type": "covers",
+      "to": "chomsky_hierarchy",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx11_474522_fe5842da",
+      "type": "covers",
+      "to": "dfa",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx11_60dc14_a8c6938e",
+      "type": "covers",
+      "to": "dfa",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx11_60dc14_a8c6938e",
+      "type": "covers",
+      "to": "regular_expressions",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx11_958c46_4f93d0dd",
+      "type": "covers",
+      "to": "dfa",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx11_958c46_4f93d0dd",
+      "type": "covers",
+      "to": "regular_expressions",
+      "w": 0.5
+    },
+    {
       "from": "n_csx12_1212f8_70142241",
       "type": "covers",
       "to": "relational_calculus",
@@ -157953,6 +160204,54 @@
       "w": 0.4
     },
     {
+      "from": "n_csx12_1d9a3e_753ccc27",
+      "type": "covers",
+      "to": "er_to_relational",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx12_439169_5249b60c",
+      "type": "covers",
+      "to": "er_to_relational",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx12_439169_5249b60c",
+      "type": "covers",
+      "to": "integrity_constraints",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx12_46fad8_1d58dac7",
+      "type": "covers",
+      "to": "relational_algebra",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx12_46fad8_1d58dac7",
+      "type": "covers",
+      "to": "relational_calculus",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx12_bed116_0b31d3f9",
+      "type": "covers",
+      "to": "relational_algebra",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx12_bed116_0b31d3f9",
+      "type": "covers",
+      "to": "sql_views",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx12_bfc41c_892929c1",
+      "type": "covers",
+      "to": "sql_joins",
+      "w": 1.0
+    },
+    {
       "from": "n_csx13_6003f9_7bafebfc",
       "type": "covers",
       "to": "ai_definitions",
@@ -158481,6 +160780,108 @@
       "w": 0.5
     },
     {
+      "from": "n_csx13_1b7d6b_e6bd3238",
+      "type": "covers",
+      "to": "dfs_iterative_deepening",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx13_1b7d6b_e6bd3238",
+      "type": "covers",
+      "to": "uniform_cost_search",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx13_219218_62e7ffee",
+      "type": "covers",
+      "to": "dfs_iterative_deepening",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx13_219218_62e7ffee",
+      "type": "covers",
+      "to": "uniform_cost_search",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx13_45208d_5780a3f9",
+      "type": "covers",
+      "to": "decision_tree_id3",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx13_45208d_5780a3f9",
+      "type": "covers",
+      "to": "csp_formulation",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx13_9576c2_af63e10a",
+      "type": "covers",
+      "to": "agent_types",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx13_9576c2_af63e10a",
+      "type": "covers",
+      "to": "csp_backtracking",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx13_dc2726_6ab7a06f",
+      "type": "covers",
+      "to": "agent_types",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx13_dc2726_6ab7a06f",
+      "type": "covers",
+      "to": "decision_tree_id3",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx13_df793a_4fb464cd",
+      "type": "covers",
+      "to": "agent_types",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx13_df793a_4fb464cd",
+      "type": "covers",
+      "to": "problem_formulation",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx13_e276b6_22813962",
+      "type": "covers",
+      "to": "forward_backward_chaining",
+      "w": 0.25
+    },
+    {
+      "from": "n_csx13_e276b6_22813962",
+      "type": "covers",
+      "to": "decision_tree_id3",
+      "w": 0.25
+    },
+    {
+      "from": "n_csx13_e276b6_22813962",
+      "type": "covers",
+      "to": "x_matrix_multiplication",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx13_fe63ce_bc028b06",
+      "type": "covers",
+      "to": "csp_formulation",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx13_fe63ce_bc028b06",
+      "type": "covers",
+      "to": "csp_backtracking",
+      "w": 0.5
+    },
+    {
       "from": "n_csx14_557451_f62fed2d",
       "type": "covers",
       "to": "text_processing_tools",
@@ -158593,6 +160994,204 @@
       "type": "covers",
       "to": "shell_commands_utilities",
       "w": 0.3
+    },
+    {
+      "from": "n_csx14_58869a_abd3a938",
+      "type": "covers",
+      "to": "unix_filesystem_basics",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx14_58869a_abd3a938",
+      "type": "covers",
+      "to": "text_processing_tools",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_098b7a_b948c7c3",
+      "type": "covers",
+      "to": "deadlock_detection_recovery",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_098b7a_b948c7c3",
+      "type": "covers",
+      "to": "deadlock_prevention",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_15dea1_4b34a169",
+      "type": "covers",
+      "to": "process_concept",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx19_15dea1_4b34a169",
+      "type": "covers",
+      "to": "file_operations_access",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx19_1ca8ac_c3545710",
+      "type": "covers",
+      "to": "ipc",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_1ca8ac_c3545710",
+      "type": "covers",
+      "to": "file_allocation_methods",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_1dac5f_830f51ae",
+      "type": "covers",
+      "to": "critical_section_problem",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx19_394130_7e6695dd",
+      "type": "covers",
+      "to": "ipc",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx19_394130_7e6695dd",
+      "type": "covers",
+      "to": "process_creation",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx19_5026ea_89901d59",
+      "type": "covers",
+      "to": "ipc",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_5026ea_89901d59",
+      "type": "covers",
+      "to": "process_creation",
+      "w": 0.25
+    },
+    {
+      "from": "n_csx19_5026ea_89901d59",
+      "type": "covers",
+      "to": "thread_synchronization",
+      "w": 0.25
+    },
+    {
+      "from": "n_csx19_6046e3_169b6b77",
+      "type": "covers",
+      "to": "paging",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_6046e3_169b6b77",
+      "type": "covers",
+      "to": "disk_scheduling",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_65d7be_7fffb74b",
+      "type": "covers",
+      "to": "context_switching",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_65d7be_7fffb74b",
+      "type": "covers",
+      "to": "process_creation",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_8d44a0_d9b226a3",
+      "type": "covers",
+      "to": "contiguous_allocation",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_8d44a0_d9b226a3",
+      "type": "covers",
+      "to": "paging",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_926549_11bd778f",
+      "type": "covers",
+      "to": "ipc",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_926549_11bd778f",
+      "type": "covers",
+      "to": "process_concept",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_aba5d4_55d84062",
+      "type": "covers",
+      "to": "process_creation",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_aba5d4_55d84062",
+      "type": "covers",
+      "to": "paging",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_b9ca9c_c6643360",
+      "type": "covers",
+      "to": "free_space_management",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_b9ca9c_c6643360",
+      "type": "covers",
+      "to": "disk_scheduling",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_ce8503_4b625abb",
+      "type": "covers",
+      "to": "classic_sync_problems",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_ce8503_4b625abb",
+      "type": "covers",
+      "to": "file_operations_access",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_d1e4d4_db5176f5",
+      "type": "covers",
+      "to": "process_creation",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx19_d1e4d4_db5176f5",
+      "type": "covers",
+      "to": "process_concept",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx19_d1e4d4_db5176f5",
+      "type": "covers",
+      "to": "priority_round_robin",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx19_f0db83_1d6c91e6",
+      "type": "covers",
+      "to": "context_switching",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx19_f0db83_1d6c91e6",
+      "type": "covers",
+      "to": "multilevel_queue_scheduling",
+      "w": 0.5
     },
     {
       "from": "n_csx21_7e8908_5f0d4190",
@@ -158773,6 +161372,162 @@
       "type": "covers",
       "to": "ai_history",
       "w": 0.9
+    },
+    {
+      "from": "n_csx21_086144_bfb1496d",
+      "type": "covers",
+      "to": "pca",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx21_0bc986_03c90b65",
+      "type": "covers",
+      "to": "random_forest",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx21_0cd829_6bca3538",
+      "type": "covers",
+      "to": "bagging",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx21_0dbf13_0ea7a26c",
+      "type": "covers",
+      "to": "cluster_evaluation",
+      "w": 0.37499999999999994
+    },
+    {
+      "from": "n_csx21_0dbf13_0ea7a26c",
+      "type": "covers",
+      "to": "dav_cluster_evaluation",
+      "w": 0.625
+    },
+    {
+      "from": "n_csx21_13978d_428ba190",
+      "type": "covers",
+      "to": "max_margin_classifier",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx21_13978d_428ba190",
+      "type": "covers",
+      "to": "kernel_trick",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx21_388f38_d80907be",
+      "type": "covers",
+      "to": "pca",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx21_3fca9a_68603a07",
+      "type": "covers",
+      "to": "semi_supervised_learning",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx21_3fca9a_68603a07",
+      "type": "covers",
+      "to": "random_forest",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx21_4f2276_3d5ef252",
+      "type": "covers",
+      "to": "ml_definition_tasks",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx21_4f2276_48959f21",
+      "type": "covers",
+      "to": "ml_definition_tasks",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx21_4f2276_501d080a",
+      "type": "covers",
+      "to": "ml_definition_tasks",
+      "w": 0.75
+    },
+    {
+      "from": "n_csx21_4f2276_501d080a",
+      "type": "covers",
+      "to": "semi_supervised_learning",
+      "w": 0.05
+    },
+    {
+      "from": "n_csx21_4f2276_c43aa78c",
+      "type": "covers",
+      "to": "ml_definition_tasks",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx21_68353e_b8438ed6",
+      "type": "covers",
+      "to": "hierarchical_clustering",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx21_68353e_b8438ed6",
+      "type": "covers",
+      "to": "kmeans_algorithm",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx21_68353e_bd296b3f",
+      "type": "covers",
+      "to": "hierarchical_clustering",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx21_7bb3e0_3807aa4f",
+      "type": "covers",
+      "to": "hierarchical_clustering",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx21_7bb3e0_3807aa4f",
+      "type": "covers",
+      "to": "dav_hierarchical",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx21_97b5bd_1c38a8de",
+      "type": "covers",
+      "to": "random_forest",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx21_97b5bd_1c38a8de",
+      "type": "covers",
+      "to": "bagging",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx21_a51bf2_d131ca01",
+      "type": "covers",
+      "to": "hierarchical_clustering",
+      "w": 0.4736842105263158
+    },
+    {
+      "from": "n_csx21_a51bf2_d131ca01",
+      "type": "covers",
+      "to": "dav_hierarchical",
+      "w": 0.5263157894736842
+    },
+    {
+      "from": "n_csx21_cac6f1_65a1cd47",
+      "type": "covers",
+      "to": "dav_hierarchical",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx21_f04f9f_29fb6f05",
+      "type": "covers",
+      "to": "bagging",
+      "w": 0.85
     },
     {
       "from": "n_csx26_f09640_3c7ace7e",
@@ -159361,6 +162116,84 @@
       "type": "covers",
       "to": "maximum_likelihood",
       "w": 0.4
+    },
+    {
+      "from": "n_csx35_561a67_a2781e71",
+      "type": "covers",
+      "to": "pr_system_design",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx35_561a67_a2781e71",
+      "type": "covers",
+      "to": "structural_pr",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx35_623c9b_3dd57d19",
+      "type": "covers",
+      "to": "pr_system_design",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx35_623c9b_3dd57d19",
+      "type": "covers",
+      "to": "parametric_density_estimation",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx35_623c9b_94b55ecc",
+      "type": "covers",
+      "to": "pr_system_design",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx35_623c9b_94b55ecc",
+      "type": "covers",
+      "to": "structural_pr",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx35_94759c_ee9185be",
+      "type": "covers",
+      "to": "pr_system_design",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx35_94759c_ee9185be",
+      "type": "covers",
+      "to": "bayes_decision_theory",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx35_98541a_6d044601",
+      "type": "covers",
+      "to": "pr_system_design",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx35_98541a_6d044601",
+      "type": "covers",
+      "to": "bayes_decision_theory",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx35_ae0690_367d4a3a",
+      "type": "covers",
+      "to": "genetic_algorithm_basics",
+      "w": 0.25
+    },
+    {
+      "from": "n_csx35_ae0690_367d4a3a",
+      "type": "covers",
+      "to": "pr_system_design",
+      "w": 0.25
+    },
+    {
+      "from": "n_csx35_ae0690_367d4a3a",
+      "type": "covers",
+      "to": "x_ensemble_methods_stacking",
+      "w": 0.5
     },
     {
       "from": "n_csx44_5b71d4_fd6f27e3",
@@ -160267,6 +163100,42 @@
       "type": "covers",
       "to": "blocks_chaining",
       "w": 0.3
+    },
+    {
+      "from": "n_csx44_4afdc7_a2db903d",
+      "type": "covers",
+      "to": "blockchain_history",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx44_4afdc7_a2db903d",
+      "type": "covers",
+      "to": "merkle_trees",
+      "w": 0.5
+    },
+    {
+      "from": "n_hsx05_0a0ebd_cd198a3e",
+      "type": "covers",
+      "to": "x_key_papers_lora",
+      "w": 1.0
+    },
+    {
+      "from": "n_hsx05_304138_6c779ff4",
+      "type": "covers",
+      "to": "group_discussions",
+      "w": 1.0
+    },
+    {
+      "from": "n_hsx05_5cae6f_ac18c62d",
+      "type": "covers",
+      "to": "group_discussions",
+      "w": 1.0
+    },
+    {
+      "from": "n_hsx05_de86ad_1c52c226",
+      "type": "covers",
+      "to": "statement_of_purpose",
+      "w": 1.0
     },
     {
       "from": "goal_software_engineer",

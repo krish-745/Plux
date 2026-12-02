@@ -8,6 +8,38 @@
   "pages": null
  },
  {
+  "id": "xsrc_01d00424d628",
+  "sha256": "01d00424d628a04f2ae6c2aacf4aae385a7bd165f7e9c5273c66d5eac2f3325d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "the big picture",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0201f858c5f0",
+  "sha256": "0201f858c5f0fd3d2f7485d1ae6b5de6cf5b99c7a80a842beacfc7233a05fb44",
+  "kind": "guide",
+  "course_id": null,
+  "label": "group planning",
+  "pages": null
+ },
+ {
+  "id": "xsrc_02ad6a354b4a",
+  "sha256": "02ad6a354b4ad90b12a3df38ddc85ee93223818656de094300baeb92aa5ab345",
+  "kind": "guide",
+  "course_id": null,
+  "label": "open decision making",
+  "pages": null
+ },
+ {
+  "id": "xsrc_02b27adb9d22",
+  "sha256": "02b27adb9d22c4a40e7caed70f42ecde2f6b08dbc147adf50eaea96adadf1248",
+  "kind": "guide",
+  "course_id": null,
+  "label": "product ownership",
+  "pages": null
+ },
+ {
   "id": "xsrc_035bc92baf01",
   "sha256": "035bc92baf01cbb8cf84e8b561f9c3d72f7d6fa1b84423fcd7b5fcda948af0e7",
   "kind": "pset",
@@ -21,6 +53,22 @@
   "kind": "guide",
   "course_id": null,
   "label": "stakeholder user interview checklist",
+  "pages": null
+ },
+ {
+  "id": "xsrc_038eb32bb0aa",
+  "sha256": "038eb32bb0aab23706047d6bac7355248beddf4bb000f92376b0d6ef74c20371",
+  "kind": "guide",
+  "course_id": null,
+  "label": "weighted shortest job first",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0444110bec35",
+  "sha256": "0444110bec35a98deb67c05f7f5afa051534bc22903523dac8b9a5e18e7a50f6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "wardley mapping",
   "pages": null
  },
  {
@@ -56,6 +104,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_06ef17e8f1b3",
+  "sha256": "06ef17e8f1b3dcc95d3ceaf0880c57980d24d22d9c4f481c09e2251b79ee4c78",
+  "kind": "guide",
+  "course_id": null,
+  "label": "100 prioritisation",
+  "pages": null
+ },
+ {
   "id": "xsrc_0717840be1cc",
   "sha256": "0717840be1ccb4e86a4daef7153fa5198bf4f5152be442c5d7f509b9a95603a0",
   "kind": "pset",
@@ -64,11 +120,99 @@
   "pages": null
  },
  {
+  "id": "xsrc_07488fe9766e",
+  "sha256": "07488fe9766ee14a5737ca41af182c1c815bd03db75b8f34fef104a18e6c8ea7",
+  "kind": "guide",
+  "course_id": null,
+  "label": "niko niko board",
+  "pages": null
+ },
+ {
+  "id": "xsrc_08007575e96d",
+  "sha256": "08007575e96d4ea6f933a68bd18ebd8ba9c72183ab9d0e9877c83af86d3d929d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "definition of done",
+  "pages": null
+ },
+ {
+  "id": "xsrc_08498c0a9242",
+  "sha256": "08498c0a9242b80c64e12b007aee8c19578f9e25b3c47067b6f0a80b6b7f95a0",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Set up and manage user support",
+  "pages": null
+ },
+ {
+  "id": "xsrc_08c46b14603f",
+  "sha256": "08c46b14603f244f74afd1736983d81d4a1185876b2095017d225bb91051b8a0",
+  "kind": "guide",
+  "course_id": null,
+  "label": "raison detre",
+  "pages": null
+ },
+ {
+  "id": "xsrc_08e0e83a6b37",
+  "sha256": "08e0e83a6b37afbf2626daf96ce95d2489c642c5dcd459ee9145e6e99de8e1b4",
+  "kind": "guide",
+  "course_id": null,
+  "label": "User research community",
+  "pages": null
+ },
+ {
+  "id": "xsrc_09beaf70f8bc",
+  "sha256": "09beaf70f8bc4475803afda810eaa37cb3e27f241359d90d8ddf27002265b459",
+  "kind": "guide",
+  "course_id": null,
+  "label": "systemic consensing",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0b676cbb92d2",
+  "sha256": "0b676cbb92d25c3fc3fbb0df21e2f3393b15ae00cc83e3985fb746f17020847b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "ice breakers",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0b8ec1c683c5",
+  "sha256": "0b8ec1c683c5ce25e222a79910a41a2cb47f9c8716f68b5a1fe9920ba6810f8b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "3 tips for smooth hassle free software rollouts",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0bae2738e9b5",
+  "sha256": "0bae2738e9b57900196a6a4373245428b6ede78212a70fd5be8b52817f1e00bd",
+  "kind": "guide",
+  "course_id": null,
+  "label": "example mapping",
+  "pages": null
+ },
+ {
   "id": "xsrc_0cdc70ebc5bf",
   "sha256": "0cdc70ebc5bfec368833be0018e16840209aa40d3afb44a712f63cb6f3383b2c",
   "kind": "pset",
   "course_id": null,
   "label": "Competition section evaluation sheet",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0d6e61692743",
+  "sha256": "0d6e6169274303c265fee781b8afe70bd60f7aa8e65a301649660ea8f755589b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "facilitation tips for remote sessions",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0daae6b2e15c",
+  "sha256": "0daae6b2e15c6139e3a48c8d4d670c1e31ca72370187b5ba28a47d832fa5701b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "government usability case studies",
   "pages": null
  },
  {
@@ -85,6 +229,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "ui design workshop",
+  "pages": null
+ },
+ {
+  "id": "xsrc_107556724b9d",
+  "sha256": "107556724b9d6a9ff9d63a65a3fdd92b348534d98d6e584ec5ebfdc6c4b39517",
+  "kind": "guide",
+  "course_id": null,
+  "label": "confidence voting",
   "pages": null
  },
  {
@@ -112,11 +264,35 @@
   "pages": null
  },
  {
+  "id": "xsrc_15dc04b9a61d",
+  "sha256": "15dc04b9a61d5407d52181a78304516472c344c56cf50aa8eb7371ff9d1461bc",
+  "kind": "guide",
+  "course_id": null,
+  "label": "strategic pre mortem",
+  "pages": null
+ },
+ {
   "id": "xsrc_161f2c19884d",
   "sha256": "161f2c19884d5b050e9328e2c52535cbf89f72a6cb1c1e9f6b412a233658d8e3",
   "kind": "guide",
   "course_id": null,
   "label": "comparative analysis",
+  "pages": null
+ },
+ {
+  "id": "xsrc_16597d473757",
+  "sha256": "16597d473757ddc19b10f5d7455c7c16af61566d4ff1014d6011d588e4b0e981",
+  "kind": "guide",
+  "course_id": null,
+  "label": "swot analysis strengths weaknesses opportunities threats",
+  "pages": null
+ },
+ {
+  "id": "xsrc_17d5b1bcd637",
+  "sha256": "17d5b1bcd6370a639278db7c3e80a57f7686333ccdba53081f1ec894e17692b8",
+  "kind": "guide",
+  "course_id": null,
+  "label": "stop the world event",
   "pages": null
  },
  {
@@ -128,11 +304,43 @@
   "pages": null
  },
  {
+  "id": "xsrc_192c70bf1826",
+  "sha256": "192c70bf1826834d0beb7304327bd35bc61224f5c95396382edfa263c9694ed3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "priority sliders",
+  "pages": null
+ },
+ {
   "id": "xsrc_199618d5084f",
   "sha256": "199618d5084ffeae91bb05e9a01ac3238a636ee9fb71d06ea2ebcf9155c7ebf5",
   "kind": "pset",
   "course_id": null,
   "label": "Case: Pill Caddy - 15.387 Spring 2015",
+  "pages": null
+ },
+ {
+  "id": "xsrc_19b385c2aa86",
+  "sha256": "19b385c2aa86f12143124ab5f475514b46fbb47c58848f82b23c96d6681d72dc",
+  "kind": "guide",
+  "course_id": null,
+  "label": "an introduction to analytics",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1a077936e268",
+  "sha256": "1a077936e26880d0ae4ac00ca3ac449406a44809cf347c749c17310ad9f2bc33",
+  "kind": "guide",
+  "course_id": null,
+  "label": "the art gallery",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1b0374f68133",
+  "sha256": "1b0374f68133e6cfea938229936798d97acee0b8a07b5b75a9b70c7edf0caa21",
+  "kind": "guide",
+  "course_id": null,
+  "label": "measuring psychological safety",
   "pages": null
  },
  {
@@ -152,6 +360,38 @@
   "pages": null
  },
  {
+  "id": "xsrc_1df8e159b22f",
+  "sha256": "1df8e159b22f60914e89c5a6b9c55285548c0eb2015b3174ff75f8d786c3a37c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "action steps",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1e98208fa89a",
+  "sha256": "1e98208fa89a3a25dad8c15f2a8f99ffb8f7e8366cf53082a756184c4c142690",
+  "kind": "guide",
+  "course_id": null,
+  "label": "motivation mapping",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1e9fe8b5253c",
+  "sha256": "1e9fe8b5253c6591b5357febd83be678c3c5b96d75f76ccb8df3255459373c1a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "dissent cards",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1f629f38dfe9",
+  "sha256": "1f629f38dfe974859be74a6a6825ea3661da7a1ac3b9dd81754f239e1e1367ef",
+  "kind": "guide",
+  "course_id": null,
+  "label": "one word story",
+  "pages": null
+ },
+ {
   "id": "xsrc_1fa32c77bbdc",
   "sha256": "1fa32c77bbdcf4df594bcec2c101590ffd2113ee44d0fc95326182bd31275240",
   "kind": "lecture_notes",
@@ -160,11 +400,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_210125ae6e4d",
+  "sha256": "210125ae6e4dbe7c348734ab692c65255a690ce28e7ab0803452a77ae549580e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "dominating forces",
+  "pages": null
+ },
+ {
   "id": "xsrc_2103bc62b295",
   "sha256": "2103bc62b29594c955b55cd11ed6bc0d1ccaa8ad7a8f9e3f27e29307047771f2",
   "kind": "transcript",
   "course_id": null,
   "label": "Session 4, Part 1: Presenting Your Venture transcript",
+  "pages": null
+ },
+ {
+  "id": "xsrc_212db7ff0782",
+  "sha256": "212db7ff07828bb8580b952d96ecd4673843e1308b03208bd384872e64c27462",
+  "kind": "guide",
+  "course_id": null,
+  "label": "ncts narrative commitment task",
   "pages": null
  },
  {
@@ -184,11 +440,43 @@
   "pages": null
  },
  {
+  "id": "xsrc_240012a55ad1",
+  "sha256": "240012a55ad1038109643f83a27fba33d693c3466de479d6d950061166495878",
+  "kind": "guide",
+  "course_id": null,
+  "label": "interaction design for team collaboration",
+  "pages": null
+ },
+ {
   "id": "xsrc_24499cbc287c",
   "sha256": "24499cbc287cb3f14c2783187a1d5a2d899d29fc0934a861c694ca122aca57ad",
   "kind": "guide",
   "course_id": null,
   "label": "hmw",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2517435582ec",
+  "sha256": "2517435582ecb58b5f02564c509c2de33ce651fc855f8935c5ce8db3fecc7b74",
+  "kind": "guide",
+  "course_id": null,
+  "label": "lego labs",
+  "pages": null
+ },
+ {
+  "id": "xsrc_254dbee67500",
+  "sha256": "254dbee67500b56a78cc06e6cbb29005525954b54a5945f31f3480165466c582",
+  "kind": "guide",
+  "course_id": null,
+  "label": "risk radar monitoring and controlling risks",
+  "pages": null
+ },
+ {
+  "id": "xsrc_258cab994502",
+  "sha256": "258cab994502d37aed7f228a778887f16b1589102b46ef1878c1e8b2514abed2",
+  "kind": "guide",
+  "course_id": null,
+  "label": "daily standup",
   "pages": null
  },
  {
@@ -208,6 +496,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_28156e09b6bb",
+  "sha256": "28156e09b6bb0f7a1ea594bcc415fcfe5fe13cc87602280a97ba8f54280bfe7e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "dot voting",
+  "pages": null
+ },
+ {
+  "id": "xsrc_28bc948a63b1",
+  "sha256": "28bc948a63b1ddb7afe831ef01a5067180a926d1f962ca4d250078a02a9feeeb",
+  "kind": "guide",
+  "course_id": null,
+  "label": "comparing concept maps",
+  "pages": null
+ },
+ {
   "id": "xsrc_29a0ecd53350",
   "sha256": "29a0ecd533500ca7f3efc90c03f7ea94e6cd12747193c01fdc90bc3eab093f05",
   "kind": "guide",
@@ -224,11 +528,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_2e30329129a9",
+  "sha256": "2e30329129a926058c381b30231828ec7c8b63652e178ce5632059eb17814001",
+  "kind": "guide",
+  "course_id": null,
+  "label": "team empowerment agreement",
+  "pages": null
+ },
+ {
   "id": "xsrc_2fe53145e38a",
   "sha256": "2fe53145e38a4cadad74ea9dbb013165229b2e6eea8b8fa5a4c8b7666ddb7a1c",
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Competitive Implications of Technology & Market dynamics",
+  "pages": null
+ },
+ {
+  "id": "xsrc_317056eb6a51",
+  "sha256": "317056eb6a5189cce82006c392a9835ef4a324b5f6ca32954f2c20c65f1110b0",
+  "kind": "guide",
+  "course_id": null,
+  "label": "4ls retrospective",
   "pages": null
  },
  {
@@ -245,6 +565,38 @@
   "kind": "guide",
   "course_id": null,
   "label": "Assignment 4",
+  "pages": null
+ },
+ {
+  "id": "xsrc_32f6ae70c598",
+  "sha256": "32f6ae70c5981fefa713d911e946fd796a5caa6c6fa9a97b7dd119bb2237b73e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "rose chart",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3320eb4cbd5f",
+  "sha256": "3320eb4cbd5f829f09de791869bdea483b2e5c5a994ac10965966118504e1944",
+  "kind": "guide",
+  "course_id": null,
+  "label": "open decision framework",
+  "pages": null
+ },
+ {
+  "id": "xsrc_33825cb68fd5",
+  "sha256": "33825cb68fd51e2c3c8250a35bc143e1ccff76d21db07a04c0db43324e3c2e95",
+  "kind": "guide",
+  "course_id": null,
+  "label": "i have a dream",
+  "pages": null
+ },
+ {
+  "id": "xsrc_33f113b249bb",
+  "sha256": "33f113b249bb3db51b1847efd56cba9094bb559246aa74b00972e49e623c34d7",
+  "kind": "guide",
+  "course_id": null,
+  "label": "target outcomes",
   "pages": null
  },
  {
@@ -304,11 +656,67 @@
   "pages": null
  },
  {
+  "id": "xsrc_39e34a568a1f",
+  "sha256": "39e34a568a1f958bd9ed2be98f8759bcf35007e92d225a7d6496eabfb49afa4c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "kanban priorities",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3a70ed94eae1",
+  "sha256": "3a70ed94eae1a6002a5ef1a5869ae172c58f5a426b1bd7fca8b96eaa80d5e85e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "opportunity solution tree",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3bb5a3f0a8de",
+  "sha256": "3bb5a3f0a8dec16a959dbbe9ef47dfe0ca6ba33fd00243a283824f3653469dc1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "service delivery transition plan",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3be3c575ba4b",
+  "sha256": "3be3c575ba4bdad5869602e5a51ad9a0471f32194b4c14b70fcdb3a3919a89fe",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Working across organisational boundaries with service communities",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3c57482e73cd",
+  "sha256": "3c57482e73cdd1bcaa9bd3bd59fee7c4088569702518a475428a69044e171a2f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "social contract",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3c642ff8a5fb",
+  "sha256": "3c642ff8a5fbe0e1930b2c0f570911b65471b3d47eff7309b1e577f7c83178d6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "open decision framework",
+  "pages": null
+ },
+ {
   "id": "xsrc_3c972bb3ea0c",
   "sha256": "3c972bb3ea0ca67c88c95f8d70d6c380ac0209f818bb58fe828f03816461b6a3",
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Session 9: Segmentation and Targeting",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3d6a1001f74c",
+  "sha256": "3d6a1001f74c352e1fdf019681aebb5ed3dad8bab6ce55533c489a3df7245dfe",
+  "kind": "guide",
+  "course_id": null,
+  "label": "means to end",
   "pages": null
  },
  {
@@ -320,11 +728,43 @@
   "pages": null
  },
  {
+  "id": "xsrc_3e402dab07ed",
+  "sha256": "3e402dab07edc166b074a789b084332ee4b81e54cfdb0fc6d17dc8ab2a39e1b4",
+  "kind": "guide",
+  "course_id": null,
+  "label": "definition of ready",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3eedfe72515e",
+  "sha256": "3eedfe72515ebb723ab1cea7d6d818cd5b15950913025518dfa328b467448f11",
+  "kind": "guide",
+  "course_id": null,
+  "label": "10 for 10",
+  "pages": null
+ },
+ {
+  "id": "xsrc_405082f17588",
+  "sha256": "405082f17588a90765c2e2053a272e94175161ae37d217785058683c891b07bb",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Artificial intelligence (AI) for government knowledge and information management community",
+  "pages": null
+ },
+ {
   "id": "xsrc_41435f53685a",
   "sha256": "41435f53685a15cb05b9bfe957689274fd32f6e60b9467a61bd2451d36abf6b0",
   "kind": "transcript",
   "course_id": null,
   "label": "Lecture 15371 transcript",
+  "pages": null
+ },
+ {
+  "id": "xsrc_4154b60d650e",
+  "sha256": "4154b60d650e558ad6f0ad51a74f8767de4e19ef3df4eb11bef4437a331dd6b5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Performance analysis community",
   "pages": null
  },
  {
@@ -352,6 +792,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_43a1bfabc3f7",
+  "sha256": "43a1bfabc3f74fd026a0867f903834720bfe2f36915d3f405dc3f3752bb61279",
+  "kind": "guide",
+  "course_id": null,
+  "label": "world coffee",
+  "pages": null
+ },
+ {
+  "id": "xsrc_45f01e4a5ce7",
+  "sha256": "45f01e4a5ce718b9d84cc3f3e7b83824491117b107926a82f8f8db8d7358658c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "objectives key results okrs",
+  "pages": null
+ },
+ {
   "id": "xsrc_46031e4224c0",
   "sha256": "46031e4224c0ac11bf7c895e5ae406af76e941da2cd77c182d4adeaee4f1e2f8",
   "kind": "guide",
@@ -360,11 +816,83 @@
   "pages": null
  },
  {
+  "id": "xsrc_47369c69b0b2",
+  "sha256": "47369c69b0b2bf75ce02ea35824832b8de00bed37bc98ef7b93cb5f6f2c85b3f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "how track performance",
+  "pages": null
+ },
+ {
+  "id": "xsrc_48e36040c338",
+  "sha256": "48e36040c3389863a2b8fbe9ee8e2e274811f7d1de2b6107a78c45dd170120bf",
+  "kind": "guide",
+  "course_id": null,
+  "label": "where to start",
+  "pages": null
+ },
+ {
+  "id": "xsrc_4919fb44e943",
+  "sha256": "4919fb44e943ba73132cb39c7a4c7a634bdea8cbdd88af877c2d7a89ba8aef96",
+  "kind": "guide",
+  "course_id": null,
+  "label": "1 2 4 all",
+  "pages": null
+ },
+ {
+  "id": "xsrc_49219a8d8d80",
+  "sha256": "49219a8d8d802897845cd82e8066cc41bbe7a072fff38fcbbbc615e8a99e8d6f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "seven so whats",
+  "pages": null
+ },
+ {
+  "id": "xsrc_4c4615d05a3a",
+  "sha256": "4c4615d05a3a958980ebf0cc5340952e49e1ab995c0d5f8868a907f7abfe0e09",
+  "kind": "guide",
+  "course_id": null,
+  "label": "five whys 5 whys",
+  "pages": null
+ },
+ {
+  "id": "xsrc_4daee9e145ed",
+  "sha256": "4daee9e145ed11ced9f7f897235d2044567bd0977cdbda19e9b8ada4010e92c6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Designing how GOV.UK content and transactions work together",
+  "pages": null
+ },
+ {
+  "id": "xsrc_4ede1ec446e3",
+  "sha256": "4ede1ec446e30f8f188d2f558dcf7d269f16b633141ba1c5dafcb40b6fa1fcba",
+  "kind": "guide",
+  "course_id": null,
+  "label": "split testing a b testing",
+  "pages": null
+ },
+ {
+  "id": "xsrc_4f04ce572c42",
+  "sha256": "4f04ce572c42cfe9dd3541b4e2600fa2fc2aad1ad1da7cb141c4579201aaa743",
+  "kind": "guide",
+  "course_id": null,
+  "label": "business priorities exercise",
+  "pages": null
+ },
+ {
   "id": "xsrc_4f966ec39937",
   "sha256": "4f966ec39937b93f7a2cdd3ae66b63999ee16460ff76a12a96cbfd21a3db9f54",
   "kind": "exam",
   "course_id": null,
   "label": "MIT RES.15-009 Lead User Innovation Handbook",
+  "pages": null
+ },
+ {
+  "id": "xsrc_4fb443d6c233",
+  "sha256": "4fb443d6c23322adf8c8d7364bd0d54425517afc35c93bbd441ed7098a294ab6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "team canvas",
   "pages": null
  },
  {
@@ -400,11 +928,83 @@
   "pages": null
  },
  {
+  "id": "xsrc_51bdc2c5a21b",
+  "sha256": "51bdc2c5a21b524310531251daaea81c316b006f2560ac971543b38fa72914ec",
+  "kind": "guide",
+  "course_id": null,
+  "label": "spaghetti wall",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5398fc8ca3ae",
+  "sha256": "5398fc8ca3ae8e6036f00f94079352eead6dae2faa6aefc80e9c4988cb594964",
+  "kind": "guide",
+  "course_id": null,
+  "label": "15 5 reports",
+  "pages": null
+ },
+ {
   "id": "xsrc_53fd39bf33ea",
   "sha256": "53fd39bf33ea09b933d0306d5804f6f7a8fa3da495c8fc1fea781abb3390ca1d",
   "kind": "guide",
   "course_id": null,
   "label": "design hypothesis",
+  "pages": null
+ },
+ {
+  "id": "xsrc_548b9ae6b0b8",
+  "sha256": "548b9ae6b0b8694f42ee8c49caaa0c0d0997b2de12893c8d915aaf8b3a76c9d5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "stakeholders interview",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5870c1c4c281",
+  "sha256": "5870c1c4c2810c55f0637d5dab24d9a8c0eac1160109bbe5af151be6d765d7a5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "remote af backlog filter",
+  "pages": null
+ },
+ {
+  "id": "xsrc_590cc1e786f1",
+  "sha256": "590cc1e786f1e8709c46bef0ac2ad56f16e5aa70258bacb523be23f473646bfa",
+  "kind": "guide",
+  "course_id": null,
+  "label": "how to build an analytics strategy",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5a4fe65361db",
+  "sha256": "5a4fe65361db754eb056c0489b1f6611eb8951f6a895dc4aeea6c6e7b93df9ab",
+  "kind": "guide",
+  "course_id": null,
+  "label": "collaboration pathways",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5ace17f2ea85",
+  "sha256": "5ace17f2ea85fe87d60dbb02f0dde5331fe22ca5afb395fee0d92821e2b0ccfe",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Content community",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5cad7433850f",
+  "sha256": "5cad7433850f6b90a056b174511d147b1fe19da5c7e369c59e42afb7928b6886",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Find agile training, learning and support",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5cf7e590baf5",
+  "sha256": "5cf7e590baf5681ff6ec0b57add75290ee85ef781c6bc1d248ca89fc7b3d5062",
+  "kind": "guide",
+  "course_id": null,
+  "label": "How the discovery phase works",
   "pages": null
  },
  {
@@ -416,6 +1016,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_5daa2331856f",
+  "sha256": "5daa2331856fe178098cf1eb4fbf1ea2f2af394772b1f379804d610f7520c3db",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Making services in an emergency",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5e457a521943",
+  "sha256": "5e457a52194371bdf999571f5c1ca8de6442726ed4a7b727d875420cae284f28",
+  "kind": "guide",
+  "course_id": null,
+  "label": "mbos management by objective",
+  "pages": null
+ },
+ {
   "id": "xsrc_5e935ceb7dbb",
   "sha256": "5e935ceb7dbb693bde4f39d9887882fd6dbceb74599db35dc8e4a7516fc393c6",
   "kind": "lecture_notes",
@@ -424,11 +1040,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_60203a881bba",
+  "sha256": "60203a881bba0521d03756b4dbeaa323c549e3bf4c0b8d6780b4eb3a8fa5a39a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "monte carlo simulation",
+  "pages": null
+ },
+ {
   "id": "xsrc_60a27e48f834",
   "sha256": "60a27e48f8346056e8d70c1712c7cc56235e39c41913c1a2b78827d030e41877",
   "kind": "guide",
   "course_id": null,
   "label": "jobs to be done",
+  "pages": null
+ },
+ {
+  "id": "xsrc_61630533976e",
+  "sha256": "61630533976e180349d9f2d20b657bfb8d39863f0b70b50d146a1b535473a0f5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "scenario casting",
   "pages": null
  },
  {
@@ -448,11 +1080,59 @@
   "pages": null
  },
  {
+  "id": "xsrc_64060288cc9b",
+  "sha256": "64060288cc9b854c125ad1a9600584d78dc54f6292dbd3a60930229835f2b8f7",
+  "kind": "guide",
+  "course_id": null,
+  "label": "the open organization definition",
+  "pages": null
+ },
+ {
+  "id": "xsrc_657c3cf26664",
+  "sha256": "657c3cf26664bda05042935f1cf382633d81d718118bbe3dcef08abbe21b1f41",
+  "kind": "guide",
+  "course_id": null,
+  "label": "lean value tree",
+  "pages": null
+ },
+ {
   "id": "xsrc_659ec4af778f",
   "sha256": "659ec4af778f3aa2d751ff1c540ddf88e597713808274d4ffc4e751a97e7ca1c",
   "kind": "wiki_page",
   "course_id": null,
   "label": "Entrepreneurship",
+  "pages": null
+ },
+ {
+  "id": "xsrc_659f697ee786",
+  "sha256": "659f697ee78604b3c178f04989a330d6700c74951ae98101f6a4af2b406dd8e1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "18f research guidelines",
+  "pages": null
+ },
+ {
+  "id": "xsrc_673fb085b6e1",
+  "sha256": "673fb085b6e1b343a105fee51f855c9f1ff8c1462bbb2942a7b7c9e39351479f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "lightning talks",
+  "pages": null
+ },
+ {
+  "id": "xsrc_68629c9431bc",
+  "sha256": "68629c9431bca08ae0fa48113163c75e850b590234286d48f7d1d2f8cb1319dd",
+  "kind": "guide",
+  "course_id": null,
+  "label": "team identity",
+  "pages": null
+ },
+ {
+  "id": "xsrc_689a42c8603f",
+  "sha256": "689a42c8603f69db82b752eb9ad97ce7ba89a501f9fae32f35491c6699ceb3c1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "start with why",
   "pages": null
  },
  {
@@ -464,11 +1144,83 @@
   "pages": null
  },
  {
+  "id": "xsrc_69c690b7069a",
+  "sha256": "69c690b7069a3a8f03729ad53fbc23c7357d7d34b5e527b8bbd12cc9ae34047e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "relative estimation",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6a0468a2b7ac",
+  "sha256": "6a0468a2b7acf35a2a691707b10bb814a5f689bd0f7805c9e769c3d888f4a0dc",
+  "kind": "guide",
+  "course_id": null,
+  "label": "agile health check",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6abe2c60d238",
+  "sha256": "6abe2c60d238c9366f6140333dbd5f68f4d755c210485dfc7ac1a1334499032a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "omb circular a11 section 280",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6c1b54061895",
+  "sha256": "6c1b540618950d6d4ae842230c64c7c8501d5351d1da6ea5beb58cb763a9558d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Naming your service",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6c479e4bc2ad",
+  "sha256": "6c479e4bc2ad4c4eb4915ddb16899916a2643da047e789be04e768fd27ad961a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "establish shared principles",
+  "pages": null
+ },
+ {
   "id": "xsrc_6c935a000367",
   "sha256": "6c935a00036704b780fa63fbae07fd1a826d0e7b54d984aa1dd6549084914dd7",
   "kind": "guide",
   "course_id": null,
   "label": "lean ux workshop",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6da76ef764ae",
+  "sha256": "6da76ef764ae630c4ffafc56228a9ae7a4baa8205775de7363f9985b6942a62c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "change agenda",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6df941b5379f",
+  "sha256": "6df941b5379f2d851402f1caade93e9be622ec1ad6ed96745535db26a8e7664c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "eisenhower box or urgent important matrix",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6e5e67e24e88",
+  "sha256": "6e5e67e24e8811cfce01d16a9a800034a8495405d45f388ccc7c4675a2a25604",
+  "kind": "guide",
+  "course_id": null,
+  "label": "vue your priorities",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6fb2842e17df",
+  "sha256": "6fb2842e17df74b66134145cb3b660d57ef77964f83461d853b3fdc793e85eb6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "outcome mapping",
   "pages": null
  },
  {
@@ -488,6 +1240,30 @@
   "pages": null
  },
  {
+  "id": "xsrc_749587371b18",
+  "sha256": "749587371b18f6252d17d3cf7bfd5d927048100dfb038ff5c8791cbcf46d7dd3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "why do we exist",
+  "pages": null
+ },
+ {
+  "id": "xsrc_759417575ced",
+  "sha256": "759417575cedb905059569722928d320fe65cdd6155a35c1399db6009fb3e6a0",
+  "kind": "guide",
+  "course_id": null,
+  "label": "roam boards",
+  "pages": null
+ },
+ {
+  "id": "xsrc_762df12f56d1",
+  "sha256": "762df12f56d10850c631aa7087b715f78bb459f1ca658b52e5a0ee6055e4775c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "mentorship",
+  "pages": null
+ },
+ {
   "id": "xsrc_7640ef7fc894",
   "sha256": "7640ef7fc894e8501abc058946114b4e0f4b0763f79031faf9e960a08c76de5d",
   "kind": "lecture_notes",
@@ -501,6 +1277,38 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Lecture 15 notes",
+  "pages": null
+ },
+ {
+  "id": "xsrc_79941b0d2bf0",
+  "sha256": "79941b0d2bf0c7fcd124a987798c7b5341d3d547ae6b40e12e6f3d61c2c7f8b2",
+  "kind": "guide",
+  "course_id": null,
+  "label": "lean coffee",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7b3183ad4a4e",
+  "sha256": "7b3183ad4a4ec310e0f25b8d24d21a303734855f36235f0f3b98215e83c7c63d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "disagree and commit",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7c8cf9f7bec5",
+  "sha256": "7c8cf9f7bec5a2df11ce23ab2977239d6f8bc3fa1fbdf1ea1955bda09adbeb7d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Data you must publish",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7e809b64950d",
+  "sha256": "7e809b64950d022b6a2f97f2a4cadc0070e3ded1fe3503f687cba225bbf49514",
+  "kind": "guide",
+  "course_id": null,
+  "label": "tribute wall",
   "pages": null
  },
  {
@@ -536,6 +1344,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_8087209b7bd2",
+  "sha256": "8087209b7bd2d425a81284bef68f544a556b862c85ed2538e649897f5315001a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "what if",
+  "pages": null
+ },
+ {
+  "id": "xsrc_820c501de22c",
+  "sha256": "820c501de22c3a64b7df6591c29f3f6b391364ac58f04a79a1571a284de81abc",
+  "kind": "guide",
+  "course_id": null,
+  "label": "silent brainstorming brainwriting",
+  "pages": null
+ },
+ {
   "id": "xsrc_8218c9ffcb15",
   "sha256": "8218c9ffcb1574665116187d2e725ebe3c8ef710a2e3ca5fe0f15a7175386fae",
   "kind": "guide",
@@ -557,6 +1381,22 @@
   "kind": "slides",
   "course_id": null,
   "label": "Session 4, Part 1: Presenting Your Venture",
+  "pages": null
+ },
+ {
+  "id": "xsrc_864c8b465a2b",
+  "sha256": "864c8b465a2b6d61ec2a1b4ef5591180391189a4247ea01f5791df2628c8c022",
+  "kind": "guide",
+  "course_id": null,
+  "label": "impact mapping",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8683f724d4ca",
+  "sha256": "8683f724d4ca9c0dadc0f1cdb506497914c14a3c7b52c131b13724257164acbf",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Structuring forms",
   "pages": null
  },
  {
@@ -584,6 +1424,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_87f8dadd4195",
+  "sha256": "87f8dadd41957ba41e5850d88b042b97405f684d17800b90c92e5145f76964f1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "celebrating failure",
+  "pages": null
+ },
+ {
   "id": "xsrc_88f5c0368b73",
   "sha256": "88f5c0368b731174136c668b6750620b780f6cf4bbe7d16b910646a633454afe",
   "kind": "pset",
@@ -597,6 +1445,22 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Class One \u2013 Technology Dynamics",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8ae238e217bb",
+  "sha256": "8ae238e217bb8249a1e744eb002079fd125de339497e84869bdaaf9d20e3cb04",
+  "kind": "guide",
+  "course_id": null,
+  "label": "team story tracing the evolution of teams",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8c8c9ff67498",
+  "sha256": "8c8c9ff67498f3844f68b6458f376f058d6cd622468f5055cd7f9ec586d11a5c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "bhags big hairy audacious goals",
   "pages": null
  },
  {
@@ -616,11 +1480,43 @@
   "pages": null
  },
  {
+  "id": "xsrc_8daa45aa96c0",
+  "sha256": "8daa45aa96c08339d7fdf11c55707b3c65fef825a1a2def36921e752237cdc14",
+  "kind": "guide",
+  "course_id": null,
+  "label": "hello world event",
+  "pages": null
+ },
+ {
   "id": "xsrc_8e6fc93e507b",
   "sha256": "8e6fc93e507bfd6d44e7f9d1e35d2c2d2ace2bef0ee85509cb6e963aadf05429",
   "kind": "guide",
   "course_id": null,
   "label": "10. Define what success looks like and publish performance data",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8e95bf926b7a",
+  "sha256": "8e95bf926b7a429b90f9c6461eeea10aef9edcf29cb6fcca11f61436d2533fe6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "emotional journey",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8f04587fda35",
+  "sha256": "8f04587fda35d896f6510329560c79c7d7e281fbf53223d3ac48ca32804e48e4",
+  "kind": "guide",
+  "course_id": null,
+  "label": "federal it dashboard",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8f3df039d7ee",
+  "sha256": "8f3df039d7ee502fcde7e2336ff4456c1addddf1287229666745a4e04658aac8",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Designing good government services: an introduction",
   "pages": null
  },
  {
@@ -640,6 +1536,46 @@
   "pages": null
  },
  {
+  "id": "xsrc_9032b7bf34e4",
+  "sha256": "9032b7bf34e42fbe085c55d0896d669698bca320a9e3609745b530e42e782fc2",
+  "kind": "guide",
+  "course_id": null,
+  "label": "User-centred design: training and events",
+  "pages": null
+ },
+ {
+  "id": "xsrc_90db2565f7a7",
+  "sha256": "90db2565f7a73e9643578db8707858c8ac8bb91490ffc10ac07953513f8eb39c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "split testing multivari testing",
+  "pages": null
+ },
+ {
+  "id": "xsrc_91247dca1124",
+  "sha256": "91247dca1124543e2c0f158a2eac254bb8ee795530019eb0089ef643910a8e2d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "heuristic evaluation",
+  "pages": null
+ },
+ {
+  "id": "xsrc_927c212a8f2d",
+  "sha256": "927c212a8f2dde78f891a9447cdd7a3c3655f14c495044121d3972dc52e4d497",
+  "kind": "guide",
+  "course_id": null,
+  "label": "stakeholder map",
+  "pages": null
+ },
+ {
+  "id": "xsrc_927e2c476742",
+  "sha256": "927e2c47674275eb969bd0d2fd9262d1a15406dc8e02b4338d0be93a0da6636d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "stakeholder mapping",
+  "pages": null
+ },
+ {
   "id": "xsrc_93a035efc540",
   "sha256": "93a035efc540856e469d9e562097135233c6a147d6add8eb214ad255bc8dc117",
   "kind": "guide",
@@ -656,11 +1592,35 @@
   "pages": null
  },
  {
+  "id": "xsrc_95fb41ce2393",
+  "sha256": "95fb41ce239347dc46559f92e720fb8ecab7b1fb1bacdd98b238fb3b2c018963",
+  "kind": "guide",
+  "course_id": null,
+  "label": "hopes and fears",
+  "pages": null
+ },
+ {
   "id": "xsrc_978bb49fdd0e",
   "sha256": "978bb49fdd0e1e82420dfa0df3af45f4bc67397d9164885847b9459ea58ed78b",
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Lecture 6 Target customer",
+  "pages": null
+ },
+ {
+  "id": "xsrc_97b7a735da3a",
+  "sha256": "97b7a735da3ac71111f177e24b1c579f46757831e5c2a8df985ca889477dfaeb",
+  "kind": "guide",
+  "course_id": null,
+  "label": "fly on the wall",
+  "pages": null
+ },
+ {
+  "id": "xsrc_98ca0b282704",
+  "sha256": "98ca0b2827043d7c4a6f0e4567038a0cebfdca13fdee8fd3f6219692034ed4f1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "experience mapping",
   "pages": null
  },
  {
@@ -680,11 +1640,51 @@
   "pages": null
  },
  {
+  "id": "xsrc_995d12cd0857",
+  "sha256": "995d12cd085764a92b5a9128fac6e857a4ba09661becfb273b37b785b3d903c8",
+  "kind": "guide",
+  "course_id": null,
+  "label": "customer experience toolkit",
+  "pages": null
+ },
+ {
+  "id": "xsrc_99b85b0f4720",
+  "sha256": "99b85b0f4720246feb895182e431425d65d1890e37e6d9130a846a2b388e108c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Designing assisted digital support",
+  "pages": null
+ },
+ {
+  "id": "xsrc_99bae8f8e151",
+  "sha256": "99bae8f8e1518a0364421f41f2069de229ddb763e8e62c3df2b2e2e356018731",
+  "kind": "guide",
+  "course_id": null,
+  "label": "network mapping",
+  "pages": null
+ },
+ {
   "id": "xsrc_9a3663cfdcfd",
   "sha256": "9a3663cfdcfd26359d4357117419960d95c896068d2af5d4fb93ab7a8095d20e",
   "kind": "pset",
   "course_id": null,
   "label": "Presentation with Q&A",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9a39b1a117e7",
+  "sha256": "9a39b1a117e7e7bbcb1906c99e748a11eaee79ce924a499aea9475411be7086c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "manage flow",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9a6524015540",
+  "sha256": "9a652401554008a971b3bbab0ea18fed01c3a357ecc576c2ed61e4da8c65aad4",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Change the size of a service team",
   "pages": null
  },
  {
@@ -712,6 +1712,38 @@
   "pages": null
  },
  {
+  "id": "xsrc_9c104b6fbdfb",
+  "sha256": "9c104b6fbdfb92bf330c31b4a15f9075689843f9934ad8232c8c0e097370ac11",
+  "kind": "guide",
+  "course_id": null,
+  "label": "agile agenda",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9c4584043156",
+  "sha256": "9c458404315622fcf9fd34ab14bd33784785caf02ea2e37f4cf4d198618e0454",
+  "kind": "guide",
+  "course_id": null,
+  "label": "decision jam",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9ca6f5735427",
+  "sha256": "9ca6f573542737eb636106bc829b887b3ed02b875132178dc72c24e27a093d69",
+  "kind": "guide",
+  "course_id": null,
+  "label": "lean canvas",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9d26ff4534e8",
+  "sha256": "9d26ff4534e8eb4c7e682becae020899d148eb860f1067e04b697087a6600331",
+  "kind": "guide",
+  "course_id": null,
+  "label": "18f de risking guides",
+  "pages": null
+ },
+ {
   "id": "xsrc_9f547429857f",
   "sha256": "9f547429857fdbb58137d665d530ac5bb651b5e6c22056a4606d87606ed98b35",
   "kind": "guide",
@@ -728,6 +1760,46 @@
   "pages": null
  },
  {
+  "id": "xsrc_a07e2007ce79",
+  "sha256": "a07e2007ce79e229052cb49c15da13b790dfb28333a6648d1e47702a9508ee3c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "empathy mapping",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a0bedfff35bf",
+  "sha256": "a0bedfff35bf4946c9db3a6ded56036303d60367a6b9949289d4612d14e5e6fd",
+  "kind": "guide",
+  "course_id": null,
+  "label": "vision statement",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a112dfeba71c",
+  "sha256": "a112dfeba71c9e386d9fea0752c82dca37338f3fa13b0e941f9c6925817d1164",
+  "kind": "guide",
+  "course_id": null,
+  "label": "accelerate metrics software delivery performance measurement",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a18cd4aa88ca",
+  "sha256": "a18cd4aa88cac0f1ab8827a4391b07d761c70dcbff7ba36c792abcaf7bd018e2",
+  "kind": "guide",
+  "course_id": null,
+  "label": "gems",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a28ba27b5793",
+  "sha256": "a28ba27b5793664455ee5d90582d15a01bd702b75079bf1389ce751043291437",
+  "kind": "guide",
+  "course_id": null,
+  "label": "idea cyclone",
+  "pages": null
+ },
+ {
   "id": "xsrc_a293dc54ff89",
   "sha256": "a293dc54ff89b7c8eea6a60e787adf799619c1570b5f6032f7a9eb0bb8d4e157",
   "kind": "lecture_notes",
@@ -736,11 +1808,51 @@
   "pages": null
  },
  {
+  "id": "xsrc_a36355123ffa",
+  "sha256": "a36355123ffae0e71627b3e5133b9d7f78fe89933973bbd5b843aaf0d1e79ece",
+  "kind": "guide",
+  "course_id": null,
+  "label": "plan your trip",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a4acb7eab81e",
+  "sha256": "a4acb7eab81e4ebfebc2c1e6f58f66db9133ed462a13f4ab3acedc168db67a3a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "one pager",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a4ce79454467",
+  "sha256": "a4ce7945446716684e0a73c2f1d028abe25855b8f7deb585414951d8eccc338d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "showcase",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a5035651a59b",
+  "sha256": "a5035651a59b91039e788203008d7e4a3115e6e1357cb5902f5e4b0e34a1561e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "group launch facilitation",
+  "pages": null
+ },
+ {
   "id": "xsrc_a59118fbb0aa",
   "sha256": "a59118fbb0aa83183ec5a98f05440b1cfb4c917adb5ba28102fc814f652f3bb9",
   "kind": "guide",
   "course_id": null,
   "label": "lean inception",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a72e19ae364d",
+  "sha256": "a72e19ae364dd5e67b4809f0a05049ab8b60819cc2a6ed4ea21d8b8ed80806a7",
+  "kind": "guide",
+  "course_id": null,
+  "label": "leadership map",
   "pages": null
  },
  {
@@ -768,11 +1880,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_aa192062ccf6",
+  "sha256": "aa192062ccf6d9b6f46d7d05e332c0205b9c55af3875d11e8bf204570cac93de",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Measuring cost per transaction",
+  "pages": null
+ },
+ {
   "id": "xsrc_ab6a62b1fa47",
   "sha256": "ab6a62b1fa4799d965627171a5fbf12d27dd6ae8658d5b4e316f2285e123c147",
   "kind": "pset",
   "course_id": null,
   "label": "Human resources section evaluation sheet",
+  "pages": null
+ },
+ {
+  "id": "xsrc_aca232928b25",
+  "sha256": "aca232928b25ad0fbb6864510f7ee86806305a626e7b744b30a8cc60d87d2150",
+  "kind": "guide",
+  "course_id": null,
+  "label": "yes and",
   "pages": null
  },
  {
@@ -797,6 +1925,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "Designing good questions",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b166fa794a29",
+  "sha256": "b166fa794a29a7ebe198f30c76fed04689905b5994bf588c1c23c72829aa0aa2",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Technical writing community",
   "pages": null
  },
  {
@@ -840,6 +1976,30 @@
   "pages": null
  },
  {
+  "id": "xsrc_b81cad90b149",
+  "sha256": "b81cad90b149d067199781984f6db199e950a08ec48a2f822d62c25ea48b468b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "mission statements",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b855b207c668",
+  "sha256": "b855b207c668e6f7b78c8dcb31b1fd4e78e3fb33e121c6f5681da86e7cf82861",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Choosing digital analytics tools",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b864d01b2fa7",
+  "sha256": "b864d01b2fa7fd496828951e43e7cd67a6ab2cf421ee4a2104add7d95c9ef93f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "virtual obeya design studio",
+  "pages": null
+ },
+ {
   "id": "xsrc_b899f903f5b1",
   "sha256": "b899f903f5b18eac132d265b3d15f2c766a42d0fe5435be90806c6d7443504c5",
   "kind": "guide",
@@ -853,6 +2013,30 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Lecture 14: Promotion - 15.810 Fall 2015",
+  "pages": null
+ },
+ {
+  "id": "xsrc_bc54e421fb22",
+  "sha256": "bc54e421fb22834c745b5954b36bf741bc8808f84858eb9135fae0ce8e60a652",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Measuring digital take-up",
+  "pages": null
+ },
+ {
+  "id": "xsrc_bd4b07b4cfa3",
+  "sha256": "bd4b07b4cfa30c2afebce3fff229f4befa4649d0d01ce6dd8e731b1937555e2f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "mood marbles",
+  "pages": null
+ },
+ {
+  "id": "xsrc_bd63987d0905",
+  "sha256": "bd63987d09050c35bb771ff232cf593af135a2f596a1f7dbeac0c68c6027a519",
+  "kind": "guide",
+  "course_id": null,
+  "label": "candy or swag",
   "pages": null
  },
  {
@@ -880,11 +2064,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_bfe751499dea",
+  "sha256": "bfe751499deac4c4e73d3ef162c640565bee16e7d56bd347f4dfa9f9c00bbba6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "alternative worlds",
+  "pages": null
+ },
+ {
   "id": "xsrc_c04d6b6a3c83",
   "sha256": "c04d6b6a3c839aaa0f50236e47c52795dcdb16b3210d0dba31ae6e02bc683139",
   "kind": "guide",
   "course_id": null,
   "label": "metrics",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c0636d4caa97",
+  "sha256": "c0636d4caa97279b931042dda6a438b9bae74b59ec42e94892c4b989e90098c9",
+  "kind": "guide",
+  "course_id": null,
+  "label": "mspots mission strategy plays omissions targets",
   "pages": null
  },
  {
@@ -896,11 +2096,67 @@
   "pages": null
  },
  {
+  "id": "xsrc_c1acc4c0dd44",
+  "sha256": "c1acc4c0dd44687caa1c019693aa5bcccf326c37587c52eb7ac99898a6744d62",
+  "kind": "guide",
+  "course_id": null,
+  "label": "rose thorn bud",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c1bf65faf6e2",
+  "sha256": "c1bf65faf6e2e9c23d872867bf0a0d11c70e211d494416745b6cb25b405ef35f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "burnup chart",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c4a3663fbdd4",
+  "sha256": "c4a3663fbdd49e6ed0a989ae4b7edcaa22532bc2c7712cc71ad379b6dacf4d48",
+  "kind": "guide",
+  "course_id": null,
+  "label": "build the bridges",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c4c44caff0f9",
+  "sha256": "c4c44caff0f90bc0c8879632458ab967df4f320bef69dd9ca5f61e6541f8bf9b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "personal user manuals",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c4e70953c1b5",
+  "sha256": "c4e70953c1b583d8d557c5fb9f9b9ad3904610bdded6858f1d194756caa3cab5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "cognitive walkthrough",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c5781dca01d3",
+  "sha256": "c5781dca01d34582fa88c94dfcd80a19db44be8afb7714604e7a1a5c1bc1eec5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "What a service is",
+  "pages": null
+ },
+ {
   "id": "xsrc_c58ce2d7db88",
   "sha256": "c58ce2d7db881daa5b53daddc16ff9c4b8fbbc146725de8a38245f93a34b40db",
   "kind": "guide",
   "course_id": null,
   "label": "gather feedback",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c5f9034f34bc",
+  "sha256": "c5f9034f34bcd0fef5d7e8acaea40b5e98bd7a26bbbe27cbdf11150752555e62",
+  "kind": "guide",
+  "course_id": null,
+  "label": "futurespective",
   "pages": null
  },
  {
@@ -912,11 +2168,35 @@
   "pages": null
  },
  {
+  "id": "xsrc_c6cf7f8072b8",
+  "sha256": "c6cf7f8072b8b7a07f69607c83175280b92f53fe621f1a5957632a38f482c3ec",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8 ways anyone can contribute to the open practice library",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c8ab61bf27b7",
+  "sha256": "c8ab61bf27b72410bf6a83bf47afb852f557e634d1efec2bef72790503110c97",
+  "kind": "guide",
+  "course_id": null,
+  "label": "virtual office",
+  "pages": null
+ },
+ {
   "id": "xsrc_c9472b061240",
   "sha256": "c9472b061240537f1307e4737c569443245edf66d37abc13e1965e26e2ee2167",
   "kind": "guide",
   "course_id": null,
   "label": "Assignment 3",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c9c36e459b0a",
+  "sha256": "c9c36e459b0a7a764de5e2b36c1498c0c5bd777c2a6ce4943c9cff9b6dd7088a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "6 dimensions of discovery",
   "pages": null
  },
  {
@@ -928,6 +2208,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_cc4ef2f7c7af",
+  "sha256": "cc4ef2f7c7af63e8fa0ba7dbf0914f831856cc1d7eb8b70d41ed77b6d5f40410",
+  "kind": "guide",
+  "course_id": null,
+  "label": "team success beacon",
+  "pages": null
+ },
+ {
   "id": "xsrc_cdd3da968e54",
   "sha256": "cdd3da968e5452ad3bbd8b7cfc0fff6af9132918a6300d79cad922bb2c04baca",
   "kind": "transcript",
@@ -936,11 +2224,35 @@
   "pages": null
  },
  {
+  "id": "xsrc_cea6dde9b9d7",
+  "sha256": "cea6dde9b9d7c366a8844365dd89b846de38e0bbd4988f66ed216c680bd163b7",
+  "kind": "guide",
+  "course_id": null,
+  "label": "force field analysis force field map",
+  "pages": null
+ },
+ {
   "id": "xsrc_d29f9014eb06",
   "sha256": "d29f9014eb0647fc49fdc2f3e982b9b9a41c33cb422962e47fdf9eb8d36f945d",
   "kind": "guide",
   "course_id": null,
   "label": "impact effort prioritization matrix",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d2f44b45a244",
+  "sha256": "d2f44b45a244a50edac845fb04cf54eae2cb851c8f090e3b5cc84d4f81b34151",
+  "kind": "guide",
+  "course_id": null,
+  "label": "leadership launch",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d2f595ac03ca",
+  "sha256": "d2f595ac03caea9db4821052244ff4c85415a75997e21f0870a53e4053952e9b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Product and service community",
   "pages": null
  },
  {
@@ -960,6 +2272,62 @@
   "pages": null
  },
  {
+  "id": "xsrc_d420ad9a2b3d",
+  "sha256": "d420ad9a2b3d8e2caa5cea6d880d71ce85f3c54a30e857dd4d8c65fd01ac9a08",
+  "kind": "guide",
+  "course_id": null,
+  "label": "dual track development",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d42f11f6b192",
+  "sha256": "d42f11f6b192f00f8679200974f5ebb44fc6bbde7ff26d06019862d947a70d9b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "backcasting pre mortem premortem",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d4382fb92a5e",
+  "sha256": "d4382fb92a5e852d10c41c9671864ab6619b8eb4d8443c223cd73014b5e54c10",
+  "kind": "guide",
+  "course_id": null,
+  "label": "aeiou observation framework",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d43b7fa9512d",
+  "sha256": "d43b7fa9512dfc0bc260c1baaa5f995b12aee5be11bd14a38f51814b64aff915",
+  "kind": "guide",
+  "course_id": null,
+  "label": "creativity warmups",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d49590839fb6",
+  "sha256": "d49590839fb6a32d53ded91428a1463ca69cde3b47717e0a69951c21690d514a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "moving motivators",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d50cc9316332",
+  "sha256": "d50cc9316332ac720315cbb7b38d463cef61a93989cd33c6d41dda333f80f26d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "knowledge sharing",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d572d4bad973",
+  "sha256": "d572d4bad973b08d7b1378818491c84103c81a8b41b29b465f535951b7f3d012",
+  "kind": "guide",
+  "course_id": null,
+  "label": "guerilla testing",
+  "pages": null
+ },
+ {
   "id": "xsrc_d670e51b12dd",
   "sha256": "d670e51b12dd030d128b6f7dbe62b954cabf700e3181d6b351f16f727543b026",
   "kind": "guide",
@@ -973,6 +2341,14 @@
   "kind": "pset",
   "course_id": null,
   "label": "Customer acquisition evaluation sheet",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d71d2459574f",
+  "sha256": "d71d2459574f477a4b9752d9f1bd02b52e93ba3c4dd222c104af4a706053b842",
+  "kind": "guide",
+  "course_id": null,
+  "label": "pmi",
   "pages": null
  },
  {
@@ -1008,6 +2384,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_db1530705e5c",
+  "sha256": "db1530705e5c6d48187ca36c86ab471901a3152b06e45f907062222fc24337f2",
+  "kind": "guide",
+  "course_id": null,
+  "label": "chase the state",
+  "pages": null
+ },
+ {
+  "id": "xsrc_db67f5fa739d",
+  "sha256": "db67f5fa739d9bc7f812fd8258b93c004a6d341f3521ee54ccfe916475c1f800",
+  "kind": "guide",
+  "course_id": null,
+  "label": "check ins",
+  "pages": null
+ },
+ {
   "id": "xsrc_df36c56811ef",
   "sha256": "df36c56811ef827e02ad1f245d93041b88cf37e135120c4ccc7aa2861a60c750",
   "kind": "slides",
@@ -1016,11 +2408,75 @@
   "pages": null
  },
  {
+  "id": "xsrc_dfb358368b0b",
+  "sha256": "dfb358368b0b10741f8649ec13ddc9e1523a340cc73c4f081d6733a2a9b08517",
+  "kind": "guide",
+  "course_id": null,
+  "label": "smart goals",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e11c93a1b631",
+  "sha256": "e11c93a1b631fb848e9d2bd5085fff4745e97cc69aa55630c3fc32a59a8d6d44",
+  "kind": "guide",
+  "course_id": null,
+  "label": "mood board",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e1c64f66984c",
+  "sha256": "e1c64f66984c261759a142cb73688afaa0e24844495a90db771640a4df281a38",
+  "kind": "guide",
+  "course_id": null,
+  "label": "risk issue management",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e29c658cc411",
+  "sha256": "e29c658cc4113fe70c8195e46d0364208ab642ed9fb00675007293fbfb6701dd",
+  "kind": "guide",
+  "course_id": null,
+  "label": "strategy design",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e2c5132fc876",
+  "sha256": "e2c5132fc876f9a675ab26d3606cb471e7bc21dba06e6ce6bb149ceba5d390cd",
+  "kind": "guide",
+  "course_id": null,
+  "label": "design the box",
+  "pages": null
+ },
+ {
   "id": "xsrc_e619c09f4a75",
   "sha256": "e619c09f4a757c993d1d49cc97bc7160e6d3d00b2e8031720a3c85eea5b6abd1",
   "kind": "pset",
   "course_id": null,
   "label": "Fact Pattern: MIT/FIT Corporation",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e691ec206f7e",
+  "sha256": "e691ec206f7e90bb37b985655392280ef29ad74c40aa81b45e56c44b9dd1ec20",
+  "kind": "guide",
+  "course_id": null,
+  "label": "usr",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e7257ec1e5d8",
+  "sha256": "e7257ec1e5d8fad6c9ca5d88734121f5ffd717e69973f4fb82df22b6ca8e1dc1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "elephant in the room",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e78db9930900",
+  "sha256": "e78db9930900dcc9fed7509f7f66e5326dc13a65e9ae532277a07f4bf5f6c402",
+  "kind": "guide",
+  "course_id": null,
+  "label": "backlog refinement",
   "pages": null
  },
  {
@@ -1048,11 +2504,43 @@
   "pages": null
  },
  {
+  "id": "xsrc_eb9edb923034",
+  "sha256": "eb9edb9230343f6d0e01105a2f1638b3c445974591c3a666d2a2c80b045dbba6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Agile delivery community",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ec421bf97a90",
+  "sha256": "ec421bf97a905e4c219e60e9fa795737214718301e66f159b3d15c91fafeac0e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "scrum",
+  "pages": null
+ },
+ {
   "id": "xsrc_eda520174697",
   "sha256": "eda5201746978962c3ccefd3b48d75e0036c875c270bcdd4938c805b07f9fad5",
   "kind": "guide",
   "course_id": null,
   "label": "build a prototype",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f0b0e2152c18",
+  "sha256": "f0b0e2152c188bc4228585f1a3d5c9ed2894b38f8047f35b4bf048c3e7ddb09e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "team sentiment",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f0bdb2706b37",
+  "sha256": "f0bdb2706b375eac9a4d70cf4bc6efaa5859d96d6f43de075ac1d6182c1a6519",
+  "kind": "guide",
+  "course_id": null,
+  "label": "purpose to practice p2p",
   "pages": null
  },
  {
@@ -1072,11 +2560,35 @@
   "pages": null
  },
  {
+  "id": "xsrc_f280448156d7",
+  "sha256": "f280448156d76740ec1c8658f259aac7b996c1986455a09903fe327ad53f04db",
+  "kind": "guide",
+  "course_id": null,
+  "label": "pick play pass",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f412d95fb6ea",
+  "sha256": "f412d95fb6ea98dc1acdff5983d49f1f57f08dfc1abba5f1462abc57844f3712",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Measuring the benefits of your service",
+  "pages": null
+ },
+ {
   "id": "xsrc_f59216bf2b05",
   "sha256": "f59216bf2b05f15feb4b91d24076782201626955c468fa92e8ab2af8084afb28",
   "kind": "guide",
   "course_id": null,
   "label": "The 2020 Scrum GuideTM",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f650bcf50985",
+  "sha256": "f650bcf509857998251c22ef1b8befa091974a4ebd64decd4866573f15d66d49",
+  "kind": "guide",
+  "course_id": null,
+  "label": "v2moms vision values methods obstacles measures",
   "pages": null
  },
  {
@@ -1088,11 +2600,59 @@
   "pages": null
  },
  {
+  "id": "xsrc_f696536923a7",
+  "sha256": "f696536923a7f66cbdaabbf5464918e56bce436b38229e99e23b9f75290852ab",
+  "kind": "guide",
+  "course_id": null,
+  "label": "quote wall",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f72f6db64bb7",
+  "sha256": "f72f6db64bb74c247944f74699f8f4d3ee9a185aedce6d25beadf20c5b36d278",
+  "kind": "guide",
+  "course_id": null,
+  "label": "do dont table",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f7a42451aac8",
+  "sha256": "f7a42451aac8efde647056e48e64059945f05e566c03a42c2513305f59918515",
+  "kind": "guide",
+  "course_id": null,
+  "label": "burndown",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f7b55e23da3d",
+  "sha256": "f7b55e23da3d4d52e47eaac855ab287ea8caeeb413684a2c9b95b29ab3a88f6c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "hackathon",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f80071f17470",
+  "sha256": "f80071f17470e174f22def2c4d02ea43f6c5529a9ddcbfb31e9bae4bc864ee26",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Services for government users",
+  "pages": null
+ },
+ {
   "id": "xsrc_f906ec8ee3bf",
   "sha256": "f906ec8ee3bf424958886003d87ad86f189dc407ee852ac9c218104bc5056dcb",
   "kind": "guide",
   "course_id": null,
   "label": "prototyping",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f92aadccc121",
+  "sha256": "f92aadccc121de0f8449083a9d44a6b0614b92677d24379ddd2ca2f934197ce7",
+  "kind": "guide",
+  "course_id": null,
+  "label": "pestel analysis",
   "pages": null
  },
  {
@@ -1117,6 +2677,46 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Lecture 19 Product development",
+  "pages": null
+ },
+ {
+  "id": "xsrc_fa6ae9467e22",
+  "sha256": "fa6ae9467e228b0df7159eddabb838cd74e91152e309162db1a579e541d3ff35",
+  "kind": "guide",
+  "course_id": null,
+  "label": "realtime retrospective",
+  "pages": null
+ },
+ {
+  "id": "xsrc_fc8151c9ebb2",
+  "sha256": "fc8151c9ebb21301014e2842468c5e9103a8a9bf30878308aa763e6038d394b5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "iteration planning",
+  "pages": null
+ },
+ {
+  "id": "xsrc_fcf6d29502b7",
+  "sha256": "fcf6d29502b73b717d9ba6eef7fa0a74ad4a31fa22cca2fd42ebc07662813acf",
+  "kind": "guide",
+  "course_id": null,
+  "label": "retrospectives",
+  "pages": null
+ },
+ {
+  "id": "xsrc_fd2b48f8d0ee",
+  "sha256": "fd2b48f8d0ee4b3e42d5119e9764470551a4cdf0447b28e4b30d56b4aacd08ec",
+  "kind": "guide",
+  "course_id": null,
+  "label": "parking lot car park",
+  "pages": null
+ },
+ {
+  "id": "xsrc_fdb16fe548b5",
+  "sha256": "fdb16fe548b5547b4c29d9c9f3d158b49d5ef6a8c06fac6c1a4a543a4ffa5a7b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "whole product plotting",
   "pages": null
  },
  {

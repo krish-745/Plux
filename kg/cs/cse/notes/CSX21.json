@@ -518,5 +518,463 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_csx21_086144_bfb1496d",
+  "course_id": "CSX21",
+  "from_source": "src_0861441c1f18",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pca",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_0bc986_03c90b65",
+  "course_id": "CSX21",
+  "from_source": "src_0bc986225f29",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "random_forest",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_0cd829_6bca3538",
+  "course_id": "CSX21",
+  "from_source": "src_0cd82973ad36",
+  "title": "Custom and sklearn bagging classifier assignment solution",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "bagging",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_0dbf13_0ea7a26c",
+  "course_id": "CSX21",
+  "from_source": "src_0dbf1301eb87",
+  "title": "External cluster validity pair counting example",
+  "pages": [
+   1,
+   2,
+   9,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "cluster_evaluation",
+    "w": 0.37499999999999994
+   },
+   {
+    "skill": "dav_cluster_evaluation",
+    "w": 0.625
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_13978d_428ba190",
+  "course_id": "CSX21",
+  "from_source": "src_13978d0f0e37",
+  "title": "Support vector machine margin, hyperplane, and kernels",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "max_margin_classifier",
+    "w": 0.7
+   },
+   {
+    "skill": "kernel_trick",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_388f38_d80907be",
+  "course_id": "CSX21",
+  "from_source": "src_388f38f3339d",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pca",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_3fca9a_68603a07",
+  "course_id": "CSX21",
+  "from_source": "src_3fca9ab399e6",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "semi_supervised_learning",
+    "w": 0.5
+   },
+   {
+    "skill": "random_forest",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_4f2276_3d5ef252",
+  "course_id": "CSX21",
+  "from_source": "src_4f2276918d90",
+  "title": "Machine learning formal definition and data applications",
+  "pages": [
+   13,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "ml_definition_tasks",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_4f2276_48959f21",
+  "course_id": "CSX21",
+  "from_source": "src_4f2276918d90",
+  "title": "When to use ML and task examples",
+  "pages": [
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "ml_definition_tasks",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_4f2276_501d080a",
+  "course_id": "CSX21",
+  "from_source": "src_4f2276918d90",
+  "title": "Supervised, unsupervised, regression, classification, and clustering",
+  "pages": [
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59
+  ],
+  "covers": [
+   {
+    "skill": "ml_definition_tasks",
+    "w": 0.75
+   },
+   {
+    "skill": "semi_supervised_learning",
+    "w": 0.05
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_4f2276_c43aa78c",
+  "course_id": "CSX21",
+  "from_source": "src_4f2276918d90",
+  "title": "Course overview and AI, ML, DS definitions",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "ml_definition_tasks",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_68353e_b8438ed6",
+  "course_id": "CSX21",
+  "from_source": "src_68353e3b2093",
+  "title": "Hierarchical clustering use cases and algorithm comparison",
+  "pages": [
+   10,
+   11,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "hierarchical_clustering",
+    "w": 0.6
+   },
+   {
+    "skill": "kmeans_algorithm",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_68353e_bd296b3f",
+  "course_id": "CSX21",
+  "from_source": "src_68353e3b2093",
+  "title": "Hierarchical clustering and single linkage worked example",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "hierarchical_clustering",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_7bb3e0_3807aa4f",
+  "course_id": "CSX21",
+  "from_source": "src_7bb3e00d9533",
+  "title": "Now plot the corrected dendrogram",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "hierarchical_clustering",
+    "w": 0.5
+   },
+   {
+    "skill": "dav_hierarchical",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_97b5bd_1c38a8de",
+  "course_id": "CSX21",
+  "from_source": "src_97b5bd7429aa",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "random_forest",
+    "w": 0.5
+   },
+   {
+    "skill": "bagging",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_a51bf2_d131ca01",
+  "course_id": "CSX21",
+  "from_source": "src_a51bf2a7750a",
+  "title": "DIANA divisive hierarchical clustering implementation",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "hierarchical_clustering",
+    "w": 0.4736842105263158
+   },
+   {
+    "skill": "dav_hierarchical",
+    "w": 0.5263157894736842
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_cac6f1_65a1cd47",
+  "course_id": "CSX21",
+  "from_source": "src_cac6f1403f81",
+  "title": "DIANA clustering title and thank-you slide",
+  "pages": [
+   1,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "dav_hierarchical",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "round8-stage2",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx21_f04f9f_29fb6f05",
+  "course_id": "CSX21",
+  "from_source": "src_f04f9fcf61ea",
+  "title": "Bagging classifier notebook on moons and cancer",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "bagging",
+    "w": 0.85
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

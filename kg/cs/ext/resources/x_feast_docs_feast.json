@@ -1528,6 +1528,25 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_5a338ef53eb8",
+   "title": "faq",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/faq.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5a338ef53eb8",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

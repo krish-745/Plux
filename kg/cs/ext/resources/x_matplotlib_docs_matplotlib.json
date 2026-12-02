@@ -937,6 +937,44 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_d0c9c02478d7",
+   "title": "index",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/axes/index.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_d0c9c02478d7",
+   "covers": [
+    {
+     "skill": "da_matplotlib_seaborn",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e4340e8e78f9",
+   "title": "index",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/figure/index.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_e4340e8e78f9",
+   "covers": [
+    {
+     "skill": "da_matplotlib_seaborn",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

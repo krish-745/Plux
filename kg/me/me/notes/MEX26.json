@@ -1541,5 +1541,693 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_mex26_026428_5b030c2c",
+  "course_id": "MEX26",
+  "from_source": "src_026428620e93",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "truncation_error_series",
+    "w": 0.5
+   },
+   {
+    "skill": "secant_method",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_05ceca_6499bf20",
+  "course_id": "MEX26",
+  "from_source": "src_05ceca949ab9",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "gauss_quadrature",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_063c1d_59a33557",
+  "course_id": "MEX26",
+  "from_source": "src_063c1de829de",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cramers_rule_small_systems",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_0e0968_a381d18f",
+  "course_id": "MEX26",
+  "from_source": "src_0e0968dfb780",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "bisection_method",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_0f9c4f_37dd0672",
+  "course_id": "MEX26",
+  "from_source": "src_0f9c4f066278",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "sor_relaxation_factor",
+    "w": 0.5
+   },
+   {
+    "skill": "jacobi_gauss_seidel_iteration",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_17c23d_c4458d4c",
+  "course_id": "MEX26",
+  "from_source": "src_17c23dc824f2",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "truncation_error_series",
+    "w": 0.5
+   },
+   {
+    "skill": "stiff_odes_stability",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_19c6f7_f93fb4e5",
+  "course_id": "MEX26",
+  "from_source": "src_19c6f715fc22",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "predictor_corrector_method",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_2283c9_b84e8447",
+  "course_id": "MEX26",
+  "from_source": "src_2283c95e5357",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "euler_forward_method",
+    "w": 0.5
+   },
+   {
+    "skill": "stiff_odes_stability",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_237e4c_755db6ff",
+  "course_id": "MEX26",
+  "from_source": "src_237e4c65e3c6",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "sor_boundary_value",
+    "w": 0.5
+   },
+   {
+    "skill": "sor_relaxation_factor",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_263aef_71439ddf",
+  "course_id": "MEX26",
+  "from_source": "src_263aef356f53",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "shooting_method",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_270f97_d68fd93d",
+  "course_id": "MEX26",
+  "from_source": "src_270f97478199",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "stiff_odes_stability",
+    "w": 0.5
+   },
+   {
+    "skill": "euler_forward_method",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_539d70_63250783",
+  "course_id": "MEX26",
+  "from_source": "src_539d70b80d8a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "gauss_elimination_pivoting",
+    "w": 0.5
+   },
+   {
+    "skill": "truncation_error_series",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_54daad_a383f8a5",
+  "course_id": "MEX26",
+  "from_source": "src_54daad045ead",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "stiff_odes_stability",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_558340_36a29546",
+  "course_id": "MEX26",
+  "from_source": "src_5583406566bf",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "shooting_method",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_74471a_95c2304e",
+  "course_id": "MEX26",
+  "from_source": "src_74471ac7d32d",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "truncation_error_series",
+    "w": 0.5
+   },
+   {
+    "skill": "euler_forward_method",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_82fa8b_b2d8311c",
+  "course_id": "MEX26",
+  "from_source": "src_82fa8b57ce9d",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "euler_forward_method",
+    "w": 0.5
+   },
+   {
+    "skill": "stiff_odes_stability",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_8d2ec2_238a1e84",
+  "course_id": "MEX26",
+  "from_source": "src_8d2ec2069988",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "predictor_corrector_method",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_902898_841efdae",
+  "course_id": "MEX26",
+  "from_source": "src_9028986ccfb6",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "gauss_quadrature",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_9118d0_98558e36",
+  "course_id": "MEX26",
+  "from_source": "src_9118d07a3a2b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "truncation_error_series",
+    "w": 0.5
+   },
+   {
+    "skill": "euler_forward_method",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_970bcf_c96dbd11",
+  "course_id": "MEX26",
+  "from_source": "src_970bcf5bbf95",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "stiff_odes_stability",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_a1bd18_e5a34301",
+  "course_id": "MEX26",
+  "from_source": "src_a1bd18901c97",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "round_off_error_binary",
+    "w": 0.5
+   },
+   {
+    "skill": "truncation_error_series",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_ab306a_d73dac6a",
+  "course_id": "MEX26",
+  "from_source": "src_ab306aa4c710",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "bisection_method",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_b2410d_c54e80f2",
+  "course_id": "MEX26",
+  "from_source": "src_b2410d125237",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "gauss_elimination_pivoting",
+    "w": 0.5
+   },
+   {
+    "skill": "round_off_error_binary",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_c6f19b_01946eab",
+  "course_id": "MEX26",
+  "from_source": "src_c6f19b79430f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "finite_difference_bvp",
+    "w": 0.5
+   },
+   {
+    "skill": "shooting_method",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_d2fd3e_76847755",
+  "course_id": "MEX26",
+  "from_source": "src_d2fd3e8ef7d5",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "truncation_error_series",
+    "w": 0.5
+   },
+   {
+    "skill": "difference_error_analysis",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_dcd586_d2a17f34",
+  "course_id": "MEX26",
+  "from_source": "src_dcd586ea8e0b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "euler_forward_method",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_e0230f_bf60576c",
+  "course_id": "MEX26",
+  "from_source": "src_e0230f95d930",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "secant_method",
+    "w": 0.5
+   },
+   {
+    "skill": "shooting_method",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_e417b9_db6d5809",
+  "course_id": "MEX26",
+  "from_source": "src_e417b9d337f2",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "bisection_method",
+    "w": 0.5
+   },
+   {
+    "skill": "fixed_point_iteration",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_eeefda_aba0907e",
+  "course_id": "MEX26",
+  "from_source": "src_eeefdaa3da14",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "truncation_error_series",
+    "w": 0.5
+   },
+   {
+    "skill": "difference_error_analysis",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_faf0c0_151efd78",
+  "course_id": "MEX26",
+  "from_source": "src_faf0c0bb8ff4",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "gauss_quadrature",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_fba9da_31fbef8a",
+  "course_id": "MEX26",
+  "from_source": "src_fba9dabc6530",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "newton_raphson_method",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

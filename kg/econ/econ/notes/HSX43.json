@@ -501,5 +501,553 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_hsx43_1d6ee3_4af36173",
+  "course_id": "HSX43",
+  "from_source": "src_1d6ee35829ea",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "durbin_watson_test",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_1e3e36_283c636c",
+  "course_id": "HSX43",
+  "from_source": "src_1e3e36ec3edd",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fgls_estimator",
+    "w": 0.5
+   },
+   {
+    "skill": "gls_estimator",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_20a93d_ab543b5b",
+  "course_id": "HSX43",
+  "from_source": "src_20a93d812546",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "omitted_variable_bias",
+    "w": 0.5
+   },
+   {
+    "skill": "gls_blue",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_24992d_ff1ea3a7",
+  "course_id": "HSX43",
+  "from_source": "src_24992d5efa75",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "hetero_wls",
+    "w": 0.5
+   },
+   {
+    "skill": "system_estimation_error_components",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_2868dd_bb276f3f",
+  "course_id": "HSX43",
+  "from_source": "src_2868dd3171f6",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "hetero_wls",
+    "w": 0.5
+   },
+   {
+    "skill": "ols_ml_equivalence",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_2f63a9_800fa707",
+  "course_id": "HSX43",
+  "from_source": "src_2f63a9df2f9d",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ols_ml_equivalence",
+    "w": 0.25
+   },
+   {
+    "skill": "hetero_wls",
+    "w": 0.25
+   },
+   {
+    "skill": "dav_simple_regression",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_2faafa_0a9355dc",
+  "course_id": "HSX43",
+  "from_source": "src_2faafaf9c59f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "hetero_wls",
+    "w": 0.5
+   },
+   {
+    "skill": "ols_ml_equivalence",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_5431f7_6d760da6",
+  "course_id": "HSX43",
+  "from_source": "src_5431f7b8c315",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ols_ml_equivalence",
+    "w": 0.5
+   },
+   {
+    "skill": "hetero_wls",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_585e0b_02228439",
+  "course_id": "HSX43",
+  "from_source": "src_585e0b13b577",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "multiple_regression_matrix_fit",
+    "w": 0.5
+   },
+   {
+    "skill": "hetero_wls",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_58e60e_a60f4816",
+  "course_id": "HSX43",
+  "from_source": "src_58e60e40612e",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ols_ml_equivalence",
+    "w": 0.5
+   },
+   {
+    "skill": "hetero_wls",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_5a2454_80d71d37",
+  "course_id": "HSX43",
+  "from_source": "src_5a245436f7a5",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "hetero_wls",
+    "w": 0.5
+   },
+   {
+    "skill": "multiple_regression_matrix_fit",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_603216_64e28ce9",
+  "course_id": "HSX43",
+  "from_source": "src_6032164cb9e7",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "simple_regression_ols",
+    "w": 0.5
+   },
+   {
+    "skill": "ols_ml_equivalence",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_667188_763b2b9c",
+  "course_id": "HSX43",
+  "from_source": "src_6671887a5c7a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "violation_consequences",
+    "w": 0.5
+   },
+   {
+    "skill": "simple_regression_ols",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_6d74c5_e533c459",
+  "course_id": "HSX43",
+  "from_source": "src_6d74c5f56d46",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "hetero_wls",
+    "w": 0.5
+   },
+   {
+    "skill": "system_estimation_error_components",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_7a6c02_c0be10e7",
+  "course_id": "HSX43",
+  "from_source": "src_7a6c0292f159",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "hetero_wls",
+    "w": 0.5
+   },
+   {
+    "skill": "ols_ml_equivalence",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_7b3977_5336ab44",
+  "course_id": "HSX43",
+  "from_source": "src_7b3977126070",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "hetero_wls",
+    "w": 0.5
+   },
+   {
+    "skill": "ols_ml_equivalence",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_9aedcc_0d36d5c3",
+  "course_id": "HSX43",
+  "from_source": "src_9aedcc3deb41",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ols_ml_equivalence",
+    "w": 0.5
+   },
+   {
+    "skill": "multiple_regression_matrix_fit",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_a7fa6b_221ab45b",
+  "course_id": "HSX43",
+  "from_source": "src_a7fa6ba41aa4",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "clrm_assumptions",
+    "w": 0.5
+   },
+   {
+    "skill": "simple_regression_ols",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_bea420_a6d5d42e",
+  "course_id": "HSX43",
+  "from_source": "src_bea420cbc200",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "gls_estimator",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_db4aa3_9091dfde",
+  "course_id": "HSX43",
+  "from_source": "src_db4aa36f66c3",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "hetero_wls",
+    "w": 0.5
+   },
+   {
+    "skill": "multiple_regression_matrix_fit",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_e9df7c_97fe69d4",
+  "course_id": "HSX43",
+  "from_source": "src_e9df7c05d581",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "simple_regression_ols",
+    "w": 0.5
+   },
+   {
+    "skill": "ols_ml_equivalence",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_efea09_573f1e47",
+  "course_id": "HSX43",
+  "from_source": "src_efea09bd8ac8",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "multiple_regression_matrix_fit",
+    "w": 0.5
+   },
+   {
+    "skill": "ols_ml_equivalence",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx43_f9da9f_c7d516da",
+  "course_id": "HSX43",
+  "from_source": "src_f9da9f4ff652",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "hetero_wls",
+    "w": 0.5
+   },
+   {
+    "skill": "dummy_variable_coding",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

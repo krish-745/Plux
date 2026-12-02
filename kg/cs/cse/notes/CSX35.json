@@ -1473,5 +1473,153 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_csx35_561a67_a2781e71",
+  "course_id": "CSX35",
+  "from_source": "src_561a67a0da38",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pr_system_design",
+    "w": 0.5
+   },
+   {
+    "skill": "structural_pr",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_623c9b_3dd57d19",
+  "course_id": "CSX35",
+  "from_source": "src_623c9babe736",
+  "title": "of values of Xi",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pr_system_design",
+    "w": 0.5
+   },
+   {
+    "skill": "parametric_density_estimation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_623c9b_94b55ecc",
+  "course_id": "CSX35",
+  "from_source": "src_623c9babe736",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pr_system_design",
+    "w": 0.5
+   },
+   {
+    "skill": "structural_pr",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_94759c_ee9185be",
+  "course_id": "CSX35",
+  "from_source": "src_94759c149021",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pr_system_design",
+    "w": 0.5
+   },
+   {
+    "skill": "bayes_decision_theory",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_98541a_6d044601",
+  "course_id": "CSX35",
+  "from_source": "src_98541aae396c",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pr_system_design",
+    "w": 0.5
+   },
+   {
+    "skill": "bayes_decision_theory",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx35_ae0690_367d4a3a",
+  "course_id": "CSX35",
+  "from_source": "src_ae069041e869",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "genetic_algorithm_basics",
+    "w": 0.25
+   },
+   {
+    "skill": "pr_system_design",
+    "w": 0.25
+   },
+   {
+    "skill": "x_ensemble_methods_stacking",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]
