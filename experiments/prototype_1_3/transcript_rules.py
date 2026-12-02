@@ -48,9 +48,11 @@ def scale_bundle(block: dict, pct: int, why: list[str]) -> dict:
     return {**block, "items": items, "time_change": {"pct": pct, "because": why}}
 
 
-def near_floor(profile) -> bool:
-    """CGPA under floor + margin. A student who did not disclose it is not treated as near (it is a placeholder)."""
-    return bool(profile.cgpa_known) and profile.cgpa < CONFIG.cgpa_floor + CONFIG.near_floor_margin
+def near_floor(profile) -> bool | None:
+    """Whether CGPA is under floor + margin, or None when it was not disclosed."""
+    if not profile.cgpa_known:
+        return None
+    return profile.cgpa < CONFIG.cgpa_floor + CONFIG.near_floor_margin
 
 
 def extra_credit_limit(profile, limit):
