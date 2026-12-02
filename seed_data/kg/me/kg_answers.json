@@ -358,7 +358,7 @@
 {"question_id":"q_mex24_other_c10fd2_11","options":null,"answer":"1.879","solution":"The equal area gives thickness sqrt(pi*0.3^2/12), and width three times that.\nUsing all external surfaces and Chvorinov?s t proportional to (V/A)^2 gives 1.879 min."},
 {"question_id":"q_mex24_other_c10fd2_3","options":null,"answer":"190.5","solution":"Ignoring losses, speed is sqrt(2gh)=sqrt(2*9.81*0.3).\nThe 10 mm runner has area pi*(0.01)^2/4; Q=190.5 cm^3/s."},
 {"question_id":"q_mex24_quiz2025_88521e_2","options":null,"answer":"6.612","solution":"With all cylinder surfaces exposed, V/A = D/6 initially and 3D/14 after tripling height.\nChvorinov scaling gives 4*(9/7)^2=6.612 min."},
-{"question_id":"q_mex25_mse2023_d42e20_2","options":["Temporal","Convective","Diffusive","Source term"],"answer":"ABC","solution":"A dye concentration changes in time and is advected by the water.\nMolecular diffusion also transports dye; no source is specified."},
+{"question_id":"q_mex25_mse2023_d42e20_2","options":["Temporal","Convective","Diffusive","Source term"],"answer":"A,B,C","solution":"A dye concentration changes in time and is advected by the water.\nMolecular diffusion also transports dye; no source is specified."},
 {"question_id":"q_mex25_mse2023_d42e20_3","options":["Finite Difference Method","Finite Volume Method","Finite Element Method","Spectral Method"],"answer":"B","solution":"Finite volume balances fluxes over each control volume.\nShared face fluxes cancel between neighbouring volumes, giving direct conservation."},
 {"question_id":"q_mex25_mse2023_d42e20_7","options":null,"answer":"1.\n- 2.\n- 3.","solution":null},
 {"question_id":"q_mex26_other_7c3a3b_2","options":null,"answer":"(a)****Ans: (b)","solution":null},
