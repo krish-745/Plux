@@ -181,6 +181,7 @@ Each has our recommendation. Ranked by how much later work depends on it.
 | Brief vs PRN-08, NOT-04 | Duolingo-style pressure, timed packs | PRN-08 amended; no leaderboards; packs never expire |
 | Brief vs D012, D016 | UPSC and higher studies emphasis vs Design as the third family | Q-GOAL |
 | Brief vs LLM_v2 §12, §15 | Two-stream voice, MCP | Q-VOICE, Q-MCP |
+| R-103 vs speech v3 decision S4 | "A spoken yes never approves a plan change" vs a spoken "confirm" approving tier 2 after a read-back | S4 stands for tier 2: a plain yes or allow gets "say confirm", and only "confirm" applies. Tier 3 is tap only. Tested in `prototype/api/tests/test_voice.py` (decided 2026-12-02) |
 | Brief vs D015 | "Evals pour through Langfuse" | Langfuse on for dev and evals; off with no keys in the submission |
 | Brief vs D018 point 6 | Proof on micro-skills vs practice units | Q-UNIT |
 | `research/02` vs `research/01` | Higher studies and UPSC out vs declared | Resolved in `02` §2.3 as lighter tiers; Q-GOAL |
