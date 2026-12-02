@@ -15,7 +15,7 @@ from ortools.sat.python import cp_model
 from experiments.prototype_1_3 import transcript_rules
 from experiments.prototype_1_3.graph import Goal, KnowledgeGraph, fixed_load
 from experiments.prototype_1_3.rules import DEFAULT_RULES
-from experiments.prototype_1_3.schemas import SkillKTState, StudentProfile
+from experiments.prototype_1_3.schemas import CgpaAsk, CgpaGate, SkillKTState, StudentProfile
 
 SCALE = 100
 
@@ -113,6 +113,23 @@ def allowed_in(course, sem: int, current: int) -> bool:
     if course.semester >= current:
         return sem == course.semester
     return sem >= current and (sem - course.semester) % 2 == 0
+
+
+def cgpa_ask(profile: StudentProfile, kg: KnowledgeGraph, excluded: dict[str, str]) -> CgpaAsk | None:
+    """Ask once for the missing profile field when a considered course runs within the plan horizon."""
+    if profile.cgpa_known:
+        return None
+    terms = semesters(profile)
+    courses: list[CgpaGate] = []
+    for code, reason in sorted(excluded.items()):
+        if not reason.startswith("CGPA_UNKNOWN ("):
+            continue
+        course = kg.courses.get(code)
+        if course and course.min_cgpa > 0 and any(allowed_in(course, term, profile.current_semester) for term in terms):
+            courses.append({"course": code, "min_cgpa": course.min_cgpa})
+    if not courses:
+        return None
+    return {"field": "cgpa", "question": "I don't have your CGPA yet. Add it?", "courses": courses}
 
 
 def unmet_targets(goal: Goal, states: dict[str, SkillKTState], profile: StudentProfile) -> list[str]:

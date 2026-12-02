@@ -6,12 +6,23 @@ StudentProfile and seed priors once. EvidenceEvent only carries what happens aft
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Literal, TypedDict
 
 from pydantic import BaseModel, Field
 
 SignalType = Literal["diagnostic_quiz", "active_exercise", "tma_project", "final_exam", "module_completion"]
 Domain = Literal["STEM", "Humanities"]
+
+
+class CgpaGate(TypedDict):
+    course: str
+    min_cgpa: float
+
+
+class CgpaAsk(TypedDict):
+    field: Literal["cgpa"]
+    question: str
+    courses: list[CgpaGate]
 
 
 class AssessmentProof(BaseModel):

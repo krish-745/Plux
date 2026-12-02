@@ -54,7 +54,8 @@ DEFINITIONS = sorted([
      "it change, and would the student be asked first. Changes nothing.",
      "input_schema": {"type": "object", "properties": {"kind": {"type": "string", "enum": KINDS}, "payload": _PAYLOAD},
                       "required": ["kind", "payload"]}},
-    {"name": "look_up", "description": "Read a record: a course by code, this week's plan, the semester plan, the "
+    {"name": "look_up", "description": "Read a record: a course by code, this week's plan, the semester plan "
+     "(including any question for the student's profile form), the "
      "plan's change log, readiness for the goal, one change by version number, the goals a student can choose "
      "(with ids and the everyday words for each), or the student's profile on record (year, semester, CGPA, hours, "
      "credit and elective limits).",
@@ -273,8 +274,9 @@ class _Impl:
                               "reason": b.get("reason")} for b in plan.get("week", {}).get("blocks", [])][:12]}
         if what == "plan_semester":
             v, plan = w.latest(sid)
-            return {"version": v, "semesters": plan.get("semesters", {}),
-                    "current_semester": w.profile(sid).current_semester}
+            p = w.profile(sid)
+            return {"version": v, "ask": views.semester_ask(w, p, plan), "semesters": plan.get("semesters", {}),
+                    "current_semester": p.current_semester}
         if what == "plan_history":
             return {"entries": [{k: e[k] for k in ("version", "who", "what", "why", "status")}
                                 for e in planlog.view(w, sid, limit=6)["entries"]]}

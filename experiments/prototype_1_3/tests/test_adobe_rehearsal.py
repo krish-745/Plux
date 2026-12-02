@@ -4,6 +4,7 @@ import json
 import sqlite3
 import threading
 from contextlib import closing
+from unittest.mock import Mock
 
 import pytest
 from fastapi.testclient import TestClient
@@ -15,14 +16,14 @@ from experiments.prototype_1_3.graph import KnowledgeGraph
 from experiments.prototype_1_3.orchestrator import Buddy
 from experiments.prototype_1_3.schemas import Calibration, StudentProfile
 from experiments.prototype_1_3.verify import verify_plan
-from prototype.api import admin_edit, engine, explain, main, planlog, views
+from prototype.api import admin_edit, engine, explain, main, memory_store, planlog, tools, views
 
 
 SID = "synthetic"
 
 
 def setup_world(tmp_path, monkeypatch, *, course_semester=None, minimum=0, cgpa=7.49,
-                cgpa_known=True, hours_fixture=False, mandatory_course=False):
+                cgpa_known=True, hours_fixture=False, mandatory_course=False, extra_courses=()):
     topics = ["core", "flex_a", "flex_b"] if hours_fixture else ["target"]
     course = (
         [dict(code="SYN101", title="Synthetic offering", credits=3, semester=course_semester,
@@ -39,7 +40,7 @@ def setup_world(tmp_path, monkeypatch, *, course_semester=None, minimum=0, cgpa=
     ] if hours_fixture else []
     graph = KnowledgeGraph({
         "micro": [{"id": t, "name": t, "domain": "STEM"} for t in topics],
-        "courses": course,
+        "courses": [*course, *extra_courses],
         "resources": resources,
         "goals": [dict(id="SYN_GOAL", name="Synthetic goal", targets=dict.fromkeys(topics, 0.9),
                        weights=dict.fromkeys(topics, 1.0), milestones=[], courses=[c["code"] for c in course])],
@@ -202,6 +203,11 @@ def test_a3_unknown_does_not_use_placeholder(tmp_path, monkeypatch, placeholder)
     assert semester["coverage"]["limits"] == [
         {"course": "SYN101", "reason": reason, "topics": ["target"], "needs_cgpa": 7.5, "cgpa": None}
     ]
+    assert plan["ask"] == semester["ask"] == {
+        "field": "cgpa",
+        "question": "I don't have your CGPA yet. Add it?",
+        "courses": [{"course": "SYN101", "min_cgpa": 7.5}],
+    }
     explanation = coverage.statement(plan["coverage"])
     assert "needs a CGPA of at least 7.5 (your CGPA is unknown)" in explanation
     assert "The catalogue has nothing" not in explanation
@@ -215,11 +221,62 @@ def test_a3_unknown_does_not_use_placeholder(tmp_path, monkeypatch, placeholder)
 
 
 def test_a3_unknown_allows_ungated_courses(tmp_path, monkeypatch):
-    world, db_file = setup_world(tmp_path, monkeypatch, course_semester=2, cgpa=0, cgpa_known=False)
+    unrelated = dict(code="SYN199", title="Unrelated course", credits=3, semester=2,
+                     semester_offered="Both", course_type="Open_Elective", min_cgpa=8)
+    world, db_file = setup_world(tmp_path, monkeypatch, course_semester=2, cgpa=0, cgpa_known=False,
+                                 extra_courses=[unrelated])
     world.buddy.initial_plan(SID)
     _, plan, _ = read_plan(db_file)
     assert placed(plan) == {"SYN101": 2}
     assert verify(world, plan) == []
+    assert plan.get("ask") is None
+    with closing(TestClient(main.app)) as client:
+        assert client.get(f"/api/students/{SID}/plan/semester").json()["ask"] is None
+
+
+def test_a3_one_relevant_cgpa_ask_is_available_to_plux(tmp_path, monkeypatch):
+    def offering(code, minimum, semester):
+        return dict(code=code, title=code, credits=3, semester=semester, course_type="Open_Elective",
+                    semester_offered="Both", min_cgpa=minimum, teaches={"target": 1.0})
+
+    world, db_file = setup_world(
+        tmp_path, monkeypatch, course_semester=2, minimum=7.5, cgpa_known=False,
+        extra_courses=[offering("SYN103", 8.0, 3), offering("SYN099", 6.5, 2)],
+    )
+    world.buddy.initial_plan(SID)
+    before = read_plan(db_file)
+    expected = {
+        "field": "cgpa",
+        "question": "I don't have your CGPA yet. Add it?",
+        "courses": [{"course": "SYN099", "min_cgpa": 6.5}, {"course": "SYN101", "min_cgpa": 7.5}],
+    }
+    monkeypatch.setattr(tools.db, "cursor", Mock(side_effect=AssertionError("offline tool log")))
+    with closing(TestClient(main.app)) as client:
+        for _ in range(2):
+            response = client.get(f"/api/students/{SID}/plan/semester")
+            assert response.status_code == 200, response.text
+            assert response.json()["ask"] == expected
+    result = tools.run(tools.Ctx(w=world, sid=SID), "look_up", {"what": "plan_semester"})
+    assert result["ask"] == expected
+    assert before[1]["ask"] == expected
+    assert before[1]["excluded"]["SYN103"] == "CGPA_UNKNOWN (min_cgpa 8.0)"
+    assert read_plan(db_file) == before
+
+
+def test_a3_saved_plan_without_ask_can_surface_it(tmp_path, monkeypatch):
+    world, db_file = setup_world(tmp_path, monkeypatch, course_semester=2, minimum=7.5, cgpa_known=False)
+    world.buddy.initial_plan(SID)
+    version, plan, _ = read_plan(db_file)
+    plan.pop("ask", None)
+    with closing(sqlite3.connect(db_file)) as conn, conn:
+        conn.execute("UPDATE plan_versions SET plan_json=? WHERE student_id=? AND version=?",
+                     (json.dumps(plan), SID, version))
+    with closing(TestClient(main.app)) as client:
+        response = client.get(f"/api/students/{SID}/plan/semester")
+    assert response.status_code == 200, response.text
+    assert response.json()["version"] == version
+    assert response.json()["ask"]["courses"] == [{"course": "SYN101", "min_cgpa": 7.5}]
+    assert read_plan(db_file)[1].get("ask") is None
 
 
 @pytest.mark.parametrize("edit,eligible", [(0.0, False), (7.49, False), (7.4999999, False),
@@ -229,17 +286,43 @@ def test_a3_disclosed_cgpa_replans_at_stored_precision(tmp_path, monkeypatch, ed
                                  cgpa=0, cgpa_known=False)
     world.buddy.initial_plan(SID)
     version, _, _ = read_plan(db_file)
+    memory_save = Mock(side_effect=AssertionError("CGPA belongs in the profile"))
+    monkeypatch.setattr(memory_store, "save", memory_save)
+    evidence = world.store.events(SID)
     with closing(TestClient(main.app)) as client:
+        assert client.get(f"/api/students/{SID}/plan/semester").json()["ask"]["field"] == "cgpa"
         response = client.post(f"/api/students/{SID}/profile", json={"cgpa": edit})
+        semester = client.get(f"/api/students/{SID}/plan/semester")
     assert response.status_code == 200, response.text
+    assert semester.status_code == 200, semester.text
     profile = world.profile(SID)
     assert (profile.cgpa, profile.cgpa_known) == (edit, True)
     saved_version, plan, _ = read_plan(db_file)
     assert saved_version == version + 1
     assert ("SYN101" in placed(plan)) == eligible
     assert plan["excluded"].get("SYN101") == (None if eligible else f"CGPA_BELOW_MIN ({edit} < 7.5)")
+    assert plan.get("ask") is None
+    assert semester.json()["ask"] is None
+    monkeypatch.setattr(tools.db, "cursor", Mock(side_effect=AssertionError("offline tool log")))
+    assert tools.run(tools.Ctx(w=world, sid=SID), "look_up", {"what": "plan_semester"})["ask"] is None
+    assert world.store.events(SID) == evidence
+    memory_save.assert_not_called()
     assert verify(world, plan) == []
     assert verify(world, {"semesters": {"2": ["SYN101"]}}) == ([] if eligible else ["SYN101 needs CGPA 7.5"])
+
+
+def test_a3_chat_memory_gate_refuses_cgpa(tmp_path, monkeypatch):
+    world, _ = setup_world(tmp_path, monkeypatch, cgpa_known=False)
+    monkeypatch.setattr(memory_store, "paused", lambda *_: False)
+    db_access = Mock(side_effect=AssertionError("a refused CGPA must not use the memory store"))
+    monkeypatch.setattr(tools.db, "cursor", db_access)
+    row, reason = memory_store.save(SID, {
+        "type": "about", "name": "student-score", "description": "My CGPA is 7.50.", "body": "My CGPA is 7.50.",
+    })
+    assert row is None
+    assert "grades or marks" in reason
+    db_access.assert_not_called()
+    assert not world.profile(SID).cgpa_known
 
 
 def test_a8_first_plan_positive(tmp_path, monkeypatch):

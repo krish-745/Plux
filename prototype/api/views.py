@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from experiments.prototype_1_3 import settings as engine_settings
+from experiments.prototype_1_3 import macro, settings as engine_settings
 from experiments.prototype_1_3.kt_engine import GATE_N
+from experiments.prototype_1_3.schemas import CgpaAsk, StudentProfile
 from experiments.prototype_1_3.stats import sigmoid
 
 from prototype.api import db, feedback, kg_read, outside, reasons, retrieve, sources, strength
@@ -160,6 +161,15 @@ def week(w: World, sid: str) -> dict:
     }
 
 
+def semester_ask(w: World, profile: StudentProfile, plan: dict) -> CgpaAsk | None:
+    if profile.cgpa_known:
+        return None
+    if "ask" in plan:
+        return plan["ask"]
+    # Plans saved before the prompt shipped already carry the typed exclusion.
+    return macro.cgpa_ask(profile, w.kg, plan.get("excluded") or {})
+
+
 def semester(w: World, sid: str) -> dict:
     from prototype.api import goal_graphs, programmes
 
@@ -197,6 +207,7 @@ def semester(w: World, sid: str) -> dict:
         "goal_id": plan.get("goal_id"),
         "goal": goal_name(plan.get("goal_id", "")),
         "semesters": sems,
+        "ask": semester_ask(w, p, plan),
         "goal_scope": goal_graphs.plan_scope(w.kg, p.goal_id),
         "completed": sorted(p.completed_courses),
         "completed_named": [{"code": c, "name": _course(c)["name"]} for c in sorted(p.completed_courses)],
