@@ -1,0 +1,123 @@
+"""T167: notebook storage is private to a student and cannot write proof or plans."""
+
+from concurrent.futures import ThreadPoolExecutor
+
+import pytest
+
+
+NOTE = {"kind": "own words", "author": "student", "content": {"text": "A synthetic study note"}}
+
+
+@pytest.fixture
+def notebook_urls(client):
+    from prototype.api.engine import world
+
+    owner, other = world().student_ids[:2]
+    return f"/api/students/{owner}/notebook", f"/api/students/{other}/notebook"
+
+
+def _save(client, url, **changes):
+    response = client.post(url, json={**NOTE, **changes})
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def _get(client, url):
+    response = client.get(url)
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def test_latest_blocks_and_version_history(client, notebook_urls):
+    url, _ = notebook_urls
+    first = _save(client, url)
+    second = _save(client, url, kind="scene", source_id="synthetic-scene", skill_id="synthetic-skill",
+                   author="verbatim", content={"component": "Tree", "props": {"keys": [2, 1, 3]}})
+    revised = _save(client, url, block_id=first["block_id"], content={"text": "A revised study note"})
+
+    assert revised["block_id"] == first["block_id"]
+    assert (first["version"], revised["version"]) == (1, 2)
+    assert first["content"] == NOTE["content"]
+    assert second["content"]["props"]["keys"] == [2, 1, 3]
+    assert (second["source_id"], second["skill_id"]) == ("synthetic-scene", "synthetic-skill")
+    blocks = [block for block in _get(client, url) if block["block_id"] in {first["block_id"], second["block_id"]}]
+    assert blocks == [revised, second]
+    assert _get(client, f"{url}/{first['block_id']}/versions") == [first, revised]
+
+
+def test_another_student_cannot_read_or_append_to_a_block(client, notebook_urls):
+    owner_url, other_url = notebook_urls
+    block = _save(client, owner_url)
+    block_id = block["block_id"]
+
+    assert block_id not in {row["block_id"] for row in _get(client, other_url)}
+    assert client.get(f"{other_url}/{block_id}/versions").status_code == 404
+    assert client.post(other_url, json={**NOTE, "block_id": block_id}).status_code == 404
+    assert _get(client, f"{owner_url}/{block_id}/versions") == [block]
+    assert client.get("/api/students/nonexistent-notebook-student/notebook").status_code == 404
+
+
+def test_concurrent_saves_keep_every_version(client, notebook_urls):
+    url, _ = notebook_urls
+    block_id = _save(client, url)["block_id"]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        changes = list(pool.map(lambda text: _save(client, url, block_id=block_id, content={"text": text}),
+                                ("First concurrent edit", "Second concurrent edit")))
+
+    history = _get(client, f"{url}/{block_id}/versions")
+    assert [row["version"] for row in history] == [1, 2, 3]
+    assert history[1:] == sorted(changes, key=lambda row: row["version"])
+
+
+def test_forget_all_deletes_every_version_for_one_student(client, notebook_urls):
+    from prototype.api import db
+
+    owner_url, other_url = notebook_urls
+    owner = _save(client, owner_url)
+    _save(client, owner_url, block_id=owner["block_id"], content={"text": "New version of private note"})
+    other = _save(client, other_url)
+
+    response = client.post(owner_url.removesuffix("/notebook") + "/memory/forget-all")
+    assert response.status_code == 200, response.text
+    assert _get(client, owner_url) == []
+    assert client.get(f"{owner_url}/{owner['block_id']}/versions").status_code == 404
+    assert _get(client, f"{other_url}/{other['block_id']}/versions") == [other]
+    with db.cursor() as cur:
+        cur.execute("SELECT count(*) AS n FROM p1_notebook_versions WHERE block_id=%s", (owner["block_id"],))
+        assert cur.fetchone()["n"] == 0
+
+
+def test_notebook_never_writes_evidence_skill_state_or_plans(client, notebook_urls):
+    from prototype.api import db
+    from prototype.api.engine2 import events_v2, store
+
+    url, _ = notebook_urls
+    sid = url.split("/")[3]
+    with store.connect() as conn:
+        store.migrate(conn)
+    with db.cursor() as cur:
+        cur.execute(events_v2.SCHEMA)
+
+    def snapshot():
+        with db.cursor() as cur:
+            result = {}
+            for table, order in (("p2_answer_log", "id"), ("p2_attempt_events", "id"),
+                                 ("engine.evidence_log", "event_id"),
+                                 ("engine.student_skill_state", "skill_id"),
+                                 ("p2_topic_state", "skill_id"), ("p2_unit_state", "unit_id"),
+                                 ("engine.plan_versions", "version")):
+                cur.execute(f"SELECT * FROM {table} WHERE student_id=%s ORDER BY {order}", (sid,))
+                result[table] = cur.fetchall()
+            return result
+
+    before = snapshot()
+    assert before["engine.student_skill_state"] and before["engine.plan_versions"]
+    note = _save(client, url)
+    saved_question = _save(client, url, kind="question", author="verbatim", source_id="synthetic-item",
+                           content={"prompt": "What is 2 + 2?", "student_answer": "5", "correct_answer": "4"})
+    assert note in _get(client, url)
+    assert saved_question in _get(client, url)
+    history = _get(client, f"{url}/{saved_question['block_id']}/versions")
+    assert history[0]["content"]["correct_answer"] == "4"
+
+    assert snapshot() == before
