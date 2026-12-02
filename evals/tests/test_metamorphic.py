@@ -141,3 +141,48 @@ def test_metamorphic_missing_required_relation_is_incomplete(monkeypatch):
         "status": "INCOMPLETE",
         "summary": "INCOMPLETE: expected one relation for every required lever",
     }
+
+
+@pytest.mark.parametrize(("twin", "expected"), [
+    ({"status": "SKIP", "reason": "fixture missing"}, "INCOMPLETE"),
+    ({"status": "INAPPLICABLE", "reason_code": "unknown"}, "INCOMPLETE"),
+    ({"status": "INAPPLICABLE", "reason_code": "no_rejectable_course"}, "PASS"),
+])
+def test_metamorphic_pass_plus_skip_twin_and_declared_inapplicability(monkeypatch, tmp_path, twin, expected):
+    profile = tmp_path / "fixture.yaml"
+    profile.write_text("{}")
+    monkeypatch.setattr(meta, "discover_dev_students", lambda: [(sid, profile) for sid in ("a", "b")])
+    monkeypatch.setattr(meta, "_ensure_student_loaded", lambda *_: None)
+    for lever in EXPECTED_LEVERS:
+        monkeypatch.setitem(meta.CHECKERS, lever, lambda *_: {"status": "PASS"})
+    monkeypatch.setitem(meta.CHECKERS, "removed_course",
+                        lambda _, sid, __: {"status": "PASS"} if sid == "a" else twin)
+
+    report = meta.run_suite(world_obj=object(), out_path=None)
+    assert report["status"] == expected
+    lever = report["levers"]["removed_course"]
+    assert lever["attempted_students"] == ["a"]
+    assert lever["eligible_students"] == (["a"] if expected == "PASS" else ["a", "b"])
+    assert lever["n_inapplicable"] == (1 if expected == "PASS" else 0)
+    assert lever["skipped"] == (0 if expected == "PASS" else 1)
+
+
+def test_metamorphic_missing_visible_fixture_is_an_execution_skip(monkeypatch, tmp_path):
+    profile = tmp_path / "fixture.yaml"
+    profile.write_text("{}")
+    monkeypatch.setattr(meta, "discover_dev_students", lambda: [("a", profile), ("b", tmp_path / "missing.yaml")])
+    monkeypatch.setattr(meta, "_ensure_student_loaded", lambda *_: None)
+    for lever in EXPECTED_LEVERS:
+        monkeypatch.setitem(meta.CHECKERS, lever, lambda *_: {"status": "PASS"})
+    report = meta.run_suite(world_obj=object(), out_path=None)
+    assert report["status"] == "INCOMPLETE"
+    for lever in report["levers"].values():
+        assert lever["eligible_students"] == ["a", "b"]
+        assert lever["attempted_students"] == ["a"]
+        assert lever["students"]["b"]["reason_code"] == "missing_visible_fixture"
+
+
+def test_committed_metamorphic_snapshot_is_marked_historical():
+    report = json.loads(meta.OUT_PATH.read_bytes())
+    assert report["historical"] is True
+    assert report["superseded_by"] == "evals/metamorphic/run.py fail-closed (T144)"

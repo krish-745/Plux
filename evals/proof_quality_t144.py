@@ -1,16 +1,22 @@
 """Offline shadow gates and paired development reporting for the T144 protocol."""
 from __future__ import annotations
 
+import hashlib
+import json
 import math
+import platform
 import random
 import re
+import subprocess
 from collections import Counter, defaultdict
+from pathlib import Path
 from typing import NamedTuple
 
+ROOT = Path(__file__).resolve().parents[1]
 SIMULATORS = ("sim1", "sim1b")
 TRUE_MASTERY_BAR = 0.80
 FALSE_PROVEN_LIMIT = 0.05
-RETENTION_FLOOR = 0.90
+RETENTION_FLOOR = 0.90  # PROPOSED, pending product lead ratification.
 DEVELOPMENT_SIZE = 132
 SEEDS = (0, 1, 2)
 WEEKS = 8
@@ -29,6 +35,97 @@ ARM_MODES = {
     SPACED_DISTINCT: "shadow",
     "fresh_proof_pool": "needs own plan replay",
 }
+
+
+def _canonical_bytes(value):
+    # Same canonical JSON convention as the T142 learner replay receipts.
+    return (json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def _sha256(payload):
+    return hashlib.sha256(payload).hexdigest()
+
+
+def visible_fixture_bytes(path):
+    if ".heldout" in path.parts or path.resolve() != path.absolute():
+        raise ValueError("T144 visible fixtures must reside in their listed development directory.")
+    return path.read_bytes()
+
+
+def visible_fixtures(profiles):
+    hashes = {sid: _sha256(visible_fixture_bytes(path)) for sid, path in profiles.items()}
+    return hashes, _sha256(_canonical_bytes(hashes))
+
+
+def _manifest_path(revision):
+    if not isinstance(revision, str) or not re.fullmatch(r"v[1-9][0-9]*", revision):
+        raise ValueError("Invalid T144 bank revision.")
+    return ROOT / "kg" / "releases" / f"bank_{revision}.json"
+
+
+def loaded_bank(expected_revision):
+    """Bind PostgreSQL's recorded release to the exact packaged manifest bytes."""
+    from prototype.api import db
+
+    with db.cursor() as cursor:
+        row = cursor.execute(
+            "SELECT version, sha, manifest FROM bank_releases ORDER BY version DESC LIMIT 1"
+        ).fetchone()
+    if not row:
+        raise ValueError("T144 has no loaded bank manifest recorded in PostgreSQL.")
+    revision = f"v{row['version']}"
+    if revision != expected_revision:
+        raise ValueError(f"T144 loaded bank revision {revision} does not match {expected_revision}.")
+    path = _manifest_path(revision)
+    if not path.is_file():
+        raise ValueError(f"T144 cannot verify the loaded bank manifest for {revision}.")
+    payload = path.read_bytes()
+    packaged = json.loads(payload)
+    if (packaged.get("version") != f"bank {revision}" or row["manifest"] != packaged
+            or row["sha"] != packaged.get("bank_sha")):
+        raise ValueError(f"T144 loaded bank manifest differs from the packaged release for {revision}.")
+    return {"bank_revision": revision, "bank_manifest_sha256": _sha256(payload)}
+
+
+def _git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True, stderr=subprocess.PIPE).strip()
+
+
+def runtime_provenance():
+    return {
+        "runtime_revision": _git("rev-parse", "HEAD"),
+        "runtime_dirty": bool(_git("status", "--porcelain", "--untracked-files=normal")),
+        "python_version": platform.python_version(),
+    }
+
+
+def _digest(value, length):
+    return isinstance(value, str) and bool(re.fullmatch(f"[0-9a-f]{{{length}}}", value)) and value != "0" * length
+
+
+def _validate_provenance(rows, roster_sha):
+    fields = ("bank_revision", "bank_manifest_sha256", "runtime_revision", "runtime_dirty",
+              "python_version", "visible_roster_sha256")
+    receipt = {key: rows[0].get(key) for key in fields}
+    if any(row.get(key) != value for row in rows for key, value in receipt.items()):
+        raise ValueError("T144 shards disagree on bank, visible roster or runtime provenance.")
+    revision, digest = receipt["bank_revision"], receipt["bank_manifest_sha256"]
+    manifest = _manifest_path(revision)
+    if not _digest(digest, 64) or not manifest.is_file() or digest != _sha256(manifest.read_bytes()):
+        raise ValueError("T144 bank manifest digest does not match the packaged manifest.")
+    commit = receipt["runtime_revision"]
+    if not _digest(commit, 40) or any(type(row.get("runtime_dirty")) is not bool for row in rows):
+        raise ValueError("Invalid T144 runtime revision or dirty flag.")
+    try:
+        object_type = _git("cat-file", "-t", commit)
+    except subprocess.CalledProcessError:
+        object_type = None
+    if object_type != "commit" or not re.fullmatch(r"\d+\.\d+\.\d+(?:(?:a|b|rc)\d+)?",
+                                                    str(receipt["python_version"])):
+        raise ValueError("Unknown T144 runtime commit or invalid Python version.")
+    if receipt["visible_roster_sha256"] != roster_sha:
+        raise ValueError("T144 visible roster hash does not match the development fixtures.")
+    return receipt
 
 
 class FirstProof(NamedTuple):
@@ -148,11 +245,22 @@ def _intervals(by_student):
 
 def _metrics(rows):
     by_student = defaultdict(lambda: {arm: Counter() for arm in ARMS})
+    verified = {arm: Counter() for arm in ARMS}
+    pool = dict(expected_items=0, submitted_items=0, replays_with_missing_evidence=0, replays_with_empty_pool=0)
     for row in rows:
         if "blocked" in row:
+            pool["replays_with_missing_evidence"] += 1
             continue
+        expected, submitted = row["expected_pool_items"], row["submitted_pool_items"]
+        pool["expected_items"] += expected
+        pool["submitted_items"] += submitted
+        pool["replays_with_missing_evidence"] += expected != submitted
+        pool["replays_with_empty_pool"] += expected == submitted == 0
         for arm in ARMS:
-            by_student[row["student"]][arm].update(row["arms"][arm])
+            counts = row["arms"][arm]
+            by_student[row["student"]][arm].update(counts)
+            if expected == submitted:
+                verified[arm].update({key: counts[key] for key in METRICS["abstention_rate"]})
     intervals = _intervals(by_student)
     arm_metrics = {}
     for arm in ARMS:
@@ -160,12 +268,14 @@ def _metrics(rows):
         for scores in by_student.values():
             counts.update(scores[arm])
         ratios = {name: _ratio(counts, name) for name in METRICS}
+        ratios["abstention_rate"] = _ratio(verified[arm], "abstention_rate")
         for metric in BOOTSTRAP_METRICS:
             ratios[metric]["ci95"] = intervals[arm, metric]
-        arm_metrics[arm] = {"counts": dict(counts), **ratios}
+        arm_metrics[arm] = {"counts": dict(counts), "verified_abstentions": verified[arm]["abstentions"], **ratios}
     return {
         "arms": arm_metrics,
         "replays": len(rows),
+        "pool": pool,
         "blocked": sum("blocked" in row for row in rows),
         "rejected_plans": sum(row.get("invalid_plans", 0) for row in rows),
         "final_plans_with_verifier_findings": sum(bool(row.get("final_verifier_violations")) for row in rows),
@@ -197,22 +307,33 @@ def _valid_counts(counts, baseline):
     )
 
 
-def comparison_bundle(rows, profile_ids):
+def _cell_has_evidence(cell):
+    return all(
+        scores["counts"]["attempted_topics"] > 0
+        and all(scores[metric]["denominator"] > 0 for metric in BOOTSTRAP_METRICS)
+        for scores in cell["arms"].values()
+    )
+
+
+def comparison_bundle(rows, profiles):
     """Validate shard inputs and compare a single fixed-trace development protocol."""
     if not rows or {row.get("protocol") for row in rows} != {"T144"}:
         raise ValueError("Expected nonempty T144 replay rows.")
     weeks = {row["weeks"] for row in rows}
-    provenance = {(row["bank_revision"], row["runtime_revision"], row["python_version"]) for row in rows}
-    if len(weeks) != 1 or len(provenance) != 1 or not all(next(iter(provenance))):
-        raise ValueError("T144 needs one horizon, one bank revision and one runtime revision.")
+    if len(weeks) != 1:
+        raise ValueError("T144 needs one replay horizon.")
+    fixture_hashes, roster_sha = visible_fixtures(profiles)
+    provenance = _validate_provenance(rows, roster_sha)
     seen = set()
     groups = defaultdict(list)
     pool_hashes = []
-    profile_ids = set(profile_ids)
+    profile_ids = profiles.keys()
     for row in sorted(rows, key=lambda r: (r["simulator"], r["seed"], r["student"])):
         simulator, seed, student = identity = row["simulator"], row["seed"], row["student"]
         if simulator not in SIMULATORS or student not in profile_ids or identity in seen:
             raise ValueError(f"Unexpected or duplicate T144 replay: {identity}")
+        if row.get("visible_fixture_sha256") != fixture_hashes[student]:
+            raise ValueError(f"T144 visible fixture digest differs: {identity}")
         if "blocked" not in row:
             scores = row["arms"]
             if scores.keys() != set(ARMS) or not COUNT_FIELDS <= scores[REFERENCE].keys():
@@ -220,26 +341,34 @@ def comparison_bundle(rows, profile_ids):
             baseline = scores[REFERENCE]["genuine_proofs"]
             if not all(_valid_counts(scores[arm], baseline) for arm in ARMS):
                 raise ValueError(f"Inconsistent T144 arm counts: {identity}")
+            expected, submitted = row.get("expected_pool_items"), row.get("submitted_pool_items")
+            if (type(expected) is not int or type(submitted) is not int or min(expected, submitted) < 0
+                    or any(score["attempted_topics"] != scores[REFERENCE]["attempted_topics"]
+                           or score["attempted_topics"] > submitted for score in scores.values())):
+                raise ValueError(f"Invalid T144 proof-pool counts: {identity}")
             if type(row["invalid_plans"]) is not int or row["invalid_plans"] < 0:
                 raise ValueError(f"Invalid T144 rejected-plan count: {identity}")
             if not isinstance(row["final_verifier_violations"], list):
                 raise ValueError(f"Missing T144 plan verification: {identity}")
-            if not re.fullmatch(r"[0-9a-f]{64}", row["trace_sha256"]):
+            if not _digest(row.get("trace_sha256"), 64):
                 raise ValueError(f"Invalid T144 trace hash: {identity}")
             pool_hashes.append({"simulator": simulator, "seed": seed, "student": student,
                                 "trace_sha256": row["trace_sha256"]})
         seen.add(identity)
         groups[simulator, seed].append(row)
+    required_cells = {(sim, seed) for sim in SIMULATORS for seed in SEEDS}
     full_grid = (
         weeks == {WEEKS} and len(profile_ids) == DEVELOPMENT_SIZE
-        and seen == {(sim, seed, sid) for sim in SIMULATORS for seed in SEEDS for sid in profile_ids}
+        and seen == {(sim, seed, sid) for sim, seed in required_cells for sid in profile_ids}
     )
     overall = _metrics(rows)
     by_simulator = {sim: _metrics([row for row in rows if row["simulator"] == sim]) for sim in SIMULATORS}
+    cells = {key: _metrics(groups[key]) for key in sorted(required_cells | groups.keys())}
     complete = full_grid and not (
-        overall["blocked"] or overall["rejected_plans"] or overall["final_plans_with_verifier_findings"]
+        provenance["runtime_dirty"] or overall["pool"]["replays_with_missing_evidence"]
+        or overall["rejected_plans"] or overall["final_plans_with_verifier_findings"]
         or any(arm["counts"]["unscored_proofs"] for arm in overall["arms"].values())
-    )
+    ) and all(_cell_has_evidence(cells[key]) for key in required_cells)
     decisions = {
         arm: _candidate_status(arm, [overall, *by_simulator.values()], complete) for arm in ARMS if arm != REFERENCE
     }
@@ -251,14 +380,12 @@ def comparison_bundle(rows, profile_ids):
             overall["arms"][arm]["checks_per_proof"]["value"],
         ),
     )
-    bank, runtime, python = provenance.pop()
     return {
         "protocol": "T144",
         "split": "development",
         "plans_issued_by": REFERENCE,
-        "bank_revision": bank,
-        "runtime_revision": runtime,
-        "python_version": python,
+        **provenance,
+        "visible_fixture_sha256": fixture_hashes,
         "weeks": weeks.pop(),
         "expected_replays": DEVELOPMENT_SIZE * len(SEEDS) * len(SIMULATORS),
         "full_development_grid": full_grid,
@@ -271,7 +398,6 @@ def comparison_bundle(rows, profile_ids):
         "bootstrap": {"seed": BOOTSTRAP_SEED, "draws": BOOTSTRAP_DRAWS, "cluster": "student"},
         "pooled": overall,
         "pooled_by_simulator": by_simulator,
-        "groups": [{"simulator": sim, "seed": seed, **_metrics(group)}
-                   for (sim, seed), group in sorted(groups.items())],
+        "groups": [{"simulator": sim, "seed": seed, **cell} for (sim, seed), cell in cells.items()],
         "trace_hashes": pool_hashes,
     }

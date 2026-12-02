@@ -1,5 +1,6 @@
 import hashlib
 import json
+import subprocess
 from types import SimpleNamespace
 
 import pytest
@@ -243,10 +244,12 @@ def test_registered_shadows_share_sqlite_practice_trace_and_ignore_grade_priors(
                 proof=AssessmentProof(question_id=question, trust="machine-checked", eligible=True,
                                       strong=day < 3, unseen=day < 3),
             )
+            observer.record_pool([{"item": {"id": item}}])
             observer.answers.append((item, 0.90))
             observer.record(event)
         result = observer.t144_result()
         assert len(store.events(student)) == 12
+        assert result["expected_pool_items"] == result["submitted_pool_items"] == 12
         assert result["arms"][t144.REFERENCE]["genuine_proofs"] == 1
         for arm in (t144.THREE_DISTINCT, t144.SPACED_DISTINCT):
             assert result["arms"][arm]["retained_genuine_proofs"] == 1
@@ -278,12 +281,20 @@ def test_shadow_gates_require_eligible_unhinted_passes_and_distinct_canonical_qu
 
 
 @pytest.fixture
-def registered_rows(monkeypatch):
+def registered_rows(monkeypatch, tmp_path):
     from evals.sim.model import Item
     from experiments.t020.loop import make_sim
 
     monkeypatch.setenv("HARNESS_PATH", str(ROOT))
-    profiles = {f"fixture-{n:03}" for n in range(t144.DEVELOPMENT_SIZE)}
+    profiles = {}
+    for n in range(t144.DEVELOPMENT_SIZE):
+        sid = f"fixture-{n:03}"
+        profiles[sid] = tmp_path / f"{sid}.yaml"
+        profiles[sid].write_text(f"id: {sid}\n")
+    fixture_hashes = {sid: hashlib.sha256(path.read_bytes()).hexdigest() for sid, path in profiles.items()}
+    combined = (json.dumps(fixture_hashes, sort_keys=True, separators=(",", ":")) + "\n").encode()
+    manifest = ROOT / "kg" / "releases" / "bank_v37.json"
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     mastery = {"known": .90, **{f"unknown-{n}": .20 for n in range(3)}}
     hidden = {
         "id": "fixture", "mastery": mastery, "claim_bias": 0,
@@ -305,8 +316,12 @@ def registered_rows(monkeypatch):
             arm_scores[variant, seed] = t144.score_first_proofs(attempted, attempted, first)
     rows = [
         {"protocol": "T144", "simulator": sim, "seed": seed, "student": sid, "weeks": 8,
-         "bank_revision": "synthetic", "runtime_revision": "fixture", "python_version": "fixture",
+         "bank_revision": "v37", "runtime_revision": revision,
+         "runtime_dirty": False, "python_version": "3.14.5",
+         "bank_manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
+         "visible_fixture_sha256": fixture_hashes[sid], "visible_roster_sha256": hashlib.sha256(combined).hexdigest(),
          "arms": arm_scores[sim, seed],
+         "expected_pool_items": 4, "submitted_pool_items": 4,
          "invalid_plans": 0, "final_verifier_violations": [],
          "trace_sha256": hashlib.sha256(f"{sim}:{seed}:{sid}".encode()).hexdigest()}
         for sid in sorted(profiles) for seed in t144.SEEDS for sim in t144.SIMULATORS
@@ -353,3 +368,138 @@ def test_registered_comparison_fails_closed_on_missing_replay_or_truth(registere
     missing_score = {**rows[0], "arms": {arm: {} for arm in t144.ARMS}}
     with pytest.raises(ValueError, match="Incomplete T144 arm scores"):
         t144.comparison_bundle([missing_score, *rows[1:]], profiles)
+
+
+@pytest.mark.parametrize(("field", "value"), [
+    ("bank_revision", "unregistered"),
+    ("bank_manifest_sha256", "0" * 64),
+    ("bank_manifest_sha256", "1" * 64),
+    ("runtime_revision", "garbage"),
+    ("runtime_revision", "1" * 40),
+    ("visible_fixture_sha256", "1" * 64),
+    ("visible_roster_sha256", "1" * 64),
+    ("trace_sha256", "0" * 64),
+])
+def test_registered_comparison_rejects_placeholder_or_wrong_provenance(registered_rows, field, value):
+    rows, profiles = registered_rows
+    with pytest.raises(ValueError, match="T144"):
+        t144.comparison_bundle([{**row, field: value} for row in rows], profiles)
+
+
+def test_registered_comparison_rejects_mismatched_runtime_shards(registered_rows):
+    rows, profiles = registered_rows
+    parent = subprocess.check_output(["git", "rev-parse", "HEAD^"], cwd=ROOT, text=True).strip()
+    changed = {**rows[0], "runtime_revision": parent}
+    with pytest.raises(ValueError, match="T144.*runtime"):
+        t144.comparison_bundle([changed, *rows[1:]], profiles)
+
+
+def test_registered_comparison_checks_visible_bytes_again(registered_rows):
+    rows, profiles = registered_rows
+    profiles[rows[0]["student"]].write_text("id: changed\n")
+    with pytest.raises(ValueError, match="T144.*visible"):
+        t144.comparison_bundle(rows, profiles)
+
+
+def test_registered_comparison_rejects_a_dirty_runtime(registered_rows):
+    rows, profiles = registered_rows
+    report = t144.comparison_bundle([{**row, "runtime_dirty": True} for row in rows], profiles)
+    assert report["runtime_dirty"] is True
+    assert not report["complete_development_protocol"]
+    assert set(report["candidate_status"].values()) == {"INCOMPLETE"}
+
+
+def test_t144_measures_manifest_recorded_in_postgres(monkeypatch):
+    from contextlib import nullcontext
+    from prototype.api import db
+
+    path = ROOT / "kg" / "releases" / "bank_v37.json"
+    payload = path.read_bytes()
+    manifest = json.loads(payload)
+    current = {"version": 37, "sha": manifest["bank_sha"], "manifest": manifest}
+    cursor = SimpleNamespace(execute=lambda sql: cursor, fetchone=lambda: current)
+    monkeypatch.setattr(db, "cursor", lambda: nullcontext(cursor))
+
+    assert t144.loaded_bank("v37") == {
+        "bank_revision": "v37", "bank_manifest_sha256": hashlib.sha256(payload).hexdigest()
+    }
+    with pytest.raises(ValueError, match="loaded bank revision"):
+        t144.loaded_bank("v36")
+    current["manifest"] = {**manifest, "version": "bank v36"}
+    with pytest.raises(ValueError, match="loaded bank manifest"):
+        t144.loaded_bank("v37")
+
+
+@pytest.mark.parametrize("missing", ["empty", "no-proofs", "unsubmitted"])
+def test_registered_grid_requires_evidence_and_defined_metrics_per_cell(registered_rows, missing):
+    rows, profiles = registered_rows
+    changed = []
+    for row in rows:
+        if row["seed"] != 2 or row["simulator"] != "sim1b":
+            changed.append(row)
+            continue
+        if missing == "unsubmitted":
+            changed.append({**row, "expected_pool_items": 5})
+        else:
+            attempted = set() if missing == "empty" else {"a", "b", "c", "d"}
+            scores = t144.score_first_proofs(attempted, attempted, {arm: {} for arm in t144.ARMS})
+            changed.append({**row, "arms": scores, "expected_pool_items": len(attempted),
+                            "submitted_pool_items": len(attempted)})
+    report = t144.comparison_bundle(changed, profiles)
+    assert report["full_development_grid"]
+    assert not report["complete_development_protocol"]
+    assert set(report["candidate_status"].values()) == {"INCOMPLETE"}
+    cell = next(g for g in report["groups"] if (g["seed"], g["simulator"]) == (2, "sim1b"))
+    assert cell["pool"]["expected_items"] == {"empty": 0, "no-proofs": 528, "unsubmitted": 660}[missing]
+    assert cell["pool"]["submitted_items"] == (0 if missing == "empty" else 528)
+    assert cell["pool"]["replays_with_missing_evidence"] == (132 if missing == "unsubmitted" else 0)
+    assert cell["pool"]["replays_with_empty_pool"] == (132 if missing == "empty" else 0)
+    assert cell["arms"][HALF_REPEAT_ARM]["verified_abstentions"] == (528 if missing == "no-proofs" else 0)
+
+
+def test_t144_asymmetric_simulator_and_heterogeneous_student_control(monkeypatch, registered_rows):
+    from evals import proof_quality
+
+    rows, profiles = registered_rows
+    for row in rows:
+        student = int(row["student"].rsplit("-", 1)[-1])
+        seed = row["seed"]
+        # Cluster 6, 12 and 18 false proofs in the first sim1 students across the three seeds.
+        # Each student proves zero, one or two genuine topics depending on the seed.
+        false = row["simulator"] == "sim1" and student < (6, 12, 18)[seed]
+        proof = {f"genuine-{i}": t144.FirstProof(.9, 3) for i in range((student + seed) % 3)}
+        attempted = {"genuine-0", "genuine-1"}
+        first = {arm: dict(proof) for arm in t144.ARMS}
+        if false:
+            attempted.add("false")
+            first[HALF_REPEAT_ARM]["false"] = t144.FirstProof(.2, 3)
+        row.update(arms=t144.score_first_proofs(attempted, attempted, first),
+                   expected_pool_items=len(attempted), submitted_pool_items=len(attempted))
+    monkeypatch.setattr(proof_quality, "discover_dev_students", lambda: list(profiles.items()))
+    report = summarize(rows)
+    assert report["complete_development_protocol"]
+    pooled = report["pooled"]["arms"][HALF_REPEAT_ARM]["false_proven_rate"]
+    assert (pooled["numerator"], pooled["denominator"]) == (36, 828)
+    assert pooled["ci95"]["lower"] < pooled["value"] < pooled["ci95"]["upper"]
+    by_sim = report["pooled_by_simulator"]
+    for sim, expected in [("sim1", (36, 432)), ("sim1b", (0, 396))]:
+        rate = by_sim[sim]["arms"][HALF_REPEAT_ARM]["false_proven_rate"]
+        assert (rate["numerator"], rate["denominator"]) == expected
+    for group in report["groups"]:
+        false = (6, 12, 18)[group["seed"]] if group["simulator"] == "sim1" else 0
+        rate = group["arms"][HALF_REPEAT_ARM]["false_proven_rate"]
+        assert (rate["numerator"], rate["denominator"]) == (false, 132 + false)
+    assert report["candidate_status"][HALF_REPEAT_ARM] == "FAIL"
+    print("asymmetric fixture: 36/828 pooled, 36/432 sim1, 0/396 sim1b; FAIL")
+
+
+def test_t144_report_writes_incomplete_receipt_and_exits_two(monkeypatch, tmp_path, registered_rows):
+    from evals import proof_quality
+
+    rows, profiles = registered_rows
+    monkeypatch.setattr(proof_quality, "discover_dev_students", lambda: list(profiles.items()))
+    shard, receipt = tmp_path / "shard.jsonl", tmp_path / "report.json"
+    shard.write_text(json.dumps(rows[0]) + "\n")
+    assert proof_quality.main(["--report", str(shard), "--comparison-out", str(receipt)]) == 2
+    report = json.loads(receipt.read_text())
+    assert set(report["candidate_status"].values()) == {"INCOMPLETE"}

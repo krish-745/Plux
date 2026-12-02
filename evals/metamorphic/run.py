@@ -9,8 +9,10 @@ for every dev student (`evals/students/` and `evals/students/cohort150/`).
 Held-out students (`.heldout/`) are never read.
 
 Outputs `evals/out/metamorphic.json` and a one-screen summary; exits non-zero on
-non-PASS. Exposes `run() -> dict` returning `{status: PASS|FAIL|INCOMPLETE|SKIP, summary}`
-for the suite registry.
+non-PASS. Each relation reports its eligible and attempted development students.
+A relation can declare reason codes for inapplicability. Execution skips leave the
+suite incomplete. Exposes `run() -> dict` returning
+`{status: PASS|FAIL|INCOMPLETE|SKIP, summary}` for the suite registry.
 """
 from __future__ import annotations
 
@@ -279,8 +281,9 @@ def _topic_position(week: dict, topic: str) -> tuple[int, int]:
 
 
 class StudentLeverResult(TypedDict):
-    status: Literal["PASS", "FAIL", "SKIP", "NOT_IMPLEMENTED"]
+    status: Literal["PASS", "FAIL", "SKIP", "NOT_IMPLEMENTED", "INAPPLICABLE"]
     reason: NotRequired[str]
+    reason_code: NotRequired[str]
     detail: NotRequired[str]
 
 
@@ -291,6 +294,9 @@ class LeverResult(TypedDict):
     n_pass: int
     n_fail: int
     n_not_impl: int
+    n_eligible: int
+    n_attempted: int
+    n_inapplicable: int
 
 
 def check_fewer_hours(w, sid: str, params: dict) -> StudentLeverResult:
@@ -437,7 +443,10 @@ def check_removed_course(w, sid: str, params: dict) -> StudentLeverResult:
         rejectable = [c for c in planned if c not in compulsory]
 
         if not rejectable:
-            return {"status": "SKIP", "reason": "no non-compulsory planned course to remove"}
+            return {
+                "status": "INAPPLICABLE", "reason_code": "no_rejectable_course",
+                "reason": "no non-compulsory planned course to remove",
+            }
 
         target = rejectable[0]
         try:
@@ -551,14 +560,15 @@ CHECKERS: dict[str, Callable[..., StudentLeverResult]] = {
 }
 
 
-def _lever_result(lever: str, passed: int, failed: int, not_impl: int) -> LeverResult:
+def _lever_result(lever: str, passed: int, failed: int, not_impl: int, skipped: int,
+                  inapplicable: int) -> LeverResult:
     applicable = passed + failed
     if not_impl:
         status = "NOT_IMPLEMENTED"
     elif failed:
         status = "FAIL"
     else:
-        status = "PASS" if applicable else "SKIP"
+        status = "PASS" if applicable and not skipped else "SKIP"
     return {
         "lever": lever,
         "status": status,
@@ -566,14 +576,21 @@ def _lever_result(lever: str, passed: int, failed: int, not_impl: int) -> LeverR
         "n_pass": passed,
         "n_fail": failed,
         "n_not_impl": not_impl,
+        "n_eligible": applicable + not_impl + skipped,
+        "n_attempted": applicable,
+        "n_inapplicable": inapplicable,
     }
 
 
 def _summarize_lever(rid: str, result: dict[str, Any]) -> str:
     count = f"{result['n_pass']}/{result['n_applicable']}({result['pass_rate']:.0%})" if result["n_applicable"] else ""
+    problems = []
     if result["n_not_impl"]:
-        missing = f"NOT_IMPLEMENTED({result['n_not_impl']})"
-        return f"{rid}={missing}" + (f", {count} evaluated" if count else "")
+        problems.append(f"NOT_IMPLEMENTED({result['n_not_impl']})")
+    if result["skipped"]:
+        problems.append(f"SKIP({result['skipped']})")
+    if problems:
+        return f"{rid}={', '.join(problems)}" + (f", {count} evaluated" if count else "")
     return f"{rid}={count or result['status']}"
 
 
@@ -609,8 +626,18 @@ def run_suite(
             return {"status": "INCOMPLETE", "summary": f"INCOMPLETE: unknown dev students {', '.join(sorted(missing))}"}
         all_dev = [(sid, p) for sid, p in all_dev if sid in wanted]
 
-    raw_by_sid = {sid: yaml.safe_load(p.read_text(encoding="utf-8")) for sid, p in all_dev}
-    for sid, raw in raw_by_sid.items():
+    fixture_skips: dict[str, StudentLeverResult] = {}
+    for sid, path in all_dev:
+        try:
+            raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            fixture_skips[sid] = {"status": "SKIP", "reason_code": "missing_visible_fixture"}
+            continue
+        except (UnicodeError, yaml.YAMLError):
+            raw = None
+        if not isinstance(raw, dict):
+            fixture_skips[sid] = {"status": "SKIP", "reason_code": "invalid_visible_fixture"}
+            continue
         _ensure_student_loaded(w, sid, raw)
 
     per_lever: dict[str, dict[str, Any]] = {}
@@ -618,13 +645,25 @@ def run_suite(
         rid = rel["id"]
         checker = CHECKERS[rid]
         params = rel.get("params") or {}
+        declared_inapplicability = rel.get("inapplicable") or {}
         passed, failed, skipped, not_impl = 0, 0, 0, 0
+        eligible, attempted = [], []
         examples_fail: list[dict[str, str]] = []
         per_student: dict[str, StudentLeverResult] = {}
         for sid, _ in all_dev:
-            res = checker(w, sid, params)
+            res = fixture_skips.get(sid)
+            if res is None:
+                res = checker(w, sid, params)
+            if res["status"] == "INAPPLICABLE" and res.get("reason_code") not in declared_inapplicability:
+                res = {"status": "SKIP", "reason_code": "undeclared_inapplicability",
+                       "reason": f"Relation did not declare {res.get('reason_code')!r}"}
             per_student[sid] = res
             st = res["status"]
+            if st == "INAPPLICABLE":
+                continue
+            eligible.append(sid)
+            if st in ("PASS", "FAIL"):
+                attempted.append(sid)
             if st == "PASS":
                 passed += 1
             elif st == "NOT_IMPLEMENTED":
@@ -637,7 +676,7 @@ def run_suite(
                 skipped += 1
             else:
                 raise ValueError(f"{rid} returned unknown status {st!r} for {sid}")
-        result = _lever_result(rel["lever"], passed, failed, not_impl)
+        result = _lever_result(rel["lever"], passed, failed, not_impl, skipped, len(all_dev) - len(eligible))
         applicable = result["n_applicable"]
         pass_rate = round(passed / applicable, 4) if applicable else None
         per_lever[rid] = {
@@ -649,6 +688,8 @@ def run_suite(
             "not_implemented": not_impl,
             "applicable": applicable,
             "pass_rate": pass_rate,
+            "eligible_students": eligible,
+            "attempted_students": attempted,
             "example_failures": examples_fail,
             "students": per_student,
         }

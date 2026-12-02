@@ -1,13 +1,16 @@
-"""Measure first-proof accuracy on a D019 replay with development profiles."""
+"""Measure first-proof accuracy on a D019 replay with development profiles.
+
+T144 comparison output is written even when the protocol is incomplete.
+A comparison exits 2 if any candidate is INCOMPLETE and exits 0 when all
+candidate decisions are defined (PASS or FAIL). Raw shard output has no verdict.
+"""
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
 import os
-import platform
 import re
-import subprocess
 import tempfile
 from collections import Counter, defaultdict, deque
 from contextlib import nullcontext
@@ -162,6 +165,7 @@ class FirstProofs:
         self.candidate = HalfRepeatProofs(store) if compare_repeat_weight or compare_t144 else None
         self.gates = t144.ShadowGates() if compare_t144 else None
         self.attempted, self.eligible_topics = set(), set()
+        self.expected_pool_items = 0
         self.trace = hashlib.sha256() if compare_t144 else None
 
     def record(self, event):
@@ -207,12 +211,15 @@ class FirstProofs:
                 HALF_REPEAT_ARM: self.candidate.first,
                 **self.gates.first,
             }),
+            "expected_pool_items": self.expected_pool_items,
+            "submitted_pool_items": self.events,
             "trace_sha256": self.trace.hexdigest(),
         }
 
     def record_pool(self, graded):
         if self.trace is not None:
             ids = [row["item"]["id"] for row in graded]
+            self.expected_pool_items += len(ids)
             self.trace.update((json.dumps(("pool", ids)) + "\n").encode())
 
 
@@ -297,12 +304,18 @@ def replay(w, engine2, sid, truth, seed, simulator, weeks, *, compare_repeat_wei
         _drop_student(w, learner)
 
 
-def dev_rows(w, engine2, profiles, seeds, weeks, *, compare_repeat_weight=False, registration=None):
+def dev_rows(w, engine2, profiles, seeds, weeks, *, compare_repeat_weight=False, registration=None,
+             fixture_hashes=None):
     from experiments.prototype_1_3.macro import PlanningTimeout, RulesInfeasible
     from experiments.prototype_1_3.orchestrator import PlanInvalid
 
     for sid, path in profiles:
-        visible = yaml.safe_load(path.read_text(encoding="utf-8"))
+        payload = t144.visible_fixture_bytes(path) if registration is not None else path.read_bytes()
+        if registration is not None:
+            visible_sha = hashlib.sha256(payload).hexdigest()
+            if visible_sha != fixture_hashes[sid]:
+                raise ValueError(f"T144 visible fixture changed before replay: {sid}")
+        visible = yaml.safe_load(payload)
         hidden_path = path.parent.parent / "hidden" / f"{sid}.yaml"
         truth = yaml.safe_load(hidden_path.read_text(encoding="utf-8"))
         try:
@@ -315,8 +328,9 @@ def dev_rows(w, engine2, profiles, seeds, weeks, *, compare_repeat_weight=False,
                 row = {"student": sid, "seed": seed, "simulator": simulator, "weeks": weeks}
                 if compare_repeat_weight:
                     row["compare_repeat_weight"] = True
-                if registration:
+                if registration is not None:
                     row.update(registration)
+                    row["visible_fixture_sha256"] = visible_sha
                 if reason is not None:
                     yield {**row, "blocked": reason}
                 else:
@@ -455,15 +469,14 @@ def main(argv=None):
     modes.add_argument("--compare-repeat-weight", action="store_true",
                        help="Score persisted answers with half repeat Elo weight instead of the Engine 2 shadow.")
     modes.add_argument("--compare-t144", action="store_true", help="Replay the registered T144 shadow arms.")
-    parser.add_argument("--bank-revision", help="Seeded question bank revision for the T144 run receipt.")
+    parser.add_argument("--bank-revision", help="Expected loaded question bank revision for T144 (e.g. v37).")
     parser.add_argument("--comparison-out", type=Path, help="Write the T144 comparison JSON instead of replay JSONL.")
     args = parser.parse_args(argv)
     if args.comparison_out and not (args.compare_t144 or args.report):
         parser.error("--comparison-out requires --compare-t144 or --report.")
     if args.report:
         rows = [json.loads(line) for path in args.report for line in path.read_text().splitlines()]
-        _write_report(summarize(rows), args.comparison_out)
-        return
+        return _write_report(summarize(rows), args.comparison_out)
     if args.compare_t144 and not (args.bank_revision or "").strip():
         parser.error("--compare-t144 requires --bank-revision for the seeded bank.")
     index, count = args.shard
@@ -493,6 +506,8 @@ def main(argv=None):
     )
     if args.compare_t144:
         os.environ["GENERATE_QUESTION"] = "off"
+        fixture_hashes, roster_sha = t144.visible_fixtures(profiles)
+        runtime = t144.runtime_provenance()
     os.environ.pop("T020_GUESS", None)
     with tempfile.TemporaryDirectory(prefix="funda-proof-eval-") as data_dir:
         os.environ["P1_DATA_DIR"] = data_dir
@@ -500,13 +515,14 @@ def main(argv=None):
         if args.compare_t144:
             registration = {
                 "protocol": "T144",
-                "bank_revision": args.bank_revision.strip(),
-                "runtime_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-                "python_version": platform.python_version(),
+                **t144.loaded_bank(args.bank_revision.strip()),
+                **runtime,
+                "visible_roster_sha256": roster_sha,
             }
-            rows = dev_rows(w, None, selected, args.seeds, args.weeks, registration=registration)
+            rows = dev_rows(w, None, selected, args.seeds, args.weeks, registration=registration,
+                            fixture_hashes=fixture_hashes)
             if args.comparison_out:
-                _write_report(t144.comparison_bundle(list(rows), profiles), args.comparison_out)
+                return _write_report(t144.comparison_bundle(list(rows), profiles), args.comparison_out)
             else:
                 for row in rows:
                     print(json.dumps(row, sort_keys=True), flush=True)
@@ -530,7 +546,8 @@ def _write_report(report, path):
     else:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(payload, encoding="utf-8")
+    return 2 if "INCOMPLETE" in report.get("candidate_status", {}).values() else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
