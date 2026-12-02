@@ -18,6 +18,11 @@ SID = "S026"
 
 @pytest.fixture(scope="module")
 def base(client):
+    import os
+
+    with db.cursor() as cur:  # every write below goes to this run's own database, never the shared one
+        cur.execute("SELECT current_database() AS d")
+        assert cur.fetchone()["d"] == os.environ.get("P1_TEST_DB", "funda_test")
     client.post("/api/admin/reset")
     client.get("/api/admin/edits")  # settle: a first sync after a reset
     yield client
