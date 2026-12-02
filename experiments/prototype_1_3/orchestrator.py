@@ -16,6 +16,7 @@ from collections import Counter
 import copy
 
 from experiments.prototype_1_3 import coverage, divergence, macro, micro, ordinance, settings, triggers
+from experiments.prototype_1_3.academic_rules import MISSING_SOURCE, Registration
 from experiments.prototype_1_3.event_store import Store
 from experiments.prototype_1_3.graph import Course, KnowledgeGraph
 from experiments.prototype_1_3.narrate import narrate
@@ -73,9 +74,11 @@ class Buddy:
             rules=self.rules,
         )
 
-    @staticmethod
-    def _kept_macro(old: dict) -> macro.MacroResult:
-        """The semester plan as it stands: micro triggers do not re-solve it."""
+    def _kept_macro(self, sid: str, old: dict) -> macro.MacroResult:
+        """Keep the semester projection unless the recorded academic rules have changed."""
+        release = self.rules.get("academic_rules")
+        if release and old.get("academic_rules") != release.report(old["excluded"]):
+            return self._macro(sid)
         return macro.MacroResult(
             "OK",
             {int(s): cs for s, cs in old["semesters"].items()},
@@ -120,9 +123,13 @@ class Buddy:
                                 today=self.store.now_days, sprint_focus=focus)
         if sprint:
             week.update(mode="sprint", sprint_reason=sprint)
+        release = self.rules.get("academic_rules")
+        registration = Registration(self.kg, p, release) if release else None
         plan = {
+            **({"academic_rules": release.report(mres.excluded)} if release else {}),
             "goal_id": p.goal_id,
-            "coverage": coverage.coverage(goal, self.kg, p, mres.semesters, mres.excluded),
+            "coverage": coverage.coverage(goal, self.kg, p, mres.semesters, mres.excluded,
+                                          registration=registration),
             "standing": ordinance.standing(p.cgpa if p.cgpa_known else None, p.consecutive_low_cpi_semesters),
             "semesters": {str(s): cs for s, cs in mres.semesters.items()},
             "programme": mres.programme,
@@ -134,7 +141,7 @@ class Buddy:
             "decisions": decisions,
             "method": self.method,
         }
-        if (ask := macro.cgpa_ask(p, self.kg, mres.excluded)) is not None:
+        if (ask := macro.cgpa_ask(p, self.kg, mres.excluded, registration)) is not None:
             plan["ask"] = ask
         return plan
 
@@ -303,7 +310,7 @@ class Buddy:
                 remediation[t.node] = micro.remediation_path(t.node, self.kg, states, self.method)["path"]
         # T1, T3 and T4 need nothing here: the week, the holds and the offers are derived in _compose.
         # The semester plan is kept; T4 changes it only if the student picks an option.
-        plan = self._compose(sid, self._kept_macro(old), remediation, old.get("decisions", {}))
+        plan = self._compose(sid, self._kept_macro(sid, old), remediation, old.get("decisions", {}))
         top = found[0] if found else None
         out = self._finish(
             sid,
@@ -338,7 +345,7 @@ class Buddy:
         for t in found_all:
             if t.code == triggers.T2 and not states[t.node].proficiency_demonstrated:
                 remediation[t.node] = micro.remediation_path(t.node, self.kg, states, self.method)["path"]
-        plan = self._compose(sid, self._kept_macro(old), remediation, old.get("decisions", {}))
+        plan = self._compose(sid, self._kept_macro(sid, old), remediation, old.get("decisions", {}))
         codes = sorted({t.code for t in found_all}, key=triggers.PRIORITY.index)
         top = next((t for c in codes for t in found_all if t.code == c), None)
         out = self._finish(
@@ -370,7 +377,7 @@ class Buddy:
         proposed = profile.model_copy(update={"exam_date": exam_date})
         old = self._current(sid)
         states = self.store.planning_states(sid)
-        plan = self._compose(sid, self._kept_macro(old), old["remediation"], old["decisions"],
+        plan = self._compose(sid, self._kept_macro(sid, old), old["remediation"], old["decisions"],
                              profile=proposed, states=states)
         if not self.valid_candidate(plan, proposed, states):
             return blocked_answer("plan_invalid", "The proposed exam week failed verification.")
@@ -385,7 +392,7 @@ class Buddy:
         old = self._current(sid)
         if self.sprint_reason(profile) == old["week"].get("sprint_reason"):
             return
-        plan = self._compose(sid, self._kept_macro(old), old["remediation"], old["decisions"])
+        plan = self._compose(sid, self._kept_macro(sid, old), old["remediation"], old["decisions"])
         self._finish(sid, plan, triggers.T5, "the exam window changed", None, {}, [])
 
     def prepare_assessment_undo(self, sid: str, version: int) -> dict:
@@ -431,7 +438,7 @@ class Buddy:
                 raise ValueError(f"no check or lesson material is available for {topic}")
             states = self.store.planning_states(sid)
             remediation = _prune_remediation(old.get("remediation", {}), states)
-            plan = self._compose(sid, self._kept_macro(old), remediation, decisions)
+            plan = self._compose(sid, self._kept_macro(sid, old), remediation, decisions)
             path = ", ".join(open_offers[topic]["A_close_gap"]["path"])
             reason = (
                 f"student chose option A for {topic}: close the gap by working through {path} "
@@ -505,7 +512,7 @@ class Buddy:
         del decisions[key]
         states = self.store.planning_states(sid)
         remediation = _prune_remediation(old.get("remediation", {}), states)
-        plan = self._compose(sid, self._kept_macro(old), remediation, decisions)
+        plan = self._compose(sid, self._kept_macro(sid, old), remediation, decisions)
         return self._finish(sid, plan, triggers.T5, f"student put back the choice for {topic}", None, {}, [])
 
     def request_placement(self, sid: str, requests: list[macro.Request]) -> dict:
@@ -543,14 +550,17 @@ class Buddy:
         states = self.store.planning_states(sid)
         latest = self.store.latest_plan(sid)
         old = latest[1] if latest else {}
+        registration = Registration(self.kg, profile, self.rules.get("academic_rules"))
         for req in requests:
             course = self.kg.courses.get(req.course)
             if course is None:
                 return missing_rule(req.course)
-            if (reason := macro.cgpa_exclusion(profile, course)) is not None:
+            reason = registration.refusal(course) or macro.cgpa_exclusion(profile, course)
+            if reason and reason.startswith(("CGPA_BELOW_MIN", "CGPA_UNKNOWN")):
                 result = blocked_answer(reason, f"{course.code} cannot be placed in semester {req.semester}: {reason}")
-                if not profile.cgpa_known:
-                    result["detail"]["ask"] = macro.cgpa_question([{"course": course.code, "min_cgpa": course.min_cgpa}])
+                ask = macro.cgpa_ask(profile, self.kg, {course.code: reason}, registration)
+                if ask:
+                    result["detail"]["ask"] = ask
                 return result
         try:
             result = self._solve(profile, states, requests)
@@ -566,6 +576,10 @@ class Buddy:
         except (macro.RulesInfeasible, macro.PlanningTimeout) as error:
             return planning_answer(error)
 
+        reasons = [result.excluded[r.course] for r in denied if r.course in result.excluded]
+        missing = [reason for reason in reasons if reason.startswith(MISSING_SOURCE)]
+        if missing:
+            return blocked_answer(MISSING_SOURCE, " ".join(missing))
         rule = ", ".join(result.mus) or ", ".join(r.group for r in denied)
         if any(r.semester not in horizon or not any(
             macro.allowed_in(self.kg.courses[r.course], s, profile.current_semester) for s in horizon
@@ -578,7 +592,8 @@ class Buddy:
         asked = ", ".join(f"{r.course} in semester {r.semester}" for r in denied)
         nearest = self._nearest_placement(self.store.profile(sid), states, old, requests[0]) \
             if len(requests) == 1 else None
-        return blocked_answer(rule, f"The plan cannot place {asked}.", nearest)
+        details = " ".join(dict.fromkeys([*result.rule_refs, *reasons]))
+        return blocked_answer(rule, f"The plan cannot place {asked}. {details}".strip(), nearest)
 
     def _nearest_placement(self, profile: StudentProfile, states: dict[str, SkillKTState], old: dict,
                            asked: macro.Request) -> str | None:
@@ -620,12 +635,14 @@ class Buddy:
         ):
             if (refusal := self._horizon_refusal(proposed, plan, states)) is None:
                 coverage_rules = [limit["reason"] for limit in plan["coverage"]["limits"]]
+                missing = [reason for reason in coverage_rules if reason.startswith(MISSING_SOURCE)]
                 if not coverage_rules and not result.mus and not any(
                     c in self.kg.courses for c in goal.courses
                 ) and not any(self.kg.courses_teaching(t) for t in goal.targets):
                     return missing_rule("this goal")
-                refusal = blocked_answer(", ".join(coverage_rules or result.mus) or "GOAL_COVERAGE",
-                                         f"The available plan cannot cover {goal.name}.")
+                refusal = (blocked_answer(MISSING_SOURCE, " ".join(missing)) if missing else
+                           blocked_answer(", ".join(coverage_rules or result.mus) or "GOAL_COVERAGE",
+                                          f"The available plan cannot cover {goal.name}."))
             refusal["detail"]["nearest"] = self._keep_goal(profile, states)
             return refusal
         if not self.valid_candidate(plan, proposed, states):

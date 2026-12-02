@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from experiments.prototype_1_3 import macro, ordinance, settings as engine_settings
+from experiments.prototype_1_3.academic_rules import Registration
 from experiments.prototype_1_3.coverage import coverage as plan_coverage
 from experiments.prototype_1_3.kt_engine import GATE_N
 from experiments.prototype_1_3.schemas import StudentProfile
@@ -170,9 +171,12 @@ def semester_eligibility(w: World, profile: StudentProfile, plan: dict) -> dict:
     excluded = plan.get("excluded") or {}
     candidates = {code for codes in semesters.values() for code in codes}
     candidates.update(code for code, reason in excluded.items() if reason.startswith("CGPA_BELOW_MIN"))
+    registration = Registration(w.kg, profile, w.buddy.rules.get("academic_rules"))
     blocked = {
         code: reason for code in sorted(candidates)
-        if (course := w.kg.courses.get(code)) and (reason := macro.cgpa_exclusion(profile, course)) is not None
+        if (course := w.kg.courses.get(code))
+        and (reason := registration.refusal(course) or macro.cgpa_exclusion(profile, course))
+        and reason.startswith("CGPA_UNKNOWN")
     }
     projected = {**plan, "standing": ordinance.standing(None)}
     if blocked:
@@ -180,8 +184,8 @@ def semester_eligibility(w: World, profile: StudentProfile, plan: dict) -> dict:
         excluded = {**excluded, **blocked}
         projected.update(semesters=semesters, excluded=excluded)
         if (goal := w.kg.goals.get(plan.get("goal_id"))) is not None:
-            projected["coverage"] = plan_coverage(goal, w.kg, profile, semesters, excluded)
-    projected["ask"] = macro.cgpa_ask(profile, w.kg, excluded)
+            projected["coverage"] = plan_coverage(goal, w.kg, profile, semesters, excluded, registration=registration)
+    projected["ask"] = macro.cgpa_ask(profile, w.kg, excluded, registration)
     return projected
 
 
@@ -228,6 +232,7 @@ def semester(w: World, sid: str) -> dict:
         "completed": sorted(p.completed_courses),
         "completed_named": [{"code": c, "name": _course(c)["name"]} for c in sorted(p.completed_courses)],
         "excluded": plan.get("excluded"),
+        **({"academic_rules": plan["academic_rules"]} if "academic_rules" in plan else {}),
         "coverage": {"level": cov.get("level"), "no_topic_map": cov.get("no_topic_map"),
                      "outside_catalogue": cov.get("outside_catalogue"), "limits": cov.get("limits"),
                      "programme_scope": programme_coverage, "programme_note": programme_note},

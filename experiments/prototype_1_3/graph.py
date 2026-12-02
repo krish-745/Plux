@@ -31,6 +31,8 @@ class Course:
     elective_slot: str | None = None  # DE-I..DE-VI: a student takes at most one course per slot; None = no slot
     prereqs: list[str] = field(default_factory=list)
     teaches: dict[str, float] = field(default_factory=dict)  # micro -> coverage depth
+    mode: str | None = None
+    first_year_prereqs: list[str] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         # The current catalogue uses zero for a course with no CGPA minimum on file.
@@ -117,6 +119,10 @@ class KnowledgeGraph:
         """True when a student's programme is the one this catalogue's semesters and slots belong to."""
         norm = lambda x: " ".join(w for w in (x or "").lower().split() if w != "in")  # noqa: E731
         return self.programme is not None and norm(name) == norm(self.programme)
+
+    @property
+    def first_year_courses(self) -> set[str]:
+        return set(self.seed.get("first_year_courses", ())) & self.courses.keys()
 
     def slots(self) -> dict[str, list[str]]:
         """Elective slot -> its options in the catalogue (a student takes exactly one per slot)."""

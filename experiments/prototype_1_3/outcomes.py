@@ -10,8 +10,10 @@ def blocked_answer(blocked_by: str, rule_text: str, nearest: str | None = None) 
 def planning_answer(error: macro.RulesInfeasible | macro.PlanningTimeout, nearest: str | None = None) -> dict:
     if isinstance(error, macro.PlanningTimeout):
         return blocked_answer("solver_unknown", "The planner ran out of time. Try again.")
-    return blocked_answer(", ".join(error.rules) or "academic_rules",
-                          "The academic rules conflict for this request.", nearest)
+    text = "The academic rules conflict for this request."
+    if error.references:
+        text += " " + "; ".join(error.references)
+    return blocked_answer(", ".join(error.rules) or "academic_rules", text, nearest)
 
 
 def missing_rule(rule: str) -> dict:

@@ -12,12 +12,14 @@ declared complete (`outside_catalogue == []`). A goal nobody has reviewed is "un
 
 from __future__ import annotations
 
+from experiments.prototype_1_3.academic_rules import Registration
 from experiments.prototype_1_3.graph import Goal, KnowledgeGraph
 from experiments.prototype_1_3.schemas import StudentProfile
 
 
 def coverage(
-    goal: Goal, kg: KnowledgeGraph, profile: StudentProfile, semesters: dict, excluded: dict[str, str]
+    goal: Goal, kg: KnowledgeGraph, profile: StudentProfile, semesters: dict, excluded: dict[str, str],
+    *, registration: Registration | None = None,
 ) -> dict:
     planned = {c for cs in semesters.values() for c in cs}
     done = set(profile.completed_courses)
@@ -46,7 +48,8 @@ def coverage(
             continue
         limit = {"course": code, "reason": excluded[code], "topics": topics}
         if excluded[code].startswith(("CGPA_BELOW_MIN", "CGPA_UNKNOWN")):
-            limit["needs_cgpa"] = course.min_cgpa
+            minor = registration.minor_minimum(course) if registration and " per " in excluded[code] else None
+            limit["needs_cgpa"] = minor[0] if minor else course.min_cgpa
             limit["cgpa"] = profile.cgpa if profile.cgpa_known else None
         limits.append(limit)
 

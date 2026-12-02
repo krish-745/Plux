@@ -288,9 +288,18 @@ class _Impl:
             v, plan = w.latest(sid)
             p = w.profile(sid)
             plan = views.semester_eligibility(w, p, plan)
-            return {"version": v, "ask": plan.get("ask"),
-                    "semesters": plan.get("semesters", {}), "excluded": plan.get("excluded", {}),
-                    "current_semester": p.current_semester}
+            result = {"version": v, "ask": plan.get("ask"),
+                      "semesters": plan.get("semesters", {}), "excluded": plan.get("excluded", {}),
+                      "current_semester": p.current_semester}
+            if rules := plan.get("academic_rules"):
+                result["academic_rules"] = rules
+                if _cut(result) is not result:
+                    states = dict.fromkeys((r["kind"], r["state"]) for r in rules["rules"])
+                    result["academic_rules"] = {
+                        "rules": [{"kind": kind, "state": state} for kind, state in states],
+                        "unresolved_count": len(rules["unresolved"]),
+                    }
+            return result
         if what == "plan_history":
             return {"entries": [{k: e[k] for k in ("version", "who", "what", "why", "status")}
                                 for e in planlog.view(w, sid, limit=6)["entries"]]}

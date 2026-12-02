@@ -13,7 +13,7 @@ from experiments.prototype_1_3 import realdata as R
 from experiments.prototype_1_3.event_store import Store
 from experiments.prototype_1_3.graph import KnowledgeGraph, fixed_load, mock_seed
 from experiments.prototype_1_3.orchestrator import Buddy
-from experiments.prototype_1_3.rules import DEFAULT_RULES, REAL_RULES
+from experiments.prototype_1_3.rules import DEFAULT_RULES, load_real_rules
 from experiments.prototype_1_3.schemas import Calibration, StudentProfile
 from experiments.prototype_1_3.verify import verify_plan
 
@@ -35,11 +35,12 @@ def _plan(kg, profile, codes, sem):
     return {"semesters": {str(sem): codes}}
 
 
-def test_ordinance_credits_are_the_graphs_own():
+def test_ordinance_credits_are_the_graphs_own(tmp_path):
     assert O.to_graph_credits(28) == 28
-    assert REAL_RULES["max_total_credits_per_sem"] == 28  # 8.4(b)
     assert O.MIN_CREDITS_PER_SEM == 16
-    assert REAL_RULES["max_contact_hours_per_sem"] == 32
+    release = load_real_rules(tmp_path)["academic_rules"]
+    assert release.scalar("credit_max_sem") is None
+    assert release.scalar("contact_hours_max_sem") is None
     assert DEFAULT_RULES["max_total_credits_per_sem"] is None  # the mock seed has no institute rule
 
 

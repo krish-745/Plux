@@ -279,8 +279,8 @@ def build_seed(
 ) -> dict:
     """A full prototype seed from stream 4's graph: leaves, courses, resources and journey goals.
 
-    Not in the data, so empty or invented here: course CGPA cut-offs, mutex pairs and substitutes (none),
-    milestones (none), and prerequisites between courses (derived, see MIN_PREREQ_LINKS).
+    Academic rules are resolved by the planner at registration time. Keep the legacy first-year gate tagged
+    separately from course prerequisite links, so a different programme never inherits this curriculum's gate.
     """
     cards = load_cards() if cards is None else cards
     idx = GraphIndex(graph)
@@ -323,10 +323,12 @@ def build_seed(
                 credits=c["credits"],
                 semester_offered="Odd" if c["semester"] % 2 else "Even",
                 course_type=COURSE_TYPE.get(c["course_type"], "Open_Elective"),
+                mode=(c.get("mode") or "").strip().casefold() or None,
                 min_cgpa=0.0,
                 semester=c["semester"],
                 weekly_workload_hrs=hours,
                 elective_slot=slots.get(code),
+                first_year_prereqs=sorted(first_year_core - {code}) if c["semester"] >= O.THIRD_YEAR_FIRST_SEM else [],
                 prereqs=sorted(
                     {d for d, n in links.items() if MIN_PREREQ_LINKS is not None and n >= MIN_PREREQ_LINKS}
                     | (first_year_core - {code} if c["semester"] >= O.THIRD_YEAR_FIRST_SEM else set())
@@ -414,6 +416,7 @@ def build_seed(
         ext_skills=ext["ext_skills"],
         ext_goal_targets=ext["ext_goal_targets"],
         programme=graph.get("program", {}).get("program_name"),
+        first_year_courses=sorted(first_year_core),
         note="seed from stream 4's graph; goals from the graph's needs edges (sde, ai), else engine/data/cards.sample.json; invented parts: realdata.py",
         micro=[dict(id=lf, requires=sorted(req[lf])) for lf in leaves],
         courses=courses,
