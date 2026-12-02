@@ -24,3 +24,15 @@ def test_reset_reloads_elo_var_with_the_rest(client):
     assert moved.elo_var < fresh[topic]["elo_var"]  # the answers made us surer, and it was saved
     client.post("/api/admin/reset")
     assert _snapshot(world()) == fresh
+
+
+def test_postgres_store_replays_once_when_the_preset_changes(client):
+    """The PG twin of test_proof_state_sync: the record lives in the engine schema and a reset sets it."""
+    w = world()
+    client.post("/api/admin/reset")
+    assert w.store.proof_preset() == w.preset
+    assert w._upgrade_proof_states() == []
+    w.store.set_proof_preset("d017" if w.preset != "d017" else "confident")
+    w._upgrade_proof_states()
+    assert w.store.proof_preset() == w.preset
+    assert w._upgrade_proof_states() == []
