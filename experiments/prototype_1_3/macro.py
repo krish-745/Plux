@@ -147,7 +147,9 @@ def candidates(
             continue
         if code in profile.locked_out_nodes and code not in compulsory:
             excluded[code] = "REJECTED_BY_STUDENT"
-        elif profile.cgpa < c.min_cgpa:
+        elif not profile.cgpa_known and c.min_cgpa > 0:
+            excluded[code] = f"CGPA_UNKNOWN (min_cgpa {c.min_cgpa})"
+        elif profile.cgpa_known and profile.cgpa < c.min_cgpa:
             excluded[code] = f"CGPA_BELOW_MIN ({profile.cgpa} < {c.min_cgpa})"
         elif any(p not in profile.completed_courses and p not in kg.courses for p in c.prereqs):
             excluded[code] = "PREREQ_UNKNOWN"
