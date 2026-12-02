@@ -230,6 +230,20 @@ guidance/outside-mode cases plus two weekly profiles without a held prerequisite
 counted in intake. The 62 replays used perfect answers to measure reachability. They had
 zero state loss on goal change and zero reported verifier violations.
 
+### Following a cleared prerequisite into the plan
+
+Six paired replays compared the ordinary weekly builder with moving a newly cleared topic
+up its own course queue. Both arms scheduled one of 57 first-clearance observations.
+Thirty-nine still had another gate, 12 had an unmet ancestor missing from the week, three
+could only gain a slot by changing protected allocations, and two remained deferred.
+All 59 tested queue moves passed the verifier and stayed within the same weekly cap.
+The three allocation conflicts include displacing existing goal practice. The candidate
+therefore produced zero additional scheduled topics under the protected allocation rules.
+Run `evals/tests/test_learning_loop_continuation.py` against disposable PostgreSQL to
+reproduce the comparison.
+
+### Transcript intake
+
 The separate transcript lane loaded all 31 visible records with their actual registration,
 including all nine AI & Data Science fixtures. The planner saved 23 verified weeks, seven for
 AI & Data Science, and stopped on eight rule or offering conflicts. The shipped bank left all
