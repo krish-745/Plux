@@ -30,11 +30,11 @@ class Edge:
     dst: str
     type: str
     weight: float | None
+    review_state: str | None = None
 
     def gold(self) -> dict:
-        # The base kg_edges schema does not store review state.
         return {"src": self.src, "dst": self.dst, "type": self.type, "weight": self.weight,
-                "review_state": "unknown"}
+                "review_state": self.review_state}
 
 
 @dataclass
@@ -73,7 +73,8 @@ def load(root: Path = SEED_DIR) -> Graph:
             fingerprints.append(f"{graph}/{table}:{sha256(data)}")
             tables[table].extend(json.loads(data))
     nodes = {row["id"]: row for row in tables["kg_nodes"]}
-    edges = {(row["src"], row["dst"], row["type"]): Edge(row["src"], row["dst"], row["type"], row["w"])
+    edges = {(row["src"], row["dst"], row["type"]): Edge(
+        row["src"], row["dst"], row["type"], row["w"], row.get("review_state", row.get("status")))
              for row in tables["kg_edges"]}
     l1 = {node_id for node_id, row in nodes.items() if row["kind"] in {"course", "area"}}
     l2 = {src for src, dst, kind in edges if kind == "part_of" and dst in l1 and nodes[src]["kind"] == "topic"}

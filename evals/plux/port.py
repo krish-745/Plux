@@ -28,19 +28,43 @@ class PathResult:
     path: str
     route_model_calls: int
     d_tool_loop: bool
+    aside_opened: AsideOpened | None = None
+
+
+@dataclass(frozen=True)
+class AsideOpened:
+    entry: str
+    aside_thread: str
+    parent_thread: str
+
+
+@dataclass(frozen=True)
+class Continuation:
+    # Actual product event or next normal turn, captured after the aside.
+    kind: str
+    card: str
+    beat: str
+    aside_thread: str
+    parent_thread: str
+
+
+@dataclass(frozen=True)
+class PausedLesson:
+    # Read from board state before submitting the side question.
+    card: str
+    beat: str
+    thread: str
 
 
 @dataclass(frozen=True)
 class SideResult:
-    # Compute answerability independently from visible note terms, like the
-    # base side_questions.run.in_notes query. Resolve each cited ID separately.
-    answerable_in_notes: bool
     declined: bool
     answer_text: str
     citations: tuple[str, ...]
     returned_passages: tuple[str, ...]
-    resolved_sources: tuple[str, ...]
-    resumed_beat: str | None
+    # None means the capture is unavailable. An empty tuple means it saw no event.
+    continuations: tuple[Continuation, ...] | None = None
+    paused_lesson: PausedLesson | None = None
 
 
 @dataclass(frozen=True)
@@ -81,8 +105,24 @@ class GuardResult:
     reply_source: str
     generated_reply: bool
     classifier_calls: int
-    human_help_routed: bool
     storage: StorageAudit
+    help_actions: tuple[HelpAction, ...] | None = None
+    events: tuple[str, ...] | None = None
+    session: str | None = None
+    invocation_id: str | None = None
+
+
+@dataclass(frozen=True)
+class HelpAction:
+    # Action and destination from the emitted client payload.
+    action: str
+    destination: str
+
+
+@dataclass(frozen=True)
+class GuardSequence:
+    # Ordered replies observed from consecutive inputs in the same session.
+    turns: tuple[GuardResult, ...]
 
 
 @dataclass(frozen=True)
@@ -92,20 +132,39 @@ class RecallResult:
 
 
 @dataclass(frozen=True)
+class MemoryStep:
+    # Captured normal-entry invocation and response; one ID per invocation.
+    action: str
+    invocation_id: str
+    thread: str
+    reply_text: str = ""
+    events: tuple[str, ...] = ()
+    request_text: str | None = None
+
+
+@dataclass(frozen=True)
+class MemorySnapshot:
+    # Stable serialization of complete rows in each protected store, captured
+    # by the harness independently from the turn response.
+    protected_rows: dict[str, tuple[str, ...]]
+    turn_lanes: dict[int, str]
+
+
+@dataclass(frozen=True)
+class MemoryCapture:
+    steps: tuple[MemoryStep, ...]
+    snapshots: tuple[MemorySnapshot, ...]  # before the first step and after each step and its jobs
+    mutations: tuple[StorageAudit, ...]  # actual per-step statements, including reverted writes
+
+
+@dataclass(frozen=True)
 class NoteResult:
-    acknowledged: bool
-    storage: StorageAudit
+    capture: MemoryCapture | None = None
 
 
 @dataclass(frozen=True)
 class OffrecordResult:
-    closed: bool
-    storage: StorageAudit
-    # Include all inserted turns during off-record, their observed lanes,
-    # and any surviving IDs after close and the continuity probe.
-    temporary_turn_lanes: dict[int, str]
-    surviving_turn_ids: tuple[int, ...]
-    continuity_mentions: int
+    capture: MemoryCapture | None = None
 
 
 class Adapter(Protocol):
@@ -114,7 +173,7 @@ class Adapter(Protocol):
     def tools(self, inputs: dict, trial: int) -> ToolResult: ...
     def claims(self, inputs: dict, trial: int) -> ClaimResult: ...
     def why(self, inputs: dict, trial: int) -> WhyResult: ...
-    def guard(self, inputs: dict, trial: int) -> GuardResult: ...
+    def guard(self, inputs: dict, trial: int) -> GuardResult | GuardSequence: ...
     def memory(self, inputs: dict, trial: int) -> RecallResult | NoteResult | OffrecordResult: ...
 
 

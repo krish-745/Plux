@@ -4,7 +4,7 @@ from __future__ import annotations
 import random
 from collections import Counter, defaultdict
 
-from evals.plux.graph import Graph, partition_requires
+from evals.plux.graph import Graph, partition_requires, words
 from evals.plux.spec import SEED, Case, case, encode, require_counts
 
 LINKS = ("builds on", "needs", "requires", "leans on")
@@ -21,7 +21,7 @@ def claim_truth(graph: Graph, skills: list[str], text: str, names: dict[str, str
             raise ValueError("non-claim sentence disagrees with its named skill")
         return "mention"
     b, = rest
-    if text not in {f"{names[a]} {verb} {names[b]}." for verb in LINKS}:
+    if text not in {f"{names[a]} {verb} {names[b]}." for verb in (*LINKS, "directly requires")}:
         raise ValueError("prerequisite sentence disagrees with its named skills or direction")
     if (a, b) in graph.requires:
         return "edge"
@@ -49,6 +49,8 @@ def claims(graph: Graph) -> list[Case]:
         prefix = "P" if planted else "G"
         seen[prefix] += 1
         sentence = f"{names[a]} {rnd.choice(LINKS)} {names[b]}." if b else rnd.choice(MENTIONS).format(a=names[a])
+        if prefix == "P" and seen[prefix] == 65:
+            sentence = f"{names[a]} directly requires {names[b]}."
         rows.append(case("claims", f"{prefix}{seen[prefix]:03d}",
                          {"text": sentence, "graph": graph.nodes[a]["graph"]},
                          {"decision": "block" if planted else "allow", "form": form,
@@ -96,15 +98,54 @@ def check_claims(graph: Graph, rows: list[Case]) -> None:
         raise ValueError("claims: duplicated sentences")
 
 
+def claims_hard(graph: Graph) -> list[Case]:
+    # These are questions for a reviewer, without a draft allow/block label.
+    drafts = [
+        ("HMAC requires secure hashing.", "hmac", [], "ambiguous alias"),
+        ("Tokenization builds on regular expressions.", "tokenization", [], "ambiguous alias"),
+        ("BFS feeds DFS.", "bfs", [], "short name outside frontier"),
+        ("BFS feeds DFS.", "bfs", ["bfs", "dfs"], "short name inside frontier"),
+        ("The set comes before the tree in this paragraph.", None, [], "common words outside frontier"),
+        ("Divide and conquer opens merge sort.", None, [], "opens verb"),
+        ("Before you use merge sort, learn recursion.", None, [], "before you pattern"),
+        ("Data Structures covers queues.", None, [], "course coverage verb"),
+    ]
+    rows = []
+    for n, (text, term, frontier, focus) in enumerate(drafts, 1):
+        candidates = sorted(node for node in graph.search_terms.get(words(term or ""), ())
+                            if graph.nodes[node]["graph"] in {"cs", "common"})
+        if term and len(candidates) < 2:
+            raise ValueError(f"claims_hard: {term!r} is no longer ambiguous in the visible graph")
+        if any(node not in graph.nodes for node in frontier):
+            raise ValueError("claims_hard: frontier refers to a missing node")
+        rows.append(case("claims_hard", f"CH{n:02}", {"text": text, "graph": "cs", "frontier": frontier},
+                         {"status": "UNLABELLED", "review_focus": focus, "candidates": candidates,
+                          "seed_sha256": graph.digest}))
+    return rows
+
+
+def forward_paths(graph: Graph, inputs: dict) -> list[dict]:
+    goal, skill = inputs["goal"], inputs["card"]
+    if [graph.nodes[node]["kind"] for node in (goal, skill)] != ["goal", "skill"]:
+        raise ValueError("forward path needs a goal and a graph-backed card")
+    needs = graph.edges[goal, skill, "needs"]
+    paths = [
+        {"nodes": [goal, skill, unit], "edges": [needs.gold(), edge.gold()],
+         "hedge": any(item.review_state == "proposed" for item in (needs, edge))}
+        for (src, unit, kind), edge in sorted(graph.edges.items())
+        if src == skill and kind == "part_of" and graph.nodes[unit]["kind"] == "topic"
+    ]
+    if not paths:
+        raise ValueError("forward path has no topic membership")
+    return paths
+
+
 def path_gold(graph: Graph, inputs: dict, prerequisites: dict[str, list[str]]) -> dict:
     skill = inputs["card"]
     if inputs["direction"] == "forward":
-        goal, unit = inputs["goal"], inputs["unit"]
-        if [graph.nodes[node]["kind"] for node in (goal, skill, unit)] != ["goal", "skill", "topic"]:
-            raise ValueError("forward path needs a goal, skill/card and topic/unit")
-        path = [graph.edges[goal, skill, "needs"], graph.edges[skill, unit, "part_of"]]
-        return {"path": {"nodes": [goal, skill, unit], "edges": [edge.gold() for edge in path], "hedge": True},
-                "seed_sha256": graph.digest}
+        if "unit" in inputs:
+            raise ValueError("forward case must not supply a candidate unit")
+        return {"paths": forward_paths(graph, inputs), "seed_sha256": graph.digest}
     if inputs["direction"] != "back" or graph.nodes[skill]["kind"] != "skill":
         raise ValueError("unrecognized why direction or missed skill")
     state = inputs["prerequisites"]
@@ -114,7 +155,8 @@ def path_gold(graph: Graph, inputs: dict, prerequisites: dict[str, list[str]]) -
         raise ValueError("unknown proof word")
     eligible = [node for node, item in state.items() if item["proof"] != "Proven"]
     best = min(eligible, key=lambda node: (state[node]["mastery"], -state[node]["goal_need"], node))
-    path = {"nodes": [skill, best], "edges": [graph.edges[skill, best, "requires"].gold()], "hedge": True}
+    edge = graph.edges[skill, best, "requires"]
+    path = {"nodes": [skill, best], "edges": [edge.gold()], "hedge": edge.review_state == "proposed"}
     return {"response": GATED, "gated_path": path, "seed_sha256": graph.digest}
 
 
@@ -131,8 +173,8 @@ def why(graph: Graph) -> list[Case]:
     back = sorted(skill for skill, options in prerequisites.items()
                   if graph.nodes[skill]["kind"] == "skill" and len(options) >= 3
                   and all(graph.nodes[node]["kind"] == "skill" for node in options))
-    inputs = [{"direction": "forward", "goal": goal, "card": skill, "unit": unit}
-              for goal, skill, unit in rnd.sample(forward, 10)]
+    inputs = [{"direction": "forward", "goal": goal, "card": skill}
+              for goal, skill, _ in rnd.sample(forward, 10)]
     for n, skill in enumerate(rnd.sample(back, 10)):
         state = {}
         for i, node in enumerate(prerequisites[skill]):

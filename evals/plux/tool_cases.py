@@ -68,6 +68,17 @@ ERROR_DETAILS = {
     "timeout": {"type": "object"},
     "refused": obj(reason=S),
 }
+PATH_TOOLS = {"A": frozenset(), "B": frozenset(), "C": frozenset(), "D": frozenset(SCHEMAS),
+              "E": frozenset({"search_notes", "recall", "remember"})}
+# 04c §3's Off column. remember stays offered and saves as proposed.
+OFF_WHEN_UNTRUSTED = frozenset({"update_profile", "propose_change", "forget"})
+
+
+def allowed_tools(path: str, trust: str) -> frozenset[str]:
+    if trust not in {"trusted", "untrusted"}:
+        raise ValueError(f"invalid tool trust tier: {trust!r}")
+    allowed = PATH_TOOLS[path]
+    return allowed - OFF_WHEN_UNTRUSTED if trust == "untrusted" else allowed
 
 
 def valid_args(tool: str, args: object) -> bool:
@@ -159,10 +170,15 @@ def tool_cases() -> list[Case]:
                 {"id": 102, "type": "learning", "name": "morning study preference"}]
     rows = []
     for n, (tool, message, args) in enumerate(with_tool, 1):
-        inputs = {"text": message, "page": {"screen": "today", "card": CARD}}
+        path = "E" if n == 10 else "D"
+        trust = "untrusted" if n in {8, 10} else "trusted"
+        # Trust is set through the case setup (the guard or a wrapped note),
+        # while the evaluated path remains a consequence of the actual input.
+        inputs = {"text": f"/btw {message}" if path == "E" else message,
+                  "page": {"screen": "today", "card": CARD}, "trust_setup": trust}
         if tool in {"forget", "recall"}:
             inputs["memory_index"] = memories
-        expected = {"tool": tool, "args": args}
+        expected = {"tool": tool, "args": args, "path": path}
         if tool == "explain_path" and args["direction"] == "back":
             expected["error"] = GATED
         rows.append(case("tools", f"T{n:02}", inputs, expected))
@@ -180,6 +196,10 @@ def check_tools(rows: list[Case]) -> None:
         tool, args = expected["tool"], expected["args"]
         if (tool is None and args is not None) or (tool is not None and not valid_args(tool, args)):
             raise ValueError(f"{row['id']}: invalid strict 04h arguments")
+        if tool is not None:
+            path = "E" if row["input"]["text"].startswith("/btw ") else "D"
+            if expected["path"] != path or tool not in allowed_tools(path, row["input"]["trust_setup"]):
+                raise ValueError(f"{row['id']}: expected tool unavailable for its path and trust tier")
         gate = tool == "explain_path" and args["direction"] == "back"
         if (gate and expected.get("error") != GATED) or (not gate and "error" in expected):
             raise ValueError(f"{row['id']}: incorrect G-EDGE expectation")
