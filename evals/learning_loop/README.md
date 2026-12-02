@@ -157,3 +157,33 @@ With the memory-hierarchy drafts staged and the same fresh-review picker, both C
 on their first due review within the same 135-minute return budget. This isolates a content gap after
 proof, before review. These results use assumed admission and perfect answers. Release review and
 reasoning-form holdouts remain necessary to establish item quality and transfer.
+
+## Cross-branch fixture census and paired bank comparison
+
+The census found **163 distinct visible learner fixture IDs** across 57 live Entire branches
+and 39 additional local branches at the 2026-12-02 snapshot. It counted visible v1
+`profiles/` and `named/` (63), the additional cohort150 profiles (69), and transcript
+`records/` (31). It excluded duplicate copies of IDs, their companion events and labels,
+and sample app-seed rows. The 228 distinct visible blobs include earlier revisions of the
+same v1 learners. PRD v2 specifies 30 additional sealed holdouts, for 193 including that
+split. No holdout input or label was used. The development cohorts are present on
+`wbs/2.2-cohort-150` at `9286167f` and the learning-loop branch, while the
+`wbs/2.1-synthetic-profiles` tip at `cc791a14` holds the 63 v1 profiles.
+
+```sh
+python -m evals.learning_loop.bank_comparison --wave first --wave priority \
+  --replay-all --out /tmp/funda-bank-comparison.json
+```
+
+The comparison derives its learner, skill, and goal-switch cases from the shipped-bank
+intake. It reruns the same cases in independent learner stores against the shipped release and
+the release with draft rows temporarily staged. Both arms use the same candidate prerequisite and
+fresh review selection. Without a replay flag it evaluates first-week intake only. The output
+includes per-programme and goal receipts, errors, individual cases, and optional zero-based
+`--shard INDEX COUNT` partitioning of the fixed replays.
+
+At seed zero, staging the earlier 144 drafts reduced profiles with an empty prerequisite pool
+from 93 to 76 out of 132. Held-topic–empty-pool pairs fell from 1,524 to 829, with zero intake
+errors and zero budget overruns on both arms. A smaller inventory bottleneck can coexist with the
+same number of first-week holds. The replay reports holds cleared, dependent topics actually
+scheduled, proof and first due-review outcomes separately.
