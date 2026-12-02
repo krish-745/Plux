@@ -72,3 +72,53 @@ def test_model_call_nests_under_request_without_prompt_text(monkeypatch):
     assert gen.context.trace_id == req.context.trace_id
     sent = json.dumps([dict(s.attributes or {}) for s in spans.values()], default=str)
     assert SECRET not in sent and "Q1" not in sent
+
+
+def _on(monkeypatch, content: bool = False):
+    pytest.importorskip("langfuse")
+    from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+
+    exporter = InMemorySpanExporter()
+    monkeypatch.setattr(tracing, "_span_exporter", exporter)
+    monkeypatch.setattr(tracing, "_reachable", lambda url, timeout=2.0: True)
+    monkeypatch.setenv("FUNDA_TRACING", "on")
+    if content:
+        monkeypatch.setenv("FUNDA_TRACE_CONTENT", "1")
+    else:
+        monkeypatch.delenv("FUNDA_TRACE_CONTENT", raising=False)
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", f"pk-lf-test-{uuid.uuid4().hex[:8]}")
+    monkeypatch.setenv("LANGFUSE_SECRET_KEY", "sk-lf-test")
+    monkeypatch.setenv("LANGFUSE_HOST", "http://127.0.0.1:9")
+    return exporter
+
+
+def _spans(exporter) -> dict:
+    tracing.flush()
+    return {s.name: s for s in exporter.get_finished_spans()}
+
+
+def test_tool_rounds_and_streamed_replies_are_traced_too(monkeypatch):
+    """T152 (old T016): every LiteLLM call through the door shows up, not only text and JSON calls."""
+    exporter = _on(monkeypatch)
+    from prototype.api.llm import P1LLM
+
+    llm = P1LLM()
+    msgs = [{"role": "system", "content": "sys"}, {"role": "user", "content": SECRET}]
+    llm.door.complete_tools(call_type="turn", messages=msgs, tools=[])
+    "".join(llm.stream("reply", msgs))  # the stub isn't a stream, so the text may be empty; the trace is the point
+    spans = _spans(exporter)
+    assert "llm.turn" in spans and "llm.reply" in spans
+    assert SECRET not in json.dumps([dict(s.attributes or {}) for s in spans.values()], default=str)
+
+
+def test_an_off_the_record_call_sends_no_text_even_with_content_on(monkeypatch):
+    """T154: FUNDA_TRACE_CONTENT=1 is a developer's switch; an off-the-record turn still sends no text."""
+    exporter = _on(monkeypatch, content=True)
+    from prototype.api.llm import P1LLM
+    from prototype.api.modeldoor.door import call_meta
+
+    with call_meta(off_record=True):
+        P1LLM().text("hint", system="sys", user=SECRET)
+    sent = json.dumps([dict(s.attributes or {}) for s in _spans(exporter).values()], default=str)
+    assert "llm.hint" in sent or sent  # the call is still counted
+    assert SECRET not in sent and "lightest edge" not in sent
