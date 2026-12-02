@@ -20,8 +20,7 @@ def rows(graph, table, key):
 
 def test_counts_and_receipts():
     kinds = [r["kind"] for r in REPAIRS.values()]
-    # 9 of the 23 proposed normalizations also change the format; they wait for the kg/cs source JSON (follow-up).
-    assert kinds.count("key_normalization") == 14 and kinds.count("context_review") == 8
+    assert kinds.count("key_normalization") == 23 and kinds.count("context_review") == 8
     for item_id, r in REPAIRS.items():
         receipt = load(ROOT / r["receipt_file"])["items"][item_id]
         assert receipt["status"] == r["receipt_status"] and receipt["status"].startswith("proposed_")
@@ -46,12 +45,17 @@ def test_restorations_are_in_the_context_review():
             assert review[item_id] == entry and entry["context_sha256"] == r["context_sha256"]
 
 
-def test_deferred_format_changes_are_untouched():
-    deferred = [(i, r) for i, r in load(GATES / "t123_key_only.json")["items"].items()
-                if r["status"] == "proposed_normalization" and i not in REPAIRS]
-    assert len(deferred) == 9
-    for item_id, r in deferred:
-        assert rows(r["graph"], "kg_questions", "id")[item_id]["format"] == r["before"]["format"]
+def test_format_changes_reach_the_source_json():
+    changed = {i: r["after"]["format"] for i, r in REPAIRS.items()
+               if r["kind"] == "key_normalization" and r["after"]["format"] != r["before"]["format"]}
+    assert len(changed) == 9
+    found = {}
+    for path in (ROOT / "kg").glob("*/*/questions/*.json"):
+        data = load(path)
+        for q in data if isinstance(data, list) else data.get("questions", data.get("items", [])):
+            if isinstance(q, dict) and q.get("id") in changed:
+                found[q["id"]] = q["format"]
+    assert found == changed
 
 
 def test_needs_person_rows_unchanged():

@@ -1,6 +1,6 @@
 {
  "version": "bank v42",
- "bank_sha": "e179fb0303c5e75a78adc9e6480e27499f1c7d24ed816a92d2f0bcfbf851e58d",
+ "bank_sha": "b4d5ffff409e27a3dcac7f72a1e2f3ed812d10548c0b080f6560242ee3375023",
  "tiers": {
   "machine-checked": 8119,
   "proposed": 4396
@@ -113,7 +113,7 @@
     "source": "pyq",
     "format": "numeric",
     "tier": "proposed",
-    "items": 263
+    "items": 262
    },
    {
     "source": "pyq",
@@ -125,7 +125,7 @@
     "source": "pyq",
     "format": "short",
     "tier": "proposed",
-    "items": 474
+    "items": 475
    },
    {
     "source": "tutorial",
@@ -253,7 +253,7 @@
     "source": "pyq",
     "format": "numeric",
     "tier": "proposed",
-    "items": 87
+    "items": 79
    },
    {
     "source": "pyq",
@@ -265,7 +265,7 @@
     "source": "pyq",
     "format": "short",
     "tier": "proposed",
-    "items": 416
+    "items": 424
    }
   ],
   "design": [
@@ -573,8 +573,8 @@
  },
  "gates": {
   "G1": {
-   "fail": 2038,
-   "pass": 10477
+   "fail": 2029,
+   "pass": 10486
   },
   "G3": {
    "fail (both solvers against the key)": 13,

@@ -4667,7 +4667,7 @@
   {
     "question_id": "q_csx03_mse2025_512892_6",
     "parent_node_id": "CSX03_M4",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "stack_operations",
       "stack_implementations"
