@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import hashlib
 import random
+from collections.abc import Callable
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import Callable
 
 FAMILY = "separable_questions"
 VERSION = 1
@@ -43,7 +43,7 @@ class Problem:
 
 
 def _rng(form: str, seed: int, stream: str) -> random.Random:
-    material = f"{FAMILY}.{form}@{VERSION}#{seed}/{stream}".encode("utf-8")
+    material = f"{FAMILY}.{form}@{VERSION}#{seed}/{stream}".encode()
     fingerprint = hashlib.sha256(material).digest()
     return random.Random(int.from_bytes(fingerprint, "big"))
 
@@ -60,13 +60,19 @@ def _difficulty(form: str, slot: int) -> dict[str, int]:
     band = "easy" if slot in (1, 4) else "medium" if slot == 2 else "hard"
     parts = {
         "ivp_constant": {
-            "easy": (1, 1, 2, 1), "medium": (2, 2, 3, 2), "hard": (3, 3, 3, 4),
+            "easy": (1, 1, 2, 1),
+            "medium": (2, 2, 3, 2),
+            "hard": (3, 3, 3, 4),
         },
         "differentiate_family": {
-            "easy": (2, 1, 2, 1), "medium": (3, 2, 3, 2), "hard": (3, 3, 4, 3),
+            "easy": (2, 1, 2, 1),
+            "medium": (3, 2, 3, 2),
+            "hard": (3, 3, 4, 3),
         },
         "constant_equilibrium": {
-            "easy": (1, 1, 2, 1), "medium": (2, 2, 3, 2), "hard": (3, 3, 4, 3),
+            "easy": (1, 1, 2, 1),
+            "medium": (2, 2, 3, 2),
+            "hard": (3, 3, 4, 3),
         },
     }[form][band]
     return dict(zip(("concepts", "length", "insight", "calculation"), parts, strict=True))
@@ -87,9 +93,21 @@ def problem(form: str, seed: int, slot: int) -> Problem:
         initial = coefficient * offset**exponent
         key = initial / offset**exponent
         wrong = (
-            Choice(initial / offset, _fraction_math(initial / offset), "Uses only one factor of the shifted initial x-value."),
-            Choice(initial * offset**exponent, _fraction_math(initial * offset**exponent), "Multiplies by the power instead of dividing by it."),
-            Choice(initial / offset ** (exponent + 1), _fraction_math(initial / offset ** (exponent + 1)), "Divides by one extra power of the shifted x-value."),
+            Choice(
+                initial / offset,
+                _fraction_math(initial / offset),
+                "Uses only one factor of the shifted initial x-value.",
+            ),
+            Choice(
+                initial * offset**exponent,
+                _fraction_math(initial * offset**exponent),
+                "Multiplies by the power instead of dividing by it.",
+            ),
+            Choice(
+                initial / offset ** (exponent + 1),
+                _fraction_math(initial / offset ** (exponent + 1)),
+                "Divides by one extra power of the shifted x-value.",
+            ),
         )
 
         def check(value: object) -> bool:
@@ -122,7 +140,7 @@ def problem(form: str, seed: int, slot: int) -> Problem:
                 f"{_fraction_math(initial)}$. Since $x_0+{shift}={offset}$, "
                 f"$C={_fraction_math(initial)}/{offset}^{{{exponent}}}={_fraction_math(key)}$. "
                 f"Differentiating $C(x+{shift})^{{{exponent}}}$ returns "
-                f"${exponent}C(x+{shift})^{{{exponent-1}}}$, the stated right-hand side."
+                f"${exponent}C(x+{shift})^{{{exponent - 1}}}$, the stated right-hand side."
             ),
             checked_by="initial_value_reconstruction+derivative_identity",
             reasoning_form=form,
@@ -136,9 +154,18 @@ def problem(form: str, seed: int, slot: int) -> Problem:
         rate_exponent = "x^2" if rate_half == "1" else f"{rate_half}x^2"
         negative_rate_exponent = "-" + rate_exponent
         choices_by_kind = {
-            "linear_exponential": (rf"$y=C e^{{{rate}x}}$", "Differentiating gives a constant multiple of $y$, not $x y$."),
-            "negative_quadratic_exponential": (f"$y=C e^{{{negative_rate_exponent}}}$", "Its derivative has the opposite sign from the required right-hand side."),
-            "quadratic_polynomial": (rf"$y=C(1+{rate}x^2)$", "Its derivative does not equal $({rate}x)y$ for every real $x$."),
+            "linear_exponential": (
+                rf"$y=C e^{{{rate}x}}$",
+                "Differentiating gives a constant multiple of $y$, not $x y$.",
+            ),
+            "negative_quadratic_exponential": (
+                f"$y=C e^{{{negative_rate_exponent}}}$",
+                "Its derivative has the opposite sign from the required right-hand side.",
+            ),
+            "quadratic_polynomial": (
+                rf"$y=C(1+{rate}x^2)$",
+                "Its derivative does not equal $({rate}x)y$ for every real $x$.",
+            ),
         }
 
         def check(value: object) -> bool:
@@ -188,7 +215,9 @@ def problem(form: str, seed: int, slot: int) -> Problem:
     choices = (
         Choice("lower_only", rf"Only $y(x)\equiv {lower}$", "This is one equilibrium, but it omits the other root."),
         Choice("upper_only", rf"Only $y(x)\equiv {upper}$", "This is one equilibrium, but it omits the other root."),
-        Choice("none", "There are no constant solutions", "Each root of the right-hand side gives a constant solution."),
+        Choice(
+            "none", "There are no constant solutions", "Each root of the right-hand side gives a constant solution."
+        ),
     )
 
     def check(value: object) -> bool:
@@ -198,10 +227,7 @@ def problem(form: str, seed: int, slot: int) -> Problem:
         return lower != upper and all((root - lower) * (upper - root) == 0 for root in roots)
 
     return Problem(
-        stem=(
-            f"For real $x$, consider $y'=({lower_factor})({upper}-y)$. "
-            "Which option lists every constant solution?"
-        ),
+        stem=(f"For real $x$, consider $y'=({lower_factor})({upper}-y)$. Which option lists every constant solution?"),
         key=key,
         key_text=rf"Both $y(x)\equiv {lower}$ and $y(x)\equiv {upper}$",
         choices=choices,
@@ -225,7 +251,10 @@ def candidate(form: str, seed: int, slot: int) -> dict:
     if any(draft.check(choice.value) for choice in draft.choices):
         raise ValueError(f"{form} seed {seed} slot {slot} has a correct distractor")
 
-    options = [(draft.key, draft.key_text, ""), *((choice.value, choice.text, choice.reason) for choice in draft.choices)]
+    options = [
+        (draft.key, draft.key_text, ""),
+        *((choice.value, choice.text, choice.reason) for choice in draft.choices),
+    ]
     _rng(form, seed, f"options:{slot}").shuffle(options)
     texts = [text for _, text, _ in options]
     if len(set(texts)) != 4:
@@ -254,9 +283,18 @@ def candidate(form: str, seed: int, slot: int) -> dict:
                 "constant_equilibrium": "For a constant solution, set the right-hand side to zero.",
             }[form].format(rate=draft.parameters.get("rate", "")),
             "step": {
-                "ivp_constant": "Substitute the initial point into the stated family, then divide by the exact power of the shifted x-value.",
-                "differentiate_family": "For each expression, compute $y'/y$ when $C\\ne0$ and compare it with the coefficient of $y$ in the ODE.",
-                "constant_equilibrium": "Factor the right-hand side, find every root, and substitute each root as a constant function.",
+                "ivp_constant": (
+                    "Substitute the initial point into the stated family, "
+                    "then divide by the exact power of the shifted x-value."
+                ),
+                "differentiate_family": (
+                    "For each expression, compute $y'/y$ when $C\\ne0$ "
+                    "and compare it with the coefficient of $y$ in the ODE."
+                ),
+                "constant_equilibrium": (
+                    "Factor the right-hand side, find every root, "
+                    "and substitute each root as a constant function."
+                ),
             }[form],
         },
         "distractor_reasons": [reason for _, _, reason in options],

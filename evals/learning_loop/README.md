@@ -64,3 +64,20 @@ The Mechanical normal/shear stress replay compares two banks and two schedulers 
 | Draft bank, candidate scheduling | 12 | 9 | 5 of 5 | Yes |
 
 The five holds cleared at the routine threshold before proof. None of the five dependent topics appeared in the week immediately after proof. Keep both metrics when comparing schedulers. The normal-stress result identifies a content bottleneck in this journey, and the shipped area-moment pilot separately showed a scheduling effect. Both results come from a perfect-answer reachability replay. Release still requires the QB-01/02 gates and reviewed seed pins. Reasoning-form holdouts and real learners' review outcomes test transfer and retention.
+
+## Multi-programme generation wave
+
+```sh
+python -m evals.learning_loop.question_wave --out /tmp/funda-question-wave.json
+```
+
+This command generates the four pilot batches and measures what the combined planner graph constructs after assumed admission. It checks every draft against its actual skill mapping and excludes older bank releases from the baseline count.
+
+| Skill | Graph | Reasoning forms | Shipped eligible quizzes | With drafts |
+| --- | --- | ---: | ---: | ---: |
+| Normal and shear stress | Mechanical | 6 | 0 | 12 |
+| Partial derivatives | Shared | 3 | 2 | 14 |
+| Process concept | Computer Science | 3 | 0 | 11 |
+| Separable first-order ODEs | Shared | 3 | 0 | 11 |
+
+All 48 draft questions became resources. The planner reserved one process item and one ODE item as worked exercises, leaving 46 proof-eligible additions. The number of empty pools falls from 3,176 to 3,173 in the staged inventory. The number below three eligible quizzes falls from 3,339 to 3,335. The wave verifies reachability through real graph edges and the loader. Weekly offers, proof, reviewed quality, and retention have separate checks.

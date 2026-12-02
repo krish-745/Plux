@@ -1,7 +1,8 @@
 """Focused tests for deterministic partial-derivative candidate rows."""
+
+import json
 from collections import Counter
 from fractions import Fraction
-import json
 
 from evals.learning_loop.partials_questions import (
     FORM_IDS,
@@ -9,7 +10,6 @@ from evals.learning_loop.partials_questions import (
     _case_parameters,
     generate,
 )
-
 
 # Twenty seed/slot/key triples pin every row slot at least once.
 PINNED_SEED_KEYS: tuple[tuple[int, int, int], ...] = (
@@ -61,8 +61,7 @@ def _finite_difference_key(form: str, p: dict[str, int]) -> Fraction:
     x, y = p["x0"], p["y0"]
     if form in ("hold_fixed_point", "marginal_change"):
         return Fraction(
-            _independent_polynomial_value(p, x + 1, y)
-            - _independent_polynomial_value(p, x - 1, y),
+            _independent_polynomial_value(p, x + 1, y) - _independent_polynomial_value(p, x - 1, y),
             2,
         )
     return Fraction(
@@ -84,9 +83,7 @@ def test_candidate_shape_forms_tags_and_source_metadata():
     assert len(rows) == 12
     assert len({row["id"] for row in rows}) == 12
     assert len({row["form_id"] for row in rows}) == 12
-    assert Counter(row["reasoning_form"] for row in rows) == Counter(
-        {form: 4 for form in FORM_IDS}
-    )
+    assert Counter(row["reasoning_form"] for row in rows) == Counter({form: 4 for form in FORM_IDS})
     assert all(row["generator_version"] == GENERATOR_VERSION for row in rows)
 
     for row in rows:
@@ -105,11 +102,7 @@ def test_candidate_shape_forms_tags_and_source_metadata():
         assert len(row["distractor_reasons"]) == 4
         answer_index = "ABCD".index(row["answer"])
         assert row["distractor_reasons"][answer_index] == ""
-        assert all(
-            reason
-            for index, reason in enumerate(row["distractor_reasons"])
-            if index != answer_index
-        )
+        assert all(reason for index, reason in enumerate(row["distractor_reasons"]) if index != answer_index)
         assert row["checked_by"] == "exact_centered_finite_difference"
 
     assert all("holding $y$ fixed" in row["question_text"] for row in rows[:4])

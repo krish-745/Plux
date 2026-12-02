@@ -56,7 +56,7 @@ _TRANSITIONS = {
 
 
 def _rng(form: str, seed: int, stream: str) -> random.Random:
-    tag = f"{FAMILY}.{form}@{VERSION}#{seed}/{stream}".encode("utf-8")
+    tag = f"{FAMILY}.{form}@{VERSION}#{seed}/{stream}".encode()
     return random.Random(int.from_bytes(hashlib.sha256(tag).digest(), "big"))
 
 
@@ -97,9 +97,7 @@ def _check_program_case(case: dict, conclusion: str) -> bool:
     """Independently check process identity and per-process state distinction."""
     records_are_distinct = case["pid_a"] != case["pid_b"]
     code_is_shared = case["program_a"] == case["program_b"]
-    execution_records_differ = (
-        case["pc_a"] != case["pc_b"] or case["state_a"] != case["state_b"]
-    )
+    execution_records_differ = case["pc_a"] != case["pc_b"] or case["state_a"] != case["state_b"]
     return (
         conclusion == "distinct_processes_same_program"
         and records_are_distinct
@@ -259,10 +257,7 @@ def _check_progress(case: dict, claimed: tuple[int, str, int, str]) -> bool:
 
 def _snapshot_text(pid_a: str, pid_b: str, snapshot: tuple[int, str, int, str]) -> str:
     pc_a, state_a, pc_b, state_b = snapshot
-    return (
-        f"{pid_a}: next instruction {pc_a}, {state_a}; "
-        f"{pid_b}: next instruction {pc_b}, {state_b}."
-    )
+    return f"{pid_a}: next instruction {pc_a}, {state_a}; {pid_b}: next instruction {pc_b}, {state_b}."
 
 
 def _render_options(form: str, seed: int, options: list[tuple[str, str, str]], key: str) -> dict:
@@ -437,10 +432,7 @@ def _progress_item(seed: int) -> dict:
     ]
     options = [("saved_snapshot", snapshot, "")]
     options.extend(wrongs)
-    rendered = [
-        (key, _snapshot_text(pid_a, pid_b, value), reason)
-        for key, value, reason in options
-    ]
+    rendered = [(key, _snapshot_text(pid_a, pid_b, value), reason) for key, value, reason in options]
     item = _base_item(
         form,
         seed,
@@ -473,11 +465,7 @@ def generate(seed: int = 0) -> list[dict]:
     if not isinstance(seed, int) or isinstance(seed, bool):
         raise TypeError("seed must be an integer")
     return sorted(
-        (
-            candidate(form, seed + offset)
-            for form in FORMS
-            for offset in EXPORT_OFFSETS
-        ),
+        (candidate(form, seed + offset) for form in FORMS for offset in EXPORT_OFFSETS),
         key=lambda item: item["id"],
     )
 

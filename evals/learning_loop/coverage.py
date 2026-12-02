@@ -10,7 +10,7 @@ def audit_coverage(world, minimum_quiz_pool: int = 3) -> dict:
     with db.cursor() as cur:
         cur.execute(
             "SELECT id, source FROM kg_questions WHERE kind = 'question' "
-            "AND trust = ANY(%s) AND NOT needs_figure",
+            "AND trust = ANY(%s) AND NOT needs_figure AND bank_version = (SELECT max(version) FROM bank_releases)",
             (sorted(PROOF_TRUST),),
         )
         trusted = {row["id"]: row["source"] for row in cur.fetchall()}

@@ -57,10 +57,7 @@ def test_versioned_seed_serializes_to_identical_bytes():
     assert jsonl_bytes(0) == jsonl_bytes(0)
     assert jsonl_bytes(0) != jsonl_bytes(1)
     assert jsonl_bytes(0).endswith(b"\n")
-    assert all(
-        json.loads(line)
-        for line in jsonl_bytes(0).decode("utf-8").splitlines()
-    )
+    assert all(json.loads(line) for line in jsonl_bytes(0).decode("utf-8").splitlines())
 
 
 def test_independent_solve_checks_cover_one_thousand_cases_per_form():
@@ -81,9 +78,7 @@ def test_independent_solve_checks_cover_one_thousand_cases_per_form():
         progress = _progress_case(seed)
         snapshot = _simulate_progress(progress)
         assert _check_progress(progress, snapshot)
-        assert _key_text(candidate(FORMS[2], seed)) == _snapshot_text(
-            progress["pid_a"], progress["pid_b"], snapshot
-        )
+        assert _key_text(candidate(FORMS[2], seed)) == _snapshot_text(progress["pid_a"], progress["pid_b"], snapshot)
 
 
 def test_candidates_reject_unknown_forms_and_non_integer_seeds():
@@ -127,7 +122,4 @@ def test_twenty_pinned_seed_keys():
         ("per_process_progress", 5): "A",
     }
     assert len(pinned) == 20
-    assert {
-        key: candidate(*key)["answer"]
-        for key in pinned
-    } == pinned
+    assert {key: candidate(*key)["answer"] for key in pinned} == pinned

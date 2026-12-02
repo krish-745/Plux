@@ -8,8 +8,7 @@ from evals.learning_loop.separable_questions import FORM_ORDER, SLOTS, generate,
 
 def _encoded(items):
     return "".join(
-        json.dumps(item, ensure_ascii=False, sort_keys=True) + "\n"
-        for item in sorted(items, key=lambda row: row["id"])
+        json.dumps(item, ensure_ascii=False, sort_keys=True) + "\n" for item in sorted(items, key=lambda row: row["id"])
     ).encode("utf-8")
 
 
@@ -102,7 +101,10 @@ def _independently_check(draft):
     else:
         lower, upper = params["lower"], params["upper"]
         assert lower < upper
-        rhs = lambda c: (c - lower) * (upper - c)
+
+        def rhs(c):
+            return (c - lower) * (upper - c)
+
         assert rhs(lower) == rhs(upper) == 0
         assert {c for c in (lower, upper) if rhs(c) == 0} == {lower, upper}
         assert draft.key == "both_equilibria"

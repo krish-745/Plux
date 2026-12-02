@@ -8,11 +8,11 @@ The exact cross-check uses centered finite differences. For a polynomial of
 degree at most two in each variable, (f(x+1)-f(x-1))/2 equals f_x, and
 the four-corner difference divided by four equals f_xy.
 """
+
 from __future__ import annotations
 
 from fractions import Fraction
 from hashlib import sha256
-
 
 GENERATOR_VERSION = 1
 FAMILY = "partials_questions"
@@ -66,14 +66,7 @@ def _case_parameters(seed: int, slot: int) -> dict[str, int]:
 
 
 def _poly_value(p: dict[str, int], x: int, y: int) -> int:
-    return (
-        p["a"] * x * x
-        + p["b"] * x * y
-        + p["c"] * y * y
-        + p["d"] * x
-        + p["e"] * y
-        + p["k"]
-    )
+    return p["a"] * x * x + p["b"] * x * y + p["c"] * y * y + p["d"] * x + p["e"] * y + p["k"]
 
 
 def _solve(form: str, p: dict[str, int]) -> Fraction:
