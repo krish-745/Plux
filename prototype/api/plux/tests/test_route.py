@@ -55,3 +55,26 @@ def test_mounted_on_the_base_app():
     from prototype.api.main import app
     paths = set(app.openapi()["paths"])  # FastAPI 0.165 mounts included routers lazily, so app.routes can't tell
     assert "/api/plux/turn" in paths and "/api/professor/turn" in paths
+
+
+def test_role_play_over_the_route_streams_its_state_and_ends_on_end(monkeypatch):
+    from prototype.api.plux import lanes, modality, roleplay
+    monkeypatch.setenv(lanes.FLAG, "1")
+    monkeypatch.setattr(roleplay, "STORE", roleplay.Store())
+    c = _client(monkeypatch)
+    sid = modality.start("S001", "GOAL_QUANT", "M5", None, "")["session_id"]
+    page = {"modality_session": sid, "kind": "M5"}
+    ev = _events(c.post("/api/plux/turn", json={"student_id": "S001", "text": "ready", "page": page}))
+    rp = [e for e in ev if e["type"] == "roleplay"]
+    assert rp and rp[0]["status"] == "live" and rp[0]["turns_left"] == 11 and ev[-1]["lane"] == "roleplay"
+    ev = _events(c.post("/api/plux/turn", json={"student_id": "S001", "text": "", "page": page, "end": True}))
+    rp = [e for e in ev if e["type"] == "roleplay"][0]
+    assert rp["status"] == "ended" and rp["end_reason"] == "student" and rp["grade"]["call_type"] == "grade_open"
+
+
+def test_the_route_reads_a_null_goal_as_the_talk_front_door(monkeypatch):
+    from prototype.api.plux import lanes
+    monkeypatch.setenv(lanes.FLAG, "1")
+    ev = _events(_client(monkeypatch).post("/api/plux/turn", json={
+        "student_id": "S001", "text": "no idea what I want", "page": {"screen": "today", "goal": None}}))
+    assert ev[-1]["lane"] == "talk"

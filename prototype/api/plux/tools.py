@@ -10,7 +10,7 @@ from typing import Any
 
 from prototype.api import memory  # the base's memory rules (N2): types, the gate
 
-from . import kgdata
+from . import kgdata, lanes, modality, switch
 from .ledger import recall as recall_memories
 
 ERRORS = ("not_found", "blocked", "unsupported", "gated", "timeout", "refused")
@@ -125,6 +125,8 @@ class Ctx:
     untrusted: bool
     page: dict
     memories: list[dict]                       # the student's active memories (ledger), read-only here
+    text: str = ""                             # the student's words this turn: MOD-12 reads "asked by name" here
+    goal: str | None = None                    # the student's goal id, when the page or profile gives it
     staged: list[dict] = field(default_factory=list)
     shows: list[dict] = field(default_factory=list)
     cites: list[str] = field(default_factory=list)
@@ -157,8 +159,19 @@ def _propose_change(a: dict, c: Ctx) -> dict:
     card = (a["args"] or {}).get("card")
     if card and not kgdata.known(card):
         return error("not_found", what="card", id=card)
+    cost = None
+    if a["kind"] == "change_goal" and lanes.phase_l():  # YAP-02: the student sees the cost before deciding
+        to = (a["args"] or {}).get("goal")
+        if not to:
+            return error("blocked", rule_text="change_goal needs args.goal", nearest=None)
+        cost = switch.from_world(c.student_id, c.goal, to)
+        if cost is None:
+            return error("not_found", what="goal", id=to)
     w = _stage(c, "change", "proposed", change=a["kind"], args=a["args"], why=a["why"])
-    return {"change_id": f"chg-{len(c.staged)}", "status": w["status"]}
+    out = {"change_id": f"chg-{len(c.staged)}", "status": w["status"]}
+    if cost is not None:  # a goal change is tier 3: only the student makes it, in the app (v0.2 TIER-3)
+        out.update(tier=3, cost=cost)
+    return out
 
 
 def _start_check(a: dict, c: Ctx) -> dict:
@@ -229,6 +242,13 @@ def _ask_choice(a: dict, c: Ctx) -> dict:
 def _start_modality(a: dict, c: Ctx) -> dict:
     if a["card"] and not kgdata.known(a["card"]):
         return error("not_found", what="card", id=a["card"])
+    if lanes.phase_l():  # MOD-11 and MOD-12 decide; a role play gets a code-picked brief (04c §2)
+        r = modality.start(c.student_id, c.goal, a["kind"], a["card"], c.text)
+        if "session_id" in r:
+            _stage(c, "session", "pending", modality=a["kind"], card=a["card"], session_id=r["session_id"],
+                   brief_id=r["brief_id"])
+            c.shows.append({"kind": "modality", "data": r})  # a card the student taps to start
+        return r
     _stage(c, "session", "started", modality=a["kind"], card=a["card"])
     return {"session": {"kind": a["kind"], "card": a["card"]}}
 

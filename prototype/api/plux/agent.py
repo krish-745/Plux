@@ -14,7 +14,7 @@ from typing import Any, Callable
 
 from prototype.api import memory  # the base's memory index (N2)
 
-from . import calls, claims, guard, lanes, persona, prompt, tools
+from . import calls, claims, guard, lanes, persona, prompt, roleplay, tools
 from .ledger import DEFAULT, MemoryLedger
 
 SENTENCE = re.compile(r"(?<=[.?!])\s+")
@@ -49,6 +49,7 @@ class TurnOut:
     resume_beat: str | None = None
     guard: str | None = None
     persona_sha: str = ""
+    roleplay: dict | None = None                          # the session's state; `grade` once it has ended
     ms: int = 0
 
 
@@ -73,22 +74,40 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
     page = ctx.get("page") or {}
     lane = lanes.choose(ctx, inp.text, inp.lane)
     untrusted = bool(inp.untrusted_text)
-    offered = sorted(lanes.offered(lane, untrusted))
+    offered = sorted(lanes.offered(lane, untrusted, has_goal=lanes.has_goal(ctx)))
     out = TurnOut(turn_id=uuid.uuid4().hex[:12], lane=lane, offered=offered, persona_sha=persona.load().sha)
     if lane == "side":
         out.resume_beat = page.get("beat")
 
+    session = None
+    if lane == "roleplay":
+        session = roleplay.STORE.get(page.get("modality_session"), inp.student_id)
+        early = _roleplay_gate(session, ctx, inp.text, out)
+        if early:
+            out.ms = int((time.monotonic() - started) * 1000)
+            return out
+
     hit = guard.check(f"{inp.text} {inp.untrusted_text or ''}")
     if hit:
         out.guard, out.sentences = hit[0], [hit[1]]
+        if session and hit[0] in ("abuse", "distress"):  # PLX-02: abuse ends the role play with the fixed line
+            grade = roleplay.STORE.end(session, hit[0])
+            out.roleplay = {**session.public(), "grade": grade}
         out.ms = int((time.monotonic() - started) * 1000)
         return out
 
     mems = ledger.memories(inp.student_id)
-    tc = tools.Ctx(inp.student_id, lane, untrusted, page, mems)
+    tc = tools.Ctx(inp.student_id, lane, untrusted, page, mems, text=inp.text, goal=ctx.get("goal") or page.get("goal"))
     text = re.sub(r"^\s*/btw\s*", "", inp.text, flags=re.I)
     index = "\n".join(memory.index(mems))
-    messages = [{"role": "system", "content": prompt.system_prompt(lane)},
+    brief = None
+    if session:
+        session.student_turns += 1
+        session.transcript.append({"who": "student", "text": inp.text})
+        brief = roleplay.brief_block(session.brief_id)
+        ctx = {**ctx, "history": [f"{'Student' if t['who'] == 'student' else 'You'}: {t['text']}"
+                                  for t in session.transcript[:-1]]}
+    messages = [{"role": "system", "content": prompt.system_prompt(lane, brief)},
                 {"role": "user", "content": prompt.user_block(text, ctx, index, inp.untrusted_text, lane)}]
     model = model if model is not None else _default_model(lane)
     reply, failed, retries, results = None, False, 0, []
@@ -135,6 +154,8 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         out.sentences = [_fallback_line(lane, page)]
     else:
         vctx = {"tool_results": results, "student_text": inp.text}
+        if session:  # in role play, numbers may come from the seeded brief or anything said in the session
+            vctx["student_text"] = " ".join([brief or "", *(t["text"] for t in session.transcript)])
         for s in (x.strip() for x in SENTENCE.split(reply) if x.strip()):
             if LEAK.search(s):
                 out.blocked.append({"validator": "leak", "sentence": s})
@@ -148,8 +169,42 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
             out.sentences = [NO_NOTES if lane == "side" else _fallback_line(lane, page)]
         out.writes = ledger.commit(tc.staged)
         out.shows, out.cites = tc.shows, tc.cites
+    if session:
+        if not out.fallback_used:
+            session.transcript.append({"who": "character", "text": " ".join(out.sentences)})
+        else:  # a failed turn doesn't use up one of the student's turns
+            session.student_turns -= 1
+            session.transcript.pop()
+        out.roleplay = session.public()
+        if session.student_turns >= roleplay.MAX_TURNS:
+            out.sentences.append(roleplay.CLOSE["turns"])
+            grade = roleplay.STORE.end(session, "turns")
+            out.roleplay = {**session.public(), "grade": grade}
     out.ms = int((time.monotonic() - started) * 1000)
     return out
+
+
+END_WORDS = {"/end", "end", "end it", "stop the role play", "end the role play"}
+
+
+def _roleplay_gate(session, ctx: dict, text: str, out: TurnOut) -> bool:
+    """True when code answers this role-play turn itself: no session, already ended, End tapped, or out of time."""
+    if session is None or session.status == "ended":
+        out.sentences = [roleplay.ENDED]
+        return True
+    if session.status == "pending":  # the student tapped the card: the clock starts now
+        session.status, session.started_at = "live", roleplay.STORE.clock()
+    reason = None
+    if ctx.get("end") or text.strip().lower().rstrip(".!") in END_WORDS:
+        reason = "student"
+    elif roleplay.over_time(session):
+        reason = "time"
+    if reason:
+        grade = roleplay.STORE.end(session, reason)
+        out.sentences = [roleplay.CLOSE[reason]]
+        out.roleplay = {**session.public(), "grade": grade}
+        return True
+    return False
 
 
 def _default_model(lane: str):

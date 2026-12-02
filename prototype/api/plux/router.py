@@ -21,15 +21,18 @@ class TurnBody(BaseModel):
     session_id: str | None = None
     lane: Literal["main", "side"] | None = None
     page: dict = Field(default_factory=dict)
+    end: bool = False   # the role play's End button (T172; ignored outside a role play)
 
 
-def _ev(kind: str, **data) -> str:
-    return f"data: {json.dumps({'type': kind, **data}, ensure_ascii=False)}\n\n"
+def _ev(type_: str, **data) -> str:
+    return f"data: {json.dumps({'type': type_, **data}, ensure_ascii=False)}\n\n"
 
 
 def events(body: TurnBody) -> Iterator[str]:
     yield _ev("status", line="Thinking")
-    ctx = {"page": body.page, "btw": body.lane == "side"}
+    ctx = {"page": body.page, "btw": body.lane == "side", "end": body.end}
+    if "goal" in body.page:  # null means "no goal yet": the talk lane's front door (YAP-01)
+        ctx["goal"] = body.page["goal"]
     try:
         out = run_turn(TurnIn(student_id=body.student_id, text=body.text, context=ctx, lane=body.lane,
                               session_id=body.session_id))
@@ -45,6 +48,8 @@ def events(body: TurnBody) -> Iterator[str]:
         yield _ev("text", delta=s + " ")
     if out.lane == "side":
         yield _ev("resume")
+    if out.roleplay:  # turns left, or how it ended and the transcript's hand-off to grade_open
+        yield _ev("roleplay", **out.roleplay)
     yield _ev("done", turn_id=out.turn_id, lane=out.lane, cites=out.cites, fallback=out.fallback_used)
 
 

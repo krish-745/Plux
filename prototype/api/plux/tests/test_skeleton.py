@@ -56,7 +56,8 @@ def test_bad_args_return_the_error_shape():
     ({"page": {"screen": "today"}, "goal": None}, "hi", "talk"),
     ({"page": {"screen": "today"}}, "hi", "main"),
 ])
-def test_code_picks_the_lane(ctx, text, want):
+def test_code_picks_the_lane(ctx, text, want, monkeypatch):
+    monkeypatch.setenv(lanes.FLAG, "1")  # talk and role play are phase L, off by default (test_lanes_l.py)
     assert lanes.choose(ctx, text) == want
 
 

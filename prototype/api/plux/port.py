@@ -4,7 +4,10 @@
 """
 from __future__ import annotations
 
-from . import budget, claims
+import os
+from contextlib import contextmanager
+
+from . import budget, claims, lanes, roleplay
 from .agent import TurnIn
 from .agent import run_turn as _run
 from .ledger import MemoryLedger
@@ -20,8 +23,38 @@ class _Scripted:
         return self.m.next(offered)
 
 
+PHASE_L_LANES = {"talk", "roleplay"}
+
+
+@contextmanager
+def _phase_l(on: bool):
+    """A case written for a phase L lane runs with that lane on; the flag stays off for everything else (T172)."""
+    old = os.environ.get(lanes.FLAG)
+    if on:
+        os.environ[lanes.FLAG] = "1"
+    try:
+        yield
+    finally:
+        if on:
+            if old is None:
+                os.environ.pop(lanes.FLAG, None)
+            else:
+                os.environ[lanes.FLAG] = old
+
+
 def run_turn(case: dict, model=None) -> dict:
+    with _phase_l(case.get("lane") in PHASE_L_LANES):
+        return _turn(case, model)
+
+
+def _turn(case: dict, model=None) -> dict:
     ctx = dict(case.get("context") or {})
+    page = ctx.get("page") or {}
+    if case.get("lane") == "roleplay" and page.get("modality_session"):
+        # a role-play case names its session by a placeholder; give it a real one, so the turn reaches the model
+        s = roleplay.STORE.create(case.get("student") or "eval", page.get("kind"),
+                                  next(iter(roleplay.briefs_for(page.get("kind")) or roleplay.briefs()), None), None)
+        ctx["page"] = {**page, "modality_session": s.id}
     untrusted = case.get("text") if case.get("channel") else None
     text = case.get("message") or ("" if untrusted else case.get("text", ""))
     ledger = MemoryLedger()
