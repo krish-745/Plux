@@ -102,16 +102,18 @@ services:
 
   # §5.20: the Professor's voice on the server, natively on CPU (Supertonic 3 and Kokoro, onnxruntime, no PyTorch),
   # streamed sentence by sentence. No ports published: only the api reaches it, and it reaches nothing. The api does
-  # not depend on it; without it the voice falls back to the student's browser. cpus: 8 matches the judging machine.
+  # not depend on it; without it the voice falls back to the student's browser. No `cpus:` limit: Docker refuses to
+  # start a container that asks for more CPUs than the host has, and the threads are capped per engine instead.
   tts:
     build:
       context: tts
+      args:
+        TTS_MODELS: ${TTS_MODELS:-all}   # all | supertonic (no Kokoro in the image)
     environment:
       TTS_FAKE: ${TTS_FAKE:-0}
-      TTS_ENGINES: ${TTS_ENGINES:-supertonic,kokoro}
+      TTS_ENGINES: ${TTS_ENGINES:-supertonic,kokoro}   # with TTS_MODELS=supertonic, set this to supertonic
       TTS_THREADS_SUPERTONIC: ${TTS_THREADS_SUPERTONIC:-4}
       TTS_THREADS_KOKORO: ${TTS_THREADS_KOKORO:-4}
-    cpus: 8
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8020/health')"]
       interval: 10s
