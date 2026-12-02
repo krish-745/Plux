@@ -491,6 +491,7 @@ We took all three. We did **not** take its speech input, Chrome's `SpeechRecogni
 
 - **Gaps** (`e2e/voice-gaps.mjs`): the longest silence inside a spoken reply is 53 ms, against a 300 ms bar. Before the fetch-ahead fix, it was 0.5–0.8 s.
   - The script now reports the wait between the reflex line and the reply on its own line (3.2–3.4 s, the model writing) and doesn't hold it to the bar.
+- **Parakeet, re-timed** (CPU-only Chrome, after the voice moved off the browser): 0.37–0.76 s for a 3 s question and 3.2–3.9 s for the 26 s clip (RTF 0.12–0.25). The first load takes 8.8 s.
 - **Reflex line:** p50 66 ms.
 - **Egress:** 0 requests to other hosts. The `tts` container's `egress_check.py` shows no connections.
 
