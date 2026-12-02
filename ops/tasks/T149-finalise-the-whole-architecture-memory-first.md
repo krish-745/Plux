@@ -71,3 +71,7 @@ updated: 2026-12-02
 - A fresh reader can find each PRD v2 feature's home in ARCHITECTURE (checked against [T161](T161-feature-contract-feed.md)'s feed).
 
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+## Notes
+
+- 2026-12-03 tech-3 (from T108, Plux on the base, branch `wbs/3.6-plux-on-base`): three things for the register. (1) A6: 04g names the side call `side`; the base registry names it `side_question`. Plux uses `side_question` so the door accepts it. Pick one and have the PRD or the registry follow. (2) M4 and M8: 04h's `memory.TYPES` is 8 types; the base's `prototype/api/memory.py` has 4, so Plux's `remember` offers only those 4 until you decide. No eval case needs the other 4 yet. (3) `prototype/api/tests/test_egress.py` fails on the untouched base (`a25d2c3f`), along with 16 other tests in the engine and levers files. Same list with and without the Plux branch.

@@ -2,14 +2,14 @@
 id: T108
 type: task
 owner: tech-3
-status: open
+status: done
 stream: 3
 approver: tech-lead
 plan: [B-2a.1]
 replaces: [T050]
 links: [T150]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T108: Port the Plux skeleton onto the base
 
@@ -31,3 +31,10 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/3.6-plux-on-base`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T050 (kept for history, marked superseded).
+
+## Notes
+
+- 2026-12-03 tech-3: done on `wbs/3.6-plux-on-base` (pushed, not merged; the merge waits for the tech lead's window). `POST /api/plux/turn` answers in fake mode on the full app, and the Professor route still answers. `python -m evals.plux` code tier runs with no env vars: 7 pass, 2 live only, 1 fail (memory_context 0 of 3, same on the old skeleton; it needs history blocks, B-2a.8 and B-2d.4). Plux tests 33 of 33. The base suite gives the same 17 failures with and without this branch (992 pass).
+- What changed: Plux calls the model only through the base's `ModelDoor` (no LiteLLM in `plux/`); `plux/memory.py` is gone and the base's `prototype/api/memory.py` does the rules and index; the 12 tools are 04h's list, unchanged; the 50K ceiling stays. The evals copy is 236bb452's, which is newer than `wbs/3.5-plux-evals`.
+- Drift, flagged on T149: memory has 4 types on the base, 04h wants 8 (T149 M4, M8); the side call is `side` in 04g and `side_question` in the base registry (Plux uses the base name).
+- Not done: `entire trail link` failed (this login can't see the project's trails).
