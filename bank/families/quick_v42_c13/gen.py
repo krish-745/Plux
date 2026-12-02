@@ -1,5 +1,6 @@
 """Numeric quick checks for finite ER, hashing, error-detection and number-theory cases."""
 from itertools import product
+from math import gcd
 
 from bank.common import PARTS, write_items
 
@@ -8,14 +9,11 @@ FAMILY = "quick_v42_c13"
 def build(unit, variant):
     if unit == "equivalence_relations":
         n = 3 + variant
-        # Equality of residues mod d is an equivalence relation exactly when d divides n.
         d = (1, 2, 3)[variant]
-        key = n // d if n % d == 0 else 0
-        checked = sum(1 for i in range(n) if len({j for j in range(n) if i % d == j % d}) == (n // d if n % d == 0 else (n + d - 1) // d))
-        stem = f"On {{0,...,{n-1}}}, relate x and y when x and y have the same remainder modulo {d}. If this relation is an equivalence relation, how many equivalence classes does it have? Use ordinary integer remainders."
-        solution = f"The residue classes are formed by the remainders 0 through {min(d-1,n-1)}; since n={n} and d={d}, the actual nonempty classes are counted by enumerating residues, giving {key}." if key else f"Because {d} does not divide {n}, the last residue class is shorter; enumerating the nonempty residue classes gives {min(d,n)}."
-        key = len({i % d for i in range(n)})
+        key = min(n, d)
         checked = len({i % d for i in range(n)})
+        stem = f"On {{0,...,{n-1}}}, relate x and y when x and y have the same remainder modulo {d}. How many equivalence classes does this relation have?"
+        solution = f"Each attained remainder defines one class. The remainders 0 through {key - 1} occur, giving {key} classes."
         hint = ("Group elements by their remainders.", "List the distinct remainders attained by the domain.")
     elif unit == "er_entities_attributes":
         entities = 4 + variant
@@ -69,12 +67,13 @@ def build(unit, variant):
     else:
         a, modulus, n = ((2, 7, 6), (3, 8, 4), (2, 9, 6))[variant]
         stem = f"Compute {a}^{n} mod {modulus}. Here gcd({a}, {modulus}) = 1; use Fermat's or Euler's theorem and give the least nonnegative remainder."
-        # Fermat/Euler style residue by modular multiplication.
-        key = pow(a, n, modulus)
+        totient = sum(gcd(r, modulus) == 1 for r in range(1, modulus))
+        reduced = n % totient
+        key = pow(a, reduced, modulus)
         checked = 1
         for _ in range(n):
             checked = checked * a % modulus
-        solution = f"For modulus {modulus}, Euler reduction gives exponent {n}; repeated modular multiplication yields {a}^{n} mod {modulus} = {key}."
+        solution = f"Since gcd({a}, {modulus}) = 1 and φ({modulus}) = {totient}, Euler's theorem reduces the exponent from {n} to {reduced}. Thus the remainder is {key}."
         hint = ("Check that the base and modulus are coprime.", "Reduce the exponent using the relevant totient, then multiply modulo the modulus.")
         unit = "fermat_euler"
     return {"unit": unit, "stem": stem, "answer": key, "checked": checked, "solution": solution, "hint": hint}

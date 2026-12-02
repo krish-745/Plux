@@ -1,6 +1,7 @@
 import json
 from collections import Counter
 from fractions import Fraction
+from pathlib import Path
 
 from bank.common import check_item
 from bank.families.quick_v42_c13.gen import FAMILY, UNITS, build, generate
@@ -36,3 +37,9 @@ def test_input_units_are_all_covered():
         units = {row["unit"] for row in json.load(source)}
     assert units == set(UNITS)
     assert FAMILY == "quick_v42_c13"
+
+
+def test_committed_output_matches_generator():
+    path = Path(__file__).with_name("out") / f"{FAMILY}.jsonl"
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    assert rows == sorted(generate(), key=lambda item: item["id"])
