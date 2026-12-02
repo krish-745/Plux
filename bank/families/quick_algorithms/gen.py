@@ -57,7 +57,9 @@ def fenwick_cell(rng, level):
     n = 8 + 4 * level
     initial = rng.sample(range(1, 18), n)
     cell = rng.choice([i for i in range(2, n + 1, 2) if i & (i - 1)])
-    width = cell & -cell
+    width = 1
+    while cell % (2 * width) == 0:
+        width *= 2
     position = rng.randrange(cell - width + 1, cell + 1)
     outside = rng.randrange(1, cell - width + 1)
     updates = [(position, rng.randrange(2, 12)), (outside, rng.randrange(2, 12))]

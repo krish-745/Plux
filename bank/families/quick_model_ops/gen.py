@@ -427,10 +427,18 @@ def arima(rng, level, *, alternate=False):
     phi = F(rng.randrange(1, 4), 4)
     difference = xs[-1] - xs[-2]
     steps = 2 + level if alternate else 1
-    # Companion-state evolution in the level basis, using integer numerator weights.
-    old, latest = map(F, xs[-2:])
-    for _ in range(steps):
-        old, latest = latest, ((phi.denominator + phi.numerator) * latest - phi.numerator * old) / phi.denominator
+    # An exact finite mixture: at each step the current change persists with
+    # probability phi, or becomes zero and stays there for the rest of the path.
+    def replay(tickets):
+        value, change = xs[-1], difference
+        for ticket in tickets:
+            if ticket >= phi.numerator:
+                change = 0
+            value += change
+        return value
+
+    paths = product(range(phi.denominator), repeat=steps)
+    checked = F(sum(map(replay, paths)), phi.denominator ** steps)
     a = xs[-1] + sum(phi ** i * difference for i in range(1, steps + 1))
     question = ("What is the forecasted change from the last observed value to the end of the forecast horizon?"
                 if alternate else "What level does the forecast give on the original scale?")
@@ -438,8 +446,8 @@ def arima(rng, level, *, alternate=False):
                 f"{phi}, with a {steps}-step forecast horizon. {question}",
                 f"The last difference is {difference}. Generate forecast differences through the horizon using {phi} "
                 "and sum them. Add this change to the last level only if asked for the forecast level.",
-                a - xs[-1] if alternate else a, latest - xs[-1] if alternate else latest,
-                "geometric differenced forecast + repeated level-state evolution", "The AR process is on changes in the series.",
+                a - xs[-1] if alternate else a, checked - xs[-1] if alternate else checked,
+                "geometric differenced forecast + exhaustive finite-mixture paths", "The AR process is on changes in the series.",
                 "Take the final first difference, apply the AR coefficient, then undo differencing from the last observed level.")
 
 
