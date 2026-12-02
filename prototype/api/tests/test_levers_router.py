@@ -13,6 +13,7 @@ from evals.adobe import receipt
 from experiments.prototype_1_3 import transcript_rules as tr, verify
 from prototype.api import admin, db
 from prototype.api.engine import world
+from prototype.api.engine2.levers_router import STRONG_EVIDENCE
 
 SID = "S014"  # registered courses: CSX10 and CSX21. Only CSX21 depends on CEX01.
 PRE = "CEX01"
@@ -245,10 +246,85 @@ def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkey
 def test_credits_lever_needs_the_rule_rows(client, record_property) -> None:
     w = world()
     before = (w.profile(SID), w.latest(SID))
-    body = _missing_credit_source(client)
-    assert _missing_credit_source(client) == body
+    response = client.post(f"/api/engine2/{SID}/levers/credits", json={"value": 2, "elective_slots": 0})
+    body = response.json()
+    if response.status_code == 503 and body.get("detail", {}).get("blocked_by") == "missing_source":
+        assert body["error"] == "blocked" and set(body) == {"error", "detail"}
+        assert "T033" in body["detail"]["rule_text"] and body["detail"]["nearest"] is None
+        assert _missing_credit_source(client) == body
+        assert (w.profile(SID), w.latest(SID)) == before
+        record_property(
+            "adobe_2",
+            receipt(before, body, body["detail"]["rule_text"], blocked_by="missing_source"),
+        )
+        return
+    assert response.status_code == 200, response.text
+    assert body["ok"] and body["plan"]
+    violations = verify.verify_plan(body["plan"], w.profile(SID), w.kg, w.states(SID), w.buddy.rules)
+    assert violations == []
+    assert client.post(f"/api/engine2/{SID}/levers/credits", json={"value": 2, "elective_slots": 0}).json() == body
     assert (w.profile(SID), w.latest(SID)) == before
-    record_property("adobe_2", receipt(before, body, body["detail"]["rule_text"]))
+    record_property("adobe_2", receipt(before, body, body["card"], verifier_violations=violations))
+
+
+def test_cgpa_lever_probe(client, record_property) -> None:
+    w = world()
+    before = (w.profile(SID), w.latest(SID))
+    response = client.post(f"/api/engine2/{SID}/levers/cgpa", json={"value": 7.5})
+    body = response.json()
+    assert (w.profile(SID), w.latest(SID)) == before
+    if response.status_code == 404:
+        detail = body.get("detail", "unknown lever cgpa")
+        reason = f"NOT_BUILT: no CGPA lever ({detail}); also awaits T121/T033 CGPA rules."
+        record_property("adobe_3", receipt(before, body, reason, blocked_by="not_built"))
+        return
+    if response.status_code == 503 and body.get("detail", {}).get("blocked_by") == "missing_source":
+        assert body["error"] == "blocked" and set(body) == {"error", "detail"}
+        assert body["detail"]["nearest"] is None
+        record_property(
+            "adobe_3",
+            receipt(before, body, body["detail"]["rule_text"], blocked_by="missing_source"),
+        )
+        return
+    assert response.status_code == 200, response.text
+    assert body["ok"] and body["plan"]
+    violations = verify.verify_plan(body["plan"], w.profile(SID), w.kg, w.states(SID), w.buddy.rules)
+    assert violations == []
+    assert client.post(f"/api/engine2/{SID}/levers/cgpa", json={"value": 7.5}).json() == body
+    assert (w.profile(SID), w.latest(SID)) == before
+    record_property("adobe_3", receipt(before, body, body["card"], verifier_violations=violations))
+
+
+def test_stronger_evidence_differs_from_single_score_edit(client, record_property) -> None:
+    assert client.post("/api/admin/reset").status_code == 200
+    w = world()
+    before = w.latest(SID)
+    micro = before[1]["week"]["blocks"][0]["micro"]
+    path = f"/api/engine2/{SID}/levers/skill_score"
+    single_resp = client.post(path, json={"skill": micro, "value": 0.95})
+    strong_resp = client.post(path, json={"skill": micro, "value": 0.95, "source": "stronger evidence"})
+    assert single_resp.status_code == strong_resp.status_code == 200
+    single, strong = single_resp.json(), strong_resp.json()
+    assert f"score 0.95 for skill {micro}" in single["card"]
+    assert f"score 0.95 for skill {micro}, {STRONG_EVIDENCE} answers" in strong["card"]
+    assert w.latest(SID) == before
+    if strong["plan"] == single["plan"] and strong["changes"] == single["changes"]:
+        reason = (
+            f"Under {w.preset}, stronger evidence ({STRONG_EVIDENCE} answers via skill_score lever) "
+            "produced the same plan and diff as a single score edit."
+        )
+        record_property(
+            "adobe_6",
+            receipt(before, (single["plan"], strong["plan"]), reason, blocked_by="preset_cannot_express"),
+        )
+        return
+    assert client.post(path, json={"skill": micro, "value": 0.95, "source": "stronger evidence"}).json() == strong
+    violations = verify.verify_plan(strong["plan"], w.profile(SID), w.kg, w.states(SID), w.buddy.rules)
+    assert violations == []
+    record_property(
+        "adobe_6",
+        receipt(before, (single["plan"], strong["plan"]), strong["card"], verifier_violations=violations),
+    )
 
 
 def test_errors_and_the_plan_route(client) -> None:

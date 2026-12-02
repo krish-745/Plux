@@ -26,13 +26,13 @@ CASES = {
     ),
     2: (
         "Reduce credits or elective slots",
-        (),  # Case 8 exercises the missing-source response while case 2 awaits the verified rows.
-        "T121 must load the verified T033 programme credit and elective-slot rules.",
+        (LEVERS + "::test_credits_lever_needs_the_rule_rows",),
+        None,
     ),
     3: (
         "Change CGPA eligibility",
-        (),
-        "T121 must load the verified T033 threshold, comparator, applicability and effective term.",
+        (LEVERS + "::test_cgpa_lever_probe",),
+        None,
     ),
     4: (
         "Change a course offering",
@@ -46,7 +46,7 @@ CASES = {
     ),
     6: (
         "Enter stronger assessment evidence",
-        SCORE_CHECKS,
+        SCORE_CHECKS + (LEVERS + "::test_stronger_evidence_differs_from_single_score_edit",),
         None,
     ),
     7: (
@@ -100,10 +100,13 @@ class Reports:
         failures = [node for node in nodes if any(report.failed for report in self.tests.get(node, ()))]
         missing = [node for node in nodes if node not in self.tests]
         skips = [report.longrepr[-1] for report in reports if report.skipped]
+        blocked_probes = [item["reason"] for item in evidence if item.get("blocked_by")]
         if failures or missing:
             status, reason = "fail", "Assertions failed or did not run. See pytest output."
         elif skips:
             status, reason = "blocked", " ".join(dict.fromkeys(skips))
+        elif blocked_probes:
+            status, reason = "blocked", " ".join(dict.fromkeys(blocked_probes))
         elif dependency:
             status, reason = "blocked", dependency
         elif not evidence:
@@ -133,7 +136,6 @@ def main(argv=None):
     os.environ.update(
         P1_TEST_DB=test_db,
         P1_STUDENTS="S014,S026",
-        P1_PRESET="d019",
         P1_KG_FROM_PG="1",
         ENGINE2_SHADOW="0",
         LLM_FAKE="1",
@@ -145,9 +147,12 @@ def main(argv=None):
         PYTEST_ADDOPTS="",
         PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
     )
+    os.chdir(Path(__file__).resolve().parents[1])
+    from prototype.api.config import get_p1_settings
+
+    os.environ["P1_PRESET"] = get_p1_settings().preset
     import pytest
 
-    os.chdir(Path(__file__).resolve().parents[1])
     reports = Reports()
     nodes = dict.fromkeys(node for _, case_nodes, _ in CASES.values() for node in case_nodes)
     with redirect_stdout(sys.stderr):
