@@ -51,6 +51,10 @@ def test_every_call_type_egress(monkeypatch, tmp_path, mode):
     from app import tracing
     from prototype.api import course_changes, llm
 
+    monkeypatch.setattr(tracing, "_client", None)  # no cached tracing state from an earlier test
+    monkeypatch.setattr(tracing, "_span_exporter", None)
+    monkeypatch.setattr(tracing, "_state", {"checked": False, "on": False, "why": ""})
+
     chat_calls, embed_calls = [], []
 
     def fake_completion(**kw):
@@ -103,18 +107,37 @@ def test_every_call_type_egress(monkeypatch, tmp_path, mode):
         assert "langfuse" not in str(hook).lower()
 
 
+_COUNT = """
+import socket, sys, litellm
+def blocked(host, *a, **k):
+    raise RuntimeError("egress " + str(host))
+socket.getaddrinfo = blocked
+print(litellm.token_counter(model=sys.argv[1], text="hello world"))
+"""
+
+
+def _count_in_fresh_process(model):
+    """token_counter in a new process (tiktoken keeps encodings in memory) with the image's env and no cache override."""
+    import os
+    import subprocess
+    import sys
+
+    env = {k: v for k, v in os.environ.items() if k != "TIKTOKEN_CACHE_DIR"}
+    env.update(LITELLM_LOCAL_MODEL_COST_MAP="True", HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", LITELLM_TELEMETRY_GROUPS="")
+    return subprocess.run([sys.executable, "-c", _COUNT, model], capture_output=True, text=True, env=env, timeout=100)
+
+
+def test_token_counter_for_the_providers_model_fetches_nothing():
+    """04g section 4. The app does not call token_counter today (grep, 2 Dec); this guards the day it does, with the
+    default tokenizer a provider model such as openrouter/... gets."""
+    done = _count_in_fresh_process("openrouter/test-only")
+    assert done.returncode == 0 and "egress" not in done.stderr, done.stderr[-300:]
+
+
 @pytest.mark.xfail(strict=True, reason=(
-    "FOUND by T112a: token_counter on a cold cache fetches the tiktoken encoding from openaipublic.blob.core.windows.net. "
-    "The prototype image sets no TIKTOKEN_CACHE_DIR and bakes no encoding (04g section 4 asks for both). Needs: tech-3, "
-    "Dockerfile. Remove this mark when the encodings are baked in and the cache dir is set."))
-def test_token_counter_fetches_nothing_from_a_cold_cache(monkeypatch, tmp_path):
-    """04g section 4: litellm.token_counter may fetch a tiktoken encoding on first use. With an empty cache and the
-    guard on, any such fetch fails this test, which is the signal to bake the encodings into the image."""
-    from prototype.api import config  # noqa: F401
-
-    monkeypatch.setenv("TIKTOKEN_CACHE_DIR", str(tmp_path))
-    monkeypatch.setenv("LITELLM_TELEMETRY_GROUPS", "")
-    import litellm
-
-    with egress_guard(monkeypatch):
-        assert litellm.token_counter(model="gpt-4o", text="hello world") > 0
+    "FOUND by T112a: token_counter(model='gpt-4o') fetches the o200k_base encoding from openaipublic.blob.core.windows.net "
+    "because no encoding is bundled or baked. Narrow: only matters if the app counts tokens for an OpenAI-named model. "
+    "Remove this mark when TIKTOKEN_CACHE_DIR is set and the encoding is baked into the image."))
+def test_token_counter_for_an_openai_named_model_fetches_an_encoding():
+    done = _count_in_fresh_process("gpt-4o")
+    assert done.returncode == 0 and "egress" not in done.stderr, done.stderr[-300:]
