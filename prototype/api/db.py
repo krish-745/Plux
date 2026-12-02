@@ -116,8 +116,8 @@ P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags",
              "p1_rapid_fire", "p1_rapid_fire_done")  # T153: engine2's rapid-fire check (made on first use)
 # T153 (DECISIONS Reset-1): the rest of the reset. Every p1_/p2_ table sits in exactly one of these groups or in
 # P1_TABLES; tests/test_reset_all.py fails on a new table nobody placed.
-ADMIN_TABLES = ("p1_admin_edits", "p1_retired_questions", "p1_edit_queue")  # emptied after admin_edit.sync reverts them
-P1_KEPT = {"p1_course_changes": "emptied by course_changes.undo_all, after its sets are undone",
+ADMIN_TABLES = ("p1_admin_edits", "p1_retired_questions", "p1_edit_queue")  # emptied by reset.py once undone in kg_*
+P1_KEPT = {"p1_course_changes": "emptied by reset.py, after its sets are undone in kg_*",
            "p1_note_fts": "word index over kg_notes, re-synced by course_changes.refresh_readers"}
 P2_TABLES = ("p2_attempt_events", "p2_trigger_log", "p2_review_shadow", "p2_shadow_verdicts", "p2_evidence_factors",
              "p2_answer_log", "p2_topic_state", "p2_unit_state", "p2_course_grade", "p2_student",
@@ -236,7 +236,8 @@ def truncate(tables, schema: str = "public", restart: bool = False) -> list[str]
     that points at one of these and is not in the list makes it fail loudly instead of emptying silently."""
     with cursor() as cur:
         cur.execute("SELECT tablename FROM pg_tables WHERE schemaname = %s AND tablename = ANY(%s)", (schema, list(tables)))
-        have = [t for t in tables if t in {r["tablename"] for r in cur.fetchall()}]
+        present = {r["tablename"] for r in cur.fetchall()}
+        have = [t for t in tables if t in present]
         if have:
             names = sql.SQL(", ").join(sql.Identifier(schema, t) for t in have)
             cur.execute(sql.SQL("TRUNCATE {}" + (" RESTART IDENTITY" if restart else "")).format(names))

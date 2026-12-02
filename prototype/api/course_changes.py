@@ -18,7 +18,7 @@ Design: docs/architecture/course-data-pipeline/README.md. In short:
   rows added or changed, search rows whose text changed (their vectors go stale), students who would be re-planned,
   how material was cut and tagged, and warnings (a new skill with no questions can never be proven).
 - Apply commits, writes one p1_course_changes row with the ops and an undo list, then runs the follow-ups.
-  The judge reset (DECISIONS Reset-1) undoes every applied set and empties the log (undo_all); replay is its own action.
+  The judge reset (DECISIONS Reset-1, reset.py) undoes every applied set and empties the log; replay is its own action.
 - `kg/build.py --load --reset` empties the kg_* tables and throws away runtime changes. `replay()` applies every applied
   change set again, in order, skipping the ones already present. `export()` writes the log as change-set files that the
   graph owner folds into kg/<folder>/courses/*.json (the JSON stays the reviewed source of truth).
@@ -857,20 +857,6 @@ def _undo(conn, steps: list) -> None:
                 conn.execute("UPDATE kg_edges SET w = %s WHERE src = %s AND dst = %s AND type = 'part_of'", (w, src, step[1]))
         elif kind == "delete_document":
             conn.execute("DELETE FROM documents WHERE id = %s", (step[1],))
-
-
-def undo_all() -> list[int]:
-    """The judge reset (DECISIONS Reset-1, T153): undo every applied change set, newest first, and empty the log, in
-    one transaction, so the log is never cleared while a change is still in the graph. No follow-ups: the reset
-    rebuilds the planner and clears the readers itself. Returns the ids undone."""
-    with _lock, db.connect(autocommit=False) as conn:
-        rows = conn.execute("SELECT id, undo FROM p1_course_changes WHERE status = 'applied' ORDER BY id DESC").fetchall()
-        conn.execute("SELECT set_config('funda.api_edit', 'on', true)")
-        for r in rows:
-            _undo(conn, r["undo"])
-        conn.execute("TRUNCATE p1_course_changes RESTART IDENTITY")
-        conn.commit()
-    return [r["id"] for r in rows]
 
 
 def revert(change_id: int) -> dict:
