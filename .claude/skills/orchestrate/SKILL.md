@@ -57,6 +57,8 @@ Luna is a reader, not a mini-Sol. On 2 Dec, 30 Luna lanes across three sessions 
 - A Sol packet is one step with a test or receipt at its end ("port these 4 modules and make their tests pass", not "port, receipt, determinism, register and commit"). Write the next packet while it runs.
 - Split wide jobs into shards with identical output columns; synthesis goes to Sol or to you.
 - Boot cost is real: one Sol fix lane was at 70K tokens two minutes in, before any real work. Keep the shared packet short, list the exact files, and tell Luna to skip `entire brain brief` and repo-wide exploration.
+- List the whole write path in a build packet up front: every file the step may touch, including the ones next to it (routes, logging, progress modules). On 2 Dec, three ENGINE Sols stopped mid-build waiting for write grants. One step per Sol packet: single-fix lanes took 9–12 minutes, while build plus Postgres plus receipts in one lane took 36–50.
+- State the true status of the infrastructure (Postgres up or down, which port) and recheck it before each packet. A packet that says "PG is down" makes the lanes skip those tests, and they need a second pass later. Docker restarts silently stop `--tmpfs` containers: run `docker ps -a` before each wave.
 - Each lane is read-only on the user's checkout. Lanes that write get their own worktree under the task folder and local `rehearsal/*` (or the team's proper `wbs/...`) branches. Nothing pushes unless the user authorised publishing for that lane.
 
 ## 3. Packets (one shared, one per lane)
