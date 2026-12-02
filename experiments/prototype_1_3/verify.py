@@ -6,6 +6,8 @@ It re-checks every rule from the catalogue and the profile alone. An empty list 
 from __future__ import annotations
 
 from app.planner.transcript_config import CONFIG
+from experiments.prototype_1_3 import ordinance
+from experiments.prototype_1_3.academic_rules import Registration
 from experiments.prototype_1_3.graph import KnowledgeGraph, fixed_load
 from experiments.prototype_1_3.schemas import SkillKTState, StudentProfile
 
@@ -30,10 +32,14 @@ def verify_plan(
     plan: dict, profile: StudentProfile, kg: KnowledgeGraph, states: dict[str, SkillKTState], rules: dict
 ) -> list[str]:
     v: list[str] = []
+    registration = Registration(kg, profile, rules.get("academic_rules"))
+    kg = registration.kg
     sems = {int(s): cs for s, cs in plan.get("semesters", {}).items()}
     placed: dict[str, int] = {}
     near_floor = profile.cgpa_known and profile.cgpa < CONFIG.cgpa_floor + CONFIG.near_floor_margin
-    v += _ide_violations(sems, kg)
+    eligible_home = {code for code, course in registration.home.courses.items() if not registration.foreign(course)}
+    v += _ide_violations({s: [c for c in cs if c in eligible_home] for s, cs in sems.items()}, registration.home)
+    own = _own_courses(profile, registration.home)
     if profile.registered_courses and "semesters" in plan:  # no change to a registered semester until it ends
         now = set(sems.get(profile.current_semester, []))
         reg = set(profile.registered_courses)
@@ -45,7 +51,6 @@ def verify_plan(
         if not profile.current_semester <= s <= profile.last_semester:
             v.append(f"semester {s} is outside the student's remaining semesters")
         credits = 0
-        own = _own_courses(profile, kg)
         for c in cs:
             if c not in kg.courses:
                 v.append(f"unknown course {c}")
@@ -54,6 +59,10 @@ def verify_plan(
                 v.append(f"{c} planned twice")
             placed[c] = s
             course = kg.courses[c]
+            if refusal := registration.refusal(course):
+                v.append(f"{c}: {refusal}")
+            if (start := registration.minor_start(course)) and s < start[0] and c not in profile.registered_courses:
+                v.append(f"{c}: minor entry starts in semester {start[0]} per {start[1].reference}")
             credits += 0 if c in own else course.credits  # the programme's own courses do not use the extra headroom
             if not _runs_in(course, s, profile.current_semester):
                 v.append(f"{c} is not offered in semester {s} (programme semester {course.semester})")
@@ -70,28 +79,40 @@ def verify_plan(
             cap = min(cap, CONFIG.normal_load_credits)
         if cap is not None and credits > cap:
             v.append(f"semester {s}: {credits} credits over the cap of {cap}")
-    tot_cap, hrs_cap = rules.get("max_total_credits_per_sem"), rules.get("max_contact_hours_per_sem")
+    credit_source, hour_source = registration.total_cap, registration.contact_cap
+    tot_cap = (ordinance.to_graph_credits(credit_source.row["value"]) if credit_source
+               else rules.get("max_total_credits_per_sem"))
+    hrs_cap = hour_source.row["value"] if hour_source else rules.get("max_contact_hours_per_sem")
+    credit_ref = f" per {credit_source.reference}" if credit_source else ""
+    hours_ref = f" per {hour_source.reference}" if hour_source else ""
     planned_anywhere = {c for cs in sems.values() for c in cs}  # a course moved to another term is not fixed load here
+    count_home = not registration.release or registration.home.follows_programme(profile.programme)
     for s, cs in sorted(sems.items()):
-        fx_cr, fx_hr = fixed_load(kg, profile.completed_courses, s, planned_anywhere)
+        fx_cr, fx_hr = fixed_load(registration.home, profile.completed_courses, s, planned_anywhere) if count_home else (0, 0)
         known = [kg.courses[c] for c in cs if c in kg.courses]
         load_cr, load_hr = fx_cr + sum(c.credits for c in known), fx_hr + sum(c.weekly_workload_hrs for c in known)
         if tot_cap is not None and load_cr > tot_cap + 1e-9:
-            v.append(f"semester {s}: {load_cr} credits in total over the cap of {tot_cap}")
+            v.append(f"semester {s}: {load_cr} credits in total over the cap of {tot_cap}{credit_ref}")
         if hrs_cap is not None and load_hr > hrs_cap + 1e-9:
-            v.append(f"semester {s}: {load_hr} contact hours a week over the cap of {hrs_cap}")
+            v.append(f"semester {s}: {load_hr} contact hours a week over the cap of {hrs_cap}{hours_ref}")
+    if online := registration.online_cap:
+        planned = sum(kg.courses[c].credits for c in placed if c in kg.courses and kg.courses[c].mode == "online")
+        cap = ordinance.to_graph_credits(online.row["value"])
+        remaining = max(0, cap - registration.online_completed())
+        if planned > remaining + 1e-9:
+            v.append(f"{planned} planned online credits exceed the remaining allowance of {remaining} per {online.reference}")
     for c, s in placed.items():
         if c not in kg.courses:
             continue
-        for p in kg.courses[c].prereqs:
+        for p, source in registration.prerequisites(kg.courses[c]).items():
             if p in profile.completed_courses:
                 continue
             if p not in placed or placed[p] >= s:
-                v.append(f"{c} in semester {s} needs {p} first")
-    v += _programme_violations(plan, profile, kg, placed)
-    own = _own_courses(profile, kg)
+                ref = f" per {source.reference}" if source else ""
+                v.append(f"{c} in semester {s} needs {p} first{ref}")
+    v += _programme_violations(plan, profile, registration.home, placed)
     electives = sum(
-        1 for c in placed if c in kg.courses and kg.courses[c].course_type == "Open_Elective" and c not in own
+        1 for c in placed if c in kg.courses and registration.open_elective(kg.courses[c]) and c not in own
     )
     slots = profile.remaining_open_electives
     if near_floor:
@@ -100,17 +121,17 @@ def verify_plan(
         v.append(f"{electives} open electives, only {slots} slots")
     by_slot: dict[str, list[str]] = {}
     for c in sorted(placed):
-        if c in kg.courses and kg.courses[c].elective_slot:
+        if c in eligible_home and kg.courses[c].elective_slot:
             by_slot.setdefault(kg.courses[c].elective_slot, []).append(c)
     for slot, cs in sorted(by_slot.items()):
         # a DE the student already completed uses the slot; their past is not the plan's fault, so only new courses count
-        done = sorted(k for k in profile.completed_courses if k in kg.courses and kg.courses[k].elective_slot == slot)
+        done = sorted(k for k in profile.completed_courses if k in eligible_home and kg.courses[k].elective_slot == slot)
         if len(cs) + len(done) > 1:
             v.append(f"{slot} allows one course, but {', '.join(done + cs)} are taken or planned")
-    pairs = {tuple(sorted(p)) for p in list(profile.mutex_course_pairs) + kg.mutex}
-    for a, b in pairs:
+    for a, b, source in registration.mutexes():
         if a in placed and b in placed and placed[a] == placed[b]:
-            v.append(f"{a} and {b} cannot be taken in the same semester")
+            ref = f" per {source.reference}" if source else ""
+            v.append(f"{a} and {b} cannot be taken in the same semester{ref}")
 
     week = plan.get("week", {})
     total = active = 0

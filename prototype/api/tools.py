@@ -252,8 +252,18 @@ class _Impl:
                               "reason": b.get("reason")} for b in plan.get("week", {}).get("blocks", [])][:12]}
         if what == "plan_semester":
             v, plan = w.latest(sid)
-            return {"version": v, "semesters": plan.get("semesters", {}),
-                    "current_semester": w.profile(sid).current_semester}
+            result = {"version": v, "semesters": plan.get("semesters", {}),
+                      "current_semester": w.profile(sid).current_semester}
+            if rules := plan.get("academic_rules"):
+                result["academic_rules"] = rules
+                if _cut(result) is not result:
+                    # Keep rule states readable when many course-level gaps exceed the tool's result budget.
+                    states = dict.fromkeys((r["kind"], r["state"]) for r in rules["rules"])
+                    result["academic_rules"] = {
+                        "rules": [{"kind": kind, "state": state} for kind, state in states],
+                        "unresolved_count": len(rules["unresolved"]),
+                    }
+            return result
         if what == "plan_history":
             return {"entries": [{k: e[k] for k in ("version", "who", "what", "why", "status")}
                                 for e in planlog.view(w, sid, limit=6)["entries"]]}

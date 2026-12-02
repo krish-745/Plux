@@ -201,6 +201,7 @@ def semester(w: World, sid: str) -> dict:
         "completed": sorted(p.completed_courses),
         "completed_named": [{"code": c, "name": _course(c)["name"]} for c in sorted(p.completed_courses)],
         "excluded": plan.get("excluded"),
+        **({"academic_rules": plan["academic_rules"]} if "academic_rules" in plan else {}),
         "coverage": {"level": cov.get("level"), "no_topic_map": cov.get("no_topic_map"),
                      "outside_catalogue": cov.get("outside_catalogue"), "limits": cov.get("limits"),
                      "programme_scope": programme_coverage, "programme_note": programme_note},
