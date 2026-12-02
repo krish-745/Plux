@@ -406,14 +406,14 @@ class Buddy:
         plan = self.store.plan_at(sid, version - 1)
         if plan is None or not self.valid_candidate(plan, profile, self.store.project_states(raw)):
             return blocked_answer("plan_invalid", "The earlier plan failed verification with the remaining evidence.")
-        return {"plan": plan, "current": current_plan, "raw": raw, "batch": batch}
+        return {"plan": plan, "current": current_plan, "batch": batch}
 
     def undo_assessment(self, sid: str, version: int) -> dict:
         result = self.prepare_assessment_undo(sid, version)
         if "error" in result:
             return result
         self.store.withdraw_assessment(sid, result["batch"])
-        self.store.save_replayed_states(sid, result["raw"])
+        self.store.replay(sid)
         return self._finish(sid, result["plan"], triggers.T5, "put back the reported assessment", None, {}, [],
                             record_edit=True)
 

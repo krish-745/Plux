@@ -10,7 +10,7 @@ import math
 
 import networkx as nx
 
-from experiments.prototype_1_3 import settings, transcript_rules
+from experiments.prototype_1_3 import daily_review, settings, transcript_rules
 from experiments.prototype_1_3.graph import Goal, KnowledgeGraph
 from experiments.prototype_1_3.kt_engine import GATE_N, MISS_RESET_AT
 from experiments.prototype_1_3.rules import DEFAULT_RULES, T3_UNLOCK_MODES
@@ -421,11 +421,8 @@ def build_week(
     # 0. D017 review ladder: a proven topic whose review day has come gets one short check, ahead of everything
     reviews = []
     if today is not None and settings.ACTIVE["review_ladder"]:
-        due = sorted(
-            (st.next_review_day, k) for k, st in states.items()
-            if st.proficiency_demonstrated and st.next_review_day is not None and st.next_review_day <= today and k in kg.micro
-        )
-        for _, k in due[: settings.REVIEW_CAP_PER_WEEK]:
+        due = [i for i in daily_review.due_reviews(states, today) if i.topic in kg.micro]  # T137: one source
+        for k in [i.topic for i in due[: settings.REVIEW_CAP_PER_WEEK]]:
             if add(k, bridge(k, kg, states[k], fresh=settings.ACTIVE["review_pick"] == "fresh")):
                 reviews.append(k)
     # 1. checks first: nothing may wait on a check that is not in the week. With current courses, each course's

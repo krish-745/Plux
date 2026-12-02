@@ -13,6 +13,7 @@ from collections.abc import Callable
 from contextlib import contextmanager
 from pathlib import Path
 
+from experiments.prototype_1_3 import daily_review
 from experiments.prototype_1_3 import kt_engine as kt
 from experiments.prototype_1_3.academic_record import (
     ACADEMIC_RECORD_SCHEMA,
@@ -33,9 +34,9 @@ CREATE TABLE student_skill_state (student_id TEXT, skill_id TEXT, state_json TEX
 CREATE TABLE plan_versions (student_id TEXT, version INTEGER, trigger TEXT, trigger_event_id INTEGER,
                             plan_json TEXT NOT NULL, delta_json TEXT, PRIMARY KEY (student_id, version));
 CREATE TABLE admin_log (id INTEGER PRIMARY KEY, action TEXT NOT NULL, payload_json TEXT NOT NULL);
-""" + ACADEMIC_RECORD_SCHEMA
+""" + ACADEMIC_RECORD_SCHEMA + daily_review.TABLES_SQL
 CORE_TABLES = ("students", "evidence_log", "student_skill_state", "plan_versions", "admin_log")
-TABLES = ("academic_record", *CORE_TABLES)
+TABLES = ("academic_record", *CORE_TABLES, *daily_review.LOG_TABLES)
 RECORD_COLUMNS = tuple(AcademicRecordRow.model_fields)
 INSERT_RECORD = (
     f"INSERT INTO academic_record ({', '.join(RECORD_COLUMNS)}) VALUES ({', '.join('?' for _ in RECORD_COLUMNS)})"
@@ -276,6 +277,7 @@ class Store:
         self.db.execute("INSERT INTO evidence_log VALUES (?, ?, ?)", (nxt, e.student_id, e.model_dump_json()))
         prev = self.state(e.student_id, e.node_id)
         new = self._apply(prev, e, self.calib)
+        daily_review.record(self.db, e, prev, new)
         self._write_states(e.student_id, {e.node_id: new})
         self._commit()
         return e, prev, new
@@ -287,11 +289,17 @@ class Store:
         events = [EvidenceEvent.model_validate_json(r[0]) for r in rows]
         return [e for e in events if not e.withdrawn]
 
-    def replayed_states(self, profile: StudentProfile, *, events: list[EvidenceEvent] | None = None) -> dict[str, SkillKTState]:
+    def replayed_states(self, profile: StudentProfile, *, events: list[EvidenceEvent] | None = None,
+                        log_reviews: bool = False) -> dict[str, SkillKTState]:
         """Compute beliefs for a proposed profile using its existing event log."""
         states = self.priors(profile)
+        if log_reviews:
+            daily_review.clear(self.db, profile.student_id)
         for e in self.events(profile.student_id) if events is None else events:
-            states[e.node_id] = self._apply(states[e.node_id], e, self.calib)
+            prev = states[e.node_id]
+            states[e.node_id] = self._apply(prev, e, self.calib)
+            if log_reviews:
+                daily_review.record(self.db, e, prev, states[e.node_id])
         return states
 
     def withdraw_assessment(self, student_id: str, evidence: list[EvidenceEvent]) -> None:
@@ -306,15 +314,14 @@ class Store:
 
     def replay(self, student_id: str, *, commit: bool = True) -> dict[str, SkillKTState]:
         """Rebuild a student's state from priors and the log, in event order."""
-        states = self.replayed_states(self.profile(student_id))
+        states = self.replayed_states(self.profile(student_id), log_reviews=True)
+        self.save_replayed_states(student_id, states, commit=commit)
+        return states
+
+    def save_replayed_states(self, student_id: str, states: dict[str, SkillKTState], *, commit: bool = True) -> None:
         self._write_states(student_id, states)
         if commit:
             self._commit()
-        return states
-
-    def save_replayed_states(self, student_id: str, states: dict[str, SkillKTState]) -> None:
-        self._write_states(student_id, states)
-        self._commit()
 
     def admin_edit_and_replay(self, student_id: str, event_id: int, new_score: float) -> dict[str, SkillKTState]:
         row = self.db.execute(

@@ -18,6 +18,7 @@ from contextlib import ExitStack
 from math import isfinite
 from pathlib import Path
 
+from experiments.prototype_1_3 import daily_review
 from experiments.prototype_1_3 import kt_variants as V
 from experiments.prototype_1_3 import macro
 from experiments.prototype_1_3 import realdata as R
@@ -53,7 +54,7 @@ CREATE TABLE plan_versions (student_id text, version int, trigger text, trigger_
                             plan_json text NOT NULL, delta_json text, rowid bigserial UNIQUE,
                             PRIMARY KEY (student_id, version));
 CREATE TABLE admin_log (id bigserial PRIMARY KEY, action text NOT NULL, payload_json text NOT NULL);
-""" + ACADEMIC_RECORD_SCHEMA
+""" + ACADEMIC_RECORD_SCHEMA + daily_review.TABLES_SQL
 
 
 class P1Store(Store):
@@ -132,20 +133,26 @@ class P1Store(Store):
 
         return flags.held_questions(sid)
 
-    def _rebuild(self, profile: StudentProfile, events: list[EvidenceEvent], skip: set[str]) -> dict:
+    def _rebuild(self, profile: StudentProfile, events: list[EvidenceEvent], skip: set[str], *, log_reviews=False) -> dict:
         states = self.priors(profile)
+        if log_reviews:
+            daily_review.clear(self.db, profile.student_id)
         for e in events:
             if skip and e.item_id and kg_read.question_id(e.item_id) in skip:
                 continue
-            states[e.node_id] = self._apply(states[e.node_id], e, self.calib)
+            prev = states[e.node_id]
+            states[e.node_id] = self._apply(prev, e, self.calib)
+            if log_reviews:
+                daily_review.record(self.db, e, prev, states[e.node_id])
         return states
 
-    def replayed_states(self, profile: StudentProfile, *, events: list[EvidenceEvent] | None = None) -> dict:
+    def replayed_states(self, profile: StudentProfile, *, events: list[EvidenceEvent] | None = None,
+                        log_reviews: bool = False) -> dict:
         """The engine's replay, minus held answers, plus one guard: a topic with a held answer is Proven only if it
         is Proven with the held answers counted too, so flagging a miss can't earn proof."""
         held = self._held(profile.student_id)
         events = self.events(profile.student_id) if events is None else events
-        states = self._rebuild(profile, events, held)
+        states = self._rebuild(profile, events, held, log_reviews=log_reviews)
         if held:
             full = self._rebuild(profile, events, set())
             for t in {e.node_id for e in events if e.item_id and kg_read.question_id(e.item_id) in held}:
@@ -211,6 +218,8 @@ class P1Store(Store):
                     self.db.executescript(ACADEMIC_RECORD_SCHEMA)
                 if "academic_record_pending" not in have:
                     self.db.executescript(ACADEMIC_RECORD_VIEW_SCHEMA)
+                if not set(daily_review.LOG_TABLES) <= have:
+                    self.db.executescript(daily_review.TABLES_SQL)
                 return
         self.db.executescript("DROP VIEW IF EXISTS academic_record_current; DROP TABLE IF EXISTS academic_record_pending;")
         for t in TABLES:
