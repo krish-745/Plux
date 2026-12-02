@@ -87,18 +87,39 @@ def held_generated_ids():
     return set(_json(HELD_GENERATED_ITEMS).get("ids", []))
 
 
-def bank_items():
+def bank_items(graph=None):
     """Generated questions (bank/SPEC.md: code writes the stem and computes the key) of the families that belong to the
-    active graph (bank.common.FAMILY_GRAPH). Each is checked again against the bank contract; one bad item stops the load."""
+    requested graph (the active graph by default). Each is checked against the bank contract."""
     if not BANK.is_dir():
         return []
     sys.path.insert(0, str(HERE.parent))
-    from bank.common import check_item, graph_of
+    from bank.common import check_item, graph_of, is_noncs_quick_family, item_graph
+    graph = graph or GRAPH
     held = held_generated_ids()
-    items = [it for p in sorted(BANK.glob("*.jsonl")) if graph_of(p.stem) == GRAPH
-             for line in p.read_text(encoding="utf-8").splitlines() if line
-             for it in [json.loads(line)] if it.get("id") not in held]
-    errors = [f"{it.get('id')}: {e}" for it in items for e in check_item(it)]
+    items, errors = [], []
+    for path in sorted(BANK.glob("*.jsonl")):
+        mixed = is_noncs_quick_family(path.stem)
+        if not mixed and graph_of(path.stem) != graph:
+            continue
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line:
+                continue
+            item = json.loads(line)
+            if item.get("id") in held:
+                continue
+            if mixed:
+                if item.get("family") != path.stem:
+                    errors.append(f"{item.get('id')}: family does not match {path.name}")
+                    continue
+                try:
+                    owner = item_graph(item)
+                except ValueError as exc:
+                    errors.append(f"{item.get('id')}: {exc}")
+                    continue
+                if owner != graph:
+                    continue
+            errors.extend(f"{item.get('id')}: {e}" for e in check_item(item))
+            items.append(item)
     if errors:
         raise SystemExit(f"bank/out: {len(errors)} problems, first: {errors[:5]}")
     return items
