@@ -38,6 +38,7 @@ export const TOOL_COPY = {
     done: "Forgotten. Out of every chat, summary and plan.",
     kept: "Kept.",
     gone: "That's already gone.",
+    failed: "That didn't work. Try again.",
   },
   cards: {
     title: "Your cards",
@@ -72,6 +73,7 @@ export const TOOL_COPY = {
     start: "Start",
     notBuilt: "This one isn't ready yet.",
     instead: "Do a quick check instead",
+    insteadAsk: "Can I do a quick check on this instead?",
   },
   proof: {
     Proven: "Proven",
