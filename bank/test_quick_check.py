@@ -9,6 +9,7 @@ import pytest
 from bank.common import check_item, check_spread, write_items
 from bank.families.quick_algorithms import gen as algorithms
 from bank.families.quick_check import DECIMAL_INSTRUCTION, numeric_key
+from bank.families.quick_graph_terminology import gen as graph_terminology
 from bank.families.quick_ml import gen as ml
 from bank.families.quick_model_ops import gen as model_ops
 from bank.families.quick_systems import gen as systems
@@ -16,7 +17,7 @@ from kg.gates.g1_shape import check as g1
 from kg.hint_check import leaks
 from prototype.api.grading import grade, parse_key
 
-FAMILIES = [algorithms, ml, model_ops, systems]
+FAMILIES = [algorithms, graph_terminology, ml, model_ops, systems]
 
 
 @pytest.mark.parametrize("family", FAMILIES, ids=lambda module: module.FAMILY)
@@ -96,6 +97,14 @@ def test_each_skill_has_two_stem_shapes_per_difficulty():
             group = item["tests"][0]["skill"], item["difficulty_raw"]
             shapes.setdefault(group, set()).add(shape)
     assert all(len(group) == 2 for group in shapes.values())
+
+
+@pytest.mark.parametrize("seed", [0, 37, 192])
+def test_graph_terminology_has_bridge_compatible_checks_in_each_band(seed):
+    # Prerequisite bridge checks prefer their configured quick formats.
+    items = graph_terminology.generate(seed)
+    assert all(item["format"] == "mcq" for item in items)
+    assert Counter(item["difficulty_raw"] for item in items) == {6: 2, 9: 2, 12: 2}
 
 
 @pytest.mark.parametrize("seed", [0, 37, 192])

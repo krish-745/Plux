@@ -14,13 +14,14 @@ from unittest.mock import patch
 import psycopg
 
 from bank.families.quick_algorithms.gen import FAMILY as ALGORITHMS
+from bank.families.quick_graph_terminology.gen import FAMILY as GRAPH_TERMINOLOGY
 from bank.families.quick_ml.gen import FAMILY as ML
 from bank.families.quick_model_ops.gen import FAMILY as MODEL_OPS
 from bank.families.quick_systems.gen import FAMILY as SYSTEMS
 from kg import load_pg
 from kg.release import g1, read
 
-FAMILIES = (ALGORITHMS, ML, MODEL_OPS, SYSTEMS)
+FAMILIES = (ALGORITHMS, GRAPH_TERMINOLOGY, ML, MODEL_OPS, SYSTEMS)
 TABLES = {
     "kg_nodes": "nodes", "kg_questions": "questions", "kg_answers": "answers",
     "kg_answer_grading": "grading", "kg_hints": "hints", "kg_edges": "edges",
