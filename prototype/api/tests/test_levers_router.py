@@ -4,16 +4,14 @@ Seed students only (S-ids from evals/students/profiles); the hidden truth is nev
 from __future__ import annotations
 
 import json
-import sqlite3
-from contextlib import closing
-
 import pytest
 from ortools.sat.python import cp_model
+from psycopg.rows import tuple_row
 
 from app.planner.transcript_config import CONFIG
 from evals.adobe import receipt
 from experiments.prototype_1_3 import transcript_rules as tr, verify
-from prototype.api import admin
+from prototype.api import admin, db
 from prototype.api.engine import world
 
 SID = "S014"  # registered courses: CSX10 and CSX21. Only CSX21 depends on CEX01.
@@ -160,14 +158,15 @@ def _missing_credit_source(client):
 
 
 def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkeypatch, record_property) -> None:
-    def persisted(w):
-        with closing(sqlite3.connect(w.path)) as conn:
-            (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id=?", (SID,)).fetchone()
-            ledger = conn.execute(
-                "SELECT payload_json FROM evidence_log WHERE student_id=? ORDER BY event_id", (SID,),
+    def persisted():
+        with db.connect() as conn, conn.cursor(row_factory=tuple_row) as cur:
+            (profile,) = cur.execute("SELECT profile_json FROM engine.students WHERE student_id=%s", (SID,)).fetchone()
+            ledger = cur.execute(
+                "SELECT payload_json FROM engine.evidence_log WHERE student_id=%s ORDER BY event_id", (SID,),
             ).fetchall()
-            plan = conn.execute(
-                "SELECT version,plan_json FROM plan_versions WHERE student_id=? ORDER BY version DESC LIMIT 1", (SID,),
+            plan = cur.execute(
+                "SELECT version, plan_json FROM engine.plan_versions WHERE student_id=%s ORDER BY version DESC LIMIT 1",
+                (SID,),
             ).fetchone()
         return profile, ledger, (plan[0], json.loads(plan[1])) if plan else None
 
@@ -184,7 +183,7 @@ def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkey
             w.store.db.commit()
         empty = client.get(f"{path}/plan-or-blocked").raise_for_status().json()
         assert empty["status"] == "no_plan_yet" and empty["first_step"]["action"] == "choose_goal"
-        baseline = persisted(w)
+        baseline = persisted()
         assert "plan" not in empty and baseline[-1] is None
 
         goal_path = f"/api/students/{SID}/goal"
@@ -197,7 +196,7 @@ def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkey
             assert conflict["error"] == "blocked" and set(conflict) == {"error", "detail"}
             assert "TOTAL_CREDIT_CAP_S" in conflict["detail"]["blocked_by"]
             assert conflict["detail"]["nearest"] is None
-            assert persisted(w) == baseline
+            assert persisted() == baseline
 
         with monkeypatch.context() as fixture:
             fixture.setattr(cp_model.CpSolver, "Solve", lambda self, model: cp_model.UNKNOWN)
@@ -206,14 +205,14 @@ def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkey
             timeout = timed_out.json()
             assert timeout["error"] == "blocked" and set(timeout) == {"error", "detail"}
             assert timeout["detail"]["blocked_by"] == "planning_timeout" and timeout["detail"]["nearest"] is None
-            assert persisted(w) == baseline
+            assert persisted() == baseline
 
         missing = _missing_credit_source(client)
-        assert persisted(w) == baseline
+        assert persisted() == baseline
         first = client.post(goal_path, json={"goal_id": profile.goal_id})
         assert first.status_code == 200, first.text
         ready = client.get(f"{path}/plan-or-blocked").raise_for_status().json()
-        stored = persisted(w)
+        stored = persisted()
         version, plan = stored[-1]
         assert stored[:-1] == baseline[:-1]
         assert ready["status"] == "plan" and (ready["version"], ready["plan"]) == (version, plan)
@@ -230,7 +229,7 @@ def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkey
         assert placement["detail"]["blocked_by"] and str(semester + 1) in placement["detail"]["rule_text"]
         assert placement["detail"]["nearest"] == f"{DEPENDANT} stays in semester {semester}"
         assert DEPENDANT in plan["semesters"][str(semester)]
-        assert move_registered_course().json() == placement and persisted(w) == stored
+        assert move_registered_course().json() == placement and persisted() == stored
         return receipt(
             baseline, (stored, empty, conflict, timeout, missing, placement), conflict["detail"]["rule_text"],
             verifier_violations=violations, missing_source=missing["detail"], conflict=conflict["detail"],

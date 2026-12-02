@@ -1,14 +1,14 @@
 """Goal graphs reach the planner, outside steps reach the week, points and streak follow PTS (product.md 8.2)."""
 
 import json
-import sqlite3
-from contextlib import closing
 from types import SimpleNamespace as NS
 
-from evals.adobe import receipt
+from psycopg.rows import tuple_row
+
+from evals.adobe import digest, receipt
 from experiments.prototype_1_3 import verify
 from experiments.prototype_1_3.schemas import StudentProfile
-from prototype.api import goal_graphs, progress
+from prototype.api import db, goal_graphs, progress
 from prototype.api.engine import world
 
 
@@ -32,22 +32,22 @@ def test_goal_round_trip_preserves_the_learner_record(client, monkeypatch, recor
     monkeypatch.setenv("ENGINE2_SHADOW", "0")
     sid, original, alternate = "S026", "GOAL_AI", "GOAL_SDE"
 
-    def persisted(w):
-        with closing(sqlite3.connect(w.path)) as conn:
-            (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id = ?", (sid,)).fetchone()
-            evidence = conn.execute("SELECT payload_json FROM evidence_log WHERE student_id = ? ORDER BY event_id",
-                                    (sid,)).fetchall()
-            states = conn.execute("SELECT state_json FROM student_skill_state WHERE student_id = ? ORDER BY skill_id",
-                                  (sid,)).fetchall()
-            version, plan = conn.execute("SELECT version, plan_json FROM plan_versions WHERE student_id = ? "
-                                         "ORDER BY version DESC LIMIT 1", (sid,)).fetchone()
+    def persisted():
+        with db.connect() as conn, conn.cursor(row_factory=tuple_row) as cur:
+            (profile,) = cur.execute("SELECT profile_json FROM engine.students WHERE student_id=%s", (sid,)).fetchone()
+            evidence = cur.execute("SELECT payload_json FROM engine.evidence_log WHERE student_id=%s ORDER BY event_id",
+                                   (sid,)).fetchall()
+            states = cur.execute("SELECT state_json FROM engine.student_skill_state WHERE student_id=%s ORDER BY skill_id",
+                                 (sid,)).fetchall()
+            version, plan = cur.execute("SELECT version, plan_json FROM engine.plan_versions WHERE student_id=%s "
+                                        "ORDER BY version DESC LIMIT 1", (sid,)).fetchone()
         return StudentProfile.model_validate_json(profile), evidence, states, version, json.loads(plan)
 
     def replay():
         assert client.post("/api/admin/reset").status_code == 200
         assert client.post(f"/api/sim/{sid}/week", json={"quality": "mixed", "seed": 5}).status_code == 200
         w = world()
-        baseline = persisted(w)
+        baseline = persisted()
         profile, ledger, states, version, starting_plan = baseline
         assert profile.goal_id == original and profile.completed_courses and ledger
         clock = w.clock(sid)
@@ -57,7 +57,7 @@ def test_goal_round_trip_preserves_the_learner_record(client, monkeypatch, recor
             assert edit.status_code == 200, edit.text
             assert edit.json()["changed"]
             version += 1
-            new_profile, new_ledger, new_states, saved_version, plan = persisted(w)
+            new_profile, new_ledger, new_states, saved_version, plan = persisted()
             assert new_profile == profile.model_copy(update={"goal_id": next_goal})
             assert new_ledger == ledger and new_states == states and w.clock(sid) == clock
             assert saved_version == version and plan["goal_id"] == next_goal
@@ -73,6 +73,7 @@ def test_goal_round_trip_preserves_the_learner_record(client, monkeypatch, recor
     assert (baseline, plans) == replay()
     record_property("adobe_7", receipt(
         baseline, plans, plans[0][1], return_reason=plans[1][1], verifier_violations=[],
+        evidence_sha256=digest(baseline[1]),
         scope="AI engineer and software engineer. Higher-studies runway and dates need sourced inputs.",
     ))
 

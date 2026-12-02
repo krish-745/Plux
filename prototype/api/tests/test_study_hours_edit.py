@@ -4,6 +4,8 @@ import json
 import sqlite3
 from contextlib import closing
 
+from psycopg.rows import tuple_row
+
 from evals.adobe import receipt
 from experiments.prototype_1_3 import verify
 from experiments.prototype_1_3.graph import KnowledgeGraph, mock_seed
@@ -72,24 +74,25 @@ def test_reducing_study_time_replans_only_the_week(monkeypatch, tmp_path):
 def test_study_hours_only_admin_edit_is_visible_in_the_plan_and_change_card(client, record_property):
     sid = "S026"
 
-    def persisted(w):
-        with closing(sqlite3.connect(w.path)) as conn:
-            (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id=?", (sid,)).fetchone()
-            ledger = conn.execute(
-                "SELECT payload_json FROM evidence_log WHERE student_id=? ORDER BY event_id", (sid,),
+    def persisted():
+        with db.connect() as conn, conn.cursor(row_factory=tuple_row) as cur:
+            (profile,) = cur.execute("SELECT profile_json FROM engine.students WHERE student_id=%s", (sid,)).fetchone()
+            ledger = cur.execute(
+                "SELECT payload_json FROM engine.evidence_log WHERE student_id=%s ORDER BY event_id", (sid,),
             ).fetchall()
-            states = conn.execute(
-                "SELECT state_json FROM student_skill_state WHERE student_id=? ORDER BY skill_id", (sid,),
+            states = cur.execute(
+                "SELECT state_json FROM engine.student_skill_state WHERE student_id=%s ORDER BY skill_id", (sid,),
             ).fetchall()
-            version, plan = conn.execute(
-                "SELECT version, plan_json FROM plan_versions WHERE student_id=? ORDER BY version DESC LIMIT 1", (sid,),
+            version, plan = cur.execute(
+                "SELECT version, plan_json FROM engine.plan_versions WHERE student_id=%s ORDER BY version DESC LIMIT 1",
+                (sid,),
             ).fetchone()
         return StudentProfile.model_validate_json(profile), ledger, states, version, json.loads(plan)
 
     def replay():
         assert client.post("/api/admin/reset").status_code == 200
         w = engine.world()
-        before = persisted(w)
+        before = persisted()
         profile, ledger, states, initial_version, initial_plan = before
         old_hours = profile.weekly_hours_available
         new_hours = old_hours / 2
@@ -102,7 +105,7 @@ def test_study_hours_only_admin_edit_is_visible_in_the_plan_and_change_card(clie
 
         student = next(student for student in client.get("/api/students").json() if student["id"] == sid)
         assert student["weekly_hours"] == new_hours
-        result = persisted(w)
+        result = persisted()
         new_profile, new_ledger, new_states, version, after = result
         assert new_profile == profile.model_copy(update={"weekly_hours_available": new_hours})
         assert (new_ledger, new_states) == (ledger, states)

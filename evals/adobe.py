@@ -26,13 +26,13 @@ CASES = {
     ),
     2: (
         "Reduce credits or elective slots",
-        (LEVERS + "::test_credits_lever_needs_the_rule_rows",),
-        "T033 requires verified programme credit and elective-slot rules.",
+        (),  # Case 8 exercises the missing-source response while case 2 awaits the verified rows.
+        "T121 must load the verified T033 programme credit and elective-slot rules.",
     ),
     3: (
         "Change CGPA eligibility",
         (),
-        "T033 requires a verified threshold, comparator, applicability and effective term.",
+        "T121 must load the verified T033 threshold, comparator, applicability and effective term.",
     ),
     4: (
         "Change a course offering",
@@ -62,7 +62,8 @@ CASES = {
 }
 
 
-def _digest(value):
+def digest(value):
+    """Hash a receipt value with stable JSON encoding."""
     def encode(model):
         return model.model_dump(mode="json")
 
@@ -73,8 +74,8 @@ def _digest(value):
 def receipt(snapshot, result, reason, **observations):
     """Hash persisted inputs and outputs separately so matched arms can be compared."""
     return {
-        "snapshot_sha256": _digest(snapshot),
-        "result_sha256": _digest(result),
+        "snapshot_sha256": digest(snapshot),
+        "result_sha256": digest(result),
         "reason": reason,
         **observations,
     }
