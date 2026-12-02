@@ -18,6 +18,7 @@ ROOT = HERE.parents[1]
 SEED = 18_2026_1202
 OUT = HERE / "edge"
 LEVEL_MASTERY = {"beginner": 0.20, "intermediate": 0.50, "strong": 0.84}
+CAT_TOPICS = ("cat_quantitative_aptitude", "cat_verbal_comprehension", "cat_logical_reasoning")
 
 sys.path.insert(0, str(HERE))
 import cohort150 as C  # noqa: E402
@@ -28,20 +29,20 @@ def _cases(rng: random.Random) -> list[dict]:
     cases = [
         ("E001", "finance_consulting", "beginner", "cse", 3, 5,
          ["survey_mba_cat", "goal_finance_consulting_beginner"],
-         {"goal_statement": "MBA or CAT preparation for consulting; beginner baseline"}),
+         {"goal_statement": "MBA or CAT preparation for consulting; beginner baseline", "diagnostic_topics": CAT_TOPICS}),
         ("E002", "finance_consulting", "intermediate", "cse", 3, 5,
          ["survey_mba_cat", "goal_finance_consulting_intermediate"],
-         {"goal_statement": "MBA or CAT preparation for consulting; intermediate baseline"}),
+         {"goal_statement": "MBA or CAT preparation for consulting; intermediate baseline", "diagnostic_topics": CAT_TOPICS}),
         ("E003", "finance_consulting", "strong", "cse", 3, 5,
          ["survey_mba_cat", "goal_finance_consulting_strong"],
-         {"goal_statement": "MBA or CAT preparation for consulting; strong baseline"}),
+         {"goal_statement": "MBA or CAT preparation for consulting; strong baseline", "diagnostic_topics": CAT_TOPICS}),
         ("E004", "product_role", "strong", "cse", 3, 5,
          ["goal_product_role_strong"],
-         {"goal_statement": "An associate product manager role"}),
+         {"goal_statement": "An associate product manager role",
+          "diagnostic_topics": ("product_requirements", "metrics", "prioritising")}),
         ("E005", "higher_studies", "strong", "cse", 3, 5,
          ["survey_research_strong_cgpa_gap", "goal_higher_studies_strong"],
-         {"cgpa": 7.2, "outside": [{"what": "summarized a synthetic research paper for a paper discussion",
-                                     "journey": "higher_studies"}]}),
+         {"cgpa": 7.2, "diagnostic_topics": ("h_research_and_sop", "h_gre_quant")}),
         ("E006", "civil_services", "strong", "mech", 2, 3,
          ["goal_civil_services_strong", "static_repeat_grade"],
          {"repeat_course": True}),
@@ -51,10 +52,11 @@ def _cases(rng: random.Random) -> list[dict]:
                        "journey": "founder"}]}),
         ("E008", "data_analytics", "strong", "mech", 2, 3,
          ["goal_data_analytics_strong"],
-         {"goal_statement": "A data-analytics role, ready by the end of third year"}),
+         {"goal_statement": "A data-analytics role, ready by the end of third year", "target_semester": 6}),
         ("E009", "undecided", "intermediate", "mech", 2, 3,
          ["goal_undecided_intermediate", "static_hindi_only"],
-         {"language": "hi", "goal_statement": "Not sure yet"}),
+         {"language": "hi", "goal_statement": "मैं अभी तय नहीं कर पाया हूँ कि आगे क्या करना है।",
+          "video_language_barrier": True}),
         ("E010", "sde", "beginner", "cse", 2, 3,
          ["static_zero_hours_profile"],
          {"stated_hours": 0, "goal_statement": "A software engineering role at placements"}),
@@ -62,14 +64,14 @@ def _cases(rng: random.Random) -> list[dict]:
 
     result = []
     cards = list(C.CARDS["cards"])
-    for sid, goal, level, programme, year, semester, requirement_ids, extra in cases:
+    for sid, goal, level, programme, year, _semester, requirement_ids, extra in cases:
         dims = C.D(rng, goal=goal, evidence="some_assessed", in_mvp=True)
         spec = C.S(rng, "edge_gap_fill", sid, dims, [], year=year,
                    programme=programme, ive_target="aligned", goal_age_months=14,
                    **extra)
         # The builder applies these pins to hidden mastery before it derives the
         # diagnostics and claims, so the level evidence remains truth-first.
-        spec["mastery_pin"] = {card: LEVEL_MASTERY[level] for card in cards}
+        spec["mastery_pin"] = {card: LEVEL_MASTERY[level] for card in (*cards, *spec.get("diagnostic_topics", ()))}
         spec["coverage_requirement_ids"] = requirement_ids
         spec["coverage_level"] = level
         result.append(spec)
@@ -99,6 +101,23 @@ def _dump(path: Path, obj: dict) -> bytes:
     return text.encode("utf-8")
 
 
+def _assess_goal(sid: str, spec: dict, profile: dict, answer: dict) -> None:
+    topics = spec.get("diagnostic_topics")
+    if not topics:
+        return
+    rng = random.Random(f"{SEED}-{sid}-goal-assessment")
+    profile["diagnostic"] = [
+        {"card": topic, "score_pct": round(100 * answer["mastery"][topic]) + rng.randint(-4, 4),
+         "source": "diagnostic", "strength": "strong", "as_of": C.AS_OF}
+        for topic in topics
+    ]
+    claim_level = "advanced" if spec["coverage_level"] == "strong" else spec["coverage_level"]
+    profile["skill_claims"] = [
+        {"card": topic, "level": claim_level, "source": "self_declared", "strength": "weak", "as_of": C.AS_OF}
+        for topic in topics
+    ]
+
+
 def build() -> dict[str, tuple[dict, dict]]:
     """Return profile and answer-key objects keyed by stable profile ID."""
     C.SEED = SEED
@@ -111,13 +130,29 @@ def build() -> dict[str, tuple[dict, dict]]:
         profile, answer = C.build_one(sid, spec)
         if spec.get("goal_statement"):
             profile["goal"]["statement"] = spec["goal_statement"]
+        _assess_goal(sid, spec, profile, answer)
+        if spec.get("target_semester"):
+            terms_remaining = spec["target_semester"] - profile["semester"] + 1
+            profile["goal"]["weeks_to_target"] = terms_remaining * C.G.WEEKS_PER_SEM
         if sid == "E005":
+            research_score = next(item["score_pct"] for item in profile["diagnostic"]
+                                  if item["card"] == "h_research_and_sop")
+            profile["outside_evidence"] = [{
+                "what": "Rubric-assessed research paper critique",
+                "artifact": ("The synthetic study compares retrieval scores on 12 examples. "
+                             "Examples from the development set also appeared in the test set. "
+                             "Repeat with a disjoint test set and report the change in score."),
+                "kind": "research_artifact", "journey": "higher_studies", "source": "rubric",
+                "strength": "strong", "score_pct": research_score, "as_of": C.AS_OF,
+            }]
             assert profile["cgpa"]["value"] is not None and profile["cgpa"]["value"] < 7.5
             assert any("research" in item["what"].lower() or "paper" in item["what"].lower()
                        for item in profile["outside_evidence"])
         if sid == "E006":
             assert any(item.get("result") == "passed_on_repeat" for item in profile["courses_completed"])
         if sid == "E009":
+            profile["goal"]["certainty"] = "undecided"
+            profile["preferences"]["video_language_barrier"]["value"] = spec["video_language_barrier"]
             assert profile["preferences"]["language"]["value"] == "hi"
         if sid == "E010":
             assert profile["constraints"]["hours_per_week"]["value"] == 0

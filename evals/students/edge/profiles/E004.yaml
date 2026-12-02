@@ -204,52 +204,37 @@ interests:
   strength: weak
   as_of: '2026-11-01'
 skill_claims:
-- card: framing_a_problem
+- card: product_requirements
   level: advanced
   source: self_declared
   strength: weak
-  as_of: '2026-11-01'
-- card: picking_a_segment
+  as_of: '2026-11-29'
+- card: metrics
   level: advanced
   source: self_declared
   strength: weak
-  as_of: '2026-11-01'
-- card: unit_economics
-  level: advanced
-  source: self_declared
-  strength: weak
-  as_of: '2026-11-01'
-- card: getting_users
-  level: advanced
-  source: self_declared
-  strength: weak
-  as_of: '2026-11-01'
+  as_of: '2026-11-29'
 - card: prioritising
   level: advanced
   source: self_declared
   strength: weak
-  as_of: '2026-11-01'
+  as_of: '2026-11-29'
 diagnostic:
-- card: mock_investor_round
-  score_pct: 81
-  source: diagnostic
-  strength: strong
-  as_of: '2026-11-01'
-- card: framing_a_problem
-  score_pct: 82
-  source: diagnostic
-  strength: strong
-  as_of: '2026-11-01'
-- card: f_market_sizing
+- card: product_requirements
   score_pct: 86
   source: diagnostic
   strength: strong
-  as_of: '2026-11-01'
-- card: first_version
-  score_pct: 85
+  as_of: '2026-11-29'
+- card: metrics
+  score_pct: 84
   source: diagnostic
   strength: strong
-  as_of: '2026-11-01'
+  as_of: '2026-11-29'
+- card: prioritising
+  score_pct: 80
+  source: diagnostic
+  strength: strong
+  as_of: '2026-11-29'
 consistency:
   value: dormant
   source: self_declared

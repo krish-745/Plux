@@ -8,10 +8,10 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
+sys.path.insert(0, str(HERE.parents[1]))
 sys.path.insert(0, str(HERE))
 
-import coverage  # noqa: E402
-import edge  # noqa: E402
+from evals.students import coverage, edge  # noqa: E402
 from check_cohort150 import VISIBLE_KEYS  # noqa: E402
 
 
@@ -27,7 +27,7 @@ def check() -> list[str]:
     if hidden_files != expected_ids:
         failures.append(f"hidden IDs differ: expected {sorted(expected_ids)}, found {sorted(hidden_files)}")
 
-    requirements = yaml.safe_load(coverage.REQUIREMENTS.read_text(encoding="utf-8"))["requirements"]
+    requirements, _ = coverage.read_requirements()
     by_id = {item["id"]: item["selector"] for item in requirements}
     for sid in sorted(expected_ids & visible_files & hidden_files):
         profile = yaml.safe_load((profile_dir / f"{sid}.yaml").read_text(encoding="utf-8")) or {}
@@ -44,7 +44,7 @@ def check() -> list[str]:
             selector = by_id.get(requirement_id)
             if selector is None:
                 failures.append(f"{sid}: unknown requirement ID {requirement_id}")
-            elif not coverage._matches(profile, sid, selector):
+            elif not coverage._matches(profile, selector):
                 failures.append(f"{sid}: does not visibly satisfy {requirement_id}")
 
     e006 = yaml.safe_load((hidden_dir / "E006.yaml").read_text(encoding="utf-8"))

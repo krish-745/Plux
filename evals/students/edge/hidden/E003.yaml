@@ -79,6 +79,9 @@ mastery:
   h_gate_cs: 0.84
   h_gre_quant: 0.84
   h_research_and_sop: 0.84
+  cat_quantitative_aptitude: 0.84
+  cat_verbal_comprehension: 0.84
+  cat_logical_reasoning: 0.84
 pace: 0.95
 real_hours_per_week: 5.3
 weekly_lapse_prob: 0.45

@@ -78,6 +78,7 @@ mastery:
   h_gate_cs: 0.84
   h_gre_quant: 0.84
   h_research_and_sop: 0.84
+  product_requirements: 0.84
 pace: 1.06
 real_hours_per_week: 5.0
 weekly_lapse_prob: 0.6

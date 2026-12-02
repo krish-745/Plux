@@ -114,7 +114,7 @@ goal:
     type: ai_engineer
     journey: ai
   history: []
-  weeks_to_target: 64
+  weeks_to_target: 60
   supported: true
   source: self_declared
   strength: weak

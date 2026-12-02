@@ -79,6 +79,9 @@ mastery:
   h_gate_cs: 0.2
   h_gre_quant: 0.2
   h_research_and_sop: 0.2
+  cat_quantitative_aptitude: 0.2
+  cat_verbal_comprehension: 0.2
+  cat_logical_reasoning: 0.2
 pace: 1.28
 real_hours_per_week: 8.5
 weekly_lapse_prob: 0.25
@@ -93,8 +96,8 @@ sim:
   learning_rate: 0.039
   hint_propensity: 0.57
   misconceptions:
-    pitching: 3
-    q_combinatorics_ev: 4
+    mock_rounds: 3
+    prioritising: 4
 interest_true:
   sde: 0.11
   ai: 0.18

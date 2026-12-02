@@ -122,7 +122,7 @@ def metamorphic(**_) -> dict:
 
 
 def profile_coverage(**_) -> dict:
-    """T185 profile-to-requirement coverage receipt; reads visible synthetic YAML only."""
+    """T185 coverage of visible synthetic profiles and approved development expectations."""
     from evals.students.coverage import run
 
     return run()

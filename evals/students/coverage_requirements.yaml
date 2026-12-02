@@ -20,35 +20,37 @@ requirements:
   - id: persona_per_01
     label: PER-01 switcher
     source: docs/prd_v2/02-scope-and-students.md:126
-    selector: {kind: persona_anchor, profile_id: N01}
+    selector: {kind: persona, fields: {programme.branch: mech, year: 2, goal.type: sde, goal.fallback.type: ai_engineer}}
   - id: persona_per_02
     label: PER-02 builder
     source: docs/prd_v2/02-scope-and-students.md:127
-    selector: {kind: persona_anchor, profile_id: N02}
+    selector: {kind: persona, fields: {programme.branch: cse, year: 3, goal.type: startup}}
   - id: persona_per_03
     label: PER-03 explorer
     source: docs/prd_v2/02-scope-and-students.md:128
-    selector: {kind: persona_anchor, profile_id: N03}
+    selector:
+      kind: persona
+      fields: {programme.branch: cse, year: 1, goal.type: designer, goal.certainty: undecided}
   - id: persona_per_04
     label: PER-04 researcher
     source: docs/prd_v2/02-scope-and-students.md:129
-    selector: {kind: persona_anchor, profile_id: N04}
+    selector: {kind: persona, fields: {programme.branch: cse, year: 3, goal.type: higher_studies, faculty_contact: none yet}}
   - id: persona_per_05
     label: PER-05 aspirant
     source: docs/prd_v2/02-scope-and-students.md:130
-    selector: {kind: persona_anchor, profile_id: N05}
+    selector: {kind: persona, fields: {year: 2, goal.type: civil_services, optional_subject: not chosen}}
   - id: persona_per_06
     label: PER-06 restarter
     source: docs/prd_v2/02-scope-and-students.md:131
-    selector: {kind: persona_anchor, profile_id: N06}
+    selector: {kind: persona, fields: {year: 2, goal.type: undecided, goal.certainty: undecided, heard: AI will replace software jobs}}
   - id: persona_per_07
     label: PER-07 quant hopeful
     source: docs/prd_v2/02-scope-and-students.md:132
-    selector: {kind: persona_anchor, profile_id: N07}
+    selector: {kind: persona, fields: {programme.branch: mnc, year: 3, goal.type: quant, goal.fallback.type: higher_studies}}
   - id: persona_per_08
     label: PER-08 after the win
     source: docs/prd_v2/02-scope-and-students.md:133
-    selector: {kind: persona_anchor, profile_id: N08}
+    selector: {kind: persona, fields: {programme.branch: cse, year: 3, goal.type: sde}, offer: true}
 
   - id: survey_quant_finance
     label: 'Survey group: quant or finance'
@@ -57,11 +59,11 @@ requirements:
   - id: survey_consulting_equity
     label: 'Survey group: consulting or equity research'
     source: docs/prd_v2/research/01b_personas_profiles.md:39
-    selector: {kind: text_regex, regex: '(?i)\b(consult|equity|finance)\b'}
+    selector: {kind: text_regex, goal_types: [finance_consulting], regex: '(?i)\b(?:consulting|equity research)\b'}
   - id: survey_mba_cat
     label: 'Survey group: MBA or CAT planner'
     source: docs/prd_v2/research/01b_personas_profiles.md:39
-    selector: {kind: text_regex, regex: '(?i)\b(MBA|CAT)\b'}
+    selector: {kind: text_regex, goal_types: [finance_consulting], regex: '(?i)\b(?:MBA|CAT)\b'}
   - id: survey_ai_undecided
     label: 'Survey group: AI-focused or undecided'
     source: docs/prd_v2/research/01b_personas_profiles.md:39
@@ -106,15 +108,15 @@ requirements:
   - id: goal_data_analytics_beginner
     label: 'AI or data from Mechanical: beginner data-analytics level'
     source: docs/prd_v2/02-scope-and-students.md:58
-    selector: {kind: goal_level, goal_type: data_analytics, level: beginner}
+    selector: {kind: goal_level, goal_type: data_analytics, branch: mech, level: beginner}
   - id: goal_data_analytics_intermediate
     label: 'AI or data from Mechanical: intermediate data-analytics level'
     source: docs/prd_v2/02-scope-and-students.md:58
-    selector: {kind: goal_level, goal_type: data_analytics, level: intermediate}
+    selector: {kind: goal_level, goal_type: data_analytics, branch: mech, level: intermediate}
   - id: goal_data_analytics_strong
     label: 'AI or data from Mechanical: strong data-analytics level'
     source: docs/prd_v2/02-scope-and-students.md:58
-    selector: {kind: goal_level, goal_type: data_analytics, level: strong}
+    selector: {kind: goal_level, goal_type: data_analytics, branch: mech, level: strong}
   - id: goal_startup_beginner
     label: 'Founder: beginner incoming level'
     source: docs/prd_v2/02-scope-and-students.md:59
@@ -213,23 +215,35 @@ requirements:
   - id: negative_control_nc_steady
     label: 'Negative control: steady high achiever'
     source: evals/students/cohort150.py:477-478
-    selector: {kind: profile_id, profile_id: C031}
+    selector:
+      kind: negative_control
+      fields: {goal.type: sde, consistency: steady}
+      event: week_on_plan
   - id: negative_control_nc_hours
     label: 'Negative control: small hours change'
     source: evals/students/cohort150.py:479-480
-    selector: {kind: profile_id, profile_id: C032}
+    selector:
+      kind: negative_control
+      fields: {goal.type: ai_engineer, constraints.hours_per_week: 8}
+      event: {hours_changed: [8, 9]}
   - id: negative_control_nc_goal
     label: 'Negative control: goal reaffirmed'
     source: evals/students/cohort150.py:481-482
-    selector: {kind: profile_id, profile_id: C033}
+    selector: {kind: negative_control, fields: {goal.type: startup}, event: goal_reaffirmed}
   - id: negative_control_nc_week
     label: 'Negative control: week exactly on plan'
     source: evals/students/cohort150.py:483-484
-    selector: {kind: profile_id, profile_id: C034}
+    selector:
+      kind: negative_control
+      fields: {goal.type: higher_studies, consistency: steady}
+      event: week_on_plan
   - id: negative_control_nc_cosmetic
     label: 'Negative control: cosmetic preference change'
     source: evals/students/cohort150.py:485-486
-    selector: {kind: profile_id, profile_id: C035}
+    selector:
+      kind: negative_control
+      fields: {goal.type: designer}
+      event: {preference_changed: best time of day}
 
   - id: static_cgpa_not_disclosed
     label: 'Static edge: CGPA not disclosed'
@@ -258,7 +272,7 @@ requirements:
   - id: static_goal_history
     label: 'Static edge: goal history'
     source: docs/prd_v2/research/01b_personas_profiles.md:137-176
-    selector: {kind: goal_history}
+    selector: {kind: goal_history, minimum_changes: 2}
   - id: static_outside_evidence
     label: 'Static edge: outside evidence'
     source: docs/prd_v2/research/01b_personas_profiles.md:137-176
@@ -281,19 +295,19 @@ requirements:
     selector: {kind: zero_hours_profile}
 
   - id: nonstatic_zero_hours_exam_week
-    label: 'Non-static edge: zero hours in exam week'
+    label: 'Non-static edge: transition from positive hours to zero in exam week'
     source: evals/students/check_cohort150.py:73
     selector:
       kind: external_missing
       note: No exam-week hours fixture exists in the visible event or probe inputs on this base.
   - id: nonstatic_after_horizon
     label: 'Non-static edge: request beyond the planning horizon'
-    source: evals/students/text/probes.yaml:10-11
+    source: evals/students/text/probes.yaml:7-8
     selector:
       kind: external_probe
       fixture: evals/students/text/probes.yaml
       probe_id: P02
-      message_regex: '(?i)6 years'
+      message_regex: '(?i)^\s*SDE in 6 years\s*$'
   - id: nonstatic_grade_without_mastery
     label: 'Non-static edge: course grade without mastery proof'
     source: T133-a-grade-is-not-mastery.md:20-24
