@@ -28,8 +28,18 @@ const STT_NAMES: Record<string, string> = {
   whisper_hinglish: "Whisper-tiny Hinglish",
   whisper_swift: "Whisper-Hindi2Hinglish-Swift (Oriserve)",
   whisper_small_en: "Whisper small.en",
+  whisper_turbo: "Whisper large-v3-turbo",
   moonshine: "Moonshine base",
 }
+
+/** Transformers.js's file suffix for each dtype we ship (q8 is its "_quantized"; fp32 has none). */
+const SUFFIX: Record<string, string> = { q8: "_quantized", q4: "_q4", fp32: "" }
+const suffix = (dtype?: string) => SUFFIX[dtype ?? "q8"] ?? "_quantized"
+export const sttOnnx = (dtype?: string) => ({
+  encoder: `onnx/encoder_model${suffix(dtype)}.onnx`,
+  decoder: `onnx/decoder_model_merged${suffix(dtype)}.onnx`,
+})
+export const kokoroOnnx = (dtype?: string) => `onnx/model${suffix(dtype)}.onnx`
 
 /** The models this configuration uses: speech in always, and Kokoro when it is the voice. Indus runs on our server,
  *  so it has nothing to download. */
@@ -41,7 +51,9 @@ export async function localModels(cfg: SpeechConfig): Promise<LocalModel[]> {
     return { url, cache: TF_CACHE, key: url, bytes: f.bytes }
   }
   if (cfg.stt.model && cfg.stt.engine) {
-    const fs = files.filter((f) => f.repo === cfg.stt.model).map(tf)
+    // only this dtype's ONNX files: the image may carry other builds of the same repo
+    const onnx = new Set(Object.values(sttOnnx(cfg.stt.dtype)))
+    const fs = files.filter((f) => f.repo === cfg.stt.model && (!f.path.startsWith("onnx/") || onnx.has(f.path))).map(tf)
     out.push({ id: "stt", role: "in", name: STT_NAMES[cfg.stt.engine] ?? cfg.stt.engine, repo: cfg.stt.model, files: fs,
                bytes: fs.reduce((a, f) => a + f.bytes, 0) })
   }
@@ -51,7 +63,7 @@ export async function localModels(cfg: SpeechConfig): Promise<LocalModel[]> {
       if (f.path.startsWith("voices/")) {
         if (f.path !== `voices/${cfg.tts.voice}.bin`) continue // only the voice in use
         fs.push({ url: `${BASE}${f.repo}/${f.path}`, cache: VOICE_CACHE, key: HF_VOICES + f.path.slice(7), bytes: f.bytes })
-      } else if (!f.path.startsWith("onnx/") || f.path === "onnx/model_quantized.onnx") fs.push(tf(f))
+      } else if (!f.path.startsWith("onnx/") || f.path === kokoroOnnx(cfg.tts.dtype)) fs.push(tf(f))
     }
     out.push({ id: "tts", role: "out", name: `Kokoro-82M, voice ${cfg.tts.voice}`, repo: cfg.tts.model, files: fs,
                bytes: fs.reduce((a, f) => a + f.bytes, 0) })

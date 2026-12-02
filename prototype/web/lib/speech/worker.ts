@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 // Speech to text in the browser (Part 5 v4 §5.4, v3 §5.1): Whisper-tiny Hinglish (default), Whisper-Hindi2Hinglish-Swift,
-// Whisper small.en or Moonshine base, q8, from our own origin only. Audio never leaves the device; only the transcript goes to the server. The four env settings
+// Whisper small.en, Whisper large-v3-turbo (q4) or Moonshine base (the rest q8), from our own origin only. Audio never leaves the device; only the transcript goes to the server. The four env settings
 // below are what keep Transformers.js off the internet: without them it would fetch models from Hugging Face and WASM
 // from a CDN. Every clip passes the guard (guard.ts) before and after the model.
 import { env, pipeline, type AutomaticSpeechRecognitionPipeline } from "@huggingface/transformers"
@@ -13,9 +13,9 @@ env.localModelPath = "/speech/models/"
 env.useBrowserCache = true
 if (env.backends.onnx.wasm) env.backends.onnx.wasm.wasmPaths = "/speech/ort/"
 
-type Engine = "whisper_hinglish" | "whisper_swift" | "whisper_small_en" | "moonshine"
+type Engine = "whisper_hinglish" | "whisper_swift" | "whisper_small_en" | "whisper_turbo" | "moonshine"
 type In =
-  | { type: "load"; engine: Engine; model: string; fake?: boolean }
+  | { type: "load"; engine: Engine; model: string; dtype?: string; fake?: boolean }
   | { type: "transcribe"; id: number; audio: Float32Array }
 
 // pipeline()'s full union type is too large for the compiler; this task's signature is all we use
@@ -42,10 +42,13 @@ const WHISPER_OPTS = {
 // mangled ("Haan confirm" as "How confirm?"), and it runs about three times slower than Swift.
 const EN_ONLY_OPTS = { return_timestamps: false, no_repeat_ngram_size: 3, repetition_penalty: 1.1 }
 
+// Whisper large-v3-turbo (OpenAI, multilingual) takes language and task like the Hinglish models; "en" keeps Indian-
+// accented English in English and writes Hindi words in Roman script.
 const OPTS: Record<Engine, object | null> = {
   whisper_hinglish: WHISPER_OPTS,
   whisper_swift: WHISPER_OPTS,
   whisper_small_en: EN_ONLY_OPTS,
+  whisper_turbo: WHISPER_OPTS,
   moonshine: null,
 }
 
@@ -62,7 +65,7 @@ self.onmessage = async (e: MessageEvent<In>) => {
       engine = m.engine
       if (!fake && !asr) {
         asr = await makeAsr("automatic-speech-recognition", m.model, {
-          dtype: "q8",
+          dtype: m.dtype ?? "q8", // the server says which build the image carries (speech/config.py)
           device: "wasm",
           progress_callback: (p: { status: string; progress?: number; file?: string }) =>
             post({ type: "progress", status: p.status, progress: p.progress ?? null, file: p.file ?? null }),

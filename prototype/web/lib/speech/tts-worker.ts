@@ -71,7 +71,7 @@ self.onmessage = async (e: MessageEvent<In>) => {
       if (!fake && !tts) {
         const { KokoroTTS } = await import("kokoro-js") // after the fetch wrap above, on purpose
         tts = (await KokoroTTS.from_pretrained(m.model, {
-          dtype: m.dtype as "q8",
+          dtype: m.dtype as "q8" | "fp32",
           device: "wasm",
           progress_callback: (p: { status: string; progress?: number; file?: string }) =>
             post({ type: "progress", status: p.status, progress: p.progress ?? null, file: p.file ?? null }),

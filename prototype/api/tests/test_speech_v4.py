@@ -23,13 +23,15 @@ KOKORO = {"engine": "kokoro", "available": True, "fallback_from": None, "model":
 INDUS = {"engine": "indus", "available": True, "fallback_from": None, "voice": "inaya", "languages": ["en", "hi"],
          "rate": 24000, "format": "audio/L16", "download_mb": 0}
 OFF = {"engine": "off", "available": False, "fallback_from": None, "languages": [], "rate": 24000, "download_mb": 0}
-WHISPER = {"engine": "whisper_hinglish", "model": "MaybeSomeone19/whisper-tiny-hinglish-onnx", "languages": ["en", "hi"],
+WHISPER = {"engine": "whisper_hinglish", "model": "MaybeSomeone19/whisper-tiny-hinglish-onnx", "dtype": "q8", "languages": ["en", "hi"],
            "script": "roman", "download_mb": 64}
-SWIFT = {"engine": "whisper_swift", "model": "Hirecentive-D3l/Whisper-Hindi2Hinglish-Swift-ONNX", "languages": ["en", "hi"],
+SWIFT = {"engine": "whisper_swift", "model": "Hirecentive-D3l/Whisper-Hindi2Hinglish-Swift-ONNX", "dtype": "q8", "languages": ["en", "hi"],
          "script": "roman", "download_mb": 107}
-SMALL_EN = {"engine": "whisper_small_en", "model": "onnx-community/whisper-small.en", "languages": ["en"],
+SMALL_EN = {"engine": "whisper_small_en", "model": "onnx-community/whisper-small.en", "dtype": "q8", "languages": ["en"],
             "script": "latin", "download_mb": 252}
-MOONSHINE = {"engine": "moonshine", "model": "onnx-community/moonshine-base-ONNX", "languages": ["en"],
+TURBO = {"engine": "whisper_turbo", "model": "onnx-community/whisper-large-v3-turbo", "dtype": "q4",
+         "languages": ["en", "hi"], "script": "latin", "download_mb": 760}
+MOONSHINE = {"engine": "moonshine", "model": "onnx-community/moonshine-base-ONNX", "dtype": "q8", "languages": ["en"],
              "script": "latin", "download_mb": 63}
 
 
@@ -69,7 +71,7 @@ def _expected_tts(speech, tts, voice, indus_up):
     return KOKORO  # kokoro, and any unknown value
 
 
-CASES = list(itertools.product(["local", "off"], ["whisper_hinglish", "whisper_swift", "whisper_small_en", "moonshine", "klingon"],
+CASES = list(itertools.product(["local", "off"], ["whisper_hinglish", "whisper_swift", "whisper_small_en", "whisper_turbo", "moonshine", "klingon"],
                                ["kokoro", "indus", "off", "espeak"], ["on", "off"], [True, False]))
 
 
@@ -78,7 +80,8 @@ def test_v1_every_combination(env, speech, stt, tts, voice, indus_up):
     env(SPEECH=speech, SPEECH_STT=stt, SPEECH_TTS=tts, VOICE=voice, VOICE_FAKE="1" if indus_up else "0")
     p = sc.payload()
     assert p["enabled"] is (speech == "local")
-    want = {"moonshine": MOONSHINE, "whisper_swift": SWIFT, "whisper_small_en": SMALL_EN}.get(stt, WHISPER)
+    want = {"moonshine": MOONSHINE, "whisper_swift": SWIFT, "whisper_small_en": SMALL_EN,
+            "whisper_turbo": TURBO}.get(stt, WHISPER)
     assert p["stt"] == ({} if speech != "local" else want)
     assert p["tts"] == _expected_tts(speech, tts, voice, indus_up)
     assert p["disclosure"] and isinstance(p["credit"], str)
@@ -105,6 +108,23 @@ def test_swift_is_credited_to_oriserve(env):
 def test_small_en_is_credited_to_openai(env):
     env(SPEECH_STT="whisper_small_en")
     assert "Whisper small.en (OpenAI), Apache-2.0" in sc.payload()["credit"]
+
+
+def test_turbo_is_credited_to_openai(env):
+    env(SPEECH_STT="whisper_turbo")
+    assert "Whisper large-v3-turbo (OpenAI), MIT" in sc.payload()["credit"]
+
+
+def test_kokoro_full_precision_is_a_switch(env):
+    env(SPEECH_KOKORO_DTYPE="fp32")
+    tts = sc.payload()["tts"]
+    assert (tts["dtype"], tts["download_mb"]) == ("fp32", 326)
+
+
+def test_turbo_and_full_kokoro_fit_the_speech_budget(env):
+    env(SPEECH_STT="whisper_turbo", SPEECH_KOKORO_DTYPE="fp32")
+    p = sc.payload()
+    assert p["stt"]["download_mb"] + p["tts"]["download_mb"] <= 1200  # the tech lead's 1.2 GB for speech in and out
 
 
 def test_the_old_stt_en_setting_is_ignored(env):
@@ -192,11 +212,12 @@ def test_the_web_lock_carries_every_engine_the_switch_offers():
     by_repo: dict[str, set[str]] = {}
     for repo, _rev, path, _sha in rows:
         by_repo.setdefault(repo, set()).add(path)
-    for model, *_ in sc.STT_MODELS.values():  # every STT switch value works without a rebuild
-        assert {"tokenizer.json", "onnx/encoder_model_quantized.onnx",
-                "onnx/decoder_model_merged_quantized.onnx"} <= by_repo[model], model
+    suffix = {"q8": "_quantized", "q4": "_q4", "fp32": ""}  # Transformers.js's file name for each dtype
+    for model, *_, dtype in sc.STT_MODELS.values():  # every STT switch value works without a rebuild
+        x = suffix[dtype]
+        assert {"tokenizer.json", f"onnx/encoder_model{x}.onnx", f"onnx/decoder_model_merged{x}.onnx"} <= by_repo[model], model
     kokoro = by_repo[sc.KOKORO_MODEL]
-    assert {"config.json", "tokenizer.json", "onnx/model_quantized.onnx"} <= kokoro
+    assert {"config.json", "tokenizer.json"} | {f"onnx/model{suffix[d]}.onnx" for d in sc.KOKORO_DTYPES} <= kokoro
     assert {f"voices/{v}.bin" for v in sc.KOKORO_VOICES} <= kokoro  # every voice the switch accepts is in the image
 
 

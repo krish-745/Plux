@@ -339,3 +339,17 @@ The user reported that a 5–6 sentence spoken reply said two sentences, went qu
 - 40-character pieces. No better, because each call has a fixed cost.
 
 **The next step** if this isn't enough: Kokoro on WebGPU (fp32 build, about 326 MB), or Indus on the server.
+
+## 5.17 Whisper large-v3-turbo in, Kokoro full precision out (2026-12-02)
+
+The tech lead set a 1.2 GB budget for speech in and out together. Research this day (Svarah, AI4Bharat's Indian-accented English set): base-size Whisper misses about 14 words in 100, medium and large about 7–8. So speech in moves up to the largest Whisper that fits.
+
+| Switch | Build | Download |
+| --- | --- | --- |
+| `SPEECH_STT=whisper_turbo` | `onnx-community/whisper-large-v3-turbo` q4 (encoder 425 MB + merged decoder 334 MB), `language: "en"` | 760 MB |
+| `SPEECH_KOKORO_DTYPE=fp32` | Kokoro-82M `onnx/model.onnx` | 326 MB |
+| **Together** | | **~1.09 GB** (test: `test_turbo_and_full_kokoro_fit_the_speech_budget`) |
+
+- **Why q4.** The q8 turbo is 1,085 MB, which leaves no room for the voice. q4f16 (564 MB) needs WebGPU, and our workers run on WASM (CPU).
+- **What changed.** `STT_MODELS` entries carry a dtype, sent to the worker in the load message. `models.ts` picks each model's ONNX files by dtype. The older models and Kokoro q8 stay in the image as `.env` switches, and the code defaults are unchanged.
+- **Risks to measure.** Turbo's encoder is about 5x small.en's compute, and small.en already took about 1.2 s per segment. Kokoro fp32 on WASM is likely slower than q8, which already ran at 1.13x real time (§5.16). The fallback is `.env`: `SPEECH_STT=whisper_small_en` or `SPEECH_KOKORO_DTYPE=q8`, then `docker compose up -d`.

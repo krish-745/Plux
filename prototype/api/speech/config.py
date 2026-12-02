@@ -17,16 +17,18 @@ from dataclasses import dataclass
 
 log = logging.getLogger(__name__)
 
-STT_MODELS = {  # engine -> (model repo under /speech/models/, languages, script, download MB incl. runtime)
-    "whisper_hinglish": ("MaybeSomeone19/whisper-tiny-hinglish-onnx", ["en", "hi"], "roman", 64),
-    "whisper_swift": ("Hirecentive-D3l/Whisper-Hindi2Hinglish-Swift-ONNX", ["en", "hi"], "roman", 107),
-    "whisper_small_en": ("onnx-community/whisper-small.en", ["en"], "latin", 252),
-    "moonshine": ("onnx-community/moonshine-base-ONNX", ["en"], "latin", 63),
+STT_MODELS = {  # engine -> (model repo under /speech/models/, languages, script, download MB incl. runtime, dtype)
+    "whisper_hinglish": ("MaybeSomeone19/whisper-tiny-hinglish-onnx", ["en", "hi"], "roman", 64, "q8"),
+    "whisper_swift": ("Hirecentive-D3l/Whisper-Hindi2Hinglish-Swift-ONNX", ["en", "hi"], "roman", 107, "q8"),
+    "whisper_small_en": ("onnx-community/whisper-small.en", ["en"], "latin", 252, "q8"),
+    # q4 (759 MB) runs on CPU; q8 is 1,085 MB and would leave no room for the voice in the 1.2 GB speech budget
+    "whisper_turbo": ("onnx-community/whisper-large-v3-turbo", ["en", "hi"], "latin", 760, "q4"),
+    "moonshine": ("onnx-community/moonshine-base-ONNX", ["en"], "latin", 63, "q8"),
 }
 TTS_ENGINES = ("kokoro", "indus", "off")
 KOKORO_MODEL = "onnx-community/Kokoro-82M-v1.0-ONNX"
-KOKORO_DTYPES = {"q8": 93}  # dtype -> download MB. Transformers.js 3.8.1 has no q8f16 dtype, so S7's 86 MB build
-#                             can't be loaded through kokoro-js yet; fp32 (326 MB) is too big for students.
+KOKORO_DTYPES = {"q8": 93, "fp32": 326}  # dtype -> download MB. fp32 is full precision (q8 can sound rough); it fits
+#   the 1.2 GB speech budget next to Whisper turbo q4. Transformers.js 3.8.1 has no q8f16 dtype.
 KOKORO_VOICES = ("af_heart",)  # only the voice files the web image carries (web/speech-models.lock)
 DEFAULT_STT, DEFAULT_TTS, DEFAULT_VOICE, DEFAULT_DTYPE = "whisper_hinglish", "kokoro", "af_heart", "q8"
 
@@ -38,6 +40,7 @@ STT_CREDIT = {
     "whisper_hinglish": "speech recognition by Whisper-tiny Hinglish (Abhishek Gautam), MIT",
     "whisper_swift": "speech recognition by Whisper-Hindi2Hinglish-Swift (Oriserve), Apache-2.0",
     "whisper_small_en": "speech recognition by Whisper small.en (OpenAI), Apache-2.0",
+    "whisper_turbo": "speech recognition by Whisper large-v3-turbo (OpenAI), MIT",
     "moonshine": "speech recognition by Moonshine (Useful Sensors), MIT",
 }
 
@@ -68,7 +71,7 @@ def _choice(name: str, value: str, allowed, default: str) -> str:
 @dataclass(frozen=True)
 class SpeechSettings:
     speech: str  # local | off
-    stt_engine: str  # whisper_hinglish | whisper_swift | whisper_small_en | moonshine
+    stt_engine: str  # whisper_hinglish | whisper_swift | whisper_small_en | whisper_turbo | moonshine
     tts_engine: str  # kokoro | indus | off
     kokoro_voice: str
     kokoro_dtype: str
@@ -159,8 +162,9 @@ def payload() -> dict:
     enabled = s.speech == "local"
     stt: dict = {}
     if enabled:
-        model, langs, script, mb = STT_MODELS[s.stt_engine]
-        stt = {"engine": s.stt_engine, "model": model, "languages": langs, "script": script, "download_mb": mb}
+        model, langs, script, mb, dtype = STT_MODELS[s.stt_engine]
+        stt = {"engine": s.stt_engine, "model": model, "dtype": dtype, "languages": langs, "script": script,
+               "download_mb": mb}
     tts = _tts(s, enabled)
     credit = "; ".join(c for c in (CREDIT.get(tts["engine"]), STT_CREDIT.get(s.stt_engine) if enabled else None) if c)
     return {"enabled": enabled, "fake": s.fake, "stt": stt, "tts": tts,

@@ -2,13 +2,13 @@
 // worker (tts.ts) or Indus streamed from our own API. Audio from the mic never leaves the device; the browser only
 // ever asks for lines the server stored, by reference.
 
-export type SttEngine = "whisper_hinglish" | "whisper_swift" | "whisper_small_en" | "moonshine"
+export type SttEngine = "whisper_hinglish" | "whisper_swift" | "whisper_small_en" | "whisper_turbo" | "moonshine"
 export type TtsEngine = "kokoro" | "indus" | "off"
 
 export type SpeechConfig = {
   enabled: boolean
   fake: boolean
-  stt: { engine?: SttEngine; model?: string; languages?: string[]; script?: string; download_mb?: number }
+  stt: { engine?: SttEngine; model?: string; dtype?: string; languages?: string[]; script?: string; download_mb?: number }
   tts: {
     engine: TtsEngine
     available: boolean
@@ -82,7 +82,7 @@ export function loadSpeech(cfg: SpeechConfig, onProgress?: (p: number) => void):
         } else reject(new Error(m.message))
       }
     }
-    worker.postMessage({ type: "load", engine: cfg.stt.engine, model: cfg.stt.model, fake: cfg.fake })
+    worker.postMessage({ type: "load", engine: cfg.stt.engine, model: cfg.stt.model, dtype: cfg.stt.dtype, fake: cfg.fake })
   })
   ready.catch(() => {
     ready = null
