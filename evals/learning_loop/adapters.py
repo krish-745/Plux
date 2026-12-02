@@ -7,12 +7,13 @@ import json
 import re
 import sqlite3
 import threading
-from collections import Counter
+from collections import Counter, defaultdict
 from contextlib import closing, contextmanager, ExitStack
 from dataclasses import dataclass
 from pathlib import Path
 from unittest.mock import patch
 
+from evals.learning_loop.receipt import canonical_bytes
 from experiments.prototype_1_3 import kt_variants, settings
 from experiments.prototype_1_3.event_store import Store
 from experiments.prototype_1_3.orchestrator import Buddy
@@ -69,6 +70,8 @@ class Release:
     graph_sha256: str
     questions: dict
     keys: dict
+    material_signatures: dict[str, str]
+    test_edges: dict[str, frozenset[tuple[str, float | None]]]
 
     @property
     def metadata(self) -> dict:
@@ -97,10 +100,11 @@ def load_release(path: Path, seed: Path = DEFAULT_SEED) -> Release:
     if manifest["bank_sha"] != bank_sha:
         raise ValueError("bank SHA mismatch between the release and packaged seed")
 
-    questions, keys = {}, {}
+    questions, keys, material_signatures = {}, {}, {}
     counts = Counter()
     for graph in GRAPH_ORDER:
-        read_rows(seed / graph / "kg_questions.json")
+        stems = {r["id"]: r["question_text"] for r in read_rows(seed / graph / "kg_questions.json")
+                 if r["kind"] == "stem"}
         answers = {r["question_id"]: r for r in read_rows(seed / graph / "kg_answers.json")}
         for q, fails, _, _, tier in releases.judge(graph, seed):
             qid = q["id"]
@@ -109,6 +113,12 @@ def load_release(path: Path, seed: Path = DEFAULT_SEED) -> Release:
             questions[qid] = (q["kind"], q["source"], q["format"], tier, "needs_figure" in fails)
             counts[graph, q["source"], q["format"] or "none", tier] += 1
             answer = answers.get(qid)
+            material_signatures[qid] = sha256(canonical_bytes({
+                "text": q["question_text"], "stem": stems.get(q.get("stem_id")),
+                "options": (answer or {}).get("options"), "key": (answer or {}).get("answer"),
+                "source": q["source"], "format": q["format"], "difficulty": q["difficulty"],
+                "trust": tier, "eligibility_flags": sorted(fails),
+            }))
             if answer and answer["answer"] is not None and "needs_figure" not in fails:
                 keys[qid] = {
                     "format": q["format"], "answer": answer["answer"], "options": answer["options"],
@@ -120,7 +130,13 @@ def load_release(path: Path, seed: Path = DEFAULT_SEED) -> Release:
         raise ValueError("release bank is empty or has no answer keys")
     if counts != expected:
         raise ValueError("seed question counts or release trust tiers disagree with the manifest")
-    return Release(path, seed, version, sha256(payload), bank_sha, graph_hash(seed), questions, keys)
+    test_edges = defaultdict(set)
+    for graph in GRAPH_ORDER:
+        for edge in read_rows(seed / graph / "kg_edges.json"):
+            if edge["type"] == "tests" and edge["src"] in questions:
+                test_edges[edge["src"]].add((edge["dst"], edge.get("w")))
+    return Release(path, seed, version, sha256(payload), bank_sha, graph_hash(seed), questions, keys,
+                   material_signatures, {qid: frozenset(edges) for qid, edges in test_edges.items()})
 
 
 class Cursor:
@@ -139,6 +155,8 @@ class Cursor:
     def execute(self, sql: str, args=()):
         sql = sql.replace("%s = ANY(programmes)", "? IN (SELECT value FROM json_each(programmes))")
         sql = sql.replace("ORDER BY semester, id", "ORDER BY semester NULLS LAST, id")
+        # PostgreSQL JSONB ->> returns text, including for a numeric hint rung.
+        sql = sql.replace("MAX(data->>'rung')", "MAX(CAST(data->>'rung' AS TEXT))")
         sql = ARRAY_ARG.sub("IN (SELECT value FROM json_each(?))", sql)
         args = tuple(json.dumps(arg) if isinstance(arg, (list, tuple)) else arg for arg in args)
         self.cursor.execute(sql.replace("%s", "?"), args)

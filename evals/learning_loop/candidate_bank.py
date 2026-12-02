@@ -6,7 +6,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-from evals.learning_loop.adapters import DEFAULT_RELEASE, ROOT, Release, path_label, read_rows, sha256
+from evals.learning_loop.adapters import DEFAULT_RELEASE, ROOT, Release, path_label, sha256
 
 
 @dataclass(frozen=True)
@@ -45,13 +45,19 @@ def default_reference(release: Release) -> BankArm:
     })
 
 
+def material_diff(shipped: BankArm, reference: BankArm) -> dict[str, set[str]]:
+    """Map each added, removed or changed question to skills affected on either side."""
+    shipped_ids, reference_ids = shipped.question_ids, reference.question_ids
+    changed = {}
+    for qid in sorted(shipped_ids | reference_ids):
+        new = shipped.release.material_signatures[qid] if qid in shipped_ids else None
+        old = reference.release.material_signatures[qid] if qid in reference_ids else None
+        new_edges = shipped.release.test_edges.get(qid, frozenset()) if qid in shipped_ids else frozenset()
+        old_edges = reference.release.test_edges.get(qid, frozenset()) if qid in reference_ids else frozenset()
+        if new != old or new_edges != old_edges:
+            changed[qid] = {skill for skill, _ in new_edges | old_edges}
+    return changed
+
+
 def changed_test_skills(shipped: BankArm, reference: BankArm) -> set[str]:
-    targets = set()
-    for present, other in ((shipped, reference), (reference, shipped)):
-        changed = present.question_ids - other.question_ids
-        if changed:
-            for folder in sorted(present.release.seed.iterdir()):
-                if folder.is_dir():
-                    targets.update(row["dst"] for row in read_rows(folder / "kg_edges.json")
-                                   if row["type"] == "tests" and row["src"] in changed)
-    return targets
+    return set().union(*material_diff(shipped, reference).values())
