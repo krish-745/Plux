@@ -136,3 +136,17 @@ def test_course_wheel_spin_is_quiet_once_any_topic_of_the_course_had_a_run_of_th
     assert not triggers.struggling(a, 0.0, _unit(a, b))
     c = _with(4)
     assert not triggers.struggling(c, 0.0, _unit(c, _with(5)))  # 9 attempts: under ten
+
+
+def test_i502_a_failed_review_marks_the_topic_back_from_review_until_it_is_proven_again():
+    s = _proven("i502")
+    assert not s.back_from_review
+    due = s.next_review_day
+    s = _answer(s, 0.0, "qR", due)
+    assert s.back_from_review and not s.proficiency_demonstrated
+    t = due + 1
+    for k in range(60):
+        s = _answer(s, 1.0, f"qN{k}", t + k * 0.01)
+        if s.proficiency_demonstrated:
+            break
+    assert s.proficiency_demonstrated and not s.back_from_review

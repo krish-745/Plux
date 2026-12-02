@@ -220,6 +220,7 @@ export type Progress = {
   ability_needed: number
   belief: number
   next_review_day: number | null
+  back_from_review?: boolean  // a due review didn't hold, so a proven topic went back to Practising
 }
 
 export type TopicRow = {

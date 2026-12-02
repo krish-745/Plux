@@ -38,6 +38,7 @@ def progress(s) -> dict:
         "ability_needed": engine_settings.ELO_PROVEN,
         "belief": round(s.predicted_mean, 3),
         "next_review_day": s.next_review_day,
+        "back_from_review": bool(getattr(s, "back_from_review", False)),  # a due review didn't hold (i502)
     }
 
 

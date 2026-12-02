@@ -57,6 +57,8 @@ class SkillKTState(BaseModel):
     # the app's P1_BELIEF=p2 mode: tech-2's prototype 2 SkillState (IRT ability + FSRS-6 memory) for this topic, as a
     # dict (prototype/api/mastery_p2.py). None under the engine's own belief, and for a topic never answered.
     p2: dict | None = None
+    # a due review didn't hold, so a proven topic went back to Practising; cleared when it is proven again
+    back_from_review: bool = False
 
 
 class StudentProfile(BaseModel):

@@ -31,6 +31,7 @@ from experiments.prototype_1_3.schemas import EvidenceEvent, SkillKTState, Stude
 from experiments.prototype_2 import evidence, item_params, store
 from experiments.prototype_2.engine import Core, StudentContext, View, item_bank
 from experiments.prototype_2.mastery import DUE, PROVEN, SkillState
+from experiments.prototype_2.mastery import status_at as mastery_status_at
 from experiments.prototype_2.memory import Fsrs, MemoryState
 from prototype.api import kg_read
 
@@ -151,7 +152,13 @@ class Bridge:
             if known:
                 rows.append(row)
         self._last[e.student_id] = (log_id(e), rows)
-        return self._fill(p1_new.model_copy(update={"p2": to_dict(new)}), at)
+        if new.status == PROVEN:
+            back = False
+        elif mastery_status_at(s, at) == DUE and new.status != PROVEN:
+            back = True  # a due review that didn't hold
+        else:
+            back = prev.back_from_review
+        return self._fill(p1_new.model_copy(update={"p2": to_dict(new), "back_from_review": back}), at)
 
     def log(self, e: EvidenceEvent) -> int:
         """Write the live answer just applied to p2_answer_log, the log the nightly jobs learn from (Phase 3).

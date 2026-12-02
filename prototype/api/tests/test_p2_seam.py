@@ -124,3 +124,16 @@ def test_the_p1_world_is_untouched_when_the_flag_is_off(client):
     topic = w.latest(SID)[1]["week"]["blocks"][0]["micro"]
     _answer(w, topic, _questions(2), "RR")
     assert w.store.states(SID)[topic].p2 is None
+
+
+def test_a_due_review_that_does_not_hold_is_back_from_review_in_the_progress(p2, client):
+    w, topic = p2
+    _answer(w, topic, _questions(14), "R" * 14)
+    raw = w.store.states(SID)[topic]
+    assert raw.proficiency_demonstrated and not raw.back_from_review
+    w.set_clock(SID, raw.next_review_day + 1)
+    _answer(w, topic, _questions(16)[14:], "W")
+    s = w.store.states(SID)[topic]
+    assert not s.proficiency_demonstrated and s.back_from_review
+    row = next(x for x in client.get(f"/api/students/{SID}/model").json()["topics"] if x["topic"] == topic)
+    assert row["progress"]["back_from_review"] is True
