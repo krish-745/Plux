@@ -12,6 +12,16 @@ def test_manifest_is_stable_and_matches_the_latest_release():
     assert json.loads(last.read_text(encoding="utf-8"))["bank_sha"] == a["bank_sha"], "seeds changed: run build.py --release"
 
 
+def test_source_metadata_changes_the_bank_sha(tmp_path):
+    folder = tmp_path / "cs"
+    folder.mkdir()
+    sources = folder / "kg_question_sources.json"
+    sources.write_text('[{"question_id":"q1","year":2020}]', encoding="utf-8")
+    original = release.bank_sha(["cs"], tmp_path)
+    sources.write_text('[{"question_id":"q1","year":2021}]', encoding="utf-8")
+    assert release.bank_sha(["cs"], tmp_path) != original
+
+
 def test_tiers_follow_the_gates():
     m = release.manifest(1)
     total = sum(r["items"] for g in m["counts"].values() for r in g)
