@@ -1,9 +1,68 @@
+from contextlib import contextmanager
 from dataclasses import replace
+from types import SimpleNamespace
 
-from prototype.api.engine2 import shadow
+import pytest
+from psycopg import sql
+from psycopg.rows import dict_row
+
+from prototype.api.engine2 import events_v2, shadow, store
 from prototype.api.tests.conftest import client  # noqa: F401
 
+from .conftest import isolated_db
 from .test_replay import answer_events
+from .test_shadow import _p2_counts
+
+
+@pytest.mark.parametrize("flag", [None, "0"])
+@pytest.mark.parametrize("migrated", [False, True])
+@pytest.mark.parametrize("path", ["shadow", "S026/state", "S026/next", "S026/levels", "S026/evidence"])
+def test_flag_off_lab_gets_leave_p2_unchanged(client, monkeypatch, flag, migrated, path):
+    if flag is None:
+        monkeypatch.delenv("ENGINE2_SHADOW", raising=False)
+    else:
+        monkeypatch.setenv("ENGINE2_SHADOW", flag)
+
+    connect = shadow.connect
+    with isolated_db() as conn:
+        schema = sql.Identifier(conn.execute("SELECT current_schema()").fetchone()[0])
+        # A cold schema must not fall back to any Engine2 tables in public.
+        search_path = sql.SQL("SET search_path TO {}, public" if migrated else "SET search_path TO {}").format(schema)
+        conn.execute(search_path)
+        if migrated:
+            store.migrate(conn)
+            conn.execute(events_v2.SCHEMA)
+
+        def scoped_connect():
+            scoped = connect()
+            scoped.execute(search_path)
+            return scoped
+
+        @contextmanager
+        def cursor():
+            with scoped_connect() as scoped, scoped.cursor(row_factory=dict_row) as cur:
+                yield cur
+
+        monkeypatch.setattr(shadow, "connect", scoped_connect)
+        monkeypatch.setattr(events_v2, "db", SimpleNamespace(cursor=cursor))
+        monkeypatch.setattr(events_v2, "_ready", False)
+        before = _p2_counts(conn)
+        assert not any(before.values())
+        response = client.get(f"/api/admin/engine2/{path}").raise_for_status().json()
+        assert _p2_counts(conn) == before, path
+        assert not events_v2._ready
+        if path == "S026/levels":
+            assert response["student"] == "S026"
+            assert response["units"]
+            assert all(unit["levels"]["beginner"]["passes"] == 0 for unit in response["units"])
+            return
+        key = {
+            "shadow": "rows",
+            "S026/state": "units",
+            "S026/next": "item_ids",
+            "S026/evidence": "rows",
+        }[path]
+        assert response[key] == []
 
 
 def test_previous_student_paths_are_gone(client):

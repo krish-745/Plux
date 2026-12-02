@@ -1,14 +1,28 @@
 """Shadow reads used by admin and evals."""
 
+from contextlib import contextmanager, suppress
 from datetime import timedelta
 
 from fastapi import APIRouter, HTTPException
+from psycopg.errors import UndefinedTable
 
 from prototype.api import engine as live, flags, kg_read
 from prototype.api.engine2 import item_params, mastery, picker, shadow, store
+from prototype.api.engine2.engine import Engine
 
 router = APIRouter(prefix="/engine2", tags=["engine2-shadow"])
 PROOF_WORD = {"new": "Not started", "practising": "In progress", "proven": "Proven", "due": "Shaky"}
+
+
+@contextmanager
+def _lab_read():
+    with shadow.connect() as conn, conn.transaction():
+        conn.execute("SET TRANSACTION READ ONLY")
+        yield conn
+
+
+def _lab_engine(conn):
+    return Engine(conn, migrate=False, seed_all=False, read_only=True, initialize_versions=False)
 
 
 def _live_student(sid):
@@ -48,8 +62,8 @@ def state(sid: str):
     _, plan = world.latest(sid)
     goal = world.kg.goals[world.profile(sid).goal_id]
     now = shadow.live_at(world.clock(sid))
-    with shadow.connect() as conn:
-        engine = shadow.open_engine(conn, read_only=True)
+    with suppress(UndefinedTable, store.MissingActiveVersion), _lab_read() as conn:
+        engine = _lab_engine(conn)
         catalog = engine.kg.units(engine.cfg.practice_units)
         saved = store.load_states(conn, sid, unit=True)
         ordered = _ordered_units(catalog, [b["micro"] for b in plan["week"]["blocks"]] + sorted(goal.targets))
@@ -74,7 +88,8 @@ def state(sid: str):
                             "proof_word": PROOF_WORD[view.status], "mastery": view.mastery,
                             "last_evidence_at": evidence[-1][2] if evidence else None})
             calibration[unit.id] = per_item
-    return {"units": summary, "calibration": {"version": engine.item_version, "units": calibration}}
+        return {"units": summary, "calibration": {"version": engine.item_version, "units": calibration}}
+    return {"units": [], "calibration": {"version": None, "units": {}}}
 
 
 @router.get("/{sid}/next")
@@ -82,8 +97,8 @@ def next_item(sid: str):
     world = _live_student(sid)
     _, plan = world.latest(sid)
     now = shadow.live_at(world.clock(sid))
-    with shadow.connect() as conn:
-        engine = shadow.open_engine(conn, read_only=True)
+    with suppress(UndefinedTable, store.MissingActiveVersion), _lab_read() as conn:
+        engine = _lab_engine(conn)
         catalog = engine.kg.units(engine.cfg.practice_units)
         units = _ordered_units(catalog, [block["micro"] for block in plan["week"]["blocks"]])
         saved = store.load_states(conn, sid, unit=True)
@@ -118,12 +133,13 @@ def next_item(sid: str):
             if first["unit"] is None:
                 first = {"unit": unit.id, "item_ids": [], "reason": reason}
         return first
+    return {"unit": None, "item_ids": [], "reason": "no_items"}
 
 
 @router.get("/shadow")
 def verdicts(limit: int = 100):
-    with shadow.connect() as conn:
-        shadow.ensure_ready(conn)
+    values = []
+    with suppress(UndefinedTable), _lab_read() as conn:
         values = conn.execute(
             """SELECT v1.student_id, v2.detail->'event_id', v1.proven, v2.proven
                FROM p2_shadow_verdicts v1 JOIN p2_shadow_verdicts v2 USING (student_id, unit_id, at)

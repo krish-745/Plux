@@ -214,16 +214,16 @@ class Engine:
     version from a nightly job is picked up by building a new Engine."""
 
     def __init__(self, conn: psycopg.Connection, *, migrate: bool = True, seed_all: bool = True,
-                 read_only: bool = False):
+                 read_only: bool = False, initialize_versions: bool = True):
         self.conn = conn
         if migrate:
             store.migrate(conn)
         with conn.transaction():
-            self.config_version, self.cfg = store.active_config(conn)
-            self.fsrs_version, weights = store.active_fsrs(conn)
+            self.config_version, self.cfg = store.active_config(conn, initialize=initialize_versions)
+            self.fsrs_version, weights = store.active_fsrs(conn, initialize=initialize_versions)
             if seed_all:
                 store.seed_items(conn, self.cfg)
-            self.item_version = store.active_items(conn)
+            self.item_version = store.active_items(conn, initialize=initialize_versions)
             self.kg = store.KG(conn)
             items = item_bank(conn, self.kg, self.item_version, self.cfg, seed_missing=not read_only)
             self.core = Core(self.kg, self.cfg, weights, items)

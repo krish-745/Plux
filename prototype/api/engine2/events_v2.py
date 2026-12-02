@@ -19,6 +19,8 @@ import math
 import threading
 from typing import Any
 
+from psycopg.errors import UndefinedTable
+
 from prototype.api import db
 
 log = logging.getLogger("funda.events_v2")
@@ -144,10 +146,13 @@ def insert(row: dict[str, Any]) -> int:
 
 
 def rows(student_id: str) -> list[dict]:
-    ensure_schema()
-    with db.cursor() as cur:
-        cur.execute("SELECT * FROM p2_attempt_events WHERE student_id=%s ORDER BY id", (student_id,))
-        return [dict(r) for r in cur.fetchall()]
+    """Read telemetry if the writer has created its table."""
+    try:
+        with db.cursor() as cur:
+            cur.execute("SELECT * FROM p2_attempt_events WHERE student_id=%s ORDER BY id", (student_id,))
+            return [dict(r) for r in cur.fetchall()]
+    except UndefinedTable:
+        return []
 
 
 def clear(student_id: str) -> None:
