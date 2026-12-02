@@ -8,11 +8,120 @@ from dataclasses import replace
 
 import pytest
 
-from prototype.api.modeldoor import registry
+from types import SimpleNamespace
+
+from prototype.api.modeldoor import capabilities, registry
 from prototype.api.modeldoor.breaker import COOL_S, FAILURES, Breaker
-from prototype.api.modeldoor.door import NO_KEY, ModelDoor, call_meta
-from prototype.api.tests.test_door import (MODEL_A, AuthenticationError, Recorder, door_with, response,  # noqa: F401
-                                           settings, store)
+from prototype.api.modeldoor.door import NO_KEY, ModelDoor, call_meta, effort_override, error_kind_of
+from prototype.api.tests.test_door import (MODEL_A, SCHEMA, AuthenticationError, RateLimitError,  # noqa: F401
+                                           Recorder, door_with, response, settings, store)
+
+
+# ---- 2 Dec: the rest of T008 ----
+
+def test_the_students_effort_pick_changes_only_the_reply(settings, store):
+    """R-046: Quick or Deep moves the reply the student reads; routing, memory and summaries keep their own effort."""
+    door, rec, _ = door_with(settings, store)
+    with effort_override("high"):
+        reply = door.complete_text(call_type="reply", system="s", user="u", use_cache=False)
+        memory = door.complete_text(call_type="memory_extract", system="s", user="u", use_cache=False)
+        explain = door.complete_text(call_type="explain", system="s", user="u", use_cache=False)
+    assert (reply.effort, memory.effort, explain.effort) == ("high", "low", "low")
+
+
+def test_retries_never_push_a_chat_reply_past_its_time(settings, store):
+    """R-176: a rate limit asking for a 30 s wait: a chat reply gives up at once (code reply instead); a background
+    summary may wait it out."""
+    door, rec, sleeps = door_with(settings, store, RateLimitError(retry_after="30"), response("late"))
+    r = door.complete_text(call_type="reply", system="s", user="u", use_cache=False)
+    assert not r.ok and r.error_kind == "rate_limit" and sleeps == [] and len(rec.calls) == 1
+    door, rec, sleeps = door_with(settings, store, RateLimitError(retry_after="30"), response("done"))
+    r = door.complete_text(call_type="chat_summarize", system="s", user="u", use_cache=False)
+    assert r.ok and sleeps == [30.0]
+
+
+def test_a_short_wait_is_still_retried_on_a_chat_reply(settings, store):
+    door, rec, sleeps = door_with(settings, store, RateLimitError(retry_after="2"), response("ok"))
+    r = door.complete_text(call_type="reply", system="s", user="u", use_cache=False)
+    assert r.ok and sleeps == [2.0]
+
+
+def test_a_model_seen_failing_json_schema_goes_straight_to_json_mode(settings, store):
+    """R-177: after the start-up probe saw strict JSON fail, no call is wasted on it."""
+    capabilities.record_probe(MODEL_A, {"schema": False, "tools": True})
+    try:
+        door, rec, _ = door_with(settings, store, response('{"text": "hi", "cites": []}'))
+        r, parsed = door.complete_json(call_type="reply", system="s", user="u", schema=SCHEMA, name="x",
+                                       use_cache=False)
+        assert r.ok and parsed["text"] == "hi" and len(rec.calls) == 1
+        assert rec.calls[0]["response_format"] == {"type": "json_object"}
+    finally:
+        capabilities._probed.clear()
+
+
+def test_a_call_types_own_token_cap_wins(settings, store, monkeypatch):
+    door, rec, _ = door_with(settings, store)
+    monkeypatch.setitem(registry.CALLS, "explain", replace(registry.CALLS["explain"], max_tokens=321))
+    door.complete_text(call_type="explain", system="s", user="u", use_cache=False)
+    assert rec.calls[0]["max_tokens"] == 321
+
+
+def test_only_the_gateway_talks_to_litellm():
+    """R-269: no app code calls LiteLLM around the door. Offline tools are exempt and listed: kb's ingest (building
+    the graph) and kb.vectors' loader fallback (the app sets vectors.door_embed at start, so the door embeds)."""
+    import re
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[3]
+    allowed = {"prototype/api/llm.py", "prototype/api/modeldoor/door.py", "prototype/api/modeldoor/capabilities.py"}
+    offline = ("kb/src/kb/ingest/", "kb/src/kb/vectors.py")
+    found = set()
+    for base in ("prototype", "kb/src"):
+        for p in (root / base).rglob("*.py"):
+            rel = p.relative_to(root).as_posix()
+            if "/tests/" in rel or rel.startswith(offline):
+                continue
+            if re.search(r"^\s*(import litellm|from litellm)", p.read_text(encoding="utf-8"), re.M):
+                found.add(rel)
+    assert found <= allowed, found - allowed
+
+
+def test_the_students_own_daily_limit_says_out_of_words():
+    """R-271: the per-student cap (off by default) gives the kind line and a way to the plan."""
+    from prototype.api.professor import OUT_OF_WORDS, out_of_words
+
+    assert error_kind_of("Daily cap of 30 real calls for this student reached (LLM_STUDENT_DAILY_CAP).") \
+        == "student_cap"
+    assert error_kind_of("Daily cap of 500 real calls reached (LLM_DAILY_CAP).") == "cap"
+    t = {"text": "Here is your plan.", "actions": []}
+    out = out_of_words(t, SimpleNamespace(error_kind="student_cap"))
+    assert out["text"] == OUT_OF_WORDS and out["actions"][0]["target"] == "plan"
+    assert out_of_words(t, SimpleNamespace(error_kind="timeout")) is t
+
+
+def test_the_student_cap_refuses_with_no_call(settings, store, monkeypatch):
+    monkeypatch.setenv("LLM_STUDENT_DAILY_CAP", "1")
+    door, rec, _ = door_with(replace(settings, llm_daily_cap=100), store)
+    with call_meta(student_id="S001"):
+        assert door.complete_text(call_type="reply", system="s", user="u1", use_cache=False).ok
+        r = door.complete_text(call_type="reply", system="s", user="u2", use_cache=False)
+    assert not r.ok and r.error_kind == "student_cap" and len(rec.calls) == 1
+
+
+def test_the_models_endpoint_hides_the_picker_with_one_model(monkeypatch):
+    from prototype.api import main
+
+    one = SimpleNamespace(allowed_models=lambda: [MODEL_A], ds=SimpleNamespace(llm_model=MODEL_A, llm_fake=False))
+    monkeypatch.setattr(main, "get_llm", lambda: one)
+    out = main.models()
+    assert out["show_picker"] is False and out["default"] == MODEL_A and [m["id"] for m in out["models"]] == [MODEL_A]
+    assert set(out["effort_applies_to"]) == {"turn", "side_question", "reply"}
+    two = SimpleNamespace(allowed_models=lambda: [MODEL_A, "openrouter/test/model-b"],
+                          ds=SimpleNamespace(llm_model=MODEL_A, llm_fake=False))
+    monkeypatch.setattr(main, "get_llm", lambda: two)
+    assert main.models()["show_picker"] is True
+    monkeypatch.setattr(main, "get_llm", lambda: None)
+    assert main.models() == {"models": [], "default": None, "show_picker": False, "effort_applies_to": []}
 
 
 class Busy(Exception):

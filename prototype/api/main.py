@@ -1140,6 +1140,26 @@ def admin_score(body: ScoreEdit) -> dict:
     return admin_edit.edit_score(admin_edit.ScoreIn(**body.model_dump()))
 
 
+@app.get("/api/models")
+def models() -> dict:
+    """T008 / R-046, for the model and effort picker: the models the app may use, the efforts each takes, and whether
+    to show a picker at all (hidden with one model). The effort pick changes only the reply the student reads."""
+    from prototype.api.config import EFFORTS
+    from prototype.api.modeldoor import registry
+    from prototype.api.modeldoor.capabilities import capabilities
+
+    llm = get_llm()
+    if llm is None:
+        return {"models": [], "default": None, "show_picker": False, "effort_applies_to": []}
+    out = []
+    for m in llm.allowed_models():
+        c = capabilities(m)
+        out.append({"id": m, "efforts": list(EFFORTS) if (c.get("reasoning") or llm.ds.llm_fake) else [],
+                    "tools": bool(c.get("tools"))})
+    return {"models": out, "default": llm.ds.llm_model or None, "show_picker": len(out) > 1,
+            "effort_applies_to": sorted(n for n, c in registry.CALLS.items() if c.student_effort)}
+
+
 @app.get("/api/admin/status")
 def admin_status() -> dict:
     llm = get_llm()

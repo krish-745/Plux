@@ -1187,6 +1187,7 @@ def words_events(w: World, t: Turn):
     if bad or res is None or not res.ok or not sent:
         why = "rejected" if bad else ("empty" if res is not None and res.ok else (res.error_kind if res else "none"))
         llm.note_fallback("reply", why or "error")
+        template = out_of_words(template, res)
         if not sent:  # nothing shown yet: the template streams as sentences; after a partial reply, final replaces it
             for s in stream.split_all(template["text"]):
                 yield ("sentence", s)
@@ -1202,6 +1203,18 @@ def words_events(w: World, t: Turn):
         r["used_memory_ids"] = ids
         r["used_memories"] = [{"id": b["id"], "description": b["description"]} for b in t.bodies if b["id"] in ids]
     return r
+
+
+OUT_OF_WORDS = "Out of words for today. Your plan still works. Open it?"
+
+
+def out_of_words(template: dict, call) -> dict:
+    """R-271: when the student's own daily limit (LLM_STUDENT_DAILY_CAP, off by default) stopped the model call, the
+    reply says so kindly and points to the plan, which needs no model. Any other failure keeps its usual template."""
+    if call is None or getattr(call, "error_kind", None) != "student_cap":
+        return template
+    return {**template, "text": OUT_OF_WORDS, "out_of_words": True,
+            "actions": [{"type": "open", "label": "Open my plan", "target": "plan"}]}
 
 
 LOOP_INSTRUCTION = (
@@ -1317,6 +1330,9 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
             break
         good.append(humanize(s))
     if not good:
+        template = out_of_words(template, last_call)
+        if template.get("out_of_words"):
+            out_actions = template["actions"]
         for s in stream.split_all(template["text"]):
             yield ("sentence", s)
         return with_thinking({**template, "actions": out_actions,
@@ -1647,7 +1663,7 @@ def aside(w: World, t: Turn) -> dict:
         src = (got or {}).get("answered_from") or ("notes" if (got or {}).get("cites") else "none")
         if not r.ok or got is None:
             llm.note_fallback("side_question", r.error_kind or "error")
-            out = fallback_reply(fallback=r.error_kind or "error")
+            out = out_of_words(fallback_reply(fallback=r.error_kind or "error"), r)
         elif src == "none" or not text or not got.get("answerable", True):
             out = {**base, **rag.answer_declined(actions, detail), "resume": res}
             if not ps:

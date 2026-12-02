@@ -57,7 +57,7 @@ from app import tracing  # noqa: E402
 
 from ..config import EFFORTS, DoorSettings  # noqa: E402
 from .fake import fake_json_dict, fake_text  # noqa: E402
-from . import redact, registry  # noqa: E402
+from . import capabilities, redact, registry  # noqa: E402
 from .breaker import Breaker  # noqa: E402
 from .breaker import refusal as breaker_refusal  # noqa: E402
 from .slots import limited  # noqa: E402
@@ -148,6 +148,8 @@ def error_kind_of(error: str | None) -> str | None:
         return "rate_limit"
     if "Timeout" in error:
         return "timeout"
+    if "LLM_STUDENT_DAILY_CAP" in error:
+        return "student_cap"  # R-271: the reply says "Out of words for today" (professor.out_of_words)
     if "cap of" in error or error.startswith("Daily cap"):
         return "cap"
     if error.startswith("Busy"):
@@ -307,19 +309,22 @@ class ModelDoor:
         capped = self.cap_error() or self.provider_gate(chosen)
         if capped:
             return self._fail(call_type, chosen, effort, system, user, capped, note), []
-        kwargs = self._kwargs(chosen, system, user, None, None, effort, messages=messages)
+        kwargs = self._kwargs(chosen, system, user, None, None, effort, messages=messages, call_type=call_type)
         kwargs.update(tools=tools, tool_choice="auto", parallel_tool_calls=False)
         completion = limited(self._completion or _litellm_completion())  # 04i §4: slots counted in Postgres
         started = time.monotonic()
-        attempts, retries, last_error = 0, 0, ""
+        attempts, retries, last_error, waited = 0, 0, "", 0.0
         while True:
             attempts += 1
             try:
                 resp = completion(**kwargs)
             except Exception as e:  # noqa: BLE001
                 last_error = f"{type(e).__name__}: {str(e)[:300]}"
-                if type(e).__name__ in RETRYABLE and retries < self.s.llm_max_retries:
-                    self._sleep(retry_delay(e, retries))
+                delay = retry_delay(e, retries)
+                if type(e).__name__ in RETRYABLE and retries < self.s.llm_max_retries \
+                        and self.may_retry(call_type, started, waited, delay):
+                    self._sleep(delay)
+                    waited += delay
                     retries += 1
                     continue
                 break
@@ -421,9 +426,19 @@ class ModelDoor:
             _call_meta.reset(token)
 
     def effort_for(self, call_type: str) -> str:
-        """LLM_EFFORT_BY_CALL for this call type, else the student's pick for this request, else LLM_REASONING_EFFORT."""
-        return (self.s.llm_effort_by_call.get(call_type) or _effort_override.get()
-                or self.s.llm_reasoning_effort or "")
+        """LLM_EFFORT_BY_CALL for this call type, else the student's pick for this request (only on the call types the
+        registry marks: the reply the student reads, R-046), else LLM_REASONING_EFFORT. A Quick pick never lowers
+        routing, the guard, memory or summaries."""
+        spec = registry.get(call_type)
+        pick = _effort_override.get() if (spec is None or spec.student_effort) else None
+        return self.s.llm_effort_by_call.get(call_type) or pick or self.s.llm_reasoning_effort or ""
+
+    def may_retry(self, call_type: str, started: float, waited: float, delay: float) -> bool:
+        """R-176: a retry may not push the call past its call type's time (a chat reply answers within 12 s); past it
+        the caller's code fallback answers instead."""
+        spec = registry.get(call_type)
+        limit = spec.retry_s if spec else registry.BACKGROUND_S
+        return (time.monotonic() - started) + waited + delay <= limit
 
     def allowed_models(self) -> list[str]:
         return self.s.models
@@ -545,10 +560,13 @@ class ModelDoor:
     def _real(self, call_type: str, model: str, effort: str, system: str, user: str, schema: dict | None,
               name: str | None, key: str, use_cache: bool, note: str | None = None,
               messages: list[dict] | None = None) -> CallResult:
-        kwargs = self._kwargs(model, system, user, schema, name, effort, messages=messages)
+        # R-177: a model the start-up probe saw fail strict JSON schema goes straight to JSON mode, instead of a
+        # refused first try on every call
+        kwargs = self._kwargs(model, system, user, schema, name, effort, messages=messages, call_type=call_type,
+                              json_mode=schema is not None and capabilities.probed_off(model, "schema"))
         completion = limited(self._completion or _litellm_completion())  # 04i §4: slots counted in Postgres
         started = time.monotonic()
-        attempts, retries, last_error = 0, 0, ""
+        attempts, retries, last_error, waited = 0, 0, "", 0.0
         while True:
             attempts += 1
             try:
@@ -557,11 +575,15 @@ class ModelDoor:
                 if schema is not None and type(e).__name__ == "BadRequestError" \
                         and kwargs["response_format"].get("type") == "json_schema":
                     # Some providers lack json_schema: JSON mode with the schema in the prompt instead (not a retry).
-                    kwargs = self._kwargs(model, system, user, schema, name, effort, json_mode=True, messages=messages)
+                    kwargs = self._kwargs(model, system, user, schema, name, effort, json_mode=True, messages=messages,
+                                          call_type=call_type)
                     continue
                 last_error = f"{type(e).__name__}: {str(e)[:300]}"
-                if type(e).__name__ in RETRYABLE and retries < self.s.llm_max_retries:
-                    self._sleep(retry_delay(e, retries))
+                delay = retry_delay(e, retries)
+                if type(e).__name__ in RETRYABLE and retries < self.s.llm_max_retries \
+                        and self.may_retry(call_type, started, waited, delay):
+                    self._sleep(delay)
+                    waited += delay
                     retries += 1
                     continue
                 break
@@ -585,7 +607,8 @@ class ModelDoor:
                          None, False, False, attempts, None, note)
 
     def _kwargs(self, model: str, system: str, user: str, schema: dict | None, name: str | None, effort: str,
-                json_mode: bool = False, messages: list[dict] | None = None) -> dict[str, Any]:
+                json_mode: bool = False, messages: list[dict] | None = None,
+                call_type: str | None = None) -> dict[str, Any]:
         if messages is not None:
             msgs = prepare_messages(model, messages, self.markers_for(model))
             if schema is not None and json_mode:
@@ -602,6 +625,9 @@ class ModelDoor:
             "max_tokens": self.s.max_tokens_for(effort),
             "messages": msgs,
         }
+        spec = registry.get(call_type or "")
+        if spec is not None and spec.max_tokens:  # the call type's own cap (set by the tune plan), R-269
+            kw["max_tokens"] = spec.max_tokens
         if effort:
             kw["reasoning_effort"] = effort  # reasoning models take only their default temperature
         elif self.s.llm_send_temperature:
@@ -936,11 +962,11 @@ class StreamCall:
 
     def _real(self, model: str, effort: str, system: str, user: str, key: str, note: str | None):
         d = self.door
-        kwargs = d._kwargs(model, system, user, None, None, effort, messages=self.messages)
+        kwargs = d._kwargs(model, system, user, None, None, effort, messages=self.messages, call_type=self.call_type)
         kwargs.update(stream=True, stream_options={"include_usage": True})
         completion = limited(d._completion or _litellm_completion())  # 04i §4
         started = time.monotonic()
-        attempts, retries, last_error = 0, 0, ""
+        attempts, retries, last_error, waited = 0, 0, "", 0.0
         parts: list[str] = []
         chunks: list[Any] = []
         try:
@@ -960,8 +986,11 @@ class StreamCall:
                     raise
                 except Exception as e:  # noqa: BLE001
                     last_error = f"{type(e).__name__}: {str(e)[:300]}"
-                    if not parts and type(e).__name__ in RETRYABLE and retries < d.s.llm_max_retries:
-                        d._sleep(retry_delay(e, retries))
+                    delay = retry_delay(e, retries)
+                    if not parts and type(e).__name__ in RETRYABLE and retries < d.s.llm_max_retries \
+                            and d.may_retry(self.call_type, started, waited, delay):
+                        d._sleep(delay)
+                        waited += delay
                         retries += 1
                         chunks = []
                         continue

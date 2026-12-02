@@ -27,7 +27,7 @@ def _candidates(model: str) -> list[str]:
 
 @lru_cache(maxsize=32)
 def _lookup(model: str) -> dict:
-    found = {"tools": False, "schema": False, "window": None, "matched": None}
+    found = {"tools": False, "schema": False, "reasoning": False, "window": None, "matched": None}
     if not model:
         return found
     try:
@@ -43,6 +43,7 @@ def _lookup(model: str) -> dict:
             continue
         found.update(tools=bool(info.get("supports_function_calling")),
                      schema=bool(info.get("supports_response_schema")),
+                     reasoning=bool(info.get("supports_reasoning")),
                      window=info.get("max_input_tokens"), matched=cand)
         break
     return found
@@ -56,6 +57,12 @@ def record_probe(model: str | None, found: dict) -> None:
     claim tools for a model that never calls them (PRD v2 MDL-01, K9), and then the tool loop stays off."""
     if model:
         _probed[model] = dict(found)
+
+
+def probed_off(model: str | None, key: str) -> bool:
+    """True when the start-up probe saw this model fail `key` (tools, schema). Only the probe, never the map: a model
+    the map doesn't know keeps its normal path until it is seen to fail."""
+    return (_probed.get(model or "") or {}).get(key) is False
 
 
 def capabilities(model: str | None) -> dict:
