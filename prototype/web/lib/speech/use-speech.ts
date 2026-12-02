@@ -10,6 +10,7 @@ import {
   micTone,
   openMic,
   recordClip,
+  resolveStt,
   transcribe,
   type SpeechConfig,
   type SpeechPrefs,
@@ -116,6 +117,7 @@ export function useSpeech(
   React.useEffect(() => {
     let live = true
     api<SpeechConfig>("speech/config")
+      .then(resolveStt) // turbo on WebGPU, or its CPU fallback on this device
       .then(async (c) => {
         if (!live) return
         setCfg(c)

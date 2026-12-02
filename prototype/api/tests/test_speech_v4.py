@@ -23,15 +23,15 @@ KOKORO = {"engine": "kokoro", "available": True, "fallback_from": None, "model":
 INDUS = {"engine": "indus", "available": True, "fallback_from": None, "voice": "inaya", "languages": ["en", "hi"],
          "rate": 24000, "format": "audio/L16", "download_mb": 0}
 OFF = {"engine": "off", "available": False, "fallback_from": None, "languages": [], "rate": 24000, "download_mb": 0}
-WHISPER = {"engine": "whisper_hinglish", "model": "MaybeSomeone19/whisper-tiny-hinglish-onnx", "dtype": "q8", "languages": ["en", "hi"],
+WHISPER = {"engine": "whisper_hinglish", "model": "MaybeSomeone19/whisper-tiny-hinglish-onnx", "dtype": "q8", "device": "wasm", "languages": ["en", "hi"],
            "script": "roman", "download_mb": 64}
-SWIFT = {"engine": "whisper_swift", "model": "Hirecentive-D3l/Whisper-Hindi2Hinglish-Swift-ONNX", "dtype": "q8", "languages": ["en", "hi"],
+SWIFT = {"engine": "whisper_swift", "model": "Hirecentive-D3l/Whisper-Hindi2Hinglish-Swift-ONNX", "dtype": "q8", "device": "wasm", "languages": ["en", "hi"],
          "script": "roman", "download_mb": 107}
-SMALL_EN = {"engine": "whisper_small_en", "model": "onnx-community/whisper-small.en", "dtype": "q8", "languages": ["en"],
+SMALL_EN = {"engine": "whisper_small_en", "model": "onnx-community/whisper-small.en", "dtype": "q8", "device": "wasm", "languages": ["en"],
             "script": "latin", "download_mb": 252}
-TURBO = {"engine": "whisper_turbo", "model": "onnx-community/whisper-large-v3-turbo", "dtype": "q4",
-         "languages": ["en", "hi"], "script": "latin", "download_mb": 760}
-MOONSHINE = {"engine": "moonshine", "model": "onnx-community/moonshine-base-ONNX", "dtype": "q8", "languages": ["en"],
+TURBO = {"engine": "whisper_turbo", "model": "onnx-community/whisper-large-v3-turbo", "dtype": "q4f16",
+         "device": "webgpu", "languages": ["en", "hi"], "script": "latin", "download_mb": 564, "fallback": SMALL_EN}
+MOONSHINE = {"engine": "moonshine", "model": "onnx-community/moonshine-base-ONNX", "dtype": "q8", "device": "wasm", "languages": ["en"],
              "script": "latin", "download_mb": 63}
 
 
@@ -125,6 +125,17 @@ def test_turbo_and_full_kokoro_fit_the_speech_budget(env):
     env(SPEECH_STT="whisper_turbo", SPEECH_KOKORO_DTYPE="fp32")
     p = sc.payload()
     assert p["stt"]["download_mb"] + p["tts"]["download_mb"] <= 1200  # the tech lead's 1.2 GB for speech in and out
+    assert p["stt"]["fallback"]["download_mb"] + p["tts"]["download_mb"] <= 1200  # and on a device without WebGPU
+
+
+def test_only_turbo_needs_webgpu_and_it_falls_back_to_a_cpu_model(env):
+    for engine in sc.STT_MODELS:
+        env(SPEECH_STT=engine)
+        stt = sc.payload()["stt"]
+        assert stt["device"] == ("webgpu" if engine == "whisper_turbo" else "wasm")
+        assert ("fallback" in stt) == (engine == "whisper_turbo")
+        if "fallback" in stt:
+            assert stt["fallback"]["device"] == "wasm" and "fallback" not in stt["fallback"]
 
 
 def test_the_old_stt_en_setting_is_ignored(env):
@@ -212,7 +223,7 @@ def test_the_web_lock_carries_every_engine_the_switch_offers():
     by_repo: dict[str, set[str]] = {}
     for repo, _rev, path, _sha in rows:
         by_repo.setdefault(repo, set()).add(path)
-    suffix = {"q8": "_quantized", "q4": "_q4", "fp32": ""}  # Transformers.js's file name for each dtype
+    suffix = {"q8": "_quantized", "q4": "_q4", "q4f16": "_q4f16", "fp32": ""}  # Transformers.js's file name for each dtype
     for model, *_, dtype in sc.STT_MODELS.values():  # every STT switch value works without a rebuild
         x = suffix[dtype]
         assert {"tokenizer.json", f"onnx/encoder_model{x}.onnx", f"onnx/decoder_model_merged{x}.onnx"} <= by_repo[model], model

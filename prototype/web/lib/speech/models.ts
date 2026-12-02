@@ -33,7 +33,7 @@ const STT_NAMES: Record<string, string> = {
 }
 
 /** Transformers.js's file suffix for each dtype we ship (q8 is its "_quantized"; fp32 has none). */
-const SUFFIX: Record<string, string> = { q8: "_quantized", q4: "_q4", fp32: "" }
+const SUFFIX: Record<string, string> = { q8: "_quantized", q4: "_q4", q4f16: "_q4f16", fp32: "" }
 const suffix = (dtype?: string) => SUFFIX[dtype ?? "q8"] ?? "_quantized"
 export const sttOnnx = (dtype?: string) => ({
   encoder: `onnx/encoder_model${suffix(dtype)}.onnx`,

@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 // Speech to text in the browser (Part 5 v4 §5.4, v3 §5.1): Whisper-tiny Hinglish (default), Whisper-Hindi2Hinglish-Swift,
-// Whisper small.en, Whisper large-v3-turbo (q4) or Moonshine base (the rest q8), from our own origin only. Audio never leaves the device; only the transcript goes to the server. The four env settings
+// Whisper small.en, Whisper large-v3-turbo (q4f16 on WebGPU) or Moonshine base (the rest q8 on WASM), from our own origin only. Audio never leaves the device; only the transcript goes to the server. The four env settings
 // below are what keep Transformers.js off the internet: without them it would fetch models from Hugging Face and WASM
 // from a CDN. Every clip passes the guard (guard.ts) before and after the model.
 import { env, pipeline, type AutomaticSpeechRecognitionPipeline } from "@huggingface/transformers"
@@ -15,7 +15,7 @@ if (env.backends.onnx.wasm) env.backends.onnx.wasm.wasmPaths = "/speech/ort/"
 
 type Engine = "whisper_hinglish" | "whisper_swift" | "whisper_small_en" | "whisper_turbo" | "moonshine"
 type In =
-  | { type: "load"; engine: Engine; model: string; dtype?: string; fake?: boolean }
+  | { type: "load"; engine: Engine; model: string; dtype?: string; device?: "wasm" | "webgpu"; fake?: boolean }
   | { type: "transcribe"; id: number; audio: Float32Array }
 
 // pipeline()'s full union type is too large for the compiler; this task's signature is all we use
@@ -66,7 +66,7 @@ self.onmessage = async (e: MessageEvent<In>) => {
       if (!fake && !asr) {
         asr = await makeAsr("automatic-speech-recognition", m.model, {
           dtype: m.dtype ?? "q8", // the server says which build the image carries (speech/config.py)
-          device: "wasm",
+          device: m.device ?? "wasm", // webgpu only for Whisper turbo q4f16; q8 on WebGPU gave garbage (§5.17)
           progress_callback: (p: { status: string; progress?: number; file?: string }) =>
             post({ type: "progress", status: p.status, progress: p.progress ?? null, file: p.file ?? null }),
         })

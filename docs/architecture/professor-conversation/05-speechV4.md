@@ -375,3 +375,24 @@ So fp32 is about twice as fast as q8 on CPU, at the cost of a longer first load.
 
 - **Image sizes after the change:** web 3.5 GB, api 1.3 GB, pgvector 0.67 GB, adminer 0.17 GB. That's about 5.6 GB, over the PS's 5 GB limit.
 - **Caching:** a real Chrome profile cached all 1,088 MB (11.8 GB quota).
+
+**Decision (2026-12-02, after the numbers above): turbo on WebGPU, small.en on CPU.** `whisper_turbo` now ships the q4f16 build (564 MB) in place of q4. The config marks it `device: "webgpu"` with `fallback`: whisper_small_en.
+- `resolveStt()` in `lib/speech/client.ts` swaps in the fallback before anything reads `cfg.stt`, so the download size, Admin > System and the worker agree. It does this when the browser has no WebGPU adapter with `shader-f16`.
+- If turbo still fails to load on WebGPU, `loadSpeech` loads the fallback in the same worker.
+- Speech budget: 564 + 326 = ~0.89 GB on WebGPU, and 252 + 326 = ~0.58 GB on CPU.
+- The image size question (above 5 GB) is left for the submission build.
+
+**Checked in the app (2026-12-02, M4, Chrome, `/s/S024`, fake mic with `explain.wav`):**
+
+| Browser | Models it fetched | Release to transcript |
+| --- | --- | --- |
+| WebGPU on | turbo `encoder_model_q4f16` + `decoder_model_merged_q4f16`, Kokoro `model.onnx` | 5.9 s, words right |
+| WebGPU off (`--disable-features=WebGPU`) | small.en `*_quantized`, Kokoro `model.onnx` | 3.3 s ("called stack") |
+
+The first ask on a fresh profile was slower (23.5 s and 8.9 s), because of the one-time GPU setup and the voice model loading at the same moment.
+
+Two bugs found and fixed on the way:
+- **A failed STT load looped.** The dock's effect depended on the whole `speech` object, so a failed load retried on every render and spawned a new worker each time, until the tab crashed. Now it doesn't retry after an error, and `loadSpeech` terminates the worker on failure.
+- **The API must be rebuilt along with the web image whenever `STT_MODELS` changes.** A stale API served q4 file names that the image no longer had.
+
+Open: in both paths, a second hold-to-talk in the same session gave no transcript within 120 s. It happened while every reply was failing (the OpenRouter key was over its limit), so it's unconfirmed until the key works.

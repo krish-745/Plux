@@ -7,9 +7,9 @@
 #     Indian-accented Hindi, Roman output; a third-party ONNX conversion (Hirecentive-D3l), Apache-2.0. About 107 MB.
 #   Whisper small.en q8 (speech in, SPEECH_STT=whisper_small_en): OpenAI's English-only small model, ONNX by
 #     onnx-community, Apache-2.0. About 252 MB; Hinglish comes out mangled.
-#   Whisper large-v3-turbo q4 (speech in, SPEECH_STT=whisper_turbo): OpenAI's multilingual large-v3-turbo, ONNX by
-#     onnx-community, MIT. About 759 MB (encoder 425 + merged decoder 334); runs on CPU (WASM). Best on Indian-accented
-#     English of the models we carry (Svarah: large-class Whisper misses ~7 words in 100, base ~14).
+#   Whisper large-v3-turbo q4f16 (speech in, SPEECH_STT=whisper_turbo, WebGPU only): OpenAI's multilingual
+#     large-v3-turbo, ONNX by onnx-community, MIT. About 564 MB (encoder 370 + merged decoder 194). Best on Indian-
+#     accented English of the models we carry. A browser without WebGPU gets Whisper small.en instead (§5.17).
 #   Kokoro-82M q8 (92 MB) and fp32 (326 MB, SPEECH_KOKORO_DTYPE=fp32) (speech out, SPEECH_TTS=kokoro), Apache-2.0.
 #     Only the voice files we offer: af_heart.
 # repo revision path sha256
@@ -64,5 +64,5 @@ onnx-community/whisper-large-v3-turbo 360ebcde2559d60bb474678be3c1de9ef347d01a t
 onnx-community/whisper-large-v3-turbo 360ebcde2559d60bb474678be3c1de9ef347d01a special_tokens_map.json baea4ea09372eb4fca86b4e4346139fd73cb807d5087e9de0948e971739c3e74
 onnx-community/whisper-large-v3-turbo 360ebcde2559d60bb474678be3c1de9ef347d01a added_tokens.json 3c51f66c4c21f9e126970078f11ae77a78c74aee8df606ee9daba86e467108e0
 onnx-community/whisper-large-v3-turbo 360ebcde2559d60bb474678be3c1de9ef347d01a normalizer.json bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd
-onnx-community/whisper-large-v3-turbo 360ebcde2559d60bb474678be3c1de9ef347d01a onnx/encoder_model_q4.onnx 7e64b20dd7b556cb7a2c1c65d9fbf31af985323c006f993d2a9dd10083547d78
-onnx-community/whisper-large-v3-turbo 360ebcde2559d60bb474678be3c1de9ef347d01a onnx/decoder_model_merged_q4.onnx 8b933ac24074a24a1635084d06a4ed37e387ef22d980f184a5fc27418e9ceeb8
+onnx-community/whisper-large-v3-turbo 360ebcde2559d60bb474678be3c1de9ef347d01a onnx/encoder_model_q4f16.onnx aafd3383f1aa372db0825a885730ebbbae7e34871ec0460428663c69641a63d0
+onnx-community/whisper-large-v3-turbo 360ebcde2559d60bb474678be3c1de9ef347d01a onnx/decoder_model_merged_q4f16.onnx 45981cdd958a4c8e1447839850d2e6e27e30974ccbe31b4a1e5ebe9ad8965a5f

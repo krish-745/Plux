@@ -219,7 +219,9 @@ export function ProfessorDock() {
     liveSuggestion.current = r && a ? { row: r.id, action: a } : null
   }, [rows, used])
   React.useEffect(() => {
-    if (dockOpen && speech.on && !speech.loaded) void speech.load() // the model is ready before the first press
+    // the model is ready before the first press. Not again after a failed load: `speech` changes every render, so a
+    // retry here spawned a new worker each render until the tab crashed (2026-12-02)
+    if (dockOpen && speech.on && !speech.loaded && !speech.error) void speech.load()
   }, [dockOpen, speech])
   const spokenNudges = React.useRef<Set<number>>(new Set())
   React.useEffect(() => {

@@ -21,10 +21,13 @@ STT_MODELS = {  # engine -> (model repo under /speech/models/, languages, script
     "whisper_hinglish": ("MaybeSomeone19/whisper-tiny-hinglish-onnx", ["en", "hi"], "roman", 64, "q8"),
     "whisper_swift": ("Hirecentive-D3l/Whisper-Hindi2Hinglish-Swift-ONNX", ["en", "hi"], "roman", 107, "q8"),
     "whisper_small_en": ("onnx-community/whisper-small.en", ["en"], "latin", 252, "q8"),
-    # q4 (759 MB) runs on CPU; q8 is 1,085 MB and would leave no room for the voice in the 1.2 GB speech budget
-    "whisper_turbo": ("onnx-community/whisper-large-v3-turbo", ["en", "hi"], "latin", 760, "q4"),
+    # WebGPU only: q4f16 (564 MB) takes ~6 s per ask on an M4; on CPU any turbo build took ~19 s (§5.17), so a
+    # browser without WebGPU (or without shader-f16) gets STT_FALLBACK instead
+    "whisper_turbo": ("onnx-community/whisper-large-v3-turbo", ["en", "hi"], "latin", 564, "q4f16"),
     "moonshine": ("onnx-community/moonshine-base-ONNX", ["en"], "latin", 63, "q8"),
 }
+STT_DEVICE = {"whisper_turbo": "webgpu"}  # engine -> device; the rest run on WASM (CPU)
+STT_FALLBACK = {"whisper_turbo": "whisper_small_en"}  # used where the device above isn't there or fails to load
 TTS_ENGINES = ("kokoro", "indus", "off")
 KOKORO_MODEL = "onnx-community/Kokoro-82M-v1.0-ONNX"
 KOKORO_DTYPES = {"q8": 93, "fp32": 326}  # dtype -> download MB. fp32 is full precision (q8 can sound rough); it fits
@@ -40,7 +43,8 @@ STT_CREDIT = {
     "whisper_hinglish": "speech recognition by Whisper-tiny Hinglish (Abhishek Gautam), MIT",
     "whisper_swift": "speech recognition by Whisper-Hindi2Hinglish-Swift (Oriserve), Apache-2.0",
     "whisper_small_en": "speech recognition by Whisper small.en (OpenAI), Apache-2.0",
-    "whisper_turbo": "speech recognition by Whisper large-v3-turbo (OpenAI), MIT",
+    "whisper_turbo": "speech recognition by Whisper large-v3-turbo (OpenAI), MIT, or Whisper small.en (OpenAI), "
+                     "Apache-2.0, on devices without WebGPU",
     "moonshine": "speech recognition by Moonshine (Useful Sensors), MIT",
 }
 
@@ -156,15 +160,21 @@ def _tts(s: SpeechSettings, enabled: bool) -> dict:
             "download_mb": 0}
 
 
+def _stt(engine: str) -> dict:
+    model, langs, script, mb, dtype = STT_MODELS[engine]
+    return {"engine": engine, "model": model, "dtype": dtype, "device": STT_DEVICE.get(engine, "wasm"),
+            "languages": langs, "script": script, "download_mb": mb}
+
+
 def payload() -> dict:
     """GET /api/speech/config (§5.3)."""
     s = get_speech_settings()
     enabled = s.speech == "local"
     stt: dict = {}
     if enabled:
-        model, langs, script, mb, dtype = STT_MODELS[s.stt_engine]
-        stt = {"engine": s.stt_engine, "model": model, "dtype": dtype, "languages": langs, "script": script,
-               "download_mb": mb}
+        stt = _stt(s.stt_engine)
+        if s.stt_engine in STT_FALLBACK:
+            stt["fallback"] = _stt(STT_FALLBACK[s.stt_engine])
     tts = _tts(s, enabled)
     credit = "; ".join(c for c in (CREDIT.get(tts["engine"]), STT_CREDIT.get(s.stt_engine) if enabled else None) if c)
     return {"enabled": enabled, "fake": s.fake, "stt": stt, "tts": tts,
