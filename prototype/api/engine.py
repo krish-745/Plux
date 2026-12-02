@@ -12,16 +12,18 @@ in explain.py, through the LiteLLM wrapper.
 from __future__ import annotations
 
 import random
-import re
 import threading
 from contextlib import ExitStack
+from math import isfinite
 from pathlib import Path
 
 from experiments.prototype_1_3 import kt_variants as V
+from experiments.prototype_1_3 import macro
 from experiments.prototype_1_3 import realdata as R
 from experiments.prototype_1_3 import settings as engine_settings
 from experiments.prototype_1_3.event_store import TABLES, Store
 from experiments.prototype_1_3.orchestrator import Buddy, PlanInvalid
+from experiments.prototype_1_3.outcomes import blocked_answer, planning_answer
 from experiments.prototype_1_3.real_run import ACTIVITY_SIGNAL, DAYS_PER_WEEK, make_world
 from experiments.prototype_1_3.rules import REAL_RULES
 from experiments.prototype_1_3.schemas import AssessmentProof, Calibration, EvidenceEvent, StudentProfile
@@ -33,6 +35,7 @@ BELIEF_VARIANT = "V7_floor_decay"  # the variant tech-2's full runs use
 PROOF_TRUST = {"machine-checked", "person-checked", "calibrated"}
 PROOF_STATE_VERSION = 1
 DEMO = ("S028", "S026", "S013")  # software engineer, AI engineer, designer (no topic map)
+MIN_WEEKLY_HOURS, MAX_WEEKLY_HOURS = 1, 40
 
 
 # The engine's five tables in Postgres (schema `engine` of the one database), the same columns as the engine's own
@@ -127,30 +130,29 @@ class P1Store(Store):
 
         return flags.held_questions(sid)
 
-    def _rebuild(self, sid: str, skip: set[str]) -> dict:
-        states = self.priors(self.profile(sid))
-        for e in self.events(sid):
+    def _rebuild(self, profile: StudentProfile, events: list[EvidenceEvent], skip: set[str]) -> dict:
+        states = self.priors(profile)
+        for e in events:
             if skip and kg_read.question_id(e.item_id) in skip:
                 continue
             states[e.node_id] = self._apply(states[e.node_id], e, self.calib)
         return states
 
-    def replay(self, student_id: str) -> dict:
+    def replayed_states(self, profile: StudentProfile) -> dict:
         """The engine's replay, minus held answers, plus one guard: a topic with a held answer is Proven only if it
         is Proven with the held answers counted too, so flagging a miss can't earn proof."""
-        held = self._held(student_id)
-        states = self._rebuild(student_id, held)
+        held = self._held(profile.student_id)
+        events = self.events(profile.student_id)
+        states = self._rebuild(profile, events, held)
         if held:
-            full = self._rebuild(student_id, set())
-            for t in {e.node_id for e in self.events(student_id) if kg_read.question_id(e.item_id) in held}:
+            full = self._rebuild(profile, events, set())
+            for t in {e.node_id for e in events if kg_read.question_id(e.item_id) in held}:
                 if states[t].proficiency_demonstrated and not full[t].proficiency_demonstrated:
                     states[t] = states[t].model_copy(
                         update={"proficiency_demonstrated": False, "next_review_day": None, "review_k": 0})
-        self._write_states(student_id, states)
-        self.db.commit()
         return states
 
-    def _assessment_proof(self, e: EvidenceEvent) -> AssessmentProof:
+    def _assessment_proof(self, e: EvidenceEvent, pending: list[EvidenceEvent]) -> AssessmentProof:
         question = kg_read.question_id(e.item_id)
         with db.cursor() as cur:
             cur.execute("SELECT trust, needs_figure FROM kg_questions WHERE id = %s", (question,))
@@ -174,6 +176,8 @@ class P1Store(Store):
             (e.student_id,),
         )
         seen_days = [day for item, day in prior_answers if item and kg_read.question_id(item) == question]
+        seen_days.extend(prev.timestamp_days for prev in pending
+                         if prev.item_id and kg_read.question_id(prev.item_id) == question)
         revealed = exposure["revealed"] or exposure["rung"] == "3"
         unseen = not (exposure["rung"] or revealed or seen_days)
         this_week = e.timestamp_days // DAYS_PER_WEEK
@@ -182,10 +186,15 @@ class P1Store(Store):
                   and unseen)
         return AssessmentProof(question_id=question, trust=trust, eligible=eligible, strong=strong, unseen=unseen)
 
-    def append_event(self, e):
+    def prepare_event(self, event: EvidenceEvent, pending: list[EvidenceEvent]) -> EvidenceEvent:
+        e = event
         if (engine_settings.ACTIVE["proof_rule"] == "trusted_fast_elo" and e.proof is None
                 and e.item_id and e.signal_type != "module_completion"):
-            e = e.model_copy(update={"proof": self._assessment_proof(e)})
+            return e.model_copy(update={"proof": self._assessment_proof(e, pending)})
+        return e
+
+    def append_event(self, e):
+        e = self.prepare_event(e, [])
         e, prev, new = super().append_event(e)
         if self._held(e.student_id):  # a held answer must not move beliefs; rebuild so the next answer builds on that
             new = self.replay(e.student_id)[e.node_id]
@@ -221,32 +230,6 @@ def index_resources(kg) -> None:
         return list(cache["idx"].get(micro, ()))
 
     kg.resources_for = resources_for
-
-
-def infeasible_groups(e: BaseException) -> list[str]:
-    """The rule groups in the planner's "rules alone are infeasible: [...]" error (Adobe case 8: no plan exists).
-    Empty for any other error."""
-    m = re.search(r"rules alone are infeasible: \[(.*)\]", str(e))
-    return re.findall(r"'([^']+)'", m.group(1)) if m else []
-
-
-def infeasible_words(e: BaseException) -> str:
-    """The same, in words for the student: which institute rules can't all hold together."""
-    gs = infeasible_groups(e)
-    if not gs:
-        return ""
-    words = []
-    for g in gs:
-        if m := re.fullmatch(r"CREDIT_CAP_S(\d+)", g):
-            words.append(f"the credit limit for semester {m.group(1)}")
-        elif m := re.fullmatch(r"PROGRAMME_CORE_([A-Z0-9]+)", g):
-            words.append(f"compulsory course {m.group(1)}")
-        elif m := re.fullmatch(r"PREREQ_([A-Z0-9]+)", g):
-            words.append(f"the prerequisites of {m.group(1)}")
-        else:
-            words.append(g.replace("_", " ").lower())
-    return ("No valid plan exists with that: it can't fit " + ", ".join(words)
-            + ". Nothing was changed.")
 
 
 class World:
@@ -325,30 +308,41 @@ class World:
     def is_seed(self, sid: str) -> bool:
         return sid in self.raw
 
-    def add_student(self, profile: dict, diagnostic: list[dict]) -> int:
+    def add_student(self, profile: dict, diagnostic: list[dict]) -> int | dict:
         """A student who joined through onboarding: store the profile, write the onboarding check's graded answers
         as evidence (diagnostic_quiz, before the first plan, so the plan already uses them), then the first plan.
 
-        diagnostic: [{item_id, micro, correct, minutes}], in the order asked. Returns the first plan's version."""
+        Diagnostic answers are checked in memory before saving anything. Returns the first version or a refusal."""
         with self.lock:
             p = StudentProfile(**profile)
             if p.student_id in self.raw or p.student_id in set(self._joined()):
                 raise ValueError(f"{p.student_id} already exists")
-            self.set_clock(p.student_id, 0.0)
-            self._at(p.student_id)
-            self.store.add_student(p)
-            self.store.db.commit()
+            raw = self.store.priors(p)
+            pending = []
             for k, a in enumerate(diagnostic):
-                self.store.append_event(EvidenceEvent(
+                event = self.store.prepare_event(EvidenceEvent(
                     event_id=0, student_id=p.student_id, node_id=a["micro"], item_id=a["item_id"],
                     signal_type="diagnostic_quiz", raw_score=100.0 if a["correct"] else 0.0, attempts=1,
                     time_spent_mins=max(0.0, float(a.get("minutes") or 0.0)),
-                    expected_time_mins=float(a.get("expected_minutes") or 5.0), timestamp_days=0.001 * (k + 1)))
-            if diagnostic:
-                self.set_clock(p.student_id, 0.001 * (len(diagnostic) + 1))
-                self._at(p.student_id)
-            self.buddy.initial_plan(p.student_id)
-            return self.latest(p.student_id)[0]
+                    expected_time_mins=float(a.get("expected_minutes") or 5.0), timestamp_days=0.001 * (k + 1)), pending)
+                raw[event.node_id] = self.store._apply(raw[event.node_id], event, self.store.calib)
+                pending.append(event)
+            day = 0.001 * (len(pending) + 1) if pending else 0.0
+            previous_day = self.store.now_days
+            self.store.now_days = day
+            try:
+                out = self.buddy.prepare_initial_plan(p, self.store.project_states(raw))
+            finally:
+                self.store.now_days = previous_day
+            if "error" in out:
+                return out
+            self.set_clock(p.student_id, day)
+            self.store.now_days = day
+            self.store.add_student(p)
+            self.store.db.commit()
+            for event in pending:
+                self.store.append_event(event)
+            return self.buddy.save_initial_plan(p.student_id, out["plan"])["version"]
 
     # ---- state ----
 
@@ -587,6 +581,40 @@ class World:
                 if cur.fetchone()["ok"]:
                     cur.execute(f"DELETE FROM {t} WHERE student_id=%s", (cid,))
 
+    @staticmethod
+    def _refused(out: dict) -> dict:
+        detail = out["detail"]
+        return {**out, "valid": False, "changed": False, "blocked_by": detail["rule_text"],
+                "nearest": detail["nearest"]}
+
+    def preview_hours(self, p: StudentProfile, value) -> dict:
+        """Check the requested budget, or verify the closest supported budget with no writes."""
+        try:
+            hours = float(value)
+        except (TypeError, ValueError):
+            hours = float("nan")
+        if not isfinite(hours):
+            return blocked_answer("WEEKLY_HOURS", "Weekly study hours must be a finite number from 1 to 40.")
+        states = self.store.planning_states(p.student_id)
+        limit = min(max(hours, MIN_WEEKLY_HOURS), MAX_WEEKLY_HOURS)
+        proposed = p.model_copy(update={"weekly_hours_available": limit})
+        if hours != limit:
+            nearest = None
+            try:
+                self.buddy.prepare_profile(proposed, states)
+            except (macro.RulesInfeasible, macro.PlanningTimeout, PlanInvalid):
+                pass
+            else:
+                nearest = f"{limit:g} hours per week"
+            return blocked_answer("WEEKLY_HOURS", "Weekly study hours must be between 1 and 40.", nearest)
+        try:
+            plan, mus = self.buddy.prepare_profile(proposed, states)
+        except (macro.RulesInfeasible, macro.PlanningTimeout) as error:
+            return planning_answer(error)
+        except PlanInvalid:
+            return blocked_answer("plan_invalid", "The proposed study plan failed verification.")
+        return {"plan": plan, "mus": mus, "profile": proposed}
+
     def apply(self, sid: str, kind: str, payload: dict) -> dict:
         """Run one plan change. Returns the engine's result with valid=True, or {valid: False, blocked_by} when a
         rule refuses it (PlanInvalid, ValueError, KeyError). Nothing is half-applied: a refused change leaves the
@@ -603,27 +631,29 @@ class World:
                 elif kind == "restore_course":
                     out = self.buddy.restore_course(sid, str(payload["code"]))
                 elif kind == "change_goal":
-                    out = self.buddy.change_goal(sid, str(payload["goal_id"]))
+                    out = self.buddy.change_goal(sid, str(payload["goal_id"]), require_route=True)
                 elif kind == "choose_option":
                     out = self.buddy.choose_option(sid, str(payload["choice"]), payload.get("topic"))
                 elif kind == "clear_option":
                     out = self.buddy.clear_option(sid, str(payload["topic"]), payload.get("goal_id"))
                 elif kind == "set_hours":
-                    h = float(payload["hours_per_week"])
-                    if not 1 <= h <= 40:
-                        raise ValueError("weekly hours must be between 1 and 40")
-                    old = p.weekly_hours_available
-                    p.weekly_hours_available = h
-                    self.store.update_profile(p)
-                    out = self.buddy._replan_macro(sid, triggers.T5, f"weekly hours changed from {old:g} to {h:g}")
+                    candidate = self.preview_hours(p, payload.get("hours_per_week"))
+                    if "error" in candidate:
+                        return self._refused(candidate)
+                    proposed = candidate["profile"]
+                    self.store.update_profile(proposed)
+                    reason = f"weekly hours changed from {p.weekly_hours_available:g} to {proposed.weekly_hours_available:g}"
+                    out = self.buddy._finish(sid, candidate["plan"], triggers.T5, reason, None, {}, candidate["mus"])
                 else:
                     raise KeyError(f"unknown change {kind}")
-            except (PlanInvalid, ValueError, KeyError, RuntimeError) as e:
-                if type(e) is RuntimeError and not infeasible_groups(e):
-                    raise  # an unexpected engine error, not a refusal
+            except (PlanInvalid, ValueError, KeyError, macro.RulesInfeasible, macro.PlanningTimeout) as e:
                 self.store.update_profile(before)  # a refused change leaves no trace on the profile
-                msg = infeasible_words(e) or (e.args[0] if e.args else type(e).__name__)
-                return {"valid": False, "blocked_by": str(msg), "changed": False}
+                if isinstance(e, (macro.RulesInfeasible, macro.PlanningTimeout)):
+                    return self._refused(planning_answer(e))
+                msg = str(e.args[0] if e.args else type(e).__name__)
+                return self._refused(blocked_answer("plan_invalid", msg))
+            if "error" in out:
+                return self._refused(out)
             return {**_plain(out), "valid": True}
 
     def preview(self, sid: str, kind: str, payload: dict) -> dict:
@@ -637,17 +667,22 @@ class World:
         if key in cache:
             return cache[key]
         with self.lock:
+            self._at(sid)
+            if kind == "set_hours":
+                candidate = self.preview_hours(self.profile(sid), payload.get("hours_per_week"))
+            elif kind == "change_goal":
+                candidate = self.buddy.preview_goal(sid, str(payload.get("goal_id")))
+            else:
+                candidate = {}
+            if "error" in candidate:
+                return {**self._refused(candidate), "version_from": v, "delta": None}
             cid = self.copy(sid, "pv")
             try:
                 out = self.apply(cid, kind, payload)
                 res = {"valid": out["valid"], "version_from": v, "delta": out.get("delta"),
                        "changed": out.get("changed", False), "blocked_by": out.get("blocked_by")}
-                if not out["valid"] and kind == "reject_course":
-                    try:
-                        offers = self.buddy.options(cid)
-                        res["nearest"] = sorted(offers)[:1] or None
-                    except Exception:  # noqa: BLE001
-                        res["nearest"] = None
+                if not out["valid"]:
+                    return {**res, **out}
             finally:
                 self.drop(cid)
         if len(cache) > 500:

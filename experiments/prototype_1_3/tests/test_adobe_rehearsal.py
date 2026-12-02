@@ -253,7 +253,6 @@ def test_a8_first_plan_positive(tmp_path, monkeypatch):
     print("A8 first plan", version, placed(plan), delta["trigger_reason"])
 
 
-@pytest.mark.xfail(strict=True, reason="T131")
 def test_a8_after_horizon_is_a_typed_nonplan(tmp_path, monkeypatch):
     world, db_file = setup_world(tmp_path, monkeypatch, course_semester=3)
     assert read_plan(db_file) is None
@@ -263,22 +262,21 @@ def test_a8_after_horizon_is_a_typed_nonplan(tmp_path, monkeypatch):
     assert diagnostic.status == "INFEASIBLE_RELAXED"
     assert diagnostic.dropped_requests
     outcome = world.buddy.initial_plan(SID)
-    saved = read_plan(db_file)
-    observed = {
-        "outcome_keys": sorted(outcome), "persisted_placement": placed(saved[1]),
-        "persisted_coverage": saved[1]["coverage"]["level"], "verify": verify(world, saved[1]),
-        "requested_conflict": diagnostic.mus,
-    }
-    print("A8 after horizon", observed)
-    assert outcome.get("error") == "blocked", observed
+    assert outcome["error"] == "blocked"
+    assert outcome["detail"]["blocked_by"] == "PLANNING_HORIZON"
+    assert outcome["detail"]["nearest"] is None
     assert read_plan(db_file) is None
 
 
 def test_a8_unknown_solver_status_is_not_infeasibility(tmp_path, monkeypatch):
     world, db_file = setup_world(tmp_path, monkeypatch, course_semester=2)
+    before = world.profile(SID), world.store.events(SID), world.store.db.total_changes
     monkeypatch.setattr(cp_model.CpSolver, "Solve", lambda *_: cp_model.UNKNOWN)
-    with pytest.raises(RuntimeError) as error:
-        world.buddy.initial_plan(SID)
+    monkeypatch.setattr(macro, "mus", lambda *_: pytest.fail("UNKNOWN entered the conflict explainer"))
+    assert world.buddy.initial_plan(SID) == {
+        "error": "blocked",
+        "detail": {"blocked_by": "solver_unknown", "rule_text": "The planner ran out of time. Try again.",
+                   "nearest": None},
+    }
     assert read_plan(db_file) is None
-    print("A8 solver UNKNOWN", str(error.value))
-    assert not str(error.value).startswith("rules alone are infeasible")
+    assert (world.profile(SID), world.store.events(SID), world.store.db.total_changes) == before
