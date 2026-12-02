@@ -11,12 +11,14 @@ in explain.py, through the LiteLLM wrapper.
 
 from __future__ import annotations
 
+import json
 import random
 import re
 import threading
 from contextlib import ExitStack
 from pathlib import Path
 
+from experiments.prototype_1_3 import diagnostic as calibration_check
 from experiments.prototype_1_3 import kt_variants as V
 from experiments.prototype_1_3 import realdata as R
 from experiments.prototype_1_3 import settings as engine_settings
@@ -111,12 +113,11 @@ class P1Store(Store):
         from experiments.prototype_1_3 import kt_engine as kt
 
         if self.now_days is None:
-            return self.states(student_id)
+            return super().planning_states(student_id)
         key = (self._gen.get(student_id, 0), self.now_days, id(kt.project_state_at))
         hit = self._plan_cache.get(student_id)
         if hit is None or hit[0] != key:
-            raw = self.states(student_id)
-            hit = (key, {k: kt.project_state_at(v, self.now_days, self.calib) for k, v in raw.items()})
+            hit = (key, super().planning_states(student_id))
             self._plan_cache[student_id] = hit
         return dict(hit[1])
 
@@ -182,12 +183,13 @@ class P1Store(Store):
                   and unseen)
         return AssessmentProof(question_id=question, trust=trust, eligible=eligible, strong=strong, unseen=unseen)
 
-    def append_event(self, e):
-        if (engine_settings.ACTIVE["proof_rule"] == "trusted_fast_elo" and e.proof is None
+    def append_event(self, e, *, commit: bool = True):
+        if (engine_settings.ACTIVE["proof_rule"] == "trusted_fast_elo" and e.proof is None and not e.calibration_check
                 and e.item_id and e.signal_type != "module_completion"):
             e = e.model_copy(update={"proof": self._assessment_proof(e)})
-        e, prev, new = super().append_event(e)
-        if self._held(e.student_id):  # a held answer must not move beliefs; rebuild so the next answer builds on that
+        e, prev, new = super().append_event(e, commit=commit)
+        if not e.calibration_check and self._held(e.student_id):
+            # A held answer must not move beliefs; rebuild so the next answer builds on that.
             new = self.replay(e.student_id)[e.node_id]
         return e, prev, new
 
@@ -327,7 +329,7 @@ class World:
 
     def add_student(self, profile: dict, diagnostic: list[dict]) -> int:
         """A student who joined through onboarding: store the profile, write the onboarding check's graded answers
-        as evidence (diagnostic_quiz, before the first plan, so the plan already uses them), then the first plan.
+        as calibration evidence before the first plan. Placement answers never count toward practice proof.
 
         diagnostic: [{item_id, micro, correct, minutes}], in the order asked. Returns the first plan's version."""
         with self.lock:
@@ -343,7 +345,8 @@ class World:
                     event_id=0, student_id=p.student_id, node_id=a["micro"], item_id=a["item_id"],
                     signal_type="diagnostic_quiz", raw_score=100.0 if a["correct"] else 0.0, attempts=1,
                     time_spent_mins=max(0.0, float(a.get("minutes") or 0.0)),
-                    expected_time_mins=float(a.get("expected_minutes") or 5.0), timestamp_days=0.001 * (k + 1)))
+                    expected_time_mins=float(a.get("expected_minutes") or 5.0), timestamp_days=0.001 * (k + 1),
+                    calibration_check=calibration_check.FIRST_CHECK_ID))
             if diagnostic:
                 self.set_clock(p.student_id, 0.001 * (len(diagnostic) + 1))
                 self._at(p.student_id)
@@ -421,6 +424,56 @@ class World:
         with self.lock:
             self._at(sid)
             return self.store.planning_states(sid)
+
+    def apply_restart_check(self, sid: str, topic: str, check_id: str, answers: list[dict],
+                            submission_hash: str) -> dict:
+        """Save the new observations, verified plan, and restart receipt in one PG transaction."""
+        from prototype.api import planlog
+
+        with self.lock:
+            now = self._at(sid)
+            before = planlog.inputs_of(self, sid)
+            db_conn = self.store.db
+            old = self.latest(sid)[1]
+            explanation_count = len(self.buddy.explanations)
+            try:
+                for answer in answers:
+                    item = self.kg.resources[answer["item_id"]]
+                    event, _, _ = self.store.append_event(EvidenceEvent(
+                        student_id=sid, event_id=0, node_id=topic, item_id=item.id,
+                        signal_type="diagnostic_quiz", raw_score=100 if answer["correct"] else 0,
+                        time_spent_mins=answer["seconds"] / 60, expected_time_mins=max(1, item.minutes),
+                        timestamp_days=now, calibration_check=check_id,
+                    ), commit=False)
+                plan = self.buddy._compose(sid, self.buddy._kept_macro(old), old.get("remediation", {}),
+                                           old.get("decisions", {}))
+                out = self.buddy._finish(sid, plan, "NO_TRIGGER", "You completed a short check after a break.",
+                                         event.event_id, {}, [], record_unchanged=True, commit=False)
+                receipt = {"status": "completed", "check_id": check_id, "topic": topic,
+                           "asked": len(answers), "right": sum(a["correct"] for a in answers),
+                           "version": out["version"]}
+                db_conn.execute(
+                    "INSERT INTO public.p1_plan_meta "
+                    "(student_id, version, origin, kind, control, inputs_before, inputs_after, payload, day) "
+                    "VALUES (?, ?, 'evidence', 'restart', 'log_only', ?::jsonb, ?::jsonb, ?::jsonb, ?)",
+                    (sid, out["version"], json.dumps(before), json.dumps(planlog.inputs_of(self, sid)),
+                     json.dumps({"receipt": receipt, "submission_hash": submission_hash}), now),
+                )
+                db_conn.commit()
+            except Exception:
+                db_conn.rollback()
+                self.store.forget_cached(sid)
+                del self.buddy.explanations[explanation_count:]
+                raise
+            self._event_id = max(self._event_id, event.event_id)
+            return receipt
+
+    def restart_receipt(self, sid: str, check_id: str) -> dict | None:
+        with db.cursor() as cur:
+            cur.execute("SELECT payload FROM p1_plan_meta WHERE student_id = %s AND kind = 'restart' "
+                        "AND payload->'receipt'->>'check_id' = %s", (sid, check_id))
+            row = cur.fetchone()
+        return row["payload"] if row else None
 
     # ---- evidence ----
 

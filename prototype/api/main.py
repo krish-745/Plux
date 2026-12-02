@@ -211,7 +211,22 @@ def students() -> list[dict]:
 
 @app.get("/api/students/{sid}/today")
 def today(sid: str, minutes: int = Query(30, ge=5, le=600)) -> dict:
-    return views.today(world(), _sid(sid), minutes)
+    w = world()
+    _sid(sid)
+    offer = onboarding.restart_offer(w, sid)
+    return {**views.today(w, sid, minutes), "restart": offer if offer["status"] == "ready" else None}
+
+
+@app.get("/api/students/{sid}/restart")
+def restart_check(sid: str) -> dict:
+    return onboarding.restart_offer(world(), _sid(sid))
+
+
+@app.post("/api/students/{sid}/restart")
+def restart_answer(sid: str, body: onboarding.RestartAnswers) -> dict:
+    w = world()
+    result = onboarding.submit_restart(w, _sid(sid), body)
+    return {**result, "change": views.change_card(w, sid, result["version"])}
 
 
 @app.get("/api/students/{sid}/plan/semester")

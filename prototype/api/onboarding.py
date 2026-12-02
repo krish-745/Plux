@@ -13,8 +13,11 @@ Sources (PS 2.2, "record the source of each item and weigh it"):
 
 from __future__ import annotations
 
+import hashlib
+import json
 import threading
 import uuid
+from dataclasses import replace
 from datetime import datetime, timezone
 from functools import lru_cache
 
@@ -23,12 +26,12 @@ from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field, field_validator
 
 from experiments.prototype_1_3 import realdata as R
-from experiments.prototype_1_3 import triggers
+from experiments.prototype_1_3 import diagnostic, triggers
 from experiments.prototype_1_3.schemas import StudentProfile
 
 from prototype.api.config import get_p1_settings
 from prototype.api import behaviour, db, diagnostic as D, goal_graphs, grading, kg_read, pg_graph, programmes, views
-from prototype.api.engine import World, world
+from prototype.api.engine import PROOF_TRUST, World, world
 from prototype.api.explain import goal_name, topic_name
 
 router = APIRouter(prefix="/api/onboarding", tags=["onboarding"])
@@ -71,6 +74,17 @@ def items_by_micro(w: World) -> dict[str, list[D.Item]]:
     return _items_by_micro(id(w.kg))
 
 
+def trusted_items_by_micro(w: World) -> dict[str, list[D.Item]]:
+    # Read trust at serving time, including after a moderation or bank edit.
+    with db.cursor() as cur:
+        cur.execute("SELECT q.id FROM kg_questions q WHERE q.trust = ANY(%s) AND NOT q.needs_figure "
+                    "AND NOT EXISTS (SELECT 1 FROM p1_retired_questions r WHERE r.question_id = q.id)",
+                    (sorted(PROOF_TRUST),))
+        trusted = {row["id"] for row in cur.fetchall()}
+    return {micro: eligible for micro, items in items_by_micro(w).items()
+            if (eligible := [i for i in items if i.question_id in trusted and i.item_id in w.kg.resources])}
+
+
 def _courses(w: World, programme: str | None):
     """The student's degree courses and shared fallback courses, where available."""
     return programmes.view(w.kg, programme or w.kg.programme).courses
@@ -80,14 +94,15 @@ def _prog(w: World, facts: dict) -> str:
     return ((facts.get("background") or {}).get("value") or {}).get("programme") or w.kg.programme
 
 
-def subjects(w: World, goal_id: str | None, programme: str | None = None) -> list[dict]:
+def subjects(w: World, goal_id: str | None, programme: str | None = None,
+             ibm: dict[str, list[D.Item]] | None = None) -> list[dict]:
     """The goal's subjects: catalogue courses that teach the goal's topics, most relevant first, with how many
     auto-gradable questions they have. A subject can be checked if it has 3 or more questions on 2 or more topics."""
     goal = w.kg.goals.get(goal_id or "")
     if goal is None or not goal.targets:
         return []
     names = kg_read.course_names()
-    ibm = items_by_micro(w)
+    ibm = trusted_items_by_micro(w) if ibm is None else ibm
     rows = []
     for c in _courses(w, programme).values():
         topics = [m for m, d in c.teaches.items() if d >= 0.5 and m in goal.targets]
@@ -142,7 +157,7 @@ def options(semester: int | None = None, goal_id: str | None = None, programme: 
         "mapped_goals": mapped,
         "learn_by": [{"id": k, "name": v} for k, v in LEARN_BY.items()],
         "voices": [{"id": k, "name": v} for k, v in VOICES.items()],
-        "limits": {"check_cap": D.STAGE_A_CAP, "subjects_checked": D.MAX_SUBJECTS, "claims_max": 6},
+        "limits": {"check_cap": diagnostic.CHECK_SIZE, "subjects_checked": diagnostic.CHECK_SIZE, "claims_max": 6},
     }
     if semester is not None:
         if not 1 <= semester <= 8:
@@ -436,21 +451,22 @@ def _claims(w: World, facts: dict) -> dict:
 # ---------------- the check ----------------
 
 def _subjects_to_check(w: World, facts: dict) -> list[D.Subject]:
-    """Up to four subjects, claimed ones first, then passed courses, each by relevance to the goal.
-    A passed course is checked too: completing a course is not the same as being able to do it (PS 2.4)."""
+    """Goal subjects with trusted material, including for a student with no claims or passed courses."""
     goal = _plan_goal(facts)
-    rows = [r for r in subjects(w, goal, _prog(w, facts)) if r["checkable"]]
-    claims = ((facts.get("claims") or {}).get("value") or {}).get("levels", {})
+    ibm = trusted_items_by_micro(w)
+    rows = [r for r in subjects(w, goal, _prog(w, facts), ibm) if r["questions"]]
+    claims = _claims(w, facts)
     passed = set(((facts.get("passed") or {}).get("value")) or [])
-    first = [r for r in rows if r["code"] in claims and r["code"] not in passed]
-    then = [r for r in rows if r["code"] in passed]
     goal_targets = w.kg.goals[goal].targets if goal else {}
-    ibm = items_by_micro(w)
     v2 = _version() == 2
     out = []
+    if not rows and goal_targets:
+        pool = [i for m in sorted(goal_targets) for i in ibm.get(m, [])]
+        if pool:
+            return [D.Subject(code=goal, name=goal_name(goal), basis="none", items=pool)]
     if not rows and passed:  # 6.4 (1 Dec, the journey run): a goal with no course topics (founder, designer) checked
         return _passed_cores_to_check(w, facts, passed, ibm, v2)  # nothing; its passed cores are checked instead
-    for r in (first + then)[: D.MAX_SUBJECTS]:
+    for r in rows:
         c = w.kg.courses[r["code"]]
         topics = sorted(m for m, d in c.teaches.items() if d >= 0.5 and m in goal_targets)
         basis = "passed" if r["code"] in passed else claims.get(r["code"], "none")
@@ -528,22 +544,30 @@ def _answers_for(subject: D.Subject, cs: dict) -> list[tuple[D.Item, bool, bool]
             if a["subject"] == subject.code and a["item_id"] in idx]
 
 
-def _advance(subs: list[D.Subject], cs: dict, seed: str) -> tuple[D.Subject | None, D.Item | None]:
-    """The next (subject, question), or (None, None) when the check is over."""
-    total = len(cs["asked"])
-    for s in subs:
-        ans = _answers_for(s, cs)
-        if not ans and D.STAGE_A_CAP - total < D.PER_SUBJECT_MIN:
-            continue  # not enough budget left to say anything about a new subject
-        if D.subject_done(s, ans) is None and total < D.STAGE_A_CAP:
-            return s, D.next_item(s, ans, seed)
-    return None, None
+def _advance(subs: list[D.Subject], cs: dict, claims: dict, weights: dict,
+             seed: str) -> tuple[D.Subject | None, D.Item | None]:
+    if len(cs["asked"]) >= diagnostic.CHECK_SIZE:
+        return None, None
+    used_questions = {kg_read.question_id(a["item_id"]) for a in cs["asked"]}
+    used_topics = {a["micro"] for a in cs["asked"]}
+    candidates = [(s, i) for s in subs for i in s.items if i.question_id not in used_questions]
+    if not candidates:
+        return None, None
+    subject, first = min(candidates, key=lambda row: (
+        row[1].micro in used_topics, row[0].code not in claims,
+        -weights.get(row[1].micro, 0), row[0].code, row[1].micro,
+    ))
+    pool = [i for s, i in candidates if s.code == subject.code and i.micro == first.micro]
+    return subject, D.next_item(replace(subject, items=pool), _answers_for(subject, cs), seed)
 
 
 def _progress(subs: list[D.Subject], cs: dict) -> dict:
-    return {"asked": len(cs["asked"]), "cap": D.STAGE_A_CAP,
+    touched = {a["subject"] for a in cs["asked"]}
+    if cs.get("current"):
+        touched.add(cs["current"]["subject"])
+    return {"asked": len(cs["asked"]), "cap": diagnostic.CHECK_SIZE,
             "subjects": [{"code": s.code, "name": s.name, "asked": len(_answers_for(s, cs)),
-                          "done": D.subject_done(s, _answers_for(s, cs)) is not None} for s in subs]}
+                          "done": bool(cs.get("done"))} for s in subs if s.code in touched]}
 
 
 @router.post("/{draft_id}/check/next")
@@ -556,7 +580,8 @@ def check_next(draft_id: str) -> dict:
     subs, cs = _state(w, facts, d["check_state"] or {})
     if cs.get("done"):
         return {"done": True, "progress": _progress(subs, cs), "summary": summary(subs, cs)}
-    s, item = _advance(subs, cs, draft_id)
+    goal = w.kg.goals.get(_plan_goal(facts) or "")
+    s, item = _advance(subs, cs, _claims(w, facts), goal.weights if goal else {}, goal.id if goal else "")
     if item is None:
         cs["done"], cs["current"] = True, None
         _save(draft_id, check_state=cs)
@@ -578,6 +603,90 @@ class CheckAnswer(BaseModel):
     seconds: float = Field(0, ge=0, le=3600)
 
 
+class RestartAnswers(BaseModel):
+    check_id: str = Field(pattern=r"^restart:[a-f0-9]{64}$")
+    answers: list[CheckAnswer] = Field(min_length=diagnostic.CHECK_SIZE, max_length=diagnostic.CHECK_SIZE)
+
+
+def _digest(value) -> str:
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+
+
+def restart_offer(w: World, sid: str) -> dict:
+    """Offer one lapsed topic that still belongs to the student's plan and has three fresh trusted items."""
+    from prototype.api import flags
+
+    with w.lock:
+        profile = w.profile(sid)
+        goal = w.kg.goals[profile.goal_id]
+        relevant = set(goal.targets)
+        for topic in goal.targets:
+            relevant.update(w.kg.prereqs(topic))
+        for code in profile.registered_courses:
+            if code in w.kg.courses:
+                relevant.update(w.kg.courses[code].teaches)
+        events = w.store.events(sid)
+        last_activity = {}
+        last_practice = {}
+        for event in events:
+            if event.node_id not in relevant or event.signal_type == "module_completion":
+                continue
+            if event.calibration_check == diagnostic.FIRST_CHECK_ID:
+                continue
+            activity = (event.timestamp_days, event.event_id)
+            last_activity[event.node_id] = max(activity, last_activity.get(event.node_id, activity))
+            if not event.calibration_check:
+                last_practice[event.node_id] = max(activity, last_practice.get(event.node_id, activity))
+        now = w.clock(sid)
+        due = [t for t, (day, _) in last_practice.items()
+               if last_activity[t] == last_practice[t] and now - day >= diagnostic.RESTART_DAYS]
+        if not due:
+            return {"status": "not_due"}
+        seen = {kg_read.question_id(event.item_id) for event in events if event.item_id}
+        with db.cursor() as cur:
+            cur.execute("SELECT question_id FROM p1_shown WHERE student_id = %s", (sid,))
+            seen.update(row["question_id"] for row in cur.fetchall())
+        seen.update(flags.held_questions(sid))
+        ibm = trusted_items_by_micro(w)
+        for topic in sorted(due, key=lambda t: (-goal.weights.get(t, 0), -last_practice[t][0], t)):
+            available = [i for i in ibm.get(topic, []) if i.question_id not in seen]
+            if len(available) < diagnostic.CHECK_SIZE:
+                continue
+            # Fixed form for a lapse. Near-typical difficulty first, with a stable resource-id tie break.
+            items = sorted(available, key=lambda i: (abs(i.difficulty), i.item_id))[:diagnostic.CHECK_SIZE]
+            questions = [kg_read.item_public(i.item_id) for i in items]
+            token = _digest([sid, goal.id, topic, last_practice[topic], questions])
+            return {"status": "ready", "check_id": diagnostic.RESTART_PREFIX + token, "topic": topic,
+                    "topic_name": topic_name(topic), "questions": questions}
+        return {"status": "unavailable", "reason": "not_enough_trusted_questions"}
+
+
+def submit_restart(w: World, sid: str, body: RestartAnswers) -> dict:
+    with w.lock:
+        by_item = {answer.item_id: answer for answer in body.answers}
+        submission_hash = _digest([by_item[i].model_dump(mode="json") for i in sorted(by_item)])
+        prior = w.restart_receipt(sid, body.check_id)
+        if prior:
+            if len(by_item) != diagnostic.CHECK_SIZE or prior["submission_hash"] != submission_hash:
+                raise HTTPException(409, "this check was already completed")
+            return prior["receipt"]
+        offer = restart_offer(w, sid)
+        if offer.get("check_id") != body.check_id:
+            raise HTTPException(409, "this check is no longer available")
+        served = [q["item_id"] for q in offer["questions"]]
+        if set(served) != by_item.keys():
+            raise HTTPException(422, "answer each question in the check once")
+        graded = []
+        for item_id in served:
+            answer = by_item[item_id]
+            if not answer.dont_know and answer.response in (None, "", []):
+                raise HTTPException(422, "pick an answer, or press Don't know")
+            key, _ = kg_read.key_for(kg_read.question_id(item_id))
+            graded.append({"item_id": item_id, "seconds": answer.seconds,
+                           "correct": not answer.dont_know and bool(grading.grade(key, answer.response))})
+        return w.apply_restart_check(sid, offer["topic"], body.check_id, graded, submission_hash)
+
+
 @router.post("/{draft_id}/check/answer")
 def check_answer(draft_id: str, body: CheckAnswer) -> dict:
     d = _open(draft_id)
@@ -585,13 +694,16 @@ def check_answer(draft_id: str, body: CheckAnswer) -> dict:
     cur = cs.get("current")
     if not cur or cur["item_id"] != body.item_id:
         raise HTTPException(409, "that isn't the question being asked; ask for the next one")
+    w = world()
+    subs, _ = _state(w, d["facts"], cs)
+    if not any(s.code == cur["subject"] and any(i.item_id == body.item_id for i in s.items) for s in subs):
+        raise HTTPException(409, "this question is no longer available; ask for the next one")
     k = kg_read.key_for(kg_read.question_id(body.item_id))
     if k is None or not k[0].gradable:  # can't happen: only gradable questions are asked
         raise HTTPException(500, "this question can't be graded")
     if not body.dont_know and body.response in (None, "", []):
         raise HTTPException(422, "pick an answer, or press Don't know")
     correct = False if body.dont_know else bool(grading.grade(k[0], body.response))
-    w = world()
     micro = w.kg.resources[body.item_id].micro
     pub = kg_read.item_public(body.item_id) or {}
     cs["asked"].append({"item_id": body.item_id, "subject": cur["subject"], "micro": micro, "correct": correct,
@@ -634,7 +746,7 @@ def summary(subs: list[D.Subject], cs: dict) -> list[dict]:
         missed = [topic_name(i.micro) for i, c, _ in ans if not c]
         right = sum(1 for _, c, _ in ans if c)
         out.append({"code": s.code, "name": s.name, "basis": s.basis, "asked": len(ans), "right": right,
-                    "chance": round(chance, 3), "level": D.level(chance),
+                    "chance": round(chance, 3), "level": "needs_work" if not right else D.level(chance),
                     "words": D.words(s.name, right, len(ans), list(dict.fromkeys(missed)))})
     return out
 
@@ -661,7 +773,10 @@ def build_profile(w: World, facts: dict, cs: dict, student_id: str,
         if code in passed:
             continue  # a passed course's grade sets the starting belief; a claim on top would be ignored anyway
         c = w.kg.courses[code]
-        level = D.claim_after_check(sm[code]["chance"]) if code in sm else CLAIM_VALUE[lv]
+        if code in sm:
+            level = D.claim_after_check(sm[code]["chance"]) if sm[code]["right"] else CLAIM_VALUE["a_little"]
+        else:
+            level = CLAIM_VALUE[lv]
         for m, dep in c.teaches.items():
             if dep >= 0.5 and m in goal_targets:
                 declared[m] = max(declared.get(m, 0.0), level)

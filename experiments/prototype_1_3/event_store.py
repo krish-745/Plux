@@ -11,7 +11,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from experiments.prototype_1_3 import kt_engine as kt
+from experiments.prototype_1_3 import diagnostic, kt_engine as kt
 from experiments.prototype_1_3.graph import KnowledgeGraph
 from experiments.prototype_1_3.normalizer import normalize_signal
 from experiments.prototype_1_3.schemas import Calibration, EvidenceEvent, SkillKTState, StudentProfile
@@ -111,26 +111,27 @@ class Store:
 
     def planning_states(self, student_id: str) -> dict[str, SkillKTState]:
         """What the planner should believe now: the stored states, projected to `now_days` when a clock is set."""
-        raw = self.states(student_id)
-        if self.now_days is None:
-            return raw
-        return {k: kt.project_state_at(v, self.now_days, self.calib) for k, v in raw.items()}
+        return {k: diagnostic.project(v, self.now_days, self.calib) for k, v in self.states(student_id).items()}
 
     def state(self, student_id: str, skill_id: str) -> SkillKTState:
         return self.states(student_id)[skill_id]
 
     @staticmethod
     def _apply(state: SkillKTState, e: EvidenceEvent, calib: Calibration) -> SkillKTState:
+        if e.calibration_check:
+            return diagnostic.apply(state, e, calib)
         y, w, completion = normalize_signal(e)
         if completion:
             return kt.mark_completed(state, e.timestamp_days)
+        if state.check_belief is not None:
+            state = state.model_copy(update={"check_belief": None})
         if e.proof is None:
             return kt.update_skill(state, y, w, e.item_id, e.timestamp_days, calib)
         return kt.update_skill(state, y, w, e.item_id, e.timestamp_days, calib, proof=e.proof)
 
     # ---- events ----
 
-    def append_event(self, e: EvidenceEvent) -> tuple[EvidenceEvent, SkillKTState, SkillKTState]:
+    def append_event(self, e: EvidenceEvent, *, commit: bool = True) -> tuple[EvidenceEvent, SkillKTState, SkillKTState]:
         """Log the event (the store assigns its id) and update the cached state. Returns (event, prev, new)."""
         if e.node_id not in self.kg.micro:
             raise ValueError(f"unknown micro-topic {e.node_id}")
@@ -140,7 +141,8 @@ class Store:
         prev = self.state(e.student_id, e.node_id)
         new = self._apply(prev, e, self.calib)
         self._write_states(e.student_id, {e.node_id: new})
-        self.db.commit()
+        if commit:
+            self.db.commit()
         return e, prev, new
 
     def events(self, student_id: str) -> list[EvidenceEvent]:
@@ -176,7 +178,8 @@ class Store:
 
     # ---- plans ----
 
-    def save_plan(self, student_id: str, plan: dict, trigger: str, event_id: int | None, delta: dict | None) -> int:
+    def save_plan(self, student_id: str, plan: dict, trigger: str, event_id: int | None, delta: dict | None,
+                  *, commit: bool = True) -> int:
         v = self.db.execute(
             "SELECT COALESCE(MAX(version), 0) + 1 FROM plan_versions WHERE student_id=?", (student_id,)
         ).fetchone()[0]
@@ -191,7 +194,8 @@ class Store:
                 json.dumps(delta, sort_keys=True) if delta is not None else None,
             ),
         )
-        self.db.commit()
+        if commit:
+            self.db.commit()
         return v
 
     def latest_plan(self, student_id: str) -> tuple[int, dict] | None:

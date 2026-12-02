@@ -130,6 +130,9 @@ class Buddy:
         event_id: int | None,
         kt_changes: dict,
         mus: list[str],
+        *,
+        record_unchanged: bool = False,
+        commit: bool = True,
     ) -> dict:
         p = self.store.profile(student_id)
         violations = verify_plan(plan, p, self.kg, self.store.planning_states(student_id), self.rules)
@@ -137,12 +140,12 @@ class Buddy:
             raise PlanInvalid(f"{trig}: {violations}")
         prev = self.store.latest_plan(student_id)
         v_from, old = prev if prev else (0, {})
-        if prev and old == plan:
+        if prev and old == plan and not record_unchanged:
             return {"version": v_from, "changed": False, "triggers": [trig], "delta": None, "explanation": None}
         changed_offers = {k for k, o in plan["options"].items() if old.get("options", {}).get(k) != o}
         details = self._option_details(student_id, plan, changed_offers) if changed_offers else {}
         delta = diff(old, plan, v_from, v_from + 1, trig, reason, kt_changes, mus, details)
-        v = self.store.save_plan(student_id, plan, trig, event_id, delta.model_dump())
+        v = self.store.save_plan(student_id, plan, trig, event_id, delta.model_dump(), commit=commit)
         assert v == v_from + 1
         explanation = narrate(delta, self.llm)
         self.explanations.append({"version": v, "trigger": trig, **explanation})
