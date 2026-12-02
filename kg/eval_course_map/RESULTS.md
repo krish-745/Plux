@@ -1,4 +1,4 @@
-# Results (tune half only so far)
+# Results
 
 ## Stage 1: the shortlist, no model (D0, tune half, recall of the topic's real skills in the top K)
 
@@ -88,3 +88,52 @@ picks, never ask again.
 - Gate: best cosine .45 before the model; below it a topic is unmapped.
 - Store the picks (repeatability), and report strict P .75 / R .42 against the seed's own links (course-level
   precision .85). Recall is low by design: with no human review, an unmapped topic is better than a wrong link.
+
+## Report half on the judges' family: gpt-5.6-luna, effort low (2026-12-01)
+
+Same settings and report half, nothing retuned. Id `openrouter/openai/gpt-5.6-luna` (1.05M context), embeddings
+unchanged; 62 calls. The exact judge model id is still the tech lead's call. Repeatability was not measured on it.
+
+| Set | Target | gpt-5.6-luna | Met | gpt-6-luna rerun |
+| --- | --- | --- | --- | --- |
+| D0 real names | F0.5 >= .55, P >= .65, topic hit >= .85 | F0.5 .638, P .696, R .477, topic hit .919 | yes | F0.5 .653, P .760, R .416 |
+| D1 reworded | F0.5 >= .52, P >= .65 | F0.5 .658, P .730, R .470 | yes | F0.5 .645, P .770, R .390 |
+| D2 off-subject | false-link rate <= 8% of topics | 13.9% (10 of 72) | **no** | 11.1% (8 of 72) |
+
+The gpt-6-luna column is a fresh run (the cache key gained a salt after the first run, so nothing was replayed). Against
+the first run (P .751, off-subject 9.7%) it shows how far one model moves between runs.
+
+### Off-subject, post-hoc relabel
+
+Not a replacement for the row above: the labels were changed after seeing the links, and only linked topics were
+rechecked, so this favours the mapper. Topics that `common` really teaches are dropped from the off-subject set
+(Lathe operations, Milling operations, Truss analysis, Beam bending, Stress transformation, and Name resolution as
+judged in the first analysis).
+
+| Run | Relabelled topics | False links left | Rate |
+| --- | --- | --- | --- |
+| gpt-5.6-luna | 6 | Diction practice, Jury trial, Buckling, Semantic analysis | 4 of 66 = 6.1% |
+
+An unbiased number needs off-subject courses labelled against `common` before a run.
+
+## Second round (tune half): are 30 and score 3 the best, and is the model needed?
+
+**Shortlist size K** (model pick, parent topics shown, gate .45, n5 min3; D1 = reworded; K=30 from the earlier run: .625 / .614):
+
+| K | 10 | 15 | 20 | 30 | 40 | 50 | 75 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| right skill on the list | .54 | .64 | .69 | .77 | .82 | .85 | .91 |
+| F0.5 real names | .586 | .608 | .595 | .625 | .642 | .634 | .639 |
+| F0.5 reworded | .566 | .565 | .568 | .614 | .594 | .620 | .597 |
+
+It rises to about K=30 and then plateaus (noise about plus or minus .02). K=30 to 50 are equivalent; beyond 50 costs tokens for nothing. In every row n=5, min=3 was also the best (n, min) pair.
+
+**Selection without the model** (`nonai.py`: score by name vectors, production context vectors, a 70/30 mix, or pseudo-relevance
+feedback; keep the top n above a floor and within a margin of the best; floors and margins swept; false links <= 8%):
+best F0.5 .37 (P .42, R .24) on real names and .32 on reworded, against .625 with the model. The score scale, fusion and
+feedback made no real difference. Search ranks "related" as high as "taught"; a floor or margin cannot separate them.
+
+**AI-written skill names, then search chooses** (`hyde.py`): written, not run. The OpenRouter key hit its $4 limit
+("Key limit exceeded"), so no model calls were possible.
+
+Not tested: a cross-encoder reranker (needs a model our provider path may not offer), smaller models, K=10 with parent topics at other n.
