@@ -59,6 +59,7 @@ class SkillKTState(BaseModel):
     assessments_taken: int = 0
     consecutive_misses: int = 0
     module_completed: bool = False
+    course_credited: bool | None = None  # None in saved states from before credit was tracked separately
     last_y_eff: float | None = None  # the latest assessed result, after the attempt and time penalties
     last_timestamp_days: float = 0.0
     # used only by the power-law forgetting variants (kt_variants.py); the baseline engine ignores them
@@ -145,7 +146,7 @@ class PlanDelta(BaseModel):
     # T4: offers that are new or changed, with the evidence behind them; and offers withdrawn
     options: dict[str, dict] = {}
     options_withdrawn: list[str] = []
-    decisions: dict[str, str] = {}  # the student's choices, new or changed: "GOAL:topic" -> A | A_DONE | B
+    decisions: dict[str, str] = {}  # choices and their status: "GOAL:topic" -> A | A_DONE | A_REOPENED | B
     # the coverage boundary, when it is new or has changed
     coverage: dict | None = None
     # the CPI standing (12.1(a)), when it is new or has changed
