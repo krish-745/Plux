@@ -106,9 +106,9 @@ messaged by an agent. Existing task ids (T0xx in `ops/tasks/`) are kept where a 
 | B-2d.2d | **Done 2 Dec.** Docs follow: report, ARCHITECTURE memory row, v2 §10 settings table | `docs/` | 2c | Values and mode match the code |
 | B-2d.2e | **Open (tech lead):** a harder test set. The held-out half is done (2 Dec); 10 fully-Hindi messages (today 9 of 10 Hinglish ones carry an English keyword). About 2 hours, no key | `evals/memory_switch/cases.py` | — | Decide yes or no; if yes, before 1c |
 | B-2d.3 | LiteLLM tune plan [N4]: per call type, effort and token cap; measure quality, latency, cost; set `LLM_EFFORT_BY_CALL`, caps, `EMBED_TIMEOUT_MS`; turn latency p50/p95 for the cut-over gate | `.env.example`, `docs/backend/` | B-2a.1 | A table per call type; budget spent ≤ $5 |
-| B-2d.4 | Context blocks 6 (recalled past chat on "earlier / you said") and 7 (extra context by question type) | `context.py` | B-2a.8 | Tests: refer-back adds dated turns; Learn adds notes and past misses |
-| B-2d.5 | Plan and "why" answers can cite notes (R7) | `plux/`, `retrieval_port.py` | B-2b.2 | A why-answer shows a source |
-| B-2d.6 | Session goal: code proposes from the next plan step, model adjusts, validator checks | `context.py`, `plux/validate.py` | B-2a.6 | Test: a goal pointing outside the plan is refused |
+| B-2d.4 | **Done 3 Dec** in shared `context.py` (DECISIONS §6 3 Dec; `test_context_blocks.py`). Context blocks 6 (recalled past chat on "earlier / you said") and 7 (extra context by question type) | `context.py` | B-2a.8 | Tests: refer-back adds dated turns; Learn adds notes and past misses |
+| B-2d.5 | **Done 3 Dec**: `professor.why_notes` through today's `retrieval_port` (`test_why_notes.py`). Plan and "why" answers can cite notes (R7) | `plux/`, `retrieval_port.py` | B-2b.2 | A why-answer shows a source |
+| B-2d.6 | **Done 3 Dec**: `session_goal.py`; `plux/validate` calls its `check` (`test_context_blocks.py`). Session goal: code proposes from the next plan step, model adjusts, validator checks | `context.py`, `plux/validate.py` | B-2a.6 | Test: a goal pointing outside the plan is refused |
 
 **2e. Evals and integration (tech-pm)**
 
