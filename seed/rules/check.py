@@ -141,7 +141,9 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
         if not e.get("verified_by"):
             waiting.append(f"elective {eid}" + (f" ({e['parse_note']})" if e.get("parse_note") else ""))
     for code, ts in sorted(titles.items()):
-        if len(ts) > 1:
+        same = [e for e in electives if e.get("course_code") == code]
+        seen = all(e.get("verified_by") and "two titles" in (e.get("parse_note") or "") for e in same)
+        if len(ts) > 1 and not seen:  # a person must note and sign off a source typo before release
             waiting.append(f"course {code} has {len(ts)} titles in the PDFs: {sorted(ts)}")
 
     # DQ-12

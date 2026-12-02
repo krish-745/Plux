@@ -112,7 +112,16 @@ def test_elective_duplicate_and_unknown_source_fail(tmp_path):
     assert any("C-NOPE" in e for e in errors)
 
 
-def test_elective_rows_wait_for_a_person():
-    errors, waiting = check.check(release=True)
+def test_elective_rows_wait_for_a_person(tmp_path):
+    p = copy(tmp_path)
+    edit(p, "open_elective.jsonl", lambda rows: [dict(rows[0], verified_by="")] + rows[1:])
+    errors, waiting = check.check(release=True, here=p)
     assert any(w.startswith("elective ") for w in waiting)
     assert any(e.startswith("DQ-06: elective ") for e in errors)
+
+
+def test_a_two_title_code_waits_until_noted(tmp_path):
+    p = copy(tmp_path)
+    edit(p, "open_elective.jsonl", lambda rows: [dict(r, parse_note=None) if r["course_code"] == "ME4103" else r for r in rows])
+    _, waiting = check.check(here=p)
+    assert any("ME4103 has 2 titles" in w for w in waiting)
