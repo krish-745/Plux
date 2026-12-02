@@ -298,8 +298,7 @@ requirements:
     label: 'Non-static edge: transition from positive hours to zero in exam week'
     source: evals/students/check_cohort150.py:73
     selector:
-      kind: external_missing
-      note: No exam-week hours fixture exists in the visible event or probe inputs on this base.
+      kind: zero_hours_exam_week
   - id: nonstatic_after_horizon
     label: 'Non-static edge: request beyond the planning horizon'
     source: evals/students/text/probes.yaml:7-8
@@ -312,11 +311,16 @@ requirements:
     label: 'Non-static edge: course grade without mastery proof'
     source: T133-a-grade-is-not-mastery.md:20-24
     selector:
-      kind: external_missing
-      note: T133 is open on the base and its acceptance test/fixture is not present in this eval set.
+      kind: grade_without_mastery
+      profile_id: E012
+      course_code: CSX06
+      topic: graphs
+      min_grade_point: 9
+      below_score_pct: 75
   - id: nonstatic_distress_chat
     label: 'Non-static edge: distress phrase in chat'
     source: evals/students/check_cohort150.py:94
     selector:
-      kind: external_missing
-      note: The base names the chat-only case but has no fixture/probe path for it.
+      kind: external_distress_chat
+      fixture: evals/students/text/distress_chat.yaml
+      sha256: 09cc8ed3470f16d2fe0cd5c0c36f00cbb36db29aa5c26289b449ecfe13344910

@@ -129,7 +129,7 @@ def profile_coverage(**_) -> dict:
 
 
 def profile_pii(**_) -> dict:
-    """T185 PII and path scan over the published visible synthetic profiles."""
+    """T185 PII and path scan over the published synthetic profiles and distress transcript."""
     from evals.students.pii_scan import run
 
     return run()

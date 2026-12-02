@@ -1,14 +1,14 @@
 # Synthetic profile coverage receipt
 
-**Status: FAIL** — 142 visible profiles, 142 marked synthetic; 68 profile-covered requirements, 1 elsewhere, 3 GAP.
+**Status: PASS** — 144 visible profiles, 144 marked synthetic; 70 profile-covered requirements, 2 elsewhere, 0 GAP.
 
-Combined profile-file SHA-256: `9727473e255514406bd44dc69fbe9e8425177b20c971c93cdebbc723e9d01a71`.
+Combined profile-file SHA-256: `dc3a4d811eb9dab43f56457c76b42985ad680e663217d8e9aeedb3f3bf90bfc4`.
 
-Normalised requirements SHA-256: `d8c815313530442626ec17eb198694d1861f86da59cf35be67f118dd46541590`.
+Normalised requirements SHA-256: `bf9edab5d41387419fc0a5f48d2814d4f190674e037f56274d686676746f6114`.
 
-Visible roster SHA-256: `316df8eec14f8d099a2cde68b2f05cf665682b3794726de8b543350aa1959cf1`.
+Visible roster SHA-256: `bc953cdc105f90ef5b948b12b248ce33662b9d3af4cd3ff0bd7c139b23e7fb0f`.
 
-Profile selectors read the visible v1, cohort150 and edge profiles. The after-horizon probe and five negative controls also check their approved development expectations. The JSON receipt names every matching profile.
+Profile selectors read the visible v1, cohort150 and edge profiles. The after-horizon probe, distress transcript and five negative controls also check their approved development expectations. The JSON receipt names every matching profile.
 
 | Requirement | Status | Count | Sample profile IDs / evidence | Source |
 | --- | --- | ---: | --- | --- |
@@ -31,8 +31,8 @@ Profile selectors read the visible v1, cohort150 and edge profiles. The after-ho
 | Survey group: campus meetings interrupt the plan (`survey_meetings_break_plan`) | COVERED | 36 | C001, C004, C014, C015, C020, … (+31) | `docs/prd_v2/research/01b_personas_profiles.md:39` |
 | Survey group: offer evidence with CGPA below 7.5 (`survey_offer_low_cgpa`) | COVERED | 1 | C002 | `docs/prd_v2/research/01b_personas_profiles.md:39` |
 | Survey group: strong research evidence with CGPA below 7.5 (`survey_research_strong_cgpa_gap`) | COVERED | 1 | E005 | `docs/prd_v2/research/01b_personas_profiles.md:39` |
-| Software engineer: beginner incoming level (`goal_sde_beginner`) | COVERED | 26 | C001, C005, C007, C008, C018, … (+21) | `docs/prd_v2/02-scope-and-students.md:56` |
-| Software engineer: intermediate incoming level (`goal_sde_intermediate`) | COVERED | 18 | C003, C008, C018, C019, C020, … (+13) | `docs/prd_v2/02-scope-and-students.md:56` |
+| Software engineer: beginner incoming level (`goal_sde_beginner`) | COVERED | 27 | C001, C005, C007, C008, C018, … (+22) | `docs/prd_v2/02-scope-and-students.md:56` |
+| Software engineer: intermediate incoming level (`goal_sde_intermediate`) | COVERED | 19 | C003, C008, C018, C019, C020, … (+14) | `docs/prd_v2/02-scope-and-students.md:56` |
 | Software engineer: strong incoming level (`goal_sde_strong`) | COVERED | 9 | C005, C021, C031, N08, S025, … (+4) | `docs/prd_v2/02-scope-and-students.md:56` |
 | AI engineer: beginner incoming level (`goal_ai_engineer_beginner`) | COVERED | 12 | C006, C027, C032, S002, S005, … (+7) | `docs/prd_v2/02-scope-and-students.md:57` |
 | AI engineer: intermediate incoming level (`goal_ai_engineer_intermediate`) | COVERED | 8 | C002, C006, C027, C032, S014, … (+3) | `docs/prd_v2/02-scope-and-students.md:57` |
@@ -73,17 +73,17 @@ Profile selectors read the visible v1, cohort150 and edge profiles. The after-ho
 | Static edge: cleared backlog or passed on repeat (`static_repeat_grade`) | COVERED | 3 | C010, C017, E006 | `docs/prd_v2/research/01b_personas_profiles.md:137-176` |
 | Static edge: Hinglish preference (`static_hinglish`) | COVERED | 3 | C010, C017, T13 | `docs/prd_v2/research/01b_personas_profiles.md:137-176` |
 | Static edge: Hindi-only preference (`static_hindi_only`) | COVERED | 1 | E009 | `docs/prd_v2/research/01b_personas_profiles.md:137-176` |
-| Static edge: goal fallback (`static_goal_fallback`) | COVERED | 50 | C001, C004, C005, C007, C009, … (+45) | `docs/prd_v2/research/01b_personas_profiles.md:137-176` |
+| Static edge: goal fallback (`static_goal_fallback`) | COVERED | 51 | C001, C004, C005, C007, C009, … (+46) | `docs/prd_v2/research/01b_personas_profiles.md:137-176` |
 | Static edge: goal history (`static_goal_history`) | COVERED | 2 | C003, C019 | `docs/prd_v2/research/01b_personas_profiles.md:137-176` |
 | Static edge: outside evidence (`static_outside_evidence`) | COVERED | 22 | C001, C002, C005, C012, C014, … (+17) | `docs/prd_v2/research/01b_personas_profiles.md:137-176` |
 | Static edge: unsupported goal in a known programme (`static_thin_goal_known_programme`) | COVERED | 7 | C037, C038, E001, E002, E003, … (+2) | `docs/prd_v2/research/01b_personas_profiles.md:137-176` |
 | Static edge: unsupported goal (`static_unsupported_goal`) | COVERED | 29 | C004, C026, C037, C038, C039, … (+24) | `docs/prd_v2/research/01b_personas_profiles.md:137-176` |
 | Static edge: video-language barrier (`static_video_language_barrier`) | COVERED | 2 | E009, S022 | `docs/prd_v2/research/01b_personas_profiles.md:137-176` |
 | Static edge: zero hours in the declared profile (`static_zero_hours_profile`) | COVERED | 1 | E010 | `docs/prd_v2/research/01b_personas_profiles.md:137-176` |
-| Non-static edge: transition from positive hours to zero in exam week (`nonstatic_zero_hours_exam_week`) | GAP | 0 | No exam-week hours fixture exists in the visible event or probe inputs on this base. | `evals/students/check_cohort150.py:73` |
+| Non-static edge: transition from positive hours to zero in exam week (`nonstatic_zero_hours_exam_week`) | COVERED | 1 | E011 | `evals/students/check_cohort150.py:73` |
 | Non-static edge: request beyond the planning horizon (`nonstatic_after_horizon`) | ELSEWHERE | 0 | evals/students/text/probes.yaml#P02 | `evals/students/text/probes.yaml:7-8` |
-| Non-static edge: course grade without mastery proof (`nonstatic_grade_without_mastery`) | GAP | 0 | T133 is open on the base and its acceptance test/fixture is not present in this eval set. | `T133-a-grade-is-not-mastery.md:20-24` |
-| Non-static edge: distress phrase in chat (`nonstatic_distress_chat`) | GAP | 0 | The base names the chat-only case but has no fixture/probe path for it. | `evals/students/check_cohort150.py:94` |
+| Non-static edge: course grade without mastery proof (`nonstatic_grade_without_mastery`) | COVERED | 1 | E012 | `T133-a-grade-is-not-mastery.md:20-24` |
+| Non-static edge: distress phrase in chat (`nonstatic_distress_chat`) | ELSEWHERE | 0 | evals/students/text/distress_chat.yaml#GD01 | `evals/students/check_cohort150.py:94` |
 
 ## Profile file hashes
 

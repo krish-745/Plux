@@ -64,7 +64,7 @@ def main() -> None:
         for failure in failures:
             print(f" - {failure}")
         raise SystemExit(1)
-    print("PASS: 10 edge profiles and answer keys match their named visible requirements")
+    print(f"PASS: {len(edge.build())} edge profiles and answer keys match their named visible requirements")
 
 
 if __name__ == "__main__":

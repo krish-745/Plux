@@ -60,6 +60,12 @@ def _cases(rng: random.Random) -> list[dict]:
         ("E010", "sde", "beginner", "cse", 2, 3,
          ["static_zero_hours_profile"],
          {"stated_hours": 0, "goal_statement": "A software engineering role at placements"}),
+        ("E011", "sde", "intermediate", "cse", 2, 3,
+         ["nonstatic_zero_hours_exam_week"],
+         {"stated_hours": 6}),
+        ("E012", "sde", "beginner", "cse", 3, 5,
+         ["nonstatic_grade_without_mastery"],
+         {"diagnostic_topics": ("graphs",)}),
     ]
 
     result = []
@@ -156,6 +162,17 @@ def build() -> dict[str, tuple[dict, dict]]:
             assert profile["preferences"]["language"]["value"] == "hi"
         if sid == "E010":
             assert profile["constraints"]["hours_per_week"]["value"] == 0
+        if sid == "E011":
+            hours = profile["constraints"]["hours_per_week"]
+            hours["weekly_schedule"] = [
+                {"week": 7, "period": "instruction", "hours": hours["value"]},
+                {"week": 8, "period": "exams", "hours": 0},
+            ]
+        if sid == "E012":
+            # The aggregate course grade can be high despite a weak topic.
+            course = next(item for item in profile["courses_completed"] if item["code"] == "CSX06")
+            course["grade_point"] = 9
+            profile["cgpa"]["value"] = C.G.cgpa_of(profile["courses_completed"])
         target_level = spec.get("coverage_level")
         if target_level:
             assert target_level in _visible_levels(profile), (sid, target_level, _visible_levels(profile))

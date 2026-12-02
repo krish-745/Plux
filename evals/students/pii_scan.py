@@ -1,4 +1,4 @@
-"""Scan the published visible synthetic profile set for personal identifiers."""
+"""Scan the published synthetic profiles and distress transcript for personal identifiers."""
 from __future__ import annotations
 
 import re
@@ -14,7 +14,15 @@ sys.dont_write_bytecode = True
 if str(ROOT_PATH) not in sys.path:
     sys.path.insert(0, str(ROOT_PATH))
 
-from evals.students.coverage import ROOT, input_failure, load_visible_records, profile_input_errors
+from evals.students.coverage import (
+    DISTRESS_INPUT,
+    ROOT,
+    _error_reason,
+    input_failure,
+    load_distress_chat,
+    load_visible_records,
+    profile_input_errors,
+)
 
 EMAIL_RE = re.compile(r"(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b")
 ROLL_RE = re.compile(r"(?i)\b(?:\d{2,4}[A-Z]{2,4}\d{2,4}|[A-Z]{2,4}\d{2,4}[A-Z]{2,4}\d{2,4})\b")
@@ -81,6 +89,13 @@ def _prose_name_hit(text: str, key: str) -> bool:
 def scan(root: Path = ROOT) -> dict[str, Any]:
     records, errors = load_visible_records(root)
     errors = profile_input_errors(records, errors)
+    documents = [(record["profile"], record["raw"]) for record in records]
+    transcript_count = 0
+    try:
+        documents.append(load_distress_chat(root))
+        transcript_count = 1
+    except (OSError, ValueError, TypeError, RecursionError, yaml.YAMLError) as exc:
+        errors.append(f"{DISTRESS_INPUT}: {_error_reason(exc)}")
     counts = {
         "person_name_or_contact_field_files": 0,
         "email_regex_files": 0,
@@ -89,17 +104,15 @@ def scan(root: Path = ROOT) -> dict[str, Any]:
         "personal_file_path_regex_files": 0,
         "repository_path_regex_files": 0,
     }
-    for record in records:
-        profile = record["profile"]
-        raw = record["raw"].decode("utf-8", errors="replace")
-        entries = list(_walk(profile))
+    for document, raw in documents:
+        entries = list(_walk(document))
         strings = [(path, value) for path, value in entries if isinstance(value, str)]
         keys = {path[-1] for path, _ in entries}
         if any(_name_field_hit(path, value) for path, value in entries) or any(
             _prose_name_hit(value, path[-1].casefold()) for path, value in strings
         ):
             counts["person_name_or_contact_field_files"] += 1
-        text = "\n".join([raw, *sorted(keys), *(value for _, value in strings)])
+        text = "\n".join([raw.decode("utf-8", errors="replace"), *sorted(keys), *(value for _, value in strings)])
         if EMAIL_RE.search(text):
             counts["email_regex_files"] += 1
         if ROLL_RE.search(text):
@@ -121,6 +134,7 @@ def scan(root: Path = ROOT) -> dict[str, Any]:
     return {
         "status": status,
         "profile_count": len(records),
+        "transcript_count": transcript_count,
         "synthetic_true_count": sum(record["profile"].get("synthetic") is True for record in records),
         "hits_by_rule": counts,
         "hit_file_count_by_rule": counts,
@@ -135,7 +149,8 @@ def scan(root: Path = ROOT) -> dict[str, Any]:
             "person_contact_keys": sorted(NAME_KEYS | IDENTIFIER_KEYS),
             "institute_keys": sorted(INSTITUTE_KEYS),
         },
-        "scope_note": "Visible profile YAMLs. The two canonical catalogue references are exempt only from repository-path matching.",
+        "scope_note": ("Visible profile YAMLs and the GD01 distress transcript. The two canonical catalogue "
+                       "references are exempt only from repository-path matching."),
     }
 
 
@@ -147,6 +162,7 @@ def run() -> dict[str, Any]:
     return {
         "status": result["status"],
         "summary": (f"{result['profile_count']} visible profiles; "
+                    f"{result['transcript_count']} visible distress transcript; "
                     f"{result['total_rule_file_hits']} rule/file hits"),
         "detail": result,
     }

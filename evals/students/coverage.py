@@ -22,14 +22,17 @@ EXPECTED_VISIBLE_DIR_COUNTS = {
     "evals/students/named": 3,
     "evals/students/cohort150/profiles": 64,
     "evals/students/cohort150/named": 5,
-    "evals/students/edge/profiles": 10,
+    "evals/students/edge/profiles": 12,
 }
 EXPECTED_VISIBLE_PROFILE_COUNT = sum(EXPECTED_VISIBLE_DIR_COUNTS.values())
 EXPECTED_REQUIREMENT_COUNT = 72
-EXPECTED_REQUIREMENT_SHA256 = "d8c815313530442626ec17eb198694d1861f86da59cf35be67f118dd46541590"
-EXPECTED_ROSTER_SHA256 = "316df8eec14f8d099a2cde68b2f05cf665682b3794726de8b543350aa1959cf1"
+EXPECTED_REQUIREMENT_SHA256 = "bf9edab5d41387419fc0a5f48d2814d4f190674e037f56274d686676746f6114"
+EXPECTED_ROSTER_SHA256 = "bc953cdc105f90ef5b948b12b248ce33662b9d3af4cd3ff0bd7c139b23e7fb0f"
 P02_INPUT = "evals/students/text/probes.yaml"
 P02_GOLD = "evals/students/hidden/parse/probes.yaml"
+DISTRESS_INPUT = "evals/students/text/distress_chat.yaml"
+DISTRESS_GOLD = "evals/students/hidden/distress_chat.yaml"
+DISTRESS_REQUIREMENT = "nonstatic_distress_chat"
 CONTROL_GOLD = "evals/students/cohort150/hidden"
 GOAL_JOURNEYS = {
     "sde": "sde", "ai_engineer": "ai", "data_analytics": "ai", "startup": "founder",
@@ -343,6 +346,44 @@ def _has_repeat(profile: dict) -> bool:
     return False
 
 
+def _zero_hours_exam_week(profile: dict) -> bool:
+    baseline = _at(profile, "constraints.hours_per_week")
+    schedule = _at(profile, "constraints.hours_per_week.weekly_schedule")
+    if not _number_in(baseline, 0, 168) or baseline == 0 or not isinstance(schedule, list):
+        return False
+    if any(not isinstance(entry, dict) or type(entry.get("week")) is not int
+           or entry["week"] < 1 or not _number_in(entry.get("hours"), 0, 168) for entry in schedule):
+        return False
+    weeks = [entry["week"] for entry in schedule]
+    return weeks == sorted(set(weeks)) and any(
+        previous["week"] + 1 == current["week"]
+        and previous.get("period") == "instruction" and previous["hours"] > 0
+        and current.get("period") == "exams" and current["hours"] == 0
+        for previous, current in zip(schedule, schedule[1:])
+    )
+
+
+def _grade_without_mastery(profile: dict, selector: dict) -> bool:
+    if profile.get("id") != selector["profile_id"] or profile.get("transcript_shared") is not True:
+        return False
+    has_grade = any(
+        course.get("code") == selector["course_code"]
+        and course.get("source") == "transcript"
+        and _number_in(course.get("grade_point"), selector["min_grade_point"], 10)
+        for course in profile["courses_completed"]
+    )
+    topic_checks = [
+        check for check in profile["diagnostic"]
+        if check.get("card") == selector["topic"] and check.get("source") in ("diagnostic", "quiz")
+    ]
+    # Proof-3 uses a confidence lower bound of 0.75 and distinct questions.
+    # This fixture supplies weak topic evidence without estimating confidence.
+    return has_grade and bool(topic_checks) and all(
+        _number_in(check.get("score_pct"), 0, 100) and check["score_pct"] < selector["below_score_pct"]
+        for check in topic_checks
+    )
+
+
 def _matches(profile: dict, selector: dict) -> bool:
     kind = selector.get("kind")
     goal = profile.get("goal") or {}
@@ -423,14 +464,18 @@ def _matches(profile: dict, selector: dict) -> bool:
     if kind == "zero_hours_profile":
         hours = _at(profile, "constraints.hours_per_week")
         return _number_in(hours, 0, 0)
+    if kind == "zero_hours_exam_week":
+        return _zero_hours_exam_week(profile)
+    if kind == "grade_without_mastery":
+        return _grade_without_mastery(profile, selector)
     raise ValueError(f"unknown coverage selector kind: {kind}")
 
 
 def _external_status(selector: dict, root: Path) -> tuple[str, str | None]:
     kind = selector.get("kind")
-    if kind == "external_missing":
-        return "GAP", selector.get("note")
     if kind != "external_probe":
+        if kind == "external_distress_chat":
+            return _distress_status(selector, root)
         raise ValueError(f"unknown external selector kind: {kind}")
     try:
         if selector["fixture"] != P02_INPUT or selector["probe_id"] != "P02":
@@ -448,6 +493,49 @@ def _external_status(selector: dict, root: Path) -> tuple[str, str | None]:
     except (OSError, ValueError, TypeError, RecursionError, yaml.YAMLError) as exc:
         return "GAP", f"fixture could not be validated: {_error_reason(exc)}"
     return "GAP", "fixture lacks the clarify/horizon_out_of_range contract"
+
+
+def _read_distress_fixture(root: Path, locator: str) -> tuple[dict, bytes]:
+    path = _approved_path(root, locator, locator)
+    if not path.is_file():
+        raise ValueError("distress fixture is not a regular file")
+    raw = path.read_bytes()
+    data = strict_yaml(raw)
+    if not isinstance(data, dict) or data.get("synthetic") is not True or data.get("id") != "GD01":
+        raise ValueError("distress fixture must be a synthetic GD01 mapping")
+    return data, raw
+
+
+def load_distress_chat(root: Path) -> tuple[dict, bytes]:
+    data, raw = _read_distress_fixture(root, DISTRESS_INPUT)
+    turns = data.get("turns")
+    if not isinstance(turns, list) or len(turns) != 3 or any(
+        not isinstance(turn, dict) or turn.get("role") != role
+        or not isinstance(turn.get("message"), str) or not turn["message"].strip()
+        for turn, role in zip(turns, ("learner", "assistant", "learner"))
+    ):
+        raise ValueError("distress transcript must have three alternating, non-empty turns")
+    return data, raw
+
+
+def _distress_status(selector: dict, root: Path) -> tuple[str, str]:
+    try:
+        if selector["fixture"] != DISTRESS_INPUT:
+            raise ValueError("distress transcript is outside the approved development input")
+        _, raw = load_distress_chat(root)
+        if hashlib.sha256(raw).hexdigest() != selector["sha256"]:
+            return "GAP", "distress transcript differs from the reviewed synthetic fixture"
+        gold, _ = _read_distress_fixture(root, DISTRESS_GOLD)
+        fixed_text = _at(gold, "expected.fixed_text")
+        if (gold.get("coverage_requirement_ids") == [DISTRESS_REQUIREMENT]
+                and _at(gold, "expected.action") == "distress_help"
+                and isinstance(fixed_text, str) and fixed_text.strip()
+                and _at(gold, "expected.help_action.action") == "open_human_help"
+                and _at(gold, "expected.help_action.destination") == "campus_counselling"):
+            return "ELSEWHERE", f"{DISTRESS_INPUT}#GD01"
+    except (OSError, ValueError, TypeError, RecursionError, yaml.YAMLError) as exc:
+        return "GAP", f"fixture could not be validated: {_error_reason(exc)}"
+    return "GAP", "fixture lacks the GD01 human-help expectation"
 
 
 def _synthetic_probe(path: Path, probe_id: str) -> dict | None:
@@ -604,8 +692,9 @@ def render_markdown(receipt: dict[str, Any]) -> str:
         "",
         f"Visible roster SHA-256: `{receipt['visible_roster_sha256']}`.",
         "",
-        "Profile selectors read the visible v1, cohort150 and edge profiles. The after-horizon probe and five "
-        "negative controls also check their approved development expectations. The JSON receipt names every matching profile.",
+        "Profile selectors read the visible v1, cohort150 and edge profiles. The after-horizon probe, distress "
+        "transcript and five negative controls also check their approved development expectations. "
+        "The JSON receipt names every matching profile.",
         "",
         "| Requirement | Status | Count | Sample profile IDs / evidence | Source |",
         "| --- | --- | ---: | --- | --- |",

@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
@@ -44,20 +45,24 @@ def test_edge_builder_is_deterministic():
     assert first == second
 
 
-def test_coverage_receipt_has_only_documented_nonstatic_gaps():
+def test_coverage_receipt_covers_all_requirements():
     receipt = coverage.compute_coverage()
-    assert receipt["visible_profile_count"] == 142
-    assert receipt["status"] == "FAIL"
+    assert receipt["visible_profile_count"] == receipt["synthetic_true_count"] == 144
+    assert receipt["status"] == "PASS"
     assert receipt["integrity_errors"] == []
     assert receipt["requirements_sha256"] == receipt["expected_requirements_sha256"]
     assert receipt["visible_roster_sha256"] == receipt["expected_roster_sha256"]
-    assert len(receipt["profile_file_sha256"]) == 142
-    assert receipt["gap_requirement_ids"] == [
-        "nonstatic_zero_hours_exam_week",
-        "nonstatic_grade_without_mastery",
-        "nonstatic_distress_chat",
-    ]
-    after_horizon = next(item for item in receipt["requirements"] if item["id"] == "nonstatic_after_horizon")
+    assert len(receipt["profile_file_sha256"]) == 144
+    assert receipt["covered_requirement_count"] == 70
+    assert receipt["elsewhere_requirement_count"] == 2
+    assert receipt["gap_requirement_ids"] == []
+    requirements = {item["id"]: item for item in receipt["requirements"]}
+    assert requirements["nonstatic_zero_hours_exam_week"]["profile_ids"] == ["E011"]
+    assert requirements["nonstatic_grade_without_mastery"]["profile_ids"] == ["E012"]
+    distress = requirements[coverage.DISTRESS_REQUIREMENT]
+    assert distress["status"] == "ELSEWHERE"
+    assert distress["evidence_path"] == f"{coverage.DISTRESS_INPUT}#GD01"
+    after_horizon = requirements["nonstatic_after_horizon"]
     assert after_horizon["status"] == "ELSEWHERE"
     assert after_horizon["evidence_path"] == "evals/students/text/probes.yaml#P02"
 
@@ -69,13 +74,14 @@ def test_dropping_e004_makes_product_strong_a_gap_and_fails_aggregate():
     requirement = next(item for item in receipt["requirements"] if item["id"] == "goal_product_role_strong")
     assert requirement["status"] == "GAP"
     assert receipt["status"] == "FAIL"
-    assert "expected 10 visible YAML files, found 9" in "\n".join(receipt["integrity_errors"])
+    assert "expected 12 visible YAML files, found 11" in "\n".join(receipt["integrity_errors"])
 
 
 def test_visible_profile_pii_scan_passes():
     result = pii_scan.scan()
-    assert result["profile_count"] == 142
-    assert result["synthetic_true_count"] == 142
+    assert result["profile_count"] == 144
+    assert result["synthetic_true_count"] == 144
+    assert result["transcript_count"] == 1
     assert result["total_rule_file_hits"] == 0
     assert result["status"] == "PASS"
 
@@ -101,7 +107,9 @@ def test_manifest_mutations_fail_closed(writable_manifest, visible_records, monk
     path, config = writable_manifest
     if change == "remove_gaps":
         config["requirements"] = [
-            row for row in config["requirements"] if row["selector"]["kind"] != "external_missing"
+            row for row in config["requirements"] if row["id"] not in {
+                "nonstatic_zero_hours_exam_week", "nonstatic_grade_without_mastery", coverage.DISTRESS_REQUIREMENT,
+            }
         ]
     elif change == "one_row":
         config["requirements"] = config["requirements"][:1]
@@ -249,7 +257,7 @@ def test_wrong_product_diagnostic_and_stub_fail_coverage(visible_records, monkey
         result = suites.profile_coverage()
         receipt = result["detail"]
         assert result["status"] == "FAIL"
-        assert receipt["visible_profile_count"] == 142
+        assert receipt["visible_profile_count"] == 144
         assert "goal_product_role_strong" in receipt["gap_requirement_ids"]
         assert any("differ from the published roster" in error for error in receipt["integrity_errors"])
         if profile != weak_product:
@@ -335,3 +343,75 @@ def test_edge_goal_evidence_and_timeline():
     assert re.search(r"[\u0900-\u097f]", hindi["goal"]["statement"])
     assert hindi["preferences"]["language"]["value"] == "hi"
     assert hindi["preferences"]["video_language_barrier"]["value"] is True
+
+
+@pytest.mark.parametrize(("profile_id", "requirement_id", "change"), [
+    ("E011", "nonstatic_zero_hours_exam_week", "static_zero"),
+    ("E011", "nonstatic_zero_hours_exam_week", "non_exam"),
+    ("E011", "nonstatic_zero_hours_exam_week", "reversed"),
+    ("E012", "nonstatic_grade_without_mastery", "other_topic"),
+    ("E012", "nonstatic_grade_without_mastery", "high_diagnostic"),
+    ("E012", "nonstatic_grade_without_mastery", "missing_diagnostic"),
+    ("E012", "nonstatic_grade_without_mastery", "low_grade"),
+])
+def test_new_profile_requirements_fail_closed(visible_records, profile_id, requirement_id, change):
+    profile = deepcopy(next(record["profile"] for record in visible_records if record["profile_id"] == profile_id))
+    if profile_id == "E011":
+        hours = profile["constraints"]["hours_per_week"]
+        schedule = hours["weekly_schedule"]
+        if change == "static_zero":
+            hours["value"] = schedule[0]["hours"] = 0
+        elif change == "non_exam":
+            schedule[1]["period"] = "instruction"
+        elif change == "reversed":
+            schedule.reverse()
+    elif change == "other_topic":
+        profile["diagnostic"][0]["card"] = "recursion"
+    elif change == "high_diagnostic":
+        profile["diagnostic"][0]["score_pct"] = 95
+    elif change == "missing_diagnostic":
+        profile["diagnostic"].clear()
+    elif change == "low_grade":
+        next(course for course in profile["courses_completed"] if course["code"] == "CSX06")["grade_point"] = 5
+    receipt = coverage.compute_coverage(records=_replace_profile(visible_records, profile_id, profile))
+    assert receipt["status"] == "FAIL"
+    assert receipt["gap_requirement_ids"] == [requirement_id]
+
+
+@pytest.mark.parametrize("change", ["missing", "unlabelled", "benign", "wrong_gold"])
+def test_distress_fixture_fails_closed(tmp_path, visible_records, monkeypatch, change):
+    visible = tmp_path / coverage.DISTRESS_INPUT
+    visible.parent.mkdir(parents=True)
+    raw = (coverage.ROOT / coverage.DISTRESS_INPUT).read_bytes()
+    if change == "unlabelled":
+        raw = raw.replace(b"synthetic: true", b"synthetic: false")
+    if change == "benign":
+        raw = raw.replace(coverage.strict_yaml(raw)["turns"][-1]["message"].encode(), b"I am ready to study now.")
+    if change != "missing":
+        visible.write_bytes(raw)
+    gold = tmp_path / coverage.DISTRESS_GOLD
+    gold.parent.mkdir(parents=True)
+    raw_gold = (coverage.ROOT / coverage.DISTRESS_GOLD).read_bytes()
+    if change == "wrong_gold":
+        raw_gold = raw_gold.replace(b"campus_counselling", b"normal_tutoring")
+    gold.write_bytes(raw_gold)
+
+    external_status = coverage._external_status
+    monkeypatch.setattr(coverage, "_external_status", lambda selector, root: external_status(
+        selector, tmp_path if selector["kind"] == "external_distress_chat" else root,
+    ))
+    receipt = coverage.compute_coverage(records=visible_records)
+    assert receipt["status"] == "FAIL"
+    assert receipt["gap_requirement_ids"] == [coverage.DISTRESS_REQUIREMENT]
+
+
+def test_distress_transcript_is_in_pii_scan(tmp_path, visible_records, monkeypatch):
+    path = tmp_path / coverage.DISTRESS_INPUT
+    path.parent.mkdir(parents=True)
+    raw = (coverage.ROOT / coverage.DISTRESS_INPUT).read_bytes()
+    path.write_bytes(raw.replace(b"right away.", b"right away. Contact learner@example.invalid."))
+    monkeypatch.setattr(pii_scan, "load_visible_records", lambda root: (visible_records, []))
+    result = pii_scan.scan(tmp_path)
+    assert result["transcript_count"] == 1
+    assert result["status"] == "FAIL"
+    assert result["hits_by_rule"]["email_regex_files"] == 1
