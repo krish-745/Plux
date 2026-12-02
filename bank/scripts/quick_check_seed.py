@@ -1,8 +1,9 @@
 """Package the quick-check families using the same row builder as the KG loader.
 
 Run from the repository root with `uv run --project kb python -m bank.scripts.quick_check_seed`.
-When adding or removing keys, set QUICK_CHECK_SEED_DSN to a database with the production
-export collation. Replacing an already ordered batch preserves its existing key positions.
+When adding or removing keys, set QUICK_CHECK_SEED_DSN to a PostgreSQL database.
+The export uses the C collation independently of the database locale. Replacing an
+already ordered batch preserves its existing key positions.
 """
 
 import json
@@ -19,7 +20,7 @@ from bank.families.quick_ml.gen import FAMILY as ML
 from bank.families.quick_model_ops.gen import FAMILY as MODEL_OPS
 from bank.families.quick_systems.gen import FAMILY as SYSTEMS
 from kg import load_pg
-from kg.release import g1, read
+from kg.release import g1, g3_serving_quarantine, read
 
 FAMILIES = (ALGORITHMS, GRAPH_TERMINOLOGY, ML, MODEL_OPS, SYSTEMS)
 TABLES = {
@@ -32,7 +33,7 @@ def seed_rows():
     if load_pg.GRAPH != "cs":
         raise ValueError("quick-check seed rows belong to the cs graph")
     items = load_pg.bank_items()
-    ids = {item["id"] for item in items if item["family"] in FAMILIES}
+    ids = {item["id"] for item in items if item["family"] in FAMILIES} - g3_serving_quarantine()
     if not ids:
         raise ValueError("regenerate the quick-check bank outputs first")
 
@@ -79,13 +80,15 @@ def export_order(retained, additions, conn):
     candidates = [*retained, *additions]
     columns = tuple(map(list, zip(*(order for order, _ in candidates), strict=True)))
     args = ", ".join(["%s::text[]"] * len(columns))
-    order = ", ".join(str(i) for i in range(2, len(columns) + 2))
+    names = [f"key_{i}" for i in range(len(columns))]
+    order = ", ".join(f'{name} COLLATE "C"' for name in names)
     indexes = [row[0] - 1 for row in conn.execute(
-        f"SELECT ordinality, * FROM unnest({args}) WITH ORDINALITY ORDER BY {order}, ordinality",
+        f"SELECT ordinality FROM unnest({args}) WITH ORDINALITY AS sort_keys({', '.join(names)}, ordinality)"
+        f" ORDER BY {order}, ordinality",
         columns,
     )]
     if [i for i in indexes if i < len(retained)] != list(range(len(retained))):
-        raise ValueError("non-quick rows are out of export order for this database collation")
+        raise ValueError("non-quick rows are out of bytewise export order")
     return [candidates[i][1] for i in indexes]
 
 

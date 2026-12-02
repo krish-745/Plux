@@ -64053,6 +64053,160 @@
       "status": "proposed"
     },
     {
+      "id": "note_course_automata_finite_state",
+      "type": "note",
+      "course_id": "CSX11",
+      "title": "Designing a DFA and converting an NFA",
+      "status": "proposed"
+    },
+    {
+      "id": "note_course_cv_image_filters",
+      "type": "note",
+      "course_id": "CSX28",
+      "title": "Pixels, linear filters and edge detection",
+      "status": "proposed"
+    },
+    {
+      "id": "note_course_it_workshop_shell",
+      "type": "note",
+      "course_id": "CSX14",
+      "title": "Shell scripts, quoting and exit status",
+      "status": "proposed"
+    },
+    {
+      "id": "note_course_ml_linear_regression",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Least squares, gradient descent and model evaluation",
+      "status": "proposed"
+    },
+    {
+      "id": "note_course_ml_validation_polynomial_models",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Cross-validation and polynomial model selection",
+      "status": "proposed"
+    },
+    {
+      "id": "note_course_networks_ipv4_forwarding",
+      "type": "note",
+      "course_id": "CSX20",
+      "title": "IPv4 prefixes and packet forwarding",
+      "status": "proposed"
+    },
+    {
+      "id": "note_course_networks_reliable_transport",
+      "type": "note",
+      "course_id": "CSX20",
+      "title": "Reliable transfer and TCP windows",
+      "status": "proposed"
+    },
+    {
+      "id": "note_course_optimization_linear_programming",
+      "type": "note",
+      "course_id": "CSX10",
+      "title": "Linear programmes, corner points and dual bounds",
+      "status": "proposed"
+    },
+    {
+      "id": "note_course_os_scheduling",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "Process scheduling and response time",
+      "status": "proposed"
+    },
+    {
+      "id": "note_course_os_virtual_memory",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "Paging and virtual address translation",
+      "status": "proposed"
+    },
+    {
+      "id": "note_course_security_access_controls",
+      "type": "note",
+      "course_id": "CSX25",
+      "title": "Access control, least privilege and risk",
+      "status": "proposed"
+    },
+    {
+      "id": "note_priority_ai_boosting",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Updating residuals and weights in boosting",
+      "status": "proposed"
+    },
+    {
+      "id": "note_priority_ai_da_logistic_classification",
+      "type": "note",
+      "course_id": "CSX15",
+      "title": "Reading logistic scores, probabilities and odds",
+      "status": "proposed"
+    },
+    {
+      "id": "note_priority_ai_dropout",
+      "type": "note",
+      "course_id": "CSX26",
+      "title": "Following masks and scaling in dropout",
+      "status": "proposed"
+    },
+    {
+      "id": "note_priority_ai_early_stopping",
+      "type": "note",
+      "course_id": "CSX26",
+      "title": "Tracing patience and the restored checkpoint",
+      "status": "proposed"
+    },
+    {
+      "id": "note_priority_ai_feature_selection_methods",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Comparing a filter, a wrapper and embedded selection",
+      "status": "proposed"
+    },
+    {
+      "id": "note_priority_ai_knn",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Choosing neighbours and counting their votes",
+      "status": "proposed"
+    },
+    {
+      "id": "note_priority_ai_matrix_factorization_embeddings",
+      "type": "note",
+      "course_id": "CSX40",
+      "title": "Scoring with latent user and item factors",
+      "status": "proposed"
+    },
+    {
+      "id": "note_priority_ai_naive_bayes_ai",
+      "type": "note",
+      "course_id": "CSX13",
+      "title": "Scoring and normalising naive Bayes classes",
+      "status": "proposed"
+    },
+    {
+      "id": "note_priority_ai_nlp_named_entity_recognition",
+      "type": "note",
+      "course_id": "CSX23",
+      "title": "Scoring named entities by exact boundaries and type",
+      "status": "proposed"
+    },
+    {
+      "id": "note_priority_ai_pca",
+      "type": "note",
+      "course_id": "CSX21",
+      "title": "Projection and reconstruction in PCA",
+      "status": "proposed"
+    },
+    {
+      "id": "note_priority_software_acid_properties",
+      "type": "note",
+      "course_id": "CSX12",
+      "title": "Reasoning about ACID guarantees",
+      "status": "proposed"
+    },
+    {
       "id": "goal_software_engineer",
       "type": "goal",
       "name": "Software engineer",
@@ -139873,6 +140027,330 @@
       "type": "covers",
       "to": "blockchain_elements_features",
       "w": 0.6
+    },
+    {
+      "from": "note_course_automata_finite_state",
+      "type": "covers",
+      "to": "strings_languages",
+      "w": 0.1
+    },
+    {
+      "from": "note_course_automata_finite_state",
+      "type": "covers",
+      "to": "dfa",
+      "w": 0.45
+    },
+    {
+      "from": "note_course_automata_finite_state",
+      "type": "covers",
+      "to": "nfa_to_dfa",
+      "w": 0.35
+    },
+    {
+      "from": "note_course_automata_finite_state",
+      "type": "covers",
+      "to": "dfa_minimization",
+      "w": 0.1
+    },
+    {
+      "from": "note_course_cv_image_filters",
+      "type": "covers",
+      "to": "digital_image_representation",
+      "w": 0.2
+    },
+    {
+      "from": "note_course_cv_image_filters",
+      "type": "covers",
+      "to": "image_capture_sampling",
+      "w": 0.1
+    },
+    {
+      "from": "note_course_cv_image_filters",
+      "type": "covers",
+      "to": "image_convolution",
+      "w": 0.45
+    },
+    {
+      "from": "note_course_cv_image_filters",
+      "type": "covers",
+      "to": "edge_detection",
+      "w": 0.25
+    },
+    {
+      "from": "note_course_it_workshop_shell",
+      "type": "covers",
+      "to": "first_shell_script",
+      "w": 0.25
+    },
+    {
+      "from": "note_course_it_workshop_shell",
+      "type": "covers",
+      "to": "unix_filesystem_basics",
+      "w": 0.15
+    },
+    {
+      "from": "note_course_it_workshop_shell",
+      "type": "covers",
+      "to": "shell_commands_utilities",
+      "w": 0.2
+    },
+    {
+      "from": "note_course_it_workshop_shell",
+      "type": "covers",
+      "to": "shell_control_structures",
+      "w": 0.2
+    },
+    {
+      "from": "note_course_it_workshop_shell",
+      "type": "covers",
+      "to": "shell_debugging_errors",
+      "w": 0.2
+    },
+    {
+      "from": "note_course_ml_linear_regression",
+      "type": "covers",
+      "to": "ml_definition_tasks",
+      "w": 0.2
+    },
+    {
+      "from": "note_course_ml_linear_regression",
+      "type": "covers",
+      "to": "least_squares_normal_equation",
+      "w": 0.4
+    },
+    {
+      "from": "note_course_ml_linear_regression",
+      "type": "covers",
+      "to": "linear_regression_gradient_descent",
+      "w": 0.4
+    },
+    {
+      "from": "note_course_ml_validation_polynomial_models",
+      "type": "covers",
+      "to": "nonlinear_regression",
+      "w": 1.0
+    },
+    {
+      "from": "note_course_networks_ipv4_forwarding",
+      "type": "covers",
+      "to": "ipv4_subnetting_cidr",
+      "w": 0.4
+    },
+    {
+      "from": "note_course_networks_ipv4_forwarding",
+      "type": "covers",
+      "to": "ip_forwarding_datagram",
+      "w": 0.45
+    },
+    {
+      "from": "note_course_networks_ipv4_forwarding",
+      "type": "covers",
+      "to": "lan_ethernet_switching",
+      "w": 0.15
+    },
+    {
+      "from": "note_course_networks_reliable_transport",
+      "type": "covers",
+      "to": "reliable_data_transfer",
+      "w": 0.35
+    },
+    {
+      "from": "note_course_networks_reliable_transport",
+      "type": "covers",
+      "to": "delay_throughput",
+      "w": 0.15
+    },
+    {
+      "from": "note_course_networks_reliable_transport",
+      "type": "covers",
+      "to": "tcp_connection_management",
+      "w": 0.15
+    },
+    {
+      "from": "note_course_networks_reliable_transport",
+      "type": "covers",
+      "to": "tcp_flow_control",
+      "w": 0.2
+    },
+    {
+      "from": "note_course_networks_reliable_transport",
+      "type": "covers",
+      "to": "tcp_congestion_control",
+      "w": 0.15
+    },
+    {
+      "from": "note_course_optimization_linear_programming",
+      "type": "covers",
+      "to": "lp_formulation",
+      "w": 0.25
+    },
+    {
+      "from": "note_course_optimization_linear_programming",
+      "type": "covers",
+      "to": "lp_graphical_method",
+      "w": 0.25
+    },
+    {
+      "from": "note_course_optimization_linear_programming",
+      "type": "covers",
+      "to": "lp_standard_form",
+      "w": 0.15
+    },
+    {
+      "from": "note_course_optimization_linear_programming",
+      "type": "covers",
+      "to": "primal_dual",
+      "w": 0.35
+    },
+    {
+      "from": "note_course_os_scheduling",
+      "type": "covers",
+      "to": "process_concept",
+      "w": 0.1
+    },
+    {
+      "from": "note_course_os_scheduling",
+      "type": "covers",
+      "to": "context_switching",
+      "w": 0.1
+    },
+    {
+      "from": "note_course_os_scheduling",
+      "type": "covers",
+      "to": "scheduling_criteria",
+      "w": 0.2
+    },
+    {
+      "from": "note_course_os_scheduling",
+      "type": "covers",
+      "to": "fcfs_sjf_srtf",
+      "w": 0.3
+    },
+    {
+      "from": "note_course_os_scheduling",
+      "type": "covers",
+      "to": "priority_round_robin",
+      "w": 0.3
+    },
+    {
+      "from": "note_course_os_virtual_memory",
+      "type": "covers",
+      "to": "logical_physical_addresses",
+      "w": 0.15
+    },
+    {
+      "from": "note_course_os_virtual_memory",
+      "type": "covers",
+      "to": "paging",
+      "w": 0.3
+    },
+    {
+      "from": "note_course_os_virtual_memory",
+      "type": "covers",
+      "to": "tlb",
+      "w": 0.2
+    },
+    {
+      "from": "note_course_os_virtual_memory",
+      "type": "covers",
+      "to": "demand_paging",
+      "w": 0.2
+    },
+    {
+      "from": "note_course_os_virtual_memory",
+      "type": "covers",
+      "to": "page_table_structures",
+      "w": 0.15
+    },
+    {
+      "from": "note_course_security_access_controls",
+      "type": "covers",
+      "to": "cia_triad",
+      "w": 0.2
+    },
+    {
+      "from": "note_course_security_access_controls",
+      "type": "covers",
+      "to": "access_control_models",
+      "w": 0.35
+    },
+    {
+      "from": "note_course_security_access_controls",
+      "type": "covers",
+      "to": "secure_programming",
+      "w": 0.25
+    },
+    {
+      "from": "note_course_security_access_controls",
+      "type": "covers",
+      "to": "risk_analysis",
+      "w": 0.2
+    },
+    {
+      "from": "note_priority_ai_boosting",
+      "type": "covers",
+      "to": "boosting",
+      "w": 1.0
+    },
+    {
+      "from": "note_priority_ai_da_logistic_classification",
+      "type": "covers",
+      "to": "da_logistic_classification",
+      "w": 1.0
+    },
+    {
+      "from": "note_priority_ai_dropout",
+      "type": "covers",
+      "to": "dropout",
+      "w": 1.0
+    },
+    {
+      "from": "note_priority_ai_early_stopping",
+      "type": "covers",
+      "to": "early_stopping",
+      "w": 1.0
+    },
+    {
+      "from": "note_priority_ai_feature_selection_methods",
+      "type": "covers",
+      "to": "feature_selection_methods",
+      "w": 1.0
+    },
+    {
+      "from": "note_priority_ai_knn",
+      "type": "covers",
+      "to": "knn",
+      "w": 1.0
+    },
+    {
+      "from": "note_priority_ai_matrix_factorization_embeddings",
+      "type": "covers",
+      "to": "matrix_factorization_embeddings",
+      "w": 1.0
+    },
+    {
+      "from": "note_priority_ai_naive_bayes_ai",
+      "type": "covers",
+      "to": "naive_bayes_ai",
+      "w": 1.0
+    },
+    {
+      "from": "note_priority_ai_nlp_named_entity_recognition",
+      "type": "covers",
+      "to": "nlp_named_entity_recognition",
+      "w": 1.0
+    },
+    {
+      "from": "note_priority_ai_pca",
+      "type": "covers",
+      "to": "pca",
+      "w": 1.0
+    },
+    {
+      "from": "note_priority_software_acid_properties",
+      "type": "covers",
+      "to": "acid_properties",
+      "w": 1.0
     },
     {
       "from": "goal_software_engineer",

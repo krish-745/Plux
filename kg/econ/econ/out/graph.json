@@ -55966,6 +55966,34 @@
       "course_id": "CSX17",
       "title": "Quota, convenience and snowball sampling",
       "status": "proposed"
+    },
+    {
+      "id": "note_course_categorical_tables_odds",
+      "type": "note",
+      "course_id": "HSX48",
+      "title": "Contingency tables, independence and odds ratios",
+      "status": "proposed"
+    },
+    {
+      "id": "note_course_econometrics_ar_stationarity",
+      "type": "note",
+      "course_id": "HSX44",
+      "title": "Persistence and stationarity in an AR(1) model",
+      "status": "proposed"
+    },
+    {
+      "id": "note_course_probability_poisson_arrivals",
+      "type": "note",
+      "course_id": "HSX39",
+      "title": "Poisson arrivals, waiting times and splitting an arrival stream",
+      "status": "proposed"
+    },
+    {
+      "id": "note_course_trade_comparative_advantage",
+      "type": "note",
+      "course_id": "HSX46",
+      "title": "Comparative advantage and the terms of trade",
+      "status": "proposed"
     }
   ],
   "edges": [
@@ -118099,6 +118127,78 @@
       "type": "covers",
       "to": "ds_population_sample",
       "w": 0.4
+    },
+    {
+      "from": "note_course_categorical_tables_odds",
+      "type": "covers",
+      "to": "contingency_table_structure",
+      "w": 0.3
+    },
+    {
+      "from": "note_course_categorical_tables_odds",
+      "type": "covers",
+      "to": "independence_expected_counts",
+      "w": 0.3
+    },
+    {
+      "from": "note_course_categorical_tables_odds",
+      "type": "covers",
+      "to": "odds_ratio_association",
+      "w": 0.4
+    },
+    {
+      "from": "note_course_econometrics_ar_stationarity",
+      "type": "covers",
+      "to": "ar_process",
+      "w": 0.6
+    },
+    {
+      "from": "note_course_econometrics_ar_stationarity",
+      "type": "covers",
+      "to": "unit_root_process",
+      "w": 0.4
+    },
+    {
+      "from": "note_course_probability_poisson_arrivals",
+      "type": "covers",
+      "to": "poisson_process_definition",
+      "w": 0.4
+    },
+    {
+      "from": "note_course_probability_poisson_arrivals",
+      "type": "covers",
+      "to": "exponential_interarrival_times",
+      "w": 0.35
+    },
+    {
+      "from": "note_course_probability_poisson_arrivals",
+      "type": "covers",
+      "to": "poisson_superposition_thinning",
+      "w": 0.25
+    },
+    {
+      "from": "note_course_trade_comparative_advantage",
+      "type": "covers",
+      "to": "one_factor_production_frontier",
+      "w": 0.2
+    },
+    {
+      "from": "note_course_trade_comparative_advantage",
+      "type": "covers",
+      "to": "ricardian_comparative_advantage",
+      "w": 0.35
+    },
+    {
+      "from": "note_course_trade_comparative_advantage",
+      "type": "covers",
+      "to": "ricardian_terms_of_trade",
+      "w": 0.25
+    },
+    {
+      "from": "note_course_trade_comparative_advantage",
+      "type": "covers",
+      "to": "specialisation_gains_from_trade",
+      "w": 0.2
     }
   ]
 }

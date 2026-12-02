@@ -1,8 +1,8 @@
 {
  "version": "bank v40",
- "bank_sha": "6c088d9ce062ff294e174fc8eefe55a68fc273aa90d58a8d833580ed720db61f",
+ "bank_sha": "939141652e6e46a3ed4e057cc9732da48507a4add193b08632130821ba6ce18f",
  "tiers": {
-  "machine-checked": 7339,
+  "machine-checked": 7345,
   "proposed": 4396
  },
  "counts": {
@@ -199,7 +199,7 @@
     "source": "generated",
     "format": "mcq",
     "tier": "machine-checked",
-    "items": 1815
+    "items": 1821
    },
    {
     "source": "generated",
@@ -574,7 +574,7 @@
  "gates": {
   "G1": {
    "fail": 2060,
-   "pass": 9675
+   "pass": 9681
   },
   "G3": {
    "fail (both solvers against the key)": 13,
@@ -582,7 +582,7 @@
   },
   "G4": {
    "not run (hand-anchored key)": 467,
-   "pass": 5102
+   "pass": 5108
   },
   "G2": "not built",
   "G5": "not built",
@@ -596,6 +596,15 @@
   "prompt_bound_receipts": 208,
   "rejected_or_unmatched_receipts": 10,
   "quarantined_item_ids": [
+   "q_csx02_ese2024_cf66a9_13",
+   "q_csx03_quiz2011_434010_a2",
+   "q_csx06_quiz2025_dff399_25",
+   "q_csx11_mse_950b79_a9",
+   "q_csx17_mse2024_8bff22_28",
+   "q_csx17_other_1dda4d_1",
+   "q_csx17_other_1dda4d_14",
+   "q_csx17_other_1dda4d_3",
+   "q_csx59_mse2024_d296ed_2_b",
    "q_hsx42_assignment2023_5e2382_1_2",
    "q_hsx42_assignment2023_be7ab2_2_2",
    "q_hsx42_assignment2023_be7ab2_2_3",
@@ -8092,6 +8101,12 @@
   "g_quick_algorithms_x_two_pointers_04": 6,
   "g_quick_algorithms_x_two_pointers_05": 8,
   "g_quick_algorithms_x_two_pointers_06": 8,
+  "g_quick_graph_terminology_graph_terminology_01": 3,
+  "g_quick_graph_terminology_graph_terminology_02": 3,
+  "g_quick_graph_terminology_graph_terminology_03": 6,
+  "g_quick_graph_terminology_graph_terminology_04": 6,
+  "g_quick_graph_terminology_graph_terminology_05": 8,
+  "g_quick_graph_terminology_graph_terminology_06": 8,
   "g_quick_ml_multivariable_chain_rule_01": 3,
   "g_quick_ml_multivariable_chain_rule_02": 3,
   "g_quick_ml_multivariable_chain_rule_03": 6,

@@ -1,6 +1,6 @@
 {
  "version": "bank v39",
- "bank_sha": "aa499536e5ca10beb8f02a8af0adef0e0f8f517a65849109b73d4909dfd48335",
+ "bank_sha": "87828309edb7f9a4ea2647acc4c9951ac7a472825867d577562d3599accb6590",
  "tiers": {
   "machine-checked": 6733,
   "proposed": 4396
@@ -596,6 +596,15 @@
   "prompt_bound_receipts": 208,
   "rejected_or_unmatched_receipts": 10,
   "quarantined_item_ids": [
+   "q_csx02_ese2024_cf66a9_13",
+   "q_csx03_quiz2011_434010_a2",
+   "q_csx06_quiz2025_dff399_25",
+   "q_csx11_mse_950b79_a9",
+   "q_csx17_mse2024_8bff22_28",
+   "q_csx17_other_1dda4d_1",
+   "q_csx17_other_1dda4d_14",
+   "q_csx17_other_1dda4d_3",
+   "q_csx59_mse2024_d296ed_2_b",
    "q_hsx42_assignment2023_5e2382_1_2",
    "q_hsx42_assignment2023_be7ab2_2_2",
    "q_hsx42_assignment2023_be7ab2_2_3",
