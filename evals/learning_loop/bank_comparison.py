@@ -6,9 +6,11 @@ import random
 import sys
 from collections import Counter
 
+from evals.learning_loop import REPLAY_LABEL
 from evals.learning_loop.adapters import offline_world, sha256
 from evals.learning_loop.candidate_bank import BankArm, changed_test_skills
 from evals.learning_loop.cohort import _stratified_scenarios, build_intake
+from evals.learning_loop.receipt import COMPARISON_MODE, DETERMINISM_MODE, MEMBERSHIP_MODE
 from evals.learning_loop.run import Scenario, build_report
 
 
@@ -64,7 +66,7 @@ def _replays(world, cases: list[Scenario], *, policy: str, progress: bool = Fals
         finally:
             world.store.forget_cached(scenario.student)
             if progress and (index % 10 == 0 or index == len(cases)):
-                print(f"Paired journeys: {index}/{len(cases)}", file=sys.stderr, flush=True)
+                print(f"Paired journeys ({REPLAY_LABEL}): {index}/{len(cases)}", file=sys.stderr, flush=True)
     return results
 
 
@@ -132,7 +134,7 @@ def compare_banks(shipped: BankArm, reference: BankArm, fixtures, *, seed: int, 
         intake = build_intake(world, progress=progress)
         route = build_route_matrix(world)
         if progress:
-            print("Route matrix complete", file=sys.stderr, flush=True)
+            print(f"Route matrix complete ({REPLAY_LABEL})", file=sys.stderr, flush=True)
         cases, selection = _fixed_scenarios(world, intake["profiles"], targets)
         random.Random(seed).shuffle(cases)
         shipped_summary = _finish_arm(intake, _replays(world, cases, policy=policy, progress=progress))
@@ -149,8 +151,8 @@ def compare_banks(shipped: BankArm, reference: BankArm, fixtures, *, seed: int, 
         "bank_comparison": {
             "shipped": {"release": shipped.metadata, **shipped_summary},
             "reference": {"release": reference.metadata, **reference_summary},
-            "mode": ("released_membership_counterfactual" if reference.membership_pin else
-                     "same_release_control" if shipped.release == reference.release else "paired_releases"),
+            "mode": (MEMBERSHIP_MODE if reference.membership_pin else DETERMINISM_MODE
+                     if shipped.release.sha256 == reference.release.sha256 else COMPARISON_MODE),
             "paired_cases": len(cases),
             "targeted_skills": len(targets),
             "cohort_exclusions": {reason: len(ids) for reason, ids in selection["skipped"].items()},

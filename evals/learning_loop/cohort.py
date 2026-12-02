@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 import yaml
 
+from evals.learning_loop import REPLAY_LABEL
 from evals.learning_loop.coverage import audit_coverage
 from evals.learning_loop.run import Scenario, build_report
 from evals.metamorphic import run as meta
@@ -252,7 +253,7 @@ def build_intake(world, *, students: tuple[str, ...] = (), progress: bool = Fals
             row.pop("stage")
             world.store.forget_cached(sid)
             if progress and (index % 25 == 0 or index == len(discovered)):
-                print(f"Intake: {index}/{len(discovered)} profiles", file=sys.stderr, flush=True)
+                print(f"Intake ({REPLAY_LABEL}): {index}/{len(discovered)} profiles", file=sys.stderr, flush=True)
 
     by_programme, by_goal, by_both, by_mode = (defaultdict(list) for _ in range(4))
     for row in rows:
@@ -366,9 +367,9 @@ def build_stratified_replay(
     rows = intake["profiles"]
     scenarios, selection = _stratified_scenarios(world, rows, len(rows) if limit is None else limit)
     journeys, blockers = [], []
-    for scenario in scenarios:
+    for index, scenario in enumerate(scenarios, start=1):
         if progress:
-            print(f"Replay: {scenario.student}", file=sys.stderr, flush=True)
+            print(f"Replay ({REPLAY_LABEL}): {index}/{len(scenarios)}", file=sys.stderr, flush=True)
         try:
             result = build_report(world, scenarios=(scenario,), fresh_review=fresh_review)
         except Exception as exc:

@@ -30,7 +30,7 @@ class BankArm:
 def default_reference(release: Release) -> BankArm:
     """On v37 use the prior released membership with v37 keys, graph and trust."""
     if release.version != "bank v37":
-        return BankArm(release)
+        raise ValueError("v37 membership mode requires bank v37; choose comparison or determinism")
     pin = ROOT / "kg/releases/bank_v36.json"
     content = pin.read_bytes()
     manifest = json.loads(content)

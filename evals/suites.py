@@ -124,23 +124,45 @@ def metamorphic(**_) -> dict:
 
 def learner_replay(**_) -> dict:
     """T142 development reachability. PASS requires two complete, identical receipts."""
-    from evals.learning_loop.__main__ import DEFAULT_RELEASE
+    from evals.learning_loop import REPLAY_LABEL
 
-    with TemporaryDirectory(prefix="funda-learner-replay-") as data_dir:
-        receipts = [Path(data_dir) / f"receipt-{i}.json" for i in range(2)]
-        for receipt in receipts:
-            result = subprocess.run(
-                [sys.executable, "-m", "evals.learning_loop", "replay", "--release", str(DEFAULT_RELEASE),
-                 "--seed", "0", "--policy", "candidate", "--out", str(receipt)],
-                cwd=ROOT, capture_output=True, text=True,
-                env={**os.environ, "LLM_FAKE": "1", "PYTHONDONTWRITEBYTECODE": "1"},
-            )
-            summary = result.stdout.strip() or result.stderr.strip()
-            if result.returncode or not receipt.is_file():
-                return {"status": "FAIL", "summary": summary or "learner replay did not write a receipt"}
-        if receipts[0].read_bytes() != receipts[1].read_bytes():
-            return {"status": "FAIL", "summary": "learner replay receipts differ across runs"}
-    return {"status": "PASS", "summary": summary}
+    def fail(error_type: str, message: str) -> dict:
+        return {"status": "FAIL", "error_type": error_type,
+                "summary": f"FAIL learner_replay ({REPLAY_LABEL}) — {message}"}
+
+    contents = []
+    try:
+        from evals.learning_loop.__main__ import DEFAULT_RELEASE
+        from evals.learning_loop.receipt import MEMBERSHIP_MODE, V37_RELEASE_SHA, ReplayReceipt
+
+        with TemporaryDirectory(prefix="funda-learner-replay-") as data_dir:
+            for run in (1, 2):
+                receipt = Path(data_dir) / f"receipt-{run}.json"
+                result = subprocess.run(
+                    [sys.executable, "-m", "evals.learning_loop", "replay", "--mode", "v37-membership",
+                     "--release", str(DEFAULT_RELEASE), "--release-sha", V37_RELEASE_SHA,
+                     "--seed", "0", "--policy", "candidate", "--out", str(receipt)],
+                    cwd=ROOT, capture_output=True, text=True,
+                    env={**os.environ, "LLM_FAKE": "1", "PYTHONDONTWRITEBYTECODE": "1"},
+                )
+                if result.returncode:
+                    detail = " ".join((result.stdout or result.stderr).split())
+                    return fail("ReplayExitError", f"run {run} exited {result.returncode}: {detail}")
+                payload = receipt.read_bytes()
+                try:
+                    parsed = ReplayReceipt.model_validate_json(payload)
+                    parsed.check_completion()
+                    if (parsed.seed != 0 or parsed.policy_id != "candidate" or parsed.release.sha256 != V37_RELEASE_SHA
+                            or parsed.bank_comparison.mode != MEMBERSHIP_MODE):
+                        raise ValueError("receipt pins disagree with the requested replay")
+                except ValueError as exc:
+                    return fail("InvalidReceipt", f"run {run}: {' '.join(str(exc).split())}")
+                contents.append(payload)
+    except (ImportError, OSError, subprocess.SubprocessError, UnicodeError) as exc:
+        return fail(type(exc).__name__, " ".join(str(exc).split()))
+    if contents[0] != contents[1]:
+        return fail("ReceiptMismatch", "learner replay receipts differ across runs")
+    return {"status": "PASS", "summary": parsed.summary()}
 
 
 SUITES = {
