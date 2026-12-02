@@ -190,7 +190,7 @@ def generate(seed=0):
         add(['fnd_term_sheets_safes'], 1,
             f'A SAFE in Horveta has invested {principal} rupees. Before conversion there are {principal} shares; the valuation cap is {2*principal} rupees, so the cap price is cap divided by those shares. The round price is 5 rupees and the SAFE receives a 40% discount. It converts at the lower of cap and discount prices. How many shares does it receive?', F(principal,2),
             [(F(principal,3), 'Uses the higher discounted price.'), (F(principal,5), 'Ignores the discount and cap.'), (principal, 'Treats the price as one rupee.')],
-            f'The cap price is {2*principal}/{principal} = 2 rupees; the discounted price is 5 ? 60% = 3 rupees. Divide the investment by the lower price.', 'shares', mcq=v == 2)
+            f'The cap price is {2*principal}/{principal} = 2 rupees; the discounted price is 5 × 60% = 3 rupees. Divide the investment by the lower price.', 'shares', mcq=v == 2)
         add(['fnd_term_sheets_safes'], 2,
             f'At Surveta a SAFE of {principal} rupees converts at the lower of a 2 rupee cap price and a 3 rupee discounted price. Before conversion there are {principal} shares; the priced investor also receives {principal//2} new shares. What percentage of the final shares belongs to the SAFE holder?', 25,
             [(F(100,3), 'Omits the priced investor shares.'), (50, 'Treats the investment as a share count and omits the priced investor.'), (F(200,11), 'Uses the higher discounted price.')],
@@ -213,7 +213,7 @@ def generate(seed=0):
             population_error = (10, 20, 30)[level] + v
             price_error = (3, 5, 7)[level]
             decision(['fnd_sanity_checking_an_estimate'],
-                     f'Navora estimates annual revenue as population ? annual price. The population estimate may be {population_error}% too high or low; price may be {price_error}% too high or low. Holding the other input fixed, which uncertainty creates the larger percentage change in revenue?',
+                     f'Navora estimates annual revenue as population × annual price. The population estimate may be {population_error}% too high or low; price may be {price_error}% too high or low. Holding the other input fixed, which uncertainty creates the larger percentage change in revenue?',
                      'Population', [('Price', 'Treats the smaller price uncertainty as larger.'), ('Both equally', 'Ignores the different percentage uncertainties.'), ('Neither input', 'Treats multiplied inputs as irrelevant.')],
                      f'With the other input fixed, revenue changes by the same percentage as the varied input.\n{population_error}% is greater than {price_error}%.', level)
             n = 100*v*(level+1)+v
@@ -222,13 +222,13 @@ def generate(seed=0):
                      'Social impressions', [('Seven-day completion rate', 'Discards the metric tied to completed onboarding.'), ('Completion rate change', 'Treats the change in the outcome as vanity.'), ('Completed users divided by sign-ups', 'Treats the actionable completion rate as vanity.')],
                      'Social impressions measure exposure rather than onboarding completion.\nThe completion rate rose by 10 percentage points.', level)
     decision(['fnd_sanity_checking_an_estimate'],
-             'Pavelo estimates market revenue as population ? annual price. Population could be 80% to 120% of its estimate; price could be 95% to 105% of its estimate. Vary one input at a time. Which uncertainty creates the larger percentage error in revenue?',
+             'Pavelo estimates market revenue as population × annual price. Population could be 80% to 120% of its estimate; price could be 95% to 105% of its estimate. Vary one input at a time. Which uncertainty creates the larger percentage error in revenue?',
              'Population', [('Price', 'Treats a 5% range as larger than 20%.'), ('Both equally', 'Ignores the different percentage ranges.'), ('Neither changes revenue', 'Treats the multiplied inputs as irrelevant.')],
              'Revenue changes in proportion to either input when the other is held fixed.\nPopulation varies by 20%, compared with 5% for price.', 1)
     decision(['fnd_referral_loops'],
              'Havelo users invite 3 people each and 20% of invitees join. Assume only new users invite, no overlap, and no other acquisition. Is this referral loop self-sustaining?',
              'No: k = 0.6, below 1', [('Yes: k = 3', 'Ignores the 20% conversion.'), ('Yes: k = 1.2', 'Doubles the calculated coefficient.'), ('No: k = 0.2', 'Uses conversion without invitations.')],
-             'The coefficient is 3 ? 0.20 = 0.6.\nEach generation is smaller because k is below 1.', 1)
+             'The coefficient is 3 × 0.20 = 0.6.\nEach generation is smaller because k is below 1.', 1)
     decision(['fnd_vanity_vs_actionable_metrics'],
              'Varqela tracks the percentage of new users who complete a project within seven days to improve onboarding. This week sign-ups rose from 100 to 200, social impressions rose from 1,000 to 4,000, and completion rose from 20% to 30%. Which measure is a vanity metric for the stated onboarding decision?',
              'Social impressions', [('Seven-day completion rate', 'Discards the metric tied to the onboarding outcome.'), ('Completed users divided by new users', 'Treats the actionable completion rate as vanity.'), ('Completion rate change', 'Treats the improvement in the target outcome as vanity.')],
