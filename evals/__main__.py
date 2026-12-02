@@ -235,6 +235,10 @@ def main():
         from evals.data_quality import main as data_quality
 
         sys.exit(data_quality(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] in {"lab", "mechanisms"}:
+        from evals.registry import main as registry_main
+
+        sys.exit(registry_main(sys.argv[1], sys.argv[2:]))
     ap = argparse.ArgumentParser(prog="python -m evals", description=__doc__.splitlines()[0])
     ap.add_argument("--quick", action="store_true", help="fast tier: students, events, injection. No model, LLM_FAKE")
     ap.add_argument("--suite", action="append", choices=sorted(suites.SUITES), help="run one registered suite")
