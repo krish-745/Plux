@@ -9,9 +9,15 @@ text-embedding-3-large at 768; re-measure it for another EMBEDDING_MODEL.
 
 from __future__ import annotations
 
+import base64
+import gzip
 import json
 import logging
+import re
+import struct
+import threading
 from dataclasses import replace
+from pathlib import Path
 
 import numpy as np
 
@@ -48,9 +54,39 @@ Answer with one JSON object per line and nothing else:
 Course: {course}
 """
 
-# shortcut: name vectors live in this process, so the first mapping after a start embeds the whole pool; ship them with
-# the seed if that wait matters
+# Skill-name vectors: kg/seed/skill_name_vectors.<model>.gz holds them for the model we tested (lines "sha 	 base64 of
+# float16s", after a "# model" header), so the first mapping after a start embeds nothing. Anything missing (another
+# model, a skill added since) is embedded on demand and kept in this process.
 _cache: dict[tuple[str, str], np.ndarray] = {}
+_seeded: set[str] = set()
+_lock = threading.Lock()
+
+
+def seed_path(model: str) -> Path:
+    return vectors.SEED_DIR / f"skill_name_vectors.{re.sub(r'[^A-Za-z0-9.@-]+', '_', model)}.gz"
+
+
+def _load_seed(model: str) -> int:
+    with _lock:
+        if model in _seeded:
+            return 0
+        _seeded.add(model)
+        path = seed_path(model)
+        if not path.exists():
+            log.warning("course mapping: no skill-name vector seed for %s (%s): the first mapping embeds every skill "
+                        "name and is slow; build it with `python -m prototype.api.course_map export-seed`", model, path.name)
+            return 0
+        n = 0
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            if f.readline().strip() != f"# {model}":
+                log.warning("course mapping: %s is not for %s; ignored", path.name, model)
+                return 0
+            for line in f:
+                h, b = line.rstrip("\n").split("\t")
+                raw = base64.b64decode(b)
+                _cache[(model, h)] = np.asarray(struct.unpack(f"<{len(raw) // 2}e", raw), dtype=np.float32)
+                n += 1
+        return n
 
 
 def _embed(texts: list[str]) -> np.ndarray | None:
@@ -58,7 +94,8 @@ def _embed(texts: list[str]) -> np.ndarray | None:
     model = vectors.model_key()
     if not model:
         return None
-    todo = [t for t in dict.fromkeys(texts) if (model, t) not in _cache]
+    _load_seed(model)
+    todo = [t for t in dict.fromkeys(texts) if (model, vectors.sha(t)) not in _cache]
     try:
         if todo:
             call = vectors.litellm_embed(timeout=60)
@@ -66,11 +103,46 @@ def _embed(texts: list[str]) -> np.ndarray | None:
                 part = todo[i:i + 512]
                 for text, v in zip(part, call(part), strict=True):
                     a = np.asarray(v, dtype=np.float32)
-                    _cache[(model, text)] = a / (np.linalg.norm(a) or 1.0)
+                    _cache[(model, vectors.sha(text))] = a / (np.linalg.norm(a) or 1.0)
     except Exception:  # noqa: BLE001  provider down or no key: the exact-name fallback carries on
         log.warning("course mapping: embedding failed", exc_info=True)
         return None
-    return np.stack([_cache[(model, t)] for t in texts])
+    return np.stack([_cache[(model, vectors.sha(t))] for t in texts])
+
+
+def _all_skill_texts() -> list[str]:
+    with db.cursor() as cur:
+        cur.execute("SELECT s.name, s.aliases FROM kg_skills s JOIN kg_nodes n ON n.id = s.id AND n.kind = 'skill' ORDER BY s.id")
+        return [_text(r) for r in cur.fetchall()]
+
+
+def warm() -> None:
+    """At start, in a background thread: load the seed and embed any skill name it lacks, so the admin's first preview
+    does not wait for it. Never raises."""
+    try:
+        if vectors.model_key():
+            _embed(_all_skill_texts())
+    except Exception:  # noqa: BLE001
+        log.warning("course mapping: warm-up failed", exc_info=True)
+
+
+def export_seed() -> int:
+    """Write kg/seed/skill_name_vectors.<model>.gz for every skill in the database (run after the graph seed changes)."""
+    model = vectors.model_key()
+    if not model:
+        raise SystemExit("EMBEDDING_MODEL is not set")
+    texts = list(dict.fromkeys(_all_skill_texts()))
+    if _embed(texts) is None:
+        raise SystemExit("embedding failed")
+    path = seed_path(model)
+    with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=9, mtime=0) as out:
+        out.write(f"# {model}\n".encode())
+        for t in sorted(texts, key=vectors.sha):
+            h = vectors.sha(t)
+            v = _cache[(model, h)]
+            out.write(f"{h}\t{base64.b64encode(struct.pack(f'<{len(v)}e', *v)).decode()}\n".encode())
+    print(f"wrote {len(texts)} vectors to {path}")
+    return len(texts)
 
 
 def _ask(body: str) -> str | None:
@@ -216,3 +288,12 @@ def course_name(course_id: str) -> str | None:
         cur.execute("SELECT name FROM kg_courses WHERE id = %s", (course_id,))
         r = cur.fetchone()
     return r["name"] if r else None
+
+
+if __name__ == "__main__":
+    import sys
+
+    if sys.argv[1:] == ["export-seed"]:
+        export_seed()
+    else:
+        raise SystemExit("usage: python -m prototype.api.course_map export-seed")

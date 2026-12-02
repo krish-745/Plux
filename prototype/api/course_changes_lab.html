@@ -126,7 +126,7 @@ async function run(kind) {
   let cs;
   try { cs = JSON.parse($("cs").value); } catch (e) { $("state").textContent = "That isn't valid JSON: " + e.message; $("state").className = "status bad"; return; }
   if (kind === "apply" && !confirm("Apply this change set? It is written to the catalogue and logged (you can revert it).")) return;
-  $("state").textContent = kind === "apply" ? "Applying…" : "Checking…"; $("state").className = "status";
+  $("state").textContent = kind === "apply" ? "Applying…" : "Checking… (a new course is mapped to skills by the model: up to a minute)"; $("state").className = "status";
   $("preview").disabled = $("apply").disabled = true;
   const r = await call("/" + kind, { method: "POST", body: JSON.stringify(cs) });
   $("preview").disabled = $("apply").disabled = false;

@@ -302,3 +302,34 @@ def test_a_topic_added_to_a_course_of_the_same_set_is_mapped(client, monkeypatch
     cs["ops"].append({"op": "add_topic", "course_id": "CSX93", "id": "map_added", "name": "Added after"})
     assert [m["topic"] for m in _post(client, "/preview", cs)["mapping"]] == ["map_added"]
     assert seen == ["Mapped course"]
+
+
+def test_skill_name_seed_is_read_without_calling_the_embedder(tmp_path, monkeypatch):
+    import base64, gzip, struct
+
+    import numpy as np
+    from kb import vectors
+
+    model = "m@3"
+    monkeypatch.setattr(vectors, "SEED_DIR", tmp_path)
+    monkeypatch.setattr(vectors, "model_key", lambda *a, **k: model)
+    monkeypatch.setattr(course_map, "_cache", {})
+    monkeypatch.setattr(course_map, "_seeded", set())
+    with gzip.open(course_map.seed_path(model), "wt", encoding="utf-8") as f:
+        f.write(f"# {model}\n")
+        f.write(f"{vectors.sha('Known')}\t{base64.b64encode(struct.pack('<3e', 1, 0, 0)).decode()}\n")
+    calls = []
+    monkeypatch.setattr(vectors, "litellm_embed", lambda **k: (lambda ts: calls.append(ts) or [[0, 1, 0]] * len(ts)))
+    out = course_map._embed(["Known"])
+    assert calls == [] and np.allclose(out[0], [1, 0, 0])
+    out = course_map._embed(["Known", "New"])  # only the text the seed lacks is embedded
+    assert calls == [["New"]] and np.allclose(out[1], [0, 1, 0])
+
+
+def test_a_seed_for_another_model_is_ignored(tmp_path, monkeypatch, caplog):
+    from kb import vectors
+
+    monkeypatch.setattr(vectors, "SEED_DIR", tmp_path)
+    monkeypatch.setattr(course_map, "_seeded", set())
+    assert course_map._load_seed("absent@3") == 0
+    assert "no skill-name vector seed" in caplog.text

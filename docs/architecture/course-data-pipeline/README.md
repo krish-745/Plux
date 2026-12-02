@@ -94,7 +94,7 @@ links are found, and off-subject topics got a link 10 to 14% of the time against
 `common` really teaches. The 0.45 cut-off fits `text-embedding-3-large` at 768; mapping tests used another model than
 the judges'.
 
-The first mapping after a start embeds the whole pool (about 30 s for cs and common); later ones take a few seconds.
+Skill-name vectors ship in `kg/seed/skill_name_vectors.<model>.gz` (7 MB, text-embedding-3-large at 768) and a thread loads them at start, so a preview takes about 14 s, almost all of it the model call. For another EMBEDDING_MODEL the seed is missing: a warning is logged and the first mapping embeds every skill name (about 30 s). Rebuild after the graph seed changes: `python -m prototype.api.course_map export-seed`.
 
 Worked examples, which the lab loads: [`prototype/api/course_change_examples/`](../../../prototype/api/course_change_examples/).
 Example 5 shows a refusal.
