@@ -277,6 +277,14 @@ class ModelDoor:
 
     def complete_tools(self, *, call_type: str, messages: list[dict], tools: list[dict], model: str | None = None,
                        use_cache: bool | None = None, fake: bool | None = None) -> tuple[CallResult, list[dict]]:
+        """One tool-calling round, traced (T152, old T016); see _complete_tools."""
+        r, calls = self._complete_tools(call_type=call_type, messages=messages, tools=tools, model=model,
+                                        use_cache=use_cache, fake=fake)
+        _trace_after(call_type, r)
+        return r, calls
+
+    def _complete_tools(self, *, call_type: str, messages: list[dict], tools: list[dict], model: str | None = None,
+                        use_cache: bool | None = None, fake: bool | None = None) -> tuple[CallResult, list[dict]]:
         """One tool-calling round (Part 4 §4.2), ported from 6.1's `_call_tools` onto this door's kwargs, cache, cap
         and log. Sends tool_choice="auto" and parallel_tool_calls=False. Returns the call and the tool calls asked
         for, each {id, name, arguments: dict, raw}; arguments that aren't a JSON object come back as {"_unparsed"}.
@@ -427,8 +435,10 @@ class ModelDoor:
                           int((time.monotonic() - started) * 1000), None, None, None, None, False, False, 1, None)
                 return None
             tin, _ = usage_of(resp)
-            self._log(call_type, ms.embedding_model, "", "", digest, "", None, True, None,
-                      int((time.monotonic() - started) * 1000), tin, 0, None, cost_of(resp), False, False, 1, "stop")
+            logged = self._log(call_type, ms.embedding_model, "", "", digest, "", None, True, None,
+                               int((time.monotonic() - started) * 1000), tin, 0, None, cost_of(resp), False, False, 1,
+                               "stop")
+            _trace_after(call_type, logged)  # T152 (old T016): embeddings are traced too; no text, ever
             return EmbedResult(vecs, f"{ms.embedding_model}@{len(vecs[0])}")
         finally:
             _call_meta.reset(token)
@@ -754,9 +764,28 @@ def _litellm_completion() -> Callable[..., Any]:
     return litellm.completion  # looked up per call, so tests can stub litellm.completion
 
 
+def _content_ok() -> bool:
+    """Prompt, reply and thinking text may go to a trace only with FUNDA_TRACE_CONTENT=1 (D015), and never from an
+    off-the-record turn (T154)."""
+    return tracing.content_on() and not off_record()
+
+
+def _trace_after(call_type: str, r: "CallResult | None", structured: bool = False) -> None:
+    """A generation for a call that was not wrapped while it ran (tool rounds, streamed replies, embeddings): model,
+    tokens, cost, latency and outcome, recorded when it ends. No prompt (it isn't kept here). Never raises."""
+    if r is None:
+        return
+    try:
+        with tracing.observe(f"llm.{call_type}", as_type="generation", model=r.model or None, input=None,
+                             metadata={"call_type": call_type, "traced": "after"}) as gen:
+            _trace_result(gen, r, structured)
+    except Exception:  # noqa: BLE001 - tracing must never break a call
+        pass
+
+
 def _messages_in(system: str, user: str) -> Any:
     """What a trace may hold of the prompt: the text only with FUNDA_TRACE_CONTENT=1 (D015), else sizes."""
-    if tracing.content_on():
+    if _content_ok():
         return [{"role": "system", "content": system}, {"role": "user", "content": user}]
     return [{"role": "system", "chars": len(system)}, {"role": "user", "chars": len(user)}]
 
@@ -773,7 +802,7 @@ def _trace_result(gen: Any, r: CallResult, structured: bool) -> None:
         level, message = "WARNING", f"succeeded after {r.attempts} attempts"
     usage = {k: v for k, v in (("input", r.input_tokens), ("output", r.output_tokens),
                                 ("reasoning", r.reasoning_tokens)) if v is not None}
-    content = tracing.content_on()
+    content = _content_ok()
     fields: dict[str, Any] = {
         "model": r.model,
         "output": (r.text if content else {"chars": len(r.text)}) if r.ok else None,
@@ -913,7 +942,14 @@ class StreamCall:
         self.door, self.call_type, self.messages, self.model = door, call_type, messages, model
         self.use_cache, self.fake = use_cache, fake
         self.result: CallResult | None = None
-        self._gen = self._run()
+        self._gen = self._traced_run()
+
+    def _traced_run(self):
+        """T152 (old T016): a streamed reply is traced too, once it ends, or is stopped early."""
+        try:
+            yield from self._run()
+        finally:
+            _trace_after(self.call_type, self.result)
 
     def __iter__(self):
         return (piece for kind, piece in self._gen if kind == "text")
