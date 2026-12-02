@@ -49,8 +49,6 @@ def _weight_case(index, spec):
         f"the inputs are {spec['inputs']}, and the bias is {spec['bias']}. "
         "What is y?"
     )
-    if places is not None:
-        question += " The requested precision sets the answer tolerance; the half-step boundary is accepted."
     solution = (
         f"Multiply corresponding entries: {spec['weights']} · {spec['inputs']} = {products}. "
         f"Add the bias: {spec['bias']} + ({' + '.join(map(str, products))}) = {result}. "

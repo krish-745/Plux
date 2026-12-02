@@ -148,8 +148,9 @@ def test_published_numeric_tolerances_reject_both_adjacent_responses():
         qid = row["id"]
         if not qid.startswith("g_quick_") or row["format"] != "numeric":
             continue
-        precision = re.search(r"rounded to (\d+) places\.$", row["question_text"])
-        places = int(precision[1]) if precision else 0
+        # any "round(ed) to N (decimal) places" wording; the last one in the stem wins
+        precision = re.findall(r"to (\d+) (?:decimal )?places?\b", row["question_text"])
+        places = int(precision[-1]) if precision else 0
         step = Fraction(1, 10 ** places)
         key = Fraction(answers[qid])
         tolerance = Fraction(str(grading[qid]["tolerance"]))

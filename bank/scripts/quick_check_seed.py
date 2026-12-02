@@ -10,6 +10,7 @@ import json
 import os
 from collections import Counter
 from contextlib import nullcontext
+from pathlib import Path
 from unittest.mock import patch
 
 import psycopg
@@ -22,7 +23,9 @@ from bank.families.quick_systems.gen import FAMILY as SYSTEMS
 from kg import load_pg
 from kg.release import g1, g3_serving_quarantine, read
 
-FAMILIES = (ALGORITHMS, GRAPH_TERMINOLOGY, ML, MODEL_OPS, SYSTEMS)
+# chunked families (bank v41+): each bank/out/quick_v4N_cNN.jsonl is one family named after its file
+CHUNKED = tuple(sorted(p.stem for p in (Path(__file__).resolve().parents[1] / "out").glob("quick_v4[0-9]_c[0-9][0-9].jsonl")))
+FAMILIES = (ALGORITHMS, GRAPH_TERMINOLOGY, ML, MODEL_OPS, SYSTEMS, *CHUNKED)
 TABLES = {
     "kg_nodes": "nodes", "kg_questions": "questions", "kg_answers": "answers",
     "kg_answer_grading": "grading", "kg_hints": "hints", "kg_edges": "edges",
@@ -56,6 +59,8 @@ def seed_rows():
             # PostgreSQL row_to_json renders integral float8 values without a decimal point.
             edge["w"] = int(weight)
     for row in result["kg_answer_grading"]:
+        if isinstance(row["tolerance"], float) and row["tolerance"].is_integer():
+            row["tolerance"] = int(row["tolerance"])  # same PostgreSQL rendering as edge weights
         if row["source"] is not None:
             row["source"] = json.loads(row["source"])
         if row["checked_by"] in (None, "anchor"):
