@@ -4109,7 +4109,7 @@
   {
     "question_id": "q_csx02_ese2024_cf66a9_39",
     "parent_node_id": "CSX02_M2",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "c_operator_precedence"
     ],

@@ -138,16 +138,18 @@ def hints():
     return {qid: (h["nudge"], h["step"]) for qid, h in sources().items()}
 
 
-def frozen_ranks(raw):
+def frozen_ranks(raw, *, include_unrated=False):
     """R-133 (PRD v2 04f §5): an item keeps the 1 to 10 band the latest bank release gave it, so adding items never
     moves an existing item's band; only items new since that release are ranked (against everything, by
-    difficulty_ranks). FUNDA_REBAND=1 re-ranks everything, for a deliberate re-banding in a new release."""
+    difficulty_ranks). Graph views can include published bands without the original ratings files.
+    FUNDA_REBAND=1 re-ranks everything, for a deliberate re-banding in a new release."""
     fresh = difficulty_ranks(raw)
     rel = sorted((HERE / "releases").glob("bank_v*.json"), key=lambda p: int(p.stem.split("_v")[1]))
     if os.environ.get("FUNDA_REBAND") or not rel:
         return fresh
     prev = json.loads(rel[-1].read_text(encoding="utf-8"))["bands"]
-    return {k: prev.get(k, v) for k, v in fresh.items()}
+    ranks = {k: prev.get(k, v) for k, v in fresh.items()}
+    return prev | ranks if include_unrated else ranks
 
 
 def ratings():

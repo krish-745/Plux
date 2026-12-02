@@ -52,3 +52,4 @@ def test_bands_frozen_when_items_are_added(monkeypatch):
     after = load_pg.frozen_ranks(raw)
     assert {k: after[k] for k in old} == {k: before[k] for k in old} == old
     assert all(1 <= after[f"new_{i}"] <= 10 for i in range(100))
+    assert load_pg.frozen_ranks({}, include_unrated=True) == bands
