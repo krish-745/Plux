@@ -79,6 +79,7 @@ class StudentProfile(BaseModel):
     consecutive_low_cpi_semesters: int = 0  # earlier semesters that ended with a CPI under 5.0 (12.1(a))
     goal_id: str
     completed_courses: dict[str, float] = {}  # course code -> grade in [0, 1]
+    credits_done_by_term: dict[int, float] = {}  # earned credits documented in the academic record
     self_declared_skills: dict[str, float] = {}  # micro id -> claimed level in [0, 1]
     remaining_open_electives: int = 2
     next_sem_credit_headroom: int = 20
@@ -91,6 +92,10 @@ class StudentProfile(BaseModel):
     registered_courses: list[str] = []
     current_semester: int = 1
     last_semester: int = 8
+
+    def credits_left(self, required_credits: float) -> float:
+        """The remaining requirement after credit from the recorded terms."""
+        return max(0.0, required_credits - sum(self.credits_done_by_term.values()))
 
 
 class Calibration(BaseModel):

@@ -20,7 +20,8 @@ from pathlib import Path
 from experiments.prototype_1_3 import kt_variants as V
 from experiments.prototype_1_3 import realdata as R
 from experiments.prototype_1_3 import settings as engine_settings
-from experiments.prototype_1_3.event_store import TABLES, Store
+from experiments.prototype_1_3.academic_record import ACADEMIC_RECORD_SCHEMA
+from experiments.prototype_1_3.event_store import CORE_TABLES, TABLES, Store
 from experiments.prototype_1_3.orchestrator import Buddy, PlanInvalid
 from experiments.prototype_1_3.real_run import ACTIVITY_SIGNAL, DAYS_PER_WEEK, make_world
 from experiments.prototype_1_3.rules import REAL_RULES
@@ -35,7 +36,7 @@ PROOF_STATE_VERSION = 1
 DEMO = ("S028", "S026", "S013")  # software engineer, AI engineer, designer (no topic map)
 
 
-# The engine's five tables in Postgres (schema `engine` of the one database), the same columns as the engine's own
+# The engine's tables in Postgres (schema `engine` of the one database), with the same columns as the engine's own
 # SQLite SCHEMA (experiments/prototype_1_3/event_store.py). JSON stays in text columns so the engine reads it unchanged;
 # plan_versions gets a rowid, which admin.py's activity feed orders by (it was SQLite's implicit rowid).
 ENGINE_SCHEMA = """
@@ -48,7 +49,7 @@ CREATE TABLE plan_versions (student_id text, version int, trigger text, trigger_
                             plan_json text NOT NULL, delta_json text, rowid bigserial UNIQUE,
                             PRIMARY KEY (student_id, version));
 CREATE TABLE admin_log (id bigserial PRIMARY KEY, action text NOT NULL, payload_json text NOT NULL);
-"""
+""" + ACADEMIC_RECORD_SCHEMA
 
 
 class P1Store(Store):
@@ -195,7 +196,9 @@ class P1Store(Store):
         self.forget_cached()  # a reset drops and rebuilds every table
         if self._keep:
             have = {r[0] for r in self.db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            if set(TABLES) <= have:
+            if set(CORE_TABLES) <= have:
+                if "academic_record" not in have:
+                    self.db.executescript(ACADEMIC_RECORD_SCHEMA)
                 return
         for t in TABLES:
             self.db.execute(f"DROP TABLE IF EXISTS {t}")

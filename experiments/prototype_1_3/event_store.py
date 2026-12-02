@@ -12,6 +12,12 @@ import sqlite3
 from pathlib import Path
 
 from experiments.prototype_1_3 import kt_engine as kt
+from experiments.prototype_1_3.academic_record import (
+    ACADEMIC_RECORD_SCHEMA,
+    AcademicRecordEntry,
+    AcademicRecordRow,
+    project_academic_record,
+)
 from experiments.prototype_1_3.graph import KnowledgeGraph
 from experiments.prototype_1_3.normalizer import normalize_signal
 from experiments.prototype_1_3.schemas import Calibration, EvidenceEvent, SkillKTState, StudentProfile
@@ -24,8 +30,10 @@ CREATE TABLE student_skill_state (student_id TEXT, skill_id TEXT, state_json TEX
 CREATE TABLE plan_versions (student_id TEXT, version INTEGER, trigger TEXT, trigger_event_id INTEGER,
                             plan_json TEXT NOT NULL, delta_json TEXT, PRIMARY KEY (student_id, version));
 CREATE TABLE admin_log (id INTEGER PRIMARY KEY, action TEXT NOT NULL, payload_json TEXT NOT NULL);
-"""
-TABLES = ("students", "evidence_log", "student_skill_state", "plan_versions", "admin_log")
+""" + ACADEMIC_RECORD_SCHEMA
+CORE_TABLES = ("students", "evidence_log", "student_skill_state", "plan_versions", "admin_log")
+TABLES = ("academic_record", *CORE_TABLES)
+RECORD_COLUMNS = tuple(AcademicRecordRow.model_fields)
 
 
 class Store:
@@ -34,6 +42,7 @@ class Store:
         self.calib = calib
         self.now_days: float | None = None  # set by a simulation clock; None = no projection
         self.db = sqlite3.connect(str(path))
+        self.db.execute("PRAGMA foreign_keys = ON")
         self._create()
 
     def _create(self) -> None:
@@ -58,13 +67,77 @@ class Store:
         row = self.db.execute("SELECT profile_json FROM students WHERE student_id=?", (student_id,)).fetchone()
         if row is None:
             raise KeyError(student_id)
-        return StudentProfile.model_validate_json(row[0])
+        profile = StudentProfile.model_validate_json(row[0])
+        return project_academic_record(profile, self.latest_academic_record(student_id))
 
     def update_profile(self, profile: StudentProfile) -> None:
+        recorded = {row.course_code for row in self.latest_academic_record(profile.student_id)}
+        legacy_courses = {code: grade for code, grade in profile.completed_courses.items() if code not in recorded}
+        stored = profile.model_copy(update={"completed_courses": legacy_courses})
         self.db.execute(
-            "UPDATE students SET profile_json=? WHERE student_id=?", (profile.model_dump_json(), profile.student_id)
+            "UPDATE students SET profile_json=? WHERE student_id=?",
+            (stored.model_dump_json(exclude={"credits_done_by_term"}), profile.student_id),
         )
         self.db.commit()
+
+    # ---- academic record ----
+
+    def latest_academic_record(self, student_id: str) -> list[AcademicRecordRow]:
+        rows = self.db.execute(
+            f"SELECT {', '.join(RECORD_COLUMNS)} FROM academic_record AS record "
+            "WHERE student_id=? AND revision=("
+            "SELECT MAX(revision) FROM academic_record "
+            "WHERE student_id=record.student_id AND term=record.term AND course_code=record.course_code"
+            ") ORDER BY term, course_code",
+            (student_id,),
+        )
+        return [AcademicRecordRow(**dict(zip(RECORD_COLUMNS, row))) for row in rows]
+
+    def academic_record_history(self, student_id: str, term: int, course_code: str) -> list[AcademicRecordRow]:
+        rows = self.db.execute(
+            f"SELECT {', '.join(RECORD_COLUMNS)} FROM academic_record "
+            "WHERE student_id=? AND term=? AND course_code=? ORDER BY revision",
+            (student_id, term, course_code),
+        )
+        return [AcademicRecordRow(**dict(zip(RECORD_COLUMNS, row))) for row in rows]
+
+    def add_academic_record(self, student_id: str, entry: AcademicRecordEntry) -> AcademicRecordRow:
+        return self._write_academic_record(student_id, entry, expected_revision=0)
+
+    def edit_academic_record(
+        self, student_id: str, entry: AcademicRecordEntry, *, expected_revision: int
+    ) -> AcademicRecordRow:
+        if expected_revision < 1:
+            raise ValueError("expected revision must be positive")
+        return self._write_academic_record(student_id, entry, expected_revision)
+
+    def _write_academic_record(
+        self, student_id: str, entry: AcademicRecordEntry, expected_revision: int
+    ) -> AcademicRecordRow:
+        try:
+            # Serialize record writes and their belief replays for this student.
+            res = self.db.execute("UPDATE students SET profile_json=profile_json WHERE student_id=?", (student_id,))
+            if res.rowcount == 0:
+                raise KeyError(student_id)
+            current = self.db.execute(
+                "SELECT COALESCE(MAX(revision), 0) FROM academic_record WHERE student_id=? AND term=? AND course_code=?",
+                (student_id, entry.term, entry.course_code),
+            ).fetchone()[0]
+            if current and not expected_revision:
+                raise ValueError("academic record entry already exists")
+            if current != expected_revision:
+                raise ValueError(f"academic record revision is {current}, expected {expected_revision}")
+            row = AcademicRecordRow(**entry.model_dump(), student_id=student_id, revision=current + 1)
+            self.db.execute(
+                f"INSERT INTO academic_record ({', '.join(RECORD_COLUMNS)}) "
+                f"VALUES ({', '.join('?' for _ in RECORD_COLUMNS)})",
+                tuple(getattr(row, col) for col in RECORD_COLUMNS),
+            )
+            self.replay(student_id)  # Rebuild from the new prior plus existing evidence, then commit both.
+        except Exception:
+            self.db.rollback()
+            raise
+        return row
 
     def _course_grade_pairs(self, profile: StudentProfile) -> dict[str, list[tuple[float, float]]]:
         pairs: dict[str, list[tuple[float, float]]] = {}
