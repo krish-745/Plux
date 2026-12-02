@@ -1,0 +1,60 @@
+done: real bank, consistent
+done: real bank, erratic
+done: real bank, guesser
+done: full bank, consistent
+done: full bank, erratic
+done: full bank, guesser
+
+== real bank ==
+arm                                type        proven  FP<.8  FP<.6    FP%   mean   med  missed  known  k_med
+d017 (live: bar + Elo 0.85)        consistent    1362      0      0    0.0  24.18  25.0    1324 254/341  23.0
+d017 (live: bar + Elo 0.85)        erratic        324      0      0    0.0  25.03  25.5    2299  85/369    24
+d017 (live: bar + Elo 0.85)        guesser       1532      0      0    0.0  23.92  24.0    1210 250/349  22.0
+d019 (fast K, 0.85)                consistent    1613     17      0    1.1  17.77    17    1073 308/341  13.0
+d019 (fast K, 0.85)                erratic        568     14      0    2.5  18.66  18.0    2055 145/369    15
+d019 (fast K, 0.85)                guesser       1834     67      0    3.7  17.34  17.0     908 307/349    13
+confident 80% >= 0.75              consistent    1622     54      0    3.3  16.79  16.0    1064 320/341  12.0
+confident 80% >= 0.75              erratic        616     38      1    6.2  17.21  16.5    2007 174/369  15.0
+confident 80% >= 0.75              guesser       1908    128      1    6.7  16.61  16.0     834 328/349  12.0
+confident 90% >= 0.75              consistent    1000      1      0    0.1   20.2  20.0    1686 246/341  18.0
+confident 90% >= 0.75              erratic        210      0      0    0.0  20.43  21.0    2413  74/369  19.0
+confident 90% >= 0.75              guesser       1179     10      0    0.8  20.22    20    1563 244/349  17.0
+confident 80% >= 0.80              consistent     871      1      0    0.1   19.7    19    1815 226/341  18.0
+confident 80% >= 0.80              erratic        180      0      0    0.0  19.96  19.5    2443  66/369  19.0
+confident 80% >= 0.80              guesser       1033     10      0    1.0  19.86    19    1709 230/349  17.0
+confident 90% >= 0.80              consistent     297      0      0    0.0  23.88    24    2389  94/341  24.0
+confident 90% >= 0.80              erratic         38      0      0    0.0  22.58  22.5    2585  14/369  24.5
+confident 90% >= 0.80              guesser        368      0      0    0.0   23.1  23.0    2374 100/349  22.0
+confident 80% >= 0.85              consistent     154      0      0    0.0   24.1  24.0    2532  49/341    23
+confident 80% >= 0.85              erratic         20      0      0    0.0   23.8  24.5    2603   7/369    26
+confident 80% >= 0.85              guesser        226      0      0    0.0  23.74  24.0    2516  67/349    24
+confident 90% >= 0.85              consistent       8      0      0    0.0   26.0  26.0    2678   4/341  24.0
+confident 90% >= 0.85              erratic          0      0      0      -      -     -    2623   0/369     -
+confident 90% >= 0.85              guesser         23      0      0    0.0  26.17    28    2719   8/349  28.0
+
+== full bank ==
+arm                                type        proven  FP<.8  FP<.6    FP%   mean   med  missed  known  k_med
+d017 (live: bar + Elo 0.85)        consistent    4861      0      0    0.0  24.09    24    5139 886/1283  23.0
+d017 (live: bar + Elo 0.85)        erratic       1162      0      0    0.0  25.18  26.0    8838 309/1319    25
+d017 (live: bar + Elo 0.85)        guesser       5596      0      0    0.0   23.9  24.0    4404 957/1333    22
+d019 (fast K, 0.85)                consistent    6197    108      0    1.7  18.14    18    3803 1098/1283  14.0
+d019 (fast K, 0.85)                erratic       2089     46      0    2.2   18.9    19    7911 546/1319  17.0
+d019 (fast K, 0.85)                guesser       7083    263      0    3.7   17.7    17    2917 1180/1333  13.5
+confident 80% >= 0.75              consistent    5991    195      0    3.3  16.87    16    4009 1152/1283  13.0
+confident 80% >= 0.75              erratic       2183     92      1    4.2  17.36    17    7817 615/1319    16
+confident 80% >= 0.75              guesser       6980    446      9    6.4  16.54  16.0    3020 1235/1333    12
+confident 90% >= 0.75              consistent    3603      2      0    0.1   20.5    21    6397 846/1283  19.0
+confident 90% >= 0.75              erratic        724      5      0    0.7  20.62  21.0    9276 247/1319    21
+confident 90% >= 0.75              guesser       4362     25      0    0.6  20.32  20.0    5638 931/1333    18
+confident 80% >= 0.80              consistent    3154      2      0    0.1  20.15  20.0    6846 774/1283  18.0
+confident 80% >= 0.80              erratic        581      5      0    0.9  19.51    19    9419 200/1319  19.0
+confident 80% >= 0.80              guesser       3838     25      0    0.7  19.98  20.0    6162 865/1333    18
+confident 90% >= 0.80              consistent    1092      0      0    0.0  23.18  24.0    8908 328/1283  22.0
+confident 90% >= 0.80              erratic        107      0      0    0.0  22.41    22    9893  50/1319  22.0
+confident 90% >= 0.80              guesser       1418      0      0    0.0  23.47  24.0    8582 373/1333    24
+confident 80% >= 0.85              consistent     642      0      0    0.0  23.45  23.0    9358 205/1283    23
+confident 80% >= 0.85              erratic         50      0      0    0.0  22.08  20.0    9950  25/1319    20
+confident 80% >= 0.85              guesser        794      0      0    0.0  23.75  24.0    9206 214/1333  24.0
+confident 90% >= 0.85              consistent      52      0      0    0.0  26.21  28.0    9948  14/1283  24.0
+confident 90% >= 0.85              erratic          2      0      0    0.0   26.0  26.0    9998   1/1319    24
+confident 90% >= 0.85              guesser         60      0      0    0.0  26.75  28.0    9940  17/1333    28

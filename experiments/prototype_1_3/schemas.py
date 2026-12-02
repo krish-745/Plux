@@ -10,6 +10,8 @@ from typing import Literal, TypedDict
 
 from pydantic import AwareDatetime, BaseModel, Field
 
+from experiments.prototype_1_3 import settings
+
 SignalType = Literal["diagnostic_quiz", "active_exercise", "tma_project", "final_exam", "module_completion"]
 Domain = Literal["STEM", "Humanities"]
 
@@ -84,6 +86,9 @@ class SkillKTState(BaseModel):
     proficiency_demonstrated: bool = False
     # used by the D017 rules (settings.py); the baseline rules ignore them
     elo_theta: float = 0.0  # online Elo ability on the logit scale
+    # confident_elo: the uncertainty (variance) of elo_theta; shrinks with every answer. A row saved before this field
+    # existed loads at the prior (FP-3), read from settings when it loads.
+    elo_var: float = Field(default_factory=lambda: settings.CONF_PRIOR_VAR)
     passed_items: list[str] = []  # distinct items answered at or above the pass line
     proof_checks: int = 0
     proof_passed_questions: list[str] = []

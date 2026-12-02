@@ -38,7 +38,6 @@ from prototype.api.config import get_p1_settings
 
 BELIEF_VARIANT = "V7_floor_decay"  # the variant tech-2's full runs use
 PROOF_TRUST = {"machine-checked", "person-checked", "calibrated"}
-PROOF_STATE_VERSION = 1
 DEMO = ("S028", "S026", "S013")  # software engineer, AI engineer, designer (no topic map)
 MIN_WEEKLY_HOURS, MAX_WEEKLY_HOURS = 1, 40
 
@@ -56,6 +55,7 @@ CREATE TABLE plan_versions (student_id text, version int, trigger text, trigger_
                             plan_json text NOT NULL, delta_json text, rowid bigserial UNIQUE,
                             PRIMARY KEY (student_id, version));
 CREATE TABLE admin_log (id bigserial PRIMARY KEY, action text NOT NULL, payload_json text NOT NULL);
+CREATE TABLE proof_preset (preset text NOT NULL);
 """ + ACADEMIC_RECORD_SCHEMA + daily_review.TABLES_SQL
 
 
@@ -221,6 +221,8 @@ class P1Store(Store):
                     self.db.executescript(ACADEMIC_RECORD_VIEW_SCHEMA)
                 if not set(daily_review.LOG_TABLES) <= have:
                     self.db.executescript(daily_review.TABLES_SQL)
+                if "proof_preset" not in have:
+                    self.db.execute("CREATE TABLE proof_preset (preset text NOT NULL)")
                 return
         self.db.executescript("DROP VIEW IF EXISTS academic_record_current; DROP TABLE IF EXISTS academic_record_pending;")
         for t in TABLES:
@@ -228,14 +230,27 @@ class P1Store(Store):
         self.db.executescript(ENGINE_SCHEMA)
         self.db.executescript(ACADEMIC_RECORD_VIEW_SCHEMA)
 
-    def proof_state_version(self) -> int:
-        self.db.execute("CREATE TABLE IF NOT EXISTS proof_state_upgrade (version int PRIMARY KEY)")
-        self.db.commit()
-        return self.db.execute("SELECT COALESCE(MAX(version), 0) FROM proof_state_upgrade").fetchone()[0]
+def sync_proof_states(store, buddy, preset: str, at=lambda sid: None) -> list[str]:
+    """Proof-3: the stored topic states are only as good as the proof preset they were computed under. When the store's
+    record differs from `preset` (or is missing), replay every student with evidence under the active preset, re-plan
+    those with a plan (T7, naming the rule), then record the preset. A second call does nothing. The caller has
+    already made `preset` the active one. Returns the students replayed."""
+    from experiments.prototype_1_3 import triggers
 
-    def mark_proof_state_version(self, version: int) -> None:
-        self.db.execute("INSERT INTO proof_state_upgrade VALUES (?) ON CONFLICT DO NOTHING", (version,))
-        self.db.commit()
+    if store.proof_preset() == preset:
+        return []
+    rule = engine_settings.PRESETS[preset]["proof_rule"]
+    students = [r[0] for r in store.db.execute(
+        "SELECT DISTINCT evidence_log.student_id FROM evidence_log JOIN students USING (student_id) "
+        "ORDER BY evidence_log.student_id"
+    ).fetchall()]
+    for sid in students:
+        at(sid)
+        store.replay(sid)
+        if store.latest_plan(sid) is not None:
+            buddy._replan_macro(sid, triggers.T7, f"replayed evidence under the {preset} proof rule ({rule})")
+    store.set_proof_preset(preset)
+    return students
 
 
 def index_resources(kg) -> None:
@@ -297,26 +312,11 @@ class World:
             self.reset()
         else:
             self._event_id = self._max_event_id()
-        if s.preset == "d019":
-            self._upgrade_proof_states()
+        self._upgrade_proof_states()
 
-    def _upgrade_proof_states(self) -> None:
-        """Replay derived states once. Legacy evidence stays available for practice without assumed trust."""
-        from experiments.prototype_1_3 import triggers
-
-        version = self.store.proof_state_version()
-        if version >= PROOF_STATE_VERSION:
-            return
-        students = self.store.db.execute(
-            "SELECT DISTINCT evidence_log.student_id FROM evidence_log JOIN students USING (student_id) "
-            "ORDER BY evidence_log.student_id"
-        ).fetchall()
-        for (sid,) in students:
-            self._at(sid)
-            self.store.replay(sid)
-            if self.store.latest_plan(sid) is not None:
-                self.buddy._replan_macro(sid, triggers.T7, "replayed evidence under the D019 proof rule")
-        self.store.mark_proof_state_version(PROOF_STATE_VERSION)
+    def _upgrade_proof_states(self) -> list[str]:
+        """Replay stored states once when the active proof preset is not the one they were computed under."""
+        return sync_proof_states(self.store, self.buddy, self.preset, self._at)
 
     @property
     def student_ids(self) -> list[str]:
@@ -400,6 +400,7 @@ class World:
         # back to the seed: the engine drops every student (onboarded ones too) and our tables are emptied,
         # p1_onboarding included, so a reset restores exactly the original state (PS 6.1)
         self.buddy.reset_all([self.profiles[s] for s in self.seed_ids])
+        self.store.set_proof_preset(self.preset)  # seed states are priors: nothing to replay on the next start
         # the engine's reset builds a fresh graph for the planner and the store; point the world at that same one,
         # so the screens, the admin console and the planner never read two different graphs after a reset
         self.kg = self.buddy.kg

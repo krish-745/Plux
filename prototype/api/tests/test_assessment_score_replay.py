@@ -200,7 +200,7 @@ def test_d019_rebuilds_existing_state_without_assigning_trust_to_old_events(clie
     assert len(w.store.state(LEARNER, SKILL).passed_items) == 1
     [legacy], _ = _read_stored_result(w)
     assert legacy.proof is None
-    w.store.db.execute("DELETE FROM proof_state_upgrade")
+    w.store.set_proof_preset("d017")  # as if the stored states predate the active preset
     w._upgrade_proof_states()
 
     state = w.store.state(LEARNER, SKILL)

@@ -59,7 +59,7 @@ def get_p1_settings() -> P1Settings:
         llm_max_tokens=int(env("LLM_MAX_TOKENS", "700")),
         llm_reasoning_effort=env("LLM_REASONING_EFFORT") or None,
         llm_send_temperature=env("LLM_SEND_TEMPERATURE", "") not in ("", "0", "false", "False"),
-        preset=env("P1_PRESET", "d017"),
+        preset=env("P1_PRESET", "confident"),  # Proof-3 (3 Dec); P1_PRESET=d017 switches back
         # the seed: all 63 synthetic profiles in git (PS section 4 asks for 50 to 100 or more); P1_STUDENTS narrows it
         students=tuple(s for s in env("P1_STUDENTS", "").split(",") if s),
         students_dir=Path(env("P1_STUDENTS_DIR", str(ROOT / "evals" / "students"))),

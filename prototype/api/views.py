@@ -5,7 +5,7 @@ from __future__ import annotations
 from experiments.prototype_1_3 import macro, ordinance, settings as engine_settings
 from experiments.prototype_1_3.academic_rules import Registration
 from experiments.prototype_1_3.coverage import coverage as plan_coverage
-from experiments.prototype_1_3.kt_engine import GATE_N
+from experiments.prototype_1_3.kt_engine import GATE_N, confident_low, proof_line
 from experiments.prototype_1_3.schemas import StudentProfile
 from experiments.prototype_1_3.stats import sigmoid
 
@@ -30,18 +30,23 @@ def proof_state(s, has_evidence: bool, claimed: bool, now: float) -> str:
 
 def progress(s) -> dict:
     """Progress toward proof, the D017 bar's own parts (PrototypePlan_v1 section 10)."""
-    ability = sigmoid(s.elo_theta)
-    return {
+    line = proof_line(s)  # Proof-3: only under confident_elo
+    # d017 compares the score with a fixed line; confident_elo compares the low end of its band with CONF_BAR
+    ability = confident_low(s) if line else sigmoid(s.elo_theta)
+    out = {
         "checks": s.assessments_taken,
         "checks_needed": GATE_N,
         "distinct_passes": len(s.passed_items),
         "passes_needed": 2,
         "last_missed": s.consecutive_misses > 0,
         "ability": round(ability, 3),
-        "ability_needed": engine_settings.ELO_PROVEN,
+        "ability_needed": engine_settings.CONF_BAR if line else engine_settings.ELO_PROVEN,
         "belief": round(s.predicted_mean, 3),
         "next_review_day": s.next_review_day,
     }
+    if line:
+        out["evidence"] = line["words"]
+    return out
 
 
 def proven_set(w: World, sid: str) -> set[str]:

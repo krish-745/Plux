@@ -35,9 +35,10 @@ CREATE TABLE student_skill_state (student_id TEXT, skill_id TEXT, state_json TEX
 CREATE TABLE plan_versions (student_id TEXT, version INTEGER, trigger TEXT, trigger_event_id INTEGER,
                             plan_json TEXT NOT NULL, delta_json TEXT, PRIMARY KEY (student_id, version));
 CREATE TABLE admin_log (id INTEGER PRIMARY KEY, action TEXT NOT NULL, payload_json TEXT NOT NULL);
+CREATE TABLE proof_preset (preset TEXT NOT NULL);
 """ + ACADEMIC_RECORD_SCHEMA + daily_review.TABLES_SQL
 CORE_TABLES = ("students", "evidence_log", "student_skill_state", "plan_versions", "admin_log")
-TABLES = ("academic_record", *CORE_TABLES, *daily_review.LOG_TABLES)
+TABLES = ("academic_record", *CORE_TABLES, *daily_review.LOG_TABLES, "proof_preset")
 RECORD_COLUMNS = tuple(AcademicRecordRow.model_fields)
 INSERT_RECORD = (
     f"INSERT INTO academic_record ({', '.join(RECORD_COLUMNS)}) VALUES ({', '.join('?' for _ in RECORD_COLUMNS)})"
@@ -57,13 +58,6 @@ class Store:
         for t in TABLES:
             self.db.execute(f"DROP TABLE IF EXISTS {t}")
         self.db.executescript(SCHEMA)
-
-    def proof_state_version(self) -> int:
-        return self.db.execute("PRAGMA user_version").fetchone()[0]
-
-    def mark_proof_state_version(self, version: int) -> None:
-        self.db.execute(f"PRAGMA user_version = {int(version)}")
-        self.db.commit()
 
     @contextmanager
     def write_batch(self):
@@ -217,6 +211,16 @@ class Store:
         return {topic: self.topic_prior(profile, topic) for topic in sorted(self.kg.micro)}
 
     # ---- state ----
+
+    def proof_preset(self) -> str | None:
+        """The preset the stored topic states were computed under, or None (a fresh or older store)."""
+        row = self.db.execute("SELECT preset FROM proof_preset").fetchone()
+        return row[0] if row else None
+
+    def set_proof_preset(self, name: str) -> None:
+        self.db.execute("DELETE FROM proof_preset")
+        self.db.execute("INSERT INTO proof_preset VALUES (?)", (name,))
+        self.db.commit()
 
     def _write_states(self, student_id: str, states: dict[str, SkillKTState]) -> None:
         self.db.executemany(
@@ -382,4 +386,4 @@ class Store:
 
     def dump(self) -> str:
         """Every runtime table as one string, to check that reset restores the exact start state."""
-        return "\n".join(f"{t}: {self.db.execute(f'SELECT * FROM {t} ORDER BY 1, 2').fetchall()}" for t in TABLES)
+        return "\n".join(f"{t}: {self.db.execute(f'SELECT * FROM {t} ORDER BY 1, 2').fetchall()}" for t in TABLES if t != 'proof_preset')
