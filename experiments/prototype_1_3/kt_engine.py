@@ -102,7 +102,10 @@ def finish(s: SkillKTState, prev: SkillKTState, y_eff: float, item_id: str | Non
             s.proficiency_demonstrated = False
             s.elo_theta, s.passed_items, s.run = 0.0, [], 0
             s.review_k, s.next_review_day = 0, None
+            s.back_from_review = True
         return s
+    if s.proficiency_demonstrated:
+        s.back_from_review = False
     if ladder:
         if not s.proficiency_demonstrated:
             s.review_k, s.next_review_day = 0, None

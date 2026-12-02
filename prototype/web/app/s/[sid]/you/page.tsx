@@ -78,10 +78,17 @@ function TopicCard({ t }: { t: TopicRow }) {
           ) : (
             <ProofRoad p={p} />
           )}
-          {p.last_missed && t.state === "practising" && (
+          {t.state === "practising" && p.back_from_review ? (
             <p className="text-xs text-muted-foreground sm:col-span-3">
-              Your last answer here didn&apos;t land, so proof waits for a right one.
+              Back in Practising after a review didn&apos;t hold. Your next clear check brings it back toward Proven.
             </p>
+          ) : (
+            p.last_missed &&
+            t.state === "practising" && (
+              <p className="text-xs text-muted-foreground sm:col-span-3">
+                Your last answer here didn&apos;t land, so proof waits for a right one.
+              </p>
+            )
           )}
         </CardContent>
       )}

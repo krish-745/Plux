@@ -95,7 +95,14 @@ def install() -> None:
 
     @functools.wraps(bw)
     def build_week(*a, **kw):
-        return keep_active(bw(*a, **kw))
+        from prototype.api import adaptive
+
+        kg = kw.get("kg", a[2] if len(a) > 2 else None)
+        states = kw.get("states", a[3] if len(a) > 3 else None)
+        week = keep_active(bw(*a, **kw))
+        if kg is None or states is None:
+            return week
+        return adaptive.apply(week, kg, states)  # tech-2's designs, both off unless P1_ADAPTIVE_PICK / P1_REVISION_SHARE
 
     micro.build_week = build_week
     macro.requirements = requirements
