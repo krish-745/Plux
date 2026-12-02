@@ -101,6 +101,9 @@ class StudentProfile(BaseModel):
     mutex_course_pairs: list[tuple[str, str]] = []
     preferred_modalities: list[str] = ["short_video"]
     locked_out_nodes: set[str] = set()
+    # topics the student says they like (micro ids). Steers the order of free lesson blocks only (T139, IVE-01);
+    # never read by the KT update, the proof rule or any evidence row.
+    interests: list[str] = []
     # the courses registered for the current semester: fixed until the semester ends (no swap, drop or add,
     # electives and IDE included). Empty until the first plan of the semester registers them.
     registered_courses: list[str] = []

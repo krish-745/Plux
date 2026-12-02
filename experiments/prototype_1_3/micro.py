@@ -480,8 +480,10 @@ def build_week(
     order = list(reviews) + [k for _, path in paths for k in path if k in chosen]
     order += [k for k in needed if k in chosen and k not in order]
     order = list(dict.fromkeys(order))
+    blocks, interest = apply_interest(prereqs_first([chosen[k] for k in order], kg), kg, profile.interests)
     week = {
-        "blocks": prereqs_first([chosen[k] for k in order], kg),
+        "blocks": blocks,
+        "interest": interest,  # a separate signal from the evidence fields below (IVE-01)
         "minutes": used,
         "budget_minutes": budget,
         "deferred": deferred,
@@ -497,6 +499,30 @@ def build_week(
     if reviews:  # only under the D017 ladder, so baseline plans keep their shape
         week["reviews_due"] = reviews
     return week
+
+
+FREE_REASONS = ("COURSE_PATH", "GOAL_PATH")  # lesson blocks nothing forces into a slot; checks, repairs, reviews stay put
+
+
+def apply_interest(blocks: list[dict], kg: KnowledgeGraph, interests: list[str]) -> tuple[list[dict], dict]:
+    """Order only: declared topics take the earliest free lesson slots, their prerequisites still before them.
+
+    Blocks that are not free keep their slots. Nothing is added, dropped or rescored, and no state is read or
+    written, so proof stays evidence-only. Stable: the same input gives the same order.
+    """
+    declared = list(dict.fromkeys(interests))
+    out = list(blocks)
+    free = [i for i, b in enumerate(blocks) if b["reason"] in FREE_REASONS]
+    if declared and free:
+        lessons = [blocks[i] for i in free]
+        ranked = [b for b in lessons if b["micro"] in declared] + [b for b in lessons if b["micro"] not in declared]
+        for i, b in zip(free, ranked):
+            out[i] = b
+        out = prereqs_first(out, kg)
+    before = {b["micro"]: i for i, b in enumerate(blocks)}
+    after = {b["micro"]: i for i, b in enumerate(out)}
+    moved = [m for m in after if m in declared and after[m] < before[m]]
+    return out, {"declared": declared, "moved_earlier": moved}
 
 
 def prereqs_first(blocks: list[dict], kg: KnowledgeGraph) -> list[dict]:
