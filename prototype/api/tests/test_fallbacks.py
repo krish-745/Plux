@@ -8,6 +8,7 @@ No provider is ever called: the model is off, or the cap refuses before the call
 
 from __future__ import annotations
 
+import os
 import uuid
 
 import pytest
@@ -27,9 +28,19 @@ def counts(monkeypatch):
     degraded.reset_memory()
 
 
+def _own_db() -> None:
+    """Every write here must land in this run's test database, never the shared one (S1-reset's trap)."""
+    from prototype.api import db
+
+    with db.cursor() as cur:
+        cur.execute("SELECT current_database() AS d")
+        assert cur.fetchone()["d"] == os.environ.get("P1_TEST_DB", "funda_test")
+
+
 @pytest.fixture()
 def off(client, monkeypatch, counts):
     """No model and no fake: get_llm() is None everywhere."""
+    _own_db()
     monkeypatch.delenv("LLM_FAKE", raising=False)
     monkeypatch.setenv("LLM_MODEL", "")
     monkeypatch.setenv("EMBEDDING_MODEL", "")
@@ -42,6 +53,7 @@ def off(client, monkeypatch, counts):
 @pytest.fixture()
 def failing(client, monkeypatch, counts):
     """A model is set, but every chat call fails at the daily cap, before any provider call."""
+    _own_db()
     monkeypatch.delenv("LLM_FAKE", raising=False)
     monkeypatch.setenv("LLM_MODEL", FAIL_MODEL)
     monkeypatch.setenv("LLM_MODELS", "")
