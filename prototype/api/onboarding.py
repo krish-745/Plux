@@ -17,18 +17,21 @@ import threading
 import uuid
 from datetime import datetime, timezone
 from functools import lru_cache
+from math import isfinite
 
 from fastapi import APIRouter, HTTPException
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field, field_validator
 
-from experiments.prototype_1_3 import realdata as R
+from experiments.prototype_1_3 import macro, realdata as R
 from experiments.prototype_1_3 import triggers
+from experiments.prototype_1_3.orchestrator import PlanInvalid
+from experiments.prototype_1_3.outcomes import blocked_answer, planning_answer
 from experiments.prototype_1_3.schemas import StudentProfile
 
 from prototype.api.config import get_p1_settings
 from prototype.api import behaviour, db, diagnostic as D, goal_graphs, grading, kg_read, pg_graph, programmes, views
-from prototype.api.engine import World, world
+from prototype.api.engine import MAX_WEEKLY_HOURS, MIN_WEEKLY_HOURS, World, world
 from prototype.api.explain import goal_name, topic_name
 
 router = APIRouter(prefix="/api/onboarding", tags=["onboarding"])
@@ -724,10 +727,14 @@ def finish(draft_id: str) -> dict:
         # every id the engine's own store holds, joined or not: a row left there by a test run or a reset still blocks it
         sid = _next_id({r[0] for r in w.store.db.execute("SELECT student_id FROM students").fetchall()})
         profile, answers = build_profile(w, facts, cs, sid)
-        w.add_student(profile, answers)
+        outcome = w.add_student(profile, answers)
+        if isinstance(outcome, dict):
+            from prototype.api.engine2.levers_router import refusal_response
+
+            return refusal_response(outcome)
         from prototype.api import planlog
 
-        planlog.record(w, sid, {"changed": True, "version": w.latest(sid)[0]}, origin="system", kind="init",
+        planlog.record(w, sid, {"changed": True, "version": outcome}, origin="system", kind="init",
                        control="log_only")  # Part 4 §4.7.3: the first plan is in the log
         finish_guide(w, sid, draft_id, facts)  # Part 4 §4.4: close the guide's thread, keep what they told it
         rv = reveal(w, sid, facts, subs, cs)
@@ -776,21 +783,23 @@ def reveal(w: World, sid: str, facts: dict, subs: list[D.Subject], cs: dict) -> 
 
 # ---------------- Stage B: grades and limits, asked later ----------------
 
+MAX_CREDIT_HEADROOM = 40
+
+
 class ProfileUpdate(BaseModel):
     grades: dict[str, float] = Field(default_factory=dict)  # course code -> grade point, 0 to 10
-    credit_headroom: int | None = Field(None, ge=0, le=40)
+    credit_headroom: int | None = None
     not_together: list[tuple[str, str]] = Field(default_factory=list, max_length=10)
     cgpa: float | None = Field(None, ge=0, le=10)
-    hours_per_week: float | None = Field(None, ge=1, le=40)
+    hours_per_week: float | None = None
 
 
-def profile_update(w: World, sid: str, body: ProfileUpdate, offer: bool = True) -> dict:
+def profile_update(w: World, sid: str, body: ProfileUpdate) -> dict:
     """Stage B (ONB-12..14): grades for passed courses, the credit cap, courses not to take together, the CGPA.
     The starting beliefs are rebuilt from the new grades (replay), then the plan is rebuilt, as a student change."""
     with w.lock:
         w._at(sid)
         p = w.profile(sid)
-        before = p.model_copy(deep=True)  # 6.4: put back if no plan exists with the new limits (Adobe case 8)
         bad = sorted(c for c in body.grades if c not in p.completed_courses)
         if bad:
             raise HTTPException(422, f"grades only for courses you've passed: {', '.join(bad)}")
@@ -806,55 +815,80 @@ def profile_update(w: World, sid: str, body: ProfileUpdate, offer: bool = True) 
                 raise HTTPException(422, f"unknown course in {a} / {b}")
         if body.not_together:
             p.mutex_course_pairs = sorted({tuple(sorted(x)) for x in [*p.mutex_course_pairs, *body.not_together]})
+        rules, corrections = [], []
         if body.credit_headroom is not None:
-            p.next_sem_credit_headroom = body.credit_headroom
+            p.next_sem_credit_headroom = min(max(body.credit_headroom, 0), MAX_CREDIT_HEADROOM)
+            if p.next_sem_credit_headroom != body.credit_headroom:
+                rules.append(("CREDIT_HEADROOM", "Credit headroom must be between 0 and 40."))
+                corrections.append(f"{p.next_sem_credit_headroom} credits")
         if body.cgpa is not None:
             p.cgpa, p.cgpa_known = body.cgpa, True
         if body.hours_per_week is not None:
-            p.weekly_hours_available = body.hours_per_week
-        w.store.update_profile(p)
-        w.store.replay(sid)
+            if not isfinite(body.hours_per_week):
+                return blocked_answer("WEEKLY_HOURS", "Weekly study hours must be a finite number from 1 to 40.")
+            p.weekly_hours_available = min(max(body.hours_per_week, MIN_WEEKLY_HOURS), MAX_WEEKLY_HOURS)
+            if p.weekly_hours_available != body.hours_per_week:
+                rules.append(("WEEKLY_HOURS", "Weekly study hours must be between 1 and 40."))
+                corrections.append(f"{p.weekly_hours_available:g} hours per week")
+        raw = w.store.replayed_states(p)
+        states = w.store.project_states(raw)
+        credit_rule = f"CREDIT_CAP_S{p.current_semester}"
+        if rules:
+            nearest = None
+            try:
+                w.buddy.prepare_profile(p, states)
+            except macro.RulesInfeasible as error:
+                if (body.credit_headroom is not None and body.credit_headroom < 0
+                        and credit_rule in error.rules):
+                    if (cap := nearest_headroom(w, p, states)) is not None:
+                        corrections[0] = f"{cap} credits"
+                        nearest = " and ".join(corrections)
+            except (macro.PlanningTimeout, PlanInvalid):
+                pass
+            else:
+                nearest = " and ".join(corrections)
+            return blocked_answer(", ".join(rule for rule, _ in rules),
+                                  " ".join(text for _, text in rules), nearest)
         try:
-            out = w.buddy._replan_macro(sid, triggers.T5, "you added your grades and limits")
-        except RuntimeError as e:  # PlanInvalid, or the planner's "rules alone are infeasible"
-            from prototype.api.engine import infeasible_groups, infeasible_words
-
-            w.store.update_profile(before)
-            w.store.replay(sid)
-            said = infeasible_words(e) or f"That can't be planned ({str(e)[:160]}). Nothing was changed."
-            if offer and body.credit_headroom is not None and any(g.startswith("CREDIT_CAP") for g in infeasible_groups(e)):
-                near = nearest_headroom(w, sid, body)  # PS rubric: say it's not possible and offer the best valid option
-                if near is not None:
-                    said += f" The lowest credit limit that gives a valid plan is {near}; you can set that instead."
-            raise HTTPException(422, said) from None
+            plan, mus = w.buddy.prepare_profile(p, states)
+        except macro.PlanningTimeout as error:
+            return planning_answer(error)
+        except macro.RulesInfeasible as error:
+            near = None
+            if body.credit_headroom is not None and credit_rule in error.rules:
+                near = nearest_headroom(w, p, states)
+            return planning_answer(error, f"{near} credits" if near is not None else None)
+        except PlanInvalid:
+            return blocked_answer("plan_invalid", "The proposed profile plan failed verification.")
+        w.store.update_profile(p)
+        w.store.save_replayed_states(sid, raw)
+        out = w.buddy._finish(sid, plan, triggers.T5, "you added your grades and limits", None, {}, mus)
         return {**out, "delta": out["delta"].model_dump() if hasattr(out.get("delta"), "model_dump") else out.get("delta")}
 
 
-def nearest_headroom(w: World, sid: str, body: ProfileUpdate) -> int | None:
-    """The smallest credit limit above the one asked for that still has a valid plan, with the rest of the update as
-    sent. Tried on a copy of the student (never the student), by halving, since more credits never make fewer plans
-    possible. None if even the most the form allows has no plan."""
-    lo, hi = int(body.credit_headroom) + 1, 40
-    cid = w.copy(sid, "cap")
-    try:
-        def fits(h: int) -> bool:
-            try:
-                profile_update(w, cid, body.model_copy(update={"credit_headroom": h}), offer=False)
-                return True
-            except HTTPException:
-                return False
+def nearest_headroom(w: World, profile: StudentProfile, states: dict) -> int | None:
+    """Find the first higher cap with an independently verified plan for the proposed profile."""
+    def fits(cap: int) -> bool:
+        proposed = profile.model_copy(update={"next_sem_credit_headroom": cap})
+        try:
+            w.buddy.prepare_profile(proposed, states)
+        except macro.RulesInfeasible:
+            return False
+        return True
 
-        if not fits(hi):
+    low, high = profile.next_sem_credit_headroom + 1, MAX_CREDIT_HEADROOM
+    try:
+        if low > high or not fits(high):
             return None
-        while lo < hi:
-            mid = (lo + hi) // 2
+        while low < high:
+            mid = (low + high) // 2
             if fits(mid):
-                hi = mid
+                high = mid
             else:
-                lo = mid + 1
-        return hi
-    finally:
-        w.drop(cid)
+                low = mid + 1
+    except (macro.PlanningTimeout, PlanInvalid):
+        return None
+    return low
 
 
 # ---------------- Part 4 §4.4: the guide beside the form ----------------
