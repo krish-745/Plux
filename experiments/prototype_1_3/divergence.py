@@ -35,7 +35,7 @@ def key(goal_id: str, topic: str) -> str:
 
 
 def gap_closed(s: SkillKTState) -> bool:
-    return s.proficiency_demonstrated or s.predicted_mean >= GAP_TARGET
+    return s.proficiency_demonstrated or (s.assessments_taken > 0 and s.predicted_mean >= GAP_TARGET)
 
 
 def settle(decisions: dict[str, str], goal: Goal, states: dict[str, SkillKTState]) -> dict[str, str]:

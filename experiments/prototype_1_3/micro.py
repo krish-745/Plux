@@ -28,8 +28,13 @@ BRIDGE_MINUTES = 15  # a full check: three quick items
 
 
 def r_orig(s: SkillKTState) -> float:
-    """A topic's current level for RA4KT: the 25th-percentile bound, so an unassessed prior is not 'mastered'."""
+    """A topic's current level estimate for RA4KT: the 25th-percentile bound."""
     return s.lcb_25
+
+
+def _needs_remediation(s: SkillKTState) -> bool:
+    """Keep an unassessed prerequisite eligible even when its starting estimate is high."""
+    return not s.proficiency_demonstrated and (s.assessments_taken == 0 or r_orig(s) < MASK_BELOW)
 
 
 # ---- remediation path ----
@@ -37,7 +42,7 @@ def r_orig(s: SkillKTState) -> float:
 
 def baseline_path(target: str, kg: KnowledgeGraph, states: dict[str, SkillKTState]) -> list[str]:
     """Every unmastered ancestor, foundations first, then the target."""
-    weak = [k for k in kg.prereqs(target) if not states[k].proficiency_demonstrated and r_orig(states[k]) < MASK_BELOW]
+    weak = [k for k in kg.prereqs(target) if _needs_remediation(states[k])]
     return weak + [target]
 
 
@@ -52,7 +57,7 @@ def ra4kt_select(
     hist = kg.prereqs(target)
     T = max(1, len(hist))
     ro = {k: r_orig(states[k]) for k in hist}
-    mask = {k: (ro[k] < MASK_BELOW and not states[k].proficiency_demonstrated) for k in hist}
+    mask = {k: _needs_remediation(states[k]) for k in hist}
     w = {k: math.exp(-gamma_d * kg.distance(k, target)) for k in hist}
     base = logit(states[target].p_mastery)
     r = {k: (0.5 if mask[k] else ro[k]) for k in hist}
