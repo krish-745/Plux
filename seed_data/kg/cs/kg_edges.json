@@ -50093,5 +50093,8 @@
 {"src":"note_course_security_access_controls","dst":"secure_programming","type":"covers","w":0.25},
 {"src":"note_course_security_access_controls","dst":"cia_triad","type":"covers","w":0.2},
 {"src":"note_course_ml_linear_regression","dst":"linear_regression_gradient_descent","type":"covers","w":0.4},
-{"src":"note_course_security_access_controls","dst":"risk_analysis","type":"covers","w":0.2}
+{"src":"note_course_security_access_controls","dst":"risk_analysis","type":"covers","w":0.2},
+{"src":"note_course_compiler_shift_reduce_parsing","dst":"shift_reduce","type":"covers","w":0.7},
+{"src":"note_course_compiler_shift_reduce_parsing","dst":"parser_conflicts","type":"covers","w":0.3},
+{"src":"note_course_ml_validation_polynomial_models","dst":"nonlinear_regression","type":"covers","w":1.0}
 ]

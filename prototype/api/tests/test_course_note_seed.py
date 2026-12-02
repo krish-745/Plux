@@ -1,20 +1,22 @@
 import psycopg
+import pytest
 
 from kg import course_notes, load_pg
 from prototype.api import retrieve, sources
 from prototype.api.config import get_p1_settings
 
 
-def test_supplied_course_notes_are_loaded_and_cited(client):
-    assert course_notes.synchronize(course_notes.SEED, check=True) == 0
-    rows = course_notes.course_rows(course_notes.SEED)
+@pytest.mark.parametrize("graph, expected_count", [("cs", 36), ("me", 3), ("econ", 4)])
+def test_supplied_course_notes_are_loaded_and_cited(client, graph, expected_count):
+    seed = course_notes.SEED.parent / graph
+    assert course_notes.synchronize(seed, check=True, graph=graph) == 0
+    rows = course_notes.course_rows(seed, graph=graph)
     notes = rows["kg_notes"]
     documents = {doc["sha256"]: doc["course_code"] for doc in rows["documents"]}
-    assert len(notes) == 34
-    assert len([note for note in notes if note["id"].startswith("note_course_")]) == 14
+    assert len(notes) == expected_count
     skill = {edge["src"]: edge["dst"] for edge in rows["kg_edges"]}
     for note in notes:
-        result = retrieve.skill_materials("cs", skill[note["id"]], notes=100, text_chars=160)
+        result = retrieve.skill_materials(graph, skill[note["id"]], notes=100, text_chars=160)
         loaded = next(r for r in result["notes"] if r["id"] == note["id"])
         citation = loaded["sources"][0]
         assert loaded["text"]
@@ -23,15 +25,16 @@ def test_supplied_course_notes_are_loaded_and_cited(client):
         assert citation["label"] == "Project learning note" and not citation["pages"]
 
 
-def test_append_course_notes_to_old_graph_without_overwriting_existing_notes(client):
-    notes = course_notes.course_rows(course_notes.SEED)["kg_notes"]
+@pytest.mark.parametrize("graph", course_notes.COURSE_GRAPHS)
+def test_append_course_notes_to_old_graph_without_overwriting_existing_notes(client, graph):
+    notes = course_notes.course_rows(course_notes.SEED.parent / graph, graph=graph)["kg_notes"]
     old_id, *missing_ids = (row["id"] for row in notes)
     with psycopg.connect(get_p1_settings().database_url) as conn:
         try:
             conn.execute("UPDATE kg_notes SET note_text = %s WHERE id = %s", ("edited copy", old_id))
             conn.execute("DELETE FROM kg_nodes WHERE id = ANY(%s)", (missing_ids,))
-            assert load_pg.load_new_course_notes(conn) == len(missing_ids)
-            assert load_pg.load_new_course_notes(conn) == 0
+            assert load_pg.load_new_course_notes(conn, graph=graph) == len(missing_ids)
+            assert load_pg.load_new_course_notes(conn, graph=graph) == 0
             row = conn.execute("SELECT note_text FROM kg_notes WHERE id = %s", (old_id,)).fetchone()
             assert row == ("edited copy",)
         finally:
