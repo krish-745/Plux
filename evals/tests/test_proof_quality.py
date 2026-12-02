@@ -2,7 +2,39 @@ from types import SimpleNamespace
 
 import pytest
 
-from evals.proof_quality import FirstProofs, _verdict, summarize
+from evals.proof_quality import HALF_REPEAT_ARM, FirstProofs, _verdict, summarize
+
+
+def test_repeat_weight_applies_only_to_eligible_previously_answered_canonical_items():
+    from evals.proof_quality import HalfRepeatProofs
+    from experiments.prototype_1 import settings
+
+    observed = []
+
+    def apply(previous, event, calib):
+        observed.append((previous, settings.ELO_K))
+        return SimpleNamespace(proficiency_demonstrated=False)
+
+    initial = SimpleNamespace(proficiency_demonstrated=False)
+    store = SimpleNamespace(_apply=apply, calib=None)
+    candidate = HalfRepeatProofs(store)
+    normal = settings.ELO_K
+
+    for item, topic, eligible in (
+        ("quiz_q__topic1", "topic1", True),
+        ("ex_q__topic2", "topic2", True),
+        ("quiz_q__topic1", "topic1", False),
+        ("quiz_other__topic1", "topic1", True),
+    ):
+        # An unseen=False flag can also mean the learner has seen a hint.
+        proof = SimpleNamespace(eligible=eligible, unseen=False)
+        event = SimpleNamespace(item_id=item, node_id=topic, proof=proof)
+        candidate.record(event, initial, truth=0.8, checks=1)
+
+    assert [weight for _, weight in observed] == [normal, normal / 2, normal, normal]
+    assert observed[2][0] is not initial
+    assert settings.ELO_K == normal
+    assert candidate.result()["weighted_repeats"] == 1
 
 
 def test_first_proof_counts_once_at_the_transition():
@@ -44,6 +76,97 @@ def test_summary_preserves_zero_denominators_and_rejects_duplicate_rows():
     assert not report["complete_development_protocol"]
     with pytest.raises(ValueError, match="Duplicate replay"):
         summarize([row, row])
+
+
+@pytest.fixture
+def seed_zero_paired_rows(monkeypatch):
+    profiles = [(f"profile-{index}", None) for index in range(132)]
+    monkeypatch.setattr("evals.proof_quality.discover_dev_students", lambda: profiles)
+    return [
+        {
+            "student": student, "simulator": simulator, "seed": 0, "weeks": 8,
+            "compare_repeat_weight": True,
+            "arms": {
+                "c": {"proofs": 2, "false_proofs": 1, "checks_on_proven_topics": 6},
+                HALF_REPEAT_ARM: {"proofs": 1, "false_proofs": 0, "checks_on_proven_topics": 4},
+            },
+        }
+        for student, _ in profiles
+        for simulator in ("sim1", "sim1b")
+    ]
+
+
+def test_paired_seed_zero_coverage_is_separate_from_three_seed_protocol(seed_zero_paired_rows):
+    report = summarize(seed_zero_paired_rows)
+    assert report["observed_seed_zero_pairs"] == 264
+    assert report["complete_seed_zero_paired_coverage"]
+    assert not report["complete_development_protocol"]
+    assert "development_accuracy_verdict" not in report
+
+
+def test_paired_seed_zero_coverage_requires_both_simulators_for_every_profile(seed_zero_paired_rows):
+    report = summarize(seed_zero_paired_rows[:-1])
+    assert report["observed_profiles"] == 132
+    assert report["observed_seed_zero_pairs"] == 263
+    assert not report["complete_seed_zero_paired_coverage"]
+
+    replacement = {**seed_zero_paired_rows[-1], "student": "outside-development"}
+    report = summarize([*seed_zero_paired_rows[:-1], replacement])
+    assert report["observed_seed_zero_pairs"] == 264
+    assert not report["complete_seed_zero_paired_coverage"]
+
+
+def test_paired_seed_zero_coverage_requires_eight_weeks(seed_zero_paired_rows):
+    report = summarize([{**row, "weeks": 7} for row in seed_zero_paired_rows])
+    assert report["observed_seed_zero_pairs"] == 264
+    assert not report["complete_seed_zero_paired_coverage"]
+
+
+@pytest.mark.parametrize("missing_arm", ["c", HALF_REPEAT_ARM])
+def test_non_blocked_paired_row_requires_both_arms(seed_zero_paired_rows, missing_arm):
+    row = seed_zero_paired_rows[0]
+    row["arms"].pop(missing_arm)
+    with pytest.raises(ValueError, match=rf"Paired replay .*profile-0.*missing arm scores: {missing_arm}$"):
+        summarize(seed_zero_paired_rows)
+
+
+@pytest.mark.parametrize("with_scores", [False, True])
+def test_blocked_paired_row_counts_for_coverage_and_is_excluded_from_proofs(seed_zero_paired_rows, with_scores):
+    row = seed_zero_paired_rows[0]
+    row["blocked"] = "planning timed out"
+    if not with_scores:
+        row.pop("arms")
+
+    report = summarize(seed_zero_paired_rows)
+    assert report["complete_seed_zero_paired_coverage"]
+    assert report["observed_seed_zero_pairs"] == 264
+    for metrics in (report["groups"], report["pooled_by_simulator"]):
+        current, candidate = [arm for arm in metrics if arm["simulator"] == "sim1"]
+        for arm in (current, candidate):
+            assert (arm["replays"], arm["blocked"], arm["scored_replays"]) == (132, 1, 131)
+        assert (current["proofs"], current["false_proofs"], current["genuine_proofs"]) == (262, 131, 131)
+        assert (candidate["proofs"], candidate["false_proofs"], candidate["genuine_proofs"]) == (131, 0, 131)
+        assert (current["checks_per_proof"], candidate["checks_per_proof"]) == (3, 4)
+
+
+def test_legacy_release_verdict_requires_all_792_rows(seed_zero_paired_rows):
+    rows = [
+        {
+            "student": row["student"], "simulator": row["simulator"], "seed": seed, "weeks": row["weeks"],
+            "arms": {arm: {"proofs": 1} for arm in ("c", "d")},
+        }
+        for seed in (0, 1, 2)
+        for row in seed_zero_paired_rows
+    ]
+    assert len(rows) == 792
+    report = summarize(rows)
+    assert report["complete_development_protocol"]
+    assert report["development_accuracy_verdict"] == "pass"
+    assert "complete_seed_zero_paired_coverage" not in report
+
+    report = summarize(rows[:-1])
+    assert not report["complete_development_protocol"]
+    assert report["development_accuracy_verdict"] == "incomplete"
 
 
 def test_development_verdict_uses_strict_live_bar_and_excludes_undefined_rates():
