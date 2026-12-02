@@ -103,6 +103,29 @@ CREATE TABLE IF NOT EXISTS p1_flags (
 );
 """
 
+COURSE_SCHEMA = """
+CREATE TABLE IF NOT EXISTS p1_unmapped_topics (
+  topic_id     text PRIMARY KEY,
+  graph        text NOT NULL,
+  course_id    text NOT NULL,
+  mapping_state text NOT NULL DEFAULT 'unmapped' CHECK (mapping_state = 'unmapped'),
+  reason       text NOT NULL,
+  review_state text NOT NULL DEFAULT 'pending' CHECK (review_state IN ('pending', 'reviewed')),
+  change_id    bigint NOT NULL REFERENCES p1_course_changes(id),
+  updated_at   timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE p1_unmapped_topics ADD COLUMN IF NOT EXISTS mapping_state text NOT NULL DEFAULT 'unmapped'
+  CHECK (mapping_state = 'unmapped');
+CREATE TABLE IF NOT EXISTS p1_course_availability (
+  course_id   text PRIMARY KEY,
+  graph       text NOT NULL,
+  available   boolean NOT NULL,
+  snapshot    jsonb NOT NULL,
+  change_id   bigint REFERENCES p1_course_changes(id),
+  updated_at  timestamptz NOT NULL DEFAULT now()
+);
+"""
+
 P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags", "p1_shown", "p1_onboarding", "p1_events",
              "p1_sessions", "p1_change_feedback", "p1_flag_events", "p1_outside", "p1_outside_checks",
              "p1_sim_batches", "p1_week_log", "p1_quant_mock", "p1_gate_mock",  # 2.5 live sim, codex outside + mocks
@@ -153,6 +176,7 @@ def migrate() -> None:
         conn.execute(retrieve.SCHEMA)  # A3: S3's foreign-key indexes (IF NOT EXISTS), for tech-1 to lift
         from prototype.api import course_changes  # 6.5: the course-data change log (kept on lab reset)
         conn.execute(course_changes.SCHEMA)
+        conn.execute(COURSE_SCHEMA)  # course mapping and availability survive lab reset with the change log
         from prototype.api import degraded  # 6.4 audit leaks: p1_degraded
 
         conn.execute(degraded.SCHEMA)

@@ -101,6 +101,8 @@ async def lifespan(app: FastAPI):
     admin_edit.sync(world(), force=True)  # C1: re-apply retired questions and pick up Adminer edits made while down
     threading.Thread(target=preflight, daemon=True).start()  # the status page shows it; nothing waits on it
     threading.Thread(target=retrieve.embed_on_start, daemon=True).start()  # vectors seed + missing rows; search is word-only until then
+    from prototype.api import course_map
+    threading.Thread(target=course_map.warm, daemon=True).start()  # skill-name vectors, so the first course preview is not slow
     for line in config.warn_retired():
         log.warning(line)
     from prototype.api import memory_store, vectors

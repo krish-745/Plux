@@ -123,16 +123,38 @@ function show(out, applied) {
         (m.skills.length ? m.skills.map((k) => `<span class="chip">${esc(k.name)} · ${k.w}</span>`).join("") : '<span class="warn">no skill matched</span>') +
         "</td></tr>").join("") + "</table>";
   }
+  if (out.mapping && out.mapping.length) {
+    h += '<h2>Topic-to-skill mapping</h2><p style="color:var(--muted);margin:0 0 8px">Links are chosen and applied automatically (nobody confirms them).</p>' +
+      "<table><tr><th>Course</th><th>Topic</th><th>Skills</th><th>How</th></tr>" +
+      out.mapping.map((m) => {
+        const skills = (m.skills || []).length ? m.skills.map((k) => `<span class="chip">${esc(k)}</span>`).join("") : '<span class="warn">unmapped</span>';
+        const how = m.how === "unmapped"
+          ? `<span class="warn">not linked to any skill yet</span>${m.why ? `<br><small>${esc(m.why)}</small>` : ""}${applied ? `<br><button type="button" class="review-unmapped" data-topic="${esc(m.topic)}">Mark reviewed</button>` : ""}`
+          : `${esc(m.how || "")}${m.why ? `<br><small>${esc(m.why)}</small>` : ""}`;
+        return `<tr><td>${esc(m.course)}</td><td>${esc(m.topic)}</td><td>${skills}</td><td>${how}</td></tr>`;
+      }).join("") + "</table>";
+  }
+  if (out.goal_fit && out.goal_fit.length) {
+    h += "<h2>Goals that need this course's skills</h2><table><tr><th>Course</th><th>Skills</th><th>Goals</th></tr>" +
+      out.goal_fit.map((g) => `<tr><td>${esc(g.course)}</td><td>${g.skills}</td><td>` +
+        (g.goals.length ? g.goals.map((x) => `<span class="chip">${esc(x.goal)} · ${x.skills} skills</span>`).join("") : '<span class="warn">fits no goal</span>') +
+        "</td></tr>").join("") + "</table>";
+  }
   h += `<h2>Warnings</h2>${list(out.warnings, "warn")}`;
   if (out.follow_up) h += `<h2>Follow-ups</h2><pre>${esc(JSON.stringify(out.follow_up, null, 2))}</pre>`;
   $("result").innerHTML = h;
+  $("result").querySelectorAll(".review-unmapped").forEach((button) => button.addEventListener("click", async () => {
+    const r = await call(`/unmapped/${encodeURIComponent(button.dataset.topic)}/review`, { method: "POST" });
+    if (r.ok) button.replaceWith(document.createTextNode("reviewed"));
+    else button.insertAdjacentText("afterend", ` ${r.body.detail || "Review failed."}`);
+  }));
 }
 
 async function run(kind) {
   let cs;
   try { cs = JSON.parse($("cs").value); } catch (e) { $("state").textContent = "That isn't valid JSON: " + e.message; $("state").className = "status bad"; return; }
   if (kind === "apply" && !confirm("Apply this change set? It is written to the catalogue and logged (you can revert it).")) return;
-  $("state").textContent = kind === "apply" ? "Applying…" : "Checking…"; $("state").className = "status";
+  $("state").textContent = kind === "apply" ? "Applying…" : "Checking… (a new course is mapped to skills by the model: up to a minute)"; $("state").className = "status";
   $("preview").disabled = $("apply").disabled = true;
   const r = await call("/" + kind, { method: "POST", body: JSON.stringify(cs) });
   $("preview").disabled = $("apply").disabled = false;

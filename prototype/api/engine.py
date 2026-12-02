@@ -382,6 +382,22 @@ class World:
         self.kg = self.buddy.kg
         index_resources(self.kg)  # V8 latency
         db.reset_p1_tables()
+        from prototype.api import course_changes
+
+        replayed = course_changes.replay(follow_up=False)
+        if replayed["failed"]:
+            raise RuntimeError(f"course changes could not be replayed: {replayed['failed']}")
+        if replayed["replayed"]:
+            settings = get_p1_settings()
+            self.kg, self.c2l = pg_graph.make_world() if settings.kg_from_pg else make_world()
+            self.buddy.kg = self.store.kg = self.kg
+            index_resources(self.kg)
+            with db.cursor() as cur:
+                cur.execute("SELECT DISTINCT graph FROM p1_course_changes WHERE id = ANY(%s) ORDER BY graph",
+                            (replayed["replayed"],))
+                for row in cur.fetchall():
+                    course_changes.after_change(row["graph"], planner=False, sids=[],
+                                                reason="the catalogue was reset and its changes replayed")
         self._event_id = 0
         for sid in self.seed_ids:
             self.set_clock(sid, 0.0)
