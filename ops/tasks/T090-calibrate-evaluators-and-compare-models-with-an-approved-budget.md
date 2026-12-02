@@ -7,7 +7,7 @@ stream: 2
 feeds: []
 assigned_by: product-lead
 links: [R-171, R-172, R-173, T055]
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 # T090: Calibrate evaluators and compare models with an approved budget
 
@@ -30,3 +30,5 @@ Prep built, before the agent and with zero spend. Branch `wbs/2.8-t090-judge-com
 **Needs the tech lead:** a yes or no on the spend cap in `evals/compare/BUDGET_REQUEST.md`. It asks for $8 for 11 cells (Sol/high kept for red-team use only), or $12 for all 12. These are estimates; no live token numbers exist yet.
 **Waits on:** the real agent, real model ids (luna, terra and sol are placeholders), wiring the live provider through T008, and 50 human labels (the product lead signs off the labelling protocol).
 Caveat: the last fixes were checked by tests only. The Codex reviewer had hit its limit.
+
+**Review closed (tech-pm, 2026-12-02):** I read the last fixes (`0c8f944f`, `60b51ba0`, `9754747e`) myself in place of the Codex pass: 0 bugs, 49 tests pass. Note: one model label that no human used makes the gate UNAVAILABLE even at 59 of 60 agreement. That follows the spec ("mismatched label sets"). If the label set grows past two classes, a fixed label list in `labels.schema.json` would be the better check. That's the tech lead's call, and nothing waits on it.
