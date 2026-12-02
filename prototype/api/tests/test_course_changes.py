@@ -342,7 +342,10 @@ def test_material_replays_after_a_reload(client):
     assert _one("SELECT 1 AS x FROM documents WHERE bucket = 'admin_change'") is None
 
 
-def test_lab_reset_keeps_the_change_log(client):
-    from prototype.api import db as d
-
-    assert "p1_course_changes" not in d.P1_TABLES
+def test_reset_undoes_changes_and_empties_the_log(client):
+    """DECISIONS Reset-1 (replaces F10): a reset undoes every applied change set and empties the log."""
+    out = client.post(API + "/apply", json=_examples(client)["2-add-skill-and-prerequisite"]).json()
+    r = client.post("/api/admin/reset").json()
+    assert out["id"] in r["course_changes_undone"]
+    assert _one("SELECT count(*) AS n FROM p1_course_changes")["n"] == 0
+    assert _one("SELECT 1 AS x FROM kg_nodes WHERE id = ANY(%s)", (out["created"],)) is None

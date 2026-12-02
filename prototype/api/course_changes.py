@@ -18,7 +18,7 @@ Design: docs/architecture/course-data-pipeline/README.md. In short:
   rows added or changed, search rows whose text changed (their vectors go stale), students who would be re-planned,
   how material was cut and tagged, and warnings (a new skill with no questions can never be proven).
 - Apply commits, writes one p1_course_changes row with the ops and an undo list, then runs the follow-ups.
-  p1_course_changes is not in db.P1_TABLES: a lab reset (student data) keeps the catalogue's change log.
+  The judge reset (DECISIONS Reset-1) undoes every applied set and empties the log (undo_all); replay is its own action.
 - `kg/build.py --load --reset` empties the kg_* tables and throws away runtime changes. `replay()` applies every applied
   change set again, in order, skipping the ones already present. `export()` writes the log as change-set files that the
   graph owner folds into kg/<folder>/courses/*.json (the JSON stays the reviewed source of truth).
@@ -837,6 +837,42 @@ def _safe_after(*args) -> dict:
                          "Restart the server, or run the follow-ups again with POST /replay."}
 
 
+def _undo(conn, steps: list) -> None:
+    """Run one change set's undo list backwards, on the caller's transaction (funda.api_edit already set)."""
+    for step in reversed(steps):
+        kind = step[0]
+        if kind == "delete_node":
+            conn.execute("DELETE FROM kg_nodes WHERE id = %s", (step[1],))
+        elif kind == "delete_edge":
+            conn.execute("DELETE FROM kg_edges WHERE src = %s AND dst = %s AND type = %s", tuple(step[1:4]))
+        elif kind == "add_edge":
+            conn.execute("INSERT INTO kg_edges (src, dst, type, w) VALUES (%s, %s, %s, %s) ON CONFLICT DO NOTHING",
+                         tuple(step[1:5]))
+        elif kind == "restore":
+            _, table, rid, before = step
+            sets = ", ".join(f"{k} = %s" for k in before)
+            conn.execute(f"UPDATE {table} SET {sets} WHERE id = %s", (*before.values(), rid))
+        elif kind == "restore_weights":
+            for src, w in step[2].items():
+                conn.execute("UPDATE kg_edges SET w = %s WHERE src = %s AND dst = %s AND type = 'part_of'", (w, src, step[1]))
+        elif kind == "delete_document":
+            conn.execute("DELETE FROM documents WHERE id = %s", (step[1],))
+
+
+def undo_all() -> list[int]:
+    """The judge reset (DECISIONS Reset-1, T153): undo every applied change set, newest first, and empty the log, in
+    one transaction, so the log is never cleared while a change is still in the graph. No follow-ups: the reset
+    rebuilds the planner and clears the readers itself. Returns the ids undone."""
+    with _lock, db.connect(autocommit=False) as conn:
+        rows = conn.execute("SELECT id, undo FROM p1_course_changes WHERE status = 'applied' ORDER BY id DESC").fetchall()
+        conn.execute("SELECT set_config('funda.api_edit', 'on', true)")
+        for r in rows:
+            _undo(conn, r["undo"])
+        conn.execute("TRUNCATE p1_course_changes RESTART IDENTITY")
+        conn.commit()
+    return [r["id"] for r in rows]
+
+
 def revert(change_id: int) -> dict:
     """Undo one applied change set. Only the newest applied set in its graph, so undo lists never cross."""
     with _lock, db.connect(autocommit=False) as conn:
@@ -852,24 +888,7 @@ def revert(change_id: int) -> dict:
         conn.execute("SELECT set_config('funda.api_edit', 'on', true)")
         pl = row["summary"].get("planner", {})  # a new course's students still have it in their plan: re-plan them too
         courses = sorted(set(pl.get("courses_changed", [])) | set(pl.get("new_courses", [])))
-        for step in reversed(row["undo"]):
-            kind = step[0]
-            if kind == "delete_node":
-                conn.execute("DELETE FROM kg_nodes WHERE id = %s", (step[1],))
-            elif kind == "delete_edge":
-                conn.execute("DELETE FROM kg_edges WHERE src = %s AND dst = %s AND type = %s", tuple(step[1:4]))
-            elif kind == "add_edge":
-                conn.execute("INSERT INTO kg_edges (src, dst, type, w) VALUES (%s, %s, %s, %s) ON CONFLICT DO NOTHING",
-                             tuple(step[1:5]))
-            elif kind == "restore":
-                _, table, rid, before = step
-                sets = ", ".join(f"{k} = %s" for k in before)
-                conn.execute(f"UPDATE {table} SET {sets} WHERE id = %s", (*before.values(), rid))
-            elif kind == "restore_weights":
-                for src, w in step[2].items():
-                    conn.execute("UPDATE kg_edges SET w = %s WHERE src = %s AND dst = %s AND type = 'part_of'", (w, src, step[1]))
-            elif kind == "delete_document":
-                conn.execute("DELETE FROM documents WHERE id = %s", (step[1],))
+        _undo(conn, row["undo"])
         conn.execute("UPDATE p1_course_changes SET status = 'reverted', reverted_at = now() WHERE id = %s", (change_id,))
         conn.commit()
     sids = _students({"courses_changed": courses})  # read before the planner reloads, while it still knows the course
@@ -937,21 +956,8 @@ def _run_replay(cs: ChangeSet, change_id: int) -> None:
 
 def after_change(graph: str, planner: bool, sids: list[str], reason: str) -> dict:
     """Everything that reads the graph sees the change: caches, the notes index, vectors (a job), the planner."""
-    from prototype.api import admin_edit, rag, retrieve
-
     t0 = time.monotonic()
-    admin_edit._refresh_caches()
-    retrieve._alias_map.cache_clear()
-    retrieve._materials_cached.cache_clear()
-    retrieve.skill_graph.cache_clear()
-    try:  # tech-1's live upload (kb.ingest, wbs/4.1) keeps the skill -> course map in memory until the number of skill
-        # vectors changes; an add_ref, rename or move doesn't change that number, so drop it here
-        from kb.ingest import locate
-        locate._index.clear()
-    except ImportError:
-        pass
-    with db.cursor() as cur:
-        rag.sync_index(cur)  # word search over notes (p1_note_fts) includes new material now
+    refresh_readers()
     queued = jobs.enqueue("kg_reembed", graph)
     out: dict[str, Any] = {"caches": "cleared", "notes_index": "synced", "reembed_job": "queued" if queued else "already queued"}
     if planner:
@@ -961,6 +967,29 @@ def after_change(graph: str, planner: bool, sids: list[str], reason: str) -> dic
             out["replans"] = w.admin_replan([s for s in sids if s in w.student_ids], reason)
     out["seconds"] = round(time.monotonic() - t0, 2)
     return out
+
+
+def refresh_readers() -> None:
+    """Every in-memory reader of kg_* reads again, and word search over notes (p1_note_fts) matches kg_notes."""
+    from prototype.api import admin_edit, claims, kg_read, rag, retrieve
+
+    admin_edit._refresh_caches()
+    kg_read._sources.cache_clear()
+    kg_read.skill_name.cache_clear()
+    retrieve._alias_map.cache_clear()
+    retrieve._materials_cached.cache_clear()
+    retrieve.skill_graph.cache_clear()
+    retrieve.goal_graph.cache_clear()
+    rag._df_cache.clear()
+    claims.reset()
+    try:  # tech-1's live upload (kb.ingest, wbs/4.1) keeps the skill -> course map in memory until the number of skill
+        # vectors changes; an add_ref, rename or move doesn't change that number, so drop it here
+        from kb.ingest import locate
+        locate._index.clear()
+    except ImportError:
+        pass
+    with db.cursor() as cur:
+        rag.sync_index(cur)  # word search over notes (p1_note_fts) includes new material now
 
 
 def reload_planner() -> dict:
