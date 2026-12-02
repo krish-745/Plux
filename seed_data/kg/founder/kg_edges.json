@@ -1175,5 +1175,8 @@
 {"src":"g_numbers_cases_0071","dst":"fnd_impact_vs_effort","type":"tests","w":1},
 {"src":"g_numbers_cases_0072","dst":"fnd_impact_vs_effort","type":"tests","w":1},
 {"src":"g_numbers_cases_0073","dst":"fnd_ltv_cac_ratio","type":"tests","w":1},
-{"src":"g_numbers_cases_0074","dst":"fnd_ltv_cac_ratio","type":"tests","w":1}
+{"src":"g_numbers_cases_0074","dst":"fnd_ltv_cac_ratio","type":"tests","w":1},
+{"src":"g_quick_noncs_c03_fnd_market_segmentation_01","dst":"fnd_market_segmentation","type":"tests","w":1},
+{"src":"g_quick_noncs_c03_fnd_market_segmentation_02","dst":"fnd_market_segmentation","type":"tests","w":1},
+{"src":"g_quick_noncs_c03_fnd_market_segmentation_03","dst":"fnd_market_segmentation","type":"tests","w":1}
 ]

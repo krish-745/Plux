@@ -749,5 +749,8 @@
 {"id":"g_numbers_cases_0072","kind":"question","origin":"internal","graph":"founder"},
 {"id":"g_numbers_cases_0073","kind":"question","origin":"internal","graph":"founder"},
 {"id":"g_numbers_cases_0074","kind":"question","origin":"internal","graph":"founder"},
+{"id":"g_quick_noncs_c03_fnd_market_segmentation_01","kind":"question","origin":"internal","graph":"founder"},
+{"id":"g_quick_noncs_c03_fnd_market_segmentation_02","kind":"question","origin":"internal","graph":"founder"},
+{"id":"g_quick_noncs_c03_fnd_market_segmentation_03","kind":"question","origin":"internal","graph":"founder"},
 {"id":"goal_founder","kind":"goal","origin":null,"graph":"founder"}
 ]

@@ -369,5 +369,8 @@
 {"question_id":"g_numbers_cases_0071","tolerance":0.05,"log_tolerance":null,"distractor_reasons":null,"checked_by":"exact sheet and independent formula or cash-flow simulation","source":null,"signals":null},
 {"question_id":"g_numbers_cases_0072","tolerance":0.05,"log_tolerance":null,"distractor_reasons":null,"checked_by":"exact sheet and independent formula or cash-flow simulation","source":null,"signals":null},
 {"question_id":"g_numbers_cases_0073","tolerance":0.05,"log_tolerance":null,"distractor_reasons":null,"checked_by":"exact sheet and independent formula or cash-flow simulation","source":null,"signals":null},
-{"question_id":"g_numbers_cases_0074","tolerance":null,"log_tolerance":null,"distractor_reasons":["Uses one month of contribution as LTV.","","Inverts the ratio.","Reports LTV without dividing by CAC."],"checked_by":"exact sheet and independent formula or cash-flow simulation","source":null,"signals":null}
+{"question_id":"g_numbers_cases_0074","tolerance":null,"log_tolerance":null,"distractor_reasons":["Uses one month of contribution as LTV.","","Inverts the ratio.","Reports LTV without dividing by CAC."],"checked_by":"exact sheet and independent formula or cash-flow simulation","source":null,"signals":null},
+{"question_id":"g_quick_noncs_c03_fnd_market_segmentation_01","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"parameterized arithmetic with independent model","source":null,"signals":null},
+{"question_id":"g_quick_noncs_c03_fnd_market_segmentation_02","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"parameterized arithmetic with independent model","source":null,"signals":null},
+{"question_id":"g_quick_noncs_c03_fnd_market_segmentation_03","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"parameterized arithmetic with independent model","source":null,"signals":null}
 ]

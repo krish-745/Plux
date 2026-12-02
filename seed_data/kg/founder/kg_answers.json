@@ -369,5 +369,8 @@
 {"question_id":"g_numbers_cases_0071","options":null,"answer":"100.0","solution":"Intermediate values are shown to 4 decimal places; calculations use unrounded values. net impact = 100.0."},
 {"question_id":"g_numbers_cases_0072","options":null,"answer":"6.0","solution":"Intermediate values are shown to 4 decimal places; calculations use unrounded values. first score = 12.0000; second score = 6.0000; difference = 6.0."},
 {"question_id":"g_numbers_cases_0073","options":null,"answer":"12.0","solution":"Intermediate values are shown to 4 decimal places; calculations use unrounded values. ratio = 12.0."},
-{"question_id":"g_numbers_cases_0074","options":["1.0","10.0","0.1","500.0"],"answer":"B","solution":"Intermediate values are shown to 4 decimal places; calculations use unrounded values. LTV = 500.0000; ratio = 10.0."}
+{"question_id":"g_numbers_cases_0074","options":["1.0","10.0","0.1","500.0"],"answer":"B","solution":"Intermediate values are shown to 4 decimal places; calculations use unrounded values. LTV = 500.0000; ratio = 10.0."},
+{"question_id":"g_quick_noncs_c03_fnd_market_segmentation_01","options":null,"answer":"64","solution":"By inclusion–exclusion, the union has 46+38−20=64. The result is 64."},
+{"question_id":"g_quick_noncs_c03_fnd_market_segmentation_02","options":null,"answer":"79","solution":"By inclusion–exclusion, the union has 55+42−18=79. The result is 79."},
+{"question_id":"g_quick_noncs_c03_fnd_market_segmentation_03","options":null,"answer":"89","solution":"The union has 72+64−25=111; the requested count is 200−111=89. The result is 89."}
 ]
