@@ -71,8 +71,8 @@ Commits, oldest first: `8ec190c0` tech-2's engine port, `5e42809e` start_check, 
 ## What's left, in order
 
 Update (2026-12-02, later): `wbs/3.1-llm-v2-b` and `wbs/3.1-engine-t2` are **merged** into `wbs/3.1-kb-ingest`
-(merge commit `8d89c4f1`, no conflicts). The merged branch was tested in a throwaway worktree,
-`.claude/worktrees/merge-check` (detached at `8d89c4f1`; delete it with `git worktree remove` when done).
+(merge commit `8d89c4f1`, no conflicts). Tested at `8d89c4f1`: app suite 1,011 passed, 2 skipped (prototype 2,
+the default); engine suite 269 passed; `tsc --noEmit` clean.
 
 1. **Register the six missing tools in `tools.py`** (Claude-A, task sent to its tab): the five in
    `prototype/api/v2tools/` (see its `TODO.md`, "For every tool") and `start_check` from `prototype/api/checks.py`
