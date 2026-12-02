@@ -67,6 +67,37 @@ def test_uncertainty_grows_back_after_a_gap():
     assert far.elo_var > near.elo_var
 
 
+def test_elo_var_survives_save_and_reload():
+    """FP-3: topic state is stored as JSON (student_skill_state.state_json); the uncertainty must round-trip."""
+    from experiments.prototype_1_3.schemas import SkillKTState
+
+    s = _feed([1.0] * 4)
+    assert s.elo_var < settings.CONF_PRIOR_VAR
+    back = SkillKTState.model_validate_json(s.model_dump_json())
+    assert back.elo_var == s.elo_var and back.elo_theta == s.elo_theta
+
+
+def test_old_rows_without_elo_var_start_at_the_prior(monkeypatch):
+    """FP-3: a row saved before elo_var existed loads at CONF_PRIOR_VAR (read from settings, not copied)."""
+    import json
+
+    from experiments.prototype_1_3.schemas import SkillKTState
+
+    old = json.loads(kt.init_skill("t", Calibration()).model_dump_json())
+    del old["elo_var"]
+    monkeypatch.setattr(settings, "CONF_PRIOR_VAR", 3.0)
+    assert SkillKTState.model_validate_json(json.dumps(old)).elo_var == 3.0
+    assert kt.init_skill("t", Calibration()).elo_var == 3.0
+
+
+def test_a_fresh_start_equals_a_replay_from_the_log():
+    """FP-4 (Reset-1): the state is rebuilt from the log on a prior, so a reset and a re-run give equal values."""
+    a, b = _feed([1.0, 0.0, 1.0, 1.0]), _feed([1.0, 0.0, 1.0, 1.0])
+    assert a.model_dump() == b.model_dump()
+    assert a.elo_var != settings.CONF_PRIOR_VAR
+    assert kt.init_skill("t", Calibration()).elo_var == settings.CONF_PRIOR_VAR
+
+
 def test_middle_setting_is_pinned():
     """Proof-3 (3 Dec): the middle setting, chosen on simulated students only."""
     assert settings.CONF_Z == 1.28
