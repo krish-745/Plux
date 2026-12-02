@@ -271,6 +271,9 @@ class Inputs:
     message: str = ""
     mode: str = "main"  # main | aside
     instruction: str = ""
+    session_goal: str = ""  # 3b: code proposes, model adjusts, code checks (session_goal.py, B-2d.6)
+    recalled: list[dict] = field(default_factory=list)  # 6: past chat, when the message refers back (B-2d.4)
+    extra: dict = field(default_factory=dict)  # 7: extra context by question type (B-2d.4)
 
 
 def _render_s3(lines: list[str], notes: list[str]) -> tuple[str, str]:
@@ -318,9 +321,12 @@ def build(inp: Inputs, *, target: int, ratio: float = 1.0, min_level: int = 0) -
     memory_lines = list(inp.memory_lines)
     sec["S3_index"] = _fit_lines(memory_lines, CAPS["S3_index"], ratio)
     sec["S3_notes"] = _cut_to(_render_s3([], inp.session_notes)[1], CAPS["S3_notes"], ratio)
+    sec["S3b"] = _cut_to(inp.session_goal, 60, ratio)
     sec["S4"] = _cut_to(("Summary of earlier messages:\n" + inp.summary) if inp.summary else "", CAPS["S4"], ratio)
+    recalled = list(inp.recalled)
+    extra = dict(inp.extra)
 
-    keep = recent_window(inp.turns, s.recent_tokens, s.recent_min_turns)
+    keep =recent_window(inp.turns, s.recent_tokens, s.recent_min_turns)
     window = inp.turns[len(inp.turns) - keep:] if keep else []
     gap = inp.turns[: len(inp.turns) - keep]
     gap_lines = [digest_line(t) for t in gap]
@@ -348,6 +354,10 @@ def build(inp: Inputs, *, target: int, ratio: float = 1.0, min_level: int = 0) -
             v["facts"] = fit_json(inp.facts, pcap, ratio) if pcap > 0 else {}
         if bodies:
             v["memory"] = fit_json(bodies[:3], CAPS["V_memory"], ratio)
+        if recalled:  # 6: what was said in earlier chats, dated, when the student refers back
+            v["recalled_chat"] = fit_json(recalled, RECALL_TOKENS, ratio)
+        if extra:  # 7: by question type (Learn: past misses on the topic)
+            v["extra"] = fit_json(extra, EXTRA_TOKENS, ratio)
         v["student_message"] = message
         if inp.instruction:
             v["instruction"] = inp.instruction
@@ -367,7 +377,7 @@ def build(inp: Inputs, *, target: int, ratio: float = 1.0, min_level: int = 0) -
     gap_on = True
 
     def render() -> tuple[list[dict], dict[str, int]]:
-        system = [(k, sec[k]) for k in ("S0", "S1", "S2", "S3_index", "S3_notes", "S4") if sec[k]]
+        system = [(k, sec[k]) for k in ("S0", "S1", "S2", "S3_index", "S3_notes", "S3b", "S4") if sec[k]]
         msgs: list[dict] = [{"role": "system",
                              "content": [{"type": "text", "text": t, "section": k} for k, t in system]}]
         chat: list[dict] = []
@@ -395,8 +405,8 @@ def build(inp: Inputs, *, target: int, ratio: float = 1.0, min_level: int = 0) -
             passage_cap = max(PASSAGE_FLOOR, min(passage_cap, passage_cap - over))
         elif level == 2:  # session notes go
             sec["S3_notes"] = ""
-        elif level == 3:  # memory bodies go
-            bodies = []
+        elif level == 3:  # memory bodies, recalled chat and extra context go
+            bodies, recalled, extra = [], [], {}
         elif level == 4:  # recent turns down to the floor, then two turns cut short; the gap digests go
             gap_on = False
             if len(window) > H_FLOOR_TURNS:
@@ -624,12 +634,68 @@ def plan_of(w, sid: str) -> dict:
                                  "day": round(float(e.timestamp_days), 1)} for e in reversed(evs)]}
 
 
+RECALL_TOKENS, EXTRA_TOKENS = 500, 300
+REFER_BACK = re.compile(r"\b(earlier|before|last time|last week|yesterday|you said|you told me|we (talked|discussed|"
+                        r"said|decided)|i (said|told you|mentioned)|remember when|pichhli baar|pichli baar|pehle)\b", re.I)
+
+
+def recall(sid: str, thread_id: str | None, message: str, k: int = 4) -> list[dict]:
+    """Block 6: when the message refers back ("earlier", "you said"), the best-matching turns from the student's other
+    chats, dated by the simulated day, oldest first. Redacted (forgotten) turns never come back. [] otherwise."""
+    if not REFER_BACK.search(message or ""):
+        return []
+    q = mem.fts_query(REFER_BACK.sub(" ", message))
+    if not q:
+        return []
+    try:
+        with db.cursor() as cur:
+            cur.execute("SELECT t.id, t.role, t.text, th.last_day FROM p1_turns t JOIN p1_threads th ON th.id=t.thread_id "
+                        "WHERE t.student_id=%s AND t.thread_id IS DISTINCT FROM %s AND NOT t.redacted AND t.kind='main' "
+                        "AND to_tsvector('english', t.text) @@ to_tsquery('english', %s) "
+                        "ORDER BY ts_rank(to_tsvector('english', t.text), to_tsquery('english', %s)) DESC, t.id DESC "
+                        "LIMIT %s", (sid, thread_id, q, q, k))
+            rows = sorted(cur.fetchall(), key=lambda r: r["id"])
+    except Exception:  # noqa: BLE001 - recall is a nicety; the turn goes on without it
+        return []
+    return [{"day": f"day {int(r['last_day'])}" if r["last_day"] is not None else None,
+             "who": "you" if r["role"] == "student" else "Professor", "text": " ".join((r["text"] or "").split())[:300]}
+            for r in rows]
+
+
+LEARN_INTENTS = ("explain_topic", "side_question")
+
+
+def extra_for(w, sid: str, facts: dict | None, page: dict | None) -> dict:
+    """Block 7, by question type. Learn (an explanation or a practice doubt): the student's last misses on the topic,
+    so the explanation can aim at them (day, question id and attempts, never an answer). {} for other types."""
+    f = facts or {}
+    if f.get("intent") not in LEARN_INTENTS and (page or {}).get("screen") != "practise":
+        return {}
+    topic = (f.get("topic") or {}).get("id") if isinstance(f.get("topic"), dict) else None
+    topic = topic or (page or {}).get("topic")
+    if not topic:
+        return {}
+    try:
+        evs = [e for e in w.store.events(sid) if e.node_id == topic and (e.raw_score or 0) < 50][-3:]
+    except Exception:  # noqa: BLE001
+        return {}
+    if not evs:
+        return {}
+    return {"past_misses": [{"day": round(e.timestamp_days, 1), "question": e.item_id, "attempts": e.attempts}
+                            for e in evs]}
+
+
 def gather(w, thread: dict, *, message: str, page: dict | None = None, mode: str = "main",
            facts: dict | None = None, passages: list[dict] | None = None, memory_bodies: list[str] | None = None,
            instruction: str = "", focus: dict | None = None) -> Inputs:
+    from prototype.api import session_goal
+
     sid = thread["student_id"]
     fr = frozen_s3(thread)
+    goal = session_goal.ensure(w, thread) if mode == "main" else None
     return Inputs(
+        session_goal=session_goal.render(goal), recalled=recall(sid, thread.get("id"), message),
+        extra=extra_for(w, sid, facts, page),
         tone=tone_of(sid), card=card_of(w, sid), memory_lines=list(fr.get("memory_index") or []),
         session_notes=list(fr.get("session_notes") or []), summary=thread.get("summary") or "",
         turns=unsummarised(thread), plan=plan_of(w, sid), page=page or {}, facts=facts or {},
