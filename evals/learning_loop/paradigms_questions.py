@@ -7,7 +7,10 @@ SOURCE = "Original toy workflows; no real-language classification assumed."
 # its own case form and an explanation tied to the evidence in its contract.
 _CASES = [
     (
-        "A tool translates the whole source into a separate executable before any run. During a run, that executable executes directly without translating source statements.",
+        (
+            "A tool translates the whole source into a separate executable before any run. During a "
+            "run, that executable executes directly without translating source statements."
+        ),
         "How is the source processed?",
         [
             "Pre-execution translation",
@@ -17,7 +20,10 @@ _CASES = [
         ],
         "classify_pre_execution_translation",
         "execution_model",
-        "The contract places translation before any run and says the executable runs directly, so it specifies pre-execution translation.",
+        (
+            "The contract places translation before any run and says the executable runs directly, so"
+            " it specifies pre-execution translation."
+        ),
     ),
     (
         "A runner reads each source statement as the program runs. No translated executable is prepared beforehand.",
@@ -30,10 +36,16 @@ _CASES = [
         ],
         "classify_runtime_interpretation",
         "execution_model",
-        "The runner reads source statements during the run, and the contract says no executable was prepared beforehand; this is runtime interpretation.",
+        (
+            "The runner reads source statements during the run, and the contract says no executable "
+            "was prepared beforehand; this is runtime interpretation."
+        ),
     ),
     (
-        "A build step translates source into intermediate instructions before launch. At runtime, a virtual machine interprets those instructions.",
+        (
+            "A build step translates source into intermediate instructions before launch. At runtime,"
+            " a virtual machine interprets those instructions."
+        ),
         "Which observation follows?",
         [
             "There is pre-execution translation and runtime interpretation, at different stages",
@@ -43,10 +55,17 @@ _CASES = [
         ],
         "distinguish_stages",
         "execution_model",
-        "The contract explicitly places translation before launch and interpretation of the resulting instructions at runtime, so both stages occur.",
+        (
+            "The contract explicitly places translation before launch and interpretation of the "
+            "resulting instructions at runtime, so both stages occur."
+        ),
     ),
     (
-        "Before launch, a translator converts the program source to a different executable form. A runtime helper then loads that form and executes its instructions without reading the original source.",
+        (
+            "Before launch, a translator converts the program source to a different executable form. "
+            "A runtime helper then loads that form and executes its instructions without reading the "
+            "original source."
+        ),
         "Which description is supported?",
         [
             "Pre-execution translation is specified; runtime interpretation of the original source is not",
@@ -56,10 +75,16 @@ _CASES = [
         ],
         "classify_contract_evidence",
         "execution_model",
-        "The source is converted before launch, and the runtime helper reads the converted form rather than the original source.",
+        (
+            "The source is converted before launch, and the runtime helper reads the converted form "
+            "rather than the original source."
+        ),
     ),
     (
-        "Each Account object stores its own balance and exposes deposit(amount), which updates that stored balance. Callers invoke the method on an account.",
+        (
+            "Each Account object stores its own balance and exposes deposit(amount), which updates "
+            "that stored balance. Callers invoke the method on an account."
+        ),
         "Which organization is described?",
         [
             "Data and related behavior are encapsulated in objects",
@@ -69,10 +94,17 @@ _CASES = [
         ],
         "classify_object_encapsulation",
         "programming_style",
-        "Each Account owns its balance and supplies a method that updates it, so the data and related behavior are encapsulated in objects.",
+        (
+            "Each Account owns its balance and supplies a method that updates it, so the data and "
+            "related behavior are encapsulated in objects."
+        ),
     ),
     (
-        "A program stores balances in a table. A standalone add_deposit(table, account_id, amount) procedure receives the table and changes its row; the row has no attached behavior.",
+        (
+            "A program stores balances in a table. A standalone add_deposit(table, account_id, "
+            "amount) procedure receives the table and changes its row; the row has no attached "
+            "behavior."
+        ),
         "Which organization is described?",
         [
             "Procedures operate on data stored separately from those procedures",
@@ -82,10 +114,16 @@ _CASES = [
         ],
         "classify_procedures_over_data",
         "programming_style",
-        "The table holds values while a standalone procedure receives and changes it; the row has no behavior attached, so procedures act on separate data.",
+        (
+            "The table holds values while a standalone procedure receives and changes it; the row has"
+            " no behavior attached, so procedures act on separate data."
+        ),
     ),
     (
-        "A Shipment instance owns its destination and has a route() operation that reads that destination. Other code asks the instance to route itself.",
+        (
+            "A Shipment instance owns its destination and has a route() operation that reads that "
+            "destination. Other code asks the instance to route itself."
+        ),
         "Which organization is described?",
         [
             "An object combines its data with related behavior",
@@ -95,10 +133,16 @@ _CASES = [
         ],
         "classify_object_workflow",
         "programming_style",
-        "The Shipment instance owns the destination and its route operation reads that owned value, which combines data with related behavior.",
+        (
+            "The Shipment instance owns the destination and its route operation reads that owned "
+            "value, which combines data with related behavior."
+        ),
     ),
     (
-        "A collection holds sensor readings. A standalone summarize(readings) procedure receives that collection; the collection contains values only and defines no methods.",
+        (
+            "A collection holds sensor readings. A standalone summarize(readings) procedure receives "
+            "that collection; the collection contains values only and defines no methods."
+        ),
         "Which organization is described?",
         [
             "A procedure acts on separate data",
@@ -108,23 +152,41 @@ _CASES = [
         ],
         "classify_procedure_workflow",
         "programming_style",
-        "The collection contains values only, while a separate summarize procedure receives them; this is a procedure acting on separate data.",
+        (
+            "The collection contains values only, while a separate summarize procedure receives them;"
+            " this is a procedure acting on separate data."
+        ),
     ),
     (
-        "Implementation P translates source into an executable before launch and then runs it directly. Implementation Q reads source statements as it runs. For both, design X has objects that own state and methods; design Y has separate records passed to standalone procedures.",
+        (
+            "Implementation P translates source into an executable before launch and then runs it "
+            "directly. Implementation Q reads source statements as it runs. For both, design X has "
+            "objects that own state and methods; design Y has separate records passed to standalone "
+            "procedures."
+        ),
         "Which two-axis observation is correct?",
         [
-            "P specifies pre-execution translation and Q runtime interpretation; X is object-encapsulated and Y is procedural over separate data",
+            (
+                "P specifies pre-execution translation and Q runtime interpretation; X is object-"
+                "encapsulated and Y is procedural over separate data"
+            ),
             "P is object-oriented and Q is procedural because of their execution implementations",
             "P and Q must have different design styles because their execution methods differ",
             "X is compiled and Y is interpreted because their data organization differs",
         ],
         "separate_execution_and_style_axes",
         "axis_independence",
-        "P and Q are distinguished by when source is processed; X and Y are distinguished by where data and behavior live. The contract states both designs for both implementations.",
+        (
+            "P and Q are distinguished by when source is processed; X and Y are distinguished by "
+            "where data and behavior live. The contract states both designs for both implementations."
+        ),
     ),
     (
-        "The same source has two permitted implementations: one translates it before launch, while another interprets it as it runs. Either implementation can use design O (objects owning state and methods) or design P (separate records passed to procedures).",
+        (
+            "The same source has two permitted implementations: one translates it before launch, "
+            "while another interprets it as it runs. Either implementation can use design O (objects "
+            "owning state and methods) or design P (separate records passed to procedures)."
+        ),
         "What conclusion follows?",
         [
             "Execution implementation and programming style are independent choices in this contract",
@@ -134,10 +196,17 @@ _CASES = [
         ],
         "multiple_implementations_independent_style",
         "axis_independence",
-        "The contract permits two execution implementations and allows either design with either implementation, so the choices are independent.",
+        (
+            "The contract permits two execution implementations and allows either design with either "
+            "implementation, so the choices are independent."
+        ),
     ),
     (
-        "For a training exercise, build choices are translate-before-run or interpret-source-during-run. Design choices are objects owning data and methods or standalone procedures receiving separate data. All four pairings are explicitly allowed.",
+        (
+            "For a training exercise, build choices are translate-before-run or interpret-source-"
+            "during-run. Design choices are objects owning data and methods or standalone procedures "
+            "receiving separate data. All four pairings are explicitly allowed."
+        ),
         "How many pairings are allowed, and what do they show?",
         [
             "Four; the execution choice does not determine the style choice",
@@ -147,10 +216,17 @@ _CASES = [
         ],
         "enumerate_cartesian_pairings",
         "axis_independence",
-        "There are two execution choices and two design choices, and the contract allows all four pairings; neither choice determines the other.",
+        (
+            "There are two execution choices and two design choices, and the contract allows all four"
+            " pairings; neither choice determines the other."
+        ),
     ),
     (
-        "Runner R translates source before launch; runner S interprets source during execution. In either run, the program may use either of these designs: objects owning both fields and operations, or a standalone procedure receiving a separate data record.",
+        (
+            "Runner R translates source before launch; runner S interprets source during execution. "
+            "In either run, the program may use either of these designs: objects owning both fields "
+            "and operations, or a standalone procedure receiving a separate data record."
+        ),
         "Which statement uses only evidence given?",
         [
             "R and S differ on execution; either can use either object or procedural organization",
@@ -160,7 +236,10 @@ _CASES = [
         ],
         "map_evidence_to_two_axes",
         "axis_independence",
-        "The runner descriptions specify source processing, while the design descriptions specify data and behavior organization; either design is allowed for either runner.",
+        (
+            "The runner descriptions specify source processing, while the design descriptions specify"
+            " data and behavior organization; either design is allowed for either runner."
+        ),
     ),
 ]
 

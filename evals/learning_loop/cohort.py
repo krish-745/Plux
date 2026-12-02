@@ -1,4 +1,5 @@
 """Inventory visible development profiles and optionally replay a stratified subset."""
+
 from __future__ import annotations
 
 import argparse
@@ -54,7 +55,7 @@ def _profile_metadata(world, raw: dict, row: dict) -> None:
         row["replay_scope_reason"] = "original goal has no supported mapping"
     elif row["goal_scope"] != "weekly":
         row["replay_scope"] = "out_of_scope"
-        row["replay_scope_reason"] = f'{row["goal_scope"]} route has no weekly goal targets'
+        row["replay_scope_reason"] = f"{row['goal_scope']} route has no weekly goal targets"
     else:
         row["replay_scope"] = "weekly_goal"
 
@@ -62,24 +63,22 @@ def _profile_metadata(world, raw: dict, row: dict) -> None:
 def _course_display(world, raw, plan, profile, names, aliases) -> dict:
     planned = {code for codes in plan["semesters"].values() for code in codes}
     completed = set(profile.completed_courses)
-    raw_codes = {item["code"]: aliases.get(item["code"], item["code"])
-                 for item in raw["courses_completed"]}
+    raw_codes = {item["code"]: aliases.get(item["code"], item["code"]) for item in raw["courses_completed"]}
     return {
         "planned_count": len(planned),
         "completed_count": len(completed),
         "planned_title_fallback": sorted(
-            code for code in planned
-            if not (names.get(code) or {}).get("name")
-            and code in world.kg.courses and world.kg.courses[code].title
+            code
+            for code in planned
+            if not (names.get(code) or {}).get("name") and code in world.kg.courses and world.kg.courses[code].title
         ),
         "planned_code_or_blank": sorted(
-            code for code in planned
+            code
+            for code in planned
             if not (names.get(code) or {}).get("name")
             and (code not in world.kg.courses or not world.kg.courses[code].title)
         ),
-        "completed_code_fallback": sorted(
-            code for code in completed if not (names.get(code) or {}).get("name")
-        ),
+        "completed_code_fallback": sorted(code for code in completed if not (names.get(code) or {}).get("name")),
         "transcript_outside_catalogue": sorted(
             code for code, resolved in raw_codes.items() if resolved not in world.kg.courses
         ),
@@ -97,8 +96,7 @@ def _first_week(week, pool) -> dict:
     offered = defaultdict(set)
     for block in blocks:
         offered[block["micro"]].update(
-            kg_read.question_id(item["id"]) for item in block["items"]
-            if item["activity"] == "quiz_item"
+            kg_read.question_id(item["id"]) for item in block["items"] if item["activity"] == "quiz_item"
         )
     skills = [
         {
@@ -138,17 +136,16 @@ def _counts(rows: list[dict]) -> dict:
         "with_first_week": sum("first_week" in row for row in rows),
         "with_held_skills": sum(row.get("first_week", {}).get("held_skills", 0) > 0 for row in rows),
         "with_shallow_held_on_pool": sum(
-            any(skill["held_skills"] and skill["eligible_pool"] < MINIMUM_POOL
-                for skill in row.get("first_week", {}).get("held_on_and_offered_skills", []))
+            any(
+                skill["held_skills"] and skill["eligible_pool"] < MINIMUM_POOL
+                for skill in row.get("first_week", {}).get("held_on_and_offered_skills", [])
+            )
             for row in rows
         ),
         "with_verifier_errors": sum(bool(row.get("verifier_errors")) for row in rows),
-        "with_budget_overrun": sum(
-            row.get("first_week", {}).get("budget_overrun_minutes", 0) > 0 for row in rows
-        ),
+        "with_budget_overrun": sum(row.get("first_week", {}).get("budget_overrun_minutes", 0) > 0 for row in rows),
         "with_missing_or_fallback_course_display": sum(
-            any(value for value in row.get("course_display", {}).values() if isinstance(value, list))
-            for row in rows
+            any(value for value in row.get("course_display", {}).values() if isinstance(value, list)) for row in rows
         ),
     }
 
@@ -200,7 +197,11 @@ def _intake_profile(world, sid, raw, row, pool, names, aliases) -> None:
     else:
         _, plan = world.latest(sid)
         row["verifier_errors"] = verify(
-            plan, world.profile(sid), world.kg, world.states(sid), world.buddy.rules,
+            plan,
+            world.profile(sid),
+            world.kg,
+            world.states(sid),
+            world.buddy.rules,
         )
     row["stage"] = "snapshot"
     row["first_week"] = _first_week(plan["week"], pool)
@@ -230,8 +231,12 @@ def build_intake(world, *, students: tuple[str, ...] = (), progress: bool = Fals
 
     rows = []
     for index, (sid, path) in enumerate(discovered.items(), start=1):
-        row = {"student": sid, "source": path.relative_to(meta.ROOT).as_posix(),
-               "status": "excluded", "stage": "profile"}
+        row = {
+            "student": sid,
+            "source": path.relative_to(meta.ROOT).as_posix(),
+            "status": "excluded",
+            "stage": "profile",
+        }
         rows.append(row)
         try:
             if path.resolve() != path:
@@ -280,7 +285,10 @@ def build_intake(world, *, students: tuple[str, ...] = (), progress: bool = Fals
         ],
         "minimum_eligible_pool": MINIMUM_POOL,
         "pool_definition": "Distinct stock-replay proof-eligible question IDs per skill.",
-        "exposure_definition": "Offered slots come from the first-week plan; recorded exposures include shown, hinted, answered or held question IDs.",
+        "exposure_definition": (
+            "Offered slots come from the first-week plan; recorded exposures "
+            "include shown, hinted, answered or held question IDs."
+        ),
         "catalogue_coverage": {
             "loaded_programmes": coverage["loaded_programmes"],
             "all": coverage["all"],
@@ -294,8 +302,7 @@ def _stratified_scenarios(world, rows: list[dict], limit: int) -> tuple[list[Sce
     """Spread picks across original programme and goal labels, then fill intersections."""
     queues = defaultdict(deque)
     skipped = defaultdict(list)
-    alternatives = [goal for goal in ("GOAL_SDE", "GOAL_AI")
-                    if goal in world.kg.goals and world.kg.goals[goal].targets]
+    alternatives = [goal for goal in ("GOAL_SDE", "GOAL_AI") if goal in world.kg.goals and world.kg.goals[goal].targets]
     for row in sorted(rows, key=lambda row: row["student"]):
         sid = row["student"]
         if row["status"] != "ok":
@@ -303,16 +310,20 @@ def _stratified_scenarios(world, rows: list[dict], limit: int) -> tuple[list[Sce
         elif row["replay_scope"] != "weekly_goal":
             skipped["out_of_scope"].append(sid)
         else:
-            topics = [skill for skill in row["first_week"]["held_on_and_offered_skills"]
-                      if skill["held_skills"]]
+            topics = [skill for skill in row["first_week"]["held_on_and_offered_skills"] if skill["held_skills"]]
             next_goal = next((goal for goal in alternatives if goal != row["effective_goal"]), None)
             if not topics or next_goal is None:
                 skipped["no_held_prerequisite" if not topics else "no_alternate_weekly_goal"].append(sid)
                 continue
-            topic = min(topics, key=lambda skill: (
-                skill["offered_eligible"] < 2, -len(skill["held_skills"]),
-                -skill["offered_eligible"], skill["skill"],
-            ))
+            topic = min(
+                topics,
+                key=lambda skill: (
+                    skill["offered_eligible"] < 2,
+                    -len(skill["held_skills"]),
+                    -skill["offered_eligible"],
+                    skill["skill"],
+                ),
+            )
             queues[row["original_programme"], row["original_goal"] or "(unknown)"].append(
                 Scenario(sid, topic["skill"], next_goal)
             )
@@ -321,9 +332,14 @@ def _stratified_scenarios(world, rows: list[dict], limit: int) -> tuple[list[Sce
     programme_counts, goal_counts, intersection_counts = Counter(), Counter(), Counter()
     selected = []
     while queues and len(selected) < limit:
-        key = min(queues, key=lambda pair: (
-            intersection_counts[pair], programme_counts[pair[0]] + goal_counts[pair[1]], pair,
-        ))
+        key = min(
+            queues,
+            key=lambda pair: (
+                intersection_counts[pair],
+                programme_counts[pair[0]] + goal_counts[pair[1]],
+                pair,
+            ),
+        )
         selected.append(queues[key].popleft())
         programme_counts[key[0]] += 1
         goal_counts[key[1]] += 1
@@ -342,19 +358,28 @@ def _stratified_scenarios(world, rows: list[dict], limit: int) -> tuple[list[Sce
     }
 
 
-def build_stratified_replay(world, intake: dict, *, limit: int, progress: bool = False) -> dict:
-    if not 1 <= limit <= MAX_REPLAYS:
+def build_stratified_replay(
+    world,
+    intake: dict,
+    *,
+    limit: int | None,
+    progress: bool = False,
+    fresh_review: bool = False,
+) -> dict:
+    if limit is not None and not 1 <= limit <= MAX_REPLAYS:
         raise ValueError(f"replay limit must be between 1 and {MAX_REPLAYS}")
-    scenarios, selection = _stratified_scenarios(world, intake["profiles"], limit)
+    rows = intake["profiles"]
+    scenarios, selection = _stratified_scenarios(world, rows, len(rows) if limit is None else limit)
     journeys, blockers = [], []
     for scenario in scenarios:
         if progress:
             print(f"Replay: {scenario.student}", file=sys.stderr, flush=True)
         try:
-            result = build_report(world, scenarios=(scenario,))
+            result = build_report(world, scenarios=(scenario,), fresh_review=fresh_review)
         except Exception as exc:
-            blockers.append({"student": scenario.student, "stage": "replay_error",
-                             "reason": f"{type(exc).__name__}: {exc}"})
+            blockers.append(
+                {"student": scenario.student, "stage": "replay_error", "reason": f"{type(exc).__name__}: {exc}"}
+            )
         else:
             journeys.extend(result["journeys"])
             blockers.extend(result["blockers"])
@@ -362,8 +387,11 @@ def build_stratified_replay(world, intake: dict, *, limit: int, progress: bool =
             world.store.forget_cached(scenario.student)
     return {
         "scope": "Stock perfect-answer development replay from a first-week held prerequisite.",
-        "topic_selection": "Prefer at least two eligible offers, then most held skills, most eligible offers, and skill ID.",
+        "topic_selection": (
+            "Prefer at least two eligible offers, then most held skills, most eligible offers, and skill ID."
+        ),
         "limit": limit,
+        "fresh_return_review_picker": fresh_review,
         **selection,
         "selected": [asdict(scenario) for scenario in scenarios],
         "status": "BLOCKED" if blockers else "COMPLETE" if journeys else "NO_CANDIDATES",
@@ -376,9 +404,21 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True, help="Write the JSON receipt")
     parser.add_argument("--student", action="append", default=[], help="Plan only this visible ID (repeatable)")
-    parser.add_argument("--replay-limit", type=int, choices=range(1, MAX_REPLAYS + 1), metavar="N",
-                        help=f"Replay up to N stratified profiles (1–{MAX_REPLAYS}) after intake")
+    replay = parser.add_mutually_exclusive_group()
+    replay.add_argument(
+        "--replay-limit",
+        type=int,
+        choices=range(1, MAX_REPLAYS + 1),
+        metavar="N",
+        help=f"Replay up to N stratified profiles (1–{MAX_REPLAYS}) after intake",
+    )
+    replay.add_argument(
+        "--replay-all", action="store_true", help="Replay every weekly profile with a held prerequisite"
+    )
+    parser.add_argument("--fresh-review", action="store_true", help="Prefer fresh eligible items during return replan")
     args = parser.parse_args()
+    if args.fresh_review and not (args.replay_all or args.replay_limit):
+        parser.error("--fresh-review requires --replay-all or --replay-limit")
     if not os.environ.get("P1_TEST_DB", "").startswith("funda_test_"):
         parser.error("set P1_TEST_DB to a dedicated database whose name starts with funda_test_")
     if not os.environ.get("P1_TEST_DB_ADMIN"):
@@ -393,8 +433,14 @@ def main() -> None:
             report = build_intake(world, students=tuple(args.student), progress=True)
         except ValueError as exc:
             parser.error(str(exc))
-        if args.replay_limit:
-            report["replay"] = build_stratified_replay(world, report, limit=args.replay_limit, progress=True)
+        if args.replay_all or args.replay_limit:
+            report["replay"] = build_stratified_replay(
+                world,
+                report,
+                limit=args.replay_limit,
+                progress=True,
+                fresh_review=args.fresh_review,
+            )
     args.out.write_text(json.dumps(report, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
 
 

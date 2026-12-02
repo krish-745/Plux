@@ -24,15 +24,24 @@ def test_all_finite_cases_have_one_independently_checkable_key():
         "classify_pre_execution_translation": "Pre-execution translation",
         "classify_runtime_interpretation": "Runtime interpretation",
         "distinguish_stages": "There is pre-execution translation and runtime interpretation, at different stages",
-        "classify_contract_evidence": "Pre-execution translation is specified; runtime interpretation of the original source is not",
+        "classify_contract_evidence": (
+            "Pre-execution translation is specified; runtime interpretation of the original source is not"
+        ),
         "classify_object_encapsulation": "Data and related behavior are encapsulated in objects",
         "classify_procedures_over_data": "Procedures operate on data stored separately from those procedures",
         "classify_object_workflow": "An object combines its data with related behavior",
         "classify_procedure_workflow": "A procedure acts on separate data",
-        "separate_execution_and_style_axes": "P specifies pre-execution translation and Q runtime interpretation; X is object-encapsulated and Y is procedural over separate data",
-        "multiple_implementations_independent_style": "Execution implementation and programming style are independent choices in this contract",
+        "separate_execution_and_style_axes": (
+            "P specifies pre-execution translation and Q runtime interpretation; X is object-"
+            "encapsulated and Y is procedural over separate data"
+        ),
+        "multiple_implementations_independent_style": (
+            "Execution implementation and programming style are independent choices in this contract"
+        ),
         "enumerate_cartesian_pairings": "Four; the execution choice does not determine the style choice",
-        "map_evidence_to_two_axes": "R and S differ on execution; either can use either object or procedural organization",
+        "map_evidence_to_two_axes": (
+            "R and S differ on execution; either can use either object or procedural organization"
+        ),
     }
     for row in rows:
         options = row["options"]

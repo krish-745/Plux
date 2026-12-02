@@ -81,3 +81,45 @@ This command generates the four pilot batches and measures what the combined pla
 | Separable first-order ODEs | Shared | 3 | 0 | 11 |
 
 All 48 draft questions became resources. The planner reserved one process item and one ODE item as worked exercises, leaving 46 proof-eligible additions. The number of empty pools falls from 3,176 to 3,173 in the staged inventory. The number below three eligible quizzes falls from 3,339 to 3,335. The wave verifies reachability through real graph edges and the loader. Weekly offers, proof, reviewed quality, and retention have separate checks.
+
+## Full development cohort and advertised routes
+
+```sh
+python -m evals.learning_loop.cohort --replay-all --out /tmp/funda-cohort-stock.json
+python -m evals.learning_loop.cohort --replay-all --fresh-review --out /tmp/funda-cohort-fresh.json
+python -m evals.learning_loop.route_matrix --out /tmp/funda-route-matrix.json
+```
+
+The census planned all 132 visible development fixtures, including guidance and outside-goal cases.
+The 31 transcript-record fixtures have their own ordinance checks and are outside this census.
+All 132 first-week plans passed the verifier and respected their budget.
+There were 101 profiles with holds and 93 with at least one zero-eligible prerequisite.
+On weekly goals, 56 of 64 had an empty-pool hold.
+The files are synthetic and skew towards CSE (55) and Mechanical (25), followed by Economics (10).
+There is no visible AI & Data Science profile or standalone M.Tech profile in this corpus.
+
+Longitudinal replay covered all 62 weekly-goal fixtures with a first-week hold and an alternate weekly goal.
+Two weekly fixtures had no held prerequisite. The other 68 fixtures were in guidance or outside modes.
+The deterministic selector prefers held topics with at least two eligible offers when available, which
+isolates picker behavior on a tractable topic. The inventory and population counts above measure the
+empty pools this selector can bypass.
+
+| 62 matching stock-proof journeys | Stock review picker | Fresh eligible review picker |
+| --- | ---: | ---: |
+| Reached proof before goal switch | 27 | 27 |
+| Proof survived the first due review in the replay | 1 | 25 |
+| Passed proof, return plan offered no fresh eligible quiz | 26 | 0 |
+| Passed proof, due review absent from return plan | 0 | 2 |
+| Saved plan stale immediately after the study gap | 11 | 11 |
+| Over budget on the return replan | 0 | 0 |
+
+The route audit exercised every combination advertised by onboarding (7 programmes × 9 goals).
+There were 28 weekly routes, 14 outside-goal routes, and 21 guidance routes.
+All 35 outside/guidance pairs had zero checkable academic subjects. Four weekly M.Tech routes also had zero
+checkable academic subjects. These counts refer to the academic diagnostic surface. Founder and Designer
+have separately mapped outside-goal targets.
+
+The question priority queue counts distinct fixtures held behind each skill, then uses direct dependents
+to break ties. The top gaps include programming paradigms (48 held, zero eligible), multivariable chain
+rule (46, two), preorder traversal (34, one), partial derivatives (31, two), and normal/shear stress (22,
+zero). These synthetic counts expose where the fixtures get stuck and inform what to generate and recover.

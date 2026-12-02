@@ -1,4 +1,5 @@
 """Deterministic structural and parametric checks for GLM MCQ candidates."""
+
 import math
 
 from evals.learning_loop import glm_questions as glm
@@ -31,11 +32,11 @@ def test_exact_linear_predictor_oracle_1000_cases():
 
 
 def test_inverse_link_formula_oracles_1000_cases_each():
-    for link, fam in (("logit", "logit"), ("probit", "probit"), ("log", "log")):
+    for link in ("logit", "probit", "log"):
         seeds = [s for s in range(12000) if glm.ENTITIES[s % len(glm.ENTITIES)][2] == link][:1000]
         assert len(seeds) == 1000
         for seed in seeds:
-            eta = (-1.5, -0.5, 0.0, 0.5, 1.5, 2.0)[seed % 6]
+            eta = glm._eta(seed)
             expr = glm._key("inverse_link", seed)
             if link == "logit":
                 exact = 1 / (1 + math.exp(-eta))
@@ -47,8 +48,15 @@ def test_inverse_link_formula_oracles_1000_cases_each():
                 exact = math.exp(eta)
                 assert expr == f"exp({eta})"
             assert 0 <= exact <= 1 if link != "log" else exact > 0
-            assert glm._check("inverse_link", seed, expr)
-            assert not glm._check("inverse_link", seed, "wrong")
+            _, options, key, _ = glm._case("inverse_link", seed)
+            values = {
+                f"1/(1+exp(-({eta})))": 1 / (1 + math.exp(-eta)),
+                f"Phi({eta})": (1 + math.erf(eta / math.sqrt(2))) / 2,
+                f"exp({eta})": math.exp(eta),
+                str(eta): eta,
+            }
+            assert len({values[option] for option in options}) == 4
+            assert key == expr and values[expr] == exact
 
 
 def test_component_oracle_1000_cases():

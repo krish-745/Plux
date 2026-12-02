@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -20,7 +20,7 @@ def build_route_matrix(world) -> dict:
     goals = [row["id"] for row in options["goals"]]
     goal_rows = {row["id"]: row for row in options["goals"]}
 
-    @lru_cache(maxsize=None)
+    @cache
     def target_material(graph: str, skill: str) -> tuple[int, int]:
         result = retrieve.skill_materials(graph, skill, notes=3, resources=3)
         return len(result["notes"]), len(result["resources"])
@@ -31,7 +31,7 @@ def build_route_matrix(world) -> dict:
         scope = programmes.scope(world.kg, programme)
         view = programmes.view(world.kg, programme)
         programme_graphs = retrieve.graphs_for({"programme": programme, "goal_id": None})
-        course_topics = set().union(*(set(course.teaches) for course in view.courses.values())) if view.courses else set()
+        course_topics = {topic for course in view.courses.values() for topic in course.teaches}
         programme_rows.append({
             "name": programme,
             "scope": scope,
@@ -89,7 +89,10 @@ def build_route_matrix(world) -> dict:
             })
 
     return {
-        "method": "in-process onboarding options and subjects over the actual runtime graph; cached retrieve.skill_materials lookups",
+        "method": (
+            "In-process onboarding options and subjects over the runtime graph. "
+            "Material lookups are cached by graph and skill."
+        ),
         "counts": {
             "programmes": len(programme_names),
             "goals": len(goals),

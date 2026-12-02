@@ -20,8 +20,7 @@ def independent(form, p):
         extension_m = Fraction(force_n, 1) * length_m / (area_m2 * modulus_pa)
         return extension_m * 1000
     # Directly compare extension after/before from δ=PL/(AE).
-    return Fraction(p["load_factor"] * p["length_factor"],
-                    p["area_factor"] * p["modulus_factor"])
+    return Fraction(p["load_factor"] * p["length_factor"], p["area_factor"] * p["modulus_factor"])
 
 
 @pytest.mark.parametrize("seed", list(range(20)))
