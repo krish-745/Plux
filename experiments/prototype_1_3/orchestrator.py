@@ -77,7 +77,8 @@ class Buddy:
         p = self.store.profile(student_id)
         states = self.store.planning_states(student_id)
         goal = self.kg.goals[p.goal_id]
-        decisions = divergence.settle(decisions, goal, states)
+        unavailable = divergence.unavailable_targets(decisions, goal, self.kg, states, p)
+        decisions = divergence.settle(decisions, goal, states, unavailable)
         gaps = divergence.gap_paths(decisions, goal, self.kg, states)
         return {
             "goal_id": p.goal_id,
@@ -100,7 +101,7 @@ class Buddy:
                 academic_share=self.rules.get("academic_share", micro.ACADEMIC_SHARE),
                 today=self.store.now_days,
             ),
-            "options": divergence.offers(goal, self.kg, states, decisions),
+            "options": divergence.offers(goal, self.kg, states, decisions, unavailable),
             "decisions": decisions,
             "method": self.method,
         }
@@ -275,6 +276,8 @@ class Buddy:
         p = self.store.profile(sid)
         decisions = {**old.get("decisions", {}), divergence.key(p.goal_id, topic): choice}
         if choice == divergence.A:
+            if open_offers[topic]["A_close_gap"].get("unavailable_reason") == divergence.NO_GAP_MATERIAL:
+                raise ValueError(f"no check or lesson material is available for {topic}")
             states = self.store.planning_states(sid)
             remediation = _prune_remediation(old.get("remediation", {}), states)
             plan = self._compose(sid, self._kept_macro(old), remediation, decisions)
@@ -283,6 +286,8 @@ class Buddy:
                 f"student chose option A for {topic}: close the gap by working through {path} "
                 f"until the estimate reaches {divergence.GAP_TARGET}"
             )
+            if plan["decisions"].get(divergence.key(p.goal_id, topic)) == divergence.A_REOPENED:
+                reason = f"option A for {topic} needs check or lesson material. The choice is open again"
             return self._finish(sid, plan, triggers.T4, reason, None, {}, [])
         target = (open_offers[topic].get("B_pivot") or {}).get("goal")
         if target is None:
