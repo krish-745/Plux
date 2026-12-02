@@ -19,7 +19,7 @@ from typing import Any
 
 from prototype.api.config import get_door_settings, get_p1_settings  # sets LITELLM_LOCAL_MODEL_COST_MAP first
 from prototype.api.modeldoor import CallResult, ModelDoor, registry
-from prototype.api.modeldoor.door import current_request
+from prototype.api.modeldoor.door import current_request, off_record
 from prototype.api.modeldoor.store import make_store, now_iso
 
 
@@ -99,11 +99,12 @@ class P1LLM:
         req = current_request()
         if req:
             req.fallback()
+        ids = req if req and not off_record() else None  # T154/T156: an off-the-record fallback keeps no ids
         try:  # kept in SQLite too, so a restart doesn't lose the count (V8); never lets the caller's fallback fail
             self.door.store.log_fallback({
                 "created_at": now_iso(), "call_type": kind, "reason": why[:120],
-                "request_id": req.request_id if req else None, "route": req.route if req else None,
-                "student_id": req.student_id if req else None, "session_id": req.session_id if req else None})
+                "request_id": ids.request_id if ids else None, "route": req.route if req else None,
+                "student_id": ids.student_id if ids else None, "session_id": ids.session_id if ids else None})
         except Exception:  # noqa: BLE001
             pass
 

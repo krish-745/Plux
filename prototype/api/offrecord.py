@@ -96,11 +96,11 @@ def turn(w, sid: str, text: str, chat_id: str | None = None) -> dict:
             msgs.append({"role": "user", "content": t.text})
             with call_meta(off_record=True):
                 res, _ = llm.messages("turn", msgs)
-            if res.ok:
-                keep = [s for s in professor.stream.split_all(res.text or "") if not professor._bad(s, card, None)]
-                txt = " ".join(keep).strip()
-            if not txt:  # T156: the call failed, or every sentence failed the check: the fixed line, counted
-                llm.note_fallback("turn", ("rejected" if res.ok else (res.error_kind or "error")) + ":off_record")
+                if res.ok:
+                    keep = [s for s in professor.stream.split_all(res.text or "") if not professor._bad(s, card, None)]
+                    txt = " ".join(keep).strip()
+                if not txt:  # T156: the call failed, or every sentence failed the check: the fixed line, counted
+                    llm.note_fallback("turn", ("rejected" if res.ok else (res.error_kind or "error")) + ":off_record")
         r = professor.reply("words", txt or FALLBACK_TEXT, intent="off_record", source="model" if txt else "rules")
     with _lock:
         c["turns"] = (c["turns"] + [("student", t.text), ("professor", r["text"])])[-OFF_TURNS:]

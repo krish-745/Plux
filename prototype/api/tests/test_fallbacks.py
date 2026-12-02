@@ -310,10 +310,8 @@ def test_failing_explain_and_side_question_use_templates(failing):
     out = explain._narrate(explain._delta(sid, hist[-1]["version"]))
     assert out["source"] == "template"
     ans = professor.side_answer(world().profile("S026"), "what is a hash table?")
-    assert ans["source"] in ("template", "rules")
-    assert _fell_back(failing, "explain")
-    if ans["source"] == "template" and ans.get("detail", {}).get("fallback"):
-        assert _fell_back(failing, "side_question")
+    assert ans["source"] == "template" and ans["text"]
+    assert _fell_back(failing, "explain") and _fell_back(failing, "side_question")
 
 
 def test_failing_memory_and_summary_fall_back_to_code(failing):
@@ -333,6 +331,23 @@ def test_failing_off_record_turn_says_the_fixed_line_and_counts(failing):
     r = offrecord.turn(world(), _sid(7), "what is a deadlock, in short?")
     assert r["text"] == offrecord.FALLBACK_TEXT
     assert _fell_back(failing, "turn")
+
+
+def test_failing_off_record_fallback_row_keeps_no_ids(failing):
+    """T154: through the route (so a request context exists), the counted fallback keeps no student, session or
+    request id."""
+    from fastapi.testclient import TestClient
+
+    from prototype.api.main import app
+
+    sid = _sid(8)
+    before = len(failing.door.store.fallback_rows())
+    r = TestClient(app).post("/api/professor/turn", json={"student_id": sid, "text": "what is a deadlock, in short?",
+                                                         "off_record": True}).json()
+    assert r["off_record"] and r["source"] == "rules"
+    rows = [x for x in failing.door.store.fallback_rows()[before:] if x["call_type"] == "turn"]
+    assert rows and rows[-1]["reason"].endswith(":off_record")
+    assert all(x["student_id"] is None and x["session_id"] is None and x["request_id"] is None for x in rows)
 
 
 def test_failing_course_draft_is_a_502_and_counted(failing):
@@ -380,11 +395,14 @@ def _row(**kw):
     return {**base, **kw}
 
 
-def test_budget_counts_calls_embeddings_students_and_spend(off, monkeypatch):
+def test_budget_counts_calls_embeddings_students_and_spend(off, monkeypatch, tmp_path):
     from fastapi.testclient import TestClient
 
     from prototype.api.main import app
 
+    monkeypatch.setenv("LLM_STORE", "sqlite")  # its own call log: no made-up spend left in the shared test database
+    monkeypatch.setenv("P1_DATA_DIR", str(tmp_path))
+    monkeypatch.setattr(llm, "_budget_store", None)
     monkeypatch.setenv("LLM_DAILY_CAP", "500")
     monkeypatch.setenv("LLM_EMBED_DAILY_CAP", "5000")
     monkeypatch.setenv("LLM_STUDENT_DAILY_CAP", "40")
@@ -400,21 +418,19 @@ def test_budget_counts_calls_embeddings_students_and_spend(off, monkeypatch):
     store.log_call(_row(cached=1, attempts=0, cost_usd=0.0, student_id=sid))  # a cache hit: no call, no spend
     store.log_call(_row(fake=1, cost_usd=0.0, student_id=sid))      # the fake: no call
     b = c.get("/api/admin/status").json()["budget"]
-    assert b["calls"]["today"] - before["calls"]["today"] == 3  # kb_rows counts as an embedding, not a chat call
-    assert b["calls"]["cap"] == 500 and b["calls"]["left"] == 500 - b["calls"]["today"]
-    assert b["embeddings"]["today"] - before["embeddings"]["today"] == 2
-    assert b["embeddings"]["cap"] == 5000
-    assert round(b["spend_usd"]["chat"] - before["spend_usd"]["chat"], 6) == 0.03
-    assert round(b["spend_usd"]["embed"] - before["spend_usd"]["embed"], 6) == 0.002
+    assert before["calls"]["today"] == 0 and before["embeddings"]["today"] == 0
+    assert b["calls"] == {"today": 3, "cap": 500, "left": 497, "env": "LLM_DAILY_CAP"}  # kb_rows is an embedding
+    assert b["embeddings"] == {"today": 2, "cap": 5000, "left": 4998, "env": "LLM_EMBED_DAILY_CAP"}
+    assert b["spend_usd"]["chat"] == 0.03 and b["spend_usd"]["embed"] == 0.002 and b["spend_usd"]["today"] == 0.032
     assert b["per_student"]["cap"] == 40
-    mine = [r for r in store.students_today(10 ** 6) if r["student_id"] == sid]
-    assert mine == [{"student_id": sid, "calls": 3}]
-    for r in b["per_student"]["nearest"]:
-        assert r["left"] == max(40 - r["calls"], 0)
+    assert b["per_student"]["nearest"] == [{"student_id": sid, "calls": 3, "left": 37}]
     assert "degraded" in c.get("/api/admin/status").json()
 
 
-def test_budget_with_caps_off(off, monkeypatch):
+def test_budget_with_caps_off(off, monkeypatch, tmp_path):
+    monkeypatch.setenv("LLM_STORE", "sqlite")
+    monkeypatch.setenv("P1_DATA_DIR", str(tmp_path))
+    monkeypatch.setattr(llm, "_budget_store", None)
     monkeypatch.setenv("LLM_EMBED_DAILY_CAP", "0")
     monkeypatch.setenv("LLM_STUDENT_DAILY_CAP", "0")
     b = llm.budget()
