@@ -77,6 +77,8 @@ BANK = HERE.parent / "bank" / "out"
 HELD_GENERATED_ITEMS = HERE / "gates" / "held_generated_items.json"
 # The archive audit used v35 before the priority branch assigned it a different payload.
 PYQ_ONLY_V35_SHA = "5c9f7941b931e3acd8851b9242f3b2d3a1012352ad148c1ea7f6363c96f432dc"
+# A retained database may have loaded the local T104 candidate before hardening.
+INITIAL_V39_SHA = "aa499536e5ca10beb8f02a8af0adef0e0f8f517a65849109b73d4909dfd48335"
 FIRST_PRIORITY_FAMILIES = ("priority_software", "priority_ai")
 
 
@@ -524,7 +526,7 @@ def read_seed(path=SEED):
     return graphs
 
 
-def load_seed(conn, path=SEED, reset=False, only=None):
+def load_seed(conn, path=SEED, reset=False, only=None, *, commit=True):
     """Fill the database from the seed in one transaction: every graph in it, or those named in `only`. Without reset a
     graph already loaded is refused (admin edits); with reset it is replaced. Returns {graph: {table: rows}}."""
     blocks = read_seed(path)
@@ -538,7 +540,8 @@ def load_seed(conn, path=SEED, reset=False, only=None):
         _clear(conn, False, g)
         counts[g] = _load_block(conn, blocks[g])
     stamp(conn, graphs, path)
-    conn.commit()
+    if commit:
+        conn.commit()
     return counts
 
 
@@ -809,7 +812,9 @@ def apply_pyq_repairs(conn, path=SEED):
     ).fetchone():
         return 0
     graphs = sorted(folder.name for folder in path.iterdir() if folder.is_dir())
-    if release.bank_sha(graphs, path) != current["bank_sha"]:
+    seed_sha = release.bank_sha(graphs, path)
+    version, latest_path = release.latest()
+    if seed_sha != current["bank_sha"] and (version != 39 or seed_sha != _json(latest_path)["bank_sha"]):
         return 0
 
     repairs = _json(HERE / "gates" / "pyq_repairs_v38.json")
@@ -892,6 +897,35 @@ def fill_verified_source_metadata(conn):
                  AND d.exam_year = %s AND s.year IS NULL""",
             (evidence["year"], sha, evidence["year"]),
         )
+
+
+def activate_bank_v39(conn, path=SEED):
+    """Advance the packaged v38 membership after the verified repairs and metadata fill."""
+    import release
+
+    version, path_to_manifest = release.latest()
+    if version != 39 or not path.is_dir():
+        return
+    receipts = dict(conn.execute("SELECT version, sha FROM bank_releases WHERE version >= 38"))
+    current = _json(path_to_manifest)
+    active = receipts.get(39)
+    if any(v > version for v in receipts) or active not in (None, INITIAL_V39_SHA, current["bank_sha"]):
+        return
+    previous = _json(release.OUT / "bank_v38.json")
+    from_v38 = receipts.get(38) == previous["bank_sha"] and conn.execute(
+        "SELECT 1 FROM kg_questions WHERE bank_version = 38 LIMIT 1"
+    ).fetchone()
+    if not from_v38 and active != INITIAL_V39_SHA:
+        return
+    graphs = sorted(p.name for p in path.iterdir() if p.is_dir())
+    if release.bank_sha(graphs, path) != current["bank_sha"]:
+        return
+    if from_v38:
+        members = [q["id"] for graph in graphs for q in release.read(graph, "kg_questions", path)
+                   if q["kind"] == "question"]
+        conn.execute("UPDATE kg_questions SET bank_version = 39 WHERE bank_version = 38 AND id = ANY(%s)", (members,))
+    if active != current["bank_sha"]:
+        record_bank_release(conn, version, current)
 
 
 def record_bank_release(conn, version, manifest):

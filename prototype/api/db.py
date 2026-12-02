@@ -198,13 +198,15 @@ def load_graphs(graphs: list[str]) -> dict:
 
 
 def ensure_ready() -> dict:
-    """Load every graph that isn't in the database yet (common first). Returns {graph: {table: rows}}."""
+    """Load missing graphs and activate the packaged bank in the same transaction."""
     migrate()
-    missing = [g for g in GRAPHS if not graph_loaded(g)]
-    counts = load_graphs(missing) if missing else {}
-    if len(missing) != len(GRAPHS):
-        loader = _load_pg("cs")
-        with psycopg.connect(get_p1_settings().database_url, autocommit=False) as conn:
+    loader = _load_pg("cs")
+    with psycopg.connect(get_p1_settings().database_url, autocommit=False) as conn:
+        conn.execute("SELECT pg_advisory_xact_lock(hashtext('funda:bank-startup'))")
+        loaded = {g for g, in conn.execute("SELECT DISTINCT graph FROM kg_nodes")}
+        missing = [g for g in GRAPHS if g not in loaded]
+        counts = loader.load_seed(conn, SEED, only=missing, commit=False) if missing else {}
+        if len(missing) != len(GRAPHS):
             loader.apply_g3_quarantine(conn)
             # Fresh graphs receive the authored notes through load_seed.
             for graph in ("cs", "me", "econ"):
@@ -218,9 +220,10 @@ def ensure_ready() -> dict:
             loader.apply_pyq_repairs(conn, SEED)
             loader.fill_verified_source_metadata(conn)
             loader.remove_held_generated_items(conn)
-        if added_questions:
-            cs_counts = counts.setdefault("cs", {})
-            cs_counts["kg_questions"] = cs_counts.get("kg_questions", 0) + added_questions
+            loader.activate_bank_v39(conn, SEED)
+            if added_questions:
+                cs_counts = counts.setdefault("cs", {})
+                cs_counts["kg_questions"] = cs_counts.get("kg_questions", 0) + added_questions
     return counts
 
 
