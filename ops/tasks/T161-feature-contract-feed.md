@@ -1,0 +1,27 @@
+---
+id: T161
+type: task
+owner: tech-pm
+status: open
+stream: 2
+approver: product-lead
+plan: [B-1.3]
+links: [T100, T162]
+assigned_by: product-lead
+updated: 2026-12-02
+---
+# T161: Feature contract feed: every PRD v2 feature, its route and its status
+
+**Why:** The frontend has to know every feature and whether it's built, in shadow, later or not built. `/mvp` makes zero API calls today.
+
+**Do:**
+1. One file on the base, regenerated at each window from the backend's OpenAPI plus a short hand table. For each PRD v2 feature: route, schema, status, screen.
+2. Routes that don't exist yet: Notebook block and version, Studio, Board commands, Arena and modality. Each gets an owner or a phase L ticket.
+3. Codex lanes may draft it; tech-pm owns it, and the product lead reviews.
+
+**Done when:**
+- Every PRD v2 feature has a row, every `/mvp` screen maps to rows, and it's regenerated at each window.
+
+**Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/2.17-contract-feed`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.

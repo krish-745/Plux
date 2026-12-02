@@ -2,7 +2,8 @@
 id: T092
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T145]
 stream: 1
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: []
 updated: 2026-12-01
 ---
 # T092: Validate usefulness and any learning claim
+
+> **Superseded on 2 Dec 2026 by [T145](T145-judge-calibration-with-human-labels.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — Consent/age, learning claim and study approval; comparable usable routes; unrelated to simulator passes
 

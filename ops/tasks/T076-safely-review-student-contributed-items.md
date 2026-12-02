@@ -2,7 +2,8 @@
 id: T076
 type: task
 owner: tech-1
-status: doing
+status: superseded
+superseded_by: [T103]
 stream: 4
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-210, R-241, T041, T047, T052, T057, T075]
 updated: 2026-12-02
 ---
 # T076: Safely review student-contributed items
+
+> **Superseded on 2 Dec 2026 by [T103](T103-one-stream-4-release-on-the-base.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T047](T047-build-item-families.md)/[T057](T057-adobe-cases-data-behind-the-plan.md) review/release, [T041](T041-deep-goal-source-map-collection.md) purpose permissions, Notebook opt-in and [T052](T052-wire-the-engine-in-shadow.md) author filter
 

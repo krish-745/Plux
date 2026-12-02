@@ -1,0 +1,22 @@
+---
+id: T141
+type: task
+owner: tech-pm
+status: open
+stream: 2
+plan: [B-2e.4]
+links: [T109]
+assigned_by: product-lead
+updated: 2026-12-02
+---
+# T141: No-creep and forget evals
+
+**Why:** PLAN B-2e.4.
+
+**Do:**
+1. E2 no-creep and E3 forget evals on the base, using T089's cases once ported ([T109](T109-port-the-agent-and-eval-harnesses-onto-the-base.md)).
+
+**Done when:**
+- 0 bait facts and 0 canary hits (3×3).
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.

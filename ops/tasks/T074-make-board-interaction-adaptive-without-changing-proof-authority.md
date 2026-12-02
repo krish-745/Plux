@@ -2,7 +2,8 @@
 id: T074
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T170]
 stream: 1
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-202, R-223, R-224, T050, T052, T073]
 updated: 2026-12-01
 ---
 # T074: Make Board interaction adaptive without changing proof authority
+
+> **Superseded on 2 Dec 2026 by [T170](T170-phase-l-board-runtime.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T073](T073-code-drawn-lessons-grading-and-stock-fallback.md) verified stock/renderer, [T050](T050-plux-v2-agent-skeleton-and-guardrails.md) tool context, [T052](T052-wire-the-engine-in-shadow.md) scope proof, M11 approval
 

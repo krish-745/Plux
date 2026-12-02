@@ -1,7 +1,7 @@
 ---
 id: status
 type: status
-updated: 2026-11-17
+updated: 2026-12-02
 ---
 # Status
 
@@ -11,25 +11,39 @@ The one live snapshot of where we are. Agents update it in place when a number o
 
 ```yaml
 submission_deadline: 2026-12-06
-phase: explore   # explore = research, ideas and experiments until the MVP; core = finalise and improve the product
-mvp_definition: "Three students, one loop, one simulated semester (docs/product.md 10.2)"
+phase: core          # PRD v2 (docs/prd_v2/) is the target; prototype 1.1 is frozen history
+integration_base: origin/wbs/6.4-unified-backend   # D021; the line ops/branches.md carries
+freeze: by readiness # D022: each part freezes when its gate is green; the submission gate passes by 6 Dec
 ```
 
-In **explore**, every task is a small research piece or spike, and it ends with a written finding (an `ops/insights/` or `ops/decisions/` file) whether it worked or not. We switch to **core** when the MVP runs; both PS leads make that call.
+- **Truth, in order:** PS and the organisers' answers and end-term guidelines (`docs/organiser-answers.md`, 2 Dec) → the tech lead's `docs/backend/DECISIONS.md` (with its dated §6 rows) and `PLAN.md` on the base → D021 and D022 → PRD v2 → tickets. A dated decision beats an older doc line until the doc catches up (T182).
+- **Tickets:** T100 and up, written on 2 Dec to match the tech lead's register. Older tickets are marked superseded and point to their replacements.
+- **Branches:** `ops/branches.md` names the base and every live branch, by stream. Read it before you branch; run `scripts/base-check.sh` before your first commit.
+
+## Freeze gates (D022)
+
+| Part | Gate | Ticket | Now |
+| --- | --- | --- | --- |
+| Architecture | ARCHITECTURE and PLAN cover the whole project, memory first; a seam for every phase L item | T149 (tech lead, highest) | Audit running 2 Dec |
+| Backend | Merge gate (PLAN §3.1) and cut-over gate (ARCHITECTURE §4.9) green on the base | T101, T150, T151 | Base at `a25d2c3f`: Merge-1 took prototype 1.1 and the Codex line on 2 Dec; gate checks B-1.6 to B-1.9 open |
+| Data | One stream 4 release on the base: seed parity, gates, manifest | T103, T104 | The base has Codex's bank v37; tech-1's v34 line is separate; seed parity fails (27,188 vs 28,917) |
+| Evals | One registry and bundle on the base, failing closed | T143, T109 | Codex's evals are on the base (Merge-1); T089 and T090 still outside; one lever hides NOT_IMPLEMENTED under PASS |
+| Frontend | Wires frozen, every screen on routes, Vitest green | T160, T162, T163 | `/mvp` on sample data, zero API calls, 3 Vitest failures |
+| Submission | PLAN §3.3 | T157, T158, T159 | — |
 
 ## Workstreams
 
-Set by D007. One owner per stream; paths in `ops/streams.yaml`; branches `wbs/<stream>.<package>-<slug>`; one Entire trail per stream. Run `scripts/overlap-check.sh` at every standup.
+Set by D007. One owner per stream; paths in `ops/streams.yaml`; branches `wbs/<stream>.<package>-<slug>`.
 
-| WBS | Stream | Trail | Owner | Feeds | Branches | Target level | Now | Evidence for "now" |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Product and UI | [#4](https://entire.com/et/funda/-/trails/4) | product-lead | all | `wbs/1.1-ui-prototype` | 3 | PRD v0.2 on main | `docs/product.md` |
-| 2 | Truth (evals, KB quality) | [#5](https://entire.com/et/funda/-/trails/5) | tech-pm | 3, 4, 5, 6, 7 | `wbs/2.1-synthetic-profiles`, `wbs/2.2-harness` | 2 | T005 done: harness, events.yaml, 63 students, simulator X00, first CSE quality report (I-404). Next: gold sets (T012), trail findings (T013, blocked on access) | T005, I-404 |
-| 3 | Sources and catalogue | [#1](https://entire.com/et/funda/-/trails/1) | tech-3 | 2, 4 | `wbs/3.1-kb-ingest`, `wbs/3.2-site-scraper`, `wbs/3.3-source-registry` | 2 | KB V1 phases 0-1 done; three extractors to fold into one | T009, D003-D004 |
-| 4 | Graph and retrieval | [#2](https://entire.com/et/funda/-/trails/2) | tech-1 | 2, 5, 6 | `wbs/4.1-skill-graph` | 2 | CSE (incl. AIDS) graph built; two schemas to merge. ME graph started: D014 agreed; parts 1, 3, 4 built on the branch | T006, T015, D004, D013, D014 |
-| 5 | Algorithms | [#3](https://entire.com/et/funda/-/trails/3) | tech-2 | 4, 6, 7 | `wbs/5.1-research` | 2 | Planner phases 0-3 built (parse, tagging, app skeleton) | T007 |
-| 6 | The Professor | [#6](https://entire.com/et/funda/-/trails/6) | tech-lead | 2, 3, 4, 7 | none yet | 2 | One wrapper exists in `kb/` | T008 |
-| 7 | Runtime and platform | [#7](https://entire.com/et/funda/-/trails/7) | tech-3 (from about 17 Nov) | 1, 2 | none yet | 1 | Not started | D007 |
+| WBS | Stream | Owner | Today (2 Dec) | Tickets |
+| --- | --- | --- | --- | --- |
+| 1 | Product and UI | product-lead | Frontend with Claude; engine, data and eval hill climbs through Codex lanes; stream 5 build; phase L order; the data behind every feature; the submission pack | Frontend: T113, T160, T162–T164. Engine (stream 5): T107, T130–T139, T165–T167. Data and evals: T104, T123, T142, T144, T145, T185, T190–T197. Phase L: T170, T171, T173–T175, T178, T179. Team and PS: T180, T182–T184, T187 |
+| 2 | Truth (evals, integration) | tech-pm | Pin the base on main, port the harnesses, settle the Codex leftovers, one green line, the Adobe suite, the contract feed, the PS journey bundle | T100, T109–T112, T140, T141, T143, T157, T161, T181, T188 |
+| 3 | Sources and the agent | tech-3 | Port the Plux skeleton onto the base, then paths and tools; one source path | T108, T124, T150, T172, T176 |
+| 4 | Graph and retrieval | tech-1 | One stream 4 release on the base, `ground()` on the base | T103, T105 (with tech lead), T106, T120, T121, T125, T126 |
+| 5 | Algorithms | product-lead runs the build (Codex); tech-2 is companion | tech-2 owns no tickets: tests the loop, the maths and the data on `wbs/5.lab-*` branches that never merge, and proposes changes ([brief](handoffs/2026-12-02-tech-2-companion.md)). The orchestrator surfaces findings | T107, T130–T139, T144 (product-lead); tech-2 reviews |
+| 6 | Backend and Plux sign-off | tech-lead | Finalise the architecture, memory first ([T149](tasks/T149-finalise-the-whole-architecture-memory-first.md), highest); close the merge gate after Merge-1; approvals at each window | T149, T101, T102, T105, T151–T156, T158, T159, T177, T186 |
+| 7 | Runtime and platform | tech-3 (PLAN gives harden to tech-pm) | Image, egress, both architectures | T157 (tech-pm), T112 |
 
 ## Ambition levels
 
@@ -51,25 +65,21 @@ Pick a level per stream on purpose. The mistake is mixing them: polishing motion
 
 ## Open questions
 
-| Question | Owner |
-| --- | --- |
-| Agree D008 (how ideas reach the PRD, who merges): product-lead said yes 2026-11-12 | tech-lead |
-| Who owns `pipeline/` (31 files on `wbs/4.1-skill-graph`, no stream in `ops/streams.yaml`)? And should `wbs/3.1-kb-ingest` merge before `wbs/4.1`, which copies its `kb/` files? | tech-lead |
-| Card list (PRD Appendix A). Default: 37 listed, about 35 after two cuts. Other choice: dropping Working in a design tool, Networks, Picking a segment, Getting users and Statistics leaves 32, near the PS's 20 to 30, with thinner journeys. Stream 2's `evals/students/cards.yaml` and stream 5's card sample follow this list | product-lead, tech-lead |
-| AI engineer as its own journey. Default: yes, sharing 7 cards with Software engineer. Other choice: folding it in removes the cheapest explore-then-converge demo | product-lead, tech-lead |
-| Which 12 cards go deep on the Board. Default: the list in PRD 10.1 (SCP-13) | product-lead |
-| Medium evidence earns half points. Default: yes. Other choice: the prototype pays 10 either way | product-lead, tech-lead |
-| Mock rounds in the MVP. Default: text-based, rubric-scored. Other choice: leaving them out weakens the PS's placement-readiness example | product-lead, tech-lead |
-| Cut-offs for strong and medium grades. Default: set from the institute's grading scale | product-lead, tech-lead |
-| Build-order dates. Default: PRD 10.2 slices (17 Nov, 23 Nov, 29 Nov, 4 Dec) | product-lead, tech-lead |
-| Where Board answers are checked: the prototype works them out in browser TypeScript, which grading and the leak check can't trust. Default: grade on the server, the browser only draws (T008 note, ProfessorTurn_v1 Q10) | tech-lead, product-lead |
-| The ME OCR (T015 part 9) sends exam papers and solutions to Datalab, against the CLAUDE.md never-list. tech-1 overrides it, as was done for CSE. Default: go ahead with Datalab. Other choice: ME text from local extraction only, with thinner coverage | product-lead, tech-lead |
-| Goal nodes for ME: should ME get goals, and which? None are built until this is decided (T015) | product-lead |
-| `scripts/anonymity-check.sh` fails on `Co-Authored-By` lines in old commits on main (`a83367c`, `2d61429`, `22cfc8d`, `9ba7ecf`, `01cada0`). Clearing them means rewriting main's history before a submission push | tech-lead |
-| One-day build (2026-12-01): who takes T033 (minor and rule tables)? It blocks two of Adobe's eight cases, and T044 waits on it. Default: stays with tech-3, after the agent skeleton. Other choice: move it to tech-1 | product-lead, tech-lead |
-| One-day build cut list: the Board and trail rows (R-037, R-043, R-044, R-045) are in nobody's day. Default: the demo shows the MVP 1.1 screens. Other choice: add a person to them today from `wbs/1.3-holo-card`. Ladder drops first: voice, then S3 memory, then talk and roleplay lanes. tech-pm restates this at W2 (21:00) | product-lead, tech-lead |
-| One-day build: the Advanced-level conflict in T045 | tech-lead |
-| T090 live model comparison: approve a spend cap? $8 for 11 cells (Sol/high kept for red-team only) or $12 for all 12; estimates only. Detail: `evals/compare/BUDGET_REQUEST.md` on `wbs/2.8-t090-judge-compare`. Nothing runs live without this yes | tech-lead |
-| T054 base merge: keep the R-039 figure filter? It hides 1,093 questions that mention a figure and adds 4 prototype test failures on `wbs/4.1-base-reconcile` (`e9a6d702`). Default: hold that merge until this is decided; the base stays at `38d630cd`. Other choice: merge it, and change those 4 tests to expect fewer subjects | product-lead, tech-lead |
-| T054: which backend is active, `wbs/6.4-unified-backend` / `6.6-backend-base` (`247c83ca`) or the prototype API? It unblocks T056, T059 and T062. Default: the prototype API on `38d630cd` until you choose | tech-lead (with tech-3) |
-| A Mechanical student with a software goal (the PRD lead student, and the first persona in PS Appendix A). D016 says she is served from the CSE skill pool, but the prototype 1.1 plan listed that case as empty and plans her degree on CSE courses until the one-world-per-programme step (C0). Default, for speed: C0 stays after core and the demo leads with a CSE student. Other choice: bring C0 into the 29 Nov slice, about 2 days in stream 5 `make_world`. Also open from D016: which CS courses a non-CS student may register for. Detail: `docs/architecture/prototype-1-1-part8-review-and-revised-order.md` point 7b, on `wbs/2.5-prototype-1-1` | product-lead, tech-lead, with tech-2 |
+Settled since the last snapshot, so removed: the active backend (N1, D021, Merge-1), Q-ENGINE (N5, Merge-2), T090 live spend (N4: not approved), voice (E14), the one-day cut list (N3 and D022), the date freeze (D022), engine2 shadow (Merge-4: off), O3 (tech-3 took T033), the 5 GB cap (organisers, 2 Dec: total image size under 5 GB; seed data and volumes extra, about 2 GB soft; T157).
+
+| Question | Owner | Meanwhile |
+| --- | --- | --- |
+| Reset: F10 keeps `p1_course_changes` across a reset; the organisers say a reset clears admin changes, user history and conversations | tech-lead | T153 builds the organisers' reading; a §6 row updates F10 |
+| Voice: the organisers allow an open-source speech model inside the image (counts toward 5 GB); E14 still defers voice | tech-lead | E14 holds until a §6 row; T176 |
+| Tool rounds: E2 says up to 4 tool rounds; the code allows 4 model calls (3 tool rounds plus forced text) | tech-lead | T149 states one |
+| R-039 figure rule, and whether it's 4 or 5 regression tests | tech-lead with tech-1 | T105 |
+| The tool set: tech-3's line moved to 14 typed tools (`check_change` into `propose_change(dry_run)`) and caps of 17; 04h and F7/E17 say 12 | tech-lead | 12 stand on the base; T149 A3 |
+| The four Codex branches Merge-1 left out (B-1.10) | tech-lead | T110 packets |
+| O4: the Advanced-level conflict (T045) | tech-lead | Levels as 04e §5–6; packet in T136 |
+| D019 and what "Proven" means to a student | tech-lead and tech-2; the product lead for the student's view | D017 live (F4, Merge-3: Codex's D019 default failed the false-Proven bar); packet in T136 |
+| API port 8001 isn't bound to localhost | tech-lead | T112 |
+| D008 sign-off (how ideas reach the PRD) | tech-lead | Product lead said yes 12 Nov |
+| O1 migration chain, O5 old `Co-Authored-By` history, O7 claim lexicon, O9 key rotation | tech-lead | DECISIONS §4 |
+| O8 which courses get notes first | product-lead and tech-lead | "No notes yet for this course" |
+| D014 ME goal nodes; D016 which CS courses a non-CS student may take; D018 the student's view of levels | product-lead | None built until decided |
+| A Mechanical student with a software goal (D016, C0) | product-lead, tech-lead, tech-2 | Demo leads with a CSE student |

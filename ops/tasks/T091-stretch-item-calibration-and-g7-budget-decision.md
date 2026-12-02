@@ -2,7 +2,8 @@
 id: T091
 type: task
 owner: tech-1
-status: open
+status: superseded
+superseded_by: [T125]
 stream: 4
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-214, R-268, T041, T057]
 updated: 2026-12-01
 ---
 # T091: Stretch item calibration and G7 budget decision
+
+> **Superseded on 2 Dec 2026 by [T125](T125-bank-families-hints-and-calibration.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T057](T057-adobe-cases-data-behind-the-plan.md) G7, [T041](T041-deep-goal-source-map-collection.md) use policy, tech lead/tech-pm approve budget before calls
 

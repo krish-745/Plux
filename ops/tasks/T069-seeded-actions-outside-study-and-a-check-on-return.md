@@ -2,7 +2,8 @@
 id: T069
 type: task
 owner: tech-lead
-status: open
+status: superseded
+superseded_by: [T171]
 stream: 6
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-038, R-125, R-226, R-244, T034, T050, T067]
 updated: 2026-12-01
 ---
 # T069: Seeded actions outside study and a check on return
+
+> **Superseded on 2 Dec 2026 by [T171](T171-phase-l-proactive-to-dos.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T034](T034-kg-kb-endterm.md) sourced entities and [T050](T050-plux-v2-agent-skeleton-and-guardrails.md) tool seam; [T067](T067-daily-review-calibration-and-weak-to-checked-capture.md) return-check contract
 

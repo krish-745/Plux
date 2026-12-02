@@ -2,7 +2,8 @@
 id: T066
 type: task
 owner: tech-2
-status: open
+status: superseded
+superseded_by: [T135]
 stream: 5
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-020, R-021, R-022, R-028, R-029, R-048, R-127, R-137, R-197, R-221, R-
 updated: 2026-12-01
 ---
 # T066: Short diagnostic and restart that preserve real mastery
+
+> **Superseded on 2 Dec 2026 by [T135](T135-first-check-and-restart.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T052](T052-wire-the-engine-in-shadow.md)/[T045](T045-levels-are-tested-not-guessed.md)/[T057](T057-adobe-cases-data-behind-the-plan.md); product lead settles test-out vs taster behavior; independent verified source/calendar controls
 

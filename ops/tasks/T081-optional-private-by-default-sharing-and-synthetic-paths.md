@@ -2,7 +2,8 @@
 id: T081
 type: task
 owner: null
-status: blocked
+status: superseded
+superseded_by: [T178]
 stream: 1
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-208, R-209, R-217]
 updated: 2026-12-01
 ---
 # T081: Optional private-by-default sharing and synthetic paths
+
+> **Superseded on 2 Dec 2026 by [T178](T178-optional-sharing.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — Leads approve privacy, age/consent, aggregate floor and read-scope owner; synthetic-only first
 

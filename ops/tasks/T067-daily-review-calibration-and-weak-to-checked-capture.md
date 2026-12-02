@@ -2,7 +2,8 @@
 id: T067
 type: task
 owner: tech-2
-status: open
+status: superseded
+superseded_by: [T137]
 stream: 5
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-032, R-033, R-152, R-153, R-161, R-163, T046, T052]
 updated: 2026-12-01
 ---
 # T067: Daily review, calibration and weak-to-checked capture
+
+> **Superseded on 2 Dec 2026 by [T137](T137-daily-review-and-calibration.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T052](T052-wire-the-engine-in-shadow.md)/[T046](T046-review-timing-fsrs-vs-irt-vs-fastk-vs-ladder.md) clock, [T075](T075-persist-notes-without-leaking-content-into-proof.md) and [T068](T068-calendar-exam-windows-and-offline-bookings.md) inputs; can start with stable fixtures without waiting for full UI
 

@@ -2,7 +2,8 @@
 id: T028
 type: task
 owner: tech-2
-status: open
+status: superseded
+superseded_by: [T137]
 stream: 5
 feeds: [2, 7]
 assigned_by: tech-2
@@ -10,6 +11,8 @@ links: [I-505, T020, T018]
 updated: 2026-11-16
 ---
 # T028: Log every review so a fitted memory model is possible later
+
+> **Superseded on 2 Dec 2026 by [T137](T137-daily-review-and-calibration.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** I-505 found that a fitted retention model cannot be built, or judged, from the logs a ladder produces unless they carry the right fields, and we have none from real students yet. The pilot is the only chance to get them.
 

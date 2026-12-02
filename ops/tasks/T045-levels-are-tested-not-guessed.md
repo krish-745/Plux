@@ -2,7 +2,8 @@
 id: T045
 type: task
 owner: tech-2
-status: doing
+status: superseded
+superseded_by: [T136]
 stream: 5
 feeds: [2, 1]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [T020, D019, MOD-01, MOD-06, M-27]
 updated: 2026-12-01
 ---
 # T045: Test the level rules (Beginner, Intermediate, Advanced); settle the Advanced conflict
+
+> **Superseded on 2 Dec 2026 by [T136](T136-decision-packet-for-levels-proof-and-review-timing.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** the pass counts and bands behind the three levels were carried over from v0.2 and the research draft. Apart from the proof rule (e12), none was tested; most are tagged [untested] (`04e` §5, `research/03a` §3, `research/02b` §6.3). The two files also disagree on Advanced.
 

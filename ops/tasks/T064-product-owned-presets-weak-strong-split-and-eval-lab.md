@@ -2,7 +2,8 @@
 id: T064
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T164]
 stream: 1
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-053, T055, T058, T059]
 updated: 2026-12-01
 ---
 # T064: Product-owned presets, weak/strong split and Eval Lab
+
+> **Superseded on 2 Dec 2026 by [T164](T164-admin-and-eval-lab-reads-the-bundle.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T059](T059-adobe-cases-eight-case-suite-and-split-screen.md) API replay, [T055](T055-eval-lab-admin-and-blocking-evals.md)/presets, [T058](T058-adobe-cases-explanations-and-infeasible-reply.md) words; chosen /mvp storefront and concrete integration slot
 

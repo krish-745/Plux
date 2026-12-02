@@ -2,7 +2,8 @@
 id: T057
 type: task
 owner: tech-1
-status: open
+status: superseded
+superseded_by: [T121]
 stream: 4
 feeds: [5, 2, 6]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [T033, T034, T047, R-026, R-349, KG-08, JDG-07, JDG-08, JDG-09]
 updated: 2026-12-01
 ---
 # T057: Supply the data the Adobe cases depend on
+
+> **Superseded on 2 Dec 2026 by [T121](T121-data-behind-the-adobe-cases.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 Adobe's eight evaluation use cases are the evaluator's own list. The single table (case, JDG row, PRD rows, owners, what the plan must show) is `ops/handoffs/2026-12-01-tech-pm-adobe-eight-use-cases.md`; read it first and do not copy it here. Proposal for the leads to confirm.
 

@@ -2,7 +2,8 @@
 id: T086
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T154]
 stream: 1
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-305, T084, T085]
 updated: 2026-12-01
 ---
 # T086: View, change and forget what Plux knows
+
+> **Superseded on 2 Dec 2026 by [T154](T154-consent-isolation-forget-and-off-record.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T084](T084-consent-isolation-deletion-and-off-record-behavior.md)/[T085](T085-grounded-continuity-consented-follow-ups-and-weekly-arc.md) actual API and selected UI timing
 

@@ -2,7 +2,8 @@
 id: T073
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T170]
 stream: 1
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-043, R-044, R-045, R-139, R-140, R-158, T008, T052, T057]
 updated: 2026-12-01
 ---
 # T073: Code-drawn lessons, grading and stock fallback
+
+> **Superseded on 2 Dec 2026 by [T170](T170-phase-l-board-runtime.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T008](T008-one-llm-gateway.md) scene generation/grade contract, [T052](T052-wire-the-engine-in-shadow.md) evidence and [T057](T057-adobe-cases-data-behind-the-plan.md) bank; frontend start date chosen by owner
 

@@ -2,7 +2,8 @@
 id: T042
 type: task
 owner: product-lead
-status: blocked
+status: superseded
+superseded_by: [T160, T162]
 stream: 1
 feeds: [6]
 assigned_by: tech-lead
@@ -11,6 +12,8 @@ links: [T037]
 updated: 2026-12-01
 ---
 # T042: Show the whole plan by semester, and what changed between versions
+
+> **Superseded on 2 Dec 2026 by [T160](T160-freeze-the-wires.md), [T162](T162-wire-mvp-to-the-backend.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** In the 1 Dec lab session the tech lead could not see what is in semester 6 or 7, or what a change did to the plan. The Professor now talks about the long-term plan (every semester ahead, not only this week), and a typed "go ahead" now applies a change. So the screens have to show the whole plan and what moved.
 

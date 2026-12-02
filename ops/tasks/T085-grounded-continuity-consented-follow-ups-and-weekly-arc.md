@@ -2,7 +2,8 @@
 id: T085
 type: task
 owner: tech-lead
-status: open
+status: superseded
+superseded_by: [T155]
 stream: 6
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-239, R-263, R-307, R-309, R-311, R-316, T034, T051, T084, R-312, R-313
 updated: 2026-12-01
 ---
 # T085: Grounded continuity, consented follow-ups and weekly arc
+
+> **Superseded on 2 Dec 2026 by [T155](T155-continuity-follow-ups-and-weekly-arc.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T084](T084-consent-isolation-deletion-and-off-record-behavior.md) consent and schema, [T051](T051-ground-and-retrieval-api-for-the-agent.md) graph, [T034](T034-kg-kb-endterm.md) calendar inputs
 

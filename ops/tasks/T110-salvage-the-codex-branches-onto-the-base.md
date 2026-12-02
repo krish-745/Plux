@@ -1,0 +1,35 @@
+---
+id: T110
+type: task
+owner: tech-pm
+status: open
+stream: 2
+approver: tech-lead
+plan: [B-1.10]
+links: [T180, T190]
+assigned_by: product-lead
+updated: 2026-12-02
+---
+# T110: Settle the Codex work Merge-1 left out
+
+**Why:** Merge-1 took `codex/prd-v2-eval-stack` and every Codex branch it contained. Left out (Merge-7, PLAN B-1.10): `learning-loop` (41 commits, with about 500 unreviewed question drafts), `source-intake` (7), `delivery-tracker` (31) and `team-ops-branch-discovery` (26). Seven branches exist only on the product lead's machine, 1 to 6 commits past the base each, pinned by `archive/codex-*-20261202` tags.
+
+**Do:**
+1. For each of the four remote branches, the product lead's Codex lanes write a one-page packet: what's in it, what's already on the base, what to keep, the risk. The tech lead decides each one (B-1.10, a DECISIONS row each).
+2. The learning-loop drafts stay out of the bank until people review them (Merge-7). The review itself is data work for the product lead ([T190](T190-review-the-learning-loop-drafts.md)).
+3. Local-only work, by path onto team branches from the base:
+   - `prd-v2-data-quality` (6): `wbs/4.2-bank-v38-release` ([T104](T104-reconcile-bank-v38-into-the-stream-4-release.md)) and [T123](T123-data-quality-hill-climb.md)
+   - `prd-v2-source-intake` (6 local, 7 remote): `wbs/3.7-source-intake-reconcile` ([T124](T124-one-source-path-with-rights-checked.md))
+   - `adobe-case-1-restart-test`, `gate-candidate`, `quant-runtime`, `return-checks`, `study-hours` (1 each): port or drop, listed in the packet
+4. Before pushing any archive tag, scan everything it reaches for raw source files, exam papers and identifying strings. Then push the tags (with the tech lead's yes) so no work sits on one laptop. Archive refs never go into the submission snapshot. Tech-pm checks each port with `scripts/base-check.sh` and its tests.
+5. Record an exact ref and SHA inventory, and reconcile it with `ops/branches.md` before archiving.
+6. Then archive the remote `codex/*` refs (tag first, with the tech lead's yes).
+
+**Done when:**
+- Each of the four has a DECISIONS row.
+- Each kept port is on a team branch from the base and passes `base-check.sh`.
+- No `codex/*` ref is left on origin, and `ops/branches.md` shows the new homes.
+
+**Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.

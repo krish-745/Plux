@@ -2,7 +2,8 @@
 id: T060
 type: task
 owner: tech-2
-status: open
+status: superseded
+superseded_by: [T130]
 stream: 5
 feeds: [2]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [R-050, D009, T055]
 updated: 2026-12-01
 ---
 # T060: The engine gets a nearer-exam sprint lever
+
+> **Superseded on 2 Dec 2026 by [T130](T130-adobe-levers-on-the-base-service-path.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 tech-pm's lever suite (R-050, `evals/metamorphic/`, on `wbs/2.5-prototype-1-1`) checks "a nearer exam → sprint" on all 132 dev students. The v1 engine has no exam date and no sprint, so the suite reports this lever as not implemented today.
 

@@ -2,7 +2,8 @@
 id: T051
 type: task
 owner: tech-1
-status: open
+status: superseded
+superseded_by: [T120]
 stream: 4
 feeds: [6, 5, 2]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [04d, 04h, T030, R-260, R-262, R-235, R-351]
 updated: 2026-12-01
 ---
 # T051: Retrieval for the agent: ground(), rank lists, word-only fallback
+
+> **Superseded on 2 Dec 2026 by [T120](T120-ground-on-the-base.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 One-day plan: `ops/handoffs/2026-12-01-tech-pm-one-day-plan.md`; your tracks: `ops/handoffs/2026-12-01-tech-pm-to-tech-1-one-day.md`.
 

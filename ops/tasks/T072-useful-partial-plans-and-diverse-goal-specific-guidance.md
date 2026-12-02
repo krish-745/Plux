@@ -2,7 +2,8 @@
 id: T072
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T131, T162]
 stream: 1
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-009, R-141, R-166, R-167, R-211, R-212, T034, T039, T043, T056]
 updated: 2026-12-01
 ---
 # T072: Useful partial plans and diverse goal-specific guidance
+
+> **Superseded on 2 Dec 2026 by [T131](T131-one-blocked-shape-and-honest-solver-results.md), [T162](T162-wire-mvp-to-the-backend.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T034](T034-kg-kb-endterm.md) coverage, [T043](T043-plan-follows-transcript-grades-cgpa.md)/[T056](T056-adobe-cases-planner-and-engine-behaviour.md) plan, [T071](T071-historical-paper-signals-and-sourced-practice.md) where relevant and [T039](T039-studio.md) grade-driven tasks
 

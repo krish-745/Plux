@@ -1,0 +1,28 @@
+---
+id: T157
+type: task
+owner: tech-pm
+status: open
+stream: 2
+plan: [B-3.1, B-3.2, B-3.3]
+replaces: [T017]
+assigned_by: product-lead
+updated: 2026-12-02
+---
+# T157: Harden the image: clean clone, both architectures, pinned LiteLLM
+
+**Why:** PLAN B-3.1 to B-3.3. The organisers settled the cap on 2 Dec (`docs/organiser-answers.md`): total image size under 5 GB, with seed data and volumes extra (around 2 GB, a soft limit). Judging runs on linux/arm64 with 8 cores and 32 GB, no GPU.
+
+**Do:**
+1. Clean clone on a second machine: `docker compose up`, timed; total `docker images`; the web image builds (fix onnxruntime).
+2. amd64 and arm64 builds.
+3. Pin LiteLLM by hash and check `requirements.lock`.
+4. Tracing is off in the submitted build (old T017).
+5. Record the sum of every service image, the Postgres and viewer images included, with seed data and volumes listed separately. Time the first `docker compose up` on arm64 ("a few minutes") and confirm no service needs a GPU.
+
+**Done when:**
+- Every service image together is under 5 GB; seed data and volumes are recorded against the 2 GB soft limit; arm64 and amd64 start; no GPU; the build fails on a changed wheel.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Replaces:** T017 (kept for history, marked superseded).

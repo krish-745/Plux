@@ -1,0 +1,27 @@
+---
+id: T160
+type: task
+owner: product-lead
+status: open
+stream: 1
+replaces: [T042]
+assigned_by: product-lead
+updated: 2026-12-02
+---
+# T160: Freeze the wires
+
+**Why:** `/mvp` gets built from frozen wires. The open UI calls are still open.
+
+**Do:**
+1. Choose the app frame (icon pill, side rail or word tabs) and one variant per screen in `/wires`.
+2. Settle the Q-FRONT and Q-TRAIL drift in PRD register `10`, the admin kit sign-off, and the Arena and Notebook details.
+3. Fallback wiring: what each screen shows when its route is degraded.
+
+**Done when:**
+- Every `/wires` screen has one chosen variant, and the PRD register has no open frontend question.
+
+**Frontend:** built by the product lead with Claude. Codex may research and inventory; it never writes `frontend/` code.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Replaces:** T042 (kept for history, marked superseded).

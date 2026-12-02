@@ -2,7 +2,8 @@
 id: T015
 type: task
 owner: tech-1
-status: doing
+status: superseded
+superseded_by: [T126]
 stream: 4
 feeds: [2, 5, 6]
 assigned_by: tech-1
@@ -10,6 +11,8 @@ links: [D014, T006, D013, D007]
 updated: 2026-11-13
 ---
 # T015: Build the Mechanical (ME) skill graph at CSE quality
+
+> **Superseded on 2 Dec 2026 by [T126](T126-graphs-for-every-programme-and-goal.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 ME is in scope (SCP-01, `docs/product/scope.md`), but it has no graph yet. Build one the same way as CSE: course trees, tagged questions and notes, generated questions and solutions, difficulty ratings and skill aliases. The layout and scope are set by D014.
 

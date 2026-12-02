@@ -2,7 +2,8 @@
 id: T084
 type: task
 owner: tech-lead
-status: open
+status: superseded
+superseded_by: [T154]
 stream: 6
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-300, R-301, R-302, R-303, R-304, R-306, R-308, R-310, T050]
 updated: 2026-12-01
 ---
 # T084: Consent, isolation, deletion and off-record behavior
+
+> **Superseded on 2 Dec 2026 by [T154](T154-consent-isolation-forget-and-off-record.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T050](T050-plux-v2-agent-skeleton-and-guardrails.md) active path; privacy/consent, lifecycle and approved schema. [T055](T055-eval-lab-admin-and-blocking-evals.md) measures after real routing
 

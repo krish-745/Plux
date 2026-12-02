@@ -2,7 +2,8 @@
 id: T018
 type: task
 owner: tech-pm
-status: doing
+status: superseded
+superseded_by: [T120]
 stream: 2
 feeds: [3, 4]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [D015, T012]
 updated: 2026-12-01
 ---
 # T018: Retrieval and OCR gold sets as Langfuse runs (D015)
+
+> **Superseded on 2 Dec 2026 by [T120](T120-ground-on-the-base.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **What:**
 - **Retrieval gold set:** once T012 has moved the gold sets to `evals/kb/`, the 50 retrieval gold queries become a Langfuse dataset.

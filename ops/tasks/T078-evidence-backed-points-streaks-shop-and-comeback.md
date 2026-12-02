@@ -2,7 +2,8 @@
 id: T078
 type: task
 owner: tech-2
-status: open
+status: superseded
+superseded_by: [T166]
 stream: 5
 feeds: []
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-035, R-138, R-150, R-154, R-155, R-194, R-195, R-196, T052, T067, T068
 updated: 2026-12-01
 ---
 # T078: Evidence-backed points, streaks, shop and comeback
+
+> **Superseded on 2 Dec 2026 by [T166](T166-rewards-from-evidence.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Delivery prerequisites and decisions** — [T052](T052-wire-the-engine-in-shadow.md) deduped events, [T067](T067-daily-review-calibration-and-weak-to-checked-capture.md) and [T068](T068-calendar-exam-windows-and-offline-bookings.md) clock, product-lead pricing
 

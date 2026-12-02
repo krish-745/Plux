@@ -2,7 +2,8 @@
 id: T038
 type: task
 owner: tech-2
-status: open
+status: superseded
+superseded_by: [T139]
 stream: 5
 feeds: [1, 6]
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-340, R-341, R-342, R-343, IVE-01]
 updated: 2026-12-01
 ---
 # T038: Interest vs evidence in the engine
+
+> **Superseded on 2 Dec 2026 by [T139](T139-interest-versus-evidence.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** the PS asks how interest versus grades is weighed. The product lead approved a rule set (`02` §2.4b, IVE-01 to IVE-06): two signals, four cases, a probe sprint, and overrides with their cost. There is no weighted score.
 

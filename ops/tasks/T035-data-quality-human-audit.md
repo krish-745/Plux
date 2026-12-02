@@ -2,7 +2,8 @@
 id: T035
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T123]
 stream: 1
 feeds: [2, 4]
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-348, DQ-06, DQ-07, T034, T033]
 updated: 2026-12-01
 ---
 # T035: Human-verified sample for the data quality report
+
+> **Superseded on 2 Dec 2026 by [T123](T123-data-quality-hill-climb.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** the data quality report (`06` §6.10) reports accuracy from a sample a person checked, with confidence intervals. We have never checked any of it by hand.
 

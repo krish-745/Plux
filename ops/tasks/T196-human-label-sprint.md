@@ -1,0 +1,36 @@
+---
+id: T196
+type: task
+owner: product-lead
+status: open
+stream: 1
+links: [T123, T145, T173, T195]
+assigned_by: product-lead
+updated: 2026-12-02
+---
+# T196: One human-label sprint for every gate that needs people
+
+**Why:** Many gates wait on labels only people can give, and today there are zero: judged-reply κ, open-answer marks, rubric calibration, graph edges and tags, figure flags, source rights, question drafts.
+
+**Do:**
+1. One plan with every label set, its size and its owner (any teammate by handle):
+   - judge calibration: about 50 replies per judged type, κ ≥ 0.6 ([T145](T145-judge-calibration-with-human-labels.md))
+   - E8 open answers: 20–30 team-marked answers per kind ([T173](T173-phase-l-studio-and-open-work-marking.md))
+   - Studio rubrics: 50 per rubric type, κ ≥ 0.6 and exact agreement ≥ 65%; M13: 100 answers at 0.9 ([T195](T195-studio-role-play-and-viva-assets.md))
+   - G-EDGE: 50 edges per programme, 45 or more sensible; G-TAG samples ([T126](T126-graphs-for-every-programme-and-goal.md))
+   - G1 figure and context flags ([T192](T192-quick-check-supply-for-every-goal.md))
+   - the 14 source rows marked verify ([T124](T124-one-source-path-with-rights-checked.md))
+   - learning-loop drafts ([T190](T190-review-the-learning-loop-drafts.md))
+   - to-do relevance ratings ([T194](T194-real-dated-data-for-plans-and-to-dos.md))
+   - Plux safety: 20 abuse prompts and 5 honest-disclosure prompts; gold graph paths; ambiguous claim matches; T089's 85 draft agent cases ([T197](T197-plux-eval-sets.md))
+2. Codex lanes prepare blinded, stratified batches and score agreement; people label. Agents never label for a gate.
+3. Keep tuning examples and held-out labels apart.
+
+**Done when:**
+- Every listed set has its labels, a recorded agreement score and a reviewer handle per batch.
+
+**Data work:** the product lead runs Codex lanes that generate with a code verifier, port from a branch, or source from the manifest. People do the labels; agents never label for a gate. Stream 4 paths need tech-1's sign-off (D007). Never open or send exam papers, answer scripts or student data.
+
+**Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.

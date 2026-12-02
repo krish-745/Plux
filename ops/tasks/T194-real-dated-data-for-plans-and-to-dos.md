@@ -1,0 +1,30 @@
+---
+id: T194
+type: task
+owner: product-lead
+status: open
+stream: 5
+approver: tech-lead
+links: [T171, T174, T196]
+assigned_by: product-lead
+updated: 2026-12-02
+---
+# T194: Real dated data: exam windows, opportunities, projects and internships
+
+**Why:** `seed/README.md` says every seed file is invented demo data. Countdowns, sprints, milestones and proactive to-dos need sourced, dated rows, or an honest "not published".
+
+**Do:**
+1. Codex lanes source public records into typed rows (exam windows, places, people, opportunities, platforms, projects, internships), each with a source, a validity date, eligibility and a last-checked date.
+2. People verify sources and dates before a row can be suggested. Stale rows drop out by code.
+3. "People" rows (faculty, mentors, clubs) are masked to roles or generic labels: no names or affiliations that identify the institute (`docs/anonymity.md`; the organisers allow anonymised clubs).
+4. Build the to-do eval: 50 suggestions across 10 synthetic students, 100% grounded and eligible, 0% stale, blind relevance 4/5 or more (people rate).
+5. Demo-only rows never reach a release flow.
+
+**Done when:**
+- Every scheduled date and to-do resolves to a verified row or shows "not published"; the 50-case eval passes.
+
+**Data work:** the product lead runs Codex lanes that generate with a code verifier, port from a branch, or source from the manifest. People do the labels; agents never label for a gate. Stream 4 paths need tech-1's sign-off (D007). Never open or send exam papers, answer scripts or student data.
+
+**Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/5.23-dated-data`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.

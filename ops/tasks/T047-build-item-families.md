@@ -2,7 +2,8 @@
 id: T047
 type: task
 owner: tech-1
-status: open
+status: superseded
+superseded_by: [T125]
 stream: 4
 feeds: [5, 2, 1]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [QB-01, R-264, R-027, R-047, D019, T043]
 updated: 2026-12-01
 ---
 # T047: Build the question-bank item families (templates that make fresh questions with computed answers)
+
+> **Superseded on 2 Dec 2026 by [T125](T125-bank-families-hints-and-calibration.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** PRD v2 describes item families (QB-01, `04` §4.3; mechanism in `04f` §2) but marks them [new], so none is built. They are how the bank grows without giving up the "code decides" rule: a template plus a small program makes unlimited unseen variants and code works out the key. The bank today has about 4,900 questions, all `proposed`, none person-checked, and most topics a goal needs have fewer than the 2 to 3 questions the proof rule asks for (`04` §4.3, D019).
 

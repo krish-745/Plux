@@ -2,7 +2,8 @@
 id: T054
 type: task
 owner: tech-pm
-status: doing
+status: superseded
+superseded_by: [T100, T111]
 stream: 2
 feeds: [4, 5, 6]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [04h, D007, T027]
 updated: 2026-12-02
 ---
 # T054: Freeze the contracts, then merge every lane into the base three times a day
+
+> **Superseded on 2 Dec 2026 by [T100](T100-pin-the-base-on-main.md), [T111](T111-one-green-line-at-every-window.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 Own plan: `ops/handoffs/2026-12-01-tech-pm-own-tracks.md`.
 

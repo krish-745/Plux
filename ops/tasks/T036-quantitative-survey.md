@@ -2,7 +2,8 @@
 id: T036
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T183]
 stream: 1
 feeds: [2]
 assigned_by: product-lead
@@ -10,6 +11,8 @@ links: [R-353, DQ-16, Q-INT]
 updated: 2026-12-01
 ---
 # T036: Quantitative student survey and `survey_summary.pdf`
+
+> **Superseded on 2 Dec 2026 by [T183](T183-survey-and-usefulness-with-students.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:**
 - The guidelines ask for a summary of the student survey.

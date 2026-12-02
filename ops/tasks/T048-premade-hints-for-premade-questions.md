@@ -2,7 +2,8 @@
 id: T048
 type: task
 owner: tech-1
-status: open
+status: superseded
+superseded_by: [T125]
 stream: 4
 feeds: [5, 2, 1]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [T047, PRN-06, R-034, ENG-03, QB-02, ECO-03]
 updated: 2026-12-01
 ---
 # T048: Pre-made hints for the pre-made questions in the knowledge graph
+
+> **Superseded on 2 Dec 2026 by [T125](T125-bank-families-hints-and-calibration.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** the questions in the graph are pre-made and their answers are keyed. Their hints are not. PRD v2 says hints stay free on every card a goal needs (PRN-06, R-034, `03d` ECO-03: a nudge, a worked step and "just show me"), each hint rung lowers evidence strength (0.7 per rung, `04e` §4, built), and every hint rung used is logged (ENG-03). If a hint is made live by a model, it can be slow, can change between students, and can give the answer away. A hint stored with the question can be checked once and reused.
 
