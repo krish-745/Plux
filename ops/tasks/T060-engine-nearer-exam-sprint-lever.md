@@ -2,7 +2,8 @@
 id: T060
 type: task
 owner: tech-2
-status: open
+status: superseded
+superseded_by: [T130]
 stream: 5
 feeds: [2]
 assigned_by: tech-pm
@@ -11,6 +12,8 @@ updated: 2026-12-01
 ---
 # T060: The engine gets a nearer-exam sprint lever
 
+> **Superseded on 2 Dec 2026 by [T130](T130-adobe-levers-on-the-base-service-path.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
+
 tech-pm's lever suite (R-050, `evals/metamorphic/`, on `wbs/2.5-prototype-1-1`) checks "a nearer exam → sprint" on all 132 dev students. The v1 engine has no exam date and no sprint, so the suite reports this lever as not implemented today.
 
 **Do (smallest version):** add an exam date (or days to exam) to `StudentProfile` (`experiments/prototype_1/schemas.py`); add `Orchestrator.exam_near(sid, days)`, modelled on `reject_course`, that sets it and replans; when 10 days or fewer remain, the week is marked `sprint` with core cards only, as `evals/events.yaml` ADP case `exam_near` (`propose_sprint`) expects. In engine v2 (`prototype/api/engine2/`) if that is where it fits better.
@@ -18,6 +21,8 @@ tech-pm's lever suite (R-050, `evals/metamorphic/`, on `wbs/2.5-prototype-1-1`) 
 **Done when:** `python -m evals --suite metamorphic` shows `nearer_exam` checked (not "not implemented") and passing on the dev students. The suite's checker turns on by itself once the hook exists.
 
 ## PRD v2 delivery check
+
+**Delivery prerequisites and decisions** — approved date window and [T055](T055-eval-lab-admin-and-blocking-evals.md) nearer-exam fixture
 
 **Deliver the nearer-exam sprint lever through the active planner**
 

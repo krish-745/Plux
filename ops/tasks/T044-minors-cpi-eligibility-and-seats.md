@@ -2,7 +2,8 @@
 id: T044
 type: task
 owner: tech-2
-status: blocked
+status: superseded
+superseded_by: [T121]
 stream: 5
 feeds: [2, 1]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [T033, KG-08, PER-01, DEMO-22, R-349, R-350]
 updated: 2026-12-01
 ---
 # T044: The planner uses minor cut-offs and CPI-ranked seats from the rules tables
+
+> **Superseded on 2 Dec 2026 by [T121](T121-data-behind-the-adobe-cases.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** minors have a minimum CPI (the figure the team quotes is 7.5) and limited seats, given by CPI rank. T033 (tech-3) puts the sourced `minor` and `rule` tables into the graph and hands the `rule` table to the planner (its step 5). This task is the planner side: reading those rows and using them. Mapping the institute's courses, rules, calendar and past papers is already T033 and streams 3 and 4; this task does not repeat it.
 
@@ -31,6 +34,8 @@ updated: 2026-12-01
 **Blocked (tech-2, 2026-12-01):** no `minor` or `rule` table (cgpa_min, seats, credit limits) in the seed on main, the base or any 3.x or 4.x branch. Waits on T033. Test rows (7.5 as test data only) can be built meanwhile.
 
 ## PRD v2 delivery check
+
+**Delivery prerequisites and decisions** — [T033](T033-minors-rules-online-credit.md)/[T057](T057-adobe-cases-data-behind-the-plan.md) verified rule and minor tables
 
 **Source-backed minor eligibility and seats**
 

@@ -2,7 +2,8 @@
 id: T063
 type: task
 owner: null
-status: blocked
+status: superseded
+superseded_by: [T106]
 stream: 7
 feeds: []
 assigned_by: product-lead
@@ -11,7 +12,9 @@ updated: 2026-12-01
 ---
 # T063: Resolve and verify incremental course processing
 
-**Acceptance dependencies:** [T054](T054-contracts-freeze-and-daily-integration.md), [T062](T062-boot-reset-and-measure-the-actual-image-set.md).
+> **Superseded on 2 Dec 2026 by [T106](T106-port-the-course-skill-mapper-onto-the-base-pipeline.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
+
+**Delivery prerequisites and decisions** — Product lead hold vs endterm; tech lead owner/seam; [T054](T054-contracts-freeze-and-daily-integration.md) pin and [T062](T062-boot-reset-and-measure-the-actual-image-set.md) reset boundary, Adobe 4 independent
 
 **Rows:** Endterm Q-NEWCOURSE (outside the R register). **Owner:** UNASSIGNED pending product-lead hold/scope ruling and tech-lead runtime owner.
 - Goal/boundary: a published course or material change refreshes only affected catalogue, graph/search and plans; never confuses “unmapped” with parsed. Reuse `9ca0000c:prototype/api/course_changes.py` and its tests, already present on `247c83ca`; no duplicate build or whole-branch merge justified by this ticket. Code validates diffs/refresh and permissions; any tagging suggestion is verified and source-allowed.

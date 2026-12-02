@@ -2,7 +2,8 @@
 id: T057
 type: task
 owner: tech-1
-status: open
+status: superseded
+superseded_by: [T121]
 stream: 4
 feeds: [5, 2, 6]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [T033, T034, T047, R-026, R-349, KG-08, JDG-07, JDG-08, JDG-09]
 updated: 2026-12-01
 ---
 # T057: Supply the data the Adobe cases depend on
+
+> **Superseded on 2 Dec 2026 by [T121](T121-data-behind-the-adobe-cases.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 Adobe's eight evaluation use cases are the evaluator's own list. The single table (case, JDG row, PRD rows, owners, what the plan must show) is `ops/handoffs/2026-12-01-tech-pm-adobe-eight-use-cases.md`; read it first and do not copy it here. Proposal for the leads to confirm.
 
@@ -33,6 +36,8 @@ Adobe's eight evaluation use cases are the evaluator's own list. The single tabl
 
 ## PRD v2 delivery check
 
+**Delivery prerequisites and decisions** — [T047](T047-build-item-families.md)/[T048](T048-premade-hints-for-premade-questions.md) inputs and lawful seed, [T033](T033-minors-rules-online-credit.md) only for real rules; keep all other work runnable
+
 **Release the bank and Adobe data dependencies**
 
 **Rows:** R-026 R-027 R-039 R-047 R-131 R-133 R-134 R-242 R-266 R-267 R-278. **Owner:** tech-1; tech-3 retains source ownership; tech-pm independently replays and product lead controls UI acceptance.
@@ -41,22 +46,9 @@ Adobe's eight evaluation use cases are the evaluator's own list. The single tabl
 - Check B→S: `pytest kg/test_release.py` where present; regenerate twice byte-identical and compare manifest. Record G1–G7 and fast lane G1/G3/G4 with planted 20 wrong keys, ≥8/10 ambiguous, 10/10 duplicates and 10/10 missing figures detected (R-266); ≤3% wrong keys in a fresh stratified sample, label human vs machine. Report all eligible units and separately fixed high-weight denominator: R3 100% of ≥0.7 goal units for Software/AI plus ME→Software core at required scope; one item, proposed-only, missing figure or exposure never proves. Freeze same-release bands. Distinct users' two reports quarantine, repeat by one cannot substitute; release/version changes preserve historical valid proof unless wrong-key correction with approved replay. Admin queue receives seeded doubtful edge from outcomes, not a claimed causal verdict. For Adobe 4/7 provide actual sourced offerings/goal row releases; blocked 2/3 when verified rules absent, never paste academic constants.
 - Handoff: Data/Mastery. Versioned seed, data dictionary, licence limits, all-skill/high-weight and sampled counts, exact checks, signer; unblock T052/T056/T070. Fallback verify filters and release checks on synthetic bank with documented limitations.
 
-## v34 release acceptance
+## Note from tech-1, 2026-12-01 (late): what each case needs
 
-Use the fixed T047 priority sets, record the bank and graph SHAs, and show the before/after counts alongside the exact questions each judged route can serve. Read back the same package after fresh seed and upgrade. Verify release guards keep disputed keys and incomplete figures out of student practice and check that existing difficulty bands and receipts replay. Run the approved original GATE drafts through the normal learner path and validate format, section coverage, answer keys and full score replay before promotion. Quant's passing forms are a regression check. R-047 needs a fresh stratified human sample on the candidate, with separate results for wrong keys, ambiguity and missing context and a wrong-key rate of at most 3%.
-
-## v35 local verification
-
-Bank SHA `f8881a0c52cb0b6732888d0167debb81c87aafa66d492f38dea180a000b10133`. The candidate has 10,950 questions, including 6,466 machine-checked and 4,484 proposed. All prior difficulty bands were preserved. Two runs of `python -m kg.release` reproduced the current manifest. Run `python -m evals data_quality --out-dir <output-dir>` to reproduce coverage. The overall gate is incomplete, including the academic source and human audit checks. The final wrong-key sample is still pending.
-
-On disposable PostgreSQL, tests verified fresh seeding, in-place v34 upgrade, preservation of an existing answer edit and machine-checked membership for all 120 new items. The GATE draft tests replayed learner scoring on three original forms, with draft selection pinned to v34 membership and eligibility rechecked against v35. The drafts remain opt-in pending release acceptance. Quant and bank-trust regression tests passed. Docker image build was unavailable.
-
-## v37 local verification
-
-The v37 audit recorded 11,129 questions and 6,733 machine-checked. The original Software and AI priority lists reached 61/61 and 58/58. The current release audit remains incomplete. Draw the pinned 10% human sample with `python -m kg.audit.bank_sample --out <new-review.csv>`. Reviewers record wrong key, ambiguity and missing context independently. The sample contains 1,113 questions. Transfer into the admin review queue and human verdicts remain open, alongside the full PRD gate receipts and the Mechanical-to-Software route checks.
-
-## Mechanical Software route and R-047 review
-
-Admin Coverage shows the Mechanical Software priority route against the active bank, including direct tests from the study plan and outside checks. A Mechanical learner can answer an offered Software outside step from the normal plan. The attempt is scoped to that student, skill and current goal.
-
-R-047 reviewers can draw the release sheet with `python -m kg.audit.bank_sample --out <new-sample.csv>` and resolve sampled prompts and keys locally with `python -m kg.audit.bank_sample --review-packet --out <new-packet.jsonl>`. Keep the packet local. Use `yes`, `no` or `unsure` for each defect and enter the reviewer ID. Score the completed or in-progress sheet with `python -m kg.audit.bank_sample --reviews <sample.csv> --out <new-results.json>`. The results show assessed counts and defect rates by department or graph and question format. M-31 uses the live trusted subset and caps wrong keys at 3%. The sample contains 1,113 items, of which 663 are trusted. Human verdicts and admin queue integration remain open.
+- **Cases 2 and 3 (credit and elective-slot rules, CGPA and minor thresholds): blocked on T033, which needs three things only people can give.** (1) An owner. T033 is still tech-3's and open; say whether it moves to tech-1. (2) The extractor outputs. `minors_extract.py`, `rules_extract.py` and `syllabus_html.py` live on `origin/wbs/3.2-site-scraper` and `origin/wbs/6.1-integration`; their outputs and the page snapshots are not in git, so someone must run them or say where the snapshots are on a laptop. (3) A person to check about 30 `rule` values against their quoted clauses and fill in `verified_by`, and to say whether the minor CGPA cut-off is `not published`. tech-1 will not guess any value. Once (1) and (2) exist, tech-1 loads the `minor`, `open_elective`, `rule` and `online_course` tables into the seed.
+- **Case 4 (offering semester): the data is there, the source is not.** All 78 common, 59 cs, 44 econ and 36 me programme courses have a semester (0 without). What is missing is the source document for each programme file (`kg/<graph>/<programme>/program.json`). tech-1 needs the document name and page for each programme, with the institute host masked and the snapshot SHA-256 in the private manifest (rule `constraints.data.institute`).
+- **Case 7 (software to higher studies): the CPI runway and exam timeline rows are not in the seed.** They are facts (typical CPI cut-offs for higher studies, exam dates), not generated data. The product lead has to say which sources count and who writes them. tech-1 will not invent numbers.
+- **Cases 5 and 6 (a stronger score proves a card): ready.** Release v33 lists the topics with 3 or more machine-checked questions per goal in `ops/insights/T057-data.md`. Quant 63%, Designer 63%, Founder 61% of units pass; GATE CS 45%, AI 22%, SWE 19% do not reach 60%, so on those goals the proof rule falls back as D019 describes.

@@ -2,14 +2,17 @@
 id: T008
 type: task
 owner: tech-lead
-status: open
+status: superseded
+superseded_by: [T152]
 stream: 6
 feeds: [2, 3, 4, 7]
 assigned_by: product-lead
 links: [D007]
-updated: 2026-11-11
+updated: 2026-12-01
 ---
 # T008: One LLM gateway and the lesson scene schema
+
+> **Superseded on 2 Dec 2026 by [T152](T152-memory-context-and-the-model-door.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 `kb/src/kb/llm.py` is a good wrapper (env-only config, retries, cache). Make it the single gateway every stream imports, so nobody builds a second one, and settle embeddings through LiteLLM. Then draft the scene schema with stream 7 and product-lead.
 
@@ -25,6 +28,8 @@ The scene schema needs one call first. In the prototype (`wbs/1.1-ui-prototype`)
 Stream 2 will add an eval that fails if a built frontend bundle holds a Board answer. This is question 10 in docs/architecture/ProfessorTurn_v1.md §11 on `wbs/2.3-architecture-v1`, which also lists proposed defaults for questions 1–9. None of those is escalated.
 
 ## PRD v2 delivery check
+
+**Delivery prerequisites and decisions** — [T054](T054-contracts-freeze-and-daily-integration.md) pin and approval of provider capabilities/budgets; [T050](T050-plux-v2-agent-skeleton-and-guardrails.md)/[T053](T053-speech-in-and-out.md) consume gateway without having to wait for all model tiers
 
 **One model gateway, policy and budgets**
 

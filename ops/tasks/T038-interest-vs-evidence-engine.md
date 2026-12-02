@@ -2,14 +2,17 @@
 id: T038
 type: task
 owner: tech-2
-status: open
+status: superseded
+superseded_by: [T139]
 stream: 5
 feeds: [1, 6]
 assigned_by: product-lead
 links: [R-340, R-341, R-342, R-343, IVE-01]
-updated: 2026-11-29
+updated: 2026-12-01
 ---
 # T038: Interest vs evidence in the engine
+
+> **Superseded on 2 Dec 2026 by [T139](T139-interest-versus-evidence.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** the PS asks how interest versus grades is weighed. The product lead approved a rule set (`02` §2.4b, IVE-01 to IVE-06): two signals, four cases, a probe sprint, and overrides with their cost. There is no weighted score.
 
@@ -26,6 +29,8 @@ The model only words the result; Plux's copy goes through `copy-voice`.
 **Done when:** T037's IVE twins pass 3 of 3 runs, and JDG-16 passes live.
 
 ## PRD v2 delivery check
+
+**Delivery prerequisites and decisions** — [T037](T037-profiles-multi-semester.md) frozen twins and [T052](T052-wire-the-engine-in-shadow.md) decision seam
 
 **Keep interest and evidence separate**
 

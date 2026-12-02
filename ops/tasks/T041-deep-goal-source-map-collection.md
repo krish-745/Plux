@@ -2,15 +2,18 @@
 id: T041
 type: task
 owner: tech-3
-status: open
+status: superseded
+superseded_by: [T124]
 stream: 3
 feeds: [4, 1, 2]
 assigned_by: product-lead
 priority: high
 links: [R-378, KG-07, KG-09, T034, T040, T035, Q-HOST]
-updated: 2026-11-29
+updated: 2026-12-01
 ---
 # T041: Collect the deep-goal sources from the map
+
+> **Superseded on 2 Dec 2026 by [T124](T124-one-source-path-with-rights-checked.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** Quant, Designer, Founder, UPSC and higher studies need learn notes, graded proof and goal-format mocks (`docs/prd_v2/03g-studio-and-deep-goals.md` §4, `docs/prd_v2/02-scope-and-students.md` §2.3 depth rule). The map of what to collect, card by card, is `docs/sources/deep-goals/source-map.yaml`. Nothing in it has been downloaded yet. This task collects it, so that T034 can load it.
 
@@ -77,6 +80,8 @@ T034 loads them into the goal graphs (its steps 7 to 11) and builds the GEN fami
 
 ## PRD v2 delivery check
 
+**Delivery prerequisites and decisions** — source-use decisions, independent of private-fetch blockers
+
 **Licence-aware deep-goal source collection**
 
 **Rows:** R-378. **Owner:** tech-3; product lead resolves disputed licence uses, tech-1 loads legally usable material.
@@ -84,7 +89,3 @@ T034 loads them into the goal graphs (its steps 7 to 11) and builds the GEN fami
 - Paths/base: `docs/sources/*`; T009 source registry, T004 OCR follow-up, T033 citations; T034 consumes versioned manifest. No new network fetch approved here.
 - Check B→S: `python docs/sources/deep-goals/check_map.py` plus inspect `coverage.md` per card. Verify source-use decisions for display, local grade, remote generate/embed and ship (or explicit prohibited); planted link-only/verify/restricted marker absent from ship and fake provider captures. Run anonymity check on tracked and uncompressed exports.
 - Handoff: Data. Licensed/link-only/unavailable mapping with named code specs, masked hashes and caveats. Fallback: generate original synthetic specs or preserve official source links without copying content.
-
-## Bank-note reconciliation, 2026-12-01
-
-The source-intake commit `1fe65cb` maps the existing project notes for estimation, market making, agent experience and GATE aptitude. Runtime `dbbbe257` returned all 20 notes through `skill_materials` with matching Markdown text, document hashes and a recorded document citation for every declared skill link. Both an upgraded database and a fresh seed passed. The note metadata retains the original attribution. The source-map check passed and seven learning-source gaps remain.

@@ -2,7 +2,8 @@
 id: T050
 type: task
 owner: tech-3
-status: open
+status: superseded
+superseded_by: [T108]
 stream: 6
 feeds: [2, 1, 5]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [04c, 04h, 04i, R-256, R-269, R-259, R-041, R-010, R-011, R-012, R-040, R
 updated: 2026-12-01
 ---
 # T050: Build the Plux v2 agent: skeleton, then guardrails
+
+> **Superseded on 2 Dec 2026 by [T108](T108-port-the-plux-skeleton-onto-the-base.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Assigned by tech-pm as a one-day plan; the tech lead confirms (the agent is stream 6).** One-day plan: `ops/handoffs/2026-12-01-tech-pm-one-day-plan.md`; your tracks: `ops/handoffs/2026-12-01-tech-pm-to-tech-3-one-day.md`.
 
@@ -30,6 +33,8 @@ updated: 2026-12-01
 Base is ready: `wbs/2.5-prototype-1-1` at d58d21c6 has the 132-student cohort, `experiments/prototype_2/` and tech-1's seed merge. Contract file: `docs/architecture/v2-contracts-2026-12-01.md` on that branch. Your routes are section 3.1 (`POST /api/plux/turn` as an event stream, voice pair for T053), proposed by tech-pm. Confirm or edit them in that file before W1 (18:30). `/api/professor/turn` stays until yours passes; you decide at that window whether the old route calls Plux or goes.
 
 ## PRD v2 delivery check
+
+**Delivery prerequisites and decisions** — [T054](T054-contracts-freeze-and-daily-integration.md) pin/[T008](T008-one-llm-gateway.md)/[T051](T051-ground-and-retrieval-api-for-the-agent.md) typed seam
 
 **Mount Plux and prove the guardrail path**
 

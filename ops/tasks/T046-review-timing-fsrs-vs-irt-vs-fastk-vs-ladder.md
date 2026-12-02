@@ -2,7 +2,8 @@
 id: T046
 type: task
 owner: tech-2
-status: doing
+status: superseded
+superseded_by: [T136]
 stream: 5
 feeds: [2, 1, 7]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [D017, D019, I-502, I-505, T020, T028, Q-PROOF, Q-SHADOW, M-27]
 updated: 2026-12-01
 ---
 # T046: Compare the fixed ladder, FSRS, IRT-style updates and fast-K, and test a guarded mix
+
+> **Superseded on 2 Dec 2026 by [T136](T136-decision-packet-for-levels-proof-and-review-timing.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** two goals pull against each other.
 - Mastery wants almost no fake Proven (bar 5%, M-27).
@@ -32,6 +35,8 @@ updated: 2026-12-01
 **Note (tech-2, 2026-12-01):** table, recommendation and limits in `ops/insights/I-506-review-timing-and-proof-arms.md` (branches `wbs/5.3-t046-review-timing`, `wbs/5.3-t045-level-sweep`). Simulated students only. Recommendation for the tech lead: keep the ladder and fast-K; prototype 2's rule stays in shadow (45.8% false Proven, carried by an overconfident course-grade prior: grade prior alone gives 48.1% false).
 
 ## PRD v2 delivery check
+
+**Delivery prerequisites and decisions** — [T028](T028-log-every-review.md) logging and [T052](T052-wire-the-engine-in-shadow.md) shadow seam, live switch only after real review bar
 
 **Retention and proof-policy comparison**
 

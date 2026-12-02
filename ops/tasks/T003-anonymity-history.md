@@ -2,14 +2,17 @@
 id: T003
 type: task
 owner: tech-pm
-status: open
+status: superseded
+superseded_by: [T159]
 stream: 2
 feeds: [all]
 assigned_by: product-lead
 links: [D007]
-updated: 2026-11-14
+updated: 2026-12-01
 ---
 # T003: Strip Co-Authored-By trailers from history before submission
+
+> **Superseded on 2 Dec 2026 by [T159](T159-submit.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 `scripts/anonymity-check.sh` fails on every branch because commit messages carry `Co-Authored-By: Claude` lines, which `docs/anonymity.md` forbids. From now on agents must not add them. Before the submission push, rewrite the submitted branch's history to drop the trailers (one squash or `git filter-repo --message-callback`), with both PS leads' yes, since it rewrites shared history.
 
@@ -35,6 +38,8 @@ Still open: "done when" needs a submission branch, and that comes at hand-in.
 - **Left for hand-in, needs both PS leads:** the three questions above (what to strip from the tree, who creates `.anonymity-local`, and the hand-in format). Then run the snapshot on the final ref and the check on it. That is the "done when".
 
 ## PRD v2 delivery check
+
+**Delivery prerequisites and decisions** — [T062](T062-boot-reset-and-measure-the-actual-image-set.md) artifact and [T033](T033-minors-rules-online-credit.md)/[T041](T041-deep-goal-source-map-collection.md) safe source manifest
 
 **Produce an anonymous submission snapshot**
 

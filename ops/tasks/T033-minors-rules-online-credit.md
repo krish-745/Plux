@@ -8,7 +8,7 @@ feeds: [4, 5, 2]
 assigned_by: product-lead
 priority: top
 links: [R-349, R-350, KG-08, Q-HOST]
-updated: 2026-11-29
+updated: 2026-12-01
 ---
 # T033: Minors, open electives, academic rules and online credit as sourced tables
 
@@ -43,6 +43,8 @@ Their output isn't in git.
 
 ## PRD v2 delivery check
 
+**Delivery prerequisites and decisions** — confirm active delivery, private source access under repo rules and Q-HOST
+
 **Source rules and hand them to the planner**
 
 **Rows:** R-349 R-350. **Owner of record:** tech-3; tech-1 loads typed seed, tech-2 consumes, product lead and tech lead confirm active owner/date.
@@ -50,9 +52,3 @@ Their output isn't in git.
 - Paths/base: stream 3 `scraping/*`, `docs/sources/*`; loader stays in stream 4. Feed T044/T057, T035 census. Block DQ-dependent cases until acknowledged, loaded and verified. Product lead owns organizer answer on masked locators (Q-HOST); online source fetching remains as decided, not assumed approved.
 - Check S+H: every hard rule has the clause/page, date, masked locator, hash and human verification; DQ-01/02/06/12/14 pass, DQ-12 4/4 present or explicitly unpublished. Version the dataset; reject a synthetic stale/out-of-programme clause, wrong source hash and unlabeled unknown. A 7.5 synthetic row tests compare mechanics only, never makes case 3 pass.
 - Handoff: Data/Personalisation. Give read-only schema, masked manifest hash, coverage by kind/programme and an explicit unknown list. Independent fallback if private snapshots unavailable: schema and synthetic import/unknown test; no harvest or fake academic values.
-
-## Archive intake, 2026-12-01
-
-The archive has three entries with identical bytes for one ordinance PDF. The existing `rules_extract.py` on `cee91fb6` found 36 candidate chunks on the deduplicated file. The keyword classifier returned six credit-limit, one prerequisite and 29 other candidates. It found no minor-eligibility or online-credit candidates in this file.
-
-The filename did not match a known programme in the extractor. The private draft retains the quoted text, page number and snapshot SHA-256. Applicability, effective date, official source locator and human verification are still pending. The Adobe-case checks continue to require verified rows.

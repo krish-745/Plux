@@ -2,7 +2,8 @@
 id: T087
 type: task
 owner: null
-status: blocked
+status: superseded
+superseded_by: [T156]
 stream: 7
 feeds: []
 assigned_by: product-lead
@@ -11,7 +12,9 @@ updated: 2026-12-01
 ---
 # T087: Degraded paths and budget telemetry
 
-**Acceptance dependencies:** [T008](T008-one-llm-gateway.md), [T051](T051-ground-and-retrieval-api-for-the-agent.md), [T054](T054-contracts-freeze-and-daily-integration.md).
+> **Superseded on 2 Dec 2026 by [T156](T156-degraded-paths-and-budget-telemetry.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
+
+**Delivery prerequisites and decisions** — Runtime role split; [T008](T008-one-llm-gateway.md), [T051](T051-ground-and-retrieval-api-for-the-agent.md), [T053](T053-speech-in-and-out.md) (voice if shipped), [T054](T054-contracts-freeze-and-daily-integration.md) pin
 
 **Rows:** R-273 R-274. **Owner:** UNASSIGNED until runtime split is settled; tech-pm measures, tech lead and tech-3 propose owning seam.
 - Goal/boundary: keep valid next actions under load or outage and report costs honestly. Reuse model door, `perf.py` and prototype eval tests; code records redacted typed timing and fallback, no model grades its own cost.

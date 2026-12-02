@@ -2,14 +2,17 @@
 id: T039
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T173]
 stream: 1
 feeds: [6, 7, 5]
 assigned_by: product-lead
 links: [R-355, R-356, R-357, R-359, R-360, R-361, R-364, STU-01]
-updated: 2026-11-29
+updated: 2026-12-01
 ---
 # T039: Studio, where students make things
+
+> **Superseded on 2 Dec 2026 by [T173](T173-phase-l-studio-and-open-work-marking.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** design, founder, quant reasoning and UPSC mains can't be proven by multiple choice. Studio lets students make and fix real artefacts, and grades what it can with code (`03g`).
 
@@ -29,6 +32,8 @@ updated: 2026-11-29
 Load `design`, `ui-craft` and `copy-voice` before building.
 
 ## PRD v2 delivery check
+
+**Delivery prerequisites and decisions** — [T040](T040-deep-goal-content.md) content packs and [T083](T083-grade-open-work-and-verify-an-external-artifact.md) grade seam (known-answer fixtures can start independently)
 
 **Studio workspaces and checked tasks**
 

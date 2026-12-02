@@ -2,7 +2,8 @@
 id: T077
 type: task
 owner: null
-status: blocked
+status: superseded
+superseded_by: [T175]
 stream: 1
 feeds: []
 assigned_by: product-lead
@@ -11,7 +12,9 @@ updated: 2026-12-01
 ---
 # T077: Consent-gated photo-to-Notebook experiment
 
-**Acceptance dependencies:** [T075](T075-persist-notes-without-leaking-content-into-proof.md).
+> **Superseded on 2 Dec 2026 by [T175](T175-phase-l-student-note-uploads.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
+
+**Delivery prerequisites and decisions** — Parked unless product lead reopens; tech lead local/OCR/privacy; [T075](T075-persist-notes-without-leaking-content-into-proof.md) state
 
 **Rows:** R-219. **Owner:** UNASSIGNED until product lead reopens parked work and tech lead approves local handling; not removed from scope.
 - Goal/boundary: learn from a lawful Board/slide photo without proof or private-image export. Reuse T004 privacy follow-up and T075 tagged blocks; local parse assists, code checks consent, removes forbidden content and records exposure only.

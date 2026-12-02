@@ -2,14 +2,17 @@
 id: T037
 type: task
 owner: tech-pm
-status: open
+status: superseded
+superseded_by: [T123, T142]
 stream: 2
 feeds: [5, 7]
 assigned_by: product-lead
 links: [R-344, R-345, R-346, R-347, JDG-17]
-updated: 2026-11-29
+updated: 2026-12-01
 ---
 # T037: Dynamic profiles over 3 semesters, and the data quality suite
+
+> **Superseded on 2 Dec 2026 by [T123](T123-data-quality-hill-climb.md), [T142](T142-learner-replay-receipts.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** the rubric scores adaptation "over multiple semesters", including goal changes and interest that conflicts with evidence. Profiles fix the goal, and the simulator covers one semester. The guidelines also want a data quality report with real checks. PRD v2: `02` §2.4b and §2.6, `06` §6.10, `05d` R-344 to R-348.
 
@@ -32,11 +35,9 @@ updated: 2026-11-29
 
 **Done when:** the `06` §6.9 rows for interest vs evidence, multi-semester and the data quality suite run green, or fail with a named owner.
 
-## Data-quality audit checkpoint
-
-- The candidate's `python -m evals data_quality` writes a DQ-01–DQ-16 status report and a per-course JSON inventory against the packaged seed. It exits 1 when release evidence is incomplete. The DQ-11 count uses directly tagged machine-checked items and verifies goal denominators against the bank manifest.
-- The release still needs the human and source evidence, remaining validators, and Croissant and Croissant-RAI manifests. The simulator work has its own acceptance check. [Baseline report](../../docs/data-completeness-report.md)
 ## PRD v2 delivery check
+
+**Delivery prerequisites and decisions** — [T055](T055-eval-lab-admin-and-blocking-evals.md) split, [T034](T034-kg-kb-endterm.md)/[T035](T035-data-quality-human-audit.md)/[T057](T057-adobe-cases-data-behind-the-plan.md) seed, [T038](T038-interest-vs-evidence-engine.md) IVE seam
 
 **Replay across three semesters and report data quality**
 

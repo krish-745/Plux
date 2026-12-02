@@ -2,7 +2,8 @@
 id: T088
 type: task
 owner: null
-status: blocked
+status: superseded
+superseded_by: [T112]
 stream: 7
 feeds: []
 assigned_by: product-lead
@@ -11,7 +12,9 @@ updated: 2026-12-01
 ---
 # T088: Dev-only inspection with no release egress
 
-**Acceptance dependencies:** [T018](T018-gold-sets-as-langfuse-runs.md), [T055](T055-eval-lab-admin-and-blocking-evals.md).
+> **Superseded on 2 Dec 2026 by [T112](T112-egress-test-for-every-call-type.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
+
+**Delivery prerequisites and decisions** — Tech lead approves dev-only interface/owner, [T018](T018-gold-sets-as-langfuse-runs.md) and [T055](T055-eval-lab-admin-and-blocking-evals.md) release-mode exclusion
 
 **Rows:** R-175. **Owner:** UNASSIGNED for MCP runtime seam; tech-pm contributes T018 experiment outputs; tech lead approves local scope.
 - Goal/boundary: repeat local dev eval inspection without shipping operator routes. Reuse T016/T017/T018 and approved D015. Code gates authorized dev config, no model necessary to create a disposable synthetic profile or read trace. No real credentials/traces outside private approved dev tooling.

@@ -2,7 +2,8 @@
 id: T062
 type: task
 owner: null
-status: blocked
+status: superseded
+superseded_by: [T153]
 stream: 7
 feeds: []
 assigned_by: product-lead
@@ -11,7 +12,9 @@ updated: 2026-12-01
 ---
 # T062: Boot, reset and measure the actual image set
 
-**Acceptance dependencies:** [T054](T054-contracts-freeze-and-daily-integration.md), [T008](T008-one-llm-gateway.md), [T055](T055-eval-lab-admin-and-blocking-evals.md).
+> **Superseded on 2 Dec 2026 by [T153](T153-one-reset-covers-everything.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
+
+**Delivery prerequisites and decisions** — Tech lead + tech-3 name stream 7 delivery; [T054](T054-contracts-freeze-and-daily-integration.md) pin, [T008](T008-one-llm-gateway.md), [T055](T055-eval-lab-admin-and-blocking-evals.md); reset and exact default/model/pin
 
 **Rows:** R-001 R-003 R-004 R-005 R-352 R-374 R-376. **Owner:** UNASSIGNED until tech lead and tech-3 settle stream 7 delivery; tech-pm coordinates via T054.
 - Goal/boundary: judges can start, browse and restore an identified CPU-only build with no secrets or key; code handles startup/reset. Reuse root/prototype Compose, 2.5 hash lock fixes and the unified 6.4 Postgres/reset seam if selected. The 6.5 lab reset retaining a change log is not automatically a judge reset. Decide the intended admin authorization/network boundary with both leads; the 6.4 audit reports exposed API routes, not an approved control.
