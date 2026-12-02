@@ -130,6 +130,11 @@ def effort_override(effort: str | None) -> Iterator[None]:
 _call_meta: contextvars.ContextVar[dict | None] = contextvars.ContextVar("door_call_meta", default=None)
 
 
+def off_record() -> bool:
+    """True inside an off-the-record turn (T154): no cache, and the call log keeps counts and cost only."""
+    return bool((_call_meta.get() or {}).get("off_record"))
+
+
 @contextmanager
 def call_meta(**meta: Any) -> Iterator[None]:
     token = _call_meta.set({k: v for k, v in meta.items() if v is not None})
@@ -205,7 +210,10 @@ class ModelDoor:
 
     # -- T008 gates -------------------------------------------------------------------------------
     def cache_ok(self, call_type: str, use_cache: bool | None) -> bool:
-        """The caller's explicit choice, else LLM_CACHE and the registry's rule for this call type."""
+        """The caller's explicit choice, else LLM_CACHE and the registry's rule for this call type. Never inside an
+        off-the-record turn (T154): its prompt and reply are kept nowhere."""
+        if off_record():
+            return False
         if use_cache is not None:
             return use_cache
         spec = registry.get(call_type)
@@ -660,6 +668,11 @@ class ModelDoor:
         req = _request.get()
         meta = _call_meta.get() or {}
         kind = error_kind_of(error) if not ok else None
+        hidden = bool(meta.get("off_record"))  # T154: the row keeps type, model, tokens and cost for the caps; no text,
+        if hidden:                             # no student, no thread
+            system, user, log_text, log_thinking = "", "", "", None
+        else:
+            log_text, log_thinking = text, thinking
         spec = registry.get(call_type)
         if ok and not cached and not fake and cost is None and model != "fake" and not (spec and spec.kind == "embed"):
             _degraded("cost", f"unknown:{model}")  # kept as None (no made-up price), but counted (audit P8)
@@ -671,15 +684,17 @@ class ModelDoor:
                 pass
         call_id = self.store.log_call({
             "created_at": created, "call_type": call_type, "model": model, "effort": effort or None,
-            "system": system, "user": user, "text": text, "thinking": thinking, "ok": int(ok), "error": error,
+            "system": system, "user": user, "text": log_text, "thinking": log_thinking, "ok": int(ok),
+            "error": None if hidden else error,
             "latency_ms": latency_ms, "input_tokens": tin, "output_tokens": tout, "reasoning_tokens": rtok,
             "cost_usd": cost, "cached": int(cached), "fake": int(fake), "attempts": attempts,
-            "request_id": req.request_id if req else None, "route": req.route if req else None,
-            "student_id": meta.get("student_id") or (req.student_id if req else None),
-            "session_id": req.session_id if req else None,
+            "request_id": None if hidden else (req.request_id if req else None), "route": req.route if req else None,
+            "student_id": None if hidden else (meta.get("student_id") or (req.student_id if req else None)),
+            "session_id": None if hidden else (req.session_id if req else None),
             "model_note": note,
-            "sections": json.dumps(meta["sections"], sort_keys=True) if meta.get("sections") else None,
-            "cache_read_tokens": cache_read, "thread_id": meta.get("thread_id"), "turn_id": meta.get("turn_id"),
+            "sections": json.dumps(meta["sections"], sort_keys=True) if meta.get("sections") and not hidden else None,
+            "cache_read_tokens": cache_read, "thread_id": None if hidden else meta.get("thread_id"),
+            "turn_id": None if hidden else meta.get("turn_id"),
             "est_tokens": est, "error_kind": kind,
         })
         result = CallResult(call_id, call_type, model, effort, text, thinking, ok, error, latency_ms, tin, tout, rtok,
