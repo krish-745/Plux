@@ -14,10 +14,12 @@ from __future__ import annotations
 import json
 import time
 from dataclasses import dataclass, field
+from math import isfinite
 from typing import Any
 
 from psycopg.types.json import Jsonb
 
+from experiments.prototype_1_3.outcomes import blocked_answer
 from prototype.api import copilot, db
 
 RESULT_TOKENS = 1500
@@ -219,6 +221,37 @@ def _goal_payload(ctx: Ctx, kind: str, payload: dict | None) -> dict:
     return payload
 
 
+def _preview_change(ctx: Ctx, kind: str, payload: dict) -> dict:
+    """Add model-facing guidance to a planning refusal without changing the HTTP contract."""
+    hours = None
+    if kind == "set_hours":
+        try:
+            hours = float(payload.get("hours_per_week"))
+        except (TypeError, ValueError):
+            pass
+    impossible_week = hours is not None and isfinite(hours) and hours > 168
+    if impossible_week:
+        preview = blocked_answer("WEEKLY_HOURS", f"a week has only 168 hours, so {hours:g} can't be right")
+    else:
+        preview = ctx.w.preview(ctx.sid, kind, payload)
+    if preview.get("valid"):
+        return preview
+
+    detail = preview["detail"].copy()
+    if kind == "set_hours" and detail["blocked_by"] == "WEEKLY_HOURS":
+        from prototype.api.engine import MAX_WEEKLY_HOURS, MIN_WEEKLY_HOURS
+
+        detail["valid_range"] = [MIN_WEEKLY_HOURS, MAX_WEEKLY_HOURS]
+        if impossible_week:
+            detail["ask"] = "how many hours a week they really have"
+    elif kind == "change_goal" and str(payload.get("goal_id")) not in ctx.w.kg.goals:
+        detail["rule_text"] = f"no goal {payload.get('goal_id')!r} on file"
+        detail["goals"] = [{"goal_id": g.id, "name": g.name, "also_called": GOAL_HINTS.get(g.id, "")}
+                           for g in ctx.w.kg.goals.values()]
+    return {"error": preview["error"], "detail": detail,
+            "say": "explain why in plain words and offer the nearest valid option, or ask what they'd accept"}
+
+
 class _Impl:
     @staticmethod
     def search_notes(ctx: Ctx, query: str) -> dict:
@@ -289,9 +322,9 @@ class _Impl:
         if kind not in KINDS:
             return {"error": f"kind must be one of {KINDS}"}
         payload = _goal_payload(ctx, kind, payload)
-        pv = ctx.w.preview(ctx.sid, kind, payload or {})
-        if not pv["valid"]:
-            return {"error": pv["error"], "detail": pv["detail"]}
+        pv = _preview_change(ctx, kind, payload)
+        if "error" in pv:
+            return pv
         ctl, found = control.decide(kind, ctx.origin, ctx.request_text, payload, pv)
         return {"valid": True, "preview": control.preview_summary(pv.get("delta"), proposals._name),
                 "control": ctl, "surprise": control.surprise_words(kind, payload, found, proposals._name),
@@ -307,9 +340,9 @@ class _Impl:
             return {"error": f"kind must be one of {KINDS}"}
         payload = _goal_payload(ctx, kind, payload)
         if kind in ("set_hours", "change_goal"):
-            pv = ctx.w.preview(ctx.sid, kind, payload)
-            if not pv["valid"]:
-                return {"error": pv["error"], "detail": pv["detail"]}
+            pv = _preview_change(ctx, kind, payload)
+            if "error" in pv:
+                return pv
         out = proposals.create(ctx.w, ctx.sid, kind, payload or {}, origin=ctx.origin, reason=str(reason)[:200],
                                thread_id=(ctx.thread or {}).get("id"), request_text=ctx.request_text,
                                untrusted=ctx.untrusted)

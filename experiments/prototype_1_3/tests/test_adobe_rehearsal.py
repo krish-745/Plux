@@ -22,7 +22,7 @@ SID = "synthetic"
 
 
 def setup_world(tmp_path, monkeypatch, *, course_semester=None, minimum=0, cgpa=7.49,
-                cgpa_known=True, hours_fixture=False, mandatory_course=False):
+                cgpa_known=True, hours_fixture=False, mandatory_course=False, store_factory=None):
     topics = ["core", "flex_a", "flex_b"] if hours_fixture else ["target"]
     course = (
         [dict(code="SYN101", title="Synthetic offering", credits=3, semester=course_semester,
@@ -47,9 +47,12 @@ def setup_world(tmp_path, monkeypatch, *, course_semester=None, minimum=0, cgpa=
         "programme": "synthetic" if mandatory_course else None,
     })
     db_file = tmp_path / "local-engine.sqlite"
-    store = Store(graph, Calibration(), db_file)
-    store.db.close()
-    store.db = sqlite3.connect(db_file, check_same_thread=False)
+    if store_factory is None:
+        store = Store(graph, Calibration(), db_file)
+        store.db.close()
+        store.db = sqlite3.connect(db_file, check_same_thread=False)
+    else:
+        store = store_factory(graph, Calibration())
     profile = StudentProfile(student_id=SID, programme="synthetic", year=1, cgpa=cgpa,
                              cgpa_known=cgpa_known, goal_id="SYN_GOAL", current_semester=1,
                              last_semester=2, weekly_hours_available=8)

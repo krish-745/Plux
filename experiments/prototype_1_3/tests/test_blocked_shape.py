@@ -1,8 +1,9 @@
 """T131: refusals leave even the SQL write count unchanged."""
 
 import sqlite3
-from contextlib import closing
+from contextlib import closing, nullcontext
 from dataclasses import replace
+from unittest.mock import Mock
 
 import pytest
 from fastapi.testclient import TestClient
@@ -12,7 +13,7 @@ from experiments.prototype_1_3 import macro, orchestrator
 from experiments.prototype_1_3.graph import Goal
 from experiments.prototype_1_3.tests.test_adobe_rehearsal import SID, placed, setup_world
 from experiments.prototype_1_3.verify import verify_plan
-from prototype.api import main, onboarding, tools
+from prototype.api import main, onboarding, proposals, tools
 from prototype.api.engine2 import levers_router
 
 
@@ -24,17 +25,81 @@ def snapshot(world):
     ]
 
 
-def assert_blocked(out, rule, nearest):
+def assert_blocked(out, rule, nearest, **hints):
     assert out["error"] == "blocked", out
-    assert set(out["detail"]) == {"blocked_by", "rule_text", "nearest"}
+    assert set(out["detail"]) == {"blocked_by", "rule_text", "nearest"} | hints.keys()
     assert rule in out["detail"]["blocked_by"]
     assert out["detail"]["rule_text"]
     assert out["detail"]["nearest"] == nearest
+    assert {key: out["detail"][key] for key in hints} == hints
 
 
 def assert_verified(world, plan, **profile_updates):
     p = world.profile(SID).model_copy(update=profile_updates)
     assert verify_plan(plan, p, world.kg, world.states(SID), world.buddy.rules) == []
+
+
+@pytest.fixture(params=["check_change", "propose_change"])
+def refused_tool(request, tmp_path, monkeypatch):
+    world, _ = setup_world(tmp_path, monkeypatch, hours_fixture=True)
+    world.buddy.initial_plan(SID)
+    world.kg.goals["GOAL_SDE"] = Goal("GOAL_SDE", "Software developer", {}, {}, [])
+    ctx = tools.Ctx(w=world, sid=SID, origin="student_request")
+    monkeypatch.setattr(proposals, "create", lambda *_, **__: pytest.fail("blocked request reached the writer"))
+    # Dispatch always logs audit telemetry. Keep that log outside the engine's no-write assertion.
+    audit = Mock()
+    monkeypatch.setattr(tools.db, "cursor", lambda: nullcontext(audit))
+
+    def run(kind, payload):
+        before = snapshot(world)
+        args = {"kind": kind, "payload": payload}
+        if request.param == "propose_change":
+            args["reason"] = "Requested by the student"
+        out = tools.run(ctx, request.param, args)
+        assert snapshot(world) == before
+        assert ctx.proposal is None
+        return out
+
+    return run
+
+
+def assert_plux_refusal(out):
+    assert set(out) == {"error", "detail", "say"}, out
+    assert out["error"] == "blocked"
+    assert out["say"] == "explain why in plain words and offer the nearest valid option, or ask what they'd accept"
+
+
+def test_plux_impossible_week_asks_for_actual_hours(refused_tool):
+    out = refused_tool("set_hours", {"hours_per_week": 200})
+    detail = out["detail"]
+    assert detail["blocked_by"] == "WEEKLY_HOURS"
+    assert "a week has only 168 hours" in detail["rule_text"].lower()
+    assert detail["valid_range"] == [1, 40]
+    assert detail["ask"] == "how many hours a week they really have"
+    assert detail["nearest"] is None
+    assert_plux_refusal(out)
+
+
+def test_plux_out_of_range_week_offers_verified_hours(refused_tool):
+    out = refused_tool("set_hours", {"hours_per_week": 50})
+    detail = out["detail"]
+    assert detail["blocked_by"] == "WEEKLY_HOURS"
+    assert detail["valid_range"] == [1, 40]
+    assert detail["nearest"] == "40 hours per week"
+    assert_plux_refusal(out)
+
+
+def test_plux_unknown_goal_lists_the_on_file_goals(refused_tool):
+    out = refused_tool("change_goal", {"goal_id": "GOAL_INVENTED"})
+    detail = out["detail"]
+    assert detail["blocked_by"] == "missing_source"
+    assert "no goal 'GOAL_INVENTED' on file" in detail["rule_text"]
+    assert detail["nearest"] is None
+    assert detail["goals"] == [
+        {"goal_id": "SYN_GOAL", "name": "Synthetic goal", "also_called": ""},
+        {"goal_id": "GOAL_SDE", "name": "Software developer", "also_called": tools.GOAL_HINTS["GOAL_SDE"]},
+    ]
+    assert_plux_refusal(out)
 
 
 @pytest.mark.parametrize("reject_candidate", [False, True])
@@ -46,7 +111,7 @@ def test_hours_offer_only_a_verified_budget(tmp_path, monkeypatch, reject_candid
     if reject_candidate:
         monkeypatch.setattr(orchestrator, "verify_plan", lambda *_: ["candidate rejected"])
     out = tools._Impl.check_change(ctx, "set_hours", {"hours_per_week": 41})
-    assert_blocked(out, "WEEKLY_HOURS", None if reject_candidate else "40 hours per week")
+    assert_blocked(out, "WEEKLY_HOURS", None if reject_candidate else "40 hours per week", valid_range=[1, 40])
     assert snapshot(world) == before
     if not reject_candidate:
         world.apply(SID, "set_hours", {"hours_per_week": 40})
