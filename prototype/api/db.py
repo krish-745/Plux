@@ -110,7 +110,7 @@ P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags",
              "p1_memory_log", "p1_memory_tombstones", "p1_instructions", "p1_vectors",  # memory version 2
              "p1_proposals", "p1_plan_meta", "p1_nudges", "p1_tool_calls",  # Part 4
              "p1_spoken", "p1_voice_pending",  # Part 5
-             "p1_degraded")  # 6.4 audit leaks: silent fallbacks, counted
+             "p1_degraded", "p1_reward_purchases")
 
 
 def connect(autocommit: bool = True) -> psycopg.Connection:
@@ -153,9 +153,10 @@ def migrate() -> None:
         conn.execute(retrieve.SCHEMA)  # A3: S3's foreign-key indexes (IF NOT EXISTS), for tech-1 to lift
         from prototype.api import course_changes  # 6.5: the course-data change log (kept on lab reset)
         conn.execute(course_changes.SCHEMA)
-        from prototype.api import degraded  # 6.4 audit leaks: p1_degraded
+        from prototype.api import degraded, rewards
 
         conn.execute(degraded.SCHEMA)
+        conn.execute(rewards.SCHEMA)
         for mod in (behaviour, feedback, flags, admin_edit, progress, livesim, outside):  # C2, B3, C1; 2.5 live sim; codex outside checks
             conn.execute(mod.SCHEMA)
         from prototype.api import context, jobs, threads  # Part 2 (context registers the job handlers)
