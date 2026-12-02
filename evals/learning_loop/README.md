@@ -1,6 +1,6 @@
 # PRD v2 learner loop
 
-This development eval runs the PostgreSQL-backed planner on named synthetic profiles. The replay takes learner state through a real proof attempt, goal switch, a 21-day study gap, and a 25% cut in available study time. It records the actual plan versions, evidence counts, eligible quiz pools, holds, and plan verifier results at each step. The two journeys use the same fixed inputs across candidate runs.
+This development eval runs the PostgreSQL-backed planner on named synthetic profiles. The replay takes learner state through a real proof attempt, goal switch, a 21-day study gap, and a 25% cut in available study time. It records plan versions, evidence counts, eligible quiz pools, holds, verifier results, and the first due review after the return replan. The two journeys use the same fixed inputs across candidate runs.
 
 Use a disposable PostgreSQL instance and the same prototype dependencies and local graph support files as the metamorphic eval. Set `P1_TEST_DB_ADMIN` to its admin DSN and `P1_TEST_DB` to a dedicated name starting with `funda_test_`.
 
@@ -31,3 +31,36 @@ The combined planner graph contains 3,856 skills across CSE, AI and Data Science
 Programme rows overlap on shared skills. Of the 4,563 eligible skill-question pairs, 2,388 use generated questions. Reaching a three-quiz pool for every loaded skill would require filling 9,802 missing skill-question pairs. A pair is a mapping, and one question may cover more than one skill. The three-item cutoff measures inventory depth.
 
 The diagnostic queue covers every loaded skill below this cutoff, including shared skills. The proposed sort combines direct downstream exposure and the strongest downstream goal weight, then prefers smaller pools when priorities tie. It is a planning heuristic for selecting generation experiments. The bank release pipeline and its admission gates determine what ships.
+
+## Goal weights, proof, and review
+
+```sh
+python -m evals.learning_loop.run --ranking --prerequisite-policy candidate --fresh-review \
+  --out /tmp/funda-learning-loop-candidate.json
+```
+
+The ranking diagnostic sweeps the alternate goal's share from 0% to 100% at fixed total weight, learner state, and study hours. It separately runs the actual goal switch and probes elective slots and course rejection. Across both journeys, all 26 arms repeated identically with zero verifier violations. The Mechanical planner reported the same two pre-existing programme slot gaps across its arms.
+
+- For S026, the Software goal's future-course fit rose from 5.2% to 33.3%. At sampled alternate shares from 25% through 99%, Software fit matched the 100% arm and AI fit was 8.9 percentage points higher. The weekly selection stayed fixed across the weight-only sweep. The native goal switch changed one weekly topic.
+- For C001, the AI switch added one open elective and increased AI fit from 0% to 2.3%. With zero extra slots the course stayed eligible and left the semester plan. Rejecting the course removed it from both.
+- With the candidate prerequisite picker, S026 proved graph terminology after nine distinct answers. Both policies had already cleared four routine holds at answer three. Proof survived the real goal switch. The return plan offered an ineligible quiz even though eligible unseen questions remained. Filtering the due review through the live bank version, trust, gradability, and prior exposures allowed S026 to submit a fresh review within the same 135-minute return budget and schedule the next review.
+- The separate deterministic review-clock slice covers repeat reads at the due boundary, 1/3/7/14/30-day pass intervals, and proof demotion after a failed review. C001's area-moment proof remains blocked on the shipped bank.
+
+## New question bank counterfactual
+
+```sh
+python -m evals.learning_loop.question_families --quick-only > /tmp/funda-stress-draft.jsonl
+python -m evals.learning_loop.run --scenario normal-stress --factorial \
+  --draft-bank /tmp/funda-stress-draft.jsonl --out /tmp/funda-stress-factorial.json
+```
+
+The Mechanical normal/shear stress replay compares two banks and two schedulers at the same learner checkpoint. Twelve original quick items across six reasoning forms were temporarily staged in a seeded disposable DB after shape, grading, and skill-tag checks. Their trust represents assumed admission. The stage is removed when the replay ends.
+
+| Arm | Eligible quizzes | Answers to proof | Original holds cleared | Fresh review passed at day 21 |
+| --- | ---: | ---: | ---: | --- |
+| Shipped bank | 0 | 0 | 0 of 5 | No proof |
+| Shipped bank, candidate scheduling | 0 | 0 | 0 of 5 | No proof |
+| Draft bank | 12 | 9 | 5 of 5 | Yes |
+| Draft bank, candidate scheduling | 12 | 9 | 5 of 5 | Yes |
+
+The five holds cleared at the routine threshold before proof. None of the five dependent topics appeared in the week immediately after proof. Keep both metrics when comparing schedulers. The normal-stress result identifies a content bottleneck in this journey, and the shipped area-moment pilot separately showed a scheduling effect. Both results come from a perfect-answer reachability replay. Release still requires the QB-01/02 gates and reviewed seed pins. Reasoning-form holdouts and real learners' review outcomes test transfer and retention.
