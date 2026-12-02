@@ -305,4 +305,5 @@ export const SPOKEN_KEYS = [
   "voice.decline_reason", "voice.declined", "voice.nothing_open", "nudge.dismissed", "nudge.stopped",
   "move.opening", "move.staying",
   "onb.talk", "onb.picked", "onb.agreed", "onb.filled", "onb.which", "onb.no_match", "onb.no_match_again", "onb.help",
+  "reflex.one_moment", "reflex.thinking", "reflex.got_it", "reflex.let_me_see", // lib/speech/reflex.ts REFLEX_KEYS
 ] as const

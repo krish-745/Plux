@@ -18,6 +18,8 @@ import {
 import { IndusSource, KokoroSource, Player, type Line } from "@/lib/speech/player"
 import { loadVoice } from "@/lib/speech/tts"
 import { BARGE_MIN_MS, shouldIdlePause } from "@/lib/speech/hands-free-state"
+import { clipStats, guardAudio } from "@/lib/speech/guard"
+import { nextReflex, reflexForClip, reflexForDraft, type ReflexKey } from "@/lib/speech/reflex"
 import { startHandsFree, type HandsFree } from "@/lib/speech/vad"
 
 /** One transcribed segment. `handsFree`: it came from the voice detector, so more may follow after a pause. */
@@ -193,8 +195,35 @@ export function useSpeech(
     }
   }, [])
 
+  // The reflex lane (PRD v2 R-101): a fixed line the moment the student stops, while STT and the model work.
+  const lastReflex = React.useRef<ReflexKey | null>(null)
+  const heldReflex = React.useRef(false) // a hold already said one: its draft's send mustn't say another
+  const reflexLine = (k: ReflexKey): Line => ({ ref: `tpl:${k}`, sid: null })
+  const primeReflex = React.useCallback(() => {
+    if (cfg?.tts.engine === "kokoro" && voiceOk && prefs?.speech_on) getPlayer().prefetch(reflexLine(nextReflex(lastReflex.current)))
+  }, [cfg, getPlayer, prefs, voiceOk])
+  const playReflex = React.useCallback(() => {
+    if (!cfg || !voiceOk || !prefs?.speech_on || getPlayer().playing) return false
+    const k = nextReflex(lastReflex.current)
+    lastReflex.current = k
+    getPlayer().enqueue([reflexLine(k)])
+    return true
+  }, [cfg, getPlayer, prefs, voiceOk])
+  /** The dock calls this as a spoken draft is sent: hands-free gets its reflex here, a hold already had one. */
+  const reflexOnSend = React.useCallback(
+    (text: string) => {
+      if (heldReflex.current) heldReflex.current = false
+      else if (reflexForDraft(text)) playReflex()
+    },
+    [playReflex]
+  )
+
   const heardAudio = React.useCallback(async (audio: Float32Array, overlapped: boolean, held = false) => {
     setHearing(true)
+    if (held) {
+      const st = clipStats(audio) // before transcribe(), which hands the buffer to the worker
+      if (reflexForClip(st, guardAudio(st))) heldReflex.current = playReflex()
+    }
     try {
       const { text, dropped } = await transcribe(audio)
       if ((dropped || !text) && !held) voicingRef.current?.("empty")
@@ -213,7 +242,7 @@ export function useSpeech(
     } finally {
       setHearing(false)
     }
-  }, [getPlayer, prefs, voiceOk])
+  }, [getPlayer, playReflex, prefs, voiceOk])
 
   const startHold = React.useCallback(async () => {
     voicingRef.current?.("press")
@@ -225,6 +254,7 @@ export function useSpeech(
       getPlayer().stop()
       bargeRef.current?.(spoken)
     }
+    primeReflex() // after any stop(), which drops lines made ahead
     releaseEarly.current = false
     setPressing(true)
     let stream: MediaStream
@@ -253,7 +283,7 @@ export function useSpeech(
       void c.stop().then((audio) => heardAudio(audio, false, true))
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ensureMic, getPlayer, heardAudio, load, warmVoice])
+  }, [ensureMic, getPlayer, heardAudio, load, primeReflex, warmVoice])
 
   /** The level meter for the button's bars, and the auto-stop for tap mode. One animation frame loop while open. */
   function startMeter(stream: MediaStream) {
@@ -577,6 +607,7 @@ export function useSpeech(
     startedAt,
     setHandsFree,
     speak,
+    reflexOnSend,
     stopTalking,
     unlock: () => getPlayer().unlock(), // call from a tap: browsers play no sound before one
     playedLines: () => player.current?.played ?? 0,

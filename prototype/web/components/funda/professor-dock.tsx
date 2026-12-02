@@ -167,13 +167,17 @@ export function ProfessorDock() {
   const [pendingVoice, setPendingVoice] = React.useState<{ id: number; strict: boolean; until: number } | null>(null)
   const [now, setNow] = React.useState(() => Date.now())
   const sendRef = React.useRef<(t: string, o?: { speech?: boolean; overlapped?: boolean }) => void>(() => {})
+  const reflexRef = React.useRef<(t: string) => void>(() => {}) // speech.reflexOnSend, set once speech exists
   const lastSpoken = React.useRef<{ turn: string; base: number } | null>(null) // the reply being spoken, for barge-in
   // The spoken draft (2026-11-30, lib/speech/use-draft.ts): segments append, and it sends only when the student has
   // finished (an adaptive wait with a ring on Send). Talking again stops the wait; touching the text stops it for good.
   const [patience, setPatience] = React.useState<"quick" | "normal" | "patient">("normal")
   const draft = useSpokenDraft({
     setText,
-    onSend: React.useCallback((t: string, o: boolean) => sendRef.current(t, { speech: true, overlapped: o }), []),
+    onSend: React.useCallback((t: string, o: boolean) => {
+      reflexRef.current(t) // the reflex lane (R-101): a fixed line now, while the reply is made
+      sendRef.current(t, { speech: true, overlapped: o })
+    }, []),
     patience,
     // a card waits for a yes or no: a short command then goes quickly (endpoint.ts)
     decisionWaiting:
@@ -191,6 +195,9 @@ export function ProfessorDock() {
     draft.onVoicing
   )
   React.useEffect(() => setPatience(speech.prefs?.voice_patience ?? "normal"), [speech.prefs])
+  React.useEffect(() => {
+    reflexRef.current = speech.reflexOnSend
+  }, [speech.reflexOnSend])
   // hands-free shows one state at a time (2026-11-30): listening, hearing you, sending in n, thinking, speaking
   const [hfNow, setHfNow] = React.useState(() => Date.now())
   React.useEffect(() => {

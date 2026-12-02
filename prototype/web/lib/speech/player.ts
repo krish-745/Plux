@@ -162,6 +162,11 @@ export class Player {
     this.lookahead()
   }
 
+  /** Make a line's audio now without queueing it (the reflex lane's next line), so it plays at once when queued. */
+  prefetch(line: Line) {
+    this.source.prefetch?.(line)
+  }
+
   /** Start making the next few lines now, not when each one's turn comes (2026-11-30: a line that arrived while
    *  another played used to wait for its turn, then for its audio: seconds of silence). The worker makes them one
    *  at a time in order, so this only removes idle time. */

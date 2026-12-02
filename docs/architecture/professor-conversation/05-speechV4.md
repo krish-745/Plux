@@ -396,3 +396,13 @@ Two bugs found and fixed on the way:
 - **The API must be rebuilt along with the web image whenever `STT_MODELS` changes.** A stale API served q4 file names that the image no longer had.
 
 Open: in both paths, a second hold-to-talk in the same session gave no transcript within 120 s. It happened while every reply was failing (the OpenRouter key was over its limit), so it's unconfirmed until the key works.
+
+## 5.18 The reflex lane (PRD v2 R-101, 2026-12-02)
+
+A short fixed line plays the moment the student stops talking, while speech-to-text and the model work. The lines are `tpl:reflex.*` in `api/speech/lines.py`: "Okay, one moment.", "Hmm, let me think about that.", "Got it. Give me a second.", "Right, let me see." The product lead owns the wording (VOX-07).
+
+- **When.** Hold to talk: on release, if the guard keeps the clip and it has at least 1.2 s of voice. Shorter clips are commands like "confirm", which answer with their own line. Hands-free: when the draft is sent with at least 4 words. A hold that already played a reflex doesn't play a second one at send.
+- **Ready in advance.** The next line is made when the mic is pressed (`primeReflex`, after any barge-in stop). The lines rotate and never repeat back to back (`lib/speech/reflex.ts`, `tests/reflex.test.mjs`).
+- **Measured** with `web/e2e/reflex.mjs` (5 holds each): release to first sound p50 **61 ms** on WebGPU and **70 ms** on CPU, against the 1.5 s bar. `speech-egress.mjs`: 0 requests to other hosts.
+- **Not covered by a probe:** the hands-free path is unit-tested only.
+- **Probe gotcha.** `explain.wav` is 6 s of speech and then 20 s of silence. A second hold in the same session records the silence, and the guard rightly drops it. That was the "second hold gives no transcript" in §5.17, so it wasn't a product bug. `reflex.mjs` loops `ask.wav` instead.
