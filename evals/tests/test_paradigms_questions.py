@@ -39,16 +39,39 @@ def test_all_finite_cases_have_one_independently_checkable_key():
         assert len(options) == 4
         assert len(set(options)) == 4
         assert row["answer"] in "ABCD"
-        assert options["ABCD".index(row["answer"])] == row["solution"]
-        assert row["solution"] == independently_derived[row["reasoning_form"]]
+        assert options["ABCD".index(row["answer"])] == independently_derived[row["case_form"]]
+        assert row["solution"]
+        assert row["solution"] != options["ABCD".index(row["answer"])]
         assert row["reasoning_form"]
         assert row["needs_figure"] is False
         assert row["mcq"] is True
         assert row["tests"] == [{"skill": "programming_paradigms_overview", "w": 1.0}]
-    forms = {row["reasoning_form"] for row in rows}
-    assert {"classify_pre_execution_translation", "classify_runtime_interpretation"} <= forms
-    assert {"classify_object_encapsulation", "classify_procedures_over_data"} <= forms
-    assert "separate_execution_and_style_axes" in forms
+    assert {row["reasoning_form"] for row in rows} == {
+        "execution_model",
+        "programming_style",
+        "axis_independence",
+    }
+
+
+def test_stems_do_not_lead_with_answer_giving_case_labels():
+    answer_giving_labels = {
+        "Translation:",
+        "Interpreter:",
+        "Two-stage:",
+        "Generated helper:",
+        "Object design:",
+        "Separate records:",
+        "Object workflow:",
+        "Procedure workflow:",
+        "Paired builds:",
+        "Same source:",
+        "Four combinations:",
+        "Observe each axis:",
+    }
+    for row in generate():
+        first_line = row["question_text"].splitlines()[0]
+        assert first_line not in answer_giving_labels
+        assert not any(first_line.startswith(label) for label in answer_giving_labels)
 
 
 def test_thousand_seeds_do_not_relabel_identical_finite_cases_as_new():
