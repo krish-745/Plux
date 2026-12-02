@@ -121,6 +121,14 @@ def metamorphic(**_) -> dict:
     return run()
 
 
+def plux(**_) -> dict:
+    """T042: the v2 agent's ten suites. NOT_BUILT is never PASS: with nothing built and nothing passing it says so."""
+    res = _conv("plux")()
+    if res["status"] == "PASS" and "not_built" in res["summary"] and "pass" not in res["summary"].replace("not_built", ""):
+        res["status"] = "NOT_BUILT"
+    return res
+
+
 def mechanisms(**_) -> dict:
     """T089: the scripted agent mechanisms suite (evals/agent). NOT_BUILT and SKIPPED rows are never green."""
     from evals.agent.run import run
@@ -146,7 +154,7 @@ SUITES = {
     "retrieval_port": retrieval_port,  # retrieval gold: hits at 3, pool recall, leaks at the shipped floors
     "copilot": _conv("copilot"),  # Part 9 §9.7 V-copilot: 20 cases, moves 11 of 12, changes 4 of 4, hostile 4 of 4
     "routing": _conv("routing"),  # V-routing: 38 code rows; plan questions never sent to the notes (2026-11-30)
-    "plux": _conv("plux"),  # T042: the v2 agent's ten suites (04c, 04i); NOT_BUILT until v2 wires evals/plux/port.py
+    "plux": plux,  # T042: the v2 agent's ten suites (04c, 04i); NOT_BUILT until v2 wires evals/plux/port.py
     "mechanisms": mechanisms,  # T089: scripted agent mechanisms; a blocking failure exits 2, NOT_BUILT is not a pass
     "context_scope": _conv("context_scope"),  # a question open: plan/progress asks answered, never the answer leaked
 }

@@ -272,3 +272,10 @@ assert suites.SUITES["mechanisms"]()["status"] == "FAIL"
         timeout=15,
     )
     assert proc.returncode == 0, proc.stderr
+
+
+def test_plux_suite_with_nothing_built_is_not_a_pass(monkeypatch):
+    from evals import suites
+
+    monkeypatch.setattr(suites, "_conv", lambda mod: lambda: {"status": "PASS", "summary": "plux: not_built 8, live_only 2"})
+    assert suites.plux()["status"] == "NOT_BUILT"
