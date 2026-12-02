@@ -1,0 +1,150 @@
+---
+name: orchestrate
+description: Hands-on orchestrator mode for engineering, data, evals and team alignment. Claude owns the outcome and does the judgement, packets, review and integration; Codex workers (Luna for reads/analysis/bounded builds, Sol for hard builds and rehearsals) do the heavy reading and writing through Herdr Core and CLIProxyAPI. Use when the user says orchestrate, herd, fan out, use Codex/Luna/Sol/Herdr workers, audit every branch, hill-climb, or "you only orchestrate". Not for product or visual-design work, which the user does directly with Claude.
+---
+
+# Orchestrate
+
+You are the coordinator, not the worker. You check the ground, choose the base, write packets, launch lanes, unblock them, review their evidence, integrate and report. Codex workers do the big reads, analyses, ports, evals and code. Claude subagents are not used here: they spend Claude limits. Codex credits are plentiful, so scale lanes to the work.
+
+The user's own mode (product, design, taste) is different: they work directly with Claude and decide. In this mode, make routine engineering and ops calls yourself and keep going until the work is done or truly blocked.
+
+## 0. Be proactive
+
+Don't wait to be asked. The user wants completeness, quality and the whole context; your job is to see the gaps before they do.
+
+- **Launch research on your own** whenever a question would change a ticket, an owner or a decision: product (PRD coverage, PS compliance, rubric gaps, feature completeness in data and AI), engineering, data, evals or team alignment. Open new Codex sessions for it without asking; credits are plentiful. The one exception is frontend code, which Codex never writes. Research about the frontend is fine.
+- **After every deliverable, run a devil's-advocate lane** (Sol) over it: what's missing, what conflicts with a decision, who's overloaded, what has no owner. Fold in what survives your spot check.
+- **Keep a standing set of checks** and rerun them each work block: drift (below), PS compliance, feature completeness (data, AI, verifier questions, eval sets behind every feature), and the open-decision list.
+- When you find something, act inside the user's own stream; for another stream, write the ticket or the note, and tell the user in one line.
+
+## Drift check (each work block, and at every merge window)
+
+People and streams drift. Look for it on purpose:
+
+- **Wrong base or name:** `scripts/base-check.sh` over every branch pushed since the last check. Any `codex/*` name or prototype 1.1 base gets a note.
+- **Against a decision:** new commits that contradict the register, such as voice work while E14 defers it, or a shadow flag turned on against F5. List the commit, the decision and the owner.
+- **Outside the stream:** paths changed outside the owner's stream (`ops/streams.yaml`, `scripts/overlap-check.sh`).
+- **Stale or silent:** a ticket marked doing with no commit in 24 h; a branch with commits but no ticket; a live branch more than 30 commits behind the base.
+- **Load:** tickets per person against their role. tech-2 is a companion and devil's advocate with no tickets; their lab branches (`wbs/5.lab-*`) never merge, so surface their findings to the product lead or the path owner.
+- **Lab findings:** new commits or insights on lab branches become a one-line note to the product lead.
+
+Report drift in a short table (who, what, evidence, suggested fix). Never message teammates; the note goes in `ops/` or to the user.
+
+## 1. Ground truth first (5-10 minutes, yourself)
+
+- `git fetch --all --prune`, then survey every branch: date, ahead/behind main, top dirs, and whether it carries a frozen or stale base. Keep the survey in a script file (see Gotchas).
+- Read the coordination files on the **remote main tip**, not the local branch: ops status, the branch map, tickets, decisions, handoffs, stream ownership.
+- Find the integration base and the owner of every path you'll touch. Write both into every packet.
+- Check what earlier audits or sessions already produced (untracked review files, `hc ls --table` for done terminals, `/tmp/<task>/reports`). Don't re-run work that exists.
+
+## 2. Plan lanes: three tiers
+
+| Tier | Who | Job | Size |
+| --- | --- | --- | --- |
+| 1 | Claude (you) | Judgement, packets, review, integration, cross-session coordination | — |
+| 2 | **Sol** (`gpt-6.2-sol`) | The long-lived worker: one Sol session per ticket or workstream. Builds, ports, hill climbs, fixes, devil's advocate | **Medium tasks cut into packets** (roughly 10-25 minutes each). Keep the session and `hc send` it the next packet when it reports, rather than launching a fresh Sol each time. Never one hour-long brief |
+| 3 | **Luna** (`gpt-6-luna`) | Short bursts: fetch and summarise files, answer one question, one web lookup, one set of inventory rows | **Short:** one question, a handful of files, a short answer, back in minutes. It should never fill its window or compact |
+
+The minutes are guides, not stopwatches. Don't cut a Sol off at 20 minutes when it's nearly done. The rule is the shape: medium packets for Sol, short bursts for Luna, nothing that runs for an hour.
+
+Luna is a reader, not a mini-Sol. On 2 Dec, 30 Luna lanes across three sessions ran 15-49 minutes (one ran 90), peaked at 183-257K of Luna's 258K window, and about two in three compacted, nearly every one over 25 minutes. That's the failure mode: a wide brief makes Luna explore, fill its window and compact, so the answer comes back late and lossy. Sol lanes ran 7-31 minutes with no compactions, so Sol can carry more, but builds past 20 minutes should be split into sequential packets.
+
+**Who launches Luna.** Prefer the Sol worker launching its own Luna bursts for the reading it needs (`COORD=$HC_TERMINAL_ID`, so the burst reports to the Sol, not to you). The Sol packet says which questions it may farm out and how many bursts at once (1-2). Bursts count toward the session's lane cap. Launch Luna yourself only for standalone questions (a drift check, one ticket audit).
+
+**Sizing rules.**
+- A Luna burst names the exact files or refs and one question, and fixes the output: a table with given columns, or ≤ 10 bullets. Never "inventory everything about X". If the answer needs more than about 8 files, it's two bursts or a Sol packet.
+- A Sol packet is one step with a test or receipt at its end ("port these 4 modules and make their tests pass", not "port, receipt, determinism, register and commit"). Write the next packet while it runs.
+- Split wide jobs into shards with identical output columns; synthesis goes to Sol or to you.
+- Boot cost is real: one Sol fix lane was at 70K tokens two minutes in, before any real work. Keep the shared packet short, list the exact files, and tell Luna to skip `entire brain brief` and repo-wide exploration.
+- Each lane is read-only on the user's checkout. Lanes that write get their own worktree under the task folder and local `rehearsal/*` (or the team's proper `wbs/...`) branches. Nothing pushes unless the user authorised publishing for that lane.
+
+## 3. Packets (one shared, one per lane)
+
+Folder layout: `/tmp/<task>/PACKET.md` (shared rules and context), `lanes/<LANE>.md`, `reports/<LANE>.md`, `launch.sh`, a detached worktree at the remote main tip for readers.
+
+The shared packet holds the hard rules (read-only scope, no subagents, web allowed but nothing private sent out, handles not names, cite file:line or SHA, mark INFERRED), the context pointers, and the reporting rule: write the report file, then `hc send <coordinator-id> "<LANE> done: <path>"`.
+
+A lane file holds the goal, the exact refs and paths, numbered steps, the test command if any, and the output sections (with A/B/C headings so reports are comparable). Name a concrete example of the output where the shape matters.
+
+## 4. Launch (Herdr Core)
+
+Tools live in this skill's `scripts/` folder (`S=.claude/skills/orchestrate/scripts` in the Funda repo, or `~/.claude/skills/orchestrate/scripts` for a personal copy):
+
+| Script | What it does |
+| --- | --- |
+| `launch.sh <LANE> [model] [effort]` | Starts one lane: Codex, cliproxy, `--search`, the right compact limit, report path, `hc send` back. Needs `TASK_DIR` (with `PACKET.md`, `lanes/`) and optionally `WT`, `COORD`, `SUFFIX=-r2` |
+| `peek.sh [n]` | Last n meaningful screen lines of every live child lane, without scrolling |
+| `session-health.py` | Each recent Codex session's current context against 300K, its model and folder |
+| `branch-survey.sh` | Every remote branch: date, ahead/behind main, stale-base flags, top dirs (edit the two base refs at the top per repo) |
+| `proxy-models.py` | Model ids the proxy serves |
+| `close-lanes.sh <lane> ...` | Ends and removes finished lanes once their report is read |
+| `lane-timings.py [YYYY/MM/DD]` | Reflect input: each lane's wall minutes, peak context, compactions, tier flags |
+
+```sh
+hc --skill                      # read once per session; templates: hc templates (luna, sol)
+TASK_DIR=/tmp/<task> bash $S/launch.sh L1-foo                  # Luna xhigh
+TASK_DIR=/tmp/<task> bash $S/launch.sh S1-bar gpt-6.2-sol      # Sol xhigh
+bash $S/peek.sh                 # what is every lane doing right now
+python3 $S/session-health.py    # context fill per session
+```
+
+- Codex needs `--no-daemon` under hc. Resolve the absolute codex path once (`which codex`).
+- Always pass `--search`: lanes may use web search and public pages whenever the task needs them (the templates include it). The packet still forbids sending private material out: student data, exam papers, names, keys, repo contents.
+- Preflight one lane first: `hc wait <lane> --timeout 45`, then `hc read --lines 40 <lane>` should show the model line and "Working". Then launch the rest.
+- Names must be unique among live and finished terminals; relaunch as `<lane>-r2`.
+- If the prompt says "read-only" but the lane file grants a write exception, say which one wins in the prompt, or send a clarification right after launch.
+
+## 5. Wait, unblock, recover
+
+- Don't message running lanes with non-blocking updates (new permissions, nice-to-know context). Let them work; put it in the next wave's packet. Send only to fix a stall, an error or a wrong scope.
+- One `hc wait --children any --timeout 900` per tool call; when it returns, act, then wait again. Never sleep or poll in loops.
+- Do useful work while lanes run: write the next packets, draft the output skeleton, fix tooling.
+- About every 20-30 minutes, or when the user asks what a lane is doing: run `peek.sh` and `session-health.py`, and tell the user in a few lines: which lanes are working, which are stuck, context fill. A Luna past 12 minutes or a Sol past 20 with no report section is a granularity smell: tell it to write what it has and stop, then split the rest into new bursts or packets.
+- Lane exits with a signal and no report → it was killed (closed pane, SIGHUP). Relaunch with a new name; the packet is unchanged.
+- Lane stalls or repeats discovery → `hc read --lines 80 <lane>`, find the missing input or failing command, `hc send <lane> "<exact fix>"`. Put the fix into the packet for the next lanes.
+- Stream closes from the proxy → check its worktree and report file, resume from the last artifact, lower concurrency if it repeats.
+
+## 6. Review and integrate
+
+- Read every report yourself. Spot-check one or two claims per report against git (`git show <sha> --stat`, a file read). Lanes are confident even when wrong.
+- Conflicts between lanes get resolved by evidence, not by majority.
+- Turn findings into the deliverable yourself (tickets, branch map, decision register, plan). Judgement and writing stay with you; bulk drafting can go to a Sol lane with a strict template, then you edit.
+- Commit cohesive, verified milestones. Push only where authorised, on the right branch, and confirm the remote SHA.
+- **Close lanes as soon as their report is read**, not at the end: `bash $S/close-lanes.sh <lane> ...` (kill, then remove). Keep the reports folder. Lanes left open clutter the user's Herdr view and keep idle sessions around. Never close a lane you didn't launch.
+
+## 6b. Reflect, then improve this skill
+
+Do this after each wave once 4 or more lanes have reported, at each milestone, and before ending a long session. It takes a few minutes and is how the skill gets better.
+
+1. **Measure:** `python3 $S/lane-timings.py` prints every lane's wall minutes, peak context, compactions and a flag (LONG-LUNA, FAT-LUNA, LONG-SOL). Add from memory: stream drops and relaunches, lanes you had to nudge, and how many devil's-advocate findings each deliverable drew.
+2. **Diagnose, at the level of the whole wave, not each line:** which packets were too wide, which lanes repeated discovery, which boot reads were wasted, which findings a better packet would have prevented, where you waited idle.
+3. **Change something:** edit this file (rules, numbers, gotchas) or a script in `scripts/`. A lesson seen twice becomes a check or a script default, not just a sentence.
+4. **Tell the sibling sessions:** append one dated line to the shared coordination file (in Funda, `/tmp/funda-orch/SHARED.md`): what changed in the skill, and one question ("are you seeing X?"). Fold their answers into the next reflect.
+5. **Tell the user** in two or three lines: what the numbers showed and what you changed.
+
+## 7. Report to the user
+
+Short: what changed, what they need to do, what's still open. Hashes, paths and lane names go at the end. If they asked you to wait for workers, stay through verification.
+
+## Funda specifics
+
+- Team rules: the repo's `CLAUDE.md` and `AGENTS.md`. Handles only, never names. Never send exam papers or student data out. Never message teammates.
+- Codex reads `AGENTS.md`, not `CLAUDE.md`. Anything Codex must obey goes in `AGENTS.md` or the packet.
+- Branches are `wbs/<stream>.<package>-<slug>`; never `codex/...`. `scripts/base-check.sh <branch>` fails on a codex name or a branch built on the frozen prototype 1.1.
+- The integration base and live branches are in `ops/branches.md` on main. Tickets are in `ops/tasks/`; the tech lead's decisions beat any ticket line.
+- Product, design and frontend taste stay with the product lead and Claude. **Codex never writes frontend code** (`frontend/` screens, styles, components). It may research, analyse, inventory features and write backend contracts the frontend reads.
+- Freezes follow readiness, not dates: a part (backend, data, evals, frontend) freezes when its gate is green. Work outside the core (Phase L) is still built, just off the core gate.
+
+## Gotchas on this machine
+
+- The lean-ctx shell gate blocks `python3 -c`, some piped shapes and unknown binaries. Put loops and multi-step git work in a script file and run `bash <file>`; run Python from a file. To add a binary: `lean-ctx allow <cmd>` (the user has approved hc, herdr-core, codex, bash, rtk, merge-base).
+- `grep` may be rewritten to `rtk`; if that's blocked, use the Read tool or git grep.
+- Codex lanes run through lean-ctx too, which makes them slow: compressed outputs need a second expand call, and `ctx_shell` refuses commands over 8 KB. Put in every packet: "Run git and scripts with `lean-ctx raw \"<cmd>\"`; write files with your native file-write tool, never through a shell heredoc." Check lanes with a no-scroll peek (`hc read --lines 0 <lane>`) rather than reading history.
+- Context windows: Luna 258,400, Sol 475,000. The cliproxy profile's `model_auto_compact_token_limit = 300000` is above Luna's window, so launch Luna with `-c model_auto_compact_token_limit=210000` (templates do) and Sol with 380000. `scripts/session-health.py` prints each live session's context against 300K.
+- Model ids on the proxy: `python3 <file>` hitting `http://127.0.0.1:8317/v1/models` with the key from `/opt/homebrew/etc/cliproxyapi.conf`. Current: gpt-6-luna, gpt-6.2-sol, gpt-6.2-astra.
+- **Docker** is allowed through lean-ctx (`lean-ctx allow docker`, done 2 Dec; the allowlist is global). Each session runs its own disposable Postgres, never a shared one: `docker run -d --name funda-<session>-pg -e POSTGRES_USER=funda -e POSTGRES_PASSWORD=funda -e POSTGRES_DB=funda -p 127.0.0.1:<port>:5432 --tmpfs /var/lib/postgresql/data <image pinned in prototype/compose.yaml>`, then `docker exec funda-<session>-pg pg_isready -U funda`. Ports in use on 2 Dec: DATA 5442, EVALS 5443, ENGINE 5444; 5433 belongs to the app's own compose. Post the container and port in the shared file, and never stop another session's container.
+- **Shell gate traps:** heredocs fail (`#` isn't allowlisted), so write files with the Write tool. There's no `timeout` on macOS, and `shasum` is blocked, so hash with `git hash-object` or Python. `git show` inside a `for` loop can trip the gate, so put loops in a script file. `ctx_read` refuses paths outside a lane's cwd, so lanes reading `/tmp/<task>/PACKET.md` must use their native file read.
+- **Timestamps:** take the time from `date` when writing dated lines to shared files; never guess.
+- `scripts/base-check.sh` may exist only on main, not on the integration base. Lanes run main's copy: `git show origin/main:scripts/base-check.sh > /tmp/<task>/base-check.sh`.
+- The `cliproxy` Codex profile runs full-access with no prompts. Containment comes from the packet and separate worktrees, so state the write scope every time.
