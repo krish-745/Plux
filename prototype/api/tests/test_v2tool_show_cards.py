@@ -108,6 +108,7 @@ def test_map_caps_each_side(monkeypatch):
     out = SC.run(c, {"ids": None, "around": {"skill": "d", "steps": 1}})
     assert out["after"] == 32  # the true count, for "{after} lean on it"
     assert sum(n["side"] == "after" for n in c.actions[0]["data"]["nodes"]) == SC.SIDE_CAP
+    assert c.actions[0]["data"]["after_total"] == 32 and c.actions[0]["data"]["before_total"] == 1
 
 
 def test_map_unknown_skill_or_bad_steps(monkeypatch):

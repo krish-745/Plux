@@ -127,6 +127,7 @@ def _map(ctx: Any, around: dict, kinds: dict, names: dict, requires: dict[str, l
     shown = {n["id"] for n in nodes}
     edges = [{"src": s, "dst": d, "type": "requires", "status": STATUS_EDGE}
              for s in sorted(shown) for d in sorted(requires.get(s, ())) if d in shown]
-    ctx.actions.append({"type": "show", "kind": "map", "data": {"skill": skill, "nodes": nodes, "edges": edges}})
+    ctx.actions.append({"type": "show", "kind": "map", "data": {"skill": skill, "nodes": nodes, "edges": edges,
+                                                                "before_total": len(before), "after_total": len(after)}})
     return {"shown": "map", "skill": skill, "before": len(before), "after": len(after),
             "hedge": any(e["status"] != "reviewed" for e in edges)}

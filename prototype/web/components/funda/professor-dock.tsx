@@ -40,6 +40,7 @@ import { refreshAll } from "@/lib/use-api"
 import { SourceChips } from "@/components/funda/source-chip"
 import { useAutoMove, useMove, useRunAction } from "@/components/funda/actions"
 import { ProposalCardView, type ChangeState } from "@/components/funda/proposal-card"
+import { isToolCard, ToolCard } from "@/components/funda/tool-cards"
 import { HandsFreeStatus, MicButton, MicStatus } from "@/components/funda/mic-button"
 import { SuggestionCard } from "@/components/funda/suggestion-card"
 import { COUNTDOWN_MS, isTyping, MOVE_DELAY_MS, moveKey, movesOn, planMoves, suggestionOf } from "@/lib/copilot/levels"
@@ -124,6 +125,7 @@ function fromRow(r: TurnRow, open: Set<number>): Row {
 function cardActs(m: Row): Action[] {
   return (m.actions ?? []).filter(
     (a) =>
+      !isToolCard(a) && // the v2 tools' cards render as cards, below
       !(m.kind === "aside" && (a.type === "back" || a.type === "open")) &&
       !(m.proposal && (CARD_ACTIONS.has(a.type) || (a.type === "ask" && a.payload?.text === TELL_MORE)))
   )
@@ -716,6 +718,8 @@ export function ProfessorDock() {
                                 onUndo={(v) => void run({ type: "undo", label: COPY.changes.undo, payload: { version: String(v) } })}
                               />
                             )}
+                            {!m.streaming &&
+                              (m.actions ?? []).filter(isToolCard).map((a, i) => <ToolCard key={`${m.id}-t${i}`} action={a} />)}
                             {(() => {
                               if (m.streaming) return null
                               const acts = cardActs(m)
