@@ -39,6 +39,7 @@ Refresh at every merge window (tech-pm, [T181](tasks/T181-nobody-works-blind.md)
 | 5 product-lead | `wbs/5.8-engine2-w1` (contains `5.5-t043-grade-rules`) | `03ab78c5` | engine2 is on 6.4 since Merge-1 (shadow off); 6 engine2 files still differ | Finish on the base ([T107](tasks/T107-port-engine2-onto-the-base-in-shadow-off-by-default.md)); levers and transcript rules ([T130](tasks/T130-adobe-levers-on-the-base-service-path.md), [T133](tasks/T133-a-grade-is-not-mastery.md)) |
 | 5 tech-2 (companion) | `wbs/5.1-research`, `wbs/5.3-t045-level-sweep`, `wbs/5.3-t046-review-timing` | `6807ddb2`, `2ac2dbd3`, `08c599af` | Experiments and receipts; new on 2 Dec: Prototype 2 semester-planning fixtures | Results by path ([T136](tasks/T136-decision-packet-for-levels-proof-and-review-timing.md)); new tests go on `wbs/5.lab-*` |
 | 1 product-lead | local `wbs/1.11-prd-v2-build` | `b07337d0` | `/mvp` frontend on sample data; merges clean | Main, as a product-owned change ([T113](tasks/T113-land-the-frontend-on-main.md)) |
+| 1 product-lead | `wbs/1.20-local-main-archive` | `8694b383` | The product lead's old local `main` (30 Nov frontend work, 196 commits never pushed), kept so nothing is lost | Archive only; never merge |
 | 1 product-lead | `wbs/1.13-frontend-all` | `d2d5fe77` | Onboarding round three | Fold into 1.11 or retire ([T113](tasks/T113-land-the-frontend-on-main.md)) |
 | 1 product-lead | `wbs/1.14-team-realign` | — | This realignment | Main |
 
