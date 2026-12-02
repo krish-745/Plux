@@ -14,6 +14,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from experiments.prototype_1_3 import daily_review
+from experiments.prototype_1_3 import diagnostic
 from experiments.prototype_1_3 import kt_engine as kt
 from experiments.prototype_1_3.academic_record import (
     ACADEMIC_RECORD_SCHEMA,
@@ -240,18 +241,20 @@ class Store:
         return self.project_states(self.states(student_id))
 
     def project_states(self, raw: dict[str, SkillKTState]) -> dict[str, SkillKTState]:
-        if self.now_days is None:
-            return raw
-        return {k: kt.project_state_at(v, self.now_days, self.calib) for k, v in raw.items()}
+        return {k: diagnostic.project(v, self.now_days, self.calib) for k, v in raw.items()}
 
     def state(self, student_id: str, skill_id: str) -> SkillKTState:
         return self.states(student_id)[skill_id]
 
     @staticmethod
     def _apply(state: SkillKTState, e: EvidenceEvent, calib: Calibration) -> SkillKTState:
+        if e.calibration_check:
+            return diagnostic.apply(state, e, calib)
         y, w, completion = normalize_signal(e)
         if completion:
             return kt.mark_completed(state, e.timestamp_days)
+        if state.check_belief is not None:
+            state = state.model_copy(update={"check_belief": None})
         if e.assessment_edit is not None:
             updated = kt.update_skill(state, y, w, None, e.timestamp_days, calib)
             # A reported result informs planning but contributes no bank pass or proof Elo.
@@ -268,7 +271,7 @@ class Store:
         """Attach store-specific evidence metadata before planning from pending events."""
         return event
 
-    def append_event(self, e: EvidenceEvent) -> tuple[EvidenceEvent, SkillKTState, SkillKTState]:
+    def append_event(self, e: EvidenceEvent, *, commit: bool = True) -> tuple[EvidenceEvent, SkillKTState, SkillKTState]:
         """Log the event (the store assigns its id) and update the cached state. Returns (event, prev, new)."""
         if e.node_id not in self.kg.micro:
             raise ValueError(f"unknown micro-topic {e.node_id}")
@@ -279,7 +282,8 @@ class Store:
         new = self._apply(prev, e, self.calib)
         daily_review.record(self.db, e, prev, new)
         self._write_states(e.student_id, {e.node_id: new})
-        self._commit()
+        if commit:
+            self._commit()
         return e, prev, new
 
     def events(self, student_id: str) -> list[EvidenceEvent]:

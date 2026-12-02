@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Literal, TypedDict
 
-from pydantic import BaseModel, Field
+from pydantic import AwareDatetime, BaseModel, Field
 
 SignalType = Literal["diagnostic_quiz", "active_exercise", "tma_project", "final_exam", "module_completion"]
 Domain = Literal["STEM", "Humanities"]
@@ -48,6 +48,18 @@ class EvidenceEvent(BaseModel):
     proof: AssessmentProof | None = None  # absent on evidence recorded before the bank check was introduced
     assessment_edit: int | None = None  # plan version behind a reported score
     withdrawn: bool = False
+    calibration_check: str | None = None  # placement/restart round; never practice proof
+    recorded_at: AwareDatetime | None = None  # real practice time in the API, alongside the engine's simulation day
+
+
+class CheckBelief(BaseModel):
+    check_id: str
+    alpha: float
+    beta: float
+    p_mastery: float
+    last_timestamp_days: float
+    stability_days: float
+    needs_work: bool
 
 
 class SkillKTState(BaseModel):
@@ -81,6 +93,7 @@ class SkillKTState(BaseModel):
     ever_run: bool = False  # has the student ever had three right in a row on this topic
     review_k: int = 0  # steps up the review ladder
     next_review_day: float | None = None  # when a proven topic is next due a check
+    check_belief: CheckBelief | None = None
 
 
 class StudentProfile(BaseModel):

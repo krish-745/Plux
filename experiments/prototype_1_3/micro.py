@@ -372,8 +372,16 @@ def build_week(
     needed = list(dict.fromkeys(academic + goal_needed))
     need_set = set(needed)
     waiting = t3_holds(kg, states, [k for k in kg.topo_micro() if k in need_set], t3_unlock)  # needs foundations first
-    fixing = sorted(set(remediation) | set(gap_paths))  # topics being repaired: their dependents wait
-    paths = [(f"REMEDIATE:{t}", remediation[t]) for t in sorted(remediation)]
+    # A missed placement/restart probe sets a repair priority. Use the same prerequisite path
+    # and budget as practice-triggered repairs, without changing the student's saved choices.
+    checked_gaps = {
+        k: baseline_path(k, kg, states) for k in needed
+        if states[k].check_belief and states[k].check_belief.needs_work
+        and not states[k].proficiency_demonstrated and k not in remediation and k not in gap_paths
+    }
+    repairs = {**checked_gaps, **remediation}
+    fixing = sorted(set(repairs) | set(gap_paths))  # topics being repaired: their dependents wait
+    paths = [(f"REMEDIATE:{t}", repairs[t]) for t in sorted(repairs)]
     paths += [(f"CLOSE_GAP:{t}", gap_paths[t]) for t in sorted(gap_paths)]
     if sprint_focus is not None:
         paths = [(reason, path) for reason, path in paths if reason.split(":", 1)[1] in sprint_focus]
