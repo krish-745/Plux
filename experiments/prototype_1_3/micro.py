@@ -486,7 +486,7 @@ def prereqs_first(blocks: list[dict], kg: KnowledgeGraph) -> list[dict]:
         changed = False
         pos = {b["micro"]: i for i, b in enumerate(out)}
         for i, b in enumerate(out):
-            late = [pos[p] for p in kg.checked_prereqs(b["micro"]) if p in pos and pos[p] > i]
+            late = [pos[p] for p in kg.prereqs(b["micro"]) if p in pos and pos[p] > i]
             if late:
                 out.insert(i, out.pop(min(late)))
                 changed = True
@@ -495,7 +495,7 @@ def prereqs_first(blocks: list[dict], kg: KnowledgeGraph) -> list[dict]:
 
 
 def exam_order(blocks: list[dict], kg: KnowledgeGraph, first=()) -> list[dict]:
-    """Earlier exams first, then checked prerequisites still before their dependents.
+    """Earlier exams first, then every prerequisite (checked or not) still before its dependent.
 
     A block's exam day is its course's `exam_day` (set on the lesson block as `course`). Blocks of the same day keep
     their given order; blocks with no dated course follow the dated ones; `first` (due reviews) stay at the front.

@@ -31,15 +31,16 @@ def test_an_edge_defaults_to_unchecked():
     assert kg.checked_prereqs("micro_pointers") == []
 
 
-def test_a_checked_edge_forces_order_an_unchecked_one_does_not():
+def test_an_unchecked_edge_still_orders_the_plan_and_gates_the_walk_back():
     given = blocks("micro_pointers", "micro_arrays")
-    checked = kg_with([("micro_arrays", "micro_pointers")])
-    assert names(prereqs_first(given, checked)) == ["micro_arrays", "micro_pointers"]
+    for kg in (kg_with([]), kg_with([("micro_arrays", "micro_pointers")])):
+        assert names(prereqs_first(given, kg)) == ["micro_arrays", "micro_pointers"]
     unchecked = kg_with([])
-    assert names(prereqs_first(given, unchecked)) == ["micro_pointers", "micro_arrays"]
+    assert explain_path(unchecked, "micro_pointers")["status"] == "gated"
+    assert explain_path(kg_with([("micro_arrays", "micro_pointers")]), "micro_pointers")["status"] == "ok"
 
 
-def test_checked_routes_are_followed_through_a_chain():
+def test_prerequisites_are_followed_through_a_chain():
     kg = kg_with([("micro_arrays", "micro_pointers"), ("micro_pointers", "micro_call_stack")])
     out = prereqs_first(blocks("micro_call_stack", "micro_pointers", "micro_arrays"), kg)
     assert names(out) == ["micro_arrays", "micro_pointers", "micro_call_stack"]
