@@ -27,6 +27,16 @@ from evals.economy.points import PrdReference
 DAYS = 70
 GAP_START, GAP_END = 29, 42
 
+
+@dataclass(frozen=True)
+class AssumptionInputs:
+    hint_share: float = 0.25
+    level_up_chance: float = 0.10
+    p_mean: float = 0.60
+
+
+DEFAULT_INPUTS = AssumptionInputs()
+
 ASSUMPTIONS = [
     "A1 per-day RNG seeded from seed+day+kind; lapsed and stayed twins draw identical items on shared days",
     "A2 p ~ Normal(0.6,0.15) clamped 0.2-0.95; weight core 60%, support 30%, stretch 10%",
@@ -90,7 +100,14 @@ class Result:
         return self.total() / self.checks() if self.checks() else 0.0
 
 
-def simulate(kind: str, seed: int, rules=None, days: int = DAYS) -> Result:
+def simulate(
+    kind: str,
+    seed: int,
+    rules=None,
+    days: int = DAYS,
+    *,
+    inputs: AssumptionInputs = DEFAULT_INPUTS,
+) -> Result:
     rules = rules or PrdReference()
     res = Result(kind, days)
     proof_days: list = []
@@ -124,11 +141,11 @@ def simulate(kind: str, seed: int, rules=None, days: int = DAYS) -> Result:
                 warm_left -= 1
                 res.warm_days.append(day)
             for i in range(n_checks):
-                p = min(0.95, max(0.2, r.gauss(0.6, 0.15)))
-                strength = "strong" if r.random() < 0.75 else "medium"
+                p = min(0.95, max(0.2, r.gauss(inputs.p_mean, 0.15)))
+                strength = "strong" if r.random() < 1 - inputs.hint_share else "medium"
                 cpts += rules.check_points(_wt(r), p, strength, m, past_stop=i >= n_checks - n_past)
                 checks_total += 1
-                if r.random() < 0.10:
+                if r.random() < inputs.level_up_chance:
                     pts += rules.level_up_points(level_n)
                     level_n += 1
                 if checks_total % 60 == 0:

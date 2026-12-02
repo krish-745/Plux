@@ -3,21 +3,22 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from evals.economy.config import DEFAULT
 from evals.economy.points import PrdReference
-from evals.economy.sim import ASSUMPTIONS, DAYS, GAP_END, simulate
+from evals.economy.sim import ASSUMPTIONS, DAYS, DEFAULT_INPUTS, GAP_END, AssumptionInputs, simulate
 
 OUT = Path(__file__).resolve().parent.parent / "out" / "economy.json"
 KINDS = ("steady", "light", "irregular", "lapsed", "crammer", "stayed")
 
 
-def run_checks(seed: int = 7, rules=None) -> dict:
+def run_checks(seed: int = 7, rules=None, *, inputs: AssumptionInputs = DEFAULT_INPUTS) -> dict:
     rules = rules or PrdReference()
     cfg = DEFAULT
-    sims = {k: simulate(k, seed, rules) for k in KINDS}
-    long_steady = simulate("steady", seed, rules, days=200)
+    sims = {k: simulate(k, seed, rules, inputs=inputs) for k in KINDS}
+    long_steady = simulate("steady", seed, rules, days=200, inputs=inputs)
     verdicts = {}
 
     st = sims["steady"]
@@ -89,7 +90,13 @@ def receipt(seed: int = 7, rules=None) -> dict:
 
 
 def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "sweep":
+        from evals.economy.sweep import main as sweep_main
+
+        return sweep_main(argv[1:])
     ap = argparse.ArgumentParser(prog="python -m evals.economy")
+    ap.epilog = "Run 'python -m evals.economy sweep --help' for the sensitivity sweep."
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default=str(OUT))
     a = ap.parse_args(argv)
