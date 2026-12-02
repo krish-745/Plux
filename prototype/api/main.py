@@ -575,6 +575,39 @@ def goals() -> list[dict]:
     return [goal_graphs.plan_scope(kg, gid) for gid in kg.goals]
 
 
+@app.get("/api/students/{sid}/goals/order")
+def goals_order(sid: str) -> dict:
+    """T165: the student's ordered goals, primary first."""
+    from experiments.prototype_1_3 import goals_view
+
+    w = world()
+    ids = goals_view.goal_order(w.profile(_sid(sid)))
+    return {"goals": [{"goal_id": g, "name": w.kg.goals[g].name, "primary": i == 0}
+                      for i, g in enumerate(ids) if g in w.kg.goals]}
+
+
+@app.get("/api/students/{sid}/goals/{goal_id}/neighbourhood")
+def goal_neighbourhood(sid: str, goal_id: str) -> dict:
+    """T165: other goals ranked by shared courses and target topics."""
+    from experiments.prototype_1_3 import goals_view
+
+    w = world()
+    _sid(sid)
+    if goal_id not in w.kg.goals:
+        raise HTTPException(404, f"unknown goal {goal_id!r}")
+    return {"goal_id": goal_id, "neighbours": goals_view.neighbourhood(w.kg, goal_id)}
+
+
+@app.get("/api/students/{sid}/goals/next-horizon")
+def goals_next_horizon(sid: str) -> dict:
+    """T165: an offer in place of an empty end, or null while the plan still has work for the goal."""
+    from experiments.prototype_1_3 import goals_view
+
+    w = world()
+    sid = _sid(sid)
+    return {"offer": goals_view.next_horizon(w.kg, w.profile(sid), w.states(sid))}
+
+
 @app.get("/api/students/{sid}/mock")
 def mock_test(sid: str) -> dict:
     """PS 2.4: a timed mock test across this week's topics (mock.py)."""
