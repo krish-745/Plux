@@ -6,7 +6,7 @@ from prototype.api import retrieve, sources
 from prototype.api.config import get_p1_settings
 
 
-@pytest.mark.parametrize("graph, expected_count", [("cs", 34), ("me", 3), ("econ", 4)])
+@pytest.mark.parametrize("graph, expected_count", [("cs", 36), ("me", 3), ("econ", 4)])
 def test_supplied_course_notes_are_loaded_and_cited(client, graph, expected_count):
     seed = course_notes.SEED.parent / graph
     assert course_notes.synchronize(seed, check=True, graph=graph) == 0

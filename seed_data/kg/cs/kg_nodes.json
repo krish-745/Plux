@@ -23065,5 +23065,7 @@
 {"id":"note_course_security_access_controls","kind":"note","origin":"internal","graph":"cs"},
 {"id":"note_course_iot_telemetry","kind":"note","origin":"internal","graph":"cs"},
 {"id":"note_course_it_workshop_shell","kind":"note","origin":"internal","graph":"cs"},
-{"id":"note_course_automata_finite_state","kind":"note","origin":"internal","graph":"cs"}
+{"id":"note_course_automata_finite_state","kind":"note","origin":"internal","graph":"cs"},
+{"id":"note_course_compiler_shift_reduce_parsing","kind":"note","origin":"internal","graph":"cs"},
+{"id":"note_course_ml_validation_polynomial_models","kind":"note","origin":"internal","graph":"cs"}
 ]

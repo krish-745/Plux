@@ -20,7 +20,7 @@ def test_seed_inventory_and_release_identity(baseline):
     assert (len(goals["goal_ai_engineer"]["priority_units"]),
             goals["goal_ai_engineer"]["priority_with_three"]) == (58, 58)
     assert baseline["generated_keys"] == {"recorded_code_keys": 4496, "mismatch_ids": []}
-    assert baseline["provenance"]["notes_with_text"] == 4985
+    assert baseline["provenance"]["notes_with_text"] == 4987
     locations = baseline["note_citations"]["locations"]
     assert locations["within_source_page_count"] == 4908
     assert locations["outside_source_page_count"] == 1
