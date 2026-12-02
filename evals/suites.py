@@ -121,6 +121,14 @@ def metamorphic(**_) -> dict:
     return run()
 
 
+def _plux(name: str):
+    def run(**_) -> dict:
+        from evals.plux.run import run as run_plux
+
+        return run_plux(name)
+    return run
+
+
 SUITES = {
     "invariants": invariants,
     "metamorphic": metamorphic,
@@ -140,5 +148,12 @@ SUITES = {
     "copilot": _conv("copilot"),  # Part 9 §9.7 V-copilot: 20 cases, moves 11 of 12, changes 4 of 4, hostile 4 of 4
     "routing": _conv("routing"),  # V-routing: 38 code rows; plan questions never sent to the notes (2026-11-30)
     "context_scope": _conv("context_scope"),  # a question open: plan/progress asks answered, never the answer leaked
+    "plux_paths": _plux("paths"),
+    "plux_side": _plux("side"),
+    "plux_tools": _plux("tools"),
+    "plux_claims": _plux("claims"),
+    "plux_why": _plux("why"),
+    "plux_guard": _plux("guard"),
+    "plux_memory": _plux("memory"),
 }
 QUICK = ("injection", "qgen")  # plus the harness's own students and events checks, run in evals/__main__.py
