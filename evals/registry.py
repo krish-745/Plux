@@ -17,7 +17,7 @@ from evals.agent.rows import ROWS
 
 STATUSES = {"PASS", "FAIL", "NOT_BUILT", "NOT_IMPLEMENTED", "SKIPPED", "MISSING_LABELS"}
 ALIASES = {"SKIP": "SKIPPED", "NO_CASES": "MISSING_LABELS", "LIVE_ONLY": "NOT_BUILT", "BLOCKED": "FAIL"}
-REQUIRED = {"mechanisms", "plux", "qgen"}
+REQUIRED = {"mechanisms", "plux", "ps_bundle", "qgen"}
 DETAILED = {"mechanisms", "plux", "metamorphic"}
 FIXTURES = {
     "changelog": ("evals/changelog/golden_log.json",),
@@ -29,6 +29,7 @@ FIXTURES = {
         "evals/plux/cases/*.jsonl", "engine/data/cards.sample.json",
         "seed_data/kg/*/kg_nodes.json", "seed_data/kg/*/kg_skills.json", "seed_data/kg/*/kg_edges.json",
     ),
+    "ps_bundle": ("evals/ps_bundle/fixtures/*.json", "seed_data/kg/cs/kg_courses.json"),
     "qgen": ("evals/qgen/gold.py", "evals/qgen/mutants.py"),
     "retrieval_port": ("evals/retrieval_port/*topic*.jsonl", "evals/retrieval_port/gold*.jsonl"),
     "routing": ("evals/routing/cases.jsonl",),
@@ -138,12 +139,15 @@ def _row(gate: Gate, result: dict) -> dict:
     if status == "PASS" and gate.required and denominator is None:
         status = "MISSING_LABELS"
         summary = (summary + " Missing numerator or denominator.").strip()
-    return {
+    row = {
         "id": gate.id, "status": status, "raw_status": result.get("status"),
         "required": gate.required, "blocking": gate.blocking, "call_type": gate.call_type, "tier": gate.tier,
         "model": "fake", "cost": 0.0, "numerator": numerator, "denominator": denominator,
         "summary": summary, "fixtures": bundle.fixture_hashes(gate.fixtures),
     }
+    if gate.id == "ps_bundle" and "cases" in result:
+        row.update(cases=result["cases"], counts=result["counts"], identical=result["identical"])
+    return row
 
 
 def _execute(gate: Gate, explicit: bool) -> dict:

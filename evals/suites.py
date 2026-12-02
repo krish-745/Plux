@@ -154,6 +154,12 @@ def mechanisms(*, detailed=False, **_) -> dict:
     return run()
 
 
+def ps_bundle(**_) -> dict:
+    from evals.ps_bundle.run import run
+
+    return run()
+
+
 SUITES = {
     "invariants": invariants,
     "metamorphic": metamorphic,
@@ -174,6 +180,7 @@ SUITES = {
     "routing": _conv("routing"),  # V-routing: 38 code rows; plan questions never sent to the notes (2026-11-30)
     "plux": plux,  # T042: the v2 agent's ten suites (04c, 04i); NOT_BUILT until v2 wires evals/plux/port.py
     "mechanisms": mechanisms,  # T089: scripted agent mechanisms; a blocking failure exits 2, NOT_BUILT is not a pass
+    "ps_bundle": ps_bundle,
     "context_scope": _conv("context_scope"),  # a question open: plan/progress asks answered, never the answer leaked
 }
 QUICK = ("injection", "qgen")  # plus the harness's own students and events checks, run in evals/__main__.py
