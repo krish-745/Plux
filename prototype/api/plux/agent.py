@@ -12,7 +12,9 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
-from . import calls, claims, guard, lanes, memory, persona, prompt, tools
+from prototype.api import memory  # the base's memory index (N2)
+
+from . import calls, claims, guard, lanes, persona, prompt, tools
 from .ledger import DEFAULT, MemoryLedger
 
 SENTENCE = re.compile(r"(?<=[.?!])\s+")
@@ -85,8 +87,9 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
     mems = ledger.memories(inp.student_id)
     tc = tools.Ctx(inp.student_id, lane, untrusted, page, mems)
     text = re.sub(r"^\s*/btw\s*", "", inp.text, flags=re.I)
+    index = "\n".join(memory.index(mems))
     messages = [{"role": "system", "content": prompt.system_prompt(lane)},
-                {"role": "user", "content": prompt.user_block(text, ctx, memory.index(mems), inp.untrusted_text, lane)}]
+                {"role": "user", "content": prompt.user_block(text, ctx, index, inp.untrusted_text, lane)}]
     model = model if model is not None else _default_model(lane)
     reply, failed, retries, results = None, False, 0, []
 
@@ -103,7 +106,7 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         except Exception as e:  # noqa: BLE001 - the student never sees this
             kind = _kind(e)
             left = calls.TURN_DEADLINE_S - (time.monotonic() - started)
-            if kind in RETRYABLE and retries < calls.MAX_RETRIES and left > 1:
+            if kind in RETRYABLE and not getattr(e, "final", False) and retries < calls.MAX_RETRIES and left > 1:
                 retries += 1
                 sleep(min(getattr(e, "retry_after", None) or 0.5 * 2 ** retries, max(left - 1, 0)))
                 continue

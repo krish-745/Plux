@@ -1,7 +1,6 @@
-"""The evals' side of evals/plux/port.py. Wire it with:
+"""The evals' side of evals/plux/port.py, which points here by default:
 
-    PLUX_AGENT=prototype.api.plux.port:run_turn PLUX_CLAIM=prototype.api.plux.port:check \
-    PLUX_BUDGETS=prototype.api.plux.port:sizes PYTHONPATH=. python -m evals.plux
+    PYTHONPATH=. python -m evals.plux
 """
 from __future__ import annotations
 

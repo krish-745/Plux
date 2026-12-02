@@ -1,5 +1,9 @@
-"""The call registry (04g §1, R-269). Every model call Plux makes names one of these types, and door.py refuses any
-other. No model name lives here: the model for a call type comes from env (LLM_MODEL, LLM_MODEL_BY_CALL)."""
+"""Plux's call types (04g §1, R-269). Each names a row in the base's registry (prototype/api/modeldoor/registry.py),
+which owns the model, effort, output cap and retry wait; the door refuses any other name. Here: the prompt version, the
+input ceiling the prompt is cut to, and the turn's deadlines.
+
+04g names the side call `side`; the base registry names it `side_question`, so Plux uses the base's name (flagged to the
+tech lead, who owns call types)."""
 from __future__ import annotations
 
 import os
@@ -18,16 +22,14 @@ class Call:
     type: str
     prompt_version: str
     in_cap: int          # input tokens
-    out_cap: int         # output tokens
-    timeout_s: float     # first chunk
     output: str          # what comes back
     fallback: str        # what the student sees when it fails
 
 
 # 04i §2 replaces 04c §5's 8,000-token main input with a 50K ceiling (CHAT_CONTEXT_TARGET); side keeps 04c's 5,000.
 CALLS: dict[str, Call] = {
-    "turn": Call("turn", "plux-turn-1", int(_f("CHAT_CONTEXT_TARGET", 50_000)), 1200, 8.0, "tools+text", "code_led"),
-    "side": Call("side", "plux-side-1", 5_000, 600, 8.0, "tools+text", "code_led"),
+    "turn": Call("turn", "plux-turn-1", int(_f("CHAT_CONTEXT_TARGET", 50_000)), "tools+text", "code_led"),
+    "side": Call("side_question", "plux-side-1", 5_000, "tools+text", "code_led"),
 }
 
 TURN_DEADLINE_S = _f("TURN_DEADLINE_S", 12.0)         # 04g, llm_v2_a

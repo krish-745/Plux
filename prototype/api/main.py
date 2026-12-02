@@ -61,6 +61,7 @@ from prototype.api import (
 )
 from prototype.api.engine import world
 from prototype.api.ground import router as ground_router
+from prototype.api.plux.router import router as plux_router
 from prototype.api.engine2 import events_v2, levels_router, levers_router, loop_router
 from prototype.api.engine2.router import router as engine2_router
 from prototype.api.llm import get_llm, preflight
@@ -138,6 +139,7 @@ app.include_router(digest.router)  # p1.1 C1: admin summaries, worded by a cheap
 app.include_router(lab.router)  # 6.4: the tech lead's test lab at /lab
 app.include_router(engine2_router)  # T052: read-only shadow routes
 app.include_router(levers_router.router)  # T056: the Adobe-case levers and the blocked answer
+app.include_router(plux_router)  # T108 (B-2a.1): Plux v2 beside /api/professor/turn until cut-over (T151)
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 

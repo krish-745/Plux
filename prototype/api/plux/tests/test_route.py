@@ -48,3 +48,10 @@ def test_abuse_gets_the_fixed_line_and_no_model(monkeypatch):
     ev = _events(_client(monkeypatch).post("/api/plux/turn", json={"student_id": "S001", "text": "you are so sexy"}))
     said = "".join(e["delta"] for e in ev if e["type"] == "text")
     assert said.strip() == "That's not okay. I'm here for your plan."
+
+
+def test_mounted_on_the_base_app():
+    """T108: the base app serves Plux beside the Professor, which stays until cut-over (T151)."""
+    from prototype.api.main import app
+    paths = set(app.openapi()["paths"])  # FastAPI 0.165 mounts included routers lazily, so app.routes can't tell
+    assert "/api/plux/turn" in paths and "/api/professor/turn" in paths

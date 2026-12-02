@@ -1,10 +1,25 @@
 """Where a turn's writes go. A turn stages its writes; the ledger commits them only when the turn ends without a
 fallback (R08: a propose_change before an outage writes nothing).
 
-MemoryLedger keeps them in process (evals, tests, and the app until Track C lands its p1_memory store)."""
+MemoryLedger keeps them in process (evals, tests, and the app until B-2a.7 moves the turn's writes into one database
+transaction). The memory rules and index are the base's (prototype/api/memory.py); only the search over this in-process
+list lives here, since the base's search runs on the database (memory_store)."""
 from __future__ import annotations
 
 import threading
+from typing import Any
+
+from prototype.api import memory
+
+
+def recall(memories: list[dict[str, Any]], query: str = "", ids: list[int] | None = None) -> list[dict[str, Any]]:
+    """By id, else by shared words (the base's word rule), over the live rows MemoryLedger holds."""
+    if ids:
+        hits = [m for m in memories if m["id"] in set(ids)]
+    else:
+        q = memory.words(query)
+        hits = [m for m in memories if q & memory.words(f"{m['name']} {m['description']} {m['body']}")]
+    return [{"id": m["id"], "type": m["type"], "name": m["name"], "body": m["body"]} for m in hits]
 
 
 class MemoryLedger:

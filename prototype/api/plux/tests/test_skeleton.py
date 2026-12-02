@@ -68,15 +68,18 @@ def test_untrusted_turn_drops_write_tools():
 
 # -- the call registry (04g §1, R-269) -----------------------------------------------------------------------
 def test_every_call_type_is_registered():
+    """Each Plux call type is a row in the base's registry (the door refuses any other)."""
+    from prototype.api.modeldoor import registry
     for c in calls.CALLS.values():
-        assert c.prompt_version and c.timeout_s > 0 and c.out_cap > 0 and c.fallback
+        assert c.prompt_version and c.in_cap > 0 and c.fallback
+        assert registry.get(c.type) is not None, f"{c.type} is not in modeldoor/registry.py"
 
 
-def test_litellm_only_in_the_door():
-    """No LiteLLM call outside plux/door.py, which only runs registered call types."""
+def test_no_litellm_in_plux():
+    """No LiteLLM anywhere in Plux: every call goes through the base's model door (prototype/api/modeldoor)."""
     offenders = []
     for p in PLUX.rglob("*.py"):
-        if "tests" in p.parts or p.name == "door.py":
+        if "tests" in p.parts:
             continue
         tree = ast.parse(p.read_text(encoding="utf-8"))
         for node in ast.walk(tree):

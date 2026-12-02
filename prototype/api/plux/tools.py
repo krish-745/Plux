@@ -8,7 +8,10 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
-from . import kgdata, memory
+from prototype.api import memory  # the base's memory rules (N2): types, the gate
+
+from . import kgdata
+from .ledger import recall as recall_memories
 
 ERRORS = ("not_found", "blocked", "unsupported", "gated", "timeout", "refused")
 # llm_v2_c §10 plus the notebook kinds (Q-NB-TOOL)
@@ -186,7 +189,7 @@ def _remember(a: dict, c: Ctx) -> dict:
 
 
 def _recall(a: dict, c: Ctx) -> dict:
-    return {"memories": memory.recall(c.memories, a["query"] or "", a["ids"])[:3]}
+    return {"memories": recall_memories(c.memories, a["query"] or "", a["ids"])[:3]}
 
 
 def _forget(a: dict, c: Ctx) -> dict:

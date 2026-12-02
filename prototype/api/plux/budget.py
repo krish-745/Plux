@@ -17,10 +17,14 @@ def tokens(text: str) -> int:
 
 
 def calls_outside_registry() -> int:
-    """LiteLLM imports outside door.py. door.py itself refuses unregistered call types (door._call_spec)."""
-    n = 0
+    """LiteLLM imports anywhere in Plux, plus Plux call types the base registry doesn't know. Every model call goes
+    through the base's door (prototype/api/modeldoor), which owns LiteLLM and refuses unregistered call types."""
+    from prototype.api.modeldoor import registry
+
+    from . import calls
+    n = sum(registry.get(c.type) is None for c in calls.CALLS.values())
     for p in PLUX.rglob("*.py"):
-        if "tests" in p.parts or p.name == "door.py":
+        if "tests" in p.parts:
             continue
         n += len(re.findall(r"^\s*(?:import litellm|from litellm)", p.read_text(encoding="utf-8"), re.M))
     return n
