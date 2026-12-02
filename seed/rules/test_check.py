@@ -1,0 +1,82 @@
+"""The rules-table checks pass on the real tables and catch each kind of bad row. Run: python3 -m pytest -q seed/rules"""
+
+import json
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+
+
+def copy(tmp_path):
+    for f in ("minor.jsonl", "rule.jsonl", "sources.csv"):
+        shutil.copy(HERE / f, tmp_path / f)
+    return tmp_path
+
+
+def edit(path, name, fn):
+    rows = [json.loads(x) for x in (path / name).read_text().splitlines() if x.strip()]
+    rows = fn(rows)
+    (path / name).write_text("".join(json.dumps(r) + "\n" for r in rows))
+
+
+def test_real_tables_pass():
+    errors, _ = check.check()
+    assert errors == []
+
+
+def test_release_needs_every_row_verified():
+    errors, waiting = check.check(release=True)
+    assert len(errors) == len(waiting)
+
+
+def test_dq12_fails_without_minor_eligibility(tmp_path):
+    d = copy(tmp_path)
+    edit(d, "rule.jsonl", lambda rs: [r for r in rs if r["kind"] != "minor_cgpa"])
+    assert any("DQ-12" in e and "minor eligibility" in e for e in check.check(here=d)[0])
+
+
+def test_unknown_source_and_missing_quote_fail(tmp_path):
+    d = copy(tmp_path)
+
+    def bad(rs):
+        rs[0]["clause_ref"]["source"] = "Z"
+        rs[1]["quoted_text"] = " "
+        return rs
+    edit(d, "rule.jsonl", bad)
+    errs = check.check(here=d)[0]
+    assert any("not in sources.csv" in e for e in errs) and any("no quoted_text" in e for e in errs)
+
+
+def test_not_published_cannot_carry_a_value(tmp_path):
+    d = copy(tmp_path)
+
+    def bad(rs):
+        for r in rs:
+            if r["status"] == "not published":
+                r["value"] = 30
+                break
+        return rs
+    edit(d, "rule.jsonl", bad)
+    assert any("not published but a value" in e for e in check.check(here=d)[0])
+
+
+def test_guessed_cutoff_and_bad_code_fail(tmp_path):
+    d = copy(tmp_path)
+
+    def bad(ms):
+        ms[0]["cgpa_min"] = "about 7"
+        ms[0]["slots"][0]["courses"][0]["code"] = "cb21"
+        return ms
+    edit(d, "minor.jsonl", bad)
+    errs = check.check(here=d)[0]
+    assert any("cgpa_min" in e for e in errs) and any("bad course code" in e for e in errs)
+
+
+def test_real_address_fails(tmp_path):
+    d = copy(tmp_path)
+    edit(d, "minor.jsonl", lambda ms: [{**ms[0], "page": "https://example.org/x.pdf"}] + ms[1:])
+    assert any("real web address" in e for e in check.check(here=d)[0])

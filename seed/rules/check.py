@@ -1,0 +1,137 @@
+"""Checks for the minor and rule tables (T033; PRD v2 06 §6.10 DQ-01, DQ-02, DQ-06, DQ-12, DQ-14).
+
+    python3 seed/rules/check.py            # fails on any broken row; lists rows still waiting for a person
+    python3 seed/rules/check.py --release  # also fails while any row has no verified_by (DQ-06)
+
+Standard library only, so the planner, the loader and CI can all run it.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+NP = "not published"
+RULE_STATUS = {"published", "team-confirmed", NP}
+SLOT_KIND = {"required", "choose"}
+# DQ-12: the four rules Adobe's guidelines name, each present or marked "not published"
+DQ12 = {"credit limit": {"credit_max_sem"}, "minor eligibility": {"minor_cgpa"},
+        "online credit": {"online_credit_cap"}, "prerequisite": {"prerequisite"}}
+COURSE = re.compile(r"^[A-Z]{2}\d{4}$")
+URL = re.compile(r"https?://|www\.|\.ac\.in|\.edu\b", re.I)
+
+
+def load(name: str, here: Path = HERE) -> list[dict]:
+    return [json.loads(line) for line in (here / name).read_text().splitlines() if line.strip()]
+
+
+def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str]]:
+    errors: list[str] = []
+    waiting: list[str] = []
+    sources = {r["source_key"]: r for r in csv.DictReader((here / "sources.csv").open())}
+    minors, rules = load("minor.jsonl", here), load("rule.jsonl", here)
+
+    # DQ-14: every source row has a title, a section and a hash or an explicit "not on file"
+    for k, s in sources.items():
+        for f in ("title", "section_or_pages", "retrieved", "sha256", "locator"):
+            if not s.get(f):
+                errors.append(f"sources.csv {k}: empty {f}")
+        if s["sha256"] not in ("not on file", "in repo") and not re.fullmatch(r"[0-9a-f]{64}", s["sha256"]):
+            errors.append(f"sources.csv {k}: sha256 is neither a hash nor 'not on file'")
+
+    # DQ-01 and DQ-02 for minors
+    seen = set()
+    for m in minors:
+        mid = m.get("minor_id")
+        for f in ("minor_id", "title", "offering_dept", "excluded_programmes", "cgpa_min", "credits_total", "slots",
+                  "max_seats", "source", "page", "as_of"):
+            if f not in m:
+                errors.append(f"minor {mid}: missing {f}")
+        if mid in seen:
+            errors.append(f"minor {mid}: duplicate id")
+        seen.add(mid)
+        if not (isinstance(m.get("cgpa_min"), (int, float)) or m.get("cgpa_min") == NP):
+            errors.append(f"minor {mid}: cgpa_min must be a number or '{NP}'")
+        codes, total = [], 0.0
+        for s in m.get("slots", []):
+            if s.get("kind") not in SLOT_KIND:
+                errors.append(f"minor {mid}: slot kind {s.get('kind')!r}")
+            cs = s.get("courses") or []
+            if s.get("kind") == "choose" and not (isinstance(s.get("choose"), int) and 0 < s["choose"] < len(cs)):
+                errors.append(f"minor {mid}: a choose slot needs 0 < choose < its course count")
+            for c in cs:
+                if not COURSE.match(str(c.get("code"))):
+                    errors.append(f"minor {mid}: bad course code {c.get('code')!r}")
+                if not isinstance(c.get("credits"), (int, float)) or c["credits"] <= 0:
+                    errors.append(f"minor {mid}: {c.get('code')} has no credits")
+                codes.append(c.get("code"))
+            picked = sorted((c["credits"] for c in cs), reverse=True)
+            total += sum(picked if s.get("kind") == "required" else picked[: s.get("choose") or 0])
+        if len(codes) != len(set(codes)):
+            errors.append(f"minor {mid}: a course appears twice")
+        if m.get("credits_basis") == "sum of rows" and abs(total - m["credits_total"]) > 1e-9:
+            errors.append(f"minor {mid}: credits_total {m['credits_total']} is not the sum {total}")
+        for k in m.get("source", []):
+            if k not in sources:
+                errors.append(f"minor {mid}: source {k} not in sources.csv")
+        if not m.get("verified_by"):
+            waiting.append(f"minor {mid}")
+
+    # DQ-01, DQ-02, DQ-06 and DQ-14 for rules
+    ids = set()
+    for r in rules:
+        rid = r.get("rule_id")
+        for f in ("rule_id", "kind", "value", "applies_to", "clause_ref", "quoted_text", "status", "as_of"):
+            if f not in r:
+                errors.append(f"rule {rid}: missing {f}")
+        if rid in ids:
+            errors.append(f"rule {rid}: duplicate id")
+        ids.add(rid)
+        if r.get("status") not in RULE_STATUS:
+            errors.append(f"rule {rid}: status {r.get('status')!r}")
+        if r.get("status") == NP and r.get("value") != NP:
+            errors.append(f"rule {rid}: status says not published but a value is set")
+        ref = r.get("clause_ref") or {}
+        if ref.get("source") not in sources:
+            errors.append(f"rule {rid}: source {ref.get('source')!r} not in sources.csv")
+        if not ref.get("clause"):
+            errors.append(f"rule {rid}: no clause or section")
+        if not (r.get("quoted_text") or "").strip():
+            errors.append(f"rule {rid}: no quoted_text")
+        if not r.get("verified_by"):
+            waiting.append(f"rule {rid} ({r.get('kind')})")
+
+    # DQ-12
+    kinds = {r["kind"] for r in rules}
+    for name, need in DQ12.items():
+        if not need & kinds:
+            errors.append(f"DQ-12: no row for {name}")
+
+    # Anonymity: no real address anywhere in these tables (sources.csv masks the host)
+    for f in ("minor.jsonl", "rule.jsonl", "sources.csv"):
+        for i, line in enumerate((here / f).read_text().splitlines(), 1):
+            if URL.search(line):
+                errors.append(f"{f}:{i}: looks like a real web address; mask it as <institute-host>/…")
+
+    if release:
+        errors += [f"DQ-06: {w} has no verified_by" for w in waiting]
+    return errors, waiting
+
+
+def main() -> int:
+    errors, waiting = check("--release" in sys.argv)
+    for e in errors:
+        print("FAIL", e)
+    if waiting:
+        print(f"WAIT {len(waiting)} rows have no verified_by yet (a person checks each against its source)")
+    if not errors:
+        print(f"PASS {len(load('minor.jsonl'))} minors, {len(load('rule.jsonl'))} rules, DQ-12 4 of 4")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
