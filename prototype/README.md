@@ -112,7 +112,7 @@ Code decides what goes into each call. The model never fetches its own context, 
 | Call type | When | What it receives | Size |
 | --- | --- | --- | --- |
 | `reply` | A Professor turn that code couldn't answer from a template alone | Rules, tone, student card, memory index, summary, recent turns, then this turn: live plan, page, facts or note passages, up to 3 memory bodies, the message | Target `min(CHAT_CONTEXT_TARGET` 9,000, model window − reply cap − 512); usually 1,900 to 3,000 |
-| `turn` | The same turn when the model supports tools | As `reply`, plus tool results (`search_notes`, `look_up`, `recall`, `check_change`) | At most 3 calls and 4 tools; each result cut to 1,500 tokens |
+| `turn` | The same turn when the model supports tools | As `reply`, plus tool results (`search_notes`, `look_up`, `recall`, `propose_change` dry runs) | At most 3 calls and 4 tools; each result cut to 1,500 tokens |
 | `side_question` | A side question (/btw, a practice board, "what is X") | The thread's context, up to 5 note passages, the last 5 side questions | Passages capped by `CHAT_PASSAGE_TOKENS` 2,000; about 2,900 |
 | `route` | Rules didn't match the message | The student's message only | Under 200 |
 | `explain` | A plan changed | The change as facts from code: no student text | Under 500 |

@@ -80,7 +80,7 @@ def test_every_error_has_a_code_and_words(client):
         ("delete_everything", {}, "not_found"),
         ("look_up", {"what": "course", "id": "ZZZ99"}, "not_found"),
         ("look_up", {"nope": 1}, "unsupported"),
-        ("check_change", {"kind": "teleport", "payload": {}}, "unsupported"),
+        ("propose_change", {"kind": "teleport", "reason": "r", "dry_run": True, "payload": {}}, "unsupported"),
         ("ask_choice", {"question": "Which?", "options": ["one"]}, "unsupported"),
     ]
     for name, args, code in cases:
@@ -116,3 +116,57 @@ def test_each_tool_call_shows_its_status_line(client, monkeypatch):
     codes = [d for ev, d in professor.turn_events(engine.world(), _sid(209), "if I drop a course can I still graduate "
                                                   "on time?") if ev == "status"]
     assert "tool_recall" in codes
+
+
+def test_check_change_is_gone_and_the_lists_shrank():
+    """2026-12-02, the human's call: check_change merged into propose_change(dry_run); show keeps tabs and sources."""
+    from prototype.api import tools
+
+    typed = {d["function"]["name"] for d in tools.openai_tools()}
+    spoken = {d["function"]["name"] for d in tools.openai_tools(speech=True)}
+    assert "check_change" not in typed | spoken
+    assert (len(typed), len(spoken)) == (14, 16)
+    show = next(d for d in tools.DEFINITIONS if d["name"] == "show")
+    assert show["input_schema"]["properties"]["kind"]["enum"] == ["tab", "source"]
+
+
+def test_a_dry_run_stages_nothing_and_keeps_the_turn_open(client):
+    from prototype.api import tools
+
+    w, sid = _w(), _sid(241)
+    ctx = tools.Ctx(w=w, sid=sid, origin="student_request", request_text="what if I did 6 hours?")
+    out = tools.run(ctx, "propose_change", {"kind": "set_hours", "reason": "what if", "dry_run": True,
+                                            "payload": {"hours_per_week": 6}})
+    assert "valid" in out and "concerns" in out
+    assert ctx.staged == [] and ctx.ended is False and ctx.proposal is None
+
+
+def test_a_dry_run_works_where_a_real_proposal_is_refused(client):
+    """It's a read, as check_change was: allowed in an aside and during onboarding; the real call is refused there."""
+    from prototype.api import tools
+
+    w, sid = _w(), _sid(242)
+    ctx = tools.Ctx(w=w, sid=sid, aside=True)
+    dry = {"kind": "set_hours", "reason": "r", "dry_run": True, "payload": {"hours_per_week": 6}}
+    assert tools.allowed("propose_change", ctx, dry) is None
+    assert tools.allowed("propose_change", ctx, {**dry, "dry_run": False}) is not None
+
+
+def test_starting_a_topic_is_only_a_dry_run(client):
+    from prototype.api import tools
+
+    w, sid = _w(), _sid(243)
+    ctx = tools.Ctx(w=w, sid=sid)
+    out = tools.run(ctx, "propose_change", {"kind": "start_topic", "reason": "r", "payload": {"topic": "x"}})
+    assert out["error"] == "unsupported" and ctx.staged == []
+
+
+def test_show_refuses_cards_and_opens_the_history_tab(client):
+    from prototype.api import tools
+
+    w, sid = _w(), _sid(244)
+    ctx = tools.Ctx(w=w, sid=sid)
+    assert tools.run(ctx, "show", {"kind": "card", "ref": "x"})["error"] == "unsupported"
+    ctx = tools.Ctx(w=w, sid=sid, available=[{"type": "open_tab", "args": {"tab": ["history"]}}])
+    assert tools.run(ctx, "show", {"kind": "tab", "ref": "history"}) == {"shown": True}
+    assert ctx.actions[-1]["payload"] == {"tab": "history"}

@@ -48,7 +48,6 @@ export const COPY = {
       tool_search_notes: "Reading course notes…",
       tool_recall: "Looking back…",
       tool_remember: "Noting that…",
-      tool_check_change: "Checking your plan…",
       tool_propose_change: "Checking your plan…",
       tool_look_up: "Looking it up…",
       tool_show: "Opening that…",

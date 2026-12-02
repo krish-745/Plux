@@ -810,9 +810,11 @@ def words_events(w: World, t: Turn):
 
 LOOP_INSTRUCTION = (
     "Answer student_message. You may call tools to read records before you answer: look_up, search_notes, recall, "
-    "check_change. If the message is too vague to act on, call ask_choice once with 2 to 4 short options drawn from "
-    "the facts, instead of guessing. Use check_change before saying whether a plan change is allowed or what it would "
-    "do. If the student asked for a change and it is valid, call propose_change; the student approves it, not you. "
+    "and propose_change with dry_run true. If the message is too vague to act on, call ask_choice once with 2 to 4 "
+    "short options drawn from the facts, instead of guessing. Use propose_change with dry_run true before saying "
+    "whether a plan change is allowed or what it would do, or before a student starts a topic (kind start_topic). "
+    "If the student asked for a change and it is valid, call propose_change without dry_run; the student approves "
+    "it, not you. "
     "When a tool result lists concerns, name each one in plain words before you agree to anything. "
     "Then answer in plain "
     "text, at most 4 short sentences, using only facts from tool results or the facts given.")

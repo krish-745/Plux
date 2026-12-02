@@ -1,6 +1,6 @@
 """LLM v2 step 7 (AGT-05, 04c §3 "Disagreeing"): Plux pushes back from data, not mood. Code works out the concerns
 (hours below what the plan needs, a prerequisite not yet proven) and every place a change or a start is offered carries
-them: check_change and propose_change results for the model, the code-built Change card reply, and the Practise button.
+them: propose_change results (dry run and real) for the model, the code-built Change card reply, and the Practise button.
 The deadline concern waits for deadlines in the engine (decided 2026-12-01)."""
 
 from __future__ import annotations
@@ -67,10 +67,12 @@ def test_the_model_sees_the_concerns_in_its_tool_results(client):
     w, sid = _w(), _busy_sid(203)
     _clear(sid)
     ctx = tools.Ctx(w=w, sid=sid, origin="student_request", request_text="set my hours to 1")
-    chk = tools.run(ctx, "check_change", {"kind": "set_hours", "payload": {"hours_per_week": 1}})
+    chk = tools.run(ctx, "propose_change", {"kind": "set_hours", "reason": "r", "dry_run": True,
+                                            "payload": {"hours_per_week": 1}})
     assert [c["kind"] for c in chk["concerns"]] == ["hours_short"]
     tid, _ = _unready_topic(w, sid)
-    start = tools.run(ctx, "check_change", {"kind": "start_topic", "payload": {"topic": tid}})
+    start = tools.run(ctx, "propose_change", {"kind": "start_topic", "reason": "r", "dry_run": True,
+                                              "payload": {"topic": tid}})
     assert [c["kind"] for c in start["concerns"]] == ["prereq_skipped"] and "control" not in start
     prop = tools.run(ctx, "propose_change", {"kind": "set_hours", "payload": {"hours_per_week": 1}, "reason": "busy"})
     assert [c["kind"] for c in prop["concerns"]] == ["hours_short"]

@@ -49,12 +49,12 @@ CREATE INDEX IF NOT EXISTS p1_tool_calls_student ON p1_tool_calls (student_id, i
 """
 TABLES = ("p1_tool_calls",)
 
-TIER = {"search_notes": "read", "look_up": "read", "recall": "read", "check_change": "read", "ask_choice": "read",
+TIER = {"search_notes": "read", "look_up": "read", "recall": "read", "ask_choice": "read",
         "explain_path": "read",
         "propose_change": "propose", "remember": "write", "show": "ui",
         "list_open": "read", "request_decision": "propose"}  # the last two only on speech turns (Part 5 v3 §5.7)
 
-# The change fields sit at the top level of check_change and propose_change (step 10, to stay within 1,400 tokens):
+# The change fields sit at the top level of propose_change (step 10, to stay within 1,400 tokens):
 # the ones a kind doesn't use come as null, run() drops them, and _payload() rebuilds the payload. An old-style call
 # with a `payload` object still works.
 _S, _N = {"type": "string"}, {"type": "number"}
@@ -69,19 +69,17 @@ def _payload(payload: dict | None, fields: dict) -> dict:
 
 # Short, non-overlapping descriptions (04c §3): the serialised list stays within 1,400 tokens (test_tool_tidy).
 DEFINITIONS = sorted([
-    {"name": "check_change", "description": "Dry-run a change, or start_topic: allowed, effect, asked first, "
-     "concerns. Only the kind's fields. Changes nothing.",
-     "input_schema": {"type": "object", "properties": {"kind": {"type": "string", "enum": KINDS + ["start_topic"]},
-                                                       **_FIELDS}, "required": ["kind"]}},
     {"name": "look_up", "description": "Read: course (id: code), plan_week, plan_semester, plan_history, readiness, "
      "change (id: version).",
      "input_schema": {"type": "object", "properties": {
          "what": {"type": "string", "enum": ["course", "plan_week", "plan_semester", "plan_history", "readiness",
                                              "change"]}, "id": _S}, "required": ["what"]}},
-    {"name": "propose_change", "description": "Show one valid plan change as a Change card the student accepts. "
-     "Check it first. Ends the turn.",
-     "input_schema": {"type": "object", "properties": {"kind": {"type": "string", "enum": KINDS}, **_FIELDS,
-                                                       "reason": _S}, "required": ["kind", "reason"]}},
+    {"name": "propose_change", "description": "One plan change as a Change card the student accepts; ends the "
+     "turn. dry_run true: only whether it's allowed, its effect and concerns, no card (what-if questions, or "
+     "start_topic before a student starts a topic). Only the kind's fields.",
+     "input_schema": {"type": "object", "properties": {"kind": {"type": "string", "enum": KINDS + ["start_topic"]},
+                                                       **_FIELDS, "reason": _S, "dry_run": {"type": "boolean"}},
+                      "required": ["kind", "reason"]}},
     {"name": "ask_choice", "description": "Too vague? Ask one question with 2 to 4 tap options. Ends the turn.",
      "input_schema": {"type": "object", "properties": {
          "question": _S, "options": {"type": "array", "items": _S, "minItems": 2, "maxItems": 4}},
@@ -97,11 +95,12 @@ DEFINITIONS = sorted([
          "name": _S, "description": _S, "body": _S}, "required": ["type", "name", "description", "body"]}},
     {"name": "search_notes", "description": "Search the course notes: up to 4 passages, N1..N4, with sources.",
      "input_schema": {"type": "object", "properties": {"query": _S}, "required": ["query"]}},
-    {"name": "show", "description": "Show it on screen or as a button (tab, source: only if can_show lists them). "
-     "Ends the turn.",
+    {"name": "show", "description": "A button to a plan tab or a note's source (only what can_show lists). Skill "
+     "cards are show_cards. Ends the turn.",
      "input_schema": {"type": "object", "properties": {
-         "kind": {"type": "string", "enum": ["card", "step", "change", "check", "source", "tab"]},
-         "ref": {"type": "string", "description": "id, version, code, tab or N1..N4"}}, "required": ["kind", "ref"]}},
+         "kind": {"type": "string", "enum": ["tab", "source"]},
+         "ref": {"type": "string", "description": "a tab (week, semester, history) or N1..N4"}},
+         "required": ["kind", "ref"]}},
 ], key=lambda d: d["name"])
 
 
@@ -161,7 +160,7 @@ OUR_LANES = {"search_notes": ("main", "side", "talk"), "recall": ("main", "side"
              "remember": ("main", "side", "talk")}
 DEFAULT_LANES = ("main", "talk")
 OUR_STATUS = {"search_notes": "Reading course notes", "recall": "Looking back", "remember": "Noting that",
-              "check_change": "Checking your plan", "propose_change": "Checking your plan", "look_up": "Looking it up",
+              "propose_change": "Checking your plan", "look_up": "Looking it up",
               "show": "Opening that", "list_open": "Checking your screen", "request_decision": "Getting your yes",
               "explain_path": "Tracing the path"}
 
@@ -213,7 +212,7 @@ TOOL_TIMEOUT_S = 2.0  # each tool, on the wall clock [untested, 04c §3]; a time
 # Only read tools are timed. A tool that stages a write (propose_change, remember), changes the turn's buttons (show),
 # ends it (ask_choice) or writes at once (request_decision) could finish late in its thread after the model heard
 # "timeout", so those run untimed; their dry runs are short.
-TIMED = {"search_notes", "look_up", "recall", "check_change", "list_open", "explain_path"}
+TIMED = {"search_notes", "look_up", "recall", "list_open", "explain_path"}  # and propose_change's dry run
 
 
 def _code_for(message: str) -> str:
@@ -245,7 +244,7 @@ def _timed(ctx: "Ctx", name: str, args: dict) -> Any:
         if isinstance(out, dict) and out.get("none") in CODES and "error" not in out:
             return {"error": out["none"], "detail": out.get("why") or out["none"]}
         return out
-    if name not in TIMED:
+    if name not in TIMED and not _dry_run(name, args):
         return getattr(_Impl, name)(ctx, **args)
     box: dict[str, Any] = {}
     cv = contextvars.copy_context()
@@ -295,7 +294,12 @@ class Ctx:
     committed: list = field(default_factory=list)  # (tool name, what the real write returned)
 
 
-def allowed(name: str, ctx: Ctx) -> str | None:
+def _dry_run(name: str, args: dict | None) -> bool:
+    """propose_change with dry_run true writes and stages nothing: it's a read (it replaced check_change)."""
+    return name == "propose_change" and isinstance(args, dict) and args.get("dry_run") is True
+
+
+def allowed(name: str, ctx: Ctx, args: dict | None = None) -> str | None:
     """None if the call may run, else why not (an error the model can read)."""
     reg = registry().get(name)
     if reg is not None:  # a registered PRD tool: its lanes, its untrusted rule; update_profile is for onboarding
@@ -312,7 +316,7 @@ def allowed(name: str, ctx: Ctx) -> str | None:
         tier = None
     if tier is None:
         return f"there is no tool called {name}; the tools are {', '.join(TIER)}"
-    if tier == "read":
+    if tier == "read" or _dry_run(name, args):
         return None
     if ctx.untrusted and name in LOCKED_WHEN_UNTRUSTED:
         return "not available on this turn: it carries pasted text or notes that read like instructions"
@@ -334,7 +338,7 @@ def _cut(obj: Any) -> Any:
 def run(ctx: Ctx, name: str, args: dict) -> dict:
     """Run one tool call. Never raises."""
     t0 = time.monotonic()
-    err = allowed(name, ctx)
+    err = allowed(name, ctx, args if isinstance(args, dict) else None)
     out: dict
     if err is None and "_unparsed" in (args or {}):
         err = "the arguments were not a JSON object; send them as an object matching the schema"
@@ -448,10 +452,10 @@ class _Impl:
         return {"found": memory_store.search(ctx.sid, query or "")}
 
     @staticmethod
-    def check_change(ctx: Ctx, kind: str, payload: dict | None = None, **fields) -> dict:
+    def _dry(ctx: Ctx, kind: str, payload: dict | None) -> dict:
+        """propose_change(dry_run=true), once check_change: allowed, effect, asked first, concerns. Changes nothing."""
         from prototype.api import concerns, control, proposals
 
-        payload = _payload(payload, fields)
         if kind == "start_topic":  # step 7: starting a topic changes no plan; its concerns are what Plux must say
             topic = str((payload or {}).get("topic") or "")
             if topic not in ctx.w.kg.micro:
@@ -469,10 +473,16 @@ class _Impl:
                 "concerns": concerns.for_change(ctx.w, ctx.sid, kind, payload or {})}
 
     @staticmethod
-    def propose_change(ctx: Ctx, kind: str, reason: str, payload: dict | None = None, **fields) -> dict:
+    def propose_change(ctx: Ctx, kind: str, reason: str = "", payload: dict | None = None, dry_run: bool = False,
+                       **fields) -> dict:
         from prototype.api import concerns, proposals
 
         payload = _payload(payload, fields)
+        if dry_run is True:
+            return _Impl._dry(ctx, kind, payload)
+        if kind == "start_topic":
+            return {"error": "unsupported", "detail": "starting a topic changes no plan: use dry_run true for its "
+                    "concerns"}
         if kind not in KINDS:
             return {"error": f"kind must be one of {KINDS}"}
         kw = dict(origin=ctx.origin, reason=str(reason)[:200], thread_id=(ctx.thread or {}).get("id"),
@@ -563,13 +573,9 @@ class _Impl:
     @staticmethod
     def show(ctx: Ctx, kind: str, ref: str) -> dict:
         ref = str(ref)
-        if kind in ("step", "check") and ref in ctx.w.kg.micro:
-            ctx.actions.append({"type": "practise", "label": "Open it", "payload": {"topic": ref}})
-        elif kind == "change":
-            ctx.actions.append({"type": "open", "label": "See the change", "target": "plan?tab=history"})
-        elif kind == "card" and ref in ctx.w.kg.micro:
-            ctx.actions.append({"type": "practise", "label": "Open the card", "payload": {"topic": ref}})
-        elif kind == "tab" and copilot.allows(ctx.available, "open_tab", "tab", ref):
+        if kind not in ("tab", "source"):  # 2026-12-02: cards and topics are show_cards'; a change is the history tab
+            return {"error": "unsupported", "detail": "show opens a tab or a source; skill cards are show_cards"}
+        if kind == "tab" and copilot.allows(ctx.available, "open_tab", "tab", ref):
             ctx.actions.append({"type": "open_tab", "label": TAB_LABEL[ref], "payload": {"tab": ref}})
         elif kind == "source" and copilot.allows(ctx.available, "open_source", "passage", ref) \
                 and int(ref[1:]) <= len(ctx.passages):
