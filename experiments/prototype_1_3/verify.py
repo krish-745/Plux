@@ -55,7 +55,9 @@ def verify_plan(
             credits += 0 if c in own else course.credits  # the programme's own courses do not use the extra headroom
             if not _runs_in(course, s, profile.current_semester):
                 v.append(f"{c} is not offered in semester {s} (programme semester {course.semester})")
-            if profile.cgpa < course.min_cgpa:
+            if not profile.cgpa_known and course.min_cgpa > 0:
+                v.append(f"{c}: CGPA_UNKNOWN (min_cgpa {course.min_cgpa})")
+            elif profile.cgpa_known and profile.cgpa < course.min_cgpa:
                 v.append(f"{c} needs CGPA {course.min_cgpa}")
             if c in profile.completed_courses:
                 v.append(f"{c} already completed")
