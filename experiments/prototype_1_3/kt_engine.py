@@ -96,6 +96,35 @@ def confident_low(s: SkillKTState) -> float:
     return sigmoid(s.elo_theta - settings.CONF_Z * math.sqrt(max(s.elo_var, 0.0)))
 
 
+def proof_line(s: SkillKTState) -> dict | None:
+    """The evidence line for the confident_elo rule (Proof-3): why a topic is Proven, or why not yet.
+
+    {"proven", "more", "words"}; `more` is how many more right answers on new questions, one a day, would prove it
+    (None past 30). Other presets have no such line and get None, so their own wording stays."""
+    if settings.ACTIVE["proof_rule"] != "confident_elo":
+        return None
+    passes = len(s.passed_items)
+    if s.proficiency_demonstrated:
+        sure = round(50 * (1 + math.erf(settings.CONF_Z / math.sqrt(2))))  # z 1.28 is a 90% one-sided band
+        quarters = max(int(confident_low(s) * 4), 1)
+        return {"proven": True, "more": 0,
+                "words": f"Proven: right on {passes} different questions, and we're {sure}% sure you'd get at least "
+                         f"{quarters} in 4 right."}
+    theta, var, more = s.elo_theta, s.elo_var, None
+    for k in range(1, 31):
+        theta, var = confident_update(theta, var, 1.0, 0.0, 1.0)
+        if passes + k >= 2 and sigmoid(theta - settings.CONF_Z * math.sqrt(var)) >= settings.CONF_BAR:
+            more = k
+            break
+    if more is None:
+        return {"proven": False, "more": None,
+                "words": "Not proven yet: it needs a longer run of steady answers on different questions."}
+    lead = "your latest answer needs to be right, and then " if s.consecutive_misses > 0 else ""
+    return {"proven": False, "more": more,
+            "words": f"Not proven yet: {lead}{more} more steady answer{'s' if more != 1 else ''} on different "
+                     f"questions."}
+
+
 def confident_update(theta: float, var: float, y: float, d_i: float, dt_days: float) -> tuple[float, float]:
     """One Bayesian step for a logistic score with a normal belief (the Laplace step, Glicko without its g factor).
 
