@@ -1,6 +1,7 @@
 from collections import Counter
 
 from bank.families.quick_v42_c27.gen import FAMILY, generate
+from kg.gates.g1_shape import check
 
 
 def test_chunk_items_have_independent_keys_tight_tolerances_and_hint_rungs():
@@ -19,6 +20,7 @@ def test_chunk_items_have_independent_keys_tight_tolerances_and_hint_rungs():
     }
     assert all(c >= 3 for c in counts.values())
     for item in items:
+        assert not check(dict(item, kind="question", source="generated"), item)
         assert item["family"] == FAMILY
         assert item["format"] == "numeric"
         assert item["tolerance"] == 0

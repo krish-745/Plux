@@ -319,10 +319,10 @@ def _build(items):
         covers = sum(1 for a in range(1, n + 1) for b in range(1, n + 1)
                      if a != b and b % a == 0 and not any(c not in (a, b) and c % a == 0 and b % c == 0 for c in range(1, n + 1)))
         _rec(items, "partial_orders",
-             f"Consider the divisibility order on {{1, ..., {n}}} (a precedes b when a divides b). How many edges does its Hasse diagram have (covering pairs)?",
+             f"Consider the divisibility order on {{1, ..., {n}}}. How many pairs (a, b) with a < b have a dividing b and no c strictly between them such that a divides c and c divides b?",
              covers, nx.transitive_reduction(D).number_of_edges(),
              "A covering pair has nothing strictly between it.",
-             "Hasse diagrams omit edges implied by transitivity.",
+             "Exclude pairs whose order follows through an intermediate element.",
              "Count pairs a | b with no c strictly between.")
     posets = (
         (5, [(0, 2), (1, 2), (2, 3), (2, 4)]),
