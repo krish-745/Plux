@@ -293,3 +293,18 @@ quizzes and 38 worked exercises. Globally, empty prerequisite pools fell from 1,
 1,199 of 1,733, and pools below three eligible quizzes fell from 1,350 to 1,283. All draft
 IDs were accounted for. The three duplicate stems in the 144-draft pilot are retained for
 historical replay and require correction before any release review.
+
+| First-week or replay outcome | Shipped bank | 638 drafts | 688 drafts |
+| --- | ---: | ---: | ---: |
+| Cohort learners with an empty held pool, of 132 | 93 | 12 | 0 |
+| Held-topic pairs with an empty pool | 1,524 | 12 | 0 |
+| Saved transcript weeks with an empty held pool, of 23 | 23 | 15 | 0 |
+| Proof followed by a passed first due review, of 62 | 0 | 32 | 32 |
+| Cleared topics scheduled immediately | 0 | 2 | 2 |
+
+The same 62 replay cases were selected in the 638- and 688-draft runs. The 50 residual
+items closed the observed first-week inventory gaps in the two visible cohorts. Proof
+and immediate scheduling matched across the two staged runs. There were zero replay
+errors, verifier violations or losses of proof at goal switch. Eight transcript plans
+still stopped at academic constraints. The study staged drafts in disposable PostgreSQL
+under assumed admission.
