@@ -35,6 +35,8 @@ class EvidenceEvent(BaseModel):
     assessment_weight: float = Field(0.0, ge=0, le=100)
     timestamp_days: float = Field(0.0, ge=0)
     proof: AssessmentProof | None = None  # absent on evidence recorded before the bank check was introduced
+    assessment_edit: int | None = None  # plan version behind a reported score
+    withdrawn: bool = False
 
 
 class SkillKTState(BaseModel):
@@ -88,6 +90,11 @@ class StudentProfile(BaseModel):
     # the courses registered for the current semester: fixed until the semester ends (no swap, drop or add,
     # electives and IDE included). Empty until the first plan of the semester registers them.
     registered_courses: list[str] = []
+    placement_requests: dict[str, int] = {}  # student-selected placements within the published offering rules
+    exam_date: float | None = Field(None, ge=0)  # absolute day on the student's planning clock
+    last_mock_score: float | None = Field(None, ge=0, le=1)
+    last_mock_goal: str | None = None
+    last_mock_misses: list[str] = []
     current_semester: int = 1
     last_semester: int = 8
 

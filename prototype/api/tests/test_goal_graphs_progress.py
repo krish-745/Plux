@@ -1,7 +1,6 @@
 """Goal graphs reach the planner, outside steps reach the week, points and streak follow PTS (product.md 8.2)."""
 
 import json
-import sqlite3
 from contextlib import closing
 from types import SimpleNamespace as NS
 
@@ -9,7 +8,7 @@ from evals.adobe import receipt
 from experiments.prototype_1_3 import verify
 from experiments.prototype_1_3.schemas import StudentProfile
 from prototype.api import goal_graphs, progress
-from prototype.api.engine import world
+from prototype.api.engine import P1Store, world
 
 
 def test_founder_and_design_graphs_give_their_goals_targets_and_links():
@@ -33,7 +32,7 @@ def test_goal_round_trip_preserves_the_learner_record(client, monkeypatch, recor
     sid, original, alternate = "S026", "GOAL_AI", "GOAL_SDE"
 
     def persisted(w):
-        with closing(sqlite3.connect(w.path)) as conn:
+        with closing(P1Store(w.kg, w.store.calib).db) as conn:
             (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id = ?", (sid,)).fetchone()
             evidence = conn.execute("SELECT payload_json FROM evidence_log WHERE student_id = ? ORDER BY event_id",
                                     (sid,)).fetchall()

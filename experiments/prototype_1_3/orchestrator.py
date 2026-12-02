@@ -40,6 +40,8 @@ class Buddy:
         self.narration: Counter = Counter()  # explanations by source: template, llm, rejected, llm_error
         self.rules = {**DEFAULT_RULES, **(rules or {})}
         _check_rule("t3_unlock", self.rules["t3_unlock"])
+        if self.rules.get("sprint_trigger", "weak_mock") not in settings.SPRINT_TRIGGERS:
+            raise ValueError(f"sprint_trigger must be one of {settings.SPRINT_TRIGGERS}")
         self._seed = copy.deepcopy(store.kg.seed)  # what reset restores, whatever admins add later
         self._rules0 = dict(self.rules)
 
@@ -57,12 +59,17 @@ class Buddy:
         return self._solve(p, self.store.planning_states(student_id), requests)
 
     def _solve(self, profile: StudentProfile, states: dict[str, SkillKTState], requests=None) -> macro.MacroResult:
+        explicit = list(requests or ())
+        overridden = {request.course for request in explicit}
+        placements = [macro.Request(code, term) for code, term in sorted(profile.placement_requests.items())
+                      if term >= profile.current_semester and code not in profile.completed_courses
+                      and code not in overridden]
         return macro.solve_macro(
             profile,
             self.kg.goals[profile.goal_id],
             self.kg,
             states,
-            requests=requests,
+            requests=placements + explicit,
             rules=self.rules,
         )
 
@@ -77,6 +84,17 @@ class Buddy:
             programme=old.get("programme", {}),
         )
 
+    def sprint_reason(self, profile: StudentProfile) -> str | None:
+        policy = self.rules.get("sprint_trigger", "weak_mock")
+        if policy == "days_to_exam":
+            today = self.store.now_days or 0
+            if profile.exam_date is not None and 0 <= profile.exam_date - today <= settings.SPRINT_EXAM_WINDOW_DAYS:
+                return policy
+        elif (profile.last_mock_goal == profile.goal_id and profile.last_mock_score is not None
+              and profile.last_mock_score <= settings.WEAK_MOCK_MAX_SCORE):
+            return policy
+        return None
+
     def _compose(self, student_id: str, mres: macro.MacroResult, remediation: dict, decisions: dict, *,
                  profile: StudentProfile | None = None, states: dict[str, SkillKTState] | None = None) -> dict:
         p = self.store.profile(student_id) if profile is None else profile
@@ -84,6 +102,23 @@ class Buddy:
         goal = self.kg.goals[p.goal_id]
         decisions = divergence.settle(decisions, goal, states)
         gaps = divergence.gap_paths(decisions, goal, self.kg, states)
+        current_courses = mres.semesters.get(p.current_semester, [])
+        sprint = self.sprint_reason(p)
+        focus = None
+        if sprint:
+            targets = p.last_mock_misses
+            if sprint == "days_to_exam":
+                weight = max((goal.weights.get(t, 0) for t in goal.targets), default=0)
+                targets = [t for t in goal.targets if goal.weights.get(t, 0) == weight]
+            core = {t for c in current_courses if self.kg.courses[c].course_type == "Core"
+                    for t in self.kg.courses[c].teaches}
+            focus = {p for t in (set(targets) | core) & self.kg.micro.keys() for p in (*self.kg.prereqs(t), t)}
+        week = micro.build_week(p, goal, self.kg, states, remediation, gaps, self.rules["t3_unlock"],
+                                current_courses=current_courses,
+                                academic_share=self.rules.get("academic_share", micro.ACADEMIC_SHARE),
+                                today=self.store.now_days, sprint_focus=focus)
+        if sprint:
+            week.update(mode="sprint", sprint_reason=sprint)
         return {
             "goal_id": p.goal_id,
             "coverage": coverage.coverage(goal, self.kg, p, mres.semesters, mres.excluded),
@@ -93,18 +128,7 @@ class Buddy:
             "excluded": mres.excluded,
             "self_paced": mres.self_paced,
             "remediation": remediation,
-            "week": micro.build_week(
-                p,
-                goal,
-                self.kg,
-                states,
-                remediation,
-                gaps,
-                self.rules["t3_unlock"],
-                current_courses=mres.semesters.get(p.current_semester, []),
-                academic_share=self.rules.get("academic_share", micro.ACADEMIC_SHARE),
-                today=self.store.now_days,
-            ),
+            "week": week,
             "options": divergence.offers(goal, self.kg, states, decisions),
             "decisions": decisions,
             "method": self.method,
@@ -175,6 +199,8 @@ class Buddy:
         event_id: int | None,
         kt_changes: dict,
         mus: list[str],
+        *,
+        record_edit: bool = False,
     ) -> dict:
         p = self.store.profile(student_id)
         violations = verify_plan(plan, p, self.kg, self.store.planning_states(student_id), self.rules)
@@ -182,7 +208,7 @@ class Buddy:
             raise PlanInvalid(f"{trig}: {violations}")
         prev = self.store.latest_plan(student_id)
         v_from, old = prev if prev else (0, {})
-        if prev and old == plan:
+        if prev and old == plan and not record_edit:
             return {"version": v_from, "changed": False, "triggers": [trig], "delta": None, "explanation": None}
         changed_offers = {k for k, o in plan["options"].items() if old.get("options", {}).get(k) != o}
         details = self._option_details(student_id, plan, changed_offers) if changed_offers else {}
@@ -286,7 +312,7 @@ class Buddy:
         out["triggers"] = [t.code for t in found] or ["NO_TRIGGER"]
         return out
 
-    def process_events(self, events: list[EvidenceEvent]) -> dict:
+    def process_events(self, events: list[EvidenceEvent], *, edit_reason: str | None = None) -> dict:
         """Several answers from one sitting, one re-plan. Every answer is logged and updates its belief and fires
         its triggers as in process_event; the week, the verifier and the saved version come once at the end."""
         sid = events[0].student_id
@@ -313,14 +339,71 @@ class Buddy:
         out = self._finish(
             sid,
             plan,
-            top.code if top else "NO_TRIGGER",
-            top.reason if top else f"{len(events)} new results",
+            triggers.T5 if edit_reason else top.code if top else "NO_TRIGGER",
+            edit_reason or (top.reason if top else f"{len(events)} new results"),
             last_id,
             {k: _kt_change(first_prev[k], last[k]) for k in first_prev},
             [],
+            record_edit=edit_reason is not None,
         )
         out["triggers"] = codes or ["NO_TRIGGER"]
         return out
+
+    def record_assessment(self, sid: str, skill: str, score: float, count: int) -> dict:
+        version = self.store.latest_plan(sid)[0] + 1
+        events = [EvidenceEvent(event_id=0, student_id=sid, node_id=skill, signal_type="diagnostic_quiz",
+                                raw_score=score * 100, time_spent_mins=5, expected_time_mins=5,
+                                timestamp_days=self.store.now_days or 0, assessment_edit=version)
+                  for _ in range(count)]
+        answers = f" from {count} answers" if count > 1 else ""
+        name = self.kg.micro[skill].get("name") or skill
+        return self.process_events(events, edit_reason=f"recorded {score:.0%} for {name}{answers}")
+
+    def set_exam_date(self, sid: str, exam_date: float | None) -> dict:
+        """Persist the exam day on the student's clock and rebuild the week from the same semester plan."""
+        profile = self.store.profile(sid)
+        proposed = profile.model_copy(update={"exam_date": exam_date})
+        old = self._current(sid)
+        states = self.store.planning_states(sid)
+        plan = self._compose(sid, self._kept_macro(old), old["remediation"], old["decisions"],
+                             profile=proposed, states=states)
+        if not self.valid_candidate(plan, proposed, states):
+            return blocked_answer("plan_invalid", "The proposed exam week failed verification.")
+        self.store.update_profile(proposed)
+        reason = "cleared the exam date" if exam_date is None else f"set the exam date to day {exam_date:g}"
+        if plan["week"].get("mode") == "sprint":
+            reason += " and opened a sprint for the approaching exam"
+        return self._finish(sid, plan, triggers.T5, reason, None, {}, [], record_edit=proposed != profile)
+
+    def refresh_exam_week(self, sid: str) -> None:
+        profile = self.store.profile(sid)
+        old = self._current(sid)
+        if self.sprint_reason(profile) == old["week"].get("sprint_reason"):
+            return
+        plan = self._compose(sid, self._kept_macro(old), old["remediation"], old["decisions"])
+        self._finish(sid, plan, triggers.T5, "the exam window changed", None, {}, [])
+
+    def prepare_assessment_undo(self, sid: str, version: int) -> dict:
+        current_version, current_plan = self.store.latest_plan(sid)
+        events = self.store.events(sid)
+        batch = [e for e in events if e.assessment_edit == version]
+        if current_version != version or not batch or events[-1].event_id != batch[-1].event_id:
+            return blocked_answer("NEWER_EVIDENCE", "Newer plans or evidence need to stay in place.")
+        profile = self.store.profile(sid)
+        raw = self.store.replayed_states(profile, events=[e for e in events if e.assessment_edit != version])
+        plan = self.store.plan_at(sid, version - 1)
+        if plan is None or not self.valid_candidate(plan, profile, self.store.project_states(raw)):
+            return blocked_answer("plan_invalid", "The earlier plan failed verification with the remaining evidence.")
+        return {"plan": plan, "current": current_plan, "raw": raw, "batch": batch}
+
+    def undo_assessment(self, sid: str, version: int) -> dict:
+        result = self.prepare_assessment_undo(sid, version)
+        if "error" in result:
+            return result
+        self.store.withdraw_assessment(sid, result["batch"])
+        self.store.save_replayed_states(sid, result["raw"])
+        return self._finish(sid, result["plan"], triggers.T5, "put back the reported assessment", None, {}, [],
+                            record_edit=True)
 
     # ---- T4: the student picks an option ----
 
@@ -420,8 +503,29 @@ class Buddy:
             return out
         return self._finish(sid, out["plan"], triggers.T5, "student asked for a placement", None, {}, out["mus"])
 
-    def preview_placement(self, sid: str, requests: list[macro.Request]) -> dict:
+    def set_placement(self, sid: str, course: str, term: int | None) -> dict:
         profile = self.store.profile(sid)
+        requests = dict(profile.placement_requests)
+        requests.pop(course, None)
+        if term is not None:
+            requests[course] = term
+        proposed = profile.model_copy(update={"placement_requests": requests})
+        if term is None:
+            plan, mus = self.prepare_profile(proposed, self.store.planning_states(sid))
+            reason = f"removed the requested placement for {course}"
+        else:
+            result = self.preview_placement(sid, [macro.Request(course, term)], profile=proposed)
+            if "error" in result:
+                return result
+            plan, mus = result["plan"], result["mus"]
+            reason = f"requested {course} in semester {term}"
+        self.store.update_profile(proposed)
+        return self._finish(sid, plan, triggers.T5, reason, None, {}, mus,
+                            record_edit=proposed != profile)
+
+    def preview_placement(self, sid: str, requests: list[macro.Request], *,
+                          profile: StudentProfile | None = None) -> dict:
+        profile = profile if profile is not None else self.store.profile(sid)
         horizon = macro.semesters(profile)
         if not horizon:
             return blocked_answer("PLANNING_HORIZON", "There are no semesters left in the planning horizon.")
@@ -435,8 +539,11 @@ class Buddy:
             result = self._solve(profile, states, requests)
             denied = [r for r in requests if r.course not in result.semesters.get(r.semester, [])]
             if not denied:
-                plan = self._macro_plan(profile, states, old, result)
-                if not self.valid_candidate(plan, profile, states):
+                requested = profile.model_copy(update={"placement_requests": {
+                    **profile.placement_requests, **{r.course: r.semester for r in requests},
+                }})
+                plan = self._macro_plan(requested, states, old, result)
+                if not self.valid_candidate(plan, requested, states):
                     return blocked_answer("plan_invalid", "The proposed placement failed verification.")
                 return {"plan": plan, "mus": result.mus}
         except (macro.RulesInfeasible, macro.PlanningTimeout) as error:
@@ -452,7 +559,8 @@ class Buddy:
                    and r.semester == profile.current_semester) for r in denied):
             rule = f"SEMESTER_REGISTRATION, {rule}"
         asked = ", ".join(f"{r.course} in semester {r.semester}" for r in denied)
-        nearest = self._nearest_placement(profile, states, old, requests[0]) if len(requests) == 1 else None
+        nearest = self._nearest_placement(self.store.profile(sid), states, old, requests[0]) \
+            if len(requests) == 1 else None
         return blocked_answer(rule, f"The plan cannot place {asked}.", nearest)
 
     def _nearest_placement(self, profile: StudentProfile, states: dict[str, SkillKTState], old: dict,
@@ -469,8 +577,10 @@ class Buddy:
             except macro.PlanningTimeout:
                 return None  # a closer term is still unresolved
             if asked.course in result.semesters.get(term, []):
-                plan = self._macro_plan(profile, states, old, result)
-                if self.valid_candidate(plan, profile, states):
+                proposed = profile.model_copy(update={"placement_requests": {**profile.placement_requests,
+                                                                               asked.course: term}})
+                plan = self._macro_plan(proposed, states, old, result)
+                if self.valid_candidate(plan, proposed, states):
                     verb = "stays in" if asked.course in old.get("semesters", {}).get(str(term), []) else "in"
                     return f"{asked.course} {verb} semester {term}"
         return None
@@ -523,7 +633,9 @@ class Buddy:
             try:
                 if self.store.latest_plan(sid) is None:
                     return self.save_initial_plan(sid, out["plan"])
-                return self._finish(sid, out["plan"], triggers.T6, f"goal changed from {old} to {goal_id}",
+                previous = self.kg.goals[old].name if old in self.kg.goals else old
+                return self._finish(sid, out["plan"], triggers.T6,
+                                    f"goal changed from {previous} to {self.kg.goals[goal_id].name}",
                                     None, {}, out["mus"])
             except PlanInvalid:
                 self.store.update_profile(profile)

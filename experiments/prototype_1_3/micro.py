@@ -323,6 +323,7 @@ def build_week(
     current_courses: list[str] | None = None,
     academic_share: float = ACADEMIC_SHARE,
     today: float | None = None,
+    sprint_focus: set[str] | None = None,
 ) -> dict:
     """The week, computed from the current state alone.
 
@@ -339,6 +340,12 @@ def build_week(
     goal_needed = needed_micro(goal, kg, states, profile)
     own = [c for c in (current_courses or []) if c in kg.courses and kg.courses[c].semester is not None]
     per_course = course_topics(own, kg, states, profile) if own else {}
+    sprint_deferred = []
+    if sprint_focus is not None:
+        candidates = list(dict.fromkeys(goal_needed + [t for ts in per_course.values() for t in ts]))
+        sprint_deferred = [t for t in candidates if t not in sprint_focus]
+        per_course = {c: [t for t in ts if t in sprint_focus] for c, ts in per_course.items()}
+        goal_needed = [t for t in goal_needed if t in sprint_focus]
     serves = {t: c for c, ts in per_course.items() for t in ts}
     # interleaved across courses, for the leftover pass and the order shown
     academic = [q[i] for i in range(max((len(q) for q in per_course.values()), default=0)) for q in per_course.values() if i < len(q)]
@@ -348,6 +355,8 @@ def build_week(
     fixing = sorted(set(remediation) | set(gap_paths))  # topics being repaired: their dependents wait
     paths = [(f"REMEDIATE:{t}", remediation[t]) for t in sorted(remediation)]
     paths += [(f"CLOSE_GAP:{t}", gap_paths[t]) for t in sorted(gap_paths)]
+    if sprint_focus is not None:
+        paths = [(reason, path) for reason, path in paths if reason.split(":", 1)[1] in sprint_focus]
     on_a_path = {k for _, path in paths for k in path}
     behind_a_fix = {k for k in needed if any(k in kg.descendants(t) for t in fixing)}
     no_material = [k for k in needed if not kg.resources_for(k)]
@@ -364,7 +373,7 @@ def build_week(
         used += mins
         return True
 
-    held, deferred = [], []
+    held, deferred = [], sprint_deferred
 
     def lessons(keys: list[str], reason: str, cap: int) -> None:
         """Lessons (and checks that come due) for keys, in order, while this side's minutes stay under cap."""

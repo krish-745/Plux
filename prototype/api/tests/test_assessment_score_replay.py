@@ -1,7 +1,6 @@
 """Replay one trusted assessment correction from the same stored learner snapshot (T059)."""
 
 import json
-import sqlite3
 from contextlib import closing
 from copy import deepcopy
 
@@ -9,7 +8,7 @@ from evals.adobe import receipt
 from experiments.prototype_1_3 import verify
 from experiments.prototype_1_3.schemas import EvidenceEvent
 from prototype.api import db, kg_read
-from prototype.api.engine import world
+from prototype.api.engine import P1Store, world
 
 LEARNER = "S026"
 SKILL = "memory_hierarchy"
@@ -45,8 +44,8 @@ def _record_assessment(client, plan, *, correct=False, exclude=()):
     raise AssertionError("The seed plan has no trusted gradable assessment for the replay skill")
 
 
-def _read_stored_result(path):
-    with closing(sqlite3.connect(path)) as persisted:
+def _read_stored_result(w):
+    with closing(P1Store(w.kg, w.store.calib).db) as persisted:
         answer_rows = persisted.execute(
             "SELECT payload_json FROM evidence_log WHERE student_id = ? ORDER BY event_id", (LEARNER,),
         ).fetchall()
@@ -61,7 +60,7 @@ def _replay(client, score):
     assert client.post("/api/admin/reset").status_code == 200
     w = world()
     item_id = _record_assessment(client, w.latest(LEARNER)[1])
-    events, (version, before) = _read_stored_result(w.path)
+    events, (version, before) = _read_stored_result(w)
     assert len(events) == 1
     event = events[0]
     assert (event.node_id, event.item_id, event.raw_score) == (SKILL, item_id, 0)
@@ -76,7 +75,7 @@ def _replay(client, score):
     assert audit["after"] == {"event_id": event.event_id, "score": score}
     assert f"Score of answer {event.event_id}" in audit["what"] and f"0 to {score}" in audit["what"]
 
-    stored, (new_version, after) = _read_stored_result(w.path)
+    stored, (new_version, after) = _read_stored_result(w)
     assert stored == [event.model_copy(update={"raw_score": score})]
     assert (w.profile(LEARNER), w.clock(LEARNER)) == (profile, clock)
     states = w.states(LEARNER)
@@ -92,7 +91,7 @@ def _replay(client, score):
 
     retry = client.post("/api/admin/edit/score", json=request)
     assert retry.status_code == 422 and "already" in retry.json()["detail"]
-    assert _read_stored_result(w.path) == (stored, (new_version, after))
+    assert _read_stored_result(w) == (stored, (new_version, after))
 
     if new_version != version:
         change = client.get(f"/api/students/{LEARNER}/changes/{new_version}")
@@ -144,7 +143,7 @@ def test_prerequisite_check_serves_the_remaining_unpassed_item(client, monkeypat
     third = _record_assessment(client, plan, correct=True)
     assert third == question["item_id"]
     assert w.states(LEARNER)[SKILL].passed_items == [first, second, third]
-    events, (_, stored_plan) = _read_stored_result(w.path)
+    events, (_, stored_plan) = _read_stored_result(w)
     assert len(events) == 10 and events[-1].item_id == third
     assert events[-1].proof and events[-1].proof.eligible and events[-1].proof.strong
     assert not verify.verify_plan(stored_plan, w.profile(LEARNER), w.kg, w.states(LEARNER), w.buddy.rules)
@@ -174,13 +173,13 @@ def test_proposed_answer_remains_practice_after_trust_and_score_change(client, m
         with db.cursor() as cursor:
             cursor.execute("UPDATE kg_questions SET trust = %s WHERE id = %s", (original_trust, qid))
 
-    [original], _ = _read_stored_result(w.path)
+    [original], _ = _read_stored_result(w)
     assert original.proof.trust == "proposed" and not original.proof.eligible
     edit = client.post("/api/admin/edit/score", json={
         "student_id": LEARNER, "event_id": original.event_id, "score": 95,
     })
     assert edit.status_code == 200, edit.text
-    [corrected], _ = _read_stored_result(w.path)
+    [corrected], _ = _read_stored_result(w)
     assert corrected == original.model_copy(update={"raw_score": 95})
     state = w.states(LEARNER)[SKILL]
     assert state.assessments_taken == 1 and state.last_y_eff > 0.9
@@ -199,18 +198,18 @@ def test_d019_rebuilds_existing_state_without_assigning_trust_to_old_events(clie
     finally:
         settings.use("d019")
     assert len(w.store.state(LEARNER, SKILL).passed_items) == 1
-    [legacy], _ = _read_stored_result(w.path)
+    [legacy], _ = _read_stored_result(w)
     assert legacy.proof is None
-    w.store.db.execute("PRAGMA user_version = 0")
+    w.store.db.execute("DELETE FROM proof_state_upgrade")
     w._upgrade_proof_states()
 
     state = w.store.state(LEARNER, SKILL)
     assert state.assessments_taken == 1 and state.last_y_eff >= 0.9
     assert state.elo_theta == 0 and not state.passed_items and not state.proficiency_demonstrated
-    persisted = _read_stored_result(w.path)
+    persisted = _read_stored_result(w)
     assert persisted[0] == [legacy]
     w._upgrade_proof_states()
-    assert _read_stored_result(w.path) == persisted
+    assert _read_stored_result(w) == persisted
     assert client.get("/api/admin/status").raise_for_status().json()["engine"] == {
         "preset": "d019", "proof_rule": "trusted_fast_elo",
     }
@@ -235,7 +234,7 @@ def test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snap
                 done = {q["item_id"] for q in block["questions"] if q["done"]}
                 _record_assessment(client, w.latest(LEARNER)[1], correct=True, exclude=done)
         assert w.states(LEARNER)[SKILL].proficiency_demonstrated
-        events, (_, proven_plan) = _read_stored_result(w.path)
+        events, (_, proven_plan) = _read_stored_result(w)
         assert len(events) == 9 and len(w.states(LEARNER)[SKILL].proof_passed_questions) == 3
         assert SKILL not in {block["micro"] for block in proven_plan["week"]["blocks"]}
         event = events[-1]
@@ -243,11 +242,11 @@ def test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snap
         edit = {"student_id": LEARNER, "event_id": event.event_id}
         assert client.post(edit_path, json={**edit, "score": 50}).status_code == 200
         profile, clock = w.profile(LEARNER), w.clock(LEARNER)
-        baseline = (_read_stored_result(w.path), profile, clock, w.states(LEARNER))
+        baseline = (_read_stored_result(w), profile, clock, w.states(LEARNER))
         result = client.post(edit_path, json={**edit, "score": score}).raise_for_status().json()
         assert f"50 to {score}" in result["audit"]["what"]
 
-        stored, (version, plan) = _read_stored_result(w.path)
+        stored, (version, plan) = _read_stored_result(w)
         assert stored[:-1] == events[:-1] and stored[-1] == event.model_copy(update={"raw_score": score})
         assert w.profile(LEARNER) == profile and w.clock(LEARNER) == clock
         states = w.states(LEARNER)
@@ -259,7 +258,7 @@ def test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snap
         card = client.get(f"/api/students/{LEARNER}/changes/{version}").raise_for_status().json()
         assert f"event {event.event_id} to {score}" in card["reason"]
         assert client.post(edit_path, json={**edit, "score": score}).status_code == 422
-        assert _read_stored_result(w.path) == (stored, (version, plan))
+        assert _read_stored_result(w) == (stored, (version, plan))
         if score == 10:
             practice = client.get(route).raise_for_status().json()
             assert practice["support"] == "guided" and practice["reason_words"]

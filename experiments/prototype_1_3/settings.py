@@ -60,6 +60,11 @@ PRESETS["d019"] = {**PRESETS["d017"], "proof_rule": "trusted_fast_elo"}
 ACTIVE: dict = dict(PRESETS["baseline"])
 
 ELO_K = 0.4  # the engine's own K (engine/), as in T020 A1-c
+# Unsourced, pending tech lead. R-028 specifies a weak mock and uses 40% in the demo;
+# T060 proposed the date boundary as an alternative. Neither threshold is a published rule.
+SPRINT_TRIGGERS = ("weak_mock", "days_to_exam")
+WEAK_MOCK_MAX_SCORE = 0.40
+SPRINT_EXAM_WINDOW_DAYS = 10
 ELO_PROVEN = 0.85  # D017 pick 1
 PASS_AT = 0.70  # a result at or above this is a pass (kt_engine.MISS_RESET_AT)
 WHEEL_SPIN_TRIES = 10  # Beck and Gong 2013

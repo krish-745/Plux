@@ -1,4 +1,4 @@
-"""The levers as endpoints (T056), on the prototype's own engine (experiments/prototype_1_3), not on app/planner.
+"""Adobe lever previews for the admin lab, using the live engine's planning rules.
 
 POST /api/engine2/{sid}/levers/{kind}   {value, ...}  -> the change card and the plan diff, or 409 + blocked shape
 GET  /api/engine2/{sid}/plan-or-blocked               -> the student's current plan, or "no plan yet" with a first step
@@ -9,6 +9,7 @@ No model is involved. A lever that needs unpublished data or hits the solver bud
 
 from __future__ import annotations
 
+from math import isfinite
 from typing import Any
 
 from fastapi import APIRouter, HTTPException
@@ -62,6 +63,66 @@ def _need(kind: str, **fields: Any) -> None:
         raise HTTPException(422, f"{kind} needs {', '.join(missing)}")
 
 
+def study_hours(w: World, sid: str, body: LeverBody) -> tuple[float, float, float]:
+    _need("study_time", value=body.value)
+    try:
+        scale = float(body.value)
+    except (TypeError, ValueError):
+        scale = float("nan")
+    before = w.profile(sid).weekly_hours_available
+    return scale, before, round(before * scale, 2)
+
+
+def goal_id(w: World, body: LeverBody) -> str:
+    _need("goal", value=body.value)
+    if body.value == []:
+        raise HTTPException(422, "goal needs a goal id")
+    gid = body.value[0] if isinstance(body.value, list) else str(body.value)
+    if gid not in w.buddy.kg.goals:
+        raise HTTPException(422, f"unknown goal {gid}")
+    return gid
+
+
+def placement(w: World, body: LeverBody) -> tuple[str, int]:
+    _need("offering", course=body.course, value=body.value)
+    try:
+        term = float(body.value)
+        if not term.is_integer():
+            raise ValueError
+    except (TypeError, ValueError):
+        raise HTTPException(422, "offering needs a whole semester number") from None
+    if body.course not in w.buddy.kg.courses:
+        raise HTTPException(422, f"unknown course {body.course}")
+    return body.course, int(term)
+
+
+def assessment(w: World, body: LeverBody) -> tuple[str, float, int]:
+    _need("skill_score", skill=body.skill, value=body.value)
+    if body.skill not in w.buddy.kg.micro:
+        raise HTTPException(422, f"unknown skill {body.skill}")
+    try:
+        score = float(body.value)
+    except (TypeError, ValueError):
+        score = float("nan")
+    if not 0 <= score <= 1:
+        raise HTTPException(422, "skill_score needs a score between 0 and 1")
+    return body.skill, score, STRONG_EVIDENCE if "stronger" in body.source else 1
+
+
+def exam_date(body: LeverBody) -> float | None:
+    if "value" not in body.model_fields_set:
+        raise HTTPException(422, "exam_date needs a day or null to clear it")
+    if body.value is None:
+        return None
+    try:
+        day = float(body.value)
+        if isfinite(day) and day >= 0:
+            return day
+    except (TypeError, ValueError):
+        pass
+    raise HTTPException(422, "exam_date needs a nonnegative day or null to clear it")
+
+
 # --- reading a plan -------------------------------------------------------------------------------------------
 
 
@@ -109,50 +170,27 @@ def diff_text(d: dict[str, Any]) -> str:
     return "; ".join(parts) if parts else "nothing else changed"
 
 
-# --- the edits, each on a copy ------------------------------------------------------------------------------------
+# --- lever previews ----------------------------------------------------------------------------------------------
 
 
 def _preview(w: World, sid: str, kind: str, b: LeverBody) -> tuple[str, dict]:
     if kind == "study_time":
-        _need(kind, value=b.value)
-        try:
-            scale = float(b.value)
-        except (TypeError, ValueError):
-            scale = float("nan")
-        profile = w.profile(sid)
-        before = profile.weekly_hours_available
-        after = round(before * scale, 2)
-        return f"study time x{scale:g} ({before:g} to {after:g} hours a week)", w.preview_hours(profile, after)
+        scale, before, after = study_hours(w, sid, b)
+        return f"study time x{scale:g} ({before:g} to {after:g} hours a week)", w.preview_hours(w.profile(sid), after)
     if kind == "goal":
-        _need(kind, value=b.value)
-        if b.value == []:
-            raise HTTPException(422, "goal needs a goal id")
-        gid = b.value[0] if isinstance(b.value, list) else str(b.value)
-        if gid not in w.buddy.kg.goals:
-            raise HTTPException(422, f"unknown goal {gid}")
+        gid = goal_id(w, b)
         old = w.profile(sid).goal_id
         return f"goal changed from {old} to {gid}", w.buddy.preview_goal(sid, gid)
     if kind == "offering":
-        _need(kind, course=b.course, value=b.value)
-        sem = int(b.value)
-        if b.course not in w.buddy.kg.courses:
-            raise HTTPException(422, f"unknown course {b.course}")
-        return f"{b.course} placed in semester {sem}", w.buddy.preview_placement(sid, [macro.Request(b.course, sem)])
-    _need(kind, skill=b.skill, value=b.value)
-    if b.skill not in w.buddy.kg.micro:
-        raise HTTPException(422, f"unknown skill {b.skill}")
-    score = float(b.value)
-    if not 0 <= score <= 1:
-        raise HTTPException(422, "skill_score needs a score between 0 and 1")
-    n = STRONG_EVIDENCE if "stronger" in b.source else 1
+        course, sem = placement(w, b)
+        return f"{course} placed in semester {sem}", w.buddy.preview_placement(sid, [macro.Request(course, sem)])
+    skill, score, n = assessment(w, b)
     cid = admin._copy(w, sid, "lv")
     try:
-        now = w._at(cid)
-        item = {"id": f"lever-{b.skill}", "activity": "quiz_item", "minutes": 5}
-        events = [w._event(cid, b.skill, item, score * 100.0, 1, 5.0, now + 0.01 * (k + 1)) for k in range(n)]
-        w.set_clock(cid, now + 0.01 * (n + 1))
-        w.buddy.process_events(events)
-        words = f"score {score:g} for skill {b.skill}" + (f", {n} answers" if n > 1 else "")
+        w._at(cid)
+        with w.store.write_batch():
+            w.buddy.record_assessment(cid, skill, score, n)
+        words = f"score {score:g} for skill {skill}" + (f", {n} answers" if n > 1 else "")
         return words, {"plan": w.latest(cid)[1]}
     finally:
         admin._drop(w, cid)

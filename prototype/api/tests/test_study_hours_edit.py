@@ -73,7 +73,7 @@ def test_study_hours_only_admin_edit_is_visible_in_the_plan_and_change_card(clie
     sid = "S026"
 
     def persisted(w):
-        with closing(sqlite3.connect(w.path)) as conn:
+        with closing(engine.P1Store(w.kg, w.store.calib).db) as conn:
             (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id=?", (sid,)).fetchone()
             ledger = conn.execute(
                 "SELECT payload_json FROM evidence_log WHERE student_id=? ORDER BY event_id", (sid,),

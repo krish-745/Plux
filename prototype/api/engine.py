@@ -11,6 +11,7 @@ in explain.py, through the LiteLLM wrapper.
 
 from __future__ import annotations
 
+import os
 import random
 import threading
 from contextlib import ExitStack
@@ -133,20 +134,20 @@ class P1Store(Store):
     def _rebuild(self, profile: StudentProfile, events: list[EvidenceEvent], skip: set[str]) -> dict:
         states = self.priors(profile)
         for e in events:
-            if skip and kg_read.question_id(e.item_id) in skip:
+            if skip and e.item_id and kg_read.question_id(e.item_id) in skip:
                 continue
             states[e.node_id] = self._apply(states[e.node_id], e, self.calib)
         return states
 
-    def replayed_states(self, profile: StudentProfile) -> dict:
+    def replayed_states(self, profile: StudentProfile, *, events: list[EvidenceEvent] | None = None) -> dict:
         """The engine's replay, minus held answers, plus one guard: a topic with a held answer is Proven only if it
         is Proven with the held answers counted too, so flagging a miss can't earn proof."""
         held = self._held(profile.student_id)
-        events = self.events(profile.student_id)
+        events = self.events(profile.student_id) if events is None else events
         states = self._rebuild(profile, events, held)
         if held:
             full = self._rebuild(profile, events, set())
-            for t in {e.node_id for e in events if kg_read.question_id(e.item_id) in held}:
+            for t in {e.node_id for e in events if e.item_id and kg_read.question_id(e.item_id) in held}:
                 if states[t].proficiency_demonstrated and not full[t].proficiency_demonstrated:
                     states[t] = states[t].model_copy(
                         update={"proficiency_demonstrated": False, "next_review_day": None, "review_k": 0})
@@ -210,6 +211,15 @@ class P1Store(Store):
             self.db.execute(f"DROP TABLE IF EXISTS {t}")
         self.db.executescript(ENGINE_SCHEMA)
 
+    def proof_state_version(self) -> int:
+        self.db.execute("CREATE TABLE IF NOT EXISTS proof_state_upgrade (version int PRIMARY KEY)")
+        self.db.commit()
+        return self.db.execute("SELECT COALESCE(MAX(version), 0) FROM proof_state_upgrade").fetchone()[0]
+
+    def mark_proof_state_version(self, version: int) -> None:
+        self.db.execute("INSERT INTO proof_state_upgrade VALUES (?) ON CONFLICT DO NOTHING", (version,))
+        self.db.commit()
+
 
 def index_resources(kg) -> None:
     """V8 latency: `KnowledgeGraph.resources_for` scans every resource on each call (0.3 s of a 1.4 s submit).
@@ -246,7 +256,8 @@ class World:
         self.kg, self.c2l = pg_graph.make_world() if s.kg_from_pg else make_world()  # R8: the graph from Postgres
         index_resources(self.kg)  # V8 latency
         self.store = P1Store(self.kg, Calibration())  # Postgres schema `engine` (6.4), not P1_DATA_DIR/engine.sqlite
-        self.buddy = Buddy(self.store, rules=dict(REAL_RULES), llm=None)
+        rules = {**REAL_RULES, "sprint_trigger": os.environ.get("P1_SPRINT_TRIGGER", "weak_mock")}
+        self.buddy = Buddy(self.store, rules=rules, llm=None)
         # Seed students: the synthetic profiles in git (evals/students, stream 2). Only the visible profile is read;
         # the hidden truth next to it is for the eval harness and never enters the app.
         root = s.students_dir
@@ -276,7 +287,8 @@ class World:
         """Replay derived states once. Legacy evidence stays available for practice without assumed trust."""
         from experiments.prototype_1_3 import triggers
 
-        if self.store.db.execute("PRAGMA user_version").fetchone()[0] >= PROOF_STATE_VERSION:
+        version = self.store.proof_state_version()
+        if version >= PROOF_STATE_VERSION:
             return
         students = self.store.db.execute(
             "SELECT DISTINCT evidence_log.student_id FROM evidence_log JOIN students USING (student_id) "
@@ -287,8 +299,7 @@ class World:
             self.store.replay(sid)
             if self.store.latest_plan(sid) is not None:
                 self.buddy._replan_macro(sid, triggers.T7, "replayed evidence under the D019 proof rule")
-        self.store.db.execute(f"PRAGMA user_version = {PROOF_STATE_VERSION}")
-        self.store.db.commit()
+        self.store.mark_proof_state_version(PROOF_STATE_VERSION)
 
     @property
     def student_ids(self) -> list[str]:
@@ -411,6 +422,18 @@ class World:
     def profile(self, sid: str):
         return self.store.profile(sid)
 
+    def verified_readback(self, sid: str, version: int) -> dict:
+        """Verify the saved plan against the stored profile and beliefs under the student's clock."""
+        self._at(sid)
+        if isinstance(self.store, P1Store):
+            self.store.forget_cached(sid)
+        saved_version, plan = self.latest(sid)
+        if saved_version != version or not self.buddy.valid_candidate(
+            plan, self.profile(sid), self.store.planning_states(sid)
+        ):
+            raise PlanInvalid(f"Saved plan {version} failed readback verification")
+        return plan
+
     def states(self, sid: str):
         with self.lock:
             self._at(sid)
@@ -446,12 +469,31 @@ class World:
                 events.append(ev.model_copy(update={"signal_type": "final_exam"}) if exam else ev)
             if not events:
                 return {"changed": False, "version": self.latest(sid)[0], "triggers": ["NO_EVIDENCE"], "delta": None}
-            self.set_clock(sid, now + 0.01 * (len(events) + 1))
+            next_day = now + 0.01 * (len(events) + 1)
+            self.store.now_days = next_day
             try:
-                out = self.buddy.process_events(events)
+                with self.store.write_batch():
+                    reason = None
+                    if exam:
+                        score = sum(g["correct"] for g in graded) / len(graded)
+                        profile = self.profile(sid)
+                        misses = sorted({g["micro"] for g in graded if not g["correct"]})
+                        previous = self.buddy.sprint_reason(profile)
+                        proposed = profile.model_copy(update={"last_mock_score": score, "last_mock_goal": profile.goal_id,
+                                                             "last_mock_misses": misses})
+                        if self.buddy.sprint_reason(proposed) == "weak_mock":
+                            reason = f"your {score:.0%} mock score opened a sprint on the topics you missed"
+                        elif previous == "weak_mock":
+                            reason = f"your {score:.0%} mock score ended the sprint"
+                        self.store.update_profile(proposed)
+                    out = self.buddy.process_events(events, edit_reason=reason)
             except PlanInvalid as e:
+                self.store.now_days = now
+                if isinstance(self.store, P1Store):
+                    self.store.forget_cached(sid)
                 return {"changed": False, "version": self.latest(sid)[0], "triggers": ["PLAN_INVALID"],
                         "delta": None, "invalid": str(e)}
+            self.set_clock(sid, next_day)
             return _plain(out)
 
     def submit_block(self, sid: str, micro: str, graded: list[dict]) -> dict:
@@ -502,6 +544,9 @@ class World:
         with self.lock:
             now = self.clock(sid) + days
             self.set_clock(sid, now)
+            if self.buddy.rules.get("sprint_trigger") == "days_to_exam" and self.store.latest_plan(sid):
+                self._at(sid)
+                self.buddy.refresh_exam_week(sid)
             return now
 
     # ---- commands ----
@@ -625,6 +670,7 @@ class World:
             self._at(sid)
             p = self.profile(sid)
             before = p.model_copy(deep=True)
+            batched = ("set_placement", "record_assessment", "undo_assessment", "set_exam_date")
             try:
                 if kind == "reject_course":
                     out = self.buddy.reject_course(sid, str(payload["code"]))
@@ -636,18 +682,35 @@ class World:
                     out = self.buddy.choose_option(sid, str(payload["choice"]), payload.get("topic"))
                 elif kind == "clear_option":
                     out = self.buddy.clear_option(sid, str(payload["topic"]), payload.get("goal_id"))
+                elif kind in batched:
+                    try:
+                        with self.store.write_batch():
+                            if kind == "set_placement":
+                                out = self.buddy.set_placement(sid, payload["course"], payload["semester"])
+                            elif kind == "record_assessment":
+                                out = self.buddy.record_assessment(sid, payload["skill"], payload["score"],
+                                                                   payload["count"])
+                            elif kind == "undo_assessment":
+                                out = self.buddy.undo_assessment(sid, payload["version"])
+                            else:
+                                out = self.buddy.set_exam_date(sid, payload["exam_date"])
+                    finally:
+                        if isinstance(self.store, P1Store):
+                            self.store.forget_cached(sid)
                 elif kind == "set_hours":
                     candidate = self.preview_hours(p, payload.get("hours_per_week"))
                     if "error" in candidate:
                         return self._refused(candidate)
                     proposed = candidate["profile"]
-                    self.store.update_profile(proposed)
                     reason = f"weekly hours changed from {p.weekly_hours_available:g} to {proposed.weekly_hours_available:g}"
-                    out = self.buddy._finish(sid, candidate["plan"], triggers.T5, reason, None, {}, candidate["mus"])
+                    with self.store.write_batch():
+                        self.store.update_profile(proposed)
+                        out = self.buddy._finish(sid, candidate["plan"], triggers.T5, reason, None, {}, candidate["mus"])
                 else:
                     raise KeyError(f"unknown change {kind}")
             except (PlanInvalid, ValueError, KeyError, macro.RulesInfeasible, macro.PlanningTimeout) as e:
-                self.store.update_profile(before)  # a refused change leaves no trace on the profile
+                if kind not in batched and kind != "set_hours":
+                    self.store.update_profile(before)  # older changes roll back the profile here
                 if isinstance(e, (macro.RulesInfeasible, macro.PlanningTimeout)):
                     return self._refused(planning_answer(e))
                 msg = str(e.args[0] if e.args else type(e).__name__)
@@ -660,6 +723,20 @@ class World:
         """The dry run (Part 4 §4.3): the change on a copy of the student. {valid, blocked_by?, nearest?, delta,
         version_from}. The live student is never touched. Cached for the life of the plan version."""
         import json as _json
+
+        if kind == "undo_assessment":
+            from experiments.prototype_1_3 import triggers
+            from experiments.prototype_1_3.orchestrator import diff
+
+            with self.lock:
+                self._at(sid)
+                v = self.latest(sid)[0]
+                candidate = self.buddy.prepare_assessment_undo(sid, payload["version"])
+                if "error" in candidate:
+                    return {**self._refused(candidate), "version_from": v, "delta": None}
+                delta = diff(candidate["current"], candidate["plan"], v, v + 1, triggers.T5,
+                             "put back the reported assessment", {}, [])
+                return {"valid": True, "version_from": v, "delta": delta.model_dump(), "changed": True}
 
         v = self.latest(sid)[0]
         key = (sid, v, kind, _json.dumps(payload, sort_keys=True, default=str))
