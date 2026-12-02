@@ -660,8 +660,16 @@ def _load_priority_items(conn, path, families, new_ids, version):
 
 
 def apply_g3_quarantine(conn):
-    """Upgrade v33's question metadata in place. v34 changes trust policy only."""
+    """Disable current key disputes and retain the legacy v33-to-v34 trust upgrade."""
     import release
+
+    # All ordinary serving paths already use needs_figure as their displayability guard.
+    serving = sorted(release.g3_serving_quarantine())
+    conn.execute(
+        """UPDATE kg_questions SET trust = 'proposed', needs_figure = true
+           WHERE id = ANY(%s) AND (trust <> 'proposed' OR NOT needs_figure)""",
+        (serving,),
+    )
 
     old, new = 33, 34
     previous = _json(release.OUT / f"bank_v{old}.json")
@@ -903,7 +911,8 @@ def stamp(conn, graphs, path=SEED):
         version = None
     raw = {it["id"]: it["difficulty_raw"] for p in sorted(BANK.glob("*.jsonl"))
            for it in map(json.loads, p.read_text(encoding="utf-8").splitlines())}
-    found = [(tier, "needs_figure" in fails, version, raw.get(q["id"]), q["id"])
+    quarantined = release.g3_serving_quarantine()
+    found = [(tier, "needs_figure" in fails or q["id"] in quarantined, version, raw.get(q["id"]), q["id"])
              for g in graphs for q, fails, _, _, tier in release.judge(g, path)]
     with conn.cursor() as cur:
         cur.executemany("UPDATE kg_questions SET trust = %s, needs_figure = %s, bank_version = %s, raw_difficulty = %s"

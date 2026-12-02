@@ -21,6 +21,24 @@ def test_tiers_follow_the_gates():
     assert all(0 <= x["share"] <= 1 for x in m["go_no_go"]["goals"])
 
 
+def test_disputed_keys_are_listed_in_the_manifest_and_stamped_as_unservable():
+    from unittest.mock import MagicMock
+
+    import load_pg
+
+    manifest = release.manifest(39)
+    quarantined = release.g3_serving_quarantine()
+    assert len(quarantined) == 9
+    assert quarantined <= set(manifest["g3_receipts"]["quarantined_item_ids"])
+
+    conn = MagicMock()
+    load_pg.stamp(conn, load_pg.SEED_ORDER)
+    updates = conn.cursor.return_value.__enter__.return_value.executemany.call_args.args[1]
+    assert {row[4]: row[:2] for row in updates if row[4] in quarantined} == dict.fromkeys(
+        quarantined, ("proposed", True)
+    )
+
+
 def test_bands_frozen_when_items_are_added(monkeypatch):
     """R-133: adding 100 items does not move any existing item's band in that version."""
     import load_pg

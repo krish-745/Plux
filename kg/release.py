@@ -53,7 +53,7 @@ def bank_sha(graphs, seed=SEED):
     # Changes to structural checks or the rules that grant trust also change the release.
     for policy in ("gates/g1_shape.py", "gates/pyq_context_review.json",
                    "gates/pyq_source_metadata.json", "gates/pyq_key_normalizations.json", "gates/keygates.py",
-                   "gates/g3_legacy_pins.json", "release.py"):
+                   "gates/g3_legacy_pins.json", "gates/g3_serving_quarantine.json", "release.py"):
         h.update(f"{policy}\n".encode())
         h.update((HERE / policy).read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
@@ -67,12 +67,18 @@ def g3_receipts(graph):
     return records
 
 
+def g3_serving_quarantine():
+    path = HERE / "gates" / "g3_serving_quarantine.json"
+    return set(json.loads(path.read_text(encoding="utf-8"))["ids"])
+
+
 def judge(g, seed=SEED):
     """Every question of a graph with its gate results and trust tier, for the manifest and for load_pg.stamp."""
     qs, by_q = read(g, "kg_questions", seed), {a["question_id"]: a for a in read(g, "kg_answers", seed)}
     grading = {r["question_id"]: r for r in read(g, "kg_answer_grading", seed)}
     stems = {q["id"]: q for q in qs}
     receipts = g3_receipts(g)
+    quarantined = g3_serving_quarantine()
     historical_pins = json.loads(G3_PINS.read_text(encoding="utf-8"))["by_graph"].get(g, {})
     for q in sorted(qs, key=lambda x: x["id"]):
         if q["kind"] != "question":
@@ -83,7 +89,8 @@ def judge(g, seed=SEED):
         code_key = q["source"] == "generated" and grading.get(q["id"], {}).get("checked_by") not in (None, "anchor")
         receipt = receipts.get(q["id"])
         agreed = receipt_matches(q, answer, stem, receipt, historical_pins.get(q["id"]))
-        tier = "machine-checked" if not fails and q["format"] in OBJECTIVE and (code_key or agreed) else "proposed"
+        eligible = q["id"] not in quarantined and not fails and q["format"] in OBJECTIVE
+        tier = "machine-checked" if eligible and (code_key or agreed) else "proposed"
         yield q, fails, code_key, agreed, tier
 
 
@@ -95,7 +102,7 @@ def manifest(version):
     g3_evidence = Counter(
         legacy_receipts_matching_historical_bank=0, prompt_bound_receipts=0, rejected_or_unmatched_receipts=0,
     )
-    quarantined = set()
+    quarantined = g3_serving_quarantine()
     prompt_bound = set()
     context_reviewed = set()
     for g in graphs:
