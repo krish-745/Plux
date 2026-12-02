@@ -1,7 +1,7 @@
 """Measure first-proof accuracy on a D019 replay with development profiles.
 
 T144 comparison output is written even when the protocol is incomplete.
-A comparison exits 2 if any candidate is INCOMPLETE and exits 0 when all
+A comparison exits 2 if any candidate is INCOMPLETE or NOT_BUILT and exits 0 when all
 candidate decisions are defined (PASS or FAIL). Raw shard output has no verdict.
 """
 from __future__ import annotations
@@ -164,6 +164,7 @@ class FirstProofs:
         self.persisted = []
         self.candidate = HalfRepeatProofs(store) if compare_repeat_weight or compare_t144 else None
         self.gates = t144.ShadowGates() if compare_t144 else None
+        self.confident = t144.ConfidentProofs(store) if compare_t144 else None
         self.attempted, self.eligible_topics = set(), set()
         self.expected_pool_items = 0
         self.trace = hashlib.sha256() if compare_t144 else None
@@ -189,6 +190,7 @@ class FirstProofs:
             if recorded.proof.eligible:
                 self.eligible_topics.add(recorded.node_id)
             self.gates.record(recorded, current, truth_at_transition, self.checks[recorded.node_id])
+            self.confident.record(recorded, truth_at_transition, self.checks[recorded.node_id])
             trace_row = (
                 recorded.node_id, recorded.item_id, recorded.signal_type, recorded.timestamp_days,
                 recorded.raw_score, recorded.attempts, recorded.time_spent_mins, recorded.expected_time_mins,
@@ -209,6 +211,7 @@ class FirstProofs:
             "arms": t144.score_first_proofs(self.attempted, self.eligible_topics, {
                 t144.REFERENCE: self.first,
                 HALF_REPEAT_ARM: self.candidate.first,
+                t144.CONFIDENT_ELO: self.confident.first,
                 **self.gates.first,
             }),
             "expected_pool_items": self.expected_pool_items,
@@ -546,7 +549,7 @@ def _write_report(report, path):
     else:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(payload, encoding="utf-8")
-    return 2 if "INCOMPLETE" in report.get("candidate_status", {}).values() else 0
+    return 2 if {"INCOMPLETE", t144.NOT_BUILT}.intersection(report.get("candidate_status", {}).values()) else 0
 
 
 if __name__ == "__main__":

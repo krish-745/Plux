@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from evals import proof_quality_t144 as t144
-from evals.proof_quality import HALF_REPEAT_ARM, ROOT, FirstProofs, _verdict, summarize
+from evals.proof_quality import HALF_REPEAT_ARM, ROOT, FirstProofs, _verdict, _write_report, summarize
 
 
 def test_repeat_weight_applies_only_to_eligible_previously_answered_canonical_items():
@@ -280,6 +280,62 @@ def test_shadow_gates_require_eligible_unhinted_passes_and_distinct_canonical_qu
     assert gates.first[t144.THREE_DISTINCT]["topic"].checks == 7
 
 
+@pytest.mark.parametrize(("results", "single_item", "days"), [
+    ([1.0] * 3, False, None),
+    ([1.0] * 10, False, None),
+    ([1.0] * 30, False, None),
+    ([1.0, 0.0, 1.0] * 10, False, None),
+    ([1.0, 1.0], False, None),
+    ([1.0] * 20, True, None),
+    ([1.0] * 25 + [0.0], False, None),
+    ([0.6] * 5, False, None),
+    ([1.0, 1.0], False, [1.0, 200.0]),
+])
+def test_confident_shadow_matches_lab_vectors(monkeypatch, results, single_item, days):
+    from experiments.prototype_1_3 import kt_engine as kt, settings
+    from experiments.prototype_1_3.event_store import Store
+    from experiments.prototype_1_3.normalizer import normalize_signal
+    from experiments.prototype_1_3.schemas import Calibration, EvidenceEvent
+
+    store = SimpleNamespace(calib=Calibration(), _apply=Store._apply)
+    shadow = t144.ConfidentProofs(store)
+    if not shadow.available:
+        pytest.skip("The confident_elo lab transition is unavailable.")
+    assert t144.CONFIDENT_SETTINGS == {
+        "CONF_Z": 1.28, "CONF_BAR": 0.75, "CONF_PRIOR_VAR": 2.0, "CONF_DRIFT_PER_DAY": 0.01,
+    }
+    d019 = settings.PRESETS["d019"].copy()
+    monkeypatch.setattr(settings, "ACTIVE", d019)
+    original_constants = {name: getattr(settings, name) for name in t144.CONFIDENT_SETTINGS}
+    expected_first = {}
+    state = None
+    for index, result in enumerate(results):
+        item = "q0" if single_item else f"q{index % 5}"
+        day = days[index] if days else float(index + 1)
+        event = EvidenceEvent(
+            event_id=index + 1, student_id="fixture", node_id="t", item_id=item, timestamp_days=day,
+            signal_type="diagnostic_quiz", raw_score=result * 100, attempts=1,
+            time_spent_mins=1, expected_time_mins=1,
+        )
+        effective_score, weight, _ = normalize_signal(event)
+        with monkeypatch.context() as lab:
+            lab.setattr(settings, "ACTIVE", settings.PRESETS["confident"].copy())
+            for name, value in t144.CONFIDENT_SETTINGS.items():
+                lab.setattr(settings, name, value)
+            if state is None:
+                state = kt.init_skill("t", store.calib)
+            state = kt.update_skill(state, effective_score, weight, item, day, store.calib)
+        truth = 0.5 + index / 100
+        shadow.record(event, truth, index + 1)
+        if not expected_first:
+            assert shadow.states["t"].model_dump() == state.model_dump()
+        if state.proficiency_demonstrated:
+            expected_first.setdefault("t", t144.FirstProof(truth, index + 1))
+        assert shadow.first == expected_first
+        assert settings.ACTIVE is d019
+        assert all(getattr(settings, name) == value for name, value in original_constants.items())
+
+
 @pytest.fixture
 def registered_rows(monkeypatch, tmp_path):
     from evals.sim.model import Item
@@ -329,6 +385,54 @@ def registered_rows(monkeypatch, tmp_path):
     return rows, profiles
 
 
+def test_confident_arm_unavailable_and_legacy_rows_fail_closed(monkeypatch, registered_rows, capsys):
+    from experiments.prototype_1_3 import kt_engine
+
+    monkeypatch.delattr(kt_engine, "confident_update", raising=False)
+    shadow = t144.ConfidentProofs(None)
+    assert shadow.first is None
+    shadow.record(SimpleNamespace(node_id="t"), 0.9, 1)
+    rows, profiles = registered_rows
+    first = dict.fromkeys(t144.ARMS, {})
+    first[t144.CONFIDENT_ELO] = shadow.first
+    marker = t144.score_first_proofs(set(), set(), first)[t144.CONFIDENT_ELO]
+    assert marker == {"status": t144.NOT_BUILT}
+    for row in rows:
+        row["arms"] = {arm: row["arms"][arm] for arm in t144.ORIGINAL_ARMS}
+    rows[0]["arms"][t144.CONFIDENT_ELO] = marker
+
+    report = t144.comparison_bundle(rows, profiles)
+    assert report["candidate_status"][t144.CONFIDENT_ELO] == t144.NOT_BUILT
+    assert report["candidate_status"][HALF_REPEAT_ARM] == "PASS"
+    assert not report["complete_development_protocol"]
+    assert report["pooled"]["arms"][t144.CONFIDENT_ELO]["false_proven_rate"]["value"] is None
+    assert _write_report(report, None) == 2
+    assert json.loads(capsys.readouterr().out)["candidate_status"][t144.CONFIDENT_ELO] == t144.NOT_BUILT
+
+
+def test_confident_fp8_limit_is_stricter_without_changing_original_arms(registered_rows):
+    rows, profiles = registered_rows
+    changed = []
+    for index, row in enumerate(rows):
+        scores = {arm: counts.copy() for arm, counts in row["arms"].items()}
+        if index < 12:
+            for arm in (t144.CONFIDENT_ELO, HALF_REPEAT_ARM):
+                scores[arm].update(genuine_proofs=0, false_proofs=1, retained_genuine_proofs=0)
+        changed.append({**row, "arms": scores})
+
+    report = t144.comparison_bundle(changed, profiles)
+    assert report["complete_development_protocol"]
+    rate = report["pooled"]["arms"][t144.CONFIDENT_ELO]["false_proven_rate"]["value"]
+    assert t144.FP8_FALSE_PROVEN_LIMIT < rate < t144.FALSE_PROVEN_LIMIT
+    assert report["candidate_status"][t144.CONFIDENT_ELO] == "FAIL"
+    assert report["candidate_status"][HALF_REPEAT_ARM] == "PASS"
+
+    del changed[0]["arms"][t144.CONFIDENT_ELO]
+    mixed = t144.comparison_bundle(changed, profiles)
+    assert not mixed["complete_development_protocol"]
+    assert mixed["candidate_status"][t144.CONFIDENT_ELO] == "INCOMPLETE"
+
+
 def test_registered_comparison_rejects_prove_everywhere_fault_and_is_deterministic(registered_rows):
     rows, profiles = registered_rows
     report = t144.comparison_bundle(rows, profiles)
@@ -345,7 +449,7 @@ def test_registered_comparison_rejects_prove_everywhere_fault_and_is_determinist
     assert alternate["counts"]["genuine_proofs"] == 792
     assert alternate["genuine_retention"]["value"] == 0
     assert report["candidate_status"][t144.SPACED_DISTINCT] == "FAIL"
-    assert report["eligible_candidates_ranked"] == [HALF_REPEAT_ARM]
+    assert report["eligible_candidates_ranked"] == [HALF_REPEAT_ARM, t144.CONFIDENT_ELO]
     payload = json.dumps(report, sort_keys=True).encode()
     assert payload == json.dumps(t144.comparison_bundle(rows[::-1], profiles), sort_keys=True).encode()
     print(f"proof-everywhere fixture: 2376/3168 false (75.0%), FAIL; sha256={hashlib.sha256(payload).hexdigest()}")

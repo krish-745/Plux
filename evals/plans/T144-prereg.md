@@ -36,3 +36,9 @@ LLM_FAKE=1 python -m evals.proof_quality --compare-t144 --bank-revision v37 --co
 
 For a smoke run add `--students 4 --seeds 1 --weeks 1`. For a sharded run omit `--comparison-out`, give each shard a separate disposable database loaded from the same seed, and save stdout to a distinct JSONL file. Combine the JSONL files without PostgreSQL using `python -m evals.proof_quality --report t144-shard-*.jsonl --comparison-out evals/out/t144-proof-comparison.json`.
 The report is written before exit. An incomplete candidate yields exit 2. A comparison with defined decisions yields exit 0. Read the candidate statuses in the report for PASS or FAIL.
+
+## Amendment 1 (3 Dec): `confident_elo` arm, added because of Proof-3, not from any T144 result
+
+Shadow-score the same ordered D019 practice answers with the lab's `confident_elo` transition. Start each topic from its practice-only prior with Elo 0 (probability 0.5). Feed each persisted practice event through the engine's existing evidence normalization and pass its item ID, simulated timestamp, and calibrated difficulty to the transition. The lab rule requires passes on two different items, no outstanding miss, and a lower confidence bound of at least `CONF_BAR`. Use the Proof-3 settings exactly: `CONF_Z = 1.28`, `CONF_BAR = 0.75`, `CONF_PRIOR_VAR = 2.0`, and `CONF_DRIFT_PER_DAY = 0.01`.
+
+Use the original first-proof measures and paired development eligibility rules for this arm. Alongside the inclusive 5% T144 M-27 limit, apply the stricter inclusive 1% FP-8 false-Proven limit pooled and under each simulator. A rate above 1% triggers the Proof-3 fallback to `d017` under FP-8. The original arms retain their registered thresholds. If the lab transition is unavailable, record `NOT_BUILT` for the arm, mark the amended comparison incomplete, and exit 2.
