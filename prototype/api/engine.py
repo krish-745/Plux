@@ -21,6 +21,7 @@ from experiments.prototype_1_3 import kt_variants as V
 from experiments.prototype_1_3 import realdata as R
 from experiments.prototype_1_3 import settings as engine_settings
 from experiments.prototype_1_3.event_store import TABLES, Store
+from experiments.prototype_1_3.macro import PlanningTimeout, RulesInfeasible
 from experiments.prototype_1_3.orchestrator import Buddy, PlanInvalid
 from experiments.prototype_1_3.real_run import ACTIVITY_SIGNAL, DAYS_PER_WEEK, make_world
 from experiments.prototype_1_3.rules import REAL_RULES
@@ -622,6 +623,9 @@ class World:
                 if type(e) is RuntimeError and not infeasible_groups(e):
                     raise  # an unexpected engine error, not a refusal
                 self.store.update_profile(before)  # a refused change leaves no trace on the profile
+                if (kind == "change_goal" and isinstance(e, (RulesInfeasible, PlanningTimeout, PlanInvalid))
+                        and self.store.latest_plan(sid) is None):
+                    raise  # the goal endpoint returns a structured first-plan refusal
                 msg = infeasible_words(e) or (e.args[0] if e.args else type(e).__name__)
                 return {"valid": False, "blocked_by": str(msg), "changed": False}
             return {**_plain(out), "valid": True}
