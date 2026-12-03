@@ -125,7 +125,23 @@ Skipped files stay in the zips. Nothing is deleted.
 | Already held (`also_in_data.csv`) | 36 sources | 0 | Already in the first zip | Duplicates |
 | Internal More Data | 9,949 files | ≤ 674 teaching files | Notes, slides, books, tutorials, PYQs for courses with gaps (T203 §3) | ME3101's 8,600 Code_and_Data images and datasets, 393 lab and code files, 23 `review=yes` held |
 
-The micro-skill column in the V2 manifest is coarse (20-31 skills per field), so ranking within a book (which chapters) happens after T214 maps micro-skills to graph skill ids. The final kept counts replace this table when T212-T215 run.
+The micro-skill column in the V2 manifest is coarse (20-31 skills per field), so ranking within a book (which chapters) happens after T214 maps micro-skills to graph skill ids.
+
+**Final pass (3 Dec, night; T212-T214 on `wbs/4.14-ext-combined`).** Tests 1-4 ran at source level, then per chunk: a chunk is kept only if its text matches a target skill short of supply. Test 5's retrieval gold needs the DB, so it's pending. The bank-linking count moved as shown below.
+
+| Field | Candidates (sources / files) | Already tagged by tech-1 | Loaded (sources / files) | Why kept; dropped |
+|---|---:|---:|---:|---|
+| F_Quant | 36 / 1,526 | 66 files | 12 / 135 | Short Quant and econometrics skills with matched chunks. Dropped: courses already held, chunks matching no target skill, and skills already at their cap. Solutions go to T216 links only |
+| G_UPSC | 31 / 722 | 1 | 26 / 582 staged; 1 Econ chapter loaded | Staged in `kg/upsc/ext`, which nothing serves until a graph owns UPSC |
+| H_Core_Engg | 79 / 3,059 | 37 | 3 / 17 | H2 engineering maths on existing leaves. CE, CH, EE and EC are held for an owner |
+| C_Core_Mech | 8 / 191 | 14 | 7 / 27 | Mechanics and control, matched; duplicates and skills with enough supply dropped |
+| D_Core_CSE | 7 / 67 | 18 | 4 / 6 | CS already holds most of it |
+| First zip (A5 finance, A7 communication) | n/a | n/a | 2 / 14 | Evidenced Econ finance and common communication |
+
+- **Text:** 35,610 chunks; 1,829 first-zip and 227 V2 graph/source pairs yielded matched chunks. Eligible by default (published covers): CS 32,438 (Quant 5,272), Founder 1,257, Design 1,021, Econ 284, Common 202, ME 57. Strict approval: 0, since all sources are still `proposed`.
+- **Quant:** 177 of 240 goal skills have external material. 63 still have none (`/tmp/funda-ext/out/B3/quant_skill_without_external_material.txt`).
+- **Bank items with a teaching source (T216):** 1,628 → 11,742 of 14,344. The rest are 2,602 named exceptions, before the combined rebuild.
+- **Internal More Data:** T215 is running.
 
 ## 8. Crosswalk: every PRD v2 row this work touches, and its ticket
 
