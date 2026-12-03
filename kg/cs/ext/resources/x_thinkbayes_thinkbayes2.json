@@ -2114,29 +2114,6 @@
    }
   },
   {
-   "id": "r_346f842e2437",
-   "title": "world cup01",
-   "role": "teach",
-   "ord": 114,
-   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/world_cup01.ipynb",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_346f842e2437",
-   "covers": [
-    {
-     "skill": "poisson_distribution",
-     "w": 0.4
-    },
-    {
-     "skill": "grid_approximation",
-     "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_31767a745aae",
    "title": "world cup02 soln",
    "role": "teach",

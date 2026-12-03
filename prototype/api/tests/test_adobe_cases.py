@@ -4,26 +4,42 @@ topic, on copies made from the same snapshot."""
 
 from __future__ import annotations
 
+import pytest
+
+from prototype.api.engine import world
+
+
+@pytest.fixture
+def registered_extra_course(client, monkeypatch):
+    """Synthetic registration makes zero extra-credit headroom infeasible."""
+    sid = "S004"
+    w = world()
+    with monkeypatch.context() as patch:
+        patch.setitem(w.profiles, sid, {**w.profiles[sid], "registered_courses": ["CSX29"]})
+        assert client.post("/api/admin/reset").status_code == 200
+        yield sid
+    assert client.post("/api/admin/reset").status_code == 200
+
 
 def _sem(client, sid):
     return client.get(f"/api/students/{sid}/plan/semester").json()
 
 
-def test_an_infeasible_limit_is_refused_and_leaves_the_student_usable(client):
-    sid = "S004"
+def test_an_infeasible_limit_is_refused_and_leaves_the_student_usable(client, registered_extra_course):
+    sid = registered_extra_course
     v0 = _sem(client, sid)["version"]
     r = client.post(f"/api/students/{sid}/profile", json={"credit_headroom": 0})
-    assert r.status_code == 422 and "No valid plan exists" in r.json()["detail"]
+    assert r.status_code == 422 and "No valid plan exists" in r.json()["detail"], r.text
     assert _sem(client, sid)["version"] == v0  # nothing moved
     ok = client.post(f"/api/students/{sid}/profile", json={"hours_per_week": 6})  # and the student still plans
     assert ok.status_code == 200
 
 
-def test_an_impossible_credit_limit_comes_with_the_best_valid_one(client):
+def test_an_impossible_credit_limit_comes_with_the_best_valid_one(client, registered_extra_course):
     """PS rubric (Adaptation): say a request is not possible, and offer the best valid option."""
     import re
 
-    sid = "S004"
+    sid = registered_extra_course
     v0 = _sem(client, sid)["version"]
     r = client.post(f"/api/students/{sid}/profile", json={"credit_headroom": 0})
     m = re.search(r"lowest credit limit that gives a valid plan is (\d+)", r.json()["detail"])

@@ -2,9 +2,32 @@
 
 **2 December 2026 · Release status incomplete**
 
-## Reconciled bank v37
+## Reconciled bank v38
 
-The combined package has **4,978 notes** with populated text and source documents, including 20 additional priority notes. It covers **30/129 CSE courses** and **30/126 AI & DS courses** under the same course-level definition used below. Bank v37 has **6,733/11,129 machine-checked questions** (60.5%), including **278/3,268 past-paper questions** (8.5%). The PYQ queues contain 43 objective items with an unverified stored key, 418 with key-only structural failures and 688 with missing context. The graph and source audit below records the earlier archive snapshot. [Bank v37 manifest](../kg/releases/bank_v37.json)
+The package has **4,987 notes** with populated text and resolving source documents. The 20 additional priority notes and seven original course notes extend coverage in Computer Science, Mechanical and Economics. The seven course notes cover Dynamics, Thermodynamics, Engineering Materials, Probability and Stochastic Processes, Econometrics II, International Trade and Investment, and Categorical Data Analysis. They link to 24 syllabus skills. The human audit has **0 primary labels** and **0 paired labels**. [Bank v38 manifest](../kg/releases/bank_v38.json)
+
+| Programme | Catalogue entries | Courses with notes | Courses with PYQs | Courses with tutorials | Courses with assignments |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CSE | 129 | 30 | 29 | 5 | 3 |
+| AI & DS | 126 | 30 | 30 | 5 | 3 |
+| Mechanical | 111 | 29 | 27 | 13 | 13 |
+| Economics | 108 | 24 | 21 | 8 | 8 |
+
+One populated item meets the presence criterion. Programmes share courses, and the catalogue counts include electives.
+
+| Question source | Packaged | Machine-checked | Machine-checked share |
+| --- | ---: | ---: | ---: |
+| Past papers | 3,268 | 278 | 8.5% |
+| Tutorials | 507 | 21 | 4.1% |
+| Assignments | 756 | 3 | 0.4% |
+| Derived items | 1,635 | 1,482 | 90.6% |
+| Generated items | 4,963 | 4,949 | 99.7% |
+| **Total** | **11,129** | **6,733** | **60.5%** |
+
+The PYQ queues contain 44 objective items with an unverified stored key, 416 with key-only structural failures and 688 with missing context. Printed dates in three exact-match archive PDFs supplied exam years for 26 items, leaving **1,141 PYQs without an exam year**. Of those, 318 have an exact archive match whose exam year is still unverified. The other 823 have no exact match in the ZIP. [Archive exam date receipts](../kg/gates/pyq_archive_exam_dates.json)
+
+
+Bank v38 repairs four existing PYQs. It removes a visible marked choice from the deque prompt, corrects an IPv4 subnet answer to the only separating mask, specifies the integer-division convention in a postfix question, and presents a two-field C program output as short practice. The four stay proposed while the full blind-solver release evidence is pending. The upgrade applies only to matching v37 rows and preserves edited prompts, keys and solutions. [Repair receipts](../kg/gates/pyq_repairs_v38.json)
 
 ## What the source archive adds
 
@@ -42,7 +65,7 @@ The external manifest has **83,685 primary records** across **107,870 placements
 
 Run `python -m evals.source_coverage --graph-ref 34112da9 --archive /path/to/data.zip --out /tmp/funda-source-coverage.json` from the candidate checkout. The output has campus source hashes and stages, a breakdown by masked course alias, exact omitted graph item IDs and external manifest counts. Each omission says whether the row is absent, missing content, has the wrong row kind or has a mismatched source hash. A seed document or unique catalogue title maps **1,843 files** to **86 courses**. The output records both assignments for **six** conflicting aliases and flags **21** ambiguous titles and **453** unmapped files. Omit `--archive` to check graph-to-seed coverage from Git alone. The archive scan measures coverage and provenance. Answer accuracy and the human review sample use their own evidence.
 
-## Verification and fixes in the follow-up candidate
+## Earlier v35 verification and fixes
 
 The follow-up package contains **4,958 notes**. Fourteen original course notes cover Operating Systems, Computer Networks, Computer Architecture and eight more technical core courses. The eight additions cover IT Workshop, Automata, Compiler, Machine Learning, Optimisation, Cyber Security, IoT and Computer Vision, with **34** skill links. The prototype retrieves the notes with project Markdown citations. External references appear in the full note bodies. The PostgreSQL upgrade adds these project notes without overwriting existing notes. The campus transcript batch remains pending.
 
@@ -68,9 +91,9 @@ The archive-audit bank v35 at `787b61a4` records **6,434/10,830** machine-checke
 
 The local archive contains exact source files for **286** questions in the v34 review queues. That covers **87/126** structurally valid keys, **133/422** key-only items and **66/698** context flags. Unique text matches suggest physical pages for **81** of those questions. Direct PDF review cleared **ten** context flags, covering nine questions that ask students to produce a diagram and one with a complete input tableau. One of the diagram prompts contained unrelated material from the extraction. Its text now ends at the original question boundary. It also confirmed **32** physical pages for an Algorithms lecture, validating **11** existing note locators. The remaining Physics locator came from stale seed page-count metadata and its source PDF is still missing. [Reviewed context and source hashes](../kg/gates/pyq_context_review.json)
 
-The solved Data Structures quiz confirmed two original answers. One choice is still visibly marked in the packaged prompt. The other question omits the division convention needed to obtain the official numeric answer. Eight other items from a solved electrical-sciences quiz need clean prompt extraction, and six of those also need their circuit stem linked. These items remain proposed.
+The solved Data Structures quiz confirmed two original answers. In v35, one choice was still visibly marked and the other prompt omitted the division convention needed to obtain the official numeric answer. Bank v38 fixes both. Eight other items from a solved electrical-sciences quiz need clean prompt extraction, and six of those also need their circuit stem linked. These items remain proposed.
 
-The archive scan found no exact matches for the **122** distinct source hashes in the 1,471-chunk CS transcript batch. The available Git export contains note IDs, pages and skill links. The text-by-ID export and release-use record are still missing. The refreshed human audit contains **150** edges from the current seed and **37** journey card candidates from the PRD. The selection of 35 cards and human labels are pending. [Review sheet](../kg/audit/sheet.csv) · [Audit summary](../kg/audit/REPORT.md)
+The archive scan found no exact matches for the **122** distinct source hashes in the 1,471-chunk CS transcript batch. The available Git export contains note IDs, pages and skill links. The text-by-ID export and release-use record are still missing. The archive contains **26** separate source candidates with their own hashes. These include six Machine Learning note files (`CSX21`), twelve Compiler note files (`CSX22`), five Automata slide files (`CSX11`) and three IT Workshop slide files (`CSX14`). A local extraction pass staged text for **778 of 812 pages and slides** across all 26 files. The staged text retains the source hash, course alias, page or slide position and extraction method. It requires editorial, anonymity and source-use review before release. Two original notes now cover topics identified during that review, with independently written examples and public references. The archive audit identified cross-validation in Machine Learning (source SHA-256 `3fca9ab399e64d652c38a00085c8e1ecbe93af80c90f2df80509862b7b8fce97`, pages 15–16) and shift-reduce parsing in Compiler (source SHA-256 `d38f3c103cd7d636cdaa67e9b24083cffcd5d9b1c54f3ba9c2fbe5d4d1907bb8`, pages 68–69). The refreshed human audit contains **150** edges from the current seed and **37** journey card candidates from the PRD. The selection of 35 cards and human labels are pending. [Review sheet](../kg/audit/sheet.csv) · [Audit summary](../kg/audit/REPORT.md)
 
 ## Baseline scorecard
 
@@ -175,7 +198,7 @@ Sources include the programme course JSON and seed tables on `dbbbe257`, the del
 | DQ-12 required rules | Four rule kinds each sourced or marked not published. | 0/4 in the policy handoff. |
 | DQ-13 currentness | 100% of sources dated and current-term catalogue confirmed. | Open. Zero package document rows have an `as_of` field populated. |
 | DQ-14 traceability | 100% of facts tied to source and page or row. | Hash joins checked. Release claim locators and source manifest are incomplete. |
-| DQ-15 bank hygiene | <2% near duplicates at the specified threshold and no missing-figure items released. | The separate G6 run used a different cutoff and caught one of ten planted paraphrases. Figure filtering is implemented on the checked prototype routes. Release-wide bar unverified. |
+| DQ-15 bank hygiene | <2% near duplicates at the specified threshold and no missing-figure items released. | The separate G6 run used a different cutoff and caught one of ten planted paraphrases. The shipped 768-dimensional retrieval vectors cover 25,455 item IDs, with zero matches to the 11,129 bank question IDs. Figure filtering is implemented on the checked prototype routes. The release-wide duplicate rate needs question embeddings. |
 | DQ-16 profiles | PS cases with ≥2 profiles, ≥80% plannable, re-identification and survey marginals within bounds. | Partial. Fixture route/fallback criterion is 84.8%. Full runtime feasibility and remaining checks are open. |
 
 The runnable audit covers the available evidence and returns a failing release exit while any check is failed, partial or blocked. The full R-347 suite still needs its remaining validators and the Croissant and Croissant-RAI manifests. [PRD data-quality definitions and thresholds](prd_v2/06-measures-and-evals.md#610-the-data-quality-report-new-2026-11-29)
@@ -192,6 +215,6 @@ The runnable audit covers the available evidence and returns a failing release e
 
 ## Reproduction and changelog
 
-- Run `python -m evals data_quality --out-dir /tmp/funda-data-quality` from the integrated candidate. It writes a Markdown gate summary and JSON inventory with each course's note, PYQ, tutorial and assignment counts plus its machine-checked, undated and figure-dependent PYQ counts. The current candidate exits 1 with reports written. To compare the follow-up bank independently, evaluate `kg.release.manifest(35)` against the committed v35 manifest. Programme totals use the catalogue projection in `kg/*/*/out/graph.json`.
+- Run `python -m evals data_quality --out-dir /tmp/funda-data-quality` from the integrated candidate. It writes a Markdown gate summary and JSON inventory with each course's note, PYQ, tutorial and assignment counts plus its machine-checked, undated and figure-dependent PYQ counts. The current candidate exits 1 with reports written. To verify the current bank checksum, check `evidence.bank.release_sha_matches` in the generated JSON against the committed v38 manifest. Programme totals use the catalogue projection in `kg/*/*/out/graph.json`.
 - Compare the import with `git diff a4caa35f 34112da9 -- seed_data` and the graph coverage JSONs. The former has no seed changes. The latter records the note import and shared-note rebuild. Compare the source-map checker on `c747e954` and the run receipts on `5ef7c9ab` for goal evidence.
 - **Nov 13** — the tech-pm audit recorded thin CSE course coverage. **Dec 1** — v33 packaged the reconciled bank, the newer graph gained CS transcript material, and disposable-DB checks verified the 20 authored citations. This audit adds exact package counts and records open release checks. [Original CSE audit](../ops/insights/I-404-cse-data-quality.md)

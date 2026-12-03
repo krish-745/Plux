@@ -485,7 +485,7 @@ def _build_item(skill: str, band_name: str, variant: int, seed: int) -> dict:
             ]
         elif band_name == "medium":
             arr = [rng.randint(1, 5) for _ in range(6)]
-            target = rng.randint(7, 10)
+            target = min(rng.randint(7, 10), sum(arr))
             best = len(arr) + 1
             cur, left = 0, 0
             for right, x in enumerate(arr):

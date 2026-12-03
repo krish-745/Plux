@@ -33,8 +33,8 @@ least 0.52), link 0.59 by sweep (off-topic and gold links overlap). RERANK=llm o
 gained none), about 1,000 tokens in and 50 out per search, so it stays off. rag alone got 9 right on 11-20.
 
 `qvec` is the turn's one embedding of the student's message (memory v2 makes it in parallel with routing). When its
-model key is kb's, it goes to kb's `passages(qv=...)` and to the floor check, so a turn embeds the message once; when
-it is missing or another model, kb embeds the question itself (cached, with EMBED_TIMEOUT_MS).
+model key is kb's, ground() and the cosine floor share it. False selects word matching after the turn's vector
+is unavailable. A standalone search without a turn vector lets ground() embed once.
 """
 
 from __future__ import annotations
@@ -71,10 +71,12 @@ def floors(model: str | None) -> tuple[float, float] | None:
     return float(n or row["note"]), float(k or row["link"])
 
 
-def kb_qv(qvec: list[float] | None):
+def kb_qv(qvec: list[float] | tuple[str, str] | bool | None):
     """The turn's vector as kb's (model, halfvec) pair, when memory and kb embed with the same model key; else None."""
     if not qvec:
         return None
+    if isinstance(qvec, tuple):
+        return qvec
     from kb import vectors as kbv
 
     from prototype.api import vectors
@@ -85,13 +87,12 @@ def kb_qv(qvec: list[float] | None):
     return key, kbv.to_halfvec(qvec)
 
 
-def _cosines(ids: list[str], text: str, qv=None) -> tuple[dict[str, float], str] | None:
+def _cosines(ids: list[str], qv) -> tuple[dict[str, float], str] | None:
     """Cosine of each passage to the question and the model key, or None when there are no vectors (word match only).
     A note with parts scores its best part when that beats the whole note: the floor sees the piece that answers."""
-    from prototype.api import db, retrieve
+    from prototype.api import db
 
-    qv = qv or retrieve._kb.question_vector(text or "")  # kb's lru cache: the call kb.passages already made
-    if qv is None or not ids:
+    if not qv or not ids:
         return None
     model, vec = qv
     with db.cursor() as cur:
@@ -245,13 +246,18 @@ def _note_rows(ids: list[str], graphs: list[str]) -> list[dict]:
             for i in ids if i in found and found[i]["graph"] in vis]
 
 
-def _kb_passages(graphs: list[str], text: str, k: int, budget_tokens: int | None,
-                 prefer: list[str] | None = None, qv=None) -> list[dict]:
-    from prototype.api import retrieve
+def _ground_candidates(graphs: list[str], text: str, k: int, qv=None, *, off_record: bool = False):
+    from kb.ground import ground
 
-    rows = retrieve._kb.passages(graphs, text, k=max(10, 3 * k), qv=qv)  # the floor and notes-first pick k of these
+    return ground(graphs, text, k=max(10, 3 * k), qv=qv, record_event=not off_record)
+
+
+def _kb_passages(graphs: list[str], text: str, k: int, budget_tokens: int | None,
+                 prefer: list[str] | None = None, qv=None, *, off_record: bool = False) -> list[dict]:
+    grounded = _ground_candidates(graphs, text, k, qv, off_record=off_record)
+    rows = grounded.passages
     pref = _note_rows([i for i in (prefer or []) if i not in {r["id"] for r in rows}], graphs)
-    got = _cosines([r["id"] for r in rows + pref], text, qv)
+    got = _cosines([r["id"] for r in rows + pref], grounded.query_vector)
     fl = floors(got[1]) if got else None
     if fl is None:  # audit P3: the cosine check is off for this search; say why, so the lab can show it
         degraded.note("retrieval", f"no_floor:{got[1]}" if got else "no_vectors")
@@ -265,7 +271,7 @@ def _kb_passages(graphs: list[str], text: str, k: int, budget_tokens: int | None
     # a page to cite); links after, kb's order kept within each
     first = set(prefer or [])
     rows = sorted(rows, key=lambda r: (r["id"] not in first, r["kind"] != "note"))
-    if rerank_on() and len(pref) + len(rows) > k and len(pref) < k:
+    if not off_record and rerank_on() and len(pref) + len(rows) > k and len(pref) < k:
         summaries = _summaries([r["id"] for r in rows[:RERANK_MAX] if r["kind"] != "note"])
         rows = sorted(rerank(text, rows, summaries), key=lambda r: (r["id"] not in first, r["kind"] != "note"))
     return _shape((pref + rows)[:k], budget_tokens)
@@ -294,13 +300,16 @@ def _shape(rows: list[dict], budget_tokens: int | None = None) -> list[dict]:
 
 
 def passages(student: Any, text: str, k: int = 5, budget_tokens: int | None = None,
-             qvec: list[float] | None = None, prefer: list[str] | None = None) -> list[dict]:
+             qvec: list[float] | tuple[str, str] | bool | None = None, prefer: list[str] | None = None, *,
+             off_record: bool = False) -> list[dict]:
     from prototype.api import rag, retrieve
 
     graphs = retrieve.graphs_for(student)
     if os.environ.get("RETRIEVAL", "kb").strip().lower() != "rag":
         try:
-            return _kb_passages(graphs, text, k, budget_tokens, prefer, kb_qv(qvec))
+            qv = None if qvec is None else kb_qv(qvec) or False
+            return _kb_passages(graphs, text, k, budget_tokens, prefer, False if off_record else qv,
+                                off_record=off_record)
         except Exception as e:  # noqa: BLE001  a kb error must not break a turn: the old word-match path answers
             log.warning("kb passages failed; falling back to rag", exc_info=True)
             degraded.note("retrieval", f"kb_error:{type(e).__name__}")  # audit P2: recorded, not only logged

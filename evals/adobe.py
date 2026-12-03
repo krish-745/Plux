@@ -131,7 +131,7 @@ def main(argv=None):
 
     os.environ.update(
         P1_TEST_DB=test_db,
-        P1_STUDENTS="S014,S026",
+        P1_STUDENTS="S014,S026,S030",  # D4 uses S030 for the offering and first-plan replays.
         P1_PRESET="d019",
         P1_KG_FROM_PG="1",
         ENGINE2_SHADOW="0",

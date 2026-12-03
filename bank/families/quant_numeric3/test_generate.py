@@ -220,7 +220,7 @@ def test_independent_resolve_20_items():
 
 
 def test_multiple_seeds_valid():
-    for seed in range(5):
+    for seed in (*range(5), 353):
         items = generate(seed)
         assert not check_spread(items)
         assert len({it["question_text"] for it in items}) == len(items)

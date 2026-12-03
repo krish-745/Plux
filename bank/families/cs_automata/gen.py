@@ -415,13 +415,13 @@ def hint_leaks(item, nudge, step):
     return out
 
 
-def run_family(family, skills, seed=0, hints=None):
+def run_family(family, skills, seed=0, hints=None, quota=QUOTA):
     """The shared harness: per skill QUOTA items in each band, key at a rotating slot, numeric or mcq by position.
     `hints[(skill, kind)]` is (nudge, step); a spec's own "step" wins. A draw whose hint leaks the key is dropped."""
     rng = Random(seed)
     out, seen, n_item = [], set(), 0
     for skill, (builder, kinds) in skills.items():
-        need = {b: QUOTA for b in BANDS}
+        need = {b: quota for b in BANDS}
         for attempt in range(6000):
             if not any(need.values()):
                 break
