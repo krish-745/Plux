@@ -1,15 +1,15 @@
 ---
-id: T206
+id: T209
 type: task
 owner: product-lead
 status: open
 stream: 4
 approver: product-lead
-links: [T202, PLX-06, PLX-11, T205]
+links: [T202, PLX-06, PLX-11, T208]
 assigned_by: product-lead
 updated: 2026-12-03
 ---
-# T206: Seed support contacts and campus how-tos
+# T209: Seed support contacts and campus how-tos
 
 **Why (product lead, 3 Dec):** when a student mentions a hard time (T202) or distress (PLX-06), Plux offers real help: a national line and the campus counsellor. Beyond that, students keep hitting small admin tasks nobody teaches (an internship NOC, emailing a faculty advisor about a registration clash, a bonafide certificate, medical leave and a makeup exam). Funda should guide them step by step with the right office to contact.
 
@@ -22,6 +22,6 @@ updated: 2026-12-03
 
 **Needs from others:**
 - **Tech lead:** Plux reads `support_contacts` for the T202 offer and the PLX-06 path; how-to cards feed the to-do feature.
-- **tech-pm (human review, T205 queue):** a person checks every number and mailbox before the seed ships. Agents never sign this off.
+- **tech-pm (human review, T208 queue):** a person checks every number and mailbox before the seed ships. Agents never sign this off.
 
 **Done when:** both tables are seeded with tests, the national rows are verified by a person, and the campus file loads locally without entering the repo.
