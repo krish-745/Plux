@@ -1,0 +1,23 @@
+---
+id: T204
+type: task
+owner: tech-2
+status: open
+stream: 5
+approver: tech-lead
+links: [T110, T188]
+assigned_by: tech-pm
+updated: 2026-12-03
+---
+# T204: The strong-beats-struggling test depends on test order
+
+**Why:** `prototype/api/tests/test_d1_time.py::test_strong_beats_struggling` fails when run alone on `origin/wbs/6.4-unified-backend` (strong 0 proven vs struggling 0, so `0 > 0` fails) and passes inside a bigger run. An earlier test leaves data it relies on. Found in the T110 Merge-9 pre-check; not caused by Merge-9. The rubric cares about this check (strong and weak students adapt differently), so it should prove it on its own.
+
+**Do:**
+1. Make the test seed its own strong and struggling twins, so it gives the same result alone and in the full suite.
+2. If it then fails alone, the engine has a real gap: say so on this ticket.
+
+**Done when:**
+- The test passes alone and in the full run, twice each, on the base.
+
+**Base:** `origin/wbs/6.4-unified-backend`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18).
