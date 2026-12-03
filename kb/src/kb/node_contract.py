@@ -45,7 +45,7 @@ def _sources(conn, rows: list[dict]) -> dict[str, dict]:
     with conn.cursor(row_factory=dict_row) as cur:
         cur.execute(
             """WITH RECURSIVE down(root_id, node_id, graph) AS (
-                 SELECT id, id, graph FROM kg_nodes WHERE id = ANY(%s) AND kind IN ('skill', 'topic')
+                 SELECT id, id, graph FROM kg_nodes WHERE id = ANY(%s) AND kind IN ('skill', 'topic', 'area')
                  UNION
                  SELECT d.root_id, e.src, d.graph FROM down d
                  JOIN kg_edges e ON e.dst = d.node_id AND e.type = 'part_of'
@@ -92,6 +92,29 @@ def _sources(conn, rows: list[dict]) -> dict[str, dict]:
             )
             found.update({row["root_id"]: {"kind": "course", "course_code": row["course_code"]}
                           for row in cur.fetchall()})
+        remaining = [node_id for node_id in remaining if node_id not in found]
+        if remaining:
+            cur.execute(
+                """WITH RECURSIVE down(root_id, node_id, graph) AS (
+                     SELECT id, id, graph FROM kg_nodes WHERE id = ANY(%s) AND kind IN ('skill', 'topic', 'area')
+                     UNION
+                     SELECT d.root_id, child.id, d.graph FROM down d
+                     JOIN kg_edges e ON e.dst = d.node_id AND e.type = 'part_of'
+                     JOIN kg_nodes child ON child.id = e.src AND child.kind IN ('topic', 'skill')
+                       AND child.graph IN (d.graph, 'common'))
+                   SELECT DISTINCT ON (d.root_id) d.root_id, r.url, r.licence, r.document_id
+                   FROM down d JOIN kg_edges e ON e.dst = d.node_id AND e.type = 'covers'
+                   JOIN kg_resources r ON r.id = e.src
+                   JOIN kg_nodes n ON n.id = r.id AND n.graph IN (d.graph, 'common')
+                   LEFT JOIN documents doc ON doc.id = r.document_id
+                   WHERE r.role <> 'platform' AND doc.dev_only IS NOT TRUE
+                     AND r.url ~ '^https?://' AND nullif(trim(r.licence), '') IS NOT NULL
+                     AND r.licence NOT IN ('proprietary', 'link_only')
+                   ORDER BY d.root_id, e.w DESC NULLS LAST, r.id""",
+                (remaining,),
+            )
+            found.update({row["root_id"]: {"kind": "resource", "url": row["url"], "licence": row["licence"],
+                                          "document_id": row["document_id"]} for row in cur.fetchall()})
     return found
 
 
