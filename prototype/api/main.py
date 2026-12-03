@@ -361,6 +361,14 @@ def block(sid: str, topic: str) -> dict:
             "questions": qs}
 
 
+@app.get("/api/items/{item_id}/teaching-sources")
+def item_teaching_sources(item_id: str) -> list[dict]:
+    links = kg_read.teaching_sources(item_id)
+    if links is None:
+        raise HTTPException(404, "no such item")
+    return links
+
+
 @app.get("/api/topics/{skill_id}/past-papers")  # A3 hook (L8): a topic page's "Past papers on this topic"
 def past_papers(skill_id: str, student_id: str | None = None, limit: int = Query(6, ge=1, le=20)) -> dict:
     """Past-paper, tutorial and assignment questions on a topic, each with its exam and year as a Source."""

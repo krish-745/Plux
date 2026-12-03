@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import os
 
+from kb import figures
+
 ALL = ("main", "side", "talk", "offrecord", "system", "roleplay")
 ROLEPLAY_KINDS = {"M5", "M6", "M8"}
 
@@ -82,6 +84,8 @@ def has_goal(context: dict) -> bool:
 
 def offered(lane: str, untrusted: bool = False, has_goal: bool = True) -> set[str]:
     out = {n for n, (ls, keep) in TOOL_LANES.items() if lane in ls and (keep or not untrusted)}
+    if figures.enabled() and "search_notes" in out:
+        out.add("attach_figure")
     return out - TALK_NEEDS_NO_GOAL if lane == "talk" and has_goal else out
 
 

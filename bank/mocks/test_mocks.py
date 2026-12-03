@@ -196,6 +196,14 @@ def test_eligibility_and_explicit_tolerance(tmp_path):
     log = replace(item, absolute_tolerance=None, log_tolerance=0.3)
     assert _grade_item(log, "190")
     assert not _grade_item(log, "210")
+    exact = _item({"format": "numeric"}, {"answer": "1/3"}, 5, {"tolerance": 0})
+    assert _grade_item(exact, "2/6")
+    assert not _grade_item(exact, "0.33333")
+    assert not _grade_item(exact, "1/0")
+    assert not _grade_item(exact, "1/3 extra")
+    rounded = replace(exact, absolute_tolerance=0.0005)
+    assert _grade_item(rounded, "0.33333")
+    assert not _grade_item(rounded, "0.334")
 
 
 def test_server_rebuild_scores_without_client_keys(supply):

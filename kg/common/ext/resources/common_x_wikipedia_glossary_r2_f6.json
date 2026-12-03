@@ -1,0 +1,29 @@
+{
+ "course": {
+  "id": "common_x_wikipedia_glossary_r2_f6",
+  "name": "Wikipedia glossary R2 (F6 - Portfolio theory and risk)",
+  "item": "wikipedia:glossary_r2_f6"
+ },
+ "resources": [
+  {
+   "id": "common_r_4c1b62770869",
+   "title": "Lagrange multiplier",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Lagrange_multiplier",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_4c1b62770869",
+   "covers": [
+    {
+     "skill": "lagrange_multipliers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

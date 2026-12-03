@@ -3173,5 +3173,216 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_mex34_10cd66_6949b8c4",
+  "course_id": "MEX34",
+  "from_source": "src_10cd66c6d894",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "or_modelling_method",
+    "w": 0.5
+   },
+   {
+    "skill": "time_study_standard_time",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_9def21_f32b2fc7",
+  "course_id": "MEX34",
+  "from_source": "src_9def2103debb",
+  "title": "Demand forecasting models and error evaluation",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "forecast_smoothing_trend_seasonality",
+    "w": 0.7
+   },
+   {
+    "skill": "forecast_causal_time_series",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_c18a3f_7359e528",
+  "course_id": "MEX34",
+  "from_source": "src_c18a3ff339a1",
+  "title": "Pareto principle and business operations interfaces",
+  "pages": [
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "ie_history_scope",
+    "w": 0.4
+   },
+   {
+    "skill": "organisation_theory_structure",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_c18a3f_8a04b280",
+  "course_id": "MEX34",
+  "from_source": "src_c18a3ff339a1",
+  "title": "Industrial engineering scope, operations, and modelling",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "ie_history_scope",
+    "w": 0.8
+   },
+   {
+    "skill": "or_modelling_method",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_e6baf8_ba1da182",
+  "course_id": "MEX34",
+  "from_source": "src_e6baf83b6c7b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "or_modelling_method",
+    "w": 0.5
+   },
+   {
+    "skill": "time_study_standard_time",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_ebaf66_5cea1943",
+  "course_id": "MEX34",
+  "from_source": "src_ebaf6613ead3",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "forecast_smoothing_trend_seasonality",
+    "w": 0.5
+   },
+   {
+    "skill": "time_study_standard_time",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_f12078_85c20e8e",
+  "course_id": "MEX34",
+  "from_source": "src_f1207891c860",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "or_modelling_method",
+    "w": 0.5
+   },
+   {
+    "skill": "forecast_smoothing_trend_seasonality",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_f64de8_28d9ca7f",
+  "course_id": "MEX34",
+  "from_source": "src_f64de8978283",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "quality_dimensions_costs_loss",
+    "w": 0.5
+   },
+   {
+    "skill": "plant_layout_process_charts",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

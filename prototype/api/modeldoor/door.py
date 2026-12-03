@@ -12,8 +12,8 @@ Ported from 6.1-integration `professor/src/professor/llm/door.py` (T008). What i
 - it never raises on a provider failure. It returns `ok=False` with the error, so callers fall back.
 
 Added for the prototype:
-- the reasoning effort can be set per request (`effort_override`, from the chat's low/medium/high switch). A per-call
-  setting in LLM_EFFORT_BY_CALL still wins, so routing and summaries stay cheap;
+- the reasoning effort can be set per request (`effort_override`, from the chat's low/medium/high switch). On the reply call types the pick
+  wins over LLM_EFFORT_BY_CALL; every other call type keeps its per-call setting, so routing and summaries stay cheap;
 - the model's thinking (LiteLLM's `reasoning_content`) and its reasoning-token count come back on every result;
 - JSON schemas can be plain dicts (the prototype's REPLY_SCHEMA), sent as strict json_schema with a json_object
   fallback, as `app/llm/client.py` did;
@@ -450,12 +450,12 @@ class ModelDoor:
             _call_meta.reset(token)
 
     def effort_for(self, call_type: str) -> str:
-        """LLM_EFFORT_BY_CALL for this call type, else the student's pick for this request (only on the call types the
-        registry marks: the reply the student reads, R-046), else LLM_REASONING_EFFORT. A Quick pick never lowers
-        routing, the guard, memory or summaries."""
+        """The student's pick for this request on the call types the registry marks (the reply the student reads,
+        R-046: it beats LLM_EFFORT_BY_CALL, so a per-call low never overrides the picker), else LLM_EFFORT_BY_CALL for
+        this call type, else LLM_REASONING_EFFORT. A pick never changes routing, the guard, memory or summaries."""
         spec = registry.get(call_type)
         pick = _effort_override.get() if (spec is None or spec.student_effort) else None
-        return self.s.llm_effort_by_call.get(call_type) or pick or self.s.llm_reasoning_effort or ""
+        return pick or self.s.llm_effort_by_call.get(call_type) or self.s.llm_reasoning_effort or ""
 
     def may_retry(self, call_type: str, started: float, waited: float, delay: float) -> bool:
         """R-176: a retry may not push the call past its call type's time (a chat reply answers within 12 s); past it

@@ -988,6 +988,25 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_82e921dbea15",
+   "title": "security",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/operating/security.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_82e921dbea15",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

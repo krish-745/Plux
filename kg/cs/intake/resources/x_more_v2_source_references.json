@@ -1,0 +1,812 @@
+{
+ "course": {
+  "id": "x_more_v2_source_references",
+  "name": "Attributed source references"
+ },
+ "resources": [
+  {
+   "id": "r_950c6264d644",
+   "title": "Binary search tree",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://en.wikipedia.org/wiki/Binary_search_tree",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "x_binary_search",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_a807addf068f",
+   "title": "Dijkstra's algorithm",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://en.wikipedia.org/wiki/Dijkstra's_algorithm",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dijkstra",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_389688d23701",
+   "title": "Quicksort",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikipedia.org/wiki/Quicksort",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "quick_sort",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_03bd76182a40",
+   "title": "CPU cache",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/CPU_cache",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "cache_memory",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_a0edfd369474",
+   "title": "Direct memory access",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://en.wikipedia.org/wiki/Direct_memory_access",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dma",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_df4d00221e4a",
+   "title": "Instruction pipelining",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://en.wikipedia.org/wiki/Instruction_pipelining",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_e324035cfa49",
+   "title": "Border Gateway Protocol",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://en.wikipedia.org/wiki/Border_Gateway_Protocol",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "bgp",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_33a17ca395ae",
+   "title": "Domain Name System",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikipedia.org/wiki/Domain_Name_System",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dns",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_f1bb8a85dcc3",
+   "title": "B+ tree",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://en.wikipedia.org/wiki/B%2B_tree",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "b_trees",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_d3b5bb755eed",
+   "title": "Relational algebra",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://en.wikipedia.org/wiki/Relational_algebra",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "relational_algebra",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_304e5ea677c2",
+   "title": "Halting problem",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikipedia.org/wiki/Halting_problem",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "diagonalization_halting",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_5179d0294874",
+   "title": "Three-address code",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikipedia.org/wiki/Three-address_code",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "three_address_code",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_1fe600311324",
+   "title": "Turing machine",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikipedia.org/wiki/Turing_machine",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "turing_machine_basics",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_859f8b1d5bf0",
+   "title": "Bayes' theorem",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://en.wikipedia.org/wiki/Bayes'_theorem",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_9e2c50937f43",
+   "title": "Covariance matrix",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://en.wikipedia.org/wiki/Covariance_matrix",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "random_vectors_covariance",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_83bc0474c430",
+   "title": "Markov chain",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://en.wikipedia.org/wiki/Markov_chain",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "markov_chains_basics",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_6e26df5146cc",
+   "title": "Singular value decomposition",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://en.wikipedia.org/wiki/Singular_value_decomposition",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "x_linear_algebra_svd",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_3c090f9e6d5f",
+   "title": "fft",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/scipy/scipy/blob/1e2e5031529d8b2595fd868f1d52e973798eb54f/doc/source/tutorial/fft.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "SciPy Tutorial Documentation (repo) (github.com/scipy/scipy), BSD-3-Clause.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "fourier_transform_basics",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_aee80e4a6bc4",
+   "title": "missing data",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/scipy/scipy/blob/1e2e5031529d8b2595fd868f1d52e973798eb54f/doc/source/tutorial/stats/missing_data.md",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "SciPy Tutorial Documentation (repo) (github.com/scipy/scipy), BSD-3-Clause.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "missing_values_outliers",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_e09cf8168c93",
+   "title": "outliers",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/scipy/scipy/blob/1e2e5031529d8b2595fd868f1d52e973798eb54f/doc/source/tutorial/stats/outliers.md",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "SciPy Tutorial Documentation (repo) (github.com/scipy/scipy), BSD-3-Clause.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "x_data_processing_outliers",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_5fea5c4da522",
+   "title": "thread safety",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/scipy/scipy/blob/1e2e5031529d8b2595fd868f1d52e973798eb54f/doc/source/tutorial/thread_safety.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "SciPy Tutorial Documentation (repo) (github.com/scipy/scipy), BSD-3-Clause.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "oop_multithreading",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_86e52e1ce20f",
+   "title": "anova",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/anova.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "anova",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_0727b65f8122",
+   "title": "Linear regression",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikipedia.org/wiki/Linear_regression",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "linear_regression_intro",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_f23b0444cc74",
+   "title": "Backtesting",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://en.wikipedia.org/wiki/Backtesting",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Backtesting\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Backtesting). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "forecast_evaluation",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_f952b1879914",
+   "title": "Overfitting",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://en.wikipedia.org/wiki/Overfitting",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "x_model_evaluation_overfitting",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_9eece067cf68",
+   "title": "diagnostics",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/facebook/prophet/blob/573a00da313d2e73c15ffe0cb4e04ec5f35b4b91/docs/_docs/diagnostics.md",
+   "licence": "MIT",
+   "nc": false,
+   "attribution": "Prophet Forecasting Docs (github.com/facebook/prophet), MIT.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "x_cross_validation",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_69a1df03fcb3",
+   "title": "outliers",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/facebook/prophet/blob/573a00da313d2e73c15ffe0cb4e04ec5f35b4b91/docs/_docs/outliers.md",
+   "licence": "MIT",
+   "nc": false,
+   "attribution": "Prophet Forecasting Docs (github.com/facebook/prophet), MIT.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "x_data_processing_outliers",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_ce56bd807c7b",
+   "title": "classification",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/sktime/sktime/blob/d805c9ff38274b1b0c6afe52e5e2d06a957f0b95/docs/source/api_reference/classification.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "sktime Time-Series ML Docs (github.com/sktime/sktime), BSD-3-Clause.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "x_nlp_tasks_classification",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_b487daae3b64",
+   "title": "performance metrics",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/sktime/sktime/blob/d805c9ff38274b1b0c6afe52e5e2d06a957f0b95/docs/source/api_reference/performance_metrics.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "sktime Time-Series ML Docs (github.com/sktime/sktime), BSD-3-Clause.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "performance_metrics",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_4b957575417c",
+   "title": "Autoregressive integrated moving average",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://en.wikipedia.org/wiki/Autoregressive_integrated_moving_average",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Autoregressive integrated moving average\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Autoregressive_integrated_moving_average). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "arima",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_6df1c99cfbac",
+   "title": "Feature engineering",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://en.wikipedia.org/wiki/Feature_engineering",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "feature_engineering",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_10da556fac7e",
+   "title": "Memory management",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikipedia.org/wiki/Memory_management",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_510b49ef1c4b",
+   "title": "Occasionally Dishonest Casino? Markov Chains and Hidden Markov Models",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Chemical_Process_Dynamics_and_Controls_(Woolf)/13%3A_Statistics_and_Probability_Background/13.07%3A_Occasionally_dishonest_casino-_Markov_chains_and_hidden_Markov_models",
+   "licence": "CC-BY-3.0",
+   "nc": false,
+   "attribution": "Peter Woolf (University of Michigan), Chemical Process Dynamics and Controls, Engineering LibreTexts. CC BY 3.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "hidden_markov_models",
+     "w": 0.5
+    },
+    {
+     "skill": "markov_chains_basics",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "r_66b21896c89d",
+   "title": "Excel Modeling - logical models, optimization with solver for nonlinear regression, sampling random numbers",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Chemical_Process_Dynamics_and_Controls_(Woolf)/02%3A_Modeling_Basics/2.04%3A_Excel_modeling-_logical_models_optimization_with_solver_for_nonlinear_regression_sampling_random_numbers",
+   "licence": "CC-BY-3.0",
+   "nc": false,
+   "attribution": "Peter Woolf (University of Michigan), Chemical Process Dynamics and Controls, Engineering LibreTexts. CC BY 3.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "nonlinear_regression",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_eef75fd0fc12",
+   "title": "Transfer function",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://en.wikipedia.org/wiki/Transfer_function",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "activation_functions",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_f8552e714b1c",
+   "title": "Discrete Fourier transform",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://en.wikipedia.org/wiki/Discrete_Fourier_transform",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "fourier_transform_basics",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_ec09b65f56f6",
+   "title": "Root locus",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://en.wikipedia.org/wiki/Root_locus",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "activation_functions",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_01c83eaf7eb7",
+   "title": "Pattern recognition",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Pattern_recognition",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "x_pattern_recognition",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_8976a30d4d98",
+   "title": "Hamming code",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://en.wikipedia.org/wiki/Hamming_code",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Hamming code\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Hamming_code). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "hamming_code",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_a90dad1ba025",
+   "title": "Orthogonal frequency-division multiplexing",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://en.wikipedia.org/wiki/Orthogonal_frequency-division_multiplexing",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Orthogonal frequency-division multiplexing\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Orthogonal_frequency-division_multiplexing). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "cdma_ofdm",
+     "w": 1.0
+    }
+   ]
+  }
+ ]
+}

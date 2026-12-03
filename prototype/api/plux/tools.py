@@ -8,9 +8,12 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from kb import figures
+from psycopg import Error as DatabaseError
+
 from prototype.api import memory  # the base's memory rules (N2): types, the gate
 
-from . import kgdata, lanes, modality, roleplay, switch
+from . import kgdata, lanes, modality, progress_view, roleplay, switch
 from .ledger import recall as recall_memories
 
 ERRORS = ("not_found", "blocked", "unsupported", "gated", "timeout", "refused")
@@ -51,7 +54,7 @@ TOOLS: list[dict] = [
     _o({"ids": {"type": ["array", N], "items": {"type": S}, "maxItems": 6},
         "around": {"type": ["object", N], "additionalProperties": False, "required": ["skill", "steps"],
                    "properties": {"skill": {"type": S}, "steps": {"type": I, "enum": [1, 2]}}}},
-       "Show cards, or the map around a skill.", "show_cards"),
+       "Show card states and check days. Omit ids and around for a goal tally (\"how am I doing\").", "show_cards"),
     _o({"card": {"type": S}, "level": {"type": [S, N], "enum": ["beginner", "intermediate", "advanced", None]}},
        "Open a card's lesson.", "open_lesson"),
     _o({"question": {"type": S, "maxLength": 140},
@@ -72,7 +75,12 @@ AGENT_TOOLS: list[dict] = [
        "rehearse_switch"),
     _o({}, "End the role play when the student asks to stop, in any words.", "end_roleplay"),
 ]
-ALL_TOOLS = TOOLS + AGENT_TOOLS
+FIGURE_TOOL = _o(
+    {"skill_id": {"type": [S, N]}, "passage_id": {"type": [S, N]}},
+    "Attach one reviewed, cited figure. Provide exactly one known skill or passage ID.",
+    "attach_figure",
+)
+ALL_TOOLS = TOOLS + AGENT_TOOLS + [FIGURE_TOOL]
 SCHEMAS = {t["function"]["name"]: t["function"]["parameters"] for t in ALL_TOOLS}
 
 
@@ -209,6 +217,30 @@ def _search_notes(a: dict, c: Ctx) -> dict:
     return {"notes": notes, "untrusted": True}
 
 
+def _attach_figure(a: dict, c: Ctx) -> dict:
+    from prototype.api import engine, retrieval_port
+
+    if not figures.enabled() or any(show["kind"] == "figure" for show in c.shows):
+        return {"none": True}
+    skill_id, passage_id = ((a[field] or "").strip() or None for field in ("skill_id", "passage_id"))
+    if bool(skill_id) == bool(passage_id):
+        return error("blocked", rule_text="provide exactly one skill_id or passage_id")
+    world = engine.current_world()
+    if world is None:
+        return {"none": True}
+    try:
+        student = world.profile(c.student_id)
+        found = retrieval_port.figure_passages(student, skill_id=skill_id, passage_id=passage_id)
+    except (DatabaseError, KeyError):
+        return {"none": True}
+    if not found:
+        return {"none": True}
+    figure = found[0]
+    c.shows.append({"kind": "figure", "data": figure})
+    c.cites.append(figure["id"])
+    return {"figure": figure}
+
+
 def _remember(a: dict, c: Ctx) -> dict:
     if c.lane == "offrecord":
         return error("refused", reason="this chat is off the record")
@@ -240,8 +272,9 @@ def _show_cards(a: dict, c: Ctx) -> dict:
     missing = [i for i in ids if not kgdata.known(i)]
     if missing:
         return error("not_found", what="card", ids=missing)
-    c.shows.append({"kind": "map" if a["around"] else "cards", "data": {"ids": ids}})
-    return {"shown": ids}
+    out = progress_view.read_cards(c.student_id, ids, overview=not ids and not a["around"])
+    c.shows.append({"kind": "map" if a["around"] else "cards", "data": {"ids": out["shown"]}})
+    return out
 
 
 def _open_lesson(a: dict, c: Ctx) -> dict:
@@ -302,4 +335,4 @@ _RUN = {"update_profile": _update_profile, "propose_change": _propose_change, "s
         "search_notes": _search_notes, "remember": _remember, "recall": _recall, "forget": _forget,
         "show_cards": _show_cards, "open_lesson": _open_lesson, "ask_choice": _ask_choice,
         "start_modality": _start_modality, "explain_path": _explain_path,
-        "rehearse_switch": _rehearse_switch, "end_roleplay": _end_roleplay}
+        "rehearse_switch": _rehearse_switch, "end_roleplay": _end_roleplay, "attach_figure": _attach_figure}

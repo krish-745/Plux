@@ -1,0 +1,5 @@
+[
+{"id":"n_more_dda832ac0e2f9e8d6f95","course_id":"CSX11","from_source":"src_more_dda832ac0e2f9e8d6f95","title":"CSX11 · lecture notes · dda832ac","pages":[1],"covers":[{"skill":"csg","w":0.198},{"skill":"dpda","w":0.198},{"skill":"pda","w":0.198},{"skill":"recognizable_decidable","w":0.198},{"skill":"unrestricted_grammars","w":0.198}],"review":{"status":"proposed","tagged_by":"data_intake"}},
+{"id":"n_more_286e8672980ba331509d","course_id":"CSX11","from_source":"src_more_286e8672980ba331509d","title":"CSX11 · lecture notes · 286e8672","pages":[37],"covers":[{"skill":"pda_cfg_equivalence","w":0.99}],"review":{"status":"proposed","tagged_by":"data_intake"}},
+{"id":"n_more_bb01568f59ee4ebf2b18","course_id":"CSX11","from_source":"src_more_bb01568f59ee4ebf2b18","title":"CSX11 · lecture notes · bb01568f","pages":[18],"covers":[{"skill":"tm_variants","w":0.99}],"review":{"status":"proposed","tagged_by":"data_intake"}}
+]

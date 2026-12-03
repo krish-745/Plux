@@ -1,0 +1,4 @@
+[
+{"id":"n_more_3ca9ae0d0aaddc4d9455","course_id":"CSX19","from_source":"src_more_3ca9ae0d0aaddc4d9455","title":"CSX19 · lecture notes · 3ca9ae0d","pages":[24,36],"covers":[{"skill":"os_objectives","w":0.33},{"skill":"priority_round_robin","w":0.33},{"skill":"pthreads","w":0.33}],"review":{"status":"proposed","tagged_by":"data_intake"}},
+{"id":"n_more_8de3d867cbc8f986110c","course_id":"CSX19","from_source":"src_more_8de3d867cbc8f986110c","title":"CSX19 · lecture notes · 8de3d867","pages":[3],"covers":[{"skill":"disk_structure","w":0.99}],"review":{"status":"proposed","tagged_by":"data_intake"}}
+]

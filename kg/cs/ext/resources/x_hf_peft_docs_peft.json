@@ -284,6 +284,25 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_c5162c86cfd7",
+   "title": "index",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/huggingface/peft/blob/3e8f605975c56dd0dba6c3ed85563458e8c4c5e0/docs/source/index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c5162c86cfd7",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

@@ -186,6 +186,27 @@ def build_form(goal: str, seed: int, supply: Supply):
 def _grade_item(item, response):
     if item.format == "numeric":
         raw = str(response).strip()
+        if item.key.rational is not None:
+            if "/" in raw:
+                ratio = grading.parse_fraction(raw)
+                if ratio is None:
+                    return False
+            elif grading.is_numeric_response(raw):
+                decimal = Decimal(raw.replace("−", "-").replace(",", "."))
+                if decimal and decimal.adjusted() < -324:
+                    return False
+                ratio = Fraction(decimal)
+            else:
+                return False
+            if item.absolute_tolerance is not None:
+                return abs(ratio - item.key.rational) <= Fraction(str(item.absolute_tolerance))
+            if item.log_tolerance is not None:
+                if ratio <= 0 or item.key.rational <= 0:
+                    return False
+                multiple = ratio / item.key.rational
+                got = Decimal(multiple.numerator) / Decimal(multiple.denominator)
+                return abs(got.log10()) <= Decimal(str(item.log_tolerance))
+            return grading.grade(item.key, raw)
         if not grading.is_numeric_response(raw):
             return False
         got = Decimal(raw.replace("−", "-").replace(",", "."))

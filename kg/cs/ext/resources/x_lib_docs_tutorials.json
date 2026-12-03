@@ -1770,6 +1770,110 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_156fa3fcb105",
+   "title": "ddp series fault tolerance",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/ddp_series_fault_tolerance.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_156fa3fcb105",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.35
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.25
+    },
+    {
+     "skill": "x_kv_cache",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63eb1936356f",
+   "title": "nlp from scratch index",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/nlp_from_scratch_index.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_63eb1936356f",
+   "covers": [
+    {
+     "skill": "rnn_nlp_applications",
+     "w": 0.5
+    },
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.3
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c97dee5c8938",
+   "title": "dist overview",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/dist_overview.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_c97dee5c8938",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.4
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    },
+    {
+     "skill": "x_inference_optimization_batching",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f674ed0da7a5",
+   "title": "realtime rpi",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/realtime_rpi.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_f674ed0da7a5",
+   "covers": [
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.5
+    },
+    {
+     "skill": "object_detection_cv",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

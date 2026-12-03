@@ -6567,6 +6567,200 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_179f0e8d6d9b",
+   "title": " index",
+   "role": "teach",
+   "ord": 222,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/install/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_179f0e8d6d9b",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2596fe92e993",
+   "title": "firewall nftables",
+   "role": "teach",
+   "ord": 298,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/network/firewall-nftables.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2596fe92e993",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_46cc5cf4a8ae",
+   "title": "linux",
+   "role": "teach",
+   "ord": 223,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/install/linux.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_46cc5cf4a8ae",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48741bf9dd80",
+   "title": "uninstall",
+   "role": "teach",
+   "ord": 225,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/install/uninstall.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_48741bf9dd80",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_696e7abb7d71",
+   "title": "formatting",
+   "role": "teach",
+   "ord": 239,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/cli/formatting.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_696e7abb7d71",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e2bed86bbb2",
+   "title": "packet filtering firewalls",
+   "role": "teach",
+   "ord": 300,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/network/packet-filtering-firewalls.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6e2bed86bbb2",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_97eaf538b731",
+   "title": "firewall iptables",
+   "role": "teach",
+   "ord": 297,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/network/firewall-iptables.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_97eaf538b731",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c8b343a8dde",
+   "title": "completion",
+   "role": "teach",
+   "ord": 237,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/cli/completion.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9c8b343a8dde",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d5b79fc89b2b",
+   "title": "standalone",
+   "role": "teach",
+   "ord": 224,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/install/standalone.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d5b79fc89b2b",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f59224195eaf",
+   "title": "trust key mng",
+   "role": "teach",
+   "ord": 346,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/trust/trust_key_mng.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f59224195eaf",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

@@ -1,0 +1,25 @@
+[
+ {
+  "id": "src_6434e338efef",
+  "sha256": "6434e338efef84c3ac92a6035ba25be6216f5a6ca50d5b5200c0bd513b04924b",
+  "kind": "notes",
+  "course_id": null,
+  "label": "Course notes",
+  "pages": 11
+ },
+ {
+  "id": "src_931cf4739ae3",
+  "sha256": "931cf4739ae3c16cdac37d1937799d39547594c3d0f6b9eff789de9f3e7268bd",
+  "kind": "notes",
+  "course_id": null,
+  "label": "Course notes",
+  "pages": 54
+ },
+{"id":"src_more_4d71f34827a827a594a0","sha256":"4d71f34827a827a594a01c1702dd9885b6340c3f9d21336a29ad53d18ff5f0c6","kind":"lecture_notes","course_id":"MEX26","label":"MEX26 · lecture notes · 4d71f348","pages":null},
+{"id":"src_more_662e43fbd2123d8e62c2","sha256":"662e43fbd2123d8e62c2b8681532d50f69d1ebfd6b445e63b558fef0a3e568f5","kind":"lecture_notes","course_id":"MEX13","label":"MEX13 · lecture notes · 662e43fb","pages":null},
+{"id":"src_more_e58a1f883f6a31d09c4e","sha256":"e58a1f883f6a31d09c4ed4d7c2d01abaf733da261947fccd9412cf73ebfd9a83","kind":"lecture_notes","course_id":"MEX05","label":"MEX05 · lecture notes · e58a1f88","pages":null},
+{"id":"src_more_59d5fda9de15ba7c5369","sha256":"59d5fda9de15ba7c53693665832904b4f6458cd779f2310c4ff30c41955f2764","kind":"lecture_notes","course_id":"MEX13","label":"MEX13 · lecture notes · 59d5fda9","pages":null},
+{"id":"src_more_a4aae642960a02944703","sha256":"a4aae642960a02944703eaf1b3ceb326c75881d2620cb234145d56d410b5b5a8","kind":"lecture_notes","course_id":"MEX12","label":"MEX12 · lecture notes · a4aae642","pages":null},
+{"id":"src_more_2026499416c9a9595b1f","sha256":"2026499416c9a9595b1fa271e0f733b1a40782197e05dc5afea35d39ce9dd9ca","kind":"lecture_notes","course_id":"MEX25","label":"MEX25 · lecture notes · 20264994","pages":null},
+{"id":"src_more_3e5a3aa021599a8ed1d0","sha256":"3e5a3aa021599a8ed1d049261ddcaa731a4d5226886099923db044949327a122","kind":"lecture_notes","course_id":"MEX14","label":"MEX14 · lecture notes · 3e5a3aa0","pages":null}
+]

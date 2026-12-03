@@ -1,0 +1,69 @@
+{
+ "course": {
+  "id": "common_x_scipy_docs_scipy",
+  "name": "SciPy Tutorial Documentation (repo)",
+  "item": "scipy_docs:scipy"
+ },
+ "resources": [
+  {
+   "id": "common_r_22a9a1fe25af",
+   "title": "sampling hinv",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/scipy/scipy/blob/1e2e5031529d8b2595fd868f1d52e973798eb54f/doc/source/tutorial/stats/sampling_hinv.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "SciPy Tutorial Documentation (repo) (github.com/scipy/scipy), BSD-3-Clause.",
+   "from_source": "xsrc_22a9a1fe25af",
+   "covers": [
+    {
+     "skill": "simulating_distributions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_44866647fc87",
+   "title": "resampling",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/scipy/scipy/blob/1e2e5031529d8b2595fd868f1d52e973798eb54f/doc/source/tutorial/stats/resampling.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "SciPy Tutorial Documentation (repo) (github.com/scipy/scipy), BSD-3-Clause.",
+   "from_source": "xsrc_44866647fc87",
+   "covers": [
+    {
+     "skill": "simulating_distributions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_685953b644fa",
+   "title": "sampling pinv",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/scipy/scipy/blob/1e2e5031529d8b2595fd868f1d52e973798eb54f/doc/source/tutorial/stats/sampling_pinv.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "SciPy Tutorial Documentation (repo) (github.com/scipy/scipy), BSD-3-Clause.",
+   "from_source": "xsrc_685953b644fa",
+   "covers": [
+    {
+     "skill": "simulating_distributions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

@@ -2,7 +2,8 @@
 id: T047
 type: task
 owner: tech-1
-status: open
+status: superseded
+superseded_by: [T125]
 stream: 4
 feeds: [5, 2, 1]
 assigned_by: tech-pm
@@ -11,7 +12,9 @@ updated: 2026-12-01
 ---
 # T047: Build the question-bank item families (templates that make fresh questions with computed answers)
 
-**Why:** PRD v2 describes item families (QB-01, `04` §4.3; mechanism in `04f` §2) and introduces them as new work. They are how the bank grows without giving up the "code decides" rule: a template plus a small program makes unlimited unseen variants and code works out the key. Existing families are in `bank/families/`. The v34 audit found that 71 of the 119 Software and AI priority goal-unit entries had fewer than three machine-checked questions (`04` §4.3, D019).
+> **Superseded on 2 Dec 2026 by [T125](T125-bank-families-hints-and-calibration.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
+
+**Why:** PRD v2 describes item families (QB-01, `04` §4.3; mechanism in `04f` §2) but marks them [new], so none is built. They are how the bank grows without giving up the "code decides" rule: a template plus a small program makes unlimited unseen variants and code works out the key. The bank today has about 4,900 questions, all `proposed`, none person-checked, and most topics a goal needs have fewer than the 2 to 3 questions the proof rule asks for (`04` §4.3, D019).
 
 **Spec, not copied here:** `04f` §2 gives the `Family` interface (`generate`, `render`, `solve`, `distractors`, `check`), `04f` §1 says why family variants may go live, and R-264 in `05c` gives the acceptance check.
 
@@ -33,6 +36,8 @@ updated: 2026-12-01
 
 ## PRD v2 delivery check
 
+**Delivery prerequisites and decisions** — bank/graph baseline, [T034](T034-kg-kb-endterm.md) edge schema and [T041](T041-deep-goal-source-map-collection.md) allowed source policy
+
 **Item families and prerequisite-signalling variants**
 
 **Rows:** R-132 R-240 R-264 R-265. **Owner:** tech-1; tech-2 consumes graph/evidence contract.
@@ -40,20 +45,3 @@ updated: 2026-12-01
 - Paths/base: graph reconciliation branch and T057 release loader; T034 edges and T041 source permissions; no runtime planner writes.
 - Check B→S: 20 pinned seeds, solve vs independently implemented check on 1,000; independent tiny enumeration or planted wrong solver; no family can call network; priority queue reproducible by goal weight × direct dependents, signal references rejected if not direct. On a real released question select a planted distractor and log the misconception; teach-back on a proposed edge stays gated.
 - Handoff: Data/Mastery. Family IDs, fixed bands, check receipts and item release/version to T052/T070; fallback complete purely synthetic families before source data.
-
-## First v34 coverage batch
-
-Build on the v34 seed at `2086d6b0`. Fix the candidate's goal membership for the comparison and target ten previously unchecked units per route at goal weight ≥0.7. Preserve the short sourced lesson and worked example alongside the exercises. Use local deterministic keys, separate solution checks and distinct scenarios. Count a unit only when at least three eligible items reach the versioned bank. Keep the standard family difficulty spread and report level coverage independently.
-
-- **Software** — HTTP/HTTPS, ACID, trie, Kadane's algorithm, memoization and tabulation, JavaScript closures, Python generators, subsets, processes and threads, promises.
-- **AI** — k-nearest neighbours, naive Bayes, logistic classification, dropout, early stopping, PCA, boosting, matrix-factorisation embeddings, feature selection and named-entity recognition.
-
-Baseline is 18/61 Software and 30/58 AI priority units at three machine-checked items. First target is 28/61 and 40/58 on those same denominators. The v34 recount found 70 distinct thin units, 63 with zero tags. The other seven had no structurally clean unchecked objective question. Keep the rest of the fixed priority list in the generation queue. T034 owns past-paper recovery and T057 owns the audited release.
-
-## v35 first-batch result
-
-Added 120 original deterministic exercises and 20 cited lessons. Each of the 20 target skills gained two exercises in each difficulty band. Audited Software at 28/61 and AI at 40/58 priority units with at least three machine-checked questions. Reproduce the packaged checks with `python -m kg.package_generated priority_software priority_ai --check` and `python -m kg.course_notes --check`. Both families use fixed authored cases. The broader seeded family interface and its 20-seed, 1,000-seed and sandbox gates remain open under R-264.
-
-## v37 priority coverage
-
-The audit now reports 61/61 Software and 58/58 AI priority units with at least three machine-checked questions. The second batch drafts six cases each for the remaining 50 distinct skills and packages 179 verified cases. Executable checks cover 59. Two separate Codex blind solves support 120 additional cases through prompt-bound receipts. Both solvers flagged one ambiguous item, which is held with the unverified cases. Reproduce with `python -m bank.families.priority_remaining.gen` and `python -m kg.package_generated priority_remaining --verified-only --check`. Keep the broader R-264 generator requirements open.

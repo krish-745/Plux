@@ -20,7 +20,11 @@ def _answer(client, path, step, response):
 
 def _right(form, spec):
     item = form.release.supply.items[spec["id"]]
-    return min(item.key.correct) if item.format == "mcq" else format(Decimal(str(item.key.correct)), "f")
+    if item.format == "mcq":
+        return min(item.key.correct)
+    if item.key.rational is not None:
+        return str(item.key.rational)
+    return format(Decimal(str(item.key.correct)), "f")
 
 
 def test_every_form_has_checkable_keys(client):

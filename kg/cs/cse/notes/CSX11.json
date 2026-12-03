@@ -1,0 +1,1121 @@
+[
+ {
+  "id": "n_csx11_4e20d3_bacf94c1",
+  "course_id": "CSX11",
+  "from_source": "src_4e20d3e27cc9",
+  "title": "Thomson's construction: regex to NFA",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "regex_automata_equivalence",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_4e20d3_c2e16c8a",
+  "course_id": "CSX11",
+  "from_source": "src_4e20d3e27cc9",
+  "title": "Thomson's construction worked example",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "regex_automata_equivalence",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_4e20d3_eafadd11",
+  "course_id": "CSX11",
+  "from_source": "src_4e20d3e27cc9",
+  "title": "NFA to DFA subset construction",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "nfa_to_dfa",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_4e20d3_46704146",
+  "course_id": "CSX11",
+  "from_source": "src_4e20d3e27cc9",
+  "title": "Regex syntax tree, followpos and nullable",
+  "pages": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "regex_automata_equivalence",
+    "w": 0.6
+   },
+   {
+    "skill": "dfa",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_4e20d3_0c1715bf",
+  "course_id": "CSX11",
+  "from_source": "src_4e20d3e27cc9",
+  "title": "Followpos algorithm worked example",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "regex_automata_equivalence",
+    "w": 0.5
+   },
+   {
+    "skill": "dfa",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_4e20d3_60fc5b92",
+  "course_id": "CSX11",
+  "from_source": "src_4e20d3e27cc9",
+  "title": "More regex-to-DFA worked examples",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "regex_automata_equivalence",
+    "w": 0.5
+   },
+   {
+    "skill": "dfa",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_abb2a8_496d4ee9",
+  "course_id": "CSX11",
+  "from_source": "src_abb2a85a84c1",
+  "title": "Alphabets, strings and finite automata intro",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "strings_languages",
+    "w": 0.7
+   },
+   {
+    "skill": "dfa",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_abb2a8_b685a957",
+  "course_id": "CSX11",
+  "from_source": "src_abb2a85a84c1",
+  "title": "DFA definition, runs and examples",
+  "pages": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "dfa",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_abb2a8_512d9965",
+  "course_id": "CSX11",
+  "from_source": "src_abb2a85a84c1",
+  "title": "Checking strings against a DFA",
+  "pages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "dfa",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_abb2a8_76cb01d2",
+  "course_id": "CSX11",
+  "from_source": "src_abb2a85a84c1",
+  "title": "Language of a DFA",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "dfa",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_abb2a8_84d04975",
+  "course_id": "CSX11",
+  "from_source": "src_abb2a85a84c1",
+  "title": "The Chomsky hierarchy",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "chomsky_hierarchy",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_abb2a8_c0699d3a",
+  "course_id": "CSX11",
+  "from_source": "src_abb2a85a84c1",
+  "title": "Building DFAs: three worked examples",
+  "pages": [
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "dfa",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_abb2a8_9d5218b0",
+  "course_id": "CSX11",
+  "from_source": "src_abb2a85a84c1",
+  "title": "NFA definition, runs and 01 example",
+  "pages": [
+   24,
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "nfa_to_dfa",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_abb2a8_a410e988",
+  "course_id": "CSX11",
+  "from_source": "src_abb2a85a84c1",
+  "title": "NFA error states, examples and advantages",
+  "pages": [
+   28,
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "nfa_to_dfa",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_abb2a8_24df795e",
+  "course_id": "CSX11",
+  "from_source": "src_abb2a85a84c1",
+  "title": "DFA versus NFA comparison",
+  "pages": [
+   32
+  ],
+  "covers": [
+   {
+    "skill": "nfa_to_dfa",
+    "w": 0.6
+   },
+   {
+    "skill": "dfa",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_abb2a8_19aae9bb",
+  "course_id": "CSX11",
+  "from_source": "src_abb2a85a84c1",
+  "title": "NFA to DFA subset construction example",
+  "pages": [
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "nfa_to_dfa",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_abb2a8_1d4dabeb",
+  "course_id": "CSX11",
+  "from_source": "src_abb2a85a84c1",
+  "title": "Lazy state creation for subset construction",
+  "pages": [
+   35
+  ],
+  "covers": [
+   {
+    "skill": "nfa_to_dfa",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_abb2a8_f27bed3f",
+  "course_id": "CSX11",
+  "from_source": "src_abb2a85a84c1",
+  "title": "Epsilon-NFA definition and example",
+  "pages": [
+   36,
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "nfa_to_dfa",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_abb2a8_1933e82a",
+  "course_id": "CSX11",
+  "from_source": "src_abb2a85a84c1",
+  "title": "Epsilon-NFA equivalence and elimination",
+  "pages": [
+   39,
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "nfa_to_dfa",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_abb2a8_1c3fb05a",
+  "course_id": "CSX11",
+  "from_source": "src_abb2a85a84c1",
+  "title": "Epsilon-NFA to DFA worked example",
+  "pages": [
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "nfa_to_dfa",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_abb2a8_7bc9d3e4",
+  "course_id": "CSX11",
+  "from_source": "src_abb2a85a84c1",
+  "title": "Minimising a DFA: partition examples",
+  "pages": [
+   44,
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "dfa_minimization",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_b67f2e_1021e9d0",
+  "course_id": "CSX11",
+  "from_source": "src_b67f2e3572b2",
+  "title": "CFG definition, derivations and terminology",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "grammars_derivations",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_b67f2e_ef83ec72",
+  "course_id": "CSX11",
+  "from_source": "src_b67f2e3572b2",
+  "title": "Parse trees and ambiguity intro",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "parse_trees_ambiguity",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_b67f2e_f34dd29b",
+  "course_id": "CSX11",
+  "from_source": "src_b67f2e3572b2",
+  "title": "Disambiguating dangling else and precedence",
+  "pages": [
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "parse_trees_ambiguity",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_b67f2e_a545a744",
+  "course_id": "CSX11",
+  "from_source": "src_b67f2e3572b2",
+  "title": "Eliminating left recursion: rules and examples",
+  "pages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "cfg_design",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_b67f2e_c72cd310",
+  "course_id": "CSX11",
+  "from_source": "src_b67f2e3572b2",
+  "title": "Left-recursion elimination worked examples",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "cfg_design",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_b67f2e_5dc5ff3f",
+  "course_id": "CSX11",
+  "from_source": "src_b67f2e3572b2",
+  "title": "Left-factoring a grammar for predictive parsing",
+  "pages": [
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "cfg_design",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_b67f2e_4ed8e941",
+  "course_id": "CSX11",
+  "from_source": "src_b67f2e3572b2",
+  "title": "Non-context-free language constructs",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "pumping_lemma_cfl",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_e388ef_b1e5c5d2",
+  "course_id": "CSX11",
+  "from_source": "src_e388ef2c3ce5",
+  "title": "Regular expression and regular set table",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "regular_expressions",
+    "w": 0.5
+   },
+   {
+    "skill": "regex_automata_equivalence",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_e388ef_17c9ad74",
+  "course_id": "CSX11",
+  "from_source": "src_e388ef2c3ce5",
+  "title": "Regular expression syntax and precedence",
+  "pages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "regular_expressions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_e388ef_89e1fd82",
+  "course_id": "CSX11",
+  "from_source": "src_e388ef2c3ce5",
+  "title": "Regular expression examples",
+  "pages": [
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "regular_expressions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_e388ef_13d8727d",
+  "course_id": "CSX11",
+  "from_source": "src_e388ef2c3ce5",
+  "title": "Writing regular expressions for languages",
+  "pages": [
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "regular_expressions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_e388ef_6fe2f3c8",
+  "course_id": "CSX11",
+  "from_source": "src_e388ef2c3ce5",
+  "title": "Regular expression identities",
+  "pages": [
+   35,
+   36,
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "regular_expressions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_e388ef_87572f02",
+  "course_id": "CSX11",
+  "from_source": "src_e388ef2c3ce5",
+  "title": "RE to NFA: basis, union, concatenation, star",
+  "pages": [
+   39,
+   40,
+   41,
+   42,
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "regex_automata_equivalence",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_e388ef_75db7bc4",
+  "course_id": "CSX11",
+  "from_source": "src_e388ef2c3ce5",
+  "title": "RE to NFA example and generalized NFA",
+  "pages": [
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "regex_automata_equivalence",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_e388ef_6751e64a",
+  "course_id": "CSX11",
+  "from_source": "src_e388ef2c3ce5",
+  "title": "Generalized transitions in DFA to RE",
+  "pages": [
+   47,
+   48,
+   49,
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "regex_automata_equivalence",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_f15733_a89cdf39",
+  "course_id": "CSX11",
+  "from_source": "src_f15733a53a3f",
+  "title": "Regular vs non-regular language examples",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "regular_expressions",
+    "w": 0.4
+   },
+   {
+    "skill": "pumping_lemma_regular",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_f15733_bcccc1a2",
+  "course_id": "CSX11",
+  "from_source": "src_f15733a53a3f",
+  "title": "PDA introduction and CFL equivalence",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "pda",
+    "w": 0.6
+   },
+   {
+    "skill": "pda_cfg_equivalence",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_f15733_56e4a870",
+  "course_id": "CSX11",
+  "from_source": "src_f15733a53a3f",
+  "title": "PDA and DPDA formal definitions and transitions",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "pda",
+    "w": 0.4
+   },
+   {
+    "skill": "dpda",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_f15733_d6068504",
+  "course_id": "CSX11",
+  "from_source": "src_f15733a53a3f",
+  "title": "NPDA definition and DPDA comparison",
+  "pages": [
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "pda",
+    "w": 0.5
+   },
+   {
+    "skill": "dpda",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_f15733_527c4bd8",
+  "course_id": "CSX11",
+  "from_source": "src_f15733a53a3f",
+  "title": "PDA acceptance by final state or empty stack",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "pda",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_f15733_9e96343d",
+  "course_id": "CSX11",
+  "from_source": "src_f15733a53a3f",
+  "title": "Constructing a PDA for a^n b^n",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "pda",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_03db7b_a6b2929a",
+  "course_id": "CSX11",
+  "from_source": "src_03db7be51479",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "dfa",
+    "w": 0.5
+   },
+   {
+    "skill": "regular_expressions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_1f9663_900f63e7",
+  "course_id": "CSX11",
+  "from_source": "src_1f9663882dd5",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "regular_grammars",
+    "w": 0.5
+   },
+   {
+    "skill": "pumping_lemma_cfl",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_474522_fe5842da",
+  "course_id": "CSX11",
+  "from_source": "src_4745228aac33",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "chomsky_hierarchy",
+    "w": 0.5
+   },
+   {
+    "skill": "dfa",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_60dc14_a8c6938e",
+  "course_id": "CSX11",
+  "from_source": "src_60dc1483d85c",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "dfa",
+    "w": 0.5
+   },
+   {
+    "skill": "regular_expressions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx11_958c46_4f93d0dd",
+  "course_id": "CSX11",
+  "from_source": "src_958c4645150d",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "dfa",
+    "w": 0.5
+   },
+   {
+    "skill": "regular_expressions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

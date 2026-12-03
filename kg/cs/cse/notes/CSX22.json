@@ -1,0 +1,3223 @@
+[
+ {
+  "id": "n_csx22_3b4189_054d0cc7",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Intermediate code and three-address instructions",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "three_address_code",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_4f5cc3b6",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Quadruple representation of three-address code",
+  "pages": [
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "three_address_code",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_ad4ca96a",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Triples and indirect triples",
+  "pages": [
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "three_address_code",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_1d51ab74",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Static single-assignment form and phi functions",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "ssa_form",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_69a2f1f7",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Type expressions for basic and array types",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "type_checking",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_c278bb12",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Declaration SDD for type expressions",
+  "pages": [
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "attribute_grammars_sdd",
+    "w": 0.6
+   },
+   {
+    "skill": "type_checking",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_d6b4ad60",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Declaration SDD building the symbol table",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "attribute_grammars_sdd",
+    "w": 0.5
+   },
+   {
+    "skill": "symbol_tables",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_684423e2",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Storage layout and type widths",
+  "pages": [
+   25,
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "symbol_tables",
+    "w": 0.5
+   },
+   {
+    "skill": "runtime_environment",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_6d31f1ef",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Sequences of declarations and offsets",
+  "pages": [
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "symbol_tables",
+    "w": 0.5
+   },
+   {
+    "skill": "attribute_grammars_sdd",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_5ba39ddd",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Record types and declaration homework",
+  "pages": [
+   31,
+   32,
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "type_checking",
+    "w": 0.4
+   },
+   {
+    "skill": "symbol_tables",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_ea0d1e4d",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Translating assignment expressions to three-address code",
+  "pages": [
+   36,
+   37,
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.6
+   },
+   {
+    "skill": "attribute_grammars_sdd",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_5f141e96",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Worked example of expression translation",
+  "pages": [
+   40,
+   41,
+   42,
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.7
+   },
+   {
+    "skill": "attribute_grammars_sdd",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_5ad3c1c3",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Incremental translation of expressions",
+  "pages": [
+   45,
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_dc8c7af5",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Array element address calculation",
+  "pages": [
+   48,
+   49,
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_6bee08d1",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Array access translation scheme",
+  "pages": [
+   52,
+   53,
+   54,
+   55
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_7950a0b2",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Translating c + a[i][j] step by step",
+  "pages": [
+   56,
+   57
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_04ec511e",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Array expression code with temporaries",
+  "pages": [
+   58,
+   59
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_58f5a232",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Array expression translation rules worked",
+  "pages": [
+   60,
+   61
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_64c152c6",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Type conversions and widening",
+  "pages": [
+   62,
+   63,
+   64,
+   65
+  ],
+  "covers": [
+   {
+    "skill": "type_checking",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_f22e1b1b",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Widen semantic action for conversions",
+  "pages": [
+   66
+  ],
+  "covers": [
+   {
+    "skill": "type_checking",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_1d9601d3",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Control flow statements and jump instructions",
+  "pages": [
+   67,
+   68,
+   69
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.7
+   },
+   {
+    "skill": "three_address_code",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_73427c7b",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Boolean expressions and short-circuit code",
+  "pages": [
+   70,
+   71
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_bd099bb2",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Flow-of-control translation with inherited labels",
+  "pages": [
+   72,
+   73,
+   74,
+   75
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_c75c770e",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "If statement translation with labels",
+  "pages": [
+   76,
+   77
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_fb4c226a",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Relational boolean expression code",
+  "pages": [
+   78,
+   79
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_5de3d1df",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "If statement code layout example",
+  "pages": [
+   80,
+   81
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_a0f2a59e",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Boolean and, or, not translation rules",
+  "pages": [
+   82,
+   83,
+   84
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_3c1b6aa1",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Short-circuit example with jumps",
+  "pages": [
+   85
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_7894749e",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "If-else translation rules",
+  "pages": [
+   86,
+   87,
+   88
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_f2c6b8ab",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "If-else worked example",
+  "pages": [
+   89
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_c34877d3",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "While statement translation",
+  "pages": [
+   90,
+   91
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_9de3653d",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Avoiding redundant gotos in boolean code",
+  "pages": [
+   92,
+   93,
+   94,
+   95,
+   96
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_01131a79",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Redundant gotos with fall-through",
+  "pages": [
+   97,
+   98,
+   99
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_810f072c",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Backpatching problem with forward jumps",
+  "pages": [
+   100
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_1ddd54c2",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Backpatching lists and helper functions",
+  "pages": [
+   101,
+   102,
+   103
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_8716f7fc",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Backpatching rules for boolean expressions",
+  "pages": [
+   104,
+   105,
+   106,
+   107
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_4c35d7e9",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Backpatching worked example",
+  "pages": [
+   108,
+   109,
+   110
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_1f4f000d",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Backpatching flow-of-control statements",
+  "pages": [
+   111,
+   112,
+   113
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_9905a3c8",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Backpatching while statements",
+  "pages": [
+   114,
+   115
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_82a1c122",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Backpatching if-else statements",
+  "pages": [
+   116,
+   117,
+   118
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_42bff729",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "If-else translation recap",
+  "pages": [
+   119
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_61b21ed4",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Intermediate code for procedure calls",
+  "pages": [
+   120,
+   121,
+   122
+  ],
+  "covers": [
+   {
+    "skill": "runtime_environment",
+    "w": 0.4
+   },
+   {
+    "skill": "translation_schemes",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3b4189_6393da68",
+  "course_id": "CSX22",
+  "from_source": "src_3b4189bda3d3",
+  "title": "Record type translation with symbol tables",
+  "pages": [
+   123
+  ],
+  "covers": [
+   {
+    "skill": "symbol_tables",
+    "w": 0.4
+   },
+   {
+    "skill": "type_checking",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_f45a7b6b",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Parsing overview and parser role",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "compiler_phases",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_5a5fafb9",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Context-free grammars and parser task",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "cfg_design",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_8ff127ec",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Derivations and parse trees",
+  "pages": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "grammars_derivations",
+    "w": 0.5
+   },
+   {
+    "skill": "parse_trees_ambiguity",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_cb695270",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Ambiguous grammar with two parse trees",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "parse_trees_ambiguity",
+    "w": 0.6
+   },
+   {
+    "skill": "grammar_transformations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_53db002b",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Unambiguous expression grammar by layering",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "grammar_transformations",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_cb830478",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Top-down parsing as leftmost derivation",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "ll1_parsing",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_73c65f74",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Eliminating left recursion step by step",
+  "pages": [
+   17,
+   18,
+   19,
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "grammar_transformations",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_8ec65a98",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Choosing productions in top-down parsing",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "recursive_descent",
+    "w": 0.4
+   },
+   {
+    "skill": "ll1_parsing",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_7c822fdb",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Recursive-descent parsing with backtracking",
+  "pages": [
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "recursive_descent",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_0a86553f",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Top-down parsing challenges and lookahead",
+  "pages": [
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "recursive_descent",
+    "w": 0.4
+   },
+   {
+    "skill": "ll1_parsing",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_37ff0a31",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Why FIRST and FOLLOW matter",
+  "pages": [
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "first_follow_sets",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_ccdd2612",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Computing FIRST sets of symbols",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "first_follow_sets",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_21be0bd8",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Defining FOLLOW sets",
+  "pages": [
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "first_follow_sets",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_63d5310d",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Computing FOLLOW sets by rules",
+  "pages": [
+   37,
+   38,
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "first_follow_sets",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_1e012c34",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "LL(1) condition and predictive parse table",
+  "pages": [
+   41,
+   42,
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "ll1_parsing",
+    "w": 0.7
+   },
+   {
+    "skill": "first_follow_sets",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_df145cb1",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Left factoring a grammar",
+  "pages": [
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "grammar_transformations",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_84184e92",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Building the predictive parsing table M",
+  "pages": [
+   47,
+   48,
+   49,
+   50
+  ],
+  "covers": [
+   {
+    "skill": "ll1_parsing",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_f877c45e",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Table M worked example and non-LL(1) grammar",
+  "pages": [
+   51,
+   52,
+   53
+  ],
+  "covers": [
+   {
+    "skill": "ll1_parsing",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_7ed14311",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Predictive parser structure and recursive descent",
+  "pages": [
+   54,
+   55
+  ],
+  "covers": [
+   {
+    "skill": "recursive_descent",
+    "w": 0.5
+   },
+   {
+    "skill": "ll1_parsing",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_bae63ff5",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Predictive parser configuration and stack",
+  "pages": [
+   56,
+   57
+  ],
+  "covers": [
+   {
+    "skill": "ll1_parsing",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_3a1a0006",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Predictive parsing algorithm pseudocode",
+  "pages": [
+   58
+  ],
+  "covers": [
+   {
+    "skill": "ll1_parsing",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_d26ac73b",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Predictive parser move-by-move trace",
+  "pages": [
+   59
+  ],
+  "covers": [
+   {
+    "skill": "ll1_parsing",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_c492b6cc",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Leftmost derivation from the parser stack",
+  "pages": [
+   60,
+   61
+  ],
+  "covers": [
+   {
+    "skill": "ll1_parsing",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_2c0ab1bd",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Bottom-up parsing builds trees from leaves",
+  "pages": [
+   62,
+   63
+  ],
+  "covers": [
+   {
+    "skill": "shift_reduce",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_369e9c64",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Reduction and reverse rightmost derivation",
+  "pages": [
+   64,
+   65,
+   66
+  ],
+  "covers": [
+   {
+    "skill": "shift_reduce",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_6f31fec8",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Handles and shift-reduce parsing",
+  "pages": [
+   67,
+   68,
+   69,
+   70,
+   71
+  ],
+  "covers": [
+   {
+    "skill": "shift_reduce",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_7798cd0d",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Shift-reduce conflicts and a trace",
+  "pages": [
+   72,
+   73
+  ],
+  "covers": [
+   {
+    "skill": "parser_conflicts",
+    "w": 0.5
+   },
+   {
+    "skill": "shift_reduce",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_f345a479",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "LR items and their meaning",
+  "pages": [
+   74,
+   75
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_6aad74e6",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Augmented grammar and closure of item sets",
+  "pages": [
+   76,
+   77,
+   78,
+   79
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_2d74b71a",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Closure of an item set, worked example",
+  "pages": [
+   80,
+   81
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_d19daad3",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "GOTO function on item sets",
+  "pages": [
+   82,
+   83,
+   84
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_804608ef",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Canonical LR(0) collection algorithm",
+  "pages": [
+   85,
+   86
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_c4d52695",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "The LR(0) automaton",
+  "pages": [
+   87
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_5751eb7a",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "LR parser structure and automaton role",
+  "pages": [
+   88,
+   89
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 0.6
+   },
+   {
+    "skill": "shift_reduce",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_bb4ea9cf",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "LR parser state-stack trace",
+  "pages": [
+   90
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_25a130c3",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Shift-reduce parsing recap",
+  "pages": [
+   91,
+   92
+  ],
+  "covers": [
+   {
+    "skill": "shift_reduce",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_e7445ed5",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "LR(0) automaton and ACTION/GOTO table",
+  "pages": [
+   93,
+   94
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_3991c9d2",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "SLR parsing table example",
+  "pages": [
+   95
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_8d7ae892",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "LR parsing algorithm and trace",
+  "pages": [
+   96,
+   97
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_59df91a9",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "SLR table and LR(0) automaton recap",
+  "pages": [
+   98,
+   99
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_bedc9b71",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Constructing SLR parsing tables",
+  "pages": [
+   100,
+   101
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_2d20eb8a",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "SLR parse of an input string",
+  "pages": [
+   102,
+   103
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_c9509632",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "SLR action rules and handle detection",
+  "pages": [
+   104,
+   105,
+   106,
+   107
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 0.7
+   },
+   {
+    "skill": "shift_reduce",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_54e3c97d",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "SLR action rules and acceptance",
+  "pages": [
+   108,
+   109
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_cd99a83e",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Not-SLR(1) condition and SLR table",
+  "pages": [
+   110,
+   111
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 0.6
+   },
+   {
+    "skill": "parser_conflicts",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_15e5d927",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "SLR goto rules and worked example",
+  "pages": [
+   112,
+   113
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_cf167e72",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "SLR worked example with automaton",
+  "pages": [
+   114,
+   115
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_6c80bba3",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Non-SLR grammar example",
+  "pages": [
+   116,
+   117,
+   118
+  ],
+  "covers": [
+   {
+    "skill": "parser_conflicts",
+    "w": 0.6
+   },
+   {
+    "skill": "lr0_slr",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_7036afa8",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Viable prefixes and handles on stack",
+  "pages": [
+   119,
+   120
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 0.5
+   },
+   {
+    "skill": "shift_reduce",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_0a3af37d",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Viable prefixes and valid items",
+  "pages": [
+   121,
+   122
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_3c63a376",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Why SLR reduces on invalid lookaheads",
+  "pages": [
+   123,
+   124
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_25f5fbcd",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "SLR conflict motivates LR(1) items",
+  "pages": [
+   125,
+   126,
+   127,
+   128,
+   129
+  ],
+  "covers": [
+   {
+    "skill": "lr0_slr",
+    "w": 0.5
+   },
+   {
+    "skill": "clr_lalr",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_1f5f2478",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "LR(1) items and closure computation",
+  "pages": [
+   130,
+   131,
+   132,
+   133
+  ],
+  "covers": [
+   {
+    "skill": "clr_lalr",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_7e0a705f",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Building LR(1) item sets with GOTO",
+  "pages": [
+   134,
+   135,
+   136
+  ],
+  "covers": [
+   {
+    "skill": "clr_lalr",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_4a32608c",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "LR(1) parsing table construction and stack trace",
+  "pages": [
+   137,
+   138
+  ],
+  "covers": [
+   {
+    "skill": "clr_lalr",
+    "w": 0.8
+   },
+   {
+    "skill": "shift_reduce",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_505240ca",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "LR(1) parsing table worked example",
+  "pages": [
+   139,
+   140
+  ],
+  "covers": [
+   {
+    "skill": "clr_lalr",
+    "w": 0.8
+   },
+   {
+    "skill": "shift_reduce",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_26cb42a0",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "LALR: merging states with equal cores",
+  "pages": [
+   141,
+   142,
+   143,
+   144
+  ],
+  "covers": [
+   {
+    "skill": "clr_lalr",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_b7b9af59",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "LALR parsing table construction",
+  "pages": [
+   145,
+   146
+  ],
+  "covers": [
+   {
+    "skill": "clr_lalr",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_3bd2486f",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "LALR conflicts after merging states",
+  "pages": [
+   147
+  ],
+  "covers": [
+   {
+    "skill": "parser_conflicts",
+    "w": 0.6
+   },
+   {
+    "skill": "clr_lalr",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_b5f917f7",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Efficient LALR construction by kernel propagation",
+  "pages": [
+   148,
+   149,
+   150,
+   151
+  ],
+  "covers": [
+   {
+    "skill": "clr_lalr",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_fbea9764",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "GOTO and lookahead propagation algorithm",
+  "pages": [
+   152,
+   153,
+   154,
+   155
+  ],
+  "covers": [
+   {
+    "skill": "clr_lalr",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_08fac146",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Lookahead propagation worked example, kernels",
+  "pages": [
+   156,
+   157,
+   158,
+   159
+  ],
+  "covers": [
+   {
+    "skill": "clr_lalr",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_a783b2a2",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Spontaneous lookahead worked example",
+  "pages": [
+   160,
+   161,
+   162
+  ],
+  "covers": [
+   {
+    "skill": "clr_lalr",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_c0aa5971",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Lookahead propagation pass table",
+  "pages": [
+   163
+  ],
+  "covers": [
+   {
+    "skill": "clr_lalr",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_f8fc9852",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Ambiguous grammars and operator precedence",
+  "pages": [
+   164,
+   165
+  ],
+  "covers": [
+   {
+    "skill": "parser_conflicts",
+    "w": 0.6
+   },
+   {
+    "skill": "grammar_transformations",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_e6109ab5",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Resolving conflicts with precedence and associativity",
+  "pages": [
+   166,
+   167,
+   168,
+   169
+  ],
+  "covers": [
+   {
+    "skill": "parser_conflicts",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b7332_f5bb205e",
+  "course_id": "CSX22",
+  "from_source": "src_6b73322594e2",
+  "title": "Dangling else conflict and shift preference",
+  "pages": [
+   170,
+   171,
+   172,
+   173,
+   174
+  ],
+  "covers": [
+   {
+    "skill": "parser_conflicts",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_90547b_8221ce7c",
+  "course_id": "CSX22",
+  "from_source": "src_90547be0a493",
+  "title": "Compiler phases and SDT introduction",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "attribute_grammars_sdd",
+    "w": 0.5
+   },
+   {
+    "skill": "compiler_phases",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_90547b_8068c9d8",
+  "course_id": "CSX22",
+  "from_source": "src_90547be0a493",
+  "title": "Synthesized and inherited attributes",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "attribute_grammars_sdd",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_90547b_2d19a550",
+  "course_id": "CSX22",
+  "from_source": "src_90547be0a493",
+  "title": "Annotated parse trees and evaluation",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "attribute_grammars_sdd",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_90547b_96898753",
+  "course_id": "CSX22",
+  "from_source": "src_90547be0a493",
+  "title": "Dependency graphs for evaluation order",
+  "pages": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "attribute_grammars_sdd",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_90547b_a9e245c9",
+  "course_id": "CSX22",
+  "from_source": "src_90547be0a493",
+  "title": "Topological sort orders attribute evaluation",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "attribute_grammars_sdd",
+    "w": 0.5
+   },
+   {
+    "skill": "topological_sort",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_90547b_5ef49515",
+  "course_id": "CSX22",
+  "from_source": "src_90547be0a493",
+  "title": "S-attributed and L-attributed definitions",
+  "pages": [
+   20,
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "attribute_grammars_sdd",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_90547b_a850de9c",
+  "course_id": "CSX22",
+  "from_source": "src_90547be0a493",
+  "title": "Side effects: entering types into symbol table",
+  "pages": [
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "symbol_tables",
+    "w": 0.5
+   },
+   {
+    "skill": "attribute_grammars_sdd",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_90547b_25bb8118",
+  "course_id": "CSX22",
+  "from_source": "src_90547be0a493",
+  "title": "Type expressions for basic and array types",
+  "pages": [
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "type_checking",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_90547b_5d2cb450",
+  "course_id": "CSX22",
+  "from_source": "src_90547be0a493",
+  "title": "Syntax tree construction for expressions",
+  "pages": [
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "ast_construction",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_90547b_05ab884b",
+  "course_id": "CSX22",
+  "from_source": "src_90547be0a493",
+  "title": "Syntax trees for a-4+c",
+  "pages": [
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "ast_construction",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_90547b_a6584b83",
+  "course_id": "CSX22",
+  "from_source": "src_90547be0a493",
+  "title": "Syntax trees via inherited attributes",
+  "pages": [
+   37
+  ],
+  "covers": [
+   {
+    "skill": "ast_construction",
+    "w": 0.5
+   },
+   {
+    "skill": "attribute_grammars_sdd",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_90547b_31d8fda2",
+  "course_id": "CSX22",
+  "from_source": "src_90547be0a493",
+  "title": "Syntax-directed translation schemes and postfix",
+  "pages": [
+   38,
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_90547b_35c2ddfb",
+  "course_id": "CSX22",
+  "from_source": "src_90547be0a493",
+  "title": "Postfix SDT on the LR parser stack",
+  "pages": [
+   41,
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.7
+   },
+   {
+    "skill": "shift_reduce",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_90547b_553ae910",
+  "course_id": "CSX22",
+  "from_source": "src_90547be0a493",
+  "title": "Actions inside productions, infix-to-prefix",
+  "pages": [
+   44,
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "translation_schemes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_9c90dc_d642583d",
+  "course_id": "CSX22",
+  "from_source": "src_9c90dcb20bfb",
+  "title": "Lexical analyzer role, tokens, lexemes",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "tokens_lexemes_patterns",
+    "w": 0.8
+   },
+   {
+    "skill": "compiler_phases",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_9c90dc_6d82c782",
+  "course_id": "CSX22",
+  "from_source": "src_9c90dcb20bfb",
+  "title": "Token examples and attribute values",
+  "pages": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "tokens_lexemes_patterns",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_9c90dc_f6684474",
+  "course_id": "CSX22",
+  "from_source": "src_9c90dcb20bfb",
+  "title": "Regular expressions and definitions for tokens",
+  "pages": [
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "lexer_from_automata",
+    "w": 0.5
+   },
+   {
+    "skill": "regular_expressions",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_9c90dc_a1e9d9ca",
+  "course_id": "CSX22",
+  "from_source": "src_9c90dcb20bfb",
+  "title": "Recognizing tokens and whitespace",
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "lexer_from_automata",
+    "w": 0.5
+   },
+   {
+    "skill": "tokens_lexemes_patterns",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_9c90dc_a5e705b9",
+  "course_id": "CSX22",
+  "from_source": "src_9c90dcb20bfb",
+  "title": "Lexer construction: transition diagrams",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "lexer_from_automata",
+    "w": 0.7
+   },
+   {
+    "skill": "dfa",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_9c90dc_e5cb3ea8",
+  "course_id": "CSX22",
+  "from_source": "src_9c90dcb20bfb",
+  "title": "Transition diagrams for relop and keywords",
+  "pages": [
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "lexer_conflict_resolution",
+    "w": 0.5
+   },
+   {
+    "skill": "lexer_from_automata",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_9c90dc_aa8ff07e",
+  "course_id": "CSX22",
+  "from_source": "src_9c90dcb20bfb",
+  "title": "Lexer DFA for unsigned numbers",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "lexer_from_automata",
+    "w": 0.7
+   },
+   {
+    "skill": "tokens_lexemes_patterns",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_9c90dc_940a6cda",
+  "course_id": "CSX22",
+  "from_source": "src_9c90dcb20bfb",
+  "title": "Whitespace recognition in lexer",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "lexer_from_automata",
+    "w": 0.6
+   },
+   {
+    "skill": "tokens_lexemes_patterns",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_9c90dc_7697e820",
+  "course_id": "CSX22",
+  "from_source": "src_9c90dcb20bfb",
+  "title": "Lexer state machines driven by input",
+  "pages": [
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "lexer_from_automata",
+    "w": 0.7
+   },
+   {
+    "skill": "tokens_lexemes_patterns",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_23651f_53665053",
+  "course_id": "CSX22",
+  "from_source": "src_23651f0efd97",
+  "title": "C++ main driver invoking Flex yylex",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "lex_flex",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_3f450c_d29b872d",
+  "course_id": "CSX22",
+  "from_source": "src_3f450ccb4295",
+  "title": "Recursive-descent calculator supporting variables and assignments",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "recursive_descent",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_52d3ce_6d6c7a47",
+  "course_id": "CSX22",
+  "from_source": "src_52d3ce4f1034",
+  "title": "Recursive-descent parser for arithmetic expressions",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "recursive_descent",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_6b6736_f3181edf",
+  "course_id": "CSX22",
+  "from_source": "src_6b6736a1ecd7",
+  "title": "Flex lexer specification for SQLScriptX language",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "lex_flex",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_91981f_ebb3adaa",
+  "course_id": "CSX22",
+  "from_source": "src_91981f41bfc1",
+  "title": "Flex lexer with regex definitions and statistics",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "lex_flex",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_d377c6_4c606aee",
+  "course_id": "CSX22",
+  "from_source": "src_d377c69f0f4d",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "retargetable_codegen",
+    "w": 0.5
+   },
+   {
+    "skill": "lexer_from_automata",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_d38f3c_a21f438a",
+  "course_id": "CSX22",
+  "from_source": "src_d38f3c103cd7",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "recursive_descent",
+    "w": 0.5
+   },
+   {
+    "skill": "shift_reduce",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx22_d3b53c_8682bc08",
+  "course_id": "CSX22",
+  "from_source": "src_d3b53c4ed9c9",
+  "title": "Flex lexer specification with nested comments",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "lex_flex",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

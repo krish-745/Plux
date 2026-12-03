@@ -1470,6 +1470,1129 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_00ee2543b81b",
+   "title": "ESM CJS Interop",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/modules-reference/appendices/ESM-CJS-Interop.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_00ee2543b81b",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.35
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_029038c224eb",
+   "title": "Publishing",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/declaration-files/Publishing.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_029038c224eb",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.4
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_04c6363f7f15",
+   "title": "TypeScript 3.4",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 3.4.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_04c6363f7f15",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.3
+    },
+    {
+     "skill": "x_javascript_typescript_closures",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_055fe41ca122",
+   "title": "Consumption",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/declaration-files/Consumption.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_055fe41ca122",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.25
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_093a5995acb2",
+   "title": "theory",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/modules-reference/diagrams/theory.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_093a5995acb2",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.6
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_097cb62419f6",
+   "title": "Deep Dive",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/declaration-files/Deep Dive.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_097cb62419f6",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.25
+    },
+    {
+     "skill": "x_javascript_typescript_closures",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ff631e71354",
+   "title": "Creating DTS files From JS",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/javascript/Creating DTS files From JS.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0ff631e71354",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.4
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c9c3489c2a8",
+   "title": "TypeScript 5.0",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 5.0.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1c9c3489c2a8",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.4
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_28a47f8c960a",
+   "title": "By Example",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/declaration-files/By Example.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_28a47f8c960a",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.3
+    },
+    {
+     "skill": "x_javascript_typescript_closures",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b0c72344ea2",
+   "title": "Compiler Options in MSBuild",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/project-config/Compiler Options in MSBuild.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2b0c72344ea2",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.35
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_350e5259c420",
+   "title": "module plugin.d.ts",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/declaration-files/templates/module-plugin.d.ts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_350e5259c420",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.4
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48cbc155b202",
+   "title": "Babel with TypeScript",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/tutorials/Babel with TypeScript.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_48cbc155b202",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.45
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48f0dfae0434",
+   "title": "Modules",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v2/Modules.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_48f0dfae0434",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.4
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5279e46751b1",
+   "title": "module.d.ts",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/declaration-files/templates/module.d.ts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5279e46751b1",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.4
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_531ff5db4e13",
+   "title": "Symbols",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/reference/Symbols.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_531ff5db4e13",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_57e70ae0dfd8",
+   "title": "Theory",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/modules-reference/Theory.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_57e70ae0dfd8",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.6
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6454f14790a3",
+   "title": "ASP.NET Core",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/tutorials/ASP.NET Core.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6454f14790a3",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.25
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6eaf80ae01e3",
+   "title": "TypeScript 3.7",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 3.7.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6eaf80ae01e3",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.3
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_729927641d1e",
+   "title": "module class.d.ts",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/declaration-files/templates/module-class.d.ts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_729927641d1e",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.4
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77e03c93b78c",
+   "title": "TypeScript 2.3",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 2.3.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_77e03c93b78c",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.3
+    },
+    {
+     "skill": "x_python_generators",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_785f7bc3aacd",
+   "title": "Decorators",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/reference/Decorators.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_785f7bc3aacd",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.35
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_79058d2006c8",
+   "title": "TypeScript 5.9",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 5.9.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_79058d2006c8",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.4
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a3506d20489",
+   "title": "Configuring Watch",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/project-config/Configuring Watch.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7a3506d20489",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.35
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80df95332d7c",
+   "title": "Reference",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/modules-reference/Reference.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_80df95332d7c",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.6
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8342d7a1cd0a",
+   "title": "global plugin.d.ts",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/declaration-files/templates/global-plugin.d.ts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8342d7a1cd0a",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.5
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_933adce7a0ae",
+   "title": "Introduction",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/modules-reference/Introduction.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_933adce7a0ae",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.45
+    },
+    {
+     "skill": "programming_paradigms_overview",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e0848409442",
+   "title": "Variable Declarations",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/reference/Variable Declarations.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9e0848409442",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.3
+    },
+    {
+     "skill": "x_javascript_typescript_closures",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f7c42d6e920",
+   "title": "Compiler Options",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/project-config/Compiler Options.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9f7c42d6e920",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.45
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a18b193759e0",
+   "title": "Advanced Types",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/reference/Advanced Types.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a18b193759e0",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.7
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6800113e7d8",
+   "title": "global.d.ts",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/declaration-files/templates/global.d.ts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a6800113e7d8",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.5
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6e88cbc9e18",
+   "title": "Namespaces",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/reference/Namespaces.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b6e88cbc9e18",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.4
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be0a507a7259",
+   "title": "Mixins",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/reference/Mixins.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_be0a507a7259",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.35
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_befbc3dc965b",
+   "title": "Triple Slash Directives",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/reference/Triple-Slash Directives.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_befbc3dc965b",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.3
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf6bd5b9f100",
+   "title": "Type Declarations",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v2/Type Declarations.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bf6bd5b9f100",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.55
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c95e99dbd24d",
+   "title": "Project References",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/project-config/Project References.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c95e99dbd24d",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.5
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca3591c3b506",
+   "title": "JSX",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/reference/JSX.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ca3591c3b506",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.3
+    },
+    {
+     "skill": "x_javascript_typescript_closures",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cbe40fa53b7a",
+   "title": "Iterators and Generators",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/reference/Iterators and Generators.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cbe40fa53b7a",
+   "covers": [
+    {
+     "skill": "x_python_generators",
+     "w": 0.55
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d7441bc27a46",
+   "title": "esm cjs interop",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/modules-reference/diagrams/esm-cjs-interop.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d7441bc27a46",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.35
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d90702f1823a",
+   "title": "Integrating with Build Tools",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/project-config/Integrating with Build Tools.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d90702f1823a",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.45
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da7b54ffdbf4",
+   "title": "Gulp",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/tutorials/Gulp.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_da7b54ffdbf4",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.4
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbf31a1eaaf6",
+   "title": "global modifying module.d.ts",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/declaration-files/templates/global-modifying-module.d.ts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dbf31a1eaaf6",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.5
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd7481189f01",
+   "title": "TypeScript 4.5",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 4.5.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dd7481189f01",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.3
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de1ba7dd7a0e",
+   "title": "Templates",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/declaration-files/Templates.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_de1ba7dd7a0e",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.4
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e3d5054ae972",
+   "title": "Namespaces and Modules",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/reference/Namespaces and Modules.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e3d5054ae972",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.45
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e614fe5d7154",
+   "title": "The Handbook",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v2/The Handbook.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e614fe5d7154",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.35
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e7b5c29ae81f",
+   "title": "module function.d.ts",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/declaration-files/templates/module-function.d.ts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e7b5c29ae81f",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.4
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ec58b1667b1e",
+   "title": "TypeScript 5.2",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 5.2.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ec58b1667b1e",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.35
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ed24806568e5",
+   "title": "Choosing Compiler Options",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/modules-reference/guides/Choosing Compiler Options.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ed24806568e5",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.35
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fe1f3164915f",
+   "title": "Library Structures",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/declaration-files/Library Structures.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_fe1f3164915f",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.4
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }
