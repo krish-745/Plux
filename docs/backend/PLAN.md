@@ -73,7 +73,7 @@ messaged by an agent. Existing task ids (T0xx in `ops/tasks/`) are kept where a 
 | B-2a.7 | Replace the in-process Plux ledger with one Postgres transaction for turn rows, proposals, profile/check work, shared memory with provenance, recall metadata and jobs. Tech-3 and tech lead. | `plux/ledger.py`, `memory_store.py`, `forget.py` | B-2a.4 | Durable receipt only after commit; fallback leaves no rows; readback is student-scoped and Forget cascades. |
 | B-2a.8 | Persona block (`persona/plux.md`, ≤600 tokens, versioned) and context blocks 2b skill map, 3b session goal | `persona/`, `context.py` | B-2a.1 | Context test shows block order and sizes |
 | B-2a.9 | Adobe explanations (T058): change cards and the `blocked` reply name the rule and the best valid option | `plux/`, `explain.py` | B-2c.3 | 0 numbers not in the result; case 8 reply names rule and nearest |
-| B-2a.10 | Cut-over: with tech lead sign-off, forward `/api/professor/turn` and `/api/professor/turn/stream` to Plux. | `main.py` | §3.2 | Web app works unchanged, stream and replay parity proven; rollback preserves Professor. |
+| B-2a.10 | Cut-over: with tech lead sign-off, forward `/api/professor/turn` and `/api/professor/turn/stream` to Plux **running the one agent with tools (T201, `PLUX_AGENT_TOOLS` on; D2, 3 Dec), not the lanes (`PLUX_LANES_L` off, fallback only)**. | `main.py` | §3.2 | Web app works unchanged, stream and replay parity proven; rollback preserves Professor. |
 | B-2a.11 | Compare flag-on/off permissions, loop ceilings and write sets; close side, off-record and untrusted `remember` gaps. | `plux/`, `evals/plux/` | B-2a.6, B-2a.7 | No write from excluded lanes or untrusted turns; at most four calls and five tool calls; no fabricated success receipt. |
 
 **2b. Retrieval (tech-1)**
@@ -205,7 +205,7 @@ clean starts and `/api/admin/status` shows the probe and no failed jobs.
 
 ### 3.2 Cut-over gate (Plux replaces the Professor)
 
-ARCHITECTURE §4.9. Signed by the tech lead in DECISIONS §6.
+ARCHITECTURE §4.9. Signed by the tech lead in DECISIONS §6. The candidate is the one agent with tools (T201, D2), measured with `PLUX_AGENT_TOOLS` on.
 
 ### 3.3 Submission gate
 

@@ -99,10 +99,10 @@ Loop-2 sets a ceiling of four model calls, at most three tool rounds and then a 
 1. Tech-3: journey, behaviour and five use-case tracks. Three goals pass, every code case passes, no routing/intent regression versus Professor.
 2. Tech-2: Adobe eight-case receipt with all five invariants.
 3. Tech lead: integration, shared memory, privacy and reset receipts. All pass on the same base and candidate route.
-4. Tech-3: validator and tool choice receipt. At least 95/100 claims caught, at most 2% false blocks, path/use-case classification 20/20 where applicable, at least 34/36 tool choices and 12/12 no-tool cases.
+4. Tech-3: validator and tool choice receipt. At least 95/100 claims caught, at most 2% false blocks, use-case coverage on the agent path (A-E), at least 34/36 tool choices and 12/12 no-tool cases.
 5. Tech lead: accepted p50/p95 latency and cost for the candidate, including degraded replies, with approved model spend only.
 
-Until all five receipts are signed, keep `/api/professor/turn` and its stream as the frontend route; `/api/plux/turn` remains a candidate SSE route. At cut-over forward only after parity for session IDs, status/tool/show/text/resume/done, writes and replay. Revert forwarding if parity breaks. A Phase L merge must preserve flag-off parity and prove its own flag-on checks, not grant cut-over by itself.
+**What cuts over (tech lead, D2, 3 Dec): Plux running the one agent with tools (T201, `PLUX_AGENT_TOOLS` on, the default), not the lanes. `PLUX_LANES_L` stays off; the lanes are the fallback only if the agent's gate fails.** Receipts 1 and 4 are measured on the agent path: use cases A-E as eval tracks and tool choice, not route or path classification. Until all five receipts are signed, keep `/api/professor/turn` and its stream as the frontend route; `/api/plux/turn` remains a candidate SSE route. At cut-over forward only after parity for session IDs, status/tool/show/text/resume/done, writes and replay. Revert forwarding if parity breaks. A Phase L merge must preserve flag-off parity and prove its own flag-on checks, not grant cut-over by itself.
 
 ## 5. Evals and release checks
 
