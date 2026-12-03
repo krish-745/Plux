@@ -18,7 +18,8 @@ def test_fit_band_offers_two_sourced_actions_without_notes(monkeypatch, goal, sk
     resources = [
         dict(common, id="reading", role="teach", source_id="reading", minutes=12),
         dict(common, id="exercises", role="practice", source_id="exercises", doc_type="pset",
-             solution_url="https://example.org/solution", minutes=15),
+             solution_url="https://example.org/solution", solution_title="Solutions", solution_licence="CC-BY-4.0",
+             minutes=15),
         dict(common, id="no-solution", role="practice", source_id="no-solution", doc_type="pset",
              solution_url=None, rank=1),
     ]
@@ -42,6 +43,8 @@ def test_fit_band_offers_two_sourced_actions_without_notes(monkeypatch, goal, sk
     ]
     assert result["outside_steps"][0]["page_range"] == [3, 5]
     assert result["outside_steps"][0]["section"] == "Chapter 2"
+    assert result["outside_steps"][1]["solution_url"] == "https://example.org/solution"
+    assert result["outside_steps"][1]["solution_licence"] == "CC-BY-4.0"
 
 
 def test_source_selection_prefers_first_modality_and_checks_timestamps(monkeypatch):

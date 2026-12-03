@@ -203,7 +203,9 @@ def _card(w, row, source, step):
     }
     if material := source.get("material"):
         card["source"].update(id=material["source_id"], licence=material["licence"])
-        card.update({key: material[key] for key in ("source_id", "page_range", "section", "segment", "solution_url")
+        card.update({key: material[key] for key in (
+            "source_id", "page_range", "section", "segment", "solution_url", "solution_title", "solution_licence",
+        )
                      if material.get(key) is not None})
     if dated := source.get("dated"):
         title = label

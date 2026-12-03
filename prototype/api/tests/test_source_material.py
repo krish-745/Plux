@@ -9,7 +9,9 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from prototype.api import notebook, professor, retrieve, source_material, tools
+from evals.plux.scripted import ScriptedModel
+from prototype.api import notebook, retrieval_port, retrieve, source_material, tools
+from prototype.api.plux import agent, router as plux_router
 from prototype.api.studio import catalog, routes
 
 CASES_PATH = Path(__file__).resolve().parents[3] / "evals" / "plux" / "source_surfaces.jsonl"
@@ -64,49 +66,32 @@ def test_scripted_plux_source_cases(case, monkeypatch):
     monkeypatch.setattr("prototype.api.retrieval_port.item_notes", lambda _: [])
     monkeypatch.setattr(retrieve, "skill_materials", lambda *_, **__: {"notes": [_note(skill, graph)]
                                                                         if goal != "GOAL_CIVIL_SERVICES" else []})
-    monkeypatch.setattr(tools.db, "cursor", lambda: nullcontext(SimpleNamespace(execute=lambda *_: None)))
-    world = SimpleNamespace(profile=lambda _: SimpleNamespace(goal_id=goal))
+    monkeypatch.setattr("prototype.api.engine.world",
+                        lambda: SimpleNamespace(student_ids={"eval"}, profile=lambda _: SimpleNamespace(goal_id=goal)))
     name = case["tool"]
-    args = {"item_id": f"fixture-{skill}"} if name == "learn_this" else (
-        {"skill_id": skill} if name == "source_passages" else {"skill_ids": [skill]}
-    )
-    tool_results = []
-
-    def complete_tools(*, messages, tools, **_):
-        assert name in {entry["function"]["name"] for entry in tools}
-        if messages and messages[-1]["role"] == "tool":
-            tool_results.append(json.loads(messages[-1]["content"]))
-            return SimpleNamespace(ok=True, text="I found the study material."), []
-        return SimpleNamespace(ok=True, text=None), [
-            dict(id="fixture", name=name, raw=json.dumps(args), arguments=args),
-        ]
-
-    monkeypatch.setattr(professor.context, "assemble", lambda *_, **__: ([], {"sections": [], "tokens": 0}))
-    monkeypatch.setattr(professor.page, "for_model", lambda *_, **__: {})
-    monkeypatch.setattr(professor, "humanize", lambda text: text)
-    for helper in ("_focus", "_facts_for", "_plan_shown"):
-        monkeypatch.setattr(professor, helper, lambda *_, **__: {})
-    turn = professor.Turn(sid="eval", session="eval", text=case["message"], thread={"id": "eval"})
-    llm = SimpleNamespace(door=SimpleNamespace(complete_tools=complete_tools), _count=lambda *_: None)
-    loop = professor.loop_events(world, turn, llm, {}, {"text": "Study material unavailable."}, [])
-    with pytest.raises(StopIteration) as finished:
-        while True:
-            next(loop)
-    response = finished.value.value
-    result, = tool_results
+    args = {"query": name, "card": f"fixture-{skill}" if name == "learn_this" else skill}
+    model = ScriptedModel([{"tool": "search_notes", "args": args}, {"text": "I found the study material."}])
+    monkeypatch.setattr(agent, "_default_model", lambda _: SimpleNamespace(next=lambda offered, _: model.next(offered)))
+    monkeypatch.setattr(agent.agent_context, "messages", lambda *_, **__: ([], {}))
+    body = plux_router.TurnBody(student_id="eval", text=case["message"])
+    events = [json.loads(row.removeprefix("data: ")) for row in plux_router.events(body)]
+    result, = [event["result"] for event in events if event["type"] == "tool"]
+    assert model.done and not events[-1]["fallback"]
+    assert "search_notes" in model.seen_tools[0] and len(model.seen_tools[0]) <= 13
     assert "error" not in result
     if name == "learn_this":
         sources = result["teaching_sources"]
         assert sources and all(row["citation"] and "text" not in row for row in sources)
         assert any(row["provenance"] == "external_by_skill" and row["url"] for row in sources)
     elif name == "source_passages":
-        row, = result["passages"]
+        row, = result["notes"]
         assert row["provenance"] == "internal" and row["citation"] and row["text"]
     else:
         assert result["status"] == "proposed"
-        block, = result["blocks"]
+        draft, = [event["data"] for event in events if event.get("kind") == "notebook_draft"]
+        block, = draft["blocks"]
         assert block["kind"] == "citation" and block["content"]["citation"]
-        assert response["actions"][0]["draft"]["blocks"] == [block]
+        assert result["citations"] == [block["content"]["citation"]]
 
 
 def test_notebook_draft_reports_missing_skills_and_returns_saveable_blocks(monkeypatch):
@@ -132,6 +117,16 @@ def test_link_only_and_untrusted_requests_cannot_create_a_notes_proposal(monkeyp
     ctx = tools.Ctx(w=None, sid="eval", untrusted=True)
     assert tools.allowed("make_notes", ctx)
     assert ctx.notebook_draft is None
+
+
+def test_free_text_tool_filters_before_truncating_grounding(monkeypatch):
+    link = {"id": "link", "text": "legacy summary", "sources": [{"kind": "resource"}]}
+    external = {"id": "ext", "provenance": "external", "status": "ship", "text": "External excerpt"}
+    internal = {"id": "note", "provenance": "internal", "status": "internal", "text": "Internal excerpt"}
+    monkeypatch.setattr(retrieval_port, "passages", lambda *_, **__: [link, external, internal])
+    assert retrieval_port.study_passages(object(), "example", 1) == [internal]
+    monkeypatch.setenv("P1_EXTERNAL_GROUNDING", "1")
+    assert retrieval_port.study_passages(object(), "example", 2) == [internal, external]
 
 
 def test_studio_prep_returns_founder_and_designer_links(monkeypatch):

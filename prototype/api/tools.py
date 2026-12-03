@@ -306,13 +306,9 @@ class _Impl:
 
     @staticmethod
     def search_notes(ctx: Ctx, query: str) -> dict:
-        from prototype.api import config, retrieval_port
+        from prototype.api import retrieval_port
 
-        ps = retrieval_port.passages(ctx.w.profile(ctx.sid), str(query)[:300], 4)
-        if not config.external_grounding_enabled():
-            ps = [p for p in ps if p.get("provenance") == "internal" or (
-                not p.get("provenance") and not any(s.get("kind") == "resource" for s in p.get("sources", ()))
-            )]
+        ps = retrieval_port.study_passages(ctx.w.profile(ctx.sid), str(query)[:300], 4)
         ctx.passages += ps
         for p in ps:
             ctx.sources += p.get("sources") or []

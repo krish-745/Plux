@@ -227,6 +227,36 @@ def item_passages(student: Any, item_id: str | None, k: int = 3, budget_tokens: 
         return []
 
 
+def skill_notes(graph: str, skill_id: str, limit: int = 6) -> list[dict]:
+    """Exact graph-scoped note lookup. A known skill with no notes stays a gap."""
+    from prototype.api import retrieve
+
+    return retrieve.skill_materials(graph, skill_id, notes=limit, resources=0, text_chars=1200)["notes"]
+
+
+def linked_item_notes(item_id: str, graphs: tuple[str, ...]) -> list[dict]:
+    return _note_rows(item_notes(item_id), list(graphs))
+
+
+def is_internal_passage(row: dict) -> bool:
+    """Recognize both the legacy retrieval shape and passage.v1 at the prompt boundary."""
+    if row.get("provenance"):
+        return row["provenance"] == "internal"
+    return not any(source.get("kind") == "resource" for source in row.get("sources") or ())
+
+
+def study_passages(student: Any, query: str, limit: int = 4) -> list[dict]:
+    """Free-text search for the agent. Apply T220 before results enter the model's context."""
+    from prototype.api import config
+
+    rows = passages(student, query, k=limit * 3)
+    internal = [row for row in rows if is_internal_passage(row)]
+    if not config.external_grounding_enabled():
+        return internal[:limit]
+    external = [row for row in rows if row.get("provenance") == "external" and row.get("status") in {"ship", "ship_nc"}]
+    return (internal + external)[:limit]
+
+
 def _note_rows(ids: list[str], graphs: list[str]) -> list[dict]:
     """kb-shaped rows for named notes the student can see (graph visible), in the order given."""
     from prototype.api import db, retrieve, sources

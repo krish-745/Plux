@@ -108,7 +108,7 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
 
     mems = ledger.memories(inp.student_id)
     tc = tools.Ctx(inp.student_id, lane, untrusted, page, mems, text=inp.text, goal=ctx.get("goal") or page.get("goal"),
-                   turn_id=out.turn_id, session=session)
+                   turn_id=out.turn_id, session=session, live_sources=ctx.get("live_sources", False))
     text = re.sub(r"^\s*/btw\s*", "", inp.text, flags=re.I)
     index = "\n".join(memory.index(mems))
     brief = None

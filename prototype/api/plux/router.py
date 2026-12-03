@@ -30,7 +30,7 @@ def _ev(type_: str, **data) -> str:
 
 def events(body: TurnBody) -> Iterator[str]:
     yield _ev("status", line="Thinking")
-    ctx = {"page": body.page, "btw": body.lane == "side", "end": body.end}
+    ctx = {"page": body.page, "btw": body.lane == "side", "end": body.end, "live_sources": True}
     if "goal" in body.page:  # null means "no goal yet": the talk lane's front door (YAP-01)
         ctx["goal"] = body.page["goal"]
     try:

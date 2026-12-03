@@ -143,6 +143,7 @@ def _skill_resources():
                         "source_id": row.get("from_source") or row["id"],
                         "doc_type": row.get("doc_type") or ref.get("kind"),
                         "rank": float(edge["w"]), "solution_url": public_url(solution.get("url")),
+                        "solution_title": solution.get("title"), "solution_licence": solution.get("licence"),
                     })
     return index
 
@@ -192,13 +193,13 @@ def _safe_passage(row):
 
 def source_passages(skill_id, graphs=GRAPHS, *, limit=6):
     """Resolve the skill first and retain the internal rows when external grounding is enabled."""
-    from prototype.api import retrieve
+    from prototype.api import retrieval_port
 
     indexed = _release_rows()[0].get(skill_id, ())
     rows = [row for row in indexed if row["provenance"] == "internal" and row["graph"] in graphs]
     query_graphs = [graph for graph in graphs if graph != "common" or not {"cs", "me", "econ"}.intersection(graphs)]
     for graph in query_graphs:
-        notes = retrieve.skill_materials(graph, skill_id, notes=limit, resources=0, text_chars=1200)["notes"]
+        notes = retrieval_port.skill_notes(graph, skill_id, limit)
         rows.extend(_internal(note, skill_id) for note in notes if note["graph"] in graphs)
     if config.external_grounding_enabled():
         rows.extend(row for row in indexed if row["provenance"] == "external" and row["graph"] in graphs)
@@ -245,7 +246,7 @@ def learn_this(item_id, graphs=GRAPHS, *, limit=8):
     if not rows:
         skills = _item_skills(qid)
         if skills:
-            direct = retrieval_port._note_rows(retrieval_port.item_notes(qid), list(graphs))
+            direct = retrieval_port.linked_item_notes(qid, graphs)
             for note in direct:
                 row = _internal(note, skills[0])
                 rows.append(_teaches(item_id, {**row, "skill_ids": skills}, derived=True))
@@ -334,5 +335,7 @@ def outside_steps(skill_id, preferred_modalities=()):
                           action=action, licence=row.get("licence") or "unknown",
                           page_range=[min(pages), max(pages)] if pages else None, section=passage.get("section"),
                           segment={"start_s": start, "end_s": end} if timed else None,
-                          solution_url=row["solution_url"] if kind == "practise" else None))
+                          solution_url=row["solution_url"] if kind == "practise" else None,
+                          solution_title=row.get("solution_title") if kind == "practise" else None,
+                          solution_licence=row.get("solution_licence") if kind == "practise" else None))
     return steps
