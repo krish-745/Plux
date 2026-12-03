@@ -137,6 +137,16 @@ def _future_where(sid, code):
     return [int(s) for s, courses in latest[1].get("semesters", {}).items() if int(s) >= current and code in courses]
 
 
+def _registered_this_semester(course_id):
+    from prototype.api.engine import world
+
+    w = world()
+    semester = _one("SELECT semester FROM kg_courses WHERE id = %s", (course_id,))["semester"]
+    return next(sid for sid in w.student_ids if
+                course_id in (w.store.profile(sid).registered_courses or []) and
+                w.store.profile(sid).current_semester == semester and _where(sid, course_id) == semester)
+
+
 def test_new_course_takes_effect_everywhere_then_reverts(client):
     from prototype.api import jobs, retrieve
     from prototype.api.engine import world
@@ -195,19 +205,28 @@ def test_move_a_course_to_another_semester(client):
 
 
 def test_remove_course_replans_students_who_had_it_and_reverts(client):
+    from prototype.api.engine import world
+
+    registered_sid = _registered_this_semester("CSX13")
+    registered_plan = copy.deepcopy(world().store.latest_plan(registered_sid)[1])
     cs = {"graph": "cs", "title": "remove course", "ops": [{"op": "remove_course", "id": "CSX13"}]}
     preview = client.post(API + "/preview", json=cs)
     assert preview.status_code == 200, preview.text
     targeted = preview.json()["planner"]["students_to_replan"]
-    assert targeted
+    assert targeted and registered_sid not in targeted
+    assert preview.json()["planner"]["kept_registered"] == [registered_sid]
     out = client.post(API + "/apply", json=cs)
     assert out.status_code == 200, out.text
     out = out.json()
     try:
+        assert out["planner"]["kept_registered"] == [registered_sid]
+        assert out["planner"]["students_to_replan"] == targeted
         assert _one("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX13'") is None
         replans = out["follow_up"].get("replans") or {}
-        assert replans
+        assert replans and registered_sid not in replans
         assert set(replans) <= set(targeted)
+        assert "CSX13" in world().store.profile(registered_sid).registered_courses
+        assert world().store.latest_plan(registered_sid)[1] == registered_plan
         remaining = [(sid, _future_where(sid, "CSX13"), replans[sid]) for sid in replans if _future_where(sid, "CSX13")]
         assert not remaining, remaining[:5]
         undo = _one("SELECT undo FROM p1_course_changes WHERE id = %s", (out["id"],))["undo"]
@@ -215,6 +234,7 @@ def test_remove_course_replans_students_who_had_it_and_reverts(client):
         replayed = client.post(API + "/replay?graph=cs")
         assert replayed.status_code == 200 and out["id"] in replayed.json()["replayed"]
         assert _one("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX13'") is None
+        assert world().store.latest_plan(registered_sid)[1] == registered_plan
     finally:
         rev = _revert(client, out["id"])
     assert _one("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX13'")
@@ -223,22 +243,30 @@ def test_remove_course_replans_students_who_had_it_and_reverts(client):
 
 
 def test_set_available_false_hides_course_and_can_be_reverted_or_restored(client):
+    from prototype.api.engine import world
+
+    registered_sid = _registered_this_semester("CSX13")
+    registered_plan = copy.deepcopy(world().store.latest_plan(registered_sid)[1])
     disabled_cs = {"graph": "cs", "title": "unavailable course", "ops": [
         {"op": "set_available", "id": "CSX13", "available": False}]}
     preview = client.post(API + "/preview", json=disabled_cs)
     assert preview.status_code == 200, preview.text
     targeted = preview.json()["planner"]["students_to_replan"]
-    assert targeted
+    assert targeted and registered_sid not in targeted
+    assert preview.json()["planner"]["kept_registered"] == [registered_sid]
     disabled = client.post(API + "/apply", json=disabled_cs)
     assert disabled.status_code == 200, disabled.text
     disabled = disabled.json()
     enabled = None
     try:
+        assert disabled["planner"]["kept_registered"] == [registered_sid]
         assert _one("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX13'") is None
         state = _one("SELECT available FROM p1_course_availability WHERE course_id = 'CSX13'")
         assert state["available"] is False
         replans = disabled["follow_up"].get("replans") or {}
-        assert replans and set(replans) <= set(targeted)
+        assert replans and registered_sid not in replans and set(replans) <= set(targeted)
+        assert "CSX13" in world().store.profile(registered_sid).registered_courses
+        assert world().store.latest_plan(registered_sid)[1] == registered_plan
         remaining = [(sid, _future_where(sid, "CSX13"), replans[sid]) for sid in replans if _future_where(sid, "CSX13")]
         assert not remaining, remaining[:5]
         snapshot = _one("SELECT snapshot FROM p1_course_availability WHERE course_id = 'CSX13'")["snapshot"]
@@ -246,12 +274,13 @@ def test_set_available_false_hides_course_and_can_be_reverted_or_restored(client
         replayed = client.post(API + "/replay?graph=cs")
         assert replayed.status_code == 200 and disabled["id"] in replayed.json()["replayed"]
         assert _one("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX13'") is None
+        assert world().store.latest_plan(registered_sid)[1] == registered_plan
 
         enable_cs = {"graph": "cs", "title": "available course", "ops": [
             {"op": "set_available", "id": "CSX13", "available": True}]}
-        enabled = client.post(API + "/apply", json=enable_cs)
-        assert enabled.status_code == 200, enabled.text
-        enabled = enabled.json()
+        enabled_response = client.post(API + "/apply", json=enable_cs)
+        assert enabled_response.status_code == 200, enabled_response.text
+        enabled = enabled_response.json()
         assert _one("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX13'")
         assert _one("SELECT available FROM p1_course_availability WHERE course_id = 'CSX13'")["available"] is True
         _revert(client, enabled["id"])
@@ -264,6 +293,8 @@ def test_set_available_false_hides_course_and_can_be_reverted_or_restored(client
         _revert(client, disabled["id"])
     assert _one("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX13'")
     assert _one("SELECT 1 AS x FROM p1_course_availability WHERE course_id = 'CSX13'") is None
+    assert any(_where(sid, "CSX13") is not None for sid in targeted)
+    assert world().store.latest_plan(registered_sid)[1] == registered_plan
 
 
 def test_reuse_an_existing_skill_with_ref(client):

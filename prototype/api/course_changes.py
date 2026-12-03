@@ -1072,11 +1072,33 @@ def _registration_updates(cs: ChangeSet, sids: list[str]) -> tuple[dict[str, lis
     return before, after
 
 
+def _kept_registered(cs: ChangeSet, sids: list[str]) -> list[str]:
+    """Keep a student's current plan when a course is removed or hidden mid-semester."""
+    affected = {op.id for op in cs.ops if isinstance(op, RemoveCourse)
+                or isinstance(op, SetAvailable) and not op.available}
+    if not affected or not sids:
+        return []
+    with db.cursor() as cur:
+        cur.execute("SELECT id, semester FROM kg_courses WHERE id = ANY(%s)", (sorted(affected),))
+        semesters = {r["id"]: r["semester"] for r in cur.fetchall()}
+    w = _world()
+    kept = []
+    for sid in sids:
+        profile = w.store.profile(sid)
+        if any(cid in affected and semesters.get(cid) == profile.current_semester
+               for cid in (profile.registered_courses or [])):
+            kept.append(sid)
+    return kept
+
+
 def preview(cs: ChangeSet) -> dict:
     cs, mapping = _fill(cs)
     out = _run(cs, commit=False, mapping=mapping)
-    sids = sorted(set(_students(out["planner"])) | set(_availability_students(cs)))
+    candidates = sorted(set(_students(out["planner"])) | set(_availability_students(cs)))
+    kept = _kept_registered(cs, candidates)
+    sids = sorted(set(candidates) - set(kept))
     out["planner"]["students_to_replan"] = sids
+    out["planner"]["kept_registered"] = kept
     out["planner"]["registered_courses_to_update"] = sorted(_registration_updates(cs, sids)[1])
     return out
 
@@ -1084,10 +1106,15 @@ def preview(cs: ChangeSet) -> dict:
 def apply(cs: ChangeSet, follow_up: bool = True) -> dict:
     cs, mapping = _fill(cs)  # the log keeps the refs, so a replay asks no model
     with _lock:
-        sids = sorted(set(_students(_run(cs, commit=False, mapping=mapping)["planner"])) | set(_availability_students(cs)))
+        candidates = sorted(set(_students(_run(cs, commit=False, mapping=mapping)["planner"])) |
+                            set(_availability_students(cs)))
+        kept = _kept_registered(cs, candidates)
+        sids = sorted(set(candidates) - set(kept))
         registrations_before, registrations_after = _registration_updates(cs, sids)
         out = _run(cs, commit=True, mapping=mapping, targeted_students=sids,
                    registrations_before=registrations_before, registrations_after=registrations_after)
+        out["planner"]["students_to_replan"] = sids
+        out["planner"]["kept_registered"] = kept
         out["planner"]["registered_courses_to_update"] = sorted(registrations_after)
         if follow_up:
             out["follow_up"] = _safe_after(cs.graph, out["planner"]["reload"], sids,

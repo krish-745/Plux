@@ -12,13 +12,14 @@ Today a new course, new course material or a change to course data can get in tw
 | **Offline**: edit `kg/<folder>/courses/*.json`, then `kg/build.py --load --reset --export-seed` | Reviewed in git; it is the seed that ships | Slow. `--reset` **throws away every admin edit** made in the running system. |
 | **Runtime admin edit** (`admin_edit.py`) | Takes effect at once and re-plans students | Covers 4 kinds only: course name and credits, question text and key. It can't add a course, topic, skill, prerequisite or material, and nothing re-embeds the search vectors until a restart. |
 
-## The three admin flows
+## The admin flows
 
 | The admin wants to | What happens |
 |---|---|
 | **Add a new course** | Write the change set (`add_course` with its topics and skills), or paste the syllabus and let the model **draft** it. An idea the graph already has is reused with `{"ref": id}`, not copied. Checks, preview, apply. The planner reloads, and every student of its programmes who hasn't reached its semester is re-planned, so the course shows up in their plans. Its rows are embedded by a background job. |
 | **Edit a course** | `rename`, `set_course` (credits, type, programmes), `add_topic`, `add_skill`, `add_ref`, `add_requires` / `remove_requires`. Students who plan it, or who completed or registered it, are re-planned. |
 | **Move a course to another semester** | `set_course` with `semester`. Prerequisites are re-checked **both ways**: what the course needs must be taught by then, and every course that needs it (a skill or a whole topic of it) must come later. Then the same re-plan. |
+| **Remove a course or mark it unavailable** | `remove_course` removes it; `set_available` hides it while keeping a snapshot for restore. Students registered in it for the current semester keep their existing course and plan. Other affected students are re-planned. Preview and apply list those kept students under `planner.kept_registered` and the re-plan targets under `planner.students_to_replan`; revert restores the course and re-plans the others. |
 
 ## What came from where
 
@@ -103,8 +104,8 @@ change set ──► checks (code) ──► preview (dry run) ──► apply �
 | `add_ref` | `parent_id`, `ref` (or legacy `topic_id`, `skill`) | Reuse an existing skill under a topic or topic under a course (`part_of`), not copied. Inside `add_course` or `add_topic`, use `{"ref": "id"}` in `topics` or `skills`. |
 | `rename` | `id`, `name` | A course, topic or skill |
 | `set_course` | `id`, any of `credits`, `semester`, `course_type`, `programmes` | A new semester re-checks prerequisites both ways, topic-level ones included |
-| `remove_course` | `id` | Removes the course node and its planner row; revert restores its catalogue links and planner data |
-| `set_available` | `id`, `available` | Hides or restores a course while preserving its catalogue snapshot; only students whose plan held it are re-planned |
+| `remove_course` | `id` | Removes the course node and its planner row; students registered for it in the current semester keep their course and plan, while other affected students are re-planned. Revert restores the catalogue links and planner data. |
+| `set_available` | `id`, `available` | Hides or restores a course while preserving its catalogue snapshot; current-semester registrants keep their course and plan, and other affected students are re-planned. |
 | `add_requires` / `remove_requires` | `skill`, `requires` | `requires` may be a skill or a topic (a topic means all its skills) |
 | `add_material` | `course_id`, `title`, `text` | Cleaned (emails and roll numbers), cut at headings into chunks of up to 600 words, then tagged to **that course's** skills by code: does the chunk name the skill or one of its aliases? Each chunk becomes a `kg_notes` row with `covers` edges. |
 
@@ -116,8 +117,9 @@ graph or in `common`, and a topic never goes inside a topic.
 
 A new topic sent **without `skills`** is mapped to existing skills before the change is checked (`course_map.py`).
 Linked skills are applied automatically; a topic that fits nothing is saved in `p1_unmapped_topics` with its reason and
-`review_state=pending`. The lab can mark it reviewed, and replay preserves both the reason and review state. A course
-with no topics is still accepted with an explicit warning that it has nothing to teach yet.
+`review_state=pending`. The lab can mark it reviewed, and replay preserves both the reason and review state; reverting
+the originating change removes the unmapped row. A course with no topics is still accepted with an explicit warning
+that it has nothing to teach yet.
 
 1. The 30 skills nearest to "course name: topic name" by embedding, from the graph and `common`.
 2. A topic whose best cosine is under 0.45 stops here.

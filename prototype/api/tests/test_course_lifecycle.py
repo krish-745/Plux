@@ -109,3 +109,24 @@ def test_reset_replays_course_change_before_regenerating_plans(client):
     finally:
         _revert(client, out["id"])
     assert not _rows("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX90'")
+
+
+def test_a_reply_that_started_before_a_course_change_finishes_and_says_so(client, monkeypatch):
+    """R8 (R-379): the reply is not dropped; it carries course_data_changed, and a quiet turn does not."""
+    from prototype.api import course_changes, main, professor
+
+    sid = sorted(main.world().student_ids)[0]
+
+    def edit_during_reply(*a, **k):
+        course_changes.reload_planner()  # what apply does after a course change
+        return {"text": "done", "kind": "words"}
+
+    monkeypatch.setattr(professor, "turn", edit_during_reply)
+    body = {"student_id": sid, "text": "hello", "session_id": "s-r8"}
+    r = client.post("/api/professor/turn", json=body)
+    assert r.status_code == 200, r.text
+    assert r.json()["text"] == "done" and r.json()["course_data_changed"] is True
+
+    monkeypatch.setattr(professor, "turn", lambda *a, **k: {"text": "quiet", "kind": "words"})
+    r = client.post("/api/professor/turn", json=body)
+    assert r.status_code == 200 and "course_data_changed" not in r.json()

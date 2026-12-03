@@ -116,7 +116,8 @@ function show(out, applied) {
        `${s.vectors_to_embed || 0} vectors are re-embedded by a background job.</p>`;
   h += `<h2>Planner</h2><p>${p.reload ? "The planner reloads the catalogue." : "The planner is not affected."} ` +
        `${(p.moved || []).map((m) => `${esc(m.course)} moves from semester ${m.from} to ${m.to}; its prerequisites were re-checked both ways. `).join("")}` +
-       `${(p.students_to_replan || []).length ? `Students re-planned: ${p.students_to_replan.map(esc).join(", ")}.` : "No student plans these courses yet."}</p>`;
+       `${(p.students_to_replan || []).length ? `Students re-planned: ${p.students_to_replan.map(esc).join(", ")}.` : "No student plans need re-planning."}` +
+       `${(p.kept_registered || []).length ? ` Kept registered this semester: ${p.kept_registered.map(esc).join(", ")}.` : ""}</p>`;
   if (out.material && out.material.length) {
     h += "<h2>Material, cut and tagged</h2><table><tr><th>Note</th><th>Words</th><th>Skills</th></tr>" +
       out.material.map((m) => `<tr><td>${esc(m.title)}<br><small>${esc(m.note_id)}</small></td><td>${m.words}</td><td>` +
