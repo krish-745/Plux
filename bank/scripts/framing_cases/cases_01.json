@@ -2,7 +2,7 @@
   {
     "id": "fr_designer_01_1",
     "title": "Passing the lab bench",
-    "situation": "Students hand an experiment between afternoon and evening lab shifts. The next group has to reconstruct what happened from benches, notebooks, and a shared log.",
+    "situation": "Students share benches across afternoon and evening lab shifts. They describe recent experiments that continued after a shift change.",
     "skill_ids": ["des_problem_statements", "des_how_might_we_questions", "des_assumption_mapping", "des_synthesis_and_affinity_mapping"],
     "goal_ids": ["goal_designer"],
     "notes": [
@@ -25,7 +25,7 @@
   },
   {
     "id": "fr_designer_01_2",
-    "title": "The last bus across campus",
+    "title": "Buses before class",
     "situation": "Commuter students arrive from several bus routes for early classes. They describe what happens when a route changes or a connection runs late.",
     "skill_ids": ["des_problem_statements", "des_how_might_we_questions", "des_assumption_mapping", "des_synthesis_and_affinity_mapping"],
     "goal_ids": ["goal_designer"],
