@@ -110,6 +110,12 @@ def _flag(name: str, default: str = "") -> bool:
     return os.environ.get(name, default).strip().lower() in ("1", "true", "yes", "on")
 
 
+def continuity_enabled() -> bool:
+    """T155, phase L (D022): memory horizons, consented follow-ups, the weekly arc. Off unless CONTINUITY_L is set.
+    Read on every call, so a test or an operator can flip it without a restart."""
+    return _flag("CONTINUITY_L")
+
+
 @dataclass(frozen=True)
 class DoorSettings:
     llm_model: str

@@ -113,7 +113,8 @@ P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags",
              "p1_spoken", "p1_voice_pending",  # Part 5
              "p1_degraded",  # 6.4 audit leaks: silent fallbacks, counted
              "p1_feed", "p1_request_perf", "p1_sim_scenarios",  # T153: live feed, request timings, time machine
-             "p1_rapid_fire", "p1_rapid_fire_done")  # T153: engine2's rapid-fire check (made on first use)
+             "p1_rapid_fire", "p1_rapid_fire_done",
+             "p1_followups", "p1_weekly_arc")  # T155 (phase L): follow-ups and the weekly arc  # T153: engine2's rapid-fire check (made on first use)
 # T153 (DECISIONS Reset-1): the rest of the reset. Every p1_/p2_ table sits in exactly one of these groups or in
 # P1_TABLES; tests/test_reset_all.py fails on a new table nobody placed.
 ADMIN_TABLES = ("p1_admin_edits", "p1_retired_questions", "p1_edit_queue")  # emptied by reset.py once undone in kg_*
@@ -177,6 +178,9 @@ def migrate() -> None:
         from prototype.api import memory_store, vectors  # memory version 2 (Part 3, memory-architecture-v2)
 
         conn.execute(memory_store.SCHEMA)
+        from prototype.api import continuity  # T155: its tables and the memory horizon column (used only behind CONTINUITY_L)
+
+        conn.execute(continuity.SCHEMA)
         from prototype.api import nudges, planlog, proposals, tools  # Part 4
 
         for mod in (proposals, planlog, nudges, tools):

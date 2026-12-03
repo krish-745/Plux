@@ -27,6 +27,7 @@ from psycopg.types.json import Jsonb
 
 from prototype.api import db
 from prototype.api import memory as mem
+from prototype.api.config import continuity_enabled
 
 log = logging.getLogger("funda.memory")
 
@@ -150,11 +151,18 @@ def set_paused(sid: str, on: bool) -> None:
             _refresh_frozen(cur, sid)
 
 
-def rows(sid: str, statuses: tuple[str, ...] = ("active",)) -> list[dict]:
+def rows(sid: str, statuses: tuple[str, ...] = ("active",), raw: bool = False) -> list[dict]:
+    """With CONTINUITY_L on, an active row past its horizon is left out (T155), unless raw: the gate and tidy must
+    still see it, to supersede or expire it."""
     with db.cursor() as cur:
         cur.execute(f"SELECT {ROW} FROM p1_memory WHERE student_id=%s AND status = ANY(%s) AND name IS NOT NULL "
                     "ORDER BY id", (sid, list(statuses)))
-        return [dict(r) for r in cur.fetchall()]
+        out = [dict(r) for r in cur.fetchall()]
+    if not raw and statuses == ("active",) and continuity_enabled():
+        from prototype.api import continuity
+
+        out = continuity.filter_alive(sid, out)
+    return out
 
 
 def get(sid: str, memory_id: int) -> dict | None:
@@ -187,6 +195,11 @@ def save(sid: str, cand: dict, *, origin: str = "stated", actor: str = "student"
     """Run the gate and write. Returns (row, None) with row['action'] in add | update | proposed, or (None, why)."""
     if paused(sid):
         return None, "memory is paused on your You page"
+    if continuity_enabled():  # T155: an in-turn memory is never stored; an unknown horizon is refused
+        from prototype.api import continuity
+
+        if (no := continuity.before_save(cand)) is not None:
+            return None, no
     clean, why = mem.check(cand.get("type", ""), cand.get("name", ""), cand.get("description", ""),
                            cand.get("body", ""))
     if clean is None:
@@ -198,7 +211,7 @@ def save(sid: str, cand: dict, *, origin: str = "stated", actor: str = "student"
                     (sid, tomb(clean["name"]), clean["name"]))
         if cur.fetchone():
             return None, "you asked me to forget that, so I won't learn it again"
-    live = rows(sid)
+    live = rows(sid, raw=True)
     status = "proposed" if (untrusted or pasted) else "active"
     target = next((r for r in live if r["name"] == clean["name"]), None) or \
         next((r for r in live if mem.same_memory(clean, r)), None)
@@ -264,6 +277,10 @@ def save(sid: str, cand: dict, *, origin: str = "stated", actor: str = "student"
             _log(cur, sid, row["id"], op, actor, _snap(target), _snap(row), thread_id, turn_id)
             _queue_embed(cur, sid)
     row["action"] = "proposed" if status == "proposed" else ("update" if target is not None else "add")
+    if continuity_enabled():
+        from prototype.api import continuity
+
+        continuity.stamp(row, cand, _expires(cand), day)
     return row, None
 
 
@@ -581,7 +598,11 @@ def tidy(sid: str) -> dict:
     description duplicates. Code only."""
     today = _clock(sid)
     out = {"expired": 0, "archived": 0, "merged": 0}
-    for r in rows(sid):
+    if continuity_enabled():  # T155: rows past their horizon, including a session memory whose chat has closed
+        from prototype.api import continuity
+
+        out["expired"] += continuity.sweep(sid)
+    for r in rows(sid, raw=True):
         if r["expires_day"] is not None and r["expires_day"] < today:
             _set_status(sid, r["id"], "expired", "code")
             out["expired"] += 1

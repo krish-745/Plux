@@ -117,7 +117,7 @@ def _rebuild(cur, sid: str, threads_hit: set[str]) -> None:
 
 
 def forget(sid: str, memory_id: int) -> bool:
-    from prototype.api import memory_store, vectors
+    from prototype.api import continuity, memory_store, vectors
 
     with db.cursor() as cur:
         with cur.connection.transaction():
@@ -142,6 +142,7 @@ def forget(sid: str, memory_id: int) -> bool:
                 cur.execute("INSERT INTO p1_memory_tombstones (student_id, name) VALUES (%s,%s) "
                             "ON CONFLICT DO NOTHING", (sid, tomb(name)))
             _rebuild(cur, sid, _scrub(cur, sid, turns, words))
+            continuity.purge(cur, sid, memory_ids=ids, words=words)  # T155: check-ins, their nudges, weekly arcs
             memory_store._refresh_frozen(cur, sid)
             vectors.forget(cur, sid, ids)
     _sqlite(sid)
@@ -151,7 +152,7 @@ def forget(sid: str, memory_id: int) -> bool:
 def forget_all(sid: str) -> int:
     """'Forget everything' on You: every memory (as above), every session note and summary, open threads closed
     without a note, and any off-the-record chat still in memory."""
-    from prototype.api import memory_store, offrecord, threads, vectors
+    from prototype.api import continuity, memory_store, offrecord, threads, vectors
 
     with db.cursor() as cur:
         with cur.connection.transaction():
@@ -166,6 +167,7 @@ def forget_all(sid: str) -> int:
                     cur.execute("INSERT INTO p1_memory_tombstones (student_id, name) VALUES (%s,%s) "
                                 "ON CONFLICT DO NOTHING", (sid, tomb(r["name"])))
             _scrub(cur, sid, [r["source_turn_id"] for r in rows if r["source_turn_id"]], words)
+            continuity.purge(cur, sid, everything=True)
             cur.execute("DELETE FROM p1_session_notes WHERE student_id=%s", (sid,))
             cur.execute("UPDATE p1_threads SET summary='', summary_upto=0, frozen=NULL WHERE student_id=%s", (sid,))
             vectors.forget(cur, sid, None)

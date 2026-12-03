@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS p1_nudges (
   id         bigserial PRIMARY KEY,
   student_id text NOT NULL,
   thread_id  text,                 -- the dock session it belongs to
-  moment     text NOT NULL,        -- session_start | evidence | plan_change | checkpoint
+  moment     text NOT NULL,        -- session_start | evidence | plan_change | checkpoint | followup (T155)
   cause      jsonb NOT NULL,
   text       text NOT NULL,
   source     text NOT NULL DEFAULT 'template',
@@ -80,7 +80,12 @@ def _raise(sid: str, moment: str, cause: dict, text: str, thread_id: str | None 
 def session_start(sid: str, thread: dict) -> dict | None:
     """A new dock thread opened: if a note from an earlier session exists, offer to pick up there."""
     from prototype.api import threads
+    from prototype.api.config import continuity_enabled
 
+    if continuity_enabled():  # T155 (phase L): a check-in the student agreed to, on its day
+        from prototype.api import continuity
+
+        continuity.fire_due(sid, thread["id"])
     notes = threads.last_session_notes(sid, "dock", None, 1)
     if not notes:
         return None
