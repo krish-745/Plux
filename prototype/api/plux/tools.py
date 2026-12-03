@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from functools import cached_property
 from typing import Any
 
 from prototype.api import memory  # the base's memory rules (N2): types, the gate
@@ -144,6 +145,16 @@ class Ctx:
     cites: list[str] = field(default_factory=list)
     rehearsed: list[str] = field(default_factory=list)  # G-7: goals costed this turn, recorded once it commits
 
+    @cached_property
+    def note_query_vector(self) -> tuple[str, str] | bool:
+        from prototype.api import degraded, retrieve
+
+        try:
+            return retrieve._kb.question_vector(self.text) or False
+        except Exception as exc:  # preserve word search when the query vector is unavailable
+            degraded.note("retrieval", f"kb_error:{type(exc).__name__}")
+            return False
+
 
 def run(name: str, args: dict, c: Ctx) -> dict:
     if name == "remember" and c.lane == "offrecord":  # 04c §2: always refused off the record, whatever the args
@@ -204,7 +215,22 @@ def _start_check(a: dict, c: Ctx) -> dict:
 
 
 def _search_notes(a: dict, c: Ctx) -> dict:
-    notes = kgdata.search_notes(a["query"], a["card"])
+    from prototype.api import engine, retrieval_port
+
+    try:
+        profile = engine.world().profile(c.student_id)
+    except KeyError:
+        return {"notes": [], "untrusted": True}
+
+    query = a["query"]
+    off_record = c.lane == "offrecord"
+    qvec = c.note_query_vector if query == c.text and not off_record else False
+    passages = retrieval_port.passages(profile, query, k=3, qvec=qvec, off_record=off_record)
+    notes = [
+        {"id": p["id"], "title": next((s["label"] for s in p.get("sources", []) if s.get("label")), p["id"]),
+         "text": p["text"][:600]}
+        for p in passages
+    ]
     c.cites += [n["id"] for n in notes]
     return {"notes": notes, "untrusted": True}
 

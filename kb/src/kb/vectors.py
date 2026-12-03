@@ -266,9 +266,17 @@ def ensure(conn, embed: Embed | None = None, model: str | None = None, stop: Cal
             "parts_embedded": parts_embedded}
 
 
+def embed_timeout_ms() -> int:
+    """F3 (docs/backend/DECISIONS.md) sets the same embedding budget for graph search and memory."""
+    try:
+        return max(50, int(os.environ.get("EMBED_TIMEOUT_MS", "")))
+    except ValueError:
+        return 2500
+
+
 def query_timeout() -> float:
-    """Seconds a student's question may wait for its embedding (EMBED_TIMEOUT_MS, default 1200, as memory); past it, word match."""
-    return max(50, int(os.environ.get("EMBED_TIMEOUT_MS") or 1200)) / 1000.0
+    """Seconds a student's question may wait for its embedding before falling back to word match."""
+    return embed_timeout_ms() / 1000.0
 
 
 def ensure_background(connect: Callable, embed: Embed | None = None, model: str | None = None) -> threading.Thread:

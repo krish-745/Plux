@@ -67,3 +67,37 @@ def test_kb_without_a_short_wait_times_out_to_word_match(monkeypatch):
 def test_vectors_off_means_no_wait(monkeypatch):
     t = _turn()
     assert t.qfut is None and P.memory_qvec(t) is None
+
+
+def test_retrieval_embeds_once_when_memory_did_not_start_a_vector(monkeypatch):
+    t = _turn()
+    qv = ("demo@3", "[0.1,0.2,0.3]")
+    calls = []
+
+    def embed(text):
+        calls.append(text)
+        return qv
+
+    monkeypatch.setattr(P.retrieve._kb, "question_vector", embed)
+    assert P.turn_graph_qv(t, "a different query") is False
+    assert P.turn_graph_qv(t, t.text) == qv
+    assert P.turn_search_vector(t) == qv
+    assert calls == [t.text]
+
+
+def test_retrieval_keeps_word_matching_after_the_turn_embedding_fails(monkeypatch):
+    t = _turn()
+    t.qfut = concurrent.futures.Future()
+    t.qfut.set_exception(RuntimeError("provider down"))
+
+    calls = []
+
+    def unexpected_retry(text):
+        calls.append(text)
+        raise AssertionError("retrieval must not retry embedding")
+
+    monkeypatch.setattr(P.retrieve._kb, "question_vector", unexpected_retry)
+    assert P.memory_qvec(t) is None
+    assert P.turn_graph_qv(t, t.text) is False
+    assert P.turn_search_vector(t) is False
+    assert calls == []

@@ -22,8 +22,8 @@ costs more than a miss, and a course question answered "no notes" costs half a m
   is the middle of that gap. A floor inside a clean gap is the one least likely to move with new rows;
 - sweep: when they overlap, the floor is the middle of the best block of the objective (the note floor with links
   off, then the link floor with that note floor). A sweep over 38 rows can reward a floor for reordering one row
-  (a higher floor drops a weak note ahead of the gold one), which is why the margin goes first. It needs EMBEDDING_MODEL and the vectors seed loaded: one embedding call
-per query (68 in all, cached by kb after the first run in a process).
+  (a higher floor drops a weak note ahead of the gold one), which is why the margin goes first. It needs EMBEDDING_MODEL
+  and the vectors seed loaded: one query embedding per row (146 by default).
 
 The rows are few and the on-topic ones are drafts, so the floors are a measured start, not a final number: rerun when
 gold rows are added or the model changes. Results: evals/out/retrieval_port.json.
@@ -47,13 +47,10 @@ GOLD = ROOT / "kb" / "src" / "kb" / "eval" / "retrieval_gold_extra.jsonl"
 OFF = HERE / "offtopic.jsonl"
 GOLDS = (GOLD, HERE / "gold_v2.jsonl")
 OFFS = (OFF, HERE / "offtopic_v2.jsonl")
-# Measured 2026-11-30 at the shipped floors (0.43 / 0.59) on the default set: 86 on-topic, 60 off-topic. The one leak
-# is o45 (a live Bitcoin price, answered with the blockchain notes), kept until a reviewer says whether it is off topic.
-# Met twice, raise once (evals/README.md).
-BARS = {"hits_at_3": 69, "in_pool": 80, "leaks_max": 1}
+BARS = {"hits_at_3": 69, "in_pool": 80, "leaks_max": 1}  # 2026-11-30 baseline
+T120_BARS = {**BARS, "hits_at_3": 72, "leaks_max": 0}  # PLAN B-2b.2 and B-2b.5
 KS = (2, 3, 4, 5)
 OUT = ROOT / "evals" / "out" / "retrieval_port.json"
-POOL_K = 15  # what the port asks kb for at k=5: max(10, 3 * k)
 TOP = 3
 NOTE_GRID = [round(0.20 + 0.01 * i, 2) for i in range(36)]  # 0.20 .. 0.55
 LINK_GRID = [round(0.30 + 0.01 * i, 2) for i in range(41)]  # 0.30 .. 0.70
@@ -66,17 +63,17 @@ def _rows(path: Path) -> list[dict]:
 
 
 def candidates(graph: str, query: str) -> tuple[list[dict], str | None]:
-    """kb's candidates in kb's order, each with its kind and cosine, and the model key (None: no vectors)."""
+    """kb's candidates in kb's order and the query vector's model key, even if no candidates are returned."""
     from prototype.api import retrieval_port, retrieve
 
-    rows = retrieve._kb.passages([graph], query, k=POOL_K)
-    got = retrieval_port._cosines([r["id"] for r in rows], query)
-    if got is None:
-        return [{"id": r["id"], "note": r["kind"] == "note", "cos": None, "pages": r.get("pages") or []}
-                for r in rows], None
-    cos, model = got
+    qv = retrieve._kb.question_vector(query)
+    if qv is None:
+        return [], None
+    grounded = retrieval_port._ground_candidates([graph], query, 5, qv)
+    rows = grounded.passages
+    cos = retrieval_port._cosines([r["id"] for r in rows], grounded.query_vector)[0] if rows else {}
     return [{"id": r["id"], "note": r["kind"] == "note", "cos": round(cos.get(r["id"], 0.0), 4),
-             "pages": [int(p) for p in (r.get("pages") or [])]} for r in rows], model
+             "pages": [int(p) for p in (r.get("pages") or [])]} for r in rows], qv[0]
 
 
 def pick(cands: list[dict], note_floor: float, link_floor: float, top: int = TOP) -> list[str]:
@@ -224,6 +221,13 @@ def shipped(pos: list[dict], neg: list[dict], floors: tuple[float, float]) -> di
             "multi_all": multi_all(pos, nf, lf)}
 
 
+def print_slices(result: dict) -> None:
+    """Print hit and leak denominators at the report's evaluation floors."""
+    programmes = ", ".join(f"{graph} {hits}" for graph, hits in result["by_graph"].items())
+    print(f"programme_hits_at_3: {programmes}")
+    print(f"off_topic_leaks: {len(result['leaks'])}/{result['off_topic']}")
+
+
 def multi_all(pos: list[dict], nf: float, lf: float) -> str:
     """Rows tagged `multi` need every listed note (each answers half the question); a hit needs only one."""
     rows = [r for r in pos if "multi" in (r.get("tags") or [])]
@@ -295,19 +299,26 @@ def main(argv: list[str] | None = None) -> int:
 
     from prototype.api import retrieval_port
 
-    pos, neg, model = [], [], None
+    pos, neg, model, missing = [], [], None, []
     for r in (r for f in golds for r in _rows(f)):
         cands, m = candidates(r["graph"], r["query"])
         model = model or m
+        if m is None:
+            missing.append(r["id"])
         pos.append({"id": r["id"], "graph": r["graph"], "query": r["query"], "expect": (r.get("notes") or []) + (r.get("resources") or []),
                     "tags": r.get("tags") or [], "pages": r.get("pages") or [], "review": r.get("review") or "draft",
                     "cands": cands})
     for r in (r for f in offs for r in _rows(f)):
         cands, m = candidates(r["graph"], r["query"])
         model = model or m
+        if m is None:
+            missing.append(r["id"])
         neg.append({"id": r["id"], "graph": r["graph"], "query": r["query"], "cands": cands})
     if model is None:
         print("no vectors (EMBEDDING_MODEL unset or the vectors seed not loaded): nothing to calibrate", file=sys.stderr)
+        return 2
+    if missing:
+        print(f"no query vector for {len(missing)} rows: {', '.join(missing)}", file=sys.stderr)
         return 2
 
     chosen = choose(pos, neg)
@@ -330,13 +341,14 @@ def main(argv: list[str] | None = None) -> int:
         if any(r["review"] == "checked" for r in pos) else None,
         "shipped": shipped(pos, neg, current) if current else None,
     }
-    report["bars"] = bars(report["shipped"]) if default_set and report["shipped"] else None
+    report["bars"] = bars(report["shipped"], T120_BARS) if default_set and report["shipped"] else None
     trace(report, pos, neg, current)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({**report, "rows": {"on": pos, "off": neg}}, indent=1), encoding="utf-8")
     for k in ("model", "on_topic", "off_topic", "in_pool", "no_floor", "current", "chosen", "hits_at_k", "pages_right",
               "by_graph", "by_tag", "misses", "leaks", "review", "shipped", "bars"):
         print(f"{k}: {report[k]}")
+    print_slices(report["shipped"] or report)
 
     if args.write and chosen["leaks"]:
         print(f"not writing: the chosen floors leak on {report['leaks']}. Fix or review those rows first.",
