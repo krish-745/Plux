@@ -49,7 +49,8 @@ PREFIX = {  # (query, document) prefixes each model was trained with
 K = mem.MAX_BODIES  # the prompt takes at most 3 bodies (memory.py)
 FLOORS = [round(0.10 + 0.05 * i, 2) for i in range(15)]  # 0.10 .. 0.80
 DUP_COS = [round(0.70 + 0.02 * i, 2) for i in range(15)]  # 0.70 .. 0.98
-TARGETS = ("paraphrase", "hinglish")
+TARGETS = ("paraphrase", "hinglish")  # the switch-on rule (§9) is scored on these two, unchanged
+TARGETS_ALL = TARGETS + ("hindi",)  # reported next to it: the same, plus fully-Hindi messages (B-2d.2e)
 
 
 def memory_text(m: tuple) -> str:  # vectors.memory_text, on a case tuple
@@ -149,8 +150,13 @@ def score(picks: dict[int, list[str]], only: set[int] | None = None) -> dict:
     return {c: {k: round(statistics.mean(v), 3) for k, v in d.items() if v} for c, d in by.items()}
 
 
-def target_recall(s: dict) -> float:
-    return round(statistics.mean(s[c]["recall"] for c in TARGETS), 3)
+def target_recall(s: dict, targets: tuple = TARGETS) -> float:
+    return round(statistics.mean(s[c]["recall"] for c in targets if c in s), 3)
+
+
+def with_all(s: dict) -> dict:
+    """The score dict as the report shows it: the rule's target recall, and the one that adds the hindi row."""
+    return {"by_category": s, "target_recall": target_recall(s), "target_recall_all": target_recall(s, TARGETS_ALL)}
 
 
 def dup_sweep(emb) -> list[dict]:
@@ -201,7 +207,7 @@ def heldout(picks_by_floor: dict[float, dict[int, list[str]]], base_picks: dict[
         floors.append(fl)
         pooled.update({i: picks_by_floor[fl][i] for i in test})
     s = score(pooled)
-    return {"floors": floors, "by_category": s, "target_recall": target_recall(s)}
+    return {"floors": floors, **with_all(s)}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -218,7 +224,7 @@ def main(argv: list[str] | None = None) -> int:
         name = "words" if cfg == "simple" else "words_english"  # 'simple' was today's; 'english' adds stemming
         word_picks[name] = {i: pick(ranks[(p, i)], {}, "words", 0) for i, (p, *_) in enumerate(PROBES)}
         s = score(word_picks[name])
-        res["methods"][name] = {"by_category": s, "target_recall": target_recall(s)}
+        res["methods"][name] = with_all(s)
     base = res["methods"]["words"]
     names = ["door"] if a.door else [m for m in a.models.split(",") if m]
     for name in names:
@@ -246,7 +252,7 @@ def main(argv: list[str] | None = None) -> int:
                          for i, (p, *_) in enumerate(PROBES)}
                 picks_by.setdefault(meth, {})[floor] = picks
                 s = score(picks)
-                row[meth] = {"by_category": s, "target_recall": target_recall(s)}
+                row[meth] = with_all(s)
             sweep.append(row)
 
         best = {}
@@ -259,12 +265,13 @@ def main(argv: list[str] | None = None) -> int:
                                "dups": dups, "dup_cosines": dup_cos}
         print(f"{name}: " + ", ".join(f"{m} floor {b['floor']} target {b['target_recall']} "
                                       f"(held-out {b['heldout']['target_recall']}) "
+                                      f"with hindi {b['target_recall_all']} (held-out {b['heldout']['target_recall_all']}) "
                                       f"words {b['by_category']['words']['recall']} "
                                       f"offtopic pulled {b['by_category']['offtopic']['pulled']} "
                                       f"pass {b['passes_rule']}" for m, b in best.items()))
         print(f"{name}: dup cosines (8 dup, then 8 not) {dup_cos}")
     for m, s in res["methods"].items():
-        print(f"{m}: target {s['target_recall']} " + json.dumps(s["by_category"]))
+        print(f"{m}: target {s['target_recall']} with hindi {s['target_recall_all']} " + json.dumps(s["by_category"]))
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(res, indent=2), encoding="utf-8")
     return 0
