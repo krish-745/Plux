@@ -28,3 +28,5 @@ updated: 2026-12-03
 **Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
 
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/1.19-studio-assets`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+3 Dec: built on wbs/1.19-studio-assets 11bec7dd: 30 planted screens, 10 AX scenarios, 20 founder cases, 10/10 customer chains, 57/57 scripts with skill ids and gold rubrics; 115 tests pass. People review via bank/scripts/REVIEW.md; cap decision waits.
