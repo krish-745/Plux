@@ -40,7 +40,13 @@
       "success": "Saved.",
       "failure": "Could not save.",
       "handoff": ""
-    }
+    },
+    "skill_ids": [
+      "des_tool_and_capability_descriptions",
+      "des_confirm_and_undo",
+      "des_failure_and_hand_off",
+      "des_showing_uncertainty"
+    ]
   },
   {
     "id": "ax_02",
@@ -83,7 +89,13 @@
       "success": "Restored.",
       "failure": "Could not restore.",
       "handoff": "Ask the author."
-    }
+    },
+    "skill_ids": [
+      "des_tool_and_capability_descriptions",
+      "des_confirm_and_undo",
+      "des_failure_and_hand_off",
+      "des_showing_uncertainty"
+    ]
   },
   {
     "id": "ax_03",
@@ -126,7 +138,13 @@
       "success": "Held.",
       "failure": "Could not hold.",
       "handoff": "Ask support."
-    }
+    },
+    "skill_ids": [
+      "des_tool_and_capability_descriptions",
+      "des_confirm_and_undo",
+      "des_failure_and_hand_off",
+      "des_showing_uncertainty"
+    ]
   },
   {
     "id": "ax_04",
@@ -169,7 +187,13 @@
       "success": "Edited.",
       "failure": "Could not edit.",
       "handoff": ""
-    }
+    },
+    "skill_ids": [
+      "des_tool_and_capability_descriptions",
+      "des_confirm_and_undo",
+      "des_failure_and_hand_off",
+      "des_showing_uncertainty"
+    ]
   },
   {
     "id": "ax_05",
@@ -212,6 +236,12 @@
       "success": "Opened.",
       "failure": "Could not open.",
       "handoff": "Ask an administrator."
-    }
+    },
+    "skill_ids": [
+      "des_tool_and_capability_descriptions",
+      "des_confirm_and_undo",
+      "des_failure_and_hand_off",
+      "des_showing_uncertainty"
+    ]
   }
 ]

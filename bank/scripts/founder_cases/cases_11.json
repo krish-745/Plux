@@ -16,7 +16,10 @@
         "At $14,000 monthly costs, seven weeks leaves little room for a four-week build plus an uncertain renewal process."
       ]
     },
-    "outcome": "The buyer signed the $30,000 renewal in week three with payment due in 30 days; the team preserved the $9,000 and scheduled the feature only after the payment cleared."
+    "outcome": "The buyer signed the $30,000 renewal in week three with payment due in 30 days; the team preserved the $9,000 and scheduled the feature only after the payment cleared.",
+    "skill_ids": [
+      "fnd_burn_rate_and_runway"
+    ]
   },
   {
     "id": "case_12",
@@ -35,7 +38,10 @@
         "The rival's 25% price gap is larger than the offered 10% discount, so a long renewal without a total-cost comparison may not address the stated objection."
       ]
     },
-    "outcome": "The assessment valued migration labor at $7,200 and found first-year savings of $5,400 before disruption costs; the agency renewed for one year at list price and removed 11 unused dashboards."
+    "outcome": "The assessment valued migration labor at $7,200 and found first-year savings of $5,400 before disruption costs; the agency renewed for one year at list price and removed 11 unused dashboards.",
+    "skill_ids": [
+      "fnd_problem_solution_fit"
+    ]
   },
   {
     "id": "case_13",
@@ -54,7 +60,10 @@
         "The founder has already spent 18 hours and has two other pilots awaiting support, so another uncommitted month has a measurable opportunity cost."
       ]
     },
-    "outcome": "The department head introduced the budget owner, who confirmed a decision date in 12 days and a paid 20-seat starting scope; the founder stopped custom report work until that review."
+    "outcome": "The department head introduced the budget owner, who confirmed a decision date in 12 days and a paid 20-seat starting scope; the founder stopped custom report work until that review.",
+    "skill_ids": [
+      "fnd_follow_ups"
+    ]
   },
   {
     "id": "case_14",
@@ -73,7 +82,8 @@
         "With 24 calls booked, a coached small set can test whether the handoff improves without making the founder the only person able to cover demand."
       ]
     },
-    "outcome": "After coaching on six calls, the executive led workflow discovery on all six and closed two; the team added the questions and call review to its weekly sales routine."
+    "outcome": "After coaching on six calls, the executive led workflow discovery on all six and closed two; the team added the questions and call review to its weekly sales routine.",
+    "skill_unmapped_reason": "Sales hand-off process has no matching founder KG unit."
   },
   {
     "id": "case_15",
@@ -92,6 +102,9 @@
         "The three-day checklist targets repeated setup work, and completed customers' average of 4 teammate invites makes faster activation valuable to expansion."
       ]
     },
-    "outcome": "The checklist took three days to publish; 8 of the next 11 customers finished setup without a call, and the founder used the freed sessions for the remaining three blocked accounts."
+    "outcome": "The checklist took three days to publish; 8 of the next 11 customers finished setup without a call, and the founder used the freed sessions for the remaining three blocked accounts.",
+    "skill_ids": [
+      "fnd_a_first_version_onboarding"
+    ]
   }
 ]

@@ -16,7 +16,10 @@
         "At a $24,000 monthly burn, adding an $11,000 monthly salary increases near-term burn before the company has met its stated cash milestone."
       ]
     },
-    "outcome": "The sprint raised sync success to 97.2% by day 24 and held it above 95% for 30 days; the customer paid $48,000 on day 55, and the founders deferred the sales hire until the cash cleared."
+    "outcome": "The sprint raised sync success to 97.2% by day 24 and held it above 95% for 30 days; the customer paid $48,000 on day 55, and the founders deferred the sales hire until the cash cleared.",
+    "skill_ids": [
+      "fnd_burn_rate_and_runway"
+    ]
   },
   {
     "id": "case_17",
@@ -35,7 +38,10 @@
         "With $28,000 cash and $16,000 monthly spend, a contained release preserves the chance to use the 8,000-subscriber placement after the team can support the added traffic."
       ]
     },
-    "outcome": "The team delayed the public announcement by 12 days, reduced export failures to 1 of 120 attempts, and cut median support response to 3.5 hours; the newsletter then sent 1,640 visitors, of whom 126 started a trial."
+    "outcome": "The team delayed the public announcement by 12 days, reduced export failures to 1 of 120 attempts, and cut median support response to 3.5 hours; the newsletter then sent 1,640 visitors, of whom 126 started a trial.",
+    "skill_ids": [
+      "fnd_a_first_version_iterating"
+    ]
   },
   {
     "id": "case_18",
@@ -54,7 +60,10 @@
         "The customer already pays $6,000 monthly, so a priced first phase gives both sides a bounded way to test value without committing four times the original engineering estimate."
       ]
     },
-    "outcome": "The customer signed a $7,500 fixed-fee 40-hour phase and a conditional 30-seat order starting only after acceptance; the first phase shipped in 38 hours, and the added seats contributed $2,400 monthly."
+    "outcome": "The customer signed a $7,500 fixed-fee 40-hour phase and a conditional 30-seat order starting only after acceptance; the first phase shipped in 38 hours, and the added seats contributed $2,400 monthly.",
+    "skill_ids": [
+      "fnd_scoping_an_mvp"
+    ]
   },
   {
     "id": "case_19",
@@ -73,7 +82,10 @@
         "A paid preorder measures conversion at the planned $89 price before the team puts most of its cash into a 1,000-unit run."
       ]
     },
-    "outcome": "In 18 days, 520 customers paid $89 under a stated eight-week delivery window. The team paid the $36,000 deposit from $46,280 in receipts and held $9,080 after $1,200 in fees. It reserved $6,000 for the final factory payment and sent preorder customers weekly production updates."
+    "outcome": "In 18 days, 520 customers paid $89 under a stated eight-week delivery window. The team paid the $36,000 deposit from $46,280 in receipts and held $9,080 after $1,200 in fees. It reserved $6,000 for the final factory payment and sent preorder customers weekly production updates.",
+    "skill_ids": [
+      "fnd_problem_solution_fit"
+    ]
   },
   {
     "id": "case_20",
@@ -92,6 +104,9 @@
         "The 30 monthly maintenance hours compete with a 240-hour redesign due in six weeks, while a short migration window can reveal whether affected accounts will leave or accept alternatives."
       ]
     },
-    "outcome": "After a four-week migration window, 31 of 36 accounts exported their files, 3 accepted a supported alternative, and 2 of the 8 high-revenue accounts requested a paid extension; the team retired annotation for the remaining cohort and finished the redesign on schedule."
+    "outcome": "After a four-week migration window, 31 of 36 accounts exported their files, 3 accepted a supported alternative, and 2 of the 8 high-revenue accounts requested a paid extension; the team retired annotation for the remaining cohort and finished the redesign on schedule.",
+    "skill_ids": [
+      "fnd_retention_and_cohorts"
+    ]
   }
 ]

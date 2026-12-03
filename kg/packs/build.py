@@ -34,6 +34,14 @@ ASSETS = {
     "sop": ("bank/scripts/sop/prompts.json", None, "bank/scripts/sop/check.py"),
     "gre_quant": ("bank/out/gre_quant_set.json", "items", "bank/families/gre_quant/select.py"),
 }
+STUDIO_CODE_ASSETS = {
+    "planted_screens": ("bank/scripts/planted_screens", "bank/scripts/planted_screens/check.py"),
+    "ax": ("bank/scripts/ax", "bank/scripts/ax/check.py"),
+    "founder_cases": ("bank/scripts/founder_cases", "bank/scripts/founder_cases/check.py"),
+}
+RUBRIC_ONLY_ASSET_PATHS = set(json.loads((ROOT / "bank/scripts/skill_map.json").read_text(encoding="utf-8"))[
+    "rules"]["rubric_only"]["never_prove_paths"]
+)
 NOTE_GROUPS = {
     "estimation": "notes_estimation", "market_making": "notes_market_making",
     "gate_aptitude": "notes_gate_aptitude", "agent_experience": "notes_ax",
@@ -155,6 +163,36 @@ def local_asset(key, sources, supply, units=(), card_id=None):
     return asset
 
 
+def studio_asset_rows(group):
+    if group not in STUDIO_CODE_ASSETS:
+        raise ValueError(f"unknown code-graded studio asset group: {group}")
+    folder, verifier = STUDIO_CODE_ASSETS[group]
+    rows = []
+    for path in sorted((ROOT / folder).glob("*.json")):
+        document = read_json(path)
+        if not isinstance(document, list):
+            raise ValueError(f"{relative(path)} must contain a JSON array")
+        rows.extend((path, row, verifier) for row in document)
+    return rows
+
+
+def studio_sources_for_units(group, units):
+    """Return metadata-only pointers whose combined skill IDs cover the card."""
+    selected, covered_units = [], set()
+    for path, row, verifier in studio_asset_rows(group):
+        skill_ids = set(row.get("skill_ids", ()))
+        if skill_ids.intersection(units):
+            source_id = f"studio:{group}:{row['id']}"
+            selected.append((source_id, original(
+                path, "studio_code_asset", asset_group=group, asset_id=row["id"],
+                skill_ids=sorted(skill_ids), verifier=relative(ROOT / verifier),
+            )))
+            covered_units.update(skill_ids)
+    if not set(units) <= covered_units:
+        return [], set()
+    return selected, covered_units
+
+
 def link_records(source_map, keys):
     links = {}
     for key in sorted(keys):
@@ -234,7 +272,19 @@ def make_card(goal, card_id, config, mapped, catalogue, notes, families, bank_un
         asset = mock["blueprint"]
     elif "asset" in config and config["asset"] != "mock":
         asset = local_asset(config["asset"], sources, supply, units, card_id)
-    if asset:
+    studio_candidates = [
+        candidate
+        for group in config.get("studio_assets", ())
+        for candidate in studio_sources_for_units(group, units)[0]
+    ]
+    studio_skill_ids = {
+        skill_id for candidate in studio_candidates for skill_id in candidate[1]["skill_ids"]
+    }
+    studio_prove = bool(studio_candidates) and set(units) <= studio_skill_ids
+    if studio_prove:
+        sources.update(dict(studio_candidates))
+        prove = covered([source_id for source_id, _ in studio_candidates], evidence="code_graded_studio_asset")
+    elif asset:
         prove = covered([asset], evidence="code_or_known_answer")
     elif family_refs and mapped["proof"] in {"code", "known"} and config.get("asset") != "mock":
         prove = covered(family_refs, evidence="checked_bank")
@@ -326,6 +376,21 @@ def validate_pack(pack, source_map):
                 raise ValueError(f"{key}: external metadata differs from the KG record")
             if source["noncommercial"] != ("NC" in source["licence"]):
                 raise ValueError(f"{key}: mismatched noncommercial restriction")
+        elif source["kind"] == "studio_code_asset":
+            allowed = {"kind", "path", "licence", "access_date", "asset_group", "asset_id", "skill_ids", "verifier"}
+            group = source.get("asset_group")
+            if set(source) != allowed or group not in STUDIO_CODE_ASSETS:
+                raise ValueError(f"{key}: malformed code-graded studio asset metadata")
+            folder, verifier = STUDIO_CODE_ASSETS[group]
+            if not path.is_relative_to((ROOT / folder).resolve()) or source["verifier"] != verifier:
+                raise ValueError(f"{key}: unapproved studio asset path or verifier")
+            if not (ROOT / verifier).is_file() or key != f"studio:{group}:{source['asset_id']}" or not source["skill_ids"]:
+                raise ValueError(f"{key}: invalid code-graded studio asset pointer")
+            if path not in documents:
+                documents[path] = {row["id"]: row for row in read_json(path)}
+            row = documents[path].get(source["asset_id"])
+            if row is None or sorted(row.get("skill_ids", ())) != source["skill_ids"]:
+                raise ValueError(f"{key}: unresolved studio asset ID or mismatched skills")
     if links != link_records(source_map, links):
         raise ValueError("link-only records cannot redistribute material or alter source metadata")
     for name, slot in pack["labels"]["slots"].items():
@@ -346,6 +411,8 @@ def validate_pack(pack, source_map):
         if outcome["status"] == "covered":
             if not outcome["sources"] or not set(outcome["sources"]) <= sources.keys():
                 raise ValueError("coverage requires a usable source")
+            if any(sources[source_id]["path"] in RUBRIC_ONLY_ASSET_PATHS for source_id in outcome["sources"]):
+                raise ValueError("rubric-only asset cannot be a prove source")
         elif outcome["status"] != "deferred" or not outcome["reason"] or not outcome["candidate"]:
             raise ValueError("missing coverage needs an explicit defer")
         if not set(outcome.get("practice_sources", ())) <= sources.keys():

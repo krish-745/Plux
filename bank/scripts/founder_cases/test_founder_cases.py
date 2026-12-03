@@ -21,7 +21,10 @@ def test_inventory():
 
 @pytest.mark.parametrize("case", CASES, ids=[case["id"] for case in CASES])
 def test_case_schema_and_decision(case):
-    assert set(case) == {"id", "title", "situation", "question", "options", "expert", "outcome"}
+    base_fields = {"id", "title", "situation", "question", "options", "expert", "outcome"}
+    metadata_fields = {"skill_ids", "skill_unmapped_reason"}
+    assert base_fields <= set(case) <= base_fields | metadata_fields
+    assert bool(case.get("skill_ids")) != bool(case.get("skill_unmapped_reason"))
     for field in ("id", "title", "situation", "question", "outcome"):
         assert isinstance(case[field], str) and case[field].strip()
     assert len(case["situation"].split()) <= 180

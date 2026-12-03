@@ -14,7 +14,8 @@
         "What evidence would change your view of demand?",
         "How long will the requested capital last?",
         "What causes customers to leave?"
-      ]
+      ],
+      "skill_unmapped_reason": "Panel character context, not a learner assessment asset; pitch remains Practised under STU-03."
     },
     {
       "id": "investor_02",
@@ -30,7 +31,8 @@
         "What does it cost to acquire one customer?",
         "Which channel can reach the next hundred customers?",
         "How does the margin change as usage grows?"
-      ]
+      ],
+      "skill_unmapped_reason": "Panel character context, not a learner assessment asset; pitch remains Practised under STU-03."
     }
   ],
   "scripts": [

@@ -179,9 +179,16 @@
         "openstax_entrepreneurship"
       ],
       "prove": {
-        "candidate": "decision_cases",
-        "reason": "No released assessment for the declared proof, or a human gate is pending.",
-        "status": "deferred"
+        "evidence": "code_graded_studio_asset",
+        "sources": [
+          "studio:founder_cases:case_01",
+          "studio:founder_cases:case_05",
+          "studio:founder_cases:case_06",
+          "studio:founder_cases:case_07",
+          "studio:founder_cases:case_12",
+          "studio:founder_cases:case_19"
+        ],
+        "status": "covered"
       },
       "units": {
         "fnd_assumption_mapping": [
@@ -1015,6 +1022,78 @@
       "licence": "CC BY 4.0",
       "path": "kg/packs/notes/investor_round.md",
       "title": "Practicing a clear product pitch"
+    },
+    "studio:founder_cases:case_01": {
+      "access_date": "2026-12-03",
+      "asset_group": "founder_cases",
+      "asset_id": "case_01",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/founder_cases/cases_09.json",
+      "skill_ids": [
+        "fnd_problem_statements"
+      ],
+      "verifier": "bank/scripts/founder_cases/check.py"
+    },
+    "studio:founder_cases:case_05": {
+      "access_date": "2026-12-03",
+      "asset_group": "founder_cases",
+      "asset_id": "case_05",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/founder_cases/cases_09.json",
+      "skill_ids": [
+        "fnd_problem_solution_fit"
+      ],
+      "verifier": "bank/scripts/founder_cases/check.py"
+    },
+    "studio:founder_cases:case_06": {
+      "access_date": "2026-12-03",
+      "asset_group": "founder_cases",
+      "asset_id": "case_06",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/founder_cases/cases_10.json",
+      "skill_ids": [
+        "fnd_problem_solution_fit"
+      ],
+      "verifier": "bank/scripts/founder_cases/check.py"
+    },
+    "studio:founder_cases:case_07": {
+      "access_date": "2026-12-03",
+      "asset_group": "founder_cases",
+      "asset_id": "case_07",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/founder_cases/cases_10.json",
+      "skill_ids": [
+        "fnd_assumption_mapping"
+      ],
+      "verifier": "bank/scripts/founder_cases/check.py"
+    },
+    "studio:founder_cases:case_12": {
+      "access_date": "2026-12-03",
+      "asset_group": "founder_cases",
+      "asset_id": "case_12",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/founder_cases/cases_11.json",
+      "skill_ids": [
+        "fnd_problem_solution_fit"
+      ],
+      "verifier": "bank/scripts/founder_cases/check.py"
+    },
+    "studio:founder_cases:case_19": {
+      "access_date": "2026-12-03",
+      "asset_group": "founder_cases",
+      "asset_id": "case_19",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/founder_cases/cases_12.json",
+      "skill_ids": [
+        "fnd_problem_solution_fit"
+      ],
+      "verifier": "bank/scripts/founder_cases/check.py"
     }
   }
 }

@@ -17,7 +17,10 @@
         "Capping the test at 20 new accounts and restoring the old price in one day limits downside while producing observed purchase data."
       ]
     },
-    "outcome": "The test converted 7 of 20 qualified visitors at $24 versus 9 of 20 in the preceding $18 cohort. Gross first-month revenue per visitor rose from $8.10 to $8.40 before one test buyer requested a refund. The team kept $18 for existing customers and repeated the test with a clearer onboarding page."
+    "outcome": "The test converted 7 of 20 qualified visitors at $24 versus 9 of 20 in the preceding $18 cohort. Gross first-month revenue per visitor rose from $8.10 to $8.40 before one test buyer requested a refund. The team kept $18 for existing customers and repeated the test with a clearer onboarding page.",
+    "skill_ids": [
+      "fnd_problem_solution_fit"
+    ]
   },
   {
     "id": "case_07",
@@ -37,7 +40,10 @@
         "A random follow-up sample from nonresponders can expose missing needs while activity-band reporting keeps the unequal response rates visible."
       ]
     },
-    "outcome": "The team interviewed 24 randomly selected nonresponders, 12 from each activity band. Nine low-activity users cited setup confusion, so the next release shortened setup; weekly completion among new trials rose from 31% to 40% over four weeks."
+    "outcome": "The team interviewed 24 randomly selected nonresponders, 12 from each activity band. Nine low-activity users cited setup confusion, so the next release shortened setup; weekly completion among new trials rose from 31% to 40% over four weeks.",
+    "skill_ids": [
+      "fnd_assumption_mapping"
+    ]
   },
   {
     "id": "case_08",
@@ -57,7 +63,10 @@
         "The 54 renewal-timing tickets account for over half of support volume, and at 12 minutes each they consume 10.8 support hours that clearer renewal communication can address."
       ]
     },
-    "outcome": "After two weeks with spend held flat and renewal language clarified, the next 150 customers produced 12 refunds (8%) and 31 support tickets, including 14 about renewals. The team resumed acquisition at the prior pace and kept the revised renewal notice."
+    "outcome": "After two weeks with spend held flat and renewal language clarified, the next 150 customers produced 12 refunds (8%) and 31 support tickets, including 14 about renewals. The team resumed acquisition at the prior pace and kept the revised renewal notice.",
+    "skill_ids": [
+      "fnd_unit_economics_ltv"
+    ]
   },
   {
     "id": "case_09",
@@ -77,7 +86,8 @@
         "A 35% trial is within the second vendor's capacity and measures whether its 6% premium is lower than the cost of late orders before shifting more volume."
       ]
     },
-    "outcome": "Over six weeks the second vendor fulfilled 210 orders with 96% on-time delivery versus 88% for the primary vendor, at an added $0.18 per box. The shop set a 35% standing share and documented a surge allocation for outages."
+    "outcome": "Over six weeks the second vendor fulfilled 210 orders with 96% on-time delivery versus 88% for the primary vendor, at an added $0.18 per box. The shop set a 35% standing share and documented a surge allocation for outages.",
+    "skill_unmapped_reason": "Vendor concentration and procurement risk have no matching founder KG unit."
   },
   {
     "id": "case_10",
@@ -97,6 +107,9 @@
         "The 9 teams that opened export are a relevant small cohort, and a paid, cancellable pilot tests actual payment and continued use with limited commitment."
       ]
     },
-    "outcome": "Five teams started the $40-per-month pilot, four paid for both months, and three converted to annual plans. The team kept shared notes free and prioritized export reliability based on the pilot's usage logs."
+    "outcome": "Five teams started the $40-per-month pilot, four paid for both months, and three converted to annual plans. The team kept shared notes free and prioritized export reliability based on the pilot's usage logs.",
+    "skill_ids": [
+      "fnd_metrics_activation"
+    ]
   }
 ]

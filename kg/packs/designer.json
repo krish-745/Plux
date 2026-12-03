@@ -70,10 +70,24 @@
       },
       "link_refs": [],
       "prove": {
-        "evidence": "checked_bank",
+        "evidence": "code_graded_studio_asset",
         "sources": [
-          "bank:design_cases",
-          "bank:design_mcq"
+          "studio:planted_screens:screen_01",
+          "studio:planted_screens:screen_02",
+          "studio:planted_screens:screen_03",
+          "studio:planted_screens:screen_04",
+          "studio:planted_screens:screen_06",
+          "studio:planted_screens:screen_08",
+          "studio:planted_screens:screen_10",
+          "studio:planted_screens:screen_11",
+          "studio:planted_screens:screen_12",
+          "studio:planted_screens:screen_14",
+          "studio:planted_screens:screen_16",
+          "studio:planted_screens:screen_19",
+          "studio:planted_screens:screen_21",
+          "studio:planted_screens:screen_24",
+          "studio:planted_screens:screen_27",
+          "studio:planted_screens:screen_30"
         ],
         "status": "covered"
       },
@@ -1275,6 +1289,238 @@
       "licence": "CC BY 4.0",
       "path": "kg/packs/notes/laws_of_ux.md",
       "title": "Interface choices and learning effort"
+    },
+    "studio:planted_screens:screen_01": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_01",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_01.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_target_size",
+        "des_user_flows",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_02": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_02",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_01.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_target_size",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_03": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_03",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_01.json",
+      "skill_ids": [
+        "des_target_size",
+        "des_user_flows",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_04": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_04",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_01.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_06": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_06",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_02.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_target_size",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_08": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_08",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_02.json",
+      "skill_ids": [
+        "des_target_size",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_10": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_10",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_02.json",
+      "skill_ids": [
+        "des_target_size",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_11": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_11",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_03.json",
+      "skill_ids": [
+        "des_target_size",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_12": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_12",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_03.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_14": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_14",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_03.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_16": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_16",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_04.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_target_size",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_19": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_19",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_04.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_user_flows",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_21": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_21",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_05.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_target_size",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_24": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_24",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_05.json",
+      "skill_ids": [
+        "des_user_flows",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_27": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_27",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_06.json",
+      "skill_ids": [
+        "des_user_flows",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_30": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_30",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_06.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
     }
   }
 }

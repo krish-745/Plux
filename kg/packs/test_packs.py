@@ -6,7 +6,8 @@ import runpy
 import pytest
 
 from kg.packs.build import (
-    HERE, MAP, NOTE_GROUPS, build_packs, front_matter, note_catalogue, read_json, read_yaml, validate_pack,
+    HERE, MAP, NOTE_GROUPS, RUBRIC_ONLY_ASSET_PATHS, build_packs, front_matter, note_catalogue,
+    read_json, read_yaml, validate_pack,
 )
 
 
@@ -56,6 +57,43 @@ def test_external_source_metadata_is_verbatim(packs, source_map):
     source = next(row for row in pack["sources"].values() if row["kind"] == "resource")
     source["licence"] = "CC BY 4.0" if source["licence"] != "CC BY 4.0" else "CC BY 2.5 CA"
     with pytest.raises(ValueError, match="metadata differs"):
+        validate_pack(pack, source_map)
+
+
+def test_studio_prove_pointers_resolve_to_existing_assets(packs):
+    for pack in packs.values():
+        for card in pack["cards"].values():
+            if card["prove"]["status"] != "covered":
+                continue
+            studio_skills = set()
+            for source_id in card["prove"]["sources"]:
+                source = pack["sources"][source_id]
+                if source["kind"] != "studio_code_asset":
+                    continue
+                rows = read_json(HERE.parents[1] / source["path"])
+                assert source["asset_id"] in {row["id"] for row in rows}
+                row = next(row for row in rows if row["id"] == source["asset_id"])
+                assert source["skill_ids"] == row["skill_ids"]
+                studio_skills.update(source["skill_ids"])
+            if studio_skills:
+                assert set(card["units"]) <= studio_skills
+
+
+def test_rubric_only_asset_is_never_a_prove_source(packs, source_map):
+    for pack in packs.values():
+        for card in pack["cards"].values():
+            if card["prove"]["status"] == "covered":
+                assert all(
+                    pack["sources"][source_id]["path"] not in RUBRIC_ONLY_ASSET_PATHS
+                    for source_id in card["prove"]["sources"]
+                )
+    pack = deepcopy(packs["founder"])
+    pitch_source = next(
+        key for key, source in pack["sources"].items()
+        if source["path"] == "bank/scripts/pitch/panel.json"
+    )
+    pack["cards"]["pitching"]["prove"] = {"status": "covered", "sources": [pitch_source]}
+    with pytest.raises(ValueError, match="rubric-only asset cannot be a prove source"):
         validate_pack(pack, source_map)
 
 

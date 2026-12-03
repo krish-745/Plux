@@ -36,6 +36,7 @@ designer:
   colour_contrast:
     units: [des_wcag_contrast_ratios]
     resources: [des_r_1444e8463f22]
+    studio_assets: [planted_screens]
   laws_of_ux:
     units: [des_fitts_s_law, des_hick_s_law, des_jakob_s_law, des_miller_s_law]
     notes: [laws_of_ux]
@@ -82,6 +83,7 @@ founder:
   framing_a_problem:
     units: [fnd_problem_statements, fnd_assumption_mapping, fnd_problem_solution_fit]
     resources: [fnd_r_6e5d7d223ae5, fnd_r_f6075f192f47]
+    studio_assets: [founder_cases]
   customer_interviews:
     units: [fnd_open_ended_questions, fnd_avoiding_leading_questions, fnd_follow_ups]
     resources: [fnd_r_266881115d4f]

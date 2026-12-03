@@ -16,7 +16,10 @@
         "The $24 signup cost and $18,000 reserve make a measured six-week product experiment less cash intensive than doubling acquisition."
       ]
     },
-    "outcome": "After six weeks, a 400-user test raised week-two return from 18% to 29%; the team held search spend flat and projected 132 additional returning users per monthly signup cohort."
+    "outcome": "After six weeks, a 400-user test raised week-two return from 18% to 29%; the team held search spend flat and projected 132 additional returning users per monthly signup cohort.",
+    "skill_ids": [
+      "fnd_problem_statements"
+    ]
   },
   {
     "id": "case_02",
@@ -35,7 +38,10 @@
         "Six clinic pilots already pay on time, while no agency pilot has converted, giving the small team stronger evidence of near-term willingness to pay."
       ]
     },
-    "outcome": "In four weeks, the team converted 5 more clinics to paid plans and lifted weekly clinic usage to 10 of 12; agency work remained paused."
+    "outcome": "In four weeks, the team converted 5 more clinics to paid plans and lifted weekly clinic usage to 10 of 12; agency work remained paused.",
+    "skill_ids": [
+      "fnd_market_segmentation"
+    ]
   },
   {
     "id": "case_03",
@@ -54,7 +60,10 @@
         "Avoiding the $7,500 expansion and second hire preserves the six-week window for testing repeat demand."
       ]
     },
-    "outcome": "The six-week pilot fulfilled 1,080 orders with 96% on-time pickup; 31 of 90 students ordered at least three times, and the team deferred the second pickup point."
+    "outcome": "The six-week pilot fulfilled 1,080 orders with 96% on-time pickup; 31 of 90 students ordered at least three times, and the team deferred the second pickup point.",
+    "skill_ids": [
+      "fnd_scoping_an_mvp"
+    ]
   },
   {
     "id": "case_04",
@@ -73,7 +82,10 @@
         "At a $42 gross margin, referrals leave $27 per job before support, compared with $12 for social ads; the support burden can be tracked during expansion."
       ]
     },
-    "outcome": "Over eight weeks, referral volume grew to 240 completed jobs at $16 per job including credits and added support. After referral costs, the jobs contributed $6,240 toward fixed costs."
+    "outcome": "Over eight weeks, referral volume grew to 240 completed jobs at $16 per job including credits and added support. After referral costs, the jobs contributed $6,240 toward fixed costs.",
+    "skill_ids": [
+      "fnd_unit_economics_cac"
+    ]
   },
   {
     "id": "case_05",
@@ -92,6 +104,9 @@
         "Including guided setup addresses the reported 10-hour implementation burden and makes the $1,200 offer a test of payment for a concrete outcome."
       ]
     },
-    "outcome": "Five partners accepted the six-week trial; four completed setup within three weeks, and three renewed at $600 per month, giving the team $6,000 in trial fees plus $1,800 in monthly recurring revenue."
+    "outcome": "Five partners accepted the six-week trial; four completed setup within three weeks, and three renewed at $600 per month, giving the team $6,000 in trial fees plus $1,800 in monthly recurring revenue.",
+    "skill_ids": [
+      "fnd_problem_solution_fit"
+    ]
   }
 ]
