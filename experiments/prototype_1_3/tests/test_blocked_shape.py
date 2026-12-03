@@ -187,6 +187,35 @@ def test_unpublished_goal_rules_allow_a_verified_plan(tmp_path, monkeypatch, mis
     assert_verified(world, plan)
 
 
+def test_expired_goal_target_keeps_programme_path_and_explains_new_date(tmp_path, monkeypatch):
+    world, _ = setup_world(tmp_path, monkeypatch, course_semester=2)
+    profile = world.profile(SID).model_copy(update={"weeks_to_target": -4})
+    world.store.update_profile(profile)
+
+    out = world.buddy.initial_plan(SID)
+
+    assert "error" not in out, out
+    plan = world.latest(SID)[1]
+    note = next(note for note in plan["notes"] if note["type"] == "target_passed")
+    assert note["rule"] == "target_passed"
+    assert "target date has passed" in note["rule_text"].lower()
+    assert "new target date" in note["ask"].lower()
+    assert any(plan["semesters"].values()) or plan["week"].get("self_study")
+    assert_verified(world, plan)
+
+
+def test_empty_plan_has_a_typed_reason(tmp_path, monkeypatch):
+    world, _ = setup_world(tmp_path, monkeypatch, course_semester=2)
+    monkeypatch.setattr(orchestrator.micro, "build_week", lambda *_, **__: {"self_study": []})
+
+    plan = world.buddy._compose(SID, macro.MacroResult("OK", {}, {}, []), {}, {})
+
+    assert not any(plan["semesters"].values())
+    assert not plan["week"].get("self_study")
+    assert any(note["type"] in {"no_plan_items", "target_passed", "not_published"}
+               for note in plan["notes"])
+
+
 def test_registered_course_cgpa_minimum_refuses_profile_edit(tmp_path, monkeypatch):
     world, _ = setup_world(tmp_path, monkeypatch, course_semester=1, minimum=7.5, cgpa=8)
     world.buddy.initial_plan(SID)

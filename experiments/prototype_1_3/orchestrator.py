@@ -20,7 +20,14 @@ from experiments.prototype_1_3.event_store import Store
 from experiments.prototype_1_3.graph import Course, Goal, KnowledgeGraph
 from experiments.prototype_1_3.narrate import narrate
 from experiments.prototype_1_3.normalizer import normalize_signal
-from experiments.prototype_1_3.outcomes import blocked_answer, missing_rule, planning_answer, unpublished_note
+from experiments.prototype_1_3.outcomes import (
+    blocked_answer,
+    empty_plan_note,
+    missing_rule,
+    planning_answer,
+    target_passed_note,
+    unpublished_note,
+)
 from experiments.prototype_1_3.rules import DEFAULT_RULES, T3_UNLOCK_MODES
 from experiments.prototype_1_3.schemas import EvidenceEvent, PlanDelta, SkillKTState, StudentProfile
 from experiments.prototype_1_3.verify import verify_plan
@@ -88,6 +95,22 @@ class Buddy:
         decisions = divergence.settle(decisions, goal, states)
         gaps = divergence.gap_paths(decisions, goal, self.kg, states)
         notes = self._goal_notes(goal)
+        if p.weeks_to_target is not None and p.weeks_to_target < 0:
+            notes.append(target_passed_note())
+        week = micro.build_week(
+            p,
+            goal,
+            self.kg,
+            states,
+            remediation,
+            gaps,
+            self.rules["t3_unlock"],
+            current_courses=mres.semesters.get(p.current_semester, []),
+            academic_share=self.rules.get("academic_share", micro.ACADEMIC_SHARE),
+            today=self.store.now_days,
+        )
+        if not any(mres.semesters.values()) and not week.get("self_study") and not notes:
+            notes.append(empty_plan_note())
         return {
             "goal_id": p.goal_id,
             **({"notes": notes} if notes else {}),
@@ -98,18 +121,7 @@ class Buddy:
             "excluded": mres.excluded,
             "self_paced": mres.self_paced,
             "remediation": remediation,
-            "week": micro.build_week(
-                p,
-                goal,
-                self.kg,
-                states,
-                remediation,
-                gaps,
-                self.rules["t3_unlock"],
-                current_courses=mres.semesters.get(p.current_semester, []),
-                academic_share=self.rules.get("academic_share", micro.ACADEMIC_SHARE),
-                today=self.store.now_days,
-            ),
+            "week": week,
             "options": divergence.offers(goal, self.kg, states, decisions),
             "decisions": decisions,
             "method": self.method,
