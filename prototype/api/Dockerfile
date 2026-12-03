@@ -29,6 +29,7 @@ COPY bank/mocks/__init__.py bank/mocks/bands.py bank/mocks/build.py bank/mocks/s
 COPY bank/mocks/blueprints ./bank/mocks/blueprints
 COPY bank/out/*.jsonl ./bank/out/
 COPY bank/games/market_making/engine.py bank/games/market_making/scenarios.json ./bank/games/market_making/
+COPY bank/scripts/framing_cases/check.py bank/scripts/framing_cases/cases_*.json ./bank/scripts/framing_cases/
 COPY prototype/__init__.py ./prototype/__init__.py
 COPY prototype/api ./prototype/api
 # the real-code -> graph-alias map the seed students need (built by experiments.prototype_1_3.course_alias from git
