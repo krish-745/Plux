@@ -10910,5 +10910,215 @@
    "A",
    "A"
   ]
- }
+ },
+  "q_csx11_mse_950b79_a11": {
+    "gate": "G3",
+    "format": "mcq",
+    "answer": "C",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "a09820c5c0b8a343a1c85053bc278bce5893452f7895adfebebcfc61e19b0bab",
+    "blind_answers": [
+      "C",
+      "C"
+    ]
+  },
+  "q_csx11_mse_950b79_a2": {
+    "gate": "G3",
+    "format": "msq",
+    "answer": "C,D",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "258564f0661887e5beb429e394fda6cc2de8cdfd311d84d9abb4269e358a5277",
+    "blind_answers": [
+      "C,D",
+      "C,D"
+    ]
+  },
+  "q_csx11_mse_950b79_a4": {
+    "gate": "G3",
+    "format": "msq",
+    "answer": "B,C",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "bfac603518b4b20873c8b101d7a00b9c59ce1000c936a0dc5c78aa5beb75c2bd",
+    "blind_answers": [
+      "B,C",
+      "B,C"
+    ]
+  },
+  "q_csx11_mse_950b79_a5": {
+    "gate": "G3",
+    "format": "mcq",
+    "answer": "D",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "ecd124640a2f357cd1177e75ae5ecfaad1922e6eb740e2d6aa003cc7d9162783",
+    "blind_answers": [
+      "D",
+      "D"
+    ]
+  },
+  "q_csx12_ese_5ad988_4_d": {
+    "gate": "G3",
+    "format": "numeric",
+    "answer": "14020",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "2650303626ad3703fe21f8b2059195e07db18d3aac330d494b659a7184cea12d",
+    "blind_answers": [
+      "14020",
+      "14020"
+    ]
+  },
+  "q_csx19_ese_fc7618_5": {
+    "gate": "G3",
+    "format": "numeric",
+    "answer": "14",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "fe8758db0c68a78bb03c41d0b56fc354c6da0b70b92f54470f626251459f92f9",
+    "blind_answers": [
+      "14",
+      "14"
+    ]
+  },
+  "q_csx19_ese_fe54b6_9_a": {
+    "gate": "G3",
+    "format": "numeric",
+    "answer": "14",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "31ffe597b9e24e059cbb7375ad393fc884771319e23937df273ff4915228195a",
+    "blind_answers": [
+      "14",
+      "14"
+    ]
+  },
+  "q_csx19_ese_fe54b6_9_b": {
+    "gate": "G3",
+    "format": "numeric",
+    "answer": "14",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "5e68a203639cbd698277be2d456791d1eadcc59841851672c3d39dd58e075bb7",
+    "blind_answers": [
+      "14",
+      "14"
+    ]
+  },
+  "q_csx20_ese2013_19d33e_1_a_i": {
+    "gate": "G3",
+    "format": "numeric",
+    "answer": "4094",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "36b7eb2635b21d8a31a980be4722e99daa28c290be631f2d4621c387912c2d6e",
+    "blind_answers": [
+      "4094",
+      "4094"
+    ]
+  },
+  "q_csx20_other_3eb3fa_6": {
+    "gate": "G3",
+    "format": "numeric",
+    "answer": "10",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "509548522c118ebc1c6a5b97e4b7600565d239ccf3d3d7558aaeed88169694f7",
+    "blind_answers": [
+      "10",
+      "10"
+    ]
+  },
+  "q_csx20_other_3eb3fa_8": {
+    "gate": "G3",
+    "format": "mcq",
+    "answer": "D",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "10730669b9b158855fb201ed22998b43c891114b4acc79d52554c2b79aa6cc8a",
+    "blind_answers": [
+      "D",
+      "D"
+    ]
+  },
+  "q_csx31_mse2010_d20da1_6_b": {
+    "gate": "G3",
+    "format": "numeric",
+    "answer": "37",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "a26426bccef49a39db144fb325a8bd7bc8c3f622e792b541a7e60d6a4d620326",
+    "blind_answers": [
+      "37",
+      "37"
+    ]
+  },
+  "q_csx09_mse2015_90551b_2": {
+    "gate": "G3",
+    "format": "numeric",
+    "answer": "941525544960000",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "4004b8893a436232ca97ab23b247a4b2041c175515bb8a72295297624afbdbb4",
+    "blind_answers": [
+      "941525544960000",
+      "941525544960000"
+    ]
+  },
+  "q_csx19_ese_fc7618_8": {
+    "gate": "G3",
+    "format": "numeric",
+    "answer": "35840",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "5172f7bb31ad63f3b52619858e05fc151439500438b59e33c351cc1187fb56d9",
+    "blind_answers": [
+      "35840",
+      "35840"
+    ]
+  },
+  "q_csx26_mse2024_ed2f59_3_a": {
+    "gate": "G3",
+    "format": "numeric",
+    "answer": "1/2",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "9ec4cc1b7d26a46e89af2ace05f30267505813fdfa3c50259608712e7e6d8ffd",
+    "blind_answers": [
+      "1/2",
+      "1/2"
+    ]
+  }
 }
