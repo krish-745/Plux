@@ -1793,7 +1793,7 @@
   {
     "question_id": "q_chx02_ese2025_19fdfc_12",
     "parent_node_id": "CHX02_M2",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "crystal_field_theory"
     ],
@@ -1883,7 +1883,7 @@
   {
     "question_id": "q_chx02_quiz2026_831852_1",
     "parent_node_id": "CHX02_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "zeroth_first_law",
       "phase_change_third_law"
@@ -1902,7 +1902,7 @@
   {
     "question_id": "q_chx02_quiz2026_831852_3_a",
     "parent_node_id": "CHX02_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "second_law_entropy"
     ],
@@ -1949,7 +1949,7 @@
   {
     "question_id": "q_chx02_mse2026_b4689d_1",
     "parent_node_id": "CHX02_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "zeroth_first_law"
     ],
@@ -1958,7 +1958,7 @@
   {
     "question_id": "q_chx02_mse2026_b4689d_2",
     "parent_node_id": "CHX02_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "second_law_entropy"
     ],
@@ -1994,7 +1994,7 @@
   {
     "question_id": "q_chx02_mse2026_b4689d_7",
     "parent_node_id": "CHX02_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "conductance_kohlrausch",
       "chemical_equilibrium"
@@ -2004,7 +2004,7 @@
   {
     "question_id": "q_chx02_mse2026_b4689d_8",
     "parent_node_id": "CHX02_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "chemical_equilibrium",
       "second_law_entropy"
@@ -2014,7 +2014,7 @@
   {
     "question_id": "q_chx02_mse2026_b4689d_9_b",
     "parent_node_id": "CHX02_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "second_law_entropy"
     ],
@@ -2023,7 +2023,7 @@
   {
     "question_id": "q_chx02_mse2026_b4689d_10_a",
     "parent_node_id": "CHX02_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "second_law_entropy"
     ],
@@ -7016,7 +7016,7 @@
   {
     "question_id": "q_eex02_mse2025_c467f3_2_ii",
     "parent_node_id": "EEX02_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "thevenin_norton"
     ],
@@ -7099,7 +7099,7 @@
   {
     "question_id": "q_eex02_mse2025_c467f3_7",
     "parent_node_id": "EEX02_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "nodal_mesh_analysis"
     ],
@@ -7398,7 +7398,7 @@
   {
     "question_id": "q_eex02_mse_66247f_17_b",
     "parent_node_id": "EEX02_M4",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "mosfet"
     ],
@@ -7636,7 +7636,7 @@
   {
     "question_id": "q_eex02_ese2025_784b41_1_iii",
     "parent_node_id": "EEX02_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "circuit_elements"
     ],
@@ -7654,7 +7654,7 @@
   {
     "question_id": "q_eex02_ese2025_784b41_1_v",
     "parent_node_id": "EEX02_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "transient_response"
     ],
@@ -7791,7 +7791,7 @@
   {
     "question_id": "q_eex02_ese2025_784b41_2_i",
     "parent_node_id": "EEX02_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "kirchhoff_laws",
       "nodal_mesh_analysis"
@@ -7819,7 +7819,7 @@
   {
     "question_id": "q_eex02_ese2025_784b41_3_iv",
     "parent_node_id": "EEX02_M4",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "small_signal_amplifiers",
       "bjt_operation_biasing"
@@ -8270,7 +8270,7 @@
   {
     "question_id": "q_eex02_mse2025_7ad569_3",
     "parent_node_id": "EEX02_M2",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "three_phase_circuits",
       "impedance_admittance"
@@ -8317,7 +8317,7 @@
   {
     "question_id": "q_eex02_mse2025_7ad569_5_b",
     "parent_node_id": "EEX02_M2",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "impedance_admittance"
     ],
@@ -8326,7 +8326,7 @@
   {
     "question_id": "q_eex02_mse2025_7ad569_5_c",
     "parent_node_id": "EEX02_M2",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "ac_power"
     ],
@@ -9876,7 +9876,7 @@
   {
     "question_id": "q_max01_ese2025_d21d57_4",
     "parent_node_id": "MAX01_M5",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "linear_systems",
       "elementary_row_operations"
@@ -9907,7 +9907,7 @@
   {
     "question_id": "q_max01_ese2025_d21d57_7",
     "parent_node_id": "MAX01_M6",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "eigenvalues_eigenvectors"
     ],
@@ -9916,7 +9916,7 @@
   {
     "question_id": "q_max01_ese2025_d21d57_8",
     "parent_node_id": "MAX01_M6",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "diagonalization",
       "eigenvalues_eigenvectors"
@@ -10286,7 +10286,7 @@
   {
     "question_id": "q_max01_ese2022_d6a862_1_a",
     "parent_node_id": "MAX01_M7",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "orthogonal_subspaces_projection"
     ],
@@ -10372,7 +10372,7 @@
   {
     "question_id": "q_max01_ese2022_d6a862_1_j",
     "parent_node_id": "MAX01_M5",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "determinants"
     ],
@@ -10381,7 +10381,7 @@
   {
     "question_id": "q_max01_ese2022_d6a862_2_a",
     "parent_node_id": "MAX01_M7",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "least_squares"
     ],
@@ -10399,7 +10399,7 @@
   {
     "question_id": "q_max01_ese2022_d6a862_2_c",
     "parent_node_id": "MAX01_M7",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "gram_schmidt_qr"
     ],
@@ -20068,7 +20068,7 @@
   {
     "question_id": "q_phx01_ese_bf418d_1",
     "parent_node_id": "PHX01_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "vector_algebra",
       "central_force_conservation"
@@ -20106,7 +20106,7 @@
   {
     "question_id": "q_phx01_ese_bf418d_4",
     "parent_node_id": "PHX01_M3",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "system_of_particles_momentum",
       "inertia_tensor_principal_axes"
@@ -20267,7 +20267,7 @@
   {
     "question_id": "q_phx01_mse2023_d33045_4_a",
     "parent_node_id": "PHX01_M3",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "fictitious_forces"
     ],
@@ -20276,7 +20276,7 @@
   {
     "question_id": "q_phx01_mse2023_d33045_4_b",
     "parent_node_id": "PHX01_M4",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "simple_harmonic_oscillator",
       "potential_equilibrium"
@@ -20286,7 +20286,7 @@
   {
     "question_id": "q_phx01_mse2023_d33045_5",
     "parent_node_id": "PHX01_M3",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "inertia_tensor_principal_axes"
     ],
@@ -20362,7 +20362,7 @@
   {
     "question_id": "q_phx01_ese2010_e44831_7",
     "parent_node_id": "PHX01_M8",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "wavefunction_expectation"
     ],
@@ -20371,7 +20371,7 @@
   {
     "question_id": "q_phx01_ese2010_e44831_8",
     "parent_node_id": "PHX01_M8",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "wavefunction_expectation"
     ],
@@ -20481,7 +20481,7 @@
   {
     "question_id": "q_phx01_mse2013_5ca106_5_b_i",
     "parent_node_id": "PHX01_M4",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "potential_equilibrium"
     ],
@@ -20490,7 +20490,7 @@
   {
     "question_id": "q_phx01_mse2013_5ca106_5_b_ii",
     "parent_node_id": "PHX01_M4",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "simple_harmonic_oscillator",
       "potential_equilibrium"
@@ -20536,7 +20536,7 @@
   {
     "question_id": "q_phx01_mse2013_5ca106_7_b",
     "parent_node_id": "PHX01_M3",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "inertia_tensor_principal_axes"
     ],
@@ -20564,7 +20564,7 @@
   {
     "question_id": "q_phx01_mse_bd9222_3",
     "parent_node_id": "PHX01_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "orthogonal_coordinates"
     ],
@@ -22745,7 +22745,7 @@
   {
     "question_id": "q_csx24_mse2015_54a6d2_1",
     "parent_node_id": "CSX24_M2",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "transforms_3d"
     ],

@@ -131,7 +131,7 @@
    "number": "1",
    "marks": 7,
    "paper_marks": 60,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -175,7 +175,7 @@
    "number": "3",
    "marks": 12,
    "paper_marks": 60,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -628,7 +628,7 @@
    "number": "4(c)",
    "marks": 2,
    "paper_marks": 70,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -793,7 +793,7 @@
    "number": "6(b)",
    "marks": 3,
    "paper_marks": 70,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -931,7 +931,7 @@
    "number": "1(b)",
    "marks": 6,
    "paper_marks": 60,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1478,7 +1478,7 @@
    "number": "5",
    "marks": 10,
    "paper_marks": null,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1732,7 +1732,7 @@
    "number": "1(a)",
    "marks": 4,
    "paper_marks": 50,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1897,7 +1897,7 @@
    "number": "4(b)",
    "marks": 3,
    "paper_marks": 50,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"

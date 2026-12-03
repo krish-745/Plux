@@ -139,7 +139,7 @@
    "number": "2(ii)",
    "marks": 2,
    "paper_marks": 40,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -352,7 +352,7 @@
    "number": "7",
    "marks": 6,
    "paper_marks": 40,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1101,7 +1101,7 @@
    "number": "17(b)",
    "marks": 3,
    "paper_marks": 30,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1692,7 +1692,7 @@
    "number": "1(III)",
    "marks": 1,
    "paper_marks": 60,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1738,7 +1738,7 @@
    "number": "1(V)",
    "marks": 1,
    "paper_marks": 60,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -2091,7 +2091,7 @@
    "number": "2(I)",
    "marks": 3,
    "paper_marks": 60,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -2164,7 +2164,7 @@
    "number": "3(IV)",
    "marks": 5,
    "paper_marks": 60,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -3290,7 +3290,7 @@
    "number": "3",
    "marks": 4,
    "paper_marks": 70,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -3412,7 +3412,7 @@
    "number": "5(b)",
    "marks": null,
    "paper_marks": 70,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -3435,7 +3435,7 @@
    "number": "5(c)",
    "marks": null,
    "paper_marks": 70,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"

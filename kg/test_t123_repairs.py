@@ -1,7 +1,10 @@
 """T123: seed changes match the original and follow-up repair receipts."""
+import hashlib
 import json
 from functools import cache
 from pathlib import Path
+
+from kg.gates.g1_shape import check, context_fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
 GATES = ROOT / "kg" / "gates"
@@ -68,6 +71,34 @@ def test_format_changes_reach_the_source_json():
     assert found == changed
 
 
+def assert_sibling_context(item_id, original, follow_up, context_review):
+    evidence = follow_up["evidence"]
+    graph = original["graph"]
+    questions = rows(graph, "kg_questions", "id")
+    sources = rows(graph, "kg_question_sources", "question_id")
+    question = questions[item_id]
+    sibling = questions[evidence["sibling_id"]]
+    parent = questions[question["stem_id"]]
+    assert question["stem_id"] == sibling["stem_id"] == evidence["shared_stem_id"]
+    assert sources[item_id]["sha256"] == sources[sibling["id"]]["sha256"] == evidence["source_sha256"]
+    assert sources[item_id]["number"] == evidence["source_question_number"]
+    assert sources[sibling["id"]]["number"] == evidence["sibling_source_question_number"]
+    original_prompt, excerpt = question["question_text"].rsplit("\n\n", 1)
+    assert excerpt in sibling["question_text"].split("\n\n")
+    assert hashlib.sha256(excerpt.encode()).hexdigest() == evidence["sibling_excerpt_sha256"]
+    stem_text = parent["question_text"]
+    assert context_fingerprint(original_prompt, stem_text) == original["context_sha256"] == evidence["previous_context_sha256"]
+    assert context_fingerprint(question["question_text"], stem_text) == evidence["context_sha256"]
+    assert context_review[item_id] == {
+        field: evidence[field] for field in (
+            "context_sha256", "previous_context_sha256", "source_sha256", "source_question_number", "reason",
+        )
+    }
+    answer = rows(graph, "kg_answers", "question_id").get(item_id)
+    assert check(question, answer, parent) == evidence["g1_after"]
+    assert "needs_figure" not in evidence["g1_after"]
+
+
 def test_needs_person_rows_unchanged():
     context_review = load(GATES / "pyq_context_review.json")
     for queue in ("key_only", "missing_context"):
@@ -94,6 +125,9 @@ def test_needs_person_rows_unchanged():
                     field: receipt[field]
                     for field in ("context_sha256", "source_sha256", "source_question_number", "reason")
                 }
+            elif restored := FOLLOW_UP.get(("context_source_restoration", item_id)):
+                assert restored["method"] == "same_source_sibling_context"
+                assert_sibling_context(item_id, r, restored, context_review)
             else:
                 assert item_id not in context_review, item_id
 

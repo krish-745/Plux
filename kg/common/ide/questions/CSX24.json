@@ -40,7 +40,7 @@
    "number": "1",
    "marks": 7,
    "paper_marks": 50,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
