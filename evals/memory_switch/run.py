@@ -48,7 +48,7 @@ PREFIX = {  # (query, document) prefixes each model was trained with
 }
 K = mem.MAX_BODIES  # the prompt takes at most 3 bodies (memory.py)
 FLOORS = [round(0.10 + 0.05 * i, 2) for i in range(15)]  # 0.10 .. 0.80
-DUP_COS = [round(0.70 + 0.02 * i, 2) for i in range(15)]  # 0.70 .. 0.98
+DUP_COS = [round(0.60 + 0.02 * i, 2) for i in range(20)]  # 0.60 .. 0.98, covers MEMORY_DUP_COS 0.65
 TARGETS = ("paraphrase", "hinglish")  # the switch-on rule (§9) is scored on these two, unchanged
 TARGETS_ALL = TARGETS + ("hindi",)  # reported next to it: the same, plus fully-Hindi messages (B-2d.2e)
 

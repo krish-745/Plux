@@ -1,9 +1,9 @@
 # Backend build plan, 2 to 6 Dec
 
-**Frozen v1.0, 1 Dec 2026 (tech lead).** Builds [ARCHITECTURE.md](ARCHITECTURE.md) on the decisions in
+**Version 1.1, 3 Dec 2026 (tech lead).** Builds [ARCHITECTURE.md](ARCHITECTURE.md) on the decisions in
 [DECISIONS.md](DECISIONS.md). For the tech lead to oversee the whole backend build: every task has one owner, its
 files, what it waits on, and a check that says it is done. Owners are handles; the tech lead assigns, nobody is
-messaged by an agent. Existing task ids (T0xx in `ops/tasks/`) are kept where a task already exists.
+messaged by an agent. Existing task ids (T0xx in `ops/tasks/`) are kept where a task already exists. Parts freeze by readiness, not by date (DECISIONS §6 D022-1; gates in ARCHITECTURE §14).
 
 ## 0. How to read and run this
 
@@ -25,7 +25,7 @@ messaged by an agent. Existing task ids (T0xx in `ops/tasks/`) are kept where a 
 | 2 Plux and the core | 2 to 4 Dec | Plux v2 on the base; retrieval, engine, memory, door items | Cut-over gate (ARCHITECTURE §4.9) by 4 Dec 17:00 |
 | 3 Freeze and harden | 4 Dec 22:00 to 5 Dec | No new features; clean clone; docs; key rotation | Submission gate (§3.3) |
 | 4 Submit | 6 Dec | Snapshot, anonymity, push with the tech lead's yes | Submitted |
-| L Guidance build (in the plan since 2 Dec) | When and in what order: open (DECISIONS §6, 2 Dec; F11 still says after a green core gate at noon 4 Dec until the tech lead changes it) | Board, to-dos, talk and role-play, Studio, milestones, voice, note uploads, workers, plus the agent redesign (G-1 to G-7) | Each task's own done-when; the product lead orders the L items |
+| L Guidance build (in the plan since 2 Dec) | In parallel with the core, each item on its own branch behind its own flag, off by default (D022-1); it merges after the core gate is green, with the tech lead's yes | Board, to-dos, talk and role-play, Studio, milestones, voice, note uploads, workers, plus the agent redesign (G-1 to G-7) | Each task's own done-when; the product lead orders the L items |
 
 ## 2. Tasks
 
@@ -47,7 +47,7 @@ messaged by an agent. Existing task ids (T0xx in `ops/tasks/`) are kept where a 
 | B-1.2 | Bring in tech-3's evals commits (`9c1beab`: `evals/students`, `evals/cohort`) and `wbs/3.5-plux-evals` | tech-pm | `evals/` | B-1.1 | `python -m evals` runs |
 | B-1.3 | Contract file onto 6.4: `docs/architecture/v2-contracts-2026-12-01.md` (endpoints), with ARCHITECTURE §4.8 routes added | tech-pm (T054) | `docs/architecture/` | B-1.1 | File on 6.4; each lane names its endpoints in it |
 | B-1.4 | Retarget lane branches to 6.4: tech-1 (ground), tech-2 (engine2), tech-3 (plux) rebase or merge 6.4 into their lane | each lane owner | their paths | B-1.1 | Each lane's own tests green on top of 6.4 |
-| B-1.5 | One reset covers everything: `engine`, `llm`, `p1_*`, `p2_*`, Plux tables, memory seed; `p1_course_changes` kept and replayed | tech lead | `db.py`, `engine.py`, `modeldoor/store.py`, `main.reset` | B-1.1 | New test: reset after edits, course change and chat restores row counts and a plan hash; course change still applied |
+| B-1.5 | **Reset-1 replaces this (DECISIONS §6).** One reset returns the whole system to the seed: `engine`, `llm`, `p1_*` (`p1_course_changes` included), `p2_*`, Plux tables, uploads, admin edits, bank history, memory seed. **T153 is built on `wbs/6.9-one-reset` (3 commits), not merged: finish the regression runs, then merge** | tech lead | `db.py`, `engine.py`, `modeldoor/store.py`, `reset.py`, `main.reset` | B-1.1 | A test resets after admin edits, a course change and a chat, then shows row counts and a plan hash equal to a fresh seed |
 | B-1.6 | Merge tests: read the run of `prototype/api/tests` and `experiments/prototype_1_3/tests` on the merged code; fix failures on 6.4 (fast-forward only) | tech lead (the merging session) | as failures point | B-1.1 | Both suites green on 6.4 |
 | B-1.7 | Merge evals in fake mode, no key spend: `evals.behaviour`, `evals.memory`, `evals.routing`, `evals.journey`, the egress test, the Adobe eight cases (T059); confirm no `.sqlite` file appears | tech lead | `evals/` | B-1.6 | All pass, or each failure has a fix or a DECISIONS row |
 | B-1.8 | Reconcile what merged cleanly but is unread: hand-diff codex's `onboarding.py` against 6.4's blocked reply and `nearest_headroom`; run the codex tests now importing `prototype_1_3` (`test_levers_router`, `test_study_hours_edit`, `test_programme_goal_matrix`, `test_assessment_score_replay`, `test_goal_graphs_progress`) | tech lead | `prototype/api/onboarding.py`, those tests | B-1.6 | Diff read and noted; those tests green |
@@ -62,15 +62,16 @@ messaged by an agent. Existing task ids (T0xx in `ops/tasks/`) are kept where a 
 | Id | Task | Files | Waits on | Done when |
 | --- | --- | --- | --- | --- |
 | B-2a.1 | Plux skeleton on the base: `plux/turn.py` runs guard → lane → fixed routes → ground → context → loop → validate → ledger, reusing 6.4 modules as libraries (no copies) | `prototype/api/plux/` | B-1.4 | `POST /api/plux/turn` answers in fake mode; `evals.plux` code tier runs |
-| B-2a.2 | Guard and the path picker (ARCHITECTURE §4.1): move `professor.guard` into `plux/guard.py`; `plux/paths.py` applies the six rules in order | `plux/` | B-2a.1 | Path picking 20/20 on a labelled set; existing guard tests pass against Plux; no routing model call on any path |
-| B-2a.3 | Paths A, B, C and E (no tool loop): typed yes/no → approve; fixed questions; learn with `ground()`; asides | `plux/paths.py`, `plux/` | B-2a.1 | Same answer twice on B; `evals.behaviour` a01-a03 pass via Plux; path C cites only returned passages |
+| B-2a.2 | **Replaced by G-1 (DECISIONS §6 Turn-1): there is no path picker.** The guard is `plux/guard.py` and the lane is chosen by code in `plux/lanes.py` (built). The five use cases are eval tracks (T197) | `plux/` | B-2a.1 | The five tracks pass through the one agent; the guard tests pass against Plux; no routing model call |
+| B-2a.3 | **Replaced by G-1:** the old paths A, B, C and E are the agent's use cases, run by the tool loop. Taps stay code routes | `plux/agent.py`, `plux/tools.py` | B-2a.1 | `evals.behaviour` a01-a03 pass via Plux; learning answers cite only returned passages |
 | B-2a.4 | The 6 ported tools (`propose_change`, `search_notes`, `remember`, `recall`, `show_cards`, `open_lesson`) with `04h` §3 schemas | `plux/tools.py` | B-2a.1 | Schema tests; untrusted turn has no write tools |
 | B-2a.5 | The 6 new tools: `update_profile` (checked, read back, best valid option), `start_check`, `forget`, `ask_choice`, `start_modality` (mock only), `explain_path` (back path `gated`) | `plux/tools.py` | B-2a.4 | One test per tool, including its refusal |
-| B-2a.6 | **Claim check built 3 Dec (DECISIONS §6, A3): `prototype/api/claims.py`, 20 tests, `evals.claims` recall 0.77 / wrong-block 0.018; off until `CLAIM_CHECK=1`. Left: the soft meaning tier, the 95/2 bar, wiring into `validate.check`.** One validator module: move `_bad`, `stream.py` checks, `CLAIMS_DONE`, tool-argument checks, memory gate call, summary form check, session goal check behind `validate.check(kind, output, facts)`; every result counted | `plux/validate.py` | B-2a.1 | Claim validator ≥95/100 caught, ≤2% false-block; lab shows each result |
+| B-2a.6 | **Claim check built 3 Dec (Claim-1): `prototype/api/claims.py`, 20 tests, `evals.claims` recall 0.77 and wrong-block 0.018, off until `CLAIM_CHECK=1`.** Left: one entry point `plux/validate.check(kind, output, facts)` over `_bad`, `stream.py`, `plux/claims.py`, tool-argument checks, the memory gate, the summary form check and `session_goal.check` (that file does not exist yet); every result counted | `plux/validate.py` | B-2a.1 | The claim bar (95 caught, 2% false-block) on real model text; the lab shows each result |
 | B-2a.7 | The ledger: a turn's writes (turn rows, tool writes, proposals, memory, jobs) in one transaction | `plux/ledger.py` | B-2a.4 | Test: a failure mid-turn leaves no rows |
 | B-2a.8 | Persona block (`persona/plux.md`, ≤600 tokens, versioned) and context blocks 2b skill map, 3b session goal | `persona/`, `context.py` | B-2a.1 | Context test shows block order and sizes |
 | B-2a.9 | Adobe explanations (T058): change cards and the `blocked` reply name the rule and the best valid option | `plux/`, `explain.py` | B-2c.3 | 0 numbers not in the result; case 8 reply names rule and nearest |
 | B-2a.10 | Cut-over: `/api/professor/turn` and `/turn/stream` forward to Plux; the Professor module retired from the turn | `main.py` | Cut-over gate | Web app works unchanged; gate signed by the tech lead |
+| B-2a.11 | `plux/claims.py` calls `prototype/api/claims.py` for prerequisites and keeps its numbers check, so one claim module exists (Claim-1) | `plux/claims.py` | B-2a.6 | One prerequisite check; `evals.plux` claim suite and `evals.claims` both pass | tech-3 |
 
 **2b. Retrieval (tech-1)**
 
@@ -89,7 +90,7 @@ messaged by an agent. Existing task ids (T0xx in `ops/tasks/`) are kept where a 
 | B-2c.1 | engine2 in shadow on the base (T052), off by default, admin lab only | `prototype/api/engine2/` | B-1.4 | Same input same output on 150; no student surface reads `p2_*` |
 | B-2c.2 | Levers for Adobe cases 1, 2, 4-7 (T056), nearer-exam sprint (T060) | `experiments/prototype_1_3/`, `app/planner/levers.py` | B-1.1 | Eight cases pass the five invariants |
 | B-2c.3 | Best valid option for every impossible request, as one `blocked` shape (04h §2): hours, credits (done 1 Dec), electives, CGPA floor, goals | `engine.py`, `onboarding.py`, `tools.py` | B-1.1 | Test per kind: rule named, nearest offered, nothing changed |
-| B-2c.4 | T043 gap: `mastered_skills` treats grade ≥0.7 as mastered; settle with the tech lead | engine | — | Decision row in DECISIONS §6 and a test |
+| B-2c.4 | **Decided 3 Dec (Grade-1): a grade of 0.7 or more is a prior, not mastery.** `mastered_skills` stops counting it; the planner may skip easy ground and run a quick check; the skill is Proven only by answers (T133) | engine | — | A test: a transcript grade of 0.9 produces no Proven skill and a quick check |
 | B-2c.5 | **Decided 3 Dec (Proof-3): middle setting goes live; steps FP-1 to FP-9 in `plan-flexible-proof-2026-12-03.md`.** **Flexible proof rule (Proof-2):** add an uncertainty-aware `proof_rule` value (Proven when the low end of the score's confidence range clears the bar, plus 2 different questions and a latest answer that isn't wrong); compare it with `d017` and `d019` in the simulator on several seeds, consistent and erratic learners; port to the engine behind the switch; switch the preset only after the gate | `experiments/prototype_1_3/kt_engine.py`, `settings.py` | — | Simulator table (topics proven, false Proven, checks to proof); preset switched only if false Proven stays at `d017`'s level |
 
 **2d. Memory, context and the model door (tech lead)**
@@ -111,6 +112,9 @@ messaged by an agent. Existing task ids (T0xx in `ops/tasks/`) are kept where a 
 | B-2d.5 | **Done 3 Dec**: `professor.why_notes` through today's `retrieval_port` (`test_why_notes.py`). Plan and "why" answers can cite notes (R7) | `plux/`, `retrieval_port.py` | B-2b.2 | A why-answer shows a source |
 | B-2d.6 | **Done 3 Dec**: `session_goal.py`; `plux/validate` calls its `check` (`test_context_blocks.py`). Session goal: code proposes from the next plan step, model adjusts, validator checks | `context.py`, `plux/validate.py` | B-2a.6 | Test: a goal pointing outside the plan is refused |
 | B-2d.7 | **Done 3 Dec (DECISIONS §6 Loop-2): 4 calls stay.** **Tool rounds by measurement (Loop-1):** run the eval turns (behaviour, journey, Adobe eight, plan changes) on the real model with the ceiling raised for the run only; record model calls, tool calls, repeats, time and cost per turn; then set the ceiling and decide on a time budget and repeat guard. Key spend capped at $3, inside N4 | `prototype/api/professor.py`, `evals/tool_rounds/` | B-1.6 | A table per turn kind (mean, p95, max, loops, time, cost) and a §6 row with the number |
+| B-2d.8 | **Time limits on Plux (Lat-1).** Add `first_sentence_ms` to the Plux trace; measure first-sentence p50 and p95 and turn p95 per turn kind inside the tune plan; apply the 2% rule for plan changes (12 s to 20 s, env only) | `plux/agent.py`, `evals/` | B-2a.1, B-2d.3 | First sentence p50 under 2 s and p95 under 4 s; chat turn p95 under 8 s; a table per turn kind |
+| B-2d.9 | **Summary chunks (Sum-1):** each fold becomes one chunk with its source turn ids; block 4 carries the newest, block 6 reaches older ones; Forget rebuilds or drops a chunk; the fallback summary passes the form check | `context.py`, `forget.py` | B-2d.4 | A chunk's turns forgotten leaves no trace of them in any chunk; a refer-back finds a fact from an older chunk; canary 0 |
+| B-2d.10 | A `roleplay` row in the call registry (never cached, no student effort), so role play stops borrowing `turn` | `modeldoor/registry.py`, `plux/calls.py` | — | The door accepts `roleplay`; `test_lanes_l` passes |
 
 **2e. Evals and integration (tech-pm)**
 
@@ -195,6 +199,10 @@ ARCHITECTURE §4.9. Signed by the tech lead in DECISIONS §6.
 
 Merge gate plus: Adobe suite 8 cases pass; clean clone under 5 GB on a second machine; README and `.env.example` name
 the tuned models; reset restores seed (B-1.5); anonymity check passes; key rotated.
+### 3.4 Gates by part (D022-1)
+
+The parts freeze one at a time. Owners, commands and pass rules are in ARCHITECTURE §14; the Plux cut-over (§3.2) is a sub-gate of Backend. If the cut-over gate is not green by 4 Dec 12:00 the tech lead signs a §6 row (open, DECISIONS O10); the default in §5 is to ship the Professor and keep Plux behind its route.
+
 
 ## 4. Oversight: what the tech lead checks
 

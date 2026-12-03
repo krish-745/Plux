@@ -82,7 +82,7 @@ services:
     volumes: [engine:/data]
     depends_on:
       db: {condition: service_healthy}
-    ports: ["8001:8000"]
+    ports: ["127.0.0.1:8001:8000"]
 
   # Part 5 v3: the Professor's voice (Indus Pocket TTS, CPU). No ports published: only the api reaches it, and it
   # reaches nothing. The api does not depend on it; without it the app shows captions only.
