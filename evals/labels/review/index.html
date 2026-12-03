@@ -56,6 +56,12 @@ h1 { font-size: 22px; letter-spacing: -.015em; margin: 0; }
 .text pre.code { font: 13.5px/1.5 ui-monospace, Consolas, monospace; background: var(--n50); border: 1px solid var(--g100); border-radius: var(--r-sm); padding: 10px 12px; margin: 8px 0; white-space: pre; overflow-x: auto; }
 .text code { font: 13.5px ui-monospace, Consolas, monospace; background: var(--n50); border: 1px solid var(--g100); border-radius: 4px; padding: 0 4px; }
 .text sub, .text sup { font-size: .75em; }
+.rtitle { display: inline; font-weight: 620; font-size: 17px; margin-right: 6px; }
+.json { font: 12.5px/1.45 ui-monospace, Consolas, monospace; background: var(--n50); border: 1px solid var(--g100); border-radius: var(--r-sm); padding: 10px 12px; max-height: 360px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.links { display: flex; gap: 10px; flex-wrap: wrap; }
+.links a { color: var(--brand); font-weight: 560; text-decoration: none; border: 1px solid var(--g200); border-radius: var(--pill); padding: 4px 12px; background: var(--white); }
+.links a:hover { background: var(--n50); }
+.group { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--g500); font-weight: 650; margin: 14px 8px 2px; }
 .text.muted { color: var(--g500); font-style: italic; }
 .opts { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; }
 .opts li { border: 1px solid var(--g100); border-radius: var(--r-sm); padding: 8px 12px; background: var(--n50); }
@@ -104,7 +110,7 @@ textarea.ui-input { width: 100%; min-height: 56px; resize: vertical; margin-top:
     <p class="brand">Funda · Human labels</p>
     <p class="who">Labelling as <b id="rater">…</b>. You only see your own answers.</p>
     <ul class="sets" id="sets"></ul>
-    <p class="help">Keys: <span class="kbd">1</span>–<span class="kbd">3</span> answer and go on ·
+    <p class="help">Keys: <span class="kbd">1</span>–<span class="kbd">4</span> answer and go on ·
       <span class="kbd">D</span> skip · <span class="kbd">U</span> undo · <span class="kbd">←</span> <span class="kbd">→</span> move ·
       <span class="kbd">N</span> note · <span class="kbd">Ctrl</span>+<span class="kbd">Enter</span> save note and go on.</p>
   </aside>
@@ -146,7 +152,9 @@ async function start() {
 }
 function renderSets() {
   const ul = document.getElementById("sets"); ul.replaceChildren();
+  let group = null;
   for (const s of state.session.sets) {
+    if (s.group && s.group !== group) { group = s.group; ul.append($("li", { class: "group" }, group)); }
     const total = state.totals[s.id];
     const n = s.id === state.set ? done() : s.done;
     const pct = total ? Math.round(100 * n / total) + "%" : "0%";
@@ -243,6 +251,20 @@ function viewTag(v) {
         $("span", { class: "w" }, t.weight || "—"))))),
     v.stem ? field("Shared stem", v.stem) : null, field("Question", v.question)];
 }
+function viewRecord(v) {
+  const out = [$("div", { class: "field" }, $("div", { class: "rtitle" }, v.title), " ",
+    ...v.badges.map(b => $("span", { class: "badge" }, b)))];
+  for (const [label, value] of v.fields) {
+    if (value !== null && typeof value === "object") {
+      out.push($("div", { class: "field" }, $("div", { class: "label" }, label),
+        $("pre", { class: "json" }, JSON.stringify(value, null, 2))));
+    } else out.push(field(label, String(value)));
+  }
+  if (v.links.length) out.push($("div", { class: "field" }, $("div", { class: "label" }, "Check against"),
+    $("div", { class: "links" }, v.links.map(([t, u]) => /^https:\/\//.test(u)
+      ? $("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, t + " ↗") : null))));
+  return out;
+}
 function renderMain() {
   const main = document.getElementById("main"); main.replaceChildren();
   const s = entry();
@@ -259,8 +281,8 @@ function renderMain() {
   const hint = (s.hints && s.hints[it.type]) || s.question;
   main.append($("div", { class: "ask" }, hint));
   const v = it.view;
-  main.append($("div", { class: "card" }, v.kind === "pack" ? viewPack(v) : v.kind === "edge" ? viewEdge(v) : viewTag(v)));
-  const note = $("textarea", { class: "ui-input", id: "note", placeholder: "Note (optional): why, in a few words. No names or personal details.",
+  main.append($("div", { class: "card" }, v.kind === "pack" ? viewPack(v) : v.kind === "edge" ? viewEdge(v) : v.kind === "record" ? viewRecord(v) : viewTag(v)));
+  const note = $("textarea", { class: "ui-input", id: "note", placeholder: (s.note_placeholder || "Note (optional): why, in a few words.") + " No names or personal details.",
     onkeydown: e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); saveNote(true); } else e.stopPropagation(); },
     onblur: () => saveNote(false) });
   note.value = it.note || "";

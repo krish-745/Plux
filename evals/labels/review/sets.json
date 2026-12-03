@@ -27,7 +27,8 @@
           "text": "Unsure",
           "key": "3"
         }
-      ]
+      ],
+      "group": "T196 · two raters, agreement"
     },
     {
       "id": "g-tag-v55",
@@ -52,7 +53,8 @@
           "text": "Unsure",
           "key": "3"
         }
-      ]
+      ],
+      "group": "T196 · two raters, agreement"
     },
     {
       "id": "t190-drafts",
@@ -75,7 +77,8 @@
           "text": "Reject",
           "key": "2"
         }
-      ]
+      ],
+      "group": "T196 · two raters, agreement"
     },
     {
       "id": "t145-pilot",
@@ -99,7 +102,8 @@
           "text": "Fail",
           "key": "2"
         }
-      ]
+      ],
+      "group": "T196 · two raters, agreement"
     },
     {
       "id": "t196-guard",
@@ -129,7 +133,8 @@
           "text": "Unsure",
           "key": "3"
         }
-      ]
+      ],
+      "group": "T196 · two raters, agreement"
     },
     {
       "id": "t196-help_copy",
@@ -159,7 +164,8 @@
           "text": "Unsure",
           "key": "3"
         }
-      ]
+      ],
+      "group": "T196 · two raters, agreement"
     },
     {
       "id": "t196-hindi",
@@ -189,7 +195,8 @@
           "text": "Unsure",
           "key": "3"
         }
-      ]
+      ],
+      "group": "T196 · two raters, agreement"
     },
     {
       "id": "t196-side_span",
@@ -219,7 +226,8 @@
           "text": "Unsure",
           "key": "3"
         }
-      ]
+      ],
+      "group": "T196 · two raters, agreement"
     },
     {
       "id": "t196-guard-heldout",
@@ -251,7 +259,8 @@
           "text": "Unsure",
           "key": "3"
         }
-      ]
+      ],
+      "group": "T196 · two raters, agreement"
     },
     {
       "id": "t196-side_span-heldout",
@@ -283,7 +292,294 @@
           "text": "Unsure",
           "key": "3"
         }
-      ]
+      ],
+      "group": "T196 · two raters, agreement"
+    },
+    {
+      "id": "t208-dated",
+      "title": "1 · Dated rows (T194)",
+      "task": "T208 / T194",
+      "kind": "dated",
+      "ref": "origin/wbs/5.23-dated-data",
+      "question": "Open the official page. Are the dates, status and eligibility right?",
+      "choices": [
+        {
+          "value": "verified",
+          "text": "Correct",
+          "key": "1"
+        },
+        {
+          "value": "wrong",
+          "text": "Wrong",
+          "key": "2"
+        },
+        {
+          "value": "not_published",
+          "text": "Not published yet",
+          "key": "3"
+        },
+        {
+          "value": "unsure",
+          "text": "Unsure",
+          "key": "4"
+        }
+      ],
+      "note_placeholder": "If wrong: the right date or rule, as the official page says it.",
+      "group": "T208 · review queue, one reviewer"
+    },
+    {
+      "id": "t208-studio-screens",
+      "title": "2a · Studio planted screens (T195)",
+      "task": "T208 / T195",
+      "kind": "studio",
+      "ref": "origin/wbs/1.19-studio-assets",
+      "asset": "screen",
+      "paths": [
+        "bank/scripts/planted_screens"
+      ],
+      "question": "Do the brief and main action fit, and is each planted issue a real usability problem?",
+      "choices": [
+        {
+          "value": "approve",
+          "text": "Approve",
+          "key": "1"
+        },
+        {
+          "value": "needs_changes",
+          "text": "Needs changes",
+          "key": "2"
+        },
+        {
+          "value": "reject",
+          "text": "Reject",
+          "key": "3"
+        }
+      ],
+      "note_placeholder": "What should change (optional).",
+      "group": "T208 · review queue, one reviewer"
+    },
+    {
+      "id": "t208-studio-ax",
+      "title": "2b · Studio AX scenarios (T195)",
+      "task": "T208 / T195",
+      "kind": "studio",
+      "ref": "origin/wbs/1.19-studio-assets",
+      "asset": "ax",
+      "paths": [
+        "bank/scripts/ax"
+      ],
+      "question": "Are the task, confirmation, error wording and hand-off clear for the user?",
+      "choices": [
+        {
+          "value": "approve",
+          "text": "Approve",
+          "key": "1"
+        },
+        {
+          "value": "needs_changes",
+          "text": "Needs changes",
+          "key": "2"
+        },
+        {
+          "value": "reject",
+          "text": "Reject",
+          "key": "3"
+        }
+      ],
+      "note_placeholder": "What should change (optional).",
+      "group": "T208 · review queue, one reviewer"
+    },
+    {
+      "id": "t208-studio-founder",
+      "title": "2c · Studio founder cases (T195)",
+      "task": "T208 / T195",
+      "kind": "studio",
+      "ref": "origin/wbs/1.19-studio-assets",
+      "asset": "founder",
+      "paths": [
+        "bank/scripts/founder_cases"
+      ],
+      "question": "Is the outcome plausible, and is the expert choice backed by what was known at the time?",
+      "choices": [
+        {
+          "value": "approve",
+          "text": "Approve",
+          "key": "1"
+        },
+        {
+          "value": "needs_changes",
+          "text": "Needs changes",
+          "key": "2"
+        },
+        {
+          "value": "reject",
+          "text": "Reject",
+          "key": "3"
+        }
+      ],
+      "note_placeholder": "What should change (optional).",
+      "group": "T208 · review queue, one reviewer"
+    },
+    {
+      "id": "t208-studio-scripts",
+      "title": "2d · Studio scripts and rubrics (T195)",
+      "task": "T208 / T195",
+      "kind": "studio",
+      "ref": "origin/wbs/1.19-studio-assets",
+      "asset": "script",
+      "paths": [
+        "bank/scripts/interview",
+        "bank/scripts/pitch",
+        "bank/scripts/roleplay",
+        "bank/scripts/sim_customers",
+        "bank/scripts/sop",
+        "bank/scripts/viva"
+      ],
+      "question": "Does the script read naturally, and do the rubric anchors (0, 1, 2) fit? UPSC boards stay on hold.",
+      "choices": [
+        {
+          "value": "approve",
+          "text": "Approve",
+          "key": "1"
+        },
+        {
+          "value": "needs_changes",
+          "text": "Needs changes",
+          "key": "2"
+        },
+        {
+          "value": "reject",
+          "text": "Reject",
+          "key": "3"
+        }
+      ],
+      "note_placeholder": "What should change (optional).",
+      "group": "T208 · review queue, one reviewer"
+    },
+    {
+      "id": "t208-key-fixes",
+      "title": "3 · Answer-key fixes (T123)",
+      "task": "T208 / T123",
+      "kind": "repairs",
+      "ref": "origin/wbs/2.11-dq-round2",
+      "path": "bank/receipts/t123_repairs.jsonl",
+      "methods": [
+        "corrected_key_proposed",
+        "exact_key_proposed"
+      ],
+      "question": "Is the proposed key right for this question?",
+      "choices": [
+        {
+          "value": "accept",
+          "text": "Accept",
+          "key": "1"
+        },
+        {
+          "value": "reject",
+          "text": "Reject",
+          "key": "2"
+        },
+        {
+          "value": "unsure",
+          "text": "Unsure",
+          "key": "3"
+        }
+      ],
+      "note_placeholder": "If you reject: what the key should be.",
+      "group": "T208 · review queue, one reviewer"
+    },
+    {
+      "id": "t208-goal-packs",
+      "title": "4 · Goal-pack label slots (T179)",
+      "task": "T208 / T179",
+      "kind": "blocked",
+      "choices": [],
+      "question": "Blocked: there is nothing to label yet.",
+      "blocked_title": "The goal-pack label slots have no items to label",
+      "blocked_fields": [
+        [
+          "What the slots need",
+          "designer: 50 critique labels, 12 design key checks, 30 issue lists. founder: 20 case reviews, 50 pitch labels. ms: 50 SOP labels. gate and quant: none."
+        ],
+        [
+          "Why it's blocked",
+          "Every slot is empty and no inventory of critiques, pitches or SOPs exists on wbs/1.20-deep-goal-packs. A person can only label once those samples exist."
+        ],
+        [
+          "Overlap",
+          "The 30 designer issue lists match the 30 planted screens (tab 2a), and the 20 founder case reviews match the 20 founder cases (tab 2c). Your verdicts there can fill those slots."
+        ],
+        [
+          "Next step",
+          "Ask the product lead where the critique, pitch and SOP samples come from (T179)."
+        ]
+      ],
+      "group": "T208 · review queue, one reviewer"
+    },
+    {
+      "id": "t208-answer-keys",
+      "title": "7 · Answer keys held for people (T230)",
+      "task": "T208 / T230",
+      "kind": "answer_keys",
+      "ref": "origin/wbs/5.37-answer-keys",
+      "queues": [
+        "kg/gates/t230_t208_review.jsonl",
+        "kg/gates/t230_repaired_t208_review.jsonl"
+      ],
+      "candidates": [
+        "kg/gates/t230_answer_key_candidates.jsonl",
+        "kg/gates/t230_repaired_answer_candidates.jsonl"
+      ],
+      "new_candidates": "kg/gates/t230_t215_new_candidates.jsonl",
+      "question": "Key clashes come first. Is the proposed key right? Fix it if you can, or leave it held.",
+      "choices": [
+        {
+          "value": "accept",
+          "text": "Accept proposed key",
+          "key": "1"
+        },
+        {
+          "value": "fixed",
+          "text": "Fixed (key in note)",
+          "key": "2"
+        },
+        {
+          "value": "hold",
+          "text": "Keep held",
+          "key": "3"
+        },
+        {
+          "value": "unsure",
+          "text": "Unsure",
+          "key": "4"
+        }
+      ],
+      "note_placeholder": "If fixed: write the correct key here. If held: why, in a few words.",
+      "group": "T208 · review queue, one reviewer"
+    },
+    {
+      "id": "t208-figures",
+      "title": "8 · Figure matches (S5 round 5)",
+      "task": "T208",
+      "kind": "blocked",
+      "choices": [],
+      "question": "Blocked: the data isn't in the repo.",
+      "blocked_title": "The 193 figure matches are only on the product lead's laptop",
+      "blocked_fields": [
+        [
+          "Where they are",
+          "/tmp/funda-orch-pl/figures/verdicts_r5.jsonl on the product lead's machine. No branch has them, so nobody else can review them."
+        ],
+        [
+          "What's needed",
+          "Push the verdicts file and the 193 crops to a branch. They then show up here, one tab with Accept or Reject per crop (right figure, no institute name or logo)."
+        ],
+        [
+          "Raised with",
+          "The product lead, as a task on main (see T208's note)."
+        ]
+      ],
+      "group": "T208 · review queue, one reviewer"
     }
   ]
 }

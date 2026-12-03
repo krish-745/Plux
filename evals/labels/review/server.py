@@ -22,6 +22,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+from evals.labels.review.sources import LOADERS
 from evals.labels.schema import CORE, ROLES, VERSION, read_jsonl, text_policy, validate_rating
 
 HERE = Path(__file__).resolve().parent
@@ -103,6 +104,8 @@ def edge_key(row: dict) -> str:
 def load_items(entry: dict, repo: Path = REPO) -> list[dict]:
     """Items as {key, view}. Views hold only what a rater needs; nothing hidden leaks out."""
     kind = entry["kind"]
+    if kind in LOADERS:
+        return LOADERS[kind](repo, entry)
     if kind == "pack":
         path = repo / entry["items"]
         if not path.exists():
@@ -172,6 +175,9 @@ def merge(config: dict, repo: Path = REPO) -> list[str]:
     for entry in config["sets"]:
         stores = {rater: read_store(store_path(entry, rater, repo)) for rater in config["roster"]}
         counts = ", ".join(f"{rater} {len(rows)}" for rater, rows in stores.items())
+        if entry["kind"] in LOADERS:
+            report.append(f"{entry['id']}: {counts} (one reviewer; verdicts stay in the rater files)")
+            continue
         if entry["kind"] == "pack":
             out = repo / entry["ratings_out"]
             by_output.setdefault(out, [])
@@ -243,7 +249,8 @@ class App:
         for entry in self.config["sets"]:
             mine = read_store(store_path(entry, self.rater, self.repo))
             ready = entry["kind"] != "pack" or (self.repo / entry["items"]).exists()
-            sets.append({k: entry.get(k) for k in ("id", "title", "task", "question", "choices", "hints", "build")}
+            sets.append({k: entry.get(k) for k in ("id", "title", "task", "question", "choices", "hints", "build",
+                                                    "note_placeholder", "group")}
                         | {"ready": ready, "done": len(mine), "sealed": entry.get("split") == "held-out"})
         return {"rater": self.rater, "sets": sets}
 
