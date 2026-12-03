@@ -48,8 +48,6 @@ export const agent = proxy({
   working: false,
   /** The element Plux is acting on, found on the surface after it moved there. */
   target: null as Element | null,
-  /** Bumps when Plux swaps the view, so the surface can play its wave. */
-  swaps: 0,
   /** Where the prompt was typed (the dock's box), so it can fly from there into the conversation. */
   from: null as DOMRect | null,
   /** Talk (Just talk) is open full screen: a mode of the dock, not a place (NAV-02). */
@@ -112,7 +110,6 @@ export function dropOffRecord() {
 export function perform(a: Act) {
   if (typeof location === 'undefined') return
   if (place(here()) !== place(a.href) || here() !== a.href) {
-    agent.swaps += 1
     location.hash = a.href
   }
 }
@@ -130,7 +127,6 @@ export function undoTurn(id: string) {
   }
   agent.target = null
   if (typeof location !== 'undefined' && here() === at.act.href && at.act.from !== at.act.href) {
-    agent.swaps += 1
     location.hash = at.act.from || 'today'
   }
 }

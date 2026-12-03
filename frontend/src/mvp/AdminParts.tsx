@@ -5,6 +5,7 @@
  * Board look. Rules in `adminLab.ts` and `evalLab.ts`.
  */
 import { useState } from 'react'
+import { GlassCheckbox } from '@/base/glass'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { NAMES, PERSONAS, journey, persona, setProof, type PersonaId } from '@/base/journey'
@@ -225,9 +226,9 @@ export function QuestionBank() {
               {t === 'all' ? 'All' : t} <small className="adm-jdg">{t === 'all' ? BANK.length : BANK.filter((i) => i.trust === t).length}</small>
             </button>
           ))}
-          <label className="adm-check">
-            <input type="checkbox" checked={fig} onChange={(e) => setFig(e.target.checked)} /> Needs a figure only
-          </label>
+          <span className="adm-check">
+            <GlassCheckbox size="sm" label="Needs a figure only" checked={fig} onChange={setFig} />
+          </span>
         </div>
         {rows.length === 0 ? (
           <p className="adm-empty">No item matches both filters.</p>

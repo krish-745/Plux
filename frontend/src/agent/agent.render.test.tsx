@@ -7,7 +7,8 @@ import { Mvp } from '@/mvp/edition'
 import { dock } from '@/mvp/dock'
 import AgentSidebar from './AgentSidebar'
 import { agent, ask, clearAgent, closeAgent } from './agent'
-import { Beam, Sweep, Voice } from './fx'
+import { Beam, Voice } from './fx'
+import { sweepInto } from '@/base/glass/sweep'
 import VoiceRoom, { VoiceOrb, useCall, type Exchange } from './VoiceRoom'
 
 beforeEach(() => {
@@ -23,8 +24,8 @@ afterEach(() => {
 })
 
 describe('effects', () => {
-  it('each wrapper renders its children, and the wave stays out without WebGL 2', () => {
-    const { container } = render(
+  it('each wrapper renders its children, and the wave turns the page at once without WebGL 2', () => {
+    render(
       <>
         <Beam active>
           <p>beam</p>
@@ -32,12 +33,13 @@ describe('effects', () => {
         <Voice level={0.4}>
           <p>voice</p>
         </Voice>
-        <Sweep />
       </>
     )
     expect(screen.getByText('beam')).toBeTruthy()
     expect(screen.getByText('voice')).toBeTruthy()
-    expect(container.querySelector('.ag-sweep')).toBeNull()
+    let turned = 0
+    expect(sweepInto(() => turned++)).toBe(false)
+    expect(turned).toBe(1)
   })
 })
 

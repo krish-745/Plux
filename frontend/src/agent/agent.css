@@ -68,10 +68,6 @@ html[data-agent='open'][data-agent-look='push'] .ag-surface { transform: transla
 html[data-agent='open'][data-agent-look='push'] .app-stage { clip-path: inset(0 0 0 calc(var(--ag-left) - var(--ag-gap)) round var(--ag-r) 0 0 var(--ag-r)); }
 
 /* The wave rides over the frame and never takes a click. */
-.ag-sweep-frame { position: fixed; inset: var(--ag-gap) var(--ag-gap) var(--ag-gap) var(--ag-left); z-index: 33; pointer-events: none; border-radius: var(--ag-r); overflow: hidden; visibility: hidden; }
-html[data-agent='open'] .ag-sweep-frame { visibility: visible; }
-.ag-sweep, .ag-sweep-blank { width: 100%; height: 100%; border-radius: var(--ag-r); }
-.ag-sweep-blank { background: transparent; }
 
 /* ---------- The sidebar ---------- */
 .ag-side {

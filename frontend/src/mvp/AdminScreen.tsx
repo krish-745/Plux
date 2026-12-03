@@ -6,6 +6,7 @@
 import { SEM_END } from './calendar'
 import { useEffect, useState } from 'react'
 import Icon from '@/base/Icon'
+import { toast } from '@/base/glass'
 import { cx } from '@/base/cx'
 import { NAMES, PERSONAS, journey, readiness, setProof, type PersonaId } from '@/base/journey'
 import { useTrack } from '@/base/store'
@@ -85,7 +86,6 @@ export default function AdminScreen() {
   const [rows, setRows] = useState(CATALOGUE)
   const [edit, setEdit] = useState<Row | null>(null)
   const [saved, setSaved] = useState('')
-  const [fired, setFired] = useState('')
   const [sure, setSure] = useState(false)
   const tab = useTab()
 
@@ -104,7 +104,7 @@ export default function AdminScreen() {
   }
   function fire(e: Event) {
     e.run()
-    setFired(`${e.t} injected on ${dayLabel(log.today)}. ${STUDENTS.find((s) => s.id === journey.personaId)!.name} has a new change card.`)
+    toast.success(`${e.t} injected on ${dayLabel(log.today)}`, { description: `${STUDENTS.find((s) => s.id === journey.personaId)!.name} has a new change card.`, action: { label: 'See it', onAction: () => (location.hash = 'today') } })
   }
   const flagged = [...log.flags, ...log.objections, ...log.corrections, ...log.memories].sort((a, b) => b.day - a.day)
 
@@ -188,7 +188,7 @@ export default function AdminScreen() {
             onClick={() => {
               log.today = Math.max(log.today, SEM_END)
               add({ tier: 3, title: 'Checkpoint: end of Sem 5', why: 'Time to look at both journeys side by side and choose how they share your week.', source: 'Institute calendar', state: 'proposed', href: '#fork' })
-              setFired('Jumped to the end of Sem 5. The checkpoint is on Home.')
+              toast.success('Jumped to the end of Sem 5', { description: 'The checkpoint is on Home.', action: { label: 'See it', onAction: () => (location.hash = 'today') } })
             }}
           >
             Jump to semester end
@@ -201,11 +201,6 @@ export default function AdminScreen() {
             </button>
           ))}
         </div>
-        {fired && (
-          <p className="mv-ok" role="status">
-            {fired}
-          </p>
-        )}
       </section>
 
       </>
@@ -315,7 +310,6 @@ export default function AdminScreen() {
                 resetLab()
                 setRows(CATALOGUE)
                 setSure(false)
-                setFired('')
                 setSaved('Everything is back to the seed.')
               }}
             >

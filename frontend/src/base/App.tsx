@@ -19,6 +19,8 @@ import './ui.css'
 import './look-desk.css'
 import './look-ascii.css'
 import './assets.css'
+import './glass/glass.tw.css'
+import './glass/glass.css'
 import { look } from './look'
 import DeskGround from './DeskGround'
 import AsciiField from './AsciiField'
@@ -60,6 +62,8 @@ import AgentLayer from '@/agent/AgentLayer'
 import Surface from '@/agent/Surface'
 import { closeAgent } from '@/agent/agent'
 import { MvpDials, mvpDials } from '@/mvp/mvpDials'
+import { GlassPills } from './glass/GlassPills'
+import Toaster from './glass/Toaster'
 
 const SCREENS = [
   { id: 'landing', label: 'Landing', c: LandingScreen },
@@ -149,6 +153,9 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
       {/* /mvp: the open card flies over every screen, so it sits outside the page transition's transformed box */}
       {mvp && <PackLayer />}
       {mvp && <OpenCardLayer />}
+      {/* /mvp: Liquid Glass on the controls (every .pill), and the one toast stack. */}
+      {mvp && <GlassPills />}
+      {mvp && <Toaster />}
       {dev && mvp && <Switcher key={hash} screen={screen} screens={list} />}
       {dev && mvp && <MvpDials />}
       {dev && !mvp && (
