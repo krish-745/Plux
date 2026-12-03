@@ -57,3 +57,22 @@ Reading the saved replies by hand:
 1. A "copy characters exactly" instruction, against the spelling corrections
 2. A local blur and small-photo check that asks for a retake
 3. A second read for sideways pages, turned upright first
+
+## Expected on real Android photos (estimate, not measured yet)
+This is a forecast from the tests above. No Android photo has been scored.
+
+| Case | Expected | Based on |
+|---|---|---|
+| Recent phone, good light, page flat and upright | Close to all grades right; the student's check catches a rare slip | Clean made-up photos 100%, upright CORD photos; one real phone photo read all 49 rows, sharpness about 5,000 (blur scores about 11) |
+| Portrait shot saved with an EXIF tag | Fine | EXIF kind 100% |
+| Dust, dirty lens, dim room | Fine | 99 to 100% |
+| Screenshot of the results portal | Fine | As clean as a PDF |
+| Forwarded on WhatsApp (EXIF removed, so it can arrive sideways) | About 85%, with misread names | rot90 and rot270: 83 to 87.5%; CORD sideways photos |
+| Budget phone in dim light (shake blur) | Fails and makes up rows | Blur kind 27.5% |
+| Taken from far away or under about 600 px | Fails | lowres_filter kind 21.4% |
+| Samsung HEIC photo | Falls back to typing: PIL can't open HEIC without an extra package (not checked) | Code reading |
+| Transcript longer than one page | Needs a PDF or one upload per page | The upload takes one file |
+
+The fixes listed above target the risky rows: a second read for sideways pages, and a retake check for blurry and small photos.
+
+**To measure it:** print a made-up transcript from `make_fakes.py` and photograph it on one or two Android phones. Take 5 or 6 shots: normal, portrait, dim light and forwarded through WhatsApp. Then score them with `score.py`. That costs about $0.06.
