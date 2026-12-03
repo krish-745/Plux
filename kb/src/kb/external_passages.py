@@ -54,7 +54,7 @@ def load(conn, graph, path):
         cur.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", (f"funda:external-passages:{graph}",))
         cur.execute("SELECT id FROM kg_nodes WHERE kind = 'skill' AND graph = ANY(%s)", (visible,))
         known_skills = {skill for (skill,) in cur.fetchall()}
-        cur.execute("DELETE FROM kg_external_passages WHERE graph = %s", (graph,))
+        cur.execute("DELETE FROM kg_external_passages WHERE graph = %s AND provenance = 'external'", (graph,))
         with cur.copy("COPY kg_external_passages "
                       "(graph, id, source_id, source_sha256, skill_ids, provenance, passage) FROM STDIN") as copy:
             for number, line in enumerate(rows, 1):
