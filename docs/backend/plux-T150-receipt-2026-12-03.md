@@ -33,12 +33,12 @@ The tech lead should look at these:
 3. **`update_profile` never edits the record by itself.** A new value for hours or the goal becomes a change card, or it's blocked with the nearest value that works.
 4. **`start_check` only shows the question.** It writes nothing. `start_modality` runs the M4 mock only.
 5. **Plux cards are marked `student_request`.**
-6. **The prerequisite claim check is off in the app until the word list (O7) is signed.** It turns on with `CLAIM_CHECK=1`. The proposal to sign is in `docs/backend/plux-O7-claim-lexicon-2026-12-03.md`. The rows for the three new claim kinds were generated from the rules, so they show the wiring works. They don't test paraphrases. The shared 580-sentence set (`evals.claims`) is still at 77%.
+6. **The prerequisite claim check is off in the app until the word list (O7) is signed.** It turns on with `CLAIM_CHECK=1`. The proposal to sign is in `docs/backend/plux-O7-claim-lexicon-2026-12-03.md`. The rows for the three new claim kinds were generated from the rules, so they show the wiring works. They don't test paraphrases. The tech lead's O7 entry asked tech-3 to review the word list. That review changed `prototype/api/claims.py` and took the shared 580-sentence set (`evals.claims`) from 77% caught to 97.5%, with 0.6% wrongly blocked. On the held-out half it's 96.6% and 0%.
 7. **Blocked replies use today's `blocked_by` shape (B-2a.9).** B-2c.3 isn't done. When it lands, `plux/explain.py` is the one file to change.
 8. **3b is proposed fresh each turn.** Plux has no threads yet, and `session_goal.ensure` needs one.
 9. **Ownership.** `ops/streams.yaml` puts `prototype/api/plux/*` under stream 6, but T150 says stream 3.
 10. **Memory types.** The backend has 4 memory types. 04h has 8. This is already on T149.
-11. **One file outside Plux changed.** `prototype/api/professor.py` now imports the guard and `CLAIMS_DONE` from Plux, so the old route keeps working.
+11. **Files outside Plux changed.** `prototype/api/professor.py` now imports the guard and `CLAIMS_DONE` from Plux, so the old route keeps working. The O7 review changed the tech lead's `prototype/api/claims.py` and `prototype/api/tests/test_claims.py`. It's still off in the app until they sign.
 
 ## Commits
 

@@ -31,6 +31,9 @@ def c():
     "Dynamic programming is built on memoisation.",  # stemmed/extra wording
     "Memoisation is a prerequisite for dynamic programming.",
     "Dynamic programming depends on recursive functions.",  # an alias
+    "Getting memoisation first makes dynamic programming much easier.",  # O7 review: was a known hole
+    "Memoisation is needed for dynamic programming.",  # "is needed for" decides over the "need" inside it
+    "Dynamic programming builds on Recursion and call.",  # a name cut short still names its skill
 ])
 def test_true_claims_pass(c, s):
     assert c.check(s).status == "support", s
@@ -41,6 +44,9 @@ def test_true_claims_pass(c, s):
     "Dynamic programming needs sorting algorithms.",  # no such edge
     "Graph traversal comes before dynamic programming.",
     "Sorting algorithms is a prerequisite for memoisation.",
+    "Getting dynamic programming first makes memoisation much easier.",  # O7 wording, the wrong way round
+    "Dynamic programming is needed for memoisation.",
+    "Recursion and call requires dynamic programming.",  # cut-short name, wrong way round
 ])
 def test_false_claims_blocked(c, s):
     assert c.check(s).status == "block", s
@@ -49,7 +55,7 @@ def test_false_claims_blocked(c, s):
 @pytest.mark.parametrize("s", [
     "Today let's practise dynamic programming.",  # one skill
     "Dynamic programming and memoisation are both in your syllabus.",  # two skills, no connector
-    "Getting memoisation first makes dynamic programming much easier.",  # a paraphrase the list can't read: a known hole
+    "Memoisation makes dynamic programming click.",  # a paraphrase the list can't read: still a known hole
     "Hello, how are you?",
 ])
 def test_unreadable_sentences_pass_as_unchecked(c, s):
