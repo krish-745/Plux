@@ -7,7 +7,17 @@ import { useState } from 'react'
 import Icon from '@/base/Icon'
 import {
   GlassActionButton,
+  GlassBadge,
   GlassButton,
+  GlassCard,
+  GlassCheckbox,
+  GlassDialog,
+  GlassDialogClose,
+  GlassDialogContent,
+  GlassDialogDescription,
+  GlassDialogFooter,
+  GlassDialogTitle,
+  GlassDialogTrigger,
   GlassDropdownMenu,
   GlassDropdownMenuContent,
   GlassDropdownMenuItem,
@@ -21,6 +31,8 @@ import {
   GlassPopoverTrigger,
   GlassSelect,
   GlassSlideToConfirm,
+  GlassSlider,
+  GlassSwitch,
   GlassTabs,
   sweepInto,
   toast
@@ -43,12 +55,16 @@ const HOURS = [
 export default function GlassLab() {
   const [tab, setTab] = useState<(typeof TABS)[number]['value']>('today')
   const [say, setSay] = useState('')
+  const [memory, setMemory] = useState(true)
+  const [nudges, setNudges] = useState(false)
+  const [fig, setFig] = useState(true)
+  const [hours, setHours] = useState(2)
   return (
     <section className="ds-sec gl-lab glass-demo" data-testid="glass-lab">
       <h2>Glass controls</h2>
       <p className="ds-note">
-        Liquid Glass (MIT) on our tokens. Glass is for things you press: buttons, toasts, tabs, menus, the slide. Cards, panes and the Board stay matte. Every <code>.pill</code> in /mvp is glass now; these are
-        the kit&rsquo;s own parts.
+        Liquid Glass (MIT) on our tokens. Glass is for what you press and for what floats over the page for a moment: buttons, switches, toasts, menus, badges, dialogs. The cards, panes and Board you work on
+        stay matte. Every <code>.pill</code> in /mvp is glass now; these are the kit&rsquo;s own parts, each with where it lives in the app.
       </p>
 
       <div className="gl-grid">
@@ -115,6 +131,109 @@ export default function GlassLab() {
           </GlassSlideToConfirm>
         </div>
         <small className="gl-hint">Hold and drag, for what can&rsquo;t be undone. Arrow keys work too.</small>
+      </div>
+
+      <div className="ds-row">
+        <span className="ds-rung">Switch</span>
+        <GlassSwitch size="sm" label="Memory" checked={memory} onChange={setMemory} />
+        <GlassSwitch size="sm" label="Nudges" checked={nudges} onChange={setNudges} />
+        <GlassSwitch size="sm" label="Disabled" checked disabled />
+        <small className="gl-hint">On You: Memory on or paused. Use a switch only where it takes effect at once.</small>
+      </div>
+
+      <div className="ds-row">
+        <span className="ds-rung">Checkbox</span>
+        <GlassCheckbox size="sm" label="Needs a figure only" checked={fig} onChange={setFig} />
+        <GlassCheckbox size="sm" shape="circle" label="Round" checked />
+        <GlassCheckbox size="sm" label="Disabled" disabled />
+        <small className="gl-hint">On Admin: the question bank&rsquo;s filter. For choices that are sent together, not at once.</small>
+      </div>
+
+      <div className="ds-row">
+        <span className="ds-rung">Slider</span>
+        <div className="gl-range">
+          <GlassSlider size="sm" min={1} max={6} step={1} value={hours} onChange={setHours} startIcon="none" endIcon="none" showValue label="Hours a day" />
+        </div>
+        <small className="gl-hint">In the Studio rooms: button height. The thumb turns to glass only while it is held.</small>
+      </div>
+
+      <div className="ds-row">
+        <span className="ds-rung">Badge</span>
+        <span className="gl-badge-host">
+          <GlassBadge className="gl-badge">I&rsquo;d pick this</GlassBadge>
+        </span>
+        <span className="gl-badge-host">
+          <GlassBadge flow className="gl-badge">New</GlassBadge>
+        </span>
+        <small className="gl-hint">On the Fork: the path Plux would pick. Still by default; <code>flow</code> runs the text through the glass, for one badge at most.</small>
+      </div>
+
+      <div className="ds-row">
+        <span className="ds-rung">Dialog</span>
+        <GlassDialog alert>
+          <GlassDialogTrigger size="sm">Forget everything</GlassDialogTrigger>
+          <GlassDialogContent>
+            <GlassDialogTitle>Forget all 12?</GlassDialogTitle>
+            <GlassDialogDescription>Out of every chat, summary and plan. This can&rsquo;t be undone.</GlassDialogDescription>
+            <div className="gl-slide gl-slide-wide">
+              <GlassSlideToConfirm size="sm" fillClassName="fa-slide-fill" successLabel="Forgotten" resetAfter={1600} onConfirm={() => wait(600)}>
+                Slide to forget all
+              </GlassSlideToConfirm>
+            </div>
+            <GlassDialogFooter>
+              <GlassDialogClose>Keep them</GlassDialogClose>
+            </GlassDialogFooter>
+          </GlassDialogContent>
+        </GlassDialog>
+        <GlassDialog>
+          <GlassDialogTrigger size="sm">Plain dialog</GlassDialogTrigger>
+          <GlassDialogContent>
+            <GlassDialogTitle>Move Graphs to Thursday?</GlassDialogTitle>
+            <GlassDialogDescription>Your week stays at 10 hours. Recursion moves up a day.</GlassDialogDescription>
+            <GlassDialogFooter>
+              <GlassDialogClose>Not now</GlassDialogClose>
+              <GlassDialogClose variant="solid" onClick={() => toast('Moved to Thursday')}>
+                Move it
+              </GlassDialogClose>
+            </GlassDialogFooter>
+          </GlassDialogContent>
+        </GlassDialog>
+        <small className="gl-hint">On You: Forget everything. Only for what can&rsquo;t be undone; anything undoable stays on the page with Undo.</small>
+      </div>
+
+      <div className="ds-row">
+        <span className="ds-rung">Card</span>
+        <div className="gl-card-stage">
+          <GlassCard className="gl-card">
+            <b>Floating pane</b>
+            <small>The dialog&rsquo;s own glass. For a pane that floats over the page, never a card on the Board.</small>
+          </GlassCard>
+        </div>
+      </div>
+
+      <div className="ds-row gl-where">
+        <span className="ds-rung">Confirm</span>
+        <div className="gl-where-cols">
+          <div>
+            <b>On the button</b>
+            <small>You pressed it and you&rsquo;re still looking at it: the button says it worked.</small>
+            <GlassActionButton size="sm" pendingLabel="Saving" successLabel="Saved" resetAfter={1600} onAction={() => wait(900)}>
+              Save marks
+            </GlassActionButton>
+          </div>
+          <div>
+            <b>A toast</b>
+            <small>The result lands somewhere else, or it can be undone.</small>
+            <GlassButton size="sm" onClick={() => toast.success('Bought: a streak freeze', { description: 'Your tier stays where it was.' })}>
+              Buy for 40
+            </GlassButton>
+          </div>
+          <div>
+            <b>In the page</b>
+            <small>It is the content: a verdict, a reply, what changed in your plan.</small>
+            <span className="gl-inline">Right. The base case stops it.</span>
+          </div>
+        </div>
       </div>
 
       <div className="ds-row">
@@ -188,7 +307,8 @@ export default function GlassLab() {
           Hand-over (left)
         </GlassButton>
         <small className="gl-hint">
-          <code>sweepInto(change, opts)</code>: the onboarding enters the app with it. Reduced motion or no WebGL2: the page just turns.
+          <code>sweepInto(change, opts)</code>: only for the big moments, entering the app and picking your path on the Fork. Ordinary screen changes keep their own fade. Reduced motion or no WebGL2: the page
+          just turns.
         </small>
       </div>
     </section>
